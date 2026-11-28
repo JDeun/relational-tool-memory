@@ -1,0 +1,58 @@
+# 근거·검토 범위 등록부
+
+기준일: 2026-11-28 (Asia/Seoul). 문서의 과거 기록, 현재 해석, 새로운 설계 제안을 구분하기 위한 목록이다.
+
+## 1. RTM 대화 근거
+
+| ID | 자료 | 확인 범위 | 한계 |
+| --- | --- | --- | --- |
+| S1 | 사용자 제공 `붙여넣은 텍스트(1).txt` | 전체 177행, 19,547 bytes. 개념 아키텍처, V0, 근거 제외 재계산, 대조군 요구 | 마지막 어시스턴트 응답. 전체 대화록이나 사용자 원문 아님. 그림에 복사된 CSS 혼입 |
+| S2 | 현재 사용자 요청 및 현재 문맥의 RTM 대화 발췌 | 개념 동결·사고 리니지·RL·ToolMaster 분석 요청, 관측 기반 가설 수정 질문 | 초기 대화의 전체 발언·시각·순서를 확정 못 함 |
+| S3 | 저장소 초기 문서 [concept-freeze-v0.1.md](concept-freeze-v0.1.md), 최초 커밋 `63b961ed56857f2fe25ba7106e36c17e81da3379` | 기존에 공개된 초기 발상 재구성 | 외부 저장소 중심으로 최종 어댑터 제안을 누락. 원문보다 낮은 근거 수준 |
+| S4 | 이전 대화 검색 결과 | 일부 초기 구상과 당시 어시스턴트 평가의 요약 | 관련 없는 프로젝트 혼입과 원문 부족. 정확한 시간·직접 인용·발상 귀속에 사용하지 않음 |
+
+S1의 개인 파일 식별자나 전체 원문은 공개 저장소에 복제하지 않는다. 필요한 연구 내용만 요약했다. 원문에 없는 도식 연결·후보 수식·실험 임계값은 이번 설계 제안으로 표시한다.
+
+## 2. 선행연구
+
+| ID | 출처 | 이번에 확인한 수준 | 결론에 사용하는 범위 |
+| --- | --- | --- | --- |
+| P1 | [ToolMaster v1](https://arxiv.org/html/2601.12762v1), Gao 외, 2026 | 방법 §3, 실험 §4–5, Table 1–4, 부록 효율 분석 및 사례 관련 부분 | trial/SFT/GRPO, 실험값과 비용 한계. 독립 재현 아님 |
+| P2 | [ToolMem v1](https://arxiv.org/html/2510.06664v1), Xiao 외, 2025 | §2 전체, 성능 예측/선택 평가 구성 | 지속 도구 능력 기억, 검색 기반 추가/수정/삭제/병합 |
+| P3 | [ExpeL v3](https://arxiv.org/html/2308.10144v3), Zhao 외 | §4.2와 관련 설명 | 경험 검색+성공/실패 통찰, 통찰 수정 연산 |
+| P4 | [Reflexion v4](https://arxiv.org/html/2303.11366v4), Shinn 외 | §3의 반성·기억·반복 과정 | 가중치 갱신 없는 언어적 피드백 적응 |
+| P5 | [RL² PDF](https://arxiv.org/pdf/1611.02779), Duan 외, 2016 | 초록 및 초반 방법 설명 | activation state에 의한 빠른 적응 |
+| P6 | [PEARL PDF](https://proceedings.mlr.press/v97/rakelly19a/rakelly19a.pdf), Rakelly 외, 2019 | 초반 방법·context/정책 분리 설명 | 확률적 경험 context와 meta-RL |
+| P7 | [Titans v1](https://arxiv.org/html/2501.00663v1), Behrouz 외 | §3의 갱신식·기억 목적과 §4 결합 개요 | 내부 기억 결합 및 test-time 기억 학습 |
+| P8 | [Dreamer](https://arxiv.org/abs/1912.01603), Hafner 외 | 초록 | world model+정책 학습의 비교 계열. 세부 감사 유보 |
+| P9 | [Dyna 서지·초록](https://mlanthology.org/icml/1990/sutton1990icml-integrated/), Sutton, 1990 | 초록. 원본 PDF 접근 실패 | 큰 구조의 선행성. 세부 결과 비교 유보 |
+| P10 | [OWL-S](https://www.w3.org/submissions/OWL-S/), 2004 | 원문 초반과 구조 설명 | 정적 서비스 의미 표현. W3C Member Submission |
+| P11 | [ToolAtlas](https://arxiv.org/abs/2607.11126), Fang 외, 2026 | arXiv 검색에서 제공한 초록만. 본문 접근 실패 | 지속 관계 기억과 전이의 중복 후보. 세부 신규성 판정 금지 |
+| P12 | [Rethinking Tool Graph Memory](https://arxiv.org/abs/2610.21571), Hwang 외, 2026 및 [저자 연구실 설명](https://galsang.github.io/hyu-nlp-publications/papers/tool-graph-memory.html) | 초록과 저자 설명. 논문 본문 접근 실패 | 비용 통제·텍스트 통찰 대조군의 필요성 |
+
+P11의 [연결 저장소](https://github.com/PuppyKnightUniversity/ToolAtlas)는 이번 조회에서 404였다. 코드 부재나 주장의 허위라고 해석하지 않는다. P11·P12의 방법 전체를 읽었다고 주장하지 않는다.
+
+초기 v0.1의 WoT·SAP tool KG·HyperAgent·상용 도구 검색 및 AGM·Bayesian/causal 계열은 이번 작업에서 구체 방법을 검증하지 않았다. 기존 문서에 이름이 있다는 사실만으로 검증된 관련 연구 분석에 포함하지 않는다.
+
+## 3. ToolMaster 코드 고정점
+
+저장소: [NEUIR/ToolMaster](https://github.com/NEUIR/ToolMaster/tree/3bd49c8290a1a139b1a12371826f2911afa422e0), 확인 SHA: `3bd49c8290a1a139b1a12371826f2911afa422e0`.
+
+읽은 범위:
+
+- README.md
+- src/sft/conduct_sft_data_new.py
+- src/sft/filter_sft_data.py
+- src/eval/infer_stb.py
+- src/verifiers/examples/toolbench_train.py
+- src/verifiers/envs/toolbench_env.py
+- src/verifiers/rubrics/toolbench_rubric.py
+- 재귀 파일 목록
+
+코드 실행, 의존성 설치, 42MB SFT 데이터 전수 조사, 공개 체크포인트 검증, 학습/평가 재현은 수행하지 않았다. 일부 파일의 정적 관찰을 저장소의 모든 가능한 동작에 대한 부재 증명으로 쓰지 않는다.
+
+## 4. 새로 작성한 내용의 지위
+
+v0.2의 개념 요약은 S1을 우선한다. 논리·수학 초안의 사건 계약, 고정 관계 슬롯, 가산 집계, 텐서 차원 관계, 결합식, 손실식, 정정 평가와 실용 임계값은 이번에 만든 설계 후보다. 출처가 있는 과거 발언처럼 서술하지 않는다.
+
+문헌의 성능 수치는 저자 보고이며 RTM의 측정 결과가 아니다. 모든 ‘개선할 수 있다’는 문장은 별도 실험 전에는 가설이다.
