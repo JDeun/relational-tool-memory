@@ -96,3 +96,7 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 [통합 메모리 v0.1](integrated-memory-v0.1.md), [실행 결과](../research/results/integrated-memory-v0.1.json). 기존 evidence/outcome의 실제 함수 본체를 가져와 V8에서 재실행, 통합 28 fixture 및 별도 API 4 fixture 통과; 240 전이에서 delta-vs-full 확률 최대 절대 오차 1.1102230246251565e-16. Node ESM/CI의 독립 실행은 기록 작성 시 미확인. 합성 계약 검증이며 신경망·학습·실제 전이/보정·인과 추론 또는 비용 개선의 증거가 아니다.
 
 독립 실행 후속 확인: [Actions run 46113643278](https://github.com/JDeun/relational-tool-memory/actions/runs/46113643278), commit `16f595ff7f2c4cf736f6af836af2365d5fc35965`의 job 140882484166에서 Node 22 setup 및 네 검증 step이 모두 success. 위 미확인 상태는 최초 V8 기록의 시점을 의미한다. 원본 결과 JSON은 유지한다.
+
+## 9. 수학 명세 및 직접 검증 후속 (2026-11-28)
+
+[수학 v0.2](mathematical-design-v0.2.md), [수학 검증](mathematical-verification-v0.2.md), [M3 종료 관문](m3-exit-gate.md)은 기존 후보에 대한 후속 수학 정식화다. [유리수·축소 미분 결과](../research/results/math-contract-v0.2.json): 13/13, 81 states, 6,561 exact pairs, 1,215 probability cases, 136 gradient checks. [전체 차원 방향 미분 결과](../research/results/math-full-shape-v0.2.json): 7/7, 19,002 parameters, 13 directional checks. V8 직접 실행, Node CI 후속 확인. 이 수학 검증은 모델 학습/신규성/실제 성능 또는 모든 P01~P23 달성의 증거가 아니다.

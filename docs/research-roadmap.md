@@ -16,7 +16,7 @@ GitHub 연결에서는 네이티브 Milestone 생성/조회가 지원되지 않�
 | M7 Experimental Validation | 대기 | [#7](https://github.com/JDeun/relational-tool-memory/issues/7): 독립 holdout, 사전 정의한 지표·통계·동일 예산, 부정적 결과 포함 |
 | M8 Publication | 대기 | [#8](https://github.com/JDeun/relational-tool-memory/issues/8): 논문화, 재현 패키지, 주장 및 출처 감사 |
 
-M1/M2/M3는 상호 반복한다. M4의 본격 실험은 세 관문의 충족 이후에 진행한다. M4의 LLM 없는 검증이 성공해도 M5/M6의 신경망·LLM 실익을 보장하지 않는다. M4가 반증되면 복잡한 모델을 덧붙여 실패를 숨기지 않는다.
+M1/M2/M3는 상호 반복한다. 현재 [M3 수학 명세 v0.2](mathematical-design-v0.2.md)와 [증명/반례 검증](mathematical-verification-v0.2.md)의 [종료 관문](m3-exit-gate.md)을 우선한다. 수학 설계를 완결·검토·동결하기 전 M4로 이동하지 않는다. V8 수학 witness 통과는 학습/효용 검증 완료가 아니다. M4의 본격 실험은 세 관문의 충족 이후에 진행한다. M4의 LLM 없는 검증이 성공해도 M5/M6의 신경망·LLM 실익을 보장하지 않는다. M4가 반증되면 복잡한 모델을 덧붙여 실패를 숨기지 않는다.
 
 ## 현 작업 큐
 

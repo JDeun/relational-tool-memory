@@ -1,0 +1,58 @@
+# M3 수학 설계 종료 관문 — 단계 이동 금지
+
+2026-11-28. 사용자 요구: 논리·수학적 설계를 완료하지 않은 상태에서 합성 데이터/모델 효용 실험으로 넘어가지 않는다. [#3](https://github.com/JDeun/relational-tool-memory/issues/3)의 종료 기준을 명확히 한다. 기존의 참조 CI 통과를 수학적 설계 완료로 간주하지 않는다.
+
+기준 명세: [mathematical-design-v0.2](mathematical-design-v0.2.md), [mathematical-verification-v0.2](mathematical-verification-v0.2.md). 상태: **수학 명세 검토 중. M3 미종료, M4 차단.**
+
+## 1. 종료 요구사항
+
+| ID | 필수 종료 조건 | 현재 증거 / 상태 |
+| --- | --- | --- |
+| M3-G01 | 정보 가용성과 시간·source·scope의 논리 및 수학 정의가 동일하고, 임의 미래/정답 정보 사용 금지 | v0.2 §1에 정의; #10의 실제 broadened admission·feature provenance·authoritative replay와 일치하는지 추가 감사 |
+| M3-G02 | 고정 후보의 모든 텐서·parameter·read/write/revise 및 예외의 수학적 정의 | v0.2 §2–6/8에 명세; full-shape witness 확인. 후보 수치와 모델 경계는 아직 최종 승인/동결 전 |
+| M3-G03 | exact group mass·replay, zero mass, probability floor, influence/stability의 가정과 증명 | T1–T6 및 rational witness. 장기 delta/유한 정밀도와 dtype/최악 경계는 full-replay 안전 계약 및 후속 감사 필요 |
+| M3-G04 | 학습 objective, 데이터 weighting, 모든 parameter path의 미분 및 optimizer 계약 | v0.2 §7, T6/T7, 136 scalar 및 13 full-size directional checks. full-coordinate reverse-mode 독립 대조·projection/backtracking 구현 및 예외 검증 남음 |
+| M3-G05 | relation inductive bias, 표현 한계, 기능 전이의 가정과 식별 불가능 사례 | T8/T9. 표현력 counterexamples, conditional bounds는 기록. 실제 broadened admission의 합성 조합 전이와 강한 대조군의 수학적 정의/예산 일치 추가 감사 |
+| M3-G06 | prior/missingness/uncertainty/goal semantics, valid evaluation estimand | v0.2 §8, T5/T6/T9/T10. finite validation risk contract 정의. threshold policy·goal/missingness 분리 검토 및 실제 source assumptions 명시 필요 |
+| M3-G07 | 전체 P01~P23을 해당 수학 계약 또는 명시된 장기 연구 범위와 연결, 묵시적 범위 변경 없음 | 아래 추적성. P15/P16 등 장기 요구는 고정 pair에서 미해결임을 유지. 개념 v0.3 변경 없음 |
+| M3-G08 | #9 근접 연구 수식·구현과 실질적 비교 및 #10/#11/#12 의존성 해결 | 열린 이슈들. 신규성 확정하지 않음 |
+| M3-G09 | 독립 Node CI, reviewer 수준의 수식/차원/정리/반례 대조와 unresolved blocker가 없는 범위 동결 기록 | V8 witness 통과; 동일 committed code CI 결과 후속 확인. 외부 수학 리뷰나 최종 연구자 승인 없음. |
+
+**종료 판정:** 위 모든 in-scope 수학 및 논리 blockers를 해결하고, 검증한 범위와 검증하지 않은 장기 요구사항에 대해 명시적으로 버전을 동결할 때만 #3을 닫는다. 실제 efficacy는 M4에서 처음 측정하므로 성능 검증을 M3의 완료로 오인하지 않으며, 반대로 성능 실험을 수학적 불완전성의 대체물로 쓰지 않는다. 기존 M1/M2 종료 관문도 유지한다.
+
+## 2. P01~P23 수학적 추적성
+
+| 원칙 | 연결된 수학 계약 | 상태 및 한계 |
+| --- | --- | --- |
+| P01 | Fusion identity / perturbation (v0.2 §5, T4) | conditional identity 증명; 활성 memory의 실제 LLM retention은 후속 |
+| P02 | 별도 E/R read (§4) | 전체 차원 수식 정의; 상보적 효용 미입증 |
+| P03 | one-hot success/failure/missing (§1,3) | 성공·실패 모두, missing은 별개 |
+| P04 | 정보 필터 $\mathcal F_c$, observation/assessment/hypothesis 분리 (§1) | 계약; 실제 feature lineage #10 |
+| P05 | observational non-identifiability (T9/T11) | 상관/인과 구분; causal inference 미구현 |
+| P06 | correction/ADD와 group replay (§8/T2) | exact 계산; semantic recovery 별개 |
+| P07 | authoritative revisions 및 dependency/TV (§1,8/T2,T5) | 계산 계보; 실제 raw provenance #10 |
+| P08 | 공개 feature/ID와 admissibility 구분 (§1–3) | shape witness, 실제 데이터 의미 누수 미검증 |
+| P09 | pair kernel 및 transfer assumptions (§4,T8,T9) | 조건부 bound/반례; 학습된 전이 실증 미착수 |
+| P10 | 능동 실험 | V0 고정 로그 밖, 장기 정책/비용 연구 |
+| P11 | bitemporal/cutoff scope, group views (§1,8) | 정의; 구현 연동 남음 |
+| P12 | explicit alternative models and counterexamples (§9,T8) | matched parameter/FLOP 비교의 상세 audit 필요 |
+| P13 | $p_0$와 frozen language representation (§5) | standalone prior 정의; LLM prior/generation 미구현 |
+| P14 | prior/evidence, proper score, MNAR (T5–T6,T9) | prior override 가능성/조건. neural override 보장 없음 |
+| P15 | finite bank conditional posterior (§8.3,T11) | 제한적 형식화; 실제 likelihood/후보 검증/causal identification 장기 연구 |
+| P16 | fixed-pair 한계, hypothesis bank version (§8.3,T8,T11) | 구조 발견은 미해결. V0의 결과를 P16 달성으로 해석 금지 |
+| P17 | group weighting and bounded mass (§4,T1,T9) | 대수 검증; 독립성과 최적 weighting 가정/비교 남음 |
+| P18 | full replay on changed groups/versions (§8,T2,T11) | 계산 재평가; 실제 경쟁 가설 재평가 미구현 |
+| P19 | information mask, probability floor, selective risk (§8,T6,T9,T10) | 조건부 bound; empirical calibration/shift 별개 |
+| P20 | observed outcome ≠ utility/reward (§1,5,T10) | 수식 분리 |
+| P21 | predictive NLL independent of goal; one-step policy (§5,7) | 수식 분리; RL 정책 별도 |
+| P22 | same q/p, goal-dependent utility (§5,T10) | 조건부 순위 비교; multi-step/goal holdout 후속 |
+| P23 | fixed logs, equal support, architecture-vs-objective controls (§7,9) | 비교 계약; actual matched budget audit 남음 |
+
+## 3. 다음 작업은 M3 내부에 한정
+
+- full tensor model의 backward/gradient 및 optimizer (projection, backtracking, finite precision) 독립 검증과 수식의 반례 감사.
+- actual admission/replay 및 tensor model의 정보 가용성/정정 계약을 검토하여 #10/#11 경계를 제거.
+- 관계 kernel, group weighting, missingness, prior 및 E/R ablation의 수학적으로 동일한 budget 조건을 구체화하고 근접 방법의 원문/수식과 대조.
+- 남은 P01/P10/P13/P15/P16 등 장기 범위와 V0의 경계를 사용자에게 확인 가능한 형태로 동결 기록. 미완료를 완료라고 표시하지 않음.
+
+이 작업 큐는 M3가 끝나기 전 M4 generator, 성능 benchmark, 모델 학습 또는 논문화로 넘어가라는 지시가 아니다. 증명과 reference witness는 검증 수단이며 학습 실험의 시작이 아니다.

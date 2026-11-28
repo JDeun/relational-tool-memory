@@ -1,0 +1,67 @@
+{
+  "version": "0.2",
+  "execution": "Pure JavaScript functions executed in V8; standalone Node/CI to be verified on committed code.",
+  "passed": 13,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "exact-rational mass, bounded value and row-wise oracle for all finite states",
+      "status": "PASS"
+    },
+    {
+      "name": "exact-rational group-delta identity for every pair of enumerated states",
+      "status": "PASS"
+    },
+    {
+      "name": "permutation and whole-group replication invariant, arbitrary mixed retry not invariant",
+      "status": "PASS"
+    },
+    {
+      "name": "simple observation subtraction fails when group denominator changes",
+      "status": "PASS"
+    },
+    {
+      "name": "exact smoothing positivity, normalization and addition/deletion TV bound",
+      "status": "PASS"
+    },
+    {
+      "name": "zero mass readout continuous with epsilon; unsmoothed mean discontinuity",
+      "status": "PASS"
+    },
+    {
+      "name": "linear additive binary classifier cannot satisfy XOR margins; pair interaction can",
+      "status": "PASS"
+    },
+    {
+      "name": "mean collisions and pairwise marginals cannot identify parity",
+      "status": "PASS"
+    },
+    {
+      "name": "two indistinguishable worlds: exact probability loss lower bound",
+      "status": "PASS"
+    },
+    {
+      "name": "missing not at random: same observed law, different full outcome law",
+      "status": "PASS"
+    },
+    {
+      "name": "dual derivative vs central finite difference through bounded E/R and gated outcome",
+      "status": "PASS"
+    },
+    {
+      "name": "direct derivative of smoothed softmax NLL",
+      "status": "PASS"
+    },
+    {
+      "name": "finite parameter count for standalone design",
+      "status": "PASS"
+    }
+  ],
+  "exactStates": 81,
+  "exhaustivePairs": 6561,
+  "smoothingCases": 1215,
+  "gradientChecks": 136,
+  "maxGradientError": 1.7606521736423034e-11,
+  "maxGradientRelative": 1.76027142182305e-11,
+  "scope": "Finite rational enumeration and reduced scalar differentiable surrogate only; not a full-dimensional neural implementation, learning experiment, symbolic theorem prover, or proof of RTM efficacy."
+}

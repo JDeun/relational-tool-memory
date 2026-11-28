@@ -23,4 +23,8 @@
 | D-014 | 기존 evidence/outcome 함수 직접 결합, append-only registry와 capture snapshot에서 적격 기여 재구성; 단일 실행 객체의 atomic validation | [통합 참조](../docs/integrated-memory-v0.1.md) | 후보. 실제 지속성·동시성·source 인증·raw provenance 미구현 |
 | D-015 | 통합 예측에서 categorical grouped delta와 full recomputation을 대조하고 목표별 utility 순위를 분리 | [통합 검증](../research/results/integrated-memory-v0.1.json) | V8 fixture 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46113643278) 통과; 실제 학습/전이/효용 미검증 |
 
+| D-016 | 사용자 요구에 따라 M3 수학 설계를 명시적 종료 관문으로 관리하며 성능 실험 M4로 이동 금지 | [M3 종료 관문](../docs/m3-exit-gate.md) | 적용. M3 미종료; 남은 blocker를 해결해야 함 |
+| D-017 | V0 standalone 수학 후보: 9 fields/36 pair kernel, group-normalized E/R, positive epsilon, probability floor, frozen prior, projected optimization | [수학 v0.2](../docs/mathematical-design-v0.2.md) | 후속 설계 제안, 최종 동결 전; 실제 학습·일반화·LLM 및 P15/P16 장기 연구 미검증 |
+| D-018 | exact rational, reduced derivative 및 full tensor directional witness로 수학 계약 검증; proof/finite check/효용 구분 | [검증](../docs/mathematical-verification-v0.2.md) | V8 직접 실행 성공; 독립 CI 및 남은 수학 감사 필요 |
+
 이 기록은 개념 v0.3을 수정하지 않는다. 다음 버전에서는 승인/채택 여부, 근거 링크, 영향 받는 테스트를 추가한다.

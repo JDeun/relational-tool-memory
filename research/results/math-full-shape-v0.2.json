@@ -1,0 +1,51 @@
+{
+  "version": "0.2",
+  "execution": "V8 execution of full-dimensional forward and directional derivative witness; standalone Node CI pending.",
+  "passed": 7,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "full parameter layout and forward tensor dimensions",
+      "status": "PASS"
+    },
+    {
+      "name": "empty and missing query have exact identity and zero memories",
+      "status": "PASS"
+    },
+    {
+      "name": "missing pair fields contribute zero mass",
+      "status": "PASS"
+    },
+    {
+      "name": "row order and complete group duplication preserve readout",
+      "status": "PASS"
+    },
+    {
+      "name": "smoothing lower bound with nonuniform prior",
+      "status": "PASS"
+    },
+    {
+      "name": "support cap enforced",
+      "status": "PASS"
+    },
+    {
+      "name": "full-size objective directional derivatives by parameter block and whole model",
+      "status": "PASS"
+    }
+  ],
+  "parameterCount": 19002,
+  "vocabSizes": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "directionalChecks": 13,
+  "maxDirectionalError": 1.8826408547283032e-11,
+  "scope": "Full standalone candidate dimensions on small constructed support/query; forward-mode directional derivative versus central finite difference, no optimizer training, no LLM, no held-out evaluation."
+}

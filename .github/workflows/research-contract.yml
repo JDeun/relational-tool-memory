@@ -28,3 +28,7 @@ jobs:
         run: node research/reference/integrated-memory-v0.1.mjs
       - name: Independent public API fixtures
         run: node --test research/reference/integrated-memory.test.mjs
+      - name: Exact arithmetic and mathematical witnesses
+        run: node research/reference/math-contract-v0.2.mjs
+      - name: Full-dimensional mathematical and gradient checks
+        run: node research/reference/math-full-shape-v0.2.mjs
