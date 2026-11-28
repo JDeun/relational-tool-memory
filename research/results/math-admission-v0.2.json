@@ -1,0 +1,144 @@
+{
+  "version": "0.2",
+  "base": "cd9c3b31638f35e1a4da4ebea6c96dca74656ec8",
+  "execution": "V8 directly executed against fetched evidence replay and vector-forward bodies; separate flattened set oracle. Node CI pending.",
+  "developmentAttempt": {
+    "failed": 9,
+    "passed": 3,
+    "reason": "Reserved identifier 'unknown' used as descriptor registry ID in initial fixture; corrected ID and tightened fit/query, held-out support and label cutoff contracts."
+  },
+  "passed": 16,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "broad common set includes nonmatching combinations; rejects version, env, protocol, missing scope, episode/group",
+      "status": "PASS"
+    },
+    {
+      "name": "unseen tuple: no exact match, common support remains available to pair kernel",
+      "status": "PASS"
+    },
+    {
+      "name": "outcome needs committed capture; duplicate logical outcome rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "future decision refs, capture mutation and evaluator fields rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "held-out cannot fit vocabulary; disjoint manifest and OOV",
+      "status": "PASS"
+    },
+    {
+      "name": "vocabulary fit requires all predeclared fit captures and leaves train queries available",
+      "status": "PASS"
+    },
+    {
+      "name": "historical view survives outcome and correction; matched new query reflects correction",
+      "status": "PASS"
+    },
+    {
+      "name": "training batch binds every predeclared modeled train target at independent label cutoff",
+      "status": "PASS"
+    },
+    {
+      "name": "valid-time expiration and delayed commit are enforced before encoding",
+      "status": "PASS"
+    },
+    {
+      "name": "same timestamp sequence and explicit held-out support; no implicit test outcome",
+      "status": "PASS"
+    },
+    {
+      "name": "validation cannot enter test support list; future support rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "not-ready query masks memory; MISSING and OOV distinct",
+      "status": "PASS"
+    },
+    {
+      "name": "returned archive/view copies cannot mutate state",
+      "status": "PASS"
+    },
+    {
+      "name": "pair kernel separates XOR/XNOR histories with identical feature-outcome marginals",
+      "status": "PASS"
+    },
+    {
+      "name": "flattened hierarchical set pooling reproduces actual E/R readouts and probabilities",
+      "status": "PASS"
+    },
+    {
+      "name": "active parameter counts and matched widths",
+      "status": "PASS"
+    }
+  ],
+  "commonView": {
+    "common": 5,
+    "exact": 1,
+    "missingSupport": 2
+  },
+  "fixtureProbabilityChange": 0.00011824755342321192,
+  "pairCases": 15,
+  "flatSetCases": 12,
+  "maxFlatSetError": 3.3306690738754696e-16,
+  "budgets": [
+    {
+      "model": "E+R",
+      "H": 64,
+      "parameters": 19002,
+      "difference": 0
+    },
+    {
+      "model": "E+generic",
+      "H": 64,
+      "parameters": 19013,
+      "difference": 11
+    },
+    {
+      "model": "E+generic exact-count",
+      "H": 64,
+      "parameters": 19002,
+      "difference": 0
+    },
+    {
+      "model": "E-only",
+      "H": 64,
+      "parameters": 14966,
+      "difference": -4036
+    },
+    {
+      "model": "R-only",
+      "H": 64,
+      "parameters": 16922,
+      "difference": -2080
+    },
+    {
+      "model": "Head-only",
+      "H": 64,
+      "parameters": 5861,
+      "difference": -13141
+    },
+    {
+      "model": "E-only width control",
+      "H": 91,
+      "parameters": 19070,
+      "difference": 68
+    },
+    {
+      "model": "R-only width control",
+      "H": 78,
+      "parameters": 19050,
+      "difference": 48
+    },
+    {
+      "model": "Head-only width control",
+      "H": 215,
+      "parameters": 18998,
+      "difference": -4
+    }
+  ],
+  "scope": "Mathematical contract fixtures, not M4 data generator, training, efficacy, real tool authenticity, or causal discovery."
+}

@@ -111,3 +111,7 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 [수학 최적화 보충 명세](mathematical-optimization-v0.2.md), [결과 JSON](../research/results/math-backward-v0.2.json): 19,002 parameter × 3 fixture = 57,006 gradient 좌표를 independent vector VJP와 pinned scalar reverse tape로 대조, 최대 절대 차이 5.551115123125783e-17. 선택 좌표 finite-difference 24, 방향 13, saturation derivative 및 projected optimizer 14/14 test groups V8 직접 통과. 역사적 forward-dual의 포화 도함수 손실을 반례로 기록하고 안정적 수식을 적용했다. 독립 Node CI 및 전체 수치·데이터·선행연구 감사 남음. 학습, held-out 효용, M3 종료 또는 신규성 검증 아님.
 
 독립 실행 후속 확인: [Actions run 46115277882](https://github.com/JDeun/relational-tool-memory/actions/runs/46115277882), commit `f17a8e38c0edf068016453fea4be5896905ce5be`, job `140887591470`에서 Node 22 setup 및 7개 검증 step이 모두 completed/success. [CI 확인 기록](../research/results/math-backward-v0.2-ci.json). 최초 V8 JSON과 그 시점의 미확인 표기는 보존한다. M3 미종료.
+
+## 11. G01/G05 정보집합 및 관계 표현력 수학 감사 (2026-11-28)
+
+[admission](mathematical-admission-v0.2.md)과 [expressivity](mathematical-expressivity-v0.2.md), [결과 JSON](../research/results/math-admission-v0.2.json). 실제 기존 evidence replay와 vector-forward를 V8에서 연결: 16/16 tests, 15 binary pair cases, 12 full-shape hierarchical pooling oracle cases, 최대 차이 3.3306690738754696e-16. 최초 실패 fixture 및 보완 이력 보존. broad admission/immutable capture/label cutoff를 검증했으며 unrestricted query-conditioned group set pooling으로의 포함을 구성적으로 보였다. 구체 generic comparator의 parameter formula는 검사했으나 compute·실제 학습·전이 우위·신규성은 미검증. Node CI 및 남은 M3 gate 검토 필요.

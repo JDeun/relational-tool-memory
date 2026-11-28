@@ -34,3 +34,5 @@ jobs:
         run: node research/reference/math-full-shape-v0.2.mjs
       - name: Full-coordinate reverse AD and projected optimization
         run: node research/reference/math-backward-v0.2.mjs
+      - name: Mathematical admission and relational expressivity
+        run: node research/reference/math-admission-v0.2.mjs

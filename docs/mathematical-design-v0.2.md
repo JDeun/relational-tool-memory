@@ -39,7 +39,7 @@ $A_q$는 해당 query 실행 결과, evaluator의 family/label/hidden cause, 미
 4. 각 모델은 같은 넓은 $A_q$를 받는다. 통계적 정확 매칭은 그 안에서 tuple 일치만 사용하며 관계/일반 pooling은 자기 readout으로 관련성을 판단한다. 모든 비교군의 source와 호출 예산은 동일하다.
 5. V0에서 query의 9개 필드 중 missing/OOV가 있으면 memory path를 끄고 강제 기권한다. 지원 관측의 scope 필수 필드 외 missing/OOV는 별도 mask로 표현하고 관련 pair에서 제외한다. 정보 부족과 관측된 정상 상태를 구별한다.
 
-이 확대 정책은 기존 integrated reference에 아직 연결하지 않았다. feature lineage 및 admissibility가 실제로 query 이전 정보만 쓰는지는 #10의 남은 통합 검증 대상이다.
+[정보 가용성 보충 명세](mathematical-admission-v0.2.md)의 별도 MathLedger witness에서 이 확대 정책을 기존 authoritative replay와 실제 standalone tensor forward에 연결했다. 기존 integrated reference의 exact baseline은 유지하며 pre-action capture/manifest/vocab/label cutoff 및 실제 source·전체 split budget의 한계를 별도로 명시한다.
 
 ## 2. 고정 후보 차원 및 용량
 
@@ -313,6 +313,6 @@ threshold는 사전 고정 grid와 validation group으로 결정한다. 이전 r
 
 support encoding 비용을 $C_{\rm enc}(N)$이라 할 때, 고정 dimension의 pair kernel과 aggregation은 $O(NP(d_t+d_m))$, E attention은 $O(Nd_m)$, R readout/attention은 $O(P(d_m(d_e+d_m+1)+d_m))$이며 dense encoding 비용은 별도다. group delta 자체는 바뀐 group의 전후 관측수에 비례하나 old/new admissible set 판별 및 인코딩 비용을 제외할 수 없다. archive 저장량은 관측수에 따라 증가한다. parameter/forward memory/로그/입력 토큰/실제 업데이트 비용은 모두 보고한다.
 
-반드시 비교할 군: no-memory/head-only, prior-only, grouped exact retrieval, grouped marginal/additive 및 interaction count, 동일 support의 generic set-pooling, E-only/R-only/E+R, random/shuffled memory, 동일 입력의 goal-separated policy. 최종 parameter/FLOP matching 및 데이터 split은 M3/M2에서 검토하고 수학 gate가 닫히기 전에 M4 실험을 실행하지 않는다. XOR 등 단순 통계로도 풀 수 있는 문제에서 neural memory의 필요성을 주장하지 않는다.
+반드시 비교할 군: no-memory/head-only, prior-only, grouped exact retrieval, grouped marginal/additive 및 interaction count, 동일 support의 generic set-pooling, E-only/R-only/E+R, random/shuffled memory, 동일 입력의 goal-separated policy. [표현력 및 대조군 예산 보충](mathematical-expressivity-v0.2.md)에서 T12/T13 및 generic/width control의 구체 수식과 active parameter count를 정의했다. finite comparator/compute/학습 budget 및 데이터 split의 최종 감사는 M3/M2에서 수행하며 수학 gate가 닫히기 전에 M4 실험을 실행하지 않는다. XOR 등 단순 통계로도 풀 수 있는 문제에서 neural memory의 필요성을 주장하지 않는다.
 
 [유리수·미분 witness](../research/reference/math-contract-v0.2.mjs)와 [전체 standalone tensor witness](../research/reference/math-full-shape-v0.2.mjs)는 수학식의 정합성을 검증한다. 모델을 학습하거나 held-out 평가를 수행하지 않았다. [M3 종료 관문](m3-exit-gate.md)이 충족되기 전 새 phase를 시작하지 않는다.

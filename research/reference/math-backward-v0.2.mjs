@@ -1,3 +1,4 @@
+import { pathToFileURL } from "node:url";
 // M3 reverse-mode and projected optimizer verification. No M4 training or benchmark.
 import {scalarObjective,scalarSigmoidProbe,scalarTanhProbe} from './math-scalar-reverse-v0.2.mjs';
 import {readFileSync} from 'node:fs';
@@ -247,6 +248,9 @@ function run(S,dual){
  return {passed:tests.filter(t=>t.status==="PASS").length,failed:tests.filter(t=>t.status==="FAIL").length,tests,parameterCount:N,coordinateComparisons:coordinates,finiteDifferenceCoordinates:fdChecks,directionalComparisons:dirChecks,maxCoordinateGradientError:gradMax,maxObjectiveError:forwardMax,maxFiniteDifferenceError:fdMax,maxDirectionalError:dirMax,activeDataGradientBlocks:activeBlocks,saturationFixture,tanhSaturationFixture,optimizerFixture,scope:"Full-coordinate cross-check of two independent reverse derivative implementations (one on the historical forward graph; vector VJPs separately implemented), small fixed mathematical fixtures only. No training run, no M4 efficacy, no all-input proof."};
 }
 
+export {vectorForward,vectorObjective,C,N};
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+
 // Execute only the known local historical mathematical witness body (no CLI test entry point).
 const src=readFileSync(new URL('./math-full-shape-v0.2.mjs',import.meta.url),'utf8');
 const marker=src.indexOf('\nfunction run(){');
@@ -255,3 +259,5 @@ const dual=Function(src.slice(0,marker)+'\nreturn {objective};')();
 const result=run({scalarObjective,scalarSigmoidProbe,scalarTanhProbe},dual);
 console.log(JSON.stringify(result,null,2));
 if(result.failed)process.exitCode=1;
+
+}
