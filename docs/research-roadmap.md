@@ -23,9 +23,9 @@ M1/M2/M3는 상호 반복한다. M4의 본격 실험은 세 관문의 충족 이
 | 이슈 | 목적 | 상태 |
 | --- | --- | --- |
 | [#9](https://github.com/JDeun/relational-tool-memory/issues/9) | 근접 선행연구 및 belief revision / decremental aggregation 등 | [AI 기억 비교](prior-art-audit-v0.1.md), [지식 수정/출처/증분 연구](revision-prior-art-v0.1.md); [기능 전이·불확실성](transfer-prior-art-v0.1.md) 추가; 전체 방법/코드 비교 남음 |
-| [#10](https://github.com/JDeun/relational-tool-memory/issues/10) | 시간·출처·범위/관측 계약 | [v0.2 계약](evidence-contract-v0.2.md), 제한적 참조 검증 통과; 전체 source/assessment/policy 계약 남음 |
-| [#11](https://github.com/JDeun/relational-tool-memory/issues/11) | 관계 집계·반복 관측·replay 조건 | [v0.2 group delta](relation-revision-v0.2.md), 32 tests/2,000 transitions 통과; 실제 모델·수치 경계·#10 남음 |
-| [#12](https://github.com/JDeun/relational-tool-memory/issues/12) | 불확실성·기능 전이·목표와 정책 분리 | [기능 전이 계약 v0.1](functional-transfer-v0.1.md), 47개 합성 fixture 통과; 통합/다행동·다목표 평가 및 preregistration 남음 |
+| [#10](https://github.com/JDeun/relational-tool-memory/issues/10) | 시간·출처·범위/관측 계약 | [v0.2 계약](evidence-contract-v0.2.md), 제한적 참조 검증 통과; [통합 참조](integrated-memory-v0.1.md)에서 registry·capture·namespace·in-memory 검증; 실제 source/assessment/persistence 남음 |
+| [#11](https://github.com/JDeun/relational-tool-memory/issues/11) | 관계 집계·반복 관측·replay 조건 | [v0.2 group delta](relation-revision-v0.2.md), 32 tests/2,000 transitions 통과; [통합 group delta](integrated-memory-v0.1.md) 240 전이 통과; CI·수치 경계·실제 모델 남음 |
+| [#12](https://github.com/JDeun/relational-tool-memory/issues/12) | 불확실성·기능 전이·목표와 정책 분리 | [기능 전이 계약 v0.1](functional-transfer-v0.1.md), 47개 합성 fixture 통과; [통합 참조](integrated-memory-v0.1.md)에서 다행동/다목표 순위 반전 검증; 실제 generator, split, preregistration 남음 |
 | [#13](https://github.com/JDeun/relational-tool-memory/issues/13) | LLM 없이 검증할 최소 반증 실험 | M1~M3 종료 관문 대기 |
 
 이슈는 종료 증거가 있는 경우에만 닫는다. 각 결과 문서/커밋/PR을 추적 이슈에 링크한다. 실패한 가설, 범위 축소, 비교군 교체는 [결정 기록](../research-history/decision-log.md)에 보존한다.

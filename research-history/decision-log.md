@@ -20,4 +20,7 @@
 | D-012 | group-smoothed categorical outcome, missing mass, prior 대비 관측·기권·validation threshold; 원인 추론과 utility 분리 | [기능 전이 계약](../docs/functional-transfer-v0.1.md), [47개 검증 기록](../research/results/outcome-transfer-v0.1.json) | 후보, 실험적 calibration 및 다목표 정책 효과 미검증 |
 | D-013 | affordance, domain adaptation, successor features, calibration/rejection의 선행성을 P08/P09/P19/P20~22 연구 경계로 추가 | [전이 선행연구](../docs/transfer-prior-art-v0.1.md) | 초록/부분 자료; 독립 신규성 및 전체 알고리즘 비교 미완료 |
 
+| D-014 | 기존 evidence/outcome 함수 직접 결합, append-only registry와 capture snapshot에서 적격 기여 재구성; 단일 실행 객체의 atomic validation | [통합 참조](../docs/integrated-memory-v0.1.md) | 후보. 실제 지속성·동시성·source 인증·raw provenance 미구현 |
+| D-015 | 통합 예측에서 categorical grouped delta와 full recomputation을 대조하고 목표별 utility 순위를 분리 | [통합 검증](../research/results/integrated-memory-v0.1.json) | V8 fixture 통과, 실제 학습/전이/효용 및 Node CI 검증 전 |
+
 이 기록은 개념 v0.3을 수정하지 않는다. 다음 버전에서는 승인/채택 여부, 근거 링크, 영향 받는 테스트를 추가한다.

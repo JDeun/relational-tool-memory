@@ -90,3 +90,7 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 7. 기능 전이 및 불확실성 계약 (2026-11-28)
 
 [추가 선행연구](transfer-prior-art-v0.1.md)는 Montesano et al. affordances, Ben-David et al. domain adaptation, Barreto et al. successor features, Guo et al. calibration, Geifman/El-Yaniv selective classification의 공식 초록/기관 서지/검색 원고 일부 확인 범위만 사용한다. 전체 방법·구현·재현은 확인하지 않았다. [기능 전이 v0.1](functional-transfer-v0.1.md)의 descriptor whitelist, prior smoothing, gate, split guard 및 utility 분리는 후속 설계 후보. [47개 테스트 기록](../research/results/outcome-transfer-v0.1.json)은 합성 입력의 V8 단위 검증에 한정하며 Node CI·기존 event replay 통합·실제 전이/보정/예측 성능은 검증 전이다.
+
+## 8. 통합 reference 계약 (2026-11-28)
+
+[통합 메모리 v0.1](integrated-memory-v0.1.md), [실행 결과](../research/results/integrated-memory-v0.1.json). 기존 evidence/outcome의 실제 함수 본체를 가져와 V8에서 재실행, 통합 28 fixture 및 별도 API 4 fixture 통과; 240 전이에서 delta-vs-full 확률 최대 절대 오차 1.1102230246251565e-16. Node ESM/CI의 독립 실행은 기록 작성 시 미확인. 합성 계약 검증이며 신경망·학습·실제 전이/보정·인과 추론 또는 비용 개선의 증거가 아니다.

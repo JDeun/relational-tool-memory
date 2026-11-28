@@ -1,0 +1,30 @@
+name: Research contract tests
+on:
+  push:
+    paths:
+      - 'research/reference/**'
+      - '.github/workflows/research-contract.yml'
+  pull_request:
+    paths:
+      - 'research/reference/**'
+      - '.github/workflows/research-contract.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Evidence and relation contract
+        run: node research/reference/evidence-contract-v0.2.mjs
+      - name: Outcome and transfer contract
+        run: node research/reference/outcome-transfer-v0.1.mjs
+      - name: Integrated reference
+        run: node research/reference/integrated-memory-v0.1.mjs
+      - name: Independent public API fixtures
+        run: node --test research/reference/integrated-memory.test.mjs

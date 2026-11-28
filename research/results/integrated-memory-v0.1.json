@@ -1,0 +1,156 @@
+{
+  "schema_version": "0.1",
+  "execution": "Fetched module bodies executed with ES-module imports/CLI adapters supplied in V8; independent test fixtures executed with a V8 assertion adapter. Node CLI and node:test via GitHub Actions pending. Local Node v22.16.0 exists but GitHub DNS resolution failed.",
+  "upstream": {
+    "evidence": {
+      "passed": 32,
+      "failed": 0,
+      "transitions": 2000
+    },
+    "outcome": {
+      "passed": 47,
+      "failed": 0
+    }
+  },
+  "passed": 28,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "replay original fixtures still pass",
+      "status": "PASS"
+    },
+    {
+      "name": "registry and event prefix predict",
+      "status": "PASS"
+    },
+    {
+      "name": "registry identity namespace distinguishes same local tool",
+      "status": "PASS"
+    },
+    {
+      "name": "same-tool old version excluded",
+      "status": "PASS"
+    },
+    {
+      "name": "immutable registry rejects overwrite",
+      "status": "PASS"
+    },
+    {
+      "name": "registry scope duplicate rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "future descriptor at capture rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "capture chronology rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "registry selected from recorded cutoff not caller payload",
+      "status": "PASS"
+    },
+    {
+      "name": "receipt retransmission and conflict atomic",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown fields fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "frozen capture cannot be edited by correction",
+      "status": "PASS"
+    },
+    {
+      "name": "correct status without changing history",
+      "status": "PASS"
+    },
+    {
+      "name": "retraction returns to prior and old snapshot remains",
+      "status": "PASS"
+    },
+    {
+      "name": "group denominator changes after mixed missing retraction",
+      "status": "PASS"
+    },
+    {
+      "name": "group reassignment refreshes both contributors",
+      "status": "PASS"
+    },
+    {
+      "name": "namespace prevents retry group collision",
+      "status": "PASS"
+    },
+    {
+      "name": "assessment conflict and hypothesis do not rewrite raw outcome",
+      "status": "PASS"
+    },
+    {
+      "name": "assessment cannot target retracted revision",
+      "status": "PASS"
+    },
+    {
+      "name": "snapshot cannot be mutated by caller",
+      "status": "PASS"
+    },
+    {
+      "name": "self support stable logical observation identity survives correction",
+      "status": "PASS"
+    },
+    {
+      "name": "same timestamp different cutoff policy binding",
+      "status": "PASS"
+    },
+    {
+      "name": "expiry alters eligible contributors without new event",
+      "status": "PASS"
+    },
+    {
+      "name": "missing query context forces abstention",
+      "status": "PASS"
+    },
+    {
+      "name": "two actions reverse rank without rewriting predictions",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking rejects mismatched decision snapshots",
+      "status": "PASS"
+    },
+    {
+      "name": "all abstained means no action",
+      "status": "PASS"
+    },
+    {
+      "name": "seeded integrated state transitions with time, corrections, withdrawals, scope and prior changes",
+      "status": "PASS"
+    }
+  ],
+  "transitions": 240,
+  "maxCountError": 8.881784197001252e-16,
+  "maxProbabilityError": 1.1102230246251565e-16,
+  "external": {
+    "passed": 4,
+    "failed": 0,
+    "tests": [
+      {
+        "name": "independent oracle for mixed-group counts, correction and withdrawal",
+        "status": "PASS"
+      },
+      {
+        "name": "failed append leaves previous prediction and sequence intact",
+        "status": "PASS"
+      },
+      {
+        "name": "future metadata and forged feature fields are rejected",
+        "status": "PASS"
+      },
+      {
+        "name": "mixed-snapshot ranking is refused and reject-all cannot select",
+        "status": "PASS"
+      }
+    ]
+  }
+}

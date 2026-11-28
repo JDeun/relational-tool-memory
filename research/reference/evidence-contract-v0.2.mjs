@@ -1,3 +1,4 @@
+import { pathToFileURL } from "node:url";
 // RTM M2/M3 contract witness (not production, not learned model).
 // Synthetic observed vectors, frozen assignments and uniform group weights.
 // Execute with Node.js: node research/reference/evidence-contract-v0.2.mjs
@@ -217,6 +218,10 @@ function runTests(){
   return {passed:tests.length-failed,failed,randomizedTransitions,maxAbsError,tolerance:"1e-10 * (1 + abs(reference))",tests};
 }
 
-const result = runTests();
-console.log(JSON.stringify(result, null, 2));
-if (result.failed) process.exitCode = 1;
+
+export { replay, aggregate, deltaUpdate, close, canonical, runTests };
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const result=runTests();
+  console.log(JSON.stringify(result,null,2));
+  if(result.failed)process.exitCode=1;
+}

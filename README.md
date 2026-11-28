@@ -8,7 +8,7 @@
 
 [연구 로드맵 및 종료 관문](docs/research-roadmap.md) · [연구 결정 기록](research-history/decision-log.md)
 
-M1~M3를 함께 진행 중이다. M1~M8은 네이티브 마일스톤이 아닌 GitHub 상위 추적 이슈로 관리한다. [1차 선행연구 감사](docs/prior-art-audit-v0.1.md), [P01~P23 추적성 감사](docs/design-traceability-v0.1.md), [정식화 수정 후보](docs/formalization-notes-v0.1.md)를 추가했다. 후속 [지식 수정 선행연구 감사](docs/revision-prior-art-v0.1.md), [evidence 계약 v0.2](docs/evidence-contract-v0.2.md), [관계 집계·정정 v0.2](docs/relation-revision-v0.2.md)를 추가했다. 제한적 합성 참조 연산의 32개 테스트 및 2,000개 상태 변경 대조가 통과했다. [기능적 전이·결과 예측 계약](docs/functional-transfer-v0.1.md)과 [전이·불확실성 선행연구](docs/transfer-prior-art-v0.1.md)를 추가했다. 별도의 합성 snapshot witness에서 47개 계약 테스트가 통과했다. M4~M8은 관문 대기이며 학습/효용 실험은 시작하지 않았다.
+M1~M3를 함께 진행 중이다. M1~M8은 네이티브 마일스톤이 아닌 GitHub 상위 추적 이슈로 관리한다. [1차 선행연구 감사](docs/prior-art-audit-v0.1.md), [P01~P23 추적성 감사](docs/design-traceability-v0.1.md), [정식화 수정 후보](docs/formalization-notes-v0.1.md)를 추가했다. 후속 [지식 수정 선행연구 감사](docs/revision-prior-art-v0.1.md), [evidence 계약 v0.2](docs/evidence-contract-v0.2.md), [관계 집계·정정 v0.2](docs/relation-revision-v0.2.md)를 추가했다. 제한적 합성 참조 연산의 32개 테스트 및 2,000개 상태 변경 대조가 통과했다. [기능적 전이·결과 예측 계약](docs/functional-transfer-v0.1.md)과 [전이·불확실성 선행연구](docs/transfer-prior-art-v0.1.md)를 추가했다. 별도의 합성 snapshot witness에서 47개 계약 테스트가 통과했다. [통합 메모리 참조 v0.1](docs/integrated-memory-v0.1.md)에서 사건 log, registry, group outcome 및 delta 검증을 연결했다. 통합 28개·별도 API fixture 4개, 240회 상태 전이 검증 통과(V8). M4~M8은 관문 대기이며 학습/효용 실험은 시작하지 않았다.
 
 ## 읽는 순서
 

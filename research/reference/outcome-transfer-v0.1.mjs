@@ -1,3 +1,4 @@
+import { pathToFileURL } from "node:url";
 // RTM #12 outcome / transfer reference; synthetic snapshot fixtures only.
 // Run: node research/reference/outcome-transfer-v0.1.mjs
 const LABELS=["success","input_rejected","auth_rejected","transport_error","other_error"];
@@ -181,6 +182,10 @@ function runTests(){
  return {passed:tests.filter(t=>t.status==="PASS").length,failed:tests.filter(t=>t.status==="FAIL").length,tests,fixtures:{labels:LABELS,wrongPriorBefore:wrong.p,wrongPriorAfter:wrongResult.p,validationThreshold:lock,note:"Constructed contract fixtures only. Not an empirical generalization or calibration result."}};
 }
 
-const result=runTests();
-console.log(JSON.stringify(result,null,2));
-if(result.failed)process.exitCode=1;
+
+export { predict, utility, select, LABELS, STATUS, DKEY, XKEY, runTests };
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const result=runTests();
+  console.log(JSON.stringify(result,null,2));
+  if(result.failed)process.exitCode=1;
+}
