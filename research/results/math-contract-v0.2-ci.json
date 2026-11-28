@@ -1,0 +1,41 @@
+{
+  "commit": "b7963378973f1f789e26074d1ad5cbfcba46ca03",
+  "run_id": 46114719611,
+  "job_id": 140885838584,
+  "url": "https://github.com/JDeun/relational-tool-memory/actions/runs/46114719611",
+  "status": "completed",
+  "conclusion": "success",
+  "verified_steps": [
+    {
+      "name": "Evidence and relation contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Outcome and transfer contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Integrated reference",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent public API fixtures",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exact arithmetic and mathematical witnesses",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Full-dimensional mathematical and gradient checks",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Independent Node 22 workflow metadata for exact arithmetic and full-shape witnesses; no model training or mathematical review claim."
+}

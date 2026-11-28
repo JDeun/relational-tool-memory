@@ -16,7 +16,7 @@
 | M3-G06 | prior/missingness/uncertainty/goal semantics, valid evaluation estimand | v0.2 §8, T5/T6/T9/T10. finite validation risk contract 정의. threshold policy·goal/missingness 분리 검토 및 실제 source assumptions 명시 필요 |
 | M3-G07 | 전체 P01~P23을 해당 수학 계약 또는 명시된 장기 연구 범위와 연결, 묵시적 범위 변경 없음 | 아래 추적성. P15/P16 등 장기 요구는 고정 pair에서 미해결임을 유지. 개념 v0.3 변경 없음 |
 | M3-G08 | #9 근접 연구 수식·구현과 실질적 비교 및 #10/#11/#12 의존성 해결 | 열린 이슈들. 신규성 확정하지 않음 |
-| M3-G09 | 독립 Node CI, reviewer 수준의 수식/차원/정리/반례 대조와 unresolved blocker가 없는 범위 동결 기록 | V8 witness 통과; 동일 committed code CI 결과 후속 확인. 외부 수학 리뷰나 최종 연구자 승인 없음. |
+| M3-G09 | 독립 Node CI, reviewer 수준의 수식/차원/정리/반례 대조와 unresolved blocker가 없는 범위 동결 기록 | V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46114719611) 통과. 외부 수학 리뷰와 최종 연구자 승인, 나머지 blocker 해결 및 동결은 미완료. |
 
 **종료 판정:** 위 모든 in-scope 수학 및 논리 blockers를 해결하고, 검증한 범위와 검증하지 않은 장기 요구사항에 대해 명시적으로 버전을 동결할 때만 #3을 닫는다. 실제 efficacy는 M4에서 처음 측정하므로 성능 검증을 M3의 완료로 오인하지 않으며, 반대로 성능 실험을 수학적 불완전성의 대체물로 쓰지 않는다. 기존 M1/M2 종료 관문도 유지한다.
 

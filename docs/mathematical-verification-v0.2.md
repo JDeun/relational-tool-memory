@@ -221,3 +221,8 @@ data-dependent proposal 또는 새로운 causal variable을 발견하는 능력,
 [exact/reduced 결과](../research/results/math-contract-v0.2.json), [full-shape 결과](../research/results/math-full-shape-v0.2.json). 독립적인 full-shape tensor path 검증은 소수 constructed support와 full declared parameter dimensions를 사용했다. 19,002개 좌표의 gradient를 전수 검사한 것이 아니라 13개 방향을 검사했다. LLM 후속 hidden/retention KL, 실제 data loader, arbitrary parameter range, 장기 drift 및 floating point의 최악 오차는 미검증이다. T7의 optimizer 수렴성과 T9/T10의 확률 부등식은 조건부 수학 논증이며 학습/통계 결과를 측정한 것이 아니다.
 
 수학 명세의 검증 범위를 정확히 유지한다. 정리·반례·실행 검증의 오류가 발견되면 동일 version을 몰래 변경하지 말고 erratum 또는 다음 version으로 갱신한다. [M3 종료 관문](m3-exit-gate.md)을 닫기 전 M4 성능 실험으로 이동하지 않는다.
+
+
+## 독립 Node CI 확인
+
+[GitHub Actions run 46114719611](https://github.com/JDeun/relational-tool-memory/actions/runs/46114719611), commit `b7963378973f1f789e26074d1ad5cbfcba46ca03`, job `140885838584`: completed/success. Node 22 setup 및 기존 4개 참조/통합 검증 step, Exact arithmetic and mathematical witnesses, Full-dimensional mathematical and gradient checks가 모두 completed/success임을 실제 job metadata로 확인했다. 최초 V8 JSON은 역사적 실행 기록으로 보존한다. 동일 코드의 독립 실행 확인이며 full-coordinate gradient, optimizer/수치 안정성 감사, 외부 수학 리뷰 또는 학습 성능 증거가 아니다. M3는 여전히 미종료다.
