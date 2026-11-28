@@ -74,3 +74,5 @@ ToolMaster와 겹치는 탐색·자기수정·미지 도구 적응, ToolMem과 �
 병렬 탐색 008: [동적 잠재 관계 구조 및 계보 재생](docs/parallel-mathematical-pilot-v0.8.md) — 13/13 V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46127850739). B-dynamic bounded slot lifecycle, actual internal writer/read and projected publication, geometric merge/embedding collision 및 same-cap order dependence 반례. A/B-static 보존. 실제 fitting/효용 및 설계 동결 미실행.
 
 Pilot 009: partial predictive lifecycle guard; 6/6 V8 fixtures, strict merge rejection and loose acceptance, finite-probe limits. See docs/parallel-mathematical-pilot-v0.9.md and research/results/math-parallel-pilot-v0.9.json. Probe admission and projected lifecycle integration pending; M3 unfrozen, no fitting.
+
+Pilot 010: local formation/compression/revision and sharp missing-label gain bounds, 6/6 constructed distribution fixtures. Pilot 009 CI success. See docs/parallel-mathematical-pilot-v0.10.md. Actual neural integration and authoritative scope/probes pending; M3 unfrozen.

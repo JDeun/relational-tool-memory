@@ -62,3 +62,5 @@ jobs:
         run: node research/reference/math-parallel-pilot-v0.8.mjs
       - name: Parallel predictive lifecycle guard
         run: node research/reference/math-parallel-pilot-v0.9.mjs
+      - name: Parallel local revision and missing-label bounds
+        run: node research/reference/math-parallel-pilot-v0.10.mjs

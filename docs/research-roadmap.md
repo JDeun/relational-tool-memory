@@ -65,3 +65,5 @@ M1/M2/M3는 상호 반복한다. 현재 [M3 수학 명세 v0.2](mathematical-des
 [병렬 탐색 008](parallel-mathematical-pilot-v0.8.md)에서 B-dynamic의 latent slot birth/split/merge/retire, 구조 계보의 projected replay 및 pre-query tensor read를 검증했다. 동일 중심 merge의 prediction change와 mean geometry collision을 확인했다. A/B-static 유지, semantic lifecycle/normalization-matched controls와 actual G06/scope/최종 audit 미완료. M3 유지.
 
 Pilot 009: partial predictive lifecycle guard; 6/6 V8 fixtures, strict merge rejection and loose acceptance, finite-probe limits. See docs/parallel-mathematical-pilot-v0.9.md and research/results/math-parallel-pilot-v0.9.json. Probe admission and projected lifecycle integration pending; M3 unfrozen, no fitting.
+
+Pilot 010: local formation/compression/revision and sharp missing-label gain bounds, 6/6 constructed distribution fixtures. Pilot 009 CI success. See docs/parallel-mathematical-pilot-v0.10.md. Actual neural integration and authoritative scope/probes pending; M3 unfrozen.

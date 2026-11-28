@@ -107,3 +107,5 @@
 2026-11-28 탐색 008 독립 실행: [Node 22 CI 46127850739](https://github.com/JDeun/relational-tool-memory/actions/runs/46127850739) completed/success, 전체 20 verification steps. [CI 기록](../research/results/math-parallel-pilot-v0.8-ci.json).
 
 Pilot 009: partial predictive lifecycle guard; 6/6 V8 fixtures, strict merge rejection and loose acceptance, finite-probe limits. See docs/parallel-mathematical-pilot-v0.9.md and research/results/math-parallel-pilot-v0.9.json. Probe admission and projected lifecycle integration pending; M3 unfrozen, no fitting.
+
+Pilot 010: local formation/compression/revision and sharp missing-label gain bounds, 6/6 constructed distribution fixtures. Pilot 009 CI success. See docs/parallel-mathematical-pilot-v0.10.md. Actual neural integration and authoritative scope/probes pending; M3 unfrozen.

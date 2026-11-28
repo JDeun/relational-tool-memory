@@ -1,0 +1,64 @@
+{
+  "base": "54f6ad53e63a2262af76a76e47626ec5a27a864b",
+  "passed": 6,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "revision allowed while global retention rejects",
+      "status": "PASS"
+    },
+    {
+      "name": "unrelated drift rejects even large affected gain",
+      "status": "PASS"
+    },
+    {
+      "name": "missing labels use sharp finite completion bounds",
+      "status": "PASS"
+    },
+    {
+      "name": "formation cannot pass by complexity alone",
+      "status": "PASS"
+    },
+    {
+      "name": "empty protected set and all missing reject",
+      "status": "PASS"
+    },
+    {
+      "name": "compression permits identical predictions with smaller structure",
+      "status": "PASS"
+    }
+  ],
+  "metrics": {
+    "revision": {
+      "lower": 2.772588722239781,
+      "upper": 2.772588722239781,
+      "drift": 0,
+      "known": 1,
+      "protectedCount": 1,
+      "eligible": true,
+      "gain": 2.772588722239781,
+      "accepted": true
+    },
+    "compression": {
+      "lower": 1.3862943611198906,
+      "upper": 1.3862943611198906,
+      "drift": 0.75,
+      "known": 2,
+      "protectedCount": 2,
+      "eligible": false,
+      "gain": 1.3872943611198905,
+      "accepted": false
+    },
+    "missing": {
+      "lower": -0.9241962407465937,
+      "upper": 2.772588722239781,
+      "drift": 0,
+      "known": 1,
+      "protectedCount": 1,
+      "eligible": true,
+      "gain": -0.9241962407465937,
+      "accepted": false
+    }
+  },
+  "scope": "Constructed distribution-level witness, not actual neural lifecycle integration."
+}

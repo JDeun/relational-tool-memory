@@ -223,3 +223,5 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 [GitHub Actions run 46127850739](https://github.com/JDeun/relational-tool-memory/actions/runs/46127850739), commit `64dcdd3474c777ee766fb6f788f7ed257703efb0`, job `140926310641`: completed/success. 기존 19개 및 신규 Parallel bounded dynamic neural slot lifecycle and projected replay를 포함한 20개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.8-ci.json). 실제 학습/성능, 의미적 관계 발견, 계산 절감 또는 M3 완료의 증거는 아니다. 통합 실패와 geometric counterexample은 보존한다.
 
 Pilot 009: partial predictive lifecycle guard; 6/6 V8 fixtures, strict merge rejection and loose acceptance, finite-probe limits. See docs/parallel-mathematical-pilot-v0.9.md and research/results/math-parallel-pilot-v0.9.json. Probe admission and projected lifecycle integration pending; M3 unfrozen, no fitting.
+
+Pilot 010: local formation/compression/revision and sharp missing-label gain bounds, 6/6 constructed distribution fixtures. Pilot 009 CI success. See docs/parallel-mathematical-pilot-v0.10.md. Actual neural integration and authoritative scope/probes pending; M3 unfrozen.
