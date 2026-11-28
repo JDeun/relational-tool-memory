@@ -1,0 +1,58 @@
+{
+  "version": "0.2",
+  "execution": "V8 mathematical fixture execution; Node CI pending.",
+  "passed": 10,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "sharp partial-identification bounds equal exhaustive missing-label completions",
+      "status": "PASS"
+    },
+    {
+      "name": "group-uniform target differs from raw-call target and full-group replication is invariant",
+      "status": "PASS"
+    },
+    {
+      "name": "observed-only zero error does not imply full selective risk is zero",
+      "status": "PASS"
+    },
+    {
+      "name": "all missing and zero accepted report undefined observed estimates and risk",
+      "status": "PASS"
+    },
+    {
+      "name": "probability floor bounds NLL; reject-all does not hide scoring losses",
+      "status": "PASS"
+    },
+    {
+      "name": "fixed-grid group-ratio confidence bound handles multiple queries per group",
+      "status": "PASS"
+    },
+    {
+      "name": "small validation sample cannot certify merely because it has zero errors",
+      "status": "PASS"
+    },
+    {
+      "name": "worst-case missing risk prevents optimistic certification",
+      "status": "PASS"
+    },
+    {
+      "name": "reject invalid labels, repeated IDs, test-split threshold tuning and invalid grids",
+      "status": "PASS"
+    },
+    {
+      "name": "finite multinomial enumeration of one fixed selector risk bound",
+      "status": "PASS"
+    }
+  ],
+  "missingCompletions": 125,
+  "confidenceEnumerations": 80,
+  "example": {
+    "observedRisk": 0,
+    "fullRisk": [
+      0,
+      0.5
+    ]
+  },
+  "scope": "Exact finite-label completion checks and finite multinomial checks of conditional bounds. Not RTM calibration, training or efficacy."
+}

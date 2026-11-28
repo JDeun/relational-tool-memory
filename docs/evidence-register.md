@@ -120,3 +120,7 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 독립 Node CI 후속 확인
 
 [GitHub Actions run 46116019172](https://github.com/JDeun/relational-tool-memory/actions/runs/46116019172), 검증 대상 commit `16417d79875dbb4406706e4913263b26b0afa266`, job `140889935121`: completed/success. 기존 7개 검증 step과 신규 Mathematical admission and relational expressivity가 모두 success임을 job metadata로 확인했다. [CI 기록](../research/results/math-admission-v0.2-ci.json). 최초 V8 실행 JSON은 유지한다. 이는 같은 수학 witness의 독립 실행 성공이며 실제 source authenticity, 학습·효용·신규성 또는 M3 전체 완료 증거가 아니다.
+
+## 12. G03/G06 수학 후속 (2026-11-28)
+
+[결측·위험](mathematical-uncertainty-v0.2.md), [수치 집계](mathematical-numerical-v0.2.md), [검증 현황](verification-status-v0.2.md). Manski(2005), Hoeffding(1963), Higham(1993), Neal(2015)의 공식 초록/검색 요약에서 관련 표준 방법의 선행성을 확인했다. 전체 알고리즘 재현 아님. [uncertainty result](../research/results/math-uncertainty-v0.2.json) 10/10, 125 label completions/80 finite multinomial settings; [numerical result](../research/results/math-numerical-v0.2.json) 9/9, 600 exact-dyadic transitions/3 full-shape states, 실제 V8 실행. 통계 bound는 fixed independent group sampling 및 frozen grid의 조건부 수학 계약. 집계 정확성은 rounded terms에 한정. 실제 calibration, source authenticity, neural cache, 학습·효용·신규성 또는 M3 전체 완료를 입증하지 않는다. Node CI 후속 확인.

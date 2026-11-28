@@ -1,0 +1,50 @@
+{
+  "version": "0.2",
+  "execution": "V8 mathematical fixture execution; independent Node CI pending.",
+  "passed": 9,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "IEEE binary64 decomposition roundtrip including subnormals",
+      "status": "PASS"
+    },
+    {
+      "name": "round-nearest-even, carry, signed ties and exact subnormal",
+      "status": "PASS"
+    },
+    {
+      "name": "naive floating delta loses evidence after cancellation; exact deletion retains it",
+      "status": "PASS"
+    },
+    {
+      "name": "group denominator change, group move and missing all evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "query/model version change forces full rebuild and reordering is invariant",
+      "status": "PASS"
+    },
+    {
+      "name": "seeded add/correct/retract, group reassignment, coefficient changes and version changes",
+      "status": "PASS"
+    },
+    {
+      "name": "full 1,221-dimensional state at 256-row cap with correction and retraction",
+      "status": "PASS"
+    },
+    {
+      "name": "bounded two-rounding summands and single rounding final comparison",
+      "status": "PASS"
+    },
+    {
+      "name": "reject malformed inputs without mutating accepted state",
+      "status": "PASS"
+    }
+  ],
+  "transitionChecks": 600,
+  "fullShapeChecks": 3,
+  "maxOrdinaryError": 9.094947017729282e-13,
+  "maxOracleBitLength": 1086,
+  "normalWorstCaseAggregateBound": 2.5579538487363613e-11,
+  "scope": "Exact sum of rounded binary64 contribution terms; bounded aggregate rounding analysis only. Not exact real neural arithmetic, speed, full-network precision, or model learning."
+}

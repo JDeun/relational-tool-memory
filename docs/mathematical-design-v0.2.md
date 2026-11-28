@@ -303,13 +303,13 @@ $$
 
 V0는 query 필수 정보, known outcome group mass, missing fraction, $\max_y p(y)$를 함께 반환한다. query missing/OOV, $m<m_{\min}$, missing fraction이 상한 초과 또는 $\max p<\tau$일 때 기권한다. outcome class와 causal cause의 불확실성을 구별하며 V0는 원인에 대해 not_inferred이다.
 
-threshold는 사전 고정 grid와 validation group으로 결정한다. 이전 reference의 empirical risk는 모집단 상한이 아니다. [검증 문서](mathematical-verification-v0.2.md)의 조건부 Hoeffding bound를 사용할 수 있는 경우만 통계적 상한으로 해석한다. 실제 risk target, 최소 accepted group 수, threshold grid는 held-out 결과를 보기 전 잠근다. 적합한 후보가 없으면 reject-all, accepted labeled=0이면 risk undefined. OOD/missing-not-at-random에 대한 일반 보장은 하지 않는다.
+threshold는 사전 고정 grid와 validation group으로 결정한다. 이전 reference의 empirical risk는 모집단 상한이 아니다. [검증 문서](mathematical-verification-v0.2.md)의 조건부 Hoeffding bound를 사용할 수 있는 경우만 통계적 상한으로 해석한다. 실제 risk target, 최소 accepted group 수, threshold grid는 held-out 결과를 보기 전 잠근다. 적합한 후보가 없으면 reject-all, accepted labeled=0이면 risk undefined. OOD/missing-not-at-random에 대한 일반 point-identification 및 calibration 보장은 하지 않는다. [결측·위험 보충 명세](mathematical-uncertainty-v0.2.md)의 group-uniform estimand, sharp partial-identification interval 및 fixed-grid IID-group ratio risk bound를 별도 후보로 검증했다. 현재 기존 empirical selector는 그대로 유지하며 gate/validation artifact의 통합과 최종 동결이 필요하다.
 
 ## 9. 산술, 복잡도, 반증과 종료 조건
 
 실수 연산과 float64를 구별한다. exp의 입력은 bounded attention/kernel; softmax는 max-shift, probability는 floor, 모든 mean에는 positive epsilon. finite box와 bounded inputs가 float64에서 임의의 장기 delta 누적 정확성을 보장하지는 않는다.
 
-초기 correctness reference는 **결정론적 정렬의 full replay를 oracle**로 유지한다. delta는 매 검증 시 full replay와 absolute/relative tolerance $10^{-10}(1+|T_{\rm ref}|)$를 비교하고 비유한값/허용오차 위반/음수 mass는 거부하고 full recompute로 재생성한다. round-off 누적을 무한히 허용하는 생산 cache는 이 명세의 일부가 아니다. 대규모·저정밀 및 실제 성능 최적화는 별도 numerical contract가 필요하다.
+초기 correctness reference는 **결정론적 정렬의 full replay를 oracle**로 유지한다. delta는 매 검증 시 full replay와 absolute/relative tolerance $10^{-10}(1+|T_{\rm ref}|)$를 비교하고 비유한값/허용오차 위반/음수 mass는 거부하고 full recompute로 재생성한다. round-off 누적을 무한히 허용하는 생산 cache는 이 명세의 일부가 아니다. [수치 집계 보충 명세](mathematical-numerical-v0.2.md)에 binary64 rounded contribution의 exact dyadic accumulation 및 group replacement를 correctness oracle 후보로 추가했다. 이는 long-delta cancellation loss를 방지하며 aggregate rounding bound를 제공한다. 기존 vector-forward 및 역전파의 연산 경로는 아직 변경하지 않았으며 전체 신경망 수치오차·대규모·저정밀 및 실제 성능 최적화는 별도 검증이 필요하다.
 
 support encoding 비용을 $C_{\rm enc}(N)$이라 할 때, 고정 dimension의 pair kernel과 aggregation은 $O(NP(d_t+d_m))$, E attention은 $O(Nd_m)$, R readout/attention은 $O(P(d_m(d_e+d_m+1)+d_m))$이며 dense encoding 비용은 별도다. group delta 자체는 바뀐 group의 전후 관측수에 비례하나 old/new admissible set 판별 및 인코딩 비용을 제외할 수 없다. archive 저장량은 관측수에 따라 증가한다. parameter/forward memory/로그/입력 토큰/실제 업데이트 비용은 모두 보고한다.
 

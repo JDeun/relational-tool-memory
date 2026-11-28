@@ -32,4 +32,7 @@
 | D-020 | 공통 broad admissibility와 exact match 분리, 선행 capture와 train-fit vocabulary/별도 label cutoff의 단일 replay 계약 | [정보 가용성](../docs/mathematical-admission-v0.2.md) | 후보, 16 witness V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46116019172) 통과; raw source/전체 partition·budget/training freeze 미완료 |
 | D-021 | pair kernel의 marginal 대비 구분 신호는 인정하되 unrestricted hierarchical set pooling보다 큰 표현력 주장 금지; generic 및 width/parameter controls 정의 | [표현력/대조군](../docs/mathematical-expressivity-v0.2.md) | T12/T13 논증 및 15 pair/12 oracle fixture 확인. finite comparator/compute·학습 성능 미검증. M4 금지 |
 
+| D-022 | group-uniform estimand, missing-label sharp partial bounds, fixed-grid group-ratio risk upper를 분리 정의 | [불확실성](../docs/mathematical-uncertainty-v0.2.md) | 조건부 수학 후보, 10/10 V8. 실제 gate/cluster/frozen grid 및 calibration 미검증 |
+| D-023 | rounded binary64 contribution의 정확 dyadic accumulator를 correctness oracle 후보로 정의; full replay 및 aggregation rounding bound | [수치 집계](../docs/mathematical-numerical-v0.2.md) | 9/9 V8, 600 transitions/3 full-shape. 기존 forward/backward 미변경, 속도/전체 수치오차 미검증 |
+
 이 기록은 개념 v0.3을 수정하지 않는다. 다음 버전에서는 승인/채택 여부, 근거 링크, 영향 받는 테스트를 추가한다.

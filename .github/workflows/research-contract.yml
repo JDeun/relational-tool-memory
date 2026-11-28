@@ -36,3 +36,7 @@ jobs:
         run: node research/reference/math-backward-v0.2.mjs
       - name: Mathematical admission and relational expressivity
         run: node research/reference/math-admission-v0.2.mjs
+      - name: Group estimands and uncertainty bounds
+        run: node research/reference/math-uncertainty-v0.2.mjs
+      - name: Exact dyadic aggregation and numerical replay
+        run: node research/reference/math-numerical-v0.2.mjs
