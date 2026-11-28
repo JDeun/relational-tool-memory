@@ -39,3 +39,5 @@
 | AB-002 | frozen model/registry/grid/label cutoff | 2 validation groups, alpha/model .025, radius 1.1264, 양쪽 reject-all | 조건부 통계 계약, 실제 모델 efficacy 아님 |
 
 2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.3.md), [코드](../research/reference/math-parallel-pilot-v0.3.mjs), [실행 결과](../research/results/math-parallel-pilot-v0.3.json). 초기 9/9 뒤 registry/label cutoff/cluster 경계 강화, 최종 10/10 V8. 독립 CI 후속 확인. 설계 미동결.
+
+2026-11-28 탐색 003 독립 실행: [Node 22 CI 46123421045](https://github.com/JDeun/relational-tool-memory/actions/runs/46123421045) completed/success, 전체 15 verification steps. [CI 기록](../research/results/math-parallel-pilot-v0.3-ci.json).

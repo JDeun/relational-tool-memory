@@ -100,3 +100,8 @@ $$
 [코드](../research/reference/math-parallel-pilot-v0.3.mjs), [실행 결과](../research/results/math-parallel-pilot-v0.3.json), [누적 실험 등록부](../research-history/parallel-experiment-register.md). 기존 A forward, Ledger, B grammar 및 T16 함수 본체를 재사용했다. 두 기존 module에는 export/CLI guard만 추가했다. 최초 V8 9개 fixture 통과 이후 frozen policy/prior/vocab, first-complete label cutoff, declared cluster overlap, predicate encoding 경계 보완 후 저장된 source bodies를 실행해 최종 10/10 통과했다. 독립 Node CI는 별도 확인 기록을 추가한다.
 
 A G06의 실제 gate/threshold adapter와 G01의 제한적 freeze 계약, B의 score-to-prediction 및 구조 계보의 반례/보수적 읽기 후보를 확보했다. 관계 메모리 자체의 학습 유도, 정보량/독립성, proposal 구조의 부분 재평가, latent/hybrid 표현, source authenticity, 전체 통계적 추정 대상 및 실제 matched workload, G07/G08/G09와 B0–B5의 최종 정의/동결은 남아 있다. 원래 연구의 목표를 좁혀 완료라고 표시하지 않는다. **수학설계가 계속 변하는 단계이며 모델 구현·학습·M4 성능 실험은 미착수다.**
+
+
+## 독립 Node CI 확인
+
+[GitHub Actions run 46123421045](https://github.com/JDeun/relational-tool-memory/actions/runs/46123421045), commit `49f76b202f2f5a3b149bd55a22c9e60f3b143a82`, job `140912636488`: completed/success. 기존 14개 및 신규 Parallel predictive mixture and frozen abstention contracts를 포함한 15개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.3-ci.json). 고정 수학 fixture의 독립 실행 확인이며 실제 fitting, calibration, efficacy, 인과 발견 또는 M3 완료의 증거가 아니다.

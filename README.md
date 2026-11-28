@@ -56,4 +56,4 @@ ToolMaster와 겹치는 탐색·자기수정·미지 도구 적응, ToolMem과 �
 병렬 탐색 002: [기억 의존 목적 및 유한 관계 후보 생성·퇴역](docs/parallel-mathematical-pilot-v0.2.md) — 11/11 수학 witness(V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46122733542)). A에서 paired loss의 한계, B에서 ADD/RETIRE/REACTIVATE 및 historical replay를 검증했다. 단순 grammar, 별도 학습·효용 미검증.
 
 
-병렬 탐색 003: [실제 예측·기권 및 구조 계보와 평가 동결](docs/parallel-mathematical-pilot-v0.3.md) — 10/10 수학 witness(V8). A의 근거 부족 기권, B의 가설 혼합 및 구조 계보 누수 반례, 양쪽 fixed-family threshold accounting. 수학설계 미동결, 학습/효용 실험 미착수.
+병렬 탐색 003: [실제 예측·기권 및 구조 계보와 평가 동결](docs/parallel-mathematical-pilot-v0.3.md) — 10/10 수학 witness(V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46123421045)). A의 근거 부족 기권, B의 가설 혼합 및 구조 계보 누수 반례, 양쪽 fixed-family threshold accounting. 수학설계 미동결, 학습/효용 실험 미착수.
