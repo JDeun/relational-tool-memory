@@ -16,4 +16,8 @@
 | D-009 | group-normalized contribution 및 바뀐 그룹 전체의 차분 적용 | [관계 정정 v0.2](../docs/relation-revision-v0.2.md), [검증 JSON](../research/results/evidence-contract-v0.2.json) | 32 tests/2,000 transitions; ρ=1의 타당성 및 비용은 미검증 |
 | D-010 | TMS/AGM, provenance, IVM, bitemporal 및 unlearning의 선행성을 연구 경계로 추가 | [선행연구 감사](../docs/revision-prior-art-v0.1.md) | 초록 수준; 전체 방법/코드 및 신규성 감사 미완료 |
 
+| D-011 | 공개 descriptor 및 사전 관측 조건의 동등성으로 제한된 기능 전이 baseline; 미래 policy/prior 및 query outcome 차단 | [기능 전이 계약](../docs/functional-transfer-v0.1.md) | 합성 fixture 후보, learned transfer 아님. 실제 descriptor provenance·split 및 replay 통합 남음 |
+| D-012 | group-smoothed categorical outcome, missing mass, prior 대비 관측·기권·validation threshold; 원인 추론과 utility 분리 | [기능 전이 계약](../docs/functional-transfer-v0.1.md), [47개 검증 기록](../research/results/outcome-transfer-v0.1.json) | 후보, 실험적 calibration 및 다목표 정책 효과 미검증 |
+| D-013 | affordance, domain adaptation, successor features, calibration/rejection의 선행성을 P08/P09/P19/P20~22 연구 경계로 추가 | [전이 선행연구](../docs/transfer-prior-art-v0.1.md) | 초록/부분 자료; 독립 신규성 및 전체 알고리즘 비교 미완료 |
+
 이 기록은 개념 v0.3을 수정하지 않는다. 다음 버전에서는 승인/채택 여부, 근거 링크, 영향 받는 테스트를 추가한다.

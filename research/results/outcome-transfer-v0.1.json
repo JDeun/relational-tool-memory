@@ -1,0 +1,248 @@
+{
+  "schema_version": "0.1",
+  "execution": "Pure JavaScript reference functions executed in V8 isolate; Node entrypoint and CI not independently executed",
+  "development_attempt": {
+    "passed": 42,
+    "failed": 1,
+    "reason": "Mixed-missing fixture used reserved sentinel 'unknown' as its event ID; changed to a valid ID and added budget/availability guards in final reference. First failure not counted as a final pass."
+  },
+  "passed": 47,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "empty support and prior-only abstention",
+      "status": "PASS"
+    },
+    {
+      "name": "cross-tool public descriptor transfer",
+      "status": "PASS"
+    },
+    {
+      "name": "exact mode denies novel tool",
+      "status": "PASS"
+    },
+    {
+      "name": "exact mode same tool/version",
+      "status": "PASS"
+    },
+    {
+      "name": "old same-tool version denied",
+      "status": "PASS"
+    },
+    {
+      "name": "operation not allowed",
+      "status": "PASS"
+    },
+    {
+      "name": "output unit mismatch",
+      "status": "PASS"
+    },
+    {
+      "name": "action shape mismatch",
+      "status": "PASS"
+    },
+    {
+      "name": "environment mismatch",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown source scope is not wildcard",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown query context forces abstention",
+      "status": "PASS"
+    },
+    {
+      "name": "exclusive validity upper bound",
+      "status": "PASS"
+    },
+    {
+      "name": "future policy same timestamp denied by seq",
+      "status": "PASS"
+    },
+    {
+      "name": "policy committed after snapshot time denied",
+      "status": "PASS"
+    },
+    {
+      "name": "future prior denied",
+      "status": "PASS"
+    },
+    {
+      "name": "future snapshot record rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "query self outcome rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate active revision rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "declaration assessment hypothesis excluded",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown raw status rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "identical retry group invariant",
+      "status": "PASS"
+    },
+    {
+      "name": "group namespace separation",
+      "status": "PASS"
+    },
+    {
+      "name": "mixed missing records preserve denominator",
+      "status": "PASS"
+    },
+    {
+      "name": "unobserved support stays prior",
+      "status": "PASS"
+    },
+    {
+      "name": "contradictory evidence outweighs wrong prior",
+      "status": "PASS"
+    },
+    {
+      "name": "zero-probability prior rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "tool identity permutation does not change cross-tool distribution",
+      "status": "PASS"
+    },
+    {
+      "name": "evaluator secrets cannot influence visible projection",
+      "status": "PASS"
+    },
+    {
+      "name": "goal changes utility not prediction",
+      "status": "PASS"
+    },
+    {
+      "name": "indistinguishable balanced worlds have same distribution",
+      "status": "PASS"
+    },
+    {
+      "name": "exact NLL Brier ECE fixture",
+      "status": "PASS"
+    },
+    {
+      "name": "abstention does not hide NLL",
+      "status": "PASS"
+    },
+    {
+      "name": "missing evaluation labels reported separately",
+      "status": "PASS"
+    },
+    {
+      "name": "validation-only threshold choice",
+      "status": "PASS"
+    },
+    {
+      "name": "test data tuning rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "repeated validation group rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "no feasible threshold means reject-all",
+      "status": "PASS"
+    },
+    {
+      "name": "disjoint family partition",
+      "status": "PASS"
+    },
+    {
+      "name": "same template different tool rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "cross-partition group rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "zero-shot excludes target observations at any version",
+      "status": "PASS"
+    },
+    {
+      "name": "adapted support counts groups AND calls",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate support event rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "support stale target version rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "future or self support denied",
+      "status": "PASS"
+    },
+    {
+      "name": "target-group budget enforced",
+      "status": "PASS"
+    },
+    {
+      "name": "raw call budget enforced independently",
+      "status": "PASS"
+    }
+  ],
+  "fixtures": {
+    "labels": [
+      "success",
+      "input_rejected",
+      "auth_rejected",
+      "transport_error",
+      "other_error"
+    ],
+    "wrongPriorBefore": [
+      0.8,
+      0.05,
+      0.05,
+      0.05,
+      0.05
+    ],
+    "wrongPriorAfter": [
+      0.16,
+      0.01,
+      0.8099999999999999,
+      0.01,
+      0.01
+    ],
+    "validationThreshold": {
+      "threshold": 0.7,
+      "minMass": 1,
+      "maxMissing": 0,
+      "maxRisk": 0,
+      "minAccepted": 1,
+      "validationGroups": 2,
+      "selected": {
+        "threshold": 0.7,
+        "queries": 2,
+        "labeled": 2,
+        "missingLabels": 0,
+        "coverage": 0.5,
+        "labeledCoverage": 0.5,
+        "acceptedLabeled": 1,
+        "acceptedUnlabeled": 0,
+        "risk": 0,
+        "nll": 1.2628643221541276,
+        "brier": 0.625,
+        "accuracy": 0.5,
+        "ece": 0.39999999999999997
+      }
+    },
+    "note": "Constructed contract fixtures only. Not an empirical generalization or calibration result."
+  }
+}

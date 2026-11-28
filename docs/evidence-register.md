@@ -86,3 +86,7 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 6. 지식 수정 및 evidence contract 후속 감사 (2026-11-28)
 
 [지식 수정·출처·증분 계산 선행연구](revision-prior-art-v0.1.md)에 TMS, ATMS, AGM, IVM, provenance semirings/aggregate provenance, differential dataflow, DBSP, bitemporal, SISA, SCM과 Deep Sets의 공식 초록/기관 자료 및 확인 범위를 기록했다. 전체 원문·코드 감사 또는 재현이 아니다. [evidence contract](evidence-contract-v0.2.md)·[relation revision](relation-revision-v0.2.md)은 새 후속 후보이며 원 대화의 확정 방법으로 소급하지 않는다. [참조 검증 결과](../research/results/evidence-contract-v0.2.json)는 합성 벡터의 V8 테스트에 한정한 직접 실행 증거다. 학습/실험 성능이나 기존 연구 대비 이득은 보고하지 않는다.
+
+## 7. 기능 전이 및 불확실성 계약 (2026-11-28)
+
+[추가 선행연구](transfer-prior-art-v0.1.md)는 Montesano et al. affordances, Ben-David et al. domain adaptation, Barreto et al. successor features, Guo et al. calibration, Geifman/El-Yaniv selective classification의 공식 초록/기관 서지/검색 원고 일부 확인 범위만 사용한다. 전체 방법·구현·재현은 확인하지 않았다. [기능 전이 v0.1](functional-transfer-v0.1.md)의 descriptor whitelist, prior smoothing, gate, split guard 및 utility 분리는 후속 설계 후보. [47개 테스트 기록](../research/results/outcome-transfer-v0.1.json)은 합성 입력의 V8 단위 검증에 한정하며 Node CI·기존 event replay 통합·실제 전이/보정/예측 성능은 검증 전이다.
