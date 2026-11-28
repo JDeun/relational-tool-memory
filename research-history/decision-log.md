@@ -48,3 +48,5 @@
 
 | D-029 | A paired NLL+margin을 독립 수학 후보로 검증하되 R 사용 및 퇴화 탈출을 보장하지 않음을 기록 | [탐색 002](../docs/parallel-mathematical-pilot-v0.2.md) T21 | 모델 기본 objective 변경 없음, 실제 fitting 미실행 |
 | D-030 | B 유한 공개 predicate grammar의 ADD/RETIRE/REACTIVATE와 ordered replay, actual committedAt validity 사용 | [탐색 002](../docs/parallel-mathematical-pilot-v0.2.md) T22 | 후보 정책, 초기 실패와 threshold 변경 보존. 새 변수·인과 발견 또는 posterior 아님; M3 미종료 |
+
+D-029/D-030 후속 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46122733542): 14개 검증 step 성공. 초기 실패 artifact 보존. M3 유지.

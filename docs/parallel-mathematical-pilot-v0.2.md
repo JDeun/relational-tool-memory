@@ -107,3 +107,8 @@ MathLedger.snapshot(c)에 replay가 반환한 실제 committedAt 필드를 추�
 [코드](../research/reference/math-parallel-pilot-v0.2.mjs), [초기 실행](../research/results/math-parallel-pilot-v0.2-initial.json), [최종 실행](../research/results/math-parallel-pilot-v0.2.json). 초기 9/10 pass: unpublished cutoff 검사에서 실제로 이미 published인 l.size-1을 사용했다. 또한 EXIT=log 2가 complexity penalty와 같아서 withdrawal 예제가 round-off에 민감한 경계에 놓였다. rejection fixture를 실제 unpublished cutoff=0으로 수정하고 EXIT=.5 log 2 및 명시적인 decision slack으로 후보 정책을 변경했다. 변경 전 결과를 보존하고 경계 tie 검사를 추가했다. 최종 11/11, 선택 finite differences 12, ordered replay comparisons 6, V8 실제 저장소 source bodies 실행. 독립 Node CI는 후속 확인한다.
 
 A와 B는 이번에 서로 다른 목적의 mathematical fixtures를 수행했다. 동일 성능 benchmark의 수치라고 비교하지 않는다. 이전 AB-001의 paired correction은 보존한다. 다음은 A의 실제 frozen gate/validation 및 objective 후보의 공정 비교 계약, B의 가설 score-to-prediction, 정보량과 근거 의존성, 표현 대안 및 proposal provenance의 상세 설계이다. **M3 미종료.** 실제 fitting, M4 efficacy 또는 연구 신규성 결론은 아직 없다.
+
+
+## 독립 Node CI 확인
+
+[GitHub Actions run 46122733542](https://github.com/JDeun/relational-tool-memory/actions/runs/46122733542), commit `554f93c19032d395bac5891d472ce2b94305d28d`, job `140910549159`: completed/success. 기존 13개 및 신규 Parallel memory-dependence and structure revision pilot를 포함한 14개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.2-ci.json). 최초 실패 및 수정 전후 V8 결과를 보존한다. 실제 학습, 인과 발견, 효용 또는 M3 완료의 증거가 아니다.

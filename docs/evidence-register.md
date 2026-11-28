@@ -162,3 +162,8 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 17. 병렬 수학 탐색 002 (2026-11-28)
 
 [방법](parallel-mathematical-pilot-v0.2.md), [최종 결과](../research/results/math-parallel-pilot-v0.2.json), [초기 실패](../research/results/math-parallel-pilot-v0.2-initial.json). 11/11 V8, 12 finite difference coordinates (max 3.51e-11), 6 ordered structure states. A의 T21 paired loss 및 E-only/joint-zero counterexamples, B의 T22 finite grammar state revision과 commit-clock expiry. Initial unpublished cutoff test failure와 EXIT threshold 변경을 명시. 일반적인 학습/인과/구조 발견/효용 보장 아님. Node CI 후속 확인.
+
+
+## 독립 Node CI 확인
+
+[GitHub Actions run 46122733542](https://github.com/JDeun/relational-tool-memory/actions/runs/46122733542), commit `554f93c19032d395bac5891d472ce2b94305d28d`, job `140910549159`: completed/success. 기존 13개 및 신규 Parallel memory-dependence and structure revision pilot를 포함한 14개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.2-ci.json). 최초 실패 및 수정 전후 V8 결과를 보존한다. 실제 학습, 인과 발견, 효용 또는 M3 완료의 증거가 아니다.

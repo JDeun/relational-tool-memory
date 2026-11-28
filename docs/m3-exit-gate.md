@@ -70,3 +70,5 @@
 
 
 [병렬 탐색 002](parallel-mathematical-pilot-v0.2.md) T21/T22: A paired objective의 history-dependence 하한 및 counterexample, B bounded grammar ADD/RETIRE/REACTIVATE와 ordered replay, committedAt correction. 11/11 V8, 12 finite differences, 6 replay states. B의 새로운 변수/인과 발견 및 A의 R 학습 보장은 미해결. 별도 모델 fitting이나 M4 진입이 아니다.
+
+병렬 탐색 002 [독립 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46122733542)의 전체 14 step 성공. 양쪽 수학 동결/종료 조건은 유지한다.

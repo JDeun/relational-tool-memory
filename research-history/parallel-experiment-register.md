@@ -27,3 +27,5 @@
 | B-005 | group dependence / ambiguity / boundary | homogeneous retry invariant; split group changes score; near ties not accepted | 독립성/정보량 추정 및 calibration 미구현 |
 
 2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.2.md), [코드](../research/reference/math-parallel-pilot-v0.2.mjs), [초기 결과 9/10](../research/results/math-parallel-pilot-v0.2-initial.json), [최종 결과 11/11](../research/results/math-parallel-pilot-v0.2.json). 테스트 cutoff 오기 및 EXIT boundary 발견, 수정 내용 보존. Node CI 후속 확인. A/B 별도 수학 fixture이며 M4 성능 비교가 아니다.
+
+2026-11-28 탐색 002 독립 실행: [Node 22 CI 46122733542](https://github.com/JDeun/relational-tool-memory/actions/runs/46122733542) completed/success, 전체 14 verification steps. [CI 기록](../research/results/math-parallel-pilot-v0.2-ci.json).
