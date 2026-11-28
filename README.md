@@ -62,4 +62,4 @@ ToolMaster와 겹치는 탐색·자기수정·미지 도구 적응, ToolMem과 �
 병렬 탐색 004: [관계 신호의 반례 및 구조 계보 부분 재평가](docs/parallel-mathematical-pilot-v0.4.md) — 8/8 수학 witness(V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46123886297)). A의 제한적 E 충돌/R 구분과 richer E 반례, B의 current-revision projected ordered replay/부분 suffix repair를 검증했다. 실제 학습/효용 및 설계 동결 아님.
 
 
-병렬 탐색 005: [동결 백본 결합 및 정보량](docs/parallel-mathematical-pilot-v0.5.md) — 9/9 V8. 초기 후보 Qwen3-0.6B-Base/1.7B-Base 및 SmolLM2-360M, N-gram 필수 아님. 실제 backbone 미로드·미학습; 두 설계 미동결.
+병렬 탐색 005: [동결 백본 결합 및 정보량](docs/parallel-mathematical-pilot-v0.5.md) — 9/9 V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46124472845). 초기 후보 Qwen3-0.6B-Base/1.7B-Base 및 SmolLM2-360M, N-gram 필수 아님. 실제 backbone 미로드·미학습; 두 설계 미동결.

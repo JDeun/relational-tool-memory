@@ -1,0 +1,97 @@
+{
+  "schema": "rtm.ci-observation.v1",
+  "commit_sha": "dfabfae90d9be4f31d7ae4e50686fb42cbcda520",
+  "run_id": 46124472845,
+  "job_id": 140915903216,
+  "url": "https://github.com/JDeun/relational-tool-memory/actions/runs/46124472845",
+  "job_status": "completed",
+  "job_conclusion": "success",
+  "verification_steps": [
+    {
+      "name": "Evidence and relation contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Outcome and transfer contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Integrated reference",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent public API fixtures",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exact arithmetic and mathematical witnesses",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Full-dimensional mathematical and gradient checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Full-coordinate reverse AD and projected optimization",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Mathematical admission and relational expressivity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Group estimands and uncertainty bounds",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exact dyadic aggregation and numerical replay",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Finite comparators and matched compute budget",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Actual neural contribution and exact replay",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Parallel A and B mathematical pilot",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Parallel memory-dependence and structure revision pilot",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Parallel predictive mixture and frozen abstention contracts",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Parallel relation specificity and projected structure repair",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Parallel frozen-backbone bridge and information witnesses",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Independent Node 22 execution of mathematical fixtures. No pretrained checkpoint loading, training, efficacy or M3 completion."
+}

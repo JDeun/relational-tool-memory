@@ -65,3 +65,5 @@
 | AB-006 | P17 information vs surprisal | rare .01/.01: I=0; .9/.1: I=.3680642 | 선언한 predictive mixture, weighting/independence 미해결 |
 
 2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.5.md), [코드](../research/reference/math-parallel-pilot-v0.5.mjs), [결과](../research/results/math-parallel-pilot-v0.5.json). 9/9 V8. Node CI 후속 확인. 실제 backbone/학습 및 최종 설계 동결 미실행.
+
+2026-11-28 탐색 005 독립 실행: [Node 22 CI 46124472845](https://github.com/JDeun/relational-tool-memory/actions/runs/46124472845) completed/success, 전체 17 verification steps. [CI 기록](../research/results/math-parallel-pilot-v0.5-ci.json).

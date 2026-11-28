@@ -189,3 +189,8 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 20. 병렬 수학 탐색 005 (2026-11-28)
 
 [방법 및 공식 모델/문헌 출처](parallel-mathematical-pilot-v0.5.md), [결과](../research/results/math-parallel-pilot-v0.5.json). 9/9 V8, 80 selected derivative checks (max 1.814e-11), 40 KL bound cases. Actual A/B fixture memory read + toy frozen suffix/causal recurrence. A width-parameter formula, disabled bypass, active memory retention counterexample, stale cache and same-epoch content mismatch, conditional information vs surprisal. No pretrained LLM loaded, no training/efficacy/M6. Qwen/SmolLM model card/config checked; checkpoint freeze later. Node CI follow-up.
+
+
+## 독립 Node CI 확인
+
+[GitHub Actions run 46124472845](https://github.com/JDeun/relational-tool-memory/actions/runs/46124472845), commit `dfabfae90d9be4f31d7ae4e50686fb42cbcda520`, job `140915903216`: completed/success. 기존 16개 및 신규 Parallel frozen-backbone bridge and information witnesses를 포함한 17개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.5-ci.json). 수학 fixture의 독립 실행 확인이며 실제 checkpoint 로딩, LLM 학습, 성능 우위, 전체 P17 해결 또는 M3 완료의 증거는 아니다.

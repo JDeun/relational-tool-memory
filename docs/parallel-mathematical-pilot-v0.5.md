@@ -103,3 +103,8 @@ $$
 ## 7. 기록 및 결론
 
 [코드](../research/reference/math-parallel-pilot-v0.5.mjs), [결과](../research/results/math-parallel-pilot-v0.5.json). 기존 모듈의 함수 본체 변경 없이 actual A/B read를 재사용하고 bounded connector, toy frozen suffix 및 toy recurrence를 실행했다. 첫 8/8 후 cache actual injection content 및 nonuniform vocabulary 경계를 강화해 최종 9/9 V8. Node CI 별도 확인. 실제 pretrained checkpoint 파일/hidden/LLM training을 실행하지 않았다. 두 후보 미동결, M4~M6 차단 유지. B의 독립 representation, 전체 P17 dependence, P15/P16, source and structure lineage, A의 relation learning, common integration/freeze, prior-art audit가 남는다.
+
+
+## 독립 Node CI 확인
+
+[GitHub Actions run 46124472845](https://github.com/JDeun/relational-tool-memory/actions/runs/46124472845), commit `dfabfae90d9be4f31d7ae4e50686fb42cbcda520`, job `140915903216`: completed/success. 기존 16개 및 신규 Parallel frozen-backbone bridge and information witnesses를 포함한 17개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.5-ci.json). 수학 fixture의 독립 실행 확인이며 실제 checkpoint 로딩, LLM 학습, 성능 우위, 전체 P17 해결 또는 M3 완료의 증거는 아니다.
