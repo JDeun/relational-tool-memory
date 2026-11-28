@@ -77,3 +77,8 @@ cache 객체는 하나의 Ledger instance에 bound되어 있다. slot별 변경 
 유효기간 만료, delayed addition, 정정, 그룹 이동, 철회, 과거 query replay, same-time commit의 순서, query/prior/parameter dependency change, missing query, 실패 시 cache 보존을 확인했다. 정정 fixture의 확률 변화는 새 근거가 실제 신경망 예측까지 전달된다는 증거이다. 변화 방향이 정답에 가까워졌다는 증거는 아니다.
 
 [결과 JSON](../research/results/math-neural-replay-v0.2.json)은 실제 V8 실행 기록이다. 독립 Node CI는 후속 기록에 추가한다. 이 검증은 G03의 실제 E/R 경로와 T17 exact aggregate를 연결한 제한적 증거이다. G01 source/partition/parameter freeze, G03 전체 forward/backward finite precision 및 production cache 비용, G06 risk gate와 검증 artifact, G08 근접 선행성 및 G09 최종 수학 감사가 여전히 남아 있다. 모델 학습·held-out 성능 평가·M4 진입을 하지 않는다.
+
+
+## 6. 첫 standalone CI 실패와 보완
+
+[첫 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46120670784)에서 기존 11 step은 성공했으나 신규 suite는 1/7 통과했다. 원래 V8 함수 실행에는 존재한 validateAggregate가 파일 serialization에서 누락되어 6개 test가 ReferenceError로 실패했다. [실패 기록](../research/results/math-neural-replay-v0.2-ci-initial-failure.json). 집계 mass-bound 검사를 제거하거나 허용오차를 완화하지 않고 helper를 복구했다. 또한 reusedGroupBlocks라는 반환 이름을 실제 distinct group 수를 나타내는 reusedGroups로 바꾸었다. 저장소 모듈 본체로 재실행한 [V8 후속 기록](../research/results/math-neural-replay-v0.2-rerun.json)에서 7/7 및 동일 43 inference/52,503 coordinate가 통과했다. 최초 결과 JSON은 수정하지 않았다. 새 standalone CI 성공 여부는 다음 기록에서 별도 확인한다.

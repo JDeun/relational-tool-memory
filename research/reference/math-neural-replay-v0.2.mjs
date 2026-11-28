@@ -24,6 +24,8 @@ function directBlock(terms){
  const s=zero();for(const r of terms){validateTerm(r.term);for(let j=0;j<WIDTH;j++)s[j]+=N.units(r.term[j]);}return s;
 }
 
+function validateAggregate(s){check(s[32]>=0n&&s.slice(0,32).every(x=>x>=-s[32]&&x<=s[32]),"aggregate bound");}
+
 class ExactNeuralReplay{
  #ledger;#version=null;#blocks=[];
  constructor(ledger){check(ledger instanceof A.MathLedger,"authoritative ledger required");this.#ledger=ledger;}
@@ -66,7 +68,7 @@ class ExactNeuralReplay{
   check(draft.length===SLOTS&&states.length===SLOTS*WIDTH,"full state");
   // No old state is mutated before the whole forward and replay checks succeed.
   this.#version=version;this.#blocks=draft;
-  return {p:p.p,h:p.h,hp:p.hp,mE:p.mE,mR:p.mR,masses:p.masses,viewIdentity:v.identity,exact:states,rebuild,changedGroups:changed.size,reusedGroupBlocks:reused.size,rawTerms};
+  return {p:p.p,h:p.h,hp:p.hp,mE:p.mE,mR:p.mR,masses:p.masses,viewIdentity:v.identity,exact:states,rebuild,changedGroups:changed.size,reusedGroups:reused.size,rawTerms};
  }
 }
 
@@ -115,7 +117,7 @@ function run(){
   const {l,query,obs}=fixture(),cache=new ExactNeuralReplay(l),p=params(),q0=query(4),a=compare(l,cache,q0,p);
   check(a.rebuild&&a.exact.length===1221,"initial state");
   l.correct("s","a","a1","a2",5,{status:"AUTH_REJECTED"},"status correction");
-  const q1=query(5),b=compare(l,cache,q1,p);check(!b.rebuild&&b.changedGroups===1&&b.reusedGroupBlocks>0,"changed group");
+  const q1=query(5),b=compare(l,cache,q1,p);check(!b.rebuild&&b.changedGroups===1&&b.reusedGroups>0,"changed group");
   changedPrediction=diff(a.p,b.p);check(changedPrediction>0,"status has no effect in fixture");
   l.correct("s","b","b1","b2",6,{group:"g2"},"group correction");const c=compare(l,cache,query(6),p);check(!c.rebuild&&c.changedGroups===2,"group denominator");
   const d=compare(l,cache,query(7),p);check(!d.rebuild&&d.changedGroups===1,"expiry");

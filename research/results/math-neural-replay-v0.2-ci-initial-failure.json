@@ -1,0 +1,15 @@
+{
+  "schema": "rtm.ci-observation.v1",
+  "commit_sha": "8f64d645551b14c0cb62fe34d39439fb957f54a6",
+  "run_id": 46120670784,
+  "job_id": 140904259612,
+  "url": "https://github.com/JDeun/relational-tool-memory/actions/runs/46120670784",
+  "job_status": "completed",
+  "job_conclusion": "failure",
+  "previous_steps": "All 11 earlier verification steps succeeded.",
+  "failed_step": "Actual neural contribution and exact replay",
+  "new_suite_passed": 1,
+  "new_suite_failed": 6,
+  "reason": "ReferenceError: validateAggregate is not defined; helper present in original V8 execution but omitted in serialized module.",
+  "fix": "Restore exact mass-bound validator, rename reusedGroupBlocks to reusedGroups to reflect count semantics; rerun actual module bodies. No mathematical invariant or acceptance threshold weakened."
+}

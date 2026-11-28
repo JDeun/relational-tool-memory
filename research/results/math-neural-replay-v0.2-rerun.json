@@ -1,0 +1,45 @@
+{
+  "version": "0.2",
+  "base": "8f64d645551b14c0cb62fe34d39439fb957f54a6",
+  "execution": "V8 rerun from the committed module bodies after restoring missing validateAggregate helper; independent Node CI pending.",
+  "passed": 7,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "ordinary inference remains unchanged and audit cannot enter backward or target evaluation",
+      "status": "PASS"
+    },
+    {
+      "name": "ledger revision, group move, expiry, delayed addition and retraction reach exact final prediction",
+      "status": "PASS"
+    },
+    {
+      "name": "query context, prior and parameter changes invalidate exact dependency version",
+      "status": "PASS"
+    },
+    {
+      "name": "missing query disables memory and exact state is zero even with admissible evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "same-time observation commit does not leak into earlier captured query",
+      "status": "PASS"
+    },
+    {
+      "name": "seeded corrections and group reassignment at fixed parameters preserve bitwise replay",
+      "status": "PASS"
+    },
+    {
+      "name": "failed parameter input does not mutate previous state; returned state is a copy",
+      "status": "PASS"
+    }
+  ],
+  "comparisons": 43,
+  "coordinateComparisons": 52503,
+  "seededTransitions": 24,
+  "maxOrdinaryProbabilityDiscrepancy": 5.551115123125783e-17,
+  "maxOrdinaryReadoutDiscrepancy": 1.1102230246251565e-16,
+  "fixtureCorrectionProbabilityChange": 0.0000258297483894665,
+  "ordinaryRegressionError": 0,
+  "scope": "Actual E/R neural rounded terms connected to authoritative historical views; exact grouped sums and fresh inference equal on tested fixed fixtures. No training, efficacy, production cache speed or whole-network precision proof."
+}
