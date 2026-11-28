@@ -1,0 +1,47 @@
+{
+  "schema": "rtm.ci-observation.v1",
+  "commit_sha": "f17a8e38c0edf068016453fea4be5896905ce5be",
+  "run_id": 46115277882,
+  "job_id": 140887591470,
+  "url": "https://github.com/JDeun/relational-tool-memory/actions/runs/46115277882",
+  "job_status": "completed",
+  "job_conclusion": "success",
+  "verification_steps": [
+    {
+      "name": "Evidence and relation contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Outcome and transfer contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Integrated reference",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent public API fixtures",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exact arithmetic and mathematical witnesses",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Full-dimensional mathematical and gradient checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Full-coordinate reverse AD and projected optimization",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Independent Node 22 execution of committed witnesses; not model training, efficacy, or mathematical completion."
+}

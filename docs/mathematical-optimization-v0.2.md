@@ -177,4 +177,4 @@ finite reference는 Armijo 식과 별도로 computed decrease가 $8u_{\mathrm{ep
 
 G04의 역전파·projection·backtracking 구현 및 제한적 검증은 확보했다. 독립 Node CI를 확인하고도 M3 전체를 닫지 않는다. G01의 broadened admission/feature provenance와 authoritative replay 연동, G03의 전체 유한정밀도/정정 및 캐시 경계, G05의 강한 generic comparator 및 matched active parameter/compute budget, G06의 uncertainty estimand, G07의 장기 요구 범위, G08의 선행연구 및 의존 계약, G09의 최종 수학 감사와 동결이 남아 있다. [M3 종료 관문](m3-exit-gate.md)을 따른다.
 
-결과 파일: [math-backward-v0.2.json](../research/results/math-backward-v0.2.json). V8 직접 실행 기록을 보존하며 standalone Node CI는 이후 실행 근거로 추가한다.
+결과 파일: [math-backward-v0.2.json](../research/results/math-backward-v0.2.json). V8 직접 실행 기록을 보존한다. 독립 [Node 22 CI run 46115277882](https://github.com/JDeun/relational-tool-memory/actions/runs/46115277882), commit `f17a8e38c0edf068016453fea4be5896905ce5be`, job `140887591470`에서 기존 6개 검증 step과 신규 Full-coordinate reverse AD and projected optimization step이 모두 success임을 job metadata로 확인했다. [CI 확인 기록](../research/results/math-backward-v0.2-ci.json). 이는 동일 witness의 별도 실행 성공이며 수학적 완결·학습·효용 증거가 아니다.

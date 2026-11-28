@@ -27,6 +27,6 @@
 | D-017 | V0 standalone 수학 후보: 9 fields/36 pair kernel, group-normalized E/R, positive epsilon, probability floor, frozen prior, projected optimization | [수학 v0.2](../docs/mathematical-design-v0.2.md) | 후속 설계 제안, 최종 동결 전; 실제 학습·일반화·LLM 및 P15/P16 장기 연구 미검증 |
 | D-018 | exact rational, reduced derivative 및 full tensor directional witness로 수학 계약 검증; proof/finite check/효용 구분 | [검증](../docs/mathematical-verification-v0.2.md) | V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46114719611) 성공; 남은 수학 감사 필요 |
 
-| D-019 | v0.2 독립 vector/scalar reverse AD 대조 및 sigmoid/tanh 안정 도함수 보충, projected optimizer의 수치 종료 상태 명시 | [수학 최적화 보충](../docs/mathematical-optimization-v0.2.md), [검증 JSON](../research/results/math-backward-v0.2.json) | 57,006 좌표 및 14 test groups V8 통과. optimizer tolerance/budget은 이번 계약 후보, 최종 동결 전. 실제 학습·M4 금지 |
+| D-019 | v0.2 독립 vector/scalar reverse AD 대조 및 sigmoid/tanh 안정 도함수 보충, projected optimizer의 수치 종료 상태 명시 | [수학 최적화 보충](../docs/mathematical-optimization-v0.2.md), [검증 JSON](../research/results/math-backward-v0.2.json) | 57,006 좌표 및 14 test groups V8 통과; [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46115277882) success. optimizer tolerance/budget은 이번 계약 후보, 최종 동결 전. 실제 학습·M4 금지 |
 
 이 기록은 개념 v0.3을 수정하지 않는다. 다음 버전에서는 승인/채택 여부, 근거 링크, 영향 받는 테스트를 추가한다.

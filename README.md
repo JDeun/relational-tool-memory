@@ -6,7 +6,7 @@
 
 ## 연구 진행
 
-**현재 수학설계 M3 검토 중이며 M4 진입은 차단한다.** [수학 명세 v0.2](docs/mathematical-design-v0.2.md) · [수학적 정리·반례·검증](docs/mathematical-verification-v0.2.md) · [M3 종료 관문](docs/m3-exit-gate.md). 기존 참조 CI와 수학적 완결을 구분한다. 수학 witness는 81 exact states, 6,561 exact transitions, 1,215 probability cases, reduced/full-shape gradient 검사를 통과했다(V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46114719611)). [역미분·수치 최적화 보충 명세](docs/mathematical-optimization-v0.2.md)에서 57,006 gradient 좌표 대조, 포화 수치 결함 보완, projected optimizer fixture 14개 검증을 통과했다(V8). 학습·효용 실험은 시작하지 않는다.
+**현재 수학설계 M3 검토 중이며 M4 진입은 차단한다.** [수학 명세 v0.2](docs/mathematical-design-v0.2.md) · [수학적 정리·반례·검증](docs/mathematical-verification-v0.2.md) · [M3 종료 관문](docs/m3-exit-gate.md). 기존 참조 CI와 수학적 완결을 구분한다. 수학 witness는 81 exact states, 6,561 exact transitions, 1,215 probability cases, reduced/full-shape gradient 검사를 통과했다(V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46114719611)). [역미분·수치 최적화 보충 명세](docs/mathematical-optimization-v0.2.md)에서 57,006 gradient 좌표 대조, 포화 수치 결함 보완, projected optimizer fixture 14개 검증을 통과했다(V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46115277882)). 학습·효용 실험은 시작하지 않는다.
 
 [연구 로드맵 및 종료 관문](docs/research-roadmap.md) · [연구 결정 기록](research-history/decision-log.md)
 
