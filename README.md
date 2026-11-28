@@ -51,3 +51,6 @@ ToolMaster와 겹치는 탐색·자기수정·미지 도구 적응, ToolMem과 �
 
 
 병렬 탐색 실험 001: [A의 퇴화 반례 및 B의 지속 상태·경쟁 가설](docs/parallel-mathematical-pilot-v0.1.md) — 7/7 fixed mathematical witnesses(V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46121968750)). [실험 등록부](research-history/parallel-experiment-register.md). 기존 통계와 B1의 동등성 확인; 성능 실험 및 M4는 아직 시작하지 않는다.
+
+
+병렬 탐색 002: [기억 의존 목적 및 유한 관계 후보 생성·퇴역](docs/parallel-mathematical-pilot-v0.2.md) — 11/11 수학 witness(V8). A에서 paired loss의 한계, B에서 ADD/RETIRE/REACTIVATE 및 historical replay를 검증했다. 단순 grammar, 별도 학습·효용 미검증.

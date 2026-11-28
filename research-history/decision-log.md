@@ -45,3 +45,6 @@
 이 기록은 개념 v0.3을 수정하지 않는다. 다음 버전에서는 승인/채택 여부, 근거 링크, 영향 받는 테스트를 추가한다.
 
 | D-028 | 두 트랙의 M3 탐색 001 실행 및 실험 등록부 도입; A 퇴화 반례와 B1 단순 persistent cell state의 통계 동등성을 기록 | [탐색 001](../docs/parallel-mathematical-pilot-v0.1.md), [등록부](parallel-experiment-register.md) | 7/7 V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46121968750). B2 fixed predictive rules는 후보이며 causal identification/structure discovery 아님. M4 차단 유지 |
+
+| D-029 | A paired NLL+margin을 독립 수학 후보로 검증하되 R 사용 및 퇴화 탈출을 보장하지 않음을 기록 | [탐색 002](../docs/parallel-mathematical-pilot-v0.2.md) T21 | 모델 기본 objective 변경 없음, 실제 fitting 미실행 |
+| D-030 | B 유한 공개 predicate grammar의 ADD/RETIRE/REACTIVATE와 ordered replay, actual committedAt validity 사용 | [탐색 002](../docs/parallel-mathematical-pilot-v0.2.md) T22 | 후보 정책, 초기 실패와 threshold 변경 보존. 새 변수·인과 발견 또는 posterior 아님; M3 미종료 |

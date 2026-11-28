@@ -1,0 +1,128 @@
+{
+  "version": "0.2",
+  "base": "4cffeff2195523c6440a9df0510924008c8afe94",
+  "execution": "V8 executed actual fetched E/R and authoritative ledger functions; independent Node CI pending.",
+  "passed": 9,
+  "failed": 1,
+  "tests": [
+    {
+      "name": "A T21 paired history loss exposes bypass; E-only and R-only each can satisfy",
+      "status": "PASS"
+    },
+    {
+      "name": "A T21 paired objective reverse derivative vs finite differences",
+      "status": "PASS"
+    },
+    {
+      "name": "A paired loss still cannot guarantee escape from jointly zero readout/head",
+      "status": "PASS"
+    },
+    {
+      "name": "A paired objective does not imply R usage; E-only margin can be achieved with R zero",
+      "status": "PASS"
+    },
+    {
+      "name": "A history swap reverses prediction only when memory-sensitive constructed parameters used",
+      "status": "PASS"
+    },
+    {
+      "name": "B finite grammar relation admission, correction retirement and reactivation; exact schedule replay",
+      "status": "FAIL",
+      "error": "Error: expected rejection"
+    },
+    {
+      "name": "B no query/held-out label input and no discovery with unknown conditions",
+      "status": "PASS"
+    },
+    {
+      "name": "B committed clock, not archive max, controls expiry after retraction",
+      "status": "PASS"
+    },
+    {
+      "name": "B finite grammar does not infer a new variable; zero evidence and identical rules remain ambiguous",
+      "status": "PASS"
+    },
+    {
+      "name": "B group-average scores resist homogeneous repeated attempts but not arbitrary correlated groups",
+      "status": "PASS"
+    }
+  ],
+  "trackA": {
+    "paired": {
+      "bypass": {
+        "loss": 2.0094379124341004,
+        "nll": 1.6094379124341003,
+        "penalty": 0.4,
+        "margin": 0,
+        "grad": null,
+        "plus": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "minus": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      },
+      "E": {
+        "loss": 0.06172911071087041,
+        "nll": 0.06172911071087041,
+        "penalty": 0,
+        "margin": 12.013483448310353,
+        "grad": null,
+        "plus": [
+          0.9401375254860472,
+          0.019182588144773097,
+          0.019182588144773097,
+          0.019182588144773097,
+          0.002314710079633509
+        ],
+        "minus": [
+          0.002314710079633509,
+          0.019182588144773097,
+          0.019182588144773097,
+          0.019182588144773097,
+          0.9401375254860472
+        ]
+      },
+      "R": {
+        "loss": 0.03716286755722719,
+        "nll": 0.03716286755722719,
+        "penalty": 0,
+        "margin": 12.263869918560573,
+        "grad": null,
+        "plus": [
+          0.9635191965513972,
+          0.01146255997992995,
+          0.01146255997992995,
+          0.01146255997992995,
+          0.002093123508812843
+        ],
+        "minus": [
+          0.002093123508812843,
+          0.011462559979929952,
+          0.011462559979929952,
+          0.011462559979929952,
+          0.9635191965513973
+        ]
+      }
+    },
+    "jointZero": {
+      "projectionGradientMax": 0,
+      "headGradientMax": 0.297,
+      "loss": 2.0094379124341004,
+      "penalty": 0.4
+    }
+  },
+  "trackB": {},
+  "finiteDifferenceCoordinates": 12,
+  "maxGradientError": 3.5075137076474167e-11,
+  "orderedReplayComparisons": 6,
+  "scope": "M3 fixed mathematical fixtures. Paired objective and constructed feasible/bypass parameters, finite grammar structure proposal and ordered evidence replay. No fitting, causal inference, unknown variable discovery, held-out efficacy or M4."
+}

@@ -67,3 +67,6 @@
 [병렬 탐색 001](parallel-mathematical-pilot-v0.1.md): A의 실제 graph에서 bypass/collapse와 correction response를 확인하고, B1 persistent fixed rule bank의 statistical equivalence(T20), B2 fixed predictive hypothesis score를 검증했다. 기존 A G01~G09와 B의 별도 요구/종료 관문은 유지한다. B의 장기 구조 발견 및 신경망 통합은 아직 정의 전이다. 탐색 결과는 [등록부](../research-history/parallel-experiment-register.md)에 누적한다.
 
 병렬 탐색 001의 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46121968750)는 전체 13개 step을 통과했다. 기존 및 새로운 track의 수학 검토/동결 조건은 그대로 유지한다.
+
+
+[병렬 탐색 002](parallel-mathematical-pilot-v0.2.md) T21/T22: A paired objective의 history-dependence 하한 및 counterexample, B bounded grammar ADD/RETIRE/REACTIVATE와 ordered replay, committedAt correction. 11/11 V8, 12 finite differences, 6 replay states. B의 새로운 변수/인과 발견 및 A의 R 학습 보장은 미해결. 별도 모델 fitting이나 M4 진입이 아니다.

@@ -46,3 +46,5 @@ jobs:
         run: node research/reference/math-neural-replay-v0.2.mjs
       - name: Parallel A and B mathematical pilot
         run: node research/reference/math-parallel-pilot-v0.1.mjs
+      - name: Parallel memory-dependence and structure revision pilot
+        run: node research/reference/math-parallel-pilot-v0.2.mjs

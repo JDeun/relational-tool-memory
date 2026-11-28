@@ -97,7 +97,7 @@ class MathLedger {
   const s=this.#state(),target=key(ns,revision),old=s.archive.get(target);ok(old?.kind==="observation"&&old.entity===key(ns,captureId)&&id(reason),"withdrawal target");
   return this.#write(ns,"retract:"+revision,at,"RETRACT",null,target,reason,{captureId,revision,reason});
  }
- snapshot(c=this.size){const s=this.#state(c);return copy({active:[...s.active.values()],archive:[...s.archive.values()],seq:s.seq});}
+ snapshot(c=this.size){const s=this.#state(c);return copy({active:[...s.active.values()],archive:[...s.archive.values()],seq:s.seq,committedAt:s.at});}
  // Training targets are fetched separately from a frozen later label snapshot.
  trainingBatch(manifestRef,labelCutoff){
   const s=this.#state(labelCutoff),m=this.#get(s,"manifest",manifestRef),fit=new Set(m.data.vocabFit.map(ref)),ids=m.data.train.filter(r=>!fit.has(ref(r)));

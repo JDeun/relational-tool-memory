@@ -90,3 +90,8 @@ M3의 최종 동결은 A와 B의 명시된 in-scope 수학 blocker가 해결되�
 ## 6. 첫 병렬 탐색 결과
 
 [수학 탐색 001](parallel-mathematical-pilot-v0.1.md)에서 A의 퇴화 반례와 B1 explicit persistent count 및 B2 fixed hypothesis score를 실제 공통 Ledger fixture로 실행했다. [등록부](../research-history/parallel-experiment-register.md). B1은 기존 grouped marginal/interaction statistic과 동등하다는 제한을 기록했다. B의 최종 representation/structure, A의 실제 학습 및 양쪽의 비교 efficacy는 미검증이다. 정식 M4 진입 금지.
+
+
+## 7. 병렬 탐색 002
+
+[수학 탐색 002](parallel-mathematical-pilot-v0.2.md)에서 A의 paired memory-sensitive loss가 bypass를 구분하되 R 사용을 보장하지 않는 반례를 기록했다. B의 bounded finite grammar에서 관계 후보 추가/퇴역/재활성화를 수행하고 이전 관측을 재평가했다. 새로운 hidden variable, 실제 causal discovery 및 neural integration은 미완료. 공통 efficacy 실험 전 양쪽의 mathematical freeze를 유지한다.

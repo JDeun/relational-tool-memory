@@ -14,3 +14,16 @@
 2026-11-28: [방법 및 해석](../docs/parallel-mathematical-pilot-v0.1.md), [코드](../research/reference/math-parallel-pilot-v0.1.mjs), [실행 결과](../research/results/math-parallel-pilot-v0.1.json). V8 7/7. 초기 adapter duplicate identifier 오류 후 재실행; 검증 수식을 완화하지 않았다. Node CI 후속 확인. 기존 Track A 결과 및 초기 실패 기록을 삭제하지 않는다. M3 미종료.
 
 2026-11-28 독립 실행: [Node 22 CI 46121968750](https://github.com/JDeun/relational-tool-memory/actions/runs/46121968750) completed/success, 13 verification steps. [CI 기록](../research/results/math-parallel-pilot-v0.1-ci.json). 수학 fixture에 한정한다.
+
+## 탐색 002
+
+| ID | 목적 | 결과 | 범위/해석 |
+| --- | --- | --- | --- |
+| A-004 | 동일 query, history-sensitive paired objective | bypass NLL 1.6094 + penalty .4; E/R 각각 feasible, 12 finite differences | constructed parameter; 실제 fitting 아님 |
+| A-005 | relation-specificity 반증 | E-only도 margin penalty 0 | paired loss가 R 사용을 강제하지 않음 |
+| A-006 | joint-zero 및 swap | W_o gradient 0, head 일부 nonzero; R witness swap 반전 | 전체 stationary/global optimum 주장 아님 |
+| B-003 | finite grammar 구조 갱신 | AND ADD → RETIRE → REACTIVATE → RETIRE, 6 ordered replay states 일치 | 사전 정의된 결합 관계, 새 변수/인과 발견 아님 |
+| B-004 | retract-only commit expiry | actual clock 7에서 validTo=6 제외, archive max<7 | 이전 max archive clock helper의 한계 수정 |
+| B-005 | group dependence / ambiguity / boundary | homogeneous retry invariant; split group changes score; near ties not accepted | 독립성/정보량 추정 및 calibration 미구현 |
+
+2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.2.md), [코드](../research/reference/math-parallel-pilot-v0.2.mjs), [초기 결과 9/10](../research/results/math-parallel-pilot-v0.2-initial.json), [최종 결과 11/11](../research/results/math-parallel-pilot-v0.2.json). 테스트 cutoff 오기 및 EXIT boundary 발견, 수정 내용 보존. Node CI 후속 확인. A/B 별도 수학 fixture이며 M4 성능 비교가 아니다.

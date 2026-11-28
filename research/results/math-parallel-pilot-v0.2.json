@@ -1,0 +1,327 @@
+{
+  "version": "0.2",
+  "base": "4cffeff2195523c6440a9df0510924008c8afe94",
+  "execution": "V8 execution from serialized module bodies with pinned actual E/R and authoritative ledger functions; independent Node CI pending.",
+  "developmentAttempt": {
+    "passed": 9,
+    "failed": 1,
+    "tests": [
+      {
+        "name": "B finite grammar relation admission, correction retirement and reactivation; exact schedule replay",
+        "status": "FAIL",
+        "error": "Error: expected rejection"
+      }
+    ],
+    "reason": "Rejection fixture used l.size-1, which was a published snapshot. Additionally the initial EXIT=log(2) placed the withdrawal example on the exact complexity-penalty boundary; changed the candidate EXIT to 0.5 log(2) and explicit relative decision slack 1e-12, tested boundary. No historical results overwritten.",
+    "artifact": "research/results/math-parallel-pilot-v0.2-initial.json"
+  },
+  "passed": 11,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "A T21 paired history loss exposes bypass; E-only and R-only each can satisfy",
+      "status": "PASS"
+    },
+    {
+      "name": "A T21 paired objective reverse derivative vs finite differences",
+      "status": "PASS"
+    },
+    {
+      "name": "A paired loss still cannot guarantee escape from jointly zero readout/head",
+      "status": "PASS"
+    },
+    {
+      "name": "A paired objective does not imply R usage; E-only margin can be achieved with R zero",
+      "status": "PASS"
+    },
+    {
+      "name": "A history swap reverses prediction only when memory-sensitive constructed parameters used",
+      "status": "PASS"
+    },
+    {
+      "name": "B finite grammar relation admission, correction retirement and reactivation; exact schedule replay",
+      "status": "PASS"
+    },
+    {
+      "name": "B no query/held-out label input and no discovery with unknown conditions",
+      "status": "PASS"
+    },
+    {
+      "name": "B committed clock, not archive max, controls expiry after retraction",
+      "status": "PASS"
+    },
+    {
+      "name": "B finite grammar does not infer a new variable; zero evidence and identical rules remain ambiguous",
+      "status": "PASS"
+    },
+    {
+      "name": "B explicit numerical decision margin excludes exact and near threshold ties",
+      "status": "PASS"
+    },
+    {
+      "name": "B group-average scores resist homogeneous repeated attempts but not arbitrary correlated groups",
+      "status": "PASS"
+    }
+  ],
+  "trackA": {
+    "paired": {
+      "bypass": {
+        "loss": 2.0094379124341004,
+        "nll": 1.6094379124341003,
+        "penalty": 0.4,
+        "margin": 0,
+        "grad": null,
+        "plus": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "minus": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      },
+      "E": {
+        "loss": 0.06172911071087041,
+        "nll": 0.06172911071087041,
+        "penalty": 0,
+        "margin": 12.013483448310353,
+        "grad": null,
+        "plus": [
+          0.9401375254860472,
+          0.019182588144773097,
+          0.019182588144773097,
+          0.019182588144773097,
+          0.002314710079633509
+        ],
+        "minus": [
+          0.002314710079633509,
+          0.019182588144773097,
+          0.019182588144773097,
+          0.019182588144773097,
+          0.9401375254860472
+        ]
+      },
+      "R": {
+        "loss": 0.03716286755722719,
+        "nll": 0.03716286755722719,
+        "penalty": 0,
+        "margin": 12.263869918560573,
+        "grad": null,
+        "plus": [
+          0.9635191965513972,
+          0.01146255997992995,
+          0.01146255997992995,
+          0.01146255997992995,
+          0.002093123508812843
+        ],
+        "minus": [
+          0.002093123508812843,
+          0.011462559979929952,
+          0.011462559979929952,
+          0.011462559979929952,
+          0.9635191965513973
+        ]
+      }
+    },
+    "jointZero": {
+      "projectionGradientMax": 0,
+      "headGradientMax": 0.297,
+      "loss": 2.0094379124341004,
+      "penalty": 0.4
+    }
+  },
+  "trackB": {
+    "timeline": [
+      {
+        "cutoff": 19,
+        "time": 3,
+        "active": [
+          "auth",
+          "network"
+        ],
+        "events": [],
+        "weights": [
+          {
+            "id": "auth",
+            "score": -0.4462871026284194,
+            "weight": 0.5
+          },
+          {
+            "id": "network",
+            "score": -0.4462871026284194,
+            "weight": 0.5
+          }
+        ],
+        "knownMass": 2
+      },
+      {
+        "cutoff": 20,
+        "time": 4,
+        "active": [
+          "auth",
+          "network"
+        ],
+        "events": [],
+        "weights": [
+          {
+            "id": "auth",
+            "score": -0.6694306539426291,
+            "weight": 0.9411764705882353
+          },
+          {
+            "id": "network",
+            "score": -3.4420193761824103,
+            "weight": 0.058823529411764705
+          }
+        ],
+        "knownMass": 3
+      },
+      {
+        "cutoff": 21,
+        "time": 5,
+        "active": [
+          "and",
+          "auth",
+          "network"
+        ],
+        "events": [
+          {
+            "against": "auth",
+            "cutoff": 21,
+            "distinguishingGroups": [
+              "[\"s\",\"g10\"]"
+            ],
+            "gain": 2.0794415416798357,
+            "id": "and",
+            "op": "ADD"
+          }
+        ],
+        "weights": [
+          {
+            "id": "auth",
+            "score": -3.66516292749662,
+            "weight": 0.10000000000000002
+          },
+          {
+            "id": "network",
+            "score": -3.66516292749662,
+            "weight": 0.10000000000000002
+          },
+          {
+            "id": "and",
+            "score": -1.5857213858167842,
+            "weight": 0.8
+          }
+        ],
+        "knownMass": 4
+      },
+      {
+        "cutoff": 22,
+        "time": 6,
+        "active": [
+          "auth",
+          "network"
+        ],
+        "events": [
+          {
+            "against": "network",
+            "cutoff": 22,
+            "id": "and",
+            "op": "RETIRE"
+          }
+        ],
+        "weights": [
+          {
+            "id": "auth",
+            "score": -6.437751649736401,
+            "weight": 0.0038910505836575885
+          },
+          {
+            "id": "network",
+            "score": -0.8925742052568388,
+            "weight": 0.9961089494163424
+          }
+        ],
+        "knownMass": 4
+      },
+      {
+        "cutoff": 23,
+        "time": 7,
+        "active": [
+          "and",
+          "auth",
+          "network"
+        ],
+        "events": [
+          {
+            "against": "auth",
+            "cutoff": 23,
+            "distinguishingGroups": [
+              "[\"s\",\"g10\"]"
+            ],
+            "gain": 2.0794415416798357,
+            "id": "and",
+            "op": "REACTIVATE"
+          }
+        ],
+        "weights": [
+          {
+            "id": "auth",
+            "score": -3.66516292749662,
+            "weight": 0.10000000000000002
+          },
+          {
+            "id": "network",
+            "score": -3.66516292749662,
+            "weight": 0.10000000000000002
+          },
+          {
+            "id": "and",
+            "score": -1.5857213858167842,
+            "weight": 0.8
+          }
+        ],
+        "knownMass": 4
+      },
+      {
+        "cutoff": 24,
+        "time": 8,
+        "active": [
+          "auth",
+          "network"
+        ],
+        "events": [
+          {
+            "against": "auth",
+            "cutoff": 24,
+            "id": "and",
+            "op": "RETIRE"
+          }
+        ],
+        "weights": [
+          {
+            "id": "auth",
+            "score": -0.6694306539426291,
+            "weight": 0.9411764705882353
+          },
+          {
+            "id": "network",
+            "score": -3.4420193761824103,
+            "weight": 0.058823529411764705
+          }
+        ],
+        "knownMass": 3
+      }
+    ]
+  },
+  "finiteDifferenceCoordinates": 12,
+  "maxGradientError": 3.5075137076474167e-11,
+  "orderedReplayComparisons": 6,
+  "scope": "M3 fixed mathematical fixtures. Paired objective and constructed feasible/bypass parameters, finite grammar structure proposal and ordered evidence replay. No fitting, causal inference, unknown variable discovery, held-out efficacy or M4."
+}

@@ -42,3 +42,6 @@ M1/M2/M3는 상호 반복한다. 현재 [M3 수학 명세 v0.2](mathematical-des
 
 
 병렬 탐색 001의 [결과](parallel-mathematical-pilot-v0.1.md) 및 [실험 등록부](../research-history/parallel-experiment-register.md)를 추가했다. #14의 memory bypass/embedding collapse 반례, #15의 fixed explicit state 및 fixed hypothesis witness의 한계를 보존한다. 다음은 A G06/freeze 및 B의 표현/구조 갱신 정식화다. M4 차단 유지.
+
+
+[병렬 탐색 002](parallel-mathematical-pilot-v0.2.md)에서 A의 paired NLL/margin 후보 및 E-only/zero-gradient 반례, B의 finite grammar 상태 전이와 실제 commit-clock validity 수정 계약을 검사했다. 다음은 G06 gate/frozen artifact, B score-to-prediction 및 dependence/representation 설계. 기존 종료 관문 유지.
