@@ -54,3 +54,14 @@
 2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.4.md), [코드](../research/reference/math-parallel-pilot-v0.4.mjs), [초기 5/8](../research/results/math-parallel-pilot-v0.4-initial.json), [최종 8/8](../research/results/math-parallel-pilot-v0.4.json). 필수 vocabulary ref 누락의 fixture 오류 수정, richer E witness 보완 및 structural admissibility 명칭 분리. V8 실제 실행, Node CI 후속 확인. 두 설계 미동결.
 
 2026-11-28 탐색 004 독립 실행: [Node 22 CI 46123886297](https://github.com/JDeun/relational-tool-memory/actions/runs/46123886297) completed/success, 전체 16 verification steps. [CI 기록](../research/results/math-parallel-pilot-v0.4-ci.json).
+
+## 탐색 005
+
+| ID | 목적 | 결과 | 범위/해석 |
+| --- | --- | --- | --- |
+| AB-003 | backbone-independent bounded bridge / shape count | H=1024 A estimate 111674, disabled identity | B diagnostic read, actual LLM 미로드 |
+| AB-004 | frozen suffix gradient/retention | 80 derivatives, 40 KL cases, active perturbation counterexample | toy suffix; full Transformer retention 미검증 |
+| AB-005 | memory revision cache dependency | stale vs rebuilt difference .2306115680, same epoch content mismatch rejected | toy recurrence, KV implementation 아님 |
+| AB-006 | P17 information vs surprisal | rare .01/.01: I=0; .9/.1: I=.3680642 | 선언한 predictive mixture, weighting/independence 미해결 |
+
+2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.5.md), [코드](../research/reference/math-parallel-pilot-v0.5.mjs), [결과](../research/results/math-parallel-pilot-v0.5.json). 9/9 V8. Node CI 후속 확인. 실제 backbone/학습 및 최종 설계 동결 미실행.

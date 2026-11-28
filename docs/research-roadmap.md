@@ -32,7 +32,7 @@ M1/M2/M3는 상호 반복한다. 현재 [M3 수학 명세 v0.2](mathematical-des
 | [#12](https://github.com/JDeun/relational-tool-memory/issues/12) | 불확실성·기능 전이·목표와 정책 분리 | [기능 전이 계약 v0.1](functional-transfer-v0.1.md), 47개 합성 fixture 통과; [통합 참조](integrated-memory-v0.1.md)에서 다행동/다목표 순위 반전 검증; 실제 generator, split, preregistration 남음 |
 | [#13](https://github.com/JDeun/relational-tool-memory/issues/13) | 양쪽 트랙의 LLM 없는 최소 반증 실험 사전 등록 | M1~M3 종료 관문 대기 |
 | [#14](https://github.com/JDeun/relational-tool-memory/issues/14) | Track A: query-conditioned 관계 메모리 | 기존 v0.2 검증 지속 |
-| [#15](https://github.com/JDeun/relational-tool-memory/issues/15) | Track B: 지속적 관계 지식, 가설·구조 수정 | 논리·수학 정식화 착수 전; [공통 계약](parallel-research-tracks-v0.1.md) 정의 |
+| [#15](https://github.com/JDeun/relational-tool-memory/issues/15) | Track B: 지속적 관계 지식, 가설·구조 수정 | [병렬 탐색](parallel-mathematical-pilot-v0.5.md) 중; explicit predictive structure 및 projected replay 후보, 최종 설계 미동결 |
 
 이슈는 종료 증거가 있는 경우에만 닫는다. 각 결과 문서/커밋/PR을 추적 이슈에 링크한다. 실패한 가설, 범위 축소, 비교군 교체는 [결정 기록](../research-history/decision-log.md)에 보존한다.
 
@@ -51,3 +51,6 @@ M1/M2/M3는 상호 반복한다. 현재 [M3 수학 명세 v0.2](mathematical-des
 
 
 [병렬 탐색 004](parallel-mathematical-pilot-v0.4.md)에서 A의 R-specific conditional signal과 일반 E-only 반례, B의 projection policy와 partial suffix replay를 수학적으로 검증했다. B의 정보량/dependence·proposal provenance 및 uncertainty 통합, A의 학습 조건 및 양쪽 최종 수학 감사가 남았다. M4 차단 유지.
+
+
+[병렬 탐색 005](parallel-mathematical-pilot-v0.5.md)에서 원래 frozen backbone 방향, M6 provisional 후보, 공통 bridge shape/retention/gradient/cache 경계와 P17 정보량 반례를 확인했다. M4 memory-only → M5 neural → M6 actual LLM 순서와 종료 관문을 유지한다. 실제 fitting/LLM 미착수.

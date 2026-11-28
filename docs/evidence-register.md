@@ -185,3 +185,7 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 독립 Node CI 확인
 
 [GitHub Actions run 46123886297](https://github.com/JDeun/relational-tool-memory/actions/runs/46123886297), commit `03ddb8e37df65084f69ef01cba7367be67d02278`, job `140914058809`: completed/success. 기존 15개 및 신규 Parallel relation specificity and projected structure repair를 포함한 16개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.4-ci.json). 최초 실패 결과를 보존한다. 고정 수학 fixture의 독립 실행 확인이며 실제 학습, 성능 우위, 전체 계보 제거, cache 가속 또는 M3 완료의 증거는 아니다.
+
+## 20. 병렬 수학 탐색 005 (2026-11-28)
+
+[방법 및 공식 모델/문헌 출처](parallel-mathematical-pilot-v0.5.md), [결과](../research/results/math-parallel-pilot-v0.5.json). 9/9 V8, 80 selected derivative checks (max 1.814e-11), 40 KL bound cases. Actual A/B fixture memory read + toy frozen suffix/causal recurrence. A width-parameter formula, disabled bypass, active memory retention counterexample, stale cache and same-epoch content mismatch, conditional information vs surprisal. No pretrained LLM loaded, no training/efficacy/M6. Qwen/SmolLM model card/config checked; checkpoint freeze later. Node CI follow-up.

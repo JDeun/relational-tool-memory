@@ -60,3 +60,6 @@ D-031/D-032 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/act
 | D-034 | B current-revision projected ordered history 및 unchanged prefix reuse/affected suffix replay 후보 | [탐색 004](../docs/parallel-mathematical-pilot-v0.4.md) T27 | 이전 publication 보존, 구조적 적격성만 확인. schedule/grammar provenance, gate, 비용 및 완전한 정보 제거 미검증 |
 
 D-033/D-034 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46123886297): 16개 검증 step 성공. 초기 fixture 실패 및 설계 한계 기록 보존. M3 유지.
+
+| D-035 | 원래 frozen LLM + trainable memory branch 방향 재확인; Qwen3 소형 dense base 및 SmolLM2 provisional 후보. N-gram/LoRA 필수 아님 | [탐색 005](../docs/parallel-mathematical-pilot-v0.5.md) | 후보 선택, 모델 다운로드/동결/학습 미실행 |
+| D-036 | A/B 공통 residual interface, retention/gradient/cache contract 및 P17 conditional information 반례 | [탐색 005](../docs/parallel-mathematical-pilot-v0.5.md) T28–T30 | 9/9 V8, toy suffix/recurrence만 검증, B diagnostic representation/전체 P17 및 실제 LLM 미검증 |

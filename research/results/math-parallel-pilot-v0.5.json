@@ -1,0 +1,77 @@
+{
+  "version": "0.5",
+  "base": "ab89e8455a8ae37bcb66971ec8581af450235be2",
+  "execution": "V8 executed serialized module body with pinned A/B fixture functions. First 8 passed, strengthened cache content identity and general vocabulary count, final 9 passed. Node CI pending.",
+  "passed": 9,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "A projection parameter formula matches existing graph and verified candidate widths",
+      "status": "PASS"
+    },
+    {
+      "name": "same historical view yields actual A and bounded B diagnostic memory bridge",
+      "status": "PASS"
+    },
+    {
+      "name": "disabled bridge exact identity before any memory or parameter read",
+      "status": "PASS"
+    },
+    {
+      "name": "both A/B bounded active residual and downstream KL bound on frozen toy suffix",
+      "status": "PASS"
+    },
+    {
+      "name": "frozen suffix still transmits adapter gradient; finite difference on both memory inputs",
+      "status": "PASS"
+    },
+    {
+      "name": "active memory can change a frozen downstream output; frozen does not imply retention",
+      "status": "PASS"
+    },
+    {
+      "name": "changed memory epoch invalidates dependent cached prefix; rebuild equals full causal replay",
+      "status": "PASS"
+    },
+    {
+      "name": "parameter count covers dimensions but not an added B encoder or LM adaptation",
+      "status": "PASS"
+    },
+    {
+      "name": "conditional information gain measures distinguishing evidence, not surprising evidence alone",
+      "status": "PASS"
+    }
+  ],
+  "parameterEstimates": [
+    {
+      "name": "SmolLM2-360M",
+      "H": 960,
+      "parameters": 105146
+    },
+    {
+      "name": "Qwen3-0.6B-Base",
+      "H": 1024,
+      "parameters": 111674
+    },
+    {
+      "name": "Qwen3-1.7B-Base",
+      "H": 2048,
+      "parameters": 216122
+    }
+  ],
+  "gradientChecks": 80,
+  "maxGradientError": 1.814065564431644e-11,
+  "klBoundCases": 40,
+  "maxKLToBoundRatio": 0.7238983112164356,
+  "cacheCase": {
+    "stale": 0.7741434225483341,
+    "rebuilt": 0.5435318545392261,
+    "absoluteDifference": 0.23061156800910798
+  },
+  "infoCase": {
+    "rareEventSurprisal": 4.605170185988091,
+    "rareEventInformation": 0,
+    "distinguishingInformation": 0.3680642071684971
+  },
+  "scope": "M3 shared bridge mathematical witness. Actual A/B fixture memory read; B diagnostic vector only. Toy frozen suffix and causal recurrence, not transformer KV implementation, pretrained checkpoint loading, training, efficacy or M6."
+}
