@@ -316,3 +316,6 @@ support encoding 비용을 $C_{\rm enc}(N)$이라 할 때, 고정 dimension의 p
 반드시 비교할 군: no-memory/head-only, prior-only, grouped exact retrieval, grouped marginal/additive 및 interaction count, 동일 support의 generic set-pooling, E-only/R-only/E+R, random/shuffled memory, 동일 입력의 goal-separated policy. [표현력 및 대조군 예산 보충](mathematical-expressivity-v0.2.md)에서 T12/T13 및 generic/width control의 구체 수식과 active parameter count를 정의했다. [유한 대조군·compute/optimizer 계약](mathematical-comparators-v0.2.md)의 실제 9개 layout 및 역미분 검증을 추가했다. 실제 frozen artifact, cost profile/학습 budget 및 데이터 split의 최종 감사는 M3/M2에서 수행하며 수학 gate가 닫히기 전에 M4 실험을 실행하지 않는다. XOR 등 단순 통계로도 풀 수 있는 문제에서 neural memory의 필요성을 주장하지 않는다.
 
 [유리수·미분 witness](../research/reference/math-contract-v0.2.mjs)와 [전체 standalone tensor witness](../research/reference/math-full-shape-v0.2.mjs)는 수학식의 정합성을 검증한다. 모델을 학습하거나 held-out 평가를 수행하지 않았다. [M3 종료 관문](m3-exit-gate.md)이 충족되기 전 새 phase를 시작하지 않는다.
+
+
+[실제 neural replay T19](mathematical-neural-replay-v0.2.md)는 optional inference-only audit로 실제 rounded E/R term의 exact group-delta와 full replay를 연결한다. 기존 학습 AD는 변경하지 않으며 별도 correctness oracle을 실제 생산 cache/학습 알고리즘으로 과장하지 않는다.

@@ -147,3 +147,8 @@ G04/G05의 수학적 유한 대조군, active parameter count, reverse gradient,
 - 실제 cost profile, cap 및 초기화/학습 설정 선택·동결은 M3 안에서 완료하고 holdout 효용 결과를 보지 않는다. M4 dataset generator/학습/benchmark는 아직 금지한다.
 
 결과: [math-comparators-v0.2.json](../research/results/math-comparators-v0.2.json). 직접 V8 실행 증거를 보존하며 독립 Node CI는 별도 확인 기록을 추가한다.
+
+
+## 독립 Node CI 후속 확인
+
+[GitHub Actions run 46117542430](https://github.com/JDeun/relational-tool-memory/actions/runs/46117542430), 검증 대상 commit `5ca6484586950ca21d3ea255f481cf4e39071886`, job `140894623838`: completed/success. 기존 10개 및 신규 Finite comparators and matched compute budget를 포함한 11개 검증 step이 모두 성공했다. [CI 기록](../research/results/math-comparators-v0.2-ci.json). 최초 V8 JSON을 유지한다. 이 확인은 학습·효용·M3 완료의 증거가 아니다.

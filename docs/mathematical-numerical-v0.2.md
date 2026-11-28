@@ -111,3 +111,8 @@ Higham, 1993, [The Accuracy of Floating Point Summation](https://doi.org/10.1137
 ## 독립 Node CI 후속 확인
 
 [GitHub Actions run 46116589445](https://github.com/JDeun/relational-tool-memory/actions/runs/46116589445), 검증 대상 commit `76a2671719df9833f8ea902bf168528b72932b9d`, job `140891693244`: completed/success. 기존 8개 및 신규 Group estimands and uncertainty bounds, Exact dyadic aggregation and numerical replay를 포함한 전체 10개 검증 step이 success임을 job metadata로 확인했다. [CI 기록](../research/results/math-uncertainty-numerical-v0.2-ci.json). 최초 V8 결과 JSON은 보존한다. 학습·실제 calibration/효용·전체 수치 정합성·M3 완료의 증거는 아니다.
+
+
+## 후속 실제 neural replay 연결
+
+[실제 E/R 정확 재생 보충](mathematical-neural-replay-v0.2.md) T19에서 독립 coefficient 재생이 아닌 실제 forward의 rounded terms를 exact accumulation에 전달한다. 기존 training AD는 보존하며 inference-only oracle의 정확성을 검증한다. whole-network precision/production cache/비용의 보장으로 확대하지 않는다.

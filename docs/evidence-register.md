@@ -133,3 +133,10 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 13. G04/G05 유한 대조군·계산 예산 후속 (2026-11-28)
 
 [유한 대조군](mathematical-comparators-v0.2.md), [실행 결과](../research/results/math-comparators-v0.2.json). 9개 model layout 전체 151,884 gradient 좌표, 78 finite differences, generic pooling 직접 합산 2 cases, shape planner 대조 21 cases, 12/12 fixture groups V8 통과. 동일 active parameter count가 동일 compute가 아님을 구조적으로 명시하고 rejected line-search trial을 포함하는 capped evaluation을 검증했다. 기존 ER 함수는 export만 확장했다. 최초 fixture failure 기록 보존. 실제 CPU/GPU 비용, 학습·효용·calibration 및 신규성 증거가 아니며 frozen artifact와 G03/G06 통합 등 남은 M3 gate가 있다. Node CI 후속 확인.
+
+
+대조군 독립 CI: [run 46117542430](https://github.com/JDeun/relational-tool-memory/actions/runs/46117542430), 11/11 verification steps success. [CI record](../research/results/math-comparators-v0.2-ci.json).
+
+## 14. G03 실제 neural replay 연결 (2026-11-28)
+
+[수학 계약](mathematical-neural-replay-v0.2.md), [실행 결과](../research/results/math-neural-replay-v0.2.json). 실제 historical E/R forward의 rounded terms를 authoritative Ledger view와 exact grouped integer accumulation에 연결했다. 7/7 V8; 43 full inference and 52,503 exact coordinate comparisons, 24 seeded correction transitions. Cached/full replay의 숫자 상태 및 probability 일치, ordinary inference와 probability 최대 차이 5.55e-17, 기존 일반 inference 회귀 오차 0. 실제 inference-only audit이며 기존 train/AD 유지. Full view/term scan 및 oracle 검사를 매번 수행하므로 production cache speed, 전체 numerical accuracy, semantic recovery, 학습 효용/신규성을 주장하지 않는다. Node CI 후속 확인; M3 미종료.

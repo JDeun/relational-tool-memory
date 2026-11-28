@@ -59,7 +59,8 @@ function feature(T,W,cats){
 
 function pairSignature(T,f,j,k){return T.cat(f.e[j],f.e[k],T.had(f.e[j],f.e[k]));}
 
-function vectorForward(params,q,needGrad=true){
+function vectorForward(params,q,needGrad=true,audit=null){
+ ok(audit===null||(!needGrad&&q.y===null&&typeof audit.reduce==="function"),"exact audit is inference-only");
  validateParams(params);ok(q.support.length<=C.cap,"support cap");
  const p0=q.p0??[.2,.2,.2,.2,.2];ok(p0.length===5&&p0.every(v=>Number.isFinite(v)&&v>=.01)&&Math.abs(p0.reduce((a,b)=>a+b,0)-1)<1e-12,"prior");
  const T=new VectorTape(),W={};let off=0;for(const [name,n] of shapes){W[name]=T.c(params.slice(off,off+n));off+=n;}
@@ -67,23 +68,25 @@ function vectorForward(params,q,needGrad=true){
  const kq=T.tanh(T.plus(T.affine(W.Wk,F.x,C.M),T.affine(W.Wq,h,C.M,false)));
  const ready=F.mask.every(Boolean),rows=ready?q.support:[],sizes=new Map();
  for(const r of rows){ok(typeof r.g==="string"&&r.g.length>0,"group");sizes.set(r.g,(sizes.get(r.g)??0)+1);}
- const fs=rows.map(r=>{ok(r.y===null||Number.isInteger(r.y)&&r.y>=0&&r.y<C.Y,"label");const f=feature(T,W,r.x),o=T.c(Array.from({length:6},(_,j)=>Number(j===(r.y===null?5:r.y))));
-  return {f,u:T.cat(o,T.tanh(T.affine(W.Wu,T.cat(f.x,o),C.U))),k:T.tanh(T.affine(W.Wk,f.x,C.M)),w:1/sizes.get(r.g)};
+ const fs=rows.map((r,index)=>{ok(r.y===null||Number.isInteger(r.y)&&r.y>=0&&r.y<C.Y,"label");const f=feature(T,W,r.x),o=T.c(Array.from({length:6},(_,j)=>Number(j===(r.y===null?5:r.y))));
+  return {f,u:T.cat(o,T.tanh(T.affine(W.Wu,T.cat(f.x,o),C.U))),k:T.tanh(T.affine(W.Wk,f.x,C.M)),w:1/sizes.get(r.g),index,group:r.g};
  });
  const inv=T.c(1/Math.sqrt(C.M));
- let se=T.zero(C.M),ne=T.c(C.eps);
- for(const i of fs){const b=T.scale(T.exp(T.scale(T.dot(kq,i.k),inv)),T.c(i.w));se=T.plus(se,T.scale(i.u,b));ne=T.plus(ne,b);}
+ let se=T.zero(C.M),ne=T.c(C.eps);const eTerms=[];
+ for(const i of fs){const b=T.scale(T.exp(T.scale(T.dot(kq,i.k),inv)),T.c(i.w)),v=T.scale(i.u,b);se=T.plus(se,v);ne=T.plus(ne,b);if(audit)eTerms.push({index:i.index,group:i.group,term:[...v.v,b.v[0]]});}
+ if(audit){const t=audit.reduce(0,eTerms);ok(t.length===C.M+1&&finite(t)&&t[C.M]>=0,"audit E shape");se=T.c(t.slice(0,C.M));ne=T.plus(T.c(C.eps),T.c(t[C.M]));}
  const mE=T.divide(se,ne);
  let rr=T.zero(C.M),rn=T.c(C.eps),r=0;const masses=[];
  for(let j=0;j<C.J;j++)for(let k=j+1;k<C.J;k++,r++){
   const tq=pairSignature(T,F,j,k),gamma=T.plus(T.c(1),T.sigmoid(T.slice(W.scale,r,1)));
-  let S=T.zero(C.M),n=T.c(0);
+  let S=T.zero(C.M),n=T.c(0);const rTerms=[];
   for(const i of fs){
    if(!F.mask[j]||!F.mask[k]||!i.f.mask[j]||!i.f.mask[k])continue;
    const diff=T.minus(pairSignature(T,i.f,j,k),tq),dist=T.scale(T.dot(diff,diff),T.c(1/(3*C.d)));
    const a=T.scale(T.exp(T.scale(T.had(gamma,dist),T.c(-1))),T.c(i.w/C.P));
-   S=T.plus(S,T.scale(i.u,a));n=T.plus(n,a);
+   const v=T.scale(i.u,a);S=T.plus(S,v);n=T.plus(n,a);if(audit)rTerms.push({index:i.index,group:i.group,term:[...v.v,a.v[0]]});
   }
+  if(audit){const t=audit.reduce(r+1,rTerms);ok(t.length===C.M+1&&finite(t)&&t[C.M]>=0,"audit R shape");S=T.c(t.slice(0,C.M));n=T.c(t[C.M]);}
   masses.push(n.v[0]);const z=T.cat(T.divide(S,T.plus(n,T.c(C.eps))),T.log(T.plus(n,T.c(1))));
   const c=T.tanh(T.slice(W.slot,r*C.d,C.d)),kr=T.tanh(T.affine(W.Wc,c,C.M)),vr=T.tanh(T.affine(W.Wr,T.cat(c,z),C.M));
   const a=T.had(n,T.exp(T.scale(T.dot(kq,kr),inv)));rr=T.plus(rr,T.scale(vr,a));rn=T.plus(rn,a);
@@ -248,7 +251,7 @@ function run(S,dual){
  return {passed:tests.filter(t=>t.status==="PASS").length,failed:tests.filter(t=>t.status==="FAIL").length,tests,parameterCount:N,coordinateComparisons:coordinates,finiteDifferenceCoordinates:fdChecks,directionalComparisons:dirChecks,maxCoordinateGradientError:gradMax,maxObjectiveError:forwardMax,maxFiniteDifferenceError:fdMax,maxDirectionalError:dirMax,activeDataGradientBlocks:activeBlocks,saturationFixture,tanhSaturationFixture,optimizerFixture,scope:"Full-coordinate cross-check of two independent reverse derivative implementations (one on the historical forward graph; vector VJPs separately implemented), small fixed mathematical fixtures only. No training run, no M4 efficacy, no all-input proof."};
 }
 
-export {vectorForward,vectorObjective,C,N,VectorTape,projectedStep,stableSigmoid,stableSigmoidSlope,stableTanhSlope};
+export {vectorForward,vectorObjective,C,N,VectorTape,projectedStep,stableSigmoid,stableSigmoidSlope,stableTanhSlope,feature,pairSignature,validateParams,shapes,ok,finite};
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 
 // Execute only the known local historical mathematical witness body (no CLI test entry point).

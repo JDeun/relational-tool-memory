@@ -20,3 +20,10 @@
 ## 유한 대조군 후속 검증
 
 [math-comparators result](../research/results/math-comparators-v0.2.json): 12/12 V8, 9 layout 151,884 full reverse gradient coordinate comparisons (max absolute discrepancy 1.1102230246251565e-16), 78 finite differences, 2 generic oracle cases, 21 planner checks. [수학 계약](mathematical-comparators-v0.2.md). 이는 공정 비교 가능한 유한 계산 그래프와 work accounting의 검증이다. 실제 모델 학습·일반화 및 hardware cost 우위를 증명하지 않았다. CI 별도 확인. M3 미종료.
+
+
+대조군 독립 [Node 22 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46117542430)의 전체 11개 검증 step이 성공했다. [CI 기록](../research/results/math-comparators-v0.2-ci.json).
+
+## 실제 E/R 재생 후속 검증
+
+[neural replay 결과](../research/results/math-neural-replay-v0.2.json): 7/7 V8, 43 inference, 52,503 exact integer coordinate comparisons, 24 seeded corrections. 실제 rounded term의 cached/full-replay state 및 결과 확률 일치, ordinary reference와 확률 최대 차이 5.551115123125783e-17. [수학 계약](mathematical-neural-replay-v0.2.md). 별도 학습·정확도 실험·효용·전체 수치오차·production cache의 증거가 아니다. CI 후속 확인.

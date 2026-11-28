@@ -1,3 +1,4 @@
+import {pathToFileURL} from "node:url";
 // M3-G03 exact-dyadic aggregation witness; no neural training.
 const buf=new DataView(new ArrayBuffer(8)),U=2**-53,DELTA=Number.MIN_VALUE,MAX_ROWS=256,MAX_A=300;
 function check(ok,m){if(!ok)throw Error(m);}
@@ -156,4 +157,5 @@ function run(){
  const gamma3=3*U/(1-3*U);
  return {passed:tests.filter(x=>x.status==="PASS").length,failed:tests.filter(x=>x.status==="FAIL").length,tests,transitionChecks,fullShapeChecks,maxOrdinaryError,maxOracleBitLength,normalWorstCaseAggregateBound:gamma3*MAX_ROWS*MAX_A,scope:"Exact sum of rounded binary64 contribution terms; bounded aggregate rounding analysis only. Not exact real neural arithmetic, speed, full-network precision, or model learning."};
 }
-const result=run();console.log(JSON.stringify(result,null,2));if(result.failed)process.exitCode=1;
+export {units,roundUnits};
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const result=run();console.log(JSON.stringify(result,null,2));if(result.failed)process.exitCode=1;}
