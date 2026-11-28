@@ -90,3 +90,5 @@
 | B-013 | pre-query weighted cluster state, complete-cluster subset and correction | 6 publication/7,128 coordinates max diff=0; fresh direct read/state diff 3.47e-18 | partial cluster reject, full scan, no speed/acceptance guarantee |
 
 2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.7.md), [코드](../research/reference/math-parallel-pilot-v0.7.mjs), [초기 10/10](../research/results/math-parallel-pilot-v0.7-initial.json), [최종 13/13](../research/results/math-parallel-pilot-v0.7.json). 최초 실행 후 ledger/vocab/conditional info/missingness/expiry 검증 강화. V8 실제 실행. Node CI 후속 확인. M3 설계 미동결.
+
+2026-11-28 탐색 007 독립 실행: [Node 22 CI 46126097943](https://github.com/JDeun/relational-tool-memory/actions/runs/46126097943) completed/success, 전체 19 verification steps. [CI 기록](../research/results/math-parallel-pilot-v0.7-ci.json).

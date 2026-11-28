@@ -114,3 +114,8 @@ Read는 기존 MathLedger authoritative common view에서 query 자신의 declar
 초기 10/10 이후 ledger/vocab binding, raw/weighted missingness, conditional information chain, expiry union 경계를 강화했다. 최종 **13/13 V8**. 실제 Node CI는 후속 확인한다. 증거 정보량과 독립성의 distinction, fixed declared cluster weighting, 두 neural graph와 B의 cluster-safe read를 검증했다. 최종 비교 전에는 original group-only, cluster-only, cluster+information, reliability-only 및 정보 모형의 misspecification/unknown/dependence revision을 포함한 matched controls가 필요하다.
 
 미해결: 실제 independent cluster 및 learned reliability/conditional information의 식별, ambiguous/conflicting evidence와 policy updates, A R-specific utility, B latent slot lifecycle/동적 구조 발견, arbitrary partial cluster admission, actual matched compute/optimizer/data budget, G06 integration/retention, 선행 방법과의 신규성 및 G07–G09 종합 감사. 기존 A/B 수학 후보 및 explicit grammar/repair reference를 유지하며 어느 모델도 동결하지 않았다. **M3 진행 중, M4/M5/M6 차단.**
+
+
+## 독립 Node CI 확인
+
+[GitHub Actions run 46126097943](https://github.com/JDeun/relational-tool-memory/actions/runs/46126097943), commit `0eaed77f8daa789e68f9c8f958b950aa5dcefee6`, job `140920931101`: completed/success. 기존 18개 및 신규 Parallel information weighting and dependence-cluster neural memory를 포함한 19개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.7-ci.json). 고정 수학 fixture의 독립 실행 확인이며 실제 독립성 식별, 학습된 정보 가중치, fitting, LLM 실행, 성능 우위 또는 M3 완료의 증거는 아니다.

@@ -207,3 +207,8 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 22. 병렬 수학 탐색 007 (2026-11-28)
 
 [방법](parallel-mathematical-pilot-v0.7.md), [초기 10/10](../research/results/math-parallel-pilot-v0.7-initial.json), [최종 결과](../research/results/math-parallel-pilot-v0.7.json). 13/13 V8. Duplicate conditional I=0, conditionally independent toy sensor conditional I=.1463105; fixed source predictive JS vs surprise. A/B declared cluster weights and separate reliability/importance, baseline regression 1.73e-18, 24 FD max 1.65e-11. B 6 publication/7,128 coordinates equal, safe full cluster subset / partial reject, fresh direct read/state max diff 3.47e-18. Heterogeneous partial duplication and weighted missingness hide raw missing counterexamples. Source independence/true reliability/actual efficacy not established. Node CI follow-up. M3 not frozen.
+
+
+## 독립 Node CI 확인
+
+[GitHub Actions run 46126097943](https://github.com/JDeun/relational-tool-memory/actions/runs/46126097943), commit `0eaed77f8daa789e68f9c8f958b950aa5dcefee6`, job `140920931101`: completed/success. 기존 18개 및 신규 Parallel information weighting and dependence-cluster neural memory를 포함한 19개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.7-ci.json). 고정 수학 fixture의 독립 실행 확인이며 실제 독립성 식별, 학습된 정보 가중치, fitting, LLM 실행, 성능 우위 또는 M3 완료의 증거는 아니다.

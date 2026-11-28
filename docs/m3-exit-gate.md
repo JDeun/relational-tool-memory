@@ -95,3 +95,5 @@
 
 
 [병렬 탐색 007](parallel-mathematical-pilot-v0.7.md) T34–T36: conditional information chain과 duplicate counterexample, fixed ex-ante information/reliability/declared dependence-cluster weights의 mass bound 및 actual A/B graph derivatives, B safe complete-cluster union. 13/13 V8, 24 FD, 6 publication/7,128 coordinates. P17 automatic dependence/weight estimation과 G06 full gate, arbitrary admission 및 동적 구조 발견/효용/최종 동결은 미해결.
+
+병렬 탐색 007 [독립 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46126097943) 전체 19 step 성공. 두 설계 미동결, M3 종료 요구 유지.

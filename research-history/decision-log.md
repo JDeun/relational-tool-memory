@@ -73,3 +73,5 @@ D-037/D-038 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/act
 
 | D-039 | P17: conditional information과 surprisal/신뢰도/의존성 분리; declared cluster 및 fixed ex-ante JS weighting을 A/B 내부 graph 후보로 검증 | [탐색 007](../docs/parallel-mathematical-pilot-v0.7.md) T34–T35 | 13/13 V8, 정보 모형/신뢰도는 후보; dependence estimator 및 실제 learning 미검증 |
 | D-040 | B의 query-independent per-cluster state와 complete-cluster union read, partial cluster fail closed | [탐색 007](../docs/parallel-mathematical-pilot-v0.7.md) T36 | 6 publication/7,128 coordinate, old publication 보존. full scan/cost, arbitrary partial admission, G06 및 구조 학습 미완료 |
+
+D-039/D-040 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46126097943): 19개 검증 step 성공. 고정 가중치/cluster fixture이며 학습 또는 M3 완료 아님.
