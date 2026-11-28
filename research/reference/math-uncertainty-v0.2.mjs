@@ -1,3 +1,4 @@
+import {pathToFileURL} from "node:url";
 // M3-G06 statistical estimand and missing-outcome bounds. No model fitting.
 const C=5,MINP=1e-4;
 function check(v,m){if(!v)throw Error(m);}
@@ -132,4 +133,5 @@ function run(){
  const demo=partial([row("a","g1",0),row("b","g2",null)],.5);
  return {passed:tests.filter(x=>x.status==="PASS").length,failed:tests.filter(x=>x.status==="FAIL").length,tests,missingCompletions:completions,confidenceEnumerations:certCases,example:{observedRisk:demo.observedSelectiveRisk,fullRisk:demo.fullSelectiveRisk},scope:"Exact finite-label completion checks and finite multinomial checks of conditional bounds. Not RTM calibration, training or efficacy."};
 }
-const result=run();console.log(JSON.stringify(result,null,2));if(result.failed)process.exitCode=1;
+export {partial,certifyGrid};
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const result=run();console.log(JSON.stringify(result,null,2));if(result.failed)process.exitCode=1;}

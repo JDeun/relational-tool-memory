@@ -1,0 +1,159 @@
+{
+  "version": "0.3",
+  "base": "3ce23a058ab0478dfbc4c8b54e5cedeab2e0e4f2",
+  "execution": "V8 executed stored module bodies against pinned actual E/R, Ledger, structure and uncertainty code. Initial nine tests passed; added stricter frozen-registry/label-cutoff and group/encoding boundary tests before final run. Independent Node CI pending.",
+  "passed": 10,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "A actual high confidence head cannot override missing or low mass gate",
+      "status": "PASS"
+    },
+    {
+      "name": "B same ambiguous hypotheses can agree or disagree on outcomes",
+      "status": "PASS"
+    },
+    {
+      "name": "B admitted conjunction changes prediction using same view as A",
+      "status": "PASS"
+    },
+    {
+      "name": "B correction cannot silently retain inadmissible historical structure dependencies",
+      "status": "PASS"
+    },
+    {
+      "name": "B expired between consolidation and query rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "B current query group exclusion invalidates inherited structural state",
+      "status": "PASS"
+    },
+    {
+      "name": "B agreement is not a guarantee of correctness; wrong grammar witness",
+      "status": "PASS"
+    },
+    {
+      "name": "frozen A/B validation derives labels at later cutoff, accounts for full candidate family",
+      "status": "PASS"
+    },
+    {
+      "name": "frozen evaluator rejects substituted registries and declared cross-split group overlap",
+      "status": "PASS"
+    },
+    {
+      "name": "frozen evaluator rejects post-freeze changed training evidence",
+      "status": "PASS"
+    }
+  ],
+  "trackA": {
+    "known": {
+      "groups": 2,
+      "known": 2,
+      "missing": 0,
+      "fraction": 0
+    },
+    "unknown": [
+      "query_missing_or_oov"
+    ],
+    "allMissing": [
+      "insufficient_known_mass",
+      "missing_fraction"
+    ],
+    "confidence": 0.9723416154314616,
+    "validation": {
+      "groups": 2,
+      "alphaPerModel": 0.025,
+      "radius": 1.1264073214465788,
+      "thresholds": {
+        "A": null,
+        "B": null
+      },
+      "unknownLabels": 1
+    }
+  },
+  "trackB": {
+    "ambiguity": {
+      "agreement": {
+        "p": [
+          0.8,
+          0.05,
+          0.05,
+          0.05,
+          0.05
+        ],
+        "js": 0
+      },
+      "disagreement": {
+        "p": [
+          0.42500000000000004,
+          0.05,
+          0.05,
+          0.05,
+          0.42500000000000004
+        ],
+        "js": 0.3990147388199947,
+        "diameter": 0.75,
+        "reasons": [
+          "rule_disagreement"
+        ]
+      }
+    },
+    "compound": {
+      "p": [
+        0.7250000000000001,
+        0.05000000000000001,
+        0.05000000000000001,
+        0.05000000000000001,
+        0.12500000000000003
+      ],
+      "js": 0.16477686547332238,
+      "components": [
+        {
+          "id": "auth",
+          "weight": 0.10000000000000002
+        },
+        {
+          "id": "network",
+          "weight": 0.10000000000000002
+        },
+        {
+          "id": "and",
+          "weight": 0.8
+        }
+      ],
+      "rows": {
+        "groups": 4,
+        "known": 4,
+        "missing": 0,
+        "fraction": 0
+      }
+    },
+    "correction": {
+      "continuation": [
+        "inadmissible_structure_lineage"
+      ],
+      "freshEpoch": [
+        0.0529182879377432,
+        0.05,
+        0.05,
+        0.05,
+        0.7970817120622569
+      ],
+      "old": [
+        0.7250000000000001,
+        0.05000000000000001,
+        0.05000000000000001,
+        0.05000000000000001,
+        0.12500000000000003
+      ]
+    },
+    "wrongGrammar": {
+      "confidence": 0.8,
+      "actualConstructedClass": 4,
+      "js": 0
+    }
+  },
+  "pairedComparisons": 1,
+  "scope": "M3 fixed mathematical fixtures; actual A inference and B finite-grammar mixture, conservative structure lineage gate, conditional multi-model threshold accounting. Not trained calibration, efficacy, causal inference or final architecture."
+}

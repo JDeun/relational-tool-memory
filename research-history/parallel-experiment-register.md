@@ -29,3 +29,13 @@
 2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.2.md), [코드](../research/reference/math-parallel-pilot-v0.2.mjs), [초기 결과 9/10](../research/results/math-parallel-pilot-v0.2-initial.json), [최종 결과 11/11](../research/results/math-parallel-pilot-v0.2.json). 테스트 cutoff 오기 및 EXIT boundary 발견, 수정 내용 보존. Node CI 후속 확인. A/B 별도 수학 fixture이며 M4 성능 비교가 아니다.
 
 2026-11-28 탐색 002 독립 실행: [Node 22 CI 46122733542](https://github.com/JDeun/relational-tool-memory/actions/runs/46122733542) completed/success, 전체 14 verification steps. [CI 기록](../research/results/math-parallel-pilot-v0.2-ci.json).
+## 탐색 003
+
+| ID | 목적 | 결과 | 범위/해석 |
+| --- | --- | --- | --- |
+| A-007 | actual E/R prediction + support gate | max p=.9723416인데 known mass=0이면 reject | 고정 head fixture; 실제 calibration 아님 |
+| B-006 | hypothesis mixture 및 disagreement | agree .8 / J=0; disagree .425/.425 / J=.3990147; AND mixture .725 success | generalized score, causal posterior 아님; wrong agreement 반례 |
+| B-007 | structure lineage admission | correction/expiry/group exclusion에서 reject, 과거 재생 동일, fresh epoch 별도 | strict fail-closed, coverage/partial replay 과제 |
+| AB-002 | frozen model/registry/grid/label cutoff | 2 validation groups, alpha/model .025, radius 1.1264, 양쪽 reject-all | 조건부 통계 계약, 실제 모델 efficacy 아님 |
+
+2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.3.md), [코드](../research/reference/math-parallel-pilot-v0.3.mjs), [실행 결과](../research/results/math-parallel-pilot-v0.3.json). 초기 9/9 뒤 registry/label cutoff/cluster 경계 강화, 최종 10/10 V8. 독립 CI 후속 확인. 설계 미동결.

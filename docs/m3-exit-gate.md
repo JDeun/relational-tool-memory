@@ -72,3 +72,6 @@
 [병렬 탐색 002](parallel-mathematical-pilot-v0.2.md) T21/T22: A paired objective의 history-dependence 하한 및 counterexample, B bounded grammar ADD/RETIRE/REACTIVATE와 ordered replay, committedAt correction. 11/11 V8, 12 finite differences, 6 replay states. B의 새로운 변수/인과 발견 및 A의 R 학습 보장은 미해결. 별도 모델 fitting이나 M4 진입이 아니다.
 
 병렬 탐색 002 [독립 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46122733542)의 전체 14 step 성공. 양쪽 수학 동결/종료 조건은 유지한다.
+
+
+[병렬 탐색 003](parallel-mathematical-pilot-v0.3.md) T23–T25: 실제 A/B outcome read 및 pre-outcome gates, B inherited structure lineage의 current admissibility 반례 및 conservative rejection, frozen model/registry/grid/first-complete validation cutoff/conditional family-wise bound. 10/10 V8. G01/G06의 제한적 통합이며 actual independent groups, full artifact/source provenance, numerical confidence bound, matched budget 및 구조 갱신 정책의 최종 동결은 미해결. 양쪽 설계 미동결, M4 차단.

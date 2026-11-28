@@ -95,3 +95,8 @@ M3의 최종 동결은 A와 B의 명시된 in-scope 수학 blocker가 해결되�
 ## 7. 병렬 탐색 002
 
 [수학 탐색 002](parallel-mathematical-pilot-v0.2.md)에서 A의 paired memory-sensitive loss가 bypass를 구분하되 R 사용을 보장하지 않는 반례를 기록했다. B의 bounded finite grammar에서 관계 후보 추가/퇴역/재활성화를 수행하고 이전 관측을 재평가했다. 새로운 hidden variable, 실제 causal discovery 및 neural integration은 미완료. 공통 efficacy 실험 전 양쪽의 mathematical freeze를 유지한다.
+
+
+## 8. 병렬 탐색 003
+
+[수학 탐색 003](parallel-mathematical-pilot-v0.3.md)에서 A의 actual gate, B의 predictive mixture 및 outcome disagreement, path-dependent structure lineage의 기권 계약, fixed-family validation cutoff를 검증했다. B의 fresh epoch와 historical continuation을 별도 정책으로 취급한다. 새 관계 구조의 일반적 수정/정보량·독립성/표현력 및 양쪽 완결된 수학 설계는 아직 미완료.

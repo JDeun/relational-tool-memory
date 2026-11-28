@@ -50,3 +50,6 @@
 | D-030 | B 유한 공개 predicate grammar의 ADD/RETIRE/REACTIVATE와 ordered replay, actual committedAt validity 사용 | [탐색 002](../docs/parallel-mathematical-pilot-v0.2.md) T22 | 후보 정책, 초기 실패와 threshold 변경 보존. 새 변수·인과 발견 또는 posterior 아님; M3 미종료 |
 
 D-029/D-030 후속 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46122733542): 14개 검증 step 성공. 초기 실패 artifact 보존. M3 유지.
+
+| D-031 | A actual gate 및 B fixed predictive rule mixture/JS와 엄격한 structure path lineage read를 별도 검증 후보로 연결 | [탐색 003](../docs/parallel-mathematical-pilot-v0.3.md) T23–T25 | 현재 부적격 과거 구조 의존성이 있으면 기권. Fresh epoch는 별도 정책, 자동 partial invalidation 미구현 |
+| D-032 | 양쪽 fixed family의 frozen registry/parameter/grid, first-complete validation-label cutoff, conditional alpha 분배 | [탐색 003 §4](../docs/parallel-mathematical-pilot-v0.3.md#4-ab-002--불변-평가-artifact의-초기-계약과-family-wise-threshold-accounting) | 10/10 V8. fixture 설정이며 실제 독립 표본/학습/효용 검증 및 최종 동결 아님 |

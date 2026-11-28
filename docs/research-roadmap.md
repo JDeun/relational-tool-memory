@@ -45,3 +45,6 @@ M1/M2/M3는 상호 반복한다. 현재 [M3 수학 명세 v0.2](mathematical-des
 
 
 [병렬 탐색 002](parallel-mathematical-pilot-v0.2.md)에서 A의 paired NLL/margin 후보 및 E-only/zero-gradient 반례, B의 finite grammar 상태 전이와 실제 commit-clock validity 수정 계약을 검사했다. 다음은 G06 gate/frozen artifact, B score-to-prediction 및 dependence/representation 설계. 기존 종료 관문 유지.
+
+
+[병렬 탐색 003](parallel-mathematical-pilot-v0.3.md)에서 G06 actual A/B read/gate와 제한적 G01 freeze, B의 historical proposal lineage 위험을 확인했다. 다음은 B의 lineage-aware 구조 수정/정보량 및 표현 대안, A의 R-specific 학습 조건과 양쪽 통합 수학 감사. 기존 종료 관문 유지.

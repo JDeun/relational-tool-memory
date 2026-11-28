@@ -48,3 +48,5 @@ jobs:
         run: node research/reference/math-parallel-pilot-v0.1.mjs
       - name: Parallel memory-dependence and structure revision pilot
         run: node research/reference/math-parallel-pilot-v0.2.mjs
+      - name: Parallel predictive mixture and frozen abstention contracts
+        run: node research/reference/math-parallel-pilot-v0.3.mjs

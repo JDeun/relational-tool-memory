@@ -223,5 +223,5 @@ function run(){
  });
  return {passed:tests.filter(t=>t.status==="PASS").length,failed:tests.filter(t=>t.status==="FAIL").length,tests,trackA:ar,trackB:br,finiteDifferenceCoordinates:coordinates,maxGradientError:maxGradError,orderedReplayComparisons:replayed,scope:"M3 fixed mathematical fixtures. Paired objective and constructed feasible/bypass parameters, finite grammar structure proposal and ordered evidence replay. No fitting, causal inference, unknown variable discovery, held-out efficacy or M4."};
 }
-export {pairedObjective,StructureBank,replayStructure,run};
+export {pairedObjective,StructureBank,replayStructure,rowsAt,predicts,run};
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const result=run();console.log(JSON.stringify(result,null,2));if(result.failed)process.exitCode=1;}

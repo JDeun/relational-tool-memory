@@ -167,3 +167,7 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 독립 Node CI 확인
 
 [GitHub Actions run 46122733542](https://github.com/JDeun/relational-tool-memory/actions/runs/46122733542), commit `554f93c19032d395bac5891d472ce2b94305d28d`, job `140910549159`: completed/success. 기존 13개 및 신규 Parallel memory-dependence and structure revision pilot를 포함한 14개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.2-ci.json). 최초 실패 및 수정 전후 V8 결과를 보존한다. 실제 학습, 인과 발견, 효용 또는 M3 완료의 증거가 아니다.
+
+## 18. 병렬 수학 탐색 003 (2026-11-28)
+
+[방법](parallel-mathematical-pilot-v0.3.md), [결과](../research/results/math-parallel-pilot-v0.3.json). V8 10/10. Actual A prediction max confidence .97234인데 missing-only evidence는 reject. B finite grammar mixture: agreement JS=0, disagreement JS=.3990/TV=.75, compound mixture success=.725. Inadmissible historical structure lineage, expiry/group exclusion, wrong unanimous grammar counterexample. Frozen validation with two groups and one missing target rejects both models; alpha split .025 per model. Conditional bound, not calibration, hidden variable discovery or learning. Node CI 후속 확인; M3 미종료.
