@@ -52,3 +52,5 @@
 | B-009 | 실제 구조 적격성 read | 정정/철회/expiry 복구, stale/group exclusion 거부 | 전체 uncertainty/acceptance gate 아님 |
 
 2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.4.md), [코드](../research/reference/math-parallel-pilot-v0.4.mjs), [초기 5/8](../research/results/math-parallel-pilot-v0.4-initial.json), [최종 8/8](../research/results/math-parallel-pilot-v0.4.json). 필수 vocabulary ref 누락의 fixture 오류 수정, richer E witness 보완 및 structural admissibility 명칭 분리. V8 실제 실행, Node CI 후속 확인. 두 설계 미동결.
+
+2026-11-28 탐색 004 독립 실행: [Node 22 CI 46123886297](https://github.com/JDeun/relational-tool-memory/actions/runs/46123886297) completed/success, 전체 16 verification steps. [CI 기록](../research/results/math-parallel-pilot-v0.4-ci.json).

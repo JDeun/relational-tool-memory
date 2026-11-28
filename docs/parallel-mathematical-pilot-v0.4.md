@@ -101,3 +101,8 @@ RepairBank는 동일 Ledger에 bound되어, 실제로 만들어 보존한 pre-qu
 [실행 코드](../research/reference/math-parallel-pilot-v0.4.mjs), [최초 실행](../research/results/math-parallel-pilot-v0.4-initial.json), [최종 결과](../research/results/math-parallel-pilot-v0.4.json). 최초 5/8: 세 test에서 RepairBank constructor의 필수 vocabulary ref를 생략해 strict canonical invalid JSON 오류. 실제 fixture argument를 복구했으며 검증 규칙을 완화하지 않았다. 추가로 richer E witness를 두 target의 분리까지 명시하는 centered head로 보완하고 B read 상태명도 변경했다. 원래 실패 결과는 유지한다. 최종 V8 8/8, 8 projected replay comparisons 및 6 read boundary cases 기록. CI 후속 확인. 기존 탐색 module에는 필요한 functions와 fixture의 export만 추가했으며 함수 본체는 유지한다.
 
 A는 R의 조건부 신호와 일반 E-only의 반례를 확보했다. R 학습 목적, relation-specific generalization 및 실제 matched budget은 미확정. B는 제한된 explicit finite grammar에서 query-independent partial suffix repair를 구성했다. source/structure decision schedule/grammar provenance, valid-time/actual policy domain, model family 정보량과 dependence, latent/hybrid state, actual uncertainty gate, 고성능 cache, causal discovery 및 full joint architecture는 미해결. 이후 B의 evidence importance 및 dependence, A의 실제 R-specific evaluation/learning conditions, 공통 logical-math freeze와 선행연구 검토가 필요하다. **두 트랙은 아직 설계 미동결이며 M4는 차단된다.**
+
+
+## 독립 Node CI 확인
+
+[GitHub Actions run 46123886297](https://github.com/JDeun/relational-tool-memory/actions/runs/46123886297), commit `03ddb8e37df65084f69ef01cba7367be67d02278`, job `140914058809`: completed/success. 기존 15개 및 신규 Parallel relation specificity and projected structure repair를 포함한 16개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.4-ci.json). 최초 실패 결과를 보존한다. 고정 수학 fixture의 독립 실행 확인이며 실제 학습, 성능 우위, 전체 계보 제거, cache 가속 또는 M3 완료의 증거는 아니다.

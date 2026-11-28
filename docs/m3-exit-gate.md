@@ -80,3 +80,5 @@
 
 
 [병렬 탐색 004](parallel-mathematical-pilot-v0.4.md) T26–T27: 실제 E/R의 constrained representation collision과 richer E counterexample, current-revision projected ordered history의 unchanged-prefix reuse 및 suffix replay, actual structural-admissibility read. 8/8 V8. R-specific learning/efficacy, schedule/proposal lineage, full uncertainty gate 및 compute cost는 미해결. M3 미종료.
+
+병렬 탐색 004 [독립 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46123886297)의 전체 16 step 성공. 양쪽 설계의 종료/동결 요구는 유지한다.
