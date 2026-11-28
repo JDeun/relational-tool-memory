@@ -84,3 +84,11 @@ D-041/D-042 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/act
 Pilot 009: partial predictive lifecycle guard; 6/6 V8 fixtures, strict merge rejection and loose acceptance, finite-probe limits. See docs/parallel-mathematical-pilot-v0.9.md and research/results/math-parallel-pilot-v0.9.json. Probe admission and projected lifecycle integration pending; M3 unfrozen, no fitting.
 
 Pilot 010: local formation/compression/revision and sharp missing-label gain bounds, 6/6 constructed distribution fixtures. Pilot 009 CI success. See docs/parallel-mathematical-pilot-v0.10.md. Actual neural integration and authoritative scope/probes pending; M3 unfrozen.
+
+| ID | 결정 | 근거 | 상태/제한 |
+| --- | --- | --- | --- |
+| D-043 | dependency risk와 target/protected obligation을 별개로 유지하며 cluster 재정규화·합산 순서도 추적 | [탐색 011 T40](../docs/parallel-mathematical-pilot-v0.11.md) | dense read에서 모든 ready probe가 위험 범위에 포함될 수 있음; semantic locality 아님 |
+| D-044 | 고정 실제 neural memory/head endpoint의 TV 상한을 protected 검사에 연결 | [탐색 011 T41](../docs/parallel-mathematical-pilot-v0.11.md) | 실수 연산 정리 및 binary64 fixture; interval enclosure/미등록 query 보장 아님 |
+| D-045 | 필수 source correction 뒤 동일 corrected cohort에서 single proposal 및 first-complete validation labels를 평가 | [탐색 011 T42/계약](../docs/parallel-mathematical-pilot-v0.11.md) | local 20/20, 초기 실패 보존; selectedStructure만 기록하고 candidate operational publication은 후속 설계 |
+
+Pilot 009/010의 Node 22 CI를 각각 21/22 verification steps success로 확인했다. 탐색 011도 M3 수학 후보이며 원래 개념 v0.3, A/B 후보 및 기존 실패를 보존한다. 실제 fitting/LLM/효용 실험을 시작하지 않았다.

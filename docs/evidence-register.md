@@ -225,3 +225,15 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 Pilot 009: partial predictive lifecycle guard; 6/6 V8 fixtures, strict merge rejection and loose acceptance, finite-probe limits. See docs/parallel-mathematical-pilot-v0.9.md and research/results/math-parallel-pilot-v0.9.json. Probe admission and projected lifecycle integration pending; M3 unfrozen, no fitting.
 
 Pilot 010: local formation/compression/revision and sharp missing-label gain bounds, 6/6 constructed distribution fixtures. Pilot 009 CI success. See docs/parallel-mathematical-pilot-v0.10.md. Actual neural integration and authoritative scope/probes pending; M3 unfrozen.
+
+## 24. 병렬 수학 탐색 009/010 독립 CI 확인
+
+탐색 009: [run 46128685637](https://github.com/JDeun/relational-tool-memory/actions/runs/46128685637), source commit 54f6ad53e63a2262af76a76e47626ec5a27a864b, job 140928867721, 21 verification steps completed/success. [기록](../research/results/math-parallel-pilot-v0.9-ci.json).
+
+탐색 010: [run 46129193527](https://github.com/JDeun/relational-tool-memory/actions/runs/46129193527), source commit 1fc9bedf7cf669544ca7d5e6c06b4dea7d39a13f, job 140930422221, 22 verification steps completed/success. [기록](../research/results/math-parallel-pilot-v0.10-ci.json). 고정 fixture의 독립 실행이며 efficacy나 M3 종료 근거가 아니다.
+
+## 25. 병렬 수학 탐색 011 (2026-11-28)
+
+[명세 T40–T42](parallel-mathematical-pilot-v0.11.md), [초기 11/16](../research/results/math-parallel-pilot-v0.11-initial.json), [최종 20/20](../research/results/math-parallel-pilot-v0.11.json). Node v24.22.3에서 actual A/B dense influence, cluster normalization, numerical accumulation ordering, memory/head TV bounds 및 ledger-backed 단일 revision trial을 검증했다. 초기 fixture의 reserved-ID 오류를 수정했고 기존 계약을 완화하지 않았다. 독립 검토에서 찾은 revision rename→roundoff 경로도 보수적인 risk에 포함했다.
+
+실제 corrected baseline→2-to-1 merge의 protected TV=0.0001584869912, endpoint bound=0.0002191812765; strict revision 거절. 미관측 label gain interval=[-0.0001322685916,0.0001855019510]. 사전 지정한 loose compression에서는 gain=0.0102423385341로 diagnostic acceptance. 필수 correction과 과거 view는 거절 여부와 무관하게 유지된다. 임계값 보정, 인과·의미 국소성, 미등록 query 보존, candidate의 운영 적용 및 실제 성능을 입증하지 않는다. 독립 source-commit CI는 후속 기록한다.

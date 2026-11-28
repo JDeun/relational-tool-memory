@@ -109,3 +109,13 @@
 Pilot 009: partial predictive lifecycle guard; 6/6 V8 fixtures, strict merge rejection and loose acceptance, finite-probe limits. See docs/parallel-mathematical-pilot-v0.9.md and research/results/math-parallel-pilot-v0.9.json. Probe admission and projected lifecycle integration pending; M3 unfrozen, no fitting.
 
 Pilot 010: local formation/compression/revision and sharp missing-label gain bounds, 6/6 constructed distribution fixtures. Pilot 009 CI success. See docs/parallel-mathematical-pilot-v0.10.md. Actual neural integration and authoritative scope/probes pending; M3 unfrozen.
+
+## 탐색 011
+
+| ID | 목적 | 결과 | 범위/해석 |
+| --- | --- | --- | --- |
+| AB-011 | cluster closure, dense propagation 및 numerical order risk | rho=0 제거 시 sibling weight .5→1; 1-slot 수정이 distinct protected query에 전파; revision rename roundoff 추적 | write ownership은 prediction locality가 아님; risk와 실제 drift 구분 |
+| AB-012 | actual A/B memory→output bound | A/static-B/dynamic-B observed TV 약 .000449/.000451/.000450, endpoint bound 약 .000689/.000690/.000690 | fixed query/params, 실수 부등식의 binary64 실행; population guarantee 아님 |
+| B-017 | corrected same-cohort neural proposal와 label chronology | 2→1 strict revision 거절, loose compression 선택; cutoff 25→26→29, corrected baseline 및 historical view 보존 | 단일 객체·two-publication diagnostic; candidate adoption/reachability/통계적 선택 검증 남음 |
+
+2026-11-28: [명세](../docs/parallel-mathematical-pilot-v0.11.md), [코드](../research/reference/math-parallel-pilot-v0.11.mjs), [초기 11/16](../research/results/math-parallel-pilot-v0.11-initial.json), [최종 20/20](../research/results/math-parallel-pilot-v0.11.json). Node v24.22.3. 초기 reserved-ID fixture 오류와 수정 이유를 보존했다. 독립 검토에서 발견한 합산 순서의 수치 의존성도 추가했다. 학습/효용 실험 및 두 설계 동결 없음. Source-commit Node 22 CI는 후속 확인한다.

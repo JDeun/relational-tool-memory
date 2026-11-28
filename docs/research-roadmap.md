@@ -67,3 +67,9 @@ M1/M2/M3는 상호 반복한다. 현재 [M3 수학 명세 v0.2](mathematical-des
 Pilot 009: partial predictive lifecycle guard; 6/6 V8 fixtures, strict merge rejection and loose acceptance, finite-probe limits. See docs/parallel-mathematical-pilot-v0.9.md and research/results/math-parallel-pilot-v0.9.json. Probe admission and projected lifecycle integration pending; M3 unfrozen, no fitting.
 
 Pilot 010: local formation/compression/revision and sharp missing-label gain bounds, 6/6 constructed distribution fixtures. Pilot 009 CI success. See docs/parallel-mathematical-pilot-v0.10.md. Actual neural integration and authoritative scope/probes pending; M3 unfrozen.
+
+## 탐색 011 이후의 다음 M3 설계
+
+[탐색 011](parallel-mathematical-pilot-v0.11.md)은 dependency risk와 보존 의무를 분리하고, 실제 A/B 예측 변화의 유한 상한 및 corrected-cohort 단일 구조 제안을 연결했다. local 20/20. 선택 판정과 실제 persistent state 적용은 아직 별개다.
+
+다음 설계는 **수락된 partition의 publication과 이후 correction/replay 계약**이다. parent publication, 허용 split/merge 연산, 단조 slot identity, evidence/probe/label dependency 및 선택 이력을 함께 명시해야 한다. local membership validity를 lifecycle reachability와 혼동하지 않는다. 이어서 동일 probe의 반복·적응적 선택과 simultaneous uncertainty 조건을 통합하고, 정보·state·compute/훈련 예산 대조 및 P01–P23/선행연구 감사를 마친다. 모든 작업은 M3 내부이며 M4 dataset generation과 fitting은 기존 관문을 따른다.

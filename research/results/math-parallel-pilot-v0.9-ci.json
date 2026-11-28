@@ -1,0 +1,187 @@
+{
+  "repository": "JDeun/relational-tool-memory",
+  "pilot": "0.9",
+  "workflow": "Research contract tests",
+  "head_commit": "54f6ad53e63a2262af76a76e47626ec5a27a864b",
+  "run_id": 46128685637,
+  "url": "https://github.com/JDeun/relational-tool-memory/actions/runs/46128685637",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-11-28T09:03:48Z",
+  "updated_at": "2026-11-28T09:04:20Z",
+  "runtime": "Node 22 (workflow configuration)",
+  "verification_steps": 21,
+  "jobs": [
+    {
+      "id": 140928867721,
+      "name": "reference",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Evidence and relation contract",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Outcome and transfer contract",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Integrated reference",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Independent public API fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Exact arithmetic and mathematical witnesses",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Full-dimensional mathematical and gradient checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Full-coordinate reverse AD and projected optimization",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Mathematical admission and relational expressivity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Group estimands and uncertainty bounds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Exact dyadic aggregation and numerical replay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Finite comparators and matched compute budget",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Actual neural contribution and exact replay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Parallel A and B mathematical pilot",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Parallel memory-dependence and structure revision pilot",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Parallel predictive mixture and frozen abstention contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Parallel relation specificity and projected structure repair",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Parallel frozen-backbone bridge and information witnesses",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Parallel model-internal persistent neural memory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Parallel information weighting and dependence-cluster neural memory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Parallel bounded dynamic neural slot lifecycle and projected replay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Parallel predictive lifecycle guard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 47
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 48
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 49
+        }
+      ]
+    }
+  ],
+  "scope": "Independent execution of fixed mathematical witnesses. Does not establish training efficacy, semantic knowledge discovery, or M3 exit."
+}

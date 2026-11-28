@@ -64,3 +64,5 @@ jobs:
         run: node research/reference/math-parallel-pilot-v0.9.mjs
       - name: Parallel local revision and missing-label bounds
         run: node research/reference/math-parallel-pilot-v0.10.mjs
+      - name: Parallel neural dependency and scoped revision diagnostics
+        run: node research/reference/math-parallel-pilot-v0.11.mjs

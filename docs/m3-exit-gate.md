@@ -106,3 +106,15 @@
 Pilot 009: partial predictive lifecycle guard; 6/6 V8 fixtures, strict merge rejection and loose acceptance, finite-probe limits. See docs/parallel-mathematical-pilot-v0.9.md and research/results/math-parallel-pilot-v0.9.json. Probe admission and projected lifecycle integration pending; M3 unfrozen, no fitting.
 
 Pilot 010: local formation/compression/revision and sharp missing-label gain bounds, 6/6 constructed distribution fixtures. Pilot 009 CI success. See docs/parallel-mathematical-pilot-v0.10.md. Actual neural integration and authoritative scope/probes pending; M3 unfrozen.
+
+## 탐색 011의 관문 기여 — M3 미종료
+
+[탐색 011](parallel-mathematical-pilot-v0.11.md) T40–T42와 [실행 결과](../research/results/math-parallel-pilot-v0.11.json): local Node 24 고정 fixture 20/20. 기존 pilot 009/010 독립 Node 22 CI도 각각 21/22 verification steps 성공을 확인해 별도 기록했다.
+
+| 관문 | 이번에 추가한 근거 | 계속 남는 조건 |
+| --- | --- | --- |
+| G01/G03 | complete cohort 내부 획득, source 정정 후 두 번째 publication, validation probe의 단일 proposal/first-complete label cutoff, 과거 view 불변 | 일반 scope·신규 source, 외부 source/chronology 인증, 선택 구조의 후속 publication 및 replay |
+| G02/G03 | cluster 분모·binary64 합산 순서까지 포함한 의존성, actual A/B memory→head 유한 TV 부등식 | semantic locality, 모든 query/parameter의 수치 enclosure, 비용·정밀도 전체 감사 |
+| G04/G06 | 동일 corrected rows 위의 실제 neural gain/missing-label bound 및 protected obligation | 적응적 다중 제안/반복 probe 사용의 통계, calibrated threshold, population retention |
+
+정정 데이터 반영은 구조 제안의 수락과 독립이다. returned selectedStructure는 diagnostic 선택 기록이며 candidate를 persistent bank에 적용하는 전이는 미구현이다. 보호 probe는 dependency risk와 겹칠 수 있다. 이 고정 fixture 결과로 실제 학습/효용, 의미·인과 발견 또는 G01–G09 종료를 선언하지 않는다.
