@@ -1,0 +1,35 @@
+# RTM 연구 로드맵 및 종료 관문
+
+기준일: 2026-11-28. [개념 기준선 v0.3](concept-freeze-v0.3.md)과 [원문](../research-history/transcripts/2026-11-28-rtm.md)은 변경하지 않는다. 단계별 완료는 문서 작성량이 아니라 종료 관문으로 판정한다.
+
+GitHub 연결에서는 네이티브 Milestone 생성/조회가 지원되지 않아 우선 아래 **상위 추적 이슈**를 마일스톤의 논리적 대체물로 사용한다. 이것은 GitHub Milestones 객체가 생성되었다는 뜻이 아니다.
+
+| 단계 | 상태 | 추적 및 종료 관문 |
+| --- | --- | --- |
+| M0 Research Foundation | 완료(지정 대화 범위) | 원문 38개, 출처·귀속, 개념 기준선 v0.3 |
+| M1 Prior Art & Novelty | 진행 | [#1](https://github.com/JDeun/relational-tool-memory/issues/1): 원문·코드·수식 및 수정 연산 비교; 연구 질문의 차별 범위 또는 축소 결정 |
+| M2 Logical Formalization | 진행 | [#2](https://github.com/JDeun/relational-tool-memory/issues/2): P01~P23 추적, 정보 가용성과 사건/범위 계약 및 반례 |
+| M3 Mathematical Formalization | 진행 | [#3](https://github.com/JDeun/relational-tool-memory/issues/3): 가정이 명시된 수식, 연산 불변 조건, 검증 가능한 구현 계약 |
+| M4 Memory Proof of Concept | 대기 | [#4](https://github.com/JDeun/relational-tool-memory/issues/4): LLM 없는 합성 환경, 대조군, 고정 로그, 정정·전이, 비용; 단순 모델로 설명되면 축소 |
+| M5 Neural Memory Architecture | 대기 | [#5](https://github.com/JDeun/relational-tool-memory/issues/5): 학습 가능한 인코더와 관계 표현의 증분 효과 |
+| M6 LLM Integration | 대기 | [#6](https://github.com/JDeun/relational-tool-memory/issues/6): 동결 백본과 조건부 결합, 기존 능력·비용 검증 |
+| M7 Experimental Validation | 대기 | [#7](https://github.com/JDeun/relational-tool-memory/issues/7): 독립 holdout, 사전 정의한 지표·통계·동일 예산, 부정적 결과 포함 |
+| M8 Publication | 대기 | [#8](https://github.com/JDeun/relational-tool-memory/issues/8): 논문화, 재현 패키지, 주장 및 출처 감사 |
+
+M1/M2/M3는 상호 반복한다. M4의 본격 실험은 세 관문의 충족 이후에 진행한다. M4의 LLM 없는 검증이 성공해도 M5/M6의 신경망·LLM 실익을 보장하지 않는다. M4가 반증되면 복잡한 모델을 덧붙여 실패를 숨기지 않는다.
+
+## 현 작업 큐
+
+| 이슈 | 목적 | 상태 |
+| --- | --- | --- |
+| [#9](https://github.com/JDeun/relational-tool-memory/issues/9) | 근접 선행연구 및 belief revision / decremental aggregation 등 | 1차 비교 [문서](prior-art-audit-v0.1.md), 후속 검증 남음 |
+| [#10](https://github.com/JDeun/relational-tool-memory/issues/10) | 시간·출처·범위/관측 계약 | [추적성 감사](design-traceability-v0.1.md), [수정 후보](formalization-notes-v0.1.md) |
+| [#11](https://github.com/JDeun/relational-tool-memory/issues/11) | 관계 집계·반복 관측·replay 조건 | 수식 후보·반례 정의, 구현/검증 전 |
+| [#12](https://github.com/JDeun/relational-tool-memory/issues/12) | 불확실성·기능 전이·목표와 정책 분리 | 미충족 요구 명시, 후속 계약 필요 |
+| [#13](https://github.com/JDeun/relational-tool-memory/issues/13) | LLM 없이 검증할 최소 반증 실험 | M1~M3 종료 관문 대기 |
+
+이슈는 종료 증거가 있는 경우에만 닫는다. 각 결과 문서/커밋/PR을 추적 이슈에 링크한다. 실패한 가설, 범위 축소, 비교군 교체는 [결정 기록](../research-history/decision-log.md)에 보존한다.
+
+## 연구 근거의 계층
+
+원문 전사본(불변 보존) → 사고 리니지 → 개념 기준선 → 논리 계약 → 수식 후보 → 사전 실험 계획 → 측정 증거 → 연구 주장. 새 결정을 과거 발언에 소급하지 않는다. 구현을 시작할 때는 입력/출력과 불변조건, test와 출처를 먼저 기록한다.

@@ -66,3 +66,19 @@ P11의 [연결 저장소](https://github.com/PuppyKnightUniversity/ToolAtlas)는
 v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze-v0.3.md)은 S6을 우선한다. T30/T32/T38의 설계 원칙과 T34의 V0는 당시 어시스턴트 제안이며, 사용자 발상은 T04/T14/T16/T21/T23/T27/T31 등에 직접 연결한다. 논리·수학 초안의 사건 계약, 고정 관계 슬롯, 가산 집계, 텐서 차원 관계, 결합식, 손실식, 정정 평가와 실용 임계값은 이번에 만든 설계 후보다. 출처가 있는 과거 발언처럼 서술하지 않는다.
 
 문헌의 성능 수치는 저자 보고이며 RTM의 측정 결과가 아니다. 모든 ‘개선할 수 있다’는 문장은 별도 실험 전에는 가설이다.
+
+## 5. 후속 M1 1차 감사 (2026-11-28)
+
+[선행연구 감사 v0.1](prior-art-audit-v0.1.md)가 다음 접근 수준을 추가한다. 이전 P11/P12 및 다른 문헌의 접근 실패 기록은 당시 상태로 유지하되 ToolAtlas는 이후 HTML 접근에 성공했다.
+
+| ID | 출처 | 확인 범위 및 한계 |
+| --- | --- | --- |
+| P11+ | [ToolAtlas v1](https://arxiv.org/html/2607.11126v1) | §3.1~3.3 trace/capability/strategy, probe 및 traversal 확인. 연결 GitHub 재조회 404. 실행/재현 없음 |
+| P13 | [Engram v1](https://arxiv.org/html/2601.07372v1) | §2.1~2.4 및 식 1~5, [데모 코드 고정 SHA](https://github.com/deepseek-ai/Engram/tree/fb7f84a21f91223715394a33a1dc24bbfb7f788e) 정적 확인 |
+| P14 | [KATE v1](https://arxiv.org/html/2606.10875v1), [ACL](https://aclanthology.org/2026.findings-acl.710/) | §3.1.2/3.2.1, 식 3~5, 공식 초록 및 [코드 고정 SHA](https://github.com/hypasd-art/KATE/tree/7e9e184313980bf5346e63887c0f861f7ac9c4bc). 실행 없음 |
+| P15 | [Engram Adapter](https://aclanthology.org/2026.findings-emnlp.200/) | 공식 검색 초록; 본문 직접 접근 실패 |
+| P16 | [H-EPM](https://proceedings.mlr.press/v306/li26bn.html) | 공식 검색 초록; 본문 직접 접근 실패 |
+| P17 | [Nested Learning](https://proceedings.neurips.cc/paper_files/paper/2025/hash/4309616aaed8e848009bc4a7ef73b493-Abstract-Conference.html) | NeurIPS/arXiv 초록; HTML 방법 직접 접근 실패 |
+| P18 | [Pan CLS reviewed preprint v1](https://elifesciences.org/reviewed-preprints/112891v1) | 검색 결과에 노출된 Methods의 masked LoRA, consolidation, 평가 일부; 원문 직접 접근 실패. 전체 방법 감사 전 |
+
+이 기록에서 문헌의 P-ID는 v0.3의 설계 원칙 P01~P23과 다른 식별 체계다. 독립 재현이나 신규성 검증 완료를 주장하지 않는다.
