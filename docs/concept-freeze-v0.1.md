@@ -1,4 +1,6 @@
 # Relational Tool Memory — concept freeze v0.1
+
+> 역사적 스냅샷 (원문 복원 전). 현재 기준은 [v0.3](concept-freeze-v0.3.md)과 [원문 기반 사고 리니지](thought-lineage.md)이다. 아래 최초 재구성의 발상 순서·귀속을 최신 결론으로 사용하지 않는다.
 Date: 2026-11-28. Status: historical concept snapshot, not validated novelty or final algorithm.
 
 ## Provenance and thought lineage

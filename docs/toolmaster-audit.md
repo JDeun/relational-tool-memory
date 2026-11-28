@@ -1,5 +1,7 @@
 # ToolMaster와 RTM: 논문 및 공개 코드 분석
 
+> 역사적 위치: ToolMaster는 지정 대화 T07/T38에서 언급되었고 세션 종료 후 별도 요청으로 이 논문·코드 감사가 진행됐다. [원문과 사고 리니지](thought-lineage.md)를 참조한다. 아래 정적 검토 결과를 초기 발상 당시 독립 재현 결과로 소급하지 않는다.
+
 분석일: 2026-11-28. 대상: Gao 외, [Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction](https://arxiv.org/html/2601.12762v1), v1 (2026-01-19), 및 [공개 코드](https://github.com/NEUIR/ToolMaster/tree/3bd49c8290a1a139b1a12371826f2911afa422e0).
 
 상태: 방법·실험·해당 코드 경로의 정적 검토. 모델 학습이나 벤치마크를 직접 재현하지 않았다. 비교 상대인 RTM도 아직 설계다.
