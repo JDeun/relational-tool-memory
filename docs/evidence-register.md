@@ -216,3 +216,8 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 23. 병렬 수학 탐색 008 (2026-11-28)
 
 [방법](parallel-mathematical-pilot-v0.8.md), [첫 7/7](../research/results/math-parallel-pilot-v0.8-initial.json), [통합 실패 5/11](../research/results/math-parallel-pilot-v0.8-integration-failure.json), [최종 13/13](../research/results/math-parallel-pilot-v0.8.json). B-dynamic bounded partition and slot lifecycle, split D 1.281597→0, merge centroid identity, fixed partition 12 FD max 2.24e-11. Actual stored/direct read and four projected publications match; unprojected ordered replay 4 cases, same-cap different arrival partition. Geometry-equal merge changes probability max 2.9878e-5; mean embedding collision. ReferenceError fixed and failure preserved. Strict current full-view admission, 18,687 structurally used parameters; mass-normalization/efficiency and semantic learning not established. Node CI follow-up. M3 not frozen.
+
+
+## 독립 Node CI 확인
+
+[GitHub Actions run 46127850739](https://github.com/JDeun/relational-tool-memory/actions/runs/46127850739), commit `64dcdd3474c777ee766fb6f788f7ed257703efb0`, job `140926310641`: completed/success. 기존 19개 및 신규 Parallel bounded dynamic neural slot lifecycle and projected replay를 포함한 20개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.8-ci.json). 실제 학습/성능, 의미적 관계 발견, 계산 절감 또는 M3 완료의 증거는 아니다. 통합 실패와 geometric counterexample은 보존한다.

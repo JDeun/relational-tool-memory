@@ -121,3 +121,8 @@ A는 고정 관계의 inductive bias와 실제 fitting 조건이 남아 있다. 
 ## 6. 검증 및 실패 이력
 
 [코드](../research/reference/math-parallel-pilot-v0.8.mjs), [첫 7/7](../research/results/math-parallel-pilot-v0.8-initial.json), [통합 초기 5/11](../research/results/math-parallel-pilot-v0.8-integration-failure.json), [최종 13/13](../research/results/math-parallel-pilot-v0.8.json). 첫 lifecycle witness 후 actual writer/publication 분리 및 same-cap path counterexample, reachable split, weighted merge identity와 strict admission을 추가했다. integration refactor에서 active 변수가 relationGraph scope에 없어 6 test가 ReferenceError로 실패했다. reference를 structure.slots로 복구하고 malformed state 검증, geometry-equal prediction-changing merge를 추가했다. 검증 기준을 완화하지 않았고 실패 결과를 보존한다. v0.7에는 필요한 helper export만 추가했다. 최종 V8 13/13, independent Node CI 후속 확인. **학습 성능 실험 및 설계 동결 미착수.**
+
+
+## 독립 Node CI 확인
+
+[GitHub Actions run 46127850739](https://github.com/JDeun/relational-tool-memory/actions/runs/46127850739), commit `64dcdd3474c777ee766fb6f788f7ed257703efb0`, job `140926310641`: completed/success. 기존 19개 및 신규 Parallel bounded dynamic neural slot lifecycle and projected replay를 포함한 20개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.8-ci.json). 실제 학습/성능, 의미적 관계 발견, 계산 절감 또는 M3 완료의 증거는 아니다. 통합 실패와 geometric counterexample은 보존한다.

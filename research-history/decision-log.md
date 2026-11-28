@@ -78,3 +78,5 @@ D-039/D-040 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/act
 
 | D-041 | B-dynamic의 bounded active partition 및 geometric birth/split/merge/retire를 모델 내부 tensor 후보로 추가 | [탐색 008](../docs/parallel-mathematical-pilot-v0.8.md) T37–T38 | A/B-static 유지. 18,687 structurally used params, hard disjoint assignment scale 변경, semantic merge 안전성 반례. 최종 policy 아님 |
 | D-042 | actual pre-query dynamic tensor publication 및 current-revision projected ordered history, strict complete-view read | [탐색 008](../docs/parallel-mathematical-pilot-v0.8.md) T39 | 13/13 V8, failure 보존. Same-cap path dependence, no backdating, historical publication preserved. Schedule provenance/uncertainty/full cost 및 freeze 미완료 |
+
+D-041/D-042 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46127850739): 20개 검증 step 성공. Geometry-only 정책의 반례와 초기 통합 실패를 보존한다. M3 유지.
