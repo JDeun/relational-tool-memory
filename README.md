@@ -50,4 +50,4 @@ ToolMaster와 겹치는 탐색·자기수정·미지 도구 적응, ToolMem과 �
 그래프 DB, 자율 인과 발견, 능동적 실험 정책, 온라인 가중치 갱신은 V0 필수 조건이 아니다. 개념 동결은 연구 방향의 기록이며 구현·성능·신규성의 승인이 아니다.
 
 
-병렬 탐색 실험 001: [A의 퇴화 반례 및 B의 지속 상태·경쟁 가설](docs/parallel-mathematical-pilot-v0.1.md) — 7/7 fixed mathematical witnesses(V8). [실험 등록부](research-history/parallel-experiment-register.md). 기존 통계와 B1의 동등성 확인; 성능 실험 및 M4는 아직 시작하지 않는다.
+병렬 탐색 실험 001: [A의 퇴화 반례 및 B의 지속 상태·경쟁 가설](docs/parallel-mathematical-pilot-v0.1.md) — 7/7 fixed mathematical witnesses(V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46121968750)). [실험 등록부](research-history/parallel-experiment-register.md). 기존 통계와 B1의 동등성 확인; 성능 실험 및 M4는 아직 시작하지 않는다.

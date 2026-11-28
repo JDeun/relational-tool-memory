@@ -44,4 +44,4 @@
 
 이 기록은 개념 v0.3을 수정하지 않는다. 다음 버전에서는 승인/채택 여부, 근거 링크, 영향 받는 테스트를 추가한다.
 
-| D-028 | 두 트랙의 M3 탐색 001 실행 및 실험 등록부 도입; A 퇴화 반례와 B1 단순 persistent cell state의 통계 동등성을 기록 | [탐색 001](../docs/parallel-mathematical-pilot-v0.1.md), [등록부](parallel-experiment-register.md) | 7/7 V8. B2 fixed predictive rules는 후보이며 causal identification/structure discovery 아님. M4 차단 유지 |
+| D-028 | 두 트랙의 M3 탐색 001 실행 및 실험 등록부 도입; A 퇴화 반례와 B1 단순 persistent cell state의 통계 동등성을 기록 | [탐색 001](../docs/parallel-mathematical-pilot-v0.1.md), [등록부](parallel-experiment-register.md) | 7/7 V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46121968750). B2 fixed predictive rules는 후보이며 causal identification/structure discovery 아님. M4 차단 유지 |

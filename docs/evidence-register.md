@@ -153,3 +153,8 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 16. 병렬 수학 탐색 001 (2026-11-28)
 
 [방법](parallel-mathematical-pilot-v0.1.md), [등록부](../research-history/parallel-experiment-register.md), [V8 결과](../research/results/math-parallel-pilot-v0.1.json). 7/7 fixed fixture tests. 실제 A forward의 W_o=0과 embedding collapse 반례; B1 pre-query persistent bank / 16 actual statistical comparator comparisons / 6 snapshot transitions, B2 fixed score 재평가 및 동일 5 observations의 paired correction. B1 statistical equivalence를 독립 신규성으로 주장하지 않는다. fixed hypothesis score는 인과 posterior가 아니며 B의 구조 발견 미완료. 실제 fit/held-out 평가 없음. Node CI 후속 확인. 최초 adapter 오류 보존.
+
+
+## 독립 Node CI 확인
+
+[GitHub Actions run 46121968750](https://github.com/JDeun/relational-tool-memory/actions/runs/46121968750), commit `c59fb965ebcfc85ab466b9de3864adec748ab9b6`, job `140908230193`: completed/success. 기존 12개 및 신규 Parallel A and B mathematical pilot를 포함한 13개 검증 step 모두 success. [CI record](../research/results/math-parallel-pilot-v0.1-ci.json). 최초 V8 실행 결과를 보존한다. 이는 fixed mathematical fixture의 독립 실행이며 실제 모델 학습·효용·인과 식별·M3 완료의 증거가 아니다.

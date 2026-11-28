@@ -12,3 +12,5 @@
 | AB-001 | 동일 prefix/관측의 정정 | 5 common rows, 양쪽 변화 및 past unchanged | 예측 민감도 비교, 공정 성능 비교 아님 |
 
 2026-11-28: [방법 및 해석](../docs/parallel-mathematical-pilot-v0.1.md), [코드](../research/reference/math-parallel-pilot-v0.1.mjs), [실행 결과](../research/results/math-parallel-pilot-v0.1.json). V8 7/7. 초기 adapter duplicate identifier 오류 후 재실행; 검증 수식을 완화하지 않았다. Node CI 후속 확인. 기존 Track A 결과 및 초기 실패 기록을 삭제하지 않는다. M3 미종료.
+
+2026-11-28 독립 실행: [Node 22 CI 46121968750](https://github.com/JDeun/relational-tool-memory/actions/runs/46121968750) completed/success, 13 verification steps. [CI 기록](../research/results/math-parallel-pilot-v0.1-ci.json). 수학 fixture에 한정한다.

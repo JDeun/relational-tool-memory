@@ -94,3 +94,8 @@ cohort의 현재 유효 시간은 prefix 마지막 commit 시점이며 train obs
 [코드](../research/reference/math-parallel-pilot-v0.1.mjs), [실행 JSON](../research/results/math-parallel-pilot-v0.1.json), [실험 등록부](../research-history/parallel-experiment-register.md). 실제 V8에서 7/7 test groups, 기존 통계 comparator 대조 16개 및 6 snapshot transition을 검증했다. 최초 실행에서는 adapter의 중복 Old 선언 때문에 시작 전에 중단됐다. 이를 수정한 후 6/6, 추가 paired case 포함 최종 7/7로 통과했다. 이는 수학 fixture 실행이며 독립 Node CI 결과는 별도 기록한다.
 
 A의 memory bypass/embedding collapse는 확인된 수학적 한계, 발생 빈도나 학습 실패는 미검증. B1은 단순 persistent count와 동등한 반증 결과를 인정한다. B2는 고정 가설 점수의 제한적인 witness이며 구조 발견/신경망 지식 통합이 아니다. 다음 A는 G06 gate, frozen model/capture 및 학습 목적의 퇴화 대응 후보를 검토하고, B는 다양한 표현 대안·경쟁 가설/구조 제안과 evidence weighting의 수학 계약을 구체화한다. 양쪽 M3 종료 기준을 유지하며 M4 학습/held-out efficacy를 시작하지 않는다.
+
+
+## 독립 Node CI 확인
+
+[GitHub Actions run 46121968750](https://github.com/JDeun/relational-tool-memory/actions/runs/46121968750), commit `c59fb965ebcfc85ab466b9de3864adec748ab9b6`, job `140908230193`: completed/success. 기존 12개 및 신규 Parallel A and B mathematical pilot를 포함한 13개 검증 step 모두 success. [CI record](../research/results/math-parallel-pilot-v0.1-ci.json). 최초 V8 실행 결과를 보존한다. 이는 fixed mathematical fixture의 독립 실행이며 실제 모델 학습·효용·인과 식별·M3 완료의 증거가 아니다.
