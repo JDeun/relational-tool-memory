@@ -110,3 +110,8 @@ M3의 최종 동결은 A와 B의 명시된 in-scope 수학 blocker가 해결되�
 ## 10. 병렬 탐색 005
 
 [공통 동결 백본 계약](parallel-mathematical-pilot-v0.5.md)에서 A/B memory read를 동일 residual interface에 연결하는 제한 witness를 검증했다. B diagnostic map은 최종 neural 표현이 아니다. N-gram/LoRA를 backbone의 필요조건으로 두지 않으며 후보 checkpoint는 미동결. 실제 LLM 결합/학습은 후속 M6에 한정한다.
+
+
+## 11. 병렬 탐색 006: 내부 모델 경계 및 B neural 후보
+
+[내부 neural state 후보](parallel-mathematical-pilot-v0.6.md)는 B의 고정 명시 규칙/통계 reference와 별도인 학습 가능한 query-independent latent write/read graph다. 기존 A와 동일 19,002 parameter layout, 36×33 tensor state 및 fixed-cohort authoritative publication. 기존 명시적 가설/구조 수정의 논리 검증을 neural slot lifecycle 완료로 해석하지 않는다. 외장 DB 기반 reasoning이 최종 목표가 아니며 state/contributor lineage의 보존과 별도 backend 실행은 구분한다. Qwen4 출시 이후 checkpoint 접근성에 따라 실제 M6에서 backbone 재선정. 두 모델 미동결.

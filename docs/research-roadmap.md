@@ -54,3 +54,6 @@ M1/M2/M3는 상호 반복한다. 현재 [M3 수학 명세 v0.2](mathematical-des
 
 
 [병렬 탐색 005](parallel-mathematical-pilot-v0.5.md)에서 원래 frozen backbone 방향, M6 provisional 후보, 공통 bridge shape/retention/gradient/cache 경계와 P17 정보량 반례를 확인했다. M4 memory-only → M5 neural → M6 actual LLM 순서와 종료 관문을 유지한다. 실제 fitting/LLM 미착수.
+
+
+[병렬 탐색 006](parallel-mathematical-pilot-v0.6.md)에서 사용자의 model-internal adapter 목표를 명확화하고 B의 latent neural state 후보를 추가했다. A/B는 동일 parameter layout으로 비교 가능한 후보이나 fixed-cohort 제한 및 slot lifecycle/정보량/독립성/학습 효용 검토가 남았다. 최신 backbone은 M6에서 재검토한다. M3 종료 관문 유지.

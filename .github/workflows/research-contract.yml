@@ -54,3 +54,5 @@ jobs:
         run: node research/reference/math-parallel-pilot-v0.4.mjs
       - name: Parallel frozen-backbone bridge and information witnesses
         run: node research/reference/math-parallel-pilot-v0.5.mjs
+      - name: Parallel model-internal persistent neural memory
+        run: node research/reference/math-parallel-pilot-v0.6.mjs

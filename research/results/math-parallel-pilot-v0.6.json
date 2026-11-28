@@ -1,0 +1,124 @@
+{
+  "version": "0.6",
+  "base": "4315abe5259ee0609bcfed0b17f3c1ee050d833d",
+  "execution": "V8 executed pinned E/R primitives, Ledger and fixture functions with new differentiable persistent tensor graph. Independent Node CI pending.",
+  "passed": 8,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "full neural B shares A's parameter layout, writes bounded 36x33 tensors independent of query",
+      "status": "PASS"
+    },
+    {
+      "name": "B differentiates through writing and reading: 12 block coordinates and 4 directions",
+      "status": "PASS"
+    },
+    {
+      "name": "latent slot identity is not identifiable: simultaneous slot permutation preserves predictions",
+      "status": "PASS"
+    },
+    {
+      "name": "B empty and missing query memory-disabled identity",
+      "status": "PASS"
+    },
+    {
+      "name": "identical repetition within a group is invariant; new group increases evidence mass",
+      "status": "PASS"
+    },
+    {
+      "name": "authoritative pre-query neural bank, changed group reuse and fixed parameter historical replay",
+      "status": "PASS"
+    },
+    {
+      "name": "fixed-cohort tensor cannot be reused for excluded group or expiry",
+      "status": "PASS"
+    },
+    {
+      "name": "compressed total alone cannot recover deletion without contributor state",
+      "status": "PASS"
+    }
+  ],
+  "parameters": 19002,
+  "relationStateCoordinates": 1188,
+  "derivativeCoordinates": 12,
+  "maxDerivativeError": 2.5143998306511282e-11,
+  "directionalChecks": 4,
+  "maxDirectionError": 2.2743879696252023e-11,
+  "fullReplayComparisons": 6,
+  "fullReplayCoordinates": 7128,
+  "maxReadDiscrepancy": 0,
+  "cacheStats": [
+    {
+      "cutoff": 17,
+      "reused": 0,
+      "computed": 2,
+      "removed": 0
+    },
+    {
+      "cutoff": 18,
+      "reused": 2,
+      "computed": 0,
+      "removed": 0
+    },
+    {
+      "cutoff": 20,
+      "reused": 1,
+      "computed": 1,
+      "removed": 0
+    },
+    {
+      "cutoff": 22,
+      "reused": 2,
+      "computed": 1,
+      "removed": 0
+    },
+    {
+      "cutoff": 24,
+      "reused": 1,
+      "computed": 1,
+      "removed": 1
+    },
+    {
+      "cutoff": 26,
+      "reused": 1,
+      "computed": 0,
+      "removed": 1
+    }
+  ],
+  "slotSymmetry": {
+    "predictionDifference": 2.7755575615628914e-17,
+    "stateDifference": 0
+  },
+  "dependence": {
+    "sameGroupPredictionDifference": 0,
+    "splitGroupPredictionDifference": 0.0006474972508595245,
+    "massRatio": 2
+  },
+  "paired": {
+    "sameCommonRows": 2,
+    "A": [
+      0.28435804198924963,
+      0.2171370588985825,
+      0.1305322334471351,
+      0.1539178959916606,
+      0.21405476967337225
+    ],
+    "B": [
+      0.28423107801305136,
+      0.21669266728400263,
+      0.13048390326717915,
+      0.1542500721090906,
+      0.21434227932667624
+    ],
+    "correctedB": [
+      0.2842371959957986,
+      0.21670440212404574,
+      0.13048400272824076,
+      0.15423900938013232,
+      0.2143353897717826
+    ],
+    "change": 0.000011734840043103878,
+    "differentQueriesSameWrite": true
+  },
+  "scope": "M3 model-internal persistent latent tensor candidate and fixed-cohort publication witness. No training, LLM execution, dynamic slot birth, causal discovery, or deployment benchmark."
+}

@@ -87,3 +87,6 @@
 [병렬 탐색 005](parallel-mathematical-pilot-v0.5.md) T28–T30: A/B bounded bridge, conditional identity, KL bound, toy frozen-suffix derivative와 cache epoch dependency, surprisal vs conditional hypothesis information. 9/9 V8; 실제 LLM 및 B encoder/전체 P17, G07/G08/G09 미검증. M3 미종료.
 
 병렬 탐색 005 [독립 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46124472845)의 전체 17 step 성공. 양쪽 설계의 종료/동결 요구는 유지한다.
+
+
+[병렬 탐색 006](parallel-mathematical-pilot-v0.6.md) T31–T33: B neural query-independent bounded latent tensor write/read와 actual pre-query fixed-cohort publication/revision, gradient 및 slot permutation non-identifiability. 8/8 V8, 6 replay states/7,128 coordinates. 동일 19,002 parameter layout, P15/P16 dynamic structure, P17 independence, arbitrary query scope, actual training/LLM 및 두 설계의 최종 freeze는 미완료.

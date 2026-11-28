@@ -65,3 +65,6 @@ D-033/D-034 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/act
 | D-036 | A/B 공통 residual interface, retention/gradient/cache contract 및 P17 conditional information 반례 | [탐색 005](../docs/parallel-mathematical-pilot-v0.5.md) T28–T30 | 9/9 V8, toy suffix/recurrence만 검증, B diagnostic representation/전체 P17 및 실제 LLM 미검증 |
 
 D-035/D-036 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46124472845): 17개 검증 step 성공. 실제 LLM 미로드, M3 유지.
+
+| D-037 | 사용자 재확인: 모델 내부 trainable memory layer/state가 목표; external DB/rule engine inference를 최종 architecture로 간주하지 않음; 최신 공개 backbone은 M6에서 재선정 | [탐색 006 §1](../docs/parallel-mathematical-pilot-v0.6.md) | Qwen4 출시 확인, 소형 open Base 미확인; 모델 선택/학습 미확정 |
+| D-038 | B의 query-independent learned latent prototype state와 actual pre-query fixed-cohort publication을 별도 neural 후보로 검증 | [탐색 006](../docs/parallel-mathematical-pilot-v0.6.md) T31–T33 | 8/8 V8. 동일 A parameter layout, fixed slots/strict scope; P15/P16/P17 및 전체 설계 미완료 |

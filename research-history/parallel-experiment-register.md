@@ -67,3 +67,14 @@
 2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.5.md), [코드](../research/reference/math-parallel-pilot-v0.5.mjs), [결과](../research/results/math-parallel-pilot-v0.5.json). 9/9 V8. Node CI 후속 확인. 실제 backbone/학습 및 최종 설계 동결 미실행.
 
 2026-11-28 탐색 005 독립 실행: [Node 22 CI 46124472845](https://github.com/JDeun/relational-tool-memory/actions/runs/46124472845) completed/success, 전체 17 verification steps. [CI 기록](../research/results/math-parallel-pilot-v0.5-ci.json).
+
+## 탐색 006
+
+| ID | 목적 | 결과 | 범위/해석 |
+| --- | --- | --- | --- |
+| B-010 | 모델 내부 persistent neural write/read | 19,002 parameters, 36×33 state, query-independent write | B latent candidate, dynamic slot lifecycle 아님 |
+| B-011 | actual pre-query publication / correction | 6 replay states, 7,128 coords 일치, max p diff=0 | fixed cohort, full scan, structural admission only |
+| B-012 | differentiable write/read 및 비식별성 | 12 FD / 4 directions; slot permutation p diff≈2.78e-17 | 일부 fixture 미분 검증, slot 의미/학습 효용 미입증 |
+| AB-007 | same-group replication vs different-group | same-group p diff=0, split mass ratio=2 | true dependence와 information weighting 미해결 |
+
+2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.6.md), [코드](../research/reference/math-parallel-pilot-v0.6.mjs), [결과](../research/results/math-parallel-pilot-v0.6.json). V8 8/8. Qwen4 공식 출시 및 공개 checkpoint 후보 재검토; 실제 backbone 로드/학습 없음. Node CI 후속 확인. 두 설계 미동결.
