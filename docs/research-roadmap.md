@@ -18,6 +18,10 @@ GitHub 연결에서는 네이티브 Milestone 생성/조회가 지원되지 않�
 
 M1/M2/M3는 상호 반복한다. 현재 [M3 수학 명세 v0.2](mathematical-design-v0.2.md)와 [증명/반례 검증](mathematical-verification-v0.2.md)의 [종료 관문](m3-exit-gate.md)을 우선한다. [역미분·수치 최적화 보충](mathematical-optimization-v0.2.md)에서 full-coordinate AD 대조, 포화 도함수 및 projected optimizer 계약을 보강했다. [G01 admission](mathematical-admission-v0.2.md) 및 [G05 표현력](mathematical-expressivity-v0.2.md)에서 authoritative capture→tensor 경로와 generic set inclusion/parameter 비교를 정식화했다. [G03 수치 집계](mathematical-numerical-v0.2.md), [G06 불확실성](mathematical-uncertainty-v0.2.md) 및 [검증 현황](verification-status-v0.2.md)을 추가했다. [G04/G05 유한 대조군](mathematical-comparators-v0.2.md)의 역미분/parameter/compute proxy/optimizer accounting을 검증했다. [실제 neural replay](mathematical-neural-replay-v0.2.md)에서 G03 실제 E/R term과 exact grouped state를 연결했다. 수학 설계를 완결·검토·동결하기 전 M4로 이동하지 않는다. V8 수학 witness 통과는 학습/효용 검증 완료가 아니다. M4의 본격 실험은 세 관문의 충족 이후에 진행한다. M4의 LLM 없는 검증이 성공해도 M5/M6의 신경망·LLM 실익을 보장하지 않는다. M4가 반증되면 복잡한 모델을 덧붙여 실패를 숨기지 않는다.
 
+## 병렬 연구 트랙
+
+[병렬 연구 계획](parallel-research-tracks-v0.1.md): Track A [#14](https://github.com/JDeun/relational-tool-memory/issues/14)는 기존 v0.2 및 검증 기록을 계승하고, Track B [#15](https://github.com/JDeun/relational-tool-memory/issues/15)는 개념 v0.3에 따른 지속적 관계 지식·가설/구조 수정의 독립 정식화를 진행한다. 두 트랙은 #1~#3의 공동 관문 및 #9~#12의 공유 계약을 사용한다. M4 이전 양쪽의 수학적 범위와 공정 비교 가능성을 검토하고 명시적 동결 또는 범위 조정 결정을 기록한다. Git 장기 브랜치 분리나 학습 실행을 의미하지 않는다.
+
 ## 현 작업 큐
 
 | 이슈 | 목적 | 상태 |
@@ -26,7 +30,9 @@ M1/M2/M3는 상호 반복한다. 현재 [M3 수학 명세 v0.2](mathematical-des
 | [#10](https://github.com/JDeun/relational-tool-memory/issues/10) | 시간·출처·범위/관측 계약 | [v0.2 계약](evidence-contract-v0.2.md), 제한적 참조 검증 통과; [통합 참조](integrated-memory-v0.1.md)에서 registry·capture·namespace·in-memory 검증; 실제 source/assessment/persistence 남음 |
 | [#11](https://github.com/JDeun/relational-tool-memory/issues/11) | 관계 집계·반복 관측·replay 조건 | [v0.2 group delta](relation-revision-v0.2.md), 32 tests/2,000 transitions 통과; [통합 group delta](integrated-memory-v0.1.md) 240 전이 통과; [Node CI 성공](https://github.com/JDeun/relational-tool-memory/actions/runs/46113643278); 규모·정밀도 경계 및 실제 모델 남음 |
 | [#12](https://github.com/JDeun/relational-tool-memory/issues/12) | 불확실성·기능 전이·목표와 정책 분리 | [기능 전이 계약 v0.1](functional-transfer-v0.1.md), 47개 합성 fixture 통과; [통합 참조](integrated-memory-v0.1.md)에서 다행동/다목표 순위 반전 검증; 실제 generator, split, preregistration 남음 |
-| [#13](https://github.com/JDeun/relational-tool-memory/issues/13) | LLM 없이 검증할 최소 반증 실험 | M1~M3 종료 관문 대기 |
+| [#13](https://github.com/JDeun/relational-tool-memory/issues/13) | 양쪽 트랙의 LLM 없는 최소 반증 실험 사전 등록 | M1~M3 종료 관문 대기 |
+| [#14](https://github.com/JDeun/relational-tool-memory/issues/14) | Track A: query-conditioned 관계 메모리 | 기존 v0.2 검증 지속 |
+| [#15](https://github.com/JDeun/relational-tool-memory/issues/15) | Track B: 지속적 관계 지식, 가설·구조 수정 | 논리·수학 정식화 착수 전; [공통 계약](parallel-research-tracks-v0.1.md) 정의 |
 
 이슈는 종료 증거가 있는 경우에만 닫는다. 각 결과 문서/커밋/PR을 추적 이슈에 링크한다. 실패한 가설, 범위 축소, 비교군 교체는 [결정 기록](../research-history/decision-log.md)에 보존한다.
 

@@ -145,3 +145,7 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 독립 Node CI 후속 확인
 
 [GitHub Actions run 46120756466](https://github.com/JDeun/relational-tool-memory/actions/runs/46120756466), 검증 대상 commit `910cbca65b3dfcca0144d631ce9c877cad11efc0`, job `140904509733`: completed/success. 기존 11개 및 신규 Actual neural contribution and exact replay를 포함한 12개 검증 step 모두 성공. [CI 기록](../research/results/math-neural-replay-v0.2-ci.json). 최초 standalone 실패와 V8 재검증 기록은 별도 보존했다. 이 확인은 동일 구현의 독립 Node 22 실행 성공이며 M3 전체 완료, model fitting, semantic recovery 또는 cache acceleration의 증거가 아니다.
+
+## 15. 병렬 연구 결정 (2026-11-28)
+
+[Track A/B 공통 계획](parallel-research-tracks-v0.1.md)은 후속 사용자 방향을 연구 관리에 반영한 기록이다. A의 기준은 commit `5b44c7040fc6e22e3e48a4c763f8c789beaf4567` 및 기존 검증 결과이며 B의 목표 출처는 concept v0.3 및 thought-lineage. B의 상태 갱신 인터페이스는 이번 제안이며 원문에 확정된 알고리즘이 아니다. 새 수치 증거·학습·효용 결과는 없으며 M1~M3의 종료 요구를 유지한다.

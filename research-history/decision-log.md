@@ -40,4 +40,6 @@
 
 | D-026 | 실제 E/R rounded contribution을 inference-only exact group replay에 연결; cache dependency에 parameter 내용 및 registry revision을 포함 | [neural replay](../docs/mathematical-neural-replay-v0.2.md) | 43 inference/52,503 좌표/7 fixture groups V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46120756466) 통과. 기존 학습 AD 및 개념 보존; production cache 최적화 및 전체 numerical bound 미검증. M4 금지 |
 
+| D-027 | 사용자 방향에 따라 기존 query-conditioned A와 원래 개념 기반 persistent relation B를 병렬 검증 | [공통 계약](../docs/parallel-research-tracks-v0.1.md), [#14](https://github.com/JDeun/relational-tool-memory/issues/14), [#15](https://github.com/JDeun/relational-tool-memory/issues/15) | 연구 관리 결정. B 수식은 인터페이스 후보, 구체 구조/갱신 및 결과 미확정. 기존 v0.2·원문 보존. M4 차단 유지 |
+
 이 기록은 개념 v0.3을 수정하지 않는다. 다음 버전에서는 승인/채택 여부, 근거 링크, 영향 받는 테스트를 추가한다.

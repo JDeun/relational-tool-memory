@@ -4,6 +4,10 @@
 
 기준 명세: [mathematical-design-v0.2](mathematical-design-v0.2.md), [mathematical-verification-v0.2](mathematical-verification-v0.2.md). 상태: **수학 명세 검토 중. M3 미종료, M4 차단.**
 
+## 병렬 검증의 범위
+
+사용자의 후속 방향에 따라 [Track A/B 계획](parallel-research-tracks-v0.1.md)을 기록한다. 아래 G01~G09는 기존 v0.2 Track A의 검증 근거를 계속 관리하며 Track B의 신규 구조 검증을 대체하지 않는다. #14와 #15를 별도 추적하고 #3 전체 종료 전 양쪽의 in-scope 수학·논리 계약, 공통 비교 및 명시적 범위 결정을 감사한다. Track B의 수학적 후보가 아직 확정되지 않았으므로 완료로 표시하지 않는다. 기존 G01~G09의 요구 수준을 낮추지 않는다.
+
 ## 1. 종료 요구사항
 
 | ID | 필수 종료 조건 | 현재 증거 / 상태 |
