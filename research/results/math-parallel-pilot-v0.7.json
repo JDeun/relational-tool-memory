@@ -1,0 +1,158 @@
+{
+  "version": "0.7",
+  "base": "f42aff3db11829fca6f2cd4c3a175bce7955365a",
+  "execution": "V8 ran actual serialized weighted graph with pinned A/B/Ledger primitives; initial 10/10, strengthened vocabulary/ledger bindings, raw vs weighted missingness, exact conditional information and validity subset tests. Independent Node CI pending.",
+  "passed": 13,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "P17 expected distinguishing information differs from surprisal and remains bounded",
+      "status": "PASS"
+    },
+    {
+      "name": "conditional information distinguishes exact duplicate from conditionally independent sensor",
+      "status": "PASS"
+    },
+    {
+      "name": "cluster cap, reliability attenuation, missing kept in denominator and invalid metadata rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "weighted missing fraction cannot replace raw missingness and clusters are not sample size",
+      "status": "PASS"
+    },
+    {
+      "name": "uniform declared independent clusters recover historical A/B predictions and gradients",
+      "status": "PASS"
+    },
+    {
+      "name": "both actual weighted graphs differentiate through E/R and persistent B writer",
+      "status": "PASS"
+    },
+    {
+      "name": "same declared dependence cluster prevents duplicated homogeneous retry inflation in both models",
+      "status": "PASS"
+    },
+    {
+      "name": "partial duplication of heterogeneous cluster still changes mean; no independence estimator claim",
+      "status": "PASS"
+    },
+    {
+      "name": "zero reliability cannot force memory use and information does not change with label",
+      "status": "PASS"
+    },
+    {
+      "name": "predeclared metadata immutable, complete and bound before captures",
+      "status": "PASS"
+    },
+    {
+      "name": "persistent weighted B publication, correction/withdrawal and cluster-safe subset agree with fresh oracle",
+      "status": "PASS"
+    },
+    {
+      "name": "fixed state safely excludes expired whole cluster but rejects expired partial cluster",
+      "status": "PASS"
+    },
+    {
+      "name": "partial cluster via original group exclusion is rejected, not silently renormalized",
+      "status": "PASS"
+    }
+  ],
+  "metrics": {
+    "info": {
+      "identicalRareInformation": 0,
+      "identicalRareSurprisal": 4.605170185988091,
+      "disagreement": 0.39901473881999494,
+      "normalizedFactor": 0.6817424387029087
+    },
+    "conditional": {
+      "duplicate": {
+        "I1": 0.3680642071684971,
+        "I12": 0.3680642071684971,
+        "I2given1": 0
+      },
+      "conditionallyIndependent": {
+        "I1": 0.3680642071684971,
+        "I12": 0.5143747205871431,
+        "I2given1": 0.14631051341864582
+      }
+    },
+    "mass": {
+      "total": 0.575,
+      "known": 0.325,
+      "missing": 0.25,
+      "clusters": 2
+    },
+    "missingCounterexample": {
+      "raw": 0.5,
+      "weighted": 0
+    },
+    "repeat": {
+      "A": {
+        "sameClusterDifference": 0,
+        "separateClusterDifference": 0.00009105599034059386
+      },
+      "B": {
+        "sameClusterDifference": 0,
+        "separateClusterDifference": 0.00007295803479956398
+      }
+    },
+    "heterogeneousStateChange": 0.0030781364157758916,
+    "revision": {
+      "timeline": [
+        {
+          "cutoff": 17,
+          "reused": 0,
+          "computed": 2,
+          "removed": 0,
+          "mass": 0.5
+        },
+        {
+          "cutoff": 19,
+          "reused": 2,
+          "computed": 1,
+          "removed": 0,
+          "mass": 1.1817424387029087
+        },
+        {
+          "cutoff": 21,
+          "reused": 2,
+          "computed": 1,
+          "removed": 0,
+          "mass": 1.1817424387029087
+        },
+        {
+          "cutoff": 23,
+          "reused": 2,
+          "computed": 1,
+          "removed": 0,
+          "mass": 1.1817424387029087
+        },
+        {
+          "cutoff": 25,
+          "reused": 2,
+          "computed": 1,
+          "removed": 0,
+          "mass": 1.1817424387029087
+        },
+        {
+          "cutoff": 26,
+          "reused": 3,
+          "computed": 0,
+          "removed": 0,
+          "mass": 1.1817424387029087
+        }
+      ],
+      "correctionProbabilityChange": 0.00011483521540184283,
+      "wholeClusterExcluded": 1
+    }
+  },
+  "finiteDifferenceCoordinates": 24,
+  "maxFiniteDifferenceError": 1.6533514141103822e-11,
+  "baselineMaxProbabilityOrGradientDifference": 1.734723475976807e-18,
+  "publicationComparisons": 6,
+  "publicationCoordinates": 7128,
+  "maxPublicationDiscrepancy": 0,
+  "maxReadDiscrepancy": 3.469446951953614e-18,
+  "scope": "M3 declared dependence-cluster and fixed ex-ante predictive-information weighting of actual A/B tensor graphs; no learned reliability, automatic dependence identification, training, LLM integration, or efficacy."
+}

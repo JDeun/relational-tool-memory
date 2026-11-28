@@ -56,3 +56,5 @@ jobs:
         run: node research/reference/math-parallel-pilot-v0.5.mjs
       - name: Parallel model-internal persistent neural memory
         run: node research/reference/math-parallel-pilot-v0.6.mjs
+      - name: Parallel information weighting and dependence-cluster neural memory
+        run: node research/reference/math-parallel-pilot-v0.7.mjs

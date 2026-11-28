@@ -230,5 +230,5 @@ function run(){
  });
  return {passed:tests.filter(t=>t.status==="PASS").length,failed:tests.filter(t=>t.status==="FAIL").length,tests,parameters:M.N,relationStateCoordinates:1188,derivativeCoordinates:derivatives,maxDerivativeError:maxDerivative,directionalChecks:directions,maxDirectionError:maxDirection,fullReplayComparisons:replays,fullReplayCoordinates:coords,maxReadDiscrepancy:maxRead,cacheStats,slotSymmetry,dependence,paired,scope:"M3 model-internal persistent latent tensor candidate and fixed-cohort publication witness. No training, LLM execution, dynamic slot birth, causal discovery, or deployment benchmark."};
 }
-export {neuralB,PersistentNeuralBank,run};
+export {neuralB,PersistentNeuralBank,cohort,weights,encodeRow,prototypes,run};
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const result=run();console.log(JSON.stringify(result,null,2));if(result.failed)process.exitCode=1;}

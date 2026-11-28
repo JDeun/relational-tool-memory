@@ -66,3 +66,6 @@ ToolMaster와 겹치는 탐색·자기수정·미지 도구 적응, ToolMem과 �
 
 
 병렬 탐색 006: [모델 내부 지속 관계 텐서 및 백본 경계](docs/parallel-mathematical-pilot-v0.6.md) — 8/8 V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46125194040). Qwen4 출시 및 공개 소형 checkpoint 여부 재검토; 실제 M6 시점 재선정. B neural prototype write/read, 36×33 query-independent relation state, 6 replay states, 12 block derivatives/4 directions. 외장 DB/규칙엔진이 핵심 모델 아키텍처 아님. 실제 학습·LLM 결합·설계 동결 미실행.
+
+
+병렬 탐색 007: [정보량·신뢰도·의존성 및 내부 tensor 갱신](docs/parallel-mathematical-pilot-v0.7.md) — 13/13 V8. A/B 공통 declared-cluster weight, conditional information/중복 반례, 24 FD, B cluster-safe publication/read. 실제 independent groups, learned weighting, 학습/효용 및 설계 동결 미검증.

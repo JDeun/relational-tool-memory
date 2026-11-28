@@ -115,3 +115,8 @@ M3의 최종 동결은 A와 B의 명시된 in-scope 수학 blocker가 해결되�
 ## 11. 병렬 탐색 006: 내부 모델 경계 및 B neural 후보
 
 [내부 neural state 후보](parallel-mathematical-pilot-v0.6.md)는 B의 고정 명시 규칙/통계 reference와 별도인 학습 가능한 query-independent latent write/read graph다. 기존 A와 동일 19,002 parameter layout, 36×33 tensor state 및 fixed-cohort authoritative publication. 기존 명시적 가설/구조 수정의 논리 검증을 neural slot lifecycle 완료로 해석하지 않는다. 외장 DB 기반 reasoning이 최종 목표가 아니며 state/contributor lineage의 보존과 별도 backend 실행은 구분한다. Qwen4 출시 이후 checkpoint 접근성에 따라 실제 M6에서 backbone 재선정. 두 모델 미동결.
+
+
+## 12. 병렬 탐색 007: P17과 공통 neural weighting
+
+[정보량 및 클러스터 갱신](parallel-mathematical-pilot-v0.7.md)에서 A/B 공통 fixed weighting을 별도 검증했다. 동일 cluster 내 homogeneous repeat invariant, partial heterogeneous duplicate 및 raw-vs-weighted missingness 반례를 기록했다. B는 complete-cluster union에서 query-independent stored tensor subset을 사용할 수 있으며 partial cluster는 거부한다. 실제 dependence estimator/학습된 중요도, 구조 발견, G06, 공정 비용 및 설계 동결 미완료. 기존 후보 보존.

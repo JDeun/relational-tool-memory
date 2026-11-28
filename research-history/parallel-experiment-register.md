@@ -80,3 +80,13 @@
 2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.6.md), [코드](../research/reference/math-parallel-pilot-v0.6.mjs), [결과](../research/results/math-parallel-pilot-v0.6.json). V8 8/8. Qwen4 공식 출시 및 공개 checkpoint 후보 재검토; 실제 backbone 로드/학습 없음. Node CI 후속 확인. 두 설계 미동결.
 
 2026-11-28 탐색 006 독립 실행: [Node 22 CI 46125194040](https://github.com/JDeun/relational-tool-memory/actions/runs/46125194040) completed/success, 전체 18 verification steps. [CI 기록](../research/results/math-parallel-pilot-v0.6-ci.json).
+
+## 탐색 007
+
+| ID | 목적 | 결과 | 범위/해석 |
+| --- | --- | --- | --- |
+| AB-008 | P17 conditional information vs duplicate/surprisal | duplicate I2=0, conditional independent I2=.1463105 | toy declared joint law, 실제 independence 미식별 |
+| AB-009 | fixed declared dependence-cluster/importance/reliability weighting | A/B same-cluster homogeneous duplication p diff=0; 24 FD max 1.65e-11 | partial heterogeneous replication 변화, false partition/weighted missingness 반례; no fitting |
+| B-013 | pre-query weighted cluster state, complete-cluster subset and correction | 6 publication/7,128 coordinates max diff=0; fresh direct read/state diff 3.47e-18 | partial cluster reject, full scan, no speed/acceptance guarantee |
+
+2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.7.md), [코드](../research/reference/math-parallel-pilot-v0.7.mjs), [초기 10/10](../research/results/math-parallel-pilot-v0.7-initial.json), [최종 13/13](../research/results/math-parallel-pilot-v0.7.json). 최초 실행 후 ledger/vocab/conditional info/missingness/expiry 검증 강화. V8 실제 실행. Node CI 후속 확인. M3 설계 미동결.

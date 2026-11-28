@@ -70,3 +70,6 @@ D-035/D-036 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/act
 | D-038 | B의 query-independent learned latent prototype state와 actual pre-query fixed-cohort publication을 별도 neural 후보로 검증 | [탐색 006](../docs/parallel-mathematical-pilot-v0.6.md) T31–T33 | 8/8 V8. 동일 A parameter layout, fixed slots/strict scope; P15/P16/P17 및 전체 설계 미완료 |
 
 D-037/D-038 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46125194040): 18개 검증 step 성공. 내부 neural 후보의 수학 fixture이며 실제 학습/LLM/동결 없음.
+
+| D-039 | P17: conditional information과 surprisal/신뢰도/의존성 분리; declared cluster 및 fixed ex-ante JS weighting을 A/B 내부 graph 후보로 검증 | [탐색 007](../docs/parallel-mathematical-pilot-v0.7.md) T34–T35 | 13/13 V8, 정보 모형/신뢰도는 후보; dependence estimator 및 실제 learning 미검증 |
+| D-040 | B의 query-independent per-cluster state와 complete-cluster union read, partial cluster fail closed | [탐색 007](../docs/parallel-mathematical-pilot-v0.7.md) T36 | 6 publication/7,128 coordinate, old publication 보존. full scan/cost, arbitrary partial admission, G06 및 구조 학습 미완료 |
