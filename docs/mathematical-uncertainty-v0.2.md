@@ -111,3 +111,8 @@ $$
 ## 6. 선행성
 
 Manski, 2005, [Partial identification with missing data: concepts and findings](https://doi.org/10.1016/j.ijar.2004.10.006) 공식 초록: 결측에 대한 식별 가정이 부족할 때 가능한 분포의 영역을 정의하는 접근. Hoeffding, 1963, [Probability Inequalities for Sums of Bounded Random Variables](https://doi.org/10.1080/01621459.1963.10500830) 공식 초록: 독립 bounded 변수의 합에 대한 확률 경계. 위 T14–T16은 해당 표준 개념 및 elementary inequalities를 RTM의 group-weighted estimand에 적용한 수학 계약이며 신규 통계 정리라고 주장하지 않는다. 이번 접근 범위는 공식 초록이며 전체 방법·원문 재현이 아니다.
+
+
+## 독립 Node CI 후속 확인
+
+[GitHub Actions run 46116589445](https://github.com/JDeun/relational-tool-memory/actions/runs/46116589445), 검증 대상 commit `76a2671719df9833f8ea902bf168528b72932b9d`, job `140891693244`: completed/success. 기존 8개 및 신규 Group estimands and uncertainty bounds, Exact dyadic aggregation and numerical replay를 포함한 전체 10개 검증 step이 success임을 job metadata로 확인했다. [CI 기록](../research/results/math-uncertainty-numerical-v0.2-ci.json). 최초 V8 결과 JSON은 보존한다. 학습·실제 calibration/효용·전체 수치 정합성·M3 완료의 증거는 아니다.

@@ -11,7 +11,7 @@
 | [불확실성](../research/results/math-uncertainty-v0.2.json) | 10/10, 125 label completions, 80 finite multinomial settings | missing label partial identification, conditional group-ratio risk upper bound. 실제 calibration/independent groups 미검증 |
 | [수치 집계](../research/results/math-numerical-v0.2.json) | 9/9, 600 exact-dyadic replay transitions, 3 full-size aggregation cases | rounded contribution sum의 장기 update drift 제거; 실제 neural 전체의 정확 실수 계산/속도 아님 |
 
-위 검사의 개수에는 서로 중복하는 regression 또는 복합 test 내부의 transition/case count가 있다. 단순 합산을 독립 표본 수나 성능 지표로 사용하지 않는다. 기존 CI는 [8-step Node run](https://github.com/JDeun/relational-tool-memory/actions/runs/46116019172)까지 확인했고 신규 두 suite의 V8 기록을 추가했다. 신규 CI 확인은 별도 provenance 기록에 추가한다.
+위 검사의 개수에는 서로 중복하는 regression 또는 복합 test 내부의 transition/case count가 있다. 단순 합산을 독립 표본 수나 성능 지표로 사용하지 않는다. [독립 Node 22 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46116589445)의 10개 검증 step이 모두 통과했다. [CI 확인 기록](../research/results/math-uncertainty-numerical-v0.2-ci.json).
 
 핵심 결론: 기억을 보존한 채 수정·철회와 query 시점 재현이 가능한 수학 구조, 미분 가능한 E/R 모델, 조건부 risk/집계 불변조건을 설계했다. 관계 memory는 단변량 통계와 다른 신호를 표현할 수 있지만 충분한 query-conditioned hierarchical set pooling으로 재표현할 수 있다. RTM의 귀납 편향·학습 효율·기능적 전이·정정 후 의미적 회복의 실제 실익은 미검증이다. 고정 슬롯 V0는 자율적 인과/관계 구조 발견을 구현하지 않는다. 원래 P01~P23을 보존하고 그 경계를 축소해 해결했다고 하지 않는다.
 

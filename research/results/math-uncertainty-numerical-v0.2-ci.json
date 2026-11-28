@@ -1,0 +1,62 @@
+{
+  "schema": "rtm.ci-observation.v1",
+  "commit_sha": "76a2671719df9833f8ea902bf168528b72932b9d",
+  "run_id": 46116589445,
+  "job_id": 140891693244,
+  "url": "https://github.com/JDeun/relational-tool-memory/actions/runs/46116589445",
+  "job_status": "completed",
+  "job_conclusion": "success",
+  "verification_steps": [
+    {
+      "name": "Evidence and relation contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Outcome and transfer contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Integrated reference",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent public API fixtures",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exact arithmetic and mathematical witnesses",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Full-dimensional mathematical and gradient checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Full-coordinate reverse AD and projected optimization",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Mathematical admission and relational expressivity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Group estimands and uncertainty bounds",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exact dyadic aggregation and numerical replay",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Independent Node 22 execution of committed mathematical witnesses, not model training, efficacy or M3 completion."
+}

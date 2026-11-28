@@ -106,3 +106,8 @@ $$
 ## 5. 선행성
 
 Higham, 1993, [The Accuracy of Floating Point Summation](https://doi.org/10.1137/0914050) 및 [Accuracy and Stability, summation chapter](https://doi.org/10.1137/1.9780898718027.ch4): summation의 순서와 반올림 분석. Neal, 2015, [Fast Exact Summation Using Small and Large Superaccumulators](https://arxiv.org/abs/1505.05571) ([저자 원고](https://www.cs.toronto.edu/~radford/ftp/xsum.pdf)): 정확한 fixed-point accumulation과 최종 rounding. 이번 확인은 초록/검색에 노출된 요약 수준이며 전체 알고리즘을 재현한 것이 아니다. 정확한 dyadic summation/superaccumulator 자체 및 가산 group delta를 RTM 독립 신규성으로 주장하지 않는다.
+
+
+## 독립 Node CI 후속 확인
+
+[GitHub Actions run 46116589445](https://github.com/JDeun/relational-tool-memory/actions/runs/46116589445), 검증 대상 commit `76a2671719df9833f8ea902bf168528b72932b9d`, job `140891693244`: completed/success. 기존 8개 및 신규 Group estimands and uncertainty bounds, Exact dyadic aggregation and numerical replay를 포함한 전체 10개 검증 step이 success임을 job metadata로 확인했다. [CI 기록](../research/results/math-uncertainty-numerical-v0.2-ci.json). 최초 V8 결과 JSON은 보존한다. 학습·실제 calibration/효용·전체 수치 정합성·M3 완료의 증거는 아니다.
