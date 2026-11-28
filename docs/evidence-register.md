@@ -198,3 +198,8 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 21. 병렬 수학 탐색 006 (2026-11-28)
 
 [방법·공식 모델 출처](parallel-mathematical-pilot-v0.6.md), [실행 결과](../research/results/math-parallel-pilot-v0.6.json). V8 8/8. New B actual differentiable latent writer/read with same A parameter layout 19,002; persistent 36×33 state; 6 full-replay states/7,128 coordinates, read discrepancy 0; 12 selected derivative coordinates max 2.5144e-11, 4 directions max 2.2744e-11. Fixed cohort rejects arbitrary differing common view; slot permutation and compressed deletion counterexamples, group split changes mass. Qwen4 official release checked, no small accessible Qwen4-Base verified. No model fitting, real LLM, dynamic structure discovery or efficiency claim. Node CI follow-up; M3 not frozen.
+
+
+## 독립 Node CI 확인
+
+[GitHub Actions run 46125194040](https://github.com/JDeun/relational-tool-memory/actions/runs/46125194040), commit `fed156da5effe54b3e288a5d9db247c8832f4784`, job `140918136458`: completed/success. 기존 17개 및 신규 Parallel model-internal persistent neural memory를 포함한 18개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.6-ci.json). 수학 fixture의 독립 실행 확인이며 실제 LLM 로딩, fitting, 동적 구조 발견, 효용, runtime 비용 우위 또는 M3 완료의 증거는 아니다.

@@ -90,3 +90,5 @@
 
 
 [병렬 탐색 006](parallel-mathematical-pilot-v0.6.md) T31–T33: B neural query-independent bounded latent tensor write/read와 actual pre-query fixed-cohort publication/revision, gradient 및 slot permutation non-identifiability. 8/8 V8, 6 replay states/7,128 coordinates. 동일 19,002 parameter layout, P15/P16 dynamic structure, P17 independence, arbitrary query scope, actual training/LLM 및 두 설계의 최종 freeze는 미완료.
+
+병렬 탐색 006 [독립 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46125194040) 전체 18 step 성공. 두 설계 미동결, M3 종료 요구 유지.

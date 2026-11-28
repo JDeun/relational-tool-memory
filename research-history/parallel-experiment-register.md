@@ -78,3 +78,5 @@
 | AB-007 | same-group replication vs different-group | same-group p diff=0, split mass ratio=2 | true dependence와 information weighting 미해결 |
 
 2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.6.md), [코드](../research/reference/math-parallel-pilot-v0.6.mjs), [결과](../research/results/math-parallel-pilot-v0.6.json). V8 8/8. Qwen4 공식 출시 및 공개 checkpoint 후보 재검토; 실제 backbone 로드/학습 없음. Node CI 후속 확인. 두 설계 미동결.
+
+2026-11-28 탐색 006 독립 실행: [Node 22 CI 46125194040](https://github.com/JDeun/relational-tool-memory/actions/runs/46125194040) completed/success, 전체 18 verification steps. [CI 기록](../research/results/math-parallel-pilot-v0.6-ci.json).

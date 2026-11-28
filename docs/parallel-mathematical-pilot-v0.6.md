@@ -120,3 +120,8 @@ Track B의 explicit grammar/structure repair를 폐기하지 않는다. 이는 �
 ## 6. 검증 기록
 
 [실행 코드](../research/reference/math-parallel-pilot-v0.6.mjs), [V8 결과](../research/results/math-parallel-pilot-v0.6.json). 최종 8/8 fixed mathematical fixtures; 6 full replay states, 7,128 coordinate comparisons, 12 block finite differences 및 4 directions. 이전 A/B symbolic/bridge 결과와 원래 개념을 유지했다. Node CI 후속 확인. 이번에는 실제 pretrained backbone을 로드하거나 새로운 parameter를 학습하지 않았다. **두 설계 미동결, M3 진행 중; M4/M5/M6 시작 금지.**
+
+
+## 독립 Node CI 확인
+
+[GitHub Actions run 46125194040](https://github.com/JDeun/relational-tool-memory/actions/runs/46125194040), commit `fed156da5effe54b3e288a5d9db247c8832f4784`, job `140918136458`: completed/success. 기존 17개 및 신규 Parallel model-internal persistent neural memory를 포함한 18개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.6-ci.json). 수학 fixture의 독립 실행 확인이며 실제 LLM 로딩, fitting, 동적 구조 발견, 효용, runtime 비용 우위 또는 M3 완료의 증거는 아니다.
