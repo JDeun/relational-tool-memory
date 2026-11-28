@@ -94,3 +94,5 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 8. 통합 reference 계약 (2026-11-28)
 
 [통합 메모리 v0.1](integrated-memory-v0.1.md), [실행 결과](../research/results/integrated-memory-v0.1.json). 기존 evidence/outcome의 실제 함수 본체를 가져와 V8에서 재실행, 통합 28 fixture 및 별도 API 4 fixture 통과; 240 전이에서 delta-vs-full 확률 최대 절대 오차 1.1102230246251565e-16. Node ESM/CI의 독립 실행은 기록 작성 시 미확인. 합성 계약 검증이며 신경망·학습·실제 전이/보정·인과 추론 또는 비용 개선의 증거가 아니다.
+
+독립 실행 후속 확인: [Actions run 46113643278](https://github.com/JDeun/relational-tool-memory/actions/runs/46113643278), commit `16f595ff7f2c4cf736f6af836af2365d5fc35965`의 job 140882484166에서 Node 22 setup 및 네 검증 step이 모두 success. 위 미확인 상태는 최초 V8 기록의 시점을 의미한다. 원본 결과 JSON은 유지한다.

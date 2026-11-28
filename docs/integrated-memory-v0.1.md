@@ -95,3 +95,7 @@ node --test research/reference/integrated-memory.test.mjs
 #12: snapshot에서 outcome/utility/abstention 연결 및 다행동 목표별 순위 반전 fixture 확보. 실제 split generator, canonical family/template/episode, call-budget enforcement, empirical calibration 및 transfer, P15/P16 인과 가설/구조는 남음.
 
 #13/M4: generator/preregistration와 강한 grouped statistics/retrieval/generic pooling 비교 설계가 다음 작업이다. 연구 효과를 입증하는 실험은 시작하지 않았다. 통합 연산을 검증했다는 사실로 이전 문헌 감사나 신규성 관문을 완료하지 않는다.
+
+## 7. 독립 CI 실행 후속 확인
+
+[GitHub Actions run 46113643278](https://github.com/JDeun/relational-tool-memory/actions/runs/46113643278), 검증 대상 commit `16f595ff7f2c4cf736f6af836af2365d5fc35965`, job 140882484166 (reference): completed/success. Node 22 setup, Evidence and relation contract, Outcome and transfer contract, Integrated reference, Independent public API fixtures가 모두 completed/success임을 Actions job 응답에서 확인했다. §5의 최초 V8 결과 JSON은 역사적 기록으로 변경하지 않는다. 이 후속 확인은 동일 코드의 standalone Node ESM/CLI 및 node:test 통과 증거이며, 별도의 모델 학습/성능 실험은 아니다.

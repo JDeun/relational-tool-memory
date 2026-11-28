@@ -1,0 +1,36 @@
+{
+  "commit": "16f595ff7f2c4cf736f6af836af2365d5fc35965",
+  "run_id": 46113643278,
+  "job_id": 140882484166,
+  "url": "https://github.com/JDeun/relational-tool-memory/actions/runs/46113643278",
+  "status": "completed",
+  "conclusion": "success",
+  "verified_steps": [
+    {
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Evidence and relation contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Outcome and transfer contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Integrated reference",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent public API fixtures",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "GitHub Actions job metadata; no independent learning benchmark or log-derived new measurements"
+}
