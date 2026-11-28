@@ -248,7 +248,7 @@ function run(S,dual){
  return {passed:tests.filter(t=>t.status==="PASS").length,failed:tests.filter(t=>t.status==="FAIL").length,tests,parameterCount:N,coordinateComparisons:coordinates,finiteDifferenceCoordinates:fdChecks,directionalComparisons:dirChecks,maxCoordinateGradientError:gradMax,maxObjectiveError:forwardMax,maxFiniteDifferenceError:fdMax,maxDirectionalError:dirMax,activeDataGradientBlocks:activeBlocks,saturationFixture,tanhSaturationFixture,optimizerFixture,scope:"Full-coordinate cross-check of two independent reverse derivative implementations (one on the historical forward graph; vector VJPs separately implemented), small fixed mathematical fixtures only. No training run, no M4 efficacy, no all-input proof."};
 }
 
-export {vectorForward,vectorObjective,C,N};
+export {vectorForward,vectorObjective,C,N,VectorTape,projectedStep,stableSigmoid,stableSigmoidSlope,stableTanhSlope};
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 
 // Execute only the known local historical mathematical witness body (no CLI test entry point).

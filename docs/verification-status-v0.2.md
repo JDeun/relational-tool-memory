@@ -16,3 +16,7 @@
 핵심 결론: 기억을 보존한 채 수정·철회와 query 시점 재현이 가능한 수학 구조, 미분 가능한 E/R 모델, 조건부 risk/집계 불변조건을 설계했다. 관계 memory는 단변량 통계와 다른 신호를 표현할 수 있지만 충분한 query-conditioned hierarchical set pooling으로 재표현할 수 있다. RTM의 귀납 편향·학습 효율·기능적 전이·정정 후 의미적 회복의 실제 실익은 미검증이다. 고정 슬롯 V0는 자율적 인과/관계 구조 발견을 구현하지 않는다. 원래 P01~P23을 보존하고 그 경계를 축소해 해결했다고 하지 않는다.
 
 현재 M3 미종료. [G01~G09](m3-exit-gate.md)의 남은 계약, 근접 문헌 및 matched comparator/compute 검토를 해결하기 전 M4 데이터 생성·학습·효용 비교는 금지한다.
+
+## 유한 대조군 후속 검증
+
+[math-comparators result](../research/results/math-comparators-v0.2.json): 12/12 V8, 9 layout 151,884 full reverse gradient coordinate comparisons (max absolute discrepancy 1.1102230246251565e-16), 78 finite differences, 2 generic oracle cases, 21 planner checks. [수학 계약](mathematical-comparators-v0.2.md). 이는 공정 비교 가능한 유한 계산 그래프와 work accounting의 검증이다. 실제 모델 학습·일반화 및 hardware cost 우위를 증명하지 않았다. CI 별도 확인. M3 미종료.

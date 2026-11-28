@@ -35,4 +35,7 @@
 | D-022 | group-uniform estimand, missing-label sharp partial bounds, fixed-grid group-ratio risk upper를 분리 정의 | [불확실성](../docs/mathematical-uncertainty-v0.2.md) | 조건부 수학 후보, 10/10 V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46116589445). 실제 gate/cluster/frozen grid 및 calibration 미검증 |
 | D-023 | rounded binary64 contribution의 정확 dyadic accumulator를 correctness oracle 후보로 정의; full replay 및 aggregation rounding bound | [수치 집계](../docs/mathematical-numerical-v0.2.md) | 9/9 V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46116589445), 600 transitions/3 full-shape. 기존 forward/backward 미변경, 속도/전체 수치오차 미검증 |
 
+| D-024 | ER/EG/EG4 및 자연/width ablation의 유한 graph·역미분·statistical common-denominator controls 정의 | [유한 대조군](../docs/mathematical-comparators-v0.2.md) | 151,884 gradient 좌표/12 V8 test groups 확인. 학습·효용 미검증 |
+| D-025 | shape-derived arithmetic proxy U 및 공통 budget cap, 모든 objective/gradient trial의 reserve/거부 비용 부과 | [계산 예산 계약](../docs/mathematical-comparators-v0.2.md#6-동일-계산-예산과-optimizer-계약) | 특수 연산 가중치 8과 relative cap grid는 후보; 실제 frozen batch/compute profile 및 최종 동결 전. M4 금지 |
+
 이 기록은 개념 v0.3을 수정하지 않는다. 다음 버전에서는 승인/채택 여부, 근거 링크, 영향 받는 테스트를 추가한다.

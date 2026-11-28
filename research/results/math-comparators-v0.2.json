@@ -1,0 +1,358 @@
+{
+  "version": "0.2",
+  "base": "5e3e66ed62ab510025b134d8c63796449054a407",
+  "execution": "V8 executed comparator graph with historical vector primitives/optimizer and separate scalar reverse tape; Node CI pending.",
+  "developmentAttempt": {
+    "passed": 9,
+    "failed": 1,
+    "reason": "Initial arbitrary-vocabulary fixture used category 3 in fields of vocabulary size 3. Corrected fixture, added actual category >=4, actual metered objective budget-boundary tests, corrected nine layout count."
+  },
+  "passed": 12,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "nine model layouts match declared trainable counts including partial hidden bias",
+      "status": "PASS"
+    },
+    {
+      "name": "ER exactly matches historical forward and full grouped gradient at same layout",
+      "status": "PASS"
+    },
+    {
+      "name": "all nine model layouts: every reverse coordinate vs separate scalar AD, finite differences by block",
+      "status": "PASS"
+    },
+    {
+      "name": "full-bias and exact-count generic identical when eleven biases fixed zero",
+      "status": "PASS"
+    },
+    {
+      "name": "independent explicit numerical generic pooling oracle",
+      "status": "PASS"
+    },
+    {
+      "name": "all variants empty or not-ready memory is identity; mixed missing valid",
+      "status": "PASS"
+    },
+    {
+      "name": "shape-only work planner matches actual forward and reverse ledger; arbitrary vocab",
+      "status": "PASS"
+    },
+    {
+      "name": "nonuniform vocabulary uses categories outside the historical fixture vocabulary",
+      "status": "PASS"
+    },
+    {
+      "name": "actual ER/EG/EG4 mathematical objective cannot exceed common capped work",
+      "status": "PASS"
+    },
+    {
+      "name": "statistical controls share full group denominator, do not turn missing into failure",
+      "status": "PASS"
+    },
+    {
+      "name": "budget charges rejected trials, refuses over-budget before evaluating, preserves current state",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid shapes or query labels rejected even when memory disabled",
+      "status": "PASS"
+    }
+  ],
+  "layouts": [
+    {
+      "model": "ER",
+      "H": 64,
+      "parameters": 19002
+    },
+    {
+      "model": "EG",
+      "H": 64,
+      "parameters": 19013
+    },
+    {
+      "model": "EG4",
+      "H": 64,
+      "parameters": 19002
+    },
+    {
+      "model": "E",
+      "H": 64,
+      "parameters": 14966
+    },
+    {
+      "model": "R",
+      "H": 64,
+      "parameters": 16922
+    },
+    {
+      "model": "H",
+      "H": 64,
+      "parameters": 5861
+    },
+    {
+      "model": "E",
+      "H": 91,
+      "parameters": 19070
+    },
+    {
+      "model": "R",
+      "H": 78,
+      "parameters": 19050
+    },
+    {
+      "model": "H",
+      "H": 215,
+      "parameters": 18998
+    }
+  ],
+  "coordinateComparisons": 151884,
+  "maxGradientDiscrepancy": 1.1102230246251565e-16,
+  "maxLossDiscrepancy": 0,
+  "finiteDifferenceCoordinates": 78,
+  "maxFiniteDifferenceError": 3.752024385628161e-11,
+  "activeBlockChecks": 78,
+  "historicalERGradientError": 0,
+  "planChecks": 21,
+  "independentGenericOracleCases": 2,
+  "costs": [
+    {
+      "N": 0,
+      "models": [
+        {
+          "model": "ER",
+          "forwardMAC": 90842,
+          "forwardWork": 209046,
+          "gradientWork": 678989,
+          "forwardSpecial": 2874,
+          "backwardSpecial": 5556
+        },
+        {
+          "model": "EG",
+          "forwardMAC": 33253,
+          "forwardWork": 68164,
+          "gradientWork": 225322,
+          "forwardSpecial": 174,
+          "backwardSpecial": 336
+        },
+        {
+          "model": "EG4",
+          "forwardMAC": 33242,
+          "forwardWork": 68142,
+          "gradientWork": 225245,
+          "forwardSpecial": 174,
+          "backwardSpecial": 336
+        }
+      ]
+    },
+    {
+      "N": 1,
+      "models": [
+        {
+          "model": "ER",
+          "forwardMAC": 96720,
+          "forwardWork": 225853,
+          "gradientWork": 734482,
+          "forwardSpecial": 3042,
+          "backwardSpecial": 5817
+        },
+        {
+          "model": "EG",
+          "forwardMAC": 40187,
+          "forwardWork": 83599,
+          "gradientWork": 273754,
+          "forwardSpecial": 353,
+          "backwardSpecial": 691
+        },
+        {
+          "model": "EG4",
+          "forwardMAC": 40176,
+          "forwardWork": 83592,
+          "gradientWork": 275166,
+          "forwardSpecial": 353,
+          "backwardSpecial": 691
+        }
+      ]
+    },
+    {
+      "N": 4,
+      "models": [
+        {
+          "model": "ER",
+          "forwardMAC": 113970,
+          "forwardWork": 275470,
+          "gradientWork": 898189,
+          "forwardSpecial": 3543,
+          "backwardSpecial": 6597
+        },
+        {
+          "model": "EG",
+          "forwardMAC": 60605,
+          "forwardWork": 129100,
+          "gradientWork": 416278,
+          "forwardSpecial": 887,
+          "backwardSpecial": 1753
+        },
+        {
+          "model": "EG4",
+          "forwardMAC": 60594,
+          "forwardWork": 129138,
+          "gradientWork": 422157,
+          "forwardSpecial": 887,
+          "backwardSpecial": 1753
+        }
+      ]
+    },
+    {
+      "N": 16,
+      "models": [
+        {
+          "model": "ER",
+          "forwardMAC": 182970,
+          "forwardWork": 473938,
+          "gradientWork": 1553017,
+          "forwardSpecial": 5547,
+          "backwardSpecial": 9717
+        },
+        {
+          "model": "EG",
+          "forwardMAC": 142277,
+          "forwardWork": 311104,
+          "gradientWork": 986374,
+          "forwardSpecial": 3023,
+          "backwardSpecial": 6001
+        },
+        {
+          "model": "EG4",
+          "forwardMAC": 142266,
+          "forwardWork": 311322,
+          "gradientWork": 1010121,
+          "forwardSpecial": 3023,
+          "backwardSpecial": 6001
+        }
+      ]
+    },
+    {
+      "N": 32,
+      "models": [
+        {
+          "model": "ER",
+          "forwardMAC": 274970,
+          "forwardWork": 738562,
+          "gradientWork": 2426121,
+          "forwardSpecial": 8219,
+          "backwardSpecial": 13877
+        },
+        {
+          "model": "EG",
+          "forwardMAC": 251173,
+          "forwardWork": 553776,
+          "gradientWork": 1746502,
+          "forwardSpecial": 5871,
+          "backwardSpecial": 11665
+        },
+        {
+          "model": "EG4",
+          "forwardMAC": 251162,
+          "forwardWork": 554234,
+          "gradientWork": 1794073,
+          "forwardSpecial": 5871,
+          "backwardSpecial": 11665
+        }
+      ]
+    },
+    {
+      "N": 64,
+      "models": [
+        {
+          "model": "ER",
+          "forwardMAC": 458970,
+          "forwardWork": 1267810,
+          "gradientWork": 4172329,
+          "forwardSpecial": 13563,
+          "backwardSpecial": 22197
+        },
+        {
+          "model": "EG",
+          "forwardMAC": 468965,
+          "forwardWork": 1039120,
+          "gradientWork": 3266758,
+          "forwardSpecial": 11567,
+          "backwardSpecial": 22993
+        },
+        {
+          "model": "EG4",
+          "forwardMAC": 468954,
+          "forwardWork": 1040058,
+          "gradientWork": 3361977,
+          "forwardSpecial": 11567,
+          "backwardSpecial": 22993
+        }
+      ]
+    },
+    {
+      "N": 128,
+      "models": [
+        {
+          "model": "ER",
+          "forwardMAC": 826970,
+          "forwardWork": 2326306,
+          "gradientWork": 7664745,
+          "forwardSpecial": 24251,
+          "backwardSpecial": 38837
+        },
+        {
+          "model": "EG",
+          "forwardMAC": 904549,
+          "forwardWork": 2009808,
+          "gradientWork": 6307270,
+          "forwardSpecial": 22959,
+          "backwardSpecial": 45649
+        },
+        {
+          "model": "EG4",
+          "forwardMAC": 904538,
+          "forwardWork": 2011706,
+          "gradientWork": 6497785,
+          "forwardSpecial": 22959,
+          "backwardSpecial": 45649
+        }
+      ]
+    },
+    {
+      "N": 256,
+      "models": [
+        {
+          "model": "ER",
+          "forwardMAC": 1562970,
+          "forwardWork": 4443298,
+          "gradientWork": 14649577,
+          "forwardSpecial": 45627,
+          "backwardSpecial": 72117
+        },
+        {
+          "model": "EG",
+          "forwardMAC": 1775717,
+          "forwardWork": 3951184,
+          "gradientWork": 12388294,
+          "forwardSpecial": 45743,
+          "backwardSpecial": 90961
+        },
+        {
+          "model": "EG4",
+          "forwardMAC": 1775706,
+          "forwardWork": 3955002,
+          "gradientWork": 12769401,
+          "forwardSpecial": 45743,
+          "backwardSpecial": 90961
+        }
+      ]
+    }
+  ],
+  "fixtureBudgetCaps": [
+    70485760,
+    140971520,
+    281943040
+  ],
+  "scope": "Mathematical fixtures and shape-derived arithmetic proxy only. No model fitting, wall-clock benchmark, hardware FLOPs, efficacy or M4."
+}

@@ -40,3 +40,5 @@ jobs:
         run: node research/reference/math-uncertainty-v0.2.mjs
       - name: Exact dyadic aggregation and numerical replay
         run: node research/reference/math-numerical-v0.2.mjs
+      - name: Finite comparators and matched compute budget
+        run: node research/reference/math-comparators-v0.2.mjs

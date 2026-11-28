@@ -129,3 +129,7 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 독립 Node CI 후속 확인
 
 [GitHub Actions run 46116589445](https://github.com/JDeun/relational-tool-memory/actions/runs/46116589445), 검증 대상 commit `76a2671719df9833f8ea902bf168528b72932b9d`, job `140891693244`: completed/success. 기존 8개 및 신규 Group estimands and uncertainty bounds, Exact dyadic aggregation and numerical replay를 포함한 전체 10개 검증 step이 success임을 job metadata로 확인했다. [CI 기록](../research/results/math-uncertainty-numerical-v0.2-ci.json). 최초 V8 결과 JSON은 보존한다. 학습·실제 calibration/효용·전체 수치 정합성·M3 완료의 증거는 아니다.
+
+## 13. G04/G05 유한 대조군·계산 예산 후속 (2026-11-28)
+
+[유한 대조군](mathematical-comparators-v0.2.md), [실행 결과](../research/results/math-comparators-v0.2.json). 9개 model layout 전체 151,884 gradient 좌표, 78 finite differences, generic pooling 직접 합산 2 cases, shape planner 대조 21 cases, 12/12 fixture groups V8 통과. 동일 active parameter count가 동일 compute가 아님을 구조적으로 명시하고 rejected line-search trial을 포함하는 capped evaluation을 검증했다. 기존 ER 함수는 export만 확장했다. 최초 fixture failure 기록 보존. 실제 CPU/GPU 비용, 학습·효용·calibration 및 신규성 증거가 아니며 frozen artifact와 G03/G06 통합 등 남은 M3 gate가 있다. Node CI 후속 확인.
