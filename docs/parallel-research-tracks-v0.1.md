@@ -85,3 +85,8 @@ B를 단순한 cache로 구현하면 A의 집계를 다른 시점에 계산한 �
 A의 기존 G01~G09 완료 조건은 유지한다. 특히 실제 G06 gate/validation artifact 연결, G01 freeze, G03 전체 수치 범위, 퇴화 조건의 분석, G07/G08/G09가 남아 있다. B는 B0/B1을 먼저 상세 논리·수학 정식화하고 B2/B3의 필수 조건과 불가능 사례를 검토한다. 두 트랙을 번갈아 진행하되 공유 evidence, scope, provenance, prediction semantics 및 비교 기준을 재사용한다.
 
 M3의 최종 동결은 A와 B의 명시된 in-scope 수학 blocker가 해결되고 양쪽의 개념 범위·잔여 문제와 비교 가능성을 감사한 뒤 이루어진다. 어느 한 트랙의 범위를 축소/중단해야 할 경우 근거를 기록하고 명시적으로 연구 결정을 내린다. A의 기존 12-step CI 성공은 B의 수학 검증을 대신하지 않는다. 이 문서에서는 새로운 수치 테스트, 모델 학습 또는 성능 비교를 실행하지 않았다.
+
+
+## 6. 첫 병렬 탐색 결과
+
+[수학 탐색 001](parallel-mathematical-pilot-v0.1.md)에서 A의 퇴화 반례와 B1 explicit persistent count 및 B2 fixed hypothesis score를 실제 공통 Ledger fixture로 실행했다. [등록부](../research-history/parallel-experiment-register.md). B1은 기존 grouped marginal/interaction statistic과 동등하다는 제한을 기록했다. B의 최종 representation/structure, A의 실제 학습 및 양쪽의 비교 efficacy는 미검증이다. 정식 M4 진입 금지.

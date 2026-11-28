@@ -39,3 +39,6 @@ M1/M2/M3는 상호 반복한다. 현재 [M3 수학 명세 v0.2](mathematical-des
 ## 연구 근거의 계층
 
 원문 전사본(불변 보존) → 사고 리니지 → 개념 기준선 → 논리 계약 → 수식 후보 → 사전 실험 계획 → 측정 증거 → 연구 주장. 새 결정을 과거 발언에 소급하지 않는다. 구현을 시작할 때는 입력/출력과 불변조건, test와 출처를 먼저 기록한다.
+
+
+병렬 탐색 001의 [결과](parallel-mathematical-pilot-v0.1.md) 및 [실험 등록부](../research-history/parallel-experiment-register.md)를 추가했다. #14의 memory bypass/embedding collapse 반례, #15의 fixed explicit state 및 fixed hypothesis witness의 한계를 보존한다. 다음은 A G06/freeze 및 B의 표현/구조 갱신 정식화다. M4 차단 유지.

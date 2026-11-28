@@ -62,3 +62,6 @@
 - 남은 P01/P10/P13/P15/P16 등 장기 범위와 V0의 경계를 사용자에게 확인 가능한 형태로 동결 기록. 미완료를 완료라고 표시하지 않음.
 
 이 작업 큐는 M3가 끝나기 전 M4 generator, 성능 benchmark, 모델 학습 또는 논문화로 넘어가라는 지시가 아니다. 증명과 reference witness는 검증 수단이며 학습 실험의 시작이 아니다.
+
+
+[병렬 탐색 001](parallel-mathematical-pilot-v0.1.md): A의 실제 graph에서 bypass/collapse와 correction response를 확인하고, B1 persistent fixed rule bank의 statistical equivalence(T20), B2 fixed predictive hypothesis score를 검증했다. 기존 A G01~G09와 B의 별도 요구/종료 관문은 유지한다. B의 장기 구조 발견 및 신경망 통합은 아직 정의 전이다. 탐색 결과는 [등록부](../research-history/parallel-experiment-register.md)에 누적한다.

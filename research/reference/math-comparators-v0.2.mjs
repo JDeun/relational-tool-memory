@@ -1,3 +1,4 @@
+import {pathToFileURL} from "node:url";
 // M3 comparator/compute contract. Historical vector primitive and optimizer reused; no training.
 import {VectorTape,vectorForward,vectorObjective,projectedStep,stableSigmoid,stableSigmoidSlope,stableTanhSlope} from './math-backward-v0.2.mjs';
 const Old={vectorForward,vectorObjective};
@@ -314,4 +315,5 @@ function run(){
  const budget=budgetPlan(layouts[0],queries),caps=[.25,.5,1].map(x=>Math.floor(x*128*(budget.F+budget.G)));
  return {passed:tests.filter(t=>t.status==="PASS").length,failed:tests.filter(t=>t.status==="FAIL").length,tests,layouts:layouts.map(l=>({model:l.mode,H:l.H,parameters:l.N})),coordinateComparisons:coords,maxGradientDiscrepancy:maxGradError,maxLossDiscrepancy:maxLossError,finiteDifferenceCoordinates:fdChecks,maxFiniteDifferenceError:maxFD,activeBlockChecks:activeBlocks,historicalERGradientError:referenceError,planChecks,independentGenericOracleCases:oracleChecks,costs,fixtureBudgetCaps:caps,scope:"Mathematical fixtures and shape-derived arithmetic proxy only. No model fitting, wall-clock benchmark, hardware FLOPs, efficacy or M4."};
 }
-const result=run();console.log(JSON.stringify(result,null,2));if(result.failed)process.exitCode=1;
+export {stats};
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const result=run();console.log(JSON.stringify(result,null,2));if(result.failed)process.exitCode=1;}

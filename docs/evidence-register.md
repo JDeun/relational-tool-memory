@@ -149,3 +149,7 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 15. 병렬 연구 결정 (2026-11-28)
 
 [Track A/B 공통 계획](parallel-research-tracks-v0.1.md)은 후속 사용자 방향을 연구 관리에 반영한 기록이다. A의 기준은 commit `5b44c7040fc6e22e3e48a4c763f8c789beaf4567` 및 기존 검증 결과이며 B의 목표 출처는 concept v0.3 및 thought-lineage. B의 상태 갱신 인터페이스는 이번 제안이며 원문에 확정된 알고리즘이 아니다. 새 수치 증거·학습·효용 결과는 없으며 M1~M3의 종료 요구를 유지한다.
+
+## 16. 병렬 수학 탐색 001 (2026-11-28)
+
+[방법](parallel-mathematical-pilot-v0.1.md), [등록부](../research-history/parallel-experiment-register.md), [V8 결과](../research/results/math-parallel-pilot-v0.1.json). 7/7 fixed fixture tests. 실제 A forward의 W_o=0과 embedding collapse 반례; B1 pre-query persistent bank / 16 actual statistical comparator comparisons / 6 snapshot transitions, B2 fixed score 재평가 및 동일 5 observations의 paired correction. B1 statistical equivalence를 독립 신규성으로 주장하지 않는다. fixed hypothesis score는 인과 posterior가 아니며 B의 구조 발견 미완료. 실제 fit/held-out 평가 없음. Node CI 후속 확인. 최초 adapter 오류 보존.

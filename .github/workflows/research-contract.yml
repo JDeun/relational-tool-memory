@@ -44,3 +44,5 @@ jobs:
         run: node research/reference/math-comparators-v0.2.mjs
       - name: Actual neural contribution and exact replay
         run: node research/reference/math-neural-replay-v0.2.mjs
+      - name: Parallel A and B mathematical pilot
+        run: node research/reference/math-parallel-pilot-v0.1.mjs

@@ -1,0 +1,247 @@
+{
+  "version": "0.1",
+  "base": "09ca049b0e062b56f344d912b28e3c11ec1a6ab9",
+  "execution": "V8 executed actual stored source bodies after import adapter correction; paired case added and rerun. Independent Node CI pending.",
+  "developmentAttempt": "Initial V8 adapter failed because duplicate Old identifier was declared. Corrected import adapter; no model equation changed. Intermediate 6/6 passed, added paired A/B fixture, reran final suite.",
+  "passed": 7,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "A memory bypass with nonzero E/R and zero projection",
+      "status": "PASS"
+    },
+    {
+      "name": "A collapsed category embeddings make different known queries indistinguishable",
+      "status": "PASS"
+    },
+    {
+      "name": "A existing nonzero fixture reacts to revision while past inference remains unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "B1 query-independent state and equivalence to actual query-time count comparator",
+      "status": "PASS"
+    },
+    {
+      "name": "B1 group revision, expiry, add, withdrawal and full rebuild / past replay",
+      "status": "PASS"
+    },
+    {
+      "name": "paired A/B predictions use identical historical query and admissible rows",
+      "status": "PASS"
+    },
+    {
+      "name": "B2 fixed predictive hypothesis competition responds to new evidence and correction, not inferred causality",
+      "status": "PASS"
+    }
+  ],
+  "trackA": {
+    "bypass": {
+      "rows": 5,
+      "probabilityDiff": 0,
+      "memoryExclusiveDataGradientMax": 0,
+      "projectionGradientMax": 0.06262763100226916
+    },
+    "collapse": {
+      "probabilityDiff": 0,
+      "massDiff": 0
+    },
+    "response": {
+      "maxProbabilityChange": 0.00007411974749085837,
+      "before": [
+        0.11986703192533628,
+        0.20790008904369997,
+        0.260016742495548,
+        0.2136997683754777,
+        0.19851636815993814
+      ],
+      "after": [
+        0.11987359636536979,
+        0.20789005083493328,
+        0.2600794588863017,
+        0.21371464550094801,
+        0.1984422484124473
+      ]
+    }
+  },
+  "trackB": {
+    "initial": {
+      "groups": 7,
+      "cells": 306,
+      "postings": 351,
+      "common": 5,
+      "exact": 2
+    },
+    "revision": [
+      {
+        "cutoff": 27,
+        "changed": 7,
+        "reused": 0,
+        "common": 5,
+        "p": [
+          0.6711864406779657,
+          0.06101694915254244,
+          0.06101694915254244,
+          0.06101694915254244,
+          0.14576271186440695
+        ]
+      },
+      {
+        "cutoff": 29,
+        "changed": 1,
+        "reused": 6,
+        "common": 5,
+        "p": [
+          0.36610169491525435,
+          0.06101694915254239,
+          0.06101694915254239,
+          0.06101694915254239,
+          0.4508474576271185
+        ]
+      },
+      {
+        "cutoff": 31,
+        "changed": 2,
+        "reused": 5,
+        "common": 5,
+        "p": [
+          0.41142857142857153,
+          0.06857142857142857,
+          0.06857142857142857,
+          0.06857142857142857,
+          0.3828571428571428
+        ]
+      },
+      {
+        "cutoff": 32,
+        "changed": 0,
+        "reused": 7,
+        "common": 4,
+        "p": [
+          0.10434782608695653,
+          0.10434782608695653,
+          0.10434782608695653,
+          0.10434782608695653,
+          0.5826086956521739
+        ]
+      },
+      {
+        "cutoff": 34,
+        "changed": 1,
+        "reused": 7,
+        "common": 5,
+        "p": [
+          0.41142857142857153,
+          0.06857142857142857,
+          0.06857142857142857,
+          0.06857142857142857,
+          0.3828571428571428
+        ]
+      },
+      {
+        "cutoff": 36,
+        "changed": 1,
+        "reused": 7,
+        "common": 4,
+        "p": [
+          0.46956521739130436,
+          0.07826086956521738,
+          0.07826086956521738,
+          0.07826086956521738,
+          0.29565217391304355
+        ]
+      }
+    ],
+    "paired": {
+      "before": {
+        "ref": {
+          "namespace": "s",
+          "id": "q0"
+        },
+        "cutoff": 28,
+        "rows": 5,
+        "revisionIds": [
+          "[\"s\",\"bad1\"]",
+          "[\"s\",\"expires1\"]",
+          "[\"s\",\"good1\"]",
+          "[\"s\",\"missing1\"]",
+          "[\"s\",\"retry1\"]"
+        ],
+        "A": [
+          0.11986703192533628,
+          0.20790008904369997,
+          0.260016742495548,
+          0.2136997683754777,
+          0.19851636815993814
+        ],
+        "B": [
+          0.6711864406779657,
+          0.06101694915254244,
+          0.06101694915254244,
+          0.06101694915254244,
+          0.14576271186440695
+        ],
+        "stateCutoff": 27
+      },
+      "after": {
+        "ref": {
+          "namespace": "s",
+          "id": "q1"
+        },
+        "cutoff": 30,
+        "rows": 5,
+        "revisionIds": [
+          "[\"s\",\"bad1\"]",
+          "[\"s\",\"expires1\"]",
+          "[\"s\",\"good2\"]",
+          "[\"s\",\"missing1\"]",
+          "[\"s\",\"retry1\"]"
+        ],
+        "A": [
+          0.11987359636536979,
+          0.20789005083493328,
+          0.2600794588863017,
+          0.21371464550094801,
+          0.1984422484124473
+        ],
+        "B": [
+          0.36610169491525435,
+          0.06101694915254239,
+          0.06101694915254239,
+          0.06101694915254239,
+          0.4508474576271185
+        ],
+        "stateCutoff": 29
+      },
+      "maxAChange": 0.00007411974749085837,
+      "maxBChange": 0.3050847457627115,
+      "note": "Different fixed predictors and scales; changes are sensitivity only, not evidence of accuracy or superiority."
+    },
+    "hypotheses": {
+      "labels": [
+        "auth-invalid predictive rule",
+        "network-offline predictive rule"
+      ],
+      "initial": [
+        0.5,
+        0.5
+      ],
+      "add": [
+        0.058823529411764684,
+        0.9411764705882353
+      ],
+      "correct": [
+        0.9411764705882353,
+        0.058823529411764684
+      ],
+      "retract": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "statisticalEquivalenceComparisons": 16,
+  "maxEquivalenceDiscrepancy": 3.3306690738754696e-15,
+  "persistentSnapshotTransitions": 6,
+  "scope": "Exploratory M3 mathematical fixtures. Actual A forward, B explicit persistent count bank and fixed hypothesis scores; no training, causal identification, structure discovery or M4 efficacy."
+}
