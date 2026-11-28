@@ -32,3 +32,5 @@ jobs:
         run: node research/reference/math-contract-v0.2.mjs
       - name: Full-dimensional mathematical and gradient checks
         run: node research/reference/math-full-shape-v0.2.mjs
+      - name: Full-coordinate reverse AD and projected optimization
+        run: node research/reference/math-backward-v0.2.mjs

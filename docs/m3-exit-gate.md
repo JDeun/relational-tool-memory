@@ -10,8 +10,8 @@
 | --- | --- | --- |
 | M3-G01 | 정보 가용성과 시간·source·scope의 논리 및 수학 정의가 동일하고, 임의 미래/정답 정보 사용 금지 | v0.2 §1에 정의; #10의 실제 broadened admission·feature provenance·authoritative replay와 일치하는지 추가 감사 |
 | M3-G02 | 고정 후보의 모든 텐서·parameter·read/write/revise 및 예외의 수학적 정의 | v0.2 §2–6/8에 명세; full-shape witness 확인. 후보 수치와 모델 경계는 아직 최종 승인/동결 전 |
-| M3-G03 | exact group mass·replay, zero mass, probability floor, influence/stability의 가정과 증명 | T1–T6 및 rational witness. 장기 delta/유한 정밀도와 dtype/최악 경계는 full-replay 안전 계약 및 후속 감사 필요 |
-| M3-G04 | 학습 objective, 데이터 weighting, 모든 parameter path의 미분 및 optimizer 계약 | v0.2 §7, T6/T7, 136 scalar 및 13 full-size directional checks. full-coordinate reverse-mode 독립 대조·projection/backtracking 구현 및 예외 검증 남음 |
+| M3-G03 | exact group mass·replay, zero mass, probability floor, influence/stability의 가정과 증명 | T1–T6 및 rational witness, [수치 최적화 보충](mathematical-optimization-v0.2.md)의 포화 미분·bounded intermediate 감사. 장기 delta/유한 정밀도와 dtype/최악 경계는 full-replay 안전 계약 및 후속 감사 필요 |
+| M3-G04 | 학습 objective, 데이터 weighting, 모든 parameter path의 미분 및 optimizer 계약 | v0.2 §7, T6/T7, 136 scalar 및 13 full-size directional checks; [역미분·최적화 보충 명세](mathematical-optimization-v0.2.md)에서 57,006 좌표 대조, 24 finite differences, projection/backtracking/포화·예외 검증 14/14 통과(V8). 독립 Node CI 및 전체 데이터/학습 budget·최종 검토 남음 |
 | M3-G05 | relation inductive bias, 표현 한계, 기능 전이의 가정과 식별 불가능 사례 | T8/T9. 표현력 counterexamples, conditional bounds는 기록. 실제 broadened admission의 합성 조합 전이와 강한 대조군의 수학적 정의/예산 일치 추가 감사 |
 | M3-G06 | prior/missingness/uncertainty/goal semantics, valid evaluation estimand | v0.2 §8, T5/T6/T9/T10. finite validation risk contract 정의. threshold policy·goal/missingness 분리 검토 및 실제 source assumptions 명시 필요 |
 | M3-G07 | 전체 P01~P23을 해당 수학 계약 또는 명시된 장기 연구 범위와 연결, 묵시적 범위 변경 없음 | 아래 추적성. P15/P16 등 장기 요구는 고정 pair에서 미해결임을 유지. 개념 v0.3 변경 없음 |
@@ -50,7 +50,7 @@
 
 ## 3. 다음 작업은 M3 내부에 한정
 
-- full tensor model의 backward/gradient 및 optimizer (projection, backtracking, finite precision) 독립 검증과 수식의 반례 감사.
+- G04 역미분·optimizer 수식 및 구현을 독립 CI에서 재검증하고 전체 학습 budget/데이터 계약과 연결. [보충 명세](mathematical-optimization-v0.2.md)의 결과를 최종 감사에 포함한다.
 - actual admission/replay 및 tensor model의 정보 가용성/정정 계약을 검토하여 #10/#11 경계를 제거.
 - 관계 kernel, group weighting, missingness, prior 및 E/R ablation의 수학적으로 동일한 budget 조건을 구체화하고 근접 방법의 원문/수식과 대조.
 - 남은 P01/P10/P13/P15/P16 등 장기 범위와 V0의 경계를 사용자에게 확인 가능한 형태로 동결 기록. 미완료를 완료라고 표시하지 않음.

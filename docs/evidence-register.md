@@ -105,3 +105,7 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 독립 Node CI 확인
 
 [GitHub Actions run 46114719611](https://github.com/JDeun/relational-tool-memory/actions/runs/46114719611), commit `b7963378973f1f789e26074d1ad5cbfcba46ca03`, job `140885838584`: completed/success. Node 22 setup 및 기존 4개 참조/통합 검증 step, Exact arithmetic and mathematical witnesses, Full-dimensional mathematical and gradient checks가 모두 completed/success임을 실제 job metadata로 확인했다. 최초 V8 JSON은 역사적 실행 기록으로 보존한다. 동일 코드의 독립 실행 확인이며 full-coordinate gradient, optimizer/수치 안정성 감사, 외부 수학 리뷰 또는 학습 성능 증거가 아니다. M3는 여전히 미종료다.
+
+## 10. M3 역미분·수치 최적화 검증 후속 (2026-11-28)
+
+[수학 최적화 보충 명세](mathematical-optimization-v0.2.md), [결과 JSON](../research/results/math-backward-v0.2.json): 19,002 parameter × 3 fixture = 57,006 gradient 좌표를 independent vector VJP와 pinned scalar reverse tape로 대조, 최대 절대 차이 5.551115123125783e-17. 선택 좌표 finite-difference 24, 방향 13, saturation derivative 및 projected optimizer 14/14 test groups V8 직접 통과. 역사적 forward-dual의 포화 도함수 손실을 반례로 기록하고 안정적 수식을 적용했다. 독립 Node CI 및 전체 수치·데이터·선행연구 감사 남음. 학습, held-out 효용, M3 종료 또는 신규성 검증 아님.

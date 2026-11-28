@@ -245,7 +245,7 @@ $$
 -\frac1{2\eta}\|\phi^+-\phi\|_2^2
 $$
 
-를 만족할 때만 수락한다. projected gradient가 0이면 정지한다. 유한 iteration budget 및 수렴 tolerance는 다음 검토에서 계산 예산과 함께 잠근다. 큰 실제 학습에 Adam/mini-batch를 채택하면 별도 optimizer version이며 여기의 deterministic descent 보장을 자동으로 부여하지 않는다.
+를 만족할 때만 수락한다. projected gradient가 0이면 정지한다. 유한 iteration budget 및 수렴 tolerance의 초기 검증 후보(128 accepted iteration budget, 40 halvings, unit-step projected-gradient mapping tolerance 1e-7)와 안정 도함수 및 수치 정체 정책을 [역미분·수치 최적화 보충 명세](mathematical-optimization-v0.2.md)에 기록한다. 이는 검증 계약이며 실제 학습 budget 및 최종 동결은 별도 감사한다. 큰 실제 학습에 Adam/mini-batch를 채택하면 별도 optimizer version이며 여기의 deterministic descent 보장을 자동으로 부여하지 않는다.
 
 고정된 dataset, mask, eligible set에서는 모든 parameter path가 differentiable이다. support의 encoding과 query kernel을 각 학습 step에서 현재 $\phi$로 다시 계산한다. 이산 event replay, scope admission, known/missing mask, class label, query/group IDs는 gradient 대상이 아니다. 학습된 상태 의존 hard retrieval/topK/slot birth는 이 후보에서 제거했다.
 

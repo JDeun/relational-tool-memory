@@ -1,0 +1,201 @@
+{
+  "version": "0.2",
+  "base": "41d8ee0d616ab32e13348b704324cc246952b83c",
+  "execution": "Actual V8 execution; independent vector VJP and derived scalar reverse tape, historical dual comparison, projected optimizer and saturation fixtures. Node CI pending.",
+  "passed": 14,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "full coordinate vector VJP vs scalar reverse on pinned graph, regular and boundary fixtures",
+      "status": "PASS"
+    },
+    {
+      "name": "per-block directional derivatives against historic forward dual and central finite differences",
+      "status": "PASS"
+    },
+    {
+      "name": "finite difference selected coordinates in every parameter block",
+      "status": "PASS"
+    },
+    {
+      "name": "full forward empty/missing query identity, bounded memory and simplex",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid parameter / labels / support / zero denominator rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "projected backtracking quadratic forces step reduction and strict certified descent",
+      "status": "PASS"
+    },
+    {
+      "name": "box constrained stationary point and clipped update",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid objective, uncertifiable decrease, iteration budget do not claim convergence",
+      "status": "PASS"
+    },
+    {
+      "name": "stable sigmoid slopes remain representable at both ends of the specified gate range",
+      "status": "PASS"
+    },
+    {
+      "name": "stable tanh slopes avoid premature zero and expose unavoidable underflow",
+      "status": "PASS"
+    },
+    {
+      "name": "data gradient (regularization removed) reaches all parameter blocks on nondegenerate fixture",
+      "status": "PASS"
+    },
+    {
+      "name": "empty-memory path has zero data gradient for memory-exclusive parameters",
+      "status": "PASS"
+    },
+    {
+      "name": "iteration budget zero still validates parameter domain",
+      "status": "PASS"
+    },
+    {
+      "name": "one full-size projected step on mathematical fixture, not training",
+      "status": "PASS"
+    }
+  ],
+  "parameterCount": 19002,
+  "coordinateComparisons": 57006,
+  "finiteDifferenceCoordinates": 24,
+  "directionalComparisons": 13,
+  "maxCoordinateGradientError": 5.551115123125783e-17,
+  "maxObjectiveError": 0,
+  "maxFiniteDifferenceError": 2.3221921525955208e-11,
+  "maxDirectionalError": 3.796345529605283e-11,
+  "activeDataGradientBlocks": [
+    {
+      "name": "emb",
+      "maxDataGradient": 0.014573689553750059
+    },
+    {
+      "name": "Wh",
+      "maxDataGradient": 0.02197076982607914
+    },
+    {
+      "name": "Wk",
+      "maxDataGradient": 0.00001186490508435752
+    },
+    {
+      "name": "Wq",
+      "maxDataGradient": 0.000004123895352182403
+    },
+    {
+      "name": "Wu",
+      "maxDataGradient": 0.001269562928906986
+    },
+    {
+      "name": "slot",
+      "maxDataGradient": 0.000004134506572464993
+    },
+    {
+      "name": "scale",
+      "maxDataGradient": 9.06992262021328e-9
+    },
+    {
+      "name": "Wc",
+      "maxDataGradient": 0.000005684037551801471
+    },
+    {
+      "name": "Wr",
+      "maxDataGradient": 0.0013752739685976465
+    },
+    {
+      "name": "gate",
+      "maxDataGradient": 0.001067317318432187
+    },
+    {
+      "name": "Wo",
+      "maxDataGradient": 0.00649594666040871
+    },
+    {
+      "name": "Wy",
+      "maxDataGradient": 0.17568510145732397
+    }
+  ],
+  "saturationFixture": [
+    {
+      "z": -645,
+      "gradient": 7.586809378798905e-281
+    },
+    {
+      "z": -400,
+      "gradient": 1.9151695967140057e-174
+    },
+    {
+      "z": -40,
+      "gradient": 4.248354255291589e-18
+    },
+    {
+      "z": 0,
+      "gradient": 0.25
+    },
+    {
+      "z": 40,
+      "gradient": 4.248354255291589e-18
+    },
+    {
+      "z": 400,
+      "gradient": 1.9151695967140057e-174
+    },
+    {
+      "z": 645,
+      "gradient": 7.586809378798905e-281
+    }
+  ],
+  "tanhSaturationFixture": [
+    {
+      "z": -400,
+      "gradient": 0
+    },
+    {
+      "z": -350,
+      "gradient": 3.943870617503923e-304
+    },
+    {
+      "z": -100,
+      "gradient": 5.535586106946971e-87
+    },
+    {
+      "z": -40,
+      "gradient": 7.219405551381688e-35
+    },
+    {
+      "z": 0,
+      "gradient": 1
+    },
+    {
+      "z": 40,
+      "gradient": 7.219405551381688e-35
+    },
+    {
+      "z": 100,
+      "gradient": 5.535586106946971e-87
+    },
+    {
+      "z": 350,
+      "gradient": 3.943870617503923e-304
+    },
+    {
+      "z": 400,
+      "gradient": 0
+    }
+  ],
+  "optimizerFixture": {
+    "status": "accepted",
+    "eta": 0.5,
+    "halvings": 1,
+    "previousLoss": 1.7862852796458955,
+    "loss": 1.4907480315850987,
+    "actualDecrease": 0.29553724806079673,
+    "requiredDecrease": 0.2254895832332484
+  },
+  "scope": "Full-coordinate cross-check of two independent reverse derivative implementations (one on the historical forward graph; vector VJPs separately implemented), small fixed mathematical fixtures only. No training run, no M4 efficacy, no all-input proof."
+}
