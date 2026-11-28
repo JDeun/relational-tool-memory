@@ -140,3 +140,8 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 14. G03 실제 neural replay 연결 (2026-11-28)
 
 [수학 계약](mathematical-neural-replay-v0.2.md), [실행 결과](../research/results/math-neural-replay-v0.2.json). 실제 historical E/R forward의 rounded terms를 authoritative Ledger view와 exact grouped integer accumulation에 연결했다. 7/7 V8; 43 full inference and 52,503 exact coordinate comparisons, 24 seeded correction transitions. Cached/full replay의 숫자 상태 및 probability 일치, ordinary inference와 probability 최대 차이 5.55e-17, 기존 일반 inference 회귀 오차 0. 실제 inference-only audit이며 기존 train/AD 유지. Full view/term scan 및 oracle 검사를 매번 수행하므로 production cache speed, 전체 numerical accuracy, semantic recovery, 학습 효용/신규성을 주장하지 않는다. Node CI 후속 확인; M3 미종료.
+
+
+## 독립 Node CI 후속 확인
+
+[GitHub Actions run 46120756466](https://github.com/JDeun/relational-tool-memory/actions/runs/46120756466), 검증 대상 commit `910cbca65b3dfcca0144d631ce9c877cad11efc0`, job `140904509733`: completed/success. 기존 11개 및 신규 Actual neural contribution and exact replay를 포함한 12개 검증 step 모두 성공. [CI 기록](../research/results/math-neural-replay-v0.2-ci.json). 최초 standalone 실패와 V8 재검증 기록은 별도 보존했다. 이 확인은 동일 구현의 독립 Node 22 실행 성공이며 M3 전체 완료, model fitting, semantic recovery 또는 cache acceleration의 증거가 아니다.

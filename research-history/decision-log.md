@@ -38,6 +38,6 @@
 | D-024 | ER/EG/EG4 및 자연/width ablation의 유한 graph·역미분·statistical common-denominator controls 정의 | [유한 대조군](../docs/mathematical-comparators-v0.2.md) | 151,884 gradient 좌표/12 V8 test groups 확인. 학습·효용 미검증 |
 | D-025 | shape-derived arithmetic proxy U 및 공통 budget cap, 모든 objective/gradient trial의 reserve/거부 비용 부과 | [계산 예산 계약](../docs/mathematical-comparators-v0.2.md#6-동일-계산-예산과-optimizer-계약) | 특수 연산 가중치 8과 relative cap grid는 후보; 실제 frozen batch/compute profile 및 최종 동결 전. M4 금지 |
 
-| D-026 | 실제 E/R rounded contribution을 inference-only exact group replay에 연결; cache dependency에 parameter 내용 및 registry revision을 포함 | [neural replay](../docs/mathematical-neural-replay-v0.2.md) | 43 inference/52,503 좌표/7 fixture groups V8 통과. 기존 학습 AD 및 개념 보존; production cache 최적화 및 전체 numerical bound 미검증. M4 금지 |
+| D-026 | 실제 E/R rounded contribution을 inference-only exact group replay에 연결; cache dependency에 parameter 내용 및 registry revision을 포함 | [neural replay](../docs/mathematical-neural-replay-v0.2.md) | 43 inference/52,503 좌표/7 fixture groups V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46120756466) 통과. 기존 학습 AD 및 개념 보존; production cache 최적화 및 전체 numerical bound 미검증. M4 금지 |
 
 이 기록은 개념 v0.3을 수정하지 않는다. 다음 버전에서는 승인/채택 여부, 근거 링크, 영향 받는 테스트를 추가한다.

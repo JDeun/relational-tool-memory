@@ -82,3 +82,8 @@ cache 객체는 하나의 Ledger instance에 bound되어 있다. slot별 변경 
 ## 6. 첫 standalone CI 실패와 보완
 
 [첫 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46120670784)에서 기존 11 step은 성공했으나 신규 suite는 1/7 통과했다. 원래 V8 함수 실행에는 존재한 validateAggregate가 파일 serialization에서 누락되어 6개 test가 ReferenceError로 실패했다. [실패 기록](../research/results/math-neural-replay-v0.2-ci-initial-failure.json). 집계 mass-bound 검사를 제거하거나 허용오차를 완화하지 않고 helper를 복구했다. 또한 reusedGroupBlocks라는 반환 이름을 실제 distinct group 수를 나타내는 reusedGroups로 바꾸었다. 저장소 모듈 본체로 재실행한 [V8 후속 기록](../research/results/math-neural-replay-v0.2-rerun.json)에서 7/7 및 동일 43 inference/52,503 coordinate가 통과했다. 최초 결과 JSON은 수정하지 않았다. 새 standalone CI 성공 여부는 다음 기록에서 별도 확인한다.
+
+
+## 독립 Node CI 후속 확인
+
+[GitHub Actions run 46120756466](https://github.com/JDeun/relational-tool-memory/actions/runs/46120756466), 검증 대상 commit `910cbca65b3dfcca0144d631ce9c877cad11efc0`, job `140904509733`: completed/success. 기존 11개 및 신규 Actual neural contribution and exact replay를 포함한 12개 검증 step 모두 성공. [CI 기록](../research/results/math-neural-replay-v0.2-ci.json). 최초 standalone 실패와 V8 재검증 기록은 별도 보존했다. 이 확인은 동일 구현의 독립 Node 22 실행 성공이며 M3 전체 완료, model fitting, semantic recovery 또는 cache acceleration의 증거가 아니다.

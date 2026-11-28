@@ -27,3 +27,8 @@
 ## 실제 E/R 재생 후속 검증
 
 [neural replay 결과](../research/results/math-neural-replay-v0.2.json): 7/7 V8, 43 inference, 52,503 exact integer coordinate comparisons, 24 seeded corrections. 실제 rounded term의 cached/full-replay state 및 결과 확률 일치, ordinary reference와 확률 최대 차이 5.551115123125783e-17. [수학 계약](mathematical-neural-replay-v0.2.md). 별도 학습·정확도 실험·효용·전체 수치오차·production cache의 증거가 아니다. CI 후속 확인.
+
+
+## 독립 Node CI 후속 확인
+
+[GitHub Actions run 46120756466](https://github.com/JDeun/relational-tool-memory/actions/runs/46120756466), 검증 대상 commit `910cbca65b3dfcca0144d631ce9c877cad11efc0`, job `140904509733`: completed/success. 기존 11개 및 신규 Actual neural contribution and exact replay를 포함한 12개 검증 step 모두 성공. [CI 기록](../research/results/math-neural-replay-v0.2-ci.json). 최초 standalone 실패와 V8 재검증 기록은 별도 보존했다. 이 확인은 동일 구현의 독립 Node 22 실행 성공이며 M3 전체 완료, model fitting, semantic recovery 또는 cache acceleration의 증거가 아니다.
