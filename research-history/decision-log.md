@@ -29,7 +29,7 @@
 
 | D-019 | v0.2 독립 vector/scalar reverse AD 대조 및 sigmoid/tanh 안정 도함수 보충, projected optimizer의 수치 종료 상태 명시 | [수학 최적화 보충](../docs/mathematical-optimization-v0.2.md), [검증 JSON](../research/results/math-backward-v0.2.json) | 57,006 좌표 및 14 test groups V8 통과; [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46115277882) success. optimizer tolerance/budget은 이번 계약 후보, 최종 동결 전. 실제 학습·M4 금지 |
 
-| D-020 | 공통 broad admissibility와 exact match 분리, 선행 capture와 train-fit vocabulary/별도 label cutoff의 단일 replay 계약 | [정보 가용성](../docs/mathematical-admission-v0.2.md) | 후보, 16 witness V8 통과; raw source/전체 partition·budget/training freeze 미완료 |
+| D-020 | 공통 broad admissibility와 exact match 분리, 선행 capture와 train-fit vocabulary/별도 label cutoff의 단일 replay 계약 | [정보 가용성](../docs/mathematical-admission-v0.2.md) | 후보, 16 witness V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46116019172) 통과; raw source/전체 partition·budget/training freeze 미완료 |
 | D-021 | pair kernel의 marginal 대비 구분 신호는 인정하되 unrestricted hierarchical set pooling보다 큰 표현력 주장 금지; generic 및 width/parameter controls 정의 | [표현력/대조군](../docs/mathematical-expressivity-v0.2.md) | T12/T13 논증 및 15 pair/12 oracle fixture 확인. finite comparator/compute·학습 성능 미검증. M4 금지 |
 
 이 기록은 개념 v0.3을 수정하지 않는다. 다음 버전에서는 승인/채택 여부, 근거 링크, 영향 받는 테스트를 추가한다.

@@ -129,3 +129,8 @@ $V_j=4$ fixture 기준. 일반 vocabulary 크기에서는 각 모델에 같은 $
 ## 5. 기록 및 연구 범위
 
 [math-admission-v0.2.mjs](../research/reference/math-admission-v0.2.mjs), [결과 JSON](../research/results/math-admission-v0.2.json), [정보 가용성 계약](mathematical-admission-v0.2.md). 16 test groups, 15 pair cases, 12 full-shape set-oracle cases의 실제 V8 실행 기록. 이로써 G05의 표현력 포함 관계와 counterexample, 공정 비교의 parameter 후보를 확보했다. 통계적 일반화 우위, 실제 sample efficiency, compute-equivalent performance 또는 RTM의 신규성은 검증하지 않았다. P15/P16 구조 발견은 미해결이며 학습·M4 성능 실험은 여전히 차단한다.
+
+
+## 독립 Node CI 후속 확인
+
+[GitHub Actions run 46116019172](https://github.com/JDeun/relational-tool-memory/actions/runs/46116019172), 검증 대상 commit `16417d79875dbb4406706e4913263b26b0afa266`, job `140889935121`: completed/success. 기존 7개 검증 step과 신규 Mathematical admission and relational expressivity가 모두 success임을 job metadata로 확인했다. [CI 기록](../research/results/math-admission-v0.2-ci.json). 최초 V8 실행 JSON은 유지한다. 이는 같은 수학 witness의 독립 실행 성공이며 실제 source authenticity, 학습·효용·신규성 또는 M3 전체 완료 증거가 아니다.

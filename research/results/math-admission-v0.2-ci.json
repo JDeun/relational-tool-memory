@@ -1,0 +1,52 @@
+{
+  "schema": "rtm.ci-observation.v1",
+  "commit_sha": "16417d79875dbb4406706e4913263b26b0afa266",
+  "run_id": 46116019172,
+  "job_id": 140889935121,
+  "url": "https://github.com/JDeun/relational-tool-memory/actions/runs/46116019172",
+  "job_status": "completed",
+  "job_conclusion": "success",
+  "verification_steps": [
+    {
+      "name": "Evidence and relation contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Outcome and transfer contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Integrated reference",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent public API fixtures",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exact arithmetic and mathematical witnesses",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Full-dimensional mathematical and gradient checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Full-coordinate reverse AD and projected optimization",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Mathematical admission and relational expressivity",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Independent Node 22 execution of committed mathematical witnesses. Not model fitting, efficacy, or M3 completion."
+}

@@ -115,3 +115,8 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 11. G01/G05 정보집합 및 관계 표현력 수학 감사 (2026-11-28)
 
 [admission](mathematical-admission-v0.2.md)과 [expressivity](mathematical-expressivity-v0.2.md), [결과 JSON](../research/results/math-admission-v0.2.json). 실제 기존 evidence replay와 vector-forward를 V8에서 연결: 16/16 tests, 15 binary pair cases, 12 full-shape hierarchical pooling oracle cases, 최대 차이 3.3306690738754696e-16. 최초 실패 fixture 및 보완 이력 보존. broad admission/immutable capture/label cutoff를 검증했으며 unrestricted query-conditioned group set pooling으로의 포함을 구성적으로 보였다. 구체 generic comparator의 parameter formula는 검사했으나 compute·실제 학습·전이 우위·신규성은 미검증. Node CI 및 남은 M3 gate 검토 필요.
+
+
+## 독립 Node CI 후속 확인
+
+[GitHub Actions run 46116019172](https://github.com/JDeun/relational-tool-memory/actions/runs/46116019172), 검증 대상 commit `16417d79875dbb4406706e4913263b26b0afa266`, job `140889935121`: completed/success. 기존 7개 검증 step과 신규 Mathematical admission and relational expressivity가 모두 success임을 job metadata로 확인했다. [CI 기록](../research/results/math-admission-v0.2-ci.json). 최초 V8 실행 JSON은 유지한다. 이는 같은 수학 witness의 독립 실행 성공이며 실제 source authenticity, 학습·효용·신규성 또는 M3 전체 완료 증거가 아니다.

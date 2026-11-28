@@ -89,3 +89,8 @@ $$
 - 첫 개발 fixture의 registry ID가 예약된 unknown을 사용해 9개 test가 실패했다. ID를 고치고 fit/query 및 held-out/label cutoff 계약을 보완한 뒤 최종 16/16 test groups를 통과했다. 수학적 표현력 witness까지 포함된 [결과 JSON](../research/results/math-admission-v0.2.json)을 보존한다.
 
 현재 실제 tensor 경로는 9개 field마다 vocab size 4인 full-shape mathematical fixture이다. 다른 vocab 크기는 명세의 parameter formula로 정의되어 있지만 이 executable witness에서는 shape mismatch로 거부한다. production log, 실제 raw source authenticity, arbitrary vocabulary tensors, global split/call budgets, frozen training artifact 및 학습 실험은 완료되지 않았다. G01의 핵심 logical-to-math 경로가 확보됐으나 이 범위를 넘는 요구는 열린 상태로 유지한다.
+
+
+## 독립 Node CI 후속 확인
+
+[GitHub Actions run 46116019172](https://github.com/JDeun/relational-tool-memory/actions/runs/46116019172), 검증 대상 commit `16417d79875dbb4406706e4913263b26b0afa266`, job `140889935121`: completed/success. 기존 7개 검증 step과 신규 Mathematical admission and relational expressivity가 모두 success임을 job metadata로 확인했다. [CI 기록](../research/results/math-admission-v0.2-ci.json). 최초 V8 실행 JSON은 유지한다. 이는 같은 수학 witness의 독립 실행 성공이며 실제 source authenticity, 학습·효용·신규성 또는 M3 전체 완료 증거가 아니다.
