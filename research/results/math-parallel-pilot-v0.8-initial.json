@@ -1,0 +1,145 @@
+{
+  "version": "0.8-initial",
+  "base": "13dadee53c3acc89d638e4fb29a577fe5ddcc37c",
+  "passed": 7,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "bounded birth from encoded observations and independent future query",
+      "status": "PASS"
+    },
+    {
+      "name": "split overloaded heterogeneous slot, positive distortion reduction and no evidence duplication",
+      "status": "PASS"
+    },
+    {
+      "name": "merge redundant slots, retirement removes empty state but not raw records",
+      "status": "PASS"
+    },
+    {
+      "name": "capacity saturation is explicit; no infinite slot creation or silent evidence deletion",
+      "status": "PASS"
+    },
+    {
+      "name": "discrete structure is fixed during differentiable write/read; selected finite differences",
+      "status": "PASS"
+    },
+    {
+      "name": "actual historical ledger correction/retraction: ordered lifecycle and prediction replay",
+      "status": "PASS"
+    },
+    {
+      "name": "same final evidence can yield different partitions under different structural histories",
+      "status": "PASS"
+    }
+  ],
+  "metrics": {
+    "birth": {
+      "active": 2,
+      "events": [
+        "BIRTH",
+        "BIRTH"
+      ],
+      "queryIndependentState": true,
+      "mass": 0.7412918844095597,
+      "parameters": 18687
+    },
+    "split": {
+      "before": 1.2815973676794508,
+      "after": 0,
+      "events": [
+        "SPLIT",
+        "SPLIT"
+      ]
+    },
+    "mergeRetire": {
+      "merge": [
+        {
+          "op": "MERGE",
+          "id": 3,
+          "parents": [
+            1,
+            2
+          ],
+          "members": [
+            "a",
+            "c"
+          ]
+        }
+      ],
+      "retire": [
+        {
+          "op": "RETIRE",
+          "id": 3,
+          "parents": [],
+          "members": []
+        }
+      ]
+    },
+    "capacity": {
+      "active": 1,
+      "forcedAssignments": 1
+    },
+    "history": {
+      "publications": [
+        {
+          "cutoff": 17,
+          "active": 2,
+          "events": [
+            "BIRTH",
+            "BIRTH"
+          ]
+        },
+        {
+          "cutoff": 19,
+          "active": 2,
+          "events": []
+        },
+        {
+          "cutoff": 20,
+          "active": 2,
+          "events": []
+        },
+        {
+          "cutoff": 22,
+          "active": 1,
+          "events": [
+            "RETIRE"
+          ]
+        }
+      ],
+      "replayMax": 0,
+      "pairedRows": 3,
+      "A": [
+        0.1875563288924022,
+        0.26481959872742533,
+        0.22170863365496823,
+        0.14927243390841807,
+        0.1766430048167862
+      ],
+      "B": [
+        0.1875848084654073,
+        0.26484862643427426,
+        0.22165844236852714,
+        0.14924028348892177,
+        0.17666783924286938
+      ],
+      "old": [
+        0.18858573490533773,
+        0.2652679028471447,
+        0.2199912203271319,
+        0.1485576310000215,
+        0.1775975109203642
+      ]
+    },
+    "nonEquivalence": {
+      "left": 2,
+      "right": 1
+    }
+  },
+  "finiteDifferences": 12,
+  "maxFiniteDifferenceError": 2.24334995024833e-11,
+  "orderedReplayComparisons": 4,
+  "maxReplayDiscrepancy": 0,
+  "scope": "M3 bounded dynamic latent partition/slot lifecycle, actual weighted neural reader with piecewise-fixed structure. Constructed fixtures; not pretrained LLM, model fitting, unknown-variable or causal discovery, efficacy, or final design."
+}

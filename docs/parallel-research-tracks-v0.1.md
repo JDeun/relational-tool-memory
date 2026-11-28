@@ -120,3 +120,8 @@ M3의 최종 동결은 A와 B의 명시된 in-scope 수학 blocker가 해결되�
 ## 12. 병렬 탐색 007: P17과 공통 neural weighting
 
 [정보량 및 클러스터 갱신](parallel-mathematical-pilot-v0.7.md)에서 A/B 공통 fixed weighting을 별도 검증했다. 동일 cluster 내 homogeneous repeat invariant, partial heterogeneous duplicate 및 raw-vs-weighted missingness 반례를 기록했다. B는 complete-cluster union에서 query-independent stored tensor subset을 사용할 수 있으며 partial cluster는 거부한다. 실제 dependence estimator/학습된 중요도, 구조 발견, G06, 공정 비용 및 설계 동결 미완료. 기존 후보 보존.
+
+
+## 13. 병렬 탐색 008: B-dynamic neural 후보
+
+[동적 latent slot](parallel-mathematical-pilot-v0.8.md)에서는 B-static의 36 fixed prototypes와 달리 최대 36 active slots를 evidence geometry로 birth/split/merge/retire한다. 실제 pre-query state와 projected ordered replay를 검증하되 same final evidence/same cap에서 path dependence가 있음을 기록했다. Geometry-only merge와 mean representation에 반례가 있어 최종 구조 정책으로 채택하지 않는다. A/B-static/explicit grammar reference 유지. Parameter usage 및 mass normalization이 다르므로 별도 matched controls 필요. 두 설계 미동결.

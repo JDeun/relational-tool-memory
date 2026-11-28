@@ -58,3 +58,5 @@ jobs:
         run: node research/reference/math-parallel-pilot-v0.6.mjs
       - name: Parallel information weighting and dependence-cluster neural memory
         run: node research/reference/math-parallel-pilot-v0.7.mjs
+      - name: Parallel bounded dynamic neural slot lifecycle and projected replay
+        run: node research/reference/math-parallel-pilot-v0.8.mjs

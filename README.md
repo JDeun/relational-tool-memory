@@ -69,3 +69,6 @@ ToolMaster와 겹치는 탐색·자기수정·미지 도구 적응, ToolMem과 �
 
 
 병렬 탐색 007: [정보량·신뢰도·의존성 및 내부 tensor 갱신](docs/parallel-mathematical-pilot-v0.7.md) — 13/13 V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46126097943). A/B 공통 declared-cluster weight, conditional information/중복 반례, 24 FD, B cluster-safe publication/read. 실제 independent groups, learned weighting, 학습/효용 및 설계 동결 미검증.
+
+
+병렬 탐색 008: [동적 잠재 관계 구조 및 계보 재생](docs/parallel-mathematical-pilot-v0.8.md) — 13/13 V8. B-dynamic bounded slot lifecycle, actual internal writer/read and projected publication, geometric merge/embedding collision 및 same-cap order dependence 반례. A/B-static 보존. 실제 fitting/효용 및 설계 동결 미실행.

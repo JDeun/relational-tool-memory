@@ -75,3 +75,6 @@ D-037/D-038 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/act
 | D-040 | B의 query-independent per-cluster state와 complete-cluster union read, partial cluster fail closed | [탐색 007](../docs/parallel-mathematical-pilot-v0.7.md) T36 | 6 publication/7,128 coordinate, old publication 보존. full scan/cost, arbitrary partial admission, G06 및 구조 학습 미완료 |
 
 D-039/D-040 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46126097943): 19개 검증 step 성공. 고정 가중치/cluster fixture이며 학습 또는 M3 완료 아님.
+
+| D-041 | B-dynamic의 bounded active partition 및 geometric birth/split/merge/retire를 모델 내부 tensor 후보로 추가 | [탐색 008](../docs/parallel-mathematical-pilot-v0.8.md) T37–T38 | A/B-static 유지. 18,687 structurally used params, hard disjoint assignment scale 변경, semantic merge 안전성 반례. 최종 policy 아님 |
+| D-042 | actual pre-query dynamic tensor publication 및 current-revision projected ordered history, strict complete-view read | [탐색 008](../docs/parallel-mathematical-pilot-v0.8.md) T39 | 13/13 V8, failure 보존. Same-cap path dependence, no backdating, historical publication preserved. Schedule provenance/uncertainty/full cost 및 freeze 미완료 |

@@ -326,5 +326,5 @@ function run(){
  });
  return {passed:tests.filter(t=>t.status==="PASS").length,failed:tests.filter(t=>t.status==="FAIL").length,tests,metrics,finiteDifferenceCoordinates:fd,maxFiniteDifferenceError:maxFD,baselineMaxProbabilityOrGradientDifference:regression,publicationComparisons:comparisons,publicationCoordinates:comparisons*1188,maxPublicationDiscrepancy:maxReplay,maxReadDiscrepancy:maxRead,scope:"M3 declared dependence-cluster and fixed ex-ante predictive-information weighting of actual A/B tensor graphs; no learned reliability, automatic dependence identification, training, LLM integration, or efficacy."};
 }
-export {FrozenEvidencePolicy,WeightedBank,weightedForward,budgetRows,run};
+export {FrozenEvidencePolicy,WeightedBank,weightedForward,budgetRows,fixture,graphSetup,encode,finish,run};
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const r=run();console.log(JSON.stringify(r,null,2));if(r.failed)process.exitCode=1;}

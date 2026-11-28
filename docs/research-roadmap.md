@@ -60,3 +60,6 @@ M1/M2/M3는 상호 반복한다. 현재 [M3 수학 명세 v0.2](mathematical-des
 
 
 [병렬 탐색 007](parallel-mathematical-pilot-v0.7.md)에서 P17의 정보량/신뢰도/의존성 구분 및 A/B weighted tensor 후보, B complete-cluster subset read를 검증했다. 실제 dependence discovery·conditional weighting·dynamic structure·full gate/통합 감사가 남았다. M3 종료 관문 유지.
+
+
+[병렬 탐색 008](parallel-mathematical-pilot-v0.8.md)에서 B-dynamic의 latent slot birth/split/merge/retire, 구조 계보의 projected replay 및 pre-query tensor read를 검증했다. 동일 중심 merge의 prediction change와 mean geometry collision을 확인했다. A/B-static 유지, semantic lifecycle/normalization-matched controls와 actual G06/scope/최종 audit 미완료. M3 유지.

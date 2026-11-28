@@ -92,3 +92,14 @@
 2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.7.md), [코드](../research/reference/math-parallel-pilot-v0.7.mjs), [초기 10/10](../research/results/math-parallel-pilot-v0.7-initial.json), [최종 13/13](../research/results/math-parallel-pilot-v0.7.json). 최초 실행 후 ledger/vocab/conditional info/missingness/expiry 검증 강화. V8 실제 실행. Node CI 후속 확인. M3 설계 미동결.
 
 2026-11-28 탐색 007 독립 실행: [Node 22 CI 46126097943](https://github.com/JDeun/relational-tool-memory/actions/runs/46126097943) completed/success, 전체 19 verification steps. [CI 기록](../research/results/math-parallel-pilot-v0.7-ci.json).
+
+## 탐색 008
+
+| ID | 목적 | 결과 | 범위/해석 |
+| --- | --- | --- | --- |
+| B-014 | bounded latent lifecycle | birth/split/merge/retire; reachable split, split distortion 1.281597→0 | constructed geometry; no hidden-variable discovery |
+| B-015 | dynamic internal tensor and fixed-membership AD | 12 FD max 2.24e-11, 18,687 structurally used params | inactive allocated coordinates, different normalization; no end-to-end structure gradient |
+| B-016 | projected pre-query neural publication | 4 publications, stored/direct p and state equal, past immutable | strict full-view admission; path dependence; no cache speed claim |
+| AB-010 | geometry-only relation quality counterexample | same-center merge p max diff 2.9878e-5; mean embedding collision, same cap different partition | semantic validity/learning unproven; A/B-static retained |
+
+2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.8.md), [코드](../research/reference/math-parallel-pilot-v0.8.mjs), [첫 7/7](../research/results/math-parallel-pilot-v0.8-initial.json), [통합 실패 5/11](../research/results/math-parallel-pilot-v0.8-integration-failure.json), [최종 13/13](../research/results/math-parallel-pilot-v0.8.json). active 변수 scope 오류 수정, state validation/merge counterexample 추가. Node CI 후속 확인. 수학 후보 미동결.
