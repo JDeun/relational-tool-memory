@@ -48,3 +48,6 @@ M1/M2/M3는 상호 반복한다. 현재 [M3 수학 명세 v0.2](mathematical-des
 
 
 [병렬 탐색 003](parallel-mathematical-pilot-v0.3.md)에서 G06 actual A/B read/gate와 제한적 G01 freeze, B의 historical proposal lineage 위험을 확인했다. 다음은 B의 lineage-aware 구조 수정/정보량 및 표현 대안, A의 R-specific 학습 조건과 양쪽 통합 수학 감사. 기존 종료 관문 유지.
+
+
+[병렬 탐색 004](parallel-mathematical-pilot-v0.4.md)에서 A의 R-specific conditional signal과 일반 E-only 반례, B의 projection policy와 partial suffix replay를 수학적으로 검증했다. B의 정보량/dependence·proposal provenance 및 uncertainty 통합, A의 학습 조건 및 양쪽 최종 수학 감사가 남았다. M4 차단 유지.

@@ -1,0 +1,121 @@
+{
+  "version": "0.4",
+  "base": "f4840fa48b40b184b88d3044e53c2ba6d15e227c",
+  "execution": "V8 executed pinned actual E/R, Ledger, and previous structure transition functions. Independent Node CI pending.",
+  "passed": 5,
+  "failed": 3,
+  "tests": [
+    {
+      "name": "A identical E summary and feature/outcome marginals do not imply identical R summary",
+      "status": "PASS"
+    },
+    {
+      "name": "A the same histories can be distinguished by a richer E-only value encoder",
+      "status": "PASS"
+    },
+    {
+      "name": "A relation-specific ablation is an intervention not an architecture superiority claim",
+      "status": "PASS"
+    },
+    {
+      "name": "B repaired history after correction preserves old publication and matches full projected replay",
+      "status": "FAIL",
+      "error": "Error: invalid JSON"
+    },
+    {
+      "name": "B repaired history is not retroactive replacement and recomputes group denominators",
+      "status": "FAIL",
+      "error": "Error: invalid JSON"
+    },
+    {
+      "name": "B current query exclusion and expiration still fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "B read requires actual stored pre-capture publication and returned copies are immutable",
+      "status": "PASS"
+    },
+    {
+      "name": "B projection policy may differ from original ordered history even under same final evidence",
+      "status": "FAIL",
+      "error": "Error: invalid JSON"
+    }
+  ],
+  "trackA": {
+    "relation": {
+      "EmaxDiff": 0,
+      "RmaxDiff": 0.002869898327190446,
+      "Rmargin": 0.07102990056298125,
+      "RablatedMargin": 0,
+      "Rp": [
+        [
+          0.20357057120229757,
+          0.19998725992626365,
+          0.19998725992626365,
+          0.19998725992626365,
+          0.19646764901891134
+        ],
+        [
+          0.1964676490189114,
+          0.1999872599262637,
+          0.1999872599262637,
+          0.1999872599262637,
+          0.2035705712022976
+        ]
+      ],
+      "RablatedP": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    "richE": {
+      "EmaxDiff": 0.18463340566005498,
+      "margin": -0.41892231217450604,
+      "p": [
+        [
+          0.9091486779426067,
+          0.02934239798174766,
+          0.02934239798174766,
+          0.02934239798174766,
+          0.002824128112150077
+        ],
+        [
+          0.9831663545641678,
+          0.004941608758942657,
+          0.004941608758942657,
+          0.004941608758942657,
+          0.0020088191590044197
+        ]
+      ]
+    },
+    "ablation": {
+      "fullNLL": 1.5917425469814048,
+      "ablatedNLL": 1.6094379124341003,
+      "gain": 0.017695365452695455
+    }
+  },
+  "trackB": {
+    "expiry": {
+      "before": [
+        "stale_validity",
+        "inadmissible_structure_lineage"
+      ],
+      "afterReady": true
+    }
+  },
+  "projectedReplayComparisons": 0,
+  "readBoundaryCases": 3,
+  "scope": "M3 constructed relation-vs-episode counterexamples and query-independent projected ordered structure replay. No fitting, accuracy comparison, causal discovery, statistical calibration or production cache."
+}

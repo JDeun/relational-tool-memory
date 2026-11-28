@@ -57,3 +57,6 @@ ToolMaster와 겹치는 탐색·자기수정·미지 도구 적응, ToolMem과 �
 
 
 병렬 탐색 003: [실제 예측·기권 및 구조 계보와 평가 동결](docs/parallel-mathematical-pilot-v0.3.md) — 10/10 수학 witness(V8 및 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46123421045)). A의 근거 부족 기권, B의 가설 혼합 및 구조 계보 누수 반례, 양쪽 fixed-family threshold accounting. 수학설계 미동결, 학습/효용 실험 미착수.
+
+
+병렬 탐색 004: [관계 신호의 반례 및 구조 계보 부분 재평가](docs/parallel-mathematical-pilot-v0.4.md) — 8/8 수학 witness(V8). A의 제한적 E 충돌/R 구분과 richer E 반례, B의 current-revision projected ordered replay/부분 suffix repair를 검증했다. 실제 학습/효용 및 설계 동결 아님.

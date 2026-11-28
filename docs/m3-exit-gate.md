@@ -77,3 +77,6 @@
 [병렬 탐색 003](parallel-mathematical-pilot-v0.3.md) T23–T25: 실제 A/B outcome read 및 pre-outcome gates, B inherited structure lineage의 current admissibility 반례 및 conservative rejection, frozen model/registry/grid/first-complete validation cutoff/conditional family-wise bound. 10/10 V8. G01/G06의 제한적 통합이며 actual independent groups, full artifact/source provenance, numerical confidence bound, matched budget 및 구조 갱신 정책의 최종 동결은 미해결. 양쪽 설계 미동결, M4 차단.
 
 병렬 탐색 003 [독립 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46123421045)의 전체 15 step 성공. 두 설계의 동결/종료 요구는 유지한다.
+
+
+[병렬 탐색 004](parallel-mathematical-pilot-v0.4.md) T26–T27: 실제 E/R의 constrained representation collision과 richer E counterexample, current-revision projected ordered history의 unchanged-prefix reuse 및 suffix replay, actual structural-admissibility read. 8/8 V8. R-specific learning/efficacy, schedule/proposal lineage, full uncertainty gate 및 compute cost는 미해결. M3 미종료.

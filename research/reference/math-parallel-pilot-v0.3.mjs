@@ -250,5 +250,5 @@ function run(){
  });
  return {passed:tests.filter(x=>x.status==="PASS").length,failed:tests.filter(x=>x.status==="FAIL").length,tests,trackA:ar,trackB:br,pairedComparisons:paired,scope:"M3 fixed mathematical fixtures; actual A inference and B finite-grammar mixture, conservative structure lineage gate, conditional multi-model threshold accounting. Not trained calibration, efficacy, causal inference or final architecture."};
 }
-export {evaluateA,evaluateB,mixture,FrozenEvaluation,run};
+export {evaluateA,evaluateB,mixture,FrozenEvaluation,fixture,run};
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const r=run();console.log(JSON.stringify(r,null,2));if(r.failed)process.exitCode=1;}

@@ -55,3 +55,6 @@ D-029/D-030 후속 독립 [Node CI](https://github.com/JDeun/relational-tool-mem
 | D-032 | 양쪽 fixed family의 frozen registry/parameter/grid, first-complete validation-label cutoff, conditional alpha 분배 | [탐색 003 §4](../docs/parallel-mathematical-pilot-v0.3.md#4-ab-002--불변-평가-artifact의-초기-계약과-family-wise-threshold-accounting) | 10/10 V8. fixture 설정이며 실제 독립 표본/학습/효용 검증 및 최종 동결 아님 |
 
 D-031/D-032 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46123421045): 15개 검증 step 성공. 설계 미동결, M3 유지.
+
+| D-033 | A의 제한된 E 요약 충돌과 R-specific readout signal을 실제 그래프로 검증하고 richer E-only 반례를 보존 | [탐색 004](../docs/parallel-mathematical-pilot-v0.4.md) T26 | 표현력 존재 fixture. R 독점적 표현력/학습 우위 및 새로운 loss 채택 아님 |
+| D-034 | B current-revision projected ordered history 및 unchanged prefix reuse/affected suffix replay 후보 | [탐색 004](../docs/parallel-mathematical-pilot-v0.4.md) T27 | 이전 publication 보존, 구조적 적격성만 확인. schedule/grammar provenance, gate, 비용 및 완전한 정보 제거 미검증 |

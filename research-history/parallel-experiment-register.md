@@ -41,3 +41,14 @@
 2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.3.md), [코드](../research/reference/math-parallel-pilot-v0.3.mjs), [실행 결과](../research/results/math-parallel-pilot-v0.3.json). 초기 9/9 뒤 registry/label cutoff/cluster 경계 강화, 최종 10/10 V8. 독립 CI 후속 확인. 설계 미동결.
 
 2026-11-28 탐색 003 독립 실행: [Node 22 CI 46123421045](https://github.com/JDeun/relational-tool-memory/actions/runs/46123421045) completed/success, 전체 15 verification steps. [CI 기록](../research/results/math-parallel-pilot-v0.3-ci.json).
+
+## 탐색 004
+
+| ID | 목적 | 결과 | 범위/해석 |
+| --- | --- | --- | --- |
+| A-008 | 고정 E 요약 충돌에서 R 구분 | E diff=0, R diff=.0028699, R margin=.0710299, ablated=0 | 조건부 표현 신호, 실제 학습 아님 |
+| A-009 | R 독점적 표현력 반증 | richer E-only margin=1.82641 | 같은 기록 구분 가능, 우월한 관계 학습 미입증 |
+| B-008 | projected ordered history의 부분 재평가 | correction 1 prefix reuse/3 suffix transitions, full projected replay 일치 | 새 갱신 정책, 과거 결정 자체는 불변, 비용 개선 아님 |
+| B-009 | 실제 구조 적격성 read | 정정/철회/expiry 복구, stale/group exclusion 거부 | 전체 uncertainty/acceptance gate 아님 |
+
+2026-11-28: [방법](../docs/parallel-mathematical-pilot-v0.4.md), [코드](../research/reference/math-parallel-pilot-v0.4.mjs), [초기 5/8](../research/results/math-parallel-pilot-v0.4-initial.json), [최종 8/8](../research/results/math-parallel-pilot-v0.4.json). 필수 vocabulary ref 누락의 fixture 오류 수정, richer E witness 보완 및 structural admissibility 명칭 분리. V8 실제 실행, Node CI 후속 확인. 두 설계 미동결.

@@ -176,3 +176,7 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 ## 독립 Node CI 확인
 
 [GitHub Actions run 46123421045](https://github.com/JDeun/relational-tool-memory/actions/runs/46123421045), commit `49f76b202f2f5a3b149bd55a22c9e60f3b143a82`, job `140912636488`: completed/success. 기존 14개 및 신규 Parallel predictive mixture and frozen abstention contracts를 포함한 15개 검증 step 모두 success. [CI 기록](../research/results/math-parallel-pilot-v0.3-ci.json). 고정 수학 fixture의 독립 실행 확인이며 실제 fitting, calibration, efficacy, 인과 발견 또는 M3 완료의 증거가 아니다.
+
+## 19. 병렬 수학 탐색 004 (2026-11-28)
+
+[방법](parallel-mathematical-pilot-v0.4.md), [초기 실패](../research/results/math-parallel-pilot-v0.4-initial.json), [최종 결과](../research/results/math-parallel-pilot-v0.4.json). V8 8/8. Actual A: E collision max diff=0, R diff=.0028698983, ablated margin=0; richer E-only can distinguish, margin=1.8264. B: current-revision projected path and cached unchanged prefix/full suffix oracle agree, correction reuses 1/4 states, recomputes 3, structural admission restored, old publication unchanged. Initial constructor fixture failures preserved; no assertion of efficacy, actual compute gains, complete dependency removal or fitting. Node CI 후속 확인.

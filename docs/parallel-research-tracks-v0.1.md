@@ -100,3 +100,8 @@ M3의 최종 동결은 A와 B의 명시된 in-scope 수학 blocker가 해결되�
 ## 8. 병렬 탐색 003
 
 [수학 탐색 003](parallel-mathematical-pilot-v0.3.md)에서 A의 actual gate, B의 predictive mixture 및 outcome disagreement, path-dependent structure lineage의 기권 계약, fixed-family validation cutoff를 검증했다. B의 fresh epoch와 historical continuation을 별도 정책으로 취급한다. 새 관계 구조의 일반적 수정/정보량·독립성/표현력 및 양쪽 완결된 수학 설계는 아직 미완료.
+
+
+## 9. 병렬 탐색 004
+
+[수학 탐색 004](parallel-mathematical-pilot-v0.4.md)에서 A의 고정 E 요약과 R readout의 구분 신호를 실제 graph로 검증했지만 richer E-only도 해당 기록을 구별할 수 있었다. B는 query-independent current-revision projection과 최초 변경 이후 suffix replay를 별도 정책으로 검증했다. 기존 ordered continuation과 구분하며 완전한 causal unlearning이나 비용 개선을 주장하지 않는다. 두 후보의 설계 동결 전이다.

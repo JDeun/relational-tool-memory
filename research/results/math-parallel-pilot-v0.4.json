@@ -1,0 +1,196 @@
+{
+  "version": "0.4",
+  "base": "f4840fa48b40b184b88d3044e53c2ba6d15e227c",
+  "execution": "V8 executed fetched actual A/B/ledger functions and serialized candidate. Independent Node CI pending.",
+  "developmentAttempt": {
+    "passed": 5,
+    "failed": 3,
+    "reason": "Three fixture constructors omitted the required vocabulary ref, triggering strict canonical invalid JSON rejection. Corrected caller arguments, refined rich E-only constructed separation and renamed read readiness to structural admissibility (not a full gate). Initial results retained."
+  },
+  "passed": 8,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "A identical E summary and feature/outcome marginals do not imply identical R summary",
+      "status": "PASS"
+    },
+    {
+      "name": "A the same histories can be distinguished by a richer E-only value encoder",
+      "status": "PASS"
+    },
+    {
+      "name": "A relation-specific ablation is an intervention not an architecture superiority claim",
+      "status": "PASS"
+    },
+    {
+      "name": "B repaired history after correction preserves old publication and matches full projected replay",
+      "status": "PASS"
+    },
+    {
+      "name": "B repaired history is not retroactive replacement and recomputes group denominators",
+      "status": "PASS"
+    },
+    {
+      "name": "B current query exclusion and expiration still fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "B read requires actual stored pre-capture publication and returned copies are immutable",
+      "status": "PASS"
+    },
+    {
+      "name": "B projection policy may differ from original ordered history even under same final evidence",
+      "status": "PASS"
+    }
+  ],
+  "trackA": {
+    "relation": {
+      "EmaxDiff": 0,
+      "RmaxDiff": 0.002869898327190446,
+      "Rmargin": 0.07102990056298125,
+      "RablatedMargin": 0,
+      "Rp": [
+        [
+          0.20357057120229757,
+          0.19998725992626365,
+          0.19998725992626365,
+          0.19998725992626365,
+          0.19646764901891134
+        ],
+        [
+          0.1964676490189114,
+          0.1999872599262637,
+          0.1999872599262637,
+          0.1999872599262637,
+          0.2035705712022976
+        ]
+      ],
+      "RablatedP": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    "richE": {
+      "EmaxDiff": 0.18463340566005498,
+      "margin": 1.8264095164948078,
+      "p": [
+        [
+          0.3030845167918006,
+          0.19176899143270068,
+          0.19176899143270068,
+          0.19176899143270068,
+          0.1216085089100973
+        ],
+        [
+          0.1216085089100974,
+          0.19176899143270068,
+          0.19176899143270068,
+          0.19176899143270068,
+          0.3030845167918005
+        ]
+      ]
+    },
+    "ablation": {
+      "fullNLL": 1.5917425469814048,
+      "ablatedNLL": 1.6094379124341003,
+      "gain": 0.017695365452695455
+    }
+  },
+  "trackB": {
+    "correction": {
+      "timeline": [
+        {
+          "cutoff": 17,
+          "active": [
+            "auth",
+            "network"
+          ],
+          "reusedPrefix": 0,
+          "recomputed": 1,
+          "removedOccurrences": 0
+        },
+        {
+          "cutoff": 18,
+          "active": [
+            "auth",
+            "network"
+          ],
+          "reusedPrefix": 1,
+          "recomputed": 1,
+          "removedOccurrences": 0
+        },
+        {
+          "cutoff": 19,
+          "active": [
+            "and",
+            "auth",
+            "network"
+          ],
+          "reusedPrefix": 2,
+          "recomputed": 1,
+          "removedOccurrences": 0
+        },
+        {
+          "cutoff": 21,
+          "active": [
+            "auth",
+            "network"
+          ],
+          "reusedPrefix": 1,
+          "recomputed": 3,
+          "removedOccurrences": 2
+        }
+      ],
+      "oldP": [
+        0.7250000000000001,
+        0.05000000000000001,
+        0.05000000000000001,
+        0.05000000000000001,
+        0.12500000000000003
+      ],
+      "repairedP": [
+        0.0529182879377432,
+        0.05,
+        0.05,
+        0.05,
+        0.7970817120622569
+      ],
+      "strictReasons": [
+        "inadmissible_structure_lineage"
+      ]
+    },
+    "expiry": {
+      "before": [
+        "stale_validity",
+        "inadmissible_structure_lineage"
+      ],
+      "afterStructurallyAdmissible": true
+    },
+    "policy": {
+      "originalFinalActive": [
+        "auth",
+        "network"
+      ],
+      "projectedFinalActive": [
+        "auth",
+        "network"
+      ],
+      "pathsEqual": false
+    }
+  },
+  "projectedReplayComparisons": 8,
+  "readBoundaryCases": 6,
+  "scope": "M3 constructed relation-vs-episode counterexamples and query-independent projected ordered structure replay. No fitting, accuracy comparison, causal discovery, statistical calibration or production cache."
+}
