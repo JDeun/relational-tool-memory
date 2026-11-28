@@ -1,0 +1,139 @@
+{
+  "schema_version": "0.2",
+  "execution": "JavaScript reference functions evaluated in a V8 isolate; standalone Node wrapper not independently run",
+  "passed": 32,
+  "failed": 0,
+  "randomizedTransitions": 2000,
+  "maxAbsError": 3.552713678800501e-15,
+  "tolerance": "1e-10 * (1 + abs(reference))",
+  "tests": [
+    {
+      "name": "empty prefix and no memory",
+      "status": "PASS"
+    },
+    {
+      "name": "same receipt idempotent",
+      "status": "PASS"
+    },
+    {
+      "name": "receipt conflict rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "entity reuse rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "revision reuse rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown retract rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "stale correction rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "retraction does not erase archive",
+      "status": "PASS"
+    },
+    {
+      "name": "retracted entity cannot be silently revived",
+      "status": "PASS"
+    },
+    {
+      "name": "no retroactive correction",
+      "status": "PASS"
+    },
+    {
+      "name": "same timestamp seq distinguishes snapshots",
+      "status": "PASS"
+    },
+    {
+      "name": "missing seq rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "nonmonotone commit time rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "unobserved future record rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "scope leakage blocked in both read and relation",
+      "status": "PASS"
+    },
+    {
+      "name": "environment mismatch denied",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown scope not wildcard",
+      "status": "PASS"
+    },
+    {
+      "name": "validity upper endpoint exclusive",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit directed transfer only",
+      "status": "PASS"
+    },
+    {
+      "name": "future scope policy denied",
+      "status": "PASS"
+    },
+    {
+      "name": "hypothesis declaration assessment not observation",
+      "status": "PASS"
+    },
+    {
+      "name": "assessment cannot refer to future or stale raw revision",
+      "status": "PASS"
+    },
+    {
+      "name": "new evidence leaves prior observation",
+      "status": "PASS"
+    },
+    {
+      "name": "group mass stable under homogeneous retry",
+      "status": "PASS"
+    },
+    {
+      "name": "group count is not independent observation count",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic group correction recomputes survivors",
+      "status": "PASS"
+    },
+    {
+      "name": "correction moves group and scope",
+      "status": "PASS"
+    },
+    {
+      "name": "empty after last withdrawal",
+      "status": "PASS"
+    },
+    {
+      "name": "fractional slots multidimensional",
+      "status": "PASS"
+    },
+    {
+      "name": "negative assignment rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "nonfinite vector rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "seeded randomized add/correct/retract, scope changes, independent full recomputation",
+      "status": "PASS"
+    }
+  ]
+}

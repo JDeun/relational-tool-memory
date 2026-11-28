@@ -82,3 +82,7 @@ v0.2의 과거 개념 요약은 S1을 우선했다. 현재 [v0.3](concept-freeze
 | P18 | [Pan CLS reviewed preprint v1](https://elifesciences.org/reviewed-preprints/112891v1) | 검색 결과에 노출된 Methods의 masked LoRA, consolidation, 평가 일부; 원문 직접 접근 실패. 전체 방법 감사 전 |
 
 이 기록에서 문헌의 P-ID는 v0.3의 설계 원칙 P01~P23과 다른 식별 체계다. 독립 재현이나 신규성 검증 완료를 주장하지 않는다.
+
+## 6. 지식 수정 및 evidence contract 후속 감사 (2026-11-28)
+
+[지식 수정·출처·증분 계산 선행연구](revision-prior-art-v0.1.md)에 TMS, ATMS, AGM, IVM, provenance semirings/aggregate provenance, differential dataflow, DBSP, bitemporal, SISA, SCM과 Deep Sets의 공식 초록/기관 자료 및 확인 범위를 기록했다. 전체 원문·코드 감사 또는 재현이 아니다. [evidence contract](evidence-contract-v0.2.md)·[relation revision](relation-revision-v0.2.md)은 새 후속 후보이며 원 대화의 확정 방법으로 소급하지 않는다. [참조 검증 결과](../research/results/evidence-contract-v0.2.json)는 합성 벡터의 V8 테스트에 한정한 직접 실행 증거다. 학습/실험 성능이나 기존 연구 대비 이득은 보고하지 않는다.

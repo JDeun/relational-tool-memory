@@ -12,4 +12,8 @@
 | D-006 | 가산형 정확 제외 재계산은 기본 계약이지 연구 신규성/학습 성과 아님 | 고정 기여분의 단순 합산 성질 및 기존 revision/aggregation 연구 위험 | 연구 주장 제한. M1에서 근거·선행성 검증 |
 | D-007 | P10, P15, P16 등 장기 요구를 V0에서 완전 구현했다고 주장하지 않음 | v0.3, P01~P23 감사 | 적용 범위 명시. 단계별 별도 테스트 후 주장 변경 |
 
+| D-008 | 관측·유효 구간·commit 시각·snapshot seq 분리; 정확/명시 기능 전이 범위 | [evidence 계약 v0.2](../docs/evidence-contract-v0.2.md), 시간/범위 반례 | 후보, 참조 검증 통과; 전체 schema/policy 미완료 |
+| D-009 | group-normalized contribution 및 바뀐 그룹 전체의 차분 적용 | [관계 정정 v0.2](../docs/relation-revision-v0.2.md), [검증 JSON](../research/results/evidence-contract-v0.2.json) | 32 tests/2,000 transitions; ρ=1의 타당성 및 비용은 미검증 |
+| D-010 | TMS/AGM, provenance, IVM, bitemporal 및 unlearning의 선행성을 연구 경계로 추가 | [선행연구 감사](../docs/revision-prior-art-v0.1.md) | 초록 수준; 전체 방법/코드 및 신규성 감사 미완료 |
+
 이 기록은 개념 v0.3을 수정하지 않는다. 다음 버전에서는 승인/채택 여부, 근거 링크, 영향 받는 테스트를 추가한다.
