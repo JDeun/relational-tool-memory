@@ -60,3 +60,5 @@ jobs:
         run: node research/reference/math-parallel-pilot-v0.7.mjs
       - name: Parallel bounded dynamic neural slot lifecycle and projected replay
         run: node research/reference/math-parallel-pilot-v0.8.mjs
+      - name: Parallel predictive lifecycle guard
+        run: node research/reference/math-parallel-pilot-v0.9.mjs

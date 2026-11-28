@@ -102,3 +102,5 @@
 [병렬 탐색 008](parallel-mathematical-pilot-v0.8.md) T37–T39: bounded latent partition, distortion split/merge identity, disjoint weighted neural write, fixed-structure derivatives and projected actual pre-query publication. 13/13 V8. Same-cap path dependence, geometry-equal merge prediction change 및 mean collision 반례. Dynamic candidate 18,687 structurally used params vs 19,002 allocated; mass normalization/scope/control differences, semantic lifecycle, P15/P16/P17/P18, actual efficacy 및 양쪽 설계 동결은 미완료.
 
 병렬 탐색 008 [독립 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46127850739) 전체 20 step 성공. 두 설계 미동결, M3 종료 요구 유지.
+
+Pilot 009: partial predictive lifecycle guard; 6/6 V8 fixtures, strict merge rejection and loose acceptance, finite-probe limits. See docs/parallel-mathematical-pilot-v0.9.md and research/results/math-parallel-pilot-v0.9.json. Probe admission and projected lifecycle integration pending; M3 unfrozen, no fitting.

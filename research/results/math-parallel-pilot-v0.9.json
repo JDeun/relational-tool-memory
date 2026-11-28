@@ -1,0 +1,53 @@
+{
+  "base": "095537afabfa70348abaf7e7f33ed102b9a1e5f9",
+  "passed": 6,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "actual same-center merge rejected by predictive retention despite complexity gain",
+      "status": "PASS"
+    },
+    {
+      "name": "looser fixed tolerance permits same candidate, not semantic equivalence",
+      "status": "PASS"
+    },
+    {
+      "name": "missing labels cannot justify structure by complexity alone",
+      "status": "PASS"
+    },
+    {
+      "name": "identity cannot claim positive gain",
+      "status": "PASS"
+    },
+    {
+      "name": "bounded utility change and Pinsker on actual distributions",
+      "status": "PASS"
+    },
+    {
+      "name": "finite probes cannot certify unseen inputs: two distributions agree on probe but differ elsewhere",
+      "status": "PASS"
+    }
+  ],
+  "metrics": {
+    "strict": {
+      "gain": 0.0011084181543233864,
+      "worstTV": 0.00005398096213617143,
+      "worstKL": 6.199833812576248e-9,
+      "knownWeight": 1,
+      "accepted": false
+    },
+    "loose": {
+      "gain": 0.0011084181543233864,
+      "worstTV": 0.00005398096213617143,
+      "worstKL": 6.199833812576248e-9,
+      "knownWeight": 1,
+      "accepted": true
+    },
+    "utility": {
+      "tv": 0.00005398096213617143,
+      "kl": 6.199833812576248e-9,
+      "vertices": 32
+    }
+  },
+  "scope": "Fixed structure proposal scoring witness; no authoritative probe registry, fitting, or semantic discovery."
+}

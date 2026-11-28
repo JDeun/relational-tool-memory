@@ -80,3 +80,5 @@ D-039/D-040 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/act
 | D-042 | actual pre-query dynamic tensor publication 및 current-revision projected ordered history, strict complete-view read | [탐색 008](../docs/parallel-mathematical-pilot-v0.8.md) T39 | 13/13 V8, failure 보존. Same-cap path dependence, no backdating, historical publication preserved. Schedule provenance/uncertainty/full cost 및 freeze 미완료 |
 
 D-041/D-042 독립 [Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/46127850739): 20개 검증 step 성공. Geometry-only 정책의 반례와 초기 통합 실패를 보존한다. M3 유지.
+
+Pilot 009: partial predictive lifecycle guard; 6/6 V8 fixtures, strict merge rejection and loose acceptance, finite-probe limits. See docs/parallel-mathematical-pilot-v0.9.md and research/results/math-parallel-pilot-v0.9.json. Probe admission and projected lifecycle integration pending; M3 unfrozen, no fitting.

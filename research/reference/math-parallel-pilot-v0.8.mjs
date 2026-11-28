@@ -271,5 +271,5 @@ function run(){
  });
  return {passed:tests.filter(t=>t.status==="PASS").length,failed:tests.filter(t=>t.status==="FAIL").length,tests,metrics,finiteDifferences:fd,maxFiniteDifferenceError:maxFD,orderedReplayComparisons:replays,maxReplayDiscrepancy:maxReplay,scope:"M3 bounded dynamic latent partition/slot lifecycle, actual weighted neural reader with piecewise-fixed structure. Constructed fixtures; not pretrained LLM, model fitting, unknown-variable or causal discovery, efficacy, or final design."};
 }
-export {evolve,relationGraph,observations,replay,DynamicBank,run};
+export {evolve,relationGraph,observations,replay,DynamicBank,theta,synthetic,run};
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const r=run();console.log(JSON.stringify(r,null,2));if(r.failed)process.exitCode=1;}
