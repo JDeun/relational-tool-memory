@@ -73,3 +73,9 @@ Pilot 010: local formation/compression/revision and sharp missing-label gain bou
 [탐색 011](parallel-mathematical-pilot-v0.11.md)은 dependency risk와 보존 의무를 분리하고, 실제 A/B 예측 변화의 유한 상한 및 corrected-cohort 단일 구조 제안을 연결했다. local 20/20. 선택 판정과 실제 persistent state 적용은 아직 별개다.
 
 다음 설계는 **수락된 partition의 publication과 이후 correction/replay 계약**이다. parent publication, 허용 split/merge 연산, 단조 slot identity, evidence/probe/label dependency 및 선택 이력을 함께 명시해야 한다. local membership validity를 lifecycle reachability와 혼동하지 않는다. 이어서 동일 probe의 반복·적응적 선택과 simultaneous uncertainty 조건을 통합하고, 정보·state·compute/훈련 예산 대조 및 P01–P23/선행연구 감사를 마친다. 모든 작업은 M3 내부이며 M4 dataset generation과 fitting은 기존 관문을 따른다.
+
+## 탐색 012 이후의 다음 M3 설계
+
+[단일 병합 게시 계약](m3-exit-gate.md#탐색-012의-관문-기여--단일-병합-게시)에서 두 부모 슬롯과 새 ID의 계보를 연결하고, 같은 근거와 평가 label이 유지될 때에만 이후 질의에서 후보를 사용했다. 원시 관측 또는 판정에 쓴 label이 정정되면 이후 질의에서 해당 게시의 사용을 중단한다. [고정 검증 4/4](../research/results/math-parallel-pilot-v0.12.json)와 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/47831455397)를 확인했다.
+
+다음 검토에서는 선택 판정과 당시 버전을 포함하는 게시 레코드의 저장·복구, 그리고 반복 선택의 평가 경계를 연결한다. 반복 선택에서는 후보가 보지 않은 그룹으로 최종 판정을 내리거나, 탐색에서 다시 사용할 고정 검증 집합에 대해 후보 집합과 동시 오류 허용량을 미리 정의해야 한다. 현재 참조에는 두 방식의 실험 프로토콜이 동결되지 않았다.
