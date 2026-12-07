@@ -73,3 +73,16 @@ Pilot 010: local formation/compression/revision and sharp missing-label gain bou
 [탐색 011](parallel-mathematical-pilot-v0.11.md)은 dependency risk와 보존 의무를 분리하고, 실제 A/B 예측 변화의 유한 상한 및 corrected-cohort 단일 구조 제안을 연결했다. local 20/20. 선택 판정과 실제 persistent state 적용은 아직 별개다.
 
 다음 설계는 **수락된 partition의 publication과 이후 correction/replay 계약**이다. parent publication, 허용 split/merge 연산, 단조 slot identity, evidence/probe/label dependency 및 선택 이력을 함께 명시해야 한다. local membership validity를 lifecycle reachability와 혼동하지 않는다. 이어서 동일 probe의 반복·적응적 선택과 simultaneous uncertainty 조건을 통합하고, 정보·state·compute/훈련 예산 대조 및 P01–P23/선행연구 감사를 마친다. 모든 작업은 M3 내부이며 M4 dataset generation과 fitting은 기존 관문을 따른다.
+
+## GB10 실행 준비
+
+로컬 작업은 기준 커밋의 [참조 검증 워크플로](../.github/workflows/research-contract.yml)를 재현한 상태에서 이어간다. GB10에서는 연구 계정으로 SSH에 로그인한 뒤, 실험에서 사용할 Python 환경으로 아래 검사를 실행한다.
+
+```sh
+nvidia-smi --query-gpu=name,driver_version --format=csv
+python3 research/runtime/check-cuda.py
+```
+
+준비 기준은 GPU 드라이버 인식과 CUDA에서 FP32·BF16 행렬 곱 및 역전파 결과가 모두 일치하는 것이다. 사용할 환경의 PyTorch에 CUDA 지원이 없다면 GB10 호환 런타임을 별도로 구성하고 같은 검사로 확인한다. 환경을 확정할 때 PyTorch/CUDA 버전, GPU·드라이버, 컨테이너를 썼다면 이미지 digest를 기록한다. [NVIDIA GB10 실행 자료](https://build.nvidia.com/spark)
+
+첫 실험은 [#13](https://github.com/JDeun/relational-tool-memory/issues/13)의 사전 등록에 따라 기준선을 먼저 실행한다. [autoresearch](https://github.com/karpathy/autoresearch/blob/master/program.md)처럼 평가 코드·데이터 분할·실행 예산을 고정하고, 별도 실험 브랜치에서 한 변경씩 비교한다. 각 실행의 커밋, 설정과 데이터의 해시, seed, 시간·메모리, 지표, 채택 여부를 `research/results/`에 남긴다. 실패한 실행도 기록하고, 탐색에 사용한 검증 세트와 최종 평가용 holdout을 분리한다. 이 준비 검사는 M1~M3 종료 판정이나 M4 효용 실험의 일부로 집계하지 않는다.
