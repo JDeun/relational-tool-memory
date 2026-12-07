@@ -118,3 +118,13 @@ Pilot 010: local formation/compression/revision and sharp missing-label gain bou
 | G04/G06 | 동일 corrected rows 위의 실제 neural gain/missing-label bound 및 protected obligation | 적응적 다중 제안/반복 probe 사용의 통계, calibrated threshold, population retention |
 
 정정 데이터 반영은 구조 제안의 수락과 독립이다. returned selectedStructure는 diagnostic 선택 기록이며 candidate를 persistent bank에 적용하는 전이는 미구현이다. 보호 probe는 dependency risk와 겹칠 수 있다. 이 고정 fixture 결과로 실제 학습/효용, 의미·인과 발견 또는 G01–G09 종료를 선언하지 않는다.
+
+## 탐색 012의 관문 기여 — 단일 병합 게시
+
+[참조 코드](../research/reference/math-parallel-pilot-v0.12.mjs)는 활성 슬롯 두 개의 합집합을 단일 병합으로 게시한다. 보존 슬롯을 유지하고, 새 슬롯은 부모 상태의 `next`를 받아 `next`를 하나 증가시킨다. 참조 구현은 011의 실제 수락 판정을 요구하고 합성한 후보가 그 판단의 `selectedStructure`와 완전히 같을 때에만 게시한다. 게시 레코드는 부모 cutoff, 현재 cutoff, 제안 식별자, 의존 관측과 검증 label revision을 보존한다.
+
+게시 cutoff $b$는 모든 사전 등록 검증 label의 첫 완성 시점이다. 게시 이후 접수한 질의 $q$에 대해서만 후보를 읽는다. 또한 $b$ 이후부터 질의 cutoff까지 매 시점에 같은 적격 근거가 유지되고 판정에 사용한 label revision이 활성 상태여야 한다. 질의의 적격 근거도 게시 레코드와 일치해야 한다. 어느 한 조건이 깨지면 그 시점부터 이 게시의 예측을 제공하지 않는다. 이미 접수한 질의는 자신의 cutoff까지만 검사하므로 이후의 정정으로 값이 바뀌지 않는다.
+
+[고정 검증 4/4](../research/results/math-parallel-pilot-v0.12.json)는 게시 이전 질의, 새 질의의 실제 probability, 중복 게시, 잘못된 부모, 늦은 게시, 근거 정정, scoring label 정정, 과거 조회 불변을 확인했다. 참조의 `null`은 후보를 사용할 수 없다는 표시다. 기본 상태의 재구성과 대체 예측은 기존 ordered replay를 호출하는 쪽의 책임이며, 이 참조에는 영속 저장·재시작 복구·동시 writer·복수 후보의 반복 게시를 포함하지 않는다. 고정 probe의 허용 변화량은 미등록 질의의 보존 근거로 사용할 수 없다. M3 전체는 계속 검토 중이다.
+
+V0 물리설계에서는 원본 관측 로그, 모델 가중치, 파생 관계 상태를 각각 버전으로 관리한다. 파생 상태의 재사용 키에는 cutoff, 같은 cutoff의 이벤트 prefix 식별자, source 및 scope, 정책과 어휘 버전, 가중치 및 연산 순서의 버전을 포함한다. 고정 슬롯의 `36×33` binary64 상태 하나는 9,504바이트이며, 256개 에피소드의 `32`차원 key와 value를 각각 materialize하면 두 배열의 원소만 131,072바이트다. 이는 밀집 배열의 상한으로, 원본 로그·관측 계보·슬롯 메타데이터·임시 activation을 별도로 센다. 복구 시에는 원본과 버전이 맞는 관측에서 재생한 결과를 검증 기준으로 삼고, 선택 판정까지 재생할 수 있는 게시 포맷과 저장소의 원자적 전이는 후속 검증에 포함한다.

@@ -66,3 +66,5 @@ jobs:
         run: node research/reference/math-parallel-pilot-v0.10.mjs
       - name: Parallel neural dependency and scoped revision diagnostics
         run: node research/reference/math-parallel-pilot-v0.11.mjs
+      - name: Bounded merge publication and invalidation
+        run: node research/reference/math-parallel-pilot-v0.12.mjs
