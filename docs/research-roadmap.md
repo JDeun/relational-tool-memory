@@ -79,3 +79,9 @@ Pilot 010: local formation/compression/revision and sharp missing-label gain bou
 [단일 병합 게시 계약](m3-exit-gate.md#탐색-012의-관문-기여--단일-병합-게시)에서 두 부모 슬롯과 새 ID의 계보를 연결하고, 같은 근거와 평가 label이 유지될 때에만 이후 질의에서 후보를 사용했다. 원시 관측 또는 판정에 쓴 label이 정정되면 이후 질의에서 해당 게시의 사용을 중단한다. [고정 검증 4/4](../research/results/math-parallel-pilot-v0.12.json)와 [독립 Node CI](https://github.com/JDeun/relational-tool-memory/actions/runs/47831455397)를 확인했다.
 
 다음 검토에서는 선택 판정과 당시 버전을 포함하는 게시 레코드의 저장·복구, 그리고 반복 선택의 평가 경계를 연결한다. 반복 선택에서는 후보가 보지 않은 그룹으로 최종 판정을 내리거나, 탐색에서 다시 사용할 고정 검증 집합에 대해 후보 집합과 동시 오류 허용량을 미리 정의해야 한다. 현재 참조에는 두 방식의 실험 프로토콜이 동결되지 않았다.
+
+## 탐색 013 이후의 다음 M3 설계
+
+[저장·복구 계약](parallel-mathematical-pilot-v0.13.md)과 [로컬 결과 12/12](../research/results/math-parallel-pilot-v0.13.json)는 버전과 원본 로그의 전체 prefix를 묶은 단일 병합이 별도 프로세스에서도 동일한 예측을 재생함을 확인했다. [autoresearch 등록 방식](../research-history/autoresearch-program.md)을 따라 기준선과 검증 조건을 먼저 고정했다.
+
+다음 검토는 독립 그룹의 근거와 탐색용·최종 평가용 label 접근 경계를 명시하고, 반복 후보에 적용할 통계 계약을 검증한다. 원본 로그의 물리적 복구와 M1–M3의 전체 범위 동결도 남아 있다.

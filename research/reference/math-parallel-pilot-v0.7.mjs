@@ -79,6 +79,16 @@ class FrozenEvidencePolicy{
   this.#identity=E.canonical({version:"cluster-information-v1",manifest:m.revision,vocabRef:vref,cutoff:s.seq,mode,declarations:[...d].sort(([a],[b])=>cmp(a,b)),floor:FLOOR,forecast:"two-fixed-status-rules-v1"});
  }
  get identity(){return this.#identity;}
+ get declarationCutoff(){return this.#cutoff;}
+ replayAtDeclaration(ledger){
+  check(ledger instanceof A.MathLedger&&ledger.size===this.#cutoff
+   &&ledger.prefixIdentity()===this.#ledger.prefixIdentity(this.#cutoff),"policy declaration history");
+  const reference=id=>{const [namespace,name]=JSON.parse(id);return {namespace,id:name};};
+  const declarations=[...this.#declarations].map(([id,attributes])=>({capture:reference(id),...attributes}));
+  const policy=new FrozenEvidencePolicy(ledger,reference(this.#manifest),this.#vref,declarations,this.#mode);
+  check(policy.identity===this.#identity,"policy replay identity");
+  return policy;
+ }
  boundTo(l,vref){return this.#ledger===l&&same(vref,this.#vref);}
  prepare(cutoff,rows){
   check(cutoff>=this.#cutoff,"policy cutoff");

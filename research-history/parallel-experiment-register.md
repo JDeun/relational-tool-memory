@@ -119,3 +119,9 @@ Pilot 010: local formation/compression/revision and sharp missing-label gain bou
 | B-017 | corrected same-cohort neural proposal와 label chronology | 2→1 strict revision 거절, loose compression 선택; cutoff 25→26→29, corrected baseline 및 historical view 보존 | 단일 객체·two-publication diagnostic; candidate adoption/reachability/통계적 선택 검증 남음 |
 
 2026-11-28: [명세](../docs/parallel-mathematical-pilot-v0.11.md), [코드](../research/reference/math-parallel-pilot-v0.11.mjs), [초기 11/16](../research/results/math-parallel-pilot-v0.11-initial.json), [최종 20/20](../research/results/math-parallel-pilot-v0.11.json). Node v24.22.3. 초기 reserved-ID fixture 오류와 수정 이유를 보존했다. 독립 검토에서 발견한 합산 순서의 수치 의존성도 추가했다. 학습/효용 실험 및 두 설계 동결 없음. Source-commit Node 22 CI는 후속 확인한다.
+
+## 탐색 013
+
+2026-12-08. [사전 등록](autoresearch-program.md#실행-013--2026-12-08), [계약](../docs/parallel-mathematical-pilot-v0.13.md), [코드](../research/reference/math-parallel-pilot-v0.13.mjs), [로컬 결과](../research/results/math-parallel-pilot-v0.13.json). 초기 8개 고정 검증에 정책 변경과 관측·라벨 각각의 후속 정정을 추가했다. 검토 과정에서 파일 게시와 조회 활성화 사이에 새 질의가 끼어드는 문제를 식별했다. 저장 성공 후에만 활성화하도록 수정하고, 실패 후 동일 cutoff에서만 재시도할 수 있는 검증을 추가했다.
+
+12/12 고정 검증을 단일 writer와 신뢰 원본 범위의 근거로 채택한다. 원본 로그의 물리적 복구, 반복 선택의 평가 경계 및 전체 M3 종료는 계속 검토한다.

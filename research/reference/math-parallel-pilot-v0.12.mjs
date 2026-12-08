@@ -37,7 +37,7 @@ function revisionPublication(options) {
 
   return {
     trial,
-    publish(left, right) {
+    publish(left, right, beforeVisibility) {
       const decision = trial.decision;
       assert(!publication && decision?.accepted, "accepted unpublished trial required");
       assert.equal(ledger.size, decision.labelCutoff, "first-complete cutoff changed");
@@ -45,9 +45,11 @@ function revisionPublication(options) {
       assert.deepEqual(state, decision.selectedStructure, "selected partition is not this merge");
       assert.deepEqual(rowsAt(ledger.size), decision.correctedRows);
       assert(labelsActive(ledger.size, decision.labels));
-      publication = copy({state, parents: [left, right].sort((a, b) => a - b),
+      const nextPublication = copy({state, parents: [left, right].sort((a, b) => a - b),
         cutoff: ledger.size, parentCutoff: decision.repairCutoff, proposal: decision.proposalIdentity,
         rows: decision.correctedRows, labels: decision.labels});
+      if (beforeVisibility) beforeVisibility(copy(nextPublication));
+      publication = nextPublication;
       return copy(publication);
     },
     read(ref) {
@@ -121,3 +123,5 @@ function run() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log(JSON.stringify(run(), null, 2));
 }
+
+export {mergeOnce, revisionPublication};

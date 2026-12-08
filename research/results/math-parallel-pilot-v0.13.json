@@ -1,0 +1,17 @@
+{
+  "passed": 12,
+  "tests": [
+    "atomic record can be restored in a separate Node process",
+    "retry is idempotent; different records cannot replace the committed file",
+    "a failed store does not activate the merge or allow later backdating",
+    "old availability and predictions survive restoration and subsequent corrections",
+    "correction of a00 invalidates future reads across restart",
+    "correction of target-probe invalidates future reads across restart",
+    "equal cutoff does not authorize another ledger history",
+    "a different parameter artifact cannot recover the record",
+    "a different policy artifact cannot recover the record",
+    "replay rejects a changed decision even with the correct prefix",
+    "truncated records and unknown formats fail closed",
+    "read-only historical cursors cannot append or rewind"
+  ]
+}

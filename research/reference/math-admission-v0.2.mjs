@@ -1,4 +1,5 @@
 import {pathToFileURL} from "node:url";
+import {createHash} from "node:crypto";
 // M3 authoritative mathematical input contract and representational witnesses. No training.
 import * as E from './evidence-contract-v0.2.mjs';
 import * as O from './outcome-transfer-v0.1.mjs';
@@ -29,11 +30,23 @@ function priorValid(p){ok(Array.isArray(p)&&p.length===5&&p.every(v=>Number.isFi
 function label(s){ok(s===null||typeof s==="string"&&Object.hasOwn(O.STATUS,s),"observed status");return s===null?null:O.LABELS.indexOf(O.STATUS[s]);}
 
 class MathLedger {
- #events=[];#receipts=new Map();
+ #events=[];#receipts=new Map();#replayOnly=false;
  get size(){return this.#events.length;}
+ prefixIdentity(c=this.size){
+  ok(uint(c)&&c<=this.size,"cutoff");
+  return createHash("sha256").update(E.canonical(this.#events.slice(0,c))).digest("hex");
+ }
+ replayCursor(){
+  const ledger=new MathLedger();ledger.#replayOnly=true;
+  return {ledger,through:c=>{
+   ok(uint(c)&&c>=ledger.size&&c<=this.size,"replay cutoff");
+   ledger.#events=this.#events.slice(0,c);
+  }};
+ }
  #state(c=this.size){ok(uint(c)&&c<=this.size,"cutoff");const s=E.replay(this.#events,c);return {...s,at:c?s.at:0};}
  #get(s,kind,r){const k=ref(r),d=s.archive.get(k);ok(d?.kind==="declaration"&&d.registryKind===kind&&s.active.get(E.canonical(["declaration",d.entity]))?.revision===k,"registry unavailable: "+kind);return d;}
  #write(namespace,receipt,at,op,record,target,reason,input){
+  ok(!this.#replayOnly,"replay ledger is read-only");
   const rid=key(namespace,receipt),fp=E.canonical({at,op,input});
   if(this.#receipts.has(rid)){const r=this.#receipts.get(rid);ok(r.fp===fp,"receipt conflict");return r.seq;}
   const s=this.#state();ok(uint(at)&&at>=s.at,"commit time");
