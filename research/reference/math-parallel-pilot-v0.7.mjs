@@ -63,9 +63,9 @@ function budgetRows(rows){
 
 class FrozenEvidencePolicy{
  #ledger;#manifest;#vref;#declarations;#mode;#identity;#cutoff;
- constructor(l,manifest,vref,declarations,mode="information"){
+ constructor(l,manifest,vref,declarations,mode="information",declarationCutoff=l.size){
   check(l instanceof A.MathLedger&&["uniform","information"].includes(mode),"policy");
-  const s=l.snapshot(),m=registry(s,manifest,"manifest");
+  const s=l.snapshot(declarationCutoff),m=registry(s,manifest,"manifest");
   check(!s.archive.some(r=>r.registryKind==="capture"&&r.data.manifestRevision===m.revision),"declare before captures");
   const ids=new Set([...m.data.train,...m.data.validation,...m.data.test].map(key)),d=new Map();
   check(Array.isArray(declarations),"declarations");
@@ -83,10 +83,14 @@ class FrozenEvidencePolicy{
  replayAtDeclaration(ledger){
   check(ledger instanceof A.MathLedger&&ledger.size===this.#cutoff
    &&ledger.prefixIdentity()===this.#ledger.prefixIdentity(this.#cutoff),"policy declaration history");
-  const reference=id=>{const [namespace,name]=JSON.parse(id);return {namespace,id:name};};
-  const declarations=[...this.#declarations].map(([id,attributes])=>({capture:reference(id),...attributes}));
-  const policy=new FrozenEvidencePolicy(ledger,reference(this.#manifest),this.#vref,declarations,this.#mode);
-  check(policy.identity===this.#identity,"policy replay identity");
+  return FrozenEvidencePolicy.recover(ledger,this.#identity);
+ }
+ static recover(ledger,identity){
+  const {manifest,vocabRef,mode,cutoff,declarations}=JSON.parse(identity);
+  const ref=id=>{const [namespace,name]=JSON.parse(id);return {namespace,id:name};};
+  const entries=declarations.map(([id,attributes])=>({capture:ref(id),...attributes}));
+  const policy=new FrozenEvidencePolicy(ledger,ref(manifest),vocabRef,entries,mode,cutoff);
+  check(policy.identity===identity,"policy replay identity");
   return policy;
  }
  boundTo(l,vref){return this.#ledger===l&&same(vref,this.#vref);}

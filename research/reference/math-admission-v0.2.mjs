@@ -30,7 +30,11 @@ function priorValid(p){ok(Array.isArray(p)&&p.length===5&&p.every(v=>Number.isFi
 function label(s){ok(s===null||typeof s==="string"&&Object.hasOwn(O.STATUS,s),"observed status");return s===null?null:O.LABELS.indexOf(O.STATUS[s]);}
 
 class MathLedger {
- #events=[];#receipts=new Map();#replayOnly=false;
+ #events=[];#receipts=new Map();#replayOnly=false;#persist;
+ constructor(persist){
+  ok(persist===undefined||typeof persist==="function","ledger persistence");
+  this.#persist=persist;
+ }
  get size(){return this.#events.length;}
  prefixIdentity(c=this.size){
   ok(uint(c)&&c<=this.size,"cutoff");
@@ -45,7 +49,7 @@ class MathLedger {
  }
  #state(c=this.size){ok(uint(c)&&c<=this.size,"cutoff");const s=E.replay(this.#events,c);return {...s,at:c?s.at:0};}
  #get(s,kind,r){const k=ref(r),d=s.archive.get(k);ok(d?.kind==="declaration"&&d.registryKind===kind&&s.active.get(E.canonical(["declaration",d.entity]))?.revision===k,"registry unavailable: "+kind);return d;}
- #write(namespace,receipt,at,op,record,target,reason,input){
+ #write(namespace,receipt,at,op,record,target,reason,input,command,args){
   ok(!this.#replayOnly,"replay ledger is read-only");
   const rid=key(namespace,receipt),fp=E.canonical({at,op,input});
   if(this.#receipts.has(rid)){const r=this.#receipts.get(rid);ok(r.fp===fp,"receipt conflict");return r.seq;}
@@ -53,17 +57,19 @@ class MathLedger {
   const seq=this.size+1,ev={id:rid,seq,at,op};
   if(record)ev.record={...copy(record),availableSeq:seq,availableAt:at};
   if(target)ev.target=target;if(reason)ev.reason=reason;
-  E.replay([...this.#events,ev],seq);
+  const next=[...this.#events,ev];
+  E.replay(next,seq);
+  if(this.#persist) this.#persist(copy({seq,command,args,prefixIdentity:createHash("sha256").update(E.canonical(next)).digest("hex")}));
   this.#events.push(copy(ev));this.#receipts.set(rid,{fp,seq});return seq;
  }
- #declare(kind,namespace,name,at,data){const k=key(namespace,name);return this.#write(namespace,"declare:"+kind+":"+name,at,"ADD",{kind:"declaration",registryKind:kind,entity:k,revision:k,namespace,localId:name,data},null,null,{kind,name,data});}
+ #declare(kind,namespace,name,at,data,input=data){const k=key(namespace,name);return this.#write(namespace,"declare:"+kind+":"+name,at,"ADD",{kind:"declaration",registryKind:kind,entity:k,revision:k,namespace,localId:name,data},null,null,{kind,name,data},kind,[namespace,name,at,input]);}
  descriptor(ns,name,at,d){
   fields(d,["toolNamespace","tool","version","environment","descriptor"]);key(d.toolNamespace,d.tool);ok(id(d.version)&&id(d.environment),"scope");
   features(d.descriptor,O.DKEY);const s=this.#state();for(const r of s.active.values())if(r.registryKind==="descriptor"&&r.revision!==key(ns,name))ok(!["toolNamespace","tool","version","environment"].every(k=>r.data[k]===d[k]),"duplicate descriptor scope");
   return this.#declare("descriptor",ns,name,at,d);
  }
  policy(ns,name,at,d){fields(d,["allowedOperations"]);ok(Array.isArray(d.allowedOperations)&&d.allowedOperations.every(id)&&new Set(d.allowedOperations).size===d.allowedOperations.length,"operation policy");return this.#declare("policy",ns,name,at,d);}
- prior(ns,name,at,p){priorValid(p);return this.#declare("prior",ns,name,at,{p});}
+ prior(ns,name,at,p){priorValid(p);return this.#declare("prior",ns,name,at,{p},p);}
  manifest(ns,name,at,d){
   fields(d,["train","validation","test","vocabFit"]);const s=this.#state(),ids=new Set(),existing=s.archive.get(key(ns,name));
   if(existing?.registryKind==="manifest")return this.#declare("manifest",ns,name,at,d);
@@ -85,30 +91,30 @@ class MathLedger {
    for(const rr of d.decision.supportRefs){const c=this.#get(s,"capture",rr);ok(c.revision!==k&&!seen.has(c.revision)&&c.data.manifestRevision===m.revision&&c.data.split===splits[0],"invalid explicit support");seen.add(c.revision);}
   }else ok(fit,"only predeclared training-fit captures may omit decision refs");
   const data={manifestRevision:m.revision,descriptorRevision:desc.revision,scope:{tool:key(desc.data.toolNamespace,desc.data.tool),version:desc.data.version,environment:desc.data.environment},raw:{...desc.data.descriptor,...context},group:key(ns,d.group),episode:key(ns,d.episode),decision:copy(d.decision),split:splits[0],fit};
-  return this.#declare("capture",ns,name,at,data);
+  return this.#declare("capture",ns,name,at,data,d);
  }
  vocabulary(ns,name,at,manifestRef){
   const s=this.#state(),m=this.#get(s,"manifest",manifestRef);
   const train=m.data.vocabFit.map(r=>this.#get(s,"capture",r));ok(train.every(r=>r.data.manifestRevision===m.revision&&r.data.fit&&r.data.split==="train"),"not vocabulary-fit capture");
   const values=KEYS.map(k=>[...new Set(train.map(c=>c.data.raw[k]).filter(v=>v!==null))].sort());
-  return this.#declare("vocabulary",ns,name,at,{manifestRevision:m.revision,fitRevisions:train.map(x=>x.revision).sort(),values});
+  return this.#declare("vocabulary",ns,name,at,{manifestRevision:m.revision,fitRevisions:train.map(x=>x.revision).sort(),values},manifestRef);
  }
  observe(ns,captureId,revision,at,d){
   fields(d,["observedAt","validFrom","validTo","status"]);const s=this.#state(),c=this.#get(s,"capture",{namespace:ns,id:captureId});label(d.status);
   ok(uint(d.observedAt)&&d.observedAt>=c.availableAt&&d.observedAt<=at&&uint(d.validFrom)&&(d.validTo===null||uint(d.validTo)&&d.validTo>d.validFrom),"observation time");
   const k=key(ns,captureId),r=key(ns,revision);
-  return this.#write(ns,"observe:"+revision,at,"ADD",{kind:"observation",entity:k,revision:r,namespace:ns,captureRevision:c.revision,observedAt:d.observedAt,validFrom:d.validFrom,validTo:d.validTo,group:c.data.group,scope:{...c.data.scope,function:c.data.raw.operation??"unknown"},status:d.status,value:[Number(d.status===null)],assignment:[1]},null,null,{captureId,revision,d});
+  return this.#write(ns,"observe:"+revision,at,"ADD",{kind:"observation",entity:k,revision:r,namespace:ns,captureRevision:c.revision,observedAt:d.observedAt,validFrom:d.validFrom,validTo:d.validTo,group:c.data.group,scope:{...c.data.scope,function:c.data.raw.operation??"unknown"},status:d.status,value:[Number(d.status===null)],assignment:[1]},null,null,{captureId,revision,d},"observe",[ns,captureId,revision,at,d]);
  }
  correct(ns,captureId,oldRevision,newRevision,at,d,reason){
   const s=this.#state(),target=key(ns,oldRevision),old=s.archive.get(target);ok(old?.kind==="observation"&&old.entity===key(ns,captureId)&&id(reason),"correction target/reason");
   ok(d&&typeof d==="object"&&!Array.isArray(d)&&Object.keys(d).length>0&&Object.keys(d).every(k=>["status","validFrom","validTo","group"].includes(k)),"capture is immutable");
   const r={...copy(old),...copy(d),revision:key(ns,newRevision)};if(Object.hasOwn(d,"group"))r.group=key(ns,d.group);
   label(r.status);ok(uint(r.validFrom)&&(r.validTo===null||uint(r.validTo)&&r.validTo>r.validFrom),"correction interval");
-  r.value=[Number(r.status===null)];return this.#write(ns,"correct:"+newRevision,at,"CORRECT",r,target,reason,{captureId,oldRevision,newRevision,d,reason});
+  r.value=[Number(r.status===null)];return this.#write(ns,"correct:"+newRevision,at,"CORRECT",r,target,reason,{captureId,oldRevision,newRevision,d,reason},"correct",[ns,captureId,oldRevision,newRevision,at,d,reason]);
  }
  retract(ns,captureId,revision,at,reason){
   const s=this.#state(),target=key(ns,revision),old=s.archive.get(target);ok(old?.kind==="observation"&&old.entity===key(ns,captureId)&&id(reason),"withdrawal target");
-  return this.#write(ns,"retract:"+revision,at,"RETRACT",null,target,reason,{captureId,revision,reason});
+  return this.#write(ns,"retract:"+revision,at,"RETRACT",null,target,reason,{captureId,revision,reason},"retract",[ns,captureId,revision,at,reason]);
  }
  snapshot(c=this.size){const s=this.#state(c);return copy({active:[...s.active.values()],archive:[...s.archive.values()],seq:s.seq,committedAt:s.at});}
  // Training targets are fetched separately from a frozen later label snapshot.

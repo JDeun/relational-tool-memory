@@ -91,3 +91,7 @@ Pilot 010: local formation/compression/revision and sharp missing-label gain bou
 [holdout 계약](parallel-mathematical-pilot-v0.14.md)의 고정 후보 집합과 그룹 단위 동시 하한을 검증했다. [결과 7/7](../research/results/math-parallel-pilot-v0.14.json). 탐색 label과 최종 평가 label을 독립 그룹으로 분리하고, 고정 가족의 결과는 한 번에 평가한다.
 
 최종 동결을 위해 원본 로그 저장·복구와 평가 접근 이력을 물리적으로 연결하고, 허용 연산과 실제 독립 그룹 도출을 감사한다. 이어 M1 근접 선행연구, M2 추적성, M3의 수치·대조군·예산 조건을 통합 판정한다.
+
+## 탐색 015 이후의 다음 M3 설계
+
+[사건·평가 기록 계약](parallel-mathematical-pilot-v0.15.md)에서 신뢰된 원본 log와 단일 writer의 저장·재생, 게시 예측 동등성, holdout 공개 이력을 연결했다. [결과 6/6](../research/results/math-parallel-pilot-v0.15.json). 외부 출처 인증, 배포 환경의 원자성, 평가 모집단과 그룹 독립성은 실제 경계를 별도로 동결해야 한다.

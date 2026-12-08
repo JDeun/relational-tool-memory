@@ -84,8 +84,8 @@ function dependencyClosure(beforeRows, afterRows, mode, probes, structures = {})
 }
 
 /** Fixed, manually specified ledger fixture, not a data generator. */
-function fixture() {
-  const ledger = new A.MathLedger(), R = id => ({namespace: "r", id}), Q = id => ({namespace: "s", id});
+function fixture(ledger = new A.MathLedger()) {
+  const R = id => ({namespace: "r", id}), Q = id => ({namespace: "s", id});
   const descriptor = {operation: "convert", inputUnit: "m", outputUnit: "cm", protocol: "rpc", schemaClass: "scalar"};
   const auxiliary = {operation: "translate", inputUnit: "kg", outputUnit: "g", protocol: "http", schemaClass: "vector"};
   for (const [id, value] of [["source", descriptor], ["target", descriptor], ["aux", auxiliary]]) {

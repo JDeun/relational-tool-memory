@@ -72,3 +72,5 @@ jobs:
         run: node research/reference/math-parallel-pilot-v0.13.mjs
       - name: Fixed-family group holdout evaluation
         run: node research/reference/math-parallel-pilot-v0.14.mjs
+      - name: Journal replay and single-use holdout receipts
+        run: node research/reference/math-parallel-pilot-v0.15.mjs

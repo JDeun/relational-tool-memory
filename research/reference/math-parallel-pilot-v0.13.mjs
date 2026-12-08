@@ -2,12 +2,12 @@
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
-import {closeSync, fsyncSync, linkSync, lstatSync, mkdtempSync, openSync,
-  readFileSync, rmSync, writeFileSync} from "node:fs";
+import {mkdtempSync, readFileSync, rmSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {dirname, join} from "node:path";
+import {join} from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
 import {canonical} from "./evidence-contract-v0.2.mjs";
+import {installRecord} from "./immutable-record.mjs";
 import {FrozenEvidencePolicy} from "./math-parallel-pilot-v0.7.mjs";
 import {fixture} from "./math-parallel-pilot-v0.11.mjs";
 import {mergeOnce, revisionPublication} from "./math-parallel-pilot-v0.12.mjs";
@@ -90,32 +90,7 @@ function recoverPublication(options, bytes) {
 
 function storePublication(path, bytes) {
   parseRecord(bytes);
-  const parent = dirname(path);
-  const draft = mkdtempSync(join(parent, ".rtm-publication-"));
-  const file = join(draft, "record");
-  try {
-    const fd = openSync(file, "wx", 0o600);
-    try {
-      writeFileSync(fd, bytes, "utf8");
-      fsyncSync(fd);
-    } finally {
-      closeSync(fd);
-    }
-    try {
-      linkSync(file, path);
-    } catch (error) {
-      if (error.code !== "EEXIST") throw error;
-      assert(lstatSync(path).isFile() && readFileSync(path, "utf8") === bytes, "publication conflict");
-    }
-    const directory = openSync(parent, "r");
-    try {
-      fsyncSync(directory);
-    } finally {
-      closeSync(directory);
-    }
-  } finally {
-    rmSync(draft, {recursive: true, force: true});
-  }
+  installRecord(path, bytes);
 }
 
 const fixtureOptions = f => ({
@@ -154,7 +129,7 @@ function run() {
     test("retry is idempotent; different records cannot replace the committed file", () => {
       storePublication(path, record);
       const other = canonical({...JSON.parse(record), decisionIdentity: "different"});
-      assert.throws(() => storePublication(path, other), /publication conflict/);
+      assert.throws(() => storePublication(path, other), /record conflict/);
       assert.equal(readFileSync(path, "utf8"), record);
     });
     test("a failed store does not activate the merge or allow later backdating", () => {
@@ -246,3 +221,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(JSON.stringify(run(), null, 2));
   }
 }
+
+export {durableTrial, recoverPublication};

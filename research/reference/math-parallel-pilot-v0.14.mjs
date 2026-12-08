@@ -197,3 +197,5 @@ function run() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log(JSON.stringify(run(), null, 2));
 }
+
+export {sealEvaluation};

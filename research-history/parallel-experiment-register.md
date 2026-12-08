@@ -133,3 +133,11 @@ Pilot 010: local formation/compression/revision and sharp missing-label gain bou
 2026-12-08. [사전 등록](autoresearch-program.md#실행-014--2026-12-08), [계약](../docs/parallel-mathematical-pilot-v0.14.md), [코드](../research/reference/math-parallel-pilot-v0.14.mjs), [로컬 결과](../research/results/math-parallel-pilot-v0.14.json). 그룹당 동일 질량, 결측 25개 완성, 후보 수에 따른 동시 하한, label 공개 후 암기 반례 및 sealed 입력의 변경 거부를 7/7 검증했다.
 
 선언된 독립 그룹과 고정된 후보 평가 범위에서 근거로 채택한다. 실제 그룹의 독립성, 외부 접근 제어, 평가 이력의 물리적 재생은 후속 조건이다.
+
+[독립 Node 22 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/48070337306)에서 `37bd16c`의 신규 평가 단계와 기존 계약이 통과했다.
+
+## 탐색 015
+
+2026-12-08. [사전 등록](autoresearch-program.md#실행-015--2026-12-08), [계약](../docs/parallel-mathematical-pilot-v0.15.md), [코드](../research/reference/math-parallel-pilot-v0.15.mjs), [로컬 결과](../research/results/math-parallel-pilot-v0.15.json). 원본 사건의 재생과 과거 조회, 동일 receipt 및 원래 게시 예측의 복구, 누락·변조·rollback 및 holdout의 재공개 차단을 6/6 검증했다.
+
+단일 writer와 신뢰된 head 및 holdout ID를 사용하는 파일 참조의 근거로 채택한다. 외부 원본 인증과 독립성, 다중 writer, 전원 차단 및 최종 동결은 별도다.
