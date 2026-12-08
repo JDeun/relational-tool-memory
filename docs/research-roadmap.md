@@ -95,3 +95,5 @@ Pilot 010: local formation/compression/revision and sharp missing-label gain bou
 ## 탐색 015 이후의 다음 M3 설계
 
 [사건·평가 기록 계약](parallel-mathematical-pilot-v0.15.md)에서 신뢰된 원본 log와 단일 writer의 저장·재생, 게시 예측 동등성, holdout 공개 이력을 연결했다. [결과 6/6](../research/results/math-parallel-pilot-v0.15.json). 외부 출처 인증, 배포 환경의 원자성, 평가 모집단과 그룹 독립성은 실제 경계를 별도로 동결해야 한다.
+
+[통합 설계 및 검증 판정](design-integration-review-v0.1.md)에 두 트랙과 공통 물리 계약, 근접 선행연구 대조 및 종료까지 남은 항목을 연결했다.
