@@ -85,3 +85,9 @@ Pilot 010: local formation/compression/revision and sharp missing-label gain bou
 [저장·복구 계약](parallel-mathematical-pilot-v0.13.md)과 [로컬 결과 12/12](../research/results/math-parallel-pilot-v0.13.json)는 버전과 원본 로그의 전체 prefix를 묶은 단일 병합이 별도 프로세스에서도 동일한 예측을 재생함을 확인했다. [autoresearch 등록 방식](../research-history/autoresearch-program.md)을 따라 기준선과 검증 조건을 먼저 고정했다.
 
 다음 검토는 독립 그룹의 근거와 탐색용·최종 평가용 label 접근 경계를 명시하고, 반복 후보에 적용할 통계 계약을 검증한다. 원본 로그의 물리적 복구와 M1–M3의 전체 범위 동결도 남아 있다.
+
+## 탐색 014 이후의 다음 M3 설계
+
+[holdout 계약](parallel-mathematical-pilot-v0.14.md)의 고정 후보 집합과 그룹 단위 동시 하한을 검증했다. [결과 7/7](../research/results/math-parallel-pilot-v0.14.json). 탐색 label과 최종 평가 label을 독립 그룹으로 분리하고, 고정 가족의 결과는 한 번에 평가한다.
+
+최종 동결을 위해 원본 로그 저장·복구와 평가 접근 이력을 물리적으로 연결하고, 허용 연산과 실제 독립 그룹 도출을 감사한다. 이어 M1 근접 선행연구, M2 추적성, M3의 수치·대조군·예산 조건을 통합 판정한다.

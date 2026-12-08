@@ -70,3 +70,5 @@ jobs:
         run: node research/reference/math-parallel-pilot-v0.12.mjs
       - name: Durable merge publication and deterministic recovery
         run: node research/reference/math-parallel-pilot-v0.13.mjs
+      - name: Fixed-family group holdout evaluation
+        run: node research/reference/math-parallel-pilot-v0.14.mjs

@@ -125,3 +125,11 @@ Pilot 010: local formation/compression/revision and sharp missing-label gain bou
 2026-12-08. [사전 등록](autoresearch-program.md#실행-013--2026-12-08), [계약](../docs/parallel-mathematical-pilot-v0.13.md), [코드](../research/reference/math-parallel-pilot-v0.13.mjs), [로컬 결과](../research/results/math-parallel-pilot-v0.13.json). 초기 8개 고정 검증에 정책 변경과 관측·라벨 각각의 후속 정정을 추가했다. 검토 과정에서 파일 게시와 조회 활성화 사이에 새 질의가 끼어드는 문제를 식별했다. 저장 성공 후에만 활성화하도록 수정하고, 실패 후 동일 cutoff에서만 재시도할 수 있는 검증을 추가했다.
 
 12/12 고정 검증을 단일 writer와 신뢰 원본 범위의 근거로 채택한다. 원본 로그의 물리적 복구, 반복 선택의 평가 경계 및 전체 M3 종료는 계속 검토한다.
+
+[독립 Node 22 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/48069590258)에서 `fae280a`의 참조 검증 25개가 모두 통과했다.
+
+## 탐색 014
+
+2026-12-08. [사전 등록](autoresearch-program.md#실행-014--2026-12-08), [계약](../docs/parallel-mathematical-pilot-v0.14.md), [코드](../research/reference/math-parallel-pilot-v0.14.mjs), [로컬 결과](../research/results/math-parallel-pilot-v0.14.json). 그룹당 동일 질량, 결측 25개 완성, 후보 수에 따른 동시 하한, label 공개 후 암기 반례 및 sealed 입력의 변경 거부를 7/7 검증했다.
+
+선언된 독립 그룹과 고정된 후보 평가 범위에서 근거로 채택한다. 실제 그룹의 독립성, 외부 접근 제어, 평가 이력의 물리적 재생은 후속 조건이다.
