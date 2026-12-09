@@ -1,0 +1,3615 @@
+{
+  "run": "112",
+  "keepLikelihood": false,
+  "passesReplay": false,
+  "passesShift": true,
+  "passesRobustness": true,
+  "passesDirect": true,
+  "passesRepair": true,
+  "shiftMedianGains": {
+    "reversedMixed": 0.05269686530680262,
+    "heterogeneous": 0.062244820076154034
+  },
+  "replay": {
+    "calibration": {
+      "split": {
+        "episodes": 256,
+        "hazardSixteenths": [
+          13,
+          1
+        ],
+        "noiseSixteenths": [
+          1,
+          2
+        ],
+        "calls": {
+          "decompress": 780,
+          "parse": 756
+        },
+        "digest": "92675d344f8a2caf8c8bec44f762593bb1ce7b14ad662fcd644332d72ff7b540"
+      },
+      "shared": {
+        "episodes": 768,
+        "hazardSixteenths": [
+          13,
+          1
+        ],
+        "noiseSixteenths": [
+          1,
+          2
+        ],
+        "calls": {
+          "decompress": 2362,
+          "parse": 2246
+        },
+        "digest": "dc918620ef7be485b59cb369b3bfea00a9a17a82299211ebfa80f746194a9764"
+      }
+    },
+    "evaluation": {
+      "split": {
+        "episodes": 256,
+        "hazardSixteenths": [
+          13,
+          1
+        ],
+        "noiseSixteenths": [
+          1,
+          2
+        ],
+        "calls": {
+          "decompress": 1176,
+          "parse": 1009
+        },
+        "digest": "092cb6b55eb908136edc2cbd20c0ed1d2535885b83c60006d441f2ee5eb44770"
+      },
+      "shared": {
+        "episodes": 768,
+        "hazardSixteenths": [
+          13,
+          1
+        ],
+        "noiseSixteenths": [
+          1,
+          2
+        ],
+        "calls": {
+          "decompress": 3462,
+          "parse": 3102
+        },
+        "digest": "f6b95eda0b07d8c57bdabb2ce8a5e47ea7335878b88bbd0093979c4c57c38952"
+      }
+    },
+    "fit": [
+      {
+        "oldReliability": 0.89,
+        "lateReliability": 0.08,
+        "retention": 0.775625,
+        "meanNll": 1.884236376065397,
+        "evaluatedPoints": 5163
+      },
+      {
+        "oldReliability": 0.75875,
+        "lateReliability": 0.3275,
+        "retention": 0.99,
+        "meanNll": 2.0295882000793313,
+        "evaluatedPoints": 5163
+      }
+    ],
+    "runs": [
+      {
+        "seed": 11,
+        "joint": {
+          "clean": 0.3505781865511512,
+          "dirty": 0.3504260090475706,
+          "restored": 0.3505781865511512,
+          "repairError": 0.0
+        },
+        "collapseOnly": {
+          "clean": 0.331892191776348,
+          "dirty": 0.35055327218331855,
+          "restored": 0.331892191776348,
+          "repairError": 0.0
+        },
+        "grouped": {
+          "clean": 0.39492454197070187,
+          "dirty": 0.41385337981722303,
+          "restored": 0.39492454197070187,
+          "repairError": 0.0
+        },
+        "likelihood": {
+          "clean": 0.35711873336348116,
+          "dirty": 0.3624337895938141,
+          "restored": 0.35711873336348116,
+          "repairError": 0.0
+        },
+        "directLikelihood": {
+          "clean": 0.35948177824639266,
+          "dirty": 0.365183924226074,
+          "restored": 0.35948177824639266,
+          "repairError": 0.0
+        }
+      },
+      {
+        "seed": 23,
+        "joint": {
+          "clean": 0.35039277275433095,
+          "dirty": 0.3508206297302159,
+          "restored": 0.35039277275433095,
+          "repairError": 0.0
+        },
+        "collapseOnly": {
+          "clean": 0.33109048506344785,
+          "dirty": 0.3509072183768226,
+          "restored": 0.33109048506344785,
+          "repairError": 0.0
+        },
+        "grouped": {
+          "clean": 0.3943988221241096,
+          "dirty": 0.4136334723987868,
+          "restored": 0.3943988221241096,
+          "repairError": 0.0
+        },
+        "likelihood": {
+          "clean": 0.3565187980652602,
+          "dirty": 0.3617974620773798,
+          "restored": 0.3565187980652602,
+          "repairError": 0.0
+        },
+        "directLikelihood": {
+          "clean": 0.35948177824639266,
+          "dirty": 0.365183924226074,
+          "restored": 0.35948177824639266,
+          "repairError": 0.0
+        }
+      },
+      {
+        "seed": 47,
+        "joint": {
+          "clean": 0.3507830794594614,
+          "dirty": 0.3512961714570293,
+          "restored": 0.3507830794594614,
+          "repairError": 0.0
+        },
+        "collapseOnly": {
+          "clean": 0.33281935860143763,
+          "dirty": 0.35114812689882924,
+          "restored": 0.33281935860143763,
+          "repairError": 0.0
+        },
+        "grouped": {
+          "clean": 0.39498004463790315,
+          "dirty": 0.41373676964412665,
+          "restored": 0.39498004463790315,
+          "repairError": 0.0
+        },
+        "likelihood": {
+          "clean": 0.3579542826593719,
+          "dirty": 0.3633856966638491,
+          "restored": 0.3579542826593719,
+          "repairError": 0.0
+        },
+        "directLikelihood": {
+          "clean": 0.35948177824639266,
+          "dirty": 0.365183924226074,
+          "restored": 0.35948177824639266,
+          "repairError": 0.0
+        }
+      }
+    ],
+    "medianBrier": {
+      "joint": 0.3505781865511512,
+      "collapseOnly": 0.331892191776348,
+      "grouped": 0.39492454197070187,
+      "likelihood": 0.35711873336348116,
+      "directLikelihood": 0.35948177824639266
+    },
+    "crossContextCount": [
+      134,
+      122
+    ]
+  },
+  "fresh": [
+    {
+      "nominal": {
+        "calibration": {
+          "split": {
+            "episodes": 1024,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3060,
+              "parse": 3084
+            },
+            "digest": "c038007ab2ffb8242c7352c8f24c854e855ff582083486b1b5c9489c5d97b0c3"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 1024,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 4572,
+              "parse": 4151
+            },
+            "digest": "5bc297f2e4642351d8616272408590502748ecb116cbb9f0d89a6c700958a709"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.87875,
+            "lateReliability": 0.8675,
+            "retention": 0.9325781249999999,
+            "meanNll": 1.7064369316671484,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.7775000000000001,
+            "lateReliability": 0.7625000000000001,
+            "retention": 0.212890625,
+            "meanNll": 2.3813221390426604,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.19505887771996935,
+              "dirty": 0.3061429477655161,
+              "restored": 0.19505887771996935,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.19505887771996935,
+              "dirty": 0.3061429477655161,
+              "restored": 0.19505887771996935,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.19505887771996935,
+              "dirty": 0.3061429477655161,
+              "restored": 0.19505887771996935,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.19506536660649523,
+              "dirty": 0.30618420984360084,
+              "restored": 0.19506536660649523,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.19488611746540485,
+              "dirty": 0.30849263808488936,
+              "restored": 0.19488611746540485,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.1950004788128354,
+              "dirty": 0.30530499841041586,
+              "restored": 0.1950004788128354,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.1950004788128354,
+              "dirty": 0.30530499841041586,
+              "restored": 0.1950004788128354,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.1950004788128354,
+              "dirty": 0.30530499841041586,
+              "restored": 0.1950004788128354,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.19501222143843056,
+              "dirty": 0.30535531123354176,
+              "restored": 0.19501222143843056,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.19488611746540485,
+              "dirty": 0.30849263808488936,
+              "restored": 0.19488611746540485,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.19476660412943275,
+              "dirty": 0.30627801962356516,
+              "restored": 0.19476660412943275,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.19476660412943275,
+              "dirty": 0.30627801962356516,
+              "restored": 0.19476660412943275,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.19476660412943275,
+              "dirty": 0.30627801962356516,
+              "restored": 0.19476660412943275,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.19477241570724496,
+              "dirty": 0.3063190528969669,
+              "restored": 0.19477241570724496,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.19488611746540485,
+              "dirty": 0.30849263808488936,
+              "restored": 0.19488611746540485,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.1950004788128354,
+          "collapseOnly": 0.1950004788128354,
+          "grouped": 0.1950004788128354,
+          "likelihood": 0.19501222143843056,
+          "directLikelihood": 0.19488611746540485
+        },
+        "crossContextCount": [
+          506,
+          518
+        ]
+      },
+      "mixed": {
+        "calibration": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 768,
+              "parse": 768
+            },
+            "digest": "c417b7e592afac951dfcb7427eb3a1c2e291a923edb6cf8aaedf9858e0211a2a"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 2302,
+              "parse": 2306
+            },
+            "digest": "191f393e9a816c6763f5fe56cd5d34e1f14a7f87d0bb750e980c907d7402813b"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 1116,
+              "parse": 1060
+            },
+            "digest": "14d63b56a6de5a3f1a6c58ea61daeb17c429f1868ad8f3f63a957bb844f1b08f"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3462,
+              "parse": 3057
+            },
+            "digest": "e200f892da428acc56faf506b761780baa6f49a5b19e1dd0c4f53737b1b7cbd5"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.8675,
+            "lateReliability": 0.36125,
+            "retention": 0.99,
+            "meanNll": 1.8642118980680835,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.7625,
+            "lateReliability": 0.5337500000000001,
+            "retention": 0.166953125,
+            "meanNll": 2.0605683931488614,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.31917881768503065,
+              "dirty": 0.3094184235976269,
+              "restored": 0.31917881768503065,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.29995536809419426,
+              "dirty": 0.30905684086849433,
+              "restored": 0.29995536809419426,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.24926340634762537,
+              "dirty": 0.27512068886534713,
+              "restored": 0.24926340634762537,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.24931531660300538,
+              "dirty": 0.27534322523724,
+              "restored": 0.24931531660300538,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.25139101271040104,
+              "dirty": 0.2764820383057156,
+              "restored": 0.25139101271040104,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.31893454280834743,
+              "dirty": 0.30902015541568967,
+              "restored": 0.31893454280834743,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.2989487722218853,
+              "dirty": 0.308864293580279,
+              "restored": 0.2989487722218853,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.2488875131153425,
+              "dirty": 0.2746620776226241,
+              "restored": 0.2488875131153425,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.24892865148954996,
+              "dirty": 0.27489224346642355,
+              "restored": 0.24892865148954996,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.25139101271040104,
+              "dirty": 0.2764820383057156,
+              "restored": 0.25139101271040104,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.31944801038994186,
+              "dirty": 0.30851160018051915,
+              "restored": 0.31944801038994186,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.30103359899082016,
+              "dirty": 0.30859980538199144,
+              "restored": 0.30103359899082016,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.2497548711732262,
+              "dirty": 0.275188608882038,
+              "restored": 0.2497548711732262,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.24986424186345552,
+              "dirty": 0.27541674504319913,
+              "restored": 0.24986424186345552,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.25139101271040104,
+              "dirty": 0.2764820383057156,
+              "restored": 0.25139101271040104,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.31917881768503065,
+          "collapseOnly": 0.29995536809419426,
+          "grouped": 0.24926340634762537,
+          "likelihood": 0.24931531660300538,
+          "directLikelihood": 0.25139101271040104
+        },
+        "crossContextCount": [
+          128,
+          128
+        ]
+      },
+      "reversedMixed": {
+        "calibration": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 788,
+              "parse": 748
+            },
+            "digest": "26d4a8f635fa9b3c31800fd23d9c50f5b68903d9cbb7956739f41a33274955d3"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 2298,
+              "parse": 2310
+            },
+            "digest": "27fb4f33e4a13dc443b87d2cb168a59a7146a87706cfd3599819e70b924fa979"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 1185,
+              "parse": 989
+            },
+            "digest": "f8f0dc93bfa754dc2f9a7d608911e721e6cd597679009391954575dbe213c512"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3468,
+              "parse": 3069
+            },
+            "digest": "2ac2a227d2968d9954de75207049cd629dda8b76b427331f1721372b23b4abd3"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.87875,
+            "lateReliability": 0.3575,
+            "retention": 0.01,
+            "meanNll": 1.9225582212835264,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.74375,
+            "lateReliability": 0.33875,
+            "retention": 0.99,
+            "meanNll": 2.028680500805092,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.3510517736114128,
+              "dirty": 0.3512755367100248,
+              "restored": 0.3510517736114128,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.3339457060406316,
+              "dirty": 0.35136031412505375,
+              "restored": 0.3339457060406316,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.2796896864745205,
+              "dirty": 0.3126800689025686,
+              "restored": 0.2796896864745205,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.27948548394733597,
+              "dirty": 0.31260442475816846,
+              "restored": 0.27948548394733597,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.27891149344385047,
+              "dirty": 0.31404729332001446,
+              "restored": 0.27891149344385047,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.3508738364651918,
+              "dirty": 0.35138751271398905,
+              "restored": 0.3508738364651918,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.33313011466280806,
+              "dirty": 0.3514556924012412,
+              "restored": 0.33313011466280806,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.2798925734346249,
+              "dirty": 0.312357134954128,
+              "restored": 0.2798925734346249,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.2796977282818107,
+              "dirty": 0.3122826035287797,
+              "restored": 0.2796977282818107,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.27891149344385047,
+              "dirty": 0.31404729332001446,
+              "restored": 0.27891149344385047,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.35116576002227984,
+              "dirty": 0.35126907536244306,
+              "restored": 0.35116576002227984,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.33471664886068353,
+              "dirty": 0.35113158331968053,
+              "restored": 0.33471664886068353,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.27955783170784954,
+              "dirty": 0.3129295629512903,
+              "restored": 0.27955783170784954,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.279349804649913,
+              "dirty": 0.31284921563921253,
+              "restored": 0.279349804649913,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.27891149344385047,
+              "dirty": 0.31404729332001446,
+              "restored": 0.27891149344385047,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.3510517736114128,
+          "collapseOnly": 0.3339457060406316,
+          "grouped": 0.2796896864745205,
+          "likelihood": 0.27948548394733597,
+          "directLikelihood": 0.27891149344385047
+        },
+        "crossContextCount": [
+          138,
+          118
+        ]
+      },
+      "heterogeneous": {
+        "calibration": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 774,
+              "parse": 762
+            },
+            "digest": "78d70db14e9b705df7fee55933d89607f6604ca01d677ba2afed07989390e638"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 2324,
+              "parse": 2284
+            },
+            "digest": "7e8b75b21487bd91a928c8cca15f260c4e29911a2a8db8cf683f685bc7770efa"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 1119,
+              "parse": 1046
+            },
+            "digest": "9222c10fc2933a59f99a97e9c6b4fa7b50628f3f9493ea4a573ede9c95edeeea"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3516,
+              "parse": 3018
+            },
+            "digest": "9ee17c3b117e2fd9c86a7ade09f324e36b356a8e5277f7133c3ec0b89048b9e4"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.86375,
+            "lateReliability": 0.545,
+            "retention": 0.121015625,
+            "meanNll": 1.9277863532786064,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.7887500000000001,
+            "lateReliability": 0.3875,
+            "retention": 0.99,
+            "meanNll": 1.9667970752930084,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.3065567196199661,
+              "dirty": 0.3201539582014301,
+              "restored": 0.3065567196199661,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.28702243897383023,
+              "dirty": 0.3205245529951634,
+              "restored": 0.28702243897383023,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.304595020604726,
+              "dirty": 0.336960699651177,
+              "restored": 0.304595020604726,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.2276071614815881,
+              "dirty": 0.2784699446010818,
+              "restored": 0.2276071614815881,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.2261068122029704,
+              "dirty": 0.2792713639097385,
+              "restored": 0.2261068122029704,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.306326885517601,
+              "dirty": 0.32075978547381256,
+              "restored": 0.306326885517601,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.2861788956616602,
+              "dirty": 0.3209736442766866,
+              "restored": 0.2861788956616602,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.30477434800325237,
+              "dirty": 0.3371895722768552,
+              "restored": 0.30477434800325237,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.22802743124666625,
+              "dirty": 0.2784683142892035,
+              "restored": 0.22802743124666625,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.2261068122029704,
+              "dirty": 0.2792713639097385,
+              "restored": 0.2261068122029704,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.30669043838897103,
+              "dirty": 0.32165057025359084,
+              "restored": 0.30669043838897103,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.2879518907027795,
+              "dirty": 0.3213572341201522,
+              "restored": 0.2879518907027795,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.30451032765830865,
+              "dirty": 0.3375239492658303,
+              "restored": 0.30451032765830865,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.22724416775257955,
+              "dirty": 0.278934801030022,
+              "restored": 0.22724416775257955,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.2261068122029704,
+              "dirty": 0.2792713639097385,
+              "restored": 0.2261068122029704,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.3065567196199661,
+          "collapseOnly": 0.28702243897383023,
+          "grouped": 0.304595020604726,
+          "likelihood": 0.2276071614815881,
+          "directLikelihood": 0.2261068122029704
+        },
+        "crossContextCount": [
+          131,
+          125
+        ]
+      }
+    },
+    {
+      "nominal": {
+        "calibration": {
+          "split": {
+            "episodes": 1024,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3136,
+              "parse": 3008
+            },
+            "digest": "6c26913b65997897d11d27f6446f8d5c3737975b9f66834433132ff76d987b13"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 1024,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 4689,
+              "parse": 4027
+            },
+            "digest": "6b476331c7dea85c33daba37cbd2a6ed5b8c3155864dae3e6eb27d76c81ebfc9"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.88625,
+            "lateReliability": 0.87875,
+            "retention": 0.959375,
+            "meanNll": 1.6358933149035408,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.69875,
+            "lateReliability": 0.78125,
+            "retention": 0.1171875,
+            "meanNll": 2.4465209823718888,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.18506794677558047,
+              "dirty": 0.3215456087836259,
+              "restored": 0.18506794677558047,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.18506794677558047,
+              "dirty": 0.3215456087836259,
+              "restored": 0.18506794677558047,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.18506794677558047,
+              "dirty": 0.3215456087836259,
+              "restored": 0.18506794677558047,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.18504721765471707,
+              "dirty": 0.32171726328986605,
+              "restored": 0.18504721765471707,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.18446156329540564,
+              "dirty": 0.3242352222839505,
+              "restored": 0.18446156329540564,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.1849536206364327,
+              "dirty": 0.32082620497186076,
+              "restored": 0.1849536206364327,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.1849536206364327,
+              "dirty": 0.32082620497186076,
+              "restored": 0.1849536206364327,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.1849536206364327,
+              "dirty": 0.32082620497186076,
+              "restored": 0.1849536206364327,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.18493277373121736,
+              "dirty": 0.3210006814788601,
+              "restored": 0.18493277373121736,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.18446156329540564,
+              "dirty": 0.3242352222839505,
+              "restored": 0.18446156329540564,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.18451302014714266,
+              "dirty": 0.3220592099809516,
+              "restored": 0.18451302014714266,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.18451302014714266,
+              "dirty": 0.3220592099809516,
+              "restored": 0.18451302014714266,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.18451302014714266,
+              "dirty": 0.3220592099809516,
+              "restored": 0.18451302014714266,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.18449274430744766,
+              "dirty": 0.32223000549186975,
+              "restored": 0.18449274430744766,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.18446156329540564,
+              "dirty": 0.3242352222839505,
+              "restored": 0.18446156329540564,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.1849536206364327,
+          "collapseOnly": 0.1849536206364327,
+          "grouped": 0.1849536206364327,
+          "likelihood": 0.18493277373121736,
+          "directLikelihood": 0.18446156329540564
+        },
+        "crossContextCount": [
+          544,
+          480
+        ]
+      },
+      "mixed": {
+        "calibration": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 736,
+              "parse": 800
+            },
+            "digest": "d30da16d38affba9638889edd3bd894010d81cc09bdf32c1674f2b89a01d14c2"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 2298,
+              "parse": 2310
+            },
+            "digest": "b21d340b841cc549be4766e672b78ded94c2c890d6cfce906d2663f391ffa2f4"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 1176,
+              "parse": 1001
+            },
+            "digest": "b174dbd3b20f4870462e8450c141e9e7dccb869f679e9870a81a62731b6db7ac"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3492,
+              "parse": 3016
+            },
+            "digest": "e034cc311d57e9c866b842b64f16bb920c09fbc902075b3fed720ee73a00bb07"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.875,
+            "lateReliability": 0.4175,
+            "retention": 0.99,
+            "meanNll": 1.8080245083828668,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.7625000000000001,
+            "lateReliability": 0.48125,
+            "retention": 0.10953125000000001,
+            "meanNll": 2.0781169392378773,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.36040431627359487,
+              "dirty": 0.3171055370415844,
+              "restored": 0.36040431627359487,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.335475088869425,
+              "dirty": 0.31684221899756976,
+              "restored": 0.335475088869425,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.25823853219869763,
+              "dirty": 0.2785274066014812,
+              "restored": 0.25823853219869763,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.25784546779664036,
+              "dirty": 0.2780499159217166,
+              "restored": 0.25784546779664036,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.25950069411624593,
+              "dirty": 0.27876752197705,
+              "restored": 0.25950069411624593,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.3601930647263233,
+              "dirty": 0.31677068596615804,
+              "restored": 0.3601930647263233,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.33416986945262206,
+              "dirty": 0.31666393593880077,
+              "restored": 0.33416986945262206,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.25791913456724574,
+              "dirty": 0.2781902822513409,
+              "restored": 0.25791913456724574,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.25753362659536316,
+              "dirty": 0.27770694687386543,
+              "restored": 0.25753362659536316,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.25950069411624593,
+              "dirty": 0.27876752197705,
+              "restored": 0.25950069411624593,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.3610934079308462,
+              "dirty": 0.3162700150790815,
+              "restored": 0.3610934079308462,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.3371683461012654,
+              "dirty": 0.316313920180596,
+              "restored": 0.3371683461012654,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.2586781445591512,
+              "dirty": 0.2784592476178501,
+              "restored": 0.2586781445591512,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.25826111375388683,
+              "dirty": 0.27798129325127907,
+              "restored": 0.25826111375388683,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.25950069411624593,
+              "dirty": 0.27876752197705,
+              "restored": 0.25950069411624593,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.36040431627359487,
+          "collapseOnly": 0.335475088869425,
+          "grouped": 0.25823853219869763,
+          "likelihood": 0.25784546779664036,
+          "directLikelihood": 0.25950069411624593
+        },
+        "crossContextCount": [
+          112,
+          144
+        ]
+      },
+      "reversedMixed": {
+        "calibration": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 766,
+              "parse": 770
+            },
+            "digest": "4a17d19541dee67eec9bb2f9635620a164229daf7488f45002083388c5409db2"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 2292,
+              "parse": 2316
+            },
+            "digest": "e08b11b42bcce66d5406d02a8870e49a22a34302ed5ef63a21faf8e467f1981a"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 1131,
+              "parse": 1039
+            },
+            "digest": "c1d93082603dba22f91447437b969c6bc92c1dc93f41c7f77d44406c799ceb86"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3507,
+              "parse": 3022
+            },
+            "digest": "97da1bc1bd00a161da7900ace9b5546538098fb8d464bbba3eabdf86a9779d6b"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.86375,
+            "lateReliability": 0.29000000000000004,
+            "retention": 0.40046875,
+            "meanNll": 1.9330287944446434,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.7325,
+            "lateReliability": 0.335,
+            "retention": 0.8292187499999999,
+            "meanNll": 2.064398490646594,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.34376607401326364,
+              "dirty": 0.32565678144799604,
+              "restored": 0.34376607401326364,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.3261227342837016,
+              "dirty": 0.3254472910577819,
+              "restored": 0.3261227342837016,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.27413134447488774,
+              "dirty": 0.2912153078534526,
+              "restored": 0.27413134447488774,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.275189225763392,
+              "dirty": 0.2921300652634387,
+              "restored": 0.275189225763392,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.27450865644726413,
+              "dirty": 0.29232841839466983,
+              "restored": 0.27450865644726413,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.3437488484284298,
+              "dirty": 0.32555488366698027,
+              "restored": 0.3437488484284298,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.3254299312474229,
+              "dirty": 0.32547187553150964,
+              "restored": 0.3254299312474229,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.2743962192254013,
+              "dirty": 0.2911533888726111,
+              "restored": 0.2743962192254013,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.2754356742253946,
+              "dirty": 0.292040920003074,
+              "restored": 0.2754356742253946,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.27450865644726413,
+              "dirty": 0.29232841839466983,
+              "restored": 0.27450865644726413,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.3444557883337189,
+              "dirty": 0.32474827209817375,
+              "restored": 0.3444557883337189,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.3275187750377556,
+              "dirty": 0.3247883136605359,
+              "restored": 0.3275187750377556,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.27408287185801616,
+              "dirty": 0.2910782195022933,
+              "restored": 0.27408287185801616,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.2751572687521935,
+              "dirty": 0.29202370656193755,
+              "restored": 0.2751572687521935,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.27450865644726413,
+              "dirty": 0.29232841839466983,
+              "restored": 0.27450865644726413,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.34376607401326364,
+          "collapseOnly": 0.3261227342837016,
+          "grouped": 0.27413134447488774,
+          "likelihood": 0.275189225763392,
+          "directLikelihood": 0.27450865644726413
+        },
+        "crossContextCount": [
+          127,
+          129
+        ]
+      },
+      "heterogeneous": {
+        "calibration": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 752,
+              "parse": 784
+            },
+            "digest": "2ac395af4042534045cdab7dc60bf1145fa32152f5d0c8c6c47f3aa0a754492d"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 2324,
+              "parse": 2284
+            },
+            "digest": "b17aa20c153652078e29532a52b9a0c32049d979763d4c9c5b08522c8ca02e6e"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 1113,
+              "parse": 1054
+            },
+            "digest": "19e2a584012f698dbfc9ef6a7c2ace93daf9b489add76accbead156d8d533134"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3441,
+              "parse": 3050
+            },
+            "digest": "2f253e4de46af670f958e8fa2f0c2fff3beb8874b39ccf852edca8b160e4718e"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.87875,
+            "lateReliability": 0.6649999999999999,
+            "retention": 0.251171875,
+            "meanNll": 1.868583443652194,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.7174999999999999,
+            "lateReliability": 0.365,
+            "retention": 0.90578125,
+            "meanNll": 2.076688234559226,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.32387968365903286,
+              "dirty": 0.32750974320054016,
+              "restored": 0.32387968365903286,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.3053486023105809,
+              "dirty": 0.32732276790200276,
+              "restored": 0.3053486023105809,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.23970804122629655,
+              "dirty": 0.28805759230365774,
+              "restored": 0.23970804122629655,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.24026068048969274,
+              "dirty": 0.2886482984641076,
+              "restored": 0.24026068048969274,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.24031789908924944,
+              "dirty": 0.28917327337759946,
+              "restored": 0.24031789908924944,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.3237288626911352,
+              "dirty": 0.32741243172848356,
+              "restored": 0.3237288626911352,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.30447895890545945,
+              "dirty": 0.3273456621354698,
+              "restored": 0.30447895890545945,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.23971140727421492,
+              "dirty": 0.2877257862209658,
+              "restored": 0.23971140727421492,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.2403701455653017,
+              "dirty": 0.2884009244957129,
+              "restored": 0.2403701455653017,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.24031789908924944,
+              "dirty": 0.28917327337759946,
+              "restored": 0.24031789908924944,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.32404744825886644,
+              "dirty": 0.32670096969803863,
+              "restored": 0.32404744825886644,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.30640121084890715,
+              "dirty": 0.3267091273446546,
+              "restored": 0.30640121084890715,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.23984407200608274,
+              "dirty": 0.2879715667129512,
+              "restored": 0.23984407200608274,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.24027423965051498,
+              "dirty": 0.28849063172862244,
+              "restored": 0.24027423965051498,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.24031789908924944,
+              "dirty": 0.28917327337759946,
+              "restored": 0.24031789908924944,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.32387968365903286,
+          "collapseOnly": 0.3053486023105809,
+          "grouped": 0.23971140727421492,
+          "likelihood": 0.24027423965051498,
+          "directLikelihood": 0.24031789908924944
+        },
+        "crossContextCount": [
+          120,
+          136
+        ]
+      }
+    },
+    {
+      "nominal": {
+        "calibration": {
+          "split": {
+            "episodes": 1024,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3056,
+              "parse": 3088
+            },
+            "digest": "8ec93a5e667eea490174a430e920aba278b295740bcea3f6ed89ae99cf5e98cb"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 1024,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 4638,
+              "parse": 4090
+            },
+            "digest": "f72795d2706d54c45c18b76acf71c6361838fbb02639fa61a9429936db5ccaf8"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.8675,
+            "lateReliability": 0.875,
+            "retention": 0.92109375,
+            "meanNll": 1.7345386978085209,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.77375,
+            "lateReliability": 0.71375,
+            "retention": 0.151640625,
+            "meanNll": 2.439457192521819,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.19130612827350046,
+              "dirty": 0.2998741461802543,
+              "restored": 0.19130612827350046,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.19130612827350046,
+              "dirty": 0.2998741461802543,
+              "restored": 0.19130612827350046,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.19130612827350046,
+              "dirty": 0.2998741461802543,
+              "restored": 0.19130612827350046,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.19125299324363948,
+              "dirty": 0.29974815192048787,
+              "restored": 0.19125299324363948,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.19068253634696306,
+              "dirty": 0.30159105308204504,
+              "restored": 0.19068253634696306,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.1913265534764435,
+              "dirty": 0.29905438199706047,
+              "restored": 0.1913265534764435,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.1913265534764435,
+              "dirty": 0.29905438199706047,
+              "restored": 0.1913265534764435,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.1913265534764435,
+              "dirty": 0.29905438199706047,
+              "restored": 0.1913265534764435,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.19127360928550818,
+              "dirty": 0.2989228532660734,
+              "restored": 0.19127360928550818,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.19068253634696306,
+              "dirty": 0.30159105308204504,
+              "restored": 0.19068253634696306,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.1908789586534182,
+              "dirty": 0.29974690056830544,
+              "restored": 0.1908789586534182,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.1908789586534182,
+              "dirty": 0.29974690056830544,
+              "restored": 0.1908789586534182,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.1908789586534182,
+              "dirty": 0.29974690056830544,
+              "restored": 0.1908789586534182,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.19082352294580437,
+              "dirty": 0.2996272720689276,
+              "restored": 0.19082352294580437,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.19068253634696306,
+              "dirty": 0.30159105308204504,
+              "restored": 0.19068253634696306,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.19130612827350046,
+          "collapseOnly": 0.19130612827350046,
+          "grouped": 0.19130612827350046,
+          "likelihood": 0.19125299324363948,
+          "directLikelihood": 0.19068253634696306
+        },
+        "crossContextCount": [
+          504,
+          520
+        ]
+      },
+      "mixed": {
+        "calibration": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 760,
+              "parse": 776
+            },
+            "digest": "393a3d294d34e7230c19e9423479d187b456153eb28e0773ee8d177dc465c780"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 2354,
+              "parse": 2254
+            },
+            "digest": "6d3d103907518ae11a864bc6ec74ea26a1c409de63ee445ae256472ba25bff22"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 1200,
+              "parse": 972
+            },
+            "digest": "2c40abf42f44a312bf7695c037a6e362d15fde27009a50114f7476976de43491"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3417,
+              "parse": 3105
+            },
+            "digest": "ec357ba3929ca7de3c44b1b15d1bbca5e45e9b8e6af0464fc1e646d6566b90aa"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.87125,
+            "lateReliability": 0.3275,
+            "retention": 0.99,
+            "meanNll": 1.8576249440480512,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.6874999999999999,
+            "lateReliability": 0.12124999999999998,
+            "retention": 0.01,
+            "meanNll": 2.150595588389841,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.33817151594955885,
+              "dirty": 0.32381701199030577,
+              "restored": 0.33817151594955885,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.318904603042294,
+              "dirty": 0.32395073509327843,
+              "restored": 0.318904603042294,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.25957797612067013,
+              "dirty": 0.26914329520199204,
+              "restored": 0.25957797612067013,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.26287340717062624,
+              "dirty": 0.2725345421754203,
+              "restored": 0.26287340717062624,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.26211305132042717,
+              "dirty": 0.27267354295926505,
+              "restored": 0.26211305132042717,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.33796034821812493,
+              "dirty": 0.3240378629791241,
+              "restored": 0.33796034821812493,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.3179824239120733,
+              "dirty": 0.3241272480456256,
+              "restored": 0.3179824239120733,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.25928958071069913,
+              "dirty": 0.26920024088930605,
+              "restored": 0.25928958071069913,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.26308102262623045,
+              "dirty": 0.2725256443933256,
+              "restored": 0.26308102262623045,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.26211305132042717,
+              "dirty": 0.27267354295926505,
+              "restored": 0.26211305132042717,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.3387575020126198,
+              "dirty": 0.32463525106097507,
+              "restored": 0.3387575020126198,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.3201570579254777,
+              "dirty": 0.32449294658716443,
+              "restored": 0.3201570579254777,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.2602987349365511,
+              "dirty": 0.26967054476210073,
+              "restored": 0.2602987349365511,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.26271146972674736,
+              "dirty": 0.2726078315649735,
+              "restored": 0.26271146972674736,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.26211305132042717,
+              "dirty": 0.27267354295926505,
+              "restored": 0.26211305132042717,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.33817151594955885,
+          "collapseOnly": 0.318904603042294,
+          "grouped": 0.25957797612067013,
+          "likelihood": 0.26287340717062624,
+          "directLikelihood": 0.26211305132042717
+        },
+        "crossContextCount": [
+          124,
+          132
+        ]
+      },
+      "reversedMixed": {
+        "calibration": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 762,
+              "parse": 774
+            },
+            "digest": "0b26f0e671b1a25fcf3b714fcaf51b07446b00750afe77e5066e6f074c9c8b71"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 2304,
+              "parse": 2304
+            },
+            "digest": "e73812208b82642c1446ac86e7bfb2f6d0d098278f80aefe1d80860921e5683a"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 1191,
+              "parse": 985
+            },
+            "digest": "fd696fd90d885400fadf8f9da0b4d61f232ca2caa6a86c309e63c29225cc75a1"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3417,
+              "parse": 3115
+            },
+            "digest": "260a5670cddea4d72a4a598a04ab4c26012d92721f1722694e31291673f6ba6b"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.88625,
+            "lateReliability": 0.38375,
+            "retention": 0.2090625,
+            "meanNll": 1.8933995283641991,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.75125,
+            "lateReliability": 0.4775,
+            "retention": 0.8904687499999999,
+            "meanNll": 1.999963542220803,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.33540537902123935,
+              "dirty": 0.33405028426441463,
+              "restored": 0.33540537902123935,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.3181232905841906,
+              "dirty": 0.33423605991880306,
+              "restored": 0.3181232905841906,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.2693964576278752,
+              "dirty": 0.30176395760384056,
+              "restored": 0.2693964576278752,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.2698764140348696,
+              "dirty": 0.30200132293304616,
+              "restored": 0.2698764140348696,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.269034299081082,
+              "dirty": 0.3034940492373814,
+              "restored": 0.269034299081082,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.3351346763737701,
+              "dirty": 0.33434695890797494,
+              "restored": 0.3351346763737701,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.31722086245640796,
+              "dirty": 0.3344629937193234,
+              "restored": 0.31722086245640796,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.2696634435678417,
+              "dirty": 0.30150473026518576,
+              "restored": 0.2696634435678417,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.2701572763851016,
+              "dirty": 0.30182106832899885,
+              "restored": 0.2701572763851016,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.269034299081082,
+              "dirty": 0.3034940492373814,
+              "restored": 0.269034299081082,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.3351275221683902,
+              "dirty": 0.3346051512540158,
+              "restored": 0.3351275221683902,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.31858909474345976,
+              "dirty": 0.3344445356299334,
+              "restored": 0.31858909474345976,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.2693139223675116,
+              "dirty": 0.302283388470297,
+              "restored": 0.2693139223675116,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.26974160289556715,
+              "dirty": 0.3024388735171579,
+              "restored": 0.26974160289556715,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.269034299081082,
+              "dirty": 0.3034940492373814,
+              "restored": 0.269034299081082,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.3351346763737701,
+          "collapseOnly": 0.3181232905841906,
+          "grouped": 0.2693964576278752,
+          "likelihood": 0.2698764140348696,
+          "directLikelihood": 0.269034299081082
+        },
+        "crossContextCount": [
+          125,
+          131
+        ]
+      },
+      "heterogeneous": {
+        "calibration": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 772,
+              "parse": 764
+            },
+            "digest": "3426ba4f435a446fdcfd517b8d9db780c8d6f024f9c55a214a904bf6cb83f0ac"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 2332,
+              "parse": 2276
+            },
+            "digest": "8984b9dce871e4d64d480ad39a34117f4b57ec4dcdd2861eb33763de573ca4bc"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 1167,
+              "parse": 1007
+            },
+            "digest": "0b0dfd07cf3d861160d326ba9658b680b087c4130a6a9ca6607fb4765e9bdd8a"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3495,
+              "parse": 3046
+            },
+            "digest": "0bd9c3724906c3504bbf8e4ae82e1e7edbf9d8ffaac077c4522f62efa9a3a9c5"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.87125,
+            "lateReliability": 0.66875,
+            "retention": 0.304765625,
+            "meanNll": 1.8770961473781533,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.74,
+            "lateReliability": 0.44,
+            "retention": 0.8407031249999999,
+            "meanNll": 2.0314423722412474,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.298971852210259,
+              "dirty": 0.33560331573557733,
+              "restored": 0.298971852210259,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.28648335567050437,
+              "dirty": 0.33521957881687703,
+              "restored": 0.28648335567050437,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.24147015951442158,
+              "dirty": 0.30311518260236364,
+              "restored": 0.24147015951442158,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.23970969701346778,
+              "dirty": 0.30164875668224794,
+              "restored": 0.23970969701346778,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.23827358319529507,
+              "dirty": 0.30243859071382817,
+              "restored": 0.23827358319529507,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.2990046902069247,
+              "dirty": 0.3355542259027936,
+              "restored": 0.2990046902069247,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.2860312580560816,
+              "dirty": 0.3353900459961066,
+              "restored": 0.2860312580560816,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.2419528401317706,
+              "dirty": 0.3030785592931075,
+              "restored": 0.2419528401317706,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.24017960314554432,
+              "dirty": 0.30160408108602754,
+              "restored": 0.24017960314554432,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.23827358319529507,
+              "dirty": 0.30243859071382817,
+              "restored": 0.23827358319529507,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.2991567417103551,
+              "dirty": 0.33487968149421987,
+              "restored": 0.2991567417103551,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.2872903114015198,
+              "dirty": 0.33497703437601467,
+              "restored": 0.2872903114015198,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.24123082402260276,
+              "dirty": 0.3034191571426523,
+              "restored": 0.24123082402260276,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.23946977029957625,
+              "dirty": 0.30196586827639893,
+              "restored": 0.23946977029957625,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.23827358319529507,
+              "dirty": 0.30243859071382817,
+              "restored": 0.23827358319529507,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.2990046902069247,
+          "collapseOnly": 0.28648335567050437,
+          "grouped": 0.24147015951442158,
+          "likelihood": 0.23970969701346778,
+          "directLikelihood": 0.23827358319529507
+        },
+        "crossContextCount": [
+          130,
+          126
+        ]
+      }
+    },
+    {
+      "nominal": {
+        "calibration": {
+          "split": {
+            "episodes": 1024,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3104,
+              "parse": 3040
+            },
+            "digest": "992b4408e19f1155e76a57b3a70452a15c39199c018dd5c608d390aa872e5cb7"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 1024,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 4671,
+              "parse": 4038
+            },
+            "digest": "4c4936912eb0b7f7ab7e39302bdd1da93f6fc65f4cf81df6d8277a3e4659292e"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.845,
+            "lateReliability": 0.8825,
+            "retention": 0.9210937499999999,
+            "meanNll": 1.7713461345780424,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.74,
+            "lateReliability": 0.75125,
+            "retention": 0.2090625,
+            "meanNll": 2.433468715874309,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.2024989553801877,
+              "dirty": 0.31378177484683706,
+              "restored": 0.2024989553801877,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.2024989553801877,
+              "dirty": 0.31378177484683706,
+              "restored": 0.2024989553801877,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.2024989553801877,
+              "dirty": 0.31378177484683706,
+              "restored": 0.2024989553801877,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.20255090229025785,
+              "dirty": 0.31385372342993506,
+              "restored": 0.20255090229025785,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.20217655256854625,
+              "dirty": 0.3161056760486448,
+              "restored": 0.20217655256854625,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.20206823045480493,
+              "dirty": 0.3128619699507307,
+              "restored": 0.20206823045480493,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.20206823045480493,
+              "dirty": 0.3128619699507307,
+              "restored": 0.20206823045480493,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.20206823045480493,
+              "dirty": 0.3128619699507307,
+              "restored": 0.20206823045480493,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.20211918314970834,
+              "dirty": 0.3129342173886539,
+              "restored": 0.20211918314970834,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.20217655256854625,
+              "dirty": 0.3161056760486448,
+              "restored": 0.20217655256854625,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.20144571934041802,
+              "dirty": 0.31373344363115974,
+              "restored": 0.20144571934041802,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.20144571934041802,
+              "dirty": 0.31373344363115974,
+              "restored": 0.20144571934041802,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.20144571934041802,
+              "dirty": 0.31373344363115974,
+              "restored": 0.20144571934041802,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.20149771878682293,
+              "dirty": 0.313800155067603,
+              "restored": 0.20149771878682293,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.20217655256854625,
+              "dirty": 0.3161056760486448,
+              "restored": 0.20217655256854625,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.20206823045480493,
+          "collapseOnly": 0.20206823045480493,
+          "grouped": 0.20206823045480493,
+          "likelihood": 0.20211918314970834,
+          "directLikelihood": 0.20217655256854625
+        },
+        "crossContextCount": [
+          528,
+          496
+        ]
+      },
+      "mixed": {
+        "calibration": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 792,
+              "parse": 744
+            },
+            "digest": "7d2075169cd059ab17b3d8d900338d209ea7d548eb855a37370c78c64dbe2d65"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 2274,
+              "parse": 2334
+            },
+            "digest": "3e9e48389eacd6b9d8f1799dfe05abc8f5cb6522c28f0e5df84474459dd2bd17"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 1149,
+              "parse": 1026
+            },
+            "digest": "b5b6b3d0ec7965dcd58ac0f12647efcbc5254a5c75cdad9882f9fc971347ab2e"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              1,
+              13
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3429,
+              "parse": 3109
+            },
+            "digest": "847011cc0445f3e8ecda85e84339fda39f0de195b0af50760d8e43eca67b705b"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.86,
+            "lateReliability": 0.38,
+            "retention": 0.99,
+            "meanNll": 1.8830042911728417,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.7925,
+            "lateReliability": 0.4925,
+            "retention": 0.05210937499999999,
+            "meanNll": 2.016496441384053,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.35927489609810037,
+              "dirty": 0.31721953543096204,
+              "restored": 0.35927489609810037,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.33115984801413934,
+              "dirty": 0.31712796843135543,
+              "restored": 0.33115984801413934,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.27453696137207917,
+              "dirty": 0.28968715946362084,
+              "restored": 0.27453696137207917,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.260841368794268,
+              "dirty": 0.28247147937110967,
+              "restored": 0.260841368794268,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.26199382698515056,
+              "dirty": 0.28299011719010025,
+              "restored": 0.26199382698515056,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.3587894597028395,
+              "dirty": 0.3170398983319118,
+              "restored": 0.3587894597028395,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.3298176655358536,
+              "dirty": 0.3170165173001582,
+              "restored": 0.3298176655358536,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.27431619670223034,
+              "dirty": 0.2893734795248595,
+              "restored": 0.27431619670223034,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.2605681600322473,
+              "dirty": 0.28211785585452276,
+              "restored": 0.2605681600322473,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.26199382698515056,
+              "dirty": 0.28299011719010025,
+              "restored": 0.26199382698515056,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.3596626913102304,
+              "dirty": 0.31687757855031184,
+              "restored": 0.3596626913102304,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.3323967541344789,
+              "dirty": 0.31685281114747516,
+              "restored": 0.3323967541344789,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.27462052405430104,
+              "dirty": 0.28956441217582185,
+              "restored": 0.27462052405430104,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.2609657491153989,
+              "dirty": 0.28223818660792993,
+              "restored": 0.2609657491153989,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.26199382698515056,
+              "dirty": 0.28299011719010025,
+              "restored": 0.26199382698515056,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.35927489609810037,
+          "collapseOnly": 0.33115984801413934,
+          "grouped": 0.27453696137207917,
+          "likelihood": 0.260841368794268,
+          "directLikelihood": 0.26199382698515056
+        },
+        "crossContextCount": [
+          140,
+          116
+        ]
+      },
+      "reversedMixed": {
+        "calibration": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 780,
+              "parse": 756
+            },
+            "digest": "d300d46f8cad81119d050a21615be4f5b3dab6f671d70db42feca533541e2a0c"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 2272,
+              "parse": 2336
+            },
+            "digest": "7c50a989d17ed6e611a0ab01fd442469efd90916de4541710ea04e4af633e986"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 1125,
+              "parse": 1046
+            },
+            "digest": "3cde18dbee2a8135e5abcac610fc08d04bbc317b60f40bf6587d373450da375e"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3474,
+              "parse": 3059
+            },
+            "digest": "67947182982159345b022bb8827b47aa42ff920b8f7eed4f65bd9f1dc067374c"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.85625,
+            "lateReliability": 0.47374999999999995,
+            "retention": 0.040624999999999994,
+            "meanNll": 1.9572941383411844,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.7475,
+            "lateReliability": 0.365,
+            "retention": 0.840703125,
+            "meanNll": 2.0317354275471704,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.34653287546887196,
+              "dirty": 0.3385558086458861,
+              "restored": 0.34653287546887196,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.33123801154206417,
+              "dirty": 0.33879919997160385,
+              "restored": 0.33123801154206417,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.27760288709609926,
+              "dirty": 0.3002306387753661,
+              "restored": 0.27760288709609926,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.27501162863523454,
+              "dirty": 0.29670590136608554,
+              "restored": 0.27501162863523454,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.27558402888220346,
+              "dirty": 0.2975966947286536,
+              "restored": 0.27558402888220346,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.34640014265662106,
+              "dirty": 0.33881245558154705,
+              "restored": 0.34640014265662106,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.33043507698750874,
+              "dirty": 0.338962255486241,
+              "restored": 0.33043507698750874,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.2776743140379379,
+              "dirty": 0.30016744470035583,
+              "restored": 0.2776743140379379,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.27502615668796404,
+              "dirty": 0.2965983648088019,
+              "restored": 0.27502615668796404,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.27558402888220346,
+              "dirty": 0.2975966947286536,
+              "restored": 0.27558402888220346,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.3466921437061047,
+              "dirty": 0.33907600530635634,
+              "restored": 0.3466921437061047,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.3321028026619726,
+              "dirty": 0.3388351111093306,
+              "restored": 0.3321028026619726,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.277630290505554,
+              "dirty": 0.3004243518525076,
+              "restored": 0.277630290505554,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.27509393715679314,
+              "dirty": 0.29693911608255275,
+              "restored": 0.27509393715679314,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.27558402888220346,
+              "dirty": 0.2975966947286536,
+              "restored": 0.27558402888220346,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.34653287546887196,
+          "collapseOnly": 0.33123801154206417,
+          "grouped": 0.277630290505554,
+          "likelihood": 0.27502615668796404,
+          "directLikelihood": 0.27558402888220346
+        },
+        "crossContextCount": [
+          134,
+          122
+        ]
+      },
+      "heterogeneous": {
+        "calibration": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 788,
+              "parse": 748
+            },
+            "digest": "b57aa6b636f698cc27e13e047ed17081d39d37c19a4f529b53faae175f7972c9"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 2320,
+              "parse": 2288
+            },
+            "digest": "7445e10ce2460ae7362584d5f2cd68574e183d1b33d06411b4fabca5e7c64dc9"
+          }
+        },
+        "evaluation": {
+          "split": {
+            "episodes": 256,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 1155,
+              "parse": 1012
+            },
+            "digest": "0b61f4093ffd341fca49d5e3ce69f4b47a0323504eb1ade454abdb550c38dc2f"
+          },
+          "shared": {
+            "episodes": 768,
+            "hazardSixteenths": [
+              13,
+              1
+            ],
+            "noiseSixteenths": [
+              1,
+              2
+            ],
+            "calls": {
+              "decompress": 3507,
+              "parse": 3028
+            },
+            "digest": "f44f614250655a4006e3fc14c1abae41dedbdf539c2c719f8b72df0c58fe3738"
+          }
+        },
+        "fit": [
+          {
+            "oldReliability": 0.89375,
+            "lateReliability": 0.6724999999999999,
+            "retention": 0.06742187499999999,
+            "meanNll": 1.8677607654121071,
+            "evaluatedPoints": 5163
+          },
+          {
+            "oldReliability": 0.755,
+            "lateReliability": 0.365,
+            "retention": 0.96703125,
+            "meanNll": 2.0152963629941816,
+            "evaluatedPoints": 5163
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "joint": {
+              "clean": 0.3313588355579881,
+              "dirty": 0.33725392433371915,
+              "restored": 0.3313588355579881,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.31628928157580993,
+              "dirty": 0.3372804316657839,
+              "restored": 0.31628928157580993,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.2495105594973911,
+              "dirty": 0.29208202318855825,
+              "restored": 0.2495105594973911,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.24616902982264177,
+              "dirty": 0.288595489914601,
+              "restored": 0.24616902982264177,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.24688879326228225,
+              "dirty": 0.28898449658504805,
+              "restored": 0.24688879326228225,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 23,
+            "joint": {
+              "clean": 0.33136231476495104,
+              "dirty": 0.33755233559970044,
+              "restored": 0.33136231476495104,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.31561464629084096,
+              "dirty": 0.3375995845039575,
+              "restored": 0.31561464629084096,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.24962987453606855,
+              "dirty": 0.2922128201284614,
+              "restored": 0.24962987453606855,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.24611667933352482,
+              "dirty": 0.28865030735194014,
+              "restored": 0.24611667933352482,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.24688879326228225,
+              "dirty": 0.28898449658504805,
+              "restored": 0.24688879326228225,
+              "repairError": 0.0
+            }
+          },
+          {
+            "seed": 47,
+            "joint": {
+              "clean": 0.3315747490377269,
+              "dirty": 0.3377683305206147,
+              "restored": 0.3315747490377269,
+              "repairError": 0.0
+            },
+            "collapseOnly": {
+              "clean": 0.31730551994078404,
+              "dirty": 0.3376049122075072,
+              "restored": 0.31730551994078404,
+              "repairError": 0.0
+            },
+            "grouped": {
+              "clean": 0.24945327030778658,
+              "dirty": 0.2923288675982515,
+              "restored": 0.24945327030778658,
+              "repairError": 0.0
+            },
+            "likelihood": {
+              "clean": 0.2462711775298616,
+              "dirty": 0.28895246955005116,
+              "restored": 0.2462711775298616,
+              "repairError": 0.0
+            },
+            "directLikelihood": {
+              "clean": 0.24688879326228225,
+              "dirty": 0.28898449658504805,
+              "restored": 0.24688879326228225,
+              "repairError": 0.0
+            }
+          }
+        ],
+        "medianBrier": {
+          "joint": 0.33136231476495104,
+          "collapseOnly": 0.31628928157580993,
+          "grouped": 0.2495105594973911,
+          "likelihood": 0.24616902982264177,
+          "directLikelihood": 0.24688879326228225
+        },
+        "crossContextCount": [
+          138,
+          118
+        ]
+      }
+    }
+  ],
+  "stress": {
+    "commonCause": {
+      "calibration": {
+        "split": {
+          "episodes": 256,
+          "hazardSixteenths": [
+            1,
+            13
+          ],
+          "noiseSixteenths": [
+            1,
+            2
+          ],
+          "calls": {
+            "decompress": 770,
+            "parse": 766
+          },
+          "digest": "331dac812c28c43158df3e8353f15ac4e9412f645095f97eccb108b07239c479"
+        },
+        "shared": {
+          "episodes": 768,
+          "hazardSixteenths": [
+            1,
+            13
+          ],
+          "noiseSixteenths": [
+            1,
+            2
+          ],
+          "calls": {
+            "decompress": 2314,
+            "parse": 2294
+          },
+          "digest": "0271e991d1d1ffb9cd55b842c54dbd01732cc5b90384a6fd832d6176ddfb840b"
+        }
+      },
+      "evaluation": {
+        "split": {
+          "episodes": 256,
+          "hazardSixteenths": [
+            1,
+            13
+          ],
+          "noiseSixteenths": [
+            1,
+            2
+          ],
+          "calls": {
+            "decompress": 1140,
+            "parse": 1034
+          },
+          "digest": "810b27d093c782fe41d6712a99f969734481a06b8c028bcd6ad72503897d8ea5"
+        },
+        "shared": {
+          "episodes": 768,
+          "hazardSixteenths": [
+            1,
+            13
+          ],
+          "noiseSixteenths": [
+            1,
+            2
+          ],
+          "calls": {
+            "decompress": 3507,
+            "parse": 3042
+          },
+          "digest": "934f2ad831d5bb128408129a05e9c4a6aaf0351d65c0d79796668c23a21d133c"
+        }
+      },
+      "fit": [
+        {
+          "oldReliability": 0.875,
+          "lateReliability": 0.98,
+          "retention": 0.28562499999999996,
+          "meanNll": 1.7190613507722052,
+          "evaluatedPoints": 5163
+        },
+        {
+          "oldReliability": 0.76625,
+          "lateReliability": 0.98,
+          "retention": 0.040624999999999994,
+          "meanNll": 1.8986506959995126,
+          "evaluatedPoints": 5163
+        }
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "joint": {
+            "clean": 0.38221105908339637,
+            "dirty": 0.32901707862096014,
+            "restored": 0.38221105908339637,
+            "repairError": 0.0
+          },
+          "collapseOnly": {
+            "clean": 0.3771657232027189,
+            "dirty": 0.32893643634988895,
+            "restored": 0.3771657232027189,
+            "repairError": 0.0
+          },
+          "grouped": {
+            "clean": 0.3771657232027189,
+            "dirty": 0.32893643634988895,
+            "restored": 0.3771657232027189,
+            "repairError": 0.0
+          },
+          "likelihood": {
+            "clean": 0.376781223049103,
+            "dirty": 0.3282692183540302,
+            "restored": 0.376781223049103,
+            "repairError": 0.0
+          },
+          "directLikelihood": {
+            "clean": 0.37857367942213604,
+            "dirty": 0.32789411542756686,
+            "restored": 0.37857367942213604,
+            "repairError": 0.0
+          }
+        },
+        {
+          "seed": 23,
+          "joint": {
+            "clean": 0.3821954103025396,
+            "dirty": 0.32888688607234673,
+            "restored": 0.3821954103025396,
+            "repairError": 0.0
+          },
+          "collapseOnly": {
+            "clean": 0.3766382803520961,
+            "dirty": 0.3289170030335025,
+            "restored": 0.3766382803520961,
+            "repairError": 0.0
+          },
+          "grouped": {
+            "clean": 0.3766382803520961,
+            "dirty": 0.3289170030335025,
+            "restored": 0.3766382803520961,
+            "repairError": 0.0
+          },
+          "likelihood": {
+            "clean": 0.37624932423354573,
+            "dirty": 0.32824729037000083,
+            "restored": 0.37624932423354573,
+            "repairError": 0.0
+          },
+          "directLikelihood": {
+            "clean": 0.37857367942213604,
+            "dirty": 0.32789411542756686,
+            "restored": 0.37857367942213604,
+            "repairError": 0.0
+          }
+        },
+        {
+          "seed": 47,
+          "joint": {
+            "clean": 0.38211008461172014,
+            "dirty": 0.329262782503325,
+            "restored": 0.38211008461172014,
+            "repairError": 0.0
+          },
+          "collapseOnly": {
+            "clean": 0.37749228010020686,
+            "dirty": 0.3290324415090791,
+            "restored": 0.37749228010020686,
+            "repairError": 0.0
+          },
+          "grouped": {
+            "clean": 0.37749228010020686,
+            "dirty": 0.3290324415090791,
+            "restored": 0.37749228010020686,
+            "repairError": 0.0
+          },
+          "likelihood": {
+            "clean": 0.37710847788549884,
+            "dirty": 0.32835721021096675,
+            "restored": 0.37710847788549884,
+            "repairError": 0.0
+          },
+          "directLikelihood": {
+            "clean": 0.37857367942213604,
+            "dirty": 0.32789411542756686,
+            "restored": 0.37857367942213604,
+            "repairError": 0.0
+          }
+        }
+      ],
+      "medianBrier": {
+        "joint": 0.3821954103025396,
+        "collapseOnly": 0.3771657232027189,
+        "grouped": 0.3771657232027189,
+        "likelihood": 0.376781223049103,
+        "directLikelihood": 0.37857367942213604
+      },
+      "crossContextCount": [
+        129,
+        127
+      ]
+    },
+    "sameContext": {
+      "calibration": {
+        "shared": {
+          "episodes": 1024,
+          "hazardSixteenths": [
+            1,
+            13
+          ],
+          "noiseSixteenths": [
+            1,
+            2
+          ],
+          "calls": {
+            "decompress": 3078,
+            "parse": 3066
+          },
+          "digest": "b85197a8cc8c7e94b8a015595c76ba622e2bd084d1f0a64fa4872cbfb48c2a44"
+        }
+      },
+      "evaluation": {
+        "shared": {
+          "episodes": 1024,
+          "hazardSixteenths": [
+            1,
+            13
+          ],
+          "noiseSixteenths": [
+            1,
+            2
+          ],
+          "calls": {
+            "decompress": 4662,
+            "parse": 4031
+          },
+          "digest": "f06494453be2ec44497dd05939631dc1831d1b837a4ce7a519119c408b020c91"
+        }
+      },
+      "fit": [
+        null,
+        null
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "joint": {
+            "clean": 0.37959228161743874,
+            "dirty": 0.31666111717790535,
+            "restored": 0.37959228161743874,
+            "repairError": 0.0
+          },
+          "collapseOnly": {
+            "clean": 0.3726087269615041,
+            "dirty": 0.31619841430425943,
+            "restored": 0.3726087269615041,
+            "repairError": 0.0
+          },
+          "grouped": {
+            "clean": 0.2909841007054809,
+            "dirty": 0.2720363639946345,
+            "restored": 0.2909841007054809,
+            "repairError": 0.0
+          },
+          "likelihood": {
+            "clean": 0.2909841007054809,
+            "dirty": 0.2720363639946345,
+            "restored": 0.2909841007054809,
+            "repairError": 0.0
+          },
+          "directLikelihood": {
+            "clean": 0.29290198639566944,
+            "dirty": 0.272165532009196,
+            "restored": 0.29290198639566944,
+            "repairError": 0.0
+          }
+        },
+        {
+          "seed": 23,
+          "joint": {
+            "clean": 0.37959973237744393,
+            "dirty": 0.3163118014737325,
+            "restored": 0.37959973237744393,
+            "repairError": 0.0
+          },
+          "collapseOnly": {
+            "clean": 0.371886613976516,
+            "dirty": 0.31616747329324013,
+            "restored": 0.371886613976516,
+            "repairError": 0.0
+          },
+          "grouped": {
+            "clean": 0.29047803523142623,
+            "dirty": 0.2720287722962247,
+            "restored": 0.29047803523142623,
+            "repairError": 0.0
+          },
+          "likelihood": {
+            "clean": 0.29047803523142623,
+            "dirty": 0.2720287722962247,
+            "restored": 0.29047803523142623,
+            "repairError": 0.0
+          },
+          "directLikelihood": {
+            "clean": 0.29290198639566944,
+            "dirty": 0.272165532009196,
+            "restored": 0.29290198639566944,
+            "repairError": 0.0
+          }
+        },
+        {
+          "seed": 47,
+          "joint": {
+            "clean": 0.3795672552450824,
+            "dirty": 0.3160141102699976,
+            "restored": 0.3795672552450824,
+            "repairError": 0.0
+          },
+          "collapseOnly": {
+            "clean": 0.37325663299146705,
+            "dirty": 0.3159451371572729,
+            "restored": 0.37325663299146705,
+            "repairError": 0.0
+          },
+          "grouped": {
+            "clean": 0.2915328271651758,
+            "dirty": 0.2721528096688648,
+            "restored": 0.2915328271651758,
+            "repairError": 0.0
+          },
+          "likelihood": {
+            "clean": 0.2915328271651758,
+            "dirty": 0.2721528096688648,
+            "restored": 0.2915328271651758,
+            "repairError": 0.0
+          },
+          "directLikelihood": {
+            "clean": 0.29290198639566944,
+            "dirty": 0.272165532009196,
+            "restored": 0.29290198639566944,
+            "repairError": 0.0
+          }
+        }
+      ],
+      "medianBrier": {
+        "joint": 0.37959228161743874,
+        "collapseOnly": 0.3726087269615041,
+        "grouped": 0.2909841007054809,
+        "likelihood": 0.2909841007054809,
+        "directLikelihood": 0.29290198639566944
+      },
+      "crossContextCount": [
+        0,
+        0
+      ]
+    }
+  }
+}
