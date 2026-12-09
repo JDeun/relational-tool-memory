@@ -1,0 +1,36 @@
+{
+  "run": "117",
+  "scope": "wiring",
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "host": {
+    "device": "cpu",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "torch": "2.15.0",
+    "threads": 4
+  },
+  "elapsedAfterLoadSeconds": 2.5684680826961994,
+  "wiring": {
+    "modelDtypes": [
+      "torch.bfloat16"
+    ],
+    "bridgeDtypes": [
+      "torch.float32"
+    ],
+    "backboneFrozen": true,
+    "gradientNorms": {
+      "projection": 1.2956561073760513,
+      "gate.weight": 0.43017428991577805,
+      "gate.bias": 0.00830078125
+    }
+  },
+  "changedLogitMax": 0.21875,
+  "restoredLogitMax": 0.0,
+  "scores": {
+    "passed": true,
+    "passesWiring": true,
+    "passesChange": true,
+    "passesRestoration": true,
+    "passesBudget": true
+  }
+}

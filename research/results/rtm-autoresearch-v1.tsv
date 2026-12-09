@@ -87,3 +87,4 @@ run	commit	task	brier	candidate_limit	status	description
 114	3e52742	qwen_route_policy			discard	Frozen Qwen route selection saves 34.9% input tokens but misses the expected-regret, memory benefit, and actual-utility gates; reread correction restores all decisions
 115	1b1c197	qwen_tie_anchor_policy			keep	Fixed equal-utility anchors pass all gates on fresh routes and unseen wording, match direct choices, and cut token use by 30.5% versus the equivalently anchored text readout
 116	c3fc3b1	qwen_anchored_route_latency			keep	On Mac CPU single requests all choices match the archived readouts; paired latency falls 21.2% cold, 17.2% warm, and 18.6% per burst versus equivalent anchored text
+117	fc2361d	qwen_bf16_route_precision			incomplete	Both CPU policy scopes hit their frozen time limits; one real BF16 wiring probe confirms FP32 bridge gradients and exact correction replay, with CUDA policy parity pending
