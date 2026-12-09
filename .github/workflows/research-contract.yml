@@ -165,6 +165,8 @@ jobs:
         run: node research/autoresearch/calibrated-allocation.mjs | diff - research/results/rtm-autoresearch-070.json
       - name: Reproduce the exact audit confidence and coverage calculation
         run: node research/autoresearch/audit-confidence.mjs | diff - research/results/rtm-autoresearch-071.json
+      - name: Check known-answer reads against their actual setting
+        run: node research/autoresearch/same-revision-probes.mjs | diff - research/results/rtm-autoresearch-072.json
       - name: Install PyTorch CPU build
         run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
       - name: Compare PyTorch CPU against the frozen Node reference
