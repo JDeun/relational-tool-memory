@@ -74,10 +74,13 @@ export function posteriorMean(logWeights) {
   return {setting: settingMean / total, local: localMean / total};
 }
 
-export function score(cells, {setting, local}) {
+export function probabilities(cells, {setting, local}) {
   const likelihoods = cells.map(cell => oneLikelihood(cell, setting, local));
-  return cells.reduce((sum, {outcomeMass: [zero, one]}, i) => {
-    const p = likelihoods[i] / (likelihoods[i] + likelihoods[likelihoods.length - 1 - i]);
-    return sum + zero * brier(p, 0) + one * brier(p, 1);
-  }, 0);
+  return likelihoods.map((mass, i) => mass / (mass + likelihoods[likelihoods.length - 1 - i]));
+}
+
+export function score(cells, rates) {
+  const prediction = probabilities(cells, rates);
+  return cells.reduce((sum, {outcomeMass: [zero, one]}, i) =>
+    sum + zero * brier(prediction[i], 0) + one * brier(prediction[i], 1), 0);
 }

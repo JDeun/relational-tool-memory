@@ -1,0 +1,1064 @@
+{
+  "run": "068",
+  "previous": {
+    "count": 96,
+    "settingRate": 0.125,
+    "localRate": 0.25
+  },
+  "draws": 512,
+  "auditsPerRevision": 16,
+  "riskGoal": 0.1,
+  "coverageGoal": 0.25,
+  "strictThreshold": 0.075,
+  "primaryConditions": 4,
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "readerCalls": 568,
+      "conditions": [
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.0625
+          },
+          "reference": {
+            "threshold": {
+              "coverage": 0.8913091116,
+              "risk": 0.01598341936,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.05889603889,
+              "proceed": {
+                "coverage": 0.4456545558,
+                "risk": 0.01598341936
+              },
+              "skip": {
+                "coverage": 0.4456545558,
+                "risk": 0.01598341936
+              }
+            },
+            "maxCoverageAtRisk": 1
+          },
+          "requiredCoverage": 0.25,
+          "results": {
+            "currentOnly": {
+              "coverage": 0.8505530258,
+              "risk": 0.01452217886,
+              "excessConditionalRiskFraction": 0.000004045122946,
+              "worstConditionalRisk": 0.171875,
+              "proceed": {
+                "coverage": 0.4252765129,
+                "risk": 0.01452217886
+              },
+              "skip": {
+                "coverage": 0.4252765129,
+                "risk": 0.01452217886
+              }
+            },
+            "currentStrict": {
+              "coverage": 0.8169357105,
+              "risk": 0.01331574249,
+              "excessConditionalRiskFraction": 8.423163579e-7,
+              "worstConditionalRisk": 0.171875,
+              "proceed": {
+                "coverage": 0.4084678553,
+                "risk": 0.01331574249
+              },
+              "skip": {
+                "coverage": 0.4084678553,
+                "risk": 0.01331574249
+              }
+            },
+            "adaptive": {
+              "coverage": 0.8647769277,
+              "risk": 0.01479789971,
+              "excessConditionalRiskFraction": 0.000002387153115,
+              "worstConditionalRisk": 0.171875,
+              "proceed": {
+                "coverage": 0.4323884639,
+                "risk": 0.01479789971
+              },
+              "skip": {
+                "coverage": 0.4323884639,
+                "risk": 0.01479789971
+              }
+            },
+            "agreement": {
+              "coverage": 0.78791789,
+              "risk": 0.01142342543,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.02964684015,
+              "proceed": {
+                "coverage": 0.393958945,
+                "risk": 0.01142342543
+              },
+              "skip": {
+                "coverage": 0.393958945,
+                "risk": 0.01142342543
+              }
+            }
+          },
+          "agreementCoverageLoss": 0.06263513578,
+          "riskPass": true,
+          "coveragePass": true
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.375
+          },
+          "reference": {
+            "threshold": {
+              "coverage": 0.08360375086,
+              "risk": 0.07377817268,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.0982664092,
+              "proceed": {
+                "coverage": 0.04180187543,
+                "risk": 0.07377817268
+              },
+              "skip": {
+                "coverage": 0.04180187543,
+                "risk": 0.07377817268
+              }
+            },
+            "maxCoverageAtRisk": 0.1775875235
+          },
+          "requiredCoverage": 0.06688300068,
+          "results": {
+            "currentOnly": {
+              "coverage": 0.0850116334,
+              "risk": 0.1063723856,
+              "excessConditionalRiskFraction": 0.5085993947,
+              "worstConditionalRisk": 0.2465517241,
+              "proceed": {
+                "coverage": 0.0425058167,
+                "risk": 0.1063723856
+              },
+              "skip": {
+                "coverage": 0.0425058167,
+                "risk": 0.1063723856
+              }
+            },
+            "currentStrict": {
+              "coverage": 0.0524689755,
+              "risk": 0.09820813311,
+              "excessConditionalRiskFraction": 0.4020889891,
+              "worstConditionalRisk": 0.2465517241,
+              "proceed": {
+                "coverage": 0.02623448775,
+                "risk": 0.09820813311
+              },
+              "skip": {
+                "coverage": 0.02623448775,
+                "risk": 0.09820813311
+              }
+            },
+            "adaptive": {
+              "coverage": 0.1236714293,
+              "risk": 0.1118242145,
+              "excessConditionalRiskFraction": 0.5680500203,
+              "worstConditionalRisk": 0.2465517241,
+              "proceed": {
+                "coverage": 0.06183571465,
+                "risk": 0.1118242145
+              },
+              "skip": {
+                "coverage": 0.06183571465,
+                "risk": 0.1118242145
+              }
+            },
+            "agreement": {
+              "coverage": 0.07157084196,
+              "risk": 0.1016527901,
+              "excessConditionalRiskFraction": 0.4600035362,
+              "worstConditionalRisk": 0.2465517241,
+              "proceed": {
+                "coverage": 0.03578542098,
+                "risk": 0.1016527901
+              },
+              "skip": {
+                "coverage": 0.03578542098,
+                "risk": 0.1016527901
+              }
+            }
+          },
+          "agreementCoverageLoss": 0.01344079144,
+          "riskPass": false,
+          "coveragePass": true
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.25
+          },
+          "reference": {
+            "threshold": {
+              "coverage": 0.5690947771,
+              "risk": 0.04318849652,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.08585164835,
+              "proceed": {
+                "coverage": 0.2845473886,
+                "risk": 0.04318849652
+              },
+              "skip": {
+                "coverage": 0.2845473886,
+                "risk": 0.04318849652
+              }
+            },
+            "maxCoverageAtRisk": 0.864393527
+          },
+          "requiredCoverage": 0.25,
+          "results": {
+            "currentOnly": {
+              "coverage": 0.4661783925,
+              "risk": 0.04167588225,
+              "excessConditionalRiskFraction": 0.06155664726,
+              "worstConditionalRisk": 0.2408376963,
+              "proceed": {
+                "coverage": 0.2330891962,
+                "risk": 0.04167588225
+              },
+              "skip": {
+                "coverage": 0.2330891962,
+                "risk": 0.04167588225
+              }
+            },
+            "currentStrict": {
+              "coverage": 0.3676809737,
+              "risk": 0.0355753393,
+              "excessConditionalRiskFraction": 0.03459740979,
+              "worstConditionalRisk": 0.2393205427,
+              "proceed": {
+                "coverage": 0.1838404868,
+                "risk": 0.0355753393
+              },
+              "skip": {
+                "coverage": 0.1838404868,
+                "risk": 0.0355753393
+              }
+            },
+            "adaptive": {
+              "coverage": 0.5125395642,
+              "risk": 0.04290636052,
+              "excessConditionalRiskFraction": 0.05728852624,
+              "worstConditionalRisk": 0.2408376963,
+              "proceed": {
+                "coverage": 0.2562697821,
+                "risk": 0.04290636052
+              },
+              "skip": {
+                "coverage": 0.2562697821,
+                "risk": 0.04290636052
+              }
+            },
+            "agreement": {
+              "coverage": 0.4212077684,
+              "risk": 0.03791949703,
+              "excessConditionalRiskFraction": 0.03558357527,
+              "worstConditionalRisk": 0.2393205427,
+              "proceed": {
+                "coverage": 0.2106038842,
+                "risk": 0.03791949703
+              },
+              "skip": {
+                "coverage": 0.2106038842,
+                "risk": 0.03791949703
+              }
+            }
+          },
+          "agreementCoverageLoss": 0.04497062409,
+          "riskPass": true,
+          "coveragePass": true
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.375,
+            "localRate": 0.0625
+          },
+          "reference": {
+            "threshold": {
+              "coverage": 0,
+              "risk": null,
+              "excessConditionalRiskFraction": null,
+              "worstConditionalRisk": null,
+              "proceed": {
+                "coverage": 0,
+                "risk": null
+              },
+              "skip": {
+                "coverage": 0,
+                "risk": null
+              }
+            },
+            "maxCoverageAtRisk": 0
+          },
+          "requiredCoverage": 0,
+          "results": {
+            "currentOnly": {
+              "coverage": 0.06476670367,
+              "risk": 0.1489666675,
+              "excessConditionalRiskFraction": 1,
+              "worstConditionalRisk": 0.3050780608,
+              "proceed": {
+                "coverage": 0.03238335184,
+                "risk": 0.1489666675
+              },
+              "skip": {
+                "coverage": 0.03238335184,
+                "risk": 0.1489666675
+              }
+            },
+            "currentStrict": {
+              "coverage": 0.04399011368,
+              "risk": 0.141236505,
+              "excessConditionalRiskFraction": 1,
+              "worstConditionalRisk": 0.3040789539,
+              "proceed": {
+                "coverage": 0.02199505684,
+                "risk": 0.141236505
+              },
+              "skip": {
+                "coverage": 0.02199505684,
+                "risk": 0.141236505
+              }
+            },
+            "adaptive": {
+              "coverage": 0.08937860526,
+              "risk": 0.1622542144,
+              "excessConditionalRiskFraction": 1,
+              "worstConditionalRisk": 0.3050780608,
+              "proceed": {
+                "coverage": 0.04468930263,
+                "risk": 0.1622542144
+              },
+              "skip": {
+                "coverage": 0.04468930263,
+                "risk": 0.1622542144
+              }
+            },
+            "agreement": {
+              "coverage": 0.06174561715,
+              "risk": 0.143202594,
+              "excessConditionalRiskFraction": 1,
+              "worstConditionalRisk": 0.2787250787,
+              "proceed": {
+                "coverage": 0.03087280858,
+                "risk": 0.143202594
+              },
+              "skip": {
+                "coverage": 0.03087280858,
+                "risk": 0.143202594
+              }
+            }
+          },
+          "agreementCoverageLoss": 0.003021086521,
+          "riskPass": false,
+          "coveragePass": true
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.1875,
+            "localRate": 0.0625
+          },
+          "reference": {
+            "threshold": {
+              "coverage": 0.8266935141,
+              "risk": 0.04106279543,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.09822227936,
+              "proceed": {
+                "coverage": 0.413346757,
+                "risk": 0.04106279543
+              },
+              "skip": {
+                "coverage": 0.413346757,
+                "risk": 0.04106279543
+              }
+            },
+            "maxCoverageAtRisk": 0.9699944344
+          },
+          "requiredCoverage": 0.25,
+          "results": {
+            "currentOnly": {
+              "coverage": 0.6396981135,
+              "risk": 0.03138720952,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.09822227936,
+              "proceed": {
+                "coverage": 0.3198490568,
+                "risk": 0.03138720952
+              },
+              "skip": {
+                "coverage": 0.3198490568,
+                "risk": 0.03138720952
+              }
+            },
+            "currentStrict": {
+              "coverage": 0.5615066684,
+              "risk": 0.02623002516,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.09822227936,
+              "proceed": {
+                "coverage": 0.2807533342,
+                "risk": 0.02623002516
+              },
+              "skip": {
+                "coverage": 0.2807533342,
+                "risk": 0.02623002516
+              }
+            },
+            "adaptive": {
+              "coverage": 0.6970321383,
+              "risk": 0.03401936432,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.09822227936,
+              "proceed": {
+                "coverage": 0.3485160691,
+                "risk": 0.03401936432
+              },
+              "skip": {
+                "coverage": 0.3485160691,
+                "risk": 0.03401936432
+              }
+            },
+            "agreement": {
+              "coverage": 0.5788993454,
+              "risk": 0.02611024882,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.06439785168,
+              "proceed": {
+                "coverage": 0.2894496727,
+                "risk": 0.02611024882
+              },
+              "skip": {
+                "coverage": 0.2894496727,
+                "risk": 0.02611024882
+              }
+            }
+          },
+          "agreementCoverageLoss": 0.06079876813,
+          "riskPass": true,
+          "coveragePass": true
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.25,
+            "localRate": 0.0625
+          },
+          "reference": {
+            "threshold": {
+              "coverage": 0.2841247752,
+              "risk": 0.0196255389,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.05652915633,
+              "proceed": {
+                "coverage": 0.1420623876,
+                "risk": 0.0196255389
+              },
+              "skip": {
+                "coverage": 0.1420623876,
+                "risk": 0.0196255389
+              }
+            },
+            "maxCoverageAtRisk": 0.7947751774
+          },
+          "requiredCoverage": 0.25,
+          "results": {
+            "currentOnly": {
+              "coverage": 0.3761775605,
+              "risk": 0.05114671627,
+              "excessConditionalRiskFraction": 0.3186672042,
+              "worstConditionalRisk": 0.1523617109,
+              "proceed": {
+                "coverage": 0.1880887802,
+                "risk": 0.05114671627
+              },
+              "skip": {
+                "coverage": 0.1880887802,
+                "risk": 0.05114671627
+              }
+            },
+            "currentStrict": {
+              "coverage": 0.304126149,
+              "risk": 0.04025329257,
+              "excessConditionalRiskFraction": 0.2122709827,
+              "worstConditionalRisk": 0.1523617109,
+              "proceed": {
+                "coverage": 0.1520630745,
+                "risk": 0.04025329257
+              },
+              "skip": {
+                "coverage": 0.1520630745,
+                "risk": 0.04025329257
+              }
+            },
+            "adaptive": {
+              "coverage": 0.4415765432,
+              "risk": 0.05903076882,
+              "excessConditionalRiskFraction": 0.3969202551,
+              "worstConditionalRisk": 0.1523617109,
+              "proceed": {
+                "coverage": 0.2207882716,
+                "risk": 0.05903076882
+              },
+              "skip": {
+                "coverage": 0.2207882716,
+                "risk": 0.05903076882
+              }
+            },
+            "agreement": {
+              "coverage": 0.3418671459,
+              "risk": 0.04359751782,
+              "excessConditionalRiskFraction": 0.2504457339,
+              "worstConditionalRisk": 0.1165909091,
+              "proceed": {
+                "coverage": 0.170933573,
+                "risk": 0.04359751782
+              },
+              "skip": {
+                "coverage": 0.170933573,
+                "risk": 0.04359751782
+              }
+            }
+          },
+          "agreementCoverageLoss": 0.03431041454,
+          "riskPass": true,
+          "coveragePass": true
+        }
+      ],
+      "keep": false
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "readerCalls": 568,
+      "conditions": [
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.0625
+          },
+          "reference": {
+            "threshold": {
+              "coverage": 0.8913091116,
+              "risk": 0.01598341936,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.05889603889,
+              "proceed": {
+                "coverage": 0.4456545558,
+                "risk": 0.01598341936
+              },
+              "skip": {
+                "coverage": 0.4456545558,
+                "risk": 0.01598341936
+              }
+            },
+            "maxCoverageAtRisk": 1
+          },
+          "requiredCoverage": 0.25,
+          "results": {
+            "currentOnly": {
+              "coverage": 0.8505530258,
+              "risk": 0.01452217886,
+              "excessConditionalRiskFraction": 0.000004045122946,
+              "worstConditionalRisk": 0.171875,
+              "proceed": {
+                "coverage": 0.4252765129,
+                "risk": 0.01452217886
+              },
+              "skip": {
+                "coverage": 0.4252765129,
+                "risk": 0.01452217886
+              }
+            },
+            "currentStrict": {
+              "coverage": 0.8169357105,
+              "risk": 0.01331574249,
+              "excessConditionalRiskFraction": 8.423163579e-7,
+              "worstConditionalRisk": 0.171875,
+              "proceed": {
+                "coverage": 0.4084678553,
+                "risk": 0.01331574249
+              },
+              "skip": {
+                "coverage": 0.4084678553,
+                "risk": 0.01331574249
+              }
+            },
+            "adaptive": {
+              "coverage": 0.8647769277,
+              "risk": 0.01479789971,
+              "excessConditionalRiskFraction": 0.000002387153115,
+              "worstConditionalRisk": 0.171875,
+              "proceed": {
+                "coverage": 0.4323884639,
+                "risk": 0.01479789971
+              },
+              "skip": {
+                "coverage": 0.4323884639,
+                "risk": 0.01479789971
+              }
+            },
+            "agreement": {
+              "coverage": 0.78791789,
+              "risk": 0.01142342543,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.02964684015,
+              "proceed": {
+                "coverage": 0.393958945,
+                "risk": 0.01142342543
+              },
+              "skip": {
+                "coverage": 0.393958945,
+                "risk": 0.01142342543
+              }
+            }
+          },
+          "agreementCoverageLoss": 0.06263513578,
+          "riskPass": true,
+          "coveragePass": true
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.375
+          },
+          "reference": {
+            "threshold": {
+              "coverage": 0.08360375086,
+              "risk": 0.07377817268,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.0982664092,
+              "proceed": {
+                "coverage": 0.04180187543,
+                "risk": 0.07377817268
+              },
+              "skip": {
+                "coverage": 0.04180187543,
+                "risk": 0.07377817268
+              }
+            },
+            "maxCoverageAtRisk": 0.1775875235
+          },
+          "requiredCoverage": 0.06688300068,
+          "results": {
+            "currentOnly": {
+              "coverage": 0.0850116334,
+              "risk": 0.1063723856,
+              "excessConditionalRiskFraction": 0.5085993947,
+              "worstConditionalRisk": 0.2465517241,
+              "proceed": {
+                "coverage": 0.0425058167,
+                "risk": 0.1063723856
+              },
+              "skip": {
+                "coverage": 0.0425058167,
+                "risk": 0.1063723856
+              }
+            },
+            "currentStrict": {
+              "coverage": 0.0524689755,
+              "risk": 0.09820813311,
+              "excessConditionalRiskFraction": 0.4020889891,
+              "worstConditionalRisk": 0.2465517241,
+              "proceed": {
+                "coverage": 0.02623448775,
+                "risk": 0.09820813311
+              },
+              "skip": {
+                "coverage": 0.02623448775,
+                "risk": 0.09820813311
+              }
+            },
+            "adaptive": {
+              "coverage": 0.1236714293,
+              "risk": 0.1118242145,
+              "excessConditionalRiskFraction": 0.5680500203,
+              "worstConditionalRisk": 0.2465517241,
+              "proceed": {
+                "coverage": 0.06183571465,
+                "risk": 0.1118242145
+              },
+              "skip": {
+                "coverage": 0.06183571465,
+                "risk": 0.1118242145
+              }
+            },
+            "agreement": {
+              "coverage": 0.07157084196,
+              "risk": 0.1016527901,
+              "excessConditionalRiskFraction": 0.4600035362,
+              "worstConditionalRisk": 0.2465517241,
+              "proceed": {
+                "coverage": 0.03578542098,
+                "risk": 0.1016527901
+              },
+              "skip": {
+                "coverage": 0.03578542098,
+                "risk": 0.1016527901
+              }
+            }
+          },
+          "agreementCoverageLoss": 0.01344079144,
+          "riskPass": false,
+          "coveragePass": true
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.25
+          },
+          "reference": {
+            "threshold": {
+              "coverage": 0.5690947771,
+              "risk": 0.04318849652,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.08585164835,
+              "proceed": {
+                "coverage": 0.2845473886,
+                "risk": 0.04318849652
+              },
+              "skip": {
+                "coverage": 0.2845473886,
+                "risk": 0.04318849652
+              }
+            },
+            "maxCoverageAtRisk": 0.864393527
+          },
+          "requiredCoverage": 0.25,
+          "results": {
+            "currentOnly": {
+              "coverage": 0.4661783925,
+              "risk": 0.04167588225,
+              "excessConditionalRiskFraction": 0.06155664726,
+              "worstConditionalRisk": 0.2408376963,
+              "proceed": {
+                "coverage": 0.2330891962,
+                "risk": 0.04167588225
+              },
+              "skip": {
+                "coverage": 0.2330891962,
+                "risk": 0.04167588225
+              }
+            },
+            "currentStrict": {
+              "coverage": 0.3676809737,
+              "risk": 0.0355753393,
+              "excessConditionalRiskFraction": 0.03459740979,
+              "worstConditionalRisk": 0.2393205427,
+              "proceed": {
+                "coverage": 0.1838404868,
+                "risk": 0.0355753393
+              },
+              "skip": {
+                "coverage": 0.1838404868,
+                "risk": 0.0355753393
+              }
+            },
+            "adaptive": {
+              "coverage": 0.5125395642,
+              "risk": 0.04290636052,
+              "excessConditionalRiskFraction": 0.05728852624,
+              "worstConditionalRisk": 0.2408376963,
+              "proceed": {
+                "coverage": 0.2562697821,
+                "risk": 0.04290636052
+              },
+              "skip": {
+                "coverage": 0.2562697821,
+                "risk": 0.04290636052
+              }
+            },
+            "agreement": {
+              "coverage": 0.4212077684,
+              "risk": 0.03791949703,
+              "excessConditionalRiskFraction": 0.03558357527,
+              "worstConditionalRisk": 0.2393205427,
+              "proceed": {
+                "coverage": 0.2106038842,
+                "risk": 0.03791949703
+              },
+              "skip": {
+                "coverage": 0.2106038842,
+                "risk": 0.03791949703
+              }
+            }
+          },
+          "agreementCoverageLoss": 0.04497062409,
+          "riskPass": true,
+          "coveragePass": true
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.375,
+            "localRate": 0.0625
+          },
+          "reference": {
+            "threshold": {
+              "coverage": 0,
+              "risk": null,
+              "excessConditionalRiskFraction": null,
+              "worstConditionalRisk": null,
+              "proceed": {
+                "coverage": 0,
+                "risk": null
+              },
+              "skip": {
+                "coverage": 0,
+                "risk": null
+              }
+            },
+            "maxCoverageAtRisk": 0
+          },
+          "requiredCoverage": 0,
+          "results": {
+            "currentOnly": {
+              "coverage": 0.06476670367,
+              "risk": 0.1489666675,
+              "excessConditionalRiskFraction": 1,
+              "worstConditionalRisk": 0.3050780608,
+              "proceed": {
+                "coverage": 0.03238335184,
+                "risk": 0.1489666675
+              },
+              "skip": {
+                "coverage": 0.03238335184,
+                "risk": 0.1489666675
+              }
+            },
+            "currentStrict": {
+              "coverage": 0.04399011368,
+              "risk": 0.141236505,
+              "excessConditionalRiskFraction": 1,
+              "worstConditionalRisk": 0.3040789539,
+              "proceed": {
+                "coverage": 0.02199505684,
+                "risk": 0.141236505
+              },
+              "skip": {
+                "coverage": 0.02199505684,
+                "risk": 0.141236505
+              }
+            },
+            "adaptive": {
+              "coverage": 0.08937860526,
+              "risk": 0.1622542144,
+              "excessConditionalRiskFraction": 1,
+              "worstConditionalRisk": 0.3050780608,
+              "proceed": {
+                "coverage": 0.04468930263,
+                "risk": 0.1622542144
+              },
+              "skip": {
+                "coverage": 0.04468930263,
+                "risk": 0.1622542144
+              }
+            },
+            "agreement": {
+              "coverage": 0.06174561715,
+              "risk": 0.143202594,
+              "excessConditionalRiskFraction": 1,
+              "worstConditionalRisk": 0.2787250787,
+              "proceed": {
+                "coverage": 0.03087280858,
+                "risk": 0.143202594
+              },
+              "skip": {
+                "coverage": 0.03087280858,
+                "risk": 0.143202594
+              }
+            }
+          },
+          "agreementCoverageLoss": 0.003021086521,
+          "riskPass": false,
+          "coveragePass": true
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.1875,
+            "localRate": 0.0625
+          },
+          "reference": {
+            "threshold": {
+              "coverage": 0.8266935141,
+              "risk": 0.04106279543,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.09822227936,
+              "proceed": {
+                "coverage": 0.413346757,
+                "risk": 0.04106279543
+              },
+              "skip": {
+                "coverage": 0.413346757,
+                "risk": 0.04106279543
+              }
+            },
+            "maxCoverageAtRisk": 0.9699944344
+          },
+          "requiredCoverage": 0.25,
+          "results": {
+            "currentOnly": {
+              "coverage": 0.6396981135,
+              "risk": 0.03138720952,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.09822227936,
+              "proceed": {
+                "coverage": 0.3198490568,
+                "risk": 0.03138720952
+              },
+              "skip": {
+                "coverage": 0.3198490568,
+                "risk": 0.03138720952
+              }
+            },
+            "currentStrict": {
+              "coverage": 0.5615066684,
+              "risk": 0.02623002516,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.09822227936,
+              "proceed": {
+                "coverage": 0.2807533342,
+                "risk": 0.02623002516
+              },
+              "skip": {
+                "coverage": 0.2807533342,
+                "risk": 0.02623002516
+              }
+            },
+            "adaptive": {
+              "coverage": 0.6970321383,
+              "risk": 0.03401936432,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.09822227936,
+              "proceed": {
+                "coverage": 0.3485160691,
+                "risk": 0.03401936432
+              },
+              "skip": {
+                "coverage": 0.3485160691,
+                "risk": 0.03401936432
+              }
+            },
+            "agreement": {
+              "coverage": 0.5788993454,
+              "risk": 0.02611024882,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.06439785168,
+              "proceed": {
+                "coverage": 0.2894496727,
+                "risk": 0.02611024882
+              },
+              "skip": {
+                "coverage": 0.2894496727,
+                "risk": 0.02611024882
+              }
+            }
+          },
+          "agreementCoverageLoss": 0.06079876813,
+          "riskPass": true,
+          "coveragePass": true
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.25,
+            "localRate": 0.0625
+          },
+          "reference": {
+            "threshold": {
+              "coverage": 0.2841247752,
+              "risk": 0.0196255389,
+              "excessConditionalRiskFraction": 0,
+              "worstConditionalRisk": 0.05652915633,
+              "proceed": {
+                "coverage": 0.1420623876,
+                "risk": 0.0196255389
+              },
+              "skip": {
+                "coverage": 0.1420623876,
+                "risk": 0.0196255389
+              }
+            },
+            "maxCoverageAtRisk": 0.7947751774
+          },
+          "requiredCoverage": 0.25,
+          "results": {
+            "currentOnly": {
+              "coverage": 0.3761775605,
+              "risk": 0.05114671627,
+              "excessConditionalRiskFraction": 0.3186672042,
+              "worstConditionalRisk": 0.1523617109,
+              "proceed": {
+                "coverage": 0.1880887802,
+                "risk": 0.05114671627
+              },
+              "skip": {
+                "coverage": 0.1880887802,
+                "risk": 0.05114671627
+              }
+            },
+            "currentStrict": {
+              "coverage": 0.304126149,
+              "risk": 0.04025329257,
+              "excessConditionalRiskFraction": 0.2122709827,
+              "worstConditionalRisk": 0.1523617109,
+              "proceed": {
+                "coverage": 0.1520630745,
+                "risk": 0.04025329257
+              },
+              "skip": {
+                "coverage": 0.1520630745,
+                "risk": 0.04025329257
+              }
+            },
+            "adaptive": {
+              "coverage": 0.4415765432,
+              "risk": 0.05903076882,
+              "excessConditionalRiskFraction": 0.3969202551,
+              "worstConditionalRisk": 0.1523617109,
+              "proceed": {
+                "coverage": 0.2207882716,
+                "risk": 0.05903076882
+              },
+              "skip": {
+                "coverage": 0.2207882716,
+                "risk": 0.05903076882
+              }
+            },
+            "agreement": {
+              "coverage": 0.3418671459,
+              "risk": 0.04359751782,
+              "excessConditionalRiskFraction": 0.2504457339,
+              "worstConditionalRisk": 0.1165909091,
+              "proceed": {
+                "coverage": 0.170933573,
+                "risk": 0.04359751782
+              },
+              "skip": {
+                "coverage": 0.170933573,
+                "risk": 0.04359751782
+              }
+            }
+          },
+          "agreementCoverageLoss": 0.03431041454,
+          "riskPass": true,
+          "coveragePass": true
+        }
+      ],
+      "keep": false
+    }
+  ]
+}

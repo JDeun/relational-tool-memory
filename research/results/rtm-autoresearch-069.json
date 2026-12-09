@@ -1,0 +1,1561 @@
+{
+  "run": "069",
+  "supportCalls": 11,
+  "riskGoal": 0.1,
+  "coverageGoal": 0.25,
+  "testedLayouts": 56,
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "readerCalls": 512,
+      "conditions": [
+        {
+          "settingRate": 0.125,
+          "localRate": 0.0625,
+          "fixedLayouts": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.001275551768,
+              "directCoverage": 0.8913091116,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                3,
+                3,
+                3,
+                2
+              ],
+              "leastRisk": 0.0004316129782,
+              "directCoverage": 0.8957546392,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 3.078115826e-8,
+              "directCoverage": 0.9730111109,
+              "maxCoverage": 1
+            }
+          ],
+          "bestBySettingCount": [
+            {
+              "layout": [
+                11
+              ],
+              "leastRisk": 0.125,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                6,
+                5
+              ],
+              "leastRisk": 0.02000018879,
+              "directCoverage": 0.7767483517,
+              "maxCoverage": 0.9374604372
+            },
+            {
+              "layout": [
+                4,
+                4,
+                3
+              ],
+              "leastRisk": 0.002913652375,
+              "directCoverage": 0.6930128784,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                3,
+                3,
+                3,
+                2
+              ],
+              "leastRisk": 0.0004316129782,
+              "directCoverage": 0.8957546392,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "leastRisk": 0.00006721733619,
+              "directCoverage": 0.8836004979,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                1
+              ],
+              "leastRisk": 0.00001434727568,
+              "directCoverage": 0.9449437578,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                2,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.000004198321667,
+              "directCoverage": 0.9559511951,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.000001228510463,
+              "directCoverage": 0.9679474662,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 3.594852671e-7,
+              "directCoverage": 0.9712909626,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 1.051920857e-7,
+              "directCoverage": 0.9822486926,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 3.078115826e-8,
+              "directCoverage": 0.9730111109,
+              "maxCoverage": 1
+            }
+          ],
+          "minSettingsAtGoal": 2
+        },
+        {
+          "settingRate": 0.125,
+          "localRate": 0.375,
+          "fixedLayouts": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.04853969206,
+              "directCoverage": 0.08360375086,
+              "maxCoverage": 0.1775875235
+            },
+            {
+              "layout": [
+                3,
+                3,
+                3,
+                2
+              ],
+              "leastRisk": 0.01977694,
+              "directCoverage": 0.1254578728,
+              "maxCoverage": 0.2387321457
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01515153651,
+              "directCoverage": 0.1175107735,
+              "maxCoverage": 0.2838934177
+            }
+          ],
+          "bestBySettingCount": [
+            {
+              "layout": [
+                11
+              ],
+              "leastRisk": 0.127711142,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                6,
+                5
+              ],
+              "leastRisk": 0.03945599787,
+              "directCoverage": 0.1176619291,
+              "maxCoverage": 0.1903306373
+            },
+            {
+              "layout": [
+                4,
+                4,
+                3
+              ],
+              "leastRisk": 0.02430520264,
+              "directCoverage": 0.1293521472,
+              "maxCoverage": 0.2284264324
+            },
+            {
+              "layout": [
+                4,
+                3,
+                2,
+                2
+              ],
+              "leastRisk": 0.02085597324,
+              "directCoverage": 0.1262108102,
+              "maxCoverage": 0.2401701053
+            },
+            {
+              "layout": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "leastRisk": 0.0178872613,
+              "directCoverage": 0.1230935683,
+              "maxCoverage": 0.2521878052
+            },
+            {
+              "layout": [
+                3,
+                2,
+                2,
+                2,
+                1,
+                1
+              ],
+              "leastRisk": 0.01751551303,
+              "directCoverage": 0.1222936408,
+              "maxCoverage": 0.2572935034
+            },
+            {
+              "layout": [
+                3,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01715135583,
+              "directCoverage": 0.1214929293,
+              "maxCoverage": 0.2626008074
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01613901566,
+              "directCoverage": 0.1199151115,
+              "maxCoverage": 0.2681071993
+            },
+            {
+              "layout": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01580301628,
+              "directCoverage": 0.1191141198,
+              "maxCoverage": 0.274195032
+            },
+            {
+              "layout": [
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01547390208,
+              "directCoverage": 0.1183126487,
+              "maxCoverage": 0.2786007043
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01515153651,
+              "directCoverage": 0.1175107735,
+              "maxCoverage": 0.2838934177
+            }
+          ],
+          "minSettingsAtGoal": 5
+        },
+        {
+          "settingRate": 0.125,
+          "localRate": 0.25,
+          "fixedLayouts": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01325237322,
+              "directCoverage": 0.5690947771,
+              "maxCoverage": 0.864393527
+            },
+            {
+              "layout": [
+                3,
+                3,
+                3,
+                2
+              ],
+              "leastRisk": 0.001430521024,
+              "directCoverage": 0.5750637054,
+              "maxCoverage": 0.9454343681
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.0001711103156,
+              "directCoverage": 0.7885266737,
+              "maxCoverage": 1
+            }
+          ],
+          "bestBySettingCount": [
+            {
+              "layout": [
+                11
+              ],
+              "leastRisk": 0.1250042337,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                6,
+                5
+              ],
+              "leastRisk": 0.02074172405,
+              "directCoverage": 0.5399606228,
+              "maxCoverage": 0.8489250835
+            },
+            {
+              "layout": [
+                4,
+                4,
+                3
+              ],
+              "leastRisk": 0.004276934081,
+              "directCoverage": 0.5567603111,
+              "maxCoverage": 0.9154478508
+            },
+            {
+              "layout": [
+                3,
+                3,
+                3,
+                2
+              ],
+              "leastRisk": 0.001430521024,
+              "directCoverage": 0.5750637054,
+              "maxCoverage": 0.9454343681
+            },
+            {
+              "layout": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "leastRisk": 0.0006985248798,
+              "directCoverage": 0.5599365234,
+              "maxCoverage": 0.9643507834
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                1
+              ],
+              "leastRisk": 0.0004436950927,
+              "directCoverage": 0.5431938171,
+              "maxCoverage": 0.9754342671
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                2,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.0003667183984,
+              "directCoverage": 0.5951793194,
+              "maxCoverage": 0.9873507829
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.000303092347,
+              "directCoverage": 0.6278826427,
+              "maxCoverage": 0.9959139809
+            },
+            {
+              "layout": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.0002505027201,
+              "directCoverage": 0.6565959629,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.0002070360424,
+              "directCoverage": 0.6850048401,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.0001711103156,
+              "directCoverage": 0.7885266737,
+              "maxCoverage": 1
+            }
+          ],
+          "minSettingsAtGoal": 2
+        },
+        {
+          "settingRate": 0.375,
+          "localRate": 0.0625,
+          "fixedLayouts": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.1364748013,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                3,
+                3,
+                3,
+                2
+              ],
+              "leastRisk": 0.1153074978,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.007453841114,
+              "directCoverage": 0.3440331203,
+              "maxCoverage": 0.4293073272
+            }
+          ],
+          "bestBySettingCount": [
+            {
+              "layout": [
+                11
+              ],
+              "leastRisk": 0.375,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                6,
+                5
+              ],
+              "leastRisk": 0.264706174,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                4,
+                4,
+                3
+              ],
+              "leastRisk": 0.1776838931,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                3,
+                3,
+                3,
+                2
+              ],
+              "leastRisk": 0.1153074978,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "leastRisk": 0.07344448039,
+              "directCoverage": 0.061850511,
+              "maxCoverage": 0.1258504828
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                1
+              ],
+              "leastRisk": 0.04855757395,
+              "directCoverage": 0.06810435799,
+              "maxCoverage": 0.1862523469
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                2,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.03361818076,
+              "directCoverage": 0.1449504267,
+              "maxCoverage": 0.2458910509
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.02316319493,
+              "directCoverage": 0.1439584071,
+              "maxCoverage": 0.3134709017
+            },
+            {
+              "layout": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01590610969,
+              "directCoverage": 0.2405112758,
+              "maxCoverage": 0.3477246542
+            },
+            {
+              "layout": [
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01089732254,
+              "directCoverage": 0.2044431169,
+              "maxCoverage": 0.4229595185
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.007453841114,
+              "directCoverage": 0.3440331203,
+              "maxCoverage": 0.4293073272
+            }
+          ],
+          "minSettingsAtGoal": 8
+        }
+      ],
+      "keep": true
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "readerCalls": 512,
+      "conditions": [
+        {
+          "settingRate": 0.125,
+          "localRate": 0.0625,
+          "fixedLayouts": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.001275551768,
+              "directCoverage": 0.8913091116,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                3,
+                3,
+                3,
+                2
+              ],
+              "leastRisk": 0.0004316129782,
+              "directCoverage": 0.8957546392,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 3.078115826e-8,
+              "directCoverage": 0.9730111109,
+              "maxCoverage": 1
+            }
+          ],
+          "bestBySettingCount": [
+            {
+              "layout": [
+                11
+              ],
+              "leastRisk": 0.125,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                6,
+                5
+              ],
+              "leastRisk": 0.02000018879,
+              "directCoverage": 0.7767483517,
+              "maxCoverage": 0.9374604372
+            },
+            {
+              "layout": [
+                4,
+                4,
+                3
+              ],
+              "leastRisk": 0.002913652375,
+              "directCoverage": 0.6930128784,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                3,
+                3,
+                3,
+                2
+              ],
+              "leastRisk": 0.0004316129782,
+              "directCoverage": 0.8957546392,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "leastRisk": 0.00006721733619,
+              "directCoverage": 0.8836004979,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                1
+              ],
+              "leastRisk": 0.00001434727568,
+              "directCoverage": 0.9449437578,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                2,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.000004198321667,
+              "directCoverage": 0.9559511951,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.000001228510463,
+              "directCoverage": 0.9679474662,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 3.594852671e-7,
+              "directCoverage": 0.9712909626,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 1.051920857e-7,
+              "directCoverage": 0.9822486926,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 3.078115826e-8,
+              "directCoverage": 0.9730111109,
+              "maxCoverage": 1
+            }
+          ],
+          "minSettingsAtGoal": 2
+        },
+        {
+          "settingRate": 0.125,
+          "localRate": 0.375,
+          "fixedLayouts": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.04853969206,
+              "directCoverage": 0.08360375086,
+              "maxCoverage": 0.1775875235
+            },
+            {
+              "layout": [
+                3,
+                3,
+                3,
+                2
+              ],
+              "leastRisk": 0.01977694,
+              "directCoverage": 0.1254578728,
+              "maxCoverage": 0.2387321457
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01515153651,
+              "directCoverage": 0.1175107735,
+              "maxCoverage": 0.2838934177
+            }
+          ],
+          "bestBySettingCount": [
+            {
+              "layout": [
+                11
+              ],
+              "leastRisk": 0.127711142,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                6,
+                5
+              ],
+              "leastRisk": 0.03945599787,
+              "directCoverage": 0.1176619291,
+              "maxCoverage": 0.1903306373
+            },
+            {
+              "layout": [
+                4,
+                4,
+                3
+              ],
+              "leastRisk": 0.02430520264,
+              "directCoverage": 0.1293521472,
+              "maxCoverage": 0.2284264324
+            },
+            {
+              "layout": [
+                4,
+                3,
+                2,
+                2
+              ],
+              "leastRisk": 0.02085597324,
+              "directCoverage": 0.1262108102,
+              "maxCoverage": 0.2401701053
+            },
+            {
+              "layout": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "leastRisk": 0.0178872613,
+              "directCoverage": 0.1230935683,
+              "maxCoverage": 0.2521878052
+            },
+            {
+              "layout": [
+                3,
+                2,
+                2,
+                2,
+                1,
+                1
+              ],
+              "leastRisk": 0.01751551303,
+              "directCoverage": 0.1222936408,
+              "maxCoverage": 0.2572935034
+            },
+            {
+              "layout": [
+                3,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01715135583,
+              "directCoverage": 0.1214929293,
+              "maxCoverage": 0.2626008074
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01613901566,
+              "directCoverage": 0.1199151115,
+              "maxCoverage": 0.2681071993
+            },
+            {
+              "layout": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01580301628,
+              "directCoverage": 0.1191141198,
+              "maxCoverage": 0.274195032
+            },
+            {
+              "layout": [
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01547390208,
+              "directCoverage": 0.1183126487,
+              "maxCoverage": 0.2786007043
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01515153651,
+              "directCoverage": 0.1175107735,
+              "maxCoverage": 0.2838934177
+            }
+          ],
+          "minSettingsAtGoal": 5
+        },
+        {
+          "settingRate": 0.125,
+          "localRate": 0.25,
+          "fixedLayouts": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01325237322,
+              "directCoverage": 0.5690947771,
+              "maxCoverage": 0.864393527
+            },
+            {
+              "layout": [
+                3,
+                3,
+                3,
+                2
+              ],
+              "leastRisk": 0.001430521024,
+              "directCoverage": 0.5750637054,
+              "maxCoverage": 0.9454343681
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.0001711103156,
+              "directCoverage": 0.7885266737,
+              "maxCoverage": 1
+            }
+          ],
+          "bestBySettingCount": [
+            {
+              "layout": [
+                11
+              ],
+              "leastRisk": 0.1250042337,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                6,
+                5
+              ],
+              "leastRisk": 0.02074172405,
+              "directCoverage": 0.5399606228,
+              "maxCoverage": 0.8489250835
+            },
+            {
+              "layout": [
+                4,
+                4,
+                3
+              ],
+              "leastRisk": 0.004276934081,
+              "directCoverage": 0.5567603111,
+              "maxCoverage": 0.9154478508
+            },
+            {
+              "layout": [
+                3,
+                3,
+                3,
+                2
+              ],
+              "leastRisk": 0.001430521024,
+              "directCoverage": 0.5750637054,
+              "maxCoverage": 0.9454343681
+            },
+            {
+              "layout": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "leastRisk": 0.0006985248798,
+              "directCoverage": 0.5599365234,
+              "maxCoverage": 0.9643507834
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                1
+              ],
+              "leastRisk": 0.0004436950927,
+              "directCoverage": 0.5431938171,
+              "maxCoverage": 0.9754342671
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                2,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.0003667183984,
+              "directCoverage": 0.5951793194,
+              "maxCoverage": 0.9873507829
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.000303092347,
+              "directCoverage": 0.6278826427,
+              "maxCoverage": 0.9959139809
+            },
+            {
+              "layout": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.0002505027201,
+              "directCoverage": 0.6565959629,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.0002070360424,
+              "directCoverage": 0.6850048401,
+              "maxCoverage": 1
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.0001711103156,
+              "directCoverage": 0.7885266737,
+              "maxCoverage": 1
+            }
+          ],
+          "minSettingsAtGoal": 2
+        },
+        {
+          "settingRate": 0.375,
+          "localRate": 0.0625,
+          "fixedLayouts": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.1364748013,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                3,
+                3,
+                3,
+                2
+              ],
+              "leastRisk": 0.1153074978,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.007453841114,
+              "directCoverage": 0.3440331203,
+              "maxCoverage": 0.4293073272
+            }
+          ],
+          "bestBySettingCount": [
+            {
+              "layout": [
+                11
+              ],
+              "leastRisk": 0.375,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                6,
+                5
+              ],
+              "leastRisk": 0.264706174,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                4,
+                4,
+                3
+              ],
+              "leastRisk": 0.1776838931,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                3,
+                3,
+                3,
+                2
+              ],
+              "leastRisk": 0.1153074978,
+              "directCoverage": 0,
+              "maxCoverage": 0
+            },
+            {
+              "layout": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "leastRisk": 0.07344448039,
+              "directCoverage": 0.061850511,
+              "maxCoverage": 0.1258504828
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                1
+              ],
+              "leastRisk": 0.04855757395,
+              "directCoverage": 0.06810435799,
+              "maxCoverage": 0.1862523469
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                2,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.03361818076,
+              "directCoverage": 0.1449504267,
+              "maxCoverage": 0.2458910509
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.02316319493,
+              "directCoverage": 0.1439584071,
+              "maxCoverage": 0.3134709017
+            },
+            {
+              "layout": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01590610969,
+              "directCoverage": 0.2405112758,
+              "maxCoverage": 0.3477246542
+            },
+            {
+              "layout": [
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.01089732254,
+              "directCoverage": 0.2044431169,
+              "maxCoverage": 0.4229595185
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "leastRisk": 0.007453841114,
+              "directCoverage": 0.3440331203,
+              "maxCoverage": 0.4293073272
+            }
+          ],
+          "minSettingsAtGoal": 8
+        }
+      ],
+      "keep": true
+    }
+  ]
+}
