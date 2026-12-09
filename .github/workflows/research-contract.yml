@@ -123,6 +123,10 @@ jobs:
         run: python research/autoresearch/member-scope.py
       - name: Check normalized relations on physical word decoding
         run: node research/autoresearch/word-codec.mjs
+      - name: Compare matched scope probes for 32-bit words
+        run: node research/autoresearch/word-scope.mjs
+      - name: Verify current input bindings for signed scope receipts
+        run: node research/autoresearch/word-scope-receipts.mjs
       - name: Install PyTorch CPU build
         run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
       - name: Compare PyTorch CPU against the frozen Node reference
