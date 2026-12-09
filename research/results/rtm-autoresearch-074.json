@@ -1,0 +1,36 @@
+{
+  "run": "074",
+  "callsPerQuery": 11,
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "readerCalls": 728,
+      "published": 16,
+      "idempotent": 16,
+      "conflict": 16,
+      "staleBeforePublication": 16,
+      "aba": 16,
+      "refreshed": 16,
+      "unrelated": 16,
+      "recovered": 16,
+      "invalidatedAfterPublication": 16,
+      "writerLocked": 1
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "readerCalls": 728,
+      "published": 16,
+      "idempotent": 16,
+      "conflict": 16,
+      "staleBeforePublication": 16,
+      "aba": 16,
+      "refreshed": 16,
+      "unrelated": 16,
+      "recovered": 16,
+      "invalidatedAfterPublication": 16,
+      "writerLocked": 1
+    }
+  ]
+}
