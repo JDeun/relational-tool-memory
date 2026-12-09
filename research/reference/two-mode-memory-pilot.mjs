@@ -3,6 +3,7 @@ import {spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {performance} from "node:perf_hooks";
+import process from "node:process";
 import {fileURLToPath} from "node:url";
 import {canonical} from "./evidence-contract-v0.2.mjs";
 import {initialize, sealWorkBudget} from "./freeze-budget-v1.mjs";
@@ -12,7 +13,8 @@ import {replay} from "./math-parallel-pilot-v0.8.mjs";
 
 const started = performance.now();
 const [, , option, expectedReport] = process.argv;
-assert(process.argv.length === 2 || process.argv.length === 4 && option === "--verify");
+assert(process.argv.length === 2 || process.argv.length === 3 && option === "--fixture" ||
+  process.argv.length === 4 && option === "--verify");
 const digest = value => createHash("sha256").update(canonical(value)).digest("hex");
 const bit = (value, i) => (value >> i) & 1;
 const label = y => y ? 4 : 0;
@@ -50,6 +52,11 @@ assert(polarity.every(value => value !== 0));
 const amplitude = correlations.reduce((a, b) => a + Math.abs(b), 0) / squared.reduce((a, b) => a + b, 0);
 const phase = polarity.reduce((a, b) => a * b, 1);
 const trainingDigest = digest(examples);
+if (option === "--fixture") {
+  console.log(JSON.stringify({trainingDigest, counts, histories, restored: histories.map((_, n) => supports(n, true)),
+    distributions: [1 / 16, 1 / 8].map(noise => ({noise, weights: exactMass(noise)}))}));
+  process.exit(0);
+}
 const structure = (params, rows) => replay(params, rows.map((_, i) => rows.slice(0, i + 1))).at(-1);
 const bank = (params, kind, rows) => ({rows: budgetRows(rows).rows, structure: kind === "B" ? structure(params, rows) : undefined});
 const cases = [];
