@@ -25,3 +25,19 @@ export function allocate(estimated, target) {
   }
   return acceptance;
 }
+
+const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+
+export function summarizeSelective(rows, riskGoal, coverageGoal) {
+  const coverage = mean(rows.map(row => row.coverage));
+  const wrong = mean(rows.map(row => row.wrong));
+  const margins = rows.map(row => row.wrong - riskGoal * row.coverage);
+  const margin = mean(margins);
+  const standardError = (values, average) => Math.sqrt(values.reduce((sum, x) => sum + (x - average) ** 2, 0) /
+    ((values.length - 1) * values.length));
+  const coverageLower = coverage - 2 * standardError(rows.map(row => row.coverage), coverage);
+  const marginUpper = margin + 2 * standardError(margins, margin);
+  return {coverage, risk: coverage ? wrong / coverage : null, coverageLower, marginUpper,
+    riskExceedance: rows.filter(row => row.wrong > riskGoal * row.coverage + 1e-12).length / rows.length,
+    pass: coverageLower >= coverageGoal && marginUpper <= 0};
+}
