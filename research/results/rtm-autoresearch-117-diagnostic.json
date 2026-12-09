@@ -1,0 +1,10 @@
+{
+  "run": "117",
+  "scope": "diagnostic",
+  "device": "cpu",
+  "candidateCommit": "42e24e6",
+  "status": "time_limit_exceeded",
+  "limitAfterLoadSeconds": 240,
+  "exitCode": 142,
+  "stdoutBytes": 0
+}

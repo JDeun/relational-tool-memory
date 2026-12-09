@@ -43,13 +43,71 @@ def gradient_probe(model, bridge, tokens, answers, training):
     bridge.zero_grad(set_to_none=True)
     logits = bridge.logits(model, prefix, evidence)[:, answers]
     cross_entropy(logits.float(), targets).backward()
-    gradients = {name: p.grad.detach().double().norm().item() for name, p in bridge.named_parameters() if p.grad is not None}
-    report = {"modelDtypes": sorted({str(p.dtype) for p in model.parameters()}),
-              "bridgeDtypes": sorted({str(p.dtype) for p in bridge.parameters()}),
-              "backboneFrozen": all(not p.requires_grad and p.grad is None for p in model.parameters()),
-              "gradientNorms": gradients}
+    report = wiring_report(model, bridge)
     bridge.zero_grad(set_to_none=True)
     return report
+
+
+def wiring_report(model, bridge):
+    gradients = {name: p.grad.detach().double().norm().item() for name, p in bridge.named_parameters() if p.grad is not None}
+    return {"modelDtypes": sorted({str(p.dtype) for p in model.parameters()}),
+            "bridgeDtypes": sorted({str(p.dtype) for p in bridge.parameters()}),
+            "backboneFrozen": all(not p.requires_grad and p.grad is None for p in model.parameters()),
+            "gradientNorms": gradients}
+
+
+def wiring_passes(check, dtype):
+    norms = check["gradientNorms"]
+    return (check["modelDtypes"] == [dtype] and check["bridgeDtypes"] == ["torch.float32"] and check["backboneFrozen"]
+            and len(norms) == 3 and all(0 < norm < float("inf") for norm in norms.values()))
+
+
+def describe_host(device):
+    host = {"device": device, "platform": platform.platform(), "torch": torch.__version__, "threads": torch.get_num_threads()}
+    if device == "cuda":
+        host.update({"gpu": torch.cuda.get_device_name(0), "cuda": torch.version.cuda,
+                     "capability": list(torch.cuda.get_device_capability(0)), "tf32": torch.backends.cuda.matmul.allow_tf32})
+    return host
+
+
+def measure_wiring(device):
+    from qwen_bridge import MODEL, REVISION, PROJECTION_CAP, QwenBridge, load_checkpoint
+
+    if device == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = False
+    model, tokenizer = load_checkpoint(device=device, dtype=torch.bfloat16)
+    started = monotonic()
+    signal.alarm(90)
+
+    def tokens(text):
+        return tokenizer(text, add_special_tokens=False, return_tensors="pt").input_ids.to(device)
+
+    prefix = tokens("Route A or B:")
+    answers = [tokens(label).item() for label in (" A", " B")]
+    bridge = QwenBridge().to(device)
+    evidence = torch.zeros((1, 64), device=device)
+    evidence[0, 0] = 4
+    with torch.no_grad():
+        bridge.projection[0, 0] = PROJECTION_CAP
+        before = bridge.logits(model, prefix, evidence).float()
+        changed = bridge.logits(model, prefix, -evidence).float()
+        restored = bridge.logits(model, prefix, evidence).float()
+    logits = bridge.logits(model, prefix, evidence)[:, answers]
+    cross_entropy(logits.float(), torch.tensor([1], device=device)).backward()
+    elapsed = monotonic() - started
+    assert elapsed < 90
+    signal.alarm(0)
+    return {"run": "117", "scope": "wiring", "model": MODEL, "revision": REVISION, "host": describe_host(device),
+            "elapsedAfterLoadSeconds": elapsed, "wiring": wiring_report(model, bridge),
+            "changedLogitMax": (before - changed).abs().max().item(), "restoredLogitMax": (before - restored).abs().max().item()}
+
+
+def wiring_score(record):
+    checks = {"passesWiring": wiring_passes(record["wiring"], "torch.bfloat16"),
+              "passesChange": 0 < record["changedLogitMax"] < float("inf"),
+              "passesRestoration": record["restoredLogitMax"] == 0,
+              "passesBudget": record["elapsedAfterLoadSeconds"] < 90}
+    return {"passed": all(checks.values()), **checks}
 
 
 def measure(training, keys, device, limit):
@@ -86,11 +144,7 @@ def measure(training, keys, device, limit):
     elapsed = monotonic() - started
     assert elapsed < limit
     signal.alarm(0)
-    host = {"device": device, "platform": platform.platform(), "torch": torch.__version__, "threads": torch.get_num_threads()}
-    if device == "cuda":
-        host.update({"gpu": torch.cuda.get_device_name(0), "cuda": torch.version.cuda,
-                     "capability": list(torch.cuda.get_device_capability(0)), "tf32": torch.backends.cuda.matmul.allow_tf32})
-    return {"model": MODEL, "revision": REVISION, "adapterFit": fit, "host": host,
+    return {"model": MODEL, "revision": REVISION, "adapterFit": fit, "host": describe_host(device),
             "elapsedAfterLoadSeconds": elapsed, "precisionRuns": records}
 
 
@@ -148,12 +202,8 @@ def summarize(cohorts, keys, anchors, reference, record):
     baseline_agreement = sum((replay[key] > 0.5) == (expected > 0.5) for key, expected in original.items()) / len(original)
     measurements = {name: compare(cases, tables["fp32"][name], tables["bf16"][name]) for name, cases in cohorts.items()}
     rows = [row for conditions in measurements.values() for styles in conditions.values() for row in styles.values()]
-    wiring = []
-    for name, dtype in (("fp32", "torch.float32"), ("bf16", "torch.bfloat16")):
-        check = model_runs[name]["wiring"]
-        norms = check["gradientNorms"]
-        wiring.append(check["modelDtypes"] == [dtype] and check["bridgeDtypes"] == ["torch.float32"] and check["backboneFrozen"]
-                      and len(norms) == 3 and all(0 < norm < float("inf") for norm in norms.values()))
+    wiring = [wiring_passes(model_runs[name]["wiring"], dtype) for name, dtype in
+              (("fp32", "torch.float32"), ("bf16", "torch.bfloat16"))]
     gates = {
         "passesReference": baseline_error <= (2e-4 if record["host"]["device"] == "cpu" else 2e-3) and baseline_agreement >= 0.99,
         "passesAgreement": all(row["agreement"] >= 0.98 for row in rows),
@@ -169,16 +219,25 @@ def summarize(cohorts, keys, anchors, reference, record):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
-    parser.add_argument("--diagnostic", action="store_true")
+    scope_options = parser.add_mutually_exclusive_group()
+    scope_options.add_argument("--diagnostic", action="store_true")
+    scope_options.add_argument("--wiring-only", action="store_true")
     parser.add_argument("--verify", type=Path)
     args = parser.parse_args()
     if not args.verify and args.device == "cuda" and not (torch.cuda.is_available() and torch.cuda.is_bf16_supported()):
         parser.error("experiment 117 requires a CUDA device with BF16 support")
+    torch.set_num_threads(4)
+    if args.wiring_only and not args.verify:
+        record = measure_wiring(args.device)
+        verify_or_print({**record, "scores": wiring_score(record)}, None)
+        raise SystemExit(0)
     if args.verify:
         record = json.loads(args.verify.read_text())
+        if record.get("scope") == "wiring":
+            verify_or_print({**record, "scores": wiring_score(record)}, args.verify)
+            raise SystemExit(0)
         if "precisionRuns" not in record:
             parser.error(f"artifact has no completed model outputs ({record.get('status', 'missing precisionRuns')})")
-    torch.set_num_threads(4)
     training, replay, replay_data = dataset(REPLAY_DOMAIN)
     _, fresh, fresh_data = dataset(DOMAIN)
     reference = json.loads((RESEARCH / "results/rtm-autoresearch-115.json").read_text())
