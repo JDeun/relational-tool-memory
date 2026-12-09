@@ -397,3 +397,26 @@ node research/autoresearch/csv-contract-replay.mjs
 node research/autoresearch/shared-scope-test.mjs
 node research/autoresearch/scoped-decision-replay.mjs --durable
 ```
+
+## 재전송과 독립 관측의 정정 효과
+
+실제 워드와 평문 CSV에서 정규화한 두 지원 결과가 질의 결과와 일치하는 범위를 골랐다. 결과는 고정하고 기록 단계에서 독립 실행의 라벨을 확률 1/8로 뒤집었다. 재전송본은 첫 기록과 같은 값을 공유한다. 첫 실행을 8번 전달하는 조건의 예상 점수는 두 도구에서 같았다.
+
+| 증거 해석 | 정정 전 Brier | 정정 후 Brier | 정정 이득 |
+| --- | ---: | ---: | ---: |
+| 전달 레코드를 각각 독립으로 취급 | 0.249999 | 0.249974 | 0.000026 |
+| 실행 ID별 최신 revision 1개 | 0.140000 | 0.063200 | 0.076800 |
+
+최신 revision만 읽으면 전달 횟수가 1·8·32인 조건에서 같은 점수를 얻었다. 독립 기록 아홉 건을 표집한 별도 진단에서는 모두 사용하는 Brier가 0.004400, 앞의 독립 기록을 한 건으로 잘못 합치면 0.140000이었다. 따라서 증거 수는 레코드 개수와 실제 실행 계보를 따라 해석한다. 오류율과 재전송 구조는 이 실험에서 명시적으로 구성했다. [058 사전 등록](../research-history/autoresearch-program.md#실행-058--독립-관측과-같은-실행의-재전송) · [원시 결과](../research/results/rtm-autoresearch-058.json)
+
+## 계보를 확인할 수 없는 조건
+
+앞 8개의 레코드가 같은 실행의 복제이거나 독립 기록일 수 있는 혼합을 계산했다. 두 메커니즘을 같은 가중치로 둘 때, 독립만 가정하면 Brier 0.127200, 값이 같을 때 복제로 간주하면 0.083058, 두 우도를 합산하면 0.081262였다. 실제 계보가 주어진 참조는 0.072200이었다. 재전송 비율을 10%로 바꾸면 독립 기준이 더 낮았고, 90%에서는 값 일치 기준이 더 낮았다. 이 때문에 관측값의 일치만으로 계보를 확정하거나 혼합 비율을 고정해 일반화하기 어렵다. [059 사전 등록](../research-history/autoresearch-program.md#실행-059--관측-계보가-가려진-조건의-신뢰도) · [원시 결과](../research/results/rtm-autoresearch-059.json)
+
+앞 8개에 더해 독립 기록 3개를 보는 후속 실험에서는 가능한 두 사후확률의 구간을 사용했다. 예를 들어 앞 8표는 양성이고 뒤 3표는 모두 음성이면 실패 확률 범위가 약 0.02–0.99994다. 두 끝에서 같은 판정을 지지할 때만 통과시켰다. 재전송 비율 0%, 10%, 50%, 90%, 100%에서 판정률은 84.3–97.8%, 판정 내 평균 오류율은 최대 0.64%였다. 판정한 개별 패턴의 조건부 오류 상한은 2%였다. 두 생성 방식의 정해진 오류율이 적용되는 한, 혼합 사후확률은 두 끝 사이에 있다. 이 보장을 다른 오류 방식에 옮길 때는 그 방식을 후보 집합에 넣어 다시 검증해야 한다. [060 사전 등록](../research-history/autoresearch-program.md#실행-060--계보가-불명확하면-결론을-공유하는-패턴만-판정) · [원시 결과](../research/results/rtm-autoresearch-060.json)
+
+```sh
+node research/autoresearch/dependent-observations.mjs
+node research/autoresearch/dependence-mixture.mjs
+node research/autoresearch/dependence-interval.mjs
+```

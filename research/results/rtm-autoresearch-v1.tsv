@@ -28,3 +28,6 @@ run	commit	task	brier	candidate_limit	status	description
 055	4d767fc	csv_contract_replay	0.01206611570247933		keep	Identical payloads; changed parser settings alter 16 outcomes; current proof gives no hard errors
 056	aa832fd	shared_tool_scope			diagnostic	One signer; 64 valid cross-tool receipts rejected and 64 own receipts accepted
 057	878b2ae	durable_scoped_replay			diagnostic	Ten decisions reproduced in independent processes; six bad anchors or records rejected
+058	5fd09ba	dependent_delivery	0.14		keep	Grouping preserves evidence under retries and old copies; retain distinct independent records
+059	826f32f	unknown_lineage_mixture	0.08126217835711359		diagnostic	Wins at matched mixture, not both tested prior shifts
+060	037746f	unknown_lineage_interval			keep	Coverage 84.3-97.8 percent and worst conditional error 0.02 under specified laws
