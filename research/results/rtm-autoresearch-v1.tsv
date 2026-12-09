@@ -14,3 +14,4 @@ run	commit	task	brier	candidate_limit	status	description
 041	13add81	qwen_memory_readout	0.457294199632603		keep	Controlled readout; frozen 0.532990, text 0.531414, direct frequency 0.166667
 042	c97aad2	qwen_observed_memory	0.638487327363741		discard	Centered 0.584492, half-centered 0.614328; balanced cases did not improve
 043	1f53920	qwen_signed_replay			diagnostic	Node/PyTorch E+R error 2.22e-16; exact Qwen logits after restart; fresh cache error 3.74e-5
+044	11d55e7	qwen_learned_transfer	0.5461162270475327		discard	R ablation 0.546113; raw text 0.488135; normalized count 0.172001; correction gain 0.000013

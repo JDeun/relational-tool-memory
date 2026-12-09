@@ -238,3 +238,7 @@ v1 평가 조건의 반례를 보존하고 확인용 평가에서 완전 라벨�
 ## 실행 043 · 서명 정정에서 Qwen 출력까지
 
 서명된 정정 전후 cutoff에서 Node·PyTorch의 64차원 E+R 기억이 최대 2.22e-16 차이로 일치했다. 원장 재시작 후 두 시점의 Qwen 출력이 각각 정확히 재현됐다. 정정된 캐시와 전체 재계산의 오차는 3.74e-5, 기존 캐시의 오차는 2.23e-4였다. [원시 결과](../research/results/rtm-autoresearch-043.json) · [재현 절차](../docs/autoresearch-cycle-v1.md#서명-정정에서-qwen-출력까지의-재생)
+
+## 실행 044 · 학습된 E+R의 미관측 조합 전이
+
+정정 후 Brier는 전체 E+R 0.546116, R 절제 0.546113, 텍스트 0.488135, 정규화 빈도표 0.172001이었다. E+R의 평균 정정 이득은 0.000013이었다. 028의 seed 11 학습과 비용 원장은 정확히 재현됐다. [원시 결과](../research/results/rtm-autoresearch-044.json) · [방법과 해석](../docs/autoresearch-cycle-v1.md#학습된-er-기억의-새-조합-전이)

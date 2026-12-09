@@ -172,3 +172,22 @@ python3 research/runtime/qwen-memory-readout.py --compare-presence
 ```sh
 node research/runtime/check-qwen-ledger.mjs
 ```
+
+## 학습된 E+R 기억의 새 조합 전이
+
+028의 합성 환경 48개로 재현한 Track B를 동결했다. 같은 Qwen 백본에서 전체 E+R 기억을 읽는 어댑터와 R 좌표를 0으로 가린 어댑터를 동일하게 학습했다. 평가에서는 학습에 없던 공개 조합 `(1,1)`에서 두 지원 이력의 네 가지 가능성을 정확한 모집단 확률로 평균했다. Brier는 `yes/no`에 조건화한 이진 확률에 대해 계산했다. 내부 어댑터에는 추가 입력 텍스트를 제공하지 않았다.
+
+| 방식 | 정정 후 Brier | 정정 평균 이득 |
+| --- | ---: | ---: |
+| 비활성 Qwen | 0.546818 | 0 |
+| 원시 관측을 제시한 텍스트 | 0.488135 | 0.017624 |
+| 단독 Track B | 0.512195 | −0.001629 |
+| 정규화 쌍별 빈도표 | 0.172001 | 0.363998 |
+| Qwen + E+R | 0.546116 | 0.000013 |
+| Qwen + R 절제 | 0.546113 | 0.000012 |
+
+이 초기화에서 전체 E+R은 R 절제와 거의 같았고, 정정의 효과는 사전 기준 0.03에 미달했다. 네 이력에서 E+R이 예측한 실패 확률의 최대 차이는 0.000214였다. 정규화 쌍별 빈도표의 차이는 0.782609였다. 따라서 이 구성은 보류 조합에서 관계 증거를 예측에 활용한다는 기준을 통과하지 못했다. 041에서 이미 계산된 통계를 전달한 것과, 여기서 학습한 관계 기억이 새 조합에 전이하는 것은 서로 다른 평가다. [044 사전 등록](../research-history/autoresearch-program.md#실행-044--학습된-er-기억의-미관측-조합-전이) · [원시 결과](../research/results/rtm-autoresearch-044.json)
+
+```sh
+node research/reference/memory-fit-pilot-v1.mjs transfer-bridge 11 | python3 research/runtime/qwen-learned-transfer.py
+```
