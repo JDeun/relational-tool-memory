@@ -23,21 +23,21 @@ ORDERS = tuple(permutations(range(4)))
 METHODS = ("adapter", "text")
 
 
-def fresh_cases():
+def fresh_cases(domain=DOMAIN):
     archive = json.loads((RESEARCH / "results/rtm-autoresearch-107.json").read_text())
     fit = next(row for row in archive["fits"] if row["seed"] == 23 and row["method"] == "perStage")
     kernel = -role_signals(slot_fixture())[23]["clean"][0]
     cases, results = {}, {}
     for split, hazard, late, separate, cross_shared in PRIMARY:
         support, support_meta, _ = episodes(f"{split}-cal", hazard, late, separate, cross_shared,
-                                            support_only=True, domain=DOMAIN, control_rates=late)
+                                            support_only=True, domain=domain, control_rates=late)
         rows, eval_meta, same = [], {}, []
         distinct = 20 * separate // 1024
         for context, count in (("split", distinct), ("shared", 20 - distinct)):
             if count == 0:
                 continue
             shared = context == "shared"
-            batch, eval_meta[context] = episode_data(f"{split}-eval-{context}", count, EARLY, hazard, domain=DOMAIN, late_rates=late,
+            batch, eval_meta[context] = episode_data(f"{split}-eval-{context}", count, EARLY, hazard, domain=domain, late_rates=late,
                                                      paired=True, shared_current_error=shared or cross_shared, all_routes=True)
             rows.extend(batch)
             same.extend([shared] * count)
@@ -55,15 +55,15 @@ def fresh_cases():
     return cases, results
 
 
+def pair_key(evidence, costs, x, y):
+    difference = costs[x] - costs[y]
+    assert difference in (-250, 0, 250)
+    fee = 0 if difference == 0 else (1 if difference > 0 else 2)
+    return STYLE, fee, evidence[x], evidence[y]
+
+
 def oriented_keys(evidence, costs):
-    result = []
-    for a, b in PAIRS:
-        for x, y in ((a, b), (b, a)):
-            difference = costs[x] - costs[y]
-            assert difference in (-250, 0, 250)
-            fee = 0 if difference == 0 else (1 if difference > 0 else 2)
-            result.append((STYLE, fee, evidence[x], evidence[y]))
-    return result
+    return [pair_key(evidence, costs, x, y) for a, b in PAIRS for x, y in ((a, b), (b, a))]
 
 
 def keys_for(cases):
