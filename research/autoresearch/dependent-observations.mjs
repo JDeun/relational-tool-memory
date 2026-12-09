@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
-import {csvFixtures, scopedCsv} from "./csv-relation.mjs";
-import {fit} from "./model.mjs";
-import {word16Episode} from "./word-codec-fixtures.mjs";
+import {dependentFixtures, recordingNoise as noise} from "./dependence-fixtures.mjs";
 
-const noise = 1 / 8;
 const oddsPerVote = (1 - noise) / noise;
 const repetitions = [1, 8, 32];
 const brier = (p, outcome) => 2 * (p - outcome) ** 2;
@@ -57,13 +54,7 @@ function independent(outcome) {
   return {perCall, mistakenlyCollapsed};
 }
 
-function evaluate(name, model, cases) {
-  const outcomes = cases.map(item => {
-    const orientation = model.vote({x: item.query, y: 0});
-    const aligned = item.rows.map(row => model.vote(row) ^ orientation);
-    assert(aligned.every(vote => vote === item.outcome), "controlled relation scope");
-    return item.outcome;
-  });
+function evaluate({name, mask, labels: outcomes}) {
   const repeats = Object.fromEntries(repetitions.map(deliveries => {
     const measured = outcomes.map(outcome => dependent(outcome, deliveries));
     const scores = Object.fromEntries(["per_record", "per_root"].map(key => {
@@ -81,13 +72,9 @@ function evaluate(name, model, cases) {
     mistakenlyCollapsed: mean(fresh.map(item => item.mistakenlyCollapsed))};
   assert(comparison.perCall < comparison.mistakenlyCollapsed);
   const gain = repeats[8].per_record.before - repeats[8].per_root.before;
-  return {name, cases: cases.length, mask: model.selected, dependent: repeats, independent: comparison, keep: gain >= 0.01};
+  return {name, cases: outcomes.length, mask, dependent: repeats, independent: comparison, keep: gain >= 0.01};
 }
 
-const wordTraining = Array.from({length: 48}, (_, i) => word16Episode("train", i, i % 3));
-const wordTest = Array.from({length: 32}, (_, i) => word16Episode("test", i, 3));
-const csv = csvFixtures();
-const families = [evaluate("word", fit(wordTraining, 64), wordTest),
-  evaluate("plain_csv", scopedCsv(csv.training).regular, csv.test.filter(row => !row.quotePresent))];
+const {decoders, families} = dependentFixtures();
 console.log(JSON.stringify({run: "058", noise, repetitions, simulatedIndependentRecords: 9,
-  fixtureDecoderCalls: {word: (wordTraining.length + wordTest.length) * 3, csv: csv.readerCalls}, families}, null, 2));
+  fixtureDecoderCalls: decoders, families: families.map(evaluate)}, null, 2));
