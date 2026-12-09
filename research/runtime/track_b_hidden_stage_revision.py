@@ -21,7 +21,9 @@ ARMS = ("perStage", "pooled", "keepAll", "resetAll", "directPerStage")
 TRAIN_HAZARD = (1, 13)
 
 
-def episode_data(split, count, rates, hazard, *, domain="rtm/hidden-stage-revision/107", calibration=False, late_rates=None):
+def episode_data(split, count, rates, hazard, *, domain="rtm/hidden-stage-revision/107", calibration=False,
+                 late_rates=None, paired=False, shared_current_error=False):
+    assert paired or not shared_current_error
     train = split == "train"
     codecs = TRAIN_CODEC if train else TEST_CODEC
     delimiters = (",", ";") if train else ("\t", "|")
@@ -32,14 +34,16 @@ def episode_data(split, count, rates, hazard, *, domain="rtm/hidden-stage-revisi
         earlier = (draw[0] & 1, draw[1] & 1)
         current = tuple((draw[2 + c] & 1) if draw[4 + c] < 16 * hazard[c] else earlier[c] for c in range(2))
         stage, direction = draw[6] & 1, draw[7] & 1
-        cells = [[draw[13:22].hex(), draw[22:].hex()]]
+        cell_start = 14 if paired else 13
+        cells = [[draw[cell_start:cell_start + 9].hex(), draw[cell_start + 9:].hex()]]
         older_record = encode_record(codecs, delimiters, *earlier, cells)
         current_record = encode_record(codecs, delimiters, *current, cells)
         history = StageHistory()
 
         def read(capture, channel, intended, phase, record, revision=1):
             noise = late_rates if phase == 1 and late_rates is not None else rates
-            effective = intended ^ int(draw[8 + capture] < 16 * noise[channel])
+            noise_capture = 4 if shared_current_error and capture == 5 else capture
+            effective = intended ^ int(draw[8 + noise_capture] < 16 * noise[channel])
             payload, packet = record
             if channel == 0:
                 failed = uncompress(codecs, calls, packet, effective) != payload
@@ -53,6 +57,8 @@ def episode_data(split, count, rates, hazard, *, domain="rtm/hidden-stage-revisi
         before = history.snapshot("scoped", (0, 0))
         fresh = read(4, stage, direction, 1, current_record)
         history.record(fresh)
+        if paired:
+            history.record(read(5, stage, direction ^ 1, 1, current_record))
         clean = history.snapshot("scoped", (1, 1))
         if calibration:
             data.append({"old": before, "clean": clean})
