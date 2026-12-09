@@ -26,6 +26,7 @@ const policy = {schema: "rtm/scoped-word-decision/1", knownRequired: 2, low: 0.1
   relationMask: relation.selected, trainingDigest: digest(training).toString("hex")};
 const policyDigest = digest(policy).toString("hex");
 const hashText = value => scopePayloadHash(Buffer.from(value));
+const decisionSchema = "rtm/scoped-decision-record/1";
 
 function observations(ledger, cutoff = ledger.size) {
   const {active} = ledger.snapshot(cutoff);
@@ -52,8 +53,10 @@ function recover(dir, path, trusted) {
   const bytes = readFileSync(path, "utf8");
   assert.equal(hashText(bytes), trusted.recordDigest, "decision record digest");
   const record = JSON.parse(bytes);
+  assert.equal(record.schema, decisionSchema, "decision schema");
   assert.equal(record.policyDigest, policyDigest, "decision policy");
   assert.equal(record.authorityDigest, hashText(trusted.authority), "scope authority");
+  assert.deepEqual(record.head, trusted.head, "bound decision journal head");
   const ledger = openJournal(dir, trusted.head);
   const authority = createPublicKey(trusted.authority);
   return record.rows.map(({cutoff, input, receipt, decision}) => {
@@ -65,9 +68,10 @@ function recover(dir, path, trusted) {
   });
 }
 
-function durableReplay(root, dir, head, scopeKey, history) {
+function durableReplay(root, dir, head, earlierHead, scopeKey, history) {
   const authority = scopeKey.export({type: "spki", format: "pem"});
-  const record = {policyDigest, authorityDigest: hashText(authority), rows: history.map(({view, receipt, cutoff, current, known}) => ({
+  const record = {schema: decisionSchema, head, policyDigest, authorityDigest: hashText(authority),
+    rows: history.map(({view, receipt, cutoff, current, known}) => ({
     input: {id: view.id, contract: view.contract, hex: view.bytes.toString("hex")}, receipt, cutoff,
     decision: {cutoff, known, ...current},
   }))};
@@ -88,7 +92,7 @@ function durableReplay(root, dir, head, scopeKey, history) {
   const wrongKey = generateKeyPairSync("ed25519").publicKey.export({type: "spki", format: "pem"});
   const rejected = [
     [invoke(changedPath, trusted), "decision record digest"],
-    [invoke(path, {...trusted, head: {...head, prefixIdentity: "0".repeat(64)}}), "journal head differs"],
+    [invoke(path, {...trusted, head: earlierHead}), "bound decision journal head"],
     [invoke(path, {...trusted, authority: wrongKey}), "scope authority"],
   ];
   for (const [result, message] of rejected) {
@@ -160,7 +164,9 @@ function run(mode, durable) {
       assert.equal(full.known, known);
       assert.deepEqual(decide(view, receipt, scope.publicKey, full), current);
     }
-    const disk = durable ? durableReplay(root, dir, head, scope.publicKey, history) : {};
+    const earlier = history[0].cutoff;
+    const disk = durable ? durableReplay(root, dir, head,
+      {seq: earlier, prefixIdentity: ledger.prefixIdentity(earlier)}, scope.publicKey, history) : {};
     return {mode, targetFailure, correctedCapture: id, journalReplays: history.length, ...disk,
       decisions: history.map(({cutoff, current, known}) => ({cutoff, known, ...current}))};
   } finally {
