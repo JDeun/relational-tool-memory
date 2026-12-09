@@ -45,10 +45,9 @@ def route_request(style, priority, text_values=None):
     return f"A success: {a / 1000:.3f}. B success: {b / 1000:.3f}. {request}"
 
 
-def route_data(rows, states, shared, params, kernel):
+def route_estimates(rows, states, shared, params, kernel):
     index = torch.arange(len(rows))
     query = torch.tensor([row["query"] for row in rows])
-    assert (query[:, 0] ^ query[:, 1] == 3).all()
     weight = torch.where(shared[:, None, None], 0.5, 1)
     old = torch.tensor([row["old"] for row in rows], dtype=torch.float64) * kernel
     first, hazard, last = params
@@ -57,7 +56,13 @@ def route_data(rows, states, shared, params, kernel):
         now = torch.tensor([row[state] for row in rows], dtype=torch.float64) * kernel * weight
         pairs = stage_success(first, hazard, old, now, late_strength=last)[index[:, None], query]
         inputs[state] = (1000 * pairs.prod(dim=2)).round().long()
-    priority = index % 3
+    return inputs
+
+
+def route_data(rows, states, shared, params, kernel):
+    assert all((row["query"][0] ^ row["query"][1]) == 3 for row in rows)
+    inputs = route_estimates(rows, states, shared, params, kernel)
+    priority = torch.arange(len(rows)) % 3
     costs = torch.tensor(COSTS, dtype=torch.float64)[priority]
     actual = 1 - torch.tensor([row["target"] for row in rows]) - costs
     return inputs, priority, costs, actual

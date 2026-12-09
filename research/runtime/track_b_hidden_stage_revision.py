@@ -22,9 +22,11 @@ TRAIN_HAZARD = (1, 13)
 
 
 def episode_data(split, count, rates, hazard, *, domain="rtm/hidden-stage-revision/107", calibration=False,
-                 late_rates=None, paired=False, shared_current_error=False, control_rates=None, plan_choices=False):
+                 late_rates=None, paired=False, shared_current_error=False, control_rates=None, plan_choices=False,
+                 all_routes=False):
     assert paired or not shared_current_error
     assert control_rates is None or (calibration and paired)
+    assert not (plan_choices and all_routes)
     train = split == "train"
     codecs = TRAIN_CODEC if train else TEST_CODEC
     delimiters = (",", ";") if train else ("\t", "|")
@@ -87,7 +89,10 @@ def episode_data(split, count, rates, hazard, *, domain="rtm/hidden-stage-revisi
             assert outcome == int(current[0] != query >> 1 or current[1] != query & 1)
             return outcome
 
-        if plan_choices:
+        if all_routes:
+            query = (0, 1, 2, 3)
+            target = tuple(call_pipeline(option) for option in query)
+        elif plan_choices:
             query = (draw[14] & 3, (draw[14] & 3) ^ 3)
             target = tuple(call_pipeline(option) for option in query)
         else:
