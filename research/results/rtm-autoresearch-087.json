@@ -1,0 +1,239 @@
+{
+  "run": "087",
+  "splits": {
+    "train": {
+      "contexts": 4096,
+      "unitMatches": 2560,
+      "different": 2240,
+      "quantizedDifferent": 2240,
+      "perFamily": [
+        {
+          "family": 0,
+          "contexts": 512,
+          "unitMatches": 512,
+          "different": 448,
+          "quantizedDifferent": 448
+        },
+        {
+          "family": 1,
+          "contexts": 512,
+          "unitMatches": 512,
+          "different": 448,
+          "quantizedDifferent": 448
+        },
+        {
+          "family": 2,
+          "contexts": 512,
+          "unitMatches": 0,
+          "different": 0,
+          "quantizedDifferent": 0
+        },
+        {
+          "family": 4,
+          "contexts": 512,
+          "unitMatches": 0,
+          "different": 0,
+          "quantizedDifferent": 0
+        },
+        {
+          "family": 7,
+          "contexts": 512,
+          "unitMatches": 512,
+          "different": 448,
+          "quantizedDifferent": 448
+        },
+        {
+          "family": 8,
+          "contexts": 512,
+          "unitMatches": 512,
+          "different": 448,
+          "quantizedDifferent": 448
+        },
+        {
+          "family": 11,
+          "contexts": 512,
+          "unitMatches": 0,
+          "different": 0,
+          "quantizedDifferent": 0
+        },
+        {
+          "family": 15,
+          "contexts": 512,
+          "unitMatches": 512,
+          "different": 448,
+          "quantizedDifferent": 448
+        }
+      ],
+      "completeBrierExcess": {
+        "numerator": "2454446889",
+        "denominator": "17179869184",
+        "value": 0.14286761224502698
+      },
+      "maximumContextExcess": {
+        "numerator": "9",
+        "denominator": "8",
+        "value": 1.125
+      },
+      "observedBrierExcess": {
+        "numerator": "50103153374301",
+        "denominator": "293363781730304",
+        "value": 0.17078847661011531
+      }
+    },
+    "search": {
+      "contexts": 2048,
+      "unitMatches": 0,
+      "different": 0,
+      "quantizedDifferent": 0,
+      "perFamily": [
+        {
+          "family": 3,
+          "contexts": 512,
+          "unitMatches": 0,
+          "different": 0,
+          "quantizedDifferent": 0
+        },
+        {
+          "family": 5,
+          "contexts": 512,
+          "unitMatches": 0,
+          "different": 0,
+          "quantizedDifferent": 0
+        },
+        {
+          "family": 10,
+          "contexts": 512,
+          "unitMatches": 0,
+          "different": 0,
+          "quantizedDifferent": 0
+        },
+        {
+          "family": 12,
+          "contexts": 512,
+          "unitMatches": 0,
+          "different": 0,
+          "quantizedDifferent": 0
+        }
+      ],
+      "completeBrierExcess": {
+        "numerator": "0",
+        "denominator": "1",
+        "value": 0
+      },
+      "maximumContextExcess": {
+        "numerator": "0",
+        "denominator": "1",
+        "value": 0
+      },
+      "observedBrierExcess": {
+        "numerator": "0",
+        "denominator": "1",
+        "value": 0
+      }
+    },
+    "final": {
+      "contexts": 2048,
+      "unitMatches": 1536,
+      "different": 1356,
+      "quantizedDifferent": 1356,
+      "perFamily": [
+        {
+          "family": 6,
+          "contexts": 512,
+          "unitMatches": 512,
+          "different": 452,
+          "quantizedDifferent": 452
+        },
+        {
+          "family": 9,
+          "contexts": 512,
+          "unitMatches": 512,
+          "different": 452,
+          "quantizedDifferent": 452
+        },
+        {
+          "family": 13,
+          "contexts": 512,
+          "unitMatches": 0,
+          "different": 0,
+          "quantizedDifferent": 0
+        },
+        {
+          "family": 14,
+          "contexts": 512,
+          "unitMatches": 512,
+          "different": 452,
+          "quantizedDifferent": 452
+        }
+      ],
+      "completeBrierExcess": {
+        "numerator": "47391808725",
+        "denominator": "274877906944",
+        "value": 0.17241039577129413
+      },
+      "maximumContextExcess": {
+        "numerator": "9",
+        "denominator": "8",
+        "value": 1.125
+      },
+      "observedBrierExcess": {
+        "numerator": "967268065209849",
+        "denominator": "4717355686952960",
+        "value": 0.20504454813213968
+      }
+    }
+  },
+  "matchedSearch": {
+    "contexts": 2048,
+    "unitMatches": 2048,
+    "different": 1792,
+    "quantizedDifferent": 1792,
+    "perFamily": [
+      {
+        "family": 3,
+        "contexts": 512,
+        "unitMatches": 512,
+        "different": 448,
+        "quantizedDifferent": 448
+      },
+      {
+        "family": 5,
+        "contexts": 512,
+        "unitMatches": 512,
+        "different": 448,
+        "quantizedDifferent": 448
+      },
+      {
+        "family": 10,
+        "contexts": 512,
+        "unitMatches": 512,
+        "different": 448,
+        "quantizedDifferent": 448
+      },
+      {
+        "family": 12,
+        "contexts": 512,
+        "unitMatches": 512,
+        "different": 448,
+        "quantizedDifferent": 448
+      }
+    ],
+    "completeBrierExcess": {
+      "numerator": "995688675",
+      "denominator": "4294967296",
+      "value": 0.2318268350791186
+    },
+    "maximumContextExcess": {
+      "numerator": "9",
+      "denominator": "8",
+      "value": 1.125
+    },
+    "observedBrierExcess": {
+      "numerator": "20338829689887",
+      "denominator": "74490067288064",
+      "value": 0.27304082853400796
+    }
+  },
+  "cannotSeparateInSearch": true,
+  "mattersInFinal": true
+}

@@ -870,3 +870,20 @@ node research/autoresearch/attested-reliability-run.mjs --evidence | python rese
 ```sh
 node research/autoresearch/attested-reliability-run.mjs --evidence | python research/runtime/qwen-reliability-types.py --signed-question
 ```
+
+## M4 탐색 분할이 구별할 수 있는 단위 관계
+
+087은 동결 M4 결과 법칙을 따르는 기준과 단위가 항상 불일치한다고 가정하는 대조를 비교했다. 단위 불일치 조건 외의 환경·인증·네트워크·결과 분기는 동일하다. 공개 family, 호출 위치와 문맥을 모두 열거하고 각 결과의 정확한 확률을 계산했다. 실제 평가 라벨과 비공개 seed는 사용하지 않았다.
+
+| 공개 상태 | 상태 수 | 단위 일치 상태 | 정수 확률이 다른 상태 | 단위 관계를 무시한 대조의 Brier 증가 |
+| --- | ---: | ---: | ---: | ---: |
+| train | 4,096 | 2,560 | 2,240 | 0.142868 |
+| search | 2,048 | 0 | 0 | 0.000000 |
+| final | 2,048 | 1,536 | 1,356 | 0.172410 |
+| search의 단위 한 쪽을 맞춘 가상 진단 | 2,048 | 2,048 | 1,792 | 0.231827 |
+
+탐색의 두 확률은 정수화 전에도 동일했다. 따라서 같은 정답을 더 많이 모으거나 관측 결측을 제거해도 이 분할에서 단위 일치 규칙의 차이를 점수로 볼 수 없다. 최종 분할의 0.172410은 공개 결과 법칙에 따른 모집단 기댓값이며, 관측된 사례로만 다시 가중하면 0.205045였다. 최대 개별 문맥의 차이는 1.125였다. 최종 평가의 단위 검사에는 이 때문에 탐색 동률만으로 대조군을 탈락시키지 않는다. [087 사전 등록](../research-history/autoresearch-program.md#실행-087--m4-탐색-분할에서-단위-관계를-식별할-수-있는지-검사) · [원시 결과](../research/results/rtm-autoresearch-087.json)
+
+```sh
+node research/reference/freeze-unit-separation-v1.mjs
+```
