@@ -1504,3 +1504,20 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_route_dispatch.py --verif
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_route_fee_transfer.py --verify research/results/rtm-autoresearch-120.json
 ```
+
+## 서술형 비용을 입력으로 사용한 경로 선택
+
+121은 새 도구 실행 사례에서 Qwen과 규칙 기반 추출기에 같은 비용 문장을 제공했다. 소수, 백분율, 영어 분수, 천분율을 한 사례 안에서 섞었다. 추출기가 비용 네 개를 모두 제출한 명시 사례에는 120과 같은 동률 기준의 세 번 비교를 실행했다. 평가자의 직접 계산은 생성 시 고정한 비용과 같은 성공 확률을 사용했다.
+
+| 비용 추출 방식 | 명시 비용 벡터 일치 | 명시 경로 선택 일치 | 명시 사례 보류 | 미결정 사례를 비용 확정으로 처리 |
+| --- | ---: | ---: | ---: | ---: |
+| 동결 Qwen, 다섯 예시 | 0/72 | 3/72 | 66/72 | 2/24 |
+| 네 문장 형식의 규칙 | 72/72 | 72/72 | 0/72 | 0/24 |
+
+동결 Qwen은 사전 채택 기준에 미달했다. 잘못 확정한 미결정 사례 두 건은 모두 비용 하나가 누락된 유형이었다. 이 24건에는 어느 방식도 실제 경로 결정 요청을 실행하지 않았다. 명시 사례에서 Qwen이 제출한 여섯 비용 벡터는 모두 틀렸고, 그중 세 건은 비용 오류에도 같은 경로를 선택했다. 순전파 295회에는 Qwen 추출 48개 배치, 동률 기준 13개 배치, 명시 사례의 비용 벡터 78개에 대한 경로 요청 234회가 포함된다.
+
+규칙 기반 추출은 사전 등록한 네 영어 문장 형식과 네 비용만 지원한다. 명시 형식에서 경로 판정이 복원된 결과는 제한된 입력 규격의 근거로 남긴다. [121 사전 등록](../research-history/autoresearch-program.md#실행-121--서술형-비용을-입력으로-사용한-경로-선택) · [전체 결과](../research/results/rtm-autoresearch-121.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_prose_fees.py --verify research/results/rtm-autoresearch-121.json
+```
