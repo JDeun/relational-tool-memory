@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import {allBits, calls, ones, pattern, physicalOutcomes} from "./partial-dependence-model.mjs";
+import {groupLikelihood} from "./calibration-likelihood.mjs";
+import {allBits, calls, ones, physicalOutcomes} from "./partial-dependence-model.mjs";
 import {current} from "./revision-fixtures.mjs";
 import {maximumCoverage} from "./selective-risk.mjs";
 import {workerFixtures} from "./worker-fixtures.mjs";
@@ -20,8 +21,7 @@ assert.equal(new Set(layouts.map(row => row.join(","))).size, layouts.length);
 
 function measure(layout, settingRate, localRate) {
   const likelihoods = layout.map(size => Array.from({length: size + 1}, (_, errors) =>
-    (1 - settingRate) * pattern(errors, size, localRate) +
-    settingRate * pattern(size - errors, size, localRate)));
+    groupLikelihood(size, errors, settingRate, localRate)));
   const entries = ones.map((_, bits) => {
     let offset = 0, zero = 0.5, one = 0.5;
     for (const [i, size] of layout.entries()) {

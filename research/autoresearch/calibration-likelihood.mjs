@@ -10,9 +10,11 @@ export function tripletProbabilities(setting, local) {
   return [disagreement, crossDisagreement, 1 - disagreement - crossDisagreement];
 }
 
+export function groupLikelihood(size, errors, setting, local) {
+  return (1 - setting) * pattern(errors, size, local) + setting * pattern(size - errors, size, local);
+}
+
 export function oneLikelihood({group, separate}, setting, local) {
-  const same = pattern(shared - group, shared, local);
-  const inverted = pattern(group, shared, local);
-  return ((1 - setting) * same + setting * inverted) *
+  return groupLikelihood(shared, shared - group, setting, local) *
     pattern(separateCalls - separate, separateCalls, marginal(setting, local));
 }
