@@ -1573,3 +1573,22 @@ node research/runtime/m4-gold-rehearsal.mjs --compare-confidence --verify resear
 ```sh
 node research/runtime/m4-gold-learned.mjs rehearse research/results/rtm-autoresearch-124-forecasts.json --verify research/results/rtm-autoresearch-124.json
 ```
+
+## 단위 교호항을 조건부 사전분포로 둔 잔차 학습
+
+125는 입력별 단위 교호항 예측을 65,536 질량 단위로 양자화해 A·B의 공통 사전분포로 사용했다. 두 트랙의 출력층 `Wy`를 0으로 놓았을 때 최초 예측은 주어진 사전분포와 1e-12 이내로 일치했다. 잔차 학습에는 124와 같은 공개 훈련·지원 및 산술 상한을 적용했다. A는 31회, B와 초기화 23의 경험 전용 대조는 각각 65회 업데이트했다. 새 공개 도메인의 reset 16,384개와 질의 262,144건을 모두 봉인·채점했다.
+
+| 방법 | 단위 교호항 대비 Brier 이득 | 수용률 | 수용 내 오류율 | 위험 인증 |
+| --- | ---: | ---: | ---: | --- |
+| Track A 잔차 · 3 seeds | 0.00011~0.00037 | 69.27~73.42% | 6.58~6.64% | 3/3 |
+| Track B 잔차 · 3 seeds | 0.00070~0.00100 | 73.73~76.74% | 6.60~6.62% | 3/3 |
+| B 경험 전용 잔차 · seed 23 | 0.000698 | 73.73% | 6.60% | 통과 |
+| 단위 교호항 | 0 | 67.45% | 6.53% | 통과 |
+
+B의 Brier 중앙 이득은 단위 교호항 대비 0.000767, 같은 초기화 A 대비 0.000633이었다. 둘 다 사전 기준 0.01에 미달했다. 초기화 23에서 관계 판독을 유지했을 때의 추가 이득은 0.00000389로 기준 0.005에 미달했고, 수용 및 오류 건수도 관계 판독을 끈 대조와 정확히 일치했다. B는 위험과 수용률을 충족했으나 세 초기화 모두 이득 인증을 받지 못했다.
+
+공개 분기 법칙으로 동일한 모집단을 계산했을 때, 단위 불일치 family 13에서 124의 B는 단위 교호항보다 기대 Brier가 초기화별로 0.228~0.237 높았다. 이번 잔차 B에서는 절대 격차가 0.00162 이하였다. 잔차의 수용률은 고정된 0.90 경계에서 단위 교호항보다 높았으며, 관계 판독을 끈 대조도 그 변화를 재현했다. 이 결과의 범위는 공개 단위 관계가 있는 M4 환경이다. [125 사전 등록](../research-history/autoresearch-program.md#실행-125--단위-교호항을-조건부-사전분포로-둔-잔차-학습) · [예측과 비용 원장](../research/results/rtm-autoresearch-125-forecasts.json) · [채점](../research/results/rtm-autoresearch-125.json)
+
+```sh
+node research/runtime/m4-gold-learned.mjs rehearse research/results/rtm-autoresearch-125-forecasts.json --verify research/results/rtm-autoresearch-125.json
+```

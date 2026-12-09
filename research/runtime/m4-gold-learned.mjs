@@ -9,7 +9,6 @@ import {calls, families, outcomeMasses, scenarioBits, size} from "../reference/f
 import {prepare, sha} from "./m4-gold-handoff.mjs";
 
 const seeds = [11, 23, 47];
-const arms = [...seeds.flatMap(seed => [`A-${seed}`, `B-${seed}`]), "unit"];
 const read = path => JSON.parse(readFileSync(path, "utf8"));
 const stateOf = x => x.reduce((n, category) => 2 * n + category - 2, 0);
 const finalStates = Array.from({length: 512}, (_, i) => i).filter(i => families.final.includes(i >> 5));
@@ -44,8 +43,11 @@ function submit(publicPath, forecastPath, output) {
   const manifest = JSON.parse(bytes);
   assert(manifest.schema === "rtm/m4-public-holdout/1" && manifest.groups.length === size.final);
   const forecastBytes = readFileSync(forecastPath, "utf8");
-  const {states, forecasts, searchGroups, support, schema} = JSON.parse(forecastBytes);
+  const {states, forecasts, searchGroups, support, schema, variant} = JSON.parse(forecastBytes);
   assert.equal(schema, "rtm/m4-learned-families/1");
+  assert(variant === undefined || variant === "unit-prior", "unknown learned forecast variant");
+  const arms = [...seeds.flatMap(seed => [`A-${seed}`, `B-${seed}`,
+    ...(seed === 23 && variant === "unit-prior" ? ["B-23-episodic"] : [])]), "unit"];
   assert.deepEqual(states, finalStates);
   assert.deepEqual(Object.keys(forecasts), arms);
   assert.equal(searchGroups.length, size.search);
@@ -88,8 +90,10 @@ function rehearse(forecastPath, checkPath) {
   }
   try {
     const archived = read(forecastPath);
+    const unitPrior = archived.variant === "unit-prior";
+    const runId = unitPrior ? "125" : "124";
     assert.deepEqual(archived.support, {totalGroups: 8, knownGroups: 6});
-    const {publicDigest, commitment} = prepare(evaluator, publicPath, i => sha(`rtm/m4-gold-rehearsal/124/${i}`));
+    const {publicDigest, commitment} = prepare(evaluator, publicPath, i => sha(`rtm/m4-gold-rehearsal/${runId}/${i}`));
     const published = run("./m4-gold-learned.mjs", ["submit", publicPath, forecastPath, submission]);
     assert.equal(published.publicDigest, publicDigest);
     assert.equal(published.queries, size.final * calls);
@@ -105,9 +109,11 @@ function rehearse(forecastPath, checkPath) {
         certified: candidate.certified};
     });
     const median = key => paired.map(row => BigInt(row[key])).sort((a, b) => a < b ? -1 : Number(a > b))[1];
+    const gainVsEpisodic = unitPrior ? BigInt(scored.get("B-23").gain) - BigInt(scored.get("B-23-episodic").gain) : null;
     const keepB = 100n * median("gainVsUnit") >= denominator && 100n * median("gainVsA") >= denominator
-      && paired.filter(row => row.certified).length >= 2;
-    const report = {run: "124", ...published, commitment, confidence, keepB, paired, receipt,
+      && paired.filter(row => row.certified).length >= 2 && (gainVsEpisodic === null || 200n * gainVsEpisodic >= denominator);
+    const report = {run: runId, ...published, commitment, confidence, keepB, paired,
+      ...(gainVsEpisodic === null ? {} : {gainVsEpisodic: gainVsEpisodic.toString()}), receipt,
       postHocPopulation: populationGaps(archived)};
     const output = JSON.stringify(report, null, 2) + "\n";
     if (checkPath) assert.equal(output, readFileSync(checkPath, "utf8"));
