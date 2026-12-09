@@ -142,4 +142,17 @@ Pilot 010: local formation/compression/revision and sharp missing-label gain bou
 
 단일 writer와 신뢰된 head 및 holdout ID를 사용하는 파일 참조의 근거로 채택한다. 외부 원본 인증과 독립성, 다중 writer, 전원 차단 및 최종 동결은 별도다.
 
+## 실행 016~019 · GB10 전 최종 설계
+
+2026-12-09. [실행 전 등록](autoresearch-program.md#실행-016--2026-12-09)과 동일한 고정 입력·비용·중단 기준을 사용했다. [통합 로컬 결과](../research/results/pre-gb10-design-v1.json).
+
+| 실행 | 채택한 결과 |
+| --- | --- |
+| 016 | 서명 출처, 수집 순번과 분할·호출 예산 4/4 |
+| 017 | 정수 simplex, 결측과 기권, 최종 score 판정 5/5 |
+| 018 | 산술 원장과 B 고정-membership 미분 5/5, LLM 결합 3/3, 서명부터 게시 복구·평가까지 통합 4/4 |
+| 019 | 호출·가족 분할·조합 전이·label mask를 고정한 CPU 환경 4/4 |
+
+신규 실행 25/25, 기존 회귀를 포함한 33/33 단계가 Mac에서 통과했다. v1에서는 주 설계를 Track B로 고정하고 Track A를 필수 대조군으로 사용한다. [검증 장부](../docs/pre-gb10-verification-v1.0.md) · [실험 계약](../docs/pre-gb10-experiment-v1.0.md).
+
 [독립 Node 22 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/48071257361)에서 `3f23246`의 참조 검증 27개가 모두 통과했다.

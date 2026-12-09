@@ -118,8 +118,8 @@ class FrozenEvidencePolicy{
  }
 }
 
-function graphSetup(p,q){
- const T=new M.VectorTape(),W=B.weights(T,p),F=M.feature(T,W,q.x),h=T.tanh(T.affine(W.Wh,F.x,C.H)),kq=T.tanh(T.plus(T.affine(W.Wk,F.x,C.M),T.affine(W.Wq,h,C.M,false)));
+function graphSetup(p,q,T=new M.VectorTape()){
+ const W=B.weights(T,p),F=M.feature(T,W,q.x),h=T.tanh(T.affine(W.Wh,F.x,C.H)),kq=T.tanh(T.plus(T.affine(W.Wk,F.x,C.M),T.affine(W.Wq,h,C.M,false)));
  const p0=q.p0??Array(5).fill(.2);check(p0.length===5&&p0.every(v=>Number.isFinite(v)&&v>=.01)&&Math.abs(sum(p0)-1)<1e-12,"prior");
  return {T,W,F,h,kq,p0,ready:F.mask.every(Boolean),slots:B.prototypes(T,W),inv:T.c(1/Math.sqrt(C.M))};
 }
@@ -162,8 +162,8 @@ function finish(G,fs,K,q,needGrad){
  const mE=T.divide(se,ne),mR=T.divide(rr,rn),mem=T.cat(mE,mR),g=ready&&fs.some(i=>i.w>0)?T.sigmoid(T.affine(W.gate,T.cat(h,mem),1)):T.c(0);
  const hp=T.plus(h,T.scale(T.affine(W.Wo,mem,C.H,false),g)),s=T.softmax(T.plus(T.affine(W.Wy,hp,C.Y),T.c(p0.map(Math.log)))),p=T.plus(T.scale(s,T.c(1-C.kappa)),T.c(p0.map(v=>C.kappa*v)));
  let loss=null,grad=null;
- if(q.y!==null){check(Number.isInteger(q.y)&&q.y>=0&&q.y<5,"target");const L=T.scale(T.log(T.slice(p,q.y,1)),T.c(-1));loss=L.v[0];if(needGrad){T.backward(L);grad=M.shapes.flatMap(([name])=>Array.from(W[name].g));check(grad.length===M.N&&grad.every(Number.isFinite),"gradient");}}
- const prob=vec(p);check(prob.every(v=>Number.isFinite(v)&&v>=1e-4-1e-15)&&Math.abs(sum(prob)-1)<1e-12,"output");
+ if(q.y!==null){check(Number.isInteger(q.y)&&q.y>=0&&q.y<5,"target");const L=T.scale(T.log(T.slice(p,q.y,1)),T.c(-1));loss=L.v[0];if(needGrad&&!T.plan){T.backward(L);grad=M.shapes.flatMap(([name])=>Array.from(W[name].g));check(grad.length===M.N&&grad.every(Number.isFinite),"gradient");}}
+ const prob=vec(p);if(!T.plan)check(prob.every(v=>Number.isFinite(v)&&v>=1e-4-1e-15)&&Math.abs(sum(prob)-1)<1e-12,"output");
  return {p:prob,loss,grad,h:vec(h),hp:vec(hp),mE:vec(mE),mR:vec(mR),state:stateValues(K)};
 }
 

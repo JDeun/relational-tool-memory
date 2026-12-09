@@ -92,3 +92,11 @@ Pilot 010: local formation/compression/revision and sharp missing-label gain bou
 | D-045 | 필수 source correction 뒤 동일 corrected cohort에서 single proposal 및 first-complete validation labels를 평가 | [탐색 011 T42/계약](../docs/parallel-mathematical-pilot-v0.11.md) | local 20/20, 초기 실패 보존; selectedStructure만 기록하고 candidate operational publication은 후속 설계 |
 
 Pilot 009/010의 Node 22 CI를 각각 21/22 verification steps success로 확인했다. 탐색 011도 M3 수학 후보이며 원래 개념 v0.3, A/B 후보 및 기존 실패를 보존한다. 실제 fitting/LLM/효용 실험을 시작하지 않았다.
+
+## 2026-12-09 · GB10 전 설계 동결
+
+| ID | 결정 | 근거 |
+| --- | --- | --- |
+| D-046 | 지속 관계 상태 B를 주 설계로, 질의 조건부 A를 동일 정보·예산 대조군으로 고정한다. | [최종 설계](../docs/pre-gb10-design-v1.0.md) |
+| D-047 | NLL로 학습하고, 최종 동결 비교에서는 독립 reset별 정수 Brier gain·coverage·risk를 동시에 적용한다. | [정수 판정 증명](../docs/pre-gb10-verification-v1.0.md#정수-채택-경계의-증명) |
+| D-048 | 최초 LLM 결합의 백본 리비전과 layer, 학습 어댑터와 장치 일치 기준을 고정한다. | [백본·결합](../docs/pre-gb10-design-v1.0.md#6-llm-내부-어댑터) · [GB10 실험 계약](../docs/pre-gb10-experiment-v1.0.md) |

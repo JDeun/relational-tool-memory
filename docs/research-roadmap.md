@@ -1,28 +1,28 @@
 # RTM 연구 로드맵 및 종료 관문
 
-기준일: 2026-11-28. [개념 기준선 v0.3](concept-freeze-v0.3.md)과 [원문](../research-history/transcripts/2026-11-28-rtm.md)은 변경하지 않는다. 단계별 완료는 문서 작성량이 아니라 종료 관문으로 판정한다.
+2026-12-09. 개념 기준선에서 첫 GB10 실험까지의 v1 설계와 종료 증거를 고정했다. [최종 설계](pre-gb10-design-v1.0.md) · [검증 장부](pre-gb10-verification-v1.0.md) · [GB10 실험 계약](pre-gb10-experiment-v1.0.md).
 
 GitHub 연결에서는 네이티브 Milestone 생성/조회가 지원되지 않아 우선 아래 **상위 추적 이슈**를 마일스톤의 논리적 대체물로 사용한다. 이것은 GitHub Milestones 객체가 생성되었다는 뜻이 아니다.
 
 | 단계 | 상태 | 추적 및 종료 관문 |
 | --- | --- | --- |
 | M0 Research Foundation | 완료(지정 대화 범위) | 원문 38개, 출처·귀속, 개념 기준선 v0.3 |
-| M1 Prior Art & Novelty | 진행 | [#1](https://github.com/JDeun/relational-tool-memory/issues/1): 원문·코드·수식 및 수정 연산 비교; 연구 질문의 차별 범위 또는 축소 결정 |
-| M2 Logical Formalization | 진행 | [#2](https://github.com/JDeun/relational-tool-memory/issues/2): P01~P23 추적, 정보 가용성과 사건/범위 계약 및 반례 |
-| M3 Mathematical Formalization | 진행 | [#3](https://github.com/JDeun/relational-tool-memory/issues/3): 가정이 명시된 수식, 연산 불변 조건, 검증 가능한 구현 계약 |
-| M4 Memory Proof of Concept | 대기 | [#4](https://github.com/JDeun/relational-tool-memory/issues/4): LLM 없는 합성 환경, 대조군, 고정 로그, 정정·전이, 비용; 단순 모델로 설명되면 축소 |
+| M1 Prior Art & Novelty | v1 설계 범위 완료 | [#1](https://github.com/JDeun/relational-tool-memory/issues/1) · 검증할 차이와 대조군 확정, 논문의 신규성 판정은 M8 |
+| M2 Logical Formalization | v1 동결 | [#2](https://github.com/JDeun/relational-tool-memory/issues/2) · P01~P23 추적, 정보 가용성, 사건·범위·복구 계약 |
+| M3 Mathematical Formalization | v1 동결 | [#3](https://github.com/JDeun/relational-tool-memory/issues/3) · 수식, 불변 조건, 반례, 로컬 참조 검증 |
+| M4 Memory Proof of Concept | GB10 실험 대기 | [#4](https://github.com/JDeun/relational-tool-memory/issues/4) · 장치 실행과 참조 일치부터 검증한 뒤 대조군, 정정·전이와 비용 측정 |
 | M5 Neural Memory Architecture | 대기 | [#5](https://github.com/JDeun/relational-tool-memory/issues/5): 학습 가능한 인코더와 관계 표현의 증분 효과 |
 | M6 LLM Integration | 대기 | [#6](https://github.com/JDeun/relational-tool-memory/issues/6): 동결 백본과 조건부 결합, 기존 능력·비용 검증 |
 | M7 Experimental Validation | 대기 | [#7](https://github.com/JDeun/relational-tool-memory/issues/7): 독립 holdout, 사전 정의한 지표·통계·동일 예산, 부정적 결과 포함 |
 | M8 Publication | 대기 | [#8](https://github.com/JDeun/relational-tool-memory/issues/8): 논문화, 재현 패키지, 주장 및 출처 감사 |
 
-M1/M2/M3는 상호 반복한다. 현재 [M3 수학 명세 v0.2](mathematical-design-v0.2.md)와 [증명/반례 검증](mathematical-verification-v0.2.md)의 [종료 관문](m3-exit-gate.md)을 우선한다. [역미분·수치 최적화 보충](mathematical-optimization-v0.2.md)에서 full-coordinate AD 대조, 포화 도함수 및 projected optimizer 계약을 보강했다. [G01 admission](mathematical-admission-v0.2.md) 및 [G05 표현력](mathematical-expressivity-v0.2.md)에서 authoritative capture→tensor 경로와 generic set inclusion/parameter 비교를 정식화했다. [G03 수치 집계](mathematical-numerical-v0.2.md), [G06 불확실성](mathematical-uncertainty-v0.2.md) 및 [검증 현황](verification-status-v0.2.md)을 추가했다. [G04/G05 유한 대조군](mathematical-comparators-v0.2.md)의 역미분/parameter/compute proxy/optimizer accounting을 검증했다. [실제 neural replay](mathematical-neural-replay-v0.2.md)에서 G03 실제 E/R term과 exact grouped state를 연결했다. 수학 설계를 완결·검토·동결하기 전 M4로 이동하지 않는다. V8 수학 witness 통과는 학습/효용 검증 완료가 아니다. M4의 본격 실험은 세 관문의 충족 이후에 진행한다. M4의 LLM 없는 검증이 성공해도 M5/M6의 신경망·LLM 실익을 보장하지 않는다. M4가 반증되면 복잡한 모델을 덧붙여 실패를 숨기지 않는다.
+M1~M3의 개별 수식, 반례 및 종료 이력은 [M3 종료 관문](m3-exit-gate.md)에 있다. v1의 검증된 보장은 명시한 범위와 가정에 적용한다. M4의 LLM 없는 실험에 이어 M5/M6의 증분 효과를 각각 판정한다.
 
 ## 병렬 연구 트랙
 
-[병렬 연구 계획](parallel-research-tracks-v0.1.md): Track A [#14](https://github.com/JDeun/relational-tool-memory/issues/14)는 기존 v0.2 및 검증 기록을 계승하고, Track B [#15](https://github.com/JDeun/relational-tool-memory/issues/15)는 개념 v0.3에 따른 지속적 관계 지식·가설/구조 수정의 독립 정식화를 진행한다. 두 트랙은 #1~#3의 공동 관문 및 #9~#12의 공유 계약을 사용한다. M4 이전 양쪽의 수학적 범위와 공정 비교 가능성을 검토하고 명시적 동결 또는 범위 조정 결정을 기록한다. Git 장기 브랜치 분리나 학습 실행을 의미하지 않는다.
+개념 v0.3의 지속 관계 기억을 구현한 Track B를 주 설계로 선택했다. Track A는 같은 입력과 예산의 질의 조건부 대조군이다. [병렬 연구 계획](parallel-research-tracks-v0.1.md) · [최종 선택 근거](pre-gb10-design-v1.0.md).
 
-## 현 작업 큐
+## 동결 전 작업 큐
 
 | 이슈 | 목적 | 상태 |
 | --- | --- | --- |
