@@ -1064,3 +1064,32 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_channel_interaction.py --
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_physical_readout.py
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_physical_readout.py --verify research/results/rtm-autoresearch-097.json
 ```
+
+## 짧은 텍스트 대조와 단일 요청 판독 시간
+
+098은 097과 같은 동결 체크포인트 및 어댑터 학습과 보정을 사용했다. 같은 관계 수치를 적은 27토큰짜리 짧은 텍스트를 추가했다. 압축과 CSV에 낮은 잡음 및 높은 잡음을 교차 적용하고, 네 조건마다 256개 새 에피소드에서 실제 디코더를 호출했다. 각 조건에 정정 재읽기를 포함해 1,536회씩, 총 6,144회 호출했다.
+
+| 보류 조건 | 어댑터 Brier | 짧은 텍스트 Brier | 직접 판독 Brier | 어댑터−짧은 텍스트 상한 | 어댑터−직접 상한 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 압축 · 낮은 잡음 | 0.278885 | 0.524480 | 0.285659 | −0.207581 | 0.010400 |
+| 압축 · 높은 잡음 | 0.493743 | 0.515707 | 0.502443 | 0.027295 | 0.011700 |
+| CSV · 낮은 잡음 | 0.279868 | 0.520614 | 0.289907 | −0.200160 | 0.007629 |
+| CSV · 높은 잡음 | 0.441565 | 0.521672 | 0.438385 | −0.032609 | 0.022538 |
+
+단측 95% 짝 부트스트랩의 허용 상한은 0.02였다. 후보의 Brier 점추정은 짧은 텍스트보다 네 조건 모두에서 낮았다. 높은 잡음의 압축 조건에서 부트스트랩 상한 0.027295가 사전 정확도 기준을 넘었다. 직접 판독과의 별도 비교에서는 높은 잡음의 CSV 상한 0.022538이 기준을 넘었다. 네 조건 모두에서 정정 뒤 원래 확률을 정확히 복원했다.
+
+| 판독 | LLM 입력 토큰 | 단일 요청 중앙값 (ms) | 단일 요청 95백분위 (ms) |
+| --- | ---: | ---: | ---: |
+| 어댑터 | 8 | 113.11 | 120.24 |
+| 짧은 텍스트 | 27 | 125.99 | 135.62 |
+| 긴 텍스트 | 45 | 170.73 | 190.29 |
+| 직접 판독 | 0 | 0.0031 | 0.0039 |
+
+Apple M4 CPU에서 각 방법의 단일 요청을 48회 측정했다. 준비된 네 관측 비트를 받아 관계 계산, 입력 구성, 필요한 모델 실행과 확률 보정까지 걸린 시간이다. 이미 확보한 관측을 사용하므로 실제 디코더 호출과 모델 학습 시간은 측정 범위에서 제외했다. 같은 요청끼리 구한 어댑터의 짧은 텍스트 대비 시간 절감률 중앙값은 10.2%로 사전 기준 20%보다 작았다. 단일 추론과 배치 채점의 보정 확률 최대 차이는 후보에서 약 $7.4\times10^{-5}$였다. 사후 반복 계측의 절감률은 10.4%였다. 두 실행의 배치 예측과 네 조건의 품질 지표는 일치했고, 사전 판정에는 첫 계측을 사용했다.
+
+GitHub CI는 실제 디코더, 부트스트랩 및 저장된 현지 시간 측정값의 집계를 재현한다. [098 사전 등록](../research-history/autoresearch-program.md#실행-098--짧은-텍스트-대조와-단일-요청-판독-시간) · [전체 결과](../research/results/rtm-autoresearch-098.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_readout_latency.py
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_readout_latency.py --verify research/results/rtm-autoresearch-098.json
+```
