@@ -220,6 +220,8 @@ jobs:
         run: node research/reference/two-mode-memory-pilot.mjs --verify research/results/rtm-autoresearch-093.json
       - name: Refit factorized memory and its matched controls
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/two_mode_factorized.py --verify research/results/rtm-autoresearch-094.json
+      - name: Verify held-out query completion and its identification bound
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/two_mode_query_completion.py --verify research/results/rtm-autoresearch-095.json
       - name: Compare PyTorch CPU against the frozen Node reference
         run: node research/runtime/check-parity.mjs cpu
       - name: Check which tool-memory signals identify the result
