@@ -79,13 +79,17 @@ def episode_data(split, count, rates, hazard, *, domain="rtm/hidden-stage-revisi
     return data, {"episodes": count, "hazardSixteenths": list(hazard), "noiseSixteenths": list(rates), "calls": calls, "digest": digest}
 
 
-def probabilities(strength, transition, old, new, *, late_strength=None):
+def stage_success(strength, transition, old, new, *, late_strength=None):
     older = torch.sigmoid((old[..., 0] - old[..., 1]) * strength)
     prior = (1 - transition) * older + transition * 0.5
     present_strength = strength if late_strength is None else late_strength
     current = torch.sigmoid(torch.logit(prior, eps=1e-12) + (new[..., 0] - new[..., 1]) * present_strength)
     flags = torch.tensor([[False, False], [False, True], [True, False], [True, True]])
-    success = torch.where(flags, current[:, None], 1 - current[:, None]).prod(dim=2)
+    return torch.where(flags, current[:, None], 1 - current[:, None])
+
+
+def probabilities(strength, transition, old, new, *, late_strength=None):
+    success = stage_success(strength, transition, old, new, late_strength=late_strength).prod(dim=2)
     return 0.99 * torch.stack((success, 1 - success), dim=-1) + 0.00485
 
 

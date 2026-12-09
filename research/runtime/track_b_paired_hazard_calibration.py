@@ -65,7 +65,7 @@ def calibration(rows):
     return counts, torch.stack(within_old), torch.stack(within_new), torch.stack(across)
 
 
-def predict(method, fit, scale, stats, signals):
+def readout_params(method, fit, stats):
     _, within_old, within_new, across = stats
     frozen_strength = torch.tensor(fit["strength"], dtype=torch.float64)
     frozen_hazard = torch.tensor(fit["hazard"], dtype=torch.float64)
@@ -84,6 +84,11 @@ def predict(method, fit, scale, stats, signals):
         denominator = (within_old.clamp_min(0.06) * within_new.clamp_min(0.06)).sqrt()
         estimate = 1 - across / denominator
         hazard = torch.where((within_old > 0.06) & (within_new > 0.06), estimate.clamp(0.01, 0.99), frozen_hazard)
+    return first, hazard, last
+
+
+def predict(method, fit, scale, stats, signals):
+    first, hazard, last = readout_params(method, fit, stats)
     p = {key: probabilities(first, hazard, signals["old"] * scale, signals[key] * scale, late_strength=last)[:, 3, 1]
          for key in ("clean", "dirty", "restored")}
     return p, {"earlyStrength": first.tolist(), "lateStrength": last.tolist(), "hazard": hazard.tolist()}
