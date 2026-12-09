@@ -1,34 +1,23 @@
 import assert from "node:assert/strict";
-import {createHash, generateKeyPairSync, sign, verify} from "node:crypto";
-import {canonical} from "../reference/evidence-contract-v0.2.mjs";
+import {generateKeyPairSync} from "node:crypto";
 import {fit} from "./model.mjs";
-import {decodeFailure, digest, encodeWord, reversalInvariant, word16Episode, word32} from "./word-codec-fixtures.mjs";
+import {decodeFailure, digest, encodeWord, word16Episode, word32} from "./word-codec-fixtures.mjs";
+import {authenticScope, currentScope, issueScope, wordScopeContract as contract} from "./word-scope-proof.mjs";
 
 const training = Array.from({length: 48}, (_, i) => word16Episode("train", i, i % 3));
 const relation = fit(training, 64);
 const {privateKey, publicKey} = generateKeyPairSync("ed25519");
-const contract = "uint32/reversal/v1";
-const hash = bytes => createHash("sha256").update(bytes).digest("hex");
-const signedBytes = body => Buffer.from(canonical(body));
 const brier = (probability, outcome) => 2 * (probability - outcome) ** 2;
 let probes = 0;
 let decoderCalls = 0;
 
 function issue(input) {
   probes++;
-  const body = {id: input.id, contract: input.contract, sha256: hash(input.bytes), invariant: reversalInvariant(input.bytes)};
-  return {body, signature: sign(null, signedBytes(body), privateKey)};
+  return issueScope(input, privateKey);
 }
 
 function observe(input, receipt, bound) {
-  if (!Buffer.isBuffer(input.bytes) || input.bytes.length !== 4
-    || !receipt?.body || !Buffer.isBuffer(receipt.signature)) return null;
-  const {body, signature} = receipt;
-  if (typeof body.invariant !== "boolean" || body.id !== input.id || !verify(null, signedBytes(body), publicKey, signature)) {
-    return null;
-  }
-  if (bound && (body.contract !== input.contract || body.sha256 !== hash(input.bytes))) return null;
-  return body.invariant;
+  return bound ? currentScope(input, receipt, publicKey) : authenticScope(input, receipt, publicKey);
 }
 
 function prediction(scope, relationProbability) {

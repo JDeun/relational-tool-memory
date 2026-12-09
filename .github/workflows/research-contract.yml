@@ -127,6 +127,8 @@ jobs:
         run: node research/autoresearch/word-scope.mjs
       - name: Verify current input bindings for signed scope receipts
         run: node research/autoresearch/word-scope-receipts.mjs
+      - name: Replay scoped decisions from a signed observation journal
+        run: node research/autoresearch/scoped-decision-replay.mjs
       - name: Install PyTorch CPU build
         run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
       - name: Compare PyTorch CPU against the frozen Node reference
