@@ -102,6 +102,9 @@ jobs:
       - name: Reproduce the sealed M4 selective decision comparison
         timeout-minutes: 2
         run: node research/runtime/m4-gold-rehearsal.mjs --compare-confidence --verify research/results/rtm-autoresearch-123.json
+      - name: Reproduce sealed M4 final-family scores for learned forecasts
+        timeout-minutes: 4
+        run: node research/runtime/m4-gold-learned.mjs rehearse research/results/rtm-autoresearch-124-forecasts.json --verify research/results/rtm-autoresearch-124.json
       - name: Verify zero-mass slot removal and equal predictions and gradients
         run: node research/reference/freeze-active-slots-v1.mjs
       - name: Evaluate compositional evidence transport on the frozen benchmark
@@ -219,7 +222,7 @@ jobs:
       - name: Verify batched M4 probability, shared state and objective gradients
         run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/check-m4-batch.mjs cpu --verify research/results/rtm-autoresearch-090.json
       - name: Refit the full observed M4 A and B cohorts at equal arithmetic cost
-        run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --verify research/results/rtm-autoresearch-091.json
+        run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --verify research/results/rtm-autoresearch-091.json --verify-forecasts research/results/rtm-autoresearch-124-forecasts.json
       - name: Refit Track B memory ablations on fresh observed evaluation cohorts
         run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --memory-ablation --verify research/results/rtm-autoresearch-092.json
       - name: Refit the composed hidden-state memory pilot and verify correction

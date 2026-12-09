@@ -1555,3 +1555,21 @@ node research/runtime/m4-gold-rehearsal.mjs --verify research/results/rtm-autore
 ```sh
 node research/runtime/m4-gold-rehearsal.mjs --compare-confidence --verify research/results/rtm-autoresearch-123.json
 ```
+
+## 학습한 Track A/B의 최종 family 전이
+
+124는 091과 같은 공개 관측으로 Track A와 Track B를 다시 학습했다. 공통 산술 상한은 실행마다 2,174,304,678,528이었다. A는 세 초기화 모두 31회, B는 62~63회 업데이트했다. 단위 교호항은 같은 훈련 및 지원 관측으로 기존 128회 최적화를 실행했다. 지원 그룹 8개 중 6개가 관측됐다. 최종 family의 완전 입력 128개에 대한 확률을 먼저 저장하고, 새 공개 reset 16,384개의 질의 262,144건에서 0.90 행동 기준을 적용했다.
+
+| 방법 | 단위 교호항 대비 Brier 이득 | 수용률 | 수용 내 오류율 | 위험 인증 |
+| --- | ---: | ---: | ---: | --- |
+| Track A · 3 seeds | −0.09682~−0.09451 | 54.98~58.20% | 8.69~10.49% | 0/3 |
+| Track B · 3 seeds | −0.09836~−0.09272 | 62.54~64.07% | 10.11~11.77% | 0/3 |
+| 단위 교호항 | 0 | 67.56% | 6.40% | 통과 |
+
+낮은 Brier가 좋으므로 음의 이득은 오차 증가다. B의 단위 교호항 대비 중앙 이득은 −0.09421이고, 같은 초기화의 A 대비 중앙 이득은 +0.00054였다. B의 세 모델은 수용률 기준을 통과했으나 이득과 위험 기준에서 모두 미달했다. 단위 교호항 자체 비교는 위험과 수용률을 충족했다. 자체 비교에서 Brier 이득은 0이다. 이 조건에서 Track B의 채택 기준은 충족되지 않았다.
+
+사후 진단에서는 공개 분기 법칙이 정의하는 2,048개 상태의 기대 Brier를 열거했다. 단위가 불일치하는 family 13에서 B의 오차가 단위 교호항보다 초기화별로 0.228~0.237 높아 네 family 중 격차가 가장 컸다. 훈련에서 제외했던 `large/two/scalar` 조합에서도 격차가 0.091~0.100이었고, 나머지 조합에서도 0.095~0.100이었다. 단위 관계가 있는 과제의 공개 진단이며, 원래 비공개 최종 평가와 GB10 실행은 남아 있다. [124 사전 등록](../research-history/autoresearch-program.md#실행-124--학습한-track-ab의-최종-family-전이) · [예측과 비용 원장](../research/results/rtm-autoresearch-124-forecasts.json) · [채점 및 사후 진단](../research/results/rtm-autoresearch-124.json)
+
+```sh
+node research/runtime/m4-gold-learned.mjs rehearse research/results/rtm-autoresearch-124-forecasts.json --verify research/results/rtm-autoresearch-124.json
+```

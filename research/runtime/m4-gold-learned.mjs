@@ -4,7 +4,8 @@ import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {fileURLToPath} from "node:url";
-import {calls, families, size} from "../reference/freeze-environment-v1.mjs";
+import {quantize} from "../reference/freeze-decision-v1.mjs";
+import {calls, families, outcomeMasses, scenarioBits, size} from "../reference/freeze-environment-v1.mjs";
 import {prepare, sha} from "./m4-gold-handoff.mjs";
 
 const seeds = [11, 23, 47];
@@ -13,6 +14,29 @@ const read = path => JSON.parse(readFileSync(path, "utf8"));
 const stateOf = x => x.reduce((n, category) => 2 * n + category - 2, 0);
 const finalStates = Array.from({length: 512}, (_, i) => i).filter(i => families.final.includes(i >> 5));
 const confidence = 90;
+
+function populationGaps({forecasts}) {
+  const byFamily = Object.fromEntries(families.final.map(id => [id, {states: 0, sums: seeds.map(() => 0)}]));
+  const heldCombination = {states: 0, sums: seeds.map(() => 0)}, otherInputs = {states: 0, sums: seeds.map(() => 0)};
+  const tables = new Map(["unit", ...seeds.map(seed => `B-${seed}`)].map(id =>
+    [id, forecasts[id].map(row => quantize(row).map(p => Number(p) / 65536))]));
+  for (const family of families.final) for (let call = 0; call < calls; call++) for (let n = 0; n < 32; n++) {
+    const bits = scenarioBits(family, "final", call, Array.from({length: 5}, (_, i) => n >> i & 1));
+    const i = finalStates.indexOf(stateOf(bits.map(v => v + 2)));
+    const q = outcomeMasses(bits);
+    const excess = id => tables.get(id)[i].reduce((sum, p, j) => sum + (p - q[j]) ** 2, 0);
+    const direct = excess("unit");
+    const gaps = seeds.map(seed => excess(`B-${seed}`) - direct);
+    const subset = bits[4] === 0 && bits[7] === 1 && bits[8] === 1 ? heldCombination : otherInputs;
+    for (const entry of [byFamily[family], subset]) {
+      entry.states++;
+      gaps.forEach((gap, j) => entry.sums[j] += gap);
+    }
+  }
+  const summary = ({states, sums}) => ({states, higherBrierBySeed: sums.map(total => total / states)});
+  return {seeds, byFamily: Object.fromEntries(Object.entries(byFamily).map(([id, entry]) => [id, summary(entry)])),
+    heldCombination: summary(heldCombination), otherInputs: summary(otherInputs)};
+}
 
 function submit(publicPath, forecastPath, output) {
   const bytes = readFileSync(publicPath, "utf8");
@@ -26,7 +50,7 @@ function submit(publicPath, forecastPath, output) {
   assert.deepEqual(Object.keys(forecasts), arms);
   assert.equal(searchGroups.length, size.search);
   assert.equal(new Set(searchGroups).size, size.search);
-  assert.deepEqual(support, {totalGroups: 8, knownGroups: 6});
+  const {totalGroups, knownGroups} = support;
   const stateRows = new Map(states.map((state, i) => [state, i]));
   const predictions = Object.fromEntries(arms.map(id => [id, []]));
   const admission = [];
@@ -36,7 +60,7 @@ function submit(publicPath, forecastPath, output) {
       assert(x.length === 9 && x.every(category => category === 2 || category === 3), "complete public scope");
       const i = stateRows.get(stateOf(x));
       assert(i !== undefined, "forecast missing for a public input");
-      admission.push({id, ...support, completeScope: true});
+      admission.push({id, totalGroups, knownGroups, completeScope: true});
       for (const arm of arms) predictions[arm].push({id, p: forecasts[arm][i]});
       return {id, baseline: forecasts.unit[i]};
     });
@@ -63,6 +87,8 @@ function rehearse(forecastPath, checkPath) {
     return JSON.parse(call.stdout);
   }
   try {
+    const archived = read(forecastPath);
+    assert.deepEqual(archived.support, {totalGroups: 8, knownGroups: 6});
     const {publicDigest, commitment} = prepare(evaluator, publicPath, i => sha(`rtm/m4-gold-rehearsal/124/${i}`));
     const published = run("./m4-gold-learned.mjs", ["submit", publicPath, forecastPath, submission]);
     assert.equal(published.publicDigest, publicDigest);
@@ -81,7 +107,8 @@ function rehearse(forecastPath, checkPath) {
     const median = key => paired.map(row => BigInt(row[key])).sort((a, b) => a < b ? -1 : Number(a > b))[1];
     const keepB = 100n * median("gainVsUnit") >= denominator && 100n * median("gainVsA") >= denominator
       && paired.filter(row => row.certified).length >= 2;
-    const report = {run: "124", ...published, commitment, confidence, keepB, paired, receipt};
+    const report = {run: "124", ...published, commitment, confidence, keepB, paired, receipt,
+      postHocPopulation: populationGaps(archived)};
     const output = JSON.stringify(report, null, 2) + "\n";
     if (checkPath) assert.equal(output, readFileSync(checkPath, "utf8"));
     else process.stdout.write(output);
