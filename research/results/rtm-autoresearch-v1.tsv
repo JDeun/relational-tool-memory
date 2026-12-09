@@ -95,3 +95,4 @@ run	commit	task	brier	candidate_limit	status	description
 122	958daf8	m4_gold_handoff_rehearsal	0.6516597913		discard	Full-size public handoff scores 262144 queries once; the analytic positive control accepts all, with 8.503 percent error above the prespecified two-comparison certificate boundary
 123	0c9b1e2	m4_selective_confidence	0.6522395147		keep	Fresh public reset cohort preserves exact Brier gain; the predeclared 90 percent action threshold certifies with 82.91 percent coverage and 5.69 percent conditional error
 124	3c7455a	m4_learned_final_families	-0.0942146675		discard	Fresh public final families show negative Brier gain for all learned A/B seeds against the unit interaction control; only the control passes the common risk gate
+125	8e19e9a	m4_unit_prior_residual	0.0007674389		discard	Shared unit prior removes the large final-family deficit; B gains fall short and the matched episodic-only control reproduces the acceptance and error counts

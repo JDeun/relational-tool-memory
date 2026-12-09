@@ -50,3 +50,5 @@ node research/runtime/m4-gold-handoff.mjs score PRIVATE_DIR PUBLIC_MANIFEST SUBM
 node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --verify research/results/rtm-autoresearch-091.json --export-forecasts FORECASTS
 node research/runtime/m4-gold-learned.mjs submit PUBLIC_MANIFEST FORECASTS SUBMISSION
 ```
+
+조건부 사전분포를 사용하는 공개 비교 125는 `m4-full-observed.mjs cpu --unit-prior --export-forecasts FORECASTS`로 같은 형식의 예측을 만든다. `submit`은 사전 등록한 여덟 비교를 읽고 동일한 0.90 행동 신뢰도 기준을 적용한다. [공개 잔차 비교 125](autoresearch-cycle-v1.md#단위-교호항을-조건부-사전분포로-둔-잔차-학습)
