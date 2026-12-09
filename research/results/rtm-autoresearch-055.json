@@ -1,0 +1,639 @@
+{
+  "run": "055",
+  "python": "3.13.13",
+  "trainingDigest": "c3a86ac1a49736853726ed4b25e5f454699e695ffecbea172284628c71bee5c9",
+  "selectedMask": 1,
+  "writerCalls": 240,
+  "readerCalls": 272,
+  "scopeReceipts": 64,
+  "unchangedPayloads": 32,
+  "changedOutcomes": 16,
+  "results": {
+    "payloadOnly": {
+      "brier": 0.866611570247934,
+      "hold": 0,
+      "wrongAction": 16
+    },
+    "boundStale": {
+      "brier": 0.25603305785123975,
+      "hold": 32,
+      "wrongAction": 0
+    },
+    "boundFresh": {
+      "brier": 0.01206611570247933,
+      "hold": 0,
+      "wrongAction": 0
+    }
+  },
+  "keep": true,
+  "records": [
+    {
+      "id": "contract-0",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-1",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 0,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-2",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-3",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 0,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      }
+    },
+    {
+      "id": "contract-4",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-5",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 0,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-6",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-7",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 0,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      }
+    },
+    {
+      "id": "contract-8",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-9",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 0,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-10",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-11",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 0,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      }
+    },
+    {
+      "id": "contract-12",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-13",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 0,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-14",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-15",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 0,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      }
+    },
+    {
+      "id": "contract-16",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-17",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 0,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-18",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-19",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 0,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      }
+    },
+    {
+      "id": "contract-20",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-21",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 0,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-22",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-23",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 0,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      }
+    },
+    {
+      "id": "contract-24",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-25",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 0,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-26",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-27",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 0,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      }
+    },
+    {
+      "id": "contract-28",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-29",
+      "oldReader": "csv/quote-none/backslash",
+      "newReader": "csv/quote-none/no-escape",
+      "oldOutcome": 0,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-30",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 1,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.9272727272727272,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.9545454545454546,
+        "action": "SKIP"
+      }
+    },
+    {
+      "id": "contract-31",
+      "oldReader": "csv/quote-none/no-escape",
+      "newReader": "csv/quote-none/backslash",
+      "oldOutcome": 1,
+      "outcome": 0,
+      "payloadOnly": {
+        "p": 0.9,
+        "action": "SKIP"
+      },
+      "boundStale": {
+        "p": 0.4727272727272727,
+        "action": "HOLD"
+      },
+      "boundFresh": {
+        "p": 0.045454545454545414,
+        "action": "PROCEED"
+      }
+    }
+  ]
+}

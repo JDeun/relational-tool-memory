@@ -24,3 +24,5 @@ run	commit	task	brier	candidate_limit	status	description
 051	6ace783	qwen_scope_report			discard	Verified-state prompt 16/32 exact; both proceed classes 0/16
 052	95fe65f	gemma_scope_report			keep	32/32 exact in both formats, zero stale proceeds, two-field report only
 053	55ebe05	scoped_decision_replay			diagnostic	Two verified histories; ten exact replay decisions through correction and retraction
+054	2c0e419	csv_scope_transfer	0.01206611570247933		keep	Actual CSV; distinct escape contract Brier 0.82; keep within declared scope
+055	4d767fc	csv_contract_replay	0.01206611570247933		keep	Identical payloads; changed parser settings alter 16 outcomes; current proof gives no hard errors

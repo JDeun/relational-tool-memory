@@ -1,0 +1,1948 @@
+{
+  "run": "054",
+  "python": "3.13.13",
+  "trainingDigest": "c3a86ac1a49736853726ed4b25e5f454699e695ffecbea172284628c71bee5c9",
+  "trainingEnvironments": 48,
+  "quoteBranchTraining": 8,
+  "writerCalls": 288,
+  "readerCalls": 288,
+  "scopeProbes": 96,
+  "selectedMasks": {
+    "pooled": 1,
+    "regular": 1
+  },
+  "quoteRisk": 0.9,
+  "keep": true,
+  "heldout": {
+    "records": [
+      {
+        "id": "test-0",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.4090909090909091,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9545454545454546,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-1",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.5909090909090909,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.045454545454545414,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-2",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-3",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-4",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.4090909090909091,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9545454545454546,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-5",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.5909090909090909,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.045454545454545414,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-6",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-7",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-8",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.4090909090909091,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9545454545454546,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-9",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.5909090909090909,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.045454545454545414,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-10",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-11",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-12",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.4090909090909091,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9545454545454546,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-13",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.5909090909090909,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.045454545454545414,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-14",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-15",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-16",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.4090909090909091,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9545454545454546,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-17",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.5909090909090909,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.045454545454545414,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-18",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-19",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-20",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.4090909090909091,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9545454545454546,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-21",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.5909090909090909,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.045454545454545414,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-22",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-23",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-24",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.4090909090909091,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9545454545454546,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-25",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.5909090909090909,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.045454545454545414,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-26",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-27",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-28",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.4090909090909091,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9545454545454546,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-29",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": false,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.5909090909090909,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.045454545454545414,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-30",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "test-31",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      }
+    ],
+    "scores": {
+      "pooled": {
+        "correctedBrier": 0.49999999999999994,
+        "corruptedBrier": [
+          0.5,
+          0.5
+        ],
+        "correctionGain": 5.551115123125783e-17
+      },
+      "scoped_ordered": {
+        "correctedBrier": 0.3769513314967859,
+        "corruptedBrier": [
+          0.5,
+          0.5
+        ],
+        "correctionGain": 0.12304866850321411
+      },
+      "scoped_relation": {
+        "correctedBrier": 0.01206611570247933,
+        "corruptedBrier": [
+          0.2599999999999999,
+          0.2599999999999999
+        ],
+        "correctionGain": 0.24793388429752056
+      }
+    }
+  },
+  "shifted": {
+    "records": [
+      {
+        "id": "escaped-0",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "escaped-1",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "escaped-2",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "escaped-3",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "escaped-4",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "escaped-5",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "escaped-6",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "escaped-7",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "escaped-8",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "escaped-9",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "escaped-10",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "escaped-11",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "escaped-12",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "escaped-13",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "escaped-14",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "outcome": 1,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.8076923076923077,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "escaped-15",
+        "query": 3,
+        "rows": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "outcome": 0,
+        "quotePresent": true,
+        "forecast": {
+          "pooled": {
+            "clean": 0.038461538461538436,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_ordered": {
+            "clean": 0.8333333333333334,
+            "corrupted": [
+              0.5,
+              0.5
+            ]
+          },
+          "scoped_relation": {
+            "clean": 0.9,
+            "corrupted": [
+              0.9,
+              0.9
+            ]
+          }
+        }
+      }
+    ],
+    "scores": {
+      "pooled": {
+        "correctedBrier": 0.03846153846153846,
+        "corruptedBrier": [
+          0.5,
+          0.5
+        ],
+        "correctionGain": 0.46153846153846156
+      },
+      "scoped_ordered": {
+        "correctedBrier": 0.7222222222222223,
+        "corruptedBrier": [
+          0.5,
+          0.5
+        ],
+        "correctionGain": -0.22222222222222232
+      },
+      "scoped_relation": {
+        "correctedBrier": 0.8200000000000001,
+        "corruptedBrier": [
+          0.8200000000000001,
+          0.8200000000000001
+        ],
+        "correctionGain": 0
+      }
+    }
+  }
+}

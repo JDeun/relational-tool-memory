@@ -344,3 +344,32 @@ python3 research/runtime/local-gemma-scope-report.py
 python3 research/runtime/qwen-scope-report.py
 node research/autoresearch/scoped-decision-replay.mjs
 ```
+
+## 실제 CSV 파서의 새 옵션 조합
+
+합성 레코드를 Python CSV writer로 직렬화하고 reader가 전체 행을 복원했는지 채점했다. 학습 환경 48개에서는 쉼표와 세미콜론, 인용 처리의 조합 중 세 가지를 보았다. 별도 환경 32개에서는 학습에 없던 `세미콜론 + 인용 처리 비활성`을 질의했다. 범위 검사는 직렬화된 질의에 인용 부호가 있는지만 확인했다. 인용 부호가 있는데 인용을 끈 분기에서는 별도 실패 빈도를 사용했다. 나머지에서는 지원 결과를 질의 구분자에 맞춰 정규화했다.
+
+| 모델 | 보류 조합 Brier | 지원 한 건 정정의 평균 이득 | escape 계약 변경 Brier |
+| --- | ---: | ---: | ---: |
+| 범위를 나누지 않은 관계 모형 | 0.5000 | 0.0000 | 0.0385 |
+| 범위를 나눈 원시 순서 표 | 0.3770 | 0.1230 | 0.7222 |
+| 범위를 나눈 정규화 모형 | 0.0121 | 0.2479 | 0.8200 |
+
+두 관계 모형이 같은 구분자 규칙을 골랐으므로, 원래 계약에서의 이득은 인용 비호환 분기를 별도 빈도로 처리한 데서 나왔다. writer가 인용을 쓰는 대신 백슬래시로 문자를 보호하고 reader가 이를 해석하는 설정에서는 인용 부호 존재만으로 비호환을 판단할 수 없다. 같은 입력 특징의 의미가 직렬화 계약에 따라 달라졌다. [054 사전 등록](../research-history/autoresearch-program.md#실행-054--실제-csv-구분자와-인용-정책-조합) · [원시 결과](../research/results/rtm-autoresearch-054.json) · [Python CSV 계약](https://docs.python.org/3/library/csv.html)
+
+## 동일한 CSV 바이트와 새 파서 설정
+
+새 환경 32개에서 질의 바이트를 고정하고 reader가 백슬래시를 처리하는지만 바꿨다. 실제 복원 결과가 16건에서 달라졌다. 시험 증명에는 바이트 해시와 writer·reader 계약을 모두 포함했다.
+
+| 사용한 증명 | Brier | 보류 | 확정 오류 |
+| --- | ---: | ---: | ---: |
+| 바이트만 같은 이전 증명 | 0.866612 | 0 | 16 |
+| 이전 계약의 증명을 거부 | 0.256033 | 32 | 0 |
+| 현재 계약의 새 증명 | 0.012066 | 0 | 0 |
+
+보류 시 점수만 계산하기 위해 두 설정의 실패 확률에 같은 가중치를 주었다. 실제 판정은 보류했다. 새 증명이 도착한 뒤에는 학습 표를 바꾸지 않고 현재 설정에 해당하는 관계 예측이나 별도 빈도를 사용했다. 이 진단에서 32비트 워드에 사용했던 입력·계약 결합 원리는 CSV에서도 적용됐다. [055 사전 등록](../research-history/autoresearch-program.md#실행-055--같은-csv-바이트에서-변경된-파서-계약의-증명) · [원시 결과](../research/results/rtm-autoresearch-055.json)
+
+```sh
+node research/autoresearch/csv-transfer.mjs
+node research/autoresearch/csv-contract-replay.mjs
+```
