@@ -41,6 +41,7 @@ def tool_results(group, requested):
 def main():
     torch.set_num_threads(4)
     model, tokenizer = load_checkpoint()
+
     def tokens(text):
         return tokenizer(text, add_special_tokens=False, return_tensors="pt").input_ids
 
@@ -94,9 +95,11 @@ def main():
         assert all(param.grad is not None and torch.isfinite(param.grad).all() for param in bridge.parameters())
         optimizer.step()
         with torch.no_grad():
-            norm = bridge.projection.norm()
-            bridge.projection.mul_(torch.clamp(PROJECTION_CAP / norm, max=1.0))
-            assert bridge.projection.norm().item() <= PROJECTION_CAP + 1e-7
+            # Keep the FP32 product just inside the cap when the FP64 norm is at the boundary.
+            limit = PROJECTION_CAP * (1 - 4 * torch.finfo(bridge.projection.dtype).eps)
+            norm = bridge.projection.double().norm().item()
+            bridge.projection.mul_(limit / max(limit, norm))
+            assert bridge.projection.double().norm().item() <= PROJECTION_CAP
         trajectory.append({"step": step + 1, **{key: mean(row[key] for row in values) for key in values[0]}})
 
     def probability(logits):
@@ -145,7 +148,7 @@ def main():
         "torch": torch.__version__, "adam_steps": STEPS, "adam_lr": LR,
         "train_forward_calls": train_calls, "train_backward_calls": train_calls,
         "frozen_teacher_forward_calls": len(train), "evaluation_forward_calls": len(TEST) * 5,
-        "projection_norm": bridge.projection.norm().item(), "training": trajectory,
+        "projection_norm": bridge.projection.double().norm().item(), "training": trajectory,
         "mean_brier": scores, "mean_answer_mass": {key: mean(row[key]["answer_mass"] for row in measured) for key in policies},
         "correction_brier_gain": correction, "unrelated_kl": unrelated_kl,
         "total_evaluation_input_tokens": {key: sum(row[key + "_tokens"] for row in measured) for key in ("bridge", "text")},
