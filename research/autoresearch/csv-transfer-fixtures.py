@@ -73,6 +73,22 @@ def main():
         print(json.dumps({"python": platform.python_version(), "examples": examples, "readerCalls": DECODE_CALLS}))
         return
     training = [episode("train", i, i % 3, i // 3 % 2, i // 6 % 2 == 1) for i in range(48)]
+    if sys.argv[1:] == ["worker-settings"]:
+        cases = []
+        for index in range(16):
+            mode = index % 2
+            name = f"worker-{index}"
+            support = []
+            for job in range(11):
+                flags = job % 2
+                rows = records(f"{name}-job-{job}", False)
+                source = encode(rows, mode, False)
+                support.append({"x": flags, "normal": decode_failure(source, rows, flags, False),
+                                "drifted": decode_failure(source, rows, flags ^ 1, False)})
+            outcome, _ = trial(f"{name}-target", 3, mode, False, False)
+            cases.append({"query": 3, "support": support, "outcome": outcome})
+        print(json.dumps({"training": training, "cases": cases, "readerCalls": DECODE_CALLS}))
+        return
     if sys.argv[1:] == ["contract-pairs"]:
         pairs = []
         for index in range(32):

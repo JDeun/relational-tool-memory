@@ -1,0 +1,100 @@
+{
+  "run": "061",
+  "settingDrift": 0.125,
+  "layouts": {
+    "shared": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      3
+    ],
+    "separate": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "cases": 16,
+      "readerCalls": 512,
+      "shared": {
+        "settings": 4,
+        "assignments": 16,
+        "before": {
+          "perExecution": 0.2499798971219244,
+          "perRevision": 0.04977518734388004
+        },
+        "afterFaultRepair": {
+          "firstExecution": 1.992153008909359,
+          "withInvalidation": 0.02448929472455994,
+          "perRevision": 0.02448929472455994
+        }
+      },
+      "separate": {
+        "settings": 11,
+        "assignments": 2048,
+        "before": {
+          "perExecution": 0.0017796692193240637,
+          "perRevision": 0.0017796692193240637
+        },
+        "afterFaultRepair": {
+          "firstExecution": 0.0009231628063134937,
+          "withInvalidation": 0.0009231628063134937,
+          "perRevision": 0.0009231628063134937
+        }
+      },
+      "keep": true
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "cases": 16,
+      "readerCalls": 512,
+      "shared": {
+        "settings": 4,
+        "assignments": 16,
+        "before": {
+          "perExecution": 0.24997989712192437,
+          "perRevision": 0.04977518734388004
+        },
+        "afterFaultRepair": {
+          "firstExecution": 1.9921530089093593,
+          "withInvalidation": 0.02448929472455994,
+          "perRevision": 0.02448929472455994
+        }
+      },
+      "separate": {
+        "settings": 11,
+        "assignments": 2048,
+        "before": {
+          "perExecution": 0.0017796692193240637,
+          "perRevision": 0.0017796692193240637
+        },
+        "afterFaultRepair": {
+          "firstExecution": 0.0009231628063134937,
+          "withInvalidation": 0.0009231628063134937,
+          "perRevision": 0.0009231628063134937
+        }
+      },
+      "keep": true
+    }
+  ]
+}
