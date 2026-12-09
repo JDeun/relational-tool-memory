@@ -1093,3 +1093,20 @@ GitHub CI는 실제 디코더, 부트스트랩 및 저장된 현지 시간 측�
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_readout_latency.py
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_readout_latency.py --verify research/results/rtm-autoresearch-098.json
 ```
+
+## Track B 슬롯에서 관측 역할을 보존하는 판독
+
+099는 093의 학습 3,072건과 보류 질의 (1,1)를 재사용했다. Track B의 배정과 커널을 동결하고, 배정한 각 슬롯에 관측의 (채널, 방향, 결과)별 기여도 합계를 저장했다. 기존 PyTorch 쓰기와 슬롯별 결과 및 전체 질량이 일치하는지 확인했다. 두 판독은 원본 행 대신 같은 직렬화한 슬롯 합계를 받는다. 후보는 역할별 부호를 보존하고, 대조는 채널마다 두 방향을 평균한다. 각각 같은 12좌표 판독기와 최대 128회 기울기 평가를 사용했다. seed별로 학습·정정·재시도에 필요한 64개 스냅샷을 공유했고, 모두 세 활성 슬롯을 썼다.
+
+| 독립 반전율 | 역할을 보존한 슬롯 | 방향을 합친 슬롯 | 093 Track B | 094 원시 관측 판독 |
+| --- | ---: | ---: | ---: | ---: |
+| 6.25% | 0.212662 | 0.500050 | 0.501043 | 0.212672 |
+| 12.5% | 0.365279 | 0.500062 | 0.501043 | 0.365295 |
+
+표는 세 초기화의 Brier 중앙값이다. 후보는 두 반전율 모두 사전 기준을 통과했다. 초기화 11에서는 보류 질의 Brier가 1.629989와 1.360772로, 같은 과제에서 원시 관측을 사용한 094의 초기화 실패가 반복됐다. 따라서 이번 실험의 이득은 역할을 보존한 판독에 해당하며, 원시 관측 판독과의 격차는 두 조건 모두 0.00002 이하였다.
+
+첫 관측 결과를 뒤집어 새 리비전으로 게시하면 후보의 중앙 Brier가 0.526115와 0.557173으로 올랐다. 새 리비전에서 올바른 관측을 복원한 뒤에는 모든 초기화에서 원래 확률이 정확히 돌아왔다. 각 지원을 같은 의존 군집으로 재시도해 끝에 한 번씩 추가해도 확률이 정확히 유지됐다. 이전 슬롯 값과 복원된 슬롯 값을 비교하고, 현재 버전에 올바른 활성 리비전만 있는지 확인했다. 이 진단은 제한된 역할과 세 슬롯에서 쓰기 및 판독을 검증한다. 동적 구조 학습, 다른 도구 환경 및 실제 백본에서의 성능 차이는 별도다. [099 사전 등록](../research-history/autoresearch-program.md#실행-099--track-b-슬롯에서-관측-역할을-보존하는-판독) · [전체 결과](../research/results/rtm-autoresearch-099.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_role_readout.py --verify research/results/rtm-autoresearch-099.json
+```

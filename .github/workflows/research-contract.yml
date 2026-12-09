@@ -228,6 +228,8 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_physical_readout.py --verify research/results/rtm-autoresearch-097.json
       - name: Verify compact prompt comparisons and archived CPU latency summaries
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_readout_latency.py --verify research/results/rtm-autoresearch-098.json
+      - name: Refit role-preserving Track B slot readouts and replay corrections
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_role_readout.py --verify research/results/rtm-autoresearch-099.json
       - name: Compare PyTorch CPU against the frozen Node reference
         run: node research/runtime/check-parity.mjs cpu
       - name: Check which tool-memory signals identify the result

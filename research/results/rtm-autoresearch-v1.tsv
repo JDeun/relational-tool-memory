@@ -69,3 +69,4 @@ run	commit	task	brier	candidate_limit	status	description
 096	8095541	qwen_signed_channel_interaction	0.2942284671		keep	Frozen Qwen with signed interaction passes both exact Brier gates and correction checks; binary calibrated readout uses about 5.34% answer-token mass before calibration
 097	4f1d3b6	qwen_actual_decoder_readout	0.3110031444		discard	Adapter beats matched text with 8 vs 45 input tokens and exact correction on both decoders; compression fails the direct-readout noninferiority gate
 098	6e11906	qwen_compact_readout_latency	0.1021947142		discard	The paired CPU time reduction versus short text is 10.2% against a 20% gate; high-noise compression misses the compact-text quality margin
+099	69ef7af	track_b_role_preserving_slots	0.2126615036		keep	Serialized role statistics pass both median gates and retain exact correction and retry predictions; one initialization still fails and raw role readout is equally strong

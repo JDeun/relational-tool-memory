@@ -1,0 +1,475 @@
+{
+  "run": "099",
+  "trainingDigest": "78eb324e10e3c2895ea82be612e67d289e463870a4c62b5e5d1436de904c635a",
+  "keepRoleAware": true,
+  "splits": [
+    {
+      "noise": 0.0625,
+      "trackB093": 0.5010429595598411,
+      "raw094": 0.21267182674873764,
+      "runs": [
+        {
+          "seed": 11,
+          "arm": "roleAware",
+          "clean": 1.6299890022603152,
+          "dirty": 1.5422791358425225,
+          "restored": 1.6299890022603152,
+          "retry": 1.6299890022603152,
+          "repairError": 0.0,
+          "retryError": 0.0
+        },
+        {
+          "seed": 11,
+          "arm": "pooledDirections",
+          "clean": 0.5003559998173426,
+          "dirty": 0.5004484136243439,
+          "restored": 0.5003559998173426,
+          "retry": 0.5003559998173426,
+          "repairError": 0.0,
+          "retryError": 0.0
+        },
+        {
+          "seed": 23,
+          "arm": "roleAware",
+          "clean": 0.21265421101140575,
+          "dirty": 0.5222222757290973,
+          "restored": 0.21265421101140575,
+          "retry": 0.21265421101140575,
+          "repairError": 0.0,
+          "retryError": 0.0
+        },
+        {
+          "seed": 23,
+          "arm": "pooledDirections",
+          "clean": 0.5000234743902111,
+          "dirty": 0.5000236612880502,
+          "restored": 0.5000234743902111,
+          "retry": 0.5000234743902111,
+          "repairError": 0.0,
+          "retryError": 0.0
+        },
+        {
+          "seed": 47,
+          "arm": "roleAware",
+          "clean": 0.2126615036277683,
+          "dirty": 0.5261150618896764,
+          "restored": 0.2126615036277683,
+          "retry": 0.2126615036277683,
+          "repairError": 0.0,
+          "retryError": 0.0
+        },
+        {
+          "seed": 47,
+          "arm": "pooledDirections",
+          "clean": 0.5000497161978923,
+          "dirty": 0.5001421365665162,
+          "restored": 0.5000497161978923,
+          "retry": 0.5000497161978923,
+          "repairError": 0.0,
+          "retryError": 0.0
+        }
+      ],
+      "roleAware": {
+        "clean": 0.2126615036277683,
+        "dirty": 0.5261150618896764,
+        "restored": 0.2126615036277683,
+        "retry": 0.2126615036277683
+      },
+      "pooledDirections": {
+        "clean": 0.5000497161978923,
+        "dirty": 0.5001421365665162,
+        "restored": 0.5000497161978923,
+        "retry": 0.5000497161978923
+      }
+    },
+    {
+      "noise": 0.125,
+      "trackB093": 0.5010429675896848,
+      "raw094": 0.36529498601336297,
+      "runs": [
+        {
+          "seed": 11,
+          "arm": "roleAware",
+          "clean": 1.3607715932000275,
+          "dirty": 1.2911385206400354,
+          "restored": 1.3607715932000275,
+          "retry": 1.3607715932000275,
+          "repairError": 0.0,
+          "retryError": 0.0
+        },
+        {
+          "seed": 11,
+          "arm": "pooledDirections",
+          "clean": 0.5003680938678193,
+          "dirty": 0.5004358167939298,
+          "restored": 0.5003680938678193,
+          "retry": 0.5003680938678193,
+          "repairError": 0.0,
+          "retryError": 0.0
+        },
+        {
+          "seed": 23,
+          "arm": "roleAware",
+          "clean": 0.36527881542271545,
+          "dirty": 0.5548692304790884,
+          "restored": 0.36527881542271545,
+          "retry": 0.36527881542271545,
+          "repairError": 0.0,
+          "retryError": 0.0
+        },
+        {
+          "seed": 23,
+          "arm": "pooledDirections",
+          "clean": 0.5000234935132191,
+          "dirty": 0.5000236251623329,
+          "restored": 0.5000234935132191,
+          "retry": 0.5000234935132191,
+          "repairError": 0.0,
+          "retryError": 0.0
+        },
+        {
+          "seed": 47,
+          "arm": "roleAware",
+          "clean": 0.3651121669388397,
+          "dirty": 0.557172808649921,
+          "restored": 0.3651121669388397,
+          "retry": 0.3651121669388397,
+          "repairError": 0.0,
+          "retryError": 0.0
+        },
+        {
+          "seed": 47,
+          "arm": "pooledDirections",
+          "clean": 0.5000622027674521,
+          "dirty": 0.5001300667444376,
+          "restored": 0.5000622027674521,
+          "retry": 0.5000622027674521,
+          "repairError": 0.0,
+          "retryError": 0.0
+        }
+      ],
+      "roleAware": {
+        "clean": 0.36527881542271545,
+        "dirty": 0.557172808649921,
+        "restored": 0.36527881542271545,
+        "retry": 0.36527881542271545
+      },
+      "pooledDirections": {
+        "clean": 0.5000622027674521,
+        "dirty": 0.5001300667444376,
+        "restored": 0.5000622027674521,
+        "retry": 0.5000622027674521
+      }
+    }
+  ],
+  "structures": [
+    {
+      "seed": 11,
+      "writes": 64,
+      "slots": {
+        "clean": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "dirty": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "restored": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "retry": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "seed": 23,
+      "writes": 64,
+      "slots": {
+        "clean": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "dirty": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "restored": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "retry": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "seed": 47,
+      "writes": 64,
+      "slots": {
+        "clean": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "dirty": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "restored": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "retry": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "training": [
+    {
+      "seed": 11,
+      "arm": "roleAware",
+      "cap": 5504,
+      "forward": 189,
+      "gradient": 128,
+      "spent": 445,
+      "steps": 128,
+      "terminal": "budget_exhausted",
+      "initial": 0.6948470677977314,
+      "trained": 0.483003374604011
+    },
+    {
+      "seed": 11,
+      "arm": "pooledDirections",
+      "cap": 5504,
+      "forward": 130,
+      "gradient": 128,
+      "spent": 386,
+      "steps": 128,
+      "terminal": "budget_exhausted",
+      "initial": 0.6949118070378928,
+      "trained": 0.6922574475993203
+    },
+    {
+      "seed": 23,
+      "arm": "roleAware",
+      "cap": 5504,
+      "forward": 130,
+      "gradient": 128,
+      "spent": 386,
+      "steps": 128,
+      "terminal": "budget_exhausted",
+      "initial": 0.6908595726606683,
+      "trained": 0.35391182013428835
+    },
+    {
+      "seed": 23,
+      "arm": "pooledDirections",
+      "cap": 5504,
+      "forward": 130,
+      "gradient": 128,
+      "spent": 386,
+      "steps": 128,
+      "terminal": "budget_exhausted",
+      "initial": 0.6954089993094333,
+      "trained": 0.6923693466627897
+    },
+    {
+      "seed": 47,
+      "arm": "roleAware",
+      "cap": 5504,
+      "forward": 130,
+      "gradient": 128,
+      "spent": 386,
+      "steps": 128,
+      "terminal": "budget_exhausted",
+      "initial": 0.6933376224479213,
+      "trained": 0.35391012642978564
+    },
+    {
+      "seed": 47,
+      "arm": "pooledDirections",
+      "cap": 5504,
+      "forward": 130,
+      "gradient": 128,
+      "spent": 386,
+      "steps": 128,
+      "terminal": "budget_exhausted",
+      "initial": 0.6935809459951452,
+      "trained": 0.6934370969767719
+    }
+  ]
+}
