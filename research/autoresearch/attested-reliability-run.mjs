@@ -30,7 +30,7 @@ function tally(counts, decision, outcome) {
   if ((decision.action === "SKIP" ? 1 : 0) !== outcome) counts.wrong++;
 }
 
-function evaluate({family, readerCalls, cases}, root) {
+function evaluate({family, readerCalls, cases}, root, evidenceRows) {
   const path = join(root, `${family}.sqlite`);
   const open = () => openReliabilityPublication(path, keys.publicKey, {pairRates, lastRate});
   const publication = open();
@@ -95,6 +95,7 @@ function evaluate({family, readerCalls, cases}, root) {
       }
       const fresh = publication.publish(plan, generation);
       assert(Math.abs(fresh.decision.failProbability - reference(codes, lastBit, false)) <= 1e-12);
+      if (evidenceRows) evidenceRows.push({family, batch, outcome, previous: old.observed, corrected: fresh.observed});
       tally(counts.corrected, fresh.decision, outcome);
       counts.changedDecision += Number(old.decision.action !== fresh.decision.action);
       counts.sameEvidence++;
@@ -143,11 +144,13 @@ function evaluate({family, readerCalls, cases}, root) {
 }
 
 const started = performance.now();
+assert(process.argv.length === 2 || (process.argv.length === 3 && process.argv[2] === "--evidence"));
+const evidenceRows = process.argv[2] === "--evidence" ? [] : null;
 const root = mkdtempSync(join(tmpdir(), "rtm-attested-reliability-"));
 try {
-  const report = {run: "083", families: workerFixtures("worker-probes").map(row => evaluate(row, root))};
+  const report = {run: "083", families: workerFixtures("worker-probes").map(row => evaluate(row, root, evidenceRows))};
   assert(performance.now() - started <= 120_000);
-  console.log(JSON.stringify(report, null, 2));
+  console.log(JSON.stringify(evidenceRows ? {report, evidence: evidenceRows} : report, null, 2));
 } finally {
   rmSync(root, {recursive: true, force: true});
 }

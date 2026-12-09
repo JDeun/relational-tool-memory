@@ -8,10 +8,9 @@ from statistics import mean
 from time import monotonic
 
 import torch
-from torch.nn.functional import binary_cross_entropy_with_logits, cross_entropy
 
 from paired_exchangeability import SOURCE, STATES, evaluate
-from qwen_bridge import MODEL, REVISION, QwenBridge, load_checkpoint
+from qwen_bridge import MODEL, REVISION, fit_affine, fit_memory_bridge, load_checkpoint
 
 
 PROMPT = "Will the restored record fail? Answer:"
@@ -63,25 +62,6 @@ def metrics(probabilities, rows):
     }
 
 
-def fit_affine(logits, rows):
-    x = torch.tensor(logits, dtype=torch.float64)
-    y = torch.tensor([row["target"] for row in rows], dtype=torch.float64)
-    coeff = torch.zeros(2, dtype=torch.float64, requires_grad=True)
-    optimizer = torch.optim.LBFGS([coeff], max_iter=32, line_search_fn="strong_wolfe")
-
-    def objective():
-        optimizer.zero_grad()
-        scale = coeff[0].clamp(-4, 5).exp()
-        loss = binary_cross_entropy_with_logits(x * scale + coeff[1], y) + 0.001 * coeff.square().sum()
-        loss.backward()
-        return loss
-
-    optimizer.step(objective)
-    scale, bias = coeff[0].clamp(-4, 5).exp().item(), coeff[1].item()
-    assert math.isfinite(scale) and scale > 0 and math.isfinite(bias)
-    return {"scale": scale, "bias": bias}
-
-
 def roc_auc(logits, rows):
     positive = [score for score, row in zip(logits, rows) if row["target"]]
     negative = [score for score, row in zip(logits, rows) if not row["target"]]
@@ -89,25 +69,9 @@ def roc_auc(logits, rows):
 
 
 def fit_bridge(model, prefix, answer_ids, train, corrected):
-    bridge = QwenBridge()
-    parameters = sum(p.numel() for p in bridge.parameters() if p.requires_grad)
-    assert parameters == 66625
-    optimizer = torch.optim.Adam(bridge.parameters(), lr=0.002)
     memory = features(train, corrected)
     labels = torch.tensor([row["target"] for row in train])
-    trajectory = []
-    for start in range(0, len(train), BATCH):
-        stop = start + BATCH
-        optimizer.zero_grad(set_to_none=True)
-        logits = bridge.logits(model, prefix.repeat(BATCH, 1), memory[start:stop])[:, answer_ids]
-        loss = cross_entropy(logits, labels[start:stop])
-        loss.backward()
-        assert all(p.grad is not None and torch.isfinite(p.grad).all().item() for p in bridge.parameters())
-        optimizer.step()
-        bridge.project()
-        trajectory.append(loss.item())
-    return bridge, {"parameters": parameters, "training_forwards": STEPS, "backwards": STEPS,
-                    "train_loss": trajectory, "projection_norm": bridge.projection.double().norm().item()}
+    return fit_memory_bridge(model, prefix, answer_ids, memory, labels, BATCH)
 
 
 def exchangeability(model, prefix, answer_ids, payload, train, calibration, computed_at):
@@ -203,7 +167,9 @@ def main():
         calibrated = source["direct_errors"]["calibrated"]
         bounded = source["direct_errors"]["bound"]
     else:
-        maps = None if calibration is None else {name: fit_affine(values[-1], calibration) for name, values in odds.items()}
+        maps = None if calibration is None else {
+            name: fit_affine(values[-1], [row["target"] for row in calibration]) for name, values in odds.items()
+        }
         calibrated = fit_direct(train if calibration is None else [*train, *calibration])
         bound = data["residualBound"]
         setting_and_option = data["settingRate"] + data["localRate"] - 2 * data["settingRate"] * data["localRate"]

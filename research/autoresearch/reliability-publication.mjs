@@ -77,13 +77,13 @@ export function openReliabilityPublication(path, trustKey, {pairRates, lastRate}
         const failProbability = p1 / (p0 + p1);
         const action = failProbability <= 0.1 ? "PROCEED" : failProbability >= 0.9 ? "SKIP" : "HOLD";
         const decision = {action, failProbability};
-        if (action === "HOLD") return {status: "HOLD", reason: "RISK", decision};
+        if (action === "HOLD") return {status: "HOLD", reason: "RISK", decision, observed};
         const record = {generation: expectedGeneration, mapping, decision, observed,
           receipts: [...plan.groups.flatMap(group => group.receipts), plan.last.receipt]};
         const old = lookup(plan.batch, expectedGeneration);
-        if (old) return canonical(old) === canonical(record) ? {status: "EXISTING", decision} : {status: "HOLD", reason: "CONFLICT"};
+        if (old) return canonical(old) === canonical(record) ? {status: "EXISTING", decision, observed} : {status: "HOLD", reason: "CONFLICT"};
         insert.run(plan.batch, expectedGeneration, canonical(record));
-        return {status: "PUBLISHED", decision};
+        return {status: "PUBLISHED", decision, observed};
       });
     },
     historical: lookup,
