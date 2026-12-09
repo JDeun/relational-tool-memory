@@ -8,6 +8,24 @@
 2. 태그의 Node 참조를 같은 Node 버전에 실행한다. PyTorch port에 동일한 가중치·에피소드·slot을 넣고 p와 상태를 비교한다. 확률 최대 절대 오차 1e-5, standalone float64 상태 최대 절대 오차 1e-8, 정수화한 채택 판정과 기권 일치가 기준이다. 불일치 입력·버전·dtype을 기록하고 실험을 중단한다.
 3. immutable 유한 데이터와 단계별 비용 manifest를 등록한다. 데이터 생성은 CPU 참조로 재현한다. B는 참조 CPU에서 생성해 고정한 train partition을 읽는다. 복구된 원본을 재사용할 때 입력 digest가 다르면 별도 실행으로 등록한다.
 
+### 장비 없이 실행하는 참조 일치 검사
+
+PyTorch가 설치된 환경에서 아래 명령으로 검증한다. 기본 Python은 `python3`이며 `PYTHON`으로 실행 환경의 경로를 지정할 수 있다.
+
+```sh
+node research/runtime/check-parity.mjs cpu
+```
+
+Node 참조가 동결 가중치, 관측의 정규 가중치와 B의 슬롯 멤버십을 만든다. 같은 입력에서 PyTorch가 A/B의 순전파와 역전파를 실행한다. 관측 정정, 결측, 어휘 밖 입력, 빈 근거를 포함해 확률, 기억 상태, 손실, 전체 gradient, 정수 채택·기권 판정을 대조한다. B의 구조 선택과 정확한 최종 평가는 Node 참조를 사용한다. [Mac 검증 결과](../research/results/rtm-pytorch-cpu-v1.json)
+
+GB10 로그인 뒤 CUDA가 포함된 동일 실험 환경에서 다음 순서로 실행한다. 최초 점검에서 float64 행렬곱을 CPU와 대조하고 FP32·BF16 역전파를 확인한다. 이어서 같은 RTM 검증을 CUDA로 실행한다.
+
+```sh
+nvidia-smi --query-gpu=name,driver_version --format=csv
+python3 research/runtime/check-cuda.py
+node research/runtime/check-parity.mjs cuda
+```
+
 ## 2. M4의 최초 고정 환경
 
 논리 공개 필드의 사전은 operation convert/translate, input unit m/kg, output unit cm/g, protocol rpc/http, schema scalar/vector, auth valid/invalid, network online/offline, input band small/large, action shape one/two다. 이름 ID는 기능과 무관하게 새로 생성하고 입력 feature에는 제공하지 않는다. 두 값의 index를 각각 0, 1이라 한다.
