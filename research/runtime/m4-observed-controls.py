@@ -21,6 +21,11 @@ CLASSES = 5
 METHODS = ("additive", "unit_pair", "all_pairs")
 
 
+def state_index(x):
+    assert len(x) == 9 and all(type(value) is int and value in (2, 3) for value in x)
+    return sum((value - 2) << (8 - i) for i, value in enumerate(x))
+
+
 def read_observed(stream):
     counts = {family: [[0] * (CLASSES + 1) for _ in range(STATES)] for split in FAMILIES.values() for family in split}
     seen = set()
@@ -48,12 +53,11 @@ def read_observed(stream):
         for row in rows:
             assert row.keys() == {"x", "y"}
             x, y = row["x"], row["y"]
-            assert len(x) == 9 and all(type(value) is int and value in (2, 3) for value in x)
             assert x[5:7] == shared
             assert y is None or type(y) is int and 0 <= y < CLASSES
             if split == "train":
                 assert (x[4], x[7], x[8]) != (2, 3, 3)
-            key = sum((value - 2) << (8 - i) for i, value in enumerate(x))
+            key = state_index(x)
             assert key >> 5 == family
             counts[family][key][CLASSES if y is None else y] += 1
     assert all(n == RESETS for n in indices.values()) and len(seen) == 2 * RESETS
@@ -78,7 +82,7 @@ def fit(design, rows):
     prior = 0.01 + 0.95 * counts / counts.sum()
     observed = known.sum()
     assert observed > 0
-    weights = torch.zeros((len(METHODS), design.shape[-1], CLASSES), dtype=torch.float64, requires_grad=True)
+    weights = torch.zeros((len(design), design.shape[-1], CLASSES), dtype=torch.float64, requires_grad=True)
 
     def predictions():
         return 0.99 * (design @ weights + prior.log()).softmax(dim=-1) + 0.01 * prior
@@ -147,12 +151,32 @@ def run(stream):
             "keep_unit_pair": gain >= 0.01 and search_penalty <= 0.02}
 
 
+def predict_unit(payload):
+    torch.set_num_threads(4)
+    assert payload.keys() == {"train", "queries"}
+    assert len(payload["train"]) == 40 and len(payload["queries"]) == 256
+    counts = torch.zeros((STATES, CLASSES + 1), dtype=torch.float64)
+    for row in payload["train"]:
+        assert row.keys() == {"x", "y"}
+        y = row["y"]
+        assert y is None or type(y) is int and 0 <= y < CLASSES
+        counts[state_index(row["x"]), CLASSES if y is None else y] += 1
+    prior, unit = fit(features()[1:2], counts)
+    assert prior.shape == unit.shape == (STATES, CLASSES)
+    return {"predictions": unit[[state_index(x) for x in payload["queries"]]].tolist(),
+            "allocated_parameters": 46 * CLASSES, "steps": STEPS}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--verify", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--verify", type=Path)
+    mode.add_argument("--pilot-predict", action="store_true")
     args = parser.parse_args()
-    report = run(sys.stdin.buffer)
-    if args.verify:
+    if args.pilot_predict:
+        print(json.dumps(predict_unit(json.load(sys.stdin))))
+    elif args.verify:
+        report = run(sys.stdin.buffer)
         assert rounded(report) == rounded(json.loads(args.verify.read_text()))
     else:
-        print(json.dumps(report, indent=2))
+        print(json.dumps(run(sys.stdin.buffer), indent=2))
