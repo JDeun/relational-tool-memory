@@ -1,22 +1,14 @@
 import assert from "node:assert/strict";
-import {spawnSync} from "node:child_process";
-import {fileURLToPath} from "node:url";
+import {csvFixtures, isQuoteBranch, scopedCsv} from "./csv-relation.mjs";
 import {digest} from "./word-codec-fixtures.mjs";
 import {fit} from "./model.mjs";
 
-const path = fileURLToPath(new URL("./csv-transfer-fixtures.py", import.meta.url));
-const result = spawnSync(process.env.PYTHON ?? "python3", [path], {encoding: "utf8"});
-if (result.error) throw result.error;
-assert.equal(result.status, 0, result.stderr);
-const {training, test, shifted, writerCalls, readerCalls, scopeProbes, python} = JSON.parse(result.stdout);
+const {training, test, shifted, writerCalls, readerCalls, scopeProbes, python} = csvFixtures();
 assert.equal(readerCalls, 3 * scopeProbes);
 assert.equal(writerCalls, readerCalls);
-const isQuoteBranch = item => item.quotePresent && Boolean(item.query & 2);
 const pooled = fit(training, 64);
-const regular = fit(training.filter(item => !isQuoteBranch(item)), 64);
-const quoteBranch = training.filter(isQuoteBranch);
+const {regular, quoteRisk, quoteBranchTraining} = scopedCsv(training);
 const mean = numbers => numbers.reduce((sum, number) => sum + number, 0) / numbers.length;
-const quoteRisk = (1 + quoteBranch.reduce((sum, item) => sum + item.outcome, 0)) / (2 + quoteBranch.length);
 const orderedKey = (item, rows) => `${Number(isQuoteBranch(item))}:${rows.map(row => row.y).join("")}`;
 const orderedTable = new Map();
 for (const item of training) {
@@ -57,6 +49,6 @@ const candidate = heldout.scores.scoped_relation;
 const keep = Math.min(heldout.scores.pooled.correctedBrier, heldout.scores.scoped_ordered.correctedBrier)
   - candidate.correctedBrier >= 0.05 && candidate.correctionGain >= 0.05;
 console.log(JSON.stringify({run: "054", python, trainingDigest: digest(training).toString("hex"),
-  trainingEnvironments: training.length, quoteBranchTraining: quoteBranch.length, writerCalls, readerCalls, scopeProbes,
+  trainingEnvironments: training.length, quoteBranchTraining, writerCalls, readerCalls, scopeProbes,
   selectedMasks: {pooled: pooled.selected, regular: regular.selected}, quoteRisk, keep,
   heldout, shifted: stress}, null, 2));
