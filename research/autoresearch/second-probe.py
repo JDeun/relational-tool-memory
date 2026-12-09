@@ -5,18 +5,11 @@ import zlib
 from fractions import Fraction
 from statistics import mean
 
+from codec_members import full_gzip, member
+
 
 CAP = 8
 KINDS = ("raw", "zlib", "single", "joined", "truncated_second")
-
-
-def member(stream):
-    reader = zlib.decompressobj(31)
-    try:
-        reader.decompress(stream)
-    except zlib.error:
-        return False, b""
-    return reader.eof, reader.unused_data
 
 
 def observe(kind, level, name):
@@ -38,11 +31,8 @@ def observe(kind, level, name):
 
     complete, rest = member(stream)
     initial = "trailing" if complete and rest else ("complete" if complete else "invalid")
-    try:
-        target = gzip.decompress(stream) == original
-    except (zlib.error, EOFError, gzip.BadGzipFile):
-        target = False
-    return {"fixture": name, "kind": kind, "first": initial, "second": member(rest)[0], "target": target}
+    return {"fixture": name, "kind": kind, "first": initial, "second": member(rest)[0],
+            "target": full_gzip(stream, original)}
 
 
 def brier(probability, target):
