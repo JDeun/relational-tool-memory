@@ -50,7 +50,7 @@ function fixture(index) {
   const stale = prediction(oldScope, p);
   const fresh = prediction(newScope, p);
   const invalid = {
-    tampered: observe(revised, {...revisedProof, body: {...revisedProof.body, invariant: !newScope}}, true),
+    tampered: observe(revised, {...revisedProof, body: {...revisedProof.body, scope: !newScope}}, true),
     wrongContract: observe({...revised, contract: "uint32/reversal/v2"}, revisedProof, true),
     wrongCapture: observe({...revised, id: "another-capture"}, revisedProof, true),
   };

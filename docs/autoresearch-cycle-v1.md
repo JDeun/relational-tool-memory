@@ -373,3 +373,27 @@ node research/autoresearch/scoped-decision-replay.mjs
 node research/autoresearch/csv-transfer.mjs
 node research/autoresearch/csv-contract-replay.mjs
 ```
+
+## 공통 서명자 아래 서로 다른 도구 범위의 격리
+
+32개의 4바이트 CSV 레코드를 CSV 파서와 32비트 워드 해석기에 모두 넣었다. 각 입력 쌍은 바이트, 질의 ID와 신뢰 서명자를 공유한다. 도구마다 별도로 검사한 범위 값과 도구 계약을 공통 서명 형식에 넣었다. 두 검사 값은 입력 16건에서 달랐다.
+
+| 검사 | 수용한 증명 |
+| --- | ---: |
+| 증명을 발급받은 도구에서 검증 | 64/64 |
+| 다른 도구에서 유효 서명·ID·바이트만 확인 | 64/64 |
+| 다른 도구에서 계약까지 확인 | 0/64 |
+| 계약 값을 바꾸고 원래 서명을 재사용 | 0/64 |
+
+독립 발급자가 없는 경우에도 어떤 도구가 증명을 사용할 수 있는지는 계약에 의해 정해진다. 공통 봉투로 바꾼 뒤 워드 정정, 결합 판정, CSV 계약 변경의 원시 결과는 그대로 재현됐다. [056 사전 등록](../research-history/autoresearch-program.md#실행-056--같은-입력과-서명자에서-다른-도구의-증명-격리) · [원시 결과](../research/results/rtm-autoresearch-056.json)
+
+## 범위 증명과 판정 기록의 프로세스 재시작
+
+053의 판정 열 건에 사용한 입력 바이트, 도구 계약, 범위 증명과 관측 cutoff를 불변 파일에 저장했다. 기록은 적용한 정책, 신뢰된 관측 head와 범위 공개키에 결합했다. 별도 Node 프로세스가 파일과 외부에서 전달받은 신뢰값을 받아 각 단계의 결정을 다시 계산했다.
+
+두 인코더의 열 결정이 모두 원래 판정과 일치했다. 편집된 판정 기록, 실제 원장의 더 이른 head, 다른 범위 공개키를 제공한 여섯 복구는 모두 거부했다. 앞선 진단처럼 범위 증명을 부모 메모리에 유지할 필요 없이 저장한 범위 증명과 관측 원장을 사용했다. 이 실행은 순차 기록의 프로세스 재시작을 검증한다. [057 사전 등록](../research-history/autoresearch-program.md#실행-057--범위-증명과-판정-기록의-별도-프로세스-복구) · [원시 결과](../research/results/rtm-autoresearch-057.json)
+
+```sh
+node research/autoresearch/shared-scope-test.mjs
+node research/autoresearch/scoped-decision-replay.mjs --durable
+```
