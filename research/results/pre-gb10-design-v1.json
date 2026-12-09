@@ -1,0 +1,86 @@
+{
+  "runtime": "v24.23.0",
+  "workflowSteps": 33,
+  "fixtures": {
+    "freeze-input-v1": {
+      "passed": 4,
+      "tests": [
+        "authenticated correction uses authoritative arrival order and preserves old view",
+        "tampering, wrong key, namespace and release are rejected before append",
+        "data and budgets bind the same canonical plan for all arms",
+        "cross-split family, repeated reset, or overspent calls cannot freeze"
+      ]
+    },
+    "freeze-decision-v1": {
+      "passed": 5,
+      "tests": [
+        "integer simplex conserves mass with deterministic category ties",
+        "the exact squared boundary rejects ties without using sqrt",
+        "every missing label completion dominates its exact worst-case gain",
+        "finite cohorts distinguish a strong fixed candidate from risk and no-coverage cases",
+        "the persisted evaluation interface is sealed and one-use"
+      ],
+      "metrics": {
+        "certifiedStrongFixture": true,
+        "logUpperForEightCandidates": 9
+      }
+    },
+    "freeze-budget-v1": {
+      "passed": 5,
+      "tests": [
+        "frozen trainable layout leaves all reserved B positions at zero",
+        "B planner and metered forward/backward count the same operations",
+        "different training evidence or a different claimed group weight fails",
+        "same budget caps both arms and refuses unpaid evaluations",
+        "sealed inputs and meter prices survive caller mutation"
+      ],
+      "metrics": {
+        "A": {
+          "forward": 258931,
+          "backward": 843620
+        },
+        "B": {
+          "forward": 247723,
+          "backward": 803422
+        }
+      }
+    },
+    "freeze-adapter-v1": {
+      "passed": 3,
+      "tests": [
+        "frozen adapter bypass preserves the full hidden state without touching memory",
+        "active projection has the full design dimensions and bounded residual",
+        "cache identity changes with data, precision, or execution mode"
+      ],
+      "backbone": {
+        "id": "Qwen/Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layers": 28,
+        "afterLayer": 13,
+        "hidden": 1024,
+        "memory": 64,
+        "tokens": 151936,
+        "contextCap": 2048,
+        "outputCap": 256
+      }
+    },
+    "freeze-integration-v1": {
+      "passed": 4,
+      "tests": [
+        "signed correction was committed through the persistent source ledger",
+        "fresh ledger reproduces the historical view and published prediction",
+        "the same frozen query and rows reach both Track A and Track B",
+        "persisted exact decision refuses both inadequate evidence and a second reveal"
+      ]
+    },
+    "freeze-environment-v1": {
+      "passed": 4,
+      "tests": [
+        "descriptor families partition the cube and each split includes both categories",
+        "same private reset deterministically replays, without exposing the outcome at capture",
+        "composition is absent from train and explicitly present in final",
+        "status follows the frozen order and threshold boundary"
+      ]
+    }
+  }
+}

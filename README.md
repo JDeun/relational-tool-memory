@@ -2,9 +2,11 @@
 
 경험을 보존하고 관계적 패턴으로 일반화하며, 새로운 증거가 들어오면 근거를 추적해 기억을 수정하는 모델 아키텍처 연구.
 
-**지정된 원본 대화(2026-11-28 08:52~10:38 KST) 38개 메시지의 복원 및 사고 리니지 대조 완료. 개념 기준선 v0.3을 기록했다. 상세 논리·수학·실험 설계는 아직 검증 전 초안이다.**
+**GB10 전 최종 설계 v1.0.** 질의 독립 관계 상태를 저장하는 Track B를 주 설계로, 같은 정보와 예산을 쓰는 Track A를 대조군으로 선택했다. 아키텍처, 수학·물리 계약과 첫 GB10 실험의 반증 조건을 고정했다. [아키텍처 설계도](docs/pre-gb10-design-v1.0.md#아키텍처-설계도) · [최종 설계](docs/pre-gb10-design-v1.0.md) · [검증 장부](docs/pre-gb10-verification-v1.0.md) · [실험 계약](docs/pre-gb10-experiment-v1.0.md)
 
-## 연구 진행
+지정된 원본 대화(2026-11-28 08:52~10:38 KST) 38개 메시지에서 연구 질문과 개념 기준선을 복원했다. [개념 기준선 v0.3](docs/concept-freeze-v0.3.md).
+
+## 동결 전 연구 기록
 
 **최신 M3 탐색 011:** [관측 수정의 의존성과 실제 신경 예측 경계](docs/parallel-mathematical-pilot-v0.11.md). 실제 A/B neural graph의 유한 probe TV 상한, cluster 재정규화·합산 순서 영향, mandatory correction 이후 동일 corrected evidence 위의 단일 구조 제안을 연결했다. local Node 24에서 **20/20** 고정 fixture 통과. 선택된 candidate의 운영 publication 및 adaptive selection 통계는 후속 설계이며 M3 미동결이다. [결과](research/results/math-parallel-pilot-v0.11.json).
 
@@ -41,7 +43,7 @@ M1~M3를 함께 진행 중이다. M1~M8은 네이티브 마일스톤이 아닌 G
 
 ToolMaster와 겹치는 탐색·자기수정·미지 도구 적응, ToolMem과 겹치는 도구 능력 기억, ExpeL과 겹치는 경험+통찰의 결합 및 당시 문헌 조사에서 발견한 상보적 신경망 기억을 독립적 신규성으로 주장하지 않는다. 우선 검증할 후보는 고정 모델 아래 근거 제외 재구성이 가능한 관계 기억과 신경망 결합의 실익이다. RTM과 RL은 배타적이지 않다.
 
-## 다음 검증 관문
+## 동결 전 검증 계획
 
 1. [1차 추적성·선행연구 감사](docs/design-traceability-v0.1.md)의 남은 차단 결함과 문헌 검증을 해결한다. [v0.2 evidence](docs/evidence-contract-v0.2.md)·[관계 집계](docs/relation-revision-v0.2.md)의 전체 계약과 후속 검증 범위를 해결한다.
 2. 데이터 정보 가용성·제외 재계산을 통합 검증하고 [기능 전이 및 기권 계약](docs/functional-transfer-v0.1.md)의 multi-goal/split/학습·평가 조건을 사전 등록한다.

@@ -117,8 +117,8 @@ function dynamicWrite(T,P,rows,structure){
  for(let i=0;i<pad;i++){centers.push({c:T.zero(C.d),k:T.zero(C.M),gamma});K.push({S:T.zero(C.M),n:T.c(0)});}
  return {fs,centers,K,mass:n};
 }
-function relationGraph(p,q,rows,structure,needGrad=true){
- const G=W.graphSetup(p,q),{fs,centers,K,mass:n}=dynamicWrite(G.T,G.W,rows,structure);
+function relationGraph(p,q,rows,structure,needGrad=true,tape){
+ const G=W.graphSetup(p,q,tape),{fs,centers,K,mass:n}=dynamicWrite(G.T,G.W,rows,structure);
  G.slots=centers;const out=W.finish(G,fs,K,q,needGrad);
  return {...out,active:structure.slots.length,mass:n,parameterLayout:M.N,activeParameterCount:M.N-(C.P-1)*(C.d+1)};
 }

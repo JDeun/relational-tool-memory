@@ -66,3 +66,23 @@ jobs:
         run: node research/reference/math-parallel-pilot-v0.10.mjs
       - name: Parallel neural dependency and scoped revision diagnostics
         run: node research/reference/math-parallel-pilot-v0.11.mjs
+      - name: Bounded merge publication and invalidation
+        run: node research/reference/math-parallel-pilot-v0.12.mjs
+      - name: Durable merge publication and deterministic recovery
+        run: node research/reference/math-parallel-pilot-v0.13.mjs
+      - name: Fixed-family group holdout evaluation
+        run: node research/reference/math-parallel-pilot-v0.14.mjs
+      - name: Journal replay and single-use holdout receipts
+        run: node research/reference/math-parallel-pilot-v0.15.mjs
+      - name: Frozen source and split contracts
+        run: node research/reference/freeze-input-v1.mjs
+      - name: Frozen exact acceptance and abstention
+        run: node research/reference/freeze-decision-v1.mjs
+      - name: Frozen architecture budget and fixed-membership gradient
+        run: node research/reference/freeze-budget-v1.mjs
+      - name: Frozen adapter and cache contract
+        run: node research/reference/freeze-adapter-v1.mjs
+      - name: Pre-GB10 integrated design verification
+        run: node research/reference/freeze-integration-v1.mjs
+      - name: Frozen scenario, split and observation-mask contract
+        run: node research/reference/freeze-environment-v1.mjs

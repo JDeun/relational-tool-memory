@@ -1,0 +1,19 @@
+{
+  "passed": 7,
+  "tests": [
+    "one sealed family selects only a positive simultaneous lower bound",
+    "holdout group identities cannot overlap with search or with each other",
+    "a query-rich group has the same weight as a single-query group",
+    "all completions dominate the lower empirical gain with missing labels",
+    "later changes to the input cannot alter the sealed forecasts",
+    "invalid queries, candidates or labels cannot change the evaluation family",
+    "label memorization can create positive empirical gain while lowering population gain"
+  ],
+  "metrics": {
+    "twoCandidateRadius": 0.8074251876087193,
+    "singletonRadius": 0.7276232376868097,
+    "improvementLower": 0.5788691735111486,
+    "empiricalAfterLabelLeak": 0.6725278933572096,
+    "independentLabelGain": -1.2630726120967357
+  }
+}

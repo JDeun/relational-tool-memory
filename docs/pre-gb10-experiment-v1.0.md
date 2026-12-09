@@ -1,0 +1,39 @@
+# RTM v1.0 · GB10 실험 계약
+
+이 문서는 [최종 설계](pre-gb10-design-v1.0.md)의 실행 순서와 판정 기준을 동결한다. 매 실행은 manifest·구현 commit·출처 키·데이터와 체결한 비용 원장·장치/패키지 버전·결과 및 실패 이유를 GitHub 실험 등록부에 연결한다. 훈련 데이터의 개별 사건과 label, 개인키는 기록을 저장하는 장치에 둔다.
+
+## 1. 재현성 확인부터 시작
+
+1. GB10에서 로그인, GPU 식별, CUDA와 실제 PyTorch tensor 연산을 확인하고 버전을 기록한다. `nvidia-smi`와 `torch.cuda.is_available()`에 더해 GPU의 float64 행렬곱 결과를 CPU와 대조한다. 실패하면 해당 실행은 장치 설정 실패다.
+2. 태그의 Node 참조를 같은 Node 버전에 실행한다. PyTorch port에 동일한 가중치·에피소드·slot을 넣고 p와 상태를 비교한다. 확률 최대 절대 오차 1e-5, standalone float64 상태 최대 절대 오차 1e-8, 정수화한 채택 판정과 기권 일치가 기준이다. 불일치 입력·버전·dtype을 기록하고 실험을 중단한다.
+3. immutable 유한 데이터와 단계별 비용 manifest를 등록한다. 데이터 생성은 CPU 참조로 재현한다. B는 참조 CPU에서 생성해 고정한 train partition을 읽는다. 복구된 원본을 재사용할 때 입력 digest가 다르면 별도 실행으로 등록한다.
+
+## 2. M4의 최초 고정 환경
+
+논리 공개 필드의 사전은 operation convert/translate, input unit m/kg, output unit cm/g, protocol rpc/http, schema scalar/vector, auth valid/invalid, network online/offline, input band small/large, action shape one/two다. 이름 ID는 기능과 무관하게 새로 생성하고 입력 feature에는 제공하지 않는다. 두 값의 index를 각각 0, 1이라 한다.
+
+고정 환경에서는 한 independent reset이 16회의 순서 있는 호출을 낸다. 계약 상한은 32회다. retries와 공통 auth·network 상태는 같은 그룹에 속한다. 호출별 입력과 결과 draw는 별도이며 reset에는 공유 mutable 상태가 없다. 독립 생성한 256비트 seed는 evaluator에 보관하고 manifest에는 그 commitment를 남긴다. 판정의 수학 보장은 RNG와 reset의 독립성을 전제한다. [CPU 환경 참조](../research/reference/freeze-environment-v1.mjs).
+
+다음은 첫 실험의 고정 outcome law다. 동일 논리 입력에서 상태를 달리하는 비교를 재현하려면 각 확률값에 대응하는 독립 16비트 정수를 소비한다. 이전 행에서 조건이 맞지 않거나 추첨이 실패하면 다음 행으로 간다.
+
+| 우선순위 | 공개 조건 | 확률 및 결과 |
+| --- | --- | --- |
+| 1 | network=offline | 15/16의 확률로 `TRANSPORT_ERROR` |
+| 2 | auth=invalid | 15/16의 확률로 `AUTH_REJECTED` |
+| 3 | inputUnit bit와 outputUnit bit가 다르거나 vector·large·one이 동시에 성립 | 3/4의 확률로 `INPUT_REJECTED` |
+| 4 | operation bit, protocol bit, actionShape bit의 XOR가 1 | 3/16의 확률로 `OTHER_ERROR` |
+| 5 | 이전 분기가 모두 통과 | `OK` |
+
+관측 label의 누락률은 평가 전 별도 draw로 성공 1/16, 실패 1/4이다. 비공개 oracle 값은 정상 관측에서만 서명하고 누락은 null로 기록한다. 같은 이력에서 정정 시험에는 매 8번째 적격 결과 하나를 사전 정한 순서에서 다음 상태로 교란하고, 이후 권한 있는 CORRECT로 원래 관측을 회복한다. 동일 활성 근거로 처음부터 재생한 결과, related forecast 회복, 무관 sibling 변화량을 각각 측정한다.
+
+훈련 4,096 reset, 탐색 4,096 reset, 최종 평가 16,384 reset을 사용한다. family ID는 operation, input unit, output unit, protocol 순으로 읽는 네 비트 정수다. train은 {0,1,2,4,7,8,11,15}, search는 {3,5,10,12}, final은 {6,9,13,14}를 순환한다. 시나리오 family와 reset ID는 분할 사이에서 교차할 수 없다. 조합 `(large,two,scalar)`은 train에서 제외하고 final의 세 번째 호출에 넣는다. 지원 양의 곡선은 0/1/2/4/8/16이고 전체 적격 상한은 256이다. 첫 3개 학습 seed 11, 23, 47로 탐색 성능을 동일 oracle과 비교하고 최종 평가 seed와 호출 계획은 따로 밀봉한다.
+
+## 3. 대조군, 선택 및 중단
+
+M4/M5 비교군은 prior-only, group-additive, group-interaction, E-only, 동일 크기 generic pooling, A 고정 pair, B-static, B-dynamic이다. 요청하는 정보, support 후보, label cutoff, 환경 호출 cap 그리고 [동일 산술 예산](pre-gb10-design-v1.0.md#5-최종-판정과-비용-원장)을 그대로 적용한다. 성공-only와 shuffled 조건은 동일 수집 자료에 적용하는 별도 절제다. raw 성능 외에 storage, 측정 시간, 빌드·정정 비용도 보고한다.
+
+탐색의 계산 상한별 Brier·NLL·보존 결과로 최종 후보와 비교할 단순 대조군을 결정한다. 기본 최종 평가는 한 후보이고 필요하면 최대 8개의 고정 비교를 한 번에 등록한다. 최종 label을 열기 전에 비교 ID와 예상 분포, scope 요건을 고정한다. 정수 Brier gain·coverage·risk를 모두 통과해야 예측 증분을 인증한다. 어느 조건이 실패하면 해당 실행은 효과 미확인으로 보존한다. 실제 배포 전에는 동일 조건에 대한 기억 없음과 무관 기억의 훼손을 따로 평가한다.
+
+동일 원본과 weight에서 정정 replay가 불일치하면 성능과 관계없이 해당 구현은 실패다. 단순 대조군과 차이가 없으면 새 관계 구조의 우위를 주장하지 않는다. 학습·관측 수·환경 호출 또는 최종 표본을 결과를 본 뒤 바꾸는 테스트는 새로운 실행과 독립 holdout이 필요하다.
+
+M6에서는 [고정 Qwen 백본 및 어댑터](pre-gb10-design-v1.0.md#6-llm-내부-어댑터)를 사용한다. 동일 토큰·도구·샘플 예산의 plain frozen, LoRA, 무관 기억, E-only, 동일 경험의 텍스트 통찰 대조를 포함한다. 텍스트 요약 및 반성 호출도 비용에 넣는다. M4에서 입증되지 않은 효과를 M6의 큰 모델 결과로 대체하지 않는다.

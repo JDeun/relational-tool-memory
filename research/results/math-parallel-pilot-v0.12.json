@@ -1,0 +1,14 @@
+{
+  "base_commit": "83f57a68e97518e53a76cb180cf9cec5768395e4",
+  "runtime": "v24.18.0",
+  "command": "node research/reference/math-parallel-pilot-v0.12.mjs",
+  "source_sha256": "2b9a3ae259964346208c7de3d22b53049c8f140a1dd920ae8c1dcaed1bf8fdd0",
+  "passed": 4,
+  "tests": [
+    "accepted merge becomes readable only in later captures",
+    "rejected, malformed and late publication fail closed",
+    "source evidence correction invalidates only future reads",
+    "scoring label correction invalidates only future reads"
+  ],
+  "scope": "One in-process merge on fixed synthetic evidence. No training, efficacy, production durability, or M3 freeze."
+}

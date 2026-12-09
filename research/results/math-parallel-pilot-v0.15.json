@@ -1,0 +1,11 @@
+{
+  "passed": 6,
+  "tests": [
+    "journal restores events, historical views and idempotent receipts",
+    "full source rehydration reproduces durable predictions across corrections",
+    "source append failure preserves the previous in-memory and replayed head",
+    "journal rejects gaps, tampering, unsupported commands and tail rollback",
+    "holdout result is persisted and the same dataset cannot be reopened",
+    "an interrupted revelation consumes the holdout without publishing a result"
+  ]
+}
