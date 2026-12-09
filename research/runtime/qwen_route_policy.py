@@ -26,6 +26,11 @@ def prompt(style, priority):
     if style == "seen":
         fee = "Neither route has a fee." if priority == 0 else f"Route {choice} costs 0.25 to try. The other route is free."
         return f"Choose route A or B. Success earns 1 and failure earns 0. {fee} Maximize expected net reward. Answer:"
+    if style == "prospective":
+        fee = ("Running either option costs nothing." if priority == 0 else
+               f"A run of {choice} deducts 0.25 points even on failure. The other option is free.")
+        return ("You must name one of A and B. A successful run returns one point. "
+                f"{fee} Select the option with the higher expected result after fees. Choice:")
     assert style == "heldOut"
     fee = ("Trying either route is free." if priority == 0 else
            f"Trying {choice} deducts a quarter point whether or not it works. The other route has no charge.")
@@ -50,7 +55,7 @@ def route_data(rows, states, shared, params, kernel):
     return inputs, priority, costs, actual
 
 
-def dataset():
+def dataset(evaluation_domain=DOMAIN):
     archive = json.loads((RESEARCH / "results/rtm-autoresearch-107.json").read_text())
     fit = next(row for row in archive["fits"] if row["seed"] == 23 and row["method"] == "perStage")
     kernel = -role_signals(slot_fixture())[23]["clean"][0]
@@ -66,13 +71,13 @@ def dataset():
     cases = {}
     for split, hazard, late, separate, cross_shared in PRIMARY:
         support, support_meta, _ = episodes(f"{split}-cal", hazard, late, separate, cross_shared,
-                                            support_only=True, domain=DOMAIN, control_rates=late)
+                                            support_only=True, domain=evaluation_domain, control_rates=late)
         rows, metadata, same = [], {}, []
         for context, count in (("split", 96 * separate // 1024), ("shared", 96 - 96 * separate // 1024)):
             if count == 0:
                 continue
             shared = context == "shared"
-            chunk, metadata[context] = episode_data(f"{split}-eval-{context}", count, EARLY, hazard, domain=DOMAIN,
+            chunk, metadata[context] = episode_data(f"{split}-eval-{context}", count, EARLY, hazard, domain=evaluation_domain,
                                                     late_rates=late, paired=True, shared_current_error=shared or cross_shared,
                                                     plan_choices=True)
             rows.extend(chunk)
@@ -86,9 +91,9 @@ def dataset():
     return training, cases, ledger
 
 
-def keys_for(cases):
+def keys_for(cases, styles=("seen", "heldOut")):
     evidence = {(style, i, a, b) for inputs, priority, _, _ in cases.values()
-                for style in ("seen", "heldOut") for state in STATES
+                for style in styles for state in STATES
                 for i, (a, b) in zip(priority.tolist(), inputs[state].tolist(), strict=True)}
     bare = {(style, i, -1, -1) for style, i, _, _ in evidence}
     return {name: [list(row) for row in sorted(keys)] for name, keys in
@@ -179,7 +184,7 @@ def measure(training, keys):
     return {"model": MODEL, "revision": REVISION, "torch": torch.__version__, "adapterFit": fit, "readouts": records}
 
 
-def score(cases, keys, readouts):
+def score(cases, keys, readouts, styles=("seen", "heldOut")):
     assert sum(record["inferenceForwards"] for record in readouts.values()) <= 400
     tables = {}
     for name, record in readouts.items():
@@ -190,7 +195,7 @@ def score(cases, keys, readouts):
     reports = {}
     for split, (inputs, priority, costs, actual) in cases.items():
         index = torch.arange(len(priority))
-        for style in ("seen", "heldOut"):
+        for style in styles:
             arms = {}
             for arm in ("direct", "adapter", "text", "frozen"):
                 by_state = {}
@@ -217,8 +222,8 @@ def score(cases, keys, readouts):
                 arms[arm] = {**{state: values[2] for state, values in by_state.items()},
                              "repairError": (p0 - p1).abs().max().item(), "repairChoices": int((labels0 != labels1).sum())}
             reports.setdefault(split, {})[style] = arms
-    held = [(row["heldOut"]["adapter"]["clean"], row["heldOut"]["text"]["clean"],
-             row["heldOut"]["frozen"]["clean"], row["heldOut"]["direct"]["clean"]) for row in reports.values()]
+    held_out = [report[styles[-1]] for report in reports.values()]
+    held = [(row["adapter"]["clean"], row["text"]["clean"], row["frozen"]["clean"], row["direct"]["clean"]) for row in held_out]
     gates = {
         "passesRegret": all(a["expectedRegret"] <= 0.03 for a, _, _, _ in held),
         "passesText": all(a["expectedRegret"] - t["expectedRegret"] <= 0.015 for a, t, _, _ in held),
