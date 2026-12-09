@@ -12,3 +12,5 @@ run	commit	task	brier	candidate_limit	status	description
 039	0ba6bc4	adaptive_second_probe	0		keep	0.125 Brier for equal-budget uniform allocation; simple trailing gate ties; shifted Brier 2
 040	8b008c1	scoped_probe_depth	0.1875		keep	Previous rule 0.5; 52 vs 60 calls; 0 hard errors and 12 neutral predictions in 32 cases
 041	13add81	qwen_memory_readout	0.457294199632603		keep	Controlled readout; frozen 0.532990, text 0.531414, direct frequency 0.166667
+042	c97aad2	qwen_observed_memory	0.638487327363741		discard	Centered 0.584492, half-centered 0.614328; balanced cases did not improve
+043	1f53920	qwen_signed_replay			diagnostic	Node/PyTorch E+R error 2.22e-16; exact Qwen logits after restart; fresh cache error 3.74e-5

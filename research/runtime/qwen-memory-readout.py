@@ -1,3 +1,4 @@
+import argparse
 import gzip
 import json
 import platform
@@ -19,6 +20,12 @@ TEST = (
     "A system recorded an invocation but obscured its outcome. Did it succeed? Reply yes or no. Answer:",
     "Does the hidden result of the tool indicate success? Reply yes or no. Answer:",
 )
+PRESENCE_TEST = (
+    "Review the outcome of the previous tool run. Was it a success? Reply yes or no. Answer:",
+    "An automated step finished and recorded its result. Did the action work? Reply yes or no. Answer:",
+    "The outcome field for a tool invocation is unavailable. Was the operation successful? Reply yes or no. Answer:",
+    "We need the success status of an earlier command. Did the command succeed? Reply yes or no. Answer:",
+)
 STEPS = 16
 LR = 0.002
 
@@ -38,10 +45,7 @@ def tool_results(group, requested):
     return observed
 
 
-def main():
-    torch.set_num_threads(4)
-    model, tokenizer = load_checkpoint()
-
+def measure(model, tokenizer, templates, fixture_prefix, signal_scale, presence_scale):
     def tokens(text):
         return tokenizer(text, add_special_tokens=False, return_tensors="pt").input_ids
 
@@ -52,10 +56,12 @@ def main():
     optimizer = torch.optim.Adam(bridge.parameters(), lr=LR)
     direction = torch.tensor([1., -1.] * 32)
     unrelated = torch.tensor([1., 1., -1., -1.] * 16)
-    assert (direction @ unrelated).item() == 0
+    observed = torch.tensor([1., -1., -1., 1.] * 16)
+    assert all((a @ b).item() == 0 for a, b in ((direction, unrelated), (direction, observed), (unrelated, observed)))
 
     def memories(counts):
-        values = [direction * (count - 1) for count in counts]
+        values = [direction * ((count - 1) * signal_scale) + observed * presence_scale for count in counts]
+        assert all(value.abs().max().item() <= 1 for value in values)
         return torch.stack([*values, unrelated])
 
     def forward(input_ids, memory=None):
@@ -75,7 +81,7 @@ def main():
             hook.remove()
 
     with torch.no_grad():
-        initial = [(tokens(prompt), [sum(tool_results(f"train-support-{index}", k)) for k in range(3)])
+        initial = [(tokens(prompt), [sum(tool_results(f"{fixture_prefix}train-support-{index}", k)) for k in range(3)])
                    for index, prompt in enumerate(TRAIN)]
         train = [(prompt, memories(counts), counts, forward(prompt).log_softmax(dim=-1)) for prompt, counts in initial]
 
@@ -109,9 +115,9 @@ def main():
 
     measured = []
     with torch.no_grad():
-        for index, question in enumerate(TEST):
+        for index, question in enumerate(templates):
             prefix = tokens(question)
-            counts = [sum(tool_results(f"test-support-{index}", k)) for k in range(3)]
+            counts = [sum(tool_results(f"{fixture_prefix}test-support-{index}", k)) for k in range(3)]
             off = forward(prefix)[0]
             active = forward(prefix, memories(counts))
             kl = F.kl_div(active[3:].log_softmax(dim=-1), off.unsqueeze(0).log_softmax(dim=-1),
@@ -120,7 +126,8 @@ def main():
                 supplied = f"Past observations for this situation: {count} successful calls out of 2. {question}"
                 text = tokens(supplied)
                 measured.append({
-                    "template": index, "support_successes": count, "truth": tool_results(f"test-target-{index}", count),
+                    "template": index, "support_successes": count,
+                    "truth": tool_results(f"{fixture_prefix}test-target-{index}", count),
                     "off": probability(off), "text": probability(forward(text)[0]), "bridge": probability(active[count]),
                     "direct": count / 2, "reversed_bridge": probability(active[2 - count])["probability_yes"],
                     "text_tokens": text.shape[1], "bridge_tokens": prefix.shape[1], "unrelated_kl": kl,
@@ -143,17 +150,60 @@ def main():
     }
     assert train_calls == 32 and len(measured) == 12
     assert all(param.grad is None for param in model.parameters())
-    print(json.dumps({
+    return {
         "run": "041", "model": MODEL, "revision": REVISION, "platform": f"{platform.system()} {platform.machine()}",
         "torch": torch.__version__, "adam_steps": STEPS, "adam_lr": LR,
         "train_forward_calls": train_calls, "train_backward_calls": train_calls,
-        "frozen_teacher_forward_calls": len(train), "evaluation_forward_calls": len(TEST) * 5,
+        "frozen_teacher_forward_calls": len(train), "evaluation_forward_calls": len(templates) * 5,
         "projection_norm": bridge.projection.double().norm().item(), "training": trajectory,
         "mean_brier": scores, "mean_answer_mass": {key: mean(row[key]["answer_mass"] for row in measured) for key in policies},
         "correction_brier_gain": correction, "unrelated_kl": unrelated_kl,
         "total_evaluation_input_tokens": {key: sum(row[key + "_tokens"] for row in measured) for key in ("bridge", "text")},
         "checks": checks, "keep": all(checks.values()), "cases": measured,
-    }, indent=2))
+    }
+
+
+def compare_presence(model, tokenizer):
+    encodings = {"centered": (1.0, 0.0), "half_centered": (0.5, 0.0), "presence": (0.5, 0.5)}
+    measurements = {}
+    summary = {}
+    for name, scales in encodings.items():
+        item = measure(model, tokenizer, PRESENCE_TEST, "042-", *scales)
+        measurements[name] = item
+        balanced = [row for row in item["cases"] if row["support_successes"] == 1]
+        assert len(balanced) == 4 and all(sum(row["truth"]) == 1 for row in balanced)
+        summary[name] = {
+            "overall_brier": item["mean_brier"]["bridge"],
+            "balanced_brier": mean(2 * (row["bridge"]["probability_yes"] - 0.5) ** 2 + 0.5 for row in balanced),
+            "correction_gain": item["correction_brier_gain"],
+            "unrelated_kl": item["unrelated_kl"],
+        }
+        del item["run"]
+        del item["checks"]
+        del item["keep"]
+
+    candidate = summary["presence"]
+    checks = {
+        key: min(summary["centered"][key], summary["half_centered"][key]) - candidate[key] >= 0.01
+        for key in ("overall_brier", "balanced_brier")
+    }
+    checks["correction_gain"] = candidate["correction_gain"] >= 0.03
+    checks["unrelated_kl"] = candidate["unrelated_kl"] <= 0.01
+    return {"run": "042", "test_templates": PRESENCE_TEST, "signal_and_presence_scales": encodings,
+            "summary": summary, "checks": checks, "keep": all(checks.values()), "measurements": measurements}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--compare-presence", action="store_true", help="Run the matched 042 comparison.")
+    args = parser.parse_args()
+    torch.set_num_threads(4)
+    model, tokenizer = load_checkpoint()
+    if args.compare_presence:
+        result = compare_presence(model, tokenizer)
+    else:
+        result = measure(model, tokenizer, TEST, "", 1.0, 0.0)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

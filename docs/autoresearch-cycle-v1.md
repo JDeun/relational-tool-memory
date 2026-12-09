@@ -136,3 +136,39 @@ python3 research/autoresearch/member-scope.py
 ```sh
 python3 research/runtime/qwen-memory-readout.py
 ```
+
+## 균형 관측을 0으로 전달하는 문제
+
+041의 중심화 입력에서 성공 1회와 실패 1회는 기억 벡터 0을 만든다. 이때 `Wm = 0`이므로 어댑터 가중치를 어떻게 학습해도 그 기억 자체로 출력을 바꿀 수 없다. 관측 존재를 나타내는 직교 방향을 추가하고, 기존 신호의 크기를 유지한 기준선과 절반으로만 줄인 기준선을 같은 예산으로 비교했다.
+
+| 인코딩 | 전체 Brier | 성공·실패 각 1회 Brier | 극단 기록 정정의 Brier 개선 |
+| --- | ---: | ---: | ---: |
+| 기존 중심화 | 0.5845 | 0.6461 | 0.1916 |
+| 중심화 신호 절반 | 0.6143 | 0.6461 | 0.0970 |
+| 절반 신호와 관측 여부 | 0.6385 | 0.6462 | 0.0231 |
+
+성공과 실패가 균형인 관측에서 nonzero 기억을 만들 수 있었지만, 이 학습 조건에서는 예측이 개선되지 않았다. 정정 회복량도 사전 기준 0.03보다 낮았다. 이 관측 부호를 채택하지 않았다. 지원 수가 다른 사건이나 부분 관측에서 같은 결론을 내릴 수는 없다. [042 사전 등록](../research-history/autoresearch-program.md#실행-042--균형-관측과-기억-없음의-표현-분리) · [원시 결과](../research/results/rtm-autoresearch-042.json)
+
+```sh
+python3 research/runtime/qwen-memory-readout.py --compare-presence
+```
+
+## 서명 정정에서 Qwen 출력까지의 재생
+
+고정 원장 예제에서 관측 한 건을 `OK`에서 `OTHER_ERROR`로 바꾸는 Ed25519 서명 정정을 적용했다. 변조 서명은 거부됐으며 기록 수가 유지됐다. Track B로 정정 전후 cutoff의 적격 근거 각 6건을 읽고, 신뢰 head로 원장을 다시 열어 두 시점의 모습을 재현했다. 두 시점에서 활성 관계 슬롯은 각각 두 개였다.
+
+| 검사 | 최대 절대 차이 |
+| --- | ---: |
+| Node와 PyTorch의 64차원 E+R 기억 | 2.22e-16 |
+| 정정 전후 E+R 기억 변화 | 0.2366 |
+| 재시작 전후의 Qwen logits | 0 |
+| 정정된 캐시와 전체 재계산의 Qwen logits | 3.74e-5 |
+| 기존 캐시와 전체 재계산의 Qwen logits | 2.23e-4 |
+
+같은 질의에서 관계 기억의 정정이 Qwen 출력까지 전달됐다. 고정 백본의 순전파는 7회였고 초기화한 어댑터 가중치를 유지했다. 원장과 언어 모델을 연결한 기계적 검증이다. 정정이 실제 정답률을 어느 정도 개선하는지는 학습된 어댑터와 별도의 평가 자료에서 측정한다. [043 사전 등록](../research-history/autoresearch-program.md#실행-043--서명-정정에서-qwen-기억까지의-연결) · [원시 결과](../research/results/rtm-autoresearch-043.json)
+
+고정 체크포인트와 PyTorch 환경을 준비한 뒤 실행한다. `PYTHON`으로 환경의 Python 경로를 지정할 수 있다.
+
+```sh
+node research/runtime/check-qwen-ledger.mjs
+```
