@@ -712,3 +712,18 @@ node research/autoresearch/latched-probes.mjs
 ```sh
 node research/autoresearch/captured-probe-run.mjs
 ```
+
+## 검증된 관계 신호를 전달한 Qwen 도구 간 전이
+
+Qwen3-0.6B-Base는 동결하고 같은 파라미터 수의 어댑터 두 개를 워드 96건으로 각각 학습했다. 하나는 지원·확인 비트를 그대로 받고 다른 하나는 대응하는 지원 비트에 XOR을 적용했다. 두 표현은 서로 복원할 수 있고, 입력 노름과 훈련 예산을 맞췄다. 새 평문 CSV에서는 잔차 오류율마다 64건을 평가했다. 별도 캡처의 유효 서명을 붙인 진단 16건은 모델 앞에서 모두 보류됐다.
+
+| 잔차 오류율 | 동결 단독 | 원시 기록 어댑터 | 보정된 기록 어댑터 | 직접 투표 · 학습 보정 | 직접 투표 · 잔차 상한 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 6.25% | 0.503131 | 0.488842 | 0.421110 | 0.031882 | 0.038595 |
+| 12.5% | 0.503131 | 0.488746 | 0.440956 | 0.122958 | 0.112136 |
+
+표는 Brier 점수다. 같은 정보에서 XOR을 표시한 표현은 두 조건의 개선 기준을 통과했다. 직접 투표와의 격차는 허용치 0.02를 넘었고, 두 어댑터 모두 확정 임계값 0.1·0.9에 도달한 사례가 없었다. 조건별 직접 투표의 최고 수용률은 각각 89.06%, 81.25%였다. 이 결과에서 보정 표현을 후속 후보로 유지하고 모델 확률은 도구 판정 경로에 채택하지 않는다. [078 사전 등록](../research-history/autoresearch-program.md#실행-078--보정된-실행-신호의-qwen-도구-간-전이) · [원시 결과](../research/results/rtm-autoresearch-078.json)
+
+```sh
+node research/autoresearch/paired-neural-fixtures.mjs | python research/runtime/qwen-paired-transfer.py
+```
