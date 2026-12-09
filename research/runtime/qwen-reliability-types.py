@@ -7,14 +7,17 @@ import sys
 from time import monotonic
 
 import torch
+from torch.nn.functional import binary_cross_entropy_with_logits
 
+import paired_direction_evaluation as direction
 import paired_question_evaluation as question
 from paired_reliability import generate_source
 from paired_type_evaluation import ARCHIVE, evaluate, evaluation_grid, histogram, read_fixture
-from qwen_bridge import MODEL, REVISION, fit_affine, fit_memory_bridge, load_checkpoint
+from qwen_bridge import MODEL, REVISION, QwenBridge, fit_affine, fit_memory_bridge, load_checkpoint
 
 
 PROMPT = "Will the restored record fail? Answer:"
+TRAIN_PROMPTS = (PROMPT, "Will the restored record succeed? Answer:")
 TRAIN_ROWS = 120
 BATCH = 6
 EVAL_BATCH = 8
@@ -35,13 +38,19 @@ def memory(hists, typed):
     return vector
 
 
-def log_odds(model, bridge, prefix, ids, hists, typed):
+def log_odds(model, bridge, prefix, ids, hists, typed, sign=1):
     result = []
     with torch.no_grad():
         for batch in memory(hists, typed).split(EVAL_BATCH):
-            logits = bridge.logits(model, prefix.repeat(len(batch), 1), batch)[:, ids].double()
+            logits = bridge.logits(model, prefix.repeat(len(batch), 1), sign * batch)[:, ids].double()
             result.extend((logits[:, 1] - logits[:, 0]).tolist())
     return result
+
+
+def inactive_odds(model, tokens, ids):
+    with torch.no_grad():
+        logits = model(tokens, use_cache=False, logits_to_keep=1).logits[0, -1, ids].double()
+        return (logits[1] - logits[0]).item()
 
 
 def question_transfer(model, tokenizer, prefix, ids, train, grid, physical, payload, computed_at):
@@ -61,16 +70,12 @@ def question_transfer(model, tokenizer, prefix, ids, train, grid, physical, payl
     replay_error = max(abs(a - b) for a, b in zip(probabilities, expected["probabilities"]["typed"], strict=True))
     assert replay_error <= 1e-6
 
-    def off(tokens):
-        with torch.no_grad():
-            logits = model(tokens, use_cache=False, logits_to_keep=1).logits[0, -1, ids].double()
-            return (logits[1] - logits[0]).item()
-
-    frozen = off(prefix)
+    frozen = inactive_odds(model, prefix, ids)
     readouts = {}
     for key, prompt in question.QUESTIONS.items():
         tokens = tokenizer(prompt, add_special_tokens=False, return_tensors="pt").input_ids
-        readouts[key] = {"active": log_odds(model, bridge, tokens, ids, grid, True), "off": off(tokens), "tokens": tokens.shape[-1]}
+        readouts[key] = {"active": log_odds(model, bridge, tokens, ids, grid, True),
+                         "off": inactive_odds(model, tokens, ids), "tokens": tokens.shape[-1]}
     assert all(not p.requires_grad and p.grad is None for p in model.parameters())
     analysis = question.evaluate(readouts, frozen, physical, expected)
     seconds = monotonic() - computed_at
@@ -83,8 +88,87 @@ def question_transfer(model, tokenizer, prefix, ids, train, grid, physical, payl
             "readouts": readouts, "eval_forwards_per_prompt": math.ceil(len(grid) / EVAL_BATCH), "analysis": analysis}
 
 
+def grouped_rows(rows):
+    return [[row for i, row in enumerate(rows) if i // 2 % 2 == k] for k in range(2)]
+
+
+def fit_questions(model, ids, prefixes, train, signed):
+    bridge = QwenBridge()
+    parameters = sum(p.numel() for p in bridge.parameters() if p.requires_grad)
+    assert parameters == 66625
+    optimizer = torch.optim.Adam(bridge.parameters(), lr=0.002)
+    groups = []
+    for index, ((tokens, baseline), source) in enumerate(zip(prefixes, grouped_rows(train), strict=True)):
+        assert len(source) == 60 and sum(y for _, _, y in source) == 30
+        hists = [histogram(codes, last) for codes, last, _ in source]
+        labels = torch.tensor([y ^ index for _, _, y in source], dtype=torch.float64)
+        sign = -1 if signed and index == 1 else 1
+        groups.append((tokens, baseline, sign * memory(hists, True), labels))
+    trajectory = []
+    half_batch = BATCH // 2
+    for start in range(0, len(train) // 2, half_batch):
+        stop = start + half_batch
+        optimizer.zero_grad(set_to_none=True)
+        losses = []
+        for tokens, baseline, vectors, labels in groups:
+            logits = bridge.logits(model, tokens.repeat(half_batch, 1), vectors[start:stop])[:, ids].double()
+            losses.append(binary_cross_entropy_with_logits(logits[:, 1] - logits[:, 0] - baseline, labels[start:stop]))
+        loss = torch.stack(losses).mean()
+        loss.backward()
+        assert all(p.grad is not None and torch.isfinite(p.grad).all().item() for p in bridge.parameters())
+        optimizer.step()
+        bridge.project()
+        trajectory.append(loss.item())
+    return bridge, {"parameters": parameters, "train_loss": trajectory, "training_forwards": 2 * len(trajectory),
+                    "backwards": len(trajectory), "projection_norm": bridge.projection.double().norm().item()}
+
+
+def signed_questions(model, tokenizer, ids, train, calibration, grid, physical, payload, computed_at):
+    data = (ARCHIVE / "rtm-autoresearch-084.json").read_bytes()
+    archived = json.loads(data)
+    fixture_hash = hashlib.sha256(payload).hexdigest()
+    assert (archived["model"], archived["revision"], archived["fixture_sha256"]) == (MODEL, REVISION, fixture_hash)
+
+    def with_baseline(prompt):
+        tokens = tokenizer(prompt, add_special_tokens=False, return_tensors="pt").input_ids
+        return tokens, inactive_odds(model, tokens, ids)
+
+    prefixes = [with_baseline(text) for text in TRAIN_PROMPTS]
+    held_out = {key: with_baseline(text) for key, text in direction.QUESTIONS.items()}
+    adapters, readouts = {}, {}
+    for name in direction.CANDIDATES:
+        signed = name == "signed"
+        bridge, record = fit_questions(model, ids, prefixes, train, signed)
+        values, targets = [], []
+        for index, ((tokens, baseline), source) in enumerate(zip(prefixes, grouped_rows(calibration), strict=True)):
+            assert len(source) == 20 and sum(y for _, _, y in source) == 10
+            polarity = 1 - 2 * index
+            sign = polarity if signed else 1
+            hists = [histogram(codes, last) for codes, last, _ in source]
+            values.extend(polarity * (value - baseline) for value in log_odds(model, bridge, tokens, ids, hists, True, sign))
+            targets.extend(y for _, _, y in source)
+        adapters[name] = {**record, "calibration": fit_affine(values, targets),
+                          "calibration_forwards": 2 * math.ceil((len(calibration) // 2) / EVAL_BATCH)}
+        readouts[name] = {}
+        for key, (tokens, baseline) in held_out.items():
+            polarity = -1 if key.endswith("_success") else 1
+            sign = polarity if signed else 1
+            readouts[name][key] = [polarity * (value - baseline)
+                                   for value in log_odds(model, bridge, tokens, ids, grid, True, sign)]
+    assert all(not p.requires_grad and p.grad is None for p in model.parameters())
+    analysis = direction.evaluate(readouts, adapters, physical, archived)
+    seconds = monotonic() - computed_at
+    signal.alarm(0)
+    assert seconds <= MAX_SECONDS
+    return {"run": "086", "model": MODEL, "revision": REVISION, "device": "cpu", "compute_seconds": seconds,
+            "platform": f"{platform.system()} {platform.machine()}", "pytorch": torch.__version__,
+            "fixture_sha256": fixture_hash, "archive_sha256": hashlib.sha256(data).hexdigest(), "adapter": adapters,
+            "train_prompts": TRAIN_PROMPTS, "test_prompts": direction.QUESTIONS, "readouts": readouts,
+            "eval_forwards_per_prompt": math.ceil(len(grid) / EVAL_BATCH), "analysis": analysis}
+
+
 def main():
-    assert sys.argv[1:] in ([], ["--question-polarity"])
+    assert sys.argv[1:] in ([], ["--question-polarity"], ["--signed-question"])
     payload = sys.stdin.buffer.read()
     physical = read_fixture(payload)
     _, _, grid = evaluation_grid(physical)
@@ -104,6 +188,10 @@ def main():
     signal.alarm(MAX_SECONDS)
     if sys.argv[1:] == ["--question-polarity"]:
         report = question_transfer(model, tokenizer, prefix, ids, train, grid, physical, payload, computed_at)
+        print(json.dumps(report, indent=2))
+        return
+    if sys.argv[1:] == ["--signed-question"]:
+        report = signed_questions(model, tokenizer, ids, train, calibration, grid, physical, payload, computed_at)
         print(json.dumps(report, indent=2))
         return
     adapter = {}
