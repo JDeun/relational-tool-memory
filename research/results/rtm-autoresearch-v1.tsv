@@ -63,3 +63,4 @@ run	commit	task	brier	candidate_limit	status	description
 090	a0a157b	m4_shared_support_batch			keep	All 3,072 probability simplexes and 228,024 gradient coordinates match the Node reference; a 4,088-query CPU batch completes for both tracks
 091	d686121	m4_full_observed_ab	0.2820134623		discard	At equal metered work B beats A on both observed evaluations but trails the unit control by 0.071091 and 0.055875
 092	d5c5807	m4_b_memory_ablation	0.2923366611		discard	On fresh observed cohorts, refitted B without relational or any memory matches or beats full B; frozen-memory interventions do affect forecasts
+093	2baf266	two_hidden_modes_composition	0.5010429596		discard	The trained phase rule scores 0.212074 on the unseen composition while A and B remain at the count-control level despite exact correction replay
