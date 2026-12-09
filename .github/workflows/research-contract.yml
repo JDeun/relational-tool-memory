@@ -117,6 +117,8 @@ jobs:
           python-version: '3.12'
       - name: Evaluate actual decompression tools at a fixed call budget
         run: python research/autoresearch/tool-probe.py
+      - name: Compare second probe allocation at an equal call budget
+        run: python research/autoresearch/second-probe.py
       - name: Install PyTorch CPU build
         run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
       - name: Compare PyTorch CPU against the frozen Node reference
