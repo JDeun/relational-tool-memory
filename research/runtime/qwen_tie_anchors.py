@@ -51,6 +51,11 @@ def offset(points, logits, total):
     return logits[low] + fraction * (logits[high] - logits[low])
 
 
+def centered_probability(p, points, logits, total):
+    bias = offset(points, logits, total)
+    return torch.sigmoid(points.new_tensor(p).logit(eps=1e-12) - bias).item()
+
+
 def view_outputs(evaluation, inference, anchors, readouts):
     raw, adjusted, token_cost = {}, {}, {}
     for name, record in readouts.items():
@@ -67,8 +72,7 @@ def view_outputs(evaluation, inference, anchors, readouts):
         projected = []
         for (style, priority, a, b), (p, mass, length, valid) in zip(keys, values, strict=True):
             x, logits, cost = limits[style, priority]
-            bias = offset(x, logits, a + b)
-            prob = torch.sigmoid(x.new_tensor(p).logit(eps=1e-12) - bias).item()
+            prob = centered_probability(p, x, logits, a + b)
             projected.append((prob, mass, length + cost / 32, valid))
         adjusted[name] = {**raw[name], "outputs": projected}
     return raw, adjusted, token_cost

@@ -37,6 +37,14 @@ def prompt(style, priority):
     return f"Which route gives the better average payout? A working route pays one point. {fee} Pick A or B. Answer:"
 
 
+def route_request(style, priority, text_values=None):
+    request = prompt(style, priority)
+    if text_values is None:
+        return request
+    a, b = text_values
+    return f"A success: {a / 1000:.3f}. B success: {b / 1000:.3f}. {request}"
+
+
 def route_data(rows, states, shared, params, kernel):
     index = torch.arange(len(rows))
     query = torch.tensor([row["query"] for row in rows])
@@ -150,10 +158,7 @@ def measure(training, keys):
     for name, group in keys.items():
         seqs = []
         for style, priority, a, b in group:
-            request = prompt(style, priority)
-            if name == "text":
-                request = f"A success: {a / 1000:.3f}. B success: {b / 1000:.3f}. {request}"
-            seqs.append(tokens(request))
+            seqs.append(tokens(route_request(style, priority, (a, b) if name == "text" else None)))
         vectors = memory([row[2:] for row in group]) if name == "adapter" else None
         by_length = {}
         for idx, sequence in enumerate(seqs):

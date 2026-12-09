@@ -1414,3 +1414,21 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_route_policy.py --verify 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_tie_anchors.py --verify research/results/rtm-autoresearch-115.json
 ```
+
+## 고정 기준의 최초 요청과 재사용 지연
+
+116은 Apple M4 CPU에서 실제 Qwen3-0.6B-Base를 실행해 115의 짧은 텍스트와 내부 어댑터를 비교했다. FP32와 PyTorch 스레드 4개를 썼다. 각 묶음의 최초 요청에는 동률 기준 다섯 개를 한 배치로 추론하는 비용을 포함했고, 다음 일곱 요청에는 기준 점수 표만 재사용했다. 요청마다 필요한 텍스트·메모리 구성, 토큰화, 단일 순전파 및 선택을 계측했다. 모델 로드, 어댑터 학습, 물리 도구 호출, 공통 성공률 산출은 시간에 포함하지 않았다. 같은 확률과 구조화 비용을 받는 직접 계산도 측정했다.
+
+| 측정 구간 | 어댑터 중앙값 | 짧은 텍스트 중앙값 | 직접 계산 중앙값 | 짝지은 지연 감소율 중앙값 |
+| --- | ---: | ---: | ---: | ---: |
+| 최초 요청 27건 | 614.64ms | 781.37ms | 3.42µs | 21.2% |
+| 기준 재사용 189건 | 177.66ms | 215.54ms | 3.08µs | 17.2% |
+| 8회 요청 전체 27묶음 | 1,862.67ms | 2,295.38ms | 23.37µs | 18.6% |
+
+기준 재사용 요청의 95백분위 지연은 어댑터 182.96ms, 텍스트 220.92ms였다. 같은 요청의 어댑터 시간과 텍스트 시간의 비율로 계산한 감소율은 사전 기준을 모두 통과했다. 세 번의 측정에서 재사용 요청의 짝지은 감소율 중앙값은 16.9~17.3%였다.
+
+모든 실측 선택은 115의 해당 방법과 일치했다. 배치 실행과 단일 요청 간 두 답 토큰에 조건화한 확률 차이는 최대 0.00001235였다. 직접 계산의 시간에는 주어진 두 확률과 비용에서 항목을 선택하는 연산만 포함한다. 이 실험은 같은 Qwen을 사용할 때의 입력 전달 방식 간 지연 차이를 확인했다. CUDA와 원격 도구를 포함한 전체 요청 지연은 별도 검증한다. [116 사전 등록](../research-history/autoresearch-program.md#실행-116--고정-기준의-최초-요청과-재사용-지연) · [전체 결과](../research/results/rtm-autoresearch-116.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_route_latency.py --verify research/results/rtm-autoresearch-116.json
+```
