@@ -25,6 +25,15 @@ def inputs_for(cohorts, anchors):
     return inference_keys({"adapter": [list(key) for key in sorted(choices)]}, anchors)
 
 
+def diagnostic_cases(cases):
+    sample = {}
+    for split, (inputs, priority, costs, actual) in cases.items():
+        selected = torch.cat([(priority == i).nonzero().flatten()[:4] for i in range(3)]).sort().values
+        assert torch.equal(torch.bincount(priority[selected]), torch.tensor([4, 4, 4]))
+        sample[split] = {state: values[selected] for state, values in inputs.items()}, priority[selected], costs[selected], actual[selected]
+    return sample
+
+
 def gradient_probe(model, bridge, tokens, answers, training):
     device = next(model.parameters()).device
     inputs, _, costs, utility = training
@@ -43,14 +52,14 @@ def gradient_probe(model, bridge, tokens, answers, training):
     return report
 
 
-def measure(training, keys, device):
+def measure(training, keys, device, limit):
     from qwen_bridge import MODEL, REVISION, QwenBridge, load_checkpoint
 
     if device == "cuda":
         torch.backends.cuda.matmul.allow_tf32 = False
     model, tokenizer = load_checkpoint()
     started = monotonic()
-    signal.alarm(720)
+    signal.alarm(limit)
 
     def tokens(text):
         return tokenizer(text, add_special_tokens=False, return_tensors="pt").input_ids
@@ -74,13 +83,15 @@ def measure(training, keys, device):
         readouts = read_routes(model, bridge, tokens, answers, keys)
         assert all(p.grad is None for p in model.parameters())
         records[precision] = {"wiring": wiring, "readouts": readouts}
-    assert monotonic() - started < 720
+    elapsed = monotonic() - started
+    assert elapsed < limit
     signal.alarm(0)
     host = {"device": device, "platform": platform.platform(), "torch": torch.__version__, "threads": torch.get_num_threads()}
     if device == "cuda":
         host.update({"gpu": torch.cuda.get_device_name(0), "cuda": torch.version.cuda,
                      "capability": list(torch.cuda.get_device_capability(0)), "tf32": torch.backends.cuda.matmul.allow_tf32})
-    return {"model": MODEL, "revision": REVISION, "adapterFit": fit, "host": host, "precisionRuns": records}
+    return {"model": MODEL, "revision": REVISION, "adapterFit": fit, "host": host,
+            "elapsedAfterLoadSeconds": elapsed, "precisionRuns": records}
 
 
 def lookup(cohorts, measured, anchors, readouts):
@@ -158,21 +169,36 @@ def summarize(cohorts, keys, anchors, reference, record):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--diagnostic", action="store_true")
     parser.add_argument("--verify", type=Path)
     args = parser.parse_args()
     if not args.verify and args.device == "cuda" and not (torch.cuda.is_available() and torch.cuda.is_bf16_supported()):
         parser.error("experiment 117 requires a CUDA device with BF16 support")
+    if args.verify:
+        record = json.loads(args.verify.read_text())
+        if "precisionRuns" not in record:
+            parser.error(f"artifact has no completed model outputs ({record.get('status', 'missing precisionRuns')})")
     torch.set_num_threads(4)
     training, replay, replay_data = dataset(REPLAY_DOMAIN)
     _, fresh, fresh_data = dataset(DOMAIN)
     reference = json.loads((RESEARCH / "results/rtm-autoresearch-115.json").read_text())
     assert reference["data"] == replay_data
     cohorts, data = {"replay": replay, "fresh": fresh}, {"replay": replay_data, "fresh": fresh_data}
+    if args.verify:
+        assert record["data"] == data
+        scope = record["scope"]
+    else:
+        scope = "diagnostic" if args.diagnostic else "full"
+    assert scope in ("diagnostic", "full")
+    if scope == "diagnostic":
+        cohorts = {name: diagnostic_cases(cases) for name, cases in cohorts.items()}
     anchors = tie_inputs()
     keys = inputs_for(cohorts, anchors)
-    if args.verify:
-        record = json.loads(args.verify.read_text())
-        assert record["data"] == data
-    else:
-        record = {"run": "117", "data": data, **measure(training, keys, args.device)}
-    verify_or_print({**record, "scores": summarize(cohorts, keys, anchors, reference, record)}, args.verify)
+    limit = 240 if scope == "diagnostic" else 720
+    if not args.verify:
+        record = {"run": "117", "scope": scope, "data": data, **measure(training, keys, args.device, limit)}
+    assert record["elapsedAfterLoadSeconds"] < limit
+    scores = summarize(cohorts, keys, anchors, reference, record)
+    if scope == "diagnostic":
+        scores["diagnosticPassed"] = scores.pop("keepMixedPrecision")
+    verify_or_print({**record, "scores": scores}, args.verify)
