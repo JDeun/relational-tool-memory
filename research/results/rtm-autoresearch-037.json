@@ -1,0 +1,48 @@
+{
+  "run": "037",
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "weight_source": "pretrained checkpoint",
+  "platform": "Darwin arm64",
+  "python": "3.13.13",
+  "torch": "2.15.0",
+  "transformers": "4.57.6",
+  "device": "cpu",
+  "precision": "float32",
+  "attention": "eager",
+  "after_layer": 13,
+  "prefix_tokens": 17,
+  "next_token_id": 9834,
+  "adapter_parameters": 66625,
+  "forward_calls": 8,
+  "backward_calls": 1,
+  "memory_reads": 4,
+  "disabled_logits_max_difference": 0.0,
+  "corrected_prefix_logits_max_difference": 0.007420539855957031,
+  "fresh_cache_logits_max_error": 2.765655517578125e-05,
+  "stale_cache_logits_max_error": 0.0060918331146240234,
+  "projection_norm": 0.12000000476837158,
+  "residual_norms": [
+    0.03389624133706093,
+    0.03389624133706093,
+    0.03389624133706093,
+    0.03389624133706093
+  ],
+  "gradient_norms": {
+    "projection": 1.4441230297088623,
+    "gate_weight": 0.0120322797447443,
+    "gate_bias": 0.0002661518519744277
+  },
+  "probe_nll": 2.1575074195861816,
+  "checks": {
+    "disabled_exact": true,
+    "frozen_backbone_without_gradients": true,
+    "expected_memory_reads": true,
+    "residual_within_bound": true,
+    "memory_changes_prediction": true,
+    "fresh_cache_matches_full_replay": true,
+    "stale_cache_differs": true,
+    "finite_nonzero_bridge_gradients": true
+  },
+  "passed": true
+}
