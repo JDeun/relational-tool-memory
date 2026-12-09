@@ -203,3 +203,22 @@ node research/reference/memory-fit-pilot-v1.mjs transfer-bridge 11 | python3 res
 | 47 | 0.793456 | 0.546170 | 0.546160 | −0.000271 |
 
 정규화 쌍별 빈도표는 세 비교에서 0.172001, 원시 관측 텍스트는 0.488135였다. 단독 Track B 점수는 초기화에 따라 달랐지만, Qwen 내부의 두 후보는 서로 가깝고 비활성 Qwen과 차이가 거의 없었다. 세 초기화 모두 전이 기준을 통과하지 못했다. 초기화만 바꾼 같은 과제의 재현이다. [045 사전 등록](../research-history/autoresearch-program.md#실행-045--track-b-초기화-두-개로-전이-실패-재현) · [추가 초기화 결과](../research/results/rtm-autoresearch-045.json)
+
+## Qwen을 거치지 않은 선형 판독
+
+같은 고정 기억과 48개 학습 환경에 L2 로지스틱 판독기를 학습했다. 모든 후보에 공개 질의를 제공하고, 기억 좌표만 바꿨다. 모든 최종 기울기의 최대 절댓값이 1e-8 이하였다.
+
+| Track B 초기화 | 질의만 Brier | 질의와 E Brier | 질의와 E+R Brier | 질의와 정규화 투표 Brier |
+| ---: | ---: | ---: | ---: | ---: |
+| 11 | 0.506535 | 0.911700 | 1.338327 | 0.174318 |
+| 23 | 0.506535 | 1.558108 | 1.678918 | 0.174318 |
+| 47 | 0.506535 | 1.345192 | 1.483856 | 0.174318 |
+
+R을 추가하면 학습 자료의 Brier는 세 초기화 모두 낮아졌지만 보류 조합에서는 모두 높아졌다. E+R 판독기의 평균 정정 이득도 −0.701에서 −0.975였다. 정규화 투표 판독기는 직접 빈도 Brier 0.172001에 가까웠고, 정정 이득은 0.380651이었다. 이 조건에서 Qwen을 선형 판독기로 교체해도 현재 E+R의 전이 실패는 남았다. 정규화한 투표는 이 판독기에서도 읽을 수 있었다. [046 사전 등록](../research-history/autoresearch-program.md#실행-046--고정-기억에서-선형-판독기의-전이) · [원시 결과](../research/results/rtm-autoresearch-046.json)
+
+```sh
+node research/reference/memory-fit-pilot-v1.mjs transfer-bridge 11 > /tmp/rtm-transfer-11.json
+node research/reference/memory-fit-pilot-v1.mjs transfer-bridge 23 > /tmp/rtm-transfer-23.json
+node research/reference/memory-fit-pilot-v1.mjs transfer-bridge 47 > /tmp/rtm-transfer-47.json
+python3 research/runtime/memory-linear-probe.py /tmp/rtm-transfer-11.json /tmp/rtm-transfer-23.json /tmp/rtm-transfer-47.json
+```
