@@ -4,6 +4,7 @@ import json
 import math
 import platform
 import sys
+from collections import Counter
 from itertools import combinations
 
 import torch
@@ -30,10 +31,14 @@ def pair_state(weights, query, rows, mass, constants):
     qe, qm = query
     re, rm = rows
     pairs = torch.tensor(list(combinations(range(constants["J"]), 2)), device=qe.device).T
-    distances = (pair_signature(re, pairs) - pair_signature(qe, pairs)).square().mean(dim=-1)
-    eligible = qm[pairs[0]] & qm[pairs[1]] & rm[:, pairs[0]] & rm[:, pairs[1]]
+    q, r = pair_signature(qe, pairs), pair_signature(re, pairs)
+    distances = (q.square().sum(-1)[:, None, :] + r.square().sum(-1)[None, :, :]
+                 - 2 * torch.einsum("qpd,rpd->qrp", q, r)).clamp_min(0) / q.shape[-1]
+    query_eligible = qm[:, pairs[0]] & qm[:, pairs[1]] & qm.all(dim=-1, keepdim=True)
+    row_eligible = rm[:, pairs[0]] & rm[:, pairs[1]]
+    eligible = query_eligible[:, None, :] & row_eligible[None, :, :]
     contributions = (-distances * (1 + weights["scale"].sigmoid())).exp()
-    contributions = contributions * eligible * mass[:, None] / constants["P"]
+    contributions = contributions * eligible * mass[None, :, None] / constants["P"]
     centers = weights["slot"].reshape(constants["P"], constants["d"]).tanh()
     return centers, contributions
 
@@ -62,55 +67,74 @@ def persistent_state(weights, embedding, keys, values, mass, rows, slots, consta
     return F.pad(centers, (0, 0, 0, pad)), F.pad(sums, (0, 0, 0, pad)), F.pad(counts, (0, pad))
 
 
-def forward(case, constants, shapes, device):
+def read_batch(params, queries, rows, kind, structure, constants, shapes):
     c = constants
     y_count, width, hidden = c["Y"], c["M"], c["H"]
-    p = torch.tensor(case["params"], dtype=torch.float64, device=device, requires_grad=True)
-    w = dict(zip((name for name, _ in shapes), p.split([size for _, size in shapes])))
+    device = params.device
+    w = dict(zip((name for name, _ in shapes), params.split([size for _, size in shapes])))
     table = w["emb"].reshape(c["J"], c["V"][0], c["d"])
-    query, rows = case["query"], case["rows"]
-    qe, qm, qx = features(table, torch.tensor(query["x"], device=device))
+    qe, qm, qx = features(table, torch.tensor([q["x"] for q in queries], device=device))
     categories = torch.tensor([row["x"] for row in rows], dtype=torch.long, device=device).reshape(-1, c["J"])
     re, rm, rx = features(table, categories)
-    mass = p.new_tensor([row["w"] for row in rows])
+    mass = params.new_tensor([row["w"] for row in rows])
     outcomes = torch.tensor([y_count if row["y"] is None else row["y"] for row in rows],
                             dtype=torch.long, device=device)
-    outcome = F.one_hot(outcomes, y_count + 1).to(p.dtype)
+    outcome = F.one_hot(outcomes, y_count + 1).to(params.dtype)
     keys = affine(w["Wk"], rx, width).tanh()
     values = torch.cat((outcome, affine(w["Wu"], torch.cat((rx, outcome), dim=-1), c["U"]).tanh()), dim=-1)
     h = affine(w["Wh"], qx, hidden).tanh()
     kq = (affine(w["Wk"], qx, width) + affine(w["Wq"], h, width, bias=False)).tanh()
     eps = c["eps"]
-    ready = qm.all()
+    ready = qm.all(dim=-1, keepdim=True)
 
-    if case["kind"] == "A":
-        centers, contributions = pair_state(w, (qe, qm), (re, rm), mass * ready, c)
-        sums, counts = contributions.T @ values, contributions.sum(dim=0)
-        slot_keys = affine(w["Wc"], centers, width).tanh()
+    if kind == "A":
+        centers, contributions = pair_state(w, (qe, qm), (re, rm), mass, c)
+        sums, counts = contributions.transpose(-1, -2) @ values, contributions.sum(dim=1)
     else:
-        slots = case["structure"]["slots"]
-        centers, sums, counts = persistent_state(w, re, keys, values, mass, rows, slots, c)
-        slot_keys = affine(w["Wc"], centers, width).tanh()
+        assert kind == "B"
+        centers, sums, counts = persistent_state(w, re, keys, values, mass, rows, structure["slots"], c)
 
-    slot_values = affine(w["Wr"], torch.cat((centers, sums / (counts[:, None] + eps),
-                                            (1 + counts).log()[:, None]), dim=-1), width).tanh()
+    slot_keys = affine(w["Wc"], centers, width).tanh()
+    if kind == "A":
+        centers = centers.expand(len(queries), -1, -1)
+    slot_values = affine(w["Wr"], torch.cat((centers, sums / (counts[..., None] + eps),
+                                            (1 + counts).log()[..., None]), dim=-1), width).tanh()
     inverse_width = 1 / math.sqrt(width)
-    episodic = mass * (keys @ kq * inverse_width).exp() * ready
-    relational = counts * (slot_keys @ kq * inverse_width).exp() * ready
-    m_e = (episodic @ values) / (episodic.sum() + eps)
-    m_r = (relational @ slot_values) / (relational.sum() + eps)
-    memory = torch.cat((m_e, m_r))
-    gate = affine(w["gate"], torch.cat((h, memory)), 1).sigmoid() * (ready & (mass > 0).any())
+    episodic = mass * (kq @ keys.T * inverse_width).exp() * ready
+    relational = counts * (kq @ slot_keys.T * inverse_width).exp() * ready
+    m_e = (episodic @ values) / (episodic.sum(dim=-1, keepdim=True) + eps)
+    m_r = (relational[:, None, :] @ slot_values).squeeze(1) / (relational.sum(dim=-1, keepdim=True) + eps)
+    memory = torch.cat((m_e, m_r), dim=-1)
+    gate = affine(w["gate"], torch.cat((h, memory), dim=-1), 1).sigmoid() * (ready & (mass > 0).any())
     updated = h + gate * affine(w["Wo"], memory, hidden, bias=False)
-    prior = p.new_tensor(query["p0"])
+    prior = params.new_tensor([query["p0"] for query in queries])
     logits = affine(w["Wy"], updated, y_count) + prior.log()
     probabilities = (1 - c["kappa"]) * logits.softmax(dim=-1) + c["kappa"] * prior
-    result = {name: data.detach().tolist() for name, data in
-              (("p", probabilities), ("h", h), ("hp", updated), ("mE", m_e), ("mR", m_r))}
-    result["state"] = [{"S": s, "n": n} for s, n in zip(sums.detach().tolist(), counts.detach().tolist())]
+    return {"p": probabilities, "h": h, "hp": updated, "mE": m_e, "mR": m_r,
+            "sums": sums.expand(len(queries), -1, -1), "counts": counts.expand(len(queries), -1)}
+
+
+def batch_loss(params, queries, rows, kind, structure, constants, shapes):
+    groups = Counter(query["g"] for query in queries)
+    known = [query for query in queries if query["y"] is not None]
+    assert known, "no labeled queries"
+    p = read_batch(params, known, rows, kind, structure, constants, shapes)["p"]
+    targets = torch.tensor([query["y"] for query in known], device=p.device)
+    weights = p.new_tensor([1 / groups[query["g"]] for query in known])
+    nll = -p.gather(1, targets[:, None]).log().squeeze(1)
+    return (weights @ nll) / weights.sum() + constants["l2"] * params.square().mean() / 2
+
+
+def forward(case, constants, shapes, device):
+    query, rows = case["query"], case["rows"]
+    p = torch.tensor(case["params"], dtype=torch.float64, device=device, requires_grad=True)
+    tensors = read_batch(p, [query], rows, case["kind"], case.get("structure"), constants, shapes)
+    result = {name: tensors[name][0].detach().tolist() for name in ("p", "h", "hp", "mE", "mR")}
+    sums, counts = (tensors[name][0].detach().tolist() for name in ("sums", "counts"))
+    result["state"] = [{"S": s, "n": n} for s, n in zip(sums, counts)]
     result["loss"] = result["grad"] = None
     if query["y"] is not None:
-        loss = -probabilities[query["y"]].log()
+        loss = -tensors["p"][0, query["y"]].log()
         result["loss"] = loss.item()
         result["grad"] = torch.autograd.grad(loss, p)[0].tolist()
     return result

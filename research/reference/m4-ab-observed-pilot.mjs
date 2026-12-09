@@ -3,46 +3,22 @@ import {spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {performance} from "node:perf_hooks";
-import {createInterface} from "node:readline";
 import {fileURLToPath} from "node:url";
 import {canonical} from "./evidence-contract-v0.2.mjs";
 import {initialize, sealWorkBudget} from "./freeze-budget-v1.mjs";
 import {quantize} from "./freeze-decision-v1.mjs";
 import {countTape, evaluate, layout, work} from "./math-comparators-v0.2.mjs";
 import {relationGraph, replay} from "./math-parallel-pilot-v0.8.mjs";
+import {pilotViews} from "./m4-pilot-views.mjs";
 
 const started = performance.now();
 const checkTime = () => assert(performance.now() - started <= 300_000, "CPU cap exceeded");
 const digest = value => createHash("sha256").update(canonical(value)).digest("hex");
 const [, , option, expectedReport] = process.argv;
 assert(process.argv.length === 2 || process.argv.length === 4 && option === "--verify");
-const fixture = JSON.parse(readFileSync(new URL("../results/rtm-autoresearch-088.json", import.meta.url), "utf8"));
 const arch = layout("ER", 64);
 const seeds = [11, 23, 47];
-const training = [], support = [], heldout = {seen: [], search: []};
-const hash = createHash("sha256");
-for await (const line of createInterface({input: process.stdin, crlfDelay: Infinity})) {
-  hash.update(line).update("\n");
-  const {manifest, observations} = JSON.parse(line);
-  const index = Number(manifest.id.split("-").at(-1));
-  const row = {...observations[0], g: manifest.reset};
-  if (manifest.split === "train" && index < 8) {
-    const capture = `support-${index}`;
-    support.push({...row, capture, revision: `${capture}-1`, cluster: row.g, rho: 1, importance: 1});
-  } else if (manifest.split === "train" && index < 40) {
-    training.push(row);
-  } else if (manifest.split === "train" && index < 168) {
-    heldout.seen.push(row);
-  } else if (manifest.split === "search" && index < 128) {
-    heldout.search.push(row);
-  }
-}
-const fixtureDigest = hash.digest("hex");
-assert.equal(fixtureDigest, fixture.fixture_sha256);
-assert.deepEqual([support.length, training.length, heldout.seen.length, heldout.search.length], [8, 32, 128, 128]);
-assert.equal(new Set([...support, ...training, ...heldout.seen, ...heldout.search].map(row => row.g)).size, 296);
-const observed = support.filter(row => row.y !== null);
-const prior = Array.from({length: 5}, (_, y) => 0.01 + 0.95 * (1 + observed.filter(row => row.y === y).length) / (5 + observed.length));
+const {fixtureDigest, training, support, heldout, observed, prior} = await pilotViews(process.stdin);
 const train = training.map(row => ({query: {...row, p0: prior}, rows: support}));
 const tests = [...heldout.seen, ...heldout.search].map(row => ({query: {...row, p0: prior}, rows: support}));
 const common = ({query, rows}) => ({...query, support: rows.map(({x, y, g}) => ({x, y, g}))});

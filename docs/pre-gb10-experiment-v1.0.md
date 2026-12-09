@@ -22,12 +22,15 @@ node research/runtime/check-parity.mjs cpu
 
 Node 참조가 동결 가중치, 관측의 정규 가중치와 B의 슬롯 멤버십을 만든다. 같은 입력에서 PyTorch가 A/B의 순전파와 역전파를 실행한다. 관측 정정, 결측, 어휘 밖 입력, 빈 근거를 포함해 확률, 기억 상태, 손실, 전체 gradient, 정수 채택·기권 판정을 대조한다. B의 구조 선택과 정확한 최종 평가는 Node 참조를 사용한다. [Mac 검증 결과](../research/results/rtm-pytorch-cpu-v1.json)
 
+동일 지원 뷰를 공유하는 배치에는 `node research/reference/m4-pilot-cohort.mjs | node research/runtime/check-m4-batch.mjs cpu`를 실행한다. 공개 4,088개 질의의 목적함수·역전파와, 별도 정정 뷰의 확률·상태·기울기 참조 대조를 기록한다. [일괄 CPU 검증 090](autoresearch-cycle-v1.md#동일-지원-뷰를-공유하는-pytorch-일괄-계산)
+
 GB10 로그인 뒤 CUDA가 포함된 동일 실험 환경에서 다음 순서로 실행한다. 최초 점검에서 float64 행렬곱을 CPU와 대조하고 FP32·BF16 역전파를 확인한다. 이어서 같은 RTM 검증을 CUDA로 실행한다.
 
 ```sh
 nvidia-smi --query-gpu=name,driver_version --format=csv
 python3 research/runtime/check-cuda.py
 node research/runtime/check-parity.mjs cuda
+node research/reference/m4-pilot-cohort.mjs | node research/runtime/check-m4-batch.mjs cuda
 ```
 
 ### 고정 Qwen 체크포인트의 CPU 연결 검사
