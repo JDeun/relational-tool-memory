@@ -88,3 +88,4 @@ run	commit	task	brier	candidate_limit	status	description
 115	1b1c197	qwen_tie_anchor_policy			keep	Fixed equal-utility anchors pass all gates on fresh routes and unseen wording, match direct choices, and cut token use by 30.5% versus the equivalently anchored text readout
 116	c3fc3b1	qwen_anchored_route_latency			keep	On Mac CPU single requests all choices match the archived readouts; paired latency falls 21.2% cold, 17.2% warm, and 18.6% per burst versus equivalent anchored text
 117	fc2361d	qwen_bf16_route_precision			incomplete	Both CPU policy scopes hit their frozen time limits; one real BF16 wiring probe confirms FP32 bridge gradients and exact correction replay, with CUDA policy parity pending
+118	6baaf8c	qwen_four_route_transfer			keep	A fixed pairwise bridge with tie centering matches all 60 direct four-route choices, remains invariant across all 24 orders, and restores all directional outputs after rereading
