@@ -1,23 +1,31 @@
 import assert from "node:assert/strict";
-import {generateKeyPairSync, sign} from "node:crypto";
-import {mkdtempSync, rmSync} from "node:fs";
+import {spawnSync} from "node:child_process";
+import {createPublicKey, generateKeyPairSync, sign} from "node:crypto";
+import {mkdtempSync, readFileSync, rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
+import {fileURLToPath} from "node:url";
 import {canonical} from "../reference/evidence-contract-v0.2.mjs";
 import {sourceVerifier} from "../reference/freeze-input-v1.mjs";
+import {installRecord} from "../reference/immutable-record.mjs";
 import {fixture} from "../reference/math-parallel-pilot-v0.11.mjs";
 import {openJournal} from "../reference/math-parallel-pilot-v0.15.mjs";
 import {partialEvidenceState} from "./evidence-state.mjs";
 import {fit} from "./model.mjs";
 import {fitSupportCount} from "./support-count.mjs";
-import {decodeFailure, encodeWord, word16Episode, word32} from "./word-codec-fixtures.mjs";
+import {decodeFailure, digest, encodeWord, word16Episode, word32} from "./word-codec-fixtures.mjs";
 import {currentScope, issueScope, wordScopeContract} from "./word-scope-proof.mjs";
+import {scopePayloadHash} from "./scope-receipt.mjs";
 
 const training = Array.from({length: 48}, (_, i) => word16Episode("train", i, i % 3));
 const relation = fit(training, 64);
 const counts = fitSupportCount(relation, training);
 const ids = ["a00", "a01"];
 const capture = id => canonical(["s", id]);
+const policy = {schema: "rtm/scoped-word-decision/1", knownRequired: 2, low: 0.1, high: 0.9, query: 3,
+  relationMask: relation.selected, trainingDigest: digest(training).toString("hex")};
+const policyDigest = digest(policy).toString("hex");
+const hashText = value => scopePayloadHash(Buffer.from(value));
 
 function observations(ledger, cutoff = ledger.size) {
   const {active} = ledger.snapshot(cutoff);
@@ -35,13 +43,64 @@ function decide(input, receipt, authority, state) {
   const scope = currentScope(input, receipt, authority);
   if (scope === null) return {action: "HOLD", reason: "STALE", p: null};
   if (scope) return {action: "PROCEED", reason: "SYMMETRY", p: 0};
-  const p = state.predict(3);
-  if (state.known < 2 || p > 0.1 && p < 0.9) return {action: "HOLD", reason: "EVIDENCE", p};
-  return {action: p <= 0.1 ? "PROCEED" : "SKIP", reason: "RELATION", p};
+  const p = state.predict(policy.query);
+  if (state.known < policy.knownRequired || (p > policy.low && p < policy.high)) return {action: "HOLD", reason: "EVIDENCE", p};
+  return {action: p <= policy.low ? "PROCEED" : "SKIP", reason: "RELATION", p};
 }
 
-function run(mode) {
-  const dir = mkdtempSync(join(tmpdir(), "rtm-normalized-journal-"));
+function recover(dir, path, trusted) {
+  const bytes = readFileSync(path, "utf8");
+  assert.equal(hashText(bytes), trusted.recordDigest, "decision record digest");
+  const record = JSON.parse(bytes);
+  assert.equal(record.policyDigest, policyDigest, "decision policy");
+  assert.equal(record.authorityDigest, hashText(trusted.authority), "scope authority");
+  const ledger = openJournal(dir, trusted.head);
+  const authority = createPublicKey(trusted.authority);
+  return record.rows.map(({cutoff, input, receipt, decision}) => {
+    assert(/^[0-9a-f]{8}$/.test(input.hex), "persisted uint32 payload");
+    const state = partialEvidenceState(counts, observations(ledger, cutoff));
+    const current = {cutoff, known: state.known, ...decide({...input, bytes: Buffer.from(input.hex, "hex")}, receipt, authority, state)};
+    assert.deepEqual(current, decision);
+    return current;
+  });
+}
+
+function durableReplay(root, dir, head, scopeKey, history) {
+  const authority = scopeKey.export({type: "spki", format: "pem"});
+  const record = {policyDigest, authorityDigest: hashText(authority), rows: history.map(({view, receipt, cutoff, current, known}) => ({
+    input: {id: view.id, contract: view.contract, hex: view.bytes.toString("hex")}, receipt, cutoff,
+    decision: {cutoff, known, ...current},
+  }))};
+  const bytes = canonical(record);
+  const path = join(root, "decision.json");
+  const changedPath = join(root, "edited-decision.json");
+  installRecord(path, bytes);
+  const edited = JSON.parse(bytes);
+  edited.rows[0].input.hex = "00000000";
+  installRecord(changedPath, canonical(edited));
+  const trusted = {recordDigest: hashText(bytes), head, authority};
+
+  const invoke = (file, anchor) => spawnSync(process.execPath,
+    [fileURLToPath(import.meta.url), "--recover", dir, file], {input: JSON.stringify(anchor), encoding: "utf8"});
+  const resumed = invoke(path, trusted);
+  assert.equal(resumed.status, 0, resumed.stderr);
+  assert.deepEqual(JSON.parse(resumed.stdout), record.rows.map(row => row.decision));
+  const wrongKey = generateKeyPairSync("ed25519").publicKey.export({type: "spki", format: "pem"});
+  const rejected = [
+    [invoke(changedPath, trusted), "decision record digest"],
+    [invoke(path, {...trusted, head: {...head, prefixIdentity: "0".repeat(64)}}), "journal head differs"],
+    [invoke(path, {...trusted, authority: wrongKey}), "scope authority"],
+  ];
+  for (const [result, message] of rejected) {
+    assert.equal(result.status, 1, result.stderr);
+    assert(result.stderr.includes(message), result.stderr);
+  }
+  return {independentProcessDecisions: record.rows.length, rejectedRecoveries: rejected.length};
+}
+
+function run(mode, durable) {
+  const root = mkdtempSync(join(tmpdir(), "rtm-normalized-journal-"));
+  const dir = durable ? mkdtempSync(join(root, "journal-")) : root;
   try {
     const ledger = openJournal(dir);
     fixture(ledger);
@@ -94,20 +153,27 @@ function run(mode) {
     revise("retract", [id, `${id}r2`, "withdraw corrected observation"], 6);
     audit(input, proof, "HOLD", "EVIDENCE");
 
-    const restarted = openJournal(dir, {seq: ledger.size, prefixIdentity: ledger.prefixIdentity()});
+    const head = {seq: ledger.size, prefixIdentity: ledger.prefixIdentity()};
+    const restarted = openJournal(dir, head);
     for (const {view, receipt, cutoff, current, known} of history) {
       const full = partialEvidenceState(counts, observations(restarted, cutoff));
       assert.equal(full.known, known);
       assert.deepEqual(decide(view, receipt, scope.publicKey, full), current);
     }
-    return {mode, targetFailure, correctedCapture: id, journalReplays: history.length,
+    const disk = durable ? durableReplay(root, dir, head, scope.publicKey, history) : {};
+    return {mode, targetFailure, correctedCapture: id, journalReplays: history.length, ...disk,
       decisions: history.map(({cutoff, current, known}) => ({cutoff, known, ...current}))};
   } finally {
-    rmSync(dir, {recursive: true, force: true});
+    rmSync(root, {recursive: true, force: true});
   }
 }
 
-const experiments = [run(0), run(1)];
-assert.deepEqual(experiments.map(item => item.targetFailure), [0, 1]);
-console.log(JSON.stringify({run: "053", mask: relation.selected, signedCorrections: 2, signedRetractions: 2,
-  verifiedScopeCertificates: 4, replayedDecisions: 10, experiments}, null, 2));
+if (process.argv[2] === "--recover") {
+  console.log(JSON.stringify(recover(process.argv[3], process.argv[4], JSON.parse(readFileSync(0, "utf8")))));
+} else {
+  const durable = process.argv[2] === "--durable";
+  const experiments = [run(0, durable), run(1, durable)];
+  assert.deepEqual(experiments.map(item => item.targetFailure), [0, 1]);
+  console.log(JSON.stringify({run: durable ? "057" : "053", mask: relation.selected, signedCorrections: 2, signedRetractions: 2,
+    verifiedScopeCertificates: 4, replayedDecisions: 10, experiments}, null, 2));
+}
