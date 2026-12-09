@@ -21,3 +21,5 @@ run	commit	task	brier	candidate_limit	status	description
 048	7032068	physical_word_transfer	0.002958579881656804		keep	Actual decoding at a held-out combination; shifted symmetric-word Brier 0.926036
 049	5d00e4c	word_scope_preflight	0.0019723865877712024		keep	New 32-bit cases; two-pair probe no false certainty; edge probe 0.334320 and eight errors
 050	da3a194	word_scope_revision	0.0014792899408284012		keep	Content and contract binding rejects all 32 stale attestations; ID-only reuse makes eight hard errors
+051	6ace783	qwen_scope_report			discard	Verified-state prompt 16/32 exact; both proceed classes 0/16
+053	55ebe05	scoped_decision_replay			diagnostic	Two verified histories; ten exact replay decisions through correction and retraction
