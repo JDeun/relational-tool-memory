@@ -72,3 +72,4 @@ run	commit	task	brier	candidate_limit	status	description
 099	69ef7af	track_b_role_preserving_slots	0.2126615036		keep	Serialized role statistics pass both median gates and retain exact correction and retry predictions; one initialization still fails and raw role readout is equally strong
 100	b726e5b	track_b_slot_query_completion	0.3268232818		keep	Post-fit query completion recovers failed seed 11 and improves the worst fresh score from 1.309556 to 0.500209; three fresh fits stay near neutral
 101	d6ee81f	track_b_role_moment_initialization	0.5038856263		discard	Moment initialization leaves all six known neutral failures and misses the fresh max-Brier gate; revisions and retries still replay exactly
+102	84fb5f9	track_b_anchored_slot_interaction	0.4691101491		keep	A fixed interaction restores the neutral-point query gradient, recovers all six known misses, and passes the fresh worst-score and exact-replay gates

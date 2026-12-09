@@ -16,12 +16,16 @@ from two_mode_query_completion import complete_query, exact_distribution, traini
 ARMS = ("bilinear", "queryTable", "completion")
 
 
-def fit_readout(start, signal, counts, seen, arm):
+def fit_readout(start, signal, counts, seen, arm, *, anchor_interaction=False):
+    def constrain(params):
+        return torch.cat((params[:7], params.new_ones(1), params[8:])) if anchor_interaction else params
+
     def loss(params):
+        params = constrain(params)
         p = probabilities(params, signal, arm)[:, seen]
         return -(counts * p.log()).sum() / 3072 + 0.00005 * params.square().mean()
 
-    return projected_fit(start, {"forward": 1, "gradient": 2}, 5504, loss)
+    return projected_fit(constrain(start), {"forward": 1, "gradient": 2}, 5504, loss)
 
 
 def fit_and_score(seed, signal, counts, held, laws):
