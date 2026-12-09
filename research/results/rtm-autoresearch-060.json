@@ -1,0 +1,175 @@
+{
+  "run": "060",
+  "recordingNoise": 0.125,
+  "patterns": 2048,
+  "worstConditionalError": {
+    "independent": 0.98,
+    "mixture": 0.9999405045216564,
+    "interval": 0.020000000000000018
+  },
+  "witness": {
+    "lower": 0.02,
+    "upper": 0.9999405045216564,
+    "actions": {
+      "independent": 1,
+      "mixture": 0,
+      "interval": null
+    }
+  },
+  "results": [
+    {
+      "name": "word",
+      "cases": 32,
+      "byCopyFraction": {
+        "0": {
+          "independent": {
+            "coverage": 0.9927684348076582,
+            "risk": 0.0000998729344054603
+          },
+          "mixture": {
+            "coverage": 0.9786750832572579,
+            "risk": 0.0007869872546274262
+          },
+          "interval": {
+            "coverage": 0.9780039321631193,
+            "risk": 0.00010132234646796276
+          }
+        },
+        "1": {
+          "independent": {
+            "coverage": 1,
+            "risk": 0.125
+          },
+          "mixture": {
+            "coverage": 0.92822265625,
+            "risk": 0.007627564439768543
+          },
+          "interval": {
+            "coverage": 0.8427734375,
+            "risk": 0.006373117033603708
+          }
+        },
+        "0.1": {
+          "independent": {
+            "coverage": 0.9934915913269302,
+            "risk": 0.012671708283186383
+          },
+          "mixture": {
+            "coverage": 0.9736298405565699,
+            "risk": 0.0014391425666957544
+          },
+          "interval": {
+            "coverage": 0.9644808826968462,
+            "risk": 0.0006493582964385557
+          }
+        },
+        "0.5": {
+          "independent": {
+            "coverage": 0.9963842174038291,
+            "risk": 0.06277656174779982
+          },
+          "mixture": {
+            "coverage": 0.953448869753629,
+            "risk": 0.004116782341969428
+          },
+          "interval": {
+            "coverage": 0.9103886848315597,
+            "risk": 0.0030043142530235627
+          }
+        },
+        "0.9": {
+          "independent": {
+            "coverage": 0.9992768434807278,
+            "risk": 0.11259133622845778
+          },
+          "mixture": {
+            "coverage": 0.9332678989507316,
+            "risk": 0.00691022460050719
+          },
+          "interval": {
+            "coverage": 0.8562964869662993,
+            "risk": 0.005656795063455795
+          }
+        }
+      },
+      "keep": true
+    },
+    {
+      "name": "plain_csv",
+      "cases": 16,
+      "byCopyFraction": {
+        "0": {
+          "independent": {
+            "coverage": 0.9927684348076582,
+            "risk": 0.0000998729344054603
+          },
+          "mixture": {
+            "coverage": 0.9786750832572579,
+            "risk": 0.0007869872546274262
+          },
+          "interval": {
+            "coverage": 0.9780039321631193,
+            "risk": 0.00010132234646796276
+          }
+        },
+        "1": {
+          "independent": {
+            "coverage": 1,
+            "risk": 0.125
+          },
+          "mixture": {
+            "coverage": 0.92822265625,
+            "risk": 0.007627564439768543
+          },
+          "interval": {
+            "coverage": 0.8427734375,
+            "risk": 0.006373117033603708
+          }
+        },
+        "0.1": {
+          "independent": {
+            "coverage": 0.9934915913266709,
+            "risk": 0.01267170828319015
+          },
+          "mixture": {
+            "coverage": 0.9736298405563182,
+            "risk": 0.0014391425666964582
+          },
+          "interval": {
+            "coverage": 0.9644808826965985,
+            "risk": 0.000649358296438687
+          }
+        },
+        "0.5": {
+          "independent": {
+            "coverage": 0.9963842174038291,
+            "risk": 0.06277656174779982
+          },
+          "mixture": {
+            "coverage": 0.953448869753629,
+            "risk": 0.004116782341969428
+          },
+          "interval": {
+            "coverage": 0.9103886848315597,
+            "risk": 0.0030043142530235627
+          }
+        },
+        "0.9": {
+          "independent": {
+            "coverage": 0.9992768434809952,
+            "risk": 0.11259133622845692
+          },
+          "mixture": {
+            "coverage": 0.9332678989509311,
+            "risk": 0.006910224600507587
+          },
+          "interval": {
+            "coverage": 0.856296486966518,
+            "risk": 0.00565679506345554
+          }
+        }
+      },
+      "keep": true
+    }
+  ]
+}

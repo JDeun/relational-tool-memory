@@ -137,6 +137,12 @@ jobs:
         run: node research/autoresearch/shared-scope-test.mjs
       - name: Recover scope proof and observation state in a new process
         run: node research/autoresearch/scoped-decision-replay.mjs --durable
+      - name: Separate replayed records from independent tool observations
+        run: node research/autoresearch/dependent-observations.mjs
+      - name: Evaluate ambiguous retry lineage under mixture shift
+        run: node research/autoresearch/dependence-mixture.mjs
+      - name: Check conditional risk for lineage-uncertain decisions
+        run: node research/autoresearch/dependence-interval.mjs
       - name: Install PyTorch CPU build
         run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
       - name: Compare PyTorch CPU against the frozen Node reference

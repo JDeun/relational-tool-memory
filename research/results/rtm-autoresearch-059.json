@@ -1,0 +1,64 @@
+{
+  "run": "059",
+  "noise": 0.125,
+  "priorCopy": 0.5,
+  "patterns": 512,
+  "ambiguousPatterns": 4,
+  "unanimousFirstVotesAndOppositeSecond": {
+    "independent": 0.9999987857357956,
+    "copied": 0.5,
+    "mixture": 0.5820612740760581
+  },
+  "results": [
+    {
+      "name": "word",
+      "cases": 32,
+      "scoresByCopyFraction": {
+        "0.1": {
+          "independent": 0.02895977757511975,
+          "heuristic": 0.03750423504608282,
+          "mixture": 0.03187638961025304,
+          "knownLineage": 0.017959830853991735
+        },
+        "0.5": {
+          "independent": 0.12719963963561726,
+          "heuristic": 0.08305790835893165,
+          "mixture": 0.08126217835711359,
+          "knownLineage": 0.07219990602999696
+        },
+        "0.9": {
+          "independent": 0.22543950169617769,
+          "heuristic": 0.12861158167177617,
+          "mixture": 0.13064796710397047,
+          "knownLineage": 0.12643998120598623
+        }
+      },
+      "keep": true
+    },
+    {
+      "name": "plain_csv",
+      "cases": 16,
+      "scoresByCopyFraction": {
+        "0.1": {
+          "independent": 0.02895977757511531,
+          "heuristic": 0.03750423504607704,
+          "mixture": 0.03187638961024801,
+          "knownLineage": 0.017959830853991776
+        },
+        "0.5": {
+          "independent": 0.1271996396356219,
+          "heuristic": 0.08305790835893313,
+          "mixture": 0.08126217835711501,
+          "knownLineage": 0.07219990602999612
+        },
+        "0.9": {
+          "independent": 0.22543950169610877,
+          "heuristic": 0.12861158167177833,
+          "mixture": 0.1306479671039696,
+          "knownLineage": 0.126439981205992
+        }
+      },
+      "keep": true
+    }
+  ]
+}
