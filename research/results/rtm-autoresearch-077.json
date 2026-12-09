@@ -1,0 +1,29 @@
+{
+  "run": "077",
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "fixtureReaderCalls": 728,
+      "interleavedReaderCalls": 320,
+      "capturedCorrect": 80,
+      "legacyReloadWrong": 80,
+      "reloadRejected": 80,
+      "equalOptionsDifferentCapture": 80,
+      "tamperedCapture": 80,
+      "legacyRejected": 80
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "fixtureReaderCalls": 728,
+      "interleavedReaderCalls": 320,
+      "capturedCorrect": 80,
+      "legacyReloadWrong": 80,
+      "reloadRejected": 80,
+      "equalOptionsDifferentCapture": 80,
+      "tamperedCapture": 80,
+      "legacyRejected": 80
+    }
+  ]
+}
