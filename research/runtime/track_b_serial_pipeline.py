@@ -27,6 +27,26 @@ TRAIN_CODEC = ((zlib.compress, zlib.decompress), (gzip.compress, gzip.decompress
 TEST_CODEC = ((bz2.compress, bz2.decompress), (partial(lzma.compress, preset=0), lzma.decompress))
 
 
+def encode_record(codecs, delimiters, format_id, delimiter_id, cells):
+    stream = io.StringIO(newline="")
+    csv.writer(stream, delimiter=delimiters[delimiter_id], lineterminator="\n").writerows(cells)
+    payload = stream.getvalue().encode("ascii")
+    return payload, codecs[format_id][0](payload)
+
+
+def uncompress(codecs, calls, packet, option):
+    calls["decompress"] += 1
+    try:
+        return codecs[option][1](packet)
+    except (zlib.error, OSError, EOFError, lzma.LZMAError):
+        return None
+
+
+def parse(delimiters, calls, source, option, expected):
+    calls["parse"] += 1
+    return list(csv.reader(io.StringIO(source.decode("ascii"), newline=""), delimiter=delimiters[option])) == expected
+
+
 def physical_pipeline(split, length, rates):
     train = split == "train"
     codecs = TRAIN_CODEC if train else TEST_CODEC
@@ -34,38 +54,24 @@ def physical_pipeline(split, length, rates):
     records = []
     calls = {"decompress": 0, "parse": 0}
 
-    def uncompress(packet, option):
-        calls["decompress"] += 1
-        try:
-            return codecs[option][1](packet)
-        except (zlib.error, OSError, EOFError, lzma.LZMAError):
-            return None
-
-    def parse(source, option, expected):
-        calls["parse"] += 1
-        return list(csv.reader(io.StringIO(source.decode("ascii"), newline=""), delimiter=delimiters[option])) == expected
-
     for i in range(length):
         draw = hashlib.sha256(f"rtm/two-mode/103/{split}/{i}".encode()).digest()
         format_id, delimiter_id = draw[0] & 1, draw[1] & 1
         cells = [[draw[6:19].hex(), draw[19:].hex()]]
-        stream = io.StringIO(newline="")
-        csv.writer(stream, delimiter=delimiters[delimiter_id], lineterminator="\n").writerows(cells)
-        payload = stream.getvalue().encode("ascii")
-        packet = codecs[format_id][0](payload)
+        payload, packet = encode_record(codecs, delimiters, format_id, delimiter_id, cells)
         options = [(j & 1) ^ int(draw[2 + j] < 16 * rates[j // 2]) for j in range(4)]
-        support = [int(uncompress(packet, option) != payload) for option in options[:2]]
-        support.extend(int(not parse(payload, option, cells)) for option in options[2:])
+        support = [int(uncompress(codecs, calls, packet, option) != payload) for option in options[:2]]
+        support.extend(int(not parse(delimiters, calls, payload, option, cells)) for option in options[2:])
         assert support == [int(option != format_id) for option in options[:2]] + [int(option != delimiter_id) for option in options[2:]]
         query = i % 3 if train else 3
         compression_option, parse_option = query >> 1, query & 1
-        materialized = uncompress(packet, compression_option)
-        outcome = int(materialized is None or not parse(materialized, parse_option, cells))
+        materialized = uncompress(codecs, calls, packet, compression_option)
+        outcome = int(materialized is None or not parse(delimiters, calls, materialized, parse_option, cells))
         assert outcome == int(format_id != compression_option or delimiter_id != parse_option)
         clean = sum(value << j for j, value in enumerate(support))
         restored = None
         if not train:
-            corrected = int(uncompress(packet, options[0]) != payload)
+            corrected = int(uncompress(codecs, calls, packet, options[0]) != payload)
             restored = (clean & ~1) | corrected
             assert restored == clean
         records.append((clean, query, outcome, restored))
@@ -86,6 +92,19 @@ def stage_probabilities(params, signals, direct):
     return 0.99 * torch.stack((success, 1 - success), dim=-1) + 0.00485
 
 
+def fit_stage_reader(seed, signals, counts, direct):
+    strength = 0.4 + 0.1 * initial(seed)[:2].abs()
+    params = torch.zeros(12, dtype=torch.float64)
+    direction = strength if direct else torch.stack((strength, -strength), dim=1).flatten()
+    params[:len(direction)] = direction
+
+    def loss(weights):
+        p = stage_probabilities(weights, signals, direct)[:, :3]
+        return -(counts * p.log()).sum() / 3072 + 0.00005 * weights.square().mean()
+
+    return projected_fit(params, {"forward": 1, "gradient": 2}, 5504, loss)
+
+
 def fit_pipeline(seed, role, raw, counts):
     seen = [0, 1, 2]
     counts = counts[:, seen]
@@ -96,18 +115,9 @@ def fit_pipeline(seed, role, raw, counts):
     results = {"shared102": {"training": shared["training"], "denominator": denominator}}
     forecasts = {"shared102": {state: probabilities(completed, signals, "queryTable")[:, 3] for state, signals in role.items()}}
 
-    strength = 0.4 + 0.1 * initial(seed)[:2].abs()
     for arm, current in (("pipeline", role), ("direct", raw)):
         direct = arm == "direct"
-        params = torch.zeros(12, dtype=torch.float64)
-        direction = strength if direct else torch.stack((strength, -strength), dim=1).flatten()
-        params[:len(direction)] = direction
-
-        def loss(weights):
-            p = stage_probabilities(weights, current["clean"], direct)[:, seen]
-            return -(counts * p.log()).sum() / 3072 + 0.00005 * weights.square().mean()
-
-        fit = projected_fit(params, {"forward": 1, "gradient": 2}, 5504, loss)
+        fit = fit_stage_reader(seed, current["clean"], counts, direct)
         fitted = torch.tensor(fit["params"], dtype=torch.float64)
         forecasts[arm] = {state: stage_probabilities(fitted, signals, direct)[:, 3] for state, signals in current.items()}
         results[arm] = {"training": fit["training"]}
