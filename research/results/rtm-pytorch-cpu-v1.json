@@ -1,0 +1,28 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v24.23.0",
+  "python": "3.12.13",
+  "pytorch": "2.15.0",
+  "device": "cpu",
+  "scenarios": [
+    "observed",
+    "corrected",
+    "partial-support",
+    "out-of-vocabulary",
+    "empty-unlabeled"
+  ],
+  "forwards": 10,
+  "gradientCoordinates": 152016,
+  "maxAbsoluteError": {
+    "probability": 2.220446049250313e-16,
+    "state": 3.3306690738754696e-16,
+    "h": 2.7755575615628914e-16,
+    "hp": 2.7755575615628914e-16,
+    "mE": 1.1102230246251565e-16,
+    "mR": 5.551115123125783e-17,
+    "loss": 4.440892098500626e-16,
+    "gradient": 3.3306690738754696e-16
+  },
+  "exactDecision": true
+}
