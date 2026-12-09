@@ -1432,3 +1432,19 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_tie_anchors.py --verify r
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_route_latency.py --verify research/results/rtm-autoresearch-116.json
 ```
+
+## BF16 백본과 FP32 어댑터의 경로 선택 정밀도
+
+117은 같은 동결 Qwen과 FP32 어댑터를 CPU 또는 BF16을 지원하는 CUDA에서 실행할 수 있도록 했다. 혼합 정밀도 경로의 13번 층 결합은 FP32에서 계산하고 백본으로 돌려보낼 때 BF16으로 변환한다. 기존 115·116의 FP32 결과 재현 검사를 통과했다. 장치가 없는 Mac에서 CUDA 모드를 선택하면 장치 확인 단계에서 종료되는 것도 확인했다.
+
+| Mac CPU의 실행 범위 | 모델 로드 뒤 상한 | 결과 |
+| --- | ---: | --- |
+| 115 재생과 새 에피소드의 전체 경로 선택 | 720초 | 시간 상한 종료, 선택과 확률 결과 미완료 |
+| 사전 고정한 물리 사례 72개의 연결 진단 | 240초 | 시간 상한 종료, 선택과 확률 결과 미완료 |
+| 실제 BF16 모델의 단일 요청 연결 점검 | 90초 | 2.57초, 모든 연결 검사 통과 |
+
+두 시간 상한 종료의 프로세스 코드는 142였고 완성된 순전파 결과가 남지 않았다. 단일 요청에서는 고정 메모리를 바꾸면 로그잇의 최대 절대 차이가 0.21875였고 원래 입력 메모리로 다시 실행하면 차이가 0으로 복원됐다. FP32 어댑터의 투영과 게이트에서 유한한 기울기를 확인했고, BF16 백본의 파라미터는 동결됐다. 이 결과는 혼합 정밀도 연결과 역전파를 뒷받침한다. 경로 선택의 FP32·BF16 동등성과 CUDA 실행은 실제 GB10에서의 전체 비교가 필요하다. [117 사전 등록](../research-history/autoresearch-program.md#실행-117--bf16-백본과-fp32-어댑터의-경로-선택-정밀도) · [전체 실행 기록](../research/results/rtm-autoresearch-117.json) · [72개 사례 기록](../research/results/rtm-autoresearch-117-diagnostic.json) · [단일 요청 결과](../research/results/rtm-autoresearch-117-wiring.json) · [GB10 실행 명령](pre-gb10-experiment-v1.0.md#경로-선택-후보의-혼합-정밀도-재현)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_route_precision.py --verify research/results/rtm-autoresearch-117-wiring.json
+```

@@ -47,6 +47,18 @@ python3 research/runtime/check-qwen-adapter.py --synthetic
 python3 research/runtime/check-qwen-adapter.py
 ```
 
+### 경로 선택 후보의 혼합 정밀도 재현
+
+장치 검사와 참조 일치를 확인한 뒤, 115의 동률 기준을 사용하는 경로 선택 후보를 FP32 백본과 BF16 백본에서 비교한다. 같은 CPU 학습 어댑터를 두 경로에 적용하고, 어댑터와 삽입 지점의 잔차 덧셈은 FP32로 실행한다. 체크포인트는 기존 고정 리비전을 지정한다. CUDA 경로는 BF16을 지원하는 장치를 요구한다.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 research/runtime/qwen_route_precision.py --device cuda --wiring-only > rtm-autoresearch-117-gb10-wiring.json
+PYTHONDONTWRITEBYTECODE=1 python3 research/runtime/qwen_route_precision.py --device cuda > rtm-autoresearch-117-gb10.json
+PYTHONDONTWRITEBYTECODE=1 python3 research/runtime/qwen_route_precision.py --verify rtm-autoresearch-117-gb10.json
+```
+
+첫 명령은 단일 요청의 혼합 정밀도 연결과 역전파를 검사한다. 다음 명령은 실제 경로 선택의 두 정밀도를 비교하고 정정 효과를 장치 정보와 함께 기록한다. 마지막 명령은 장비와 무관하게 저장된 모델 출력의 경로 선택·확률 비교를 재계산한다. CUDA 장치 정보와 실제 실행 결과는 GB10 검증에 함께 보존한다. [117 사전 등록](../research-history/autoresearch-program.md#실행-117--bf16-백본과-fp32-어댑터의-경로-선택-정밀도)
+
 ## 2. M4의 최초 고정 환경
 
 논리 공개 필드의 사전은 operation convert/translate, input unit m/kg, output unit cm/g, protocol rpc/http, schema scalar/vector, auth valid/invalid, network online/offline, input band small/large, action shape one/two다. 이름 ID는 기능과 무관하게 새로 생성하고 입력 feature에는 제공하지 않는다. 두 값의 index를 각각 0, 1이라 한다.

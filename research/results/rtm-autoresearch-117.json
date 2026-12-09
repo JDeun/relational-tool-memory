@@ -1,0 +1,10 @@
+{
+  "run": "117",
+  "scope": "full",
+  "device": "cpu",
+  "candidateCommit": "fc2361d",
+  "status": "time_limit_exceeded",
+  "limitAfterLoadSeconds": 720,
+  "exitCode": 142,
+  "stdoutBytes": 0
+}
