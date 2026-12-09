@@ -90,7 +90,7 @@ def summarize(cases, contrasts, signs, record):
         clean, dirty, restored, target = cases[row["tool"]][0].T
         truths = answer_ids[target]
         direct_accuracy = (direct_answer[clean] == target).double().mean().item()
-        native = {}
+        native, case_folded = {}, {}
         for arm in ("pair", "full"):
             raw = torch.tensor(readouts[arm]["greedyClean"])
             fixed = torch.tensor(readouts[arm]["greedyRestored"])[restored]
@@ -100,6 +100,10 @@ def summarize(cases, contrasts, signs, record):
                            "dirtyAccuracy": (raw[dirty] == truths).double().mean().item(),
                            "restoredAccuracy": (fixed == truths).double().mean().item(),
                            "restoredMismatches": int((fixed != raw[clean]).sum().item())}
+            semantics = {"no": 0, "yes": 1}
+            folded = torch.tensor([semantics.get(record["tokenText"][str(t)].strip().casefold(), -1) for t in raw.tolist()])
+            case_folded[arm] = {"validFraction": (folded[clean] >= 0).double().mean().item(),
+                                "cleanAccuracy": (folded[clean] == target).double().mean().item()}
         full, pair = row["metrics"]["adapter"], row["metrics"]["text"]
         upper = {"pair": row["upperBrierDifference"]["text"], "direct": row["upperBrierDifference"]["direct"]}
         keep = (native["full"]["validFraction"] >= 0.95 and full["answerMass"] >= 0.50
@@ -109,7 +113,8 @@ def summarize(cases, contrasts, signs, record):
                 and full["repairError"] <= 1e-6 and native["full"]["restoredMismatches"] == 0)
         details = {key: row[key] for key in ("tool", "digest", "calls", "episodes", "noiseSixteenths")}
         results.append({**details, "metrics": {"full": full, "pair": pair, "direct": row["metrics"]["direct"]},
-                        "native": native, "directAccuracy": direct_accuracy, "upperBrierDifference": upper, "keep": keep})
+                        "native": native, "postHocCaseFold": case_folded, "directAccuracy": direct_accuracy,
+                        "upperBrierDifference": upper, "keep": keep})
     return {"keep": all(row["keep"] for row in results), "tools": results}
 
 
