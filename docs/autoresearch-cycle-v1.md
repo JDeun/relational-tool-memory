@@ -742,3 +742,19 @@ node research/autoresearch/paired-neural-fixtures.mjs | python research/runtime/
 ```sh
 node research/autoresearch/paired-neural-fixtures.mjs --calibration | python research/runtime/qwen-paired-transfer.py
 ```
+
+## 고정 확률 보정의 새 CSV 입력 검증
+
+080은 이전 실험에서 사용하지 않은 평문 CSV 입력 32개를 세 조건에서 각각 네 번 평가했다. 워드 학습 96건과 보정 64건은 079와 같았다. 두 어댑터의 학습 손실과 투영 노름이 재현됐고, 079에 기록된 확률 보정 계수와 두 직접 투표의 오류율을 그대로 적용했다. 캡처가 한 쌍 안에서 달랐던 입력 32개는 모두 모델 앞에서 보류됐다.
+
+| 설정 · 실행 옵션 · 잔차 오류율 | XOR AUC | XOR 보정 Brier | 최선 직접 투표 Brier | XOR 수용 건수 | 수용 내 오판 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 12.5% · 37.5% · 6.25% | 0.9995 | 0.024916 | 0.026981 | 119/128 | 0/119 |
+| 12.5% · 37.5% · 12.5% | 0.9746 | 0.126573 | 0.101696 | 97/128 | 1/97 |
+| 37.5% · 25% · 12.5% | 0.9795 | 0.118022 | 0.099378 | 99/128 | 3/99 |
+
+세 조건 모두 수용률과 수용 내 오류율 기준을 통과했다. Brier 격차는 각각 -0.002065, +0.024877, +0.018644였다. 두 번째 조건이 0.02 상한을 넘었으므로 도구 판정 경로에는 직접 투표를 유지한다. XOR 표현의 AUC는 원시 표현의 0.624–0.644를 세 조건에서 모두 상회했다. 새 물리 입력도 같은 평문 CSV 계약을 따르고 오류 일정은 합성했다. [080 사전 등록](../research-history/autoresearch-program.md#실행-080--고정-qwen-보정의-새-csv-입력과-오류-조건-전이) · [원시 결과](../research/results/rtm-autoresearch-080.json)
+
+```sh
+node research/autoresearch/paired-neural-fixtures.mjs --new-csv | python research/runtime/qwen-paired-transfer.py
+```

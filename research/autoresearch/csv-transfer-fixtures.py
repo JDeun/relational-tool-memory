@@ -104,13 +104,17 @@ def main():
         print(json.dumps({"python": platform.python_version(), "examples": examples, "readerCalls": DECODE_CALLS}))
         return
     training = [episode("train", i, i % 3, i // 3 % 2, i // 6 % 2 == 1) for i in range(48)]
-    if sys.argv[1:] in (["worker-settings"], ["worker-calibration"], ["worker-audits"], ["worker-probes"]):
+    new_csv = sys.argv[1:] == ["worker-probes", "080"]
+    worker_args = ["worker-probes"] if new_csv else sys.argv[1:]
+    if worker_args in (["worker-settings"], ["worker-calibration"], ["worker-audits"], ["worker-probes"]):
         cases = []
-        for index in range(16):
+        capture = worker_args == ["worker-probes"]
+        cohort = "worker-080" if new_csv else "worker"
+        for index in range(32 if new_csv else 16):
             mode = index % 2
-            name = f"worker-{index}"
-            support = worker_support(name, mode, 11, capture=sys.argv[1:] == ["worker-probes"])
-            if sys.argv[1:] == ["worker-probes"]:
+            name = f"{cohort}-{index}"
+            support = worker_support(name, mode, 11, capture=capture)
+            if capture:
                 rows = records(f"{name}-target", False)
                 source = encode(rows, mode, False)
                 outcome = decode_failure(source, rows, 3, False)
@@ -129,10 +133,10 @@ def main():
                 outcome, _ = trial(f"{name}-target", 3, mode, False, False)
                 cases.append({"query": 3, "support": support, "outcome": outcome})
         calibration = []
-        if sys.argv[1:] != ["worker-settings"]:
+        if worker_args != ["worker-settings"]:
             calibration = [{"query": 3, "support": worker_support(f"worker-cal-{i}", i % 2, 3)}
                            for i in range(8)]
-        if sys.argv[1:] in (["worker-audits"], ["worker-probes"]):
+        if worker_args == ["worker-audits"] or capture:
             for i, row in enumerate(calibration):
                 row["outcome"], _ = trial(f"worker-cal-{i}-target", 3, i % 2, False, False)
         print(json.dumps({"training": training, "cases": cases, "calibration": calibration,

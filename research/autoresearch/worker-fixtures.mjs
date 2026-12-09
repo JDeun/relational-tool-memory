@@ -42,10 +42,10 @@ function wordFixtures(mode) {
   return {model: fit(training, 64), cases, calibration, readerCalls};
 }
 
-function normalize(family, {model, cases, calibration, readerCalls}, mode) {
+function normalize(family, {model, cases, calibration, readerCalls}, mode, newCsv = false) {
   assert.equal(calibration.length, mode === "worker-settings" ? 0 : 8);
-  assert.equal(readerCalls, {"worker-settings": 512, "worker-calibration": 560, "worker-audits": 568, "worker-probes": 728}[mode]);
-  assert.equal(cases.length, 16);
+  assert.equal(readerCalls, newCsv ? 1256 : {"worker-settings": 512, "worker-calibration": 560, "worker-audits": 568, "worker-probes": 728}[mode]);
+  assert.equal(cases.length, newCsv ? 32 : 16);
   assert.equal(cases.reduce((sum, row) => sum + row.outcome, 0), cases.length / 2);
   const align = ({query, support}) => {
     const orientation = model.vote({x: query, y: 0});
@@ -80,8 +80,9 @@ function normalize(family, {model, cases, calibration, readerCalls}, mode) {
   return result;
 }
 
-export function workerFixtures(mode = "worker-settings") {
-  const csv = csvFixtures([mode]);
+export function workerFixtures(mode = "worker-settings", newCsv = false) {
+  assert(!newCsv || mode === "worker-probes");
+  const csv = csvFixtures(newCsv ? [mode, "080"] : [mode]);
   return [normalize("word", wordFixtures(mode), mode),
-    normalize("plain_csv", {...csv, model: scopedCsv(csv.training).regular}, mode)];
+    normalize("plain_csv", {...csv, model: scopedCsv(csv.training).regular}, mode, newCsv)];
 }
