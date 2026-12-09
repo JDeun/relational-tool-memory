@@ -191,3 +191,15 @@ node research/runtime/check-qwen-ledger.mjs
 ```sh
 node research/reference/memory-fit-pilot-v1.mjs transfer-bridge 11 | python3 research/runtime/qwen-learned-transfer.py
 ```
+
+### 두 추가 초기화에서의 재현
+
+같은 자료와 학습 예산으로 Track B seed 23과 47을 추가 실행했다. 세 seed에서 학습 digest와 028의 산술 원장이 각각 일치했다.
+
+| Track B 초기화 | 단독 Track B Brier | Qwen + E+R Brier | Qwen + R 절제 Brier | E+R의 정정 이득 |
+| ---: | ---: | ---: | ---: | ---: |
+| 11 | 0.512195 | 0.546116 | 0.546113 | 0.000013 |
+| 23 | 1.009998 | 0.546589 | 0.546680 | −0.000462 |
+| 47 | 0.793456 | 0.546170 | 0.546160 | −0.000271 |
+
+정규화 쌍별 빈도표는 세 비교에서 0.172001, 원시 관측 텍스트는 0.488135였다. 단독 Track B 점수는 초기화에 따라 달랐지만, Qwen 내부의 두 후보는 서로 가깝고 비활성 Qwen과 차이가 거의 없었다. 세 초기화 모두 전이 기준을 통과하지 못했다. 초기화만 바꾼 같은 과제의 재현이다. [045 사전 등록](../research-history/autoresearch-program.md#실행-045--track-b-초기화-두-개로-전이-실패-재현) · [추가 초기화 결과](../research/results/rtm-autoresearch-045.json)
