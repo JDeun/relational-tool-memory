@@ -1,0 +1,57 @@
+{
+  "node": "v24.23.0",
+  "arch": "arm64",
+  "device": "cpu",
+  "trainingEnvironments": 24,
+  "trainingDigest": "e3aa7e38f7dffb37eb599db8d0273388128a64f9eb7df32664a16e768e86ee63",
+  "priorBrier": 0.50075,
+  "pairOracleBrier": 0.16800331858407078,
+  "runs": [
+    {
+      "seed": 11,
+      "model": "B",
+      "parameters": 19002,
+      "cap": 27129103104,
+      "spent": 4248360288,
+      "steps": 128,
+      "forwardEvaluations": 457,
+      "gradientEvaluations": 128,
+      "terminal": "budget_exhausted",
+      "before": 0.7457547133405481,
+      "after": 0.24396198758712118,
+      "matchedBrier": 0.2246886624306121,
+      "independentMemoryBrier": 0.7984962069274197
+    },
+    {
+      "seed": 23,
+      "model": "B",
+      "parameters": 19002,
+      "cap": 27129103104,
+      "spent": 4085983904,
+      "steps": 128,
+      "forwardEvaluations": 423,
+      "gradientEvaluations": 128,
+      "terminal": "budget_exhausted",
+      "before": 0.7053293122808482,
+      "after": 0.24858130254359467,
+      "matchedBrier": 0.2238191768719978,
+      "independentMemoryBrier": 0.7902810076068323
+    },
+    {
+      "seed": 47,
+      "model": "B",
+      "parameters": 19002,
+      "cap": 27129103104,
+      "spent": 4105087008,
+      "steps": 128,
+      "forwardEvaluations": 427,
+      "gradientEvaluations": 128,
+      "terminal": "budget_exhausted",
+      "before": 0.7257056401964861,
+      "after": 0.23931739084270343,
+      "matchedBrier": 0.2232647791665523,
+      "independentMemoryBrier": 0.7993782436810681
+    }
+  ],
+  "maximumGradientCalls": 128
+}

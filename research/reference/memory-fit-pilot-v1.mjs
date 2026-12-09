@@ -9,8 +9,10 @@ const features = (a, b) => [2 + a, 2 + b, ...Array(7).fill(2)];
 const status = bit => bit ? 4 : 0;
 const query = {x: features(1, 0), p0: [.485, .01, .01, .01, .485]};
 const seedList = [11, 23, 47];
-const budgetMultiplier = Number(process.argv[2] ?? 8);
-assert([8, 64].includes(budgetMultiplier), "supported diagnostic budgets are 8 and 64");
+const settings = process.argv[2] ?? "8";
+assert(["8", "64", "b-steps"].includes(settings), "usage: memory-fit-pilot-v1.mjs [8|64|b-steps]");
+const updateDiagnostic = settings === "b-steps";
+const budgetMultiplier = Number(settings);
 function caseFrom(id, evidence, y) {
   return {
     query: {...query, g: id, y: y === null ? null : status(y)},
@@ -69,13 +71,13 @@ for (const seed of seedList) {
   const bind = item => ({...item, structure: evolve({next: 1, slots: []}, observations(anchor, item.rows).z)});
   const fixedBatch = training.map(bind);
   const sealed = sealWorkBudget(digest(training), sourceBatch, fixedBatch, seed);
-  const cap = budgetMultiplier * (sealed.a.F + sealed.a.G);
   const fixedLaw = law.map(bind);
-  for (const model of ["A", "B", "E-only", "E+pooling"]) {
+  for (const model of updateDiagnostic ? ["B"] : ["A", "B", "E-only", "E+pooling"]) {
     const isB = model === "B";
     const arch = models[model];
     const pair = model === "A" || isB;
     const cost = pair ? (isB ? sealed.b : sealed.a) : budgetPlan(arch, sourceBatch);
+    const cap = updateDiagnostic ? 128 * (cost.G + 41 * cost.F) : budgetMultiplier * (sealed.a.F + sealed.a.G);
     const meter = new WorkBudget(cap, cost);
     let params = isB ? anchor : initialize(seed, "A").slice(0, arch.N);
     const objectiveAt = (weights, grad) => pair ? sealed.evaluate(model, weights, grad)
@@ -113,4 +115,5 @@ if (budgetMultiplier === 64) {
     orderedPairs: fittedCount(rows => rows.map(row => row.y).join(",")),
   };
 }
+if (updateDiagnostic) report.maximumGradientCalls = 128;
 console.log(JSON.stringify(report, null, 2));
