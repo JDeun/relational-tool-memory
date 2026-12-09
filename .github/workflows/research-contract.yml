@@ -248,6 +248,8 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_hidden_stage_revision.py --verify research/results/rtm-autoresearch-107.json
       - name: Replay label-free calibration of hidden stage hazards
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_unlabeled_hazard.py --verify research/results/rtm-autoresearch-108.json
+      - name: Replay paired calibration of observation noise and stage hazards
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_paired_hazard_calibration.py --verify research/results/rtm-autoresearch-109.json
       - name: Compare PyTorch CPU against the frozen Node reference
         run: node research/runtime/check-parity.mjs cpu
       - name: Check which tool-memory signals identify the result
