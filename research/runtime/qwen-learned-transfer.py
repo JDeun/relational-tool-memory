@@ -1,12 +1,15 @@
+import argparse
 import json
 import platform
 import sys
+from pathlib import Path
 from statistics import mean
 
 import torch
 from torch.nn import functional as F
 
 from qwen_bridge import MODEL, REVISION, QwenBridge, load_checkpoint
+from transfer_memory import normalized_vote
 
 
 STEPS = 16
@@ -22,11 +25,15 @@ def brier(p, target):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--normalized-vote", action="store_true", help="Compare normalized votes with raw counts (047).")
+    compare_votes = parser.parse_args().normalized_vote
     torch.set_num_threads(4)
     report = json.load(sys.stdin)
     source = report["bridge"]
     train, holdout = source["training"], source["holdout"]
     combos = report["trainingQueryCombinations"]
+    mask = report["fittedCounts"]["normalizedPairLookup"]["selectedMask"]
     assert len(train) == 48 and len(holdout) == 4 and set(tuple(row["features"]) for row in train) == {(0, 0), (0, 1), (1, 0)}
     assert [row["features"] for row in train[:3]] == combos
     assert all(row["features"] == combos[index % 3] for index, row in enumerate(train))
@@ -41,10 +48,17 @@ def main():
     def off(ids):
         return model(ids, use_cache=False, logits_to_keep=1).logits[:, -1]
 
-    def memory(rows, relational):
-        result = torch.tensor([row["memory"] for row in rows])
+    direction = torch.tensor([1., -1.] * 32)
+
+    def memory(rows, name):
+        if name == "bridge_vote":
+            result = torch.tensor([normalized_vote(row, mask) for row in rows]).unsqueeze(1) * direction
+        elif name == "bridge_count":
+            result = torch.tensor([sum(row["history"]) - 1 for row in rows]).unsqueeze(1) * direction
+        else:
+            result = torch.tensor([row["memory"] for row in rows])
         assert result.shape == (len(rows), 64) and torch.isfinite(result).all().item()
-        if not relational:
+        if name == "bridge_E":
             result[:, 32:] = 0
         return result
 
@@ -79,7 +93,8 @@ def main():
               "standalone": [{"p": row["standalone"]} for row in tests],
               "frequency": [{"p": row["frequency"]} for row in tests]}
     training = {}
-    for name, relational in (("bridge_ER", True), ("bridge_E", False)):
+    variants = ("bridge_count", "bridge_vote") if compare_votes else ("bridge_ER", "bridge_E")
+    for name in variants:
         bridge = QwenBridge()
         optimizer = torch.optim.Adam(bridge.parameters(), lr=LR)
         trajectory = []
@@ -88,7 +103,7 @@ def main():
             rotated = (step + 1) % STEPS
             unrelated = train[rotated * 3:(rotated + 1) * 3]
             optimizer.zero_grad(set_to_none=True)
-            logits = bridge.logits(model, repeated_prefix, memory([*relevant, *unrelated], relational)).log_softmax(dim=-1)
+            logits = bridge.logits(model, repeated_prefix, memory([*relevant, *unrelated], name)).log_softmax(dim=-1)
             targets = torch.tensor([answer_ids[row["target"]] for row in relevant])
             nll = F.nll_loss(logits[:3], targets)
             kl = F.kl_div(logits[3:], teacher, log_target=True, reduction="batchmean")
@@ -98,7 +113,7 @@ def main():
             bridge.project()
             trajectory.append({"nll": nll.item(), "unrelated_kl": kl.item()})
         with torch.no_grad():
-            output[name] = measure(bridge.logits(model, test_prefix.repeat(len(tests), 1), memory(tests, relational)))
+            output[name] = measure(bridge.logits(model, test_prefix.repeat(len(tests), 1), memory(tests, name)))
         training[name] = {"forwards": STEPS, "backwards": STEPS,
                           "projection_norm": bridge.projection.double().norm().item(), "trajectory": trajectory}
     assert all(param.grad is None for param in model.parameters())
@@ -114,21 +129,41 @@ def main():
             scores[name]["corrected_answer_mass"] = sum(sample["mass"] * values[i * 3]["answer_mass"]
                                                         for i, sample in enumerate(holdout))
 
-    candidate = scores["bridge_ER"]
-    checks = {"beats_E": scores["bridge_E"]["corrected_brier"] - candidate["corrected_brier"] >= 0.01,
-              "beats_text": scores["text"]["corrected_brier"] - candidate["corrected_brier"] >= 0.01,
-              "correction_helps": candidate["correction_gain"] >= 0.03,
-              "beats_frequency": scores["frequency"]["corrected_brier"] - candidate["corrected_brier"] >= 0.01}
-    print(json.dumps({"run": "044" if report["runs"][0]["seed"] == 11 else "045",
+    seed = report["runs"][0]["seed"]
+    run = "044" if seed == 11 else "045"
+    if compare_votes:
+        assert seed == 11
+        run = "047"
+        old_path = Path(__file__).resolve().parent.parent / "results" / "rtm-autoresearch-044.json"
+        old = json.loads(old_path.read_text())
+        assert old["training_digest"] == report["trainingDigest"] and old["readout_fit"]["seed"] == seed
+        baseline = old["scores"]["bridge_ER"]["corrected_brier"]
+        vote = scores["bridge_vote"]
+        checks = {"beats_count": scores["bridge_count"]["corrected_brier"] - vote["corrected_brier"] >= 0.03,
+                  "beats_bridge_ER": baseline - vote["corrected_brier"] >= 0.03,
+                  "correction_helps": vote["correction_gain"] >= 0.03,
+                  "within_frequency_margin": vote["corrected_brier"] - scores["frequency"]["corrected_brier"] < 0.02}
+        decision = {"bridge_ER_044_brier": baseline,
+                    "delivery_improved": all(checks[key] for key in ("beats_count", "beats_bridge_ER", "correction_helps")),
+                    "adopt_decision_path": all(checks.values())}
+    else:
+        candidate = scores["bridge_ER"]
+        checks = {"beats_E": scores["bridge_E"]["corrected_brier"] - candidate["corrected_brier"] >= 0.01,
+                  "beats_text": scores["text"]["corrected_brier"] - candidate["corrected_brier"] >= 0.01,
+                  "correction_helps": candidate["correction_gain"] >= 0.03,
+                  "beats_frequency": scores["frequency"]["corrected_brier"] - candidate["corrected_brier"] >= 0.01}
+        decision = {"transfer_signal": all(checks[key] for key in ("beats_E", "beats_text", "correction_helps"))}
+
+    print(json.dumps({"run": run,
                       "model": MODEL, "revision": REVISION,
                       "platform": f"{platform.system()} {platform.machine()}", "torch": torch.__version__,
                       "training_digest": report["trainingDigest"], "readout_fit": report["runs"][0],
-                      "frequency_mask": report["fittedCounts"]["normalizedPairLookup"]["selectedMask"],
+                      "frequency_mask": mask,
                       "adam_lr": LR, "reference_teacher_forwards": 1, "training": training,
                       "cases": [{"mass": sample["mass"], "target": sample["target"],
                                  "history": sample["clean"]["history"]} for sample in holdout],
                       "scores": scores, "predictions": output, "checks": checks,
-                      "transfer_signal": all(checks[key] for key in ("beats_E", "beats_text", "correction_helps"))},
+                      **decision},
                      indent=2))
 
 

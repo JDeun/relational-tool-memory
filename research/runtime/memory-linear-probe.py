@@ -5,6 +5,8 @@ from statistics import mean
 import torch
 from torch.nn import functional as F
 
+from transfer_memory import normalized_vote
+
 
 RIDGE = 0.01
 MAX_STEPS = 12
@@ -15,19 +17,12 @@ def brier(p, target):
     return 2 * ((p - target) ** 2 + target * (1 - target))
 
 
-def vote(row, mask):
-    a, b = row["features"]
-    first, second = row["history"]
-    parity = (a & (mask & 1)) ^ (b & (mask >> 1))
-    return (first + (second ^ (mask >> 1)) - 1) * (1 - 2 * parity)
-
-
 def design(rows, name, mask):
     features = []
     for row in rows:
         memory = row["memory"]
         assert len(memory) == 64
-        extras = {"query": [], "E": memory[:32], "ER": memory, "normalized": [vote(row, mask)]}
+        extras = {"query": [], "E": memory[:32], "ER": memory, "normalized": [normalized_vote(row, mask)]}
         features.append(row["features"] + extras[name])
     return torch.tensor(features, dtype=torch.float64)
 
