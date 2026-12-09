@@ -1,0 +1,74 @@
+{
+  "run": "062",
+  "settingRate": 0.125,
+  "localRate": 0.25,
+  "groupSizes": [
+    8,
+    1,
+    1,
+    1
+  ],
+  "observationPatterns": 2048,
+  "independentError": 0.3125,
+  "majorityError": 0.147412554706,
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "readerCalls": 512,
+      "cases": 16,
+      "before": {
+        "independent": 0.236269452213,
+        "majority": 0.204425308069,
+        "full": 0.202830307996
+      },
+      "shifted": {
+        "0.0625": {
+          "independent": 0.229725945972,
+          "majority": 0.0980770923645,
+          "full": 0.103588375852
+        },
+        "0.375": {
+          "independent": 0.40170379231,
+          "majority": 0.392257667651,
+          "full": 0.385775666637
+        }
+      },
+      "afterAudit": {
+        "invalidate": 0.332742208963,
+        "reverse": 0.0703865276175
+      },
+      "keepLikelihood": true,
+      "keepReverse": true
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "readerCalls": 512,
+      "cases": 16,
+      "before": {
+        "independent": 0.236269452213,
+        "majority": 0.204425308069,
+        "full": 0.202830307996
+      },
+      "shifted": {
+        "0.0625": {
+          "independent": 0.229725945972,
+          "majority": 0.0980770923645,
+          "full": 0.103588375852
+        },
+        "0.375": {
+          "independent": 0.40170379231,
+          "majority": 0.392257667651,
+          "full": 0.385775666637
+        }
+      },
+      "afterAudit": {
+        "invalidate": 0.332742208963,
+        "reverse": 0.0703865276175
+      },
+      "keepLikelihood": true,
+      "keepReverse": true
+    }
+  ]
+}
