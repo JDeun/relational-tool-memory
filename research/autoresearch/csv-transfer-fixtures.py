@@ -61,6 +61,17 @@ def episode(split, index, query, mode, quoted, escaped=False):
     return {"id": name, "query": query, "rows": rows, "outcome": outcome, "quotePresent": quote_present}
 
 
+def worker_support(name, mode, jobs):
+    support = []
+    for job in range(jobs):
+        flags = job % 2
+        rows = records(f"{name}-job-{job}", False)
+        source = encode(rows, mode, False)
+        support.append({"x": flags, "normal": decode_failure(source, rows, flags, False),
+                        "drifted": decode_failure(source, rows, flags ^ 1, False)})
+    return support
+
+
 def main():
     if sys.argv[1:] == ["shared-payloads"]:
         examples = []
@@ -73,21 +84,20 @@ def main():
         print(json.dumps({"python": platform.python_version(), "examples": examples, "readerCalls": DECODE_CALLS}))
         return
     training = [episode("train", i, i % 3, i // 3 % 2, i // 6 % 2 == 1) for i in range(48)]
-    if sys.argv[1:] == ["worker-settings"]:
+    if sys.argv[1:] in (["worker-settings"], ["worker-calibration"]):
         cases = []
         for index in range(16):
             mode = index % 2
             name = f"worker-{index}"
-            support = []
-            for job in range(11):
-                flags = job % 2
-                rows = records(f"{name}-job-{job}", False)
-                source = encode(rows, mode, False)
-                support.append({"x": flags, "normal": decode_failure(source, rows, flags, False),
-                                "drifted": decode_failure(source, rows, flags ^ 1, False)})
+            support = worker_support(name, mode, 11)
             outcome, _ = trial(f"{name}-target", 3, mode, False, False)
             cases.append({"query": 3, "support": support, "outcome": outcome})
-        print(json.dumps({"training": training, "cases": cases, "readerCalls": DECODE_CALLS}))
+        calibration = []
+        if sys.argv[1:] == ["worker-calibration"]:
+            calibration = [{"query": 3, "support": worker_support(f"worker-cal-{i}", i % 2, 3)}
+                           for i in range(8)]
+        print(json.dumps({"training": training, "cases": cases, "calibration": calibration,
+                          "readerCalls": DECODE_CALLS}))
         return
     if sys.argv[1:] == ["contract-pairs"]:
         pairs = []
