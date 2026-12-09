@@ -248,6 +248,8 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_readout.py --verify research/results/rtm-autoresearch-127.json
       - name: Reproduce case-independent first-token scores for capitalization controls
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_readout.py --compare-case --verify research/results/rtm-autoresearch-128.json
+      - name: Verify vocabulary-wide first-token centering and held wording results
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_anchor.py --verify research/results/rtm-autoresearch-129.json
       - name: Refit role-preserving Track B slot readouts and replay corrections
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_role_readout.py --verify research/results/rtm-autoresearch-099.json
       - name: Verify query completion on the failed initialization and fresh slot cohorts
