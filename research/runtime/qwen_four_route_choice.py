@@ -23,7 +23,7 @@ ORDERS = tuple(permutations(range(4)))
 METHODS = ("adapter", "text")
 
 
-def fresh_cases(domain=DOMAIN):
+def fresh_cases(domain=DOMAIN, count=20):
     archive = json.loads((RESEARCH / "results/rtm-autoresearch-107.json").read_text())
     fit = next(row for row in archive["fits"] if row["seed"] == 23 and row["method"] == "perStage")
     kernel = -role_signals(slot_fixture())[23]["clean"][0]
@@ -32,15 +32,15 @@ def fresh_cases(domain=DOMAIN):
         support, support_meta, _ = episodes(f"{split}-cal", hazard, late, separate, cross_shared,
                                             support_only=True, domain=domain, control_rates=late)
         rows, eval_meta, same = [], {}, []
-        distinct = 20 * separate // 1024
-        for context, count in (("split", distinct), ("shared", 20 - distinct)):
-            if count == 0:
+        distinct = count * separate // 1024
+        for context, length in (("split", distinct), ("shared", count - distinct)):
+            if length == 0:
                 continue
             shared = context == "shared"
-            batch, eval_meta[context] = episode_data(f"{split}-eval-{context}", count, EARLY, hazard, domain=domain, late_rates=late,
+            batch, eval_meta[context] = episode_data(f"{split}-eval-{context}", length, EARLY, hazard, domain=domain, late_rates=late,
                                                      paired=True, shared_current_error=shared or cross_shared, all_routes=True)
             rows.extend(batch)
-            same.extend([shared] * count)
+            same.extend([shared] * length)
         assert all(row["query"] == (0, 1, 2, 3) and sum(row["target"]) == 3 for row in rows)
         inputs = route_estimates(rows, STATES, torch.tensor(same), control_params(fit, control_stats(support))[0], kernel)
         assert torch.equal(inputs["clean"], inputs["restored"])
