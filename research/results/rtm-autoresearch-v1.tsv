@@ -31,3 +31,4 @@ run	commit	task	brier	candidate_limit	status	description
 058	5fd09ba	dependent_delivery	0.14		keep	Grouping preserves evidence under retries and old copies; retain distinct independent records
 059	826f32f	unknown_lineage_mixture	0.08126217835711359		diagnostic	Wins at matched mixture, not both tested prior shifts
 060	037746f	unknown_lineage_interval			keep	Coverage 84.3-97.8 percent and worst conditional error 0.02 under specified laws
+061	7deb53a	shared_worker_settings	0.04977518734388004		keep	Shared settings lower Brier from 0.249980; invalidation after a known fault lowers 1.992153 to 0.024489

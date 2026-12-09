@@ -420,3 +420,18 @@ node research/autoresearch/dependent-observations.mjs
 node research/autoresearch/dependence-mixture.mjs
 node research/autoresearch/dependence-interval.mjs
 ```
+
+## 여러 실행이 같은 설정 오류를 공유하는 경우
+
+16비트 워드 복원과 평문 CSV 각각에서 평가 입력 16개를 만들었다. 평가 입력마다 별도의 지원 11개를 정상 설정과 잘못된 설정으로 실제 읽고, 보류 질의는 의도한 설정으로 읽었다. 잘못된 설정은 워드 엔디언과 CSV 구분자의 교체였다. 설정별 오류 확률 1/8을 놓고 가능한 배치를 전부 평가했다. 아래 Brier는 두 도구에서 같았다.
+
+| 조건 | 실행마다 한 표 | 설정 리비전마다 한 표 |
+| --- | ---: | ---: |
+| 처음 8개 실행이 설정을 공유함 | 0.249980 | 0.049775 |
+| 실행 11개 모두 별도 설정을 사용함 | 0.001780 | 0.001780 |
+
+공유 설정이 틀렸던 조건에서 첫 실행만 정상 결과로 바꾸면 나머지 7개 오래된 결과가 남아 Brier가 1.992153이었다. 같은 설정의 이전 기록까지 무효화하면 실행과 설정 두 집계 모두 0.024489였다. 정정 시에는 영향 범위의 무효화, 정정 전에는 공유 오류의 가중이 각각 필요했다. 두 방식은 도구마다 같은 512회 복원 결과를 받았다. 실제 복원에 적용한 설정 오류 구조와 빈도는 실험에서 고정했다. [061 사전 등록](../research-history/autoresearch-program.md#실행-061--고유-실행-id에-공유된-설정-오류) · [원시 결과](../research/results/rtm-autoresearch-061.json)
+
+```sh
+node research/autoresearch/worker-settings.mjs
+```
