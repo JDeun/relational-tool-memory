@@ -1,0 +1,604 @@
+{
+  "run": "050",
+  "trainingDigest": "112a8594cc2bfdc1a7751cf123f0e16896c383d22636dea3adb34860832e61aa",
+  "contract": "uint32/reversal/v1",
+  "probes": 64,
+  "evaluationDecoderCalls": 96,
+  "invalidReceiptChecks": 96,
+  "results": {
+    "legacy": {
+      "brier": 0.9630177514792901,
+      "admitted": 32,
+      "falseCertainty": 8
+    },
+    "stale": {
+      "brier": 0.2507396449704142,
+      "admitted": 0,
+      "falseCertainty": 0
+    },
+    "fresh": {
+      "brier": 0.0014792899408284012,
+      "admitted": 32,
+      "falseCertainty": 0
+    }
+  },
+  "passed": true,
+  "records": [
+    {
+      "id": "corrected-word-0",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 0,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-1",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 1,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-2",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-3",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-4",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 0,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-5",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 1,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-6",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-7",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-8",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 0,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-9",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 1,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-10",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-11",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-12",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 0,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-13",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 1,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-14",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-15",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-16",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 0,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-17",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 1,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-18",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-19",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-20",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 0,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-21",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 1,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-22",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-23",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-24",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 0,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-25",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 1,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-26",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-27",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-28",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 0,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-29",
+      "oldSymmetric": true,
+      "newSymmetric": false,
+      "outcome": 1,
+      "legacy": {
+        "p": 0,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-30",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.038461538461538464,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.019230769230769232,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    },
+    {
+      "id": "corrected-word-31",
+      "oldSymmetric": false,
+      "newSymmetric": true,
+      "outcome": 0,
+      "legacy": {
+        "p": 0.9615384615384616,
+        "admitted": true
+      },
+      "stale": {
+        "p": 0.4807692307692308,
+        "admitted": false
+      },
+      "fresh": {
+        "p": 0,
+        "admitted": true
+      }
+    }
+  ]
+}
