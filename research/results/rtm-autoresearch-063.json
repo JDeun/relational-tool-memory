@@ -1,0 +1,265 @@
+{
+  "run": "063",
+  "settingRate": 0.125,
+  "fixedLocal": 0.25,
+  "budgets": [
+    32,
+    128
+  ],
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "readerCalls": 560,
+      "evaluationCases": 16,
+      "calibrationFixtures": 8,
+      "conditions": [
+        {
+          "local": 0.0625,
+          "fixed": {
+            "independent": 0.229725945972,
+            "majority": 0.0980770923645,
+            "full": 0.103588375852
+          },
+          "oracle": 0.0798659556619,
+          "calibrated": {
+            "32": {
+              "estimatedMean": {
+                "setting": 0.131668600458,
+                "local": 0.0704367249594
+              },
+              "brier": {
+                "independent": 0.243422425107,
+                "majority": 0.0905939520286,
+                "full": 0.0932295337105
+              },
+              "fullBrierP90": 0.0951476155492
+            },
+            "128": {
+              "estimatedMean": {
+                "setting": 0.126122627001,
+                "local": 0.0645034796749
+              },
+              "brier": {
+                "independent": 0.243758866011,
+                "majority": 0.0805449281483,
+                "full": 0.0805543240201
+              },
+              "fullBrierP90": 0.0814212636008
+            }
+          }
+        },
+        {
+          "local": 0.25,
+          "fixed": {
+            "independent": 0.236269452213,
+            "majority": 0.204425308069,
+            "full": 0.202830307996
+          },
+          "oracle": 0.202830307996,
+          "calibrated": {
+            "32": {
+              "estimatedMean": {
+                "setting": 0.174080431223,
+                "local": 0.271230897971
+              },
+              "brier": {
+                "independent": 0.300282349384,
+                "majority": 0.294812808944,
+                "full": 0.297497752074
+              },
+              "fullBrierP90": 0.456901635265
+            },
+            "128": {
+              "estimatedMean": {
+                "setting": 0.147177877768,
+                "local": 0.255284269479
+              },
+              "brier": {
+                "independent": 0.24902779832,
+                "majority": 0.23213638309,
+                "full": 0.235134656092
+              },
+              "fullBrierP90": 0.255629604712
+            }
+          }
+        },
+        {
+          "local": 0.375,
+          "fixed": {
+            "independent": 0.40170379231,
+            "majority": 0.392257667651,
+            "full": 0.385775666637
+          },
+          "oracle": 0.364711284149,
+          "calibrated": {
+            "32": {
+              "estimatedMean": {
+                "setting": 0.151583372931,
+                "local": 0.380058263462
+              },
+              "brier": {
+                "independent": 0.44159451964,
+                "majority": 0.447894524448,
+                "full": 0.443472960673
+              },
+              "fullBrierP90": 0.474328247897
+            },
+            "128": {
+              "estimatedMean": {
+                "setting": 0.167924851688,
+                "local": 0.386703176124
+              },
+              "brier": {
+                "independent": 0.423325570834,
+                "majority": 0.42976227984,
+                "full": 0.425121963083
+              },
+              "fullBrierP90": 0.471744308719
+            }
+          }
+        }
+      ],
+      "staleCalibrationAt128": {
+        "estimatedMean": {
+          "setting": 0.147177877768,
+          "local": 0.255284269479
+        },
+        "brier": {
+          "independent": 0.233953924706,
+          "majority": 0.135271322422,
+          "full": 0.159553548807
+        },
+        "fullBrierP90": 0.23826187621
+      },
+      "keep": false
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "readerCalls": 560,
+      "evaluationCases": 16,
+      "calibrationFixtures": 8,
+      "conditions": [
+        {
+          "local": 0.0625,
+          "fixed": {
+            "independent": 0.229725945972,
+            "majority": 0.0980770923645,
+            "full": 0.103588375852
+          },
+          "oracle": 0.0798659556619,
+          "calibrated": {
+            "32": {
+              "estimatedMean": {
+                "setting": 0.131668600458,
+                "local": 0.0704367249594
+              },
+              "brier": {
+                "independent": 0.243422425107,
+                "majority": 0.0905939520286,
+                "full": 0.0932295337105
+              },
+              "fullBrierP90": 0.0951476155492
+            },
+            "128": {
+              "estimatedMean": {
+                "setting": 0.126122627001,
+                "local": 0.0645034796749
+              },
+              "brier": {
+                "independent": 0.243758866011,
+                "majority": 0.0805449281483,
+                "full": 0.0805543240201
+              },
+              "fullBrierP90": 0.0814212636008
+            }
+          }
+        },
+        {
+          "local": 0.25,
+          "fixed": {
+            "independent": 0.236269452213,
+            "majority": 0.204425308069,
+            "full": 0.202830307996
+          },
+          "oracle": 0.202830307996,
+          "calibrated": {
+            "32": {
+              "estimatedMean": {
+                "setting": 0.174080431223,
+                "local": 0.271230897971
+              },
+              "brier": {
+                "independent": 0.300282349384,
+                "majority": 0.294812808944,
+                "full": 0.297497752074
+              },
+              "fullBrierP90": 0.456901635265
+            },
+            "128": {
+              "estimatedMean": {
+                "setting": 0.147177877768,
+                "local": 0.255284269479
+              },
+              "brier": {
+                "independent": 0.24902779832,
+                "majority": 0.23213638309,
+                "full": 0.235134656092
+              },
+              "fullBrierP90": 0.255629604712
+            }
+          }
+        },
+        {
+          "local": 0.375,
+          "fixed": {
+            "independent": 0.40170379231,
+            "majority": 0.392257667651,
+            "full": 0.385775666637
+          },
+          "oracle": 0.364711284149,
+          "calibrated": {
+            "32": {
+              "estimatedMean": {
+                "setting": 0.151583372931,
+                "local": 0.380058263462
+              },
+              "brier": {
+                "independent": 0.44159451964,
+                "majority": 0.447894524448,
+                "full": 0.443472960673
+              },
+              "fullBrierP90": 0.474328247897
+            },
+            "128": {
+              "estimatedMean": {
+                "setting": 0.167924851688,
+                "local": 0.386703176124
+              },
+              "brier": {
+                "independent": 0.423325570834,
+                "majority": 0.42976227984,
+                "full": 0.425121963083
+              },
+              "fullBrierP90": 0.471744308719
+            }
+          }
+        }
+      ],
+      "staleCalibrationAt128": {
+        "estimatedMean": {
+          "setting": 0.147177877768,
+          "local": 0.255284269479
+        },
+        "brier": {
+          "independent": 0.233953924706,
+          "majority": 0.135271322422,
+          "full": 0.159553548807
+        },
+        "fullBrierP90": 0.23826187621
+      },
+      "keep": false
+    }
+  ]
+}
