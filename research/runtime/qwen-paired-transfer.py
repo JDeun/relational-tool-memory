@@ -220,9 +220,9 @@ def main():
         if maps is not None:
             entry["auc"] = {}
             for name, mapping in maps.items():
-                source = odds[name][i]
-                mapped = [mapping["scale"] * value + mapping["bias"] for value in source]
-                entry["auc"][name] = roc_auc(source, rows)
+                original_odds = odds[name][i]
+                mapped = [mapping["scale"] * value + mapping["bias"] for value in original_odds]
+                entry["auc"][name] = roc_auc(original_odds, rows)
                 assert entry["auc"][name] == roc_auc(mapped, rows)
                 probability[f"{name}_calibrated"] = torch.tensor(mapped, dtype=torch.float64).sigmoid().tolist()
         entry["scores"] = {name: metrics(values, rows) for name, values in probability.items()}
