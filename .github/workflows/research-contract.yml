@@ -268,6 +268,8 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_route_precision.py --verify research/results/rtm-autoresearch-117-wiring.json
       - name: Replay four-route preference graphs and physical tool outcomes
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_four_route_choice.py --verify research/results/rtm-autoresearch-118.json
+      - name: Verify the actual three-call dispatch traces and timing summaries
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_route_dispatch.py --verify research/results/rtm-autoresearch-119.json
       - name: Compare PyTorch CPU against the frozen Node reference
         run: node research/runtime/check-parity.mjs cpu
       - name: Check which tool-memory signals identify the result
