@@ -110,7 +110,16 @@ const phaseControl = histories.map((_, pattern) => binary(0.5 + 0.5 * amplitude 
 const splits = [1 / 16, 1 / 8].map(noise => {
   const weights = exactMass(noise);
   assert.equal(weights.flat().reduce((a, b) => a + b, 0), 1);
+  const countMass = Array.from({length: 5}, () => [0, 0]);
+  for (const [pattern, [ok, fail]] of weights.entries()) {
+    countMass[count(pattern)][0] += ok;
+    countMass[count(pattern)][1] += fail;
+  }
+  assert(countMass.every(([ok, fail]) => ok === fail), "support counts carry no target information");
   const oracle = weights.map(([ok, fail]) => binary(fail / (ok + fail)));
+  const oracleBrier = score(oracle, weights);
+  const agreement = noise ** 2 + (1 - noise) ** 2;
+  assert(Math.abs(oracleBrier - 0.5 * (1 - (1 - 2 * noise) ** 6 / agreement ** 2)) <= 1e-14);
   const runs = cases.map(({seed, arm, planDigest}, i) => {
     const clean = evaluated[i].slice(0, 16);
     const restored = evaluated[i].slice(16);
@@ -121,7 +130,8 @@ const splits = [1 / 16, 1 / 8].map(noise => {
       restored: score(restored, weights), repairError};
   });
   const median = arm => runs.filter(row => row.arm === arm).map(row => row.brier).sort((a, b) => a - b)[1];
-  return {noise, count: score(countControl, weights), phase: score(phaseControl, weights), oracle: score(oracle, weights),
+  return {noise, count: score(countControl, weights), phase: score(phaseControl, weights), oracle: oracleBrier,
+    phaseDirty: score(phaseControl.map((_, j) => phaseControl[j ^ 1]), weights),
     A: median("A"), B: median("B"), episodic: median("episodic"), runs};
 });
 const keepB = splits.every(row => row.count - row.B >= 0.05 && row.B <= row.phase + 0.02);
