@@ -3,6 +3,8 @@ import {csvFixtures, scopedCsv} from "./csv-relation.mjs";
 import {fit} from "./model.mjs";
 import {word16Episode, word16Failure} from "./word-codec-fixtures.mjs";
 
+const withAudits = mode => mode === "worker-audits" || mode === "worker-probes";
+
 function wordFixtures(mode) {
   let readerCalls = 0;
   const read = (...args) => {
@@ -17,19 +19,26 @@ function wordFixtures(mode) {
   });
   const cases = Array.from({length: 16}, (_, i) => {
     const support = jobs(`worker-${i}`, i % 2, 11);
-    return {query: 3, support, outcome: read(`worker-${i}-target`, 3, i % 2)};
+    const item = {query: 3, support, outcome: read(`worker-${i}-target`, 3, i % 2)};
+    if (mode === "worker-probes") {
+      item.probes = Array.from({length: 5}, (_, j) => {
+        const id = `worker-${i}-probe-${j}`;
+        return {normal: read(id, 0, 0), drifted: read(id, 2, 0)};
+      });
+    }
+    return item;
   });
   const calibration = mode === "worker-settings" ? [] : Array.from({length: 8}, (_, i) => {
     const id = `worker-cal-${i}`;
     return {query: 3, support: jobs(id, i % 2, 3),
-      ...(mode === "worker-audits" ? {outcome: read(`${id}-target`, 3, i % 2)} : {})};
+      ...(withAudits(mode) ? {outcome: read(`${id}-target`, 3, i % 2)} : {})};
   });
   return {model: fit(training, 64), cases, calibration, readerCalls};
 }
 
 function normalize(family, {model, cases, calibration, readerCalls}, mode) {
   assert.equal(calibration.length, mode === "worker-settings" ? 0 : 8);
-  assert.equal(readerCalls, {"worker-settings": 512, "worker-calibration": 560, "worker-audits": 568}[mode]);
+  assert.equal(readerCalls, {"worker-settings": 512, "worker-calibration": 560, "worker-audits": 568, "worker-probes": 728}[mode]);
   assert.equal(cases.length, 16);
   assert.equal(cases.reduce((sum, row) => sum + row.outcome, 0), cases.length / 2);
   const align = ({query, support}) => {
@@ -39,13 +48,16 @@ function normalize(family, {model, cases, calibration, readerCalls}, mode) {
       drifted: model.vote({x, y: drifted}) ^ orientation,
     }));
   };
-  const normalized = cases.map(({query, support, outcome}) => {
+  const normalized = cases.map(({query, support, outcome, probes}) => {
     const aligned = align({query, support});
     assert(aligned.every(row => row.normal === outcome && row.drifted !== outcome));
+    if (mode === "worker-probes") {
+      assert.deepEqual(probes, Array.from({length: 5}, () => ({normal: 0, drifted: 1})));
+    }
     return {support: aligned, outcome};
   });
   const result = {family, mask: model.selected, readerCalls, cases: normalized, calibration: calibration.map(align)};
-  if (mode === "worker-audits") {
+  if (withAudits(mode)) {
     result.auditLabels = calibration.map((row, i) => {
       assert(result.calibration[i].every(job => job.normal === row.outcome));
       return row.outcome;

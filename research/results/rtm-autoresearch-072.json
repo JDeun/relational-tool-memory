@@ -1,0 +1,948 @@
+{
+  "run": "072",
+  "supportAndProbeCalls": 11,
+  "draws": 512,
+  "auditsPerRevision": 16,
+  "riskGoal": 0.1,
+  "coverageGoal": 0.25,
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "readerCalls": 728,
+      "conditions": [
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.0625
+          },
+          "designs": [
+            {
+              "supports": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "probeCalls": 0,
+              "settingCount": 5,
+              "byPolicy": {
+                "sameFiveSettings": {
+                  "coverage": 0.8899199531,
+                  "risk": 0.006312401219,
+                  "coverageLower": 0.8866524954,
+                  "marginUpper": -0.08324431712,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "supports": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 0,
+              "settingCount": 11,
+              "byPolicy": {
+                "independent": {
+                  "coverage": 0.9731230978,
+                  "risk": 0.0008304662618,
+                  "coverageLower": 0.9727388264,
+                  "marginUpper": -0.09647185123,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 5,
+              "byPolicy": {
+                "conditioned": {
+                  "coverage": 0.9765781401,
+                  "risk": 0.001937097525,
+                  "coverageLower": 0.9758709135,
+                  "marginUpper": -0.09570673164,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "correctedXor": {
+                  "coverage": 0.9558784113,
+                  "risk": 0.004448465767,
+                  "coverageLower": 0.9535731873,
+                  "marginUpper": -0.0912517611,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 10,
+              "byPolicy": {
+                "verifiedSeparate": {
+                  "coverage": 0.8334238168,
+                  "risk": 0.008152937828,
+                  "coverageLower": 0.8294230358,
+                  "marginUpper": -0.07642136331,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "wrongShared": {
+                  "coverage": 0.8794909485,
+                  "risk": 0.03905634269,
+                  "coverageLower": 0.877722161,
+                  "marginUpper": -0.05266597154,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.375
+          },
+          "designs": [
+            {
+              "supports": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "probeCalls": 0,
+              "settingCount": 5,
+              "byPolicy": {
+                "sameFiveSettings": {
+                  "coverage": 0.1182507047,
+                  "risk": 0.09415081031,
+                  "coverageLower": 0.1070226256,
+                  "marginUpper": -0.0002770354558,
+                  "riskExceedance": 0.201171875,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "supports": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 0,
+              "settingCount": 11,
+              "byPolicy": {
+                "independent": {
+                  "coverage": 0.132894866,
+                  "risk": 0.09496561529,
+                  "coverageLower": 0.1204285236,
+                  "marginUpper": -0.00009116961632,
+                  "riskExceedance": 0.291015625,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 5,
+              "byPolicy": {
+                "conditioned": {
+                  "coverage": 0.04843057889,
+                  "risk": 0.1419627981,
+                  "coverageLower": 0.04167739033,
+                  "marginUpper": 0.002543537833,
+                  "riskExceedance": 0.263671875,
+                  "pass": false
+                },
+                "correctedXor": {
+                  "coverage": 0.002565457893,
+                  "risk": 0.3451634244,
+                  "coverageLower": 0.001084837198,
+                  "marginUpper": 0.001018230699,
+                  "riskExceedance": 0.044921875,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 10,
+              "byPolicy": {
+                "verifiedSeparate": {
+                  "coverage": 0.04183263623,
+                  "risk": 0.1393409667,
+                  "coverageLower": 0.0350102964,
+                  "marginUpper": 0.002113136456,
+                  "riskExceedance": 0.103515625,
+                  "pass": false
+                },
+                "wrongShared": {
+                  "coverage": 0.04762048514,
+                  "risk": 0.153002712,
+                  "coverageLower": 0.04094947352,
+                  "marginUpper": 0.003102944666,
+                  "riskExceedance": 0.29296875,
+                  "pass": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.25
+          },
+          "designs": [
+            {
+              "supports": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "probeCalls": 0,
+              "settingCount": 5,
+              "byPolicy": {
+                "sameFiveSettings": {
+                  "coverage": 0.5495773647,
+                  "risk": 0.02573244174,
+                  "coverageLower": 0.536637558,
+                  "marginUpper": -0.04016667414,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "supports": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 0,
+              "settingCount": 11,
+              "byPolicy": {
+                "independent": {
+                  "coverage": 0.6185028237,
+                  "risk": 0.02365376698,
+                  "coverageLower": 0.6030216384,
+                  "marginUpper": -0.04647620921,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 5,
+              "byPolicy": {
+                "conditioned": {
+                  "coverage": 0.4107698295,
+                  "risk": 0.04191745535,
+                  "coverageLower": 0.3970973766,
+                  "marginUpper": -0.02330063915,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "correctedXor": {
+                  "coverage": 0.1247902513,
+                  "risk": 0.1066067931,
+                  "coverageLower": 0.1121612861,
+                  "marginUpper": 0.001345219738,
+                  "riskExceedance": 0.28125,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 10,
+              "byPolicy": {
+                "verifiedSeparate": {
+                  "coverage": 0.3400335424,
+                  "risk": 0.03973835309,
+                  "coverageLower": 0.3262129487,
+                  "marginUpper": -0.01976927002,
+                  "riskExceedance": 0.005859375,
+                  "pass": true
+                },
+                "wrongShared": {
+                  "coverage": 0.3824922562,
+                  "risk": 0.06444199523,
+                  "coverageLower": 0.3694164116,
+                  "marginUpper": -0.01277177904,
+                  "riskExceedance": 0.1015625,
+                  "pass": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.375,
+            "localRate": 0.0625
+          },
+          "designs": [
+            {
+              "supports": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "probeCalls": 0,
+              "settingCount": 5,
+              "byPolicy": {
+                "sameFiveSettings": {
+                  "coverage": 0.1222340848,
+                  "risk": 0.1371621869,
+                  "coverageLower": 0.1095541214,
+                  "marginUpper": 0.005466778473,
+                  "riskExceedance": 0.23046875,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "supports": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 0,
+              "settingCount": 11,
+              "byPolicy": {
+                "independent": {
+                  "coverage": 0.2618055111,
+                  "risk": 0.09016007119,
+                  "coverageLower": 0.2437305012,
+                  "marginUpper": -0.001584680795,
+                  "riskExceedance": 0.14453125,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 5,
+              "byPolicy": {
+                "conditioned": {
+                  "coverage": 0.9562653812,
+                  "risk": 0.003811654519,
+                  "coverageLower": 0.9547620291,
+                  "marginUpper": -0.0919133481,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "correctedXor": {
+                  "coverage": 0.9577963598,
+                  "risk": 0.004576311867,
+                  "coverageLower": 0.9555870888,
+                  "marginUpper": -0.09131325983,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 10,
+              "byPolicy": {
+                "verifiedSeparate": {
+                  "coverage": 0.09787230037,
+                  "risk": 0.1466469981,
+                  "coverageLower": 0.08605883357,
+                  "marginUpper": 0.00552651953,
+                  "riskExceedance": 0.3359375,
+                  "pass": false
+                },
+                "wrongShared": {
+                  "coverage": 0.6648492824,
+                  "risk": 0.3916217499,
+                  "coverageLower": 0.6567014058,
+                  "marginUpper": 0.1974484929,
+                  "riskExceedance": 1,
+                  "pass": false
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "coverageGain": 0.6944598701,
+      "keep": true
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "readerCalls": 728,
+      "conditions": [
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.0625
+          },
+          "designs": [
+            {
+              "supports": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "probeCalls": 0,
+              "settingCount": 5,
+              "byPolicy": {
+                "sameFiveSettings": {
+                  "coverage": 0.8899199531,
+                  "risk": 0.006312401219,
+                  "coverageLower": 0.8866524954,
+                  "marginUpper": -0.08324431712,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "supports": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 0,
+              "settingCount": 11,
+              "byPolicy": {
+                "independent": {
+                  "coverage": 0.9731230978,
+                  "risk": 0.0008304662618,
+                  "coverageLower": 0.9727388264,
+                  "marginUpper": -0.09647185123,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 5,
+              "byPolicy": {
+                "conditioned": {
+                  "coverage": 0.9765781401,
+                  "risk": 0.001937097525,
+                  "coverageLower": 0.9758709135,
+                  "marginUpper": -0.09570673164,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "correctedXor": {
+                  "coverage": 0.9558784113,
+                  "risk": 0.004448465767,
+                  "coverageLower": 0.9535731873,
+                  "marginUpper": -0.0912517611,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 10,
+              "byPolicy": {
+                "verifiedSeparate": {
+                  "coverage": 0.8334238168,
+                  "risk": 0.008152937828,
+                  "coverageLower": 0.8294230358,
+                  "marginUpper": -0.07642136331,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "wrongShared": {
+                  "coverage": 0.8794909485,
+                  "risk": 0.03905634269,
+                  "coverageLower": 0.877722161,
+                  "marginUpper": -0.05266597154,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.375
+          },
+          "designs": [
+            {
+              "supports": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "probeCalls": 0,
+              "settingCount": 5,
+              "byPolicy": {
+                "sameFiveSettings": {
+                  "coverage": 0.1182507047,
+                  "risk": 0.09415081031,
+                  "coverageLower": 0.1070226256,
+                  "marginUpper": -0.0002770354558,
+                  "riskExceedance": 0.201171875,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "supports": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 0,
+              "settingCount": 11,
+              "byPolicy": {
+                "independent": {
+                  "coverage": 0.132894866,
+                  "risk": 0.09496561529,
+                  "coverageLower": 0.1204285236,
+                  "marginUpper": -0.00009116961632,
+                  "riskExceedance": 0.291015625,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 5,
+              "byPolicy": {
+                "conditioned": {
+                  "coverage": 0.04843057889,
+                  "risk": 0.1419627981,
+                  "coverageLower": 0.04167739033,
+                  "marginUpper": 0.002543537833,
+                  "riskExceedance": 0.263671875,
+                  "pass": false
+                },
+                "correctedXor": {
+                  "coverage": 0.002565457893,
+                  "risk": 0.3451634244,
+                  "coverageLower": 0.001084837198,
+                  "marginUpper": 0.001018230699,
+                  "riskExceedance": 0.044921875,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 10,
+              "byPolicy": {
+                "verifiedSeparate": {
+                  "coverage": 0.04183263623,
+                  "risk": 0.1393409667,
+                  "coverageLower": 0.0350102964,
+                  "marginUpper": 0.002113136456,
+                  "riskExceedance": 0.103515625,
+                  "pass": false
+                },
+                "wrongShared": {
+                  "coverage": 0.04762048514,
+                  "risk": 0.153002712,
+                  "coverageLower": 0.04094947352,
+                  "marginUpper": 0.003102944666,
+                  "riskExceedance": 0.29296875,
+                  "pass": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.25
+          },
+          "designs": [
+            {
+              "supports": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "probeCalls": 0,
+              "settingCount": 5,
+              "byPolicy": {
+                "sameFiveSettings": {
+                  "coverage": 0.5495773647,
+                  "risk": 0.02573244174,
+                  "coverageLower": 0.536637558,
+                  "marginUpper": -0.04016667414,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "supports": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 0,
+              "settingCount": 11,
+              "byPolicy": {
+                "independent": {
+                  "coverage": 0.6185028237,
+                  "risk": 0.02365376698,
+                  "coverageLower": 0.6030216384,
+                  "marginUpper": -0.04647620921,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 5,
+              "byPolicy": {
+                "conditioned": {
+                  "coverage": 0.4107698295,
+                  "risk": 0.04191745535,
+                  "coverageLower": 0.3970973766,
+                  "marginUpper": -0.02330063915,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "correctedXor": {
+                  "coverage": 0.1247902513,
+                  "risk": 0.1066067931,
+                  "coverageLower": 0.1121612861,
+                  "marginUpper": 0.001345219738,
+                  "riskExceedance": 0.28125,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 10,
+              "byPolicy": {
+                "verifiedSeparate": {
+                  "coverage": 0.3400335424,
+                  "risk": 0.03973835309,
+                  "coverageLower": 0.3262129487,
+                  "marginUpper": -0.01976927002,
+                  "riskExceedance": 0.005859375,
+                  "pass": true
+                },
+                "wrongShared": {
+                  "coverage": 0.3824922562,
+                  "risk": 0.06444199523,
+                  "coverageLower": 0.3694164116,
+                  "marginUpper": -0.01277177904,
+                  "riskExceedance": 0.1015625,
+                  "pass": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.375,
+            "localRate": 0.0625
+          },
+          "designs": [
+            {
+              "supports": [
+                3,
+                2,
+                2,
+                2,
+                2
+              ],
+              "probeCalls": 0,
+              "settingCount": 5,
+              "byPolicy": {
+                "sameFiveSettings": {
+                  "coverage": 0.1222340848,
+                  "risk": 0.1371621869,
+                  "coverageLower": 0.1095541214,
+                  "marginUpper": 0.005466778473,
+                  "riskExceedance": 0.23046875,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "supports": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 0,
+              "settingCount": 11,
+              "byPolicy": {
+                "independent": {
+                  "coverage": 0.2618055111,
+                  "risk": 0.09016007119,
+                  "coverageLower": 0.2437305012,
+                  "marginUpper": -0.001584680795,
+                  "riskExceedance": 0.14453125,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 5,
+              "byPolicy": {
+                "conditioned": {
+                  "coverage": 0.9562653812,
+                  "risk": 0.003811654519,
+                  "coverageLower": 0.9547620291,
+                  "marginUpper": -0.0919133481,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "correctedXor": {
+                  "coverage": 0.9577963598,
+                  "risk": 0.004576311867,
+                  "coverageLower": 0.9555870888,
+                  "marginUpper": -0.09131325983,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "supports": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "probeCalls": 5,
+              "settingCount": 10,
+              "byPolicy": {
+                "verifiedSeparate": {
+                  "coverage": 0.09787230037,
+                  "risk": 0.1466469981,
+                  "coverageLower": 0.08605883357,
+                  "marginUpper": 0.00552651953,
+                  "riskExceedance": 0.3359375,
+                  "pass": false
+                },
+                "wrongShared": {
+                  "coverage": 0.6648492824,
+                  "risk": 0.3916217499,
+                  "coverageLower": 0.6567014058,
+                  "marginUpper": 0.1974484929,
+                  "riskExceedance": 1,
+                  "pass": false
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "coverageGain": 0.6944598701,
+      "keep": true
+    }
+  ]
+}

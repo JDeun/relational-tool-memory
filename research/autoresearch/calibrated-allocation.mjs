@@ -4,7 +4,7 @@ import {gridWidth, posteriorMean, sampleRecords, seeds} from "./audit-calibratio
 import {groupLikelihood} from "./calibration-likelihood.mjs";
 import {allBits, calls, ones, physicalOutcomes} from "./partial-dependence-model.mjs";
 import {auditsPerRevision, current, previous, revisionLogs} from "./revision-fixtures.mjs";
-import {allocate, maximumCoverage} from "./selective-risk.mjs";
+import {allocate, maximumCoverage, summarizeSelective} from "./selective-risk.mjs";
 import {workerFixtures} from "./worker-fixtures.mjs";
 
 const benchmark = JSON.parse(readFileSync(new URL("../results/rtm-autoresearch-069.json", import.meta.url), "utf8"));
@@ -12,7 +12,6 @@ const riskGoal = 0.1;
 const coverageGoal = 0.25;
 const reservedRisk = 0.09;
 const layouts = [[8, 1, 1, 1], [2, 2, 2, 1, 1, 1, 1, 1], Array(calls).fill(1)];
-const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
 
 function patternClasses(layout) {
   const forms = new Map();
@@ -65,20 +64,6 @@ function evaluatePolicy(truth, estimated, acceptance) {
   return {coverage, wrong};
 }
 
-function summarize(rows) {
-  const coverage = mean(rows.map(row => row.coverage));
-  const wrong = mean(rows.map(row => row.wrong));
-  const margins = rows.map(row => row.wrong - riskGoal * row.coverage);
-  const margin = mean(margins);
-  const standardError = (values, average) => Math.sqrt(values.reduce((sum, x) => sum + (x - average) ** 2, 0) /
-    ((values.length - 1) * values.length));
-  const coverageLower = coverage - 2 * standardError(rows.map(row => row.coverage), coverage);
-  const marginUpper = margin + 2 * standardError(margins, margin);
-  return {coverage, risk: coverage ? wrong / coverage : null, coverageLower, marginUpper,
-    riskExceedance: rows.filter(row => row.wrong > riskGoal * row.coverage + 1e-12).length / rows.length,
-    pass: coverageLower >= coverageGoal && marginUpper <= 0};
-}
-
 function measure(layout, rows, rates, phase, expectedOracle) {
   const truth = distribution(layout, rows, phase.settingRate, phase.localRate);
   const oracleCoverage = Math.min(1, maximumCoverage(truth, riskGoal).coverage);
@@ -92,7 +77,7 @@ function measure(layout, rows, rates, phase, expectedOracle) {
       average: evaluatePolicy(truth, prediction, average), reserved: evaluatePolicy(truth, prediction, reserved)};
   });
   const scores = Object.fromEntries(["direct", "average", "reserved"].map(policy =>
-    [policy, summarize(outcomes.map(row => row[policy]))]));
+    [policy, summarizeSelective(outcomes.map(row => row[policy]), riskGoal, coverageGoal)]));
   return {layout, oracleCoverage, scores};
 }
 

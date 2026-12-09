@@ -84,7 +84,7 @@ def main():
         print(json.dumps({"python": platform.python_version(), "examples": examples, "readerCalls": DECODE_CALLS}))
         return
     training = [episode("train", i, i % 3, i // 3 % 2, i // 6 % 2 == 1) for i in range(48)]
-    if sys.argv[1:] in (["worker-settings"], ["worker-calibration"], ["worker-audits"]):
+    if sys.argv[1:] in (["worker-settings"], ["worker-calibration"], ["worker-audits"], ["worker-probes"]):
         cases = []
         for index in range(16):
             mode = index % 2
@@ -92,11 +92,19 @@ def main():
             support = worker_support(name, mode, 11)
             outcome, _ = trial(f"{name}-target", 3, mode, False, False)
             cases.append({"query": 3, "support": support, "outcome": outcome})
+            if sys.argv[1:] == ["worker-probes"]:
+                probes = []
+                for probe in range(5):
+                    rows = records(f"{name}-probe-{probe}", False)
+                    source = encode(rows, 0, False)
+                    probes.append({"normal": decode_failure(source, rows, 0, False),
+                                   "drifted": decode_failure(source, rows, 1, False)})
+                cases[-1]["probes"] = probes
         calibration = []
         if sys.argv[1:] != ["worker-settings"]:
             calibration = [{"query": 3, "support": worker_support(f"worker-cal-{i}", i % 2, 3)}
                            for i in range(8)]
-        if sys.argv[1:] == ["worker-audits"]:
+        if sys.argv[1:] in (["worker-audits"], ["worker-probes"]):
             for i, row in enumerate(calibration):
                 row["outcome"], _ = trial(f"worker-cal-{i}-target", 3, i % 2, False, False)
         print(json.dumps({"training": training, "cases": cases, "calibration": calibration,
