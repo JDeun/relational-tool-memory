@@ -21,6 +21,8 @@ function issue(input) {
 }
 
 function observe(input, receipt, bound) {
+  if (!Buffer.isBuffer(input.bytes) || input.bytes.length !== 4
+    || !receipt?.body || !Buffer.isBuffer(receipt.signature)) return null;
   const {body, signature} = receipt;
   if (typeof body.invariant !== "boolean" || body.id !== input.id || !verify(null, signedBytes(body), publicKey, signature)) {
     return null;
@@ -64,6 +66,7 @@ function fixture(index) {
     wrongCapture: observe({...revised, id: "another-capture"}, revisedProof, true),
   };
   assert(Object.values(invalid).every(value => value === null));
+  assert.equal(observe({...revised, bytes: Buffer.alloc(0)}, revisedProof, true), null);
   decoderCalls++;
   const outcome = decodeFailure(revised.bytes, revised.word, 3);
   return {id, oldSymmetric, newSymmetric: newScope, outcome, legacy, stale, fresh};

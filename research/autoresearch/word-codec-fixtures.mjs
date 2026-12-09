@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 
 export const digest = value => createHash("sha256").update(JSON.stringify(value)).digest();
@@ -41,5 +42,6 @@ export function word32(name, family) {
 }
 
 export function reversalInvariant(bytes) {
+  assert(Buffer.isBuffer(bytes) && bytes.length === 4, "uint32 scope input");
   return bytes[0] === bytes[3] && bytes[1] === bytes[2];
 }
