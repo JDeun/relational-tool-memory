@@ -194,15 +194,21 @@ def summarize(cases, contrasts, signs, record):
         trained["metrics"]["frozenText"] = plain["metrics"]["text"]
         trained["upperBrierDifference"]["lora"] = trained["upperBrierDifference"].pop("text")
         trained["upperBrierDifference"]["frozenText"] = plain["upperBrierDifference"]["text"]
-    timing = record["timing"]
+    cost = timing_summary(record["timing"])
+    scores = {"keep": primary["keep"] and cost["pairedLoRAReduction"] >= 0.20, "tools": primary["tools"], **cost}
+    if "timingReplication" in record:
+        scores["timingReplication"] = timing_summary(record["timingReplication"])
+    return scores
+
+
+def timing_summary(timing):
     samples = timing["samplesNs"]
     assert max(timing["maxProbabilityDelta"].values()) <= 1e-4
     assert all(len(values) == 48 and min(values) > 0 for values in samples.values())
     latency = {name: {"medianMs": median(values) / 1e6, "p95Ms": sorted(values)[45] / 1e6}
                for name, values in samples.items()}
     reduction = 1 - median(a / b for a, b in zip(samples["adapter"], samples["lora"], strict=True))
-    return {"keep": primary["keep"] and reduction >= 0.20, "tools": primary["tools"],
-            "latency": latency, "pairedLoRAReduction": reduction}
+    return {"latency": latency, "pairedLoRAReduction": reduction}
 
 
 def main():
