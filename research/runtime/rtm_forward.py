@@ -43,19 +43,25 @@ def pair_state(weights, query, rows, mass, constants):
     return centers, contributions
 
 
-def persistent_state(weights, embedding, keys, values, mass, rows, slots, constants):
+def slot_contributions(weights, embedding, keys, mass, rows, slots, constants):
     index = {row["revision"]: i for i, row in enumerate(rows)}
-    width, limit, d = constants["M"], constants["P"], constants["d"]
+    width, d = constants["M"], constants["d"]
     shared = weights["slot"][:d].tanh()
     gamma = 1 + weights["scale"][0].sigmoid()
     points = embedding.mean(dim=1)
-    centers, sums, counts = [], [], []
     for slot in slots:
         indices = [index[member] for member in slot["members"]]
         w = mass[indices]
         center = (w @ points[indices] / w.sum() + shared).tanh()
         key = affine(weights["Wc"], center, width).tanh()
         contribution = w * (-gamma * (keys[indices] - key).square().mean(dim=-1)).exp()
+        yield center, indices, contribution
+
+
+def persistent_state(weights, embedding, keys, values, mass, rows, slots, constants):
+    width, limit, d = constants["M"], constants["P"], constants["d"]
+    centers, sums, counts = [], [], []
+    for center, indices, contribution in slot_contributions(weights, embedding, keys, mass, rows, slots, constants):
         centers.append(center)
         sums.append(contribution @ values[indices])
         counts.append(contribution.sum())
