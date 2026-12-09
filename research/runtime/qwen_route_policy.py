@@ -139,6 +139,41 @@ def train_bridge(bridge, model, tokens, answers, training):
             "projectionNorm": bridge.projection.double().norm().item(), "parameters": sum(p.numel() for p in bridge.parameters())}
 
 
+def read_routes(model, bridge, tokens, answers, keys):
+    device = next(model.parameters()).device
+    answer_tensor = torch.tensor(answers, device=device)
+    forwards, records = 0, {}
+    for name, group in keys.items():
+        seqs = []
+        for style, priority, a, b in group:
+            seqs.append(tokens(route_request(style, priority, (a, b) if name == "text" else None)))
+        vectors = memory([row[2:] for row in group]).to(device) if name == "adapter" else None
+        by_length = {}
+        for idx, sequence in enumerate(seqs):
+            by_length.setdefault(sequence.shape[1], []).append(idx)
+        output, calls = [None] * len(group), 0
+        for length, matching in by_length.items():
+            for offset in range(0, len(matching), 8):
+                indexes = matching[offset:offset + 8]
+                batch = torch.cat([seqs[i] for i in indexes]).to(device)
+                assert forwards < 400
+                with torch.no_grad():
+                    if name == "adapter":
+                        logits = bridge.logits(model, batch, vectors[indexes]).double()
+                    else:
+                        logits = model(batch, logits_to_keep=1, use_cache=False).logits[:, -1].double()
+                    chosen = logits[:, answers]
+                    p_b = chosen.softmax(dim=1)[:, 1]
+                    mass = (chosen.logsumexp(dim=1) - logits.logsumexp(dim=1)).exp()
+                    valid_argmax = (logits.argmax(dim=1)[:, None] == answer_tensor).any(dim=1)
+                forwards += 1
+                calls += 1
+                for idx, p, total, valid in zip(indexes, p_b.tolist(), mass.tolist(), valid_argmax.tolist(), strict=True):
+                    output[idx] = (p, total, length, valid)
+        records[name] = {"inputs": group, "outputs": output, "inferenceForwards": calls}
+    return records
+
+
 def measure(training, keys):
     from qwen_bridge import MODEL, REVISION, QwenBridge, load_checkpoint
 
@@ -154,35 +189,7 @@ def measure(training, keys):
     bridge = QwenBridge()
     fit = train_bridge(bridge, model, tokens, answers, training)
     assert fit["parameters"] == 66625
-    forwards, records = 0, {}
-    for name, group in keys.items():
-        seqs = []
-        for style, priority, a, b in group:
-            seqs.append(tokens(route_request(style, priority, (a, b) if name == "text" else None)))
-        vectors = memory([row[2:] for row in group]) if name == "adapter" else None
-        by_length = {}
-        for idx, sequence in enumerate(seqs):
-            by_length.setdefault(sequence.shape[1], []).append(idx)
-        output, calls = [None] * len(group), 0
-        for length, matching in by_length.items():
-            for offset in range(0, len(matching), 8):
-                indexes = matching[offset:offset + 8]
-                batch = torch.cat([seqs[i] for i in indexes])
-                assert forwards < 400
-                with torch.no_grad():
-                    if name == "adapter":
-                        logits = bridge.logits(model, batch, vectors[indexes]).double()
-                    else:
-                        logits = model(batch, logits_to_keep=1, use_cache=False).logits[:, -1].double()
-                    chosen = logits[:, answers]
-                    p_b = chosen.softmax(dim=1)[:, 1]
-                    mass = (chosen.logsumexp(dim=1) - logits.logsumexp(dim=1)).exp()
-                    valid_argmax = (logits.argmax(dim=1)[:, None] == torch.tensor(answers)).any(dim=1)
-                forwards += 1
-                calls += 1
-                for idx, p, total, valid in zip(indexes, p_b.tolist(), mass.tolist(), valid_argmax.tolist(), strict=True):
-                    output[idx] = (p, total, length, valid)
-        records[name] = {"inputs": group, "outputs": output, "inferenceForwards": calls}
+    records = read_routes(model, bridge, tokens, answers, keys)
     assert all(p.grad is None and not p.requires_grad for p in model.parameters())
     assert monotonic() - started < 600
     signal.alarm(0)

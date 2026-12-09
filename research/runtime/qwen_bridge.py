@@ -12,12 +12,12 @@ LAYER = 13
 PROJECTION_CAP = 1 / 8
 
 
-def load_checkpoint():
+def load_checkpoint(*, device="cpu", dtype=torch.float32):
     tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION, token=False)
     model = AutoModelForCausalLM.from_pretrained(
-        MODEL, revision=REVISION, dtype=torch.float32, attn_implementation="eager",
+        MODEL, revision=REVISION, dtype=dtype, attn_implementation="eager",
         use_safetensors=True, token=False,
-    ).eval().requires_grad_(False)
+    ).eval().requires_grad_(False).to(device)
     return model, tokenizer
 
 
@@ -47,7 +47,8 @@ class QwenBridge(nn.Module):
 
         def inject(_layer, _args, hidden):
             final = hidden[:, -1]
-            adjusted = final + self(final, memory)
+            state = final.to(dtype=self.projection.dtype)
+            adjusted = (state + self(state, memory.to(dtype=state.dtype))).to(dtype=final.dtype)
             return torch.cat((hidden[:, :-1], adjusted.unsqueeze(1)), dim=1)
 
         with model.model.layers[LAYER].register_forward_hook(inject):
