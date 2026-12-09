@@ -46,26 +46,9 @@ def numeric_prompt(d):
             f"Trying A costs {a:.3f} and trying B costs {b:.3f}. Pick the larger expected net reward. Answer:")
 
 
-def model_forward(training, cases, anchors):
-    from qwen_bridge import MODEL, REVISION, QwenBridge, load_checkpoint
-
-    model, tokenizer = load_checkpoint()
-    started = monotonic()
-    signal.alarm(720)
-
-    def tokens(text):
-        return tokenizer(text, add_special_tokens=False, return_tensors="pt").input_ids
-
-    answers = [tokens(label).item() for label in (" A", " B")]
-    assert len(set(answers)) == 2
-    bridge = QwenBridge()
-    fit = train_bridge(bridge, model, tokens, answers, training)
-    forwards = 0
-
+def fee_router(bridge, model, tokens, answers, anchors, reserve):
     def logits(keys):
-        nonlocal forwards
-        forwards += 1
-        assert forwards <= 1100
+        reserve()
         d = keys[0][0]
         assert all(key[0] == d for key in keys)
         batch = tokens(numeric_prompt(d)).repeat(len(keys), 1)
@@ -93,6 +76,31 @@ def model_forward(training, cases, anchors):
         choice = choose_sequence(evidence, costs, order, predict, key_for=numeric_key)
         return {"choice": choice, "calls": calls}
 
+    return anchors_out, run
+
+
+def model_forward(training, cases, anchors):
+    from qwen_bridge import MODEL, REVISION, QwenBridge, load_checkpoint
+
+    model, tokenizer = load_checkpoint()
+    started = monotonic()
+    signal.alarm(720)
+
+    def tokens(text):
+        return tokenizer(text, add_special_tokens=False, return_tensors="pt").input_ids
+
+    answers = [tokens(label).item() for label in (" A", " B")]
+    assert len(set(answers)) == 2
+    bridge = QwenBridge()
+    fit = train_bridge(bridge, model, tokens, answers, training)
+    forwards = 0
+
+    def reserve():
+        nonlocal forwards
+        forwards += 1
+        assert forwards <= 1100
+
+    anchors_out, run = fee_router(bridge, model, tokens, answers, anchors, reserve)
     results = {}
     for split, (inputs, _, _) in cases.items():
         results[split] = {}
