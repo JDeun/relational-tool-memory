@@ -4,6 +4,7 @@ import {testCells} from "./calibration-fixtures.mjs";
 import {physicalOutcomes} from "./partial-dependence-model.mjs";
 import {auditsPerRevision, current, previous, revisionLogs} from "./revision-fixtures.mjs";
 import {infer, nearby} from "./revision-inference.mjs";
+import {maximumCoverage} from "./selective-risk.mjs";
 import {workerFixtures} from "./worker-fixtures.mjs";
 
 const riskGoal = 0.1;
@@ -47,13 +48,7 @@ function oracle(cells) {
     add(exact, [zero, one], action(p, p));
     return {mass, risk: Math.min(zero, one) / mass};
   });
-  let coverage = 0, wrong = 0;
-  for (const {mass, risk} of entries.sort((a, b) => a.risk - b.risk)) {
-    const affordable = risk <= riskGoal ? mass :
-      Math.min(mass, Math.max(0, riskGoal * coverage - wrong) / (risk - riskGoal));
-    coverage += affordable;
-    wrong += affordable * risk;
-  }
+  const {coverage, wrong} = maximumCoverage(entries, riskGoal);
   const threshold = summarize(exact, 1);
   assert(coverage + 1e-12 >= threshold.coverage && coverage <= 1 + 1e-12);
   assert(wrong <= coverage * riskGoal + 1e-12);
