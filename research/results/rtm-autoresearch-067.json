@@ -1,0 +1,390 @@
+{
+  "run": "067",
+  "previous": {
+    "count": 96,
+    "settingRate": 0.125,
+    "localRate": 0.25
+  },
+  "draws": 512,
+  "auditsPerRevision": 16,
+  "gridWidth": 20,
+  "primaryConditions": 4,
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "readerCalls": 568,
+      "conditions": [
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.0625
+          },
+          "brier": {
+            "pooled": 0.0911914566,
+            "sharedSetting": 0.08083968866,
+            "currentOnly": 0.08149201893,
+            "select": 0.08125357823,
+            "adaptive": 0.08115447585
+          },
+          "hypothesisWeights": {
+            "pooled": 0.03293972551,
+            "sharedSetting": 0.6033820207,
+            "currentOnly": 0.3636782538
+          },
+          "selectionFractions": {
+            "pooled": 0.015625,
+            "sharedSetting": 0.830078125,
+            "currentOnly": 0.154296875
+          },
+          "regretToBestFixed": 0.0003147871843
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.375
+          },
+          "brier": {
+            "pooled": 0.3750278342,
+            "sharedSetting": 0.3726340207,
+            "currentOnly": 0.3737975358,
+            "select": 0.374979339,
+            "adaptive": 0.3727093232
+          },
+          "hypothesisWeights": {
+            "pooled": 0.3008620833,
+            "sharedSetting": 0.4259900474,
+            "currentOnly": 0.2731478694
+          },
+          "selectionFractions": {
+            "pooled": 0.3671875,
+            "sharedSetting": 0.51171875,
+            "currentOnly": 0.12109375
+          },
+          "regretToBestFixed": 0.0000753024836
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.25
+          },
+          "brier": {
+            "pooled": 0.2054663365,
+            "sharedSetting": 0.2076957943,
+            "currentOnly": 0.2095839558,
+            "select": 0.2072182401,
+            "adaptive": 0.2068278572
+          },
+          "hypothesisWeights": {
+            "pooled": 0.5190621397,
+            "sharedSetting": 0.2865229489,
+            "currentOnly": 0.1944149113
+          },
+          "selectionFractions": {
+            "pooled": 0.814453125,
+            "sharedSetting": 0.12109375,
+            "currentOnly": 0.064453125
+          },
+          "regretToBestFixed": 0.001361520629
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.375,
+            "localRate": 0.0625
+          },
+          "brier": {
+            "pooled": 0.4332675244,
+            "sharedSetting": 0.4376836315,
+            "currentOnly": 0.4189919036,
+            "select": 0.4202210821,
+            "adaptive": 0.4209061848
+          },
+          "hypothesisWeights": {
+            "pooled": 0.01636907424,
+            "sharedSetting": 0.1669644888,
+            "currentOnly": 0.816666437
+          },
+          "selectionFractions": {
+            "pooled": 0.001953125,
+            "sharedSetting": 0.099609375,
+            "currentOnly": 0.8984375
+          },
+          "regretToBestFixed": 0.001914281192
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.1875,
+            "localRate": 0.0625
+          },
+          "brier": {
+            "pooled": 0.1609940916,
+            "sharedSetting": 0.1500298386,
+            "currentOnly": 0.1520572824,
+            "select": 0.1518133534,
+            "adaptive": 0.1510022402
+          },
+          "hypothesisWeights": {
+            "pooled": 0.03472582781,
+            "sharedSetting": 0.522887184,
+            "currentOnly": 0.4423869882
+          },
+          "selectionFractions": {
+            "pooled": 0.013671875,
+            "sharedSetting": 0.658203125,
+            "currentOnly": 0.328125
+          },
+          "regretToBestFixed": 0.0009724015546
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.25,
+            "localRate": 0.0625
+          },
+          "brier": {
+            "pooled": 0.2441223636,
+            "sharedSetting": 0.2356913905,
+            "currentOnly": 0.2391372005,
+            "select": 0.2395627399,
+            "adaptive": 0.237938184
+          },
+          "hypothesisWeights": {
+            "pooled": 0.03196788037,
+            "sharedSetting": 0.3967650751,
+            "currentOnly": 0.5712670445
+          },
+          "selectionFractions": {
+            "pooled": 0.015625,
+            "sharedSetting": 0.421875,
+            "currentOnly": 0.5625
+          },
+          "regretToBestFixed": 0.002246793595
+        }
+      ],
+      "aggregate": {
+        "pooled": 0.2762382879,
+        "sharedSetting": 0.2747132838,
+        "currentOnly": 0.2709663536,
+        "select": 0.2709180599,
+        "adaptive": 0.2703994603
+      },
+      "comparisons": {
+        "pooled": {
+          "gain": 0.005838827675,
+          "standardError": 0.0002608908978
+        },
+        "sharedSetting": {
+          "gain": 0.004313823552,
+          "standardError": 0.0001814537145
+        },
+        "currentOnly": {
+          "gain": 0.000566893298,
+          "standardError": 0.0001147635028
+        },
+        "select": {
+          "gain": 0.0005185995991,
+          "standardError": 0.00007439442366
+        }
+      },
+      "checks": {
+        "perCondition": true,
+        "acrossConditions": false,
+        "versusSelection": true
+      },
+      "keep": false
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "readerCalls": 568,
+      "conditions": [
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.0625
+          },
+          "brier": {
+            "pooled": 0.0911914566,
+            "sharedSetting": 0.08083968866,
+            "currentOnly": 0.08149201893,
+            "select": 0.08125357823,
+            "adaptive": 0.08115447585
+          },
+          "hypothesisWeights": {
+            "pooled": 0.03293972551,
+            "sharedSetting": 0.6033820207,
+            "currentOnly": 0.3636782538
+          },
+          "selectionFractions": {
+            "pooled": 0.015625,
+            "sharedSetting": 0.830078125,
+            "currentOnly": 0.154296875
+          },
+          "regretToBestFixed": 0.0003147871843
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.375
+          },
+          "brier": {
+            "pooled": 0.3750278342,
+            "sharedSetting": 0.3726340207,
+            "currentOnly": 0.3737975358,
+            "select": 0.374979339,
+            "adaptive": 0.3727093232
+          },
+          "hypothesisWeights": {
+            "pooled": 0.3008620833,
+            "sharedSetting": 0.4259900474,
+            "currentOnly": 0.2731478694
+          },
+          "selectionFractions": {
+            "pooled": 0.3671875,
+            "sharedSetting": 0.51171875,
+            "currentOnly": 0.12109375
+          },
+          "regretToBestFixed": 0.0000753024836
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.25
+          },
+          "brier": {
+            "pooled": 0.2054663365,
+            "sharedSetting": 0.2076957943,
+            "currentOnly": 0.2095839558,
+            "select": 0.2072182401,
+            "adaptive": 0.2068278572
+          },
+          "hypothesisWeights": {
+            "pooled": 0.5190621397,
+            "sharedSetting": 0.2865229489,
+            "currentOnly": 0.1944149113
+          },
+          "selectionFractions": {
+            "pooled": 0.814453125,
+            "sharedSetting": 0.12109375,
+            "currentOnly": 0.064453125
+          },
+          "regretToBestFixed": 0.001361520629
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.375,
+            "localRate": 0.0625
+          },
+          "brier": {
+            "pooled": 0.4332675244,
+            "sharedSetting": 0.4376836315,
+            "currentOnly": 0.4189919036,
+            "select": 0.4202210821,
+            "adaptive": 0.4209061848
+          },
+          "hypothesisWeights": {
+            "pooled": 0.01636907424,
+            "sharedSetting": 0.1669644888,
+            "currentOnly": 0.816666437
+          },
+          "selectionFractions": {
+            "pooled": 0.001953125,
+            "sharedSetting": 0.099609375,
+            "currentOnly": 0.8984375
+          },
+          "regretToBestFixed": 0.001914281192
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.1875,
+            "localRate": 0.0625
+          },
+          "brier": {
+            "pooled": 0.1609940916,
+            "sharedSetting": 0.1500298386,
+            "currentOnly": 0.1520572824,
+            "select": 0.1518133534,
+            "adaptive": 0.1510022402
+          },
+          "hypothesisWeights": {
+            "pooled": 0.03472582781,
+            "sharedSetting": 0.522887184,
+            "currentOnly": 0.4423869882
+          },
+          "selectionFractions": {
+            "pooled": 0.013671875,
+            "sharedSetting": 0.658203125,
+            "currentOnly": 0.328125
+          },
+          "regretToBestFixed": 0.0009724015546
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.25,
+            "localRate": 0.0625
+          },
+          "brier": {
+            "pooled": 0.2441223636,
+            "sharedSetting": 0.2356913905,
+            "currentOnly": 0.2391372005,
+            "select": 0.2395627399,
+            "adaptive": 0.237938184
+          },
+          "hypothesisWeights": {
+            "pooled": 0.03196788037,
+            "sharedSetting": 0.3967650751,
+            "currentOnly": 0.5712670445
+          },
+          "selectionFractions": {
+            "pooled": 0.015625,
+            "sharedSetting": 0.421875,
+            "currentOnly": 0.5625
+          },
+          "regretToBestFixed": 0.002246793595
+        }
+      ],
+      "aggregate": {
+        "pooled": 0.2762382879,
+        "sharedSetting": 0.2747132838,
+        "currentOnly": 0.2709663536,
+        "select": 0.2709180599,
+        "adaptive": 0.2703994603
+      },
+      "comparisons": {
+        "pooled": {
+          "gain": 0.005838827675,
+          "standardError": 0.0002608908978
+        },
+        "sharedSetting": {
+          "gain": 0.004313823552,
+          "standardError": 0.0001814537145
+        },
+        "currentOnly": {
+          "gain": 0.000566893298,
+          "standardError": 0.0001147635028
+        },
+        "select": {
+          "gain": 0.0005185995991,
+          "standardError": 0.00007439442366
+        }
+      },
+      "checks": {
+        "perCondition": true,
+        "acrossConditions": false,
+        "versusSelection": true
+      },
+      "keep": false
+    }
+  ]
+}
