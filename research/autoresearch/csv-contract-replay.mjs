@@ -1,30 +1,32 @@
 import assert from "node:assert/strict";
-import {createHash, generateKeyPairSync, sign, verify} from "node:crypto";
+import {generateKeyPairSync} from "node:crypto";
 import {canonical} from "../reference/evidence-contract-v0.2.mjs";
 import {csvFixtures, scopedCsv} from "./csv-relation.mjs";
 import {digest} from "./word-codec-fixtures.mjs";
+import {authenticScopeReceipt, boundScopeValue, issueScopeReceipt, scopePayloadHash} from "./scope-receipt.mjs";
 
 const {training, pairs, writerCalls, readerCalls, python} = csvFixtures(["contract-pairs"]);
 const {regular, quoteRisk} = scopedCsv(training);
 const {privateKey, publicKey} = generateKeyPairSync("ed25519");
-const payloadHash = payload => createHash("sha256").update(payload).digest("hex");
 const brier = (p, y) => 2 * (p - y) ** 2;
 
 function context(contractEscape) {
   return {writer: "csv/quote-none/backslash", reader: contractEscape ? "csv/quote-none/backslash" : "csv/quote-none/no-escape"};
 }
 
+function scopeInput(item, current) {
+  return {id: item.id, bytes: Buffer.from(item.input), contract: canonical({tool: "csv/v1", ...current})};
+}
+
 function certify(item, current) {
-  const body = {id: item.id, sha256: payloadHash(item.input), ...current};
-  return {body, signature: sign(null, Buffer.from(canonical(body)), privateKey)};
+  return issueScopeReceipt(scopeInput(item, current), current.writer === current.reader, privateKey);
 }
 
 function admit(item, current, proof, bound) {
-  const {body, signature} = proof;
-  if (body.id !== item.id || body.sha256 !== payloadHash(item.input)
-    || !verify(null, Buffer.from(canonical(body)), publicKey, signature)) return null;
-  if (bound && (body.writer !== current.writer || body.reader !== current.reader)) return null;
-  return body.writer === body.reader;
+  const input = scopeInput(item, current);
+  if (bound) return boundScopeValue(input, proof, publicKey);
+  const body = authenticScopeReceipt(proof, publicKey);
+  return body?.id === input.id && body.sha256 === scopePayloadHash(input.bytes) ? body.scope : null;
 }
 
 function predict(compatible, p) {

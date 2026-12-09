@@ -18,11 +18,11 @@ def records(name, quoted):
             [f"unit-{marker[10:16]}", marker[16:20]]]
 
 
-def encode(rows, writer_mode, escaped):
+def encode(rows, writer_mode, escaped, *, line_ending="\r\n"):
     global ENCODE_CALLS
     output = io.StringIO(newline="")
     escape = "\\" if escaped else None
-    writer = csv.writer(output, delimiter=DELIMITERS[writer_mode], escapechar=escape,
+    writer = csv.writer(output, delimiter=DELIMITERS[writer_mode], escapechar=escape, lineterminator=line_ending,
                         quoting=csv.QUOTE_NONE if escaped else csv.QUOTE_MINIMAL)
     writer.writerows(rows)
     ENCODE_CALLS += 1
@@ -62,6 +62,16 @@ def episode(split, index, query, mode, quoted, escaped=False):
 
 
 def main():
+    if sys.argv[1:] == ["shared-payloads"]:
+        examples = []
+        for index in range(32):
+            rows = [[chr(65 + index // 26), chr(65 + index % 26)]]
+            source = encode(rows, 0, False, line_ending="\n")
+            reader = index % 2
+            examples.append({"id": f"shared-{index}", "input": source, "reader": reader,
+                             "outcome": decode_failure(source, rows, reader, False)})
+        print(json.dumps({"python": platform.python_version(), "examples": examples, "readerCalls": DECODE_CALLS}))
+        return
     training = [episode("train", i, i % 3, i // 3 % 2, i // 6 % 2 == 1) for i in range(48)]
     if sys.argv[1:] == ["contract-pairs"]:
         pairs = []
