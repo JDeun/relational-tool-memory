@@ -4,7 +4,7 @@ import {gridWidth, posteriorMean, sampleRecords, seeds} from "./audit-calibratio
 import {groupLikelihood} from "./calibration-likelihood.mjs";
 import {allBits, calls, ones, physicalOutcomes} from "./partial-dependence-model.mjs";
 import {auditsPerRevision, current, previous, revisionLogs} from "./revision-fixtures.mjs";
-import {maximumCoverage} from "./selective-risk.mjs";
+import {allocate, maximumCoverage} from "./selective-risk.mjs";
 import {workerFixtures} from "./worker-fixtures.mjs";
 
 const benchmark = JSON.parse(readFileSync(new URL("../results/rtm-autoresearch-069.json", import.meta.url), "utf8"));
@@ -53,23 +53,6 @@ function distribution(layout, rows, setting, local) {
   });
   assert(Math.abs(entries.reduce((mass, row) => mass + row.mass, 0) - 1) < 1e-12);
   return entries;
-}
-
-function allocate(estimated, target) {
-  const acceptance = Array(estimated.length).fill(0);
-  let remaining = maximumCoverage(estimated, target).coverage;
-  const order = estimated.map((row, i) => ({...row, i})).sort((a, b) => a.risk - b.risk);
-  for (let start = 0; start < order.length && remaining > 0;) {
-    let end = start + 1;
-    while (end < order.length && order[end].risk - order[start].risk <= 1e-12) end++;
-    const tied = order.slice(start, end);
-    const mass = tied.reduce((total, row) => total + row.mass, 0);
-    const fraction = Math.min(1, remaining / mass);
-    for (const {i} of tied) acceptance[i] = fraction;
-    remaining -= fraction * mass;
-    start = end;
-  }
-  return acceptance;
 }
 
 function evaluatePolicy(truth, estimated, acceptance) {
