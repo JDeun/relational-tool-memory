@@ -10,11 +10,13 @@ const status = bit => bit ? 4 : 0;
 const query = {x: features(1, 0), p0: [.485, .01, .01, .01, .485]};
 const settings = process.argv[2] ?? "8";
 assert(["8", "64", "b-steps", "b-active", "correction", "transfer", "transfer-bridge"].includes(settings),
-  "usage: memory-fit-pilot-v1.mjs [8|64|b-steps|b-active|correction|transfer|transfer-bridge]");
+  "usage: memory-fit-pilot-v1.mjs [8|64|b-steps|b-active|correction|transfer|transfer-bridge [11|23|47]]");
 const updateDiagnostic = settings === "b-steps";
 const bridgeDiagnostic = settings === "transfer-bridge";
 const transferDiagnostic = settings === "transfer" || bridgeDiagnostic;
-const seedList = bridgeDiagnostic ? [11] : [11, 23, 47];
+const bridgeSeed = Number(process.argv[3] ?? "11");
+assert(!bridgeDiagnostic || [11, 23, 47].includes(bridgeSeed), "frozen transfer initialization");
+const seedList = bridgeDiagnostic ? [bridgeSeed] : [11, 23, 47];
 const correctionDiagnostic = settings === "correction" || transferDiagnostic;
 const activeOnly = settings === "b-active" || correctionDiagnostic;
 const budgetMultiplier = activeOnly ? 64 : Number(settings);

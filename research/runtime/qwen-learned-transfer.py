@@ -119,7 +119,8 @@ def main():
               "beats_text": scores["text"]["corrected_brier"] - candidate["corrected_brier"] >= 0.01,
               "correction_helps": candidate["correction_gain"] >= 0.03,
               "beats_frequency": scores["frequency"]["corrected_brier"] - candidate["corrected_brier"] >= 0.01}
-    print(json.dumps({"run": "044", "model": MODEL, "revision": REVISION,
+    print(json.dumps({"run": "044" if report["runs"][0]["seed"] == 11 else "045",
+                      "model": MODEL, "revision": REVISION,
                       "platform": f"{platform.system()} {platform.machine()}", "torch": torch.__version__,
                       "training_digest": report["trainingDigest"], "readout_fit": report["runs"][0],
                       "frequency_mask": report["fittedCounts"]["normalizedPairLookup"]["selectedMask"],
