@@ -182,3 +182,7 @@ v1 평가 조건의 반례를 보존하고 확인용 평가에서 완전 라벨�
 ## 실행 026 · 구조적으로 빈 슬롯 제외
 
 2026-12-09. [사전 등록](autoresearch-program.md#실행-026--2026-12-09). 6개 조건과 3개 seed에서 밀집·활성 슬롯 경로의 예측, 상태, 손실 및 342,036개 기울기 좌표가 정확히 일치했다. 같은 예산에서 Brier 중앙값은 0.530052에서 0.223653으로 바뀌었다. 같은 예산의 일반 pooling은 0.225224다. 이 결과를 통해 모델과 계산 경로의 영향을 구분한다. [일치 검사](../research/results/rtm-active-slots-parity-v1.json) · [학습 결과](../research/results/rtm-memory-fit-active-v1.json)
+
+## 실행 027 · 정정된 관측의 실제 활용
+
+2026-12-09. [사전 등록](autoresearch-program.md#실행-027--2026-12-09). 두 관측 중 하나의 라벨이 잘못 기록된 진단에서 정정 후 Brier는 활성 슬롯 B 0.223653, E+pooling 0.225224, 쌍별 빈도표 0.175040이었다. 두 신경 모델은 세 seed 모두 첫 관측을 정정하면 크게 개선됐고 둘째 관측을 정정하면 기대 점수가 소폭 악화됐다. 기존 두 후보의 정정 우위를 확인할 수 없는 진단 결과를 보존한다. [원시 결과](../research/results/rtm-memory-fit-correction-v1.json) · [방법과 해석](../docs/memory-identification.md#관측-한-건의-정정-대조)
