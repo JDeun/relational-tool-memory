@@ -43,3 +43,10 @@ node research/runtime/m4-gold-handoff.mjs score PRIVATE_DIR PUBLIC_MANIFEST SUBM
 공개 시드 리허설은 `node research/runtime/m4-gold-rehearsal.mjs`로 실행한다. 이 실행은 임시 디렉터리에서 생성·제출·채점·재개봉 거부를 검증한다.
 
 행동 정책을 비교하는 새 사전 등록에서는 `plan.actionConfidencePercent`를 후보 ID에서 정수 60 또는 90으로 가는 객체로 제출할 수 있다. 생략한 후보에는 60을 적용한다. 이 값은 정수화한 최상위 확률을 수용하는 경계이며 예측 분포, 지원 증명, Brier 점수에는 영향을 주지 않는다. 평가자는 경계를 라벨 공개 전에 결정 영수증에 묶는다. [공개 정책 비교 123](autoresearch-cycle-v1.md#예측-분포를-보존한-선택적-수용)
+
+학습한 A/B와 단위 교호항의 공개 리허설에서는 아래 명령으로 128개 입력 상태의 예측을 저장하고, 공개 입력 파일에서 제출을 만든다. 두 번째 명령은 첫 번째 명령의 확률과 지원 요약만 사용하며 평가 계정에 전달할 제출 파일을 생성한다. [학습 비교 124](autoresearch-cycle-v1.md#학습한-track-ab의-최종-family-전이)
+
+```sh
+node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --verify research/results/rtm-autoresearch-091.json --export-forecasts FORECASTS
+node research/runtime/m4-gold-learned.mjs submit PUBLIC_MANIFEST FORECASTS SUBMISSION
+```

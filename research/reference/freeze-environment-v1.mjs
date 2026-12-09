@@ -38,6 +38,17 @@ function outcome(x, [network, auth, input, other]) {
   return "OK";
 }
 
+function outcomeMasses(bits) {
+  const labels = Object.keys(STATUS), masses = Array(labels.length).fill(0);
+  for (let mask = 0; mask < 16; mask++) {
+    const chance = outcomeThresholds.reduce((p, bound, i) => p * ((mask >> i & 1) ? bound : 65536 - bound) / 65536, 1);
+    const draws = outcomeThresholds.map((bound, i) => (mask >> i & 1) ? 0 : bound);
+    masses[labels.indexOf(outcome(bits, draws))] += chance;
+  }
+  assert.equal(masses.reduce((a, b) => a + b, 0), 1);
+  return masses;
+}
+
 function scenarioBits(family, split, call, context) {
   const x = [bit(family, 3), bit(family, 2), bit(family, 1), bit(family, 0), ...context];
   if (split === "train" && x[7] && x[8] && !x[4]) x[8] = 0;
@@ -115,7 +126,7 @@ function run() {
   return {passed: tests.length, tests};
 }
 
-export {plannedGroup, families, size, calls, scenarioBits, outcome, outcomeThresholds, missingThreshold};
+export {plannedGroup, families, size, calls, scenarioBits, outcome, outcomeMasses, outcomeThresholds, missingThreshold};
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log(JSON.stringify(run(), null, 2));
 }

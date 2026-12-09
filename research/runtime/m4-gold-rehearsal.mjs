@@ -5,8 +5,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {quantize} from "../reference/freeze-decision-v1.mjs";
-import {calls, families, outcome, outcomeThresholds, plannedGroup, scenarioBits, size} from "../reference/freeze-environment-v1.mjs";
-import {STATUS} from "../reference/outcome-transfer-v0.1.mjs";
+import {calls, families, outcomeMasses, plannedGroup, scenarioBits, size} from "../reference/freeze-environment-v1.mjs";
 import {prepare, score, sha} from "./m4-gold-handoff.mjs";
 
 const args = process.argv.slice(2);
@@ -20,26 +19,14 @@ const root = mkdtempSync(join(tmpdir(), "rtm-m4-gold-rehearsal-"));
 const directory = join(root, "evaluator"), publicPath = join(root, "manifest.json"), submission = join(root, "forecasts.json");
 const runId = compareConfidence ? "123" : "122";
 const referenceSeed = index => sha(`rtm/m4-gold-rehearsal/${runId}/${index}`);
-const labels = Object.keys(STATUS);
 const baseline = [.2, .2, .2, .2, .2];
 const probabilities = new Map();
-
-function massesFor(bits) {
-  const masses = Array(5).fill(0);
-  for (let mask = 0; mask < 16; mask++) {
-    const chance = outcomeThresholds.reduce((p, bound, i) => p * ((mask >> i & 1) ? bound : 65536 - bound) / 65536, 1);
-    const draws = outcomeThresholds.map((bound, i) => (mask >> i & 1) ? 0 : bound);
-    masses[labels.indexOf(outcome(bits, draws))] += chance;
-  }
-  assert.equal(masses.reduce((a, b) => a + b, 0), 1);
-  return masses;
-}
 
 const smooth = masses => masses.map(p => .9995 * p + .0001);
 
 function expected(x) {
   const key = x.join("");
-  if (!probabilities.has(key)) probabilities.set(key, smooth(massesFor(x.map(v => v - 2))));
+  if (!probabilities.has(key)) probabilities.set(key, smooth(outcomeMasses(x.map(v => v - 2))));
   return probabilities.get(key);
 }
 
@@ -49,7 +36,7 @@ function population() {
   for (const family of families.final) for (let call = 0; call < calls; call++) {
     for (let pattern = 0; pattern < 32; pattern++) {
       const context = Array.from({length: 5}, (_, i) => pattern >> i & 1);
-      const masses = massesFor(scenarioBits(family, "final", call, context));
+      const masses = outcomeMasses(scenarioBits(family, "final", call, context));
       const counts = quantize(smooth(masses));
       const winner = counts.reduce((best, value, i) => value > counts[best] ? i : best, 0);
       const errorMass = (1 - masses[winner]) * 16384;
