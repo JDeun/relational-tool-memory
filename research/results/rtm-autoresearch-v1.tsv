@@ -33,3 +33,4 @@ run	commit	task	brier	candidate_limit	status	description
 060	037746f	unknown_lineage_interval			keep	Coverage 84.3-97.8 percent and worst conditional error 0.02 under specified laws
 061	7deb53a	shared_worker_settings	0.04977518734388004		keep	Shared settings lower Brier from 0.249980; invalidation after a known fault lowers 1.992153 to 0.024489
 062	e96e79a	partial_worker_dependence	0.202830307996		keep	Matched likelihood improves on calibrated majority; low noise shift fails; audited reversal lowers Brier from 0.332742 to 0.070387
+063	378a2f6	unlabeled_worker_calibration	0.0805543240201		discard	Improves the low shift but fails the matched and high error margins at 128 calibration triples
