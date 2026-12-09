@@ -956,3 +956,20 @@ node research/reference/m4-pilot-cohort.mjs | node research/runtime/check-m4-bat
 ```sh
 node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu
 ```
+
+## Track B 경험과 관계 기억의 절제
+
+092는 091과 같은 공개 훈련 자료, 지원, 비용 한도로 B 세 후보를 학습했다. E·R을 모두 전달하거나, R만 0으로 두거나, E·R을 모두 0으로 뒀다. 세 후보는 같은 내부 계산 경로를 실행하고 전체 B의 비용을 청구했다. 전체 B의 여섯 실행은 091의 업데이트 수, 비용과 훈련 손실을 정확히 재현했다. 평가에는 새 공개 seed에서 얻은 탐색 65,536건과 학습 family에서 제외한 단위 일치 family 15의 8,192건을 썼다.
+
+| 평가 · 관측 라벨 Brier 중앙값 | 전체 B | 경험만 사용 | 기억 없음 | 단위 교호항 |
+| --- | ---: | ---: | ---: | ---: |
+| 새 탐색 | 0.292337 | 0.290464 | 0.288778 | 0.216311 |
+| 새 단위 일치 family | 0.220254 | 0.219946 | 0.219158 | 0.162597 |
+
+재학습한 두 절제 모델보다 전체 B의 Brier가 두 평가에서 높았다. 전체 B의 가중치를 고정하고 추론 때만 R을 0으로 바꾼 진단에서는 탐색 Brier가 0.290804, 단위 일치 family의 Brier가 0.222766이었다. 기억이 출력에 영향을 주는 경우는 있었으나, 같은 비용으로 학습한 전체 B에서 별도의 예측 이득은 확인되지 않았다. 단위 일치 평가에서 지원의 5/7만 관측돼 사전 정한 판정 기준에 따라 모두 보류했다.
+
+이 결과는 공개 입력만으로 결과 분포가 정해지는 동결 M4 과제와 지정된 지원·비용 구간에 적용된다. 개별 실행의 오차·수용률·비용과 새 평가 해시를 결과에 보존했다. [092 사전 등록](../research-history/autoresearch-program.md#실행-092--동일-비용-track-b의-관계-기억과-경험-기억-절제) · [전체 결과](../research/results/rtm-autoresearch-092.json)
+
+```sh
+node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --memory-ablation
+```

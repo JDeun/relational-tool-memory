@@ -1,0 +1,739 @@
+{
+  "run": "092",
+  "fixtureDigest": "f867cf698a800d98335c0f27ccff430f58b8e71946360ea73bb5c7cabcf98578",
+  "device": "cpu",
+  "heldFamily": 15,
+  "sentinelChecks": [
+    {
+      "seed": 11,
+      "kind": "A",
+      "error": 2.220446049250313e-16
+    },
+    {
+      "seed": 11,
+      "kind": "B",
+      "error": 2.220446049250313e-16
+    },
+    {
+      "seed": 23,
+      "kind": "A",
+      "error": 2.220446049250313e-16
+    },
+    {
+      "seed": 23,
+      "kind": "B",
+      "error": 4.440892098500626e-16
+    },
+    {
+      "seed": 47,
+      "kind": "A",
+      "error": 2.0816681711721685e-17
+    },
+    {
+      "seed": 47,
+      "kind": "B",
+      "error": 2.220446049250313e-16
+    }
+  ],
+  "comparisons": {
+    "search": {
+      "full": 0.29233666111656986,
+      "episodic_only": 0.2904635782559382,
+      "no_memory": 0.28877830597369386,
+      "unit": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.21631081330067034,
+        "nll": 0.4179411302076492,
+        "observedCoverage": 0.8892630228689395,
+        "observedRisk": 0.10516588532275514
+      },
+      "support": 8,
+      "observedSupport": 6,
+      "trainCalls": 65408,
+      "observedTrain": 51278
+    },
+    "matched": {
+      "full": 0.2202536060931101,
+      "episodic_only": 0.21994590274948783,
+      "no_memory": 0.21915841640127406,
+      "unit": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.16259698301274306,
+        "nll": 0.36142372895810965,
+        "observedCoverage": 0,
+        "observedRisk": null
+      },
+      "support": 7,
+      "observedSupport": 5,
+      "trainCalls": 57232,
+      "observedTrain": 44746
+    }
+  },
+  "runs": [
+    {
+      "scope": "search",
+      "seed": 11,
+      "kind": "B",
+      "arm": "full",
+      "planDigest": "ca8fa32c615fb6674530b7fa60d5bf5f2023d51f40a9a3a390f6e6f59a5c4639",
+      "training": {
+        "cap": 2174304678528,
+        "forward": 77,
+        "gradient": 62,
+        "spent": 2163312928598,
+        "steps": 62,
+        "terminal": "budget_exhausted",
+        "initial": 1.4633176037936406,
+        "trained": 0.3687165546343818
+      },
+      "activeSlots": 4,
+      "score": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.2880030498082743,
+        "nll": 0.5475507258744295,
+        "observedCoverage": 0.9142765518208967,
+        "observedRisk": 0.16774815854086286
+      }
+    },
+    {
+      "scope": "search",
+      "seed": 11,
+      "kind": "B",
+      "arm": "episodic_only",
+      "planDigest": "ca8fa32c615fb6674530b7fa60d5bf5f2023d51f40a9a3a390f6e6f59a5c4639",
+      "training": {
+        "cap": 2174304678528,
+        "forward": 76,
+        "gradient": 62,
+        "spent": 2155899168628,
+        "steps": 62,
+        "terminal": "budget_exhausted",
+        "initial": 1.463414184590158,
+        "trained": 0.36845075017642787
+      },
+      "activeSlots": 4,
+      "score": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.2862810151394135,
+        "nll": 0.5445417540363842,
+        "observedCoverage": 0.9142765518208967,
+        "observedRisk": 0.16774815854086286
+      }
+    },
+    {
+      "scope": "search",
+      "seed": 11,
+      "kind": "B",
+      "arm": "no_memory",
+      "planDigest": "ca8fa32c615fb6674530b7fa60d5bf5f2023d51f40a9a3a390f6e6f59a5c4639",
+      "training": {
+        "cap": 2174304678528,
+        "forward": 75,
+        "gradient": 63,
+        "spent": 2174170141092,
+        "steps": 62,
+        "terminal": "budget_exhausted",
+        "initial": 1.4622917056695977,
+        "trained": 0.3681819920745198
+      },
+      "activeSlots": 4,
+      "score": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.28692765995548036,
+        "nll": 0.5454654279326474,
+        "observedCoverage": 0.9142765518208967,
+        "observedRisk": 0.16774815854086286
+      }
+    },
+    {
+      "scope": "search",
+      "seed": 23,
+      "kind": "B",
+      "arm": "full",
+      "planDigest": "d9f2f903ad2e5ae22ea36cdcd49279bb76fb74518e48a81cc4b5f53a2fc8f300",
+      "training": {
+        "cap": 2174304678528,
+        "forward": 77,
+        "gradient": 62,
+        "spent": 2163312928598,
+        "steps": 62,
+        "terminal": "budget_exhausted",
+        "initial": 1.414926056470364,
+        "trained": 0.37142669262967043
+      },
+      "activeSlots": 4,
+      "score": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.29233666111656986,
+        "nll": 0.5504503970274908,
+        "observedCoverage": 0.9229551239652857,
+        "observedRisk": 0.17307650546157355
+      }
+    },
+    {
+      "scope": "search",
+      "seed": 23,
+      "kind": "B",
+      "arm": "episodic_only",
+      "planDigest": "d9f2f903ad2e5ae22ea36cdcd49279bb76fb74518e48a81cc4b5f53a2fc8f300",
+      "training": {
+        "cap": 2174304678528,
+        "forward": 77,
+        "gradient": 62,
+        "spent": 2163312928598,
+        "steps": 62,
+        "terminal": "budget_exhausted",
+        "initial": 1.4154772767842534,
+        "trained": 0.37155596736071667
+      },
+      "activeSlots": 4,
+      "score": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.29240892453808076,
+        "nll": 0.5506447421008605,
+        "observedCoverage": 0.9229551239652857,
+        "observedRisk": 0.17307650546157355
+      }
+    },
+    {
+      "scope": "search",
+      "seed": 23,
+      "kind": "B",
+      "arm": "no_memory",
+      "planDigest": "d9f2f903ad2e5ae22ea36cdcd49279bb76fb74518e48a81cc4b5f53a2fc8f300",
+      "training": {
+        "cap": 2174304678528,
+        "forward": 75,
+        "gradient": 63,
+        "spent": 2174170141092,
+        "steps": 62,
+        "terminal": "budget_exhausted",
+        "initial": 1.4163829152331493,
+        "trained": 0.36968834145754503
+      },
+      "activeSlots": 4,
+      "score": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.29404159957326353,
+        "nll": 0.5551251522124141,
+        "observedCoverage": 0.9229551239652857,
+        "observedRisk": 0.17307650546157355
+      }
+    },
+    {
+      "scope": "search",
+      "seed": 47,
+      "kind": "B",
+      "arm": "full",
+      "planDigest": "a50b93b55a59c9d8e4a96c911a1177fda736addd69db49ab1281688c3f5d561d",
+      "training": {
+        "cap": 2174304678528,
+        "forward": 74,
+        "gradient": 63,
+        "spent": 2166756381122,
+        "steps": 63,
+        "terminal": "budget_exhausted",
+        "initial": 1.4614107486479073,
+        "trained": 0.36505672074671597
+      },
+      "activeSlots": 4,
+      "score": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.29480854617361135,
+        "nll": 0.556503491245248,
+        "observedCoverage": 0.9239773114464955,
+        "observedRisk": 0.17676789587852496
+      }
+    },
+    {
+      "scope": "search",
+      "seed": 47,
+      "kind": "B",
+      "arm": "episodic_only",
+      "planDigest": "a50b93b55a59c9d8e4a96c911a1177fda736addd69db49ab1281688c3f5d561d",
+      "training": {
+        "cap": 2174304678528,
+        "forward": 74,
+        "gradient": 63,
+        "spent": 2166756381122,
+        "steps": 63,
+        "terminal": "budget_exhausted",
+        "initial": 1.4614685302421841,
+        "trained": 0.3646697912962171
+      },
+      "activeSlots": 4,
+      "score": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.2904635782559382,
+        "nll": 0.5481163857276132,
+        "observedCoverage": 0.9142765518208967,
+        "observedRisk": 0.16774815854086286
+      }
+    },
+    {
+      "scope": "search",
+      "seed": 47,
+      "kind": "B",
+      "arm": "no_memory",
+      "planDigest": "a50b93b55a59c9d8e4a96c911a1177fda736addd69db49ab1281688c3f5d561d",
+      "training": {
+        "cap": 2174304678528,
+        "forward": 73,
+        "gradient": 63,
+        "spent": 2159342621152,
+        "steps": 63,
+        "terminal": "budget_exhausted",
+        "initial": 1.461652732947602,
+        "trained": 0.36391891477600774
+      },
+      "activeSlots": 4,
+      "score": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.28877830597369386,
+        "nll": 0.5451885516579533,
+        "observedCoverage": 0.9142765518208967,
+        "observedRisk": 0.16774815854086286
+      }
+    },
+    {
+      "scope": "matched",
+      "seed": 11,
+      "kind": "B",
+      "arm": "full",
+      "planDigest": "33c2a87de9d3cc86cfb137d952cd2ac4d8bbb7ec726b7980651f3ebf4319125d",
+      "training": {
+        "cap": 1795515901696,
+        "forward": 83,
+        "gradient": 65,
+        "spent": 1780977809630,
+        "steps": 65,
+        "terminal": "budget_exhausted",
+        "initial": 1.464391027369108,
+        "trained": 0.37059607795302435
+      },
+      "activeSlots": 3,
+      "score": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.23234708180030858,
+        "nll": 0.4558124038409976,
+        "observedCoverage": 0,
+        "observedRisk": null
+      }
+    },
+    {
+      "scope": "matched",
+      "seed": 11,
+      "kind": "B",
+      "arm": "episodic_only",
+      "planDigest": "33c2a87de9d3cc86cfb137d952cd2ac4d8bbb7ec726b7980651f3ebf4319125d",
+      "training": {
+        "cap": 1795515901696,
+        "forward": 83,
+        "gradient": 65,
+        "spent": 1780977809630,
+        "steps": 65,
+        "terminal": "budget_exhausted",
+        "initial": 1.4646456821674658,
+        "trained": 0.370631249441346
+      },
+      "activeSlots": 3,
+      "score": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.23031147611410274,
+        "nll": 0.4536959849727438,
+        "observedCoverage": 0,
+        "observedRisk": null
+      }
+    },
+    {
+      "scope": "matched",
+      "seed": 11,
+      "kind": "B",
+      "arm": "no_memory",
+      "planDigest": "33c2a87de9d3cc86cfb137d952cd2ac4d8bbb7ec726b7980651f3ebf4319125d",
+      "training": {
+        "cap": 1795515901696,
+        "forward": 82,
+        "gradient": 66,
+        "spent": 1795299450380,
+        "steps": 65,
+        "terminal": "budget_exhausted",
+        "initial": 1.4637299310289877,
+        "trained": 0.37035797504469586
+      },
+      "activeSlots": 3,
+      "score": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.2335151676721668,
+        "nll": 0.45712359848983675,
+        "observedCoverage": 0,
+        "observedRisk": null
+      }
+    },
+    {
+      "scope": "matched",
+      "seed": 23,
+      "kind": "B",
+      "arm": "full",
+      "planDigest": "96fdd97cdfed653d173acf088a3fc3d7932081c95f69b613dcd83a6cd2878841",
+      "training": {
+        "cap": 1795515901696,
+        "forward": 83,
+        "gradient": 65,
+        "spent": 1780977809630,
+        "steps": 65,
+        "terminal": "budget_exhausted",
+        "initial": 1.4166508714550072,
+        "trained": 0.3753438426728572
+      },
+      "activeSlots": 3,
+      "score": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.2202536060931101,
+        "nll": 0.4414806068491853,
+        "observedCoverage": 0,
+        "observedRisk": null
+      }
+    },
+    {
+      "scope": "matched",
+      "seed": 23,
+      "kind": "B",
+      "arm": "episodic_only",
+      "planDigest": "96fdd97cdfed653d173acf088a3fc3d7932081c95f69b613dcd83a6cd2878841",
+      "training": {
+        "cap": 1795515901696,
+        "forward": 83,
+        "gradient": 65,
+        "spent": 1780977809630,
+        "steps": 65,
+        "terminal": "budget_exhausted",
+        "initial": 1.4171905257461177,
+        "trained": 0.3752296149381224
+      },
+      "activeSlots": 3,
+      "score": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.21966281748784763,
+        "nll": 0.4409138303894157,
+        "observedCoverage": 0,
+        "observedRisk": null
+      }
+    },
+    {
+      "scope": "matched",
+      "seed": 23,
+      "kind": "B",
+      "arm": "no_memory",
+      "planDigest": "96fdd97cdfed653d173acf088a3fc3d7932081c95f69b613dcd83a6cd2878841",
+      "training": {
+        "cap": 1795515901696,
+        "forward": 82,
+        "gradient": 66,
+        "spent": 1795299450380,
+        "steps": 66,
+        "terminal": "budget_exhausted",
+        "initial": 1.4179452263942176,
+        "trained": 0.37383666166168394
+      },
+      "activeSlots": 3,
+      "score": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.20313730414756115,
+        "nll": 0.42039018126466227,
+        "observedCoverage": 0,
+        "observedRisk": null
+      }
+    },
+    {
+      "scope": "matched",
+      "seed": 47,
+      "kind": "B",
+      "arm": "full",
+      "planDigest": "3a8487da9c298bd242e79e819578fc83efbab4852727593c0986609bb9ddb724",
+      "training": {
+        "cap": 1795515901696,
+        "forward": 80,
+        "gradient": 66,
+        "spent": 1783812002260,
+        "steps": 66,
+        "terminal": "budget_exhausted",
+        "initial": 1.469626525034128,
+        "trained": 0.3682388080049747
+      },
+      "activeSlots": 3,
+      "score": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.21808547071255457,
+        "nll": 0.43745740829515034,
+        "observedCoverage": 0,
+        "observedRisk": null
+      }
+    },
+    {
+      "scope": "matched",
+      "seed": 47,
+      "kind": "B",
+      "arm": "episodic_only",
+      "planDigest": "3a8487da9c298bd242e79e819578fc83efbab4852727593c0986609bb9ddb724",
+      "training": {
+        "cap": 1795515901696,
+        "forward": 80,
+        "gradient": 66,
+        "spent": 1783812002260,
+        "steps": 66,
+        "terminal": "budget_exhausted",
+        "initial": 1.4697553392563443,
+        "trained": 0.3681721896790803
+      },
+      "activeSlots": 3,
+      "score": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.21994590274948783,
+        "nll": 0.4397258044165905,
+        "observedCoverage": 0,
+        "observedRisk": null
+      }
+    },
+    {
+      "scope": "matched",
+      "seed": 47,
+      "kind": "B",
+      "arm": "no_memory",
+      "planDigest": "3a8487da9c298bd242e79e819578fc83efbab4852727593c0986609bb9ddb724",
+      "training": {
+        "cap": 1795515901696,
+        "forward": 79,
+        "gradient": 66,
+        "spent": 1778068278200,
+        "steps": 66,
+        "terminal": "budget_exhausted",
+        "initial": 1.4699763825772556,
+        "trained": 0.3680031696976629
+      },
+      "activeSlots": 3,
+      "score": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.21915841640127406,
+        "nll": 0.4386092862912471,
+        "observedCoverage": 0,
+        "observedRisk": null
+      }
+    }
+  ],
+  "fresh": {
+    "search": "8e12c20005872b0fb70a6dee16ace05b690eaa3748857a76d07afff2e384d53a",
+    "matched": "5054efb2398bf89f142660d08896328202bbe54cfbc4837322d0ffc05847b792"
+  },
+  "replayChecks": [
+    {
+      "scope": "search",
+      "seed": 11,
+      "error": 0
+    },
+    {
+      "scope": "search",
+      "seed": 23,
+      "error": 0
+    },
+    {
+      "scope": "search",
+      "seed": 47,
+      "error": 0
+    },
+    {
+      "scope": "matched",
+      "seed": 11,
+      "error": 0
+    },
+    {
+      "scope": "matched",
+      "seed": 23,
+      "error": 0
+    },
+    {
+      "scope": "matched",
+      "seed": 47,
+      "error": 0
+    }
+  ],
+  "frozenRuns": [
+    {
+      "scope": "search",
+      "seed": 11,
+      "arm": "episodic_only",
+      "score": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.2865146625042153,
+        "nll": 0.5444956578822407,
+        "observedCoverage": 0.9142765518208967,
+        "observedRisk": 0.16774815854086286
+      }
+    },
+    {
+      "scope": "search",
+      "seed": 11,
+      "arm": "no_memory",
+      "score": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.28247695412507584,
+        "nll": 0.536371000436574,
+        "observedCoverage": 0.914476980738781,
+        "observedRisk": 0.16352518300968746
+      }
+    },
+    {
+      "scope": "search",
+      "seed": 23,
+      "arm": "episodic_only",
+      "score": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.2908040305218415,
+        "nll": 0.5474117393768757,
+        "observedCoverage": 0.9229551239652857,
+        "observedRisk": 0.17307650546157355
+      }
+    },
+    {
+      "scope": "search",
+      "seed": 23,
+      "arm": "no_memory",
+      "score": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.28526493796867125,
+        "nll": 0.5371203150127074,
+        "observedCoverage": 0.9142765518208967,
+        "observedRisk": 0.16774815854086286
+      }
+    },
+    {
+      "scope": "search",
+      "seed": 47,
+      "arm": "episodic_only",
+      "score": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.2941658154284174,
+        "nll": 0.555463987849464,
+        "observedCoverage": 0.931413224300002,
+        "observedRisk": 0.1778958920617159
+      }
+    },
+    {
+      "scope": "search",
+      "seed": 47,
+      "arm": "no_memory",
+      "score": {
+        "calls": 65536,
+        "known": 49893,
+        "brier": 0.2908544322852281,
+        "nll": 0.5494028408057705,
+        "observedCoverage": 0.9142765518208967,
+        "observedRisk": 0.16774815854086286
+      }
+    },
+    {
+      "scope": "matched",
+      "seed": 11,
+      "arm": "episodic_only",
+      "score": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.2354981515219215,
+        "nll": 0.4596896862002848,
+        "observedCoverage": 0,
+        "observedRisk": null
+      }
+    },
+    {
+      "scope": "matched",
+      "seed": 11,
+      "arm": "no_memory",
+      "score": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.24331532250237417,
+        "nll": 0.4694876031556072,
+        "observedCoverage": 0,
+        "observedRisk": null
+      }
+    },
+    {
+      "scope": "matched",
+      "seed": 23,
+      "arm": "episodic_only",
+      "score": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.22276560202700227,
+        "nll": 0.44460147258114663,
+        "observedCoverage": 0,
+        "observedRisk": null
+      }
+    },
+    {
+      "scope": "matched",
+      "seed": 23,
+      "arm": "no_memory",
+      "score": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.23146421260427655,
+        "nll": 0.4552181701054214,
+        "observedCoverage": 0,
+        "observedRisk": null
+      }
+    },
+    {
+      "scope": "matched",
+      "seed": 47,
+      "arm": "episodic_only",
+      "score": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.21940715513729567,
+        "nll": 0.4390563028879974,
+        "observedCoverage": 0,
+        "observedRisk": null
+      }
+    },
+    {
+      "scope": "matched",
+      "seed": 47,
+      "arm": "no_memory",
+      "score": {
+        "calls": 8192,
+        "known": 6516,
+        "brier": 0.22245675974845713,
+        "nll": 0.4428190423737505,
+        "observedCoverage": 0,
+        "observedRisk": null
+      }
+    }
+  ],
+  "keepRelation": false
+}
