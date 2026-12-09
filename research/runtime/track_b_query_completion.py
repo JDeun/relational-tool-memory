@@ -16,17 +16,19 @@ from two_mode_query_completion import complete_query, exact_distribution, traini
 ARMS = ("bilinear", "queryTable", "completion")
 
 
+def fit_readout(start, signal, counts, seen, arm):
+    def loss(params):
+        p = probabilities(params, signal, arm)[:, seen]
+        return -(counts * p.log()).sum() / 3072 + 0.00005 * params.square().mean()
+
+    return projected_fit(start, {"forward": 1, "gradient": 2}, 5504, loss)
+
+
 def fit_and_score(seed, signal, counts, held, laws):
     seen = [q for q in range(4) if q != held]
     counts = counts[:, seen]
     assert counts.shape == (16, 3, 2) and counts.sum() == 3072
-    fits = {}
-    for arm in ARMS[:2]:
-        def loss(params):
-            p = probabilities(params, signal["clean"], arm)[:, seen]
-            return -(counts * p.log()).sum() / 3072 + 0.00005 * params.square().mean()
-
-        fits[arm] = projected_fit(initial(seed), {"forward": 1, "gradient": 2}, 5504, loss)
+    fits = {arm: fit_readout(initial(seed), signal["clean"], counts, seen, arm) for arm in ARMS[:2]}
 
     joint, table = (torch.tensor(fits[arm]["params"], dtype=torch.float64) for arm in ARMS[:2])
     completed, denominator, gain = complete_query(table, held)

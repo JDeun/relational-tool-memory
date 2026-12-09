@@ -232,6 +232,8 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_role_readout.py --verify research/results/rtm-autoresearch-099.json
       - name: Verify query completion on the failed initialization and fresh slot cohorts
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_query_completion.py --verify research/results/rtm-autoresearch-100.json
+      - name: Refit the slot readout with matched empirical moment initialization
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_moment_initialization.py --verify research/results/rtm-autoresearch-101.json
       - name: Compare PyTorch CPU against the frozen Node reference
         run: node research/runtime/check-parity.mjs cpu
       - name: Check which tool-memory signals identify the result

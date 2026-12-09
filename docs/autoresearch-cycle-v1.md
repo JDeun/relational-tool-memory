@@ -1129,3 +1129,24 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_role_readout.py --veri
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_query_completion.py --verify research/results/rtm-autoresearch-100.json
 ```
+
+## 역할 관측의 교차 모멘트로 판독 초기화
+
+101은 100의 독립 질의 표와 보류 계수 복원을 유지했다. 각 관측 질의의 결과 부호로 두 채널 역할 벡터의 외적을 가중한 2×2 모멘트를 계산했다. 노름이 가장 큰 관측 질의에서 선두 특이벡터 두 개를 고르고, 후보의 채널 좌표 네 개만 그 축에 맞췄다. 기존 채널별 초기화 노름과 나머지 학습 좌표는 양쪽에서 같았다. 보류 질의의 정답과 반전율은 초기화에 쓰지 않았다.
+
+| 평가 자료와 지표 | 기존 SHA 초기화 | 교차 모멘트 초기화 |
+| --- | ---: | ---: |
+| 100 재사용 · Brier 0.5 초과 | 6/24 | 6/24 |
+| 100 재사용 · 최악 Brier | 0.500209 | 0.501317 |
+| 새 환경 · 학습 반전율 Brier 중앙값 | 0.389787 | 0.388902 |
+| 새 환경 · 반전율 각각 +6.25%p Brier 중앙값 | 0.463692 | 0.463753 |
+| 새 환경 · 최악 Brier | 0.509715 | 0.503886 |
+| 새 환경 · Brier 0.5 초과 | 8/24 | 6/24 |
+
+100의 비교 결과를 재현했으나 이전 실패의 개선 기준과 새 조건의 최대 Brier 기준을 둘 다 통과하지 못했다. 이전 자료에서 실패가 남은 초기화 47의 선택된 모멘트는 첫 특이값 0.7144–0.9963, 둘째 특이값 0.0016–0.0031로 선두 축이 뚜렷했다. 후보의 최종 훈련 NLL은 0.693179–0.693298로 이진 균등 예측의 0.693147 근처였다. 관측에서 추정한 방향을 채널 가중치에 주는 것만으로는 이 초기화에서 관측 신호를 활용하는 판독을 학습하지 못했다.
+
+두 초기화 방식 모두에서 모든 보류 질의의 정정과 같은 군집 재시도 후 확률을 정확히 복원했다. 검증 범위는 두 채널의 교차 모멘트가 있는 합성 슬롯 환경과 고정된 비용 구간이다. [101 사전 등록](../research-history/autoresearch-program.md#실행-101--역할-관측의-교차-모멘트로-판독-초기화) · [전체 결과](../research/results/rtm-autoresearch-101.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_moment_initialization.py --verify research/results/rtm-autoresearch-101.json
+```
