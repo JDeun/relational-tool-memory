@@ -1,0 +1,239 @@
+{
+  "run": "056",
+  "python": "3.13.13",
+  "sharedPayloads": 32,
+  "csvReaderCalls": 32,
+  "wordDecoderCalls": 32,
+  "accepted": {
+    "own": 64,
+    "crossPayloadOnly": 64,
+    "crossBound": 0,
+    "alteredContract": 0
+  },
+  "records": [
+    {
+      "id": "shared-0",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-1",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    },
+    {
+      "id": "shared-2",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-3",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    },
+    {
+      "id": "shared-4",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-5",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    },
+    {
+      "id": "shared-6",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-7",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    },
+    {
+      "id": "shared-8",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-9",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    },
+    {
+      "id": "shared-10",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-11",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    },
+    {
+      "id": "shared-12",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-13",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    },
+    {
+      "id": "shared-14",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-15",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    },
+    {
+      "id": "shared-16",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-17",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    },
+    {
+      "id": "shared-18",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-19",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    },
+    {
+      "id": "shared-20",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-21",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    },
+    {
+      "id": "shared-22",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-23",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    },
+    {
+      "id": "shared-24",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-25",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    },
+    {
+      "id": "shared-26",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-27",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    },
+    {
+      "id": "shared-28",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-29",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    },
+    {
+      "id": "shared-30",
+      "csvOutcome": 0,
+      "wordOutcome": 0,
+      "csvScope": true,
+      "wordScope": false
+    },
+    {
+      "id": "shared-31",
+      "csvOutcome": 1,
+      "wordOutcome": 1,
+      "csvScope": false,
+      "wordScope": false
+    }
+  ]
+}

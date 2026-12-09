@@ -1,0 +1,100 @@
+{
+  "run": "057",
+  "mask": 3,
+  "signedCorrections": 2,
+  "signedRetractions": 2,
+  "verifiedScopeCertificates": 4,
+  "replayedDecisions": 10,
+  "experiments": [
+    {
+      "mode": 0,
+      "targetFailure": 0,
+      "correctedCapture": "a01",
+      "journalReplays": 5,
+      "independentProcessDecisions": 5,
+      "rejectedRecoveries": 3,
+      "decisions": [
+        {
+          "cutoff": 25,
+          "known": 2,
+          "action": "PROCEED",
+          "reason": "SYMMETRY",
+          "p": 0
+        },
+        {
+          "cutoff": 25,
+          "known": 2,
+          "action": "HOLD",
+          "reason": "STALE",
+          "p": null
+        },
+        {
+          "cutoff": 25,
+          "known": 2,
+          "action": "HOLD",
+          "reason": "EVIDENCE",
+          "p": 0.5
+        },
+        {
+          "cutoff": 26,
+          "known": 2,
+          "action": "PROCEED",
+          "reason": "RELATION",
+          "p": 0.038461538461538464
+        },
+        {
+          "cutoff": 27,
+          "known": 1,
+          "action": "HOLD",
+          "reason": "EVIDENCE",
+          "p": 0.02
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "targetFailure": 1,
+      "correctedCapture": "a00",
+      "journalReplays": 5,
+      "independentProcessDecisions": 5,
+      "rejectedRecoveries": 3,
+      "decisions": [
+        {
+          "cutoff": 25,
+          "known": 2,
+          "action": "PROCEED",
+          "reason": "SYMMETRY",
+          "p": 0
+        },
+        {
+          "cutoff": 25,
+          "known": 2,
+          "action": "HOLD",
+          "reason": "STALE",
+          "p": null
+        },
+        {
+          "cutoff": 25,
+          "known": 2,
+          "action": "HOLD",
+          "reason": "EVIDENCE",
+          "p": 0.5
+        },
+        {
+          "cutoff": 26,
+          "known": 2,
+          "action": "SKIP",
+          "reason": "RELATION",
+          "p": 0.9615384615384616
+        },
+        {
+          "cutoff": 27,
+          "known": 1,
+          "action": "HOLD",
+          "reason": "EVIDENCE",
+          "p": 0.98
+        }
+      ]
+    }
+  ]
+}

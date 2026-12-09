@@ -26,3 +26,5 @@ run	commit	task	brier	candidate_limit	status	description
 053	55ebe05	scoped_decision_replay			diagnostic	Two verified histories; ten exact replay decisions through correction and retraction
 054	2c0e419	csv_scope_transfer	0.01206611570247933		keep	Actual CSV; distinct escape contract Brier 0.82; keep within declared scope
 055	4d767fc	csv_contract_replay	0.01206611570247933		keep	Identical payloads; changed parser settings alter 16 outcomes; current proof gives no hard errors
+056	aa832fd	shared_tool_scope			diagnostic	One signer; 64 valid cross-tool receipts rejected and 64 own receipts accepted
+057	878b2ae	durable_scoped_replay			diagnostic	Ten decisions reproduced in independent processes; six bad anchors or records rejected
