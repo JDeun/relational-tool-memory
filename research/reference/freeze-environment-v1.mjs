@@ -6,11 +6,11 @@ import {STATUS} from "./outcome-transfer-v0.1.mjs";
 import {caps} from "./freeze-input-v1.mjs";
 
 const families = Object.freeze({
-  train: [0, 1, 2, 4, 7, 8, 11, 15],
-  search: [3, 5, 10, 12],
-  final: [6, 9, 13, 14],
+  train: Object.freeze([0, 1, 2, 4, 7, 8, 11, 15]),
+  search: Object.freeze([3, 5, 10, 12]),
+  final: Object.freeze([6, 9, 13, 14]),
 });
-const size = {train: 4096, search: 4096, final: 16384};
+const size = Object.freeze({train: 4096, search: 4096, final: 16384});
 const calls = 16;
 const fields = [
   ["operation", "convert", "translate"], ["inputUnit", "m", "kg"], ["outputUnit", "cm", "g"],
@@ -20,13 +20,22 @@ const fields = [
 ];
 const bit = (value, index) => value >> index & 1;
 const hash = input => createHash("sha256").update(canonical(input)).digest();
+const outcomeThresholds = Object.freeze([61440, 61440, 49152, 12288]);
+const missingThreshold = truth => truth === "OK" ? 4096 : 16384;
 
 function outcome(x, [network, auth, input, other]) {
-  if (x[6] && network < 61440) return "TRANSPORT_ERROR";
-  if (x[5] && auth < 61440) return "AUTH_REJECTED";
-  if ((x[1] !== x[2] || x[4] && x[7] && !x[8]) && input < 49152) return "INPUT_REJECTED";
-  if ((x[0] ^ x[3] ^ x[8]) && other < 12288) return "OTHER_ERROR";
+  if (x[6] && network < outcomeThresholds[0]) return "TRANSPORT_ERROR";
+  if (x[5] && auth < outcomeThresholds[1]) return "AUTH_REJECTED";
+  if ((x[1] !== x[2] || x[4] && x[7] && !x[8]) && input < outcomeThresholds[2]) return "INPUT_REJECTED";
+  if ((x[0] ^ x[3] ^ x[8]) && other < outcomeThresholds[3]) return "OTHER_ERROR";
   return "OK";
+}
+
+function scenarioBits(family, split, call, context) {
+  const x = [bit(family, 3), bit(family, 2), bit(family, 1), bit(family, 0), ...context];
+  if (split === "train" && x[7] && x[8] && !x[4]) x[8] = 0;
+  if (split === "final" && call === 2) { x[4] = 0; x[7] = 1; x[8] = 1; }
+  return x;
 }
 
 function plannedGroup(split, index, resetSeed) {
@@ -43,10 +52,8 @@ function plannedGroup(split, index, resetSeed) {
       const random = hash(["rtm-environment-1", resetSeed, call]);
       // Reset-level network and auth persist across calls; the other draws are call-local.
       const shared = hash(["rtm-shared-reset-1", resetSeed]);
-      const x = [bit(family, 3), bit(family, 2), bit(family, 1), bit(family, 0), bit(random[0], 4),
-        bit(shared[0], 5), bit(shared[0], 6), bit(random[0], 7), bit(random[1], 0)];
-      if (split === "train" && x[7] && x[8] && !x[4]) x[8] = 0;
-      if (split === "final" && call === 2) { x[4] = 0; x[7] = 1; x[8] = 1; }
+      const x = scenarioBits(family, split, call, [bit(random[0], 4), bit(shared[0], 5),
+        bit(shared[0], 6), bit(random[0], 7), bit(random[1], 0)]);
       return Object.fromEntries(fields.map(([name, zero, one], i) => [name, x[i] ? one : zero]));
     },
     evaluate(call) {
@@ -54,7 +61,7 @@ function plannedGroup(split, index, resetSeed) {
       const bits = fields.map(([name, , one]) => Number(captured[name] === one));
       const random = hash(["rtm-private-outcome-1", resetSeed, call]);
       const truth = outcome(bits, [0, 2, 4, 6].map(offset => random.readUInt16BE(offset)));
-      const missing = random.readUInt16BE(8) < (truth === "OK" ? 4096 : 16384);
+      const missing = random.readUInt16BE(8) < missingThreshold(truth);
       // This return belongs only to the private evaluation side.
       return {status: missing ? null : truth, truth};
     },
@@ -101,7 +108,7 @@ function run() {
   return {passed: tests.length, tests};
 }
 
-export {plannedGroup};
+export {plannedGroup, families, size, calls, scenarioBits, outcome, outcomeThresholds, missingThreshold};
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log(JSON.stringify(run(), null, 2));
 }

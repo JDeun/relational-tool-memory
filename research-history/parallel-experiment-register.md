@@ -156,3 +156,9 @@ Pilot 010: local formation/compression/revision and sharp missing-label gain bou
 신규 실행 25/25, 기존 회귀를 포함한 33/33 단계가 Mac에서 통과했다. GitHub Actions Node 22의 독립 실행도 33/33 단계가 통과했다. v1에서는 주 설계를 Track B로 고정하고 Track A를 필수 대조군으로 사용한다. [독립 실행](https://github.com/JDeun/relational-tool-memory/actions/runs/48191982265) · [검증 장부](../docs/pre-gb10-verification-v1.0.md) · [실험 계약](../docs/pre-gb10-experiment-v1.0.md).
 
 [독립 Node 22 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/48071257361)에서 `3f23246`의 참조 검증 27개가 모두 통과했다.
+
+## 실행 020~021 · 첫 평가의 가능성 점검
+
+2026-12-09. [사전 등록](autoresearch-program.md#실행-020--2026-12-09). 최종 문맥 2,048개를 정수 가중치로 열거했다. v1 결측 판정의 수용률 25%에서 가능한 최저 오류율은 20.38%이며, 오류율 10%를 만족하는 최대 수용률은 9.81%다. 완전 라벨의 수용률 25% 최저 오류율은 4.32%다. [원시 결과](../research/results/rtm-v1-feasibility.json)
+
+v1 평가 조건의 반례를 보존하고 확인용 평가에서 완전 라벨을 평가자에게만 제공하는 v1.1을 채택했다. 참조의 완전 라벨과 일회성 공개 검증 5/5가 통과했다. [실행 021 등록](autoresearch-program.md#실행-021--2026-12-09) · [증명 및 평가 계약](../docs/m4-evaluation-v1.1.md)
