@@ -4,6 +4,7 @@ import math
 import platform
 import signal
 import sys
+from pathlib import Path
 from statistics import mean
 from time import monotonic
 
@@ -92,18 +93,27 @@ def main():
     data = json.loads(payload)
     train, holdout = data["train"], data["holdout"]
     calibration = data.get("calibration")
+    new_csv = data["run"] == "080"
+    source = None
+    if new_csv:
+        path = Path(__file__).resolve().parents[1] / "results" / "rtm-autoresearch-079.json"
+        source = json.loads(path.read_text())
+        assert (source["model"], source["revision"]) == (MODEL, REVISION)
     evaluation = [case["rows"] for case in holdout]
     if calibration is not None:
-        assert data["run"] == "079" and len(calibration) == 64
+        assert data["run"] in {"079", "080"} and len(calibration) == 64
         assert all(row["id"].startswith("078-word-") for row in calibration)
-        evaluation.append(calibration)
+        if not new_csv:
+            evaluation.append(calibration)
     else:
         assert data["run"] == "078"
     assert len(train) == STEPS * BATCH
-    assert len(holdout) == 2 and all(len(case["rows"]) == 64 for case in holdout)
-    assert data["outsideCaptureRejected"] == 16
+    assert len(holdout) == (3 if new_csv else 2)
+    assert all(len(case["rows"]) == (128 if new_csv else 64) for case in holdout)
+    assert data["outsideCaptureRejected"] == (32 if new_csv else 16)
     assert all(row["id"].startswith("078-word-") for row in train)
-    assert all(row["id"].startswith("078-plain_csv-") for case in holdout for row in case["rows"])
+    csv_prefix = "080-plain_csv-" if new_csv else "078-plain_csv-"
+    assert all(row["id"].startswith(csv_prefix) for case in holdout for row in case["rows"])
     torch.manual_seed(2026)
     torch.set_num_threads(4)
     model, tokenizer = load_checkpoint()
@@ -159,11 +169,16 @@ def main():
                          "train_loss": trajectory, "projection_norm": bridge.projection.double().norm().item()}
     assert all(not p.requires_grad and p.grad is None for p in model.parameters())
 
-    maps = None if calibration is None else {name: fit_affine(values[-1], calibration) for name, values in odds.items()}
-    calibrated = fit_direct(train if calibration is None else [*train, *calibration])
-    bound = data["residualBound"]
-    setting_and_option = data["settingRate"] + data["localRate"] - 2 * data["settingRate"] * data["localRate"]
-    bounded = (2 * bound * (1 - bound), setting_and_option + bound - 2 * setting_and_option * bound)
+    if source is not None:
+        maps = source["maps"]
+        calibrated = source["direct_errors"]["calibrated"]
+        bounded = source["direct_errors"]["bound"]
+    else:
+        maps = None if calibration is None else {name: fit_affine(values[-1], calibration) for name, values in odds.items()}
+        calibrated = fit_direct(train if calibration is None else [*train, *calibration])
+        bound = data["residualBound"]
+        setting_and_option = data["settingRate"] + data["localRate"] - 2 * data["settingRate"] * data["localRate"]
+        bounded = (2 * bound * (1 - bound), setting_and_option + bound - 2 * setting_and_option * bound)
     scores = []
     for i, case in enumerate(holdout):
         rows = case["rows"]
@@ -171,6 +186,8 @@ def main():
                        "direct_calibrated": [direct(row, *calibrated) for row in rows],
                        "direct_bound": [direct(row, *bounded) for row in rows]}
         entry = {"residual": case["residual"], "rows": len(rows), "predictions": probability}
+        if new_csv:
+            entry.update(setting_rate=case["settingRate"], local_rate=case["localRate"])
         if maps is not None:
             entry["auc"] = {}
             for name, mapping in maps.items():
@@ -205,6 +222,11 @@ def main():
                                     for row in scores)
         report.update(calibration_rows=len(calibration), maps=maps, keep_calibration=keep_calibration,
                       keep_decision_path=keep_calibration and comparable_calibrated)
+    if source is not None:
+        operating_point = all(row["scores"]["corrected_calibrated"]["coverage"] >= 0.25 and
+                              row["scores"]["corrected_calibrated"]["risk"] <= 0.10 for row in scores)
+        report.update(calibration_source="079", brier_gate=comparable_calibrated,
+                      operating_point_gate=operating_point, keep_decision_path=comparable_calibrated and operating_point)
     print(json.dumps(report, indent=2))
 
 
