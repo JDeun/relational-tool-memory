@@ -98,6 +98,8 @@ jobs:
         run: node research/reference/freeze-active-slots-v1.mjs
       - name: Evaluate compositional evidence transport on the frozen benchmark
         run: node research/autoresearch/prepare.mjs
+      - name: Check incremental corrections in relation coordinates
+        run: node research/autoresearch/check-evidence-state.mjs
   pytorch-parity:
     runs-on: ubuntu-latest
     timeout-minutes: 10

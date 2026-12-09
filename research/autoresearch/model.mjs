@@ -25,10 +25,17 @@ export function fit(training, limit) {
     }, 0) / examples.length;
     if (!best || loss < best.loss) best = {weights, counts, loss};
   }
+  const predictVotes = (query, votes) => {
+    const {yes, n} = best.counts[votes];
+    const p = (yes + 1) / (n + 2);
+    return effect(query, best.weights) ? 1 - p : p;
+  };
   return {selected: best.weights, candidates, trainingNll: best.loss,
-    predict(query, rows) {
-      const {yes, n} = best.counts[voteCount(rows, best.weights)];
-      const p = (yes + 1) / (n + 2);
-      return effect(query, best.weights) ? 1 - p : p;
+    supportSize: training[0].rows.length,
+    predict: (query, rows) => predictVotes(query, voteCount(rows, best.weights)),
+    predictVotes,
+    vote({x, y}) {
+      if (y !== 0 && y !== 1) throw new RangeError("complete binary outcomes required");
+      return y ^ effect(x, best.weights);
     }};
 }
