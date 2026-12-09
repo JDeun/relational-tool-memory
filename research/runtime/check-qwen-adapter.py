@@ -5,12 +5,10 @@ import platform
 import torch
 import transformers
 from torch import nn
-from transformers import AutoModelForCausalLM, AutoTokenizer, Qwen3Config, Qwen3ForCausalLM
+from transformers import Qwen3Config, Qwen3ForCausalLM
 
+from qwen_bridge import LAYER, MODEL, PROJECTION_CAP, REVISION, QwenBridge, load_checkpoint
 
-MODEL = "Qwen/Qwen3-0.6B-Base"
-REVISION = "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
-LAYER = 13
 PROMPT = "A compressed file was restored in full. Did the tool recover the input? Answer:"
 
 
@@ -30,11 +28,7 @@ def main():
         prefix = torch.arange(10, 28).unsqueeze(0)
         next_token = torch.tensor([[114]])
     else:
-        tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION, token=False)
-        model = AutoModelForCausalLM.from_pretrained(
-            MODEL, revision=REVISION, dtype=torch.float32, attn_implementation="eager",
-            use_safetensors=True, token=False,
-        )
+        model, tokenizer = load_checkpoint()
         prefix = tokenizer(PROMPT, add_special_tokens=False, return_tensors="pt").input_ids
         next_token = tokenizer(" yes", add_special_tokens=False, return_tensors="pt").input_ids
 
@@ -47,14 +41,13 @@ def main():
 
     rng = torch.Generator().manual_seed(47)
     initial = torch.randn(1024, 64, generator=rng)
-    projection = nn.Parameter(initial * (0.12 / initial.norm()))
-    gate = nn.Linear(1088, 1)
+    bridge = QwenBridge()
     with torch.no_grad():
-        gate.weight.zero_()
-        gate.bias.zero_()
-    parameters = {"projection": projection, "gate_weight": gate.weight, "gate_bias": gate.bias}
+        bridge.projection.copy_(initial * (0.12 / initial.norm()))
+    projection = bridge.projection
+    parameters = {"projection": projection, "gate_weight": bridge.gate.weight, "gate_bias": bridge.gate.bias}
     size = sum(param.numel() for param in parameters.values())
-    assert size == 66625 and projection.norm().item() <= 1 / 8
+    assert size == 66625 and projection.norm().item() <= PROJECTION_CAP
     memory = torch.linspace(-1, 1, 64).unsqueeze(0)
     calls = 0
     memory_reads = 0
@@ -70,7 +63,7 @@ def main():
             original = hidden[:, decision, :]
             signal = read_memory()
             memory_reads += 1
-            delta = torch.sigmoid(gate(torch.cat((original, signal), dim=-1))) * (signal @ projection.T)
+            delta = bridge(original, signal)
             residual_norms.append(delta.detach().norm().item())
             replacement = torch.cat((hidden[:, :decision], (original + delta).unsqueeze(1), hidden[:, decision + 1:]), dim=1)
             assert torch.equal(replacement[:, :decision], hidden[:, :decision])
