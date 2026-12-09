@@ -222,3 +222,20 @@ node research/reference/memory-fit-pilot-v1.mjs transfer-bridge 23 > /tmp/rtm-tr
 node research/reference/memory-fit-pilot-v1.mjs transfer-bridge 47 > /tmp/rtm-transfer-47.json
 python3 research/runtime/memory-linear-probe.py /tmp/rtm-transfer-11.json /tmp/rtm-transfer-23.json /tmp/rtm-transfer-47.json
 ```
+
+## 정규화 투표를 Qwen 내부로 전달
+
+앞 실험의 Qwen, 학습 48개 환경, 보류 분포, 업데이트 16회를 유지했다. 기존 E+R 벡터 대신 한 값만 공급했다. 첫 후보는 지원 결과 개수를 중심화했다. 두 번째 후보는 같은 원시 관측을 공통 관계 좌표로 옮긴 뒤 질의 방향에 맞춘 투표를 전달했다. 둘 다 동일한 64차원 부호 방향에 값을 곱했다.
+
+| 방식 | 정정 후 Brier | 정정 평균 이득 |
+| --- | ---: | ---: |
+| 학습된 E+R (044) | 0.546116 | 0.000013 |
+| 원시 개수의 Qwen 어댑터 | 0.546821 | 0.000004 |
+| 정규화 투표의 Qwen 어댑터 | 0.445681 | 0.102089 |
+| 정규화 쌍별 빈도 직접 조회 | 0.172001 | 0.363998 |
+
+정규화 입력이 내부 전달 개선 기준을 통과했다. 직접 조회와의 차이 0.273681 때문에 언어 모델 출력은 도구 예측 판정 경로로 채택하지 않았다. 내부 어댑터가 낸 전체 어휘 확률 중 yes/no 답의 질량은 24.6%였다. 동일한 보류 모집단에서 실패 요인을 바꿔 본 진단이다. [047 사전 등록](../research-history/autoresearch-program.md#실행-047--정규화한-관계-투표를-고정-qwen에-전달) · [원시 결과](../research/results/rtm-autoresearch-047.json)
+
+```sh
+node research/reference/memory-fit-pilot-v1.mjs transfer-bridge 11 | python3 research/runtime/qwen-learned-transfer.py --normalized-vote
+```
