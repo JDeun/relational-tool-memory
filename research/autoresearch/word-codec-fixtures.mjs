@@ -16,12 +16,17 @@ export function decodeFailure(bytes, word, flags) {
   return Number(decoded !== word);
 }
 
-export function word16Failure(name, flags, bigEndian, palindrome = false) {
+export function word16Payload(name, bigEndian, palindrome = false) {
   const fixture = digest(["rtm-word-codec-048", name]);
   const high = fixture[0];
   const low = palindrome ? high : (high + 1 + fixture[1] % 255) & 255;
   const word = (high << 8) + low;
-  return decodeFailure(encodeWord(word, 2, bigEndian), word, flags);
+  return {word, bytes: encodeWord(word, 2, bigEndian)};
+}
+
+export function word16Failure(name, flags, bigEndian, palindrome = false) {
+  const {word, bytes} = word16Payload(name, bigEndian, palindrome);
+  return decodeFailure(bytes, word, flags);
 }
 
 export function word16Episode(split, index, query, observe = word16Failure) {
