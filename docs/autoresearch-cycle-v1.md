@@ -1630,3 +1630,20 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_physical_lora.py --verify
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_readout.py --verify research/results/rtm-autoresearch-127.json
 ```
+
+## 동결 백본의 답변 표기에 맞춘 학습
+
+128은 Qwen과 127의 전체 어휘 학습을 유지하고 목표 토큰의 대소문자만 변경했다. 두 방법의 훈련 120건, 보정 120건, 960 입력 토큰, 20회 업데이트와 투영 상한은 같았다. 동결 Qwen의 이 프롬프트에서 대문자 ` No`·` Yes`의 확률 합은 45.25%, 소문자 ` no`·` yes`의 합은 5.33%였다. 채점에서는 두 방식에 같은 네 토큰을 유효 답으로 인정했으며, 의미별 확률을 합친 뒤 별도로 보정했다.
+
+| 새 평가 조건 | 첫 토큰 정확도 · 두 방식과 동결 백본 | 직접 이진 판정 정확도 | 소문자 학습 Brier | 대문자 학습 Brier | 직접 통계 Brier |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 압축 · 낮은 잡음 | 48.44% | 81.64% | 0.2718 | 0.2760 | 0.2609 |
+| 압축 · 높은 잡음 | 53.91% | 66.02% | 0.4147 | 0.4238 | 0.4217 |
+| CSV · 낮은 잡음 | 51.56% | 79.30% | 0.2858 | 0.2950 | 0.2669 |
+| CSV · 높은 잡음 | 53.52% | 64.45% | 0.4436 | 0.4573 | 0.4549 |
+
+새 디코더 질의 1,024건에서 두 학습 방식과 동결 Qwen은 모두 ` Yes`를 첫 토큰으로 선택했다. 유효 답은 전부였고 정확도 개선은 0%p였다. 대문자 학습의 보정 전 긍정 대 부정 로그 오즈는 가능한 16개 관측 패턴에서 0.111~0.418로 모두 양수였다. 잘못 기록한 지원을 다시 읽어 정정하면 보정 확률이 정확히 복원됐다. 직접 통계 대비 Brier 차이의 단측 95% 상한은 0.022~0.043으로 네 조건에서 사전 한도 0.02를 넘었다. [128 사전 등록](../research-history/autoresearch-program.md#실행-128--동결-백본의-답변-표기에-맞춘-학습) · [전체 결과](../research/results/rtm-autoresearch-128.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_readout.py --compare-case --verify research/results/rtm-autoresearch-128.json
+```
