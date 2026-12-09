@@ -1611,3 +1611,22 @@ node research/runtime/m4-gold-learned.mjs rehearse research/results/rtm-autorese
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_physical_lora.py --verify research/results/rtm-autoresearch-126.json
 ```
+
+## 전체 어휘 학습과 제한 없는 첫 토큰 판정
+
+127은 같은 Qwen3-0.6B-Base와 66,625개 파라미터 어댑터에서 손실에 포함하는 어휘만 바꿨다. 두 방식은 동일한 120건과 960개 입력 토큰, 20회 업데이트를 사용했고 판독 보정 자료도 공유했다. 두 토큰 대조의 학습 손실과 판독 결과는 126의 어댑터 기록과 정확히 일치했다. 두 어댑터 모두 0 벡터에서는 동결 백본의 로짓과 정확히 일치했다.
+
+| 새 평가 조건 | 두 토큰 학습 Brier | 전체 어휘 학습 Brier | 직접 통계 Brier | 전체 어휘 학습의 두 답 토큰 확률 합 |
+| --- | ---: | ---: | ---: | ---: |
+| 압축 · 낮은 잡음 | 0.3168 | 0.2992 | 0.3007 | 5.39% |
+| 압축 · 높은 잡음 | 0.4480 | 0.4475 | 0.4840 | 5.37% |
+| CSV · 낮은 잡음 | 0.3140 | 0.2943 | 0.2973 | 5.42% |
+| CSV · 높은 잡음 | 0.3366 | 0.3348 | 0.3456 | 5.31% |
+
+위 Brier는 지정한 두 토큰 ` no`와 ` yes`에 조건화했다. 전체 어휘 손실 후보의 Brier 차이 단측 95% 상한은 직접 통계와 두 토큰 대조 각각에 대해 네 조건 모두 0.02 이하였다. 새 질의 1,024건에서 잘못 기록한 지원을 실제로 다시 읽으면 보정 Brier가 0.112~0.279 개선됐고, 원래 예측과의 차이는 0이었다.
+
+제한 없는 첫 토큰은 두 방식 모두 1,024건 전체에서 ` Yes`였다. 사전 고정한 두 토큰 ID의 유효 답 비율은 0%였고, 전체 어휘 후보가 그 두 토큰에 준 확률도 5.31~5.42%에 그쳤다. 대소문자를 접어 ` Yes`를 긍정으로 인정한 사후 진단에서 정확도는 조건별 48.44~53.13%였고, 직접 이진 판정은 62.89~77.34%였다. 반복 실모델 실행에서 주 지표를 정확히 재현했다. 이 실험은 첫 토큰을 평가했으며 문장 생성과 GB10 실행은 별도다. [127 사전 등록](../research-history/autoresearch-program.md#실행-127--전체-어휘-학습과-제한-없는-첫-토큰-판정) · [전체 결과](../research/results/rtm-autoresearch-127.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_readout.py --verify research/results/rtm-autoresearch-127.json
+```

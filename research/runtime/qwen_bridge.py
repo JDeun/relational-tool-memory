@@ -56,18 +56,19 @@ class QwenBridge(nn.Module):
                          use_cache=False, logits_to_keep=1).logits[:, -1]
 
 
-def fit_memory_bridge(model, prefix, answer_ids, memory, labels, batch_size):
+def fit_memory_bridge(model, prefix, answer_ids, memory, labels, batch_size, *, full_vocab=False):
     assert len(memory) == len(labels) and len(memory) % batch_size == 0
     bridge = QwenBridge()
     parameters = sum(p.numel() for p in bridge.parameters() if p.requires_grad)
     assert parameters == 66625
     optimizer = torch.optim.Adam(bridge.parameters(), lr=0.002)
+    targets = torch.tensor(answer_ids, device=labels.device)[labels] if full_vocab else labels
     trajectory = []
     for start in range(0, len(memory), batch_size):
         stop = start + batch_size
         optimizer.zero_grad(set_to_none=True)
-        logits = bridge.logits(model, prefix.repeat(batch_size, 1), memory[start:stop])[:, answer_ids]
-        loss = cross_entropy(logits, labels[start:stop])
+        logits = bridge.logits(model, prefix.repeat(batch_size, 1), memory[start:stop])
+        loss = cross_entropy(logits if full_vocab else logits[:, answer_ids], targets[start:stop])
         loss.backward()
         assert all(p.grad is not None and torch.isfinite(p.grad).all().item() for p in bridge.parameters())
         optimizer.step()

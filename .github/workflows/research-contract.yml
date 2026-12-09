@@ -244,6 +244,8 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_readout_latency.py --verify research/results/rtm-autoresearch-098.json
       - name: Reproduce physical readout scores against merged Qwen LoRA
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_physical_lora.py --verify research/results/rtm-autoresearch-126.json
+      - name: Reproduce greedy first-token scores for full-vocabulary bridge training
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_readout.py --verify research/results/rtm-autoresearch-127.json
       - name: Refit role-preserving Track B slot readouts and replay corrections
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_role_readout.py --verify research/results/rtm-autoresearch-099.json
       - name: Verify query completion on the failed initialization and fresh slot cohorts
