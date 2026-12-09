@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {disagreementMass, testCells} from "./calibration-fixtures.mjs";
-import {brier, calls, marginal, pattern, physicalOutcomes, shared} from "./partial-dependence-model.mjs";
+import {oneLikelihood, tripletProbabilities} from "./calibration-likelihood.mjs";
+import {brier, calls, physicalOutcomes, shared} from "./partial-dependence-model.mjs";
 import {workerFixtures} from "./worker-fixtures.mjs";
 
 const fixed = JSON.parse(readFileSync(new URL("../results/rtm-autoresearch-063.json", import.meta.url), "utf8"));
@@ -11,21 +12,6 @@ const budgets = [32, 128];
 const sizes = [20, 40];
 const stationaryRates = [1 / 16, fixedLocal, 3 / 8];
 const separateCalls = calls - shared;
-
-// When the first two votes disagree, the first has either sign with equal probability.
-function tripletProbabilities(setting, local) {
-  const differentSettings = marginal(setting, marginal(setting, local));
-  const disagreement = 2 * local * (1 - local);
-  const crossDisagreement = (1 - local) ** 2 * differentSettings + local ** 2 * (1 - differentSettings);
-  return [disagreement, crossDisagreement, 1 - disagreement - crossDisagreement];
-}
-
-function oneLikelihood({group, separate}, setting, local) {
-  const same = pattern(shared - group, shared, local);
-  const inverted = pattern(group, shared, local);
-  return ((1 - setting) * same + setting * inverted) *
-    pattern(separateCalls - separate, separateCalls, marginal(setting, local));
-}
 
 function grid(size, cells) {
   const midpoints = Array.from({length: size}, (_, i) => (i + 0.5) / (2 * size));
@@ -145,5 +131,5 @@ function evaluate({family, mask, readerCalls, cases, calibration}) {
   return {family, mask, readerCalls, conditions, checks, keep: Object.values(checks).every(Boolean)};
 }
 
-const report = {run: "064", budgets, gridWidths: sizes, families: workerFixtures(true).map(evaluate)};
+const report = {run: "064", budgets, gridWidths: sizes, families: workerFixtures("worker-calibration").map(evaluate)};
 console.log(JSON.stringify(report, (_, value) => typeof value === "number" ? Number(value.toPrecision(10)) : value, 2));
