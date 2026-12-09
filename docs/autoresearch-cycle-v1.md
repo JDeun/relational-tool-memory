@@ -727,3 +727,18 @@ Qwen3-0.6B-Base는 동결하고 같은 파라미터 수의 어댑터 두 개를 
 ```sh
 node research/autoresearch/paired-neural-fixtures.mjs | python research/runtime/qwen-paired-transfer.py
 ```
+
+## 별도 워드 자료로 학습한 확률 보정의 전이
+
+079는 078의 학습 자료와 어댑터를 그대로 사용하고, 다른 오류 일정의 워드 64건으로 출력에 적용할 기울기와 절편만 맞췄다. CSV 평가에는 별도의 새 오류 일정을 썼다. 직접 투표의 오류율 추정에도 같은 워드 자료를 제공했다. 물리 입력 자체는 078과 같다.
+
+| CSV 잔차 오류율 | 원시 표현 AUC | XOR 표현 AUC | XOR 보정 전 Brier | XOR 확률 보정 후 Brier | 최선 직접 투표 Brier |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 6.25% | 0.5859 | 0.9951 | 0.422367 | 0.057451 | 0.048071 |
+| 12.5% | 0.6201 | 0.9746 | 0.446571 | 0.133157 | 0.123050 |
+
+양의 기울기를 쓰므로 확률 보정은 순위를 바꾸지 않았다. XOR 표현이 높은 순위 분별력을 냈고, 워드로 맞춘 확률 보정이 그 분별력을 판정에 사용할 수 있게 했다. 보정된 XOR 어댑터는 CSV 평가 64건씩에서 각각 58건과 42건을 확정했고 오판은 없었다. 두 Brier 모두 직접 투표와의 차이 0.02 이내로 사전 기준을 통과했다. 직접 투표가 두 조건에서 더 낮은 점수를 기록했고, 이번 검증 범위는 기존 평문 CSV 입력에 적용한 새 오류 일정이다. [079 사전 등록](../research-history/autoresearch-program.md#실행-079--qwen의-낮은-확신이-확률-보정으로-회복되는지-검사) · [원시 결과](../research/results/rtm-autoresearch-079.json)
+
+```sh
+node research/autoresearch/paired-neural-fixtures.mjs --calibration | python research/runtime/qwen-paired-transfer.py
+```
