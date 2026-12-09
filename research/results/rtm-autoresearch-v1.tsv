@@ -18,3 +18,4 @@ run	commit	task	brier	candidate_limit	status	description
 045	a08c7cc	qwen_transfer_replication	0.5463796142320908		discard	Mean of seeds 23 and 47; both fail transfer and correction criteria on the same task
 046	6167e27	linear_transfer_diagnosis	0.17431827183594334		diagnostic	Normalized coordinate control; E+R hurts unseen transfer in all three fits
 047	e48a193	qwen_normalized_transfer	0.44568131336472194		diagnostic	Delivery improved vs raw count 0.546821; does not meet direct-count decision margin 0.172001
+048	7032068	physical_word_transfer	0.002958579881656804		keep	Actual decoding at a held-out combination; shifted symmetric-word Brier 0.926036

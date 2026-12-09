@@ -239,3 +239,19 @@ python3 research/runtime/memory-linear-probe.py /tmp/rtm-transfer-11.json /tmp/r
 ```sh
 node research/reference/memory-fit-pilot-v1.mjs transfer-bridge 11 | python3 research/runtime/qwen-learned-transfer.py --normalized-vote
 ```
+
+## 실제 워드 디코딩에서의 정규화 전이
+
+16비트 워드를 실제로 인코딩하고 다시 읽었다. 지원 두 건의 성공 여부와 공개 반전·바이트 순서만 모델에 제공했다. 학습 환경 48개에서 관계식을 선택한 후 다른 환경 32개의 새 플래그 조합 `(1,1)`을 평가했다. 지원과 평가에 합성 워드를 사용했으며, 결과는 Node의 실제 디코더가 원본 값을 복원하는지 확인해 얻었다.
+
+| 방식 | 바이트가 서로 다른 워드의 Brier | 정정 이득 | 같은 바이트로 구성된 질의 워드의 Brier |
+| --- | ---: | ---: | ---: |
+| 지원 결과 개수 | 0.5000 | 0.0000 | 0.5000 |
+| 지원 결과 순서 | 0.8550 | −0.3550 | 0.5473 |
+| 질의 방향으로 정규화한 관계 | 0.0030 | 0.4970 | 0.9260 |
+
+새 조합에서 정규화 규칙이 두 기준선을 모두 앞섰다. 그러나 질의 워드에 같은 바이트만 들어 있으면 바이트 순서를 바꿔도 복원 결과가 같아진다. 앞선 지원 기록은 그대로이므로 현재 모델이 받는 입력과 예측도 그대로다. 두 조건에 같은 가중치를 주면, 한쪽에서만 결과가 달라지는 절반의 환경은 관측만으로 구별할 수 없다. 이 혼합의 Brier 하한은 0.25다. 정규화 규칙은 바이트 순서가 결과를 바꿀 수 있는 범위에서 채택했다. 다른 범위로 확장하려면 해당 성질을 입력에서 확인하거나 판단을 보류해야 한다. [048 사전 등록](../research-history/autoresearch-program.md#실행-048--실제-워드-디코딩에서의-미관측-조합) · [원시 결과](../research/results/rtm-autoresearch-048.json)
+
+```sh
+node research/autoresearch/word-codec.mjs
+```
