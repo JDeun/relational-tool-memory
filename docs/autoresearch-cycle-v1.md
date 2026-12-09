@@ -74,3 +74,22 @@ node research/autoresearch/check-partial-support.mjs
 node research/autoresearch/check-signed-support.mjs
 python3 research/autoresearch/tool-probe.py
 ```
+
+## 로컬 Gemma에 제공한 관계 기억
+
+기존 Ollama의 Gemma 4 12B IT Q4_0에서 원시 행 12개와 `범위 × 시험 결과`별 성공·실패 집계표를 각각 제시했다. 학습·평가 결과는 실제 압축과 해제로 측정했다. 입력의 형식과 함수명을 가리고, 모델에는 익명 범위와 시험 결과만 질의로 보였다. LLM 없이 조건부 빈도를 바로 읽는 방법도 함께 점수화했다.
+
+| 평가 조건 | 건수 | 원시 행과 Gemma | 집계표와 Gemma | 조건부 빈도 직접 조회 |
+| --- | ---: | ---: | ---: | ---: |
+| 전체 정정 후 Brier | 8 | 0.2500 | 0.2500 | 0.2500 |
+| 단일 스트림 기록 반전 후 Brier | 4 | 2.0000 | 2.0000 | 2.0000 |
+| 단일 스트림 정정 후 Brier | 4 | 0.0000 | 0.0000 | 0.0000 |
+| 연결 스트림 Brier | 4 | 0.5000 | 0.5000 | 0.5000 |
+
+정정 후 질의에서 입력 토큰이 1,328개에서 944개로 28.9% 줄었다. 두 프롬프트와 직접 조회의 확률은 모든 평가 건에서 일치했다. 연결 스트림에서는 시험 결과가 같아 유효한 둘째 멤버와 잘린 둘째 멤버를 구별할 수 없었고 세 방식 모두 성공 확률 50%를 반환했다. 사전 등록 기준에 따라 집계표를 프롬프트 대조군으로 채택했다. 이 작은 실험에서는 직접 조회만으로 같은 예측이 가능했다. 모델 가중치는 동결했고, 내부 어댑터의 학습이나 여러 도구로의 전이는 별도로 평가해야 한다. [038 사전 등록](../research-history/autoresearch-program.md#실행-038--기존-로컬-gemma에-관계-기억을-텍스트로-제공) · [검증 결과](../research/results/rtm-autoresearch-038.json) · [Ollama API](https://docs.ollama.com/api/generate)
+
+동일 모델이 설치되고 Ollama가 실행 중인 환경에서 재실행할 수 있다.
+
+```sh
+python3 research/autoresearch/local-gemma-probe.py
+```
