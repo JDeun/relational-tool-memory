@@ -30,6 +30,20 @@ python3 research/runtime/check-cuda.py
 node research/runtime/check-parity.mjs cuda
 ```
 
+### Qwen 연결 코드의 CPU 예비 검사
+
+`torch==2.15.0`과 `transformers==4.57.6`을 사용해 Mac에서 Qwen3의 실제 28개 디코더 레이어로 구성한 임의 가중치 모델을 실행했다. FP32 순전파 8회와 역전파 1회에서 비활성 logits의 최대 차이는 0이었고 세 어댑터 파라미터에 유한한 기울기가 전달됐다. 정정한 기억으로 다시 만든 캐시의 최대 logit 오차는 3.70e-6, 기존 캐시를 사용한 오차는 1.33e-4였다. [CPU 예비 결과](../research/results/rtm-qwen-cpu-wiring-smoke.json)
+
+```sh
+python3 research/runtime/check-qwen-adapter.py --synthetic
+```
+
+기본 명령은 [037의 고정 체크포인트](../research-history/autoresearch-program.md#실행-037--동결-체크포인트의-cpu-결합-검증)로 같은 연결 조건을 확인한다. 실제 가중치에서의 검사와 GB10의 CUDA/BF16 실행은 별도다.
+
+```sh
+python3 research/runtime/check-qwen-adapter.py
+```
+
 ## 2. M4의 최초 고정 환경
 
 논리 공개 필드의 사전은 operation convert/translate, input unit m/kg, output unit cm/g, protocol rpc/http, schema scalar/vector, auth valid/invalid, network online/offline, input band small/large, action shape one/two다. 이름 ID는 기능과 무관하게 새로 생성하고 입력 feature에는 제공하지 않는다. 두 값의 index를 각각 0, 1이라 한다.

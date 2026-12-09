@@ -1,10 +1,11 @@
+import argparse
 import json
 import platform
 
 import torch
 import transformers
 from torch import nn
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer, Qwen3Config, Qwen3ForCausalLM
 
 
 MODEL = "Qwen/Qwen3-0.6B-Base"
@@ -14,16 +15,32 @@ PROMPT = "A compressed file was restored in full. Did the tool recover the input
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--synthetic", action="store_true", help="Check wiring with random weights and fixed token IDs.")
+    synthetic = parser.parse_args().synthetic
     torch.set_num_threads(4)
-    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION, token=False)
-    model = AutoModelForCausalLM.from_pretrained(
-        MODEL, revision=REVISION, dtype=torch.float32, attn_implementation="eager",
-        use_safetensors=True, token=False,
-    ).eval().requires_grad_(False)
+    if synthetic:
+        config = Qwen3Config(vocab_size=151936, hidden_size=1024, intermediate_size=3072,
+                             num_hidden_layers=28, num_attention_heads=16, num_key_value_heads=8,
+                             head_dim=128, max_position_embeddings=32768, tie_word_embeddings=True,
+                             rope_theta=1000000, rms_norm_eps=1e-6, attn_implementation="eager")
+        with torch.random.fork_rng():
+            torch.manual_seed(2026)
+            model = Qwen3ForCausalLM(config)
+        prefix = torch.arange(10, 28).unsqueeze(0)
+        next_token = torch.tensor([[114]])
+    else:
+        tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION, token=False)
+        model = AutoModelForCausalLM.from_pretrained(
+            MODEL, revision=REVISION, dtype=torch.float32, attn_implementation="eager",
+            use_safetensors=True, token=False,
+        )
+        prefix = tokenizer(PROMPT, add_special_tokens=False, return_tensors="pt").input_ids
+        next_token = tokenizer(" yes", add_special_tokens=False, return_tensors="pt").input_ids
+
+    model.eval().requires_grad_(False)
     assert (model.config.hidden_size, len(model.model.layers), model.config.vocab_size) == (1024, 28, 151936)
     assert next(model.parameters()).device.type == "cpu"
-    prefix = tokenizer(PROMPT, add_special_tokens=False, return_tensors="pt").input_ids
-    next_token = tokenizer(" yes", add_special_tokens=False, return_tensors="pt").input_ids
     assert 1 < prefix.shape[1] < 64 and next_token.shape == (1, 1)
     decision = prefix.shape[1] - 1
     layer = model.model.layers[LAYER]
@@ -55,9 +72,9 @@ def main():
             memory_reads += 1
             delta = torch.sigmoid(gate(torch.cat((original, signal), dim=-1))) * (signal @ projection.T)
             residual_norms.append(delta.detach().norm().item())
-            replacement = torch.cat((hidden[:, :decision], (original + delta).unsqueeze(1), hidden[:, decision+1:]), dim=1)
+            replacement = torch.cat((hidden[:, :decision], (original + delta).unsqueeze(1), hidden[:, decision + 1:]), dim=1)
             assert torch.equal(replacement[:, :decision], hidden[:, :decision])
-            assert torch.equal(replacement[:, decision+1:], hidden[:, decision+1:])
+            assert torch.equal(replacement[:, decision + 1:], hidden[:, decision + 1:])
             return replacement
 
         hook = layer.register_forward_hook(inject) if read_memory is not None else None
@@ -108,7 +125,9 @@ def main():
         ),
     }
     print(json.dumps({
-        "run": "037", "model": MODEL, "revision": REVISION,
+        "run": "037-synthetic-smoke" if synthetic else "037", "model": MODEL,
+        "revision": None if synthetic else REVISION,
+        "weight_source": "random initialization" if synthetic else "pretrained checkpoint",
         "platform": f"{platform.system()} {platform.machine()}", "python": platform.python_version(),
         "torch": torch.__version__, "transformers": transformers.__version__,
         "device": "cpu", "precision": "float32", "attention": "eager", "after_layer": LAYER,
@@ -119,7 +138,7 @@ def main():
         "fresh_cache_logits_max_error": fresh_error, "stale_cache_logits_max_error": stale_error,
         "projection_norm": projection.norm().item(), "residual_norms": residual_norms,
         "gradient_norms": gradients, "probe_nll": loss.item(), "checks": checks,
-        "decision": "keep_cpu_integration" if all(checks.values()) else "failed_integration_check",
+        "passed": all(checks.values()),
     }, indent=2))
     assert all(checks.values()), checks
 
