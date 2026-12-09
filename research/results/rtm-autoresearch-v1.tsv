@@ -98,3 +98,4 @@ run	commit	task	brier	candidate_limit	status	description
 125	8e19e9a	m4_unit_prior_residual	0.0007674389		discard	Shared unit prior removes the large final-family deficit; B gains fall short and the matched episodic-only control reproduces the acceptance and error counts
 126	e7f53a6	qwen_physical_lora_control			discard	Internal memory beats the matched text LoRA on all four physical conditions with 70.4 percent fewer input tokens; direct-readout noninferiority and latency gates fail
 127	3d865d7	qwen_full_vocabulary_readout			discard	Full-vocabulary training passes all conditional Brier and repair comparisons, but both methods emit the same affirmative first token on every physical query
+128	35451d0	qwen_answer_capitalization			discard	Matching the frozen backbone's dominant answer spelling does not change any native first-token decision; both trained methods and the frozen model always produce Yes
