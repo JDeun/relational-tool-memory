@@ -48,13 +48,14 @@ def verify_control_moments():
             assert 1 - across / ((1 - 2 * r) * (1 - 2 * failed)) == h
 
 
-def control_stats(rows, passive):
+def control_stats(rows, passive=None):
     assert all(row.keys() == {"old", "clean", "controlFailed"} for row in rows)
     states = ("old", "clean")
     old, new = (torch.tensor([row[key] for row in rows], dtype=torch.float64) for key in states)
-    passive_old, passive_new = (torch.tensor([row[key] for row in passive], dtype=torch.float64) for key in states)
     observed = new != 0
-    assert torch.equal(old, passive_old) and torch.equal(new[observed], passive_new[observed])
+    if passive is not None:
+        passive_old, passive_new = (torch.tensor([row[key] for row in passive], dtype=torch.float64) for key in states)
+        assert torch.equal(old, passive_old) and torch.equal(new[observed], passive_new[observed])
     assert (observed.sum(dim=(1, 2)) == 1).all()
     failed = torch.tensor([row["controlFailed"] for row in rows], dtype=torch.float64)
     assert ((failed == 0) | (failed == 1)).all()

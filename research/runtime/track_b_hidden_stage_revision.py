@@ -22,7 +22,7 @@ TRAIN_HAZARD = (1, 13)
 
 
 def episode_data(split, count, rates, hazard, *, domain="rtm/hidden-stage-revision/107", calibration=False,
-                 late_rates=None, paired=False, shared_current_error=False, control_rates=None):
+                 late_rates=None, paired=False, shared_current_error=False, control_rates=None, plan_choices=False):
     assert paired or not shared_current_error
     assert control_rates is None or (calibration and paired)
     train = split == "train"
@@ -35,7 +35,7 @@ def episode_data(split, count, rates, hazard, *, domain="rtm/hidden-stage-revisi
         earlier = (draw[0] & 1, draw[1] & 1)
         current = tuple((draw[2 + c] & 1) if draw[4 + c] < 16 * hazard[c] else earlier[c] for c in range(2))
         stage, direction = draw[6] & 1, draw[7] & 1
-        cell_start = 14 if paired else 13
+        cell_start = 15 if plan_choices else (14 if paired else 13)
         cells = [[draw[cell_start:cell_start + 9].hex(), draw[cell_start + 9:].hex()]]
         older_record = encode_record(codecs, delimiters, *earlier, cells)
         current_record = encode_record(codecs, delimiters, *current, cells)
@@ -81,10 +81,18 @@ def episode_data(split, count, rates, hazard, *, domain="rtm/hidden-stage-revisi
             history.record(read(4, stage, direction, 1, current_record, revision=3))
             restored = history.snapshot("scoped", (1, 1))
             assert clean == restored and history.snapshot("scoped", (0, 0)) == before
-        query = i % 3 if train else 3
-        decoded = uncompress(codecs, calls, current_record[1], query >> 1)
-        target = int(decoded is None or not parse(delimiters, calls, decoded, query & 1, cells))
-        assert target == int(current[0] != query >> 1 or current[1] != query & 1)
+        def call_pipeline(query):
+            decoded = uncompress(codecs, calls, current_record[1], query >> 1)
+            outcome = int(decoded is None or not parse(delimiters, calls, decoded, query & 1, cells))
+            assert outcome == int(current[0] != query >> 1 or current[1] != query & 1)
+            return outcome
+
+        if plan_choices:
+            query = (draw[14] & 3, (draw[14] & 3) ^ 3)
+            target = tuple(call_pipeline(option) for option in query)
+        else:
+            query = i % 3 if train else 3
+            target = call_pipeline(query)
         data.append({"old": before, "clean": clean, "dirty": dirty, "restored": restored, "query": query, "target": target})
     digest = hashlib.sha256(json.dumps(data, separators=(",", ":")).encode()).hexdigest()
     return data, {"episodes": count, "hazardSixteenths": list(hazard), "noiseSixteenths": list(rates), "calls": calls, "digest": digest}
