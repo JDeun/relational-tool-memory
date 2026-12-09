@@ -1026,3 +1026,21 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/two_mode_factorized.py --verif
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/two_mode_query_completion.py --verify research/results/rtm-autoresearch-095.json
 ```
+
+## 동결 Qwen에 채널 교호항 전달
+
+096은 실제 Qwen3-0.6B-Base의 동결 가중치와 layer 13 뒤 어댑터를 사용했다. 같은 두 채널 차이와 같은 노름의 64차원 입력에서 세 번째 좌표만 부호 있는 곱 또는 곱의 절댓값으로 바꿨다. 질의 방향은 호스트가 학습 관측의 부호를 조합해 정했다. 두 어댑터 모두 66,625개 좌표에 대해 학습 120건을 20회 업데이트했다. 별도 120건은 yes/no 로그 오즈의 보정에 썼다. 각 어댑터의 보정 및 평가 순전파는 각각 15회, 6회였다.
+
+| 채널 0 · 채널 1 · 질의 반전율 | 부호 있는 교호항 | 절댓값 대조 | 직접 판독 | 동결 단독 | 베이즈 하한 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 6.25% · 12.5% · 6.25% | 0.294228 | 0.510923 | 0.279330 | 0.509257 | 0.260962 |
+| 12.5% · 18.75% · 12.5% | 0.414158 | 0.510860 | 0.415385 | 0.509257 | 0.386236 |
+
+보류 조합의 16개 관측 패턴을 전수 확률로 가중한 이진 Brier다. 두 조건 모두 사전 기준을 통과했다. 첫 관측이 반대로 들어오면 후보의 Brier는 0.576577과 0.582565로 상승했다. 올바른 관측을 새 리비전에서 제공한 뒤에는 16개 패턴 전체에서 원래 확률을 정확히 재현했다. 질의 방향과 교호항은 어댑터 외부에서 계산하며, 결과는 동일 문장과 하나의 합성 환경에 적용된다. 전체 단어 집합의 비보정 확률에서 yes/no 토큰의 질량은 후보에서 평균 약 5.34%였다. 이 실험은 두 답으로 제한한 보정 판독을 평가했다.
+
+로컬에서 고정 체크포인트를 다시 로드해 학습 및 평가를 반복했고 결과 JSON이 바이트 단위로 일치했다. GitHub CI는 가중치 없이 학습 및 보정 데이터 해시, 질의 부호, 저장된 로짓의 전수 채점과 정정 기준을 재현한다. [096 사전 등록](../research-history/autoresearch-program.md#실행-096--동결-qwen에-채널-교호항-전달) · [전체 결과](../research/results/rtm-autoresearch-096.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_channel_interaction.py
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_channel_interaction.py --verify research/results/rtm-autoresearch-096.json
+```
