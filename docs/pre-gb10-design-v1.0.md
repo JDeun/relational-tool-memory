@@ -2,6 +2,12 @@
 
 2026-12-09. 이 문서는 첫 재현 실험에 적용할 개념·논리·물리·수학 명세다. [원래 개념 v0.3](concept-freeze-v0.3.md)의 장기 연구 질문과 이전 A/B 증거를 보존한다. 판정 및 출처는 [설계 검증 장부](pre-gb10-verification-v1.0.md)에 있다.
 
+## 아키텍처 설계도
+
+![RTM v1.0 구조도. 서명된 도구 기록에서 읽은 경험 32차원과 관계 기억 32차원이 독립 예측기와 Qwen의 13번 레이어 뒤 어댑터로 들어간다.](figures/rtm-v1-architecture.svg)
+
+왼쪽은 Track B의 기억과 5개 결과를 예측하는 독립 경로다. 오른쪽의 어댑터는 같은 64차원 기억을 받아 동결 LLM의 마지막 prefix 토큰에 가산한다. 레이어 번호는 0부터 센다. [SVG 원본](figures/rtm-v1-architecture.svg) · [그림 형식 참고](https://sebastianraschka.com/llm-architecture-gallery/)
+
 ## 1. 설계 선택과 연구 질문
 
 **주 설계는 Track B의 지속 관계 기억 어댑터다.** 공통 입력에서 경험 저장 E와 질의 독립 관계 상태 K를 분리한다. 원본 관측을 정정하면 동결된 가중치와 당시의 공개 입력 아래에서 영향받는 상태를 다시 계산한다. **Track A의 질의 조건부 pair 기억은 필수 대조군**이다. 동일 정보에서 K의 지속 상태와 버전 저장이 변화 복구, 전이 및 비용에 주는 효과를 판별할 수 있다.
@@ -58,6 +64,14 @@
 standalone E+R 읽기의 64차원 m을 가중치를 동결한 채 사용한다. 결합은 `h'=h+sigmoid(wᵀ[h;m]+b)Wm`이다. bias 없는 W는 1024×64, gate는 1088+1이므로 새 학습 좌표는 66,625개다. W를 Frobenius norm 1/8 이내로 투영해 이론상 잔차 L2를 1 이하로 제한한다. CPU 참조는 norm 제곱에서 1e-12 여유를 둔다. 비활성 분기는 memory callback 전에 원래 hidden으로 바로 우회한다. 활성 결합의 최초 학습 목적은 동일 언어 목표 NLL과 동일 prefix의 무관 memory 조건에서 frozen LM에 대한 KL을 가중치 1로 합한다. 이미 있던 standalone 결과 head는 별도 유지한다.
 
 한 generation은 동일 memory epoch로 고정한다. memory·정책·가중치·토큰·마스크·정밀도·실행 모드 중 하나가 바뀌면 전체 prefix를 다시 계산한다. GB10의 최초 후보는 BF16 백본과 FP32 bridge다. 동일 dtype·mode에서의 disabled 항등, frozen suffix를 통한 gradient, 활성 무관 memory의 보존, KV 및 peak memory는 실제 체크포인트에서 검증한다. [CPU 어댑터·캐시 참조](../research/reference/freeze-adapter-v1.mjs) · [이전 미분·KL 검증](parallel-mathematical-pilot-v0.5.md).
+
+### 최초 백본을 고른 이유
+
+Qwen3-0.6B-Base는 공개된 소형 텍스트 모델이며 28개 층의 dense attention 디코더를 사용한다. 실험의 첫 목적은 같은 동결 백본에서 어댑터를 끄면 원래 경로와 일치하고, 켜면 기억이 후속 레이어에 전달되며, 정정 후 캐시가 다시 계산되는지 확인하는 것이다. 작은 백본과 단순한 캐시 구조를 선택하면 이 검사를 반복하는 비용과 확인해야 할 상태 수를 줄일 수 있다. [Qwen3 모델 카드](https://huggingface.co/Qwen/Qwen3-0.6B-Base) · [동결 구성](https://huggingface.co/Qwen/Qwen3-0.6B-Base/blob/da87bfb608c14b7cf20ba1ce41287e8de496c0cd/config.json)
+
+같은 Qwen 계열의 첫 이식 후보는 `Qwen3.5-0.8B-Base`다. hidden 폭 1,024가 같아 어댑터의 파라미터 형상을 재사용할 수 있다. 텍스트 디코더는 24층이고 Gated DeltaNet과 attention을 섞으므로 삽입 위치를 새로 고정하고, 기억 정정 후 attention KV와 recurrent state를 함께 재검증해야 한다. 동일 모델에서 어댑터 on/off 및 LoRA를 비교하고 연결 가중치는 별도로 학습한다. [Qwen3.5-0.8B-Base 모델 카드](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base) · [모델 구성](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/blob/main/config.json)
+
+2026-12-09에 확인한 `Qwen4-35B-A3B`는 공개 post-trained 체크포인트다. 구조와 규모가 크게 달라 후속 확장 실험의 후보다. [Qwen4 모델 카드](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 
 ## 7. 장비 인계 기준
 

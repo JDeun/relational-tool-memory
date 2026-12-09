@@ -2,7 +2,7 @@
 
 경험을 보존하고 관계적 패턴으로 일반화하며, 새로운 증거가 들어오면 근거를 추적해 기억을 수정하는 모델 아키텍처 연구.
 
-**GB10 전 최종 설계 v1.0.** 질의 독립 관계 상태를 저장하는 Track B를 주 설계로, 같은 정보와 예산을 쓰는 Track A를 대조군으로 선택했다. 아키텍처, 수학·물리 계약과 첫 GB10 실험의 반증 조건을 고정했다. [최종 설계](docs/pre-gb10-design-v1.0.md) · [검증 장부](docs/pre-gb10-verification-v1.0.md) · [실험 계약](docs/pre-gb10-experiment-v1.0.md)
+**GB10 전 최종 설계 v1.0.** 질의 독립 관계 상태를 저장하는 Track B를 주 설계로, 같은 정보와 예산을 쓰는 Track A를 대조군으로 선택했다. 아키텍처, 수학·물리 계약과 첫 GB10 실험의 반증 조건을 고정했다. [아키텍처 설계도](docs/pre-gb10-design-v1.0.md#아키텍처-설계도) · [최종 설계](docs/pre-gb10-design-v1.0.md) · [검증 장부](docs/pre-gb10-verification-v1.0.md) · [실험 계약](docs/pre-gb10-experiment-v1.0.md)
 
 지정된 원본 대화(2026-11-28 08:52~10:38 KST) 38개 메시지에서 연구 질문과 개념 기준선을 복원했다. [개념 기준선 v0.3](docs/concept-freeze-v0.3.md).
 

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 824" width="1120" height="824" role="img" aria-labelledby="title description">
+  <title id="title">Relational Tool Memory v1.0 architecture</title>
+  <desc id="description">Signed tool events are replayed into eligible evidence. Track B reads episodic and persistent relational memory as two 32-dimensional vectors. Their concatenation feeds a standalone outcome predictor and a trainable gated adapter after decoder layer 13 in a frozen Qwen3-0.6B-Base. The adapter updates only the last unpadded prefix token.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #13243b; }
+      .title { font-size: 39px; font-weight: 700; }
+      .section { font-size: 24px; font-weight: 700; }
+      .label { font-size: 19px; font-weight: 700; }
+      .detail { font-size: 16px; fill: #3e5369; }
+      .caption { font-size: 18px; fill: #3e5369; }
+      .panel { fill: #ffffff; stroke: #d6e0ea; stroke-width: 1.5; }
+      .data { fill: #f4f7fb; stroke: #bccbd9; }
+      .memory { fill: #e8f5ef; stroke: #79ad9c; }
+      .frozen { fill: #eaf1ff; stroke: #8fa9d5; }
+      .bridge { fill: #fff0dc; stroke: #b76522; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #526b84; stroke-width: 2; stroke-linejoin: round; }
+      .readout { fill: none; stroke: #a4581f; stroke-width: 2.5; stroke-linejoin: round; }
+    </style>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="#526b84"/>
+    </marker>
+    <marker id="memory-arrow" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="#a4581f"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="824" fill="#f5f8fc"/>
+  <text x="44" y="69" class="title">Relational Tool Memory</text>
+  <text x="46" y="102" class="caption">v1.0 · Tool-memory readout fused into a frozen decoder</text>
+  <path d="M44 125h1032" stroke="#d6e0ea"/>
+
+  <rect x="44" y="147" width="494" height="631" rx="18" class="panel"/>
+  <rect x="582" y="147" width="494" height="631" rx="18" class="panel"/>
+  <text x="70" y="191" class="section">Track B · Relational memory</text>
+  <text x="608" y="191" class="section">Qwen3-0.6B-Base · Frozen</text>
+
+  <g class="flow" marker-end="url(#arrow)">
+    <path d="M291 281v21"/>
+    <path d="M291 371v20H174v18"/>
+    <path d="M291 391h118v18"/>
+    <path d="M174 501v26h117v24"/>
+    <path d="M409 501v26H291" marker-end="none"/>
+    <path d="M291 635v53"/>
+    <path d="M829 281v17"/>
+    <path d="M829 348v20"/>
+    <path d="M829 424v23"/>
+    <path d="M829 558v31"/>
+    <path d="M829 647v26"/>
+  </g>
+  <path class="readout" d="M512 593h48v-89h47" marker-end="url(#memory-arrow)"/>
+
+  <rect x="70" y="220" width="442" height="61" rx="10" class="data"/>
+  <rect x="70" y="303" width="442" height="68" rx="10" class="data"/>
+  <rect x="70" y="410" width="208" height="91" rx="10" class="memory"/>
+  <rect x="306" y="410" width="206" height="91" rx="10" class="memory"/>
+  <rect x="70" y="552" width="442" height="83" rx="10" class="memory"/>
+  <rect x="70" y="689" width="442" height="61" rx="10" class="data"/>
+
+  <rect x="608" y="220" width="442" height="61" rx="10" class="data"/>
+  <rect x="608" y="299" width="442" height="49" rx="10" class="frozen"/>
+  <rect x="608" y="369" width="442" height="55" rx="10" class="frozen"/>
+  <rect x="608" y="448" width="442" height="110" rx="10" class="bridge"/>
+  <rect x="608" y="590" width="442" height="57" rx="10" class="frozen"/>
+  <rect x="608" y="674" width="442" height="76" rx="10" class="frozen"/>
+
+  <g text-anchor="middle">
+    <text x="291" y="246" class="label">Signed tool events</text>
+    <text x="291" y="268" class="detail">ADD · CORRECT · RETRACT</text>
+    <text x="291" y="331" class="label">Eligible evidence at query cutoff</text>
+    <text x="291" y="355" class="detail">Canonical replay · scope · group weights</text>
+    <text x="174" y="437" class="label">E · Episodic memory</text>
+    <text x="174" y="461" class="detail">Up to 256 support rows</text>
+    <text x="174" y="483" class="detail">32-d read</text>
+    <text x="409" y="437" class="label">K · Relational state</text>
+    <text x="409" y="461" class="detail">Up to 36 persistent slots</text>
+    <text x="409" y="483" class="detail">32-d relational read R</text>
+    <text x="291" y="584" class="label">Query reads E and R</text>
+    <text x="291" y="610" class="detail">Concatenate into m ∈ ℝ⁶⁴</text>
+    <text x="291" y="715" class="label">Standalone outcome head</text>
+    <text x="291" y="738" class="detail">5 outcome probabilities</text>
+
+    <text x="829" y="246" class="label">Input text</text>
+    <text x="829" y="268" class="detail">Unpadded prefix · up to 2,048 tokens</text>
+    <text x="829" y="330" class="label">Tokenizer + token embedding</text>
+    <text x="829" y="393" class="label">Decoder layers 0–13</text>
+    <text x="829" y="415" class="detail">Hidden width 1,024</text>
+    <text x="829" y="476" class="label">Gated residual adapter · 66,625 trainable</text>
+    <text x="829" y="501" class="detail">h′ = h + sigmoid(wᵀ[h; m] + b) Wm</text>
+    <text x="829" y="527" class="detail">Last prefix token only · off returns h</text>
+    <text x="829" y="625" class="label">Decoder layers 14–27</text>
+    <text x="829" y="705" class="label">Final norm + language-model head</text>
+    <text x="829" y="732" class="detail">Next-token logits · vocab 151,936</text>
+  </g>
+</svg>
