@@ -40,3 +40,5 @@ run	commit	task	brier	candidate_limit	status	description
 067	7780944	evidence_weighted_revision_transfer	0.2703994603		discard	Close to best fixed policy per condition but gains only 0.000567 over current-only rather than the required 0.002
 068	8172ac2	revision_agreement_risk			discard	Consensus exceeds 10 percent accepted error in two conditions; the hard setting shift admits no oracle coverage under the old layout
 069	b162d76	setting_allocation_limit			keep	At eleven reads the hard setting shift has zero oracle coverage with four settings and 31.35 percent with eight independent settings
+070	4f17ae1	calibrated_setting_allocation			discard	A one-point estimated reserve fails the true risk target in both hard regimes despite theoretical capacity
+071	1534fe2	independent_audit_confidence			discard	Current audit budget fails; setting-shift condition first meets both targets at 2048 checks and local-shift condition fails through 65536

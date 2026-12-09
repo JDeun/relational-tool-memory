@@ -1,0 +1,420 @@
+{
+  "run": "071",
+  "supportCalls": 11,
+  "alpha": 0.05,
+  "riskGoal": 0.1,
+  "coverageGoal": 0.25,
+  "budgets": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768,
+    65536
+  ],
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "readerCalls": 568
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "readerCalls": 568
+    }
+  ],
+  "conditions": [
+    {
+      "phase": {
+        "count": 32,
+        "settingRate": 0.125,
+        "localRate": 0.375
+      },
+      "actualRate": 0.40625,
+      "oracleCoverage": 0.2838934177,
+      "levels": [
+        {
+          "n": 32,
+          "point": {
+            "coverage": 0.3760652969,
+            "risk": 0.2129372151,
+            "riskExceedance": 0.4331255873
+          },
+          "upper": {
+            "coverage": 0.0246942739,
+            "risk": 0.1571982936,
+            "riskExceedance": 0.04977517156
+          },
+          "boundMisses": 0.04977517156,
+          "pass": false
+        },
+        {
+          "n": 64,
+          "point": {
+            "coverage": 0.3465384916,
+            "risk": 0.191786549,
+            "riskExceedance": 0.4525587925
+          },
+          "upper": {
+            "coverage": 0.02754284643,
+            "risk": 0.1340973103,
+            "riskExceedance": 0.04717176461
+          },
+          "boundMisses": 0.04717176461,
+          "pass": false
+        },
+        {
+          "n": 128,
+          "point": {
+            "coverage": 0.3153807384,
+            "risk": 0.1685121434,
+            "riskExceedance": 0.4663995754
+          },
+          "upper": {
+            "coverage": 0.03160154993,
+            "risk": 0.1126696999,
+            "riskExceedance": 0.04242929198
+          },
+          "boundMisses": 0.04242929198,
+          "pass": false
+        },
+        {
+          "n": 256,
+          "point": {
+            "coverage": 0.292852262,
+            "risk": 0.1452996715,
+            "riskExceedance": 0.4762216654
+          },
+          "upper": {
+            "coverage": 0.04086411508,
+            "risk": 0.09438927034,
+            "riskExceedance": 0.04207910003
+          },
+          "boundMisses": 0.04207910003,
+          "pass": false
+        },
+        {
+          "n": 512,
+          "point": {
+            "coverage": 0.2789520779,
+            "risk": 0.1273851489,
+            "riskExceedance": 0.4831793729
+          },
+          "upper": {
+            "coverage": 0.05752206983,
+            "risk": 0.08249483957,
+            "riskExceedance": 0.04743350771
+          },
+          "boundMisses": 0.04743350771,
+          "pass": false
+        },
+        {
+          "n": 1024,
+          "point": {
+            "coverage": 0.2725659572,
+            "risk": 0.1152787487,
+            "riskExceedance": 0.4881036143
+          },
+          "upper": {
+            "coverage": 0.08483906798,
+            "risk": 0.07641779487,
+            "riskExceedance": 0.04550254685
+          },
+          "boundMisses": 0.04550254685,
+          "pass": false
+        },
+        {
+          "n": 2048,
+          "point": {
+            "coverage": 0.2713788852,
+            "risk": 0.1081423277,
+            "riskExceedance": 0.4915871343
+          },
+          "upper": {
+            "coverage": 0.1204228065,
+            "risk": 0.07582792658,
+            "riskExceedance": 0.04551870214
+          },
+          "boundMisses": 0.04551870214,
+          "pass": false
+        },
+        {
+          "n": 4096,
+          "point": {
+            "coverage": 0.2727453466,
+            "risk": 0.1043953819,
+            "riskExceedance": 0.4940509048
+          },
+          "upper": {
+            "coverage": 0.1555926225,
+            "risk": 0.07890374175,
+            "riskExceedance": 0.04725247278
+          },
+          "boundMisses": 0.04725247278,
+          "pass": false
+        },
+        {
+          "n": 8192,
+          "point": {
+            "coverage": 0.2752377905,
+            "risk": 0.1024337147,
+            "riskExceedance": 0.4957932481
+          },
+          "upper": {
+            "coverage": 0.1822278282,
+            "risk": 0.08348370773,
+            "riskExceedance": 0.04899128215
+          },
+          "boundMisses": 0.04899128215,
+          "pass": false
+        },
+        {
+          "n": 16384,
+          "point": {
+            "coverage": 0.2781405331,
+            "risk": 0.101357006,
+            "riskExceedance": 0.4970253396
+          },
+          "upper": {
+            "coverage": 0.2022059371,
+            "risk": 0.0878119169,
+            "riskExceedance": 0.04975293307
+          },
+          "boundMisses": 0.04975293307,
+          "pass": false
+        },
+        {
+          "n": 32768,
+          "point": {
+            "coverage": 0.2807886008,
+            "risk": 0.1007582552,
+            "riskExceedance": 0.4978965842
+          },
+          "upper": {
+            "coverage": 0.2195424391,
+            "risk": 0.09112950684,
+            "riskExceedance": 0.0496303861
+          },
+          "boundMisses": 0.0496303861,
+          "pass": false
+        },
+        {
+          "n": 65536,
+          "point": {
+            "coverage": 0.2827917385,
+            "risk": 0.1004244011,
+            "riskExceedance": 0.4985126557
+          },
+          "upper": {
+            "coverage": 0.2343277607,
+            "risk": 0.09358462938,
+            "riskExceedance": 0.04939009329
+          },
+          "boundMisses": 0.04939009329,
+          "pass": false
+        }
+      ],
+      "firstPassingAuditCount": null
+    },
+    {
+      "phase": {
+        "count": 32,
+        "settingRate": 0.375,
+        "localRate": 0.0625
+      },
+      "actualRate": 0.390625,
+      "oracleCoverage": 0.4293073272,
+      "levels": [
+        {
+          "n": 32,
+          "point": {
+            "coverage": 0.4508890944,
+            "risk": 0.1823506908,
+            "riskExceedance": 0.5053461459
+          },
+          "upper": {
+            "coverage": 0.03801102671,
+            "risk": 0.1266283229,
+            "riskExceedance": 0.03162848915
+          },
+          "boundMisses": 0.03162848915,
+          "pass": false
+        },
+        {
+          "n": 64,
+          "point": {
+            "coverage": 0.4436916092,
+            "risk": 0.1651574354,
+            "riskExceedance": 0.4527697653
+          },
+          "upper": {
+            "coverage": 0.04856025725,
+            "risk": 0.1072815712,
+            "riskExceedance": 0.04579011255
+          },
+          "boundMisses": 0.04579011255,
+          "pass": false
+        },
+        {
+          "n": 128,
+          "point": {
+            "coverage": 0.4354831508,
+            "risk": 0.1469945436,
+            "riskExceedance": 0.4665505567
+          },
+          "upper": {
+            "coverage": 0.06473806736,
+            "risk": 0.0901516858,
+            "riskExceedance": 0.04120160267
+          },
+          "boundMisses": 0.04120160267,
+          "pass": false
+        },
+        {
+          "n": 256,
+          "point": {
+            "coverage": 0.4331664697,
+            "risk": 0.1292837585,
+            "riskExceedance": 0.476329068
+          },
+          "upper": {
+            "coverage": 0.0954505414,
+            "risk": 0.07696092023,
+            "riskExceedance": 0.04091895377
+          },
+          "boundMisses": 0.04091895377,
+          "pass": false
+        },
+        {
+          "n": 512,
+          "point": {
+            "coverage": 0.4348079643,
+            "risk": 0.1163419562,
+            "riskExceedance": 0.4832555464
+          },
+          "upper": {
+            "coverage": 0.1449082721,
+            "risk": 0.07035686688,
+            "riskExceedance": 0.04624891785
+          },
+          "boundMisses": 0.04624891785,
+          "pass": false
+        },
+        {
+          "n": 1024,
+          "point": {
+            "coverage": 0.4371780492,
+            "risk": 0.1085561567,
+            "riskExceedance": 0.488157558
+          },
+          "upper": {
+            "coverage": 0.2101281952,
+            "risk": 0.06982548199,
+            "riskExceedance": 0.04437053721
+          },
+          "boundMisses": 0.04437053721,
+          "pass": false
+        },
+        {
+          "n": 2048,
+          "point": {
+            "coverage": 0.4373399922,
+            "risk": 0.1042338145,
+            "riskExceedance": 0.4916253068
+          },
+          "upper": {
+            "coverage": 0.2746965075,
+            "risk": 0.07386248496,
+            "riskExceedance": 0.04884764063
+          },
+          "boundMisses": 0.04884764063,
+          "pass": true
+        },
+        {
+          "n": 4096,
+          "point": {
+            "coverage": 0.4354059467,
+            "risk": 0.1019867747,
+            "riskExceedance": 0.494077907
+          },
+          "upper": {
+            "coverage": 0.3283961882,
+            "risk": 0.07936099113,
+            "riskExceedance": 0.0493284449
+          },
+          "boundMisses": 0.0493284449,
+          "pass": true
+        },
+        {
+          "n": 8192,
+          "point": {
+            "coverage": 0.432902359,
+            "risk": 0.1009389957,
+            "riskExceedance": 0.4958123451
+          },
+          "upper": {
+            "coverage": 0.3671459916,
+            "risk": 0.08434474361,
+            "riskExceedance": 0.04786209372
+          },
+          "boundMisses": 0.04786209372,
+          "pass": true
+        },
+        {
+          "n": 16384,
+          "point": {
+            "coverage": 0.4311419665,
+            "risk": 0.1004621572,
+            "riskExceedance": 0.4970388445
+          },
+          "upper": {
+            "coverage": 0.3878343444,
+            "risk": 0.08856214666,
+            "riskExceedance": 0.04862198088
+          },
+          "boundMisses": 0.04862198088,
+          "pass": true
+        },
+        {
+          "n": 32768,
+          "point": {
+            "coverage": 0.4302204946,
+            "risk": 0.1002302743,
+            "riskExceedance": 0.497906134
+          },
+          "upper": {
+            "coverage": 0.399230543,
+            "risk": 0.0918273879,
+            "riskExceedance": 0.0496579172
+          },
+          "boundMisses": 0.0496579172,
+          "pass": true
+        },
+        {
+          "n": 65536,
+          "point": {
+            "coverage": 0.429762693,
+            "risk": 0.1001149523,
+            "riskExceedance": 0.4985194086
+          },
+          "upper": {
+            "coverage": 0.4074691638,
+            "risk": 0.09418557078,
+            "riskExceedance": 0.0499004666
+          },
+          "boundMisses": 0.0499004666,
+          "pass": true
+        }
+      ],
+      "firstPassingAuditCount": 2048
+    }
+  ],
+  "keepAtCurrentBudget": false
+}

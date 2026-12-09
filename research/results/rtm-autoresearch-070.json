@@ -1,0 +1,1032 @@
+{
+  "run": "070",
+  "previous": {
+    "count": 96,
+    "settingRate": 0.125,
+    "localRate": 0.25
+  },
+  "draws": 512,
+  "auditsPerRevision": 16,
+  "gridWidth": 20,
+  "coverageGoal": 0.25,
+  "riskGoal": 0.1,
+  "reservedRisk": 0.09,
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "readerCalls": 568,
+      "conditions": [
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.0625
+          },
+          "designs": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 1,
+              "scores": {
+                "direct": {
+                  "coverage": 0.8505530258,
+                  "risk": 0.01452217886,
+                  "coverageLower": 0.8426302109,
+                  "marginUpper": -0.07219676975,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "average": {
+                  "coverage": 0.9880719937,
+                  "risk": 0.05474411253,
+                  "coverageLower": 0.9851260319,
+                  "marginUpper": -0.04406701417,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "reserved": {
+                  "coverage": 0.9832899708,
+                  "risk": 0.05329922076,
+                  "coverageLower": 0.9797526138,
+                  "marginUpper": -0.04516800131,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 1,
+              "scores": {
+                "direct": {
+                  "coverage": 0.9575917898,
+                  "risk": 0.003196653171,
+                  "coverageLower": 0.9561509216,
+                  "marginUpper": -0.09261814014,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "average": {
+                  "coverage": 0.9998536949,
+                  "risk": 0.0130220375,
+                  "coverageLower": 0.9997144819,
+                  "marginUpper": -0.08692439563,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "reserved": {
+                  "coverage": 0.999731169,
+                  "risk": 0.0129832215,
+                  "coverageLower": 0.9995314072,
+                  "marginUpper": -0.08694400013,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 1,
+              "scores": {
+                "direct": {
+                  "coverage": 0.9731230978,
+                  "risk": 0.0008304662618,
+                  "coverageLower": 0.9727388264,
+                  "marginUpper": -0.09647185123,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "average": {
+                  "coverage": 0.9999715684,
+                  "risk": 0.00539817119,
+                  "coverageLower": 0.9999382548,
+                  "marginUpper": -0.09459674472,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "reserved": {
+                  "coverage": 0.9999439845,
+                  "risk": 0.005393578856,
+                  "coverageLower": 0.9998792194,
+                  "marginUpper": -0.09459646673,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.375
+          },
+          "designs": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0.1775875235,
+              "scores": {
+                "direct": {
+                  "coverage": 0.0850116334,
+                  "risk": 0.1063723856,
+                  "coverageLower": 0.07559919888,
+                  "marginUpper": 0.0009327726541,
+                  "riskExceedance": 0.19921875,
+                  "pass": false
+                },
+                "average": {
+                  "coverage": 0.1778580997,
+                  "risk": 0.1563585987,
+                  "coverageLower": 0.1584952892,
+                  "marginUpper": 0.01219487034,
+                  "riskExceedance": 0.384765625,
+                  "pass": false
+                },
+                "reserved": {
+                  "coverage": 0.1497511048,
+                  "risk": 0.1498306068,
+                  "coverageLower": 0.1320060527,
+                  "marginUpper": 0.009338853021,
+                  "riskExceedance": 0.3359375,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0.2681071993,
+              "scores": {
+                "direct": {
+                  "coverage": 0.1271805509,
+                  "risk": 0.09433592019,
+                  "coverageLower": 0.1153533674,
+                  "marginUpper": -0.0002444892739,
+                  "riskExceedance": 0.2578125,
+                  "pass": false
+                },
+                "average": {
+                  "coverage": 0.2499396167,
+                  "risk": 0.1570844603,
+                  "coverageLower": 0.2271125458,
+                  "marginUpper": 0.01709558247,
+                  "riskExceedance": 0.40625,
+                  "pass": false
+                },
+                "reserved": {
+                  "coverage": 0.220557468,
+                  "risk": 0.1501581748,
+                  "coverageLower": 0.1991689115,
+                  "marginUpper": 0.01353835336,
+                  "riskExceedance": 0.35546875,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0.2838934177,
+              "scores": {
+                "direct": {
+                  "coverage": 0.132894866,
+                  "risk": 0.09496561529,
+                  "coverageLower": 0.1204285236,
+                  "marginUpper": -0.00009116961632,
+                  "riskExceedance": 0.291015625,
+                  "pass": false
+                },
+                "average": {
+                  "coverage": 0.2571828912,
+                  "risk": 0.1583789665,
+                  "coverageLower": 0.233829211,
+                  "marginUpper": 0.01794628726,
+                  "riskExceedance": 0.40625,
+                  "pass": false
+                },
+                "reserved": {
+                  "coverage": 0.2274961261,
+                  "risk": 0.1514580565,
+                  "coverageLower": 0.2056101309,
+                  "marginUpper": 0.01427766778,
+                  "riskExceedance": 0.361328125,
+                  "pass": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.25
+          },
+          "designs": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0.864393527,
+              "scores": {
+                "direct": {
+                  "coverage": 0.4661783925,
+                  "risk": 0.04167588225,
+                  "coverageLower": 0.4494690307,
+                  "marginUpper": -0.02655215206,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "average": {
+                  "coverage": 0.7220542843,
+                  "risk": 0.09172440654,
+                  "coverageLower": 0.7009974002,
+                  "marginUpper": -0.003965107905,
+                  "riskExceedance": 0.34375,
+                  "pass": true
+                },
+                "reserved": {
+                  "coverage": 0.6793070892,
+                  "risk": 0.0855990023,
+                  "coverageLower": 0.6573679535,
+                  "marginUpper": -0.007933989686,
+                  "riskExceedance": 0.267578125,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0.9959139809,
+              "scores": {
+                "direct": {
+                  "coverage": 0.5865605387,
+                  "risk": 0.02438581995,
+                  "coverageLower": 0.5727119815,
+                  "marginUpper": -0.04367683954,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "average": {
+                  "coverage": 0.8497069597,
+                  "risk": 0.07502199632,
+                  "coverageLower": 0.8333271854,
+                  "marginUpper": -0.01946394079,
+                  "riskExceedance": 0.326171875,
+                  "pass": true
+                },
+                "reserved": {
+                  "coverage": 0.8242921307,
+                  "risk": 0.07110610989,
+                  "coverageLower": 0.8067676564,
+                  "marginUpper": -0.02207559979,
+                  "riskExceedance": 0.263671875,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 1,
+              "scores": {
+                "direct": {
+                  "coverage": 0.6185028237,
+                  "risk": 0.02365376698,
+                  "coverageLower": 0.6030216384,
+                  "marginUpper": -0.04647620921,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "average": {
+                  "coverage": 0.8630672862,
+                  "risk": 0.07120132258,
+                  "coverageLower": 0.8471810819,
+                  "marginUpper": -0.02328470639,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "reserved": {
+                  "coverage": 0.8393098131,
+                  "risk": 0.06776612695,
+                  "coverageLower": 0.8222350431,
+                  "marginUpper": -0.02548521982,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.375,
+            "localRate": 0.0625
+          },
+          "designs": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0,
+              "scores": {
+                "direct": {
+                  "coverage": 0.06476670367,
+                  "risk": 0.1489666675,
+                  "coverageLower": 0.05606366967,
+                  "marginUpper": 0.004017779148,
+                  "riskExceedance": 0.361328125,
+                  "pass": false
+                },
+                "average": {
+                  "coverage": 0.1342417157,
+                  "risk": 0.2241545233,
+                  "coverageLower": 0.1150613323,
+                  "marginUpper": 0.01970404667,
+                  "riskExceedance": 0.361328125,
+                  "pass": false
+                },
+                "reserved": {
+                  "coverage": 0.1131758794,
+                  "risk": 0.2184477978,
+                  "coverageLower": 0.09578367587,
+                  "marginUpper": 0.0160419201,
+                  "riskExceedance": 0.322265625,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0.3134709017,
+              "scores": {
+                "direct": {
+                  "coverage": 0.1886001568,
+                  "risk": 0.1033771418,
+                  "coverageLower": 0.1742233425,
+                  "marginUpper": 0.001344742288,
+                  "riskExceedance": 0.306640625,
+                  "pass": false
+                },
+                "average": {
+                  "coverage": 0.3756080671,
+                  "risk": 0.177148363,
+                  "coverageLower": 0.3473886473,
+                  "marginUpper": 0.03325148295,
+                  "riskExceedance": 0.521484375,
+                  "pass": false
+                },
+                "reserved": {
+                  "coverage": 0.3413141957,
+                  "risk": 0.1712971093,
+                  "coverageLower": 0.3139912768,
+                  "marginUpper": 0.02826802533,
+                  "riskExceedance": 0.4609375,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0.4293073272,
+              "scores": {
+                "direct": {
+                  "coverage": 0.2618055111,
+                  "risk": 0.09016007119,
+                  "coverageLower": 0.2437305012,
+                  "marginUpper": -0.001584680795,
+                  "riskExceedance": 0.14453125,
+                  "pass": false
+                },
+                "average": {
+                  "coverage": 0.4700144105,
+                  "risk": 0.1601858469,
+                  "coverageLower": 0.4406615529,
+                  "marginUpper": 0.03242976631,
+                  "riskExceedance": 0.509765625,
+                  "pass": false
+                },
+                "reserved": {
+                  "coverage": 0.4349844677,
+                  "risk": 0.155214902,
+                  "coverageLower": 0.4059747308,
+                  "marginUpper": 0.02792323577,
+                  "riskExceedance": 0.44921875,
+                  "pass": false
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "keep": false
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "readerCalls": 568,
+      "conditions": [
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.0625
+          },
+          "designs": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 1,
+              "scores": {
+                "direct": {
+                  "coverage": 0.8505530258,
+                  "risk": 0.01452217886,
+                  "coverageLower": 0.8426302109,
+                  "marginUpper": -0.07219676975,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "average": {
+                  "coverage": 0.9880719937,
+                  "risk": 0.05474411253,
+                  "coverageLower": 0.9851260319,
+                  "marginUpper": -0.04406701417,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "reserved": {
+                  "coverage": 0.9832899708,
+                  "risk": 0.05329922076,
+                  "coverageLower": 0.9797526138,
+                  "marginUpper": -0.04516800131,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 1,
+              "scores": {
+                "direct": {
+                  "coverage": 0.9575917898,
+                  "risk": 0.003196653171,
+                  "coverageLower": 0.9561509216,
+                  "marginUpper": -0.09261814014,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "average": {
+                  "coverage": 0.9998536949,
+                  "risk": 0.0130220375,
+                  "coverageLower": 0.9997144819,
+                  "marginUpper": -0.08692439563,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "reserved": {
+                  "coverage": 0.999731169,
+                  "risk": 0.0129832215,
+                  "coverageLower": 0.9995314072,
+                  "marginUpper": -0.08694400013,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 1,
+              "scores": {
+                "direct": {
+                  "coverage": 0.9731230978,
+                  "risk": 0.0008304662618,
+                  "coverageLower": 0.9727388264,
+                  "marginUpper": -0.09647185123,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "average": {
+                  "coverage": 0.9999715684,
+                  "risk": 0.00539817119,
+                  "coverageLower": 0.9999382548,
+                  "marginUpper": -0.09459674472,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "reserved": {
+                  "coverage": 0.9999439845,
+                  "risk": 0.005393578856,
+                  "coverageLower": 0.9998792194,
+                  "marginUpper": -0.09459646673,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.375
+          },
+          "designs": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0.1775875235,
+              "scores": {
+                "direct": {
+                  "coverage": 0.0850116334,
+                  "risk": 0.1063723856,
+                  "coverageLower": 0.07559919888,
+                  "marginUpper": 0.0009327726541,
+                  "riskExceedance": 0.19921875,
+                  "pass": false
+                },
+                "average": {
+                  "coverage": 0.1778580997,
+                  "risk": 0.1563585987,
+                  "coverageLower": 0.1584952892,
+                  "marginUpper": 0.01219487034,
+                  "riskExceedance": 0.384765625,
+                  "pass": false
+                },
+                "reserved": {
+                  "coverage": 0.1497511048,
+                  "risk": 0.1498306068,
+                  "coverageLower": 0.1320060527,
+                  "marginUpper": 0.009338853021,
+                  "riskExceedance": 0.3359375,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0.2681071993,
+              "scores": {
+                "direct": {
+                  "coverage": 0.1271805509,
+                  "risk": 0.09433592019,
+                  "coverageLower": 0.1153533674,
+                  "marginUpper": -0.0002444892739,
+                  "riskExceedance": 0.2578125,
+                  "pass": false
+                },
+                "average": {
+                  "coverage": 0.2499396167,
+                  "risk": 0.1570844603,
+                  "coverageLower": 0.2271125458,
+                  "marginUpper": 0.01709558247,
+                  "riskExceedance": 0.40625,
+                  "pass": false
+                },
+                "reserved": {
+                  "coverage": 0.220557468,
+                  "risk": 0.1501581748,
+                  "coverageLower": 0.1991689115,
+                  "marginUpper": 0.01353835336,
+                  "riskExceedance": 0.35546875,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0.2838934177,
+              "scores": {
+                "direct": {
+                  "coverage": 0.132894866,
+                  "risk": 0.09496561529,
+                  "coverageLower": 0.1204285236,
+                  "marginUpper": -0.00009116961632,
+                  "riskExceedance": 0.291015625,
+                  "pass": false
+                },
+                "average": {
+                  "coverage": 0.2571828912,
+                  "risk": 0.1583789665,
+                  "coverageLower": 0.233829211,
+                  "marginUpper": 0.01794628726,
+                  "riskExceedance": 0.40625,
+                  "pass": false
+                },
+                "reserved": {
+                  "coverage": 0.2274961261,
+                  "risk": 0.1514580565,
+                  "coverageLower": 0.2056101309,
+                  "marginUpper": 0.01427766778,
+                  "riskExceedance": 0.361328125,
+                  "pass": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.25
+          },
+          "designs": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0.864393527,
+              "scores": {
+                "direct": {
+                  "coverage": 0.4661783925,
+                  "risk": 0.04167588225,
+                  "coverageLower": 0.4494690307,
+                  "marginUpper": -0.02655215206,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "average": {
+                  "coverage": 0.7220542843,
+                  "risk": 0.09172440654,
+                  "coverageLower": 0.7009974002,
+                  "marginUpper": -0.003965107905,
+                  "riskExceedance": 0.34375,
+                  "pass": true
+                },
+                "reserved": {
+                  "coverage": 0.6793070892,
+                  "risk": 0.0855990023,
+                  "coverageLower": 0.6573679535,
+                  "marginUpper": -0.007933989686,
+                  "riskExceedance": 0.267578125,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0.9959139809,
+              "scores": {
+                "direct": {
+                  "coverage": 0.5865605387,
+                  "risk": 0.02438581995,
+                  "coverageLower": 0.5727119815,
+                  "marginUpper": -0.04367683954,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "average": {
+                  "coverage": 0.8497069597,
+                  "risk": 0.07502199632,
+                  "coverageLower": 0.8333271854,
+                  "marginUpper": -0.01946394079,
+                  "riskExceedance": 0.326171875,
+                  "pass": true
+                },
+                "reserved": {
+                  "coverage": 0.8242921307,
+                  "risk": 0.07110610989,
+                  "coverageLower": 0.8067676564,
+                  "marginUpper": -0.02207559979,
+                  "riskExceedance": 0.263671875,
+                  "pass": true
+                }
+              }
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 1,
+              "scores": {
+                "direct": {
+                  "coverage": 0.6185028237,
+                  "risk": 0.02365376698,
+                  "coverageLower": 0.6030216384,
+                  "marginUpper": -0.04647620921,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "average": {
+                  "coverage": 0.8630672862,
+                  "risk": 0.07120132258,
+                  "coverageLower": 0.8471810819,
+                  "marginUpper": -0.02328470639,
+                  "riskExceedance": 0,
+                  "pass": true
+                },
+                "reserved": {
+                  "coverage": 0.8393098131,
+                  "risk": 0.06776612695,
+                  "coverageLower": 0.8222350431,
+                  "marginUpper": -0.02548521982,
+                  "riskExceedance": 0,
+                  "pass": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.375,
+            "localRate": 0.0625
+          },
+          "designs": [
+            {
+              "layout": [
+                8,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0,
+              "scores": {
+                "direct": {
+                  "coverage": 0.06476670367,
+                  "risk": 0.1489666675,
+                  "coverageLower": 0.05606366967,
+                  "marginUpper": 0.004017779148,
+                  "riskExceedance": 0.361328125,
+                  "pass": false
+                },
+                "average": {
+                  "coverage": 0.1342417157,
+                  "risk": 0.2241545233,
+                  "coverageLower": 0.1150613323,
+                  "marginUpper": 0.01970404667,
+                  "riskExceedance": 0.361328125,
+                  "pass": false
+                },
+                "reserved": {
+                  "coverage": 0.1131758794,
+                  "risk": 0.2184477978,
+                  "coverageLower": 0.09578367587,
+                  "marginUpper": 0.0160419201,
+                  "riskExceedance": 0.322265625,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "layout": [
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0.3134709017,
+              "scores": {
+                "direct": {
+                  "coverage": 0.1886001568,
+                  "risk": 0.1033771418,
+                  "coverageLower": 0.1742233425,
+                  "marginUpper": 0.001344742288,
+                  "riskExceedance": 0.306640625,
+                  "pass": false
+                },
+                "average": {
+                  "coverage": 0.3756080671,
+                  "risk": 0.177148363,
+                  "coverageLower": 0.3473886473,
+                  "marginUpper": 0.03325148295,
+                  "riskExceedance": 0.521484375,
+                  "pass": false
+                },
+                "reserved": {
+                  "coverage": 0.3413141957,
+                  "risk": 0.1712971093,
+                  "coverageLower": 0.3139912768,
+                  "marginUpper": 0.02826802533,
+                  "riskExceedance": 0.4609375,
+                  "pass": false
+                }
+              }
+            },
+            {
+              "layout": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "oracleCoverage": 0.4293073272,
+              "scores": {
+                "direct": {
+                  "coverage": 0.2618055111,
+                  "risk": 0.09016007119,
+                  "coverageLower": 0.2437305012,
+                  "marginUpper": -0.001584680795,
+                  "riskExceedance": 0.14453125,
+                  "pass": false
+                },
+                "average": {
+                  "coverage": 0.4700144105,
+                  "risk": 0.1601858469,
+                  "coverageLower": 0.4406615529,
+                  "marginUpper": 0.03242976631,
+                  "riskExceedance": 0.509765625,
+                  "pass": false
+                },
+                "reserved": {
+                  "coverage": 0.4349844677,
+                  "risk": 0.155214902,
+                  "coverageLower": 0.4059747308,
+                  "marginUpper": 0.02792323577,
+                  "riskExceedance": 0.44921875,
+                  "pass": false
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "keep": false
+    }
+  ]
+}
