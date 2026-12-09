@@ -9,6 +9,10 @@ const features = (a, b) => [2 + a, 2 + b, ...Array(7).fill(2)];
 const status = bit => bit ? 4 : 0;
 const query = {x: features(1, 0), p0: [.485, .01, .01, .01, .485]};
 const seedList = [11, 23, 47];
+const settings = process.argv[2] ?? "8";
+assert(["8", "64", "b-steps"].includes(settings), "usage: memory-fit-pilot-v1.mjs [8|64|b-steps]");
+const updateDiagnostic = settings === "b-steps";
+const budgetMultiplier = Number(settings);
 function caseFrom(id, evidence, y) {
   return {
     query: {...query, g: id, y: y === null ? null : status(y)},
@@ -42,19 +46,38 @@ const mean = (fn) => law.reduce((sum, state, i) => sum + state.mass * fn(state, 
 const oracle = mean(state => brier([1 - state.positive, 0, 0, 0, state.positive], state.positive));
 assert(Math.abs(oracle - 1215 / 7232) < 1e-15);
 
+function fittedCount(bucket) {
+  const counts = new Map();
+  for (const state of training) {
+    const key = bucket(state.rows);
+    const group = counts.get(key) ?? {n: 0, yes: 0};
+    group.n++;
+    group.yes += Number(state.query.y === status(1));
+    counts.set(key, group);
+  }
+  const forecasts = law.map(state => {
+    const group = counts.get(bucket(state.rows)) ?? {n: 0, yes: 0};
+    const p = (group.yes + 1) / (group.n + 2);
+    return [.97 * (1 - p), .01, .01, .01, .97 * p];
+  });
+  return {matchedBrier: mean((state, i) => brier(forecasts[i], state.positive)),
+    independentMemoryBrier: mean(state => mean((_, j) => brier(forecasts[j], state.positive))),
+    positiveForecastByHistory: forecasts.map(forecast => forecast[4])};
+}
+
 const result = [];
 for (const seed of seedList) {
   const anchor = initialize(seed, "B");
   const bind = item => ({...item, structure: evolve({next: 1, slots: []}, observations(anchor, item.rows).z)});
   const fixedBatch = training.map(bind);
   const sealed = sealWorkBudget(digest(training), sourceBatch, fixedBatch, seed);
-  const cap = 8 * (sealed.a.F + sealed.a.G);
   const fixedLaw = law.map(bind);
-  for (const model of ["A", "B", "E-only", "E+pooling"]) {
+  for (const model of updateDiagnostic ? ["B"] : ["A", "B", "E-only", "E+pooling"]) {
     const isB = model === "B";
     const arch = models[model];
     const pair = model === "A" || isB;
     const cost = pair ? (isB ? sealed.b : sealed.a) : budgetPlan(arch, sourceBatch);
+    const cap = updateDiagnostic ? 128 * (cost.G + 41 * cost.F) : budgetMultiplier * (sealed.a.F + sealed.a.G);
     const meter = new WorkBudget(cap, cost);
     let params = isB ? anchor : initialize(seed, "A").slice(0, arch.N);
     const objectiveAt = (weights, grad) => pair ? sealed.evaluate(model, weights, grad)
@@ -81,6 +104,16 @@ for (const seed of seedList) {
     });
   }
 }
-console.log(JSON.stringify({node: process.version, arch: process.arch, device: "cpu", trainingEnvironments: training.length,
+const report = {node: process.version, arch: process.arch, device: "cpu", trainingEnvironments: training.length,
   trainingDigest: digest(training), priorBrier: mean(state => brier(query.p0, state.positive)),
-  pairOracleBrier: oracle, runs: result}, null, 2));
+  pairOracleBrier: oracle, runs: result};
+if (budgetMultiplier === 64) {
+  report.budgetMultiplier = budgetMultiplier;
+  report.fittedCounts = {
+    intercept: fittedCount(() => "all"),
+    outcomeCount: fittedCount(rows => rows.filter(row => row.y === status(1)).length),
+    orderedPairs: fittedCount(rows => rows.map(row => row.y).join(",")),
+  };
+}
+if (updateDiagnostic) report.maximumGradientCalls = 128;
+console.log(JSON.stringify(report, null, 2));

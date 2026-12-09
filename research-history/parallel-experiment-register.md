@@ -170,3 +170,11 @@ v1 평가 조건의 반례를 보존하고 확인용 평가에서 완전 라벨�
 ## 실행 023 · CPU 학습 예비 결과
 
 2026-12-09. [사전 등록](autoresearch-program.md#실행-023--2026-12-09)에 따라 A, B, E-only, E+pooling을 세 seed에서 학습했다. 12개 실행에서 훈련 NLL이 감소했다. 모집단 Brier는 모든 실행에서 공통 prior 0.500750보다 나빴다. 확인용 데이터는 사용하지 않았다. [방법과 비교 결과](../docs/memory-identification.md#첫-cpu-학습-결과) · [실행 코드](../research/reference/memory-fit-pilot-v1.mjs) · [원시 결과](../research/results/rtm-memory-fit-pilot-v1.json)
+
+## 실행 024 · 같은 데이터에서 계산 예산 확대
+
+2026-12-09. [사전 등록](autoresearch-program.md#실행-024--2026-12-09). 같은 데이터로 학습한 쌍별 빈도표의 Brier는 0.175040이다. 8배로 늘린 공통 연산 상한에서 E-only와 E+pooling 중앙값은 각각 0.226492, 0.225224로 개선됐고 A와 B는 0.530517, 0.530052였다. 12개 원시 기록과 실제 차감 비용을 남긴다. [결과](../research/results/rtm-memory-fit-controls-v1.json) · [대조 해석](../docs/memory-identification.md#예산과-통계-기준선-대조)
+
+## 실행 025 · Track B 업데이트 수 대조
+
+2026-12-09. [사전 등록](autoresearch-program.md#실행-025--2026-12-09). 같은 24개 환경과 세 seed의 B가 128회 업데이트를 완료했다. Brier 중앙값은 0.223819이고, 일반 pooling의 0.225224에 근접하는 동안 산술 비용을 약 3.01배 썼다. 독립 기억 교체 후 Brier는 0.790–0.799였다. 동일 비용에서의 약점과 업데이트 수를 맞췄을 때의 학습 가능성을 함께 기록한다. [결과](../research/results/rtm-memory-fit-b-steps-v1.json) · [대조 해석](../docs/memory-identification.md#track-b의-업데이트-수-대조)
