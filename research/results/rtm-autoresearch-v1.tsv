@@ -74,3 +74,4 @@ run	commit	task	brier	candidate_limit	status	description
 101	d6ee81f	track_b_role_moment_initialization	0.5038856263		discard	Moment initialization leaves all six known neutral failures and misses the fresh max-Brier gate; revisions and retries still replay exactly
 102	84fb5f9	track_b_anchored_slot_interaction	0.4691101491		keep	A fixed interaction restores the neutral-point query gradient, recovers all six known misses, and passes the fresh worst-score and exact-replay gates
 103	a091ac9	track_b_serial_pipeline_readout	0.0822308715		keep	Stage-aware slots transfer to held-out compression codecs and delimiters, improve over shared readout and restore exactly; raw direct readout is equally strong
+104	b3d8b8d	track_b_slot_correction_cost	1.8074635333		discard	Dyadic slot deltas match all rescans and cut 256-row scan time by 82.5%; still 1.81x slower than the fair incremental direct baseline

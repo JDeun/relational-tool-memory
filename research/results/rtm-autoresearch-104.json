@@ -1,0 +1,292 @@
+{
+  "run": "104",
+  "keepCost": false,
+  "workloads": [
+    {
+      "rows": 4,
+      "slots": 3,
+      "corrections": 768,
+      "maxReferenceMassError": 0,
+      "slotRowsPerScan": 4,
+      "deltaBinsPerCorrection": 2,
+      "samplesNs": {
+        "slotScan": [
+          2998292,
+          3013292,
+          3000542,
+          3007875,
+          2986000
+        ],
+        "slotDelta": [
+          2533792,
+          2543125,
+          2541250,
+          2543708,
+          2537667
+        ],
+        "directDelta": [
+          1575125,
+          1566417,
+          1559333,
+          1569917,
+          1564167
+        ]
+      },
+      "medianMicroseconds": {
+        "slotScan": 3.9069557291666666,
+        "slotDelta": 3.3089192708333335,
+        "directDelta": 2.03960546875
+      },
+      "scanReduction": 0.15306967874470678,
+      "directRatio": 1.622333005834334
+    },
+    {
+      "rows": 16,
+      "slots": 3,
+      "corrections": 768,
+      "maxReferenceMassError": 0,
+      "slotRowsPerScan": 16,
+      "deltaBinsPerCorrection": 2,
+      "samplesNs": {
+        "slotScan": [
+          3941625,
+          3914084,
+          3905833,
+          3909833,
+          3925125
+        ],
+        "slotDelta": [
+          2734166,
+          2738958,
+          2765375,
+          2737208,
+          2746666
+        ],
+        "directDelta": [
+          1588792,
+          1585291,
+          1593375,
+          1591125,
+          1583042
+        ]
+      },
+      "medianMicroseconds": {
+        "slotScan": 5.096463541666667,
+        "slotDelta": 3.5663515625,
+        "directDelta": 2.0687395833333335
+      },
+      "scanReduction": 0.300230143246798,
+      "directRatio": 1.72392484352892
+    },
+    {
+      "rows": 64,
+      "slots": 3,
+      "corrections": 768,
+      "maxReferenceMassError": 1.7763568394002505e-15,
+      "slotRowsPerScan": 64,
+      "deltaBinsPerCorrection": 2,
+      "samplesNs": {
+        "slotScan": [
+          6447000,
+          6437209,
+          6466500,
+          6456708,
+          6445500
+        ],
+        "slotDelta": [
+          2788500,
+          2779250,
+          2781541,
+          2815541,
+          2794167
+        ],
+        "directDelta": [
+          1575000,
+          1572291,
+          1577375,
+          1588666,
+          1577541
+        ]
+      },
+      "medianMicroseconds": {
+        "slotScan": 8.39453125,
+        "slotDelta": 3.630859375,
+        "directDelta": 2.0538736979166665
+      },
+      "scanReduction": 0.5674732433690088,
+      "directRatio": 1.7678104445677154
+    },
+    {
+      "rows": 256,
+      "slots": 3,
+      "corrections": 768,
+      "maxReferenceMassError": 1.4210854715202004e-14,
+      "slotRowsPerScan": 256,
+      "deltaBinsPerCorrection": 2,
+      "samplesNs": {
+        "slotScan": [
+          16277375,
+          16141250,
+          16128791,
+          16145583,
+          16136250
+        ],
+        "slotDelta": [
+          2822958,
+          2815875,
+          2830375,
+          2845750,
+          2822000
+        ],
+        "directDelta": [
+          1560875,
+          1566333,
+          1557833,
+          1581417,
+          1561834
+        ]
+      },
+      "medianMicroseconds": {
+        "slotScan": 21.017252604166668,
+        "slotDelta": 3.6757265625,
+        "directDelta": 2.033638020833333
+      },
+      "scanReduction": 0.8251090838689692,
+      "directRatio": 1.8074635332564153
+    }
+  ],
+  "timingReplication": [
+    {
+      "rows": 4,
+      "samplesNs": {
+        "slotScan": [
+          3003708,
+          3002958,
+          2999791,
+          2998917,
+          3011416
+        ],
+        "slotDelta": [
+          2538542,
+          2528500,
+          2522458,
+          2537541,
+          2529666
+        ],
+        "directDelta": [
+          1545958,
+          1543750,
+          1537250,
+          1544958,
+          1539791
+        ]
+      },
+      "medianMicroseconds": {
+        "slotScan": 3.9101015625,
+        "slotDelta": 3.2938359375,
+        "directDelta": 2.0100911458333335
+      },
+      "scanReduction": 0.1576085979224484,
+      "directRatio": 1.63865004048583
+    },
+    {
+      "rows": 16,
+      "samplesNs": {
+        "slotScan": [
+          3932666,
+          3922250,
+          3914167,
+          3915417,
+          3934250
+        ],
+        "slotDelta": [
+          2740167,
+          2744959,
+          2740208,
+          2742834,
+          2751417
+        ],
+        "directDelta": [
+          1567917,
+          1575167,
+          1574375,
+          1573333,
+          1574708
+        ]
+      },
+      "medianMicroseconds": {
+        "slotScan": 5.107096354166667,
+        "slotDelta": 3.5713984375,
+        "directDelta": 2.0499674479166665
+      },
+      "scanReduction": 0.3006988335776659,
+      "directRatio": 1.742173243350536
+    },
+    {
+      "rows": 64,
+      "samplesNs": {
+        "slotScan": [
+          7666583,
+          7336041,
+          6692916,
+          6526084,
+          6504875
+        ],
+        "slotDelta": [
+          2883250,
+          2789917,
+          3374791,
+          2781291,
+          2784875
+        ],
+        "directDelta": [
+          1610458,
+          1570875,
+          1577792,
+          1572583,
+          1587084
+        ]
+      },
+      "medianMicroseconds": {
+        "slotScan": 8.714734375,
+        "slotDelta": 3.6327044270833335,
+        "directDelta": 2.0544166666666666
+      },
+      "scanReduction": 0.5831537404623037,
+      "directRatio": 1.7682413144444895
+    },
+    {
+      "rows": 256,
+      "samplesNs": {
+        "slotScan": [
+          16186750,
+          16196417,
+          16370375,
+          16384250,
+          16394458
+        ],
+        "slotDelta": [
+          2830375,
+          2812625,
+          2823167,
+          2872750,
+          2842667
+        ],
+        "directDelta": [
+          1571959,
+          1582666,
+          1575083,
+          1579292,
+          1574209
+        ]
+      },
+      "medianMicroseconds": {
+        "slotScan": 21.315592447916668,
+        "slotDelta": 3.6853841145833335,
+        "directDelta": 2.0508893229166665
+      },
+      "scanReduction": 0.8271038384887335,
+      "directRatio": 1.796968794660345
+    }
+  ]
+}
