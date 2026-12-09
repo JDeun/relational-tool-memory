@@ -157,6 +157,8 @@ jobs:
         run: node research/autoresearch/revision-calibration.mjs | diff - research/results/rtm-autoresearch-066.json
       - name: Replay adaptive sharing and the preregistered adoption failure
         run: node research/autoresearch/adaptive-revision.mjs | diff - research/results/rtm-autoresearch-067.json
+      - name: Check risk and coverage when revision hypotheses agree
+        run: node research/autoresearch/revision-selective.mjs | diff - research/results/rtm-autoresearch-068.json
       - name: Install PyTorch CPU build
         run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
       - name: Compare PyTorch CPU against the frozen Node reference
