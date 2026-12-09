@@ -1,0 +1,25 @@
+{
+  "noise": "1/16",
+  "brier": {
+    "public_descriptor": {
+      "exact": "1/2",
+      "value": 0.5
+    },
+    "outcome_count_only": {
+      "exact": "1/2",
+      "value": 0.5
+    },
+    "matched_pair_evidence": {
+      "exact": "1215/7232",
+      "value": 0.1680033185840708
+    },
+    "independent_environment_evidence": {
+      "exact": "6017/7232",
+      "value": 0.8319966814159292
+    }
+  },
+  "correction": {
+    "query_p_before": "211/226",
+    "query_p_after": "1/2"
+  }
+}

@@ -162,3 +162,7 @@ Pilot 010: local formation/compression/revision and sharp missing-label gain bou
 2026-12-09. [사전 등록](autoresearch-program.md#실행-020--2026-12-09). 최종 문맥 2,048개를 정수 가중치로 열거했다. v1 결측 판정의 수용률 25%에서 가능한 최저 오류율은 20.38%이며, 오류율 10%를 만족하는 최대 수용률은 9.81%다. 완전 라벨의 수용률 25% 최저 오류율은 4.32%다. [원시 결과](../research/results/rtm-v1-feasibility.json)
 
 v1 평가 조건의 반례를 보존하고 확인용 평가에서 완전 라벨을 평가자에게만 제공하는 v1.1을 채택했다. 참조의 완전 라벨과 일회성 공개 검증 5/5가 통과했다. [실행 021 등록](autoresearch-program.md#실행-021--2026-12-09) · [증명 및 평가 계약](../docs/m4-evaluation-v1.1.md)
+
+## 실행 022 · 관계 기억의 정보 검증
+
+2026-12-09. 첫 환경은 공개 입력을 안다면 과거 이력과 결과가 조건부 독립이다. 별도 두 비트 진단에서는 공개 입력과 결과 개수 기준선이 기대 Brier 0.5000, 조합–결과 통계는 0.1680, 다른 환경의 기억을 같은 환경으로 취급하면 0.8320이었다. 두 근거가 정정 이후 상충할 때 예측 확률이 211/226에서 1/2로 이동했다. 해당 수치는 정확 분수로 계산한 진단 기준선이다. [사전 등록](autoresearch-program.md#실행-022--2026-12-09) · [결과](../research/results/rtm-memory-signal-v1.json) · [연구 대조](../docs/memory-identification.md)
