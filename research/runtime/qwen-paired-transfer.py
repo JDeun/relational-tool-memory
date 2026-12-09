@@ -8,7 +8,7 @@ from statistics import mean
 from time import monotonic
 
 import torch
-from torch.nn.functional import cross_entropy
+from torch.nn.functional import binary_cross_entropy_with_logits, cross_entropy
 
 from qwen_bridge import MODEL, REVISION, QwenBridge, load_checkpoint
 
@@ -62,10 +62,43 @@ def metrics(probabilities, rows):
     }
 
 
+def fit_affine(logits, rows):
+    x = torch.tensor(logits, dtype=torch.float64)
+    y = torch.tensor([row["target"] for row in rows], dtype=torch.float64)
+    coeff = torch.zeros(2, dtype=torch.float64, requires_grad=True)
+    optimizer = torch.optim.LBFGS([coeff], max_iter=32, line_search_fn="strong_wolfe")
+
+    def objective():
+        optimizer.zero_grad()
+        scale = coeff[0].clamp(-4, 5).exp()
+        loss = binary_cross_entropy_with_logits(x * scale + coeff[1], y) + 0.001 * coeff.square().sum()
+        loss.backward()
+        return loss
+
+    optimizer.step(objective)
+    scale, bias = coeff[0].clamp(-4, 5).exp().item(), coeff[1].item()
+    assert math.isfinite(scale) and scale > 0 and math.isfinite(bias)
+    return {"scale": scale, "bias": bias}
+
+
+def roc_auc(logits, rows):
+    positive = [score for score, row in zip(logits, rows) if row["target"]]
+    negative = [score for score, row in zip(logits, rows) if not row["target"]]
+    return mean(float(p > n) + 0.5 * (p == n) for p in positive for n in negative)
+
+
 def main():
     payload = sys.stdin.buffer.read()
     data = json.loads(payload)
     train, holdout = data["train"], data["holdout"]
+    calibration = data.get("calibration")
+    evaluation = [case["rows"] for case in holdout]
+    if calibration is not None:
+        assert data["run"] == "079" and len(calibration) == 64
+        assert all(row["id"].startswith("078-word-") for row in calibration)
+        evaluation.append(calibration)
+    else:
+        assert data["run"] == "078"
     assert len(train) == STEPS * BATCH
     assert len(holdout) == 2 and all(len(case["rows"]) == 64 for case in holdout)
     assert data["outsideCaptureRejected"] == 16
@@ -87,6 +120,7 @@ def main():
 
     options = {}
     predictions = {}
+    odds = {}
     for name, corrected in [("raw", False), ("corrected", True)]:
         bridge = QwenBridge()
         parameters = sum(p.numel() for p in bridge.parameters() if p.requires_grad)
@@ -107,23 +141,26 @@ def main():
             trajectory.append(loss.item())
 
         values = []
+        log_odds = []
         with torch.no_grad():
-            for case in holdout:
+            for rows in evaluation:
                 result = []
-                for batch in features(case["rows"], corrected).split(EVAL_BATCH):
-                    logits = bridge.logits(model, prefix.repeat(len(batch), 1), batch)
-                    result.extend(logits[:, answer_ids].softmax(dim=-1)[:, 1].tolist())
+                differences = []
+                for batch in features(rows, corrected).split(EVAL_BATCH):
+                    logits = bridge.logits(model, prefix.repeat(len(batch), 1), batch)[:, answer_ids]
+                    result.extend(logits.softmax(dim=-1)[:, 1].tolist())
+                    differences.extend((logits[:, 1].double() - logits[:, 0].double()).tolist())
                 values.append(result)
+                log_odds.append(differences)
         predictions[name] = values
+        odds[name] = log_odds
         options[name] = {"parameters": parameters, "training_forwards": STEPS, "backwards": STEPS,
-                         "eval_forwards": sum(math.ceil(len(case["rows"]) / EVAL_BATCH) for case in holdout),
+                         "eval_forwards": sum(math.ceil(len(rows) / EVAL_BATCH) for rows in evaluation),
                          "train_loss": trajectory, "projection_norm": bridge.projection.double().norm().item()}
     assert all(not p.requires_grad and p.grad is None for p in model.parameters())
-    seconds = monotonic() - computed_at
-    signal.alarm(0)
-    assert seconds <= MAX_SECONDS
 
-    calibrated = fit_direct(train)
+    maps = None if calibration is None else {name: fit_affine(values[-1], calibration) for name, values in odds.items()}
+    calibrated = fit_direct(train if calibration is None else [*train, *calibration])
     bound = data["residualBound"]
     setting_and_option = data["settingRate"] + data["localRate"] - 2 * data["settingRate"] * data["localRate"]
     bounded = (2 * bound * (1 - bound), setting_and_option + bound - 2 * setting_and_option * bound)
@@ -133,22 +170,41 @@ def main():
         probability = {"off": [off] * len(rows), "raw": predictions["raw"][i], "corrected": predictions["corrected"][i],
                        "direct_calibrated": [direct(row, *calibrated) for row in rows],
                        "direct_bound": [direct(row, *bounded) for row in rows]}
-        scores.append({"residual": case["residual"], "rows": len(rows),
-                       "scores": {name: metrics(values, rows) for name, values in probability.items()},
-                       "predictions": probability})
+        entry = {"residual": case["residual"], "rows": len(rows), "predictions": probability}
+        if maps is not None:
+            entry["auc"] = {}
+            for name, mapping in maps.items():
+                source = odds[name][i]
+                mapped = [mapping["scale"] * value + mapping["bias"] for value in source]
+                entry["auc"][name] = roc_auc(source, rows)
+                assert entry["auc"][name] == roc_auc(mapped, rows)
+                probability[f"{name}_calibrated"] = torch.tensor(mapped, dtype=torch.float64).sigmoid().tolist()
+        entry["scores"] = {name: metrics(values, rows) for name, values in probability.items()}
+        scores.append(entry)
+    seconds = monotonic() - computed_at
+    signal.alarm(0)
+    assert seconds <= MAX_SECONDS
     improved = all(row["scores"]["raw"]["brier"] - row["scores"]["corrected"]["brier"] >= 0.02
                    for row in scores)
     comparable = all(row["scores"]["corrected"]["brier"] <=
                      min(row["scores"][name]["brier"] for name in ["direct_bound", "direct_calibrated"]) + 0.02
                      for row in scores)
     report = {
-        "run": "078", "model": MODEL, "revision": REVISION, "platform": f"{platform.system()} {platform.machine()}",
+        "run": data["run"], "model": MODEL, "revision": REVISION, "platform": f"{platform.system()} {platform.machine()}",
         "pytorch": torch.__version__, "device": "cpu", "dataset_sha256": hashlib.sha256(payload).hexdigest(),
         "outside_capture_rejected": data["outsideCaptureRejected"], "physical_reader_calls": data["physicalReaderCalls"],
         "prompt": PROMPT, "prompt_tokens": prefix.shape[-1], "training_rows": len(train), "compute_seconds": seconds,
         "adapter": options, "direct_errors": {"calibrated": calibrated, "bound": bounded}, "holdout": scores,
         "keep_representation": improved, "keep_decision_path": improved and comparable,
     }
+    if maps is not None:
+        keep_calibration = all(row["scores"]["corrected"]["brier"] - row["scores"]["corrected_calibrated"]["brier"] >= 0.025
+                               for row in scores)
+        comparable_calibrated = all(row["scores"]["corrected_calibrated"]["brier"] <=
+                                    min(row["scores"][name]["brier"] for name in ["direct_bound", "direct_calibrated"]) + 0.02
+                                    for row in scores)
+        report.update(calibration_rows=len(calibration), maps=maps, keep_calibration=keep_calibration,
+                      keep_decision_path=keep_calibration and comparable_calibrated)
     print(json.dumps(report, indent=2))
 
 

@@ -48,10 +48,13 @@ function sample(family, fixture, i, draw, residual, misplaced = false) {
 const [word, csv] = workerFixtures("worker-probes");
 assert.equal(word.family, "word");
 assert.equal(csv.family, "plain_csv");
-const collect = ({family, cases}, repeats, residual) => Array.from({length: repeats}, (_, draw) =>
-  cases.map((row, i) => sample(family, row, i, draw, residual))).flat();
+const collect = ({family, cases}, repeats, residual, schedule = "") => Array.from({length: repeats}, (_, draw) =>
+  cases.map((row, i) => sample(family, row, i, schedule ? `${schedule}-${draw}` : draw, residual))).flat();
 const train = collect(word, recordsPerInput, 1 / 16);
-const holdout = [1 / 16, residualBound].map(residual => ({residual, rows: collect(csv, testsPerInput, residual)}));
+const calibrate = process.argv[2] === "--calibration";
+assert(process.argv.length === (calibrate ? 3 : 2));
+const holdout = [1 / 16, residualBound].map(residual =>
+  ({residual, rows: collect(csv, testsPerInput, residual, calibrate ? "eval-079" : "")}));
 const rejected = csv.cases.map((row, i) => sample(csv.family, row, i, "misplaced", residualBound, true));
 assert.equal(rejected.length, 16);
 assert(rejected.every(row => row === null));
@@ -62,6 +65,13 @@ for (const rows of [train, ...holdout.map(entry => entry.rows)]) {
   assert.equal(new Set(rows.map(row => row.id)).size, rows.length);
   assert.equal(rows.reduce((count, row) => count + row.target, 0), rows.length / 2);
 }
-const report = {run: "078", settingRate, localRate, residualBound, outsideCaptureRejected: rejected.length,
+const report = {run: calibrate ? "079" : "078", settingRate, localRate, residualBound, outsideCaptureRejected: rejected.length,
   physicalReaderCalls: {word: word.readerCalls, plain_csv: csv.readerCalls}, train, holdout};
+if (calibrate) {
+  report.calibration = collect(word, testsPerInput, 1 / 16, "cal-079");
+  const ids = [...train, ...report.calibration, ...holdout.flatMap(row => row.rows)].map(row => row.id);
+  assert.equal(report.calibration.length, 64);
+  assert.equal(report.calibration.reduce((count, row) => count + row.target, 0), 32);
+  assert.equal(new Set(ids).size, ids.length);
+}
 console.log(JSON.stringify(report));
