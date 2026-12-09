@@ -35,6 +35,10 @@ def scan(entries, labels, length):
     return totals
 
 
+def sum_roles(totals):
+    return [sum(totals[i::8]) for i in range(8)]
+
+
 class Reader:
     def __init__(self, layout, entries, labels, method, slots):
         self.layout = layout
@@ -43,6 +47,7 @@ class Reader:
         self.revisions = [0] * len(labels)
         self.slots = slots
         self.totals = None if method == "slotScan" else scan(entries, labels, 8 * slots)
+        self.role_totals = sum_roles(self.totals) if method == "slotRollup" else None
 
     def correct(self, edit):
         if (edit.layout != self.layout or not 0 <= edit.row < len(self.outcomes) or
@@ -57,6 +62,10 @@ class Reader:
             offset, mass = self.entries[edit.row]
             self.totals[offset + old] -= mass
             self.totals[offset + edit.outcome] += mass
+            if self.role_totals is not None:
+                role = offset % 8
+                self.role_totals[role + old] -= mass
+                self.role_totals[role + edit.outcome] += mass
         self.revisions[edit.row] = edit.revision
         self.outcomes[edit.row] = edit.outcome
         return "CORRECTED"
@@ -66,7 +75,10 @@ class Reader:
 
     def predict(self):
         stats = self.state()
-        combined = stats if self.slots == 1 else [sum(stats[i::8]) for i in range(8)]
+        if self.slots == 1:
+            combined = stats
+        else:
+            combined = self.role_totals if self.role_totals is not None else sum_roles(stats)
         signed = [(combined[i + 1] - combined[i]) / (combined[i] + combined[i + 1]) for i in range(0, 8, 2)]
         fail0 = 1 / (1 + math.exp(-0.5 * (signed[0] - signed[1])))
         fail1 = 1 / (1 + math.exp(-0.5 * (signed[2] - signed[3])))
