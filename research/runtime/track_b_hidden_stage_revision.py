@@ -21,14 +21,14 @@ ARMS = ("perStage", "pooled", "keepAll", "resetAll", "directPerStage")
 TRAIN_HAZARD = (1, 13)
 
 
-def episode_data(split, count, rates, hazard):
+def episode_data(split, count, rates, hazard, *, domain="rtm/hidden-stage-revision/107", calibration=False, late_rates=None):
     train = split == "train"
     codecs = TRAIN_CODEC if train else TEST_CODEC
     delimiters = (",", ";") if train else ("\t", "|")
     calls = {"decompress": 0, "parse": 0}
     data = []
     for i in range(count):
-        draw = hashlib.sha256(f"rtm/hidden-stage-revision/107/{split}/{i}".encode()).digest()
+        draw = hashlib.sha256(f"{domain}/{split}/{i}".encode()).digest()
         earlier = (draw[0] & 1, draw[1] & 1)
         current = tuple((draw[2 + c] & 1) if draw[4 + c] < 16 * hazard[c] else earlier[c] for c in range(2))
         stage, direction = draw[6] & 1, draw[7] & 1
@@ -38,7 +38,8 @@ def episode_data(split, count, rates, hazard):
         history = StageHistory()
 
         def read(capture, channel, intended, phase, record, revision=1):
-            effective = intended ^ int(draw[8 + capture] < 16 * rates[channel])
+            noise = late_rates if phase == 1 and late_rates is not None else rates
+            effective = intended ^ int(draw[8 + capture] < 16 * noise[channel])
             payload, packet = record
             if channel == 0:
                 failed = uncompress(codecs, calls, packet, effective) != payload
@@ -53,6 +54,9 @@ def episode_data(split, count, rates, hazard):
         fresh = read(4, stage, direction, 1, current_record)
         history.record(fresh)
         clean = history.snapshot("scoped", (1, 1))
+        if calibration:
+            data.append({"old": before, "clean": clean})
+            continue
         dirty = restored = None
         if not train:
             history.record(replace(fresh, failed=fresh.failed ^ 1, revision=2))
@@ -69,10 +73,11 @@ def episode_data(split, count, rates, hazard):
     return data, {"episodes": count, "hazardSixteenths": list(hazard), "noiseSixteenths": list(rates), "calls": calls, "digest": digest}
 
 
-def probabilities(strength, transition, old, new):
+def probabilities(strength, transition, old, new, *, late_strength=None):
     older = torch.sigmoid((old[..., 0] - old[..., 1]) * strength)
     prior = (1 - transition) * older + transition * 0.5
-    current = torch.sigmoid(torch.logit(prior, eps=1e-12) + (new[..., 0] - new[..., 1]) * strength)
+    present_strength = strength if late_strength is None else late_strength
+    current = torch.sigmoid(torch.logit(prior, eps=1e-12) + (new[..., 0] - new[..., 1]) * present_strength)
     flags = torch.tensor([[False, False], [False, True], [True, False], [True, True]])
     success = torch.where(flags, current[:, None], 1 - current[:, None]).prod(dim=2)
     return 0.99 * torch.stack((success, 1 - success), dim=-1) + 0.00485
