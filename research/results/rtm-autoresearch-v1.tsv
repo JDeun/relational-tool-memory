@@ -102,3 +102,4 @@ run	commit	task	brier	candidate_limit	status	description
 129	9afb39d	qwen_native_prior_centering			discard	A label-free question anchor improves first-token accuracy on both held wordings; probability calibration misses the direct Brier margin in all held conditions
 130	aa5b40e	qwen_mass_preserving_prior			discard	Token-wise prior removal preserves answer mass and narrows wording sensitivity; one held wording regresses and all eight miss the direct Brier margin
 131	86ddc88	qwen35_hybrid_cache			keep	Frozen Qwen3.5 CPU replay requires fresh KV and linear states in the fixed probe; max full replay error is 3.25e-5 and both partial refreshes exceed tolerance
+132	878a4e0	qwen35_physical_lora			discard	Qwen3.5 internal memory matches LoRA binary choices, restores every forecast and uses 8 vs 27 tokens; all four Brier gates fail and the CPU latency gain is 1.9 percent
