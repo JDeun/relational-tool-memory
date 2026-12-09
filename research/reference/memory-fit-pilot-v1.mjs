@@ -8,12 +8,15 @@ const digest = value => createHash("sha256").update(JSON.stringify(value)).diges
 const features = (a, b) => [2 + a, 2 + b, ...Array(7).fill(2)];
 const status = bit => bit ? 4 : 0;
 const query = {x: features(1, 0), p0: [.485, .01, .01, .01, .485]};
-const seedList = [11, 23, 47];
 const settings = process.argv[2] ?? "8";
-assert(["8", "64", "b-steps", "b-active", "correction", "transfer"].includes(settings),
-  "usage: memory-fit-pilot-v1.mjs [8|64|b-steps|b-active|correction|transfer]");
+assert(["8", "64", "b-steps", "b-active", "correction", "transfer", "transfer-bridge"].includes(settings),
+  "usage: memory-fit-pilot-v1.mjs [8|64|b-steps|b-active|correction|transfer|transfer-bridge [11|23|47]]");
 const updateDiagnostic = settings === "b-steps";
-const transferDiagnostic = settings === "transfer";
+const bridgeDiagnostic = settings === "transfer-bridge";
+const transferDiagnostic = settings === "transfer" || bridgeDiagnostic;
+const bridgeSeed = Number(process.argv[3] ?? "11");
+assert(!bridgeDiagnostic || [11, 23, 47].includes(bridgeSeed), "frozen transfer initialization");
+const seedList = bridgeDiagnostic ? [bridgeSeed] : [11, 23, 47];
 const correctionDiagnostic = settings === "correction" || transferDiagnostic;
 const activeOnly = settings === "b-active" || correctionDiagnostic;
 const budgetMultiplier = activeOnly ? 64 : Number(settings);
@@ -61,12 +64,16 @@ const mean = (fn) => law.reduce((sum, state, i) => sum + state.mass * fn(state, 
 const oracle = mean(state => brier([1 - state.positive, 0, 0, 0, state.positive], state.positive));
 assert(Math.abs(oracle - 1215 / 7232) < 1e-15);
 
+function corrupt(state, observation) {
+  return {...state, rows: state.rows.map((row, j) => j === observation
+    ? {...row, y: status(Number(row.y !== status(1)))} : row)};
+}
+
 function correctionMetrics(predict, cleanForecasts) {
   const observations = [0, 1].map(observation => {
     let before = 0, after = 0, improved = 0, worsened = 0, tied = 0;
     for (const [i, state] of law.entries()) {
-      const dirty = {...state, rows: state.rows.map((row, j) => j === observation
-        ? {...row, y: status(Number(row.y !== status(1)))} : row)};
+      const dirty = corrupt(state, observation);
       const original = brier(predict(dirty, i), state.positive);
       const restored = predict(state, i);
       assert.deepEqual(restored, cleanForecasts[i], "repair agrees with clean view");
@@ -136,11 +143,18 @@ function transferCount() {
   };
   return {selectedMask: chosen.mask, candidateLooNll: fit.map(({mask, trainingLooNll}) => ({mask, trainingLooNll})),
     seenBrier: seenLaw.reduce((n, state) => n + state.mass * brier(predict(state), state.positive), 0),
-    correction: correctionMetrics(predict, law.map(predict))};
+    correction: correctionMetrics(predict, law.map(predict)), ...(bridgeDiagnostic ? {predict} : {})};
 }
 
+function bridgeCase(state, readout) {
+  return {features: state.query.x.slice(0, 2).map(x => x - 2),
+    history: state.rows.map(row => Number(row.y === status(1))),
+    memory: readout.mE.concat(readout.mR), standalone: readout.p[4] / (readout.p[0] + readout.p[4])};
+}
+
+let bridge;
 const result = [];
-const comparisons = correctionDiagnostic ? ["B", "E+pooling"]
+const comparisons = bridgeDiagnostic ? ["B"] : correctionDiagnostic ? ["B", "E+pooling"]
   : updateDiagnostic || activeOnly ? ["B"] : ["A", "B", "E-only", "E+pooling"];
 for (const seed of seedList) {
   const anchor = initialize(seed, "B");
@@ -174,6 +188,21 @@ for (const seed of seedList) {
       ? relationGraph(params, state.query, state.rows, fixedLaw[i].structure, false, tape, {activeOnly})
       : evaluate(arch, params, asQuery(state), {grad: false});
     const forecasts = law.map((state, i) => forward(state, i).p);
+    if (bridgeDiagnostic) {
+      const {predict} = transferCount();
+      const assessment = (state, i) => {
+        const probability = predict(state);
+        return {...bridgeCase(state, forward(state, i)),
+          frequency: probability[4] / (probability[0] + probability[4])};
+      };
+      bridge = {
+        training: fixedBatch.map(item => ({...bridgeCase(item,
+          relationGraph(params, {...item.query, y: null}, item.rows, item.structure, false, undefined, {activeOnly})),
+          target: Number(item.query.y === status(1))})),
+        holdout: law.map((item, i) => ({mass: item.mass, target: item.positive, clean: assessment(item, i),
+          corrupted: [0, 1].map(j => assessment(corrupt(item, j), i))})),
+      };
+    }
     let correction;
     if (correctionDiagnostic) {
       let forwardWork = 0, calls = 0;
@@ -227,4 +256,5 @@ if (transferDiagnostic) {
     normalizedPairLookup: transferCount(),
   };
 }
+if (bridgeDiagnostic) report.bridge = bridge;
 console.log(JSON.stringify(report, null, 2));

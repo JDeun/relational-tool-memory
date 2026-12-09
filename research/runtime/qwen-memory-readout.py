@@ -7,7 +7,7 @@ from statistics import mean
 import torch
 from torch.nn import functional as F
 
-from qwen_bridge import LAYER, MODEL, PROJECTION_CAP, REVISION, QwenBridge, load_checkpoint
+from qwen_bridge import MODEL, REVISION, QwenBridge, load_checkpoint
 
 
 TRAIN = (
@@ -68,17 +68,7 @@ def measure(model, tokenizer, templates, fixture_prefix, signal_scale, presence_
         if memory is None:
             return model(input_ids, use_cache=False, logits_to_keep=1).logits[:, -1]
         assert memory.shape == (4, 64)
-
-        def inject(_layer, _args, hidden):
-            final = hidden[:, -1]
-            adjusted = final + bridge(final, memory)
-            return torch.cat((hidden[:, :-1], adjusted.unsqueeze(1)), dim=1)
-
-        hook = model.model.layers[LAYER].register_forward_hook(inject)
-        try:
-            return model(input_ids.repeat(len(memory), 1), use_cache=False, logits_to_keep=1).logits[:, -1]
-        finally:
-            hook.remove()
+        return bridge.logits(model, input_ids.repeat(len(memory), 1), memory)
 
     with torch.no_grad():
         initial = [(tokens(prompt), [sum(tool_results(f"{fixture_prefix}train-support-{index}", k)) for k in range(3)])
@@ -100,12 +90,7 @@ def measure(model, tokenizer, templates, fixture_prefix, signal_scale, presence_
             values.append({"nll": nll.item(), "unrelated_kl": kl.item()})
         assert all(param.grad is not None and torch.isfinite(param.grad).all() for param in bridge.parameters())
         optimizer.step()
-        with torch.no_grad():
-            # Keep the FP32 product just inside the cap when the FP64 norm is at the boundary.
-            limit = PROJECTION_CAP * (1 - 4 * torch.finfo(bridge.projection.dtype).eps)
-            norm = bridge.projection.double().norm().item()
-            bridge.projection.mul_(limit / max(limit, norm))
-            assert bridge.projection.double().norm().item() <= PROJECTION_CAP
+        bridge.project()
         trajectory.append({"step": step + 1, **{key: mean(row[key] for row in values) for key in values[0]}})
 
     def probability(logits):
