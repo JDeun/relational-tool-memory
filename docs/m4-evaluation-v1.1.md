@@ -28,3 +28,16 @@
 node research/reference/freeze-feasibility-v1.mjs
 node research/reference/freeze-gold-evaluation-v1.1.mjs
 ```
+
+## 3. 전체 크기의 입력과 예측 인계
+
+평가 계정에서 `prepare`를 실행한다. `PRIVATE_DIR`은 평가 계정의 비공개 저장소에 만들 새 디렉터리다. 준비 명령은 그룹별 난수 시드와 라벨을 이 디렉터리에 기록한다. 예측 작업자에게는 `PUBLIC_MANIFEST`만 전달한다. 16,384개 최종 reset마다 질문 ID와 16개 공개 범주 벡터가 들어 있다. 전체 파일의 SHA-256과 salted 라벨 commitment를 기록한다.
+
+```sh
+node research/runtime/m4-gold-handoff.mjs prepare PRIVATE_DIR PUBLIC_MANIFEST
+node research/runtime/m4-gold-handoff.mjs score PRIVATE_DIR PUBLIC_MANIFEST SUBMISSION
+```
+
+`SUBMISSION` JSON에는 `publicDigest`, `plan`, `support`를 넣는다. `plan`의 `searchGroups`에는 실제 탐색 reset ID를 넣고, `holdoutGroups`에는 공개 입력과 같은 순서로 그룹 `id`와 `queries`를 넣는다. 질의 항목은 `id`와 5개 클래스의 `baseline` 확률이다. `candidates`의 각 항목은 후보 `id`와 같은 질의 ID로 연결한 `forecasts` 배열을 담으며, 예측 항목은 `id`와 확률 `p`를 제공한다. `alpha`는 0.05, `minGain`은 0.01이다. `support`의 항목에는 동일한 질의 `id`, `knownGroups`, `totalGroups`, `completeScope`를 넣는다. 이 값은 사전 고정한 실행에서 확보한다. 평가자는 제출 파일 전체의 SHA-256을 기존의 예측·정답 commitment와 함께 열린 영수증에 묶는다.
+
+공개 시드 리허설은 `node research/runtime/m4-gold-rehearsal.mjs`로 실행한다. 이 실행은 임시 디렉터리에서 생성·제출·채점·재개봉 거부를 검증한다.

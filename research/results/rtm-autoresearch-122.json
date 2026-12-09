@@ -1,0 +1,51 @@
+{
+  "run": "122",
+  "groups": 16384,
+  "queries": 262144,
+  "contexts": 128,
+  "publicDigest": "0a511a5234ce37385bff15e8e799fb33f43ac708d2b0cea7467fc9ef7c7b0942",
+  "commitment": "d4901547bf073ebc810a2777d30f07982bad42355fa27219cbd7c04d89d7442a",
+  "receipt": {
+    "binding": "1e40f0b43a2a05e885bd3b1084ddc012566f38731752ea4eeedc2630833906cb",
+    "groups": 16384,
+    "results": [
+      {
+        "id": "analytic",
+        "gain": "12066254263328298393658830697869368591646720000000",
+        "gainDenominator": "18516186549441702011780968833504547952394240000000",
+        "accepted": "4311135632321634798259699911229440000000",
+        "possibleErrors": "366557701525943443368570142064640000000",
+        "totalWeight": "4311135632321634798259699911229440000000",
+        "logCap": 7,
+        "passesGain": true,
+        "passesCoverage": true,
+        "passesRisk": false,
+        "certified": false
+      },
+      {
+        "id": "uniform",
+        "gain": "0",
+        "gainDenominator": "18516186549441702011780968833504547952394240000000",
+        "accepted": "0",
+        "possibleErrors": "0",
+        "totalWeight": "4311135632321634798259699911229440000000",
+        "logCap": 7,
+        "passesGain": false,
+        "passesCoverage": false,
+        "passesRisk": false,
+        "certified": false
+      }
+    ],
+    "selected": null
+  },
+  "passesRegisteredPositiveControl": false,
+  "checks": {
+    "privateLabelsAbsentFromPublicHandoff": true,
+    "missingSubmissionRejected": true,
+    "alteredManifestRejected": true,
+    "mismatchedSubmissionRejected": true,
+    "missingGroupsRejected": true,
+    "missingQueriesRejected": true,
+    "reopenRejectedInNewProcess": true
+  }
+}
