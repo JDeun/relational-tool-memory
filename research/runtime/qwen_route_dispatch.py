@@ -36,11 +36,11 @@ def schedule(cases):
         yield split, i, order
 
 
-def choose_sequence(evidence, costs, order, request):
+def choose_sequence(evidence, costs, order, request, key_for=pair_key):
     winner = order[0]
     for entrant in order[1:]:
         a, b = sorted((winner, entrant))
-        result = request([pair_key(evidence, costs, a, b)])
+        result = request([key_for(evidence, costs, a, b)])
         winner = b if result[0]["odds"] > 0 else a
     return winner
 
