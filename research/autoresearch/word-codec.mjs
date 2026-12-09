@@ -1,30 +1,13 @@
 import assert from "node:assert/strict";
-import {createHash} from "node:crypto";
 import {fit} from "./model.mjs";
+import {digest, word16Episode, word16Failure} from "./word-codec-fixtures.mjs";
 
-const digest = value => createHash("sha256").update(JSON.stringify(value)).digest();
 const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
 let calls = 0;
 
 function failure(name, x, bigEndian, palindrome = false) {
-  const fixture = digest(["rtm-word-codec-048", name]);
-  const high = fixture[0];
-  const low = palindrome ? high : (high + 1 + fixture[1] % 255) & 255;
-  const word = (high << 8) + low;
-  const buffer = Buffer.alloc(2);
-  if (bigEndian) buffer.writeUInt16BE(word);
-  else buffer.writeUInt16LE(word);
-  if (x & 1) buffer.reverse();
-  const decoded = x & 2 ? buffer.readUInt16BE() : buffer.readUInt16LE();
   calls++;
-  return Number(decoded !== word);
-}
-
-function episode(split, index, query) {
-  const id = `${split}-${index}`;
-  const mode = index % 2;
-  const rows = [0, 2].map(x => ({x, y: failure(`${id}-support-${x}`, x, mode)}));
-  return {id, mode, query, rows, outcome: failure(`${id}-target`, query, mode)};
+  return word16Failure(name, x, bigEndian, palindrome);
 }
 
 function frequency(training, key) {
@@ -40,8 +23,8 @@ function frequency(training, key) {
   };
 }
 
-const training = Array.from({length: 48}, (_, i) => episode("train", i, i % 3));
-const heldout = Array.from({length: 32}, (_, i) => episode("test", i, 3));
+const training = Array.from({length: 48}, (_, i) => word16Episode("train", i, i % 3, failure));
+const heldout = Array.from({length: 32}, (_, i) => word16Episode("test", i, 3, failure));
 const shifted = heldout.map(item => ({...item, outcome: failure(`${item.id}-shifted`, item.query, item.mode, true)}));
 assert(heldout.every(row => row.rows[0].y !== row.rows[1].y));
 assert.equal(heldout.reduce((n, row) => n + row.outcome, 0), 16);
