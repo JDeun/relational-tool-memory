@@ -1,0 +1,28 @@
+{
+  "signedChanges": [
+    {
+      "size": 4,
+      "known": 3,
+      "transformations": 1
+    },
+    {
+      "size": 4,
+      "known": 4,
+      "transformations": 1
+    },
+    {
+      "size": 4,
+      "known": 4,
+      "transformations": 2
+    },
+    {
+      "size": 3,
+      "known": 3,
+      "transformations": 1
+    }
+  ],
+  "historicalViews": 5,
+  "comparisons": 72,
+  "rejectedSignatures": 4,
+  "idempotentReplays": 4
+}

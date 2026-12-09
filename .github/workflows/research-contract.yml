@@ -100,6 +100,10 @@ jobs:
         run: node research/autoresearch/prepare.mjs
       - name: Check incremental corrections in relation coordinates
         run: node research/autoresearch/check-evidence-state.mjs
+      - name: Compare partial evidence readouts across missingness laws
+        run: node research/autoresearch/check-partial-support.mjs
+      - name: Reconcile partial relation evidence with signed ledger replay
+        run: node research/autoresearch/check-signed-support.mjs
   pytorch-parity:
     runs-on: ubuntu-latest
     timeout-minutes: 10
