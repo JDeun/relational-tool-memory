@@ -1171,3 +1171,20 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_moment_initialization.
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_anchored_interaction.py --verify research/results/rtm-autoresearch-102.json
 ```
+
+## 직렬 도구의 단계별 슬롯 판독
+
+103은 압축 해제 다음에 CSV 파싱을 실행했다. 두 단계 중 하나라도 실패하면 전체를 실패로 채점했다. 지원과 질의의 성공 여부를 실제 디코더에서 읽었다. 학습 3,072건에는 zlib/gzip과 쉼표/세미콜론을, 보류 질의 11의 두 평가 분할 각 1,024건에는 bzip2/xz와 탭/파이프를 썼다. 압축 해제 성공 때만 질의의 CSV 파싱을 실행했으며 총 17,408회 압축 해제와 12,756회 파싱을 호출했다. 형식과 입력은 통제된 실험에서 결정했다.
+
+| 보류 도구의 지원 반전율 | 102 공유 판독 | 단계별 슬롯 판독 | 원시 관측 직접 판독 |
+| --- | ---: | ---: | ---: |
+| 6.25% · 12.5% | 0.500000 | 0.082231 | 0.081699 |
+| 12.5% · 18.75% | 0.500000 | 0.176028 | 0.175601 |
+
+표는 독립 에피소드 Brier의 세 seed 중앙값이다. 공유 판독과 단계별 판독은 동일한 역할별 슬롯을 읽었다. 단계별 판독은 요청 옵션에 따라 단계마다 실패 확률을 구한 뒤 성공 확률의 곱으로 전체 확률을 계산했다. 직접 판독은 같은 역할 결과를 읽으며 두 단계마다 하나의 강도 계수를 학습했다. 모든 모델이 같은 원장 상한에서 386을 사용했다. 단계별 슬롯 판독은 두 조건 모두 사전 기준을 통과했고, 원시 관측 직접 판독과의 Brier 차이는 각각 0.000532와 0.000427이었다.
+
+정정 전 잘못 기록된 첫 관측을 사용하면 후보의 Brier가 낮은 잡음에서 0.276261, 높은 잡음에서 0.349622로 높아졌다. 같은 입력과 옵션으로 다시 호출해 올바른 관측을 공급했을 때 모든 초기화에서 원래 확률을 정확히 복원했다. 이 평가는 새로운 압축 도구와 구분자에서 동일한 두 단계 관계의 전이를 측정했다. 직접 판독 대비 슬롯 누적·정정 비용은 별도 평가 대상이다. [103 사전 등록](../research-history/autoresearch-program.md#실행-103--직렬-도구의-단계별-슬롯-판독) · [전체 결과](../research/results/rtm-autoresearch-103.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_serial_pipeline.py --verify research/results/rtm-autoresearch-103.json
+```
