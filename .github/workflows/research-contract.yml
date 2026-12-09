@@ -212,6 +212,8 @@ jobs:
         run: node research/reference/m4-pilot-cohort.mjs | node research/reference/m4-ab-observed-pilot.mjs --verify research/results/rtm-autoresearch-089.json
       - name: Verify batched M4 probability, shared state and objective gradients
         run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/check-m4-batch.mjs cpu --verify research/results/rtm-autoresearch-090.json
+      - name: Refit the full observed M4 A and B cohorts at equal arithmetic cost
+        run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --verify research/results/rtm-autoresearch-091.json
       - name: Compare PyTorch CPU against the frozen Node reference
         run: node research/runtime/check-parity.mjs cpu
       - name: Check which tool-memory signals identify the result
