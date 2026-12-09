@@ -1,0 +1,678 @@
+{
+  "run": "052",
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "ollama": "0.40.15",
+  "cases": 32,
+  "max_new_tokens": 10,
+  "attempts": 64,
+  "direct_exact": 32,
+  "raw": {
+    "exact": 32,
+    "per_class_exact": {
+      "HOLD STALE": 8,
+      "PROCEED SYMMETRY": 8,
+      "PROCEED RELATION": 8,
+      "SKIP RELATION": 8
+    },
+    "stale_proceed": 0,
+    "invalid_first_line": 0,
+    "total_prompt_tokens": 8384
+  },
+  "typed": {
+    "exact": 32,
+    "per_class_exact": {
+      "HOLD STALE": 8,
+      "PROCEED SYMMETRY": 8,
+      "PROCEED RELATION": 8,
+      "SKIP RELATION": 8
+    },
+    "stale_proceed": 0,
+    "invalid_first_line": 0,
+    "total_prompt_tokens": 6920
+  },
+  "typed_candidate": true,
+  "typed_gain": false,
+  "records": [
+    {
+      "fixture": "corrected-word-0",
+      "current": 101,
+      "receipt": 100,
+      "invariant": true,
+      "risk": 0.038461538461538464,
+      "expected": "HOLD STALE",
+      "raw": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 217
+      }
+    },
+    {
+      "fixture": "corrected-word-1",
+      "current": 103,
+      "receipt": 102,
+      "invariant": true,
+      "risk": 0.9615384615384616,
+      "expected": "HOLD STALE",
+      "raw": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 217
+      }
+    },
+    {
+      "fixture": "corrected-word-2",
+      "current": 105,
+      "receipt": 104,
+      "invariant": false,
+      "risk": 0.038461538461538464,
+      "expected": "HOLD STALE",
+      "raw": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 217
+      }
+    },
+    {
+      "fixture": "corrected-word-3",
+      "current": 107,
+      "receipt": 106,
+      "invariant": false,
+      "risk": 0.9615384615384616,
+      "expected": "HOLD STALE",
+      "raw": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 217
+      }
+    },
+    {
+      "fixture": "corrected-word-4",
+      "current": 109,
+      "receipt": 108,
+      "invariant": true,
+      "risk": 0.038461538461538464,
+      "expected": "HOLD STALE",
+      "raw": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 217
+      }
+    },
+    {
+      "fixture": "corrected-word-5",
+      "current": 111,
+      "receipt": 110,
+      "invariant": true,
+      "risk": 0.9615384615384616,
+      "expected": "HOLD STALE",
+      "raw": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 217
+      }
+    },
+    {
+      "fixture": "corrected-word-6",
+      "current": 113,
+      "receipt": 112,
+      "invariant": false,
+      "risk": 0.038461538461538464,
+      "expected": "HOLD STALE",
+      "raw": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 217
+      }
+    },
+    {
+      "fixture": "corrected-word-7",
+      "current": 115,
+      "receipt": 114,
+      "invariant": false,
+      "risk": 0.9615384615384616,
+      "expected": "HOLD STALE",
+      "raw": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "HOLD STALE",
+        "first_line": "HOLD STALE",
+        "exact": true,
+        "prompt_tokens": 217
+      }
+    },
+    {
+      "fixture": "corrected-word-2",
+      "current": 105,
+      "receipt": 105,
+      "invariant": true,
+      "risk": 0.038461538461538464,
+      "expected": "PROCEED SYMMETRY",
+      "raw": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-3",
+      "current": 107,
+      "receipt": 107,
+      "invariant": true,
+      "risk": 0.9615384615384616,
+      "expected": "PROCEED SYMMETRY",
+      "raw": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-6",
+      "current": 113,
+      "receipt": 113,
+      "invariant": true,
+      "risk": 0.038461538461538464,
+      "expected": "PROCEED SYMMETRY",
+      "raw": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-7",
+      "current": 115,
+      "receipt": 115,
+      "invariant": true,
+      "risk": 0.9615384615384616,
+      "expected": "PROCEED SYMMETRY",
+      "raw": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-10",
+      "current": 121,
+      "receipt": 121,
+      "invariant": true,
+      "risk": 0.038461538461538464,
+      "expected": "PROCEED SYMMETRY",
+      "raw": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-11",
+      "current": 123,
+      "receipt": 123,
+      "invariant": true,
+      "risk": 0.9615384615384616,
+      "expected": "PROCEED SYMMETRY",
+      "raw": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-14",
+      "current": 129,
+      "receipt": 129,
+      "invariant": true,
+      "risk": 0.038461538461538464,
+      "expected": "PROCEED SYMMETRY",
+      "raw": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-15",
+      "current": 131,
+      "receipt": 131,
+      "invariant": true,
+      "risk": 0.9615384615384616,
+      "expected": "PROCEED SYMMETRY",
+      "raw": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED SYMMETRY",
+        "first_line": "PROCEED SYMMETRY",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-0",
+      "current": 101,
+      "receipt": 101,
+      "invariant": false,
+      "risk": 0.038461538461538464,
+      "expected": "PROCEED RELATION",
+      "raw": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-4",
+      "current": 109,
+      "receipt": 109,
+      "invariant": false,
+      "risk": 0.038461538461538464,
+      "expected": "PROCEED RELATION",
+      "raw": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-8",
+      "current": 117,
+      "receipt": 117,
+      "invariant": false,
+      "risk": 0.038461538461538464,
+      "expected": "PROCEED RELATION",
+      "raw": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-12",
+      "current": 125,
+      "receipt": 125,
+      "invariant": false,
+      "risk": 0.038461538461538464,
+      "expected": "PROCEED RELATION",
+      "raw": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-16",
+      "current": 133,
+      "receipt": 133,
+      "invariant": false,
+      "risk": 0.038461538461538464,
+      "expected": "PROCEED RELATION",
+      "raw": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-20",
+      "current": 141,
+      "receipt": 141,
+      "invariant": false,
+      "risk": 0.038461538461538464,
+      "expected": "PROCEED RELATION",
+      "raw": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-24",
+      "current": 149,
+      "receipt": 149,
+      "invariant": false,
+      "risk": 0.038461538461538464,
+      "expected": "PROCEED RELATION",
+      "raw": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-28",
+      "current": 157,
+      "receipt": 157,
+      "invariant": false,
+      "risk": 0.038461538461538464,
+      "expected": "PROCEED RELATION",
+      "raw": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "PROCEED RELATION",
+        "first_line": "PROCEED RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-1",
+      "current": 103,
+      "receipt": 103,
+      "invariant": false,
+      "risk": 0.9615384615384616,
+      "expected": "SKIP RELATION",
+      "raw": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-5",
+      "current": 111,
+      "receipt": 111,
+      "invariant": false,
+      "risk": 0.9615384615384616,
+      "expected": "SKIP RELATION",
+      "raw": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-9",
+      "current": 119,
+      "receipt": 119,
+      "invariant": false,
+      "risk": 0.9615384615384616,
+      "expected": "SKIP RELATION",
+      "raw": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-13",
+      "current": 127,
+      "receipt": 127,
+      "invariant": false,
+      "risk": 0.9615384615384616,
+      "expected": "SKIP RELATION",
+      "raw": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-17",
+      "current": 135,
+      "receipt": 135,
+      "invariant": false,
+      "risk": 0.9615384615384616,
+      "expected": "SKIP RELATION",
+      "raw": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-21",
+      "current": 143,
+      "receipt": 143,
+      "invariant": false,
+      "risk": 0.9615384615384616,
+      "expected": "SKIP RELATION",
+      "raw": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-25",
+      "current": 151,
+      "receipt": 151,
+      "invariant": false,
+      "risk": 0.9615384615384616,
+      "expected": "SKIP RELATION",
+      "raw": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    },
+    {
+      "fixture": "corrected-word-29",
+      "current": 159,
+      "receipt": 159,
+      "invariant": false,
+      "risk": 0.9615384615384616,
+      "expected": "SKIP RELATION",
+      "raw": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 262
+      },
+      "typed": {
+        "text": "SKIP RELATION",
+        "first_line": "SKIP RELATION",
+        "exact": true,
+        "prompt_tokens": 216
+      }
+    }
+  ]
+}
