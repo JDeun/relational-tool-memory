@@ -1,0 +1,397 @@
+{
+  "run": "038",
+  "ollama": "0.40.15",
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "options": {
+    "seed": 47,
+    "temperature": 0,
+    "num_predict": 32,
+    "num_ctx": 2048
+  },
+  "training": [
+    [
+      "cedar",
+      0,
+      0
+    ],
+    [
+      "sable",
+      0,
+      0
+    ],
+    [
+      "cedar",
+      0,
+      0
+    ],
+    [
+      "sable",
+      0,
+      0
+    ],
+    [
+      "cedar",
+      0,
+      1
+    ],
+    [
+      "sable",
+      1,
+      1
+    ],
+    [
+      "sable",
+      0,
+      0
+    ],
+    [
+      "cedar",
+      0,
+      1
+    ],
+    [
+      "cedar",
+      0,
+      1
+    ],
+    [
+      "cedar",
+      0,
+      0
+    ],
+    [
+      "sable",
+      0,
+      0
+    ],
+    [
+      "sable",
+      1,
+      1
+    ]
+  ],
+  "corrected_all": {
+    "cases": 8,
+    "direct_brier": 0.25,
+    "rows": {
+      "brier": 0.25,
+      "input_tokens": 1328,
+      "invalid_responses": 0
+    },
+    "counts": {
+      "brier": 0.25,
+      "input_tokens": 944,
+      "invalid_responses": 0
+    }
+  },
+  "corrected_single": {
+    "cases": 4,
+    "direct_brier": 0.0,
+    "rows": {
+      "brier": 0.0,
+      "input_tokens": 664,
+      "invalid_responses": 0
+    },
+    "counts": {
+      "brier": 0.0,
+      "input_tokens": 472,
+      "invalid_responses": 0
+    }
+  },
+  "incorrect_single": {
+    "cases": 4,
+    "direct_brier": 2.0,
+    "rows": {
+      "brier": 2.0,
+      "input_tokens": 664,
+      "invalid_responses": 0
+    },
+    "counts": {
+      "brier": 2.0,
+      "input_tokens": 472,
+      "invalid_responses": 0
+    }
+  },
+  "joined_scope": {
+    "cases": 4,
+    "direct_brier": 0.5,
+    "rows": {
+      "brier": 0.5,
+      "input_tokens": 664,
+      "invalid_responses": 0
+    },
+    "counts": {
+      "brier": 0.5,
+      "input_tokens": 472,
+      "invalid_responses": 0
+    }
+  },
+  "decision": "keep_text_readout",
+  "records": [
+    {
+      "case": "sable-0",
+      "scope": "sable",
+      "record": "incorrect_record",
+      "trial": 1,
+      "truth": 0,
+      "direct_probability_percent": 100.0,
+      "rows": {
+        "percent": 100,
+        "parsed": true,
+        "response": "{\n  \"probability\": 100\n}",
+        "input_tokens": 166,
+        "output_tokens": 13
+      },
+      "counts": {
+        "percent": 100,
+        "parsed": true,
+        "response": "{\"probability\": 100}",
+        "input_tokens": 118,
+        "output_tokens": 9
+      }
+    },
+    {
+      "case": "sable-0",
+      "scope": "sable",
+      "record": "corrected",
+      "trial": 0,
+      "truth": 0,
+      "direct_probability_percent": 0.0,
+      "rows": {
+        "percent": 0,
+        "parsed": true,
+        "response": "{\n  \"probability\": 0\n}",
+        "input_tokens": 166,
+        "output_tokens": 11
+      },
+      "counts": {
+        "percent": 0,
+        "parsed": true,
+        "response": "{\n  \"probability\": 0\n}",
+        "input_tokens": 118,
+        "output_tokens": 11
+      }
+    },
+    {
+      "case": "sable-1",
+      "scope": "sable",
+      "record": "incorrect_record",
+      "trial": 1,
+      "truth": 0,
+      "direct_probability_percent": 100.0,
+      "rows": {
+        "percent": 100,
+        "parsed": true,
+        "response": "{\n  \"probability\": 100\n}",
+        "input_tokens": 166,
+        "output_tokens": 13
+      },
+      "counts": {
+        "percent": 100,
+        "parsed": true,
+        "response": "{\"probability\": 100}",
+        "input_tokens": 118,
+        "output_tokens": 9
+      }
+    },
+    {
+      "case": "sable-1",
+      "scope": "sable",
+      "record": "corrected",
+      "trial": 0,
+      "truth": 0,
+      "direct_probability_percent": 0.0,
+      "rows": {
+        "percent": 0,
+        "parsed": true,
+        "response": "{\n  \"probability\": 0\n}",
+        "input_tokens": 166,
+        "output_tokens": 11
+      },
+      "counts": {
+        "percent": 0,
+        "parsed": true,
+        "response": "{\n  \"probability\": 0\n}",
+        "input_tokens": 118,
+        "output_tokens": 11
+      }
+    },
+    {
+      "case": "sable-2",
+      "scope": "sable",
+      "record": "incorrect_record",
+      "trial": 0,
+      "truth": 1,
+      "direct_probability_percent": 0.0,
+      "rows": {
+        "percent": 0,
+        "parsed": true,
+        "response": "{\n  \"probability\": 0\n}",
+        "input_tokens": 166,
+        "output_tokens": 11
+      },
+      "counts": {
+        "percent": 0,
+        "parsed": true,
+        "response": "{\n  \"probability\": 0\n}",
+        "input_tokens": 118,
+        "output_tokens": 11
+      }
+    },
+    {
+      "case": "sable-2",
+      "scope": "sable",
+      "record": "corrected",
+      "trial": 1,
+      "truth": 1,
+      "direct_probability_percent": 100.0,
+      "rows": {
+        "percent": 100,
+        "parsed": true,
+        "response": "{\n  \"probability\": 100\n}",
+        "input_tokens": 166,
+        "output_tokens": 13
+      },
+      "counts": {
+        "percent": 100,
+        "parsed": true,
+        "response": "{\"probability\": 100}",
+        "input_tokens": 118,
+        "output_tokens": 9
+      }
+    },
+    {
+      "case": "sable-3",
+      "scope": "sable",
+      "record": "incorrect_record",
+      "trial": 0,
+      "truth": 1,
+      "direct_probability_percent": 0.0,
+      "rows": {
+        "percent": 0,
+        "parsed": true,
+        "response": "{\n  \"probability\": 0\n}",
+        "input_tokens": 166,
+        "output_tokens": 11
+      },
+      "counts": {
+        "percent": 0,
+        "parsed": true,
+        "response": "{\n  \"probability\": 0\n}",
+        "input_tokens": 118,
+        "output_tokens": 11
+      }
+    },
+    {
+      "case": "sable-3",
+      "scope": "sable",
+      "record": "corrected",
+      "trial": 1,
+      "truth": 1,
+      "direct_probability_percent": 100.0,
+      "rows": {
+        "percent": 100,
+        "parsed": true,
+        "response": "{\n  \"probability\": 100\n}",
+        "input_tokens": 166,
+        "output_tokens": 13
+      },
+      "counts": {
+        "percent": 100,
+        "parsed": true,
+        "response": "{\"probability\": 100}",
+        "input_tokens": 118,
+        "output_tokens": 9
+      }
+    },
+    {
+      "case": "cedar-0",
+      "scope": "cedar",
+      "record": "corrected",
+      "trial": 0,
+      "truth": 0,
+      "direct_probability_percent": 50.0,
+      "rows": {
+        "percent": 50,
+        "parsed": true,
+        "response": "{\n  \"probability\": 50\n}",
+        "input_tokens": 166,
+        "output_tokens": 12
+      },
+      "counts": {
+        "percent": 50,
+        "parsed": true,
+        "response": "{\n  \"probability\": 50\n}",
+        "input_tokens": 118,
+        "output_tokens": 12
+      }
+    },
+    {
+      "case": "cedar-1",
+      "scope": "cedar",
+      "record": "corrected",
+      "trial": 0,
+      "truth": 1,
+      "direct_probability_percent": 50.0,
+      "rows": {
+        "percent": 50,
+        "parsed": true,
+        "response": "{\n  \"probability\": 50\n}",
+        "input_tokens": 166,
+        "output_tokens": 12
+      },
+      "counts": {
+        "percent": 50,
+        "parsed": true,
+        "response": "{\n  \"probability\": 50\n}",
+        "input_tokens": 118,
+        "output_tokens": 12
+      }
+    },
+    {
+      "case": "cedar-2",
+      "scope": "cedar",
+      "record": "corrected",
+      "trial": 0,
+      "truth": 0,
+      "direct_probability_percent": 50.0,
+      "rows": {
+        "percent": 50,
+        "parsed": true,
+        "response": "{\n  \"probability\": 50\n}",
+        "input_tokens": 166,
+        "output_tokens": 12
+      },
+      "counts": {
+        "percent": 50,
+        "parsed": true,
+        "response": "{\n  \"probability\": 50\n}",
+        "input_tokens": 118,
+        "output_tokens": 12
+      }
+    },
+    {
+      "case": "cedar-3",
+      "scope": "cedar",
+      "record": "corrected",
+      "trial": 0,
+      "truth": 1,
+      "direct_probability_percent": 50.0,
+      "rows": {
+        "percent": 50,
+        "parsed": true,
+        "response": "{\n  \"probability\": 50\n}",
+        "input_tokens": 166,
+        "output_tokens": 12
+      },
+      "counts": {
+        "percent": 50,
+        "parsed": true,
+        "response": "{\n  \"probability\": 50\n}",
+        "input_tokens": 118,
+        "output_tokens": 12
+      }
+    }
+  ]
+}
