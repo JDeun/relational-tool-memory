@@ -51,3 +51,26 @@ python3 research/autoresearch/intervention.py
 node research/autoresearch/check-evidence-state.mjs
 python3 research/autoresearch/missingness.py
 ```
+
+## 부분 관측으로부터 읽기
+
+관계 좌표에 양성 표결을 모을 때 실제로 확인된 근거의 수도 함께 보존했다. 완전한 훈련 관측에 가능한 부분집합을 적용하여 같은 자료로 읽기 규칙을 만들었다. 세 누락 과정에서 평균 Brier는 0으로 채운 기준선 0.1859, 가능한 표결을 균등하게 보완한 기준선 0.1571, 관측 개수와 표결을 함께 쓴 후보 0.1415였다. 완전 관측의 예측은 030과 정확히 같았다. 지원 4개에서 한 번의 예측에는 표 1칸을 읽는다. 균등 보완은 최대 16개 보완을 열거한다. [034 사전 등록](../research-history/autoresearch-program.md#실행-034--부분-관측의-관계-좌표) · [검증 결과](../research/results/rtm-autoresearch-034.json)
+
+이후 서명된 원장에 누락, 결과 복원, 라벨 반전과 철회를 적용했다. 이력 및 재시작을 포함한 72개 예측이 전체 재계산과 모두 일치했다. 잘못된 서명 4건을 거부했고 재전송 4건은 상태를 바꾸지 않았다. 통계 갱신에 사용한 관계 좌표 변환은 각 변경에서 1, 1, 2, 1회였다. 원장의 입출력과 권한 검증 비용은 변환 수에 포함되지 않는다. [035 사전 등록](../research-history/autoresearch-program.md#실행-035--서명된-부분-증거의-정정과-철회) · [검증 결과](../research/results/rtm-autoresearch-035.json)
+
+## 실제 압축 도구에서 시험 관측 선택
+
+Python 해제기 네 개와 목표 함수 `gzip.decompress`를 같은 입력에서 실행했다. 학습의 호환표는 raw DEFLATE·zlib·gzip의 압축 설정 6개로 만들었다. 고정된 시험 정책은 새 압축 설정별로 목표를 예측하기 전에 호출 한 번의 성공 여부만 얻는다. 오프라인 점수 산출을 위해 정답과 모든 정책의 호출 결과를 기록했다.
+
+| 평가 입력 | 건수 | 목표 Brier의 기대 감소로 선택 | 학습 성공률로 선택 | 균등 무작위 선택 |
+| --- | ---: | ---: | ---: | ---: |
+| 학습에 없던 단일 스트림 설정 | 12 | 0.0000 | 0.3333 | 0.2500 |
+| 두 gzip 멤버 연결 | 4 | 2.0000 | 2.0000 | 1.2500 |
+
+단일 스트림에서 후보는 가장 높은 학습 성공률을 가진 자동 해제기 대신 gzip 전용 시험 함수를 선택했다. 시험 결과가 반대로 기록되면 Brier는 2.0, 값을 복원하면 0으로 돌아갔다. 연결 스트림에서는 같은 전용 해제기가 첫 멤버까지만 복원했고 목표 함수는 두 멤버를 모두 복원했다. 지원 기록을 정확하게 유지해도 이 관계 이동은 해결되지 않았다. 단일 스트림 범위에서 시험 선택 규칙을 채택했다. 새로운 범위에 적용할 경우에는 함수의 전체 입력 처리 조건을 따로 검증해야 한다. [036 사전 등록](../research-history/autoresearch-program.md#실행-036--처음-보는-실제-압축기-설정) · [검증 결과](../research/results/rtm-autoresearch-036.json) · [Python zlib](https://docs.python.org/3/library/zlib.html) · [Python gzip](https://docs.python.org/3/library/gzip.html)
+
+```sh
+node research/autoresearch/check-partial-support.mjs
+node research/autoresearch/check-signed-support.mjs
+python3 research/autoresearch/tool-probe.py
+```
