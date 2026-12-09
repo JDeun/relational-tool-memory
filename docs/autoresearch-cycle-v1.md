@@ -1226,3 +1226,20 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_slot_correction_cost.p
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_slot_role_rollup.py --verify research/results/rtm-autoresearch-105.json
 ```
+
+## 직렬 도구에서 바뀐 단계의 증거만 교체
+
+106은 압축·CSV 직렬 도구의 한 단계만 새 리비전으로 바꾸고 그 단계의 인코딩을 독립적으로 다시 뽑았다. 에피소드마다 기존 지원 네 건, 리비전 이후 한 건, 각 지원의 단계·방향·리비전을 모든 방법이 받았다. 학습에서 보류한 bzip2/xz와 탭/파이프 직렬 호출에서 질의 11을 두 잡음 조건에 평가했다. 라벨은 실제 직렬 실행 결과였다. 전체 실험에서 압축 해제 21,009회와 CSV 파싱 18,231회를 실행했다.
+
+| 보류 조건 | 단계별 리비전 선택 | 전체 유지 | 전체 초기화 | 직접 판독에 같은 선택 적용 |
+| --- | ---: | ---: | ---: | ---: |
+| 낮은 잡음 | 0.124607 | 0.370760 | 0.286325 | 0.124016 |
+| 높은 잡음 | 0.191262 | 0.383006 | 0.317196 | 0.194217 |
+
+표는 두 평가 각각 1,024개 에피소드에 대한 세 seed Brier 중앙값이다. 후보는 두 조건에서 사전 기준을 통과했다. 직접 판독과의 최대 차이는 0.002955였다. 전체 유지와 초기화에는 후보와 같은 슬롯 판독기를 사용했다. 256건씩의 별도 확인에서는 리비전이 바뀌지 않은 경우 단계별 선택과 전체 유지가 정확히 일치했고, 두 단계 모두 바뀐 경우에는 단계별 선택과 전체 초기화가 정확히 일치했다.
+
+새 지원의 기록을 뒤집으면 후보 Brier는 두 조건에서 각각 0.725825와 0.683520으로 올랐다. 동일 입력·옵션을 실제로 다시 읽어 같은 캡처의 새 리비전에 기록하면 기존 올바른 예측을 정확히 복원했다. 해당 정정은 다른 단계와 분리된 과거 리비전의 통계를 바꾸지 않았다. 단계별 리비전은 도구에서 고지하는 것으로 설정했다. 고지 없이 변경을 발견하는 능력과 현장 도구의 변경 빈도는 측정하지 않았다. [106 사전 등록](../research-history/autoresearch-program.md#실행-106--직렬-도구에서-바뀐-단계의-증거만-교체) · [전체 결과](../research/results/rtm-autoresearch-106.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_stage_revision.py --verify research/results/rtm-autoresearch-106.json
+```

@@ -76,3 +76,4 @@ run	commit	task	brier	candidate_limit	status	description
 103	a091ac9	track_b_serial_pipeline_readout	0.0822308715		keep	Stage-aware slots transfer to held-out compression codecs and delimiters, improve over shared readout and restore exactly; raw direct readout is equally strong
 104	b3d8b8d	track_b_slot_correction_cost	1.8074635333		discard	Dyadic slot deltas match all rescans and cut 256-row scan time by 82.5%; still 1.81x slower than the fair incremental direct baseline
 105	54cb17c	track_b_role_rollup_cost	1.2605415240		discard	Maintaining pooled role counts cuts 256-row frequent-read slot time by 30.8% with exact replay, but misses direct-readout latency at both primary sizes
+106	b092b29	serial_pipeline_stage_revision_scope	0.1246072201		keep	Retaining only current evidence per stage beats whole-history retention and reset across noise conditions; direct scoped readout matches and reread correction restores exactly
