@@ -52,14 +52,14 @@ def verify_nonidentification():
             "currentOnePosteriors": [str(p) for p in posteriors], "matchingPatterns": len(laws[0])}
 
 
-def episodes(split, hazard, late, separate, cross_shared, *, support_only, domain=DOMAIN):
+def episodes(split, hazard, late, separate, cross_shared, *, support_only, domain=DOMAIN, control_rates=None):
     rows, metadata, same = [], {}, []
     for context, count in (("split", separate), ("shared", 1024 - separate)):
         if count == 0:
             continue
         current_rows, meta = episode_data(f"{split}-{context}", count, EARLY, hazard, domain=domain,
                                           calibration=support_only, late_rates=late, paired=True,
-                                          shared_current_error=cross_shared or context == "shared")
+                                          shared_current_error=cross_shared or context == "shared", control_rates=control_rates)
         if support_only:
             assert sum(meta["calls"].values()) == 6 * count
         rows.extend(current_rows)
