@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import {allBits, brier, calls, distribution, groupRatio, likelihoodRatio, majorityRate, marginal,
-  ones, pattern, physicalOutcomes, probability, shared, sharedBits} from "./partial-dependence-model.mjs";
+import {disagreementMass, testCells} from "./calibration-fixtures.mjs";
+import {brier, calls, groupRatio, likelihoodRatio, majorityRate, marginal,
+  physicalOutcomes, probability, shared} from "./partial-dependence-model.mjs";
 import {workerFixtures} from "./worker-fixtures.mjs";
 
 const settingRate = 1 / 8;
@@ -9,33 +10,6 @@ const localRates = [1 / 16, fixedLocal, 3 / 8];
 const budgets = [32, 128];
 const policies = ["independent", "majority", "full"];
 const independentCalls = calls - shared;
-
-function disagreementMass(calibration, q) {
-  const mass = [0, 0, 0, 0];
-  for (const jobs of calibration) {
-    assert.equal(jobs.length, 3);
-    for (const {normal, drifted} of jobs) {
-      assert.equal(normal, jobs[0].normal);
-      assert.equal(drifted, normal ^ 1);
-    }
-    for (let settings = 0; settings < 4; settings++) {
-      for (let local = 0; local < 8; local++) {
-        const votes = jobs.map(({normal, drifted}, i) => {
-          const settingError = (settings >> (i === 2 ? 1 : 0)) & 1;
-          return (settingError ^ ((local >> i) & 1)) ? drifted : normal;
-        });
-        const cell = 2 * (votes[0] ^ votes[1]) + (votes[0] ^ votes[2]);
-        mass[cell] += pattern(ones[settings], 2, settingRate) * pattern(ones[local], 3, q) / calibration.length;
-      }
-    }
-  }
-  const near = (a, b) => assert(Math.abs(a - b) < 1e-12);
-  near(mass.reduce((sum, value) => sum + value, 0), 1);
-  near(mass[2] + mass[3], 2 * q * (1 - q));
-  const m = marginal(settingRate, q);
-  near(mass[1] + mass[3], 2 * m * (1 - m));
-  return mass;
-}
 
 function counts(mass, budget) {
   const width = budget + 1;
@@ -69,18 +43,6 @@ function fit(same, different, budget) {
   const combined = Math.max(local, inverse(different));
   const setting = Math.min(0.49, (combined - local) / (1 - 2 * local));
   return {setting, local};
-}
-
-function testCells(physical, local) {
-  const masses = physical.map(row => distribution(row, settingRate, local).observed);
-  const cells = Array.from({length: shared + 1}, (_, group) =>
-    Array.from({length: independentCalls + 1}, (_, separate) => ({group, separate, outcomeMass: [0, 0]})));
-  for (let bits = 0; bits <= allBits; bits++) {
-    const group = ones[bits & sharedBits];
-    const cell = cells[group][ones[bits] - group];
-    for (const [y, values] of masses.entries()) cell.outcomeMass[y] += values[bits] / 2;
-  }
-  return cells.flat();
 }
 
 function score(cells, {setting, local}) {
@@ -122,8 +84,8 @@ function evaluateCalibration(cells, mass, budget) {
 function evaluate({family, mask, readerCalls, cases, calibration}) {
   const physical = physicalOutcomes(cases);
   const conditions = localRates.map(local => {
-    const cells = testCells(physical, local);
-    const mass = disagreementMass(calibration, local);
+    const cells = testCells(physical, settingRate, local);
+    const mass = disagreementMass(calibration, settingRate, local);
     const fixed = score(cells, {setting: settingRate, local: fixedLocal});
     const oracle = score(cells, {setting: settingRate, local}).full;
     const optimal = cells.reduce((sum, {outcomeMass: [zero, one]}) => sum + 2 * zero * one / (zero + one), 0);
@@ -133,7 +95,7 @@ function evaluate({family, mask, readerCalls, cases, calibration}) {
   });
   const [low, ...others] = conditions;
   const fitLow = low.calibrated[128].brier;
-  const stale = evaluateCalibration(testCells(physical, low.local), disagreementMass(calibration, fixedLocal), 128);
+  const stale = evaluateCalibration(testCells(physical, settingRate, low.local), disagreementMass(calibration, settingRate, fixedLocal), 128);
   const keep = low.fixed.full - fitLow.full >= 0.003 &&
     fitLow.full <= Math.min(low.fixed.majority, fitLow.majority) + 0.001 &&
     others.every(row => row.calibrated[128].brier.full <= row.fixed.full + 0.005);
