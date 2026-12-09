@@ -68,3 +68,4 @@ run	commit	task	brier	candidate_limit	status	description
 095	5e08934	held_out_query_completion	0.3200283489		discard	Completion beats the independent table but fails the stability-improvement gate against joint factorization; both have zero scores above 0.5 across 24 fresh evaluations
 096	8095541	qwen_signed_channel_interaction	0.2942284671		keep	Frozen Qwen with signed interaction passes both exact Brier gates and correction checks; binary calibrated readout uses about 5.34% answer-token mass before calibration
 097	4f1d3b6	qwen_actual_decoder_readout	0.3110031444		discard	Adapter beats matched text with 8 vs 45 input tokens and exact correction on both decoders; compression fails the direct-readout noninferiority gate
+098	6e11906	qwen_compact_readout_latency	0.1021947142		discard	The paired CPU time reduction versus short text is 10.2% against a 20% gate; high-noise compression misses the compact-text quality margin
