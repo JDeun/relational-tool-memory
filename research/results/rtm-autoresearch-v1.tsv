@@ -47,3 +47,4 @@ run	commit	task	brier	candidate_limit	status	description
 074	a2c44eb	transactional_probe_publication			keep	All 64 stale or reverted batches hold immediately before publication while unrelated updates and refreshed receipts publish
 075	f5ace03	transactional_probe_restore			keep	Separate Node and Python restores reject stale dispatch and retain one durable output per batch under both crash schedules
 076	3beb4fd	latched_probe_pair			keep	Frozen effective options yield 40.24 percent coverage and 1.01 percent risk at the high local-option condition with 12.5 percent residual noise
+077	6818e9f	attested_option_capture			keep	Under interleaved option changes 160 latched pairs match and 160 reloaded pairs reject despite unchanged worker revision
