@@ -922,3 +922,20 @@ B는 학습 family의 별도 reset에서는 A와의 격차가 사전 허용치�
 ```sh
 node research/reference/m4-pilot-cohort.mjs | node research/reference/m4-ab-observed-pilot.mjs
 ```
+
+## 동일 지원 뷰를 공유하는 PyTorch 일괄 계산
+
+090은 동일한 가중치와 지원 뷰를 읽는 질의들의 지원 인코딩을 공유한다. A는 질의별 쌍의 집계를 일괄 계산한다. B는 지원 속에서 관계 상태를 한 번 계산하고 질의마다 그 상태를 읽는다. 지원을 정정한 뷰는 해당 지원으로 새 상태를 계산한다. 역전파는 각 그룹의 전체 질의 수로 질량을 나누고, 관측된 라벨의 질량으로 손실을 정규화한다. 그룹에 속한 결측 질의도 그룹 크기에 기여한다.
+
+089의 공개 파일럿에서 세 초기화와 두 지원 뷰를 사용해 Node 참조의 정수 확률 **3,072개**와 정확히 일치했다. 역미분 **228,024개 좌표**의 최대 절대차는 $1.67\times10^{-16}$, 슬롯 집계의 최대 절대차는 $6.67\times10^{-16}$였다. 기존 단일 질의 검사도 부분 지원, 어휘 밖 질의, 빈 지원과 정정된 관측에서 통과했다. 지원 reset 8개를 제외한 공개 학습 질의 4,088개를 한 번에 넣었을 때 A와 B 모두 유한한 목적함수와 기울기를 계산했다.
+
+| Mac CPU에서 질의 128건 순전파 | 한 질의씩 호출 | 한 배치로 호출 |
+| --- | ---: | ---: |
+| Track A | 52.18 ms | 2.50 ms |
+| Track B | 58.10 ms | 1.06 ms |
+
+같은 PyTorch 경로를 워밍업한 뒤 세 번 실행한 중앙값이다. 단일 호출은 매 질의마다 지원 상태를 계산했다. 수치는 Mac CPU 지연이며, 기존 산술 원장의 가격이나 GB10 처리량으로 환산하지 않는다. 이 실행은 학습 업데이트나 잠긴 평가 라벨을 사용하지 않았다. [090 사전 등록](../research-history/autoresearch-program.md#실행-090--동일-지원-뷰를-공유하는-pytorch-일괄-읽기) · [원시 결과](../research/results/rtm-autoresearch-090.json)
+
+```sh
+node research/reference/m4-pilot-cohort.mjs | node research/runtime/check-m4-batch.mjs cpu
+```

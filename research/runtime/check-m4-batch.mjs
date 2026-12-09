@@ -13,7 +13,7 @@ import {pilotViews} from "../reference/m4-pilot-views.mjs";
 
 const started = performance.now();
 const [, , device = "cpu", mode, expectedReport] = process.argv;
-assert(["cpu", "cuda"].includes(device) && (process.argv.length <= 3 || mode === "--verify" && expectedReport));
+assert(["cpu", "cuda"].includes(device) && (process.argv.length <= 3 || process.argv.length === 5 && mode === "--verify"));
 const {fixtureDigest, support, training, heldout, scale, prior} = await pilotViews(process.stdin, {full: true});
 const withPrior = row => ({...row, p0: prior});
 const train = training.map(withPrior);
@@ -42,7 +42,8 @@ for (const seed of [11, 23, 47]) {
     const expected = [train, grouped].map(batch => {
       const {loss, grad} = kind === "A"
         ? objective(arch, params, batch.map(query => ({...query, support})))
-        : objectiveB(params, batch.map(query => ({query, rows: support, structure: views[0].structure})), {activeOnly: true});
+        : objectiveB(params, batch.map(query => ({query, rows: support, structure: views[0].structure})), {grad: true, activeOnly: true});
+      assert(grad?.length === params.length);
       return {loss, grad};
     });
     cases.push({seed, kind, params, views, expected});
@@ -77,6 +78,11 @@ if (expectedReport) {
   const expected = JSON.parse(readFileSync(expectedReport, "utf8"));
   for (const key of ["fixtureDigest", "checkedSimplexes", "scaleQueries", "gradientCoordinates"]) {
     assert.equal(report[key], expected[key]);
+  }
+  for (const kind of ["A", "B"]) {
+    for (const key of ["loss", "gradient_max_abs"]) {
+      assert(Math.abs(report.scaledLoss[kind][key] - expected.scaledLoss[kind][key]) <= 1e-8);
+    }
   }
 } else {
   console.log(JSON.stringify(report, null, 2));
