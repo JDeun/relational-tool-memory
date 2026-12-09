@@ -115,6 +115,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Evaluate actual decompression tools at a fixed call budget
+        run: python research/autoresearch/tool-probe.py
       - name: Install PyTorch CPU build
         run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
       - name: Compare PyTorch CPU against the frozen Node reference
