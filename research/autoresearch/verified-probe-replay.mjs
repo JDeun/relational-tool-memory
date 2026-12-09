@@ -115,7 +115,7 @@ function evaluate({family, mask, readerCalls, cases}) {
       assert.deepEqual(decision, hold, name);
       rejected[name] = (rejected[name] ?? 0) + 1;
     }
-    assert.equal(replay(stalePlan, schedule(stalePlan, i)).action, expected);
+    assert.equal(replay(stalePlan, schedule(stalePlan, i + 1)).action, expected);
     refreshed++;
   }
   return {family, mask, readerCalls, verified, serialized, refreshed, detached, rejected};
