@@ -203,3 +203,55 @@ node research/reference/memory-fit-pilot-v1.mjs transfer-bridge 11 | python3 res
 | 47 | 0.793456 | 0.546170 | 0.546160 | −0.000271 |
 
 정규화 쌍별 빈도표는 세 비교에서 0.172001, 원시 관측 텍스트는 0.488135였다. 단독 Track B 점수는 초기화에 따라 달랐지만, Qwen 내부의 두 후보는 서로 가깝고 비활성 Qwen과 차이가 거의 없었다. 세 초기화 모두 전이 기준을 통과하지 못했다. 초기화만 바꾼 같은 과제의 재현이다. [045 사전 등록](../research-history/autoresearch-program.md#실행-045--track-b-초기화-두-개로-전이-실패-재현) · [추가 초기화 결과](../research/results/rtm-autoresearch-045.json)
+
+## Qwen을 거치지 않은 선형 판독
+
+같은 고정 기억과 48개 학습 환경에 L2 로지스틱 판독기를 학습했다. 모든 후보에 공개 질의를 제공하고, 기억 좌표만 바꿨다. 모든 최종 기울기의 최대 절댓값이 1e-8 이하였다.
+
+| Track B 초기화 | 질의만 Brier | 질의와 E Brier | 질의와 E+R Brier | 질의와 정규화 투표 Brier |
+| ---: | ---: | ---: | ---: | ---: |
+| 11 | 0.506535 | 0.911700 | 1.338327 | 0.174318 |
+| 23 | 0.506535 | 1.558108 | 1.678918 | 0.174318 |
+| 47 | 0.506535 | 1.345192 | 1.483856 | 0.174318 |
+
+R을 추가하면 학습 자료의 Brier는 세 초기화 모두 낮아졌지만 보류 조합에서는 모두 높아졌다. E+R 판독기의 평균 정정 이득도 −0.701에서 −0.975였다. 정규화 투표 판독기는 직접 빈도 Brier 0.172001에 가까웠고, 정정 이득은 0.380651이었다. 이 조건에서 Qwen을 선형 판독기로 교체해도 현재 E+R의 전이 실패는 남았다. 정규화한 투표는 이 판독기에서도 읽을 수 있었다. [046 사전 등록](../research-history/autoresearch-program.md#실행-046--고정-기억에서-선형-판독기의-전이) · [원시 결과](../research/results/rtm-autoresearch-046.json)
+
+```sh
+node research/reference/memory-fit-pilot-v1.mjs transfer-bridge 11 > /tmp/rtm-transfer-11.json
+node research/reference/memory-fit-pilot-v1.mjs transfer-bridge 23 > /tmp/rtm-transfer-23.json
+node research/reference/memory-fit-pilot-v1.mjs transfer-bridge 47 > /tmp/rtm-transfer-47.json
+python3 research/runtime/memory-linear-probe.py /tmp/rtm-transfer-11.json /tmp/rtm-transfer-23.json /tmp/rtm-transfer-47.json
+```
+
+## 정규화 투표를 Qwen 내부로 전달
+
+앞 실험의 Qwen, 학습 48개 환경, 보류 분포, 업데이트 16회를 유지했다. 기존 E+R 벡터 대신 한 값만 공급했다. 첫 후보는 지원 결과 개수를 중심화했다. 두 번째 후보는 같은 원시 관측을 공통 관계 좌표로 옮긴 뒤 질의 방향에 맞춘 투표를 전달했다. 둘 다 동일한 64차원 부호 방향에 값을 곱했다.
+
+| 방식 | 정정 후 Brier | 정정 평균 이득 |
+| --- | ---: | ---: |
+| 학습된 E+R (044) | 0.546116 | 0.000013 |
+| 원시 개수의 Qwen 어댑터 | 0.546821 | 0.000004 |
+| 정규화 투표의 Qwen 어댑터 | 0.445681 | 0.102089 |
+| 정규화 쌍별 빈도 직접 조회 | 0.172001 | 0.363998 |
+
+정규화 입력이 내부 전달 개선 기준을 통과했다. 직접 조회와의 차이 0.273681 때문에 언어 모델 출력은 도구 예측 판정 경로로 채택하지 않았다. 내부 어댑터가 낸 전체 어휘 확률 중 yes/no 답의 질량은 24.6%였다. 동일한 보류 모집단에서 실패 요인을 바꿔 본 진단이다. [047 사전 등록](../research-history/autoresearch-program.md#실행-047--정규화한-관계-투표를-고정-qwen에-전달) · [원시 결과](../research/results/rtm-autoresearch-047.json)
+
+```sh
+node research/reference/memory-fit-pilot-v1.mjs transfer-bridge 11 | python3 research/runtime/qwen-learned-transfer.py --normalized-vote
+```
+
+## 실제 워드 디코딩에서의 정규화 전이
+
+16비트 워드를 실제로 인코딩하고 다시 읽었다. 지원 두 건의 성공 여부와 공개 반전·바이트 순서만 모델에 제공했다. 학습 환경 48개에서 관계식을 선택한 후 다른 환경 32개의 새 플래그 조합 `(1,1)`을 평가했다. 지원과 평가에 합성 워드를 사용했으며, 결과는 Node의 실제 디코더가 원본 값을 복원하는지 확인해 얻었다.
+
+| 방식 | 바이트가 서로 다른 워드의 Brier | 정정 이득 | 같은 바이트로 구성된 질의 워드의 Brier |
+| --- | ---: | ---: | ---: |
+| 지원 결과 개수 | 0.5000 | 0.0000 | 0.5000 |
+| 지원 결과 순서 | 0.8550 | −0.3550 | 0.5473 |
+| 질의 방향으로 정규화한 관계 | 0.0030 | 0.4970 | 0.9260 |
+
+새 조합에서 정규화 규칙이 두 기준선을 모두 앞섰다. 그러나 질의 워드에 같은 바이트만 들어 있으면 바이트 순서를 바꿔도 복원 결과가 같아진다. 앞선 지원 기록은 그대로이므로 현재 모델이 받는 입력과 예측도 그대로다. 두 조건에 같은 가중치를 주면, 한쪽에서만 결과가 달라지는 절반의 환경은 관측만으로 구별할 수 없다. 이 혼합의 Brier 하한은 0.25다. 정규화 규칙은 바이트 순서가 결과를 바꿀 수 있는 범위에서 채택했다. 다른 범위로 확장하려면 해당 성질을 입력에서 확인하거나 판단을 보류해야 한다. [048 사전 등록](../research-history/autoresearch-program.md#실행-048--실제-워드-디코딩에서의-미관측-조합) · [원시 결과](../research/results/rtm-autoresearch-048.json)
+
+```sh
+node research/autoresearch/word-codec.mjs
+```
