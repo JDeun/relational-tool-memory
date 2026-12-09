@@ -262,6 +262,8 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_route_policy.py --verify research/results/rtm-autoresearch-114.json
       - name: Replay fixed tie anchors on fresh Qwen route choices
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_tie_anchors.py --verify research/results/rtm-autoresearch-115.json
+      - name: Verify archived cold and warm Qwen route timings
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_route_latency.py --verify research/results/rtm-autoresearch-116.json
       - name: Compare PyTorch CPU against the frozen Node reference
         run: node research/runtime/check-parity.mjs cpu
       - name: Check which tool-memory signals identify the result

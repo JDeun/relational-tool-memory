@@ -1,0 +1,6833 @@
+{
+  "run": "116",
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "fit": {
+    "trainLoss": [
+      0.6174308657646179,
+      0.26543471217155457,
+      0.6441656947135925,
+      0.3049027621746063,
+      0.435378760099411,
+      0.592268168926239,
+      0.30090802907943726,
+      0.7474538683891296,
+      0.4414510726928711,
+      0.7857625484466553,
+      0.6179034113883972,
+      0.11693906038999557,
+      0.2571374475955963,
+      0.43571093678474426,
+      0.24923382699489594,
+      0.2599777281284332,
+      0.5993770956993103,
+      0.3994831144809723,
+      0.4760448932647705,
+      0.6025779247283936,
+      0.946441650390625,
+      0.4846559464931488,
+      0.6495937705039978,
+      0.295669287443161
+    ],
+    "forwards": 24,
+    "backwards": 24,
+    "projectionNorm": 0.12499994501228344,
+    "parameters": 66625
+  },
+  "host": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "torch": "2.15.0",
+    "threads": 4
+  },
+  "samples": [
+    {
+      "trial": 0,
+      "group": [
+        "nominal",
+        1
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            1,
+            297,
+            203
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 7459,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 617552458,
+              "choice": 1,
+              "p": 0.5095573891265215
+            },
+            "text": {
+              "ns": 802328791,
+              "choice": 1,
+              "p": 0.5083921012709519
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            0,
+            501
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 217603500,
+              "choice": 1,
+              "p": 0.5632179260984352
+            },
+            "direct": {
+              "ns": 5416,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178624458,
+              "choice": 1,
+              "p": 0.546760429009176
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            0,
+            407
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3542,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 215622541,
+              "choice": 1,
+              "p": 0.5954131468462238
+            },
+            "adapter": {
+              "ns": 178077208,
+              "choice": 1,
+              "p": 0.5409519971196447
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            5,
+            496
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3583,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178990958,
+              "choice": 1,
+              "p": 0.5461302897634402
+            },
+            "text": {
+              "ns": 215290250,
+              "choice": 0,
+              "p": 0.4837526882897197
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            35,
+            56
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3042,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 215012625,
+              "choice": 0,
+              "p": 0.47879157218756313
+            },
+            "adapter": {
+              "ns": 177254666,
+              "choice": 1,
+              "p": 0.5221503142035709
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            407,
+            0
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 177967333,
+              "choice": 0,
+              "p": 0.4904011983113335
+            },
+            "text": {
+              "ns": 215507416,
+              "choice": 1,
+              "p": 0.5403654755420735
+            },
+            "direct": {
+              "ns": 3291,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            36,
+            27
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 217826416,
+              "choice": 0,
+              "p": 0.4563600824303761
+            },
+            "direct": {
+              "ns": 3583,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177441208,
+              "choice": 1,
+              "p": 0.5212022400790928
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            463,
+            30
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215599125,
+              "choice": 0,
+              "p": 0.46032627690263905
+            },
+            "direct": {
+              "ns": 2500,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177330291,
+              "choice": 0,
+              "p": 0.48886292764086775
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 0,
+      "group": [
+        "nominal",
+        2
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            2,
+            0,
+            593
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 617695542,
+              "choice": 1,
+              "p": 0.5202738390696939
+            },
+            "direct": {
+              "ns": 3417,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 782545500,
+              "choice": 1,
+              "p": 0.5693885612334189
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            15,
+            575
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 181479959,
+              "choice": 1,
+              "p": 0.5183062513852232
+            },
+            "text": {
+              "ns": 216392167,
+              "choice": 0,
+              "p": 0.4730168348209069
+            },
+            "direct": {
+              "ns": 3000,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            407,
+            0
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 214910208,
+              "choice": 1,
+              "p": 0.5067042634181868
+            },
+            "adapter": {
+              "ns": 177942500,
+              "choice": 0,
+              "p": 0.46232059715601975
+            },
+            "direct": {
+              "ns": 3250,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            0,
+            593
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1125,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 221850542,
+              "choice": 1,
+              "p": 0.5693885612334189
+            },
+            "adapter": {
+              "ns": 177808750,
+              "choice": 1,
+              "p": 0.5202738390696939
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            1,
+            935
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 177861042,
+              "choice": 1,
+              "p": 0.5402750239930061
+            },
+            "direct": {
+              "ns": 3084,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 215353000,
+              "choice": 1,
+              "p": 0.5340189591287142
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            18,
+            483
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 216518334,
+              "choice": 0,
+              "p": 0.46496074146737226
+            },
+            "direct": {
+              "ns": 2458,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178017209,
+              "choice": 1,
+              "p": 0.5126872101454103
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            923,
+            2
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 216825792,
+              "choice": 1,
+              "p": 0.5193353689041121
+            },
+            "direct": {
+              "ns": 2792,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 184169625,
+              "choice": 0,
+              "p": 0.43609972434137595
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            407,
+            0
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 178072416,
+              "choice": 0,
+              "p": 0.46232059715601975
+            },
+            "text": {
+              "ns": 215967791,
+              "choice": 1,
+              "p": 0.5067042634181868
+            },
+            "direct": {
+              "ns": 4041,
+              "choice": 0,
+              "p": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 0,
+      "group": [
+        "reversedMixed",
+        2
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            2,
+            354,
+            22
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 780048500,
+              "choice": 0,
+              "p": 0.4558066783055903
+            },
+            "adapter": {
+              "ns": 615034500,
+              "choice": 0,
+              "p": 0.4664636582720689
+            },
+            "direct": {
+              "ns": 3625,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            252,
+            248
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 177895416,
+              "choice": 0,
+              "p": 0.48522690705911853
+            },
+            "text": {
+              "ns": 215494458,
+              "choice": 0,
+              "p": 0.4868154559287529
+            },
+            "direct": {
+              "ns": 2875,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            547,
+            50
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215499208,
+              "choice": 0,
+              "p": 0.4601178052845178
+            },
+            "direct": {
+              "ns": 2583,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177399209,
+              "choice": 0,
+              "p": 0.45771769401034634
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            3,
+            628
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215339917,
+              "choice": 0,
+              "p": 0.4967470806517096
+            },
+            "adapter": {
+              "ns": 177701375,
+              "choice": 1,
+              "p": 0.5221599721931426
+            },
+            "direct": {
+              "ns": 3042,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            90,
+            32
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1000,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 215984958,
+              "choice": 0,
+              "p": 0.44649895410582346
+            },
+            "adapter": {
+              "ns": 177284916,
+              "choice": 0,
+              "p": 0.4858860327966231
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            737,
+            8
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215356541,
+              "choice": 1,
+              "p": 0.5019026144268456
+            },
+            "direct": {
+              "ns": 3667,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177419208,
+              "choice": 0,
+              "p": 0.44557523976552127
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            611,
+            13
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2583,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178325458,
+              "choice": 0,
+              "p": 0.4523014031156744
+            },
+            "text": {
+              "ns": 216257042,
+              "choice": 1,
+              "p": 0.5087194124387534
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            23,
+            357
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 213610917,
+              "choice": 0,
+              "p": 0.4431752766467973
+            },
+            "direct": {
+              "ns": 2916,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178428083,
+              "choice": 1,
+              "p": 0.5049504047290333
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 0,
+      "group": [
+        "reversedMixed",
+        0
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            0,
+            737,
+            8
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 653818917,
+              "choice": 1,
+              "p": 0.5349898262662054
+            },
+            "adapter": {
+              "ns": 536537167,
+              "choice": 0,
+              "p": 0.45993128165788877
+            },
+            "direct": {
+              "ns": 14500,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            3,
+            628
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 169922250,
+              "choice": 1,
+              "p": 0.5360253002141513
+            },
+            "text": {
+              "ns": 178387750,
+              "choice": 1,
+              "p": 0.5581978590945461
+            },
+            "direct": {
+              "ns": 2375,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            610,
+            13
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 168113000,
+              "choice": 0,
+              "p": 0.4668491283541975
+            },
+            "direct": {
+              "ns": 6333,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 203563375,
+              "choice": 1,
+              "p": 0.5022143448064135
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            874,
+            3
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 4750,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 170665333,
+              "choice": 0,
+              "p": 0.4526921324450458
+            },
+            "text": {
+              "ns": 179800959,
+              "choice": 1,
+              "p": 0.5724581791851232
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            13,
+            611
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3125,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 196425709,
+              "choice": 1,
+              "p": 0.5615141765347328
+            },
+            "adapter": {
+              "ns": 172674375,
+              "choice": 1,
+              "p": 0.5344545365149566
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            87,
+            317
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 173126791,
+              "choice": 1,
+              "p": 0.5132087561211556
+            },
+            "text": {
+              "ns": 178196458,
+              "choice": 1,
+              "p": 0.5049417908290242
+            },
+            "direct": {
+              "ns": 3250,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            610,
+            13
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1292,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 171442334,
+              "choice": 0,
+              "p": 0.4668491283541975
+            },
+            "text": {
+              "ns": 178006833,
+              "choice": 1,
+              "p": 0.5022143448064135
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            354,
+            22
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 180034084,
+              "choice": 0,
+              "p": 0.4811852185952733
+            },
+            "direct": {
+              "ns": 3625,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 181906375,
+              "choice": 0,
+              "p": 0.45695432660377006
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 0,
+      "group": [
+        "sharedReversed",
+        0
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            0,
+            567,
+            12
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 668691083,
+              "choice": 0,
+              "p": 0.48414690560388335
+            },
+            "adapter": {
+              "ns": 539283459,
+              "choice": 0,
+              "p": 0.4690835409625662
+            },
+            "direct": {
+              "ns": 3625,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            47,
+            224
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1083,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 177804708,
+              "choice": 0,
+              "p": 0.44530468875584533
+            },
+            "adapter": {
+              "ns": 169844125,
+              "choice": 1,
+              "p": 0.5101823955775975
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            188,
+            282
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 179014792,
+              "choice": 1,
+              "p": 0.5225858992662527
+            },
+            "adapter": {
+              "ns": 169370917,
+              "choice": 1,
+              "p": 0.5053632014318112
+            },
+            "direct": {
+              "ns": 3792,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            567,
+            12
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 169540792,
+              "choice": 0,
+              "p": 0.4690835409625662
+            },
+            "direct": {
+              "ns": 3000,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 178060750,
+              "choice": 0,
+              "p": 0.48414690560388335
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            365,
+            72
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2041,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 179816917,
+              "choice": 0,
+              "p": 0.44306553712587604
+            },
+            "adapter": {
+              "ns": 168744500,
+              "choice": 0,
+              "p": 0.4834183715141504
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            396,
+            134
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3625,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 186909875,
+              "choice": 1,
+              "p": 0.5167718310851012
+            },
+            "adapter": {
+              "ns": 182621375,
+              "choice": 0,
+              "p": 0.48521312015936235
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            188,
+            282
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 177680667,
+              "choice": 1,
+              "p": 0.5225858992662527
+            },
+            "direct": {
+              "ns": 2417,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 169975417,
+              "choice": 1,
+              "p": 0.5053632014318112
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            715,
+            15
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 176921708,
+              "choice": 1,
+              "p": 0.5328346438211076
+            },
+            "adapter": {
+              "ns": 169598000,
+              "choice": 0,
+              "p": 0.4614525575979874
+            },
+            "direct": {
+              "ns": 3333,
+              "choice": 0,
+              "p": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 0,
+      "group": [
+        "nominal",
+        0
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            0,
+            407,
+            0
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 652697208,
+              "choice": 1,
+              "p": 0.537121999419592
+            },
+            "adapter": {
+              "ns": 537025708,
+              "choice": 0,
+              "p": 0.4770368714110945
+            },
+            "direct": {
+              "ns": 2709,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            0,
+            501
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 177709250,
+              "choice": 1,
+              "p": 0.6173588115131399
+            },
+            "direct": {
+              "ns": 3583,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 168764292,
+              "choice": 1,
+              "p": 0.5289438800407621
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            923,
+            2
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2292,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 169725500,
+              "choice": 0,
+              "p": 0.4501960048489141
+            },
+            "text": {
+              "ns": 178634250,
+              "choice": 1,
+              "p": 0.5465078568626225
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            499,
+            0
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 168642750,
+              "choice": 0,
+              "p": 0.4720717058858708
+            },
+            "text": {
+              "ns": 177185000,
+              "choice": 1,
+              "p": 0.5340137491821799
+            },
+            "direct": {
+              "ns": 2792,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            22,
+            387
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 750,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 176738667,
+              "choice": 0,
+              "p": 0.4624855191841223
+            },
+            "adapter": {
+              "ns": 168968916,
+              "choice": 1,
+              "p": 0.5210559868276704
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            39,
+            36
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 177616000,
+              "choice": 0,
+              "p": 0.3799404421101217
+            },
+            "direct": {
+              "ns": 2500,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 169109042,
+              "choice": 0,
+              "p": 0.4998082161043761
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            0,
+            499
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 176890000,
+              "choice": 1,
+              "p": 0.5288305064173663
+            },
+            "text": {
+              "ns": 178274375,
+              "choice": 1,
+              "p": 0.5987867064479774
+            },
+            "direct": {
+              "ns": 2875,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            906,
+            2
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 178044917,
+              "choice": 1,
+              "p": 0.5733322446856648
+            },
+            "direct": {
+              "ns": 3459,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 170458750,
+              "choice": 0,
+              "p": 0.45103738381566727
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 0,
+      "group": [
+        "sharedReversed",
+        1
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            1,
+            715,
+            15
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3625,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 614635125,
+              "choice": 0,
+              "p": 0.47316574453966764
+            },
+            "text": {
+              "ns": 783529875,
+              "choice": 0,
+              "p": 0.4968686564213097
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            396,
+            134
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3167,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 216627125,
+              "choice": 0,
+              "p": 0.47585970703977337
+            },
+            "adapter": {
+              "ns": 177331834,
+              "choice": 0,
+              "p": 0.4992525430931076
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            715,
+            15
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 220918791,
+              "choice": 0,
+              "p": 0.4968686564213097
+            },
+            "adapter": {
+              "ns": 192765875,
+              "choice": 0,
+              "p": 0.47316574453966764
+            },
+            "direct": {
+              "ns": 4459,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            19,
+            650
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1375,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 180290750,
+              "choice": 1,
+              "p": 0.5547040286959988
+            },
+            "text": {
+              "ns": 215819417,
+              "choice": 0,
+              "p": 0.48196437660352986
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            715,
+            15
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 216552625,
+              "choice": 0,
+              "p": 0.4968686564213097
+            },
+            "adapter": {
+              "ns": 194729708,
+              "choice": 0,
+              "p": 0.47316574453966764
+            },
+            "direct": {
+              "ns": 4666,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            51,
+            512
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 254094666,
+              "choice": 1,
+              "p": 0.5441515805735588
+            },
+            "direct": {
+              "ns": 3250,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 254696375,
+              "choice": 1,
+              "p": 0.5025074664892422
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            338,
+            161
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 222128750,
+              "choice": 1,
+              "p": 0.5022708795014337
+            },
+            "direct": {
+              "ns": 3125,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 182539083,
+              "choice": 1,
+              "p": 0.5044498930005047
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            404,
+            17
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3417,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 179868334,
+              "choice": 0,
+              "p": 0.4916193484761226
+            },
+            "text": {
+              "ns": 222304083,
+              "choice": 0,
+              "p": 0.49017208086168945
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 0,
+      "group": [
+        "reversedMixed",
+        1
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            1,
+            23,
+            350
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2583,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 794472958,
+              "choice": 0,
+              "p": 0.4578844785876322
+            },
+            "adapter": {
+              "ns": 624468083,
+              "choice": 1,
+              "p": 0.5359420078152213
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            353,
+            23
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 216961542,
+              "choice": 0,
+              "p": 0.4533501609548943
+            },
+            "adapter": {
+              "ns": 178555083,
+              "choice": 0,
+              "p": 0.49507837009614647
+            },
+            "direct": {
+              "ns": 3459,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            353,
+            23
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 750,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177568958,
+              "choice": 0,
+              "p": 0.49507837009614647
+            },
+            "text": {
+              "ns": 215927959,
+              "choice": 0,
+              "p": 0.4533501609548943
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            874,
+            3
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 214901084,
+              "choice": 1,
+              "p": 0.5542113778767996
+            },
+            "adapter": {
+              "ns": 176953000,
+              "choice": 0,
+              "p": 0.46344446524597
+            },
+            "direct": {
+              "ns": 3125,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            23,
+            353
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1000,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 216279209,
+              "choice": 0,
+              "p": 0.4696684057933649
+            },
+            "adapter": {
+              "ns": 177153667,
+              "choice": 1,
+              "p": 0.5361289877974635
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            364,
+            5
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215482333,
+              "choice": 0,
+              "p": 0.48760695018751904
+            },
+            "adapter": {
+              "ns": 177395417,
+              "choice": 0,
+              "p": 0.49330967015469207
+            },
+            "direct": {
+              "ns": 2916,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            227,
+            27
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1083,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 216230458,
+              "choice": 1,
+              "p": 0.5117523528631012
+            },
+            "adapter": {
+              "ns": 180817083,
+              "choice": 1,
+              "p": 0.5030786906396484
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            607,
+            13
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2875,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 180551125,
+              "choice": 0,
+              "p": 0.47932690841221903
+            },
+            "text": {
+              "ns": 215645708,
+              "choice": 0,
+              "p": 0.48036273864519163
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 0,
+      "group": [
+        "sharedReversed",
+        2
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            2,
+            512,
+            51
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 779970709,
+              "choice": 0,
+              "p": 0.47817963680173864
+            },
+            "adapter": {
+              "ns": 621228167,
+              "choice": 0,
+              "p": 0.4596221823204739
+            },
+            "direct": {
+              "ns": 3917,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            121,
+            377
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 182749875,
+              "choice": 1,
+              "p": 0.5003305597026605
+            },
+            "direct": {
+              "ns": 3083,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 216899083,
+              "choice": 1,
+              "p": 0.5049486370538663
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            47,
+            224
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3209,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177416417,
+              "choice": 0,
+              "p": 0.4956930305124679
+            },
+            "text": {
+              "ns": 215784333,
+              "choice": 0,
+              "p": 0.462500658940256
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            385,
+            118
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 177683500,
+              "choice": 0,
+              "p": 0.47028758432502504
+            },
+            "direct": {
+              "ns": 3792,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 215605750,
+              "choice": 0,
+              "p": 0.47084966619612695
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            38,
+            359
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 178400500,
+              "choice": 1,
+              "p": 0.5041745400311146
+            },
+            "text": {
+              "ns": 216257917,
+              "choice": 0,
+              "p": 0.4790465303984302
+            },
+            "direct": {
+              "ns": 2708,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            365,
+            72
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 218195709,
+              "choice": 0,
+              "p": 0.42089147156813755
+            },
+            "direct": {
+              "ns": 2916,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177662375,
+              "choice": 0,
+              "p": 0.46873568983161923
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            15,
+            715
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 216759708,
+              "choice": 0,
+              "p": 0.49675372804188567
+            },
+            "direct": {
+              "ns": 3417,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178258916,
+              "choice": 1,
+              "p": 0.5265249471527915
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            15,
+            715
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3500,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 215067250,
+              "choice": 0,
+              "p": 0.49675372804188567
+            },
+            "adapter": {
+              "ns": 179451875,
+              "choice": 1,
+              "p": 0.5265249471527915
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "group": [
+        "nominal",
+        2
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            2,
+            0,
+            593
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 614211250,
+              "choice": 1,
+              "p": 0.5202738390696939
+            },
+            "direct": {
+              "ns": 3375,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 780292834,
+              "choice": 1,
+              "p": 0.5693885612334189
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            15,
+            575
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215291000,
+              "choice": 0,
+              "p": 0.4730168348209069
+            },
+            "direct": {
+              "ns": 2917,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178297166,
+              "choice": 1,
+              "p": 0.5183062513852232
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            407,
+            0
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 182963333,
+              "choice": 0,
+              "p": 0.46232059715601975
+            },
+            "text": {
+              "ns": 216380083,
+              "choice": 1,
+              "p": 0.5067042634181868
+            },
+            "direct": {
+              "ns": 3542,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            0,
+            593
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1125,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 216595042,
+              "choice": 1,
+              "p": 0.5693885612334189
+            },
+            "adapter": {
+              "ns": 177257375,
+              "choice": 1,
+              "p": 0.5202738390696939
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            1,
+            935
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3375,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 217108000,
+              "choice": 1,
+              "p": 0.5340189591287142
+            },
+            "adapter": {
+              "ns": 178371458,
+              "choice": 1,
+              "p": 0.5402750239930061
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            18,
+            483
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3458,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 214993542,
+              "choice": 0,
+              "p": 0.46496074146737226
+            },
+            "adapter": {
+              "ns": 177545791,
+              "choice": 1,
+              "p": 0.5126872101454103
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            923,
+            2
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 217495917,
+              "choice": 1,
+              "p": 0.5193353689041121
+            },
+            "direct": {
+              "ns": 3458,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177982125,
+              "choice": 0,
+              "p": 0.43609972434137595
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            407,
+            0
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215235167,
+              "choice": 1,
+              "p": 0.5067042634181868
+            },
+            "adapter": {
+              "ns": 177956750,
+              "choice": 0,
+              "p": 0.46232059715601975
+            },
+            "direct": {
+              "ns": 3542,
+              "choice": 0,
+              "p": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "group": [
+        "sharedReversed",
+        2
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            2,
+            512,
+            51
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 615137583,
+              "choice": 0,
+              "p": 0.4596221823204739
+            },
+            "text": {
+              "ns": 807565583,
+              "choice": 0,
+              "p": 0.47817963680173864
+            },
+            "direct": {
+              "ns": 3625,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            121,
+            377
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1208,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 219511875,
+              "choice": 1,
+              "p": 0.5049486370538663
+            },
+            "adapter": {
+              "ns": 177737875,
+              "choice": 1,
+              "p": 0.5003305597026605
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            47,
+            224
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 178047500,
+              "choice": 0,
+              "p": 0.4956930305124679
+            },
+            "direct": {
+              "ns": 3000,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 217773792,
+              "choice": 0,
+              "p": 0.462500658940256
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            385,
+            118
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3791,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177622417,
+              "choice": 0,
+              "p": 0.47028758432502504
+            },
+            "text": {
+              "ns": 216632875,
+              "choice": 0,
+              "p": 0.47084966619612695
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            38,
+            359
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3209,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 215093375,
+              "choice": 0,
+              "p": 0.4790465303984302
+            },
+            "adapter": {
+              "ns": 177797875,
+              "choice": 1,
+              "p": 0.5041745400311146
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            365,
+            72
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3875,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 179155042,
+              "choice": 0,
+              "p": 0.46873568983161923
+            },
+            "text": {
+              "ns": 215145375,
+              "choice": 0,
+              "p": 0.42089147156813755
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            15,
+            715
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 177593125,
+              "choice": 1,
+              "p": 0.5265249471527915
+            },
+            "direct": {
+              "ns": 3041,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 238441416,
+              "choice": 0,
+              "p": 0.49675372804188567
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            15,
+            715
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 216620500,
+              "choice": 0,
+              "p": 0.49675372804188567
+            },
+            "direct": {
+              "ns": 3833,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178853375,
+              "choice": 1,
+              "p": 0.5265249471527915
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "group": [
+        "sharedReversed",
+        1
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            1,
+            715,
+            15
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 614443250,
+              "choice": 0,
+              "p": 0.47316574453966764
+            },
+            "text": {
+              "ns": 780868542,
+              "choice": 0,
+              "p": 0.4968686564213097
+            },
+            "direct": {
+              "ns": 3583,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            396,
+            134
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 178801083,
+              "choice": 0,
+              "p": 0.4992525430931076
+            },
+            "text": {
+              "ns": 218050542,
+              "choice": 0,
+              "p": 0.47585970703977337
+            },
+            "direct": {
+              "ns": 3792,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            715,
+            15
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 180133000,
+              "choice": 0,
+              "p": 0.47316574453966764
+            },
+            "text": {
+              "ns": 218428000,
+              "choice": 0,
+              "p": 0.4968686564213097
+            },
+            "direct": {
+              "ns": 3333,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            19,
+            650
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 180165583,
+              "choice": 1,
+              "p": 0.5547040286959988
+            },
+            "direct": {
+              "ns": 3500,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 216013292,
+              "choice": 0,
+              "p": 0.48196437660352986
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            715,
+            15
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2833,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 185318917,
+              "choice": 0,
+              "p": 0.47316574453966764
+            },
+            "text": {
+              "ns": 216064583,
+              "choice": 0,
+              "p": 0.4968686564213097
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            51,
+            512
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 216285417,
+              "choice": 1,
+              "p": 0.5025074664892422
+            },
+            "direct": {
+              "ns": 6958,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178312042,
+              "choice": 1,
+              "p": 0.5441515805735588
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            338,
+            161
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 177029083,
+              "choice": 1,
+              "p": 0.5044498930005047
+            },
+            "text": {
+              "ns": 217081584,
+              "choice": 1,
+              "p": 0.5022708795014337
+            },
+            "direct": {
+              "ns": 3417,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            404,
+            17
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 177408000,
+              "choice": 0,
+              "p": 0.4916193484761226
+            },
+            "direct": {
+              "ns": 2917,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 216072042,
+              "choice": 0,
+              "p": 0.49017208086168945
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "group": [
+        "nominal",
+        1
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            1,
+            297,
+            203
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 785520000,
+              "choice": 1,
+              "p": 0.5083921012709519
+            },
+            "adapter": {
+              "ns": 622766875,
+              "choice": 1,
+              "p": 0.5095573891265215
+            },
+            "direct": {
+              "ns": 3208,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            0,
+            501
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1333,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 179187041,
+              "choice": 1,
+              "p": 0.546760429009176
+            },
+            "text": {
+              "ns": 216301334,
+              "choice": 1,
+              "p": 0.5632179260984352
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            0,
+            407
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3166,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 215087583,
+              "choice": 1,
+              "p": 0.5954131468462238
+            },
+            "adapter": {
+              "ns": 177867250,
+              "choice": 1,
+              "p": 0.5409519971196447
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            5,
+            496
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 214973750,
+              "choice": 0,
+              "p": 0.4837526882897197
+            },
+            "direct": {
+              "ns": 2958,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177835042,
+              "choice": 1,
+              "p": 0.5461302897634402
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            35,
+            56
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 178344500,
+              "choice": 1,
+              "p": 0.5221503142035709
+            },
+            "text": {
+              "ns": 215933917,
+              "choice": 0,
+              "p": 0.47879157218756313
+            },
+            "direct": {
+              "ns": 2916,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            407,
+            0
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 216693625,
+              "choice": 1,
+              "p": 0.5403654755420735
+            },
+            "direct": {
+              "ns": 2584,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 176498917,
+              "choice": 0,
+              "p": 0.4904011983113335
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            36,
+            27
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3375,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177682708,
+              "choice": 1,
+              "p": 0.5212022400790928
+            },
+            "text": {
+              "ns": 215704708,
+              "choice": 0,
+              "p": 0.4563600824303761
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            463,
+            30
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215166917,
+              "choice": 0,
+              "p": 0.46032627690263905
+            },
+            "adapter": {
+              "ns": 177706458,
+              "choice": 0,
+              "p": 0.48886292764086775
+            },
+            "direct": {
+              "ns": 2875,
+              "choice": 0,
+              "p": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "group": [
+        "reversedMixed",
+        2
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            2,
+            354,
+            22
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1167,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 619892375,
+              "choice": 0,
+              "p": 0.4664636582720689
+            },
+            "text": {
+              "ns": 782574167,
+              "choice": 0,
+              "p": 0.4558066783055903
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            252,
+            248
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 4125,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 216497792,
+              "choice": 0,
+              "p": 0.4868154559287529
+            },
+            "adapter": {
+              "ns": 180198375,
+              "choice": 0,
+              "p": 0.48522690705911853
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            547,
+            50
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3792,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 215596083,
+              "choice": 0,
+              "p": 0.4601178052845178
+            },
+            "adapter": {
+              "ns": 177565625,
+              "choice": 0,
+              "p": 0.45771769401034634
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            3,
+            628
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3250,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177696125,
+              "choice": 1,
+              "p": 0.5221599721931426
+            },
+            "text": {
+              "ns": 217332125,
+              "choice": 0,
+              "p": 0.4967470806517096
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            90,
+            32
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215943042,
+              "choice": 0,
+              "p": 0.44649895410582346
+            },
+            "direct": {
+              "ns": 3125,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177513167,
+              "choice": 0,
+              "p": 0.4858860327966231
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            737,
+            8
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 178576708,
+              "choice": 0,
+              "p": 0.44557523976552127
+            },
+            "direct": {
+              "ns": 3458,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 216166042,
+              "choice": 1,
+              "p": 0.5019026144268456
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            611,
+            13
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3833,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177875500,
+              "choice": 0,
+              "p": 0.4523014031156744
+            },
+            "text": {
+              "ns": 218963791,
+              "choice": 1,
+              "p": 0.5087194124387534
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            23,
+            357
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 178941166,
+              "choice": 1,
+              "p": 0.5049504047290333
+            },
+            "text": {
+              "ns": 216206042,
+              "choice": 0,
+              "p": 0.4431752766467973
+            },
+            "direct": {
+              "ns": 3000,
+              "choice": 1,
+              "p": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "group": [
+        "reversedMixed",
+        0
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            0,
+            737,
+            8
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 651012375,
+              "choice": 1,
+              "p": 0.5349898262662054
+            },
+            "adapter": {
+              "ns": 540383666,
+              "choice": 0,
+              "p": 0.45993128165788877
+            },
+            "direct": {
+              "ns": 7375,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            3,
+            628
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 171426166,
+              "choice": 1,
+              "p": 0.5360253002141513
+            },
+            "text": {
+              "ns": 178283417,
+              "choice": 1,
+              "p": 0.5581978590945461
+            },
+            "direct": {
+              "ns": 3417,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            610,
+            13
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 168733416,
+              "choice": 0,
+              "p": 0.4668491283541975
+            },
+            "text": {
+              "ns": 177298459,
+              "choice": 1,
+              "p": 0.5022143448064135
+            },
+            "direct": {
+              "ns": 2625,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            874,
+            3
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 168947875,
+              "choice": 0,
+              "p": 0.4526921324450458
+            },
+            "text": {
+              "ns": 178850625,
+              "choice": 1,
+              "p": 0.5724581791851232
+            },
+            "direct": {
+              "ns": 2292,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            13,
+            611
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 958,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 178785792,
+              "choice": 1,
+              "p": 0.5615141765347328
+            },
+            "adapter": {
+              "ns": 180376083,
+              "choice": 1,
+              "p": 0.5344545365149566
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            87,
+            317
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2292,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 172879833,
+              "choice": 1,
+              "p": 0.5132087561211556
+            },
+            "text": {
+              "ns": 179468291,
+              "choice": 1,
+              "p": 0.5049417908290242
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            610,
+            13
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 178037167,
+              "choice": 1,
+              "p": 0.5022143448064135
+            },
+            "adapter": {
+              "ns": 170484625,
+              "choice": 0,
+              "p": 0.4668491283541975
+            },
+            "direct": {
+              "ns": 3375,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            354,
+            22
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 833,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 176679042,
+              "choice": 0,
+              "p": 0.45695432660377006
+            },
+            "adapter": {
+              "ns": 170687167,
+              "choice": 0,
+              "p": 0.4811852185952733
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "group": [
+        "nominal",
+        0
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            0,
+            407,
+            0
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3250,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 718826458,
+              "choice": 1,
+              "p": 0.537121999419592
+            },
+            "adapter": {
+              "ns": 587369083,
+              "choice": 0,
+              "p": 0.4770368714110945
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            0,
+            501
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 178499792,
+              "choice": 1,
+              "p": 0.6173588115131399
+            },
+            "adapter": {
+              "ns": 171214291,
+              "choice": 1,
+              "p": 0.5289438800407621
+            },
+            "direct": {
+              "ns": 3333,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            923,
+            2
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 177709334,
+              "choice": 1,
+              "p": 0.5465078568626225
+            },
+            "direct": {
+              "ns": 3791,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 169889500,
+              "choice": 0,
+              "p": 0.4501960048489141
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            499,
+            0
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2875,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 177870750,
+              "choice": 1,
+              "p": 0.5340137491821799
+            },
+            "adapter": {
+              "ns": 170831084,
+              "choice": 0,
+              "p": 0.4720717058858708
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            22,
+            387
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 176513916,
+              "choice": 0,
+              "p": 0.4624855191841223
+            },
+            "direct": {
+              "ns": 3250,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 169315500,
+              "choice": 1,
+              "p": 0.5210559868276704
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            39,
+            36
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 178299167,
+              "choice": 0,
+              "p": 0.3799404421101217
+            },
+            "adapter": {
+              "ns": 169612042,
+              "choice": 0,
+              "p": 0.4998082161043761
+            },
+            "direct": {
+              "ns": 2833,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            0,
+            499
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 959,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 168896166,
+              "choice": 1,
+              "p": 0.5288305064173663
+            },
+            "text": {
+              "ns": 177311709,
+              "choice": 1,
+              "p": 0.5987867064479774
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            906,
+            2
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3083,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 177100584,
+              "choice": 1,
+              "p": 0.5733322446856648
+            },
+            "adapter": {
+              "ns": 169527584,
+              "choice": 0,
+              "p": 0.45103738381566727
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "group": [
+        "reversedMixed",
+        1
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            1,
+            23,
+            350
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 615105083,
+              "choice": 1,
+              "p": 0.5359420078152213
+            },
+            "text": {
+              "ns": 781374666,
+              "choice": 0,
+              "p": 0.4578844785876322
+            },
+            "direct": {
+              "ns": 3500,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            353,
+            23
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 177859625,
+              "choice": 0,
+              "p": 0.49507837009614647
+            },
+            "direct": {
+              "ns": 3166,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 216041333,
+              "choice": 0,
+              "p": 0.4533501609548943
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            353,
+            23
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215218084,
+              "choice": 0,
+              "p": 0.4533501609548943
+            },
+            "adapter": {
+              "ns": 178441459,
+              "choice": 0,
+              "p": 0.49507837009614647
+            },
+            "direct": {
+              "ns": 3708,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            874,
+            3
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 176901709,
+              "choice": 0,
+              "p": 0.46344446524597
+            },
+            "text": {
+              "ns": 216857750,
+              "choice": 1,
+              "p": 0.5542113778767996
+            },
+            "direct": {
+              "ns": 2500,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            23,
+            353
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 958,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177917042,
+              "choice": 1,
+              "p": 0.5361289877974635
+            },
+            "text": {
+              "ns": 219298666,
+              "choice": 0,
+              "p": 0.4696684057933649
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            364,
+            5
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 177806167,
+              "choice": 0,
+              "p": 0.49330967015469207
+            },
+            "direct": {
+              "ns": 2916,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 216814333,
+              "choice": 0,
+              "p": 0.48760695018751904
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            227,
+            27
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2833,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 177570708,
+              "choice": 1,
+              "p": 0.5030786906396484
+            },
+            "text": {
+              "ns": 222053916,
+              "choice": 1,
+              "p": 0.5117523528631012
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            607,
+            13
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 216545875,
+              "choice": 0,
+              "p": 0.48036273864519163
+            },
+            "adapter": {
+              "ns": 178981042,
+              "choice": 0,
+              "p": 0.47932690841221903
+            },
+            "direct": {
+              "ns": 3250,
+              "choice": 0,
+              "p": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "group": [
+        "sharedReversed",
+        0
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            0,
+            567,
+            12
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1000,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 651513125,
+              "choice": 0,
+              "p": 0.48414690560388335
+            },
+            "adapter": {
+              "ns": 536633542,
+              "choice": 0,
+              "p": 0.4690835409625662
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            47,
+            224
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 170307250,
+              "choice": 1,
+              "p": 0.5101823955775975
+            },
+            "text": {
+              "ns": 178413709,
+              "choice": 0,
+              "p": 0.44530468875584533
+            },
+            "direct": {
+              "ns": 3125,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            188,
+            282
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1208,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 176624584,
+              "choice": 1,
+              "p": 0.5225858992662527
+            },
+            "adapter": {
+              "ns": 170677459,
+              "choice": 1,
+              "p": 0.5053632014318112
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            567,
+            12
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3667,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 169946500,
+              "choice": 0,
+              "p": 0.4690835409625662
+            },
+            "text": {
+              "ns": 177442292,
+              "choice": 0,
+              "p": 0.48414690560388335
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            365,
+            72
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3334,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 169533709,
+              "choice": 0,
+              "p": 0.4834183715141504
+            },
+            "text": {
+              "ns": 176789709,
+              "choice": 0,
+              "p": 0.44306553712587604
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            396,
+            134
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 169609375,
+              "choice": 0,
+              "p": 0.48521312015936235
+            },
+            "text": {
+              "ns": 177896417,
+              "choice": 1,
+              "p": 0.5167718310851012
+            },
+            "direct": {
+              "ns": 3000,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            188,
+            282
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 168900125,
+              "choice": 1,
+              "p": 0.5053632014318112
+            },
+            "text": {
+              "ns": 177487875,
+              "choice": 1,
+              "p": 0.5225858992662527
+            },
+            "direct": {
+              "ns": 2750,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            715,
+            15
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 168976000,
+              "choice": 0,
+              "p": 0.4614525575979874
+            },
+            "direct": {
+              "ns": 3292,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 177631042,
+              "choice": 1,
+              "p": 0.5328346438211076
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "group": [
+        "reversedMixed",
+        0
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            0,
+            737,
+            8
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 652834542,
+              "choice": 1,
+              "p": 0.5349898262662054
+            },
+            "adapter": {
+              "ns": 538877417,
+              "choice": 0,
+              "p": 0.45993128165788877
+            },
+            "direct": {
+              "ns": 2584,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            3,
+            628
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 170921375,
+              "choice": 1,
+              "p": 0.5360253002141513
+            },
+            "text": {
+              "ns": 177562541,
+              "choice": 1,
+              "p": 0.5581978590945461
+            },
+            "direct": {
+              "ns": 2834,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            610,
+            13
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1250,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 177162375,
+              "choice": 1,
+              "p": 0.5022143448064135
+            },
+            "adapter": {
+              "ns": 169127917,
+              "choice": 0,
+              "p": 0.4668491283541975
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            874,
+            3
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 169291959,
+              "choice": 0,
+              "p": 0.4526921324450458
+            },
+            "text": {
+              "ns": 182082792,
+              "choice": 1,
+              "p": 0.5724581791851232
+            },
+            "direct": {
+              "ns": 2959,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            13,
+            611
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 178652458,
+              "choice": 1,
+              "p": 0.5615141765347328
+            },
+            "direct": {
+              "ns": 2542,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 169363458,
+              "choice": 1,
+              "p": 0.5344545365149566
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            87,
+            317
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 480079125,
+              "choice": 1,
+              "p": 0.5132087561211556
+            },
+            "text": {
+              "ns": 267643500,
+              "choice": 1,
+              "p": 0.5049417908290242
+            },
+            "direct": {
+              "ns": 3291,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            610,
+            13
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 178263791,
+              "choice": 1,
+              "p": 0.5022143448064135
+            },
+            "direct": {
+              "ns": 3042,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 172096625,
+              "choice": 0,
+              "p": 0.4668491283541975
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            354,
+            22
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 189386333,
+              "choice": 0,
+              "p": 0.45695432660377006
+            },
+            "adapter": {
+              "ns": 170601209,
+              "choice": 0,
+              "p": 0.4811852185952733
+            },
+            "direct": {
+              "ns": 3584,
+              "choice": 0,
+              "p": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "group": [
+        "sharedReversed",
+        0
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            0,
+            567,
+            12
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 917,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 552242042,
+              "choice": 0,
+              "p": 0.4690835409625662
+            },
+            "text": {
+              "ns": 652250833,
+              "choice": 0,
+              "p": 0.48414690560388335
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            47,
+            224
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 178077875,
+              "choice": 0,
+              "p": 0.44530468875584533
+            },
+            "direct": {
+              "ns": 3375,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 169753125,
+              "choice": 1,
+              "p": 0.5101823955775975
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            188,
+            282
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 173275708,
+              "choice": 1,
+              "p": 0.5053632014318112
+            },
+            "text": {
+              "ns": 178605166,
+              "choice": 1,
+              "p": 0.5225858992662527
+            },
+            "direct": {
+              "ns": 3083,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            567,
+            12
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 169165458,
+              "choice": 0,
+              "p": 0.4690835409625662
+            },
+            "text": {
+              "ns": 177577459,
+              "choice": 0,
+              "p": 0.48414690560388335
+            },
+            "direct": {
+              "ns": 2709,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            365,
+            72
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 177450375,
+              "choice": 0,
+              "p": 0.44306553712587604
+            },
+            "adapter": {
+              "ns": 171360375,
+              "choice": 0,
+              "p": 0.4834183715141504
+            },
+            "direct": {
+              "ns": 2666,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            396,
+            134
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 667,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 170594250,
+              "choice": 0,
+              "p": 0.48521312015936235
+            },
+            "text": {
+              "ns": 177815042,
+              "choice": 1,
+              "p": 0.5167718310851012
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            188,
+            282
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3208,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 177979500,
+              "choice": 1,
+              "p": 0.5225858992662527
+            },
+            "adapter": {
+              "ns": 170387500,
+              "choice": 1,
+              "p": 0.5053632014318112
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            715,
+            15
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 169019958,
+              "choice": 0,
+              "p": 0.4614525575979874
+            },
+            "direct": {
+              "ns": 2625,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 177701083,
+              "choice": 1,
+              "p": 0.5328346438211076
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "group": [
+        "sharedReversed",
+        1
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            1,
+            715,
+            15
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 7500,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 614823917,
+              "choice": 0,
+              "p": 0.47316574453966764
+            },
+            "text": {
+              "ns": 782370291,
+              "choice": 0,
+              "p": 0.4968686564213097
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            396,
+            134
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215724250,
+              "choice": 0,
+              "p": 0.47585970703977337
+            },
+            "direct": {
+              "ns": 2833,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178439291,
+              "choice": 0,
+              "p": 0.4992525430931076
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            715,
+            15
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2333,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 214887916,
+              "choice": 0,
+              "p": 0.4968686564213097
+            },
+            "adapter": {
+              "ns": 177723583,
+              "choice": 0,
+              "p": 0.47316574453966764
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            19,
+            650
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2583,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 176728833,
+              "choice": 1,
+              "p": 0.5547040286959988
+            },
+            "text": {
+              "ns": 216283792,
+              "choice": 0,
+              "p": 0.48196437660352986
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            715,
+            15
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 180562750,
+              "choice": 0,
+              "p": 0.47316574453966764
+            },
+            "direct": {
+              "ns": 3375,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 215672625,
+              "choice": 0,
+              "p": 0.4968686564213097
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            51,
+            512
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3250,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 216307625,
+              "choice": 1,
+              "p": 0.5025074664892422
+            },
+            "adapter": {
+              "ns": 184758292,
+              "choice": 1,
+              "p": 0.5441515805735588
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            338,
+            161
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3042,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 179282667,
+              "choice": 1,
+              "p": 0.5044498930005047
+            },
+            "text": {
+              "ns": 215646833,
+              "choice": 1,
+              "p": 0.5022708795014337
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            404,
+            17
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 177505167,
+              "choice": 0,
+              "p": 0.4916193484761226
+            },
+            "text": {
+              "ns": 216172375,
+              "choice": 0,
+              "p": 0.49017208086168945
+            },
+            "direct": {
+              "ns": 3417,
+              "choice": 0,
+              "p": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "group": [
+        "sharedReversed",
+        2
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            2,
+            512,
+            51
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 786868375,
+              "choice": 0,
+              "p": 0.47817963680173864
+            },
+            "adapter": {
+              "ns": 615983959,
+              "choice": 0,
+              "p": 0.4596221823204739
+            },
+            "direct": {
+              "ns": 3500,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            121,
+            377
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1167,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 216085458,
+              "choice": 1,
+              "p": 0.5049486370538663
+            },
+            "adapter": {
+              "ns": 178354041,
+              "choice": 1,
+              "p": 0.5003305597026605
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            47,
+            224
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3208,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 215588750,
+              "choice": 0,
+              "p": 0.462500658940256
+            },
+            "adapter": {
+              "ns": 179432625,
+              "choice": 0,
+              "p": 0.4956930305124679
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            385,
+            118
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215543750,
+              "choice": 0,
+              "p": 0.47084966619612695
+            },
+            "direct": {
+              "ns": 3000,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 179646875,
+              "choice": 0,
+              "p": 0.47028758432502504
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            38,
+            359
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 216717250,
+              "choice": 0,
+              "p": 0.4790465303984302
+            },
+            "adapter": {
+              "ns": 178557916,
+              "choice": 1,
+              "p": 0.5041745400311146
+            },
+            "direct": {
+              "ns": 3500,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            365,
+            72
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 178396250,
+              "choice": 0,
+              "p": 0.46873568983161923
+            },
+            "text": {
+              "ns": 215344792,
+              "choice": 0,
+              "p": 0.42089147156813755
+            },
+            "direct": {
+              "ns": 3250,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            15,
+            715
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1125,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 176541334,
+              "choice": 1,
+              "p": 0.5265249471527915
+            },
+            "text": {
+              "ns": 215932250,
+              "choice": 0,
+              "p": 0.49675372804188567
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            15,
+            715
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 176480000,
+              "choice": 1,
+              "p": 0.5265249471527915
+            },
+            "text": {
+              "ns": 216786875,
+              "choice": 0,
+              "p": 0.49675372804188567
+            },
+            "direct": {
+              "ns": 2667,
+              "choice": 1,
+              "p": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "group": [
+        "reversedMixed",
+        2
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            2,
+            354,
+            22
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 782575459,
+              "choice": 0,
+              "p": 0.4558066783055903
+            },
+            "direct": {
+              "ns": 3250,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 615330833,
+              "choice": 0,
+              "p": 0.4664636582720689
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            252,
+            248
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 177971709,
+              "choice": 0,
+              "p": 0.48522690705911853
+            },
+            "direct": {
+              "ns": 2750,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 216493667,
+              "choice": 0,
+              "p": 0.4868154559287529
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            547,
+            50
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 177081708,
+              "choice": 0,
+              "p": 0.45771769401034634
+            },
+            "text": {
+              "ns": 216218000,
+              "choice": 0,
+              "p": 0.4601178052845178
+            },
+            "direct": {
+              "ns": 2917,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            3,
+            628
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 177361292,
+              "choice": 1,
+              "p": 0.5221599721931426
+            },
+            "text": {
+              "ns": 216984417,
+              "choice": 0,
+              "p": 0.4967470806517096
+            },
+            "direct": {
+              "ns": 3625,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            90,
+            32
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1125,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 215855792,
+              "choice": 0,
+              "p": 0.44649895410582346
+            },
+            "adapter": {
+              "ns": 177244042,
+              "choice": 0,
+              "p": 0.4858860327966231
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            737,
+            8
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 178316750,
+              "choice": 0,
+              "p": 0.44557523976552127
+            },
+            "direct": {
+              "ns": 3125,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 216491708,
+              "choice": 1,
+              "p": 0.5019026144268456
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            611,
+            13
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 6625,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 215033333,
+              "choice": 1,
+              "p": 0.5087194124387534
+            },
+            "adapter": {
+              "ns": 179179042,
+              "choice": 0,
+              "p": 0.4523014031156744
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            23,
+            357
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2750,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178231166,
+              "choice": 1,
+              "p": 0.5049504047290333
+            },
+            "text": {
+              "ns": 216219583,
+              "choice": 0,
+              "p": 0.4431752766467973
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "group": [
+        "nominal",
+        0
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            0,
+            407,
+            0
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3625,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 659451834,
+              "choice": 1,
+              "p": 0.537121999419592
+            },
+            "adapter": {
+              "ns": 538835458,
+              "choice": 0,
+              "p": 0.4770368714110945
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            0,
+            501
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3291,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 178492667,
+              "choice": 1,
+              "p": 0.6173588115131399
+            },
+            "adapter": {
+              "ns": 170152958,
+              "choice": 1,
+              "p": 0.5289438800407621
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            923,
+            2
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2916,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 169766209,
+              "choice": 0,
+              "p": 0.4501960048489141
+            },
+            "text": {
+              "ns": 177883542,
+              "choice": 1,
+              "p": 0.5465078568626225
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            499,
+            0
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 169572875,
+              "choice": 0,
+              "p": 0.4720717058858708
+            },
+            "direct": {
+              "ns": 2917,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 177619209,
+              "choice": 1,
+              "p": 0.5340137491821799
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            22,
+            387
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 171145541,
+              "choice": 1,
+              "p": 0.5210559868276704
+            },
+            "text": {
+              "ns": 177733875,
+              "choice": 0,
+              "p": 0.4624855191841223
+            },
+            "direct": {
+              "ns": 2625,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            39,
+            36
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 875,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 177949250,
+              "choice": 0,
+              "p": 0.3799404421101217
+            },
+            "adapter": {
+              "ns": 169814000,
+              "choice": 0,
+              "p": 0.4998082161043761
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            0,
+            499
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 170808834,
+              "choice": 1,
+              "p": 0.5288305064173663
+            },
+            "text": {
+              "ns": 178405208,
+              "choice": 1,
+              "p": 0.5987867064479774
+            },
+            "direct": {
+              "ns": 2542,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            0,
+            906,
+            2
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1125,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 170571333,
+              "choice": 0,
+              "p": 0.45103738381566727
+            },
+            "text": {
+              "ns": 177184792,
+              "choice": 1,
+              "p": 0.5733322446856648
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "group": [
+        "nominal",
+        1
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            1,
+            297,
+            203
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 783153458,
+              "choice": 1,
+              "p": 0.5083921012709519
+            },
+            "adapter": {
+              "ns": 614375292,
+              "choice": 1,
+              "p": 0.5095573891265215
+            },
+            "direct": {
+              "ns": 2417,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            0,
+            501
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 178279750,
+              "choice": 1,
+              "p": 0.546760429009176
+            },
+            "text": {
+              "ns": 215739041,
+              "choice": 1,
+              "p": 0.5632179260984352
+            },
+            "direct": {
+              "ns": 2500,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            0,
+            407
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215464583,
+              "choice": 1,
+              "p": 0.5954131468462238
+            },
+            "direct": {
+              "ns": 3458,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178978167,
+              "choice": 1,
+              "p": 0.5409519971196447
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            5,
+            496
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2167,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 221694416,
+              "choice": 0,
+              "p": 0.4837526882897197
+            },
+            "adapter": {
+              "ns": 177428459,
+              "choice": 1,
+              "p": 0.5461302897634402
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            35,
+            56
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 216075417,
+              "choice": 0,
+              "p": 0.47879157218756313
+            },
+            "adapter": {
+              "ns": 177339375,
+              "choice": 1,
+              "p": 0.5221503142035709
+            },
+            "direct": {
+              "ns": 3125,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            407,
+            0
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 216162000,
+              "choice": 1,
+              "p": 0.5403654755420735
+            },
+            "adapter": {
+              "ns": 178292875,
+              "choice": 0,
+              "p": 0.4904011983113335
+            },
+            "direct": {
+              "ns": 3250,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            36,
+            27
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215096042,
+              "choice": 0,
+              "p": 0.4563600824303761
+            },
+            "adapter": {
+              "ns": 177656042,
+              "choice": 1,
+              "p": 0.5212022400790928
+            },
+            "direct": {
+              "ns": 6708,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            463,
+            30
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215599125,
+              "choice": 0,
+              "p": 0.46032627690263905
+            },
+            "adapter": {
+              "ns": 180324625,
+              "choice": 0,
+              "p": 0.48886292764086775
+            },
+            "direct": {
+              "ns": 3000,
+              "choice": 0,
+              "p": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "group": [
+        "nominal",
+        2
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            2,
+            0,
+            593
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 1208,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 781815750,
+              "choice": 1,
+              "p": 0.5693885612334189
+            },
+            "adapter": {
+              "ns": 613108042,
+              "choice": 1,
+              "p": 0.5202738390696939
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            15,
+            575
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 215314291,
+              "choice": 0,
+              "p": 0.4730168348209069
+            },
+            "direct": {
+              "ns": 3666,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 188046750,
+              "choice": 1,
+              "p": 0.5183062513852232
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            407,
+            0
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 178261167,
+              "choice": 0,
+              "p": 0.46232059715601975
+            },
+            "text": {
+              "ns": 215837042,
+              "choice": 1,
+              "p": 0.5067042634181868
+            },
+            "direct": {
+              "ns": 3542,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            0,
+            593
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 198445667,
+              "choice": 1,
+              "p": 0.5202738390696939
+            },
+            "direct": {
+              "ns": 4084,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 228982375,
+              "choice": 1,
+              "p": 0.5693885612334189
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            1,
+            935
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 4500,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178966834,
+              "choice": 1,
+              "p": 0.5402750239930061
+            },
+            "text": {
+              "ns": 217035334,
+              "choice": 1,
+              "p": 0.5340189591287142
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            18,
+            483
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 216426000,
+              "choice": 0,
+              "p": 0.46496074146737226
+            },
+            "direct": {
+              "ns": 3459,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178663792,
+              "choice": 1,
+              "p": 0.5126872101454103
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            923,
+            2
+          ],
+          "order": [
+            "text",
+            "adapter",
+            "direct"
+          ],
+          "methods": {
+            "text": {
+              "ns": 216084417,
+              "choice": 1,
+              "p": 0.5193353689041121
+            },
+            "adapter": {
+              "ns": 177796042,
+              "choice": 0,
+              "p": 0.43609972434137595
+            },
+            "direct": {
+              "ns": 3375,
+              "choice": 0,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            2,
+            407,
+            0
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 216566958,
+              "choice": 1,
+              "p": 0.5067042634181868
+            },
+            "direct": {
+              "ns": 3333,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178714333,
+              "choice": 0,
+              "p": 0.46232059715601975
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "group": [
+        "reversedMixed",
+        1
+      ],
+      "requests": [
+        {
+          "key": [
+            "prospective",
+            1,
+            23,
+            350
+          ],
+          "order": [
+            "direct",
+            "adapter",
+            "text"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2709,
+              "choice": 1,
+              "p": null
+            },
+            "adapter": {
+              "ns": 614865208,
+              "choice": 1,
+              "p": 0.5359420078152213
+            },
+            "text": {
+              "ns": 782257584,
+              "choice": 0,
+              "p": 0.4578844785876322
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            353,
+            23
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3250,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 214655208,
+              "choice": 0,
+              "p": 0.4533501609548943
+            },
+            "adapter": {
+              "ns": 177956708,
+              "choice": 0,
+              "p": 0.49507837009614647
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            353,
+            23
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3541,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 215686833,
+              "choice": 0,
+              "p": 0.4533501609548943
+            },
+            "adapter": {
+              "ns": 178637000,
+              "choice": 0,
+              "p": 0.49507837009614647
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            874,
+            3
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 2833,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 218345125,
+              "choice": 1,
+              "p": 0.5542113778767996
+            },
+            "adapter": {
+              "ns": 178355666,
+              "choice": 0,
+              "p": 0.46344446524597
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            23,
+            353
+          ],
+          "order": [
+            "adapter",
+            "text",
+            "direct"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 176965000,
+              "choice": 1,
+              "p": 0.5361289877974635
+            },
+            "text": {
+              "ns": 215413417,
+              "choice": 0,
+              "p": 0.4696684057933649
+            },
+            "direct": {
+              "ns": 2916,
+              "choice": 1,
+              "p": null
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            364,
+            5
+          ],
+          "order": [
+            "adapter",
+            "direct",
+            "text"
+          ],
+          "methods": {
+            "adapter": {
+              "ns": 177847750,
+              "choice": 0,
+              "p": 0.49330967015469207
+            },
+            "direct": {
+              "ns": 3500,
+              "choice": 0,
+              "p": null
+            },
+            "text": {
+              "ns": 215100708,
+              "choice": 0,
+              "p": 0.48760695018751904
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            227,
+            27
+          ],
+          "order": [
+            "direct",
+            "text",
+            "adapter"
+          ],
+          "methods": {
+            "direct": {
+              "ns": 3292,
+              "choice": 1,
+              "p": null
+            },
+            "text": {
+              "ns": 215308750,
+              "choice": 1,
+              "p": 0.5117523528631012
+            },
+            "adapter": {
+              "ns": 177385791,
+              "choice": 1,
+              "p": 0.5030786906396484
+            }
+          }
+        },
+        {
+          "key": [
+            "prospective",
+            1,
+            607,
+            13
+          ],
+          "order": [
+            "text",
+            "direct",
+            "adapter"
+          ],
+          "methods": {
+            "text": {
+              "ns": 219995500,
+              "choice": 0,
+              "p": 0.48036273864519163
+            },
+            "direct": {
+              "ns": 3333,
+              "choice": 0,
+              "p": null
+            },
+            "adapter": {
+              "ns": 178835125,
+              "choice": 0,
+              "p": 0.47932690841221903
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "scores": {
+    "keepLatency": true,
+    "passesCold": true,
+    "passesWarm": true,
+    "passesBurst": true,
+    "passesWarmP95": true,
+    "passesReadout": true,
+    "timing": {
+      "cold": {
+        "adapter": {
+          "medianMs": 614.635125,
+          "p95Ms": 622.766875
+        },
+        "text": {
+          "medianMs": 781.374666,
+          "p95Ms": 802.328791
+        },
+        "direct": {
+          "medianMs": 0.003417,
+          "p95Ms": 0.0075
+        }
+      },
+      "warm": {
+        "adapter": {
+          "medianMs": 177.662375,
+          "p95Ms": 182.963333
+        },
+        "text": {
+          "medianMs": 215.54375,
+          "p95Ms": 220.918791
+        },
+        "direct": {
+          "medianMs": 0.003084,
+          "p95Ms": 0.004125
+        }
+      },
+      "burst": {
+        "adapter": {
+          "medianMs": 1862.674585,
+          "p95Ms": 1976.255375
+        },
+        "text": {
+          "medianMs": 2295.381834,
+          "p95Ms": 2346.784791
+        },
+        "direct": {
+          "medianMs": 0.023374,
+          "p95Ms": 0.032416
+        }
+      }
+    },
+    "pairedReduction": {
+      "cold": 0.21154325660519824,
+      "warm": 0.17183177188084964,
+      "burst": 0.185760346934829
+    },
+    "choiceDifferences": {
+      "adapter": 0,
+      "text": 0,
+      "direct": 0
+    },
+    "maxProbabilityDelta": {
+      "adapter": 9.99940878709804e-06,
+      "text": 1.2340395707299834e-05
+    }
+  }
+}
