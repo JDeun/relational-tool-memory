@@ -103,5 +103,5 @@ function evaluate({family, mask, readerCalls, cases, calibration}) {
     conditions, staleCalibrationAt128: stale, keep};
 }
 
-console.log(JSON.stringify({run: "063", settingRate, fixedLocal, budgets, families: workerFixtures(true).map(evaluate)},
+console.log(JSON.stringify({run: "063", settingRate, fixedLocal, budgets, families: workerFixtures("worker-calibration").map(evaluate)},
   (_, value) => typeof value === "number" ? Number(value.toPrecision(12)) : value, 2));

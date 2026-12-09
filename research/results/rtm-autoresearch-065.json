@@ -1,0 +1,219 @@
+{
+  "run": "065",
+  "triples": 128,
+  "draws": 512,
+  "auditBudgets": [
+    8,
+    32
+  ],
+  "statesPerAudit": 2,
+  "gridWidth": 20,
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "readerCalls": 568,
+      "stationary": [
+        {
+          "local": 0.0625,
+          "budgets": {
+            "8": {
+              "fixedGroup": 0.1035883759,
+              "brier": {
+                "unlabeled": 0.08051700456,
+                "labels": 0.08047585425,
+                "trace": 0.08044604153
+              },
+              "traceGain": 0.00002981271577,
+              "pairedSE": 0.00001868277753
+            },
+            "32": {
+              "fixedGroup": 0.1035883759,
+              "brier": {
+                "unlabeled": 0.08051700456,
+                "labels": 0.08038715698,
+                "trace": 0.08027422726
+              },
+              "traceGain": 0.0001129297254,
+              "pairedSE": 0.00002537927658
+            }
+          }
+        },
+        {
+          "local": 0.25,
+          "budgets": {
+            "8": {
+              "fixedGroup": 0.202830308,
+              "brier": {
+                "unlabeled": 0.2160793724,
+                "labels": 0.2132093186,
+                "trace": 0.2098323669
+              },
+              "traceGain": 0.00337695172,
+              "pairedSE": 0.0005091673429,
+              "staleAtLow": {
+                "fixedGroup": 0.1035883759,
+                "brier": {
+                  "unlabeled": 0.117016128,
+                  "labels": 0.1148562622,
+                  "trace": 0.1136926533
+                },
+                "traceGain": 0.001163608944,
+                "pairedSE": 0.0006594668117
+              }
+            },
+            "32": {
+              "fixedGroup": 0.202830308,
+              "brier": {
+                "unlabeled": 0.2160793724,
+                "labels": 0.2083730497,
+                "trace": 0.2053581388
+              },
+              "traceGain": 0.00301491091,
+              "pairedSE": 0.0003682048278,
+              "staleAtLow": {
+                "fixedGroup": 0.1035883759,
+                "brier": {
+                  "unlabeled": 0.117016128,
+                  "labels": 0.110958404,
+                  "trace": 0.1081692262
+                },
+                "traceGain": 0.002789177765,
+                "pairedSE": 0.0005549496014
+              }
+            }
+          }
+        },
+        {
+          "local": 0.375,
+          "budgets": {
+            "8": {
+              "fixedGroup": 0.3857756666,
+              "brier": {
+                "unlabeled": 0.3842935447,
+                "labels": 0.3829380323,
+                "trace": 0.376847071
+              },
+              "traceGain": 0.006090961304,
+              "pairedSE": 0.0005132958319
+            },
+            "32": {
+              "fixedGroup": 0.3857756666,
+              "brier": {
+                "unlabeled": 0.3842935447,
+                "labels": 0.3790287292,
+                "trace": 0.3713278093
+              },
+              "traceGain": 0.007700919973,
+              "pairedSE": 0.0004764707194
+            }
+          }
+        }
+      ],
+      "keep": true
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "readerCalls": 568,
+      "stationary": [
+        {
+          "local": 0.0625,
+          "budgets": {
+            "8": {
+              "fixedGroup": 0.1035883759,
+              "brier": {
+                "unlabeled": 0.08051700456,
+                "labels": 0.08047585425,
+                "trace": 0.08044604153
+              },
+              "traceGain": 0.00002981271577,
+              "pairedSE": 0.00001868277753
+            },
+            "32": {
+              "fixedGroup": 0.1035883759,
+              "brier": {
+                "unlabeled": 0.08051700456,
+                "labels": 0.08038715698,
+                "trace": 0.08027422726
+              },
+              "traceGain": 0.0001129297254,
+              "pairedSE": 0.00002537927658
+            }
+          }
+        },
+        {
+          "local": 0.25,
+          "budgets": {
+            "8": {
+              "fixedGroup": 0.202830308,
+              "brier": {
+                "unlabeled": 0.2160793724,
+                "labels": 0.2132093186,
+                "trace": 0.2098323669
+              },
+              "traceGain": 0.00337695172,
+              "pairedSE": 0.0005091673429,
+              "staleAtLow": {
+                "fixedGroup": 0.1035883759,
+                "brier": {
+                  "unlabeled": 0.117016128,
+                  "labels": 0.1148562622,
+                  "trace": 0.1136926533
+                },
+                "traceGain": 0.001163608944,
+                "pairedSE": 0.0006594668117
+              }
+            },
+            "32": {
+              "fixedGroup": 0.202830308,
+              "brier": {
+                "unlabeled": 0.2160793724,
+                "labels": 0.2083730497,
+                "trace": 0.2053581388
+              },
+              "traceGain": 0.00301491091,
+              "pairedSE": 0.0003682048278,
+              "staleAtLow": {
+                "fixedGroup": 0.1035883759,
+                "brier": {
+                  "unlabeled": 0.117016128,
+                  "labels": 0.110958404,
+                  "trace": 0.1081692262
+                },
+                "traceGain": 0.002789177765,
+                "pairedSE": 0.0005549496014
+              }
+            }
+          }
+        },
+        {
+          "local": 0.375,
+          "budgets": {
+            "8": {
+              "fixedGroup": 0.3857756666,
+              "brier": {
+                "unlabeled": 0.3842935447,
+                "labels": 0.3829380323,
+                "trace": 0.376847071
+              },
+              "traceGain": 0.006090961304,
+              "pairedSE": 0.0005132958319
+            },
+            "32": {
+              "fixedGroup": 0.3857756666,
+              "brier": {
+                "unlabeled": 0.3842935447,
+                "labels": 0.3790287292,
+                "trace": 0.3713278093
+              },
+              "traceGain": 0.007700919973,
+              "pairedSE": 0.0004764707194
+            }
+          }
+        }
+      ],
+      "keep": true
+    }
+  ]
+}

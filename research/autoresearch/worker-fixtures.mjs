@@ -3,7 +3,7 @@ import {csvFixtures, scopedCsv} from "./csv-relation.mjs";
 import {fit} from "./model.mjs";
 import {word16Episode, word16Failure} from "./word-codec-fixtures.mjs";
 
-function wordFixtures(withCalibration) {
+function wordFixtures(mode) {
   let readerCalls = 0;
   const read = (...args) => {
     readerCalls++;
@@ -19,14 +19,17 @@ function wordFixtures(withCalibration) {
     const support = jobs(`worker-${i}`, i % 2, 11);
     return {query: 3, support, outcome: read(`worker-${i}-target`, 3, i % 2)};
   });
-  const calibration = withCalibration ? Array.from({length: 8}, (_, i) =>
-    ({query: 3, support: jobs(`worker-cal-${i}`, i % 2, 3)})) : [];
+  const calibration = mode === "worker-settings" ? [] : Array.from({length: 8}, (_, i) => {
+    const id = `worker-cal-${i}`;
+    return {query: 3, support: jobs(id, i % 2, 3),
+      ...(mode === "worker-audits" ? {outcome: read(`${id}-target`, 3, i % 2)} : {})};
+  });
   return {model: fit(training, 64), cases, calibration, readerCalls};
 }
 
-function normalize(family, {model, cases, calibration, readerCalls}, withCalibration) {
-  assert.equal(calibration.length, withCalibration ? 8 : 0);
-  assert.equal(readerCalls, withCalibration ? 560 : 512);
+function normalize(family, {model, cases, calibration, readerCalls}, mode) {
+  assert.equal(calibration.length, mode === "worker-settings" ? 0 : 8);
+  assert.equal(readerCalls, {"worker-settings": 512, "worker-calibration": 560, "worker-audits": 568}[mode]);
   assert.equal(cases.length, 16);
   assert.equal(cases.reduce((sum, row) => sum + row.outcome, 0), cases.length / 2);
   const align = ({query, support}) => {
@@ -41,11 +44,18 @@ function normalize(family, {model, cases, calibration, readerCalls}, withCalibra
     assert(aligned.every(row => row.normal === outcome && row.drifted !== outcome));
     return {support: aligned, outcome};
   });
-  return {family, mask: model.selected, readerCalls, cases: normalized, calibration: calibration.map(align)};
+  const result = {family, mask: model.selected, readerCalls, cases: normalized, calibration: calibration.map(align)};
+  if (mode === "worker-audits") {
+    result.auditLabels = calibration.map((row, i) => {
+      assert(result.calibration[i].every(job => job.normal === row.outcome));
+      return row.outcome;
+    });
+  }
+  return result;
 }
 
-export function workerFixtures(withCalibration = false) {
-  const csv = csvFixtures([withCalibration ? "worker-calibration" : "worker-settings"]);
-  return [normalize("word", wordFixtures(withCalibration), withCalibration),
-    normalize("plain_csv", {...csv, model: scopedCsv(csv.training).regular}, withCalibration)];
+export function workerFixtures(mode = "worker-settings") {
+  const csv = csvFixtures([mode]);
+  return [normalize("word", wordFixtures(mode), mode),
+    normalize("plain_csv", {...csv, model: scopedCsv(csv.training).regular}, mode)];
 }

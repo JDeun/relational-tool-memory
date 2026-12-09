@@ -84,7 +84,7 @@ def main():
         print(json.dumps({"python": platform.python_version(), "examples": examples, "readerCalls": DECODE_CALLS}))
         return
     training = [episode("train", i, i % 3, i // 3 % 2, i // 6 % 2 == 1) for i in range(48)]
-    if sys.argv[1:] in (["worker-settings"], ["worker-calibration"]):
+    if sys.argv[1:] in (["worker-settings"], ["worker-calibration"], ["worker-audits"]):
         cases = []
         for index in range(16):
             mode = index % 2
@@ -93,9 +93,12 @@ def main():
             outcome, _ = trial(f"{name}-target", 3, mode, False, False)
             cases.append({"query": 3, "support": support, "outcome": outcome})
         calibration = []
-        if sys.argv[1:] == ["worker-calibration"]:
+        if sys.argv[1:] != ["worker-settings"]:
             calibration = [{"query": 3, "support": worker_support(f"worker-cal-{i}", i % 2, 3)}
                            for i in range(8)]
+        if sys.argv[1:] == ["worker-audits"]:
+            for i, row in enumerate(calibration):
+                row["outcome"], _ = trial(f"worker-cal-{i}-target", 3, i % 2, False, False)
         print(json.dumps({"training": training, "cases": cases, "calibration": calibration,
                           "readerCalls": DECODE_CALLS}))
         return
