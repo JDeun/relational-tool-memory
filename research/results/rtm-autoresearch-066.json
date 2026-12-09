@@ -1,0 +1,317 @@
+{
+  "run": "066",
+  "previous": {
+    "count": 96,
+    "settingRate": 0.125,
+    "localRate": 0.25
+  },
+  "draws": 512,
+  "auditsPerRevision": 16,
+  "gridWidth": 20,
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "readerCalls": 568,
+      "conditions": [
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.0625
+          },
+          "fixed": 0.1035883759,
+          "oracle": 0.07986595566,
+          "brier": {
+            "pooled": 0.0911914566,
+            "currentOnly": 0.08149201893,
+            "sharedSetting": 0.08083968866
+          },
+          "meanRates": {
+            "pooled": {
+              "setting": 0.1394287901,
+              "local": 0.1900678603
+            },
+            "currentOnly": {
+              "setting": 0.1407081146,
+              "local": 0.07262753722
+            },
+            "sharedSetting": {
+              "setting": 0.1340021161,
+              "local": 0.07250888395
+            }
+          },
+          "versusCurrent": {
+            "gain": 0.000652330266,
+            "standardError": 0.00008479128482
+          },
+          "versusPooled": {
+            "gain": 0.01035176793,
+            "standardError": 0.0002375712309
+          }
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.375
+          },
+          "fixed": 0.3857756666,
+          "oracle": 0.3647112841,
+          "brier": {
+            "pooled": 0.3750278342,
+            "currentOnly": 0.3737975358,
+            "sharedSetting": 0.3726340207
+          },
+          "meanRates": {
+            "pooled": {
+              "setting": 0.1347002335,
+              "local": 0.3004895401
+            },
+            "currentOnly": {
+              "setting": 0.14843925,
+              "local": 0.3741827934
+            },
+            "sharedSetting": {
+              "setting": 0.1371410077,
+              "local": 0.3742350391
+            }
+          },
+          "versusCurrent": {
+            "gain": 0.001163515106,
+            "standardError": 0.0002190038862
+          },
+          "versusPooled": {
+            "gain": 0.002393813468,
+            "standardError": 0.000567037003
+          }
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.25
+          },
+          "fixed": 0.202830308,
+          "oracle": 0.202830308,
+          "brier": {
+            "pooled": 0.2054663365,
+            "currentOnly": 0.2095839558,
+            "sharedSetting": 0.2076957943
+          },
+          "meanRates": {
+            "pooled": {
+              "setting": 0.136259966,
+              "local": 0.2561510289
+            },
+            "currentOnly": {
+              "setting": 0.1470125458,
+              "local": 0.2619955881
+            },
+            "sharedSetting": {
+              "setting": 0.1366262307,
+              "local": 0.2621322033
+            }
+          },
+          "versusCurrent": {
+            "gain": 0.001888161557,
+            "standardError": 0.0002551806018
+          },
+          "versusPooled": {
+            "gain": -0.002229457751,
+            "standardError": 0.0002194727594
+          }
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.375,
+            "localRate": 0.0625
+          },
+          "fixed": 0.4914593601,
+          "oracle": 0.4100806885,
+          "brier": {
+            "pooled": 0.4332675244,
+            "currentOnly": 0.4189919036,
+            "sharedSetting": 0.4376836315
+          },
+          "meanRates": {
+            "pooled": {
+              "setting": 0.2522373947,
+              "local": 0.1877420827
+            },
+            "currentOnly": {
+              "setting": 0.3624035527,
+              "local": 0.0732364416
+            },
+            "sharedSetting": {
+              "setting": 0.2571190222,
+              "local": 0.07446238484
+            }
+          },
+          "versusCurrent": {
+            "gain": -0.01869172795,
+            "standardError": 0.0007365014035
+          },
+          "versusPooled": {
+            "gain": -0.004416107156,
+            "standardError": 0.0001886096486
+          }
+        }
+      ],
+      "keep": true
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "readerCalls": 568,
+      "conditions": [
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.0625
+          },
+          "fixed": 0.1035883759,
+          "oracle": 0.07986595566,
+          "brier": {
+            "pooled": 0.0911914566,
+            "currentOnly": 0.08149201893,
+            "sharedSetting": 0.08083968866
+          },
+          "meanRates": {
+            "pooled": {
+              "setting": 0.1394287901,
+              "local": 0.1900678603
+            },
+            "currentOnly": {
+              "setting": 0.1407081146,
+              "local": 0.07262753722
+            },
+            "sharedSetting": {
+              "setting": 0.1340021161,
+              "local": 0.07250888395
+            }
+          },
+          "versusCurrent": {
+            "gain": 0.000652330266,
+            "standardError": 0.00008479128482
+          },
+          "versusPooled": {
+            "gain": 0.01035176793,
+            "standardError": 0.0002375712309
+          }
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.375
+          },
+          "fixed": 0.3857756666,
+          "oracle": 0.3647112841,
+          "brier": {
+            "pooled": 0.3750278342,
+            "currentOnly": 0.3737975358,
+            "sharedSetting": 0.3726340207
+          },
+          "meanRates": {
+            "pooled": {
+              "setting": 0.1347002335,
+              "local": 0.3004895401
+            },
+            "currentOnly": {
+              "setting": 0.14843925,
+              "local": 0.3741827934
+            },
+            "sharedSetting": {
+              "setting": 0.1371410077,
+              "local": 0.3742350391
+            }
+          },
+          "versusCurrent": {
+            "gain": 0.001163515106,
+            "standardError": 0.0002190038862
+          },
+          "versusPooled": {
+            "gain": 0.002393813468,
+            "standardError": 0.000567037003
+          }
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.125,
+            "localRate": 0.25
+          },
+          "fixed": 0.202830308,
+          "oracle": 0.202830308,
+          "brier": {
+            "pooled": 0.2054663365,
+            "currentOnly": 0.2095839558,
+            "sharedSetting": 0.2076957943
+          },
+          "meanRates": {
+            "pooled": {
+              "setting": 0.136259966,
+              "local": 0.2561510289
+            },
+            "currentOnly": {
+              "setting": 0.1470125458,
+              "local": 0.2619955881
+            },
+            "sharedSetting": {
+              "setting": 0.1366262307,
+              "local": 0.2621322033
+            }
+          },
+          "versusCurrent": {
+            "gain": 0.001888161557,
+            "standardError": 0.0002551806018
+          },
+          "versusPooled": {
+            "gain": -0.002229457751,
+            "standardError": 0.0002194727594
+          }
+        },
+        {
+          "phase": {
+            "count": 32,
+            "settingRate": 0.375,
+            "localRate": 0.0625
+          },
+          "fixed": 0.4914593601,
+          "oracle": 0.4100806885,
+          "brier": {
+            "pooled": 0.4332675244,
+            "currentOnly": 0.4189919036,
+            "sharedSetting": 0.4376836315
+          },
+          "meanRates": {
+            "pooled": {
+              "setting": 0.2522373947,
+              "local": 0.1877420827
+            },
+            "currentOnly": {
+              "setting": 0.3624035527,
+              "local": 0.0732364416
+            },
+            "sharedSetting": {
+              "setting": 0.2571190222,
+              "local": 0.07446238484
+            }
+          },
+          "versusCurrent": {
+            "gain": -0.01869172795,
+            "standardError": 0.0007365014035
+          },
+          "versusPooled": {
+            "gain": -0.004416107156,
+            "standardError": 0.0001886096486
+          }
+        }
+      ],
+      "keep": true
+    }
+  ]
+}
