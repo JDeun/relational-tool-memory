@@ -41,3 +41,5 @@ node research/runtime/m4-gold-handoff.mjs score PRIVATE_DIR PUBLIC_MANIFEST SUBM
 `SUBMISSION` JSON에는 `publicDigest`, `plan`, `support`를 넣는다. `plan`의 `searchGroups`에는 실제 탐색 reset ID를 넣고, `holdoutGroups`에는 공개 입력과 같은 순서로 그룹 `id`와 `queries`를 넣는다. 질의 항목은 `id`와 5개 클래스의 `baseline` 확률이다. `candidates`의 각 항목은 후보 `id`와 같은 질의 ID로 연결한 `forecasts` 배열을 담으며, 예측 항목은 `id`와 확률 `p`를 제공한다. `alpha`는 0.05, `minGain`은 0.01이다. `support`의 항목에는 동일한 질의 `id`, `knownGroups`, `totalGroups`, `completeScope`를 넣는다. 이 값은 사전 고정한 실행에서 확보한다. 평가자는 제출 파일 전체의 SHA-256을 기존의 예측·정답 commitment와 함께 열린 영수증에 묶는다.
 
 공개 시드 리허설은 `node research/runtime/m4-gold-rehearsal.mjs`로 실행한다. 이 실행은 임시 디렉터리에서 생성·제출·채점·재개봉 거부를 검증한다.
+
+행동 정책을 비교하는 새 사전 등록에서는 `plan.actionConfidencePercent`를 후보 ID에서 정수 60 또는 90으로 가는 객체로 제출할 수 있다. 생략한 후보에는 60을 적용한다. 이 값은 정수화한 최상위 확률을 수용하는 경계이며 예측 분포, 지원 증명, Brier 점수에는 영향을 주지 않는다. 평가자는 경계를 라벨 공개 전에 결정 영수증에 묶는다. [공개 정책 비교 123](autoresearch-cycle-v1.md#예측-분포를-보존한-선택적-수용)

@@ -1538,3 +1538,20 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_prose_fees.py --verify re
 ```sh
 node research/runtime/m4-gold-rehearsal.mjs --verify research/results/rtm-autoresearch-122.json
 ```
+
+## 예측 분포를 보존한 선택적 수용
+
+123은 동일한 분석 예측과 지원을 두 번 제출하고, 최상위 범주의 양자화 확률이 0.60 또는 0.90 이상일 때 답하도록 정했다. 위험·수용률·이득 기준과 두 비교의 다중성 경계도 같았다. 122와 다른 공개 도메인에서 독립 reset 16,384개와 질의 262,144개를 생성하고 채점했다.
+
+| 신뢰도 경계 | 균등 대조 대비 Brier 이득 | 수용률 | 수용 내 오류율 | 세 기준 인증 |
+| --- | ---: | ---: | ---: | --- |
+| 0.60 | 0.652240 | 100% | 8.45% | 위험 기준 미달 |
+| 0.90 | 0.652240 | 82.91% | 5.69% | 통과 |
+
+확률 이득의 정수 합과 분모는 정확히 일치했다. 0.90은 수용 내 오류율을 2.76%p 낮췄고 사전 기준인 수용률 75%, 오류율 6.5%, 오류 감소 1.5%p 및 세 인증 기준을 모두 충족했다. 공개된 분기 법칙에서 2,048개 상태를 열거한 모집단 계산에서는 두 정책의 수용률이 100%와 82.71%, 수용 내 오류율이 8.46%와 5.67%였다.
+
+평가자는 행동 기준을 예측과 함께 봉인한다. 기존 제출 형식의 기본 경계와 122의 결과는 보존했다. 이 검증은 공개 법칙을 아는 분석 예측과 리허설용 지원을 사용했다. 학습한 모델의 보정, 지원이 부족할 때의 성능, 비공개 최종 평가와 GB10 실행은 별도다. [123 사전 등록](../research-history/autoresearch-program.md#실행-123--예측-분포를-보존한-선택적-수용) · [전체 결과](../research/results/rtm-autoresearch-123.json)
+
+```sh
+node research/runtime/m4-gold-rehearsal.mjs --compare-confidence --verify research/results/rtm-autoresearch-123.json
+```
