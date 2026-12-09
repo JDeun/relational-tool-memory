@@ -171,6 +171,8 @@ jobs:
         run: node research/autoresearch/verified-probe-replay.mjs | diff - research/results/rtm-autoresearch-073.json
       - name: Publish probe decisions only for current execution revisions
         run: node research/autoresearch/probe-publication-test.mjs | diff - research/results/rtm-autoresearch-074.json
+      - name: Verify revision-fenced restore and recover completed execution receipts
+        run: node research/autoresearch/probe-dispatch-test.mjs | diff - research/results/rtm-autoresearch-075.json
       - name: Install PyTorch CPU build
         run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
       - name: Compare PyTorch CPU against the frozen Node reference

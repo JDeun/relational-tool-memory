@@ -45,3 +45,4 @@ run	commit	task	brier	candidate_limit	status	description
 072	2b02838	same_revision_probe			keep	Paired known-answer reads yield 95.63 percent coverage and 0.38 percent risk at high setting error; detached reads misbound as paired yield 39.16 percent risk
 073	0b87576	signed_probe_binding			keep	32 paired batches pass and 64 valid but detached cases abstain; 352 other receipt or timeline mismatches rejected
 074	a2c44eb	transactional_probe_publication			keep	All 64 stale or reverted batches hold immediately before publication while unrelated updates and refreshed receipts publish
+075	f5ace03	transactional_probe_restore			keep	Separate Node and Python restores reject stale dispatch and retain one durable output per batch under both crash schedules

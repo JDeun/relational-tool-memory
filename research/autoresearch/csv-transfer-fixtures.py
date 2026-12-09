@@ -30,14 +30,18 @@ def encode(rows, writer_mode, escaped, *, line_ending="\r\n"):
     return output.getvalue()
 
 
+def decode_rows(source, flags, escaped):
+    escape = "\\" if escaped else None
+    return list(csv.reader(io.StringIO(source, newline=""), delimiter=DELIMITERS[flags & 1],
+                           quoting=csv.QUOTE_NONE if flags & 2 else csv.QUOTE_MINIMAL,
+                           escapechar=escape, strict=True))
+
+
 def decode_failure(source, rows, flags, escaped):
     global DECODE_CALLS
-    escape = "\\" if escaped else None
     DECODE_CALLS += 1
     try:
-        decoded = list(csv.reader(io.StringIO(source, newline=""), delimiter=DELIMITERS[flags & 1],
-                                  quoting=csv.QUOTE_NONE if flags & 2 else csv.QUOTE_MINIMAL,
-                                  escapechar=escape, strict=True))
+        decoded = decode_rows(source, flags, escaped)
     except csv.Error:
         decoded = None
     return int(decoded != rows)
@@ -76,6 +80,10 @@ def worker_support(name, mode, jobs, capture=False):
 
 
 def main():
+    if sys.argv[1:] == ["restore-plain"]:
+        request = json.load(sys.stdin)
+        print(json.dumps(decode_rows(request["source"], request["flags"], False)))
+        return
     if sys.argv[1:] == ["shared-payloads"]:
         examples = []
         for index in range(32):
@@ -93,9 +101,13 @@ def main():
             mode = index % 2
             name = f"worker-{index}"
             support = worker_support(name, mode, 11, capture=sys.argv[1:] == ["worker-probes"])
-            outcome, _ = trial(f"{name}-target", 3, mode, False, False)
-            cases.append({"query": 3, "support": support, "outcome": outcome})
             if sys.argv[1:] == ["worker-probes"]:
+                rows = records(f"{name}-target", False)
+                source = encode(rows, mode, False)
+                outcome = decode_failure(source, rows, 3, False)
+                cases.append({"query": 3, "support": support, "outcome": outcome,
+                              "target": {"bytes": base64.b64encode(source.encode()).decode(),
+                                         "flags": 3, "expected": rows}})
                 probes = []
                 for probe in range(5):
                     rows = records(f"{name}-probe-{probe}", False)
@@ -104,6 +116,9 @@ def main():
                                    "normal": decode_failure(source, rows, 0, False),
                                    "drifted": decode_failure(source, rows, 1, False)})
                 cases[-1]["probes"] = probes
+            else:
+                outcome, _ = trial(f"{name}-target", 3, mode, False, False)
+                cases.append({"query": 3, "support": support, "outcome": outcome})
         calibration = []
         if sys.argv[1:] != ["worker-settings"]:
             calibration = [{"query": 3, "support": worker_support(f"worker-cal-{i}", i % 2, 3)}

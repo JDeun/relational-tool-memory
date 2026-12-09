@@ -1,0 +1,36 @@
+{
+  "run": "075",
+  "callsPerQuery": 11,
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "readerCalls": 728,
+      "targetResults": 24,
+      "firstCompleted": 8,
+      "repeatReturned": 8,
+      "skipped": 8,
+      "rejectedTarget": 16,
+      "rejectedStaleTarget": 8,
+      "rejectedStaleSupport": 8,
+      "recoveredBeforeCommit": 8,
+      "recoveredAfterCommit": 8,
+      "restoreCalls": 32
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "readerCalls": 728,
+      "targetResults": 24,
+      "firstCompleted": 8,
+      "repeatReturned": 8,
+      "skipped": 8,
+      "rejectedTarget": 16,
+      "rejectedStaleTarget": 8,
+      "rejectedStaleSupport": 8,
+      "recoveredBeforeCommit": 8,
+      "recoveredAfterCommit": 8,
+      "restoreCalls": 32
+    }
+  ]
+}

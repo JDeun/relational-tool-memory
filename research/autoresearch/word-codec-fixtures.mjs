@@ -10,10 +10,13 @@ export function encodeWord(word, width, bigEndian) {
   return bytes;
 }
 
-export function decodeFailure(bytes, word, flags) {
+export function decodeWord(bytes, flags) {
   const input = flags & 1 ? Buffer.from(bytes).reverse() : bytes;
-  const decoded = flags & 2 ? input.readUIntBE(0, input.length) : input.readUIntLE(0, input.length);
-  return Number(decoded !== word);
+  return flags & 2 ? input.readUIntBE(0, input.length) : input.readUIntLE(0, input.length);
+}
+
+export function decodeFailure(bytes, word, flags) {
+  return Number(decodeWord(bytes, flags) !== word);
 }
 
 export function word16Payload(name, bigEndian, palindrome = false) {
