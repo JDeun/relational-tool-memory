@@ -75,11 +75,20 @@ def worker_support(name, mode, jobs, capture=False):
         support.append({"x": flags, "normal": decode_failure(source, rows, flags, False),
                         "drifted": decode_failure(source, rows, flags ^ 1, False)})
         if capture:
-            support[-1].update({"bytes": base64.b64encode(source.encode()).decode(), "flags": flags})
+            support[-1].update({"bytes": base64.b64encode(source.encode()).decode(), "flags": flags,
+                                "expected": rows})
     return support
 
 
 def main():
+    if sys.argv[1:] == ["restore-latched-pairs"]:
+        results = []
+        for pair in json.load(sys.stdin):
+            override = int(pair["latched"])
+            results.append([decode_failure(job["source"], job["expected"], job["flags"] ^ override, False)
+                            for job in pair["jobs"]])
+        print(json.dumps({"readerCalls": DECODE_CALLS, "results": results}))
+        return
     if sys.argv[1:] == ["restore-plain"]:
         request = json.load(sys.stdin)
         print(json.dumps(decode_rows(request["source"], request["flags"], False)))
@@ -112,7 +121,7 @@ def main():
                 for probe in range(5):
                     rows = records(f"{name}-probe-{probe}", False)
                     source = encode(rows, 0, False)
-                    probes.append({"bytes": base64.b64encode(source.encode()).decode(), "flags": 0,
+                    probes.append({"bytes": base64.b64encode(source.encode()).decode(), "flags": 0, "expected": rows,
                                    "normal": decode_failure(source, rows, 0, False),
                                    "drifted": decode_failure(source, rows, 1, False)})
                 cases[-1]["probes"] = probes

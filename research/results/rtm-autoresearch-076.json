@@ -1,0 +1,133 @@
+{
+  "run": "076",
+  "callsPerQuery": 11,
+  "pairs": 5,
+  "riskGoal": 0.1,
+  "coverageGoal": 0.25,
+  "residualBound": 0.125,
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "fixtureReaderCalls": 728,
+      "physical": {
+        "pairedRuns": 80,
+        "readerCalls": 160
+      }
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "fixtureReaderCalls": 728,
+      "physical": {
+        "pairedRuns": 80,
+        "readerCalls": 160
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "phase": {
+        "count": 32,
+        "settingRate": 0.125,
+        "localRate": 0.375
+      },
+      "residuals": [
+        {
+          "residual": 0.0625,
+          "policies": {
+            "independent": {
+              "coverage": 0.1051205843,
+              "risk": 0.07955936876
+            },
+            "split": {
+              "coverage": 0,
+              "risk": null
+            },
+            "latched": {
+              "coverage": 0.5195971043,
+              "risk": 0.0006874170058
+            },
+            "splitMisreportedLatched": {
+              "coverage": 0.1938361183,
+              "risk": 0.3428996702
+            }
+          }
+        },
+        {
+          "residual": 0.125,
+          "policies": {
+            "independent": {
+              "coverage": 0.02071999794,
+              "risk": 0.06940884359
+            },
+            "split": {
+              "coverage": 0,
+              "risk": null
+            },
+            "latched": {
+              "coverage": 0.4024172109,
+              "risk": 0.01008538247
+            },
+            "splitMisreportedLatched": {
+              "coverage": 0.1913619027,
+              "risk": 0.3734115864
+            }
+          }
+        }
+      ]
+    },
+    {
+      "phase": {
+        "count": 32,
+        "settingRate": 0.375,
+        "localRate": 0.0625
+      },
+      "residuals": [
+        {
+          "residual": 0.0625,
+          "policies": {
+            "independent": {
+              "coverage": 0.1197471707,
+              "risk": 0.05381822951
+            },
+            "split": {
+              "coverage": 0.4418378742,
+              "risk": 0.007914420279
+            },
+            "latched": {
+              "coverage": 0.5317823319,
+              "risk": 0.0006496952057
+            },
+            "splitMisreportedLatched": {
+              "coverage": 0.4338280026,
+              "risk": 0.007126625764
+            }
+          }
+        },
+        {
+          "residual": 0.125,
+          "policies": {
+            "independent": {
+              "coverage": 0.1051205843,
+              "risk": 0.07955936876
+            },
+            "split": {
+              "coverage": 0.3143659683,
+              "risk": 0.02696269092
+            },
+            "latched": {
+              "coverage": 0.410491976,
+              "risk": 0.009617348193
+            },
+            "splitMisreportedLatched": {
+              "coverage": 0.3365258779,
+              "risk": 0.03149317632
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "keep": true
+}
