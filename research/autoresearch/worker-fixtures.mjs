@@ -26,14 +26,13 @@ function wordFixtures(mode) {
   });
   const cases = Array.from({length: 16}, (_, i) => {
     const support = jobs(`worker-${i}`, i % 2, 11, mode === "worker-probes");
-    const item = {query: 3, support, outcome: read(`worker-${i}-target`, 3, i % 2)};
-    if (mode === "worker-probes") {
-      item.probes = Array.from({length: 5}, (_, j) => {
-        const id = `worker-${i}-probe-${j}`;
-        return captured(id, 0, 0);
-      });
-    }
-    return item;
+    const id = `worker-${i}-target`;
+    if (mode !== "worker-probes") return {query: 3, support, outcome: read(id, 3, i % 2)};
+    const {word, bytes} = word16Payload(id, i % 2);
+    readerCalls++;
+    return {query: 3, support, outcome: decodeFailure(bytes, word, 3),
+      target: {bytes: bytes.toString("base64"), flags: 3, expected: word},
+      probes: Array.from({length: 5}, (_, j) => captured(`worker-${i}-probe-${j}`, 0, 0))};
   });
   const calibration = mode === "worker-settings" ? [] : Array.from({length: 8}, (_, i) => {
     const id = `worker-cal-${i}`;
@@ -55,7 +54,7 @@ function normalize(family, {model, cases, calibration, readerCalls}, mode) {
       drifted: model.vote({x, y: drifted}) ^ orientation,
     }));
   };
-  const normalized = cases.map(({query, support, outcome, probes}) => {
+  const normalized = cases.map(({query, support, outcome, probes, target}) => {
     const aligned = align({query, support});
     assert(aligned.every(row => row.normal === outcome && row.drifted !== outcome));
     const item = {support: aligned, outcome};
@@ -67,7 +66,7 @@ function normalize(family, {model, cases, calibration, readerCalls}, mode) {
       });
       item.trace = {supports: support.map((row, i) => ({
         ...materialize(row), normalization: row.normal ^ aligned[i].normal,
-      })), probes: probes.map(materialize)};
+      })), probes: probes.map(materialize), target: {...target, bytes: Buffer.from(target.bytes, "base64")}};
     }
     return item;
   });
