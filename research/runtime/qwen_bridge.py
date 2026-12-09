@@ -9,6 +9,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 MODEL = "Qwen/Qwen3-0.6B-Base"
 REVISION = "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
 LAYER = 13
+LAYER_PATH = f"model.layers.{LAYER}"
 PROJECTION_CAP = 1 / 8
 
 
@@ -22,8 +23,9 @@ def load_checkpoint(*, device="cpu", dtype=torch.float32):
 
 
 class QwenBridge(nn.Module):
-    def __init__(self):
+    def __init__(self, layer_path=LAYER_PATH):
         super().__init__()
+        self.layer_path = layer_path
         self.projection = nn.Parameter(torch.zeros(1024, 64))
         self.gate = nn.Linear(1088, 1)
         with torch.no_grad():
@@ -51,14 +53,14 @@ class QwenBridge(nn.Module):
             adjusted = (state + self(state, memory.to(dtype=state.dtype))).to(dtype=final.dtype)
             return torch.cat((hidden[:, :-1], adjusted.unsqueeze(1)), dim=1)
 
-        with model.model.layers[LAYER].register_forward_hook(inject):
+        with model.get_submodule(self.layer_path).register_forward_hook(inject):
             return model(input_ids, attention_mask=attention_mask, position_ids=position_ids,
                          use_cache=False, logits_to_keep=1).logits[:, -1]
 
 
-def fit_memory_bridge(model, prefix, answer_ids, memory, labels, batch_size, *, full_vocab=False):
+def fit_memory_bridge(model, prefix, answer_ids, memory, labels, batch_size, *, full_vocab=False, layer_path=LAYER_PATH):
     assert len(memory) == len(labels) and len(memory) % batch_size == 0
-    bridge = QwenBridge()
+    bridge = QwenBridge(layer_path)
     parameters = sum(p.numel() for p in bridge.parameters() if p.requires_grad)
     assert parameters == 66625
     optimizer = torch.optim.Adam(bridge.parameters(), lr=0.002)

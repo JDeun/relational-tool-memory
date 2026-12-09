@@ -56,7 +56,14 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/check-qwen35-hybrid.py --check
 python research/runtime/check-qwen35-hybrid.py --verify research/results/rtm-autoresearch-131.json
 ```
 
-두 번째 명령은 보관된 로짓 오차와 캐시 차이로 판정 기준을 다시 계산한다. 실제 CUDA와 BF16에서의 하이브리드 캐시 재현 및 모델의 도구 판정은 후속 실험 범위다. [실험 131](autoresearch-cycle-v1.md#qwen35-하이브리드-캐시의-관측-정정)
+두 번째 명령은 보관된 로짓 오차와 캐시 차이로 판정 기준을 다시 계산한다. CUDA와 BF16에서 같은 캐시 복원을 확인하는 검증은 남아 있다. [실험 131](autoresearch-cycle-v1.md#qwen35-하이브리드-캐시의-관측-정정)
+
+같은 체크포인트에서 압축·CSV 도구의 내부 기억·텍스트 LoRA·직접 통계 비교를 재현할 때는 아래 명령을 사용한다. 재채점 명령은 실제 도구 관측을 다시 만들고, 보관된 판독값으로 Brier·정정·비용 기준을 계산한다. [132 사전 등록](../research-history/autoresearch-program.md#실행-132--qwen35의-실제-디코더-관계-읽기)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_physical_lora.py --checkpoint /path/to/qwen3.5-0.8b-base
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_physical_lora.py --verify research/results/rtm-autoresearch-132.json
+```
 
 ### 경로 선택 후보의 혼합 정밀도 재현
 

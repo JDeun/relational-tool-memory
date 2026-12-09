@@ -148,16 +148,28 @@ def timed_requests(model, bridge, prefix, tokenizer, ids, readouts, vectors, lay
     return {"samplesNs": samples, "maxProbabilityDelta": errors}
 
 
-def measure(train, calibration, contrasts, signs):
-    from qwen_bridge import LAYER, MODEL, REVISION, load_checkpoint
+def measure(train, calibration, contrasts, signs, checkpoint=None):
+    if checkpoint is None:
+        from qwen_bridge import LAYER_PATH, MODEL, REVISION, load_checkpoint
 
-    model, tokenizer = load_checkpoint()
+        model, tokenizer = load_checkpoint()
+        layer_path, time_cap = LAYER_PATH, 480
+        metadata = {"model": MODEL, "revision": REVISION}
+    else:
+        import transformers
+
+        from qwen35_checkpoint import AFTER_LAYER, FILES, MODEL, REVISION, load_checkpoint
+
+        model, tokenizer = load_checkpoint(checkpoint)
+        layer_path, time_cap = f"model.language_model.layers.{AFTER_LAYER}", 900
+        metadata = {"model": MODEL, "revision": REVISION, "files": FILES, "afterLayer": AFTER_LAYER,
+                    "transformers": transformers.__version__, "device": next(model.parameters()).device.type}
     tokenizer.padding_side = "left"
     started = monotonic()
-    signal.alarm(480)
+    signal.alarm(time_cap)
     fit, readouts, bridge, prefix, ids = fit_readouts(model, tokenizer, train, calibration, contrasts, signs,
-                                                      {"text": compact_prompt})
-    layer = model.model.layers[LAYER].self_attn.o_proj
+                                                      {"text": compact_prompt}, layer_path=layer_path)
+    layer = model.get_submodule(layer_path).self_attn.o_proj
     original = layer.weight
     tp, tq, ty = train.T
     cp, cq, cy = calibration.T
@@ -172,9 +184,9 @@ def measure(train, calibration, contrasts, signs):
     timing = timed_requests(model, bridge, prefix, tokenizer, ids, readouts, vectors, layer, merged)
     assert layer.weight is original and all(not p.requires_grad and p.grad is None for p in model.parameters())
     fit["inputTokens"] = fit["paddedTokens"] = prefix.numel() * len(train)
-    assert fit["paddedTokens"] <= TRAIN_TOKEN_CAP and monotonic() - started <= 480
+    assert fit["paddedTokens"] <= TRAIN_TOKEN_CAP and monotonic() - started <= time_cap
     signal.alarm(0)
-    return {"model": MODEL, "revision": REVISION, "pytorch": torch.__version__, "platform": platform.platform(),
+    return {**metadata, "pytorch": torch.__version__, "platform": platform.platform(),
             "cpuThreads": torch.get_num_threads(), "adapterFit": fit, "loraFit": fit_lora,
             "readouts": readouts, "timing": timing}
 
@@ -187,15 +199,35 @@ def summarize(cases, contrasts, signs, record):
     assert 0 < fit["inputTokens"] <= fit["paddedTokens"] <= TRAIN_TOKEN_CAP
     assert 0 < lora["inputTokens"] <= lora["paddedTokens"] <= TRAIN_TOKEN_CAP
     assert lora["mergedMaxLogOddsError"] <= 2e-4 and lora["deltaFrobenius"] > 0
-    primary = physical_metrics(cases, contrasts, signs, {**readouts, "text": readouts["lora"]}, bootstrap_seed=12611)
-    frozen = physical_metrics(cases, contrasts, signs, readouts, bootstrap_seed=12611)
+    qwen35 = record["run"] == "132"
+    if qwen35:
+        from qwen35_checkpoint import AFTER_LAYER, FILES, MODEL, REVISION
+
+        assert (record["model"], record["revision"], record["afterLayer"], record["files"]) == (
+            MODEL, REVISION, AFTER_LAYER, FILES)
+        assert (record["device"], record["transformers"], record["cpuThreads"]) == ("cpu", "5.14.0", 4)
+        direct = calibrated((signs[HELD] * contrasts.prod(dim=1)).tolist(), readouts["direct"]["calibration"])
+        decisions = {"direct": direct[:, 1] > 0.5}
+        for name in ("adapter", "lora"):
+            item = readouts[name]
+            decisions[name] = calibrated([row[0] for row in item["clean"]], item["calibration"])[:, 1] > 0.5
+    bootstrap_seed = 13211 if qwen35 else 12611
+    primary = physical_metrics(cases, contrasts, signs, {**readouts, "text": readouts["lora"]}, bootstrap_seed)
+    frozen = physical_metrics(cases, contrasts, signs, readouts, bootstrap_seed)
     for trained, plain in zip(primary["tools"], frozen["tools"], strict=True):
         trained["metrics"]["lora"] = trained["metrics"].pop("text")
         trained["metrics"]["frozenText"] = plain["metrics"]["text"]
         trained["upperBrierDifference"]["lora"] = trained["upperBrierDifference"].pop("text")
         trained["upperBrierDifference"]["frozenText"] = plain["upperBrierDifference"]["text"]
+        if qwen35:
+            patterns, _, _, targets = cases[trained["tool"]][0].T
+            accuracy = {name: (prediction[patterns] == targets).double().mean().item()
+                        for name, prediction in decisions.items()}
+            trained["accuracy"] = accuracy
+            trained["keep"] = trained["keep"] and accuracy["direct"] - accuracy["adapter"] <= 0.03
     cost = timing_summary(record["timing"])
-    scores = {"keep": primary["keep"] and cost["pairedLoRAReduction"] >= 0.20, "tools": primary["tools"], **cost}
+    scores = {"keep": all(row["keep"] for row in primary["tools"]) and cost["pairedLoRAReduction"] >= 0.20,
+              "tools": primary["tools"], **cost}
     if "timingReplication" in record:
         scores["timingReplication"] = timing_summary(record["timingReplication"])
     return scores
@@ -213,21 +245,25 @@ def timing_summary(timing):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--verify", type=Path)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--verify", type=Path)
+    source.add_argument("--checkpoint", type=Path, help="Pinned Qwen3.5 checkpoint directory for run 132.")
     args = parser.parse_args()
     torch.set_num_threads(4)
+    record = json.loads(args.verify.read_text()) if args.verify else None
+    run = record["run"] if record is not None else ("132" if args.checkpoint else "126")
+    assert run in ("126", "132")
     train, train_digest = episodes("train")
     calibration, cal_digest = episodes("calibration")
     _, contrasts, _ = fixture()
     signs = phase(train, contrasts)
-    cases = {f"{tool}-{level}": physical_rows(tool, rates, f"rtm/two-mode/126/{level}")
+    cases = {f"{tool}-{level}": physical_rows(tool, rates, f"rtm/two-mode/{run}/{level}")
              for tool in ("compression", "csv") for level, rates in (("low", (1, 2, 1)), ("high", (2, 3, 2)))}
-    data = {"run": "126", "trainDigest": train_digest, "calibrationDigest": cal_digest, "phase": signs.tolist()}
-    if args.verify:
-        record = json.loads(args.verify.read_text())
+    data = {"run": run, "trainDigest": train_digest, "calibrationDigest": cal_digest, "phase": signs.tolist()}
+    if record is not None:
         assert all(record[key] == value for key, value in data.items())
     else:
-        record = {**data, **measure(train, calibration, contrasts, signs)}
+        record = {**data, **measure(train, calibration, contrasts, signs, args.checkpoint)}
     verify_or_print({**record, "scores": summarize(cases, contrasts, signs, record)}, args.verify)
 
 
