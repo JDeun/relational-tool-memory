@@ -1,0 +1,640 @@
+{
+  "run": "095",
+  "keepCompletion": false,
+  "summary": {
+    "bilinear": {
+      "aboveHalf": 0,
+      "max": 0.46004299402208426,
+      "medians": [
+        0.3199819621862612,
+        0.4260081332183888
+      ]
+    },
+    "queryTable": {
+      "aboveHalf": 16,
+      "max": 0.9671859919654046,
+      "medians": [
+        0.7714654146045914,
+        0.6728657121084733
+      ]
+    },
+    "completion": {
+      "aboveHalf": 0,
+      "max": 0.4599183924710849,
+      "medians": [
+        0.3200283489235508,
+        0.4307366677807464
+      ]
+    }
+  },
+  "worlds": [
+    {
+      "held": 0,
+      "mask": 1,
+      "trainDigest": "4f0f98285f2bae36af3c7874a95565822ac5f4094aac16b3839c93596d19d946",
+      "noiseSixteenths": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          2
+        ]
+      ],
+      "oracle": [
+        0.260962389380531,
+        0.3862359550561798
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "denominator": -0.7116269728315868,
+          "gain": 0.6488652536680556,
+          "scores": [
+            {
+              "bilinear": 0.2619577853910268,
+              "queryTable": 0.8560396482396289,
+              "completion": 0.26195130247737036,
+              "oppositeWorld": 1.1791895565776136,
+              "paired": 0.720570429527492
+            },
+            {
+              "bilinear": 0.3932447279190114,
+              "queryTable": 0.7320775345624524,
+              "completion": 0.39323932203810397,
+              "oppositeWorld": 0.9548137633239673,
+              "paired": 0.6740265426810357
+            }
+          ],
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.705270501558504,
+              "trained": 0.4186079963307687
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6746161714617587,
+              "trained": 0.41860282313413255
+            }
+          }
+        },
+        {
+          "seed": 23,
+          "denominator": -0.7542552242715588,
+          "gain": 0.6877480481294055,
+          "scores": [
+            {
+              "bilinear": 0.2619551780714393,
+              "queryTable": 0.26789295284473114,
+              "completion": 0.26194998406912795,
+              "oppositeWorld": 1.1791950230369213,
+              "paired": 0.7205725035530246
+            },
+            {
+              "bilinear": 0.39324285227188455,
+              "queryTable": 0.3874333237526725,
+              "completion": 0.39323812466774866,
+              "oppositeWorld": 0.9548167199541526,
+              "paired": 0.6740274223109506
+            }
+          ],
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.694074263295815,
+              "trained": 0.41860778363902557
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6983464840341655,
+              "trained": 0.41860367976886326
+            }
+          }
+        },
+        {
+          "seed": 47,
+          "denominator": -0.6929472907092186,
+          "gain": 0.6318333370135103,
+          "scores": [
+            {
+              "bilinear": 0.26194702418871507,
+              "queryTable": 0.3309891023181017,
+              "completion": 0.2619506002311135,
+              "oppositeWorld": 1.1791899914976307,
+              "paired": 0.720570295864372
+            },
+            {
+              "bilinear": 0.3932287503910701,
+              "queryTable": 0.40544758854746454,
+              "completion": 0.3932385013024411,
+              "oppositeWorld": 0.9548136388125537,
+              "paired": 0.6740260700574974
+            }
+          ],
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6875486689984516,
+              "trained": 0.418608510907692
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7016561593586357,
+              "trained": 0.41860307557250204
+            }
+          }
+        }
+      ]
+    },
+    {
+      "held": 1,
+      "mask": 3,
+      "trainDigest": "9a30815462d1727305434fe7e395f98cfaf32058b1162e5d8688ca034fd11a0a",
+      "noiseSixteenths": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          3,
+          2,
+          3
+        ]
+      ],
+      "oracle": [
+        0.3243805309734514,
+        0.42099719101123606
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "denominator": 0.5807034165142747,
+          "gain": 0.7291592531813496,
+          "scores": [
+            {
+              "bilinear": 0.32573298037734083,
+              "queryTable": 0.8663852571236861,
+              "completion": 0.3256907050176742,
+              "oppositeWorld": 1.0862537949460034,
+              "paired": 0.7059722499818388
+            },
+            {
+              "bilinear": 0.43597653914364515,
+              "queryTable": 0.7374589610395303,
+              "completion": 0.43591961407802315,
+              "oppositeWorld": 0.8886357390353621,
+              "paired": 0.6622776765566927
+            }
+          ],
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.699506684443647,
+              "trained": 0.5015059958218879
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6753968323614793,
+              "trained": 0.5014873029893456
+            }
+          }
+        },
+        {
+          "seed": 23,
+          "denominator": -0.6394637704825887,
+          "gain": -0.8406838758075318,
+          "scores": [
+            {
+              "bilinear": 0.32560124775519017,
+              "queryTable": 0.8337570795545834,
+              "completion": 0.32653980227589163,
+              "oppositeWorld": 1.098119813883228,
+              "paired": 0.7123298080795598
+            },
+            {
+              "bilinear": 0.4264995684850219,
+              "queryTable": 0.7154458470693826,
+              "completion": 0.43783799879301555,
+              "oppositeWorld": 0.897111815225954,
+              "paired": 0.6674749070094848
+            }
+          ],
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.694249435211526,
+              "trained": 0.5030727533751871
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6966979985261574,
+              "trained": 0.5017687255603213
+            }
+          }
+        },
+        {
+          "seed": 47,
+          "denominator": -0.5204765548805202,
+          "gain": -0.6535644469748972,
+          "scores": [
+            {
+              "bilinear": 0.32569060792369015,
+              "queryTable": 0.32547323824217117,
+              "completion": 0.32568879620874736,
+              "oppositeWorld": 1.0862625925285538,
+              "paired": 0.7059756943686506
+            },
+            {
+              "bilinear": 0.43591838669881,
+              "queryTable": 0.4250072291007008,
+              "completion": 0.43591764490464624,
+              "oppositeWorld": 0.8886401427140548,
+              "paired": 0.6622788938093505
+            }
+          ],
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6853171058241987,
+              "trained": 0.5014933220377816
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7140163511775676,
+              "trained": 0.5014882279433733
+            }
+          }
+        }
+      ]
+    },
+    {
+      "held": 2,
+      "mask": 2,
+      "trainDigest": "5fd989e8d491e5d4b3a5bb0ce9f58432b475a82468beb8d9dd20d4219378b134",
+      "noiseSixteenths": [
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          2
+        ]
+      ],
+      "oracle": [
+        0.3134850104404892,
+        0.41900000000000004
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "denominator": -0.6740822476191985,
+          "gain": 0.6443395260103827,
+          "scores": [
+            {
+              "bilinear": 0.3143626766173322,
+              "queryTable": 0.33630512186952494,
+              "completion": 0.3143659307018778,
+              "oppositeWorld": 1.017880379206471,
+              "paired": 0.6661231549541744
+            },
+            {
+              "bilinear": 0.4255166979517557,
+              "queryTable": 0.42029771186453224,
+              "completion": 0.42555538430660833,
+              "oppositeWorld": 0.8390495907746142,
+              "paired": 0.6323024875406112
+            }
+          ],
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.691817381054823,
+              "trained": 0.4978485931454393
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6961088828037497,
+              "trained": 0.49784337922869726
+            }
+          }
+        },
+        {
+          "seed": 23,
+          "denominator": 0.6882495593044556,
+          "gain": -0.6579783710706192,
+          "scores": [
+            {
+              "bilinear": 0.3143533321701911,
+              "queryTable": 0.9671859919654046,
+              "completion": 0.31436137125632085,
+              "oppositeWorld": 1.0179198532168396,
+              "paired": 0.6661406122365803
+            },
+            {
+              "bilinear": 0.42538900085080145,
+              "queryTable": 0.8042014337410478,
+              "completion": 0.4255533750308823,
+              "oppositeWorld": 0.8390734623872689,
+              "paired": 0.6323134187090755
+            }
+          ],
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6935725831670195,
+              "trained": 0.4978532429686039
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6956228662064785,
+              "trained": 0.4978442103868071
+            }
+          }
+        },
+        {
+          "seed": 47,
+          "denominator": -0.6167063342617158,
+          "gain": 0.5894452411621921,
+          "scores": [
+            {
+              "bilinear": 0.31435639127318277,
+              "queryTable": 0.87200115460598,
+              "completion": 0.31436790163835426,
+              "oppositeWorld": 1.017857629928672,
+              "paired": 0.6661127657835131
+            },
+            {
+              "bilinear": 0.42550714932109723,
+              "queryTable": 0.739410293416515,
+              "completion": 0.42555569065684645,
+              "oppositeWorld": 0.8390353676927882,
+              "paired": 0.6322955291748174
+            }
+          ],
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6959742722124252,
+              "trained": 0.49784958301984156
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6860335887783615,
+              "trained": 0.49784399340190044
+            }
+          }
+        }
+      ]
+    },
+    {
+      "held": 3,
+      "mask": 0,
+      "trainDigest": "daf27f4e2a52500f678ccfc07a3d04f416c5940be7bda8a4dc9ed78cab37ef7d",
+      "noiseSixteenths": [
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          4,
+          2,
+          3
+        ]
+      ],
+      "oracle": [
+        0.362968579099135,
+        0.4437500000000001
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "denominator": 0.5498965813211568,
+          "gain": 0.6904438550972901,
+          "scores": [
+            {
+              "bilinear": 0.3650108180333907,
+              "queryTable": 0.8957032876939954,
+              "completion": 0.36493696844819123,
+              "oppositeWorld": 0.9626944996905117,
+              "paired": 0.6638157340693515
+            },
+            {
+              "bilinear": 0.46004299402208426,
+              "queryTable": 0.7554510781182933,
+              "completion": 0.4599183924710849,
+              "oppositeWorld": 0.8014941246095538,
+              "paired": 0.6307062585403194
+            }
+          ],
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6962004911466984,
+              "trained": 0.5464985071027519
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7023820194320693,
+              "trained": 0.5464817419972666
+            }
+          }
+        },
+        {
+          "seed": 23,
+          "denominator": 0.6554304760804665,
+          "gain": 0.8224395435823663,
+          "scores": [
+            {
+              "bilinear": 0.36477556487506013,
+              "queryTable": 0.5339508707714078,
+              "completion": 0.36484625610898663,
+              "oppositeWorld": 0.962540013610459,
+              "paired": 0.6636931348597228
+            },
+            {
+              "bilinear": 0.4595876703048788,
+              "queryTable": 0.5198248990558556,
+              "completion": 0.4597617329180821,
+              "oppositeWorld": 0.8013010229189235,
+              "paired": 0.6305313779185028
+            }
+          ],
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.696530207323573,
+              "trained": 0.5464822764815082
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7015031576745057,
+              "trained": 0.5464746624445412
+            }
+          }
+        },
+        {
+          "seed": 47,
+          "denominator": -0.5433195687377255,
+          "gain": -0.6817391101419931,
+          "scores": [
+            {
+              "bilinear": 0.364795560106613,
+              "queryTable": 0.7091737496545993,
+              "completion": 0.3648339129798733,
+              "oppositeWorld": 0.9625322103243341,
+              "paired": 0.6636830616521037
+            },
+            {
+              "bilinear": 0.4596470099609753,
+              "queryTable": 0.630285577147564,
+              "completion": 0.45974026168766624,
+              "oppositeWorld": 0.8012821458845012,
+              "paired": 0.6305112037860837
+            }
+          ],
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6921516662594975,
+              "trained": 0.5464858162325391
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7042147120355315,
+              "trained": 0.5464758778199458
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

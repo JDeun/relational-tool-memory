@@ -1007,3 +1007,22 @@ PYTHONDONTWRITEBYTECODE=1 node research/reference/two-mode-memory-pilot.mjs
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/two_mode_factorized.py --verify research/results/rtm-autoresearch-094.json
 ```
+
+## 관측 질의의 학습과 보류 계수 복원
+
+095에서는 매번 한 질의를 보류한 네 새 환경에 독립 표본 3,072개씩을 사용했다. 질의 부호, 채널 반전율과 초기값도 094와 다르게 정했다. 공동 인수분해와 독립 질의 표는 같은 채널 판독기, 초기 좌표 12개와 학습 상한을 공유했다. 계수 복원 후보는 독립 표의 학습 결과를 재사용한다. 보류 질의의 행과 열에서 관측한 계수를 곱하고 대각선 맞은편 계수로 나눠 2×2 질의 행렬의 행렬식을 0으로 만든다. 모든 실행에서 분모의 절댓값은 0.52 이상이었다.
+
+| 보류 질의 채점 | 공동 인수분해 | 독립 질의 표 | 학습 뒤 계수 복원 |
+| --- | ---: | ---: | ---: |
+| 학습 반전율 Brier 중앙값 | 0.319982 | 0.771465 | 0.320028 |
+| 반전율 각각 +6.25%p Brier 중앙값 | 0.426008 | 0.672866 | 0.430737 |
+| 전체 최대 Brier | 0.460043 | 0.967186 | 0.459918 |
+| Brier 0.5 초과 평가 수 | 0/24 | 16/24 | 0/24 |
+
+새 환경과 초기값에서 공동 인수분해의 큰 실패는 재현되지 않았다. 학습 뒤 계수 복원은 독립 표보다 개선됐으나 공동 인수분해와 비교한 실패 건수와 최대 Brier 개선 기준을 통과하지 못했다. 두 방식의 점수는 각각 베이즈 하한에서 최대 0.016293과 0.016841 차이였다.
+
+학습 질의의 분포를 그대로 두고 보류 질의의 정답 방향만 뒤집으면 보류 예측은 두 환경에서 동일하다. 두 세계의 조건부 목표 분포 평균은 성공·실패에 각각 1/2인 분포 $u$다. 같은 예측 $p$의 두 세계 평균 Brier는 $0.5+\mathbb E\lVert p-u\rVert^2$이므로 하한은 0.5다. 반전된 환경에서 계수 복원 Brier는 0.801282–1.179195였으며, 두 세계 평균은 0.630511–0.720573이었다. 관측 질의와 보류 질의를 연결하는 구조가 맞는 범위에서만 이 규칙으로 확신할 근거가 있다. [095 사전 등록](../research-history/autoresearch-program.md#실행-095--관측한-질의의-학습과-보류-계수-복원) · [전체 결과](../research/results/rtm-autoresearch-095.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/two_mode_query_completion.py --verify research/results/rtm-autoresearch-095.json
+```
