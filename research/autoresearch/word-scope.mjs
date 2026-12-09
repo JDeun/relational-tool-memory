@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {fit} from "./model.mjs";
-import {decodeFailure, digest, encodeWord, word16Episode} from "./word-codec-fixtures.mjs";
+import {decodeFailure, digest, encodeWord, reversalInvariant, word16Episode, word32} from "./word-codec-fixtures.mjs";
 
 const families = ["different_edges", "equal_edges", "symmetric"];
 const policies = ["ungated", "edge_probe", "full_probe"];
@@ -8,16 +8,6 @@ const mean = values => values.reduce((sum, value) => sum + value, 0) / values.le
 const brier = (p, y) => 2 * (p - y) ** 2;
 const training = Array.from({length: 48}, (_, i) => word16Episode("train", i, i % 3));
 const relation = fit(training, 64);
-
-function word32(name, family) {
-  const [edge, middle, deltaA, deltaB] = digest(["rtm-word-scope-049", name]);
-  const otherEdge = (edge + 1 + deltaA % 255) & 255;
-  const otherMiddle = (middle + 1 + deltaB % 255) & 255;
-  return Buffer.from([
-    edge, middle, family === "symmetric" ? middle : otherMiddle,
-    family === "different_edges" ? otherEdge : edge,
-  ]).readUInt32BE();
-}
 
 let decoderCalls = 0;
 let edgeCalls = 0;
@@ -38,7 +28,7 @@ function scoreCase(family, index) {
   edgeCalls++;
   const edge = bytes[0] === bytes[3];
   fullCalls++;
-  const full = bytes[0] === bytes[3] && bytes[1] === bytes[2];
+  const full = reversalInvariant(bytes);
   const forecasts = {};
   for (const [name, invariant] of [["ungated", false], ["edge_probe", edge], ["full_probe", full]]) {
     const predict = rows => invariant ? 0 : relation.predict(query, rows);

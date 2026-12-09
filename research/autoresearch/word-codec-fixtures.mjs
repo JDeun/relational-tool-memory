@@ -29,3 +29,17 @@ export function word16Episode(split, index, query, observe = word16Failure) {
   const rows = [0, 2].map(x => ({x, y: observe(`${id}-support-${x}`, x, mode)}));
   return {id, mode, query, rows, outcome: observe(`${id}-target`, query, mode)};
 }
+
+export function word32(name, family) {
+  const [edge, middle, deltaA, deltaB] = digest(["rtm-word-scope-049", name]);
+  const otherEdge = (edge + 1 + deltaA % 255) & 255;
+  const otherMiddle = (middle + 1 + deltaB % 255) & 255;
+  return Buffer.from([
+    edge, middle, family === "symmetric" ? middle : otherMiddle,
+    family === "different_edges" ? otherEdge : edge,
+  ]).readUInt32BE();
+}
+
+export function reversalInvariant(bytes) {
+  return bytes[0] === bytes[3] && bytes[1] === bytes[2];
+}
