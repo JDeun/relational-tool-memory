@@ -17,11 +17,14 @@ import {STATUS} from "../reference/outcome-transfer-v0.1.mjs";
 const started = performance.now();
 const [, , device = "cpu", ...options] = process.argv;
 const ablation = options[0] === "--memory-ablation";
-if (ablation) options.shift();
-const [mode, expectedReport, forecastMode, forecastFile] = options;
-assert(["cpu", "cuda"].includes(device) && (options.length === 0 || mode === "--verify" && expectedReport
-  && (options.length === 2 || options.length === 4 && !ablation && forecastFile
-    && ["--export-forecasts", "--verify-forecasts"].includes(forecastMode))));
+const unitPrior = options[0] === "--unit-prior";
+if (ablation || unitPrior) options.shift();
+const expectedReport = unitPrior ? undefined : options[1];
+const [forecastMode, forecastFile] = unitPrior ? options : options.slice(2);
+const forecastCommand = forecastFile && ["--export-forecasts", "--verify-forecasts"].includes(forecastMode);
+assert(["cpu", "cuda"].includes(device) && (unitPrior ? options.length === 2 && forecastCommand
+  : options.length === 0 || options[0] === "--verify" && expectedReport
+    && (options.length === 2 || options.length === 4 && !ablation && forecastCommand)));
 const digest = value => createHash("sha256").update(canonical(value)).digest("hex");
 const {fixtureDigest, support, training, prior, counts, searchGroups} = await pilotViews(process.stdin, {allCalls: true});
 const archived = JSON.parse(readFileSync(new URL("../results/rtm-autoresearch-089.json", import.meta.url), "utf8"));
@@ -88,10 +91,11 @@ function seal(rows, groups, seed, membership, identity) {
 
 function budgetForCompleteQueries(cohort, seed, membership) {
   // Complete queries traverse the same tape. The one-to-two delta excludes the fixed objective overhead.
-  const sample = cohort.train.flatMap((entry, stateId) => entry.slice(0, 5).map((n, y) => n && {x: bits(stateId), y})).filter(Boolean).slice(0, 2)
-    .map((row, i) => ({...row, g: `cost-shape-${i}`, p0: cohort.prior}));
+  const sample = cohort.train.flatMap((entry, stateId) => entry.slice(0, 5)
+    .map((n, y) => n && {x: bits(stateId), y, p0: cohort.priorByState?.[stateId] ?? cohort.prior})).filter(Boolean).slice(0, 2)
+    .map((row, i) => ({...row, g: `cost-shape-${i}`}));
   assert(sample.length === 2 && cohort.support.every(row => row.x.every(x => x === 2 || x === 3)));
-  const identity = digest({fixtureDigest, prior: cohort.prior, rows: cohort.support, counts: cohort.train});
+  const identity = digest({fixtureDigest, prior: cohort.priorByState ?? cohort.prior, rows: cohort.support, counts: cohort.train});
   const one = seal(cohort.support, sample.slice(0, 1), seed, membership, identity);
   const two = seal(cohort.support, sample, seed, membership, identity);
   const n = totalKnown(cohort.train);
@@ -101,26 +105,6 @@ function budgetForCompleteQueries(cohort, seed, membership) {
   const cap = 32 * (a.forward + a.gradient);
   assert([cap, ...Object.values(a), ...Object.values(b)].every(Number.isSafeInteger));
   return {a, b, cap, binding: digest({identity, seed, membership, a, b, cap})};
-}
-
-const cases = [];
-for (const [scope, cohort] of Object.entries(cohorts)) {
-  for (const seed of [11, 23, 47]) {
-    const membership = structure(initialize(seed, "B"), cohort.support);
-    const plan = budgetForCompleteQueries(cohort, seed, membership);
-    if (scope === "sentinel") {
-      const exact = seal(support, training.map(row => ({...row, p0: prior})), seed, membership, digest(training));
-      assert.deepEqual([plan.a.forward, plan.a.gradient, plan.b.forward, plan.b.gradient, plan.cap],
-        [exact.a.F, exact.a.G, exact.b.F, exact.b.G, exact.limits[0]]);
-    }
-    if (ablation && scope !== "sentinel") {
-      for (const [arm, memoryMask] of Object.entries(arms)) cases.push({scope, seed, kind: "B", arm, memoryMask,
-        params: initialize(seed, "B"), structure: membership, cap: plan.cap, cost: plan.b, planDigest: plan.binding});
-    } else {
-      for (const kind of ["A", "B"]) cases.push({scope, seed, kind, params: initialize(seed, kind),
-        structure: kind === "B" ? membership : undefined, cap: plan.cap, cost: plan[kind.toLowerCase()], planDigest: plan.binding});
-    }
-  }
 }
 
 const weighted = Object.fromEntries(Object.entries(cohorts).map(([key, cohort]) => [key, {...cohort, support: budgetRows(cohort.support).rows}]));
@@ -135,6 +119,46 @@ function child(stage, inputs, data) {
   if (run.error) throw run.error;
   assert.equal(run.status, 0, run.stderr);
   return JSON.parse(run.stdout);
+}
+
+const learned124 = unitPrior ? JSON.parse(readFileSync(new URL("../results/rtm-autoresearch-124-forecasts.json", import.meta.url), "utf8")) : null;
+if (unitPrior) {
+  const priorByState = child("prior", [], {search: weighted.search}).search.map(p => quantize(p).map(n => Number(n) / 65536));
+  assert(priorByState.every(p => p.every(v => v >= 0.0001)), "quantized unit prior floor");
+  assert.deepEqual(learned124.states.map(i => priorByState[i]),
+    learned124.forecasts.unit.map(p => quantize(p).map(n => Number(n) / 65536)), "unit control mass replay");
+  cohorts.search.priorByState = weighted.search.priorByState = priorByState;
+}
+
+const cases = [];
+const selectedCohorts = unitPrior ? {search: cohorts.search} : cohorts;
+for (const [scope, cohort] of Object.entries(selectedCohorts)) {
+  for (const seed of [11, 23, 47]) {
+    const membership = structure(initialize(seed, "B"), cohort.support);
+    const plan = budgetForCompleteQueries(cohort, seed, membership);
+    if (scope === "sentinel") {
+      const exact = seal(support, training.map(row => ({...row, p0: prior})), seed, membership, digest(training));
+      assert.deepEqual([plan.a.forward, plan.a.gradient, plan.b.forward, plan.b.gradient, plan.cap],
+        [exact.a.F, exact.a.G, exact.b.F, exact.b.G, exact.limits[0]]);
+    }
+    if (ablation && scope !== "sentinel") {
+      for (const [arm, memoryMask] of Object.entries(arms)) cases.push({scope, seed, kind: "B", arm, memoryMask,
+        params: initialize(seed, "B"), structure: membership, cap: plan.cap, cost: plan.b, planDigest: plan.binding});
+    } else {
+      for (const kind of ["A", "B"]) {
+        const params = initialize(seed, kind);
+        if (unitPrior) {
+          assert.equal(shapes.at(-1)[0], "Wy");
+          params.fill(0, -shapes.at(-1)[1]);
+          assert.equal(plan.cap, learned124.work[`${kind}-${seed}`].cap);
+        }
+        const item = {scope, seed, kind, params, structure: kind === "B" ? membership : undefined,
+          cap: plan.cap, cost: plan[kind.toLowerCase()], planDigest: plan.binding};
+        cases.push(item);
+        if (unitPrior && kind === "B" && seed === 23) cases.push({...item, arm: "episodic", memoryMask: [1, 0]});
+      }
+    }
+  }
 }
 
 const fitted = child("fit", cases, weighted);
@@ -162,7 +186,7 @@ for (const [i, item] of cases.entries()) {
     learned.push({...item, ...result, structure: item.kind === "B" ? structure(result.params, cohorts[item.scope].support) : undefined});
   }
 }
-const data = {search: weighted.search, matched: weighted.matched};
+const data = unitPrior ? {search: weighted.search} : {search: weighted.search, matched: weighted.matched};
 const frozen = learned.filter(row => row.arm === "full").flatMap(row => Object.entries(arms)
   .filter(([name]) => name !== "full").map(([arm, memoryMask]) => ({...row, arm, memoryMask})));
 const predictions = child("read", [...learned, ...frozen], data);
@@ -211,7 +235,7 @@ if (expectedReport) {
   const comparable = value => JSON.parse(JSON.stringify(value, (_, field) => typeof field === "number" &&
     !Number.isInteger(field) ? Number(field.toFixed(9)) : field));
   assert.deepEqual(comparable(report), comparable(JSON.parse(readFileSync(expectedReport, "utf8"))));
-} else {
+} else if (!unitPrior) {
   console.log(JSON.stringify(report, null, 2));
 }
 
@@ -220,7 +244,7 @@ if (forecastMode) {
   const final = p => states.map(i => p[i]);
   const forecasts = {}, work = {};
   for (const [i, row] of runs.entries()) if (row.scope === "search") {
-    const id = `${row.kind}-${row.seed}`;
+    const id = `${row.kind}-${row.seed}${row.arm ? `-${row.arm}` : ""}`;
     forecasts[id] = final(predictions.forecasts[i]);
     const {cap, spent, steps, forward, gradient, terminal} = row.training;
     work[id] = {cap, spent, steps, forward, gradient, terminal, planDigest: row.planDigest};
@@ -228,9 +252,9 @@ if (forecastMode) {
   forecasts.unit = final(predictions.unit.search);
   const totalGroups = new Set(support.map(row => row.g)).size;
   const knownGroups = new Set(support.filter(row => row.y !== null).map(row => row.g)).size;
-  assert(states.length === 128 && Object.keys(work).length === 6 && new Set(searchGroups).size === size.search);
+  assert(states.length === 128 && Object.keys(work).length === (unitPrior ? 7 : 6) && new Set(searchGroups).size === size.search);
   const identity = {schema: "rtm/m4-learned-families/1", fixtureDigest, device, states, searchGroups,
-    support: {totalGroups, knownGroups}, work};
+    support: {totalGroups, knownGroups}, work, ...(unitPrior ? {variant: "unit-prior"} : {})};
   const probabilities = Object.values(forecasts).flat(2);
   assert(probabilities.every(Number.isFinite));
   if (forecastMode === "--export-forecasts") {

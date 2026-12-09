@@ -9,8 +9,20 @@ from m4_control_models import CLASSES, STATES, features, fit
 from rtm_forward import read_batch
 
 
-def cases_for_states(prior):
-    return [{"x": [2 + (n >> i & 1) for i in range(8, -1, -1)], "p0": prior} for n in range(STATES)]
+def cases_for_states(cohort):
+    priors = cohort.get("priorByState", [cohort["prior"]] * STATES)
+    assert len(priors) == STATES
+    return [{"x": [2 + (n >> i & 1) for i in range(8, -1, -1)], "p0": prior} for n, prior in enumerate(priors)]
+
+
+def unit_predictions(cohort, device):
+    rows = torch.tensor(cohort["train"], dtype=torch.float64, device=device)
+    for row in cohort["support"]:
+        n = sum((value - 2) << (8 - i) for i, value in enumerate(row["x"]))
+        label = CLASSES if row["y"] is None else row["y"]
+        rows[n, label] += 1
+    _, prediction = fit(features()[1:2].to(device), rows)
+    return prediction.tolist()
 
 
 def projected_fit(params, plan, cap, loss):
@@ -68,14 +80,19 @@ def projected_fit(params, plan, cap, loss):
 def optimize(case, cohort, constants, shapes, device):
     counts = torch.tensor(cohort["train"], dtype=torch.float64, device=device)[:, :CLASSES]
     seen = counts.sum(dim=1) > 0
-    queries = [q for q, active in zip(cases_for_states(cohort["prior"]), seen.tolist(), strict=True) if active]
+    queries = [q for q, active in zip(cases_for_states(cohort), seen.tolist(), strict=True) if active]
     counts = counts[seen]
     mass = counts.sum()
     params = torch.tensor(case["params"], dtype=torch.float64, device=device)
+    initial_prior = params.new_tensor([q["p0"] for q in queries]) if "priorByState" in cohort else None
 
     def loss(weights):
+        nonlocal initial_prior
         p = read_batch(weights, queries, cohort["support"], case["kind"], case.get("structure"), constants, shapes,
                        memory_mask=case.get("memoryMask"))["p"]
+        if initial_prior is not None:
+            assert (p - initial_prior).abs().max().item() <= 1e-12, "initial residual must preserve the unit prior"
+            initial_prior = None
         return -(counts * p.log()).sum() / mass + constants["l2"] * weights.square().mean() / 2
 
     assert mass > 0
@@ -86,29 +103,24 @@ def run(data, stage, device):
     constants, shapes = data["constants"], data["shapes"]
     if stage == "fit":
         return [optimize(case, data["cohorts"][case["scope"]], constants, shapes, device) for case in data["cases"]]
+    if stage == "prior":
+        return {key: unit_predictions(cohort, device) for key, cohort in data["cohorts"].items()}
     forecasts = []
     with torch.no_grad():
         for case in data["cases"]:
             cohort = data["cohorts"][case["scope"]]
             params = torch.tensor(case["params"], dtype=torch.float64, device=device)
-            p = read_batch(params, cases_for_states(cohort["prior"]), cohort["support"], case["kind"],
+            p = read_batch(params, cases_for_states(cohort), cohort["support"], case["kind"],
                            case.get("structure"), constants, shapes, memory_mask=case.get("memoryMask"))["p"]
             forecasts.append(p.tolist())
-    unit = {}
-    for key, cohort in data["cohorts"].items():
-        rows = torch.tensor(cohort["train"], dtype=torch.float64, device=device)
-        for row in cohort["support"]:
-            n = sum((value - 2) << (8 - i) for i, value in enumerate(row["x"]))
-            label = CLASSES if row["y"] is None else row["y"]
-            rows[n, label] += 1
-        _, prediction = fit(features()[1:2].to(device), rows)
-        unit[key] = prediction.tolist()
+    unit = {key: cohort["priorByState"] if "priorByState" in cohort else unit_predictions(cohort, device)
+            for key, cohort in data["cohorts"].items()}
     return {"forecasts": forecasts, "unit": unit}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=("fit", "read"))
+    parser.add_argument("stage", choices=("fit", "read", "prior"))
     parser.add_argument("device", choices=("cpu", "cuda"))
     args = parser.parse_args()
     device = torch.device(args.device)
