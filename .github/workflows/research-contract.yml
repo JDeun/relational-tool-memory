@@ -119,3 +119,5 @@ jobs:
         run: python research/reference/memory-signal-v1.py
       - name: Compare targeted observations at an equal call budget
         run: python research/autoresearch/intervention.py
+      - name: Evaluate the effect of a misspecified observation likelihood
+        run: python research/autoresearch/missingness.py
