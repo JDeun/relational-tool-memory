@@ -4,7 +4,7 @@ import math
 import sys
 from pathlib import Path
 
-from paired_exchangeability import joint_law
+from paired_exchangeability import joint_law, rounded
 from paired_reliability import CONDITIONS, LAST_RESIDUAL, fitted_laws, generate_source, masses, posterior, score
 from paired_type_evaluation import ARCHIVE, action, evaluation_grid, read_fixture
 
@@ -89,4 +89,4 @@ if __name__ == "__main__":
     assert hashlib.sha256(archived).hexdigest() == artifact["archive_sha256"]
     assert artifact["prompts"] == QUESTIONS
     result = evaluate(artifact["readouts"], artifact["original_off"], read_fixture(payload), json.loads(archived))
-    assert json.loads(json.dumps(result)) == artifact["analysis"]
+    assert rounded(result) == rounded(artifact["analysis"])

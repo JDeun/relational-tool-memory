@@ -196,7 +196,11 @@ jobs:
       - name: Replay the exact reliability provenance and stale-revision comparison
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/paired_reliability.py | diff - research/results/rtm-autoresearch-082.json
       - name: Recompute signed restore evidence and replay the typed Qwen comparison
-        run: node research/autoresearch/attested-reliability-run.mjs --evidence | PYTHONDONTWRITEBYTECODE=1 python research/runtime/paired_type_evaluation.py research/results/rtm-autoresearch-084.json
+        run: |
+          fixture=$(mktemp)
+          node research/autoresearch/attested-reliability-run.mjs --evidence > "$fixture"
+          PYTHONDONTWRITEBYTECODE=1 python research/runtime/paired_type_evaluation.py research/results/rtm-autoresearch-084.json < "$fixture"
+          PYTHONDONTWRITEBYTECODE=1 python research/runtime/paired_question_evaluation.py research/results/rtm-autoresearch-085.json < "$fixture"
       - name: Install PyTorch CPU build
         run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
       - name: Compare PyTorch CPU against the frozen Node reference

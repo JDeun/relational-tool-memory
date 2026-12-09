@@ -110,19 +110,19 @@ def score(by_group, weights):
             "three_two_brier": close_brier / close_mass}
 
 
+# Round only for score replay across Python versions and machine libraries.
+def rounded(value):
+    if isinstance(value, dict):
+        return {key: rounded(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [rounded(item) for item in value]
+    return round(value, 10) if isinstance(value, float) else value
+
+
 if __name__ == "__main__":
     original = json.load(sys.stdin)
     measured = json.loads(Path(sys.argv[1]).read_text())
     assert len(original["train"]) == 96 and len(original["calibration"]) == 64
     source_errors = json.loads(SOURCE.read_text())["direct_errors"]
     actual = evaluate(measured["probabilities"], [*original["train"], *original["calibration"]], source_errors)
-    expected = measured["analysis"]
-    # Round only for replay across Python versions with different summation.
-    def rounded(value):
-        if isinstance(value, dict):
-            return {key: rounded(item) for key, item in value.items()}
-        if isinstance(value, list):
-            return [rounded(item) for item in value]
-        return round(value, 10) if isinstance(value, float) else value
-
-    assert rounded(actual) == rounded(expected)
+    assert rounded(actual) == rounded(measured["analysis"])
