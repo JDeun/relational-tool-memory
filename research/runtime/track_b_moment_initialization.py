@@ -36,42 +36,47 @@ def moment_initial(start, signs, counts, seen):
     return candidate, {"query": seen[index], "singularValues": singular.tolist()}
 
 
+def score_completed(start, signals, counts, seen, held, laws, *, anchor_interaction=False):
+    fit = fit_readout(start, signals["clean"], counts, seen, "queryTable", anchor_interaction=anchor_interaction)
+    table = torch.tensor(fit["params"], dtype=torch.float64)
+    if anchor_interaction:
+        assert table[7] == 1
+    completed, denominator, gain = complete_query(table, held)
+    clean = probabilities(completed, signals["clean"], "queryTable")
+    assert torch.equal(clean[:, seen], probabilities(table, signals["clean"], "queryTable")[:, seen])
+    predictions = {state: probabilities(completed, signal, "queryTable")[:, held] for state, signal in signals.items()}
+    errors = {state: (predictions["clean"] - predictions[state]).abs().max().item() for state in ("restored", "retry")}
+    scores = [{state: brier(p, law) for state, p in predictions.items()} for law in laws]
+    return {"training": fit["training"], "scores": scores, "correction": errors, "denominator": denominator, "gain": gain}
+
+
 def evaluate(seed, signals, counts, held, laws):
     seen = [q for q in range(4) if q != held]
     counts = counts[:, seen]
     assert counts.shape == (16, 3, 2) and counts.sum() == 3072
     baseline = initial(seed)
     informed, moment = moment_initial(baseline, signals["clean"], counts, seen)
-    results = {}
-    for arm, start in zip(ARMS, (baseline, informed), strict=True):
-        fit = fit_readout(start, signals["clean"], counts, seen, "queryTable")
-        table = torch.tensor(fit["params"], dtype=torch.float64)
-        completed, denominator, gain = complete_query(table, held)
-        clean = probabilities(completed, signals["clean"], "queryTable")
-        assert torch.equal(clean[:, seen], probabilities(table, signals["clean"], "queryTable")[:, seen])
-        predictions = {state: probabilities(completed, signal, "queryTable")[:, held] for state, signal in signals.items()}
-        errors = {state: (predictions["clean"] - predictions[state]).abs().max().item() for state in ("restored", "retry")}
-        scores = [{state: brier(p, law) for state, p in predictions.items()} for law in laws]
-        results[arm] = {"training": fit["training"], "scores": scores, "correction": errors, "denominator": denominator, "gain": gain}
+    results = {arm: score_completed(start, signals, counts, seen, held, laws)
+               for arm, start in zip(ARMS, (baseline, informed), strict=True)}
     return {"seed": seed, "initializer": moment, **results}
 
 
-def cohort(fixture, name, configurations, domain):
+def cohort(fixture, name, configurations, domain, evaluate_world=evaluate):
     worlds = []
     patterns = [[n >> i & 1 for i in range(4)] for n in range(16)]
     for held, (mask, rates) in enumerate(configurations):
         counts, digest = training_counts(held, mask, rates, domain)
         conditions = [list(rates), [rate + 1 for rate in rates]]
         laws = [exact_distribution(held, mask, noise, patterns)[0] for noise in conditions]
-        runs = [evaluate(seed, signal, counts, held, laws) for seed, signal in fixture.items()]
+        runs = [evaluate_world(seed, signal, counts, held, laws) for seed, signal in fixture.items()]
         worlds.append({"cohort": name, "held": held, "mask": mask, "trainDigest": digest,
                        "noiseSixteenths": conditions, "runs": runs})
     return worlds
 
 
-def summary(worlds):
+def summary(worlds, arms=ARMS):
     result = {}
-    for arm in ARMS:
+    for arm in arms:
         series = [[run[arm]["scores"][i]["clean"] for world in worlds for run in world["runs"]] for i in range(2)]
         scores = series[0] + series[1]
         result[arm] = {"aboveHalf": sum(score > 0.5 for score in scores), "max": max(scores),
@@ -79,14 +84,18 @@ def summary(worlds):
     return result
 
 
-def experiment():
-    started = monotonic()
-    fixture = slot_fixture()
-    archive = json.loads((RESEARCH / "results/rtm-autoresearch-100.json").read_text())
+def role_signals(fixture):
     signals = {}
     for case in fixture["cases"]:
         published = json.loads(serialize_slots(case, fixture["shapes"], fixture["constants"]))
         signals[case["seed"]] = {state: read_roles(slots, "roleAware") for state, slots in published.items()}
+    return signals
+
+
+def experiment():
+    started = monotonic()
+    signals = role_signals(slot_fixture())
+    archive = json.loads((RESEARCH / "results/rtm-autoresearch-100.json").read_text())
 
     previous = cohort(signals, "100", OLD_WORLDS, "rtm/two-mode/100/data")
     fresh = cohort(signals, "101", NEW_WORLDS, "rtm/two-mode/101/data")
