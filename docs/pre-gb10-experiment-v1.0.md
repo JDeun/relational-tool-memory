@@ -47,6 +47,17 @@ python3 research/runtime/check-qwen-adapter.py --synthetic
 python3 research/runtime/check-qwen-adapter.py
 ```
 
+### Qwen3.5 하이브리드 캐시 검증
+
+Transformers 5.14.0과 PyTorch 2.15.0 환경에서 공개 고정 리비전의 구성·토크나이저·가중치 파일을 한 디렉터리에 둔다. 스크립트는 파일의 SHA-256을 검증하고 Mac CPU FP32에서 4가지 캐시 조합을 비교한다. [고정 체크포인트](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/tree/dc7cdfe2ee4154fa7e30f5b51ca41bfa401744e68)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/check-qwen35-hybrid.py --checkpoint /path/to/qwen3.5-0.8b-base
+python research/runtime/check-qwen35-hybrid.py --verify research/results/rtm-autoresearch-131.json
+```
+
+두 번째 명령은 보관된 로짓 오차와 캐시 차이로 판정 기준을 다시 계산한다. 실제 CUDA와 BF16에서의 하이브리드 캐시 재현 및 모델의 도구 판정은 후속 실험 범위다. [실험 131](autoresearch-cycle-v1.md#qwen35-하이브리드-캐시의-관측-정정)
+
 ### 경로 선택 후보의 혼합 정밀도 재현
 
 장치 검사와 참조 일치를 확인한 뒤, 115의 동률 기준을 사용하는 경로 선택 후보를 FP32 백본과 BF16 백본에서 비교한다. 같은 CPU 학습 어댑터를 두 경로에 적용하고, 어댑터와 삽입 지점의 잔차 덧셈은 FP32로 실행한다. 체크포인트는 기존 고정 리비전을 지정한다. CUDA 경로는 BF16을 지원하는 장치를 요구한다.

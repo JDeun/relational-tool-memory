@@ -1683,3 +1683,16 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_anchor.py --verify
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_anchor.py --preserve-mass --verify research/results/rtm-autoresearch-130.json
 ```
+
+## Qwen3.5 하이브리드 캐시의 관측 정정
+
+131은 고정된 Qwen3.5-0.8B-Base 가중치와 037의 같은 66,625개 파라미터 어댑터를 사용했다. Mac CPU FP32에서 24개 텍스트 층의 중간인 11번 층 뒤, 고정 질문의 마지막 위치에 두 상반된 기억을 주입했다. 어댑터를 껐을 때 로짓이 정확히 일치했고, 기억을 바꿨을 때 질문 로짓 최대 차이는 0.2038이었다. 어댑터의 세 파라미터 배열에 유한하고 0이 아닌 기울기가 전달됐다. 주입 지점까지는 두 캐시가 정확히 일치했고, 이후에는 KV와 선형 어텐션 상태가 모두 달라졌다.
+
+| 정정된 상태 | 첫 후속 토큰 최대 로짓 오차 | 둘째 후속 토큰 최대 로짓 오차 |
+| --- | ---: | ---: |
+| KV와 선형 어텐션 상태 | 0.00003242 | 0.00002521 |
+| KV만 | 0.17838 | 0.12046 |
+| 합성곱·순환 상태만 | 0.02856 | 0.02540 |
+| 갱신 없음 | 0.17506 | 0.12883 |
+
+오차 기준은 정정된 전체 문장을 한 번에 읽은 로짓이다. 두 상태를 함께 갱신했을 때만 두 위치 모두 사전 오차 한도 0.0002 이하였고, 사전에 정한 순전파 14회와 역전파 1회로 검사를 마쳤다. 별도 프로세스에서 전체 실행을 반복했을 때 결과 JSON이 바이트 단위로 같았다. 이 결과의 범위는 고정 질문의 두 후속 토큰, 상반된 두 기억, CPU의 PyTorch 커널이다. [131 사전 등록](../research-history/autoresearch-program.md#실행-131--qwen35-하이브리드-캐시의-관측-정정) · [전체 결과](../research/results/rtm-autoresearch-131.json) · [재현 명령](pre-gb10-experiment-v1.0.md#qwen35-하이브리드-캐시-검증)

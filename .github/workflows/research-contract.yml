@@ -252,6 +252,8 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_anchor.py --verify research/results/rtm-autoresearch-129.json
       - name: Verify mass preservation and calibration on fresh held wording
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_anchor.py --preserve-mass --verify research/results/rtm-autoresearch-130.json
+      - name: Verify the archived Qwen3.5 hybrid-cache comparisons
+        run: python research/runtime/check-qwen35-hybrid.py --verify research/results/rtm-autoresearch-131.json
       - name: Refit role-preserving Track B slot readouts and replay corrections
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_role_readout.py --verify research/results/rtm-autoresearch-099.json
       - name: Verify query completion on the failed initialization and fresh slot cohorts
