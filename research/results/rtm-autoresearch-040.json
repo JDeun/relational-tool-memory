@@ -1,0 +1,464 @@
+{
+  "run": "040",
+  "python": "3.13.13",
+  "zlib": "1.2.12",
+  "case_count": 32,
+  "max_calls_per_case": 2,
+  "direct_target_calls_per_case": 1,
+  "suffix_bytes_inspected_upper_bound": 252,
+  "summary": {
+    "previous": {
+      "mean_brier": 0.5,
+      "calls": 60,
+      "hard_errors": 8,
+      "neutral_predictions": 0
+    },
+    "current": {
+      "mean_brier": 0.1875,
+      "calls": 52,
+      "hard_errors": 0,
+      "neutral_predictions": 12
+    }
+  },
+  "aliased_third_member_cases": 8,
+  "aliased_brier_lower_bound": 0.5,
+  "keep_scope_rule": true,
+  "records": [
+    {
+      "kind": "single",
+      "index": 0,
+      "target": true,
+      "observed": [
+        "empty"
+      ],
+      "previous_probability": 1,
+      "current_probability": 1,
+      "previous_calls": 1,
+      "current_calls": 1,
+      "suffix_bytes_inspected_upper_bound": 0
+    },
+    {
+      "kind": "single",
+      "index": 1,
+      "target": true,
+      "observed": [
+        "empty"
+      ],
+      "previous_probability": 1,
+      "current_probability": 1,
+      "previous_calls": 1,
+      "current_calls": 1,
+      "suffix_bytes_inspected_upper_bound": 0
+    },
+    {
+      "kind": "single",
+      "index": 2,
+      "target": true,
+      "observed": [
+        "empty"
+      ],
+      "previous_probability": 1,
+      "current_probability": 1,
+      "previous_calls": 1,
+      "current_calls": 1,
+      "suffix_bytes_inspected_upper_bound": 0
+    },
+    {
+      "kind": "single",
+      "index": 3,
+      "target": true,
+      "observed": [
+        "empty"
+      ],
+      "previous_probability": 1,
+      "current_probability": 1,
+      "previous_calls": 1,
+      "current_calls": 1,
+      "suffix_bytes_inspected_upper_bound": 0
+    },
+    {
+      "kind": "single_padded",
+      "index": 0,
+      "target": true,
+      "observed": [
+        "zero_padding"
+      ],
+      "previous_probability": 0,
+      "current_probability": 1,
+      "previous_calls": 2,
+      "current_calls": 1,
+      "suffix_bytes_inspected_upper_bound": 2
+    },
+    {
+      "kind": "single_padded",
+      "index": 1,
+      "target": true,
+      "observed": [
+        "zero_padding"
+      ],
+      "previous_probability": 0,
+      "current_probability": 1,
+      "previous_calls": 2,
+      "current_calls": 1,
+      "suffix_bytes_inspected_upper_bound": 4
+    },
+    {
+      "kind": "single_padded",
+      "index": 2,
+      "target": true,
+      "observed": [
+        "zero_padding"
+      ],
+      "previous_probability": 0,
+      "current_probability": 1,
+      "previous_calls": 2,
+      "current_calls": 1,
+      "suffix_bytes_inspected_upper_bound": 6
+    },
+    {
+      "kind": "single_padded",
+      "index": 3,
+      "target": true,
+      "observed": [
+        "zero_padding"
+      ],
+      "previous_probability": 0,
+      "current_probability": 1,
+      "previous_calls": 2,
+      "current_calls": 1,
+      "suffix_bytes_inspected_upper_bound": 10
+    },
+    {
+      "kind": "joined",
+      "index": 0,
+      "target": true,
+      "observed": [
+        "member_start",
+        "empty"
+      ],
+      "previous_probability": 1,
+      "current_probability": 1,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 2
+    },
+    {
+      "kind": "joined",
+      "index": 1,
+      "target": true,
+      "observed": [
+        "member_start",
+        "empty"
+      ],
+      "previous_probability": 1,
+      "current_probability": 1,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 2
+    },
+    {
+      "kind": "joined",
+      "index": 2,
+      "target": true,
+      "observed": [
+        "member_start",
+        "empty"
+      ],
+      "previous_probability": 1,
+      "current_probability": 1,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 2
+    },
+    {
+      "kind": "joined",
+      "index": 3,
+      "target": true,
+      "observed": [
+        "member_start",
+        "empty"
+      ],
+      "previous_probability": 1,
+      "current_probability": 1,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 2
+    },
+    {
+      "kind": "joined_padded",
+      "index": 0,
+      "target": true,
+      "observed": [
+        "member_start",
+        "zero_padding"
+      ],
+      "previous_probability": 1,
+      "current_probability": 1,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 4
+    },
+    {
+      "kind": "joined_padded",
+      "index": 1,
+      "target": true,
+      "observed": [
+        "member_start",
+        "zero_padding"
+      ],
+      "previous_probability": 1,
+      "current_probability": 1,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 6
+    },
+    {
+      "kind": "joined_padded",
+      "index": 2,
+      "target": true,
+      "observed": [
+        "member_start",
+        "zero_padding"
+      ],
+      "previous_probability": 1,
+      "current_probability": 1,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 8
+    },
+    {
+      "kind": "joined_padded",
+      "index": 3,
+      "target": true,
+      "observed": [
+        "member_start",
+        "zero_padding"
+      ],
+      "previous_probability": 1,
+      "current_probability": 1,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 12
+    },
+    {
+      "kind": "truncated_second",
+      "index": 0,
+      "target": false,
+      "observed": [
+        "member_start",
+        "incomplete"
+      ],
+      "previous_probability": 0,
+      "current_probability": 0,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 2
+    },
+    {
+      "kind": "truncated_second",
+      "index": 1,
+      "target": false,
+      "observed": [
+        "member_start",
+        "incomplete"
+      ],
+      "previous_probability": 0,
+      "current_probability": 0,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 2
+    },
+    {
+      "kind": "truncated_second",
+      "index": 2,
+      "target": false,
+      "observed": [
+        "member_start",
+        "incomplete"
+      ],
+      "previous_probability": 0,
+      "current_probability": 0,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 2
+    },
+    {
+      "kind": "truncated_second",
+      "index": 3,
+      "target": false,
+      "observed": [
+        "member_start",
+        "incomplete"
+      ],
+      "previous_probability": 0,
+      "current_probability": 0,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 2
+    },
+    {
+      "kind": "third_complete",
+      "index": 0,
+      "target": true,
+      "observed": [
+        "member_start",
+        "member_start"
+      ],
+      "previous_probability": 1,
+      "current_probability": 0.5,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 4
+    },
+    {
+      "kind": "third_complete",
+      "index": 1,
+      "target": true,
+      "observed": [
+        "member_start",
+        "member_start"
+      ],
+      "previous_probability": 1,
+      "current_probability": 0.5,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 4
+    },
+    {
+      "kind": "third_complete",
+      "index": 2,
+      "target": true,
+      "observed": [
+        "member_start",
+        "member_start"
+      ],
+      "previous_probability": 1,
+      "current_probability": 0.5,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 4
+    },
+    {
+      "kind": "third_complete",
+      "index": 3,
+      "target": true,
+      "observed": [
+        "member_start",
+        "member_start"
+      ],
+      "previous_probability": 1,
+      "current_probability": 0.5,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 4
+    },
+    {
+      "kind": "third_truncated",
+      "index": 0,
+      "target": false,
+      "observed": [
+        "member_start",
+        "member_start"
+      ],
+      "previous_probability": 1,
+      "current_probability": 0.5,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 4
+    },
+    {
+      "kind": "third_truncated",
+      "index": 1,
+      "target": false,
+      "observed": [
+        "member_start",
+        "member_start"
+      ],
+      "previous_probability": 1,
+      "current_probability": 0.5,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 4
+    },
+    {
+      "kind": "third_truncated",
+      "index": 2,
+      "target": false,
+      "observed": [
+        "member_start",
+        "member_start"
+      ],
+      "previous_probability": 1,
+      "current_probability": 0.5,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 4
+    },
+    {
+      "kind": "third_truncated",
+      "index": 3,
+      "target": false,
+      "observed": [
+        "member_start",
+        "member_start"
+      ],
+      "previous_probability": 1,
+      "current_probability": 0.5,
+      "previous_calls": 2,
+      "current_calls": 2,
+      "suffix_bytes_inspected_upper_bound": 4
+    },
+    {
+      "kind": "other_tail",
+      "index": 0,
+      "target": false,
+      "observed": [
+        "other"
+      ],
+      "previous_probability": 0,
+      "current_probability": 0.5,
+      "previous_calls": 2,
+      "current_calls": 1,
+      "suffix_bytes_inspected_upper_bound": 38
+    },
+    {
+      "kind": "other_tail",
+      "index": 1,
+      "target": false,
+      "observed": [
+        "other"
+      ],
+      "previous_probability": 0,
+      "current_probability": 0.5,
+      "previous_calls": 2,
+      "current_calls": 1,
+      "suffix_bytes_inspected_upper_bound": 38
+    },
+    {
+      "kind": "other_tail",
+      "index": 2,
+      "target": false,
+      "observed": [
+        "other"
+      ],
+      "previous_probability": 0,
+      "current_probability": 0.5,
+      "previous_calls": 2,
+      "current_calls": 1,
+      "suffix_bytes_inspected_upper_bound": 38
+    },
+    {
+      "kind": "other_tail",
+      "index": 3,
+      "target": false,
+      "observed": [
+        "other"
+      ],
+      "previous_probability": 0,
+      "current_probability": 0.5,
+      "previous_calls": 2,
+      "current_calls": 1,
+      "suffix_bytes_inspected_upper_bound": 38
+    }
+  ]
+}

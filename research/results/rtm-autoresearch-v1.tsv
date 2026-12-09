@@ -9,3 +9,4 @@ run	commit	task	brier	candidate_limit	status	description
 036	f75879d	real_tool_probe	0		keep	Single-stream scope only; fails on concatenated gzip with Brier 2.0
 038	a0ee785	gemma_text_readout	0.25		keep	Same predictions as raw rows and direct counts; 28.9% fewer prompt tokens than raw rows
 039	0ba6bc4	adaptive_second_probe	0		keep	0.125 Brier for equal-budget uniform allocation; simple trailing gate ties; shifted Brier 2
+040	8b008c1	scoped_probe_depth	0.1875		keep	Previous rule 0.5; 52 vs 60 calls; 0 hard errors and 12 neutral predictions in 32 cases
