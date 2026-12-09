@@ -15,7 +15,7 @@ function wordFixtures(mode) {
   const captured = (name, flags, bigEndian) => {
     const {bytes, word} = word16Payload(name, bigEndian);
     readerCalls += 2;
-    return {bytes: bytes.toString("base64"), flags, normal: decodeFailure(bytes, word, flags),
+    return {bytes: bytes.toString("base64"), flags, expected: word, normal: decodeFailure(bytes, word, flags),
       drifted: decodeFailure(bytes, word, flags ^ 2)};
   };
   const jobs = (name, bigEndian, count, capture = false) => Array.from({length: count}, (_, j) => {
@@ -61,8 +61,8 @@ function normalize(family, {model, cases, calibration, readerCalls}, mode) {
     if (mode === "worker-probes") {
       assert.equal(probes.length, 5);
       assert(probes.every(({normal, drifted}) => normal === 0 && drifted === 1));
-      const materialize = ({bytes, flags, normal, drifted}) => ({
-        bytes: Buffer.from(bytes, "base64"), flags, normal, drifted,
+      const materialize = ({bytes, flags, normal, drifted, expected}) => ({
+        bytes: Buffer.from(bytes, "base64"), flags, normal, drifted, expected,
       });
       item.trace = {supports: support.map((row, i) => ({
         ...materialize(row), normalization: row.normal ^ aligned[i].normal,
