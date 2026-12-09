@@ -5,7 +5,7 @@ import {createInterface} from "node:readline";
 
 export async function pilotViews(input, {full = false, allCalls = false} = {}) {
   const fixture = JSON.parse(readFileSync(new URL("../results/rtm-autoresearch-088.json", import.meta.url), "utf8"));
-  const training = [], support = [], heldout = {seen: [], search: []}, scale = [];
+  const training = [], support = [], heldout = {seen: [], search: []}, scale = [], searchGroups = [];
   const counts = allCalls ? Object.fromEntries(["train", "search"].map(split =>
     [split, Array.from({length: 512}, () => Array(6).fill(0))])) : null;
   const hash = createHash("sha256");
@@ -30,7 +30,10 @@ export async function pilotViews(input, {full = false, allCalls = false} = {}) {
         else if (index < 168) heldout.seen.push(row);
         if (full) scale.push(row);
       }
-    } else if (manifest.split === "search" && index < 128) heldout.search.push(row);
+    } else if (manifest.split === "search") {
+      searchGroups.push(manifest.reset);
+      if (index < 128) heldout.search.push(row);
+    }
   }
   const fixtureDigest = hash.digest("hex");
   assert.equal(fixtureDigest, fixture.fixture_sha256);
@@ -39,5 +42,5 @@ export async function pilotViews(input, {full = false, allCalls = false} = {}) {
   if (full) assert.equal(new Set([...scale, ...support].map(row => row.g)).size, 4096);
   const observed = support.filter(row => row.y !== null);
   const prior = Array.from({length: 5}, (_, y) => 0.01 + 0.95 * (1 + observed.filter(row => row.y === y).length) / (5 + observed.length));
-  return {fixtureDigest, support, observed, training, heldout, scale, prior, counts};
+  return {fixtureDigest, support, observed, training, heldout, scale, prior, counts, searchGroups};
 }

@@ -1,0 +1,100 @@
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {fileURLToPath} from "node:url";
+import {calls, families, size} from "../reference/freeze-environment-v1.mjs";
+import {prepare, sha} from "./m4-gold-handoff.mjs";
+
+const seeds = [11, 23, 47];
+const arms = [...seeds.flatMap(seed => [`A-${seed}`, `B-${seed}`]), "unit"];
+const read = path => JSON.parse(readFileSync(path, "utf8"));
+const stateOf = x => x.reduce((n, category) => 2 * n + category - 2, 0);
+const finalStates = Array.from({length: 512}, (_, i) => i).filter(i => families.final.includes(i >> 5));
+const confidence = 90;
+
+function submit(publicPath, forecastPath, output) {
+  const bytes = readFileSync(publicPath, "utf8");
+  const publicDigest = sha(bytes);
+  const manifest = JSON.parse(bytes);
+  assert(manifest.schema === "rtm/m4-public-holdout/1" && manifest.groups.length === size.final);
+  const forecastBytes = readFileSync(forecastPath, "utf8");
+  const {states, forecasts, searchGroups, support, schema} = JSON.parse(forecastBytes);
+  assert.equal(schema, "rtm/m4-learned-families/1");
+  assert.deepEqual(states, finalStates);
+  assert.deepEqual(Object.keys(forecasts), arms);
+  assert.equal(searchGroups.length, size.search);
+  assert.equal(new Set(searchGroups).size, size.search);
+  assert.deepEqual(support, {totalGroups: 8, knownGroups: 6});
+  const stateRows = new Map(states.map((state, i) => [state, i]));
+  const predictions = Object.fromEntries(arms.map(id => [id, []]));
+  const admission = [];
+  const holdoutGroups = manifest.groups.map(group => {
+    assert.equal(group.queries.length, calls);
+    const queries = group.queries.map(({id, x}) => {
+      assert(x.length === 9 && x.every(category => category === 2 || category === 3), "complete public scope");
+      const i = stateRows.get(stateOf(x));
+      assert(i !== undefined, "forecast missing for a public input");
+      admission.push({id, ...support, completeScope: true});
+      for (const arm of arms) predictions[arm].push({id, p: forecasts[arm][i]});
+      return {id, baseline: forecasts.unit[i]};
+    });
+    return {id: group.id, queries};
+  });
+  const plan = {searchGroups, holdoutGroups, alpha: .05, minGain: .01,
+    candidates: arms.map(id => ({id, forecasts: predictions[id]})),
+    actionConfidencePercent: Object.fromEntries(arms.map(id => [id, confidence]))};
+  writeFileSync(output, JSON.stringify({publicDigest, plan, support: admission}), {flag: "wx"});
+  return {publicDigest, forecastDigest: sha(forecastBytes), queries: admission.length};
+}
+
+function rehearse(forecastPath, checkPath) {
+  const started = performance.now();
+  const directory = mkdtempSync(join(tmpdir(), "rtm-m4-learned-"));
+  const evaluator = join(directory, "evaluator"), publicPath = join(directory, "manifest.json"), submission = join(directory, "submission.json");
+  function run(script, args) {
+    const remaining = Math.floor(240_000 - (performance.now() - started));
+    assert(remaining > 0, "learned handoff time cap");
+    const call = spawnSync(process.execPath, [fileURLToPath(new URL(script, import.meta.url)), ...args],
+      {encoding: "utf8", timeout: remaining});
+    if (call.error) throw call.error;
+    assert.equal(call.status, 0, call.stderr);
+    return JSON.parse(call.stdout);
+  }
+  try {
+    const {publicDigest, commitment} = prepare(evaluator, publicPath, i => sha(`rtm/m4-gold-rehearsal/124/${i}`));
+    const published = run("./m4-gold-learned.mjs", ["submit", publicPath, forecastPath, submission]);
+    assert.equal(published.publicDigest, publicDigest);
+    assert.equal(published.queries, size.final * calls);
+    const receipt = run("./m4-gold-handoff.mjs", ["score", evaluator, publicPath, submission]);
+    assert.equal(receipt.groups, size.final);
+    const scored = new Map(receipt.results.map(row => [row.id, row]));
+    const denominator = BigInt(scored.get("unit").gainDenominator);
+    assert.equal(scored.get("unit").gain, "0");
+    assert(receipt.results.every(row => BigInt(row.gainDenominator) === denominator));
+    const paired = seeds.map(seed => {
+      const reference = scored.get(`A-${seed}`), candidate = scored.get(`B-${seed}`);
+      return {seed, gainVsUnit: candidate.gain, gainVsA: (BigInt(candidate.gain) - BigInt(reference.gain)).toString(),
+        certified: candidate.certified};
+    });
+    const median = key => paired.map(row => BigInt(row[key])).sort((a, b) => a < b ? -1 : Number(a > b))[1];
+    const keepB = 100n * median("gainVsUnit") >= denominator && 100n * median("gainVsA") >= denominator
+      && paired.filter(row => row.certified).length >= 2;
+    const report = {run: "124", ...published, commitment, confidence, keepB, paired, receipt};
+    const output = JSON.stringify(report, null, 2) + "\n";
+    if (checkPath) assert.equal(output, readFileSync(checkPath, "utf8"));
+    else process.stdout.write(output);
+  } finally {
+    rmSync(directory, {recursive: true, force: true});
+  }
+}
+
+const [mode, first, second, third, ...extra] = process.argv.slice(2);
+if (mode === "submit" && first && second && third && extra.length === 0) {
+  console.log(JSON.stringify(submit(first, second, third)));
+} else if (mode === "rehearse" && first && extra.length === 0 && (!second || second === "--verify" && third)) {
+  rehearse(first, third);
+} else {
+  throw new Error("usage: m4-gold-learned.mjs submit PUBLIC_MANIFEST FORECASTS SUBMISSION | rehearse FORECASTS [--verify REPORT]");
+}

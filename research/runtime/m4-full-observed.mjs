@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
-import {readFileSync} from "node:fs";
+import {readFileSync, writeFileSync} from "node:fs";
 import {performance} from "node:perf_hooks";
 import {fileURLToPath} from "node:url";
 import {canonical} from "../reference/evidence-contract-v0.2.mjs";
@@ -18,10 +18,12 @@ const started = performance.now();
 const [, , device = "cpu", ...options] = process.argv;
 const ablation = options[0] === "--memory-ablation";
 if (ablation) options.shift();
-const [mode, expectedReport] = options;
-assert(["cpu", "cuda"].includes(device) && (options.length === 0 || options.length === 2 && mode === "--verify"));
+const [mode, expectedReport, forecastMode, forecastFile] = options;
+assert(["cpu", "cuda"].includes(device) && (options.length === 0 || mode === "--verify" && expectedReport
+  && (options.length === 2 || options.length === 4 && !ablation && forecastFile
+    && ["--export-forecasts", "--verify-forecasts"].includes(forecastMode))));
 const digest = value => createHash("sha256").update(canonical(value)).digest("hex");
-const {fixtureDigest, support, training, prior, counts} = await pilotViews(process.stdin, {allCalls: true});
+const {fixtureDigest, support, training, prior, counts, searchGroups} = await pilotViews(process.stdin, {allCalls: true});
 const archived = JSON.parse(readFileSync(new URL("../results/rtm-autoresearch-089.json", import.meta.url), "utf8"));
 assert.equal(fixtureDigest, archived.fixtureDigest);
 const totalKnown = rows => rows.reduce((n, entry) => n + entry.slice(0, 5).reduce((a, b) => a + b, 0), 0);
@@ -211,4 +213,36 @@ if (expectedReport) {
   assert.deepEqual(comparable(report), comparable(JSON.parse(readFileSync(expectedReport, "utf8"))));
 } else {
   console.log(JSON.stringify(report, null, 2));
+}
+
+if (forecastMode) {
+  const states = Array.from({length: 512}, (_, i) => i).filter(i => families.final.includes(i >> 5));
+  const final = p => states.map(i => p[i]);
+  const forecasts = {}, work = {};
+  for (const [i, row] of runs.entries()) if (row.scope === "search") {
+    const id = `${row.kind}-${row.seed}`;
+    forecasts[id] = final(predictions.forecasts[i]);
+    const {cap, spent, steps, forward, gradient, terminal} = row.training;
+    work[id] = {cap, spent, steps, forward, gradient, terminal, planDigest: row.planDigest};
+  }
+  forecasts.unit = final(predictions.unit.search);
+  const totalGroups = new Set(support.map(row => row.g)).size;
+  const knownGroups = new Set(support.filter(row => row.y !== null).map(row => row.g)).size;
+  assert(states.length === 128 && Object.keys(work).length === 6 && new Set(searchGroups).size === size.search);
+  const identity = {schema: "rtm/m4-learned-families/1", fixtureDigest, device, states, searchGroups,
+    support: {totalGroups, knownGroups}, work};
+  const probabilities = Object.values(forecasts).flat(2);
+  assert(probabilities.every(Number.isFinite));
+  if (forecastMode === "--export-forecasts") {
+    writeFileSync(forecastFile, JSON.stringify({...identity, forecasts}) + "\n", {flag: "wx"});
+  } else {
+    const {forecasts: saved, ...savedIdentity} = JSON.parse(readFileSync(forecastFile, "utf8"));
+    assert.deepEqual(identity, savedIdentity);
+    assert.deepEqual(Object.keys(forecasts), Object.keys(saved));
+    for (const [id, matrix] of Object.entries(forecasts)) {
+      assert.equal(matrix.length, saved[id].length);
+      assert(matrix.every((row, i) => row.length === saved[id][i].length
+        && row.every((p, j) => Math.abs(p - saved[id][i][j]) <= 1e-9)), "forecast replay tolerance");
+    }
+  }
 }
