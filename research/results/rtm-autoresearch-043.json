@@ -1,0 +1,28 @@
+{
+  "run": "043",
+  "rejectedSignatures": 1,
+  "signedCorrections": 1,
+  "liveViews": 2,
+  "recoveredViews": 2,
+  "eligibleRows": [
+    6,
+    6
+  ],
+  "relationSlots": [
+    2,
+    2
+  ],
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "torch": "2.15.0",
+  "platform": "Darwin arm64",
+  "forward_calls": 7,
+  "node_to_pytorch_memory_max_error": 2.220446049250313e-16,
+  "corrected_memory_max_difference": 0.2366454303264618,
+  "original_replay_max_logit_difference": 0,
+  "corrected_replay_max_logit_difference": 0,
+  "corrected_prefix_max_logit_difference": 0.00023508071899414062,
+  "fresh_cache_max_logit_error": 0.00003743171691894531,
+  "stale_cache_max_logit_error": 0.00022268295288085938,
+  "stale_vs_fresh_max_logit_difference": 0.0002148151397705078
+}

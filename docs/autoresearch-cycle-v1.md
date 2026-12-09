@@ -152,3 +152,23 @@ python3 research/runtime/qwen-memory-readout.py
 ```sh
 python3 research/runtime/qwen-memory-readout.py --compare-presence
 ```
+
+## 서명 정정에서 Qwen 출력까지의 재생
+
+고정 원장 예제에서 관측 한 건을 `OK`에서 `OTHER_ERROR`로 바꾸는 Ed25519 서명 정정을 적용했다. 변조 서명은 거부됐으며 기록 수가 유지됐다. Track B로 정정 전후 cutoff의 적격 근거 각 6건을 읽고, 신뢰 head로 원장을 다시 열어 두 시점의 모습을 재현했다. 두 시점에서 활성 관계 슬롯은 각각 두 개였다.
+
+| 검사 | 최대 절대 차이 |
+| --- | ---: |
+| Node와 PyTorch의 64차원 E+R 기억 | 2.22e-16 |
+| 정정 전후 E+R 기억 변화 | 0.2366 |
+| 재시작 전후의 Qwen logits | 0 |
+| 정정된 캐시와 전체 재계산의 Qwen logits | 3.74e-5 |
+| 기존 캐시와 전체 재계산의 Qwen logits | 2.23e-4 |
+
+같은 질의에서 관계 기억의 정정이 Qwen 출력까지 전달됐다. 고정 백본의 순전파는 7회였고 초기화한 어댑터 가중치를 유지했다. 원장과 언어 모델을 연결한 기계적 검증이다. 정정이 실제 정답률을 어느 정도 개선하는지는 학습된 어댑터와 별도의 평가 자료에서 측정한다. [043 사전 등록](../research-history/autoresearch-program.md#실행-043--서명-정정에서-qwen-기억까지의-연결) · [원시 결과](../research/results/rtm-autoresearch-043.json)
+
+고정 체크포인트와 PyTorch 환경을 준비한 뒤 실행한다. `PYTHON`으로 환경의 Python 경로를 지정할 수 있다.
+
+```sh
+node research/runtime/check-qwen-ledger.mjs
+```
