@@ -23,6 +23,13 @@ const hash = input => createHash("sha256").update(canonical(input)).digest();
 const outcomeThresholds = Object.freeze([61440, 61440, 49152, 12288]);
 const missingThreshold = truth => truth === "OK" ? 4096 : 16384;
 
+export function captureCategories(captured) {
+  return fields.map(([name, zero, one]) => {
+    assert(captured[name] === zero || captured[name] === one, "out-of-contract captured field");
+    return captured[name] === zero ? 2 : 3;
+  });
+}
+
 function outcome(x, [network, auth, input, other]) {
   if (x[6] && network < outcomeThresholds[0]) return "TRANSPORT_ERROR";
   if (x[5] && auth < outcomeThresholds[1]) return "AUTH_REJECTED";

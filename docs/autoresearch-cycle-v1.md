@@ -887,3 +887,21 @@ node research/autoresearch/attested-reliability-run.mjs --evidence | python rese
 ```sh
 node research/reference/freeze-unit-separation-v1.mjs
 ```
+
+## M4 관측 자료에서 학습한 단순 대조군
+
+088은 공개 파일럿 시드로 동결 학습과 탐색을 각각 4,096회 reset했다. 각 reset의 16회 호출에서 공개 범주와 관측 라벨 또는 null을 모델에 전달했다. 학습의 관측 라벨은 51,374건, 탐색은 49,903건이었다. 세 학습 모형은 같은 46열 행렬과 128회 업데이트를 사용했다. 가산 모형은 절편·주효과 열을 사용했고 단위 교호항 모형에는 한 열, 전체 쌍 모형에는 36개 열을 추가로 활성화했다.
+
+| 평가 자료 | 빈도 prior Brier | 가산 Brier | 단위 교호항 Brier | 전체 쌍 교호항 Brier |
+| --- | ---: | ---: | ---: | ---: |
+| 동결 탐색 · 단위 불일치 family | 0.702874 | 0.306603 | 0.210941 | 0.286380 |
+| 학습에서 family를 통째로 제외 · 단위 일치 | 0.687856 | 0.263262 | 0.166580 | 0.181900 |
+| 학습에서 family를 통째로 제외 · 단위 불일치 | 0.710821 | 0.378370 | 0.257506 | 0.353236 |
+
+표는 관측된 라벨을 사용했다. 단위 일치 family에서 단위 교호항의 이득은 0.096683이었고, 탐색에서도 0.095662 개선됐다. 단위 교호항과 가산 모형의 차이를 결측 가능한 모든 정답까지 포함해 계산하면, 단위 일치 이득은 0.049589–0.096790, 탐색 이득은 0.029421–0.117502였다. 탐색 점수는 학습된 두 모형에 차이가 있음을 보인다. 087의 전수 검사가 지적한 대로, 공식 탐색에서는 단위가 일치할 때 어떤 판정이 나오는지 확인할 수 없다.
+
+단위 교호항을 본 실험의 단순 대조 후보로 유지한다. 이번 실행은 공개 합성 관측 자료의 파일럿이며, 최종 라벨이나 확인 평가와 연결하지 않았다. A/B 관계 기억 학습 및 동일 산술 예산 판정은 별도 실행이다. [088 사전 등록](../research-history/autoresearch-program.md#실행-088--m4-관측-자료의-단순-대조군과-family-보조-평가) · [전체 결과](../research/results/rtm-autoresearch-088.json)
+
+```sh
+node research/reference/m4-pilot-cohort.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/m4-observed-controls.py
+```
