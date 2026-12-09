@@ -48,3 +48,5 @@ run	commit	task	brier	candidate_limit	status	description
 075	f5ace03	transactional_probe_restore			keep	Separate Node and Python restores reject stale dispatch and retain one durable output per batch under both crash schedules
 076	3beb4fd	latched_probe_pair			keep	Frozen effective options yield 40.24 percent coverage and 1.01 percent risk at the high local-option condition with 12.5 percent residual noise
 077	6818e9f	attested_option_capture			keep	Under interleaved option changes 160 latched pairs match and 160 reloaded pairs reject despite unchanged worker revision
+078	eb783d1	qwen_paired_tool_transfer	0.4211097328		keep	Keep XOR representation in a frozen Qwen bridge; do not adopt for decisions versus direct votes with Brier 0.0318819284
+079	ed5ba41	qwen_paired_affine_calibration	0.0574507254		keep	Word-only affine calibration reaches both decision-path margins on new CSV schedules; direct votes retain lower Brier
