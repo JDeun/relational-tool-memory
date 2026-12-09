@@ -57,3 +57,4 @@ run	commit	task	brier	candidate_limit	status	description
 084	978c29b	qwen_typed_reliability	0.1440361070		keep	Retain typed Qwen input; Brier improves by 0.080733 and 0.055760 over pooled Qwen but misses the direct-rule promotion margin in both conditions
 085	aad7f7b	qwen_question_polarity	0.1502081228		discard	Question-prior adjustment recovers failure paraphrases but success prompts retain the failure direction; both transfer candidates miss their preregistered gates
 086	b40b8a2	qwen_signed_question	0.1986798893		discard	Explicit direction improves worst-question Brier and passes complement consistency; adaptive readout still misses the routed Qwen Brier margin in both conditions
+087	657abe6	m4_unit_split_separation	0.1724103958		keep	Search cannot distinguish the unit relation at any public input; final public contexts expose a 0.172410 exact Brier difference without opening labels

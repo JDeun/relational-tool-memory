@@ -1,35 +1,15 @@
 import assert from "node:assert/strict";
-import {calls, families, missingThreshold, outcome, outcomeThresholds, scenarioBits, size}
-  from "./freeze-environment-v1.mjs";
+import {calls, families, missingThreshold, scenarioBits, size} from "./freeze-environment-v1.mjs";
+import {bits, drawMass, fraction, outcomeCounts, outcomeMass, sum} from "./freeze-outcome-mass-v1.mjs";
 
-const drawMass = 65536n;
-const outcomeMass = drawMass ** 4n;
 const correctMass = outcomeMass * drawMass;
-const bits = (value, width) => Array.from({length: width}, (_, i) => value >> i & 1);
-const sum = values => values.reduce((total, value) => total + value, 0n);
-
-// An independent uniform draw has exactly two relevant states at each threshold.
-const outcomes = Array.from({length: 16}, (_, mask) => {
-  const sides = bits(mask, 4);
-  return {
-    draw: sides.map((high, i) => high ? outcomeThresholds[i] : 0),
-    mass: outcomeThresholds.reduce((n, threshold, i) =>
-      n * (sides[i] ? drawMass - BigInt(threshold) : BigInt(threshold)), 1n),
-  };
-});
-assert.equal(sum(outcomes.map(event => event.mass)), outcomeMass);
 
 const observed = [], full = [];
 for (const family of families.final) {
   for (let call = 0; call < calls; call++) {
     for (let context = 0; context < 32; context++) {
       const x = scenarioBits(family, "final", call, bits(context, 5));
-      const classes = new Map();
-      for (const {draw, mass} of outcomes) {
-        const label = outcome(x, draw);
-        classes.set(label, (classes.get(label) ?? 0n) + mass);
-      }
-      assert.equal(sum([...classes.values()]), outcomeMass);
+      const classes = outcomeCounts(x);
       let bestObserved = 0n, bestFull = 0n;
       for (const [label, mass] of classes) {
         const visible = mass * (drawMass - BigInt(missingThreshold(label)));
@@ -42,13 +22,6 @@ for (const family of families.final) {
   }
 }
 assert.equal(observed.length, 2048);
-
-function fraction(numerator, denominator) {
-  let a = numerator, b = denominator;
-  while (b) [a, b] = [b, a % b];
-  return {numerator: String(numerator / a), denominator: String(denominator / a),
-    value: Number(numerator) / Number(denominator)};
-}
 
 function envelope(correct) {
   const ranked = correct.sort((a, b) => a < b ? 1 : a > b ? -1 : 0);

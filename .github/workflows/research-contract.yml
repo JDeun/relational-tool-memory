@@ -90,6 +90,8 @@ jobs:
         run: node research/reference/freeze-integration-v1.mjs
       - name: Frozen scenario, split and observation-mask contract
         run: node research/reference/freeze-environment-v1.mjs
+      - name: Check which frozen M4 splits distinguish the unit relation
+        run: node research/reference/freeze-unit-separation-v1.mjs | diff - research/results/rtm-autoresearch-087.json
       - name: Exact feasibility of the frozen experiment
         run: node research/reference/freeze-feasibility-v1.mjs
       - name: Complete holdout labels with single-use receipts
