@@ -1,0 +1,20 @@
+{
+  "matching": {
+    "ignoreMissing": 0.1335890011878748,
+    "useFixedLikelihood": 0.13170671158544603,
+    "knownLikelihoodOracle": 0.13170671158544603,
+    "fixedGain": 0.0018822896024287856
+  },
+  "uniform": {
+    "ignoreMissing": 0.13464720450819528,
+    "useFixedLikelihood": 0.13662999727636232,
+    "knownLikelihoodOracle": 0.13464720450819528,
+    "fixedGain": -0.0019827927681670557
+  },
+  "reversed": {
+    "ignoreMissing": 0.1335890011878748,
+    "useFixedLikelihood": 0.14004266334473855,
+    "knownLikelihoodOracle": 0.13170671158544603,
+    "fixedGain": -0.00645366215686374
+  }
+}

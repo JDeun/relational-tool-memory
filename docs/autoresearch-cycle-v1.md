@@ -33,8 +33,21 @@
 
 4개 및 16개의 완전 관측에서 예측 5,120건이 전체 재계산과 정확히 일치했다. 관측 16개인 경우 정정 건당 좌표 변환은 16회에서 2회로 줄었다. 030의 전체 평가 출력도 그대로 재현됐다. 이 CPU 참조는 검증된 고정 범위의 이진 결과 정정을 처리한다. 결측·철회, 권한 검증과 실제 영속 저장 비용은 이 실험의 범위 밖이다. [032 사전 등록](../research-history/autoresearch-program.md#실행-032--관계-좌표의-증분-정정) · [검증 결과](../research/results/rtm-autoresearch-032.json)
 
+## 누락 후 결과를 추정하는 규칙의 범위
+
+성공의 누락률을 1/16, 실패의 누락률을 1/4로 가정하는 우도를 비교했다. 관계식과 주어진 관측은 고정했다. 정확한 누락률을 제공하면 작은 이득이 있지만, 누락 과정이 바뀌면 같은 추정이 나빠졌다.
+
+| 평가 환경의 누락 과정 | 누락을 표결 근거에서 제외한 Brier | 고정 누락률을 사용한 Brier |
+| --- | ---: | ---: |
+| 가정과 일치 | 0.133589 | 0.131707 |
+| 결과에 관계없이 일정 | 0.134647 | 0.136630 |
+| 성공과 실패의 누락률을 반대로 설정 | 0.133589 | 0.140043 |
+
+고정 누락률을 기본값으로 쓰는 후보는 사전 등록한 견고성 조건을 통과하지 못했다. 누락을 성공이나 실패로 바꿔 넣으면 안 된다. 관계식이 고정된 상태를 부분 관측으로 확장하려면 우선 관측된 근거의 개수와 표결을 따로 보존하고, 누락 우도를 사용하는 후보는 별도로 추정한 누락 과정에서 검증해야 한다. [033 사전 등록](../research-history/autoresearch-program.md#실행-033--결측-메커니즘-오지정) · [검증 결과](../research/results/rtm-autoresearch-033.json)
+
 ```sh
 node research/autoresearch/prepare.mjs
 python3 research/autoresearch/intervention.py
 node research/autoresearch/check-evidence-state.mjs
+python3 research/autoresearch/missingness.py
 ```
