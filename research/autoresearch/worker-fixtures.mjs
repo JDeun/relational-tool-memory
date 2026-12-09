@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {csvFixtures, scopedCsv} from "./csv-relation.mjs";
 import {fit} from "./model.mjs";
-import {word16Episode, word16Failure} from "./word-codec-fixtures.mjs";
+import {decodeFailure, word16Episode, word16Failure, word16Payload} from "./word-codec-fixtures.mjs";
 
 const withAudits = mode => mode === "worker-audits" || mode === "worker-probes";
 
@@ -12,18 +12,25 @@ function wordFixtures(mode) {
     return word16Failure(...args);
   };
   const training = Array.from({length: 48}, (_, i) => word16Episode("train", i, i % 3, read));
-  const jobs = (name, mode, count) => Array.from({length: count}, (_, j) => {
+  const captured = (name, flags, bigEndian) => {
+    const {bytes, word} = word16Payload(name, bigEndian);
+    readerCalls += 2;
+    return {bytes: bytes.toString("base64"), flags, normal: decodeFailure(bytes, word, flags),
+      drifted: decodeFailure(bytes, word, flags ^ 2)};
+  };
+  const jobs = (name, bigEndian, count, capture = false) => Array.from({length: count}, (_, j) => {
     const x = j % 2 * 2;
     const input = `${name}-job-${j}`;
-    return {x, normal: read(input, x, mode), drifted: read(input, x ^ 2, mode)};
+    return capture ? {x, ...captured(input, x, bigEndian)} :
+      {x, normal: read(input, x, bigEndian), drifted: read(input, x ^ 2, bigEndian)};
   });
   const cases = Array.from({length: 16}, (_, i) => {
-    const support = jobs(`worker-${i}`, i % 2, 11);
+    const support = jobs(`worker-${i}`, i % 2, 11, mode === "worker-probes");
     const item = {query: 3, support, outcome: read(`worker-${i}-target`, 3, i % 2)};
     if (mode === "worker-probes") {
       item.probes = Array.from({length: 5}, (_, j) => {
         const id = `worker-${i}-probe-${j}`;
-        return {normal: read(id, 0, 0), drifted: read(id, 2, 0)};
+        return captured(id, 0, 0);
       });
     }
     return item;
@@ -51,10 +58,18 @@ function normalize(family, {model, cases, calibration, readerCalls}, mode) {
   const normalized = cases.map(({query, support, outcome, probes}) => {
     const aligned = align({query, support});
     assert(aligned.every(row => row.normal === outcome && row.drifted !== outcome));
+    const item = {support: aligned, outcome};
     if (mode === "worker-probes") {
-      assert.deepEqual(probes, Array.from({length: 5}, () => ({normal: 0, drifted: 1})));
+      assert.equal(probes.length, 5);
+      assert(probes.every(({normal, drifted}) => normal === 0 && drifted === 1));
+      const materialize = ({bytes, flags, normal, drifted}) => ({
+        bytes: Buffer.from(bytes, "base64"), flags, normal, drifted,
+      });
+      item.trace = {supports: support.map((row, i) => ({
+        ...materialize(row), normalization: row.normal ^ aligned[i].normal,
+      })), probes: probes.map(materialize)};
     }
-    return {support: aligned, outcome};
+    return item;
   });
   const result = {family, mask: model.selected, readerCalls, cases: normalized, calibration: calibration.map(align)};
   if (withAudits(mode)) {

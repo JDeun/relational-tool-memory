@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {posteriorMean, sampleRecords, seeds} from "./audit-calibration.mjs";
-import {groupLikelihood} from "./calibration-likelihood.mjs";
+import {groupLikelihood, groupWithProbeLikelihood} from "./calibration-likelihood.mjs";
 import {allBits, calls, marginal, ones, pattern, physicalOutcomes} from "./partial-dependence-model.mjs";
 import {auditsPerRevision, current, previous, revisionLogs} from "./revision-fixtures.mjs";
 import {summarizeSelective} from "./selective-risk.mjs";
@@ -45,8 +45,7 @@ function patternClasses({supports, truth}) {
 
 function likelihood(mode, size, count, probe, setting, local) {
   if (mode === "shared") {
-    return (1 - setting) * pattern(count, size, local) * pattern(probe, 1, local) +
-      setting * pattern(size - count, size, local) * pattern(1 - probe, 1, local);
+    return groupWithProbeLikelihood(size, count, probe, setting, local);
   }
   if (mode === "xor") return groupLikelihood(size, probe ? size - count : count, local, local);
   const support = groupLikelihood(size, count, setting, local);

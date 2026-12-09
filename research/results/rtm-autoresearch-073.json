@@ -1,0 +1,71 @@
+{
+  "run": "073",
+  "setting": 0.375,
+  "local": 0.0625,
+  "queriesPerFamily": 16,
+  "callsPerQuery": 11,
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "readerCalls": 728,
+      "verified": 16,
+      "serialized": 16,
+      "refreshed": 16,
+      "detached": {
+        "worker": {
+          "baselineWrong": 16,
+          "candidateHeld": 16
+        },
+        "revision": {
+          "baselineWrong": 16,
+          "candidateHeld": 16
+        }
+      },
+      "rejected": {
+        "oldBatch": 16,
+        "oldConfiguration": 16,
+        "corruptResult": 16,
+        "wrongBytes": 16,
+        "wrongFlags": 16,
+        "wrongContract": 16,
+        "wrongRole": 16,
+        "otherSigner": 16,
+        "duplicateJob": 16,
+        "missingProbe": 16,
+        "duplicateSetting": 16
+      }
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "readerCalls": 728,
+      "verified": 16,
+      "serialized": 16,
+      "refreshed": 16,
+      "detached": {
+        "worker": {
+          "baselineWrong": 16,
+          "candidateHeld": 16
+        },
+        "revision": {
+          "baselineWrong": 16,
+          "candidateHeld": 16
+        }
+      },
+      "rejected": {
+        "oldBatch": 16,
+        "oldConfiguration": 16,
+        "corruptResult": 16,
+        "wrongBytes": 16,
+        "wrongFlags": 16,
+        "wrongContract": 16,
+        "wrongRole": 16,
+        "otherSigner": 16,
+        "duplicateJob": 16,
+        "missingProbe": 16,
+        "duplicateSetting": 16
+      }
+    }
+  ]
+}

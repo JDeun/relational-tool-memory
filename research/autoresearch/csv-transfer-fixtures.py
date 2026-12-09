@@ -1,3 +1,4 @@
+import base64
 import csv
 import hashlib
 import io
@@ -61,7 +62,7 @@ def episode(split, index, query, mode, quoted, escaped=False):
     return {"id": name, "query": query, "rows": rows, "outcome": outcome, "quotePresent": quote_present}
 
 
-def worker_support(name, mode, jobs):
+def worker_support(name, mode, jobs, capture=False):
     support = []
     for job in range(jobs):
         flags = job % 2
@@ -69,6 +70,8 @@ def worker_support(name, mode, jobs):
         source = encode(rows, mode, False)
         support.append({"x": flags, "normal": decode_failure(source, rows, flags, False),
                         "drifted": decode_failure(source, rows, flags ^ 1, False)})
+        if capture:
+            support[-1].update({"bytes": base64.b64encode(source.encode()).decode(), "flags": flags})
     return support
 
 
@@ -89,7 +92,7 @@ def main():
         for index in range(16):
             mode = index % 2
             name = f"worker-{index}"
-            support = worker_support(name, mode, 11)
+            support = worker_support(name, mode, 11, capture=sys.argv[1:] == ["worker-probes"])
             outcome, _ = trial(f"{name}-target", 3, mode, False, False)
             cases.append({"query": 3, "support": support, "outcome": outcome})
             if sys.argv[1:] == ["worker-probes"]:
@@ -97,7 +100,8 @@ def main():
                 for probe in range(5):
                     rows = records(f"{name}-probe-{probe}", False)
                     source = encode(rows, 0, False)
-                    probes.append({"normal": decode_failure(source, rows, 0, False),
+                    probes.append({"bytes": base64.b64encode(source.encode()).decode(), "flags": 0,
+                                   "normal": decode_failure(source, rows, 0, False),
                                    "drifted": decode_failure(source, rows, 1, False)})
                 cases[-1]["probes"] = probes
         calibration = []
