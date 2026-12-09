@@ -27,7 +27,14 @@
 
 호출 5건은 독립적인 새 환경에서 지원 관측 4건과 결과 관측 1건을 얻는 묶음이다. 적분은 두 환경의 가능한 결과와 사전확률을 아는 분석자 기준이며, 그 관측을 포함하지 않은 새 환경에서 예측을 평가한다. 이 조건에서는 무작정 관측을 늘리는 것보다 결과를 구별할 조합을 고르는 것이 중요하다. [031 사전 등록](../research-history/autoresearch-program.md#실행-031--관측-획득의-정보량) · [정확 분수 결과](../research/results/rtm-autoresearch-031.json)
 
+## 정정할 때 관계 기억을 갱신하는 비용
+
+학습한 관계식과 입력 속성이 고정된 범위에서, 원본 관측을 공통 관계 좌표로 바꾼 뒤 합산해 저장한다. 정정할 때 직전 관측의 기여를 빼고 새 기여를 더하면 매 질의마다 지원 전체를 다시 변환한 것과 예측이 같다. 정정 전에는 별도 합계가 남고, 역방향 정정으로 복구된다.
+
+4개 및 16개의 완전 관측에서 예측 5,120건이 전체 재계산과 정확히 일치했다. 관측 16개인 경우 정정 건당 좌표 변환은 16회에서 2회로 줄었다. 030의 전체 평가 출력도 그대로 재현됐다. 이 CPU 참조는 검증된 고정 범위의 이진 결과 정정을 처리한다. 결측·철회, 권한 검증과 실제 영속 저장 비용은 이 실험의 범위 밖이다. [032 사전 등록](../research-history/autoresearch-program.md#실행-032--관계-좌표의-증분-정정) · [검증 결과](../research/results/rtm-autoresearch-032.json)
+
 ```sh
 node research/autoresearch/prepare.mjs
 python3 research/autoresearch/intervention.py
+node research/autoresearch/check-evidence-state.mjs
 ```

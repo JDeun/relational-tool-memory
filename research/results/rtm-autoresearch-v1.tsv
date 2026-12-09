@@ -2,3 +2,4 @@ run	commit	task	brier	candidate_limit	status	description
 029	2ddcba7	compositional_correction	0.6457437882231614	64	baseline	Main-effect terms only; 8 hypotheses evaluated
 030	72350be	compositional_correction	0.13530894853599065	64	keep	Add pair terms; 64 hypotheses evaluated
 031	537e15d	targeted_acquisition	0.2209839321447816		diagnostic	Distinguishing query plus four supports; same-cost seen query 0.5
+032	4681c21	incremental_correction	0.13530894853599065	64	keep	Transfer result unchanged; 5120 exact prediction checks; 2 transforms instead of up to 16
