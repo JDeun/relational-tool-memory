@@ -1,56 +1,23 @@
 import assert from "node:assert/strict";
 import {generateKeyPairSync} from "node:crypto";
-import {groupWithProbeLikelihood} from "./calibration-likelihood.mjs";
-import {boundProbeGroup, boundRead, issueReadReceipt} from "./read-receipt.mjs";
+import {holdProbeDecision as hold, probePolicy, scoreProbeGroups, verifiedProbeDecision} from "./probe-decision.mjs";
+import {probePlan, probeSchedule, signed as signedRead} from "./probe-replay-fixtures.mjs";
+import {boundRead} from "./read-receipt.mjs";
 import {workerFixtures} from "./worker-fixtures.mjs";
 
-const supportCounts = [2, 1, 1, 1, 1];
-const setting = 3 / 8;
-const local = 1 / 16;
+const {setting, local} = probePolicy;
 const trust = generateKeyPairSync("ed25519");
 const otherKey = generateKeyPairSync("ed25519").privateKey;
-const hold = {action: "HOLD", failProbability: null};
-
-function plan(family, i, {trace}) {
-  const batch = `${family}-batch-${i}`;
-  const contract = `${family}/read/v1`;
-  const job = (role, id, captured) => ({role, id, batch, contract, ...captured});
-  let offset = 0;
-  return supportCounts.map((size, j) => {
-    const supports = trace.supports.slice(offset, offset + size).map((row, k) => job("support", `s-${j}-${k}`, row));
-    offset += size;
-    return {worker: `worker-${j}-incarnation-1`, revision: "settings-1", supports,
-      probe: job("probe", `p-${j}`, trace.probes[j])};
-  });
-}
 
 function replay(plan, envelopes, strict = true) {
-  const workers = plan.map(group => JSON.stringify([group.worker, group.revision]));
-  const jobIds = plan.flatMap(({supports, probe}) => [...supports, probe].map(job => job.id));
-  if (envelopes.length !== plan.length || new Set(jobIds).size !== jobIds.length ||
-    (strict && new Set(workers).size !== workers.length)) return hold;
-  let zero = 0.5, one = 0.5;
-  for (const [i, group] of plan.entries()) {
-    const jobs = [...group.supports, group.probe];
-    const proof = envelopes[i];
-    if (proof?.length !== jobs.length) return hold;
-    const verified = strict ? boundProbeGroup(group, proof, trust.publicKey) :
-      jobs.map((job, j) => boundRead(job, proof[j], trust.publicKey));
-    if (!verified?.every(Boolean)) return hold;
-    const failed = group.supports.reduce((sum, job, j) => sum + (Number(verified[j].failed) ^ job.normalization), 0);
-    const probe = Number(verified.at(-1).failed);
-    zero *= groupWithProbeLikelihood(group.supports.length, failed, probe, setting, local);
-    one *= groupWithProbeLikelihood(group.supports.length, group.supports.length - failed, probe, setting, local);
-  }
-  const failProbability = one / (zero + one);
-  const action = failProbability <= 0.1 ? "PROCEED" : failProbability >= 0.9 ? "SKIP" : "HOLD";
-  return {action, failProbability};
+  if (strict) return verifiedProbeDecision(plan, envelopes, trust.publicKey);
+  const observations = plan.map(({supports, probe}, i) =>
+    [...supports, probe].map((job, j) => boundRead(job, envelopes[i]?.[j], trust.publicKey)));
+  return observations.every(rows => rows.every(Boolean)) ? scoreProbeGroups(plan, observations) : hold;
 }
 
-const signed = (job, state, drift, key = trust.privateKey) =>
-  issueReadReceipt(job, state, Boolean(drift ? job.drifted : job.normal), key);
-const schedule = (plan, i) => plan.map((group, j) =>
-  [...group.supports, group.probe].map(job => signed(job, group, (i + j) % 2)));
+const signed = (job, state, drift, key = trust.privateKey) => signedRead(job, state, drift, key);
+const schedule = (plan, i) => probeSchedule(plan, i, trust.privateKey);
 
 function replaceProbes(plan, proofs, i, change) {
   return proofs.map((envelopes, j) =>
@@ -66,7 +33,7 @@ function evaluate({family, mask, readerCalls, cases}) {
   const rejected = {};
   let verified = 0, serialized = 0, refreshed = 0;
   for (const [i, row] of cases.entries()) {
-    const planned = plan(family, i, row);
+    const planned = probePlan(family, i, row);
     const expected = row.outcome ? "SKIP" : "PROCEED";
     const opposite = row.outcome ? "PROCEED" : "SKIP";
     const issued = schedule(planned, i);
