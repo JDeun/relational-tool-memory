@@ -31,7 +31,8 @@ def optimize(case, cohort, constants, shapes, device):
         return True
 
     def loss(weights):
-        p = read_batch(weights, queries, cohort["support"], case["kind"], case.get("structure"), constants, shapes)["p"]
+        p = read_batch(weights, queries, cohort["support"], case["kind"], case.get("structure"), constants, shapes,
+                       memory_mask=case.get("memoryMask"))["p"]
         return -(counts * p.log()).sum() / mass + constants["l2"] * weights.square().mean() / 2
 
     assert mass > 0 and reserve("forward") and reserve("forward")
@@ -86,7 +87,7 @@ def run(data, stage, device):
             cohort = data["cohorts"][case["scope"]]
             params = torch.tensor(case["params"], dtype=torch.float64, device=device)
             p = read_batch(params, cases_for_states(cohort["prior"]), cohort["support"], case["kind"],
-                           case.get("structure"), constants, shapes)["p"]
+                           case.get("structure"), constants, shapes, memory_mask=case.get("memoryMask"))["p"]
             forecasts.append(p.tolist())
     unit = {}
     for key, cohort in data["cohorts"].items():

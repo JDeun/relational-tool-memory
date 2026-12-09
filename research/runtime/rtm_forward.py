@@ -67,7 +67,7 @@ def persistent_state(weights, embedding, keys, values, mass, rows, slots, consta
     return F.pad(centers, (0, 0, 0, pad)), F.pad(sums, (0, 0, 0, pad)), F.pad(counts, (0, pad))
 
 
-def read_batch(params, queries, rows, kind, structure, constants, shapes):
+def read_batch(params, queries, rows, kind, structure, constants, shapes, *, memory_mask=None):
     c = constants
     y_count, width, hidden = c["Y"], c["M"], c["H"]
     device = params.device
@@ -104,6 +104,10 @@ def read_batch(params, queries, rows, kind, structure, constants, shapes):
     relational = counts * (kq @ slot_keys.T * inverse_width).exp() * ready
     m_e = (episodic @ values) / (episodic.sum(dim=-1, keepdim=True) + eps)
     m_r = (relational[:, None, :] @ slot_values).squeeze(1) / (relational.sum(dim=-1, keepdim=True) + eps)
+    if memory_mask is not None:
+        assert kind == "B" and tuple(memory_mask) in ((1, 0), (0, 0))
+        m_e = m_e * memory_mask[0]
+        m_r = m_r * memory_mask[1]
     memory = torch.cat((m_e, m_r), dim=-1)
     gate = affine(w["gate"], torch.cat((h, memory), dim=-1), 1).sigmoid() * (ready & (mass > 0).any())
     updated = h + gate * affine(w["Wo"], memory, hidden, bias=False)

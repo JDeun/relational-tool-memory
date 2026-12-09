@@ -7,14 +7,19 @@ import {fileURLToPath} from "node:url";
 import {canonical} from "../reference/evidence-contract-v0.2.mjs";
 import {initialize, sealWorkBudget} from "../reference/freeze-budget-v1.mjs";
 import {quantize} from "../reference/freeze-decision-v1.mjs";
+import {calls, captureCategories, families, plannedGroup, size} from "../reference/freeze-environment-v1.mjs";
 import {C, shapes} from "../reference/math-backward-v0.2.mjs";
 import {budgetRows} from "../reference/math-parallel-pilot-v0.7.mjs";
 import {replay} from "../reference/math-parallel-pilot-v0.8.mjs";
 import {pilotViews} from "../reference/m4-pilot-views.mjs";
+import {STATUS} from "../reference/outcome-transfer-v0.1.mjs";
 
 const started = performance.now();
-const [, , device = "cpu", mode, expectedReport] = process.argv;
-assert(["cpu", "cuda"].includes(device) && (process.argv.length <= 3 || process.argv.length === 5 && mode === "--verify"));
+const [, , device = "cpu", ...options] = process.argv;
+const ablation = options[0] === "--memory-ablation";
+if (ablation) options.shift();
+const [mode, expectedReport] = options;
+assert(["cpu", "cuda"].includes(device) && (options.length === 0 || options.length === 2 && mode === "--verify"));
 const digest = value => createHash("sha256").update(canonical(value)).digest("hex");
 const {fixtureDigest, support, training, prior, counts} = await pilotViews(process.stdin, {allCalls: true});
 const archived = JSON.parse(readFileSync(new URL("../results/rtm-autoresearch-089.json", import.meta.url), "utf8"));
@@ -24,6 +29,26 @@ const totalCalls = rows => rows.reduce((n, entry) => n + entry.reduce((a, b) => 
 const state = x => x.reduce((n, value) => 2 * n + value - 2, 0);
 const bits = n => Array.from({length: 9}, (_, i) => 2 + (n >> (8 - i) & 1));
 const empty = () => Array.from({length: 512}, () => Array(6).fill(0));
+const arms = {full: undefined, episodic_only: [1, 0], no_memory: [0, 0]};
+
+function freshEvidence(scope, split, indices) {
+  const test = empty();
+  const resets = new Set();
+  const labels = Object.keys(STATUS);
+  for (const index of indices) {
+    const seed = createHash("sha256").update(`rtm/m4-pilot/092/${scope}/${index}`).digest("hex");
+    const group = plannedGroup(split, index, seed);
+    resets.add(group.manifest.reset);
+    for (let call = 0; call < calls; call++) {
+      const {status} = group.evaluate(call);
+      const label = status === null ? 5 : labels.indexOf(status);
+      assert(label >= 0);
+      test[state(captureCategories(group.capture(call)))][label]++;
+    }
+  }
+  assert.equal(resets.size, indices.length);
+  return {test, digest: digest({resets: [...resets], test})};
+}
 const sentinel = empty();
 for (const {x, y} of training) sentinel[state(x)][y ?? 5]++;
 const heldFamily = 15;
@@ -39,6 +64,18 @@ const cohorts = {
 };
 assert.deepEqual([totalCalls(cohorts.search.train), totalCalls(cohorts.search.test), totalCalls(cohorts.matched.test)],
   [65408, 65536, 8176]);
+const fresh = {};
+if (ablation) {
+  const width = families.train.length, offset = families.train.indexOf(heldFamily);
+  assert(offset >= 0);
+  const selections = {search: ["search", Array.from({length: size.search}, (_, i) => i)],
+    matched: ["train", Array.from({length: size.train / width}, (_, i) => width * i + offset)]};
+  for (const [scope, [split, indices]] of Object.entries(selections)) {
+    const replacement = freshEvidence(scope, split, indices);
+    cohorts[scope].test = replacement.test;
+    fresh[scope] = replacement.digest;
+  }
+}
 
 const structure = (params, rows) => replay(params, rows.map((_, i) => rows.slice(0, i + 1))).at(-1);
 function seal(rows, groups, seed, membership, identity) {
@@ -74,8 +111,13 @@ for (const [scope, cohort] of Object.entries(cohorts)) {
       assert.deepEqual([plan.a.forward, plan.a.gradient, plan.b.forward, plan.b.gradient, plan.cap],
         [exact.a.F, exact.a.G, exact.b.F, exact.b.G, exact.limits[0]]);
     }
-    for (const kind of ["A", "B"]) cases.push({scope, seed, kind, params: initialize(seed, kind),
-      structure: kind === "B" ? membership : undefined, cap: plan.cap, cost: plan[kind.toLowerCase()], planDigest: plan.binding});
+    if (ablation && scope !== "sentinel") {
+      for (const [arm, memoryMask] of Object.entries(arms)) cases.push({scope, seed, kind: "B", arm, memoryMask,
+        params: initialize(seed, "B"), structure: membership, cap: plan.cap, cost: plan.b, planDigest: plan.binding});
+    } else {
+      for (const kind of ["A", "B"]) cases.push({scope, seed, kind, params: initialize(seed, kind),
+        structure: kind === "B" ? membership : undefined, cap: plan.cap, cost: plan[kind.toLowerCase()], planDigest: plan.binding});
+    }
   }
 }
 
@@ -96,20 +138,32 @@ function child(stage, inputs, data) {
 const fitted = child("fit", cases, weighted);
 const sentinelChecks = [];
 const learned = [];
+const previous = ablation ? JSON.parse(readFileSync(new URL("../results/rtm-autoresearch-091.json", import.meta.url), "utf8")) : null;
+const replayChecks = [];
+function verifyFit(measured, ref) {
+  for (const key of ["cap", "spent", "steps", "forward", "gradient", "terminal"]) assert.equal(measured[key], ref[key]);
+  const error = Math.max(...["initial", "trained"].map(key => Math.abs(measured[key] - ref[key])));
+  assert(error <= 1e-8);
+  return error;
+}
 for (const [i, item] of cases.entries()) {
   const result = fitted[i];
   if (item.scope === "sentinel") {
     const ref = archived.runs.find(run => run.seed === item.seed && run.kind === item.kind).training;
-    for (const key of ["cap", "spent", "steps", "forward", "gradient", "terminal"]) assert.equal(result.training[key], ref[key]);
-    const error = Math.max(...["initial", "trained"].map(key => Math.abs(result.training[key] - ref[key])));
-    assert(error <= 1e-8);
-    sentinelChecks.push({seed: item.seed, kind: item.kind, error});
+    sentinelChecks.push({seed: item.seed, kind: item.kind, error: verifyFit(result.training, ref)});
   } else {
+    if (item.arm === "full") {
+      const ref = previous.runs.find(row => row.scope === item.scope && row.kind === "B" && row.seed === item.seed);
+      assert.equal(item.planDigest, ref.planDigest);
+      replayChecks.push({scope: item.scope, seed: item.seed, error: verifyFit(result.training, ref.training)});
+    }
     learned.push({...item, ...result, structure: item.kind === "B" ? structure(result.params, cohorts[item.scope].support) : undefined});
   }
 }
 const data = {search: weighted.search, matched: weighted.matched};
-const predictions = child("read", learned, data);
+const frozen = learned.filter(row => row.arm === "full").flatMap(row => Object.entries(arms)
+  .filter(([name]) => name !== "full").map(([arm, memoryMask]) => ({...row, arm, memoryMask})));
+const predictions = child("read", [...learned, ...frozen], data);
 
 function score(forecasts, cohort) {
   let totalBrier = 0, totalNll = 0, known = 0, accepted = 0, wrong = 0;
@@ -133,17 +187,24 @@ function score(forecasts, cohort) {
     observedCoverage: accepted / known, observedRisk: accepted ? wrong / accepted : null};
 }
 
-const runs = learned.map(({scope, seed, kind, training: fit, planDigest, structure: slots}, i) => ({scope, seed, kind,
+const runs = learned.map(({scope, seed, kind, arm, training: fit, planDigest, structure: slots}, i) => ({scope, seed, kind,
+  ...(arm ? {arm} : {}),
   planDigest, training: fit, activeSlots: slots?.slots.length ?? 36, score: score(predictions.forecasts[i], data[scope])}));
+const frozenRuns = frozen.map(({scope, seed, arm}, i) => ({scope, seed, arm,
+  score: score(predictions.forecasts[learned.length + i], data[scope])}));
+const labels = ablation ? Object.keys(arms) : ["A", "B"];
 const comparisons = Object.fromEntries(Object.entries(data).map(([scope, cohort]) => {
-  const median = kind => runs.filter(row => row.scope === scope && row.kind === kind).map(row => row.score.brier).sort((a, b) => a - b)[1];
-  return [scope, {A: median("A"), B: median("B"), unit: score(predictions.unit[scope], cohort),
+  const median = label => runs.filter(row => row.scope === scope && (row.arm ?? row.kind) === label)
+    .map(row => row.score.brier).sort((a, b) => a - b)[1];
+  return [scope, {...Object.fromEntries(labels.map(label => [label, median(label)])), unit: score(predictions.unit[scope], cohort),
     support: cohort.support.length, observedSupport: cohort.support.filter(row => row.y !== null).length,
     trainCalls: totalCalls(cohort.train), observedTrain: totalKnown(cohort.train)}];
 }));
-const keepB = Object.values(comparisons).every(({A, B, unit}) => B <= A + 0.02 && B <= unit.brier + 0.02);
 assert(performance.now() - started <= 300_000);
-const report = {run: "091", fixtureDigest, device, heldFamily, sentinelChecks, comparisons, keepB, runs};
+const common = {fixtureDigest, device, heldFamily, sentinelChecks, comparisons, runs};
+const report = ablation ? {run: "092", ...common, fresh, replayChecks, frozenRuns,
+  keepRelation: Object.values(comparisons).every(c => c.episodic_only - c.full >= 0.01 && c.no_memory > c.full)} :
+  {run: "091", ...common, keepB: Object.values(comparisons).every(({A, B, unit}) => B <= A + 0.02 && B <= unit.brier + 0.02)};
 if (expectedReport) {
   const comparable = value => JSON.parse(JSON.stringify(value, (_, field) => typeof field === "number" &&
     !Number.isInteger(field) ? Number(field.toFixed(9)) : field));
