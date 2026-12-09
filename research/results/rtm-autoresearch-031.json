@@ -1,0 +1,42 @@
+{
+  "seenQuery": [
+    {
+      "calls": 0,
+      "brier": 0.5,
+      "brierExact": "1/2",
+      "mechanismAccuracy": 0.5
+    },
+    {
+      "calls": 5,
+      "brier": 0.5,
+      "brierExact": "1/2",
+      "mechanismAccuracy": 0.5
+    },
+    {
+      "calls": 10,
+      "brier": 0.5,
+      "brierExact": "1/2",
+      "mechanismAccuracy": 0.5
+    }
+  ],
+  "distinguishingQuery": [
+    {
+      "calls": 0,
+      "brier": 0.5,
+      "brierExact": "1/2",
+      "mechanismAccuracy": 0.5
+    },
+    {
+      "calls": 5,
+      "brier": 0.2209839321447816,
+      "brierExact": "925709633447295/4189035937874432",
+      "mechanismAccuracy": 0.92767333984375
+    },
+    {
+      "calls": 10,
+      "brier": 0.17844046358877114,
+      "brierExact": "63079295295256757235713676915808065/353503314363873909634034890107256832",
+      "mechanismAccuracy": 0.9370992090553045
+    }
+  ]
+}

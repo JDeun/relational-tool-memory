@@ -1,0 +1,17 @@
+{
+  "comparisons": 5120,
+  "totals": [
+    {
+      "supportRows": 4,
+      "cases": 1024,
+      "denseTransformsPerCorrection": 4,
+      "incrementalTransformsPerCorrection": 2
+    },
+    {
+      "supportRows": 16,
+      "cases": 4096,
+      "denseTransformsPerCorrection": 16,
+      "incrementalTransformsPerCorrection": 2
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "evaluatorDigest": "7b7d122d39faf2ff7ce68f83369be73e2eb760bf63332568f6bbb0e873211905",
+  "trainingDigests": [
+    {
+      "seed": 11,
+      "world": "main-effects",
+      "digest": "574b14a4ac17df7d011af2e19d0f967b6384f69946ae42e4d43d8f2691d06e04"
+    },
+    {
+      "seed": 11,
+      "world": "pair-interaction",
+      "digest": "4786fb695003cf7502d388e716d80fcb95634b5459f0e00cec0a34c11ee6c8d5"
+    },
+    {
+      "seed": 23,
+      "world": "main-effects",
+      "digest": "6f0165dd3997cdb4ab36d82bf1f18c4f280038d3864c184c4d91900978a96d51"
+    },
+    {
+      "seed": 23,
+      "world": "pair-interaction",
+      "digest": "0db6f7595e3b78fded49cd8c1d0836490f28cd61c031ca0e22001bdbae5729d7"
+    },
+    {
+      "seed": 47,
+      "world": "main-effects",
+      "digest": "9b75cf3c472bbb7082bdc1aa679a5995482efa4bdc2553545d97f41a75dc5017"
+    },
+    {
+      "seed": 47,
+      "world": "pair-interaction",
+      "digest": "bdcf44ce0a01b93eb5b70d20b3432516b145f813cd8f50a89ae06c9239f173dc"
+    }
+  ],
+  "support": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "testQuery": 7,
+  "ceiling": 64,
+  "runs": [
+    {
+      "seed": 11,
+      "world": "main-effects",
+      "selected": 5,
+      "candidates": 8,
+      "trainingNll": 0.3031375770065393,
+      "brier": 0.1325089097312886,
+      "corruptBrier": 0.21099577663897723,
+      "recovery": 0.07848686690768863,
+      "unidentifiablePairBrier": 0.8193130472983655
+    },
+    {
+      "seed": 11,
+      "world": "pair-interaction",
+      "selected": 5,
+      "candidates": 8,
+      "trainingNll": 0.5304638448298521,
+      "brier": 1.1518900298428871,
+      "corruptBrier": 0.8640988265726133,
+      "recovery": -0.28779120327027385
+    },
+    {
+      "seed": 23,
+      "world": "main-effects",
+      "selected": 5,
+      "candidates": 8,
+      "trainingNll": 0.21309524158260104,
+      "brier": 0.13121540821614175,
+      "corruptBrier": 0.21533837151595087,
+      "recovery": 0.08412296329980912,
+      "unidentifiablePairBrier": 0.8556583236990962
+    },
+    {
+      "seed": 23,
+      "world": "pair-interaction",
+      "selected": 5,
+      "candidates": 8,
+      "trainingNll": 0.48186030340174096,
+      "brier": 1.2021014036145454,
+      "corruptBrier": 0.9094575334105972,
+      "recovery": -0.2926438702039482
+    },
+    {
+      "seed": 47,
+      "world": "main-effects",
+      "selected": 5,
+      "candidates": 8,
+      "trainingNll": 0.3559606285259767,
+      "brier": 0.1422025276605416,
+      "corruptBrier": 0.2471447980377717,
+      "recovery": 0.10494227037723011,
+      "unidentifiablePairBrier": 0.7798460852034874
+    },
+    {
+      "seed": 47,
+      "world": "pair-interaction",
+      "selected": 5,
+      "candidates": 8,
+      "trainingNll": 0.5465075473706691,
+      "brier": 1.1145444502735637,
+      "corruptBrier": 0.8282426962975471,
+      "recovery": -0.28630175397601665
+    }
+  ],
+  "summary": {
+    "main-effects": {
+      "brier": 0.13530894853599065,
+      "recovery": 0.08918403352824263
+    },
+    "pair-interaction": {
+      "brier": 1.156178627910332,
+      "recovery": -0.2889122758167462
+    }
+  },
+  "meanBrier": 0.6457437882231614
+}
