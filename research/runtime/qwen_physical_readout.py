@@ -80,8 +80,8 @@ def text_prompt(values):
             f"A negative interaction supports success, a positive interaction supports failure, and zero is inconclusive. {PROMPT}")
 
 
-def fit_readouts(model, tokenizer, train, calibration, contrasts, signs, text_renderers):
-    from qwen_bridge import fit_affine, fit_memory_bridge
+def fit_readouts(model, tokenizer, train, calibration, contrasts, signs, text_renderers, *, layer_path=None):
+    from qwen_bridge import LAYER_PATH, fit_affine, fit_memory_bridge
 
     def tokens(text):
         return tokenizer(text, add_special_tokens=False, return_tensors="pt").input_ids
@@ -113,7 +113,8 @@ def fit_readouts(model, tokenizer, train, calibration, contrasts, signs, text_re
 
     tp, tq, ty = train.T
     cp, cq, cy = calibration.T
-    bridge, fit = fit_memory_bridge(model, prefix, ids, memory(contrasts[tp], signs[tq], True), ty, batch_size=6)
+    bridge, fit = fit_memory_bridge(model, prefix, ids, memory(contrasts[tp], signs[tq], True), ty, batch_size=6,
+                                    layer_path=layer_path or LAYER_PATH)
     cal_vectors = memory(contrasts.repeat(2, 1), torch.tensor([-1., 1.]).repeat_interleave(16), True)
     test_vectors = memory(contrasts, signs[HELD].expand(16), True)
     cal_indexes = cp + (signs[cq] == 1) * 16
