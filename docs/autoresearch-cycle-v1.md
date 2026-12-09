@@ -1665,3 +1665,21 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_readout.py --compa
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_anchor.py --verify research/results/rtm-autoresearch-129.json
 ```
+
+## 답변 토큰 질량을 보존한 질문별 사전편향 보정
+
+130은 같은 128 어댑터로 토큰별 동결 사전편향을 제거하는 방식을 129의 대칭 이동과 비교했다. 네 답변 토큰 집합을 $A$라 하고 활성 로짓을 $\ell_i$, 동결 로짓을 $a_i$, 학습 문구에서 고정한 대소문자 비중을 $r_i$라 두었다. 네 토큰에서 $s_i=\ell_i-a_i+\log r_i$를 계산하고, 각 값에 $\operatorname{LSE}_A(\ell)-\operatorname{LSE}_A(s)$를 더했다. 어휘의 나머지 로짓을 유지하므로 비답변 토큰의 확률과 답변 토큰의 전체 확률도 보존된다. 두 의미 범주에는 동일한 대소문자 비중을 적용했다.
+
+| 문구 | 대칭 이동 평균 Brier | 토큰별 보정 평균 Brier | 첫 토큰 정확도 변화 범위 | 직접 통계 대비 Brier 차이의 최대 95% 상한 |
+| --- | ---: | ---: | ---: | ---: |
+| 기존 문구 | 0.3711 | 0.3711 | 0%p | 0.0378 |
+| `Will the decoder reject the input?` | 0.3576 | 0.3724 | 0%p | 0.0396 |
+| `Is this decoding attempt unsuccessful?` | 0.5581 | 0.3857 | 0%p | 0.0651 |
+
+새 압축·CSV 질의 1,024건을 세 문구가 공유했다. 0 기억에서 두 의미 범주의 최대값과 확률 합을 모두 같게 만들었고, 전체 답변 확률의 최대 보존 오차는 $1.89\times10^{-15}$였다. 조건별 첫 토큰 정확도는 대칭 이동과 같았으며 유효 답 비율은 100%였다. 정정 후 첫 토큰과 보정 확률의 오차는 모두 0이었다.
+
+두 보류 문구에서 평균 Brier 개선은 각각 −0.01474와 +0.17247이었다. 세 질문 사이 평균 Brier의 최대 격차는 0.2005에서 0.0145로 줄었다. 보류 문구별 최소 이득 기준에는 한 곳에서 미달했고, 직접 통계 대비 Brier 차이 상한 0.02는 여덟 조건 모두에서 넘었다. [130 사전 등록](../research-history/autoresearch-program.md#실행-130--답변-토큰-질량을-보존한-질문별-사전편향-보정) · [전체 결과](../research/results/rtm-autoresearch-130.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_anchor.py --preserve-mass --verify research/results/rtm-autoresearch-130.json
+```
