@@ -1,0 +1,2054 @@
+{
+  "run": "049",
+  "trainingDigest": "112a8594cc2bfdc1a7751cf123f0e16896c383d22636dea3adb34860832e61aa",
+  "selectedMask": 3,
+  "trainingCalls": 144,
+  "evaluationDecoderCalls": 144,
+  "edgeCalls": 48,
+  "fullCalls": 48,
+  "inspectedBytesUpperBounds": {
+    "edge_probe": 96,
+    "full_probe": 192
+  },
+  "overall": {
+    "ungated": {
+      "correctedBrier": 0.3106508875739646,
+      "correctionGain": 0.18934911242603542,
+      "falseCertainty": 0
+    },
+    "edge_probe": {
+      "correctedBrier": 0.334319526627219,
+      "correctionGain": 0.16568047337278102,
+      "falseCertainty": 8
+    },
+    "full_probe": {
+      "correctedBrier": 0.0019723865877712024,
+      "correctionGain": 0.3313609467455621,
+      "falseCertainty": 0
+    }
+  },
+  "byFamily": {
+    "different_edges": {
+      "ungated": {
+        "correctedBrier": 0.0029585798816568025,
+        "correctionGain": 0.4970414201183432,
+        "falseCertainty": 0
+      },
+      "edge_probe": {
+        "correctedBrier": 0.0029585798816568025,
+        "correctionGain": 0.4970414201183432,
+        "falseCertainty": 0
+      },
+      "full_probe": {
+        "correctedBrier": 0.0029585798816568025,
+        "correctionGain": 0.4970414201183432,
+        "falseCertainty": 0
+      }
+    },
+    "equal_edges": {
+      "ungated": {
+        "correctedBrier": 0.0029585798816568025,
+        "correctionGain": 0.4970414201183432,
+        "falseCertainty": 0
+      },
+      "edge_probe": {
+        "correctedBrier": 1,
+        "correctionGain": 0,
+        "falseCertainty": 8
+      },
+      "full_probe": {
+        "correctedBrier": 0.0029585798816568025,
+        "correctionGain": 0.4970414201183432,
+        "falseCertainty": 0
+      }
+    },
+    "symmetric": {
+      "ungated": {
+        "correctedBrier": 0.9260355029585801,
+        "correctionGain": -0.42603550295858006,
+        "falseCertainty": 0
+      },
+      "edge_probe": {
+        "correctedBrier": 0,
+        "correctionGain": 0,
+        "falseCertainty": 0
+      },
+      "full_probe": {
+        "correctedBrier": 0,
+        "correctionGain": 0,
+        "falseCertainty": 0
+      }
+    }
+  },
+  "kept": true,
+  "records": [
+    {
+      "id": "different_edges-0",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "different_edges-1",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "different_edges-2",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "different_edges-3",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "different_edges-4",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "different_edges-5",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "different_edges-6",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "different_edges-7",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "different_edges-8",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "different_edges-9",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "different_edges-10",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "different_edges-11",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "different_edges-12",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "different_edges-13",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "different_edges-14",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "different_edges-15",
+      "family": "different_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": false,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-0",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-1",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-2",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-3",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-4",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-5",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-6",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-7",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-8",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-9",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-10",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-11",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-12",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-13",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-14",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_edges-15",
+      "family": "equal_edges",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": false,
+      "outcome": 1,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-0",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-1",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-2",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-3",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-4",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-5",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-6",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-7",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-8",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-9",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-10",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-11",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-12",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-13",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-14",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.038461538461538464,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "symmetric-15",
+      "family": "symmetric",
+      "query": 3,
+      "support": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edgeInvariant": true,
+      "fullInvariant": true,
+      "outcome": 0,
+      "forecasts": {
+        "ungated": {
+          "clean": 0.9615384615384616,
+          "corrupted": [
+            0.5,
+            0.5
+          ]
+        },
+        "edge_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        },
+        "full_probe": {
+          "clean": 0,
+          "corrupted": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}
