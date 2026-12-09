@@ -30,6 +30,7 @@ node research/runtime/check-parity.mjs cpu
 | [GB10 실행 계약](docs/pre-gb10-experiment-v1.0.md) | 장비 점검, 합성 환경, 분할, 대조군과 실행 예산 |
 | [M4 평가 v1.1](docs/m4-evaluation-v1.1.md) | 최종 평가의 수용률·위험 계산과 평가자 전용 라벨 |
 | [관계 기억의 기여 검증](docs/memory-identification.md) | 첫 환경의 해석 범위, 정량 진단과 아키텍처 대조군 |
+| [Autoresearch 실행 결과](docs/autoresearch-cycle-v1.md) | 관계식 비교, 식별 가능성 및 추가 관측의 효과 |
 | [로드맵](docs/research-roadmap.md) | M0–M8의 범위와 GitHub 추적 이슈 |
 
 ## 연구 기록
