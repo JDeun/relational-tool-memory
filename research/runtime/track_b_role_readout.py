@@ -15,6 +15,12 @@ from two_mode_factorized import brier, initial, probabilities, verify_or_print
 
 STATES = ("clean", "dirty", "restored", "retry")
 ARMS = ("roleAware", "pooledDirections")
+RESEARCH = Path(__file__).resolve().parents[1]
+
+
+def slot_fixture():
+    source = RESEARCH / "reference/track-b-role-fixture.mjs"
+    return json.loads(subprocess.check_output(["node", str(source)], timeout=120))
 
 
 def slot_table(weights, bank, constants):
@@ -47,12 +53,16 @@ def read_roles(published, arm):
     return signed
 
 
+def serialize_slots(case, shapes, constants):
+    params = torch.tensor(case["params"], dtype=torch.float64)
+    weights = dict(zip((name for name, _ in shapes), params.split([size for _, size in shapes]), strict=True))
+    return json.dumps({state: [slot_table(weights, bank[state], constants) for bank in case["banks"]] for state in STATES})
+
+
 def experiment():
     started = monotonic()
-    research = Path(__file__).resolve().parents[1]
-    source = research / "reference/track-b-role-fixture.mjs"
-    fixture = json.loads(subprocess.check_output(["node", str(source)], timeout=120))
-    old, raw = (json.loads((research / f"results/rtm-autoresearch-{run}.json").read_text()) for run in ("093", "094"))
+    fixture = slot_fixture()
+    old, raw = (json.loads((RESEARCH / f"results/rtm-autoresearch-{run}.json").read_text()) for run in ("093", "094"))
     assert fixture["trainingDigest"] == old["trainingDigest"] == raw["trainingDigest"]
     counts = torch.tensor(fixture["counts"], dtype=torch.float64)[..., [0, 4]]
     assert counts.shape == (16, 3, 2) and counts.sum() == 3072
@@ -68,9 +78,7 @@ def experiment():
     shapes, constants = fixture["shapes"], fixture["constants"]
     for case in fixture["cases"]:
         seed, banks = case["seed"], case["banks"]
-        params = torch.tensor(case["params"], dtype=torch.float64)
-        weights = dict(zip((name for name, _ in shapes), params.split([size for _, size in shapes]), strict=True))
-        serialized = json.dumps({state: [slot_table(weights, bank[state], constants) for bank in banks] for state in STATES})
+        serialized = serialize_slots(case, shapes, constants)
         published = json.loads(serialized)
         structures.append({"seed": seed, "writes": len(STATES) * len(banks),
                            "slots": {state: [len(slots) for slots in published[state]] for state in STATES}})
