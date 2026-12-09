@@ -29,6 +29,7 @@ node research/runtime/check-parity.mjs cpu
 | [수학·구현 검증 장부](docs/pre-gb10-verification-v1.0.md) | 가정, 불변 조건, 정수 판정과 P01–P23 추적 |
 | [GB10 실행 계약](docs/pre-gb10-experiment-v1.0.md) | 장비 점검, 합성 환경, 분할, 대조군과 실행 예산 |
 | [M4 평가 v1.1](docs/m4-evaluation-v1.1.md) | 최종 평가의 수용률·위험 계산과 평가자 전용 라벨 |
+| [관계 기억의 기여 검증](docs/memory-identification.md) | 첫 환경의 해석 범위, 정량 진단과 아키텍처 대조군 |
 | [로드맵](docs/research-roadmap.md) | M0–M8의 범위와 GitHub 추적 이슈 |
 
 ## 연구 기록
