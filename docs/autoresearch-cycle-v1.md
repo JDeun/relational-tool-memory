@@ -1647,3 +1647,21 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_readout.py --verif
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_readout.py --compare-case --verify research/results/rtm-autoresearch-128.json
 ```
+
+## 질문별 동결 기준으로 첫 토큰 중심화
+
+129는 128의 대문자 학습 어댑터를 동일하게 재현했다. 기억을 주지 않은 동결 Qwen에서 각 질문의 긍정·부정 최상위 로짓 차이를 구해 네 답변 토큰에 대칭 이동을 적용했다. 나머지 토큰의 로짓은 유지하고 전체 어휘에서 첫 토큰을 골랐다. 보류 문구의 기준은 레이블 없이 질문당 한 번 계산했다. 확률 보정에는 기존 문구의 120개 라벨만 사용했다. 세 문구가 동일한 새 압축·CSV 에피소드 1,024건을 읽었다.
+
+| 문구 | 첫 토큰 정확도 개선 · 조건별 범위 | 중심화 정확도 | 직접 통계 대비 Brier 차이의 95% 상한 | 전체 기준 통과 |
+| --- | ---: | ---: | ---: | ---: |
+| 기존 문구 | 21.9~25.8%p | 66.4~81.3% | −0.0010~0.0283 | 3/4 |
+| `Will this decoder fail?` | 3.1~18.4%p | 66.4~80.5% | 0.0685~0.1046 | 0/4 |
+| `Will this decoder return an invalid result?` | 2.3~19.1%p | 66.4~81.3% | 0.0221~0.0723 | 0/4 |
+
+직접 통계의 이진 정확도는 동일 에피소드에서 67.2~78.9%였다. 두 보류 문구의 여덟 조건 모두에서 보정된 첫 토큰 정확도는 직접 판독과 3%p 이내였고 유효 답 비율은 100%였다. 정확도 자체의 10%p 개선 기준은 보류 조건 중 네 곳에서 통과했다. 직접 판독 대비 Brier 기준은 여덟 곳 모두 미달했다. 정정 후 첫 토큰과 보정 확률은 모든 문구에서 정확히 복원했다.
+
+동결 백본의 두 의미 범주에서 최대 로짓의 차이는 기존 문구 +0.277, 두 보류 문구 −0.075와 −0.144였다. 최대값을 맞춘 뒤에도 동결 백본의 범주 합 로그 오즈에는 각각 −0.0003, +0.0673과 +0.0563이 남았다. 이는 단일 최상위 토큰과 두 토큰을 합친 의미 확률이 다른 함수라는 점을 보여 준다. 채점은 첫 토큰과 보정 확률에 한정했다. [129 사전 등록](../research-history/autoresearch-program.md#실행-129--질문별-동결-기준으로-첫-토큰-중심화) · [전체 결과](../research/results/rtm-autoresearch-129.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_anchor.py --verify research/results/rtm-autoresearch-129.json
+```
