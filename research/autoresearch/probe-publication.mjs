@@ -3,7 +3,7 @@ import {DatabaseSync} from "node:sqlite";
 import {canonical} from "../reference/evidence-contract-v0.2.mjs";
 import {probePolicy, verifiedProbeDecision} from "./probe-decision.mjs";
 
-function transaction(db, write, run) {
+export function transaction(db, write, run) {
   db.exec(write ? "BEGIN IMMEDIATE" : "BEGIN");
   try {
     const value = run();
