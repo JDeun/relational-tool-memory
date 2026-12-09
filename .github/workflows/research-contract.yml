@@ -258,6 +258,8 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_pattern_likelihood.py --verify research/results/rtm-autoresearch-112.json
       - name: Replay equal-call calibration with known-format controls
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_known_input_calibration.py --verify research/results/rtm-autoresearch-113.json
+      - name: Replay physical route choices and score archived Qwen policy outputs
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_route_policy.py --verify research/results/rtm-autoresearch-114.json
       - name: Compare PyTorch CPU against the frozen Node reference
         run: node research/runtime/check-parity.mjs cpu
       - name: Check which tool-memory signals identify the result
