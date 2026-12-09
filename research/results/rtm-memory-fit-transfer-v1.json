@@ -1,0 +1,415 @@
+{
+  "node": "v24.23.0",
+  "arch": "arm64",
+  "device": "cpu",
+  "trainingEnvironments": 48,
+  "trainingDigest": "053625f7c1bb17e279775dda3292b5461d0d3072c4f4ed8f937463e761c93dc7",
+  "priorBrier": 0.50075,
+  "pairOracleBrier": 0.16800331858407078,
+  "runs": [
+    {
+      "seed": 11,
+      "model": "B",
+      "parameters": 19002,
+      "cap": 2768462720,
+      "spent": 2638675712,
+      "steps": 128,
+      "forwardEvaluations": 384,
+      "gradientEvaluations": 128,
+      "terminal": "budget_exhausted",
+      "before": 0.7307013612594225,
+      "after": 0.6793425773109557,
+      "matchedBrier": 0.5121569238492801,
+      "independentMemoryBrier": 0.510273487694553,
+      "plan": {
+        "forward": 3057832,
+        "gradient": 11441158
+      },
+      "correction": {
+        "corruptBrier": 0.5105305371899114,
+        "repairedBrier": 0.5121569238492801,
+        "recovery": -0.001626386659368817,
+        "improvedMass": 0.5,
+        "worsenedMass": 0.5,
+        "tiedMass": 0,
+        "observations": [
+          {
+            "observation": 0,
+            "corruptBrier": 0.5313763307725213,
+            "repairedBrier": 0.5121569238492801,
+            "recovery": 0.0192194069232412,
+            "improvedMass": 0.94140625,
+            "worsenedMass": 0.05859375,
+            "tiedMass": 0
+          },
+          {
+            "observation": 1,
+            "corruptBrier": 0.4896847436073013,
+            "repairedBrier": 0.5121569238492801,
+            "recovery": -0.022472180241978834,
+            "improvedMass": 0.05859375,
+            "worsenedMass": 0.94140625,
+            "tiedMass": 0
+          }
+        ],
+        "workPerRead": 62901
+      },
+      "seenBrier": 0.4992072674043476
+    },
+    {
+      "seed": 11,
+      "model": "E+pooling",
+      "parameters": 19002,
+      "cap": 2768462720,
+      "spent": 2554687232,
+      "steps": 128,
+      "forwardEvaluations": 384,
+      "gradientEvaluations": 128,
+      "terminal": "budget_exhausted",
+      "before": 0.7305654696960919,
+      "after": 0.6792855091235243,
+      "matchedBrier": 0.5125169281625225,
+      "independentMemoryBrier": 0.5105545116498843,
+      "plan": {
+        "forward": 2954776,
+        "gradient": 11094166
+      },
+      "correction": {
+        "corruptBrier": 0.5108095191289583,
+        "repairedBrier": 0.5125169281625225,
+        "recovery": -0.001707409033564089,
+        "improvedMass": 0.5,
+        "worsenedMass": 0.5,
+        "tiedMass": 0,
+        "observations": [
+          {
+            "observation": 0,
+            "corruptBrier": 0.5315142661722728,
+            "repairedBrier": 0.5125169281625225,
+            "recovery": 0.018997338009750342,
+            "improvedMass": 0.94140625,
+            "worsenedMass": 0.05859375,
+            "tiedMass": 0
+          },
+          {
+            "observation": 1,
+            "corruptBrier": 0.49010477208564396,
+            "repairedBrier": 0.5125169281625225,
+            "recovery": -0.02241215607687852,
+            "improvedMass": 0.05859375,
+            "worsenedMass": 0.94140625,
+            "tiedMass": 0
+          }
+        ],
+        "workPerRead": 60754
+      },
+      "seenBrier": 0.4991540871407561
+    },
+    {
+      "seed": 23,
+      "model": "B",
+      "parameters": 19002,
+      "cap": 2768462720,
+      "spent": 2727352840,
+      "steps": 128,
+      "forwardEvaluations": 413,
+      "gradientEvaluations": 128,
+      "terminal": "budget_exhausted",
+      "before": 0.7170264104480667,
+      "after": 0.4638936718561729,
+      "matchedBrier": 1.009221207678682,
+      "independentMemoryBrier": 0.6392486813495813,
+      "plan": {
+        "forward": 3057832,
+        "gradient": 11441158
+      },
+      "correction": {
+        "corruptBrier": 0.6540432545986214,
+        "repairedBrier": 1.009221207678682,
+        "recovery": -0.35517795308006056,
+        "improvedMass": 0.470703125,
+        "worsenedMass": 0.529296875,
+        "tiedMass": 0,
+        "observations": [
+          {
+            "observation": 0,
+            "corruptBrier": 1.0569450274732561,
+            "repairedBrier": 1.009221207678682,
+            "recovery": 0.047723819794574185,
+            "improvedMass": 0.8828125,
+            "worsenedMass": 0.1171875,
+            "tiedMass": 0
+          },
+          {
+            "observation": 1,
+            "corruptBrier": 0.25114148172398665,
+            "repairedBrier": 1.009221207678682,
+            "recovery": -0.7580797259546953,
+            "improvedMass": 0.05859375,
+            "worsenedMass": 0.94140625,
+            "tiedMass": 0
+          }
+        ],
+        "workPerRead": 62901
+      },
+      "seenBrier": 0.29430027991053326
+    },
+    {
+      "seed": 23,
+      "model": "E+pooling",
+      "parameters": 19002,
+      "cap": 2768462720,
+      "spent": 2658104392,
+      "steps": 128,
+      "forwardEvaluations": 419,
+      "gradientEvaluations": 128,
+      "terminal": "budget_exhausted",
+      "before": 0.7168593858758071,
+      "after": 0.3390752498621571,
+      "matchedBrier": 1.3417417217068088,
+      "independentMemoryBrier": 0.7791787369767793,
+      "plan": {
+        "forward": 2954776,
+        "gradient": 11094166
+      },
+      "correction": {
+        "corruptBrier": 0.7887564855548538,
+        "repairedBrier": 1.3417417217068088,
+        "recovery": -0.552985236151955,
+        "improvedMass": 0.470703125,
+        "worsenedMass": 0.529296875,
+        "tiedMass": 0,
+        "observations": [
+          {
+            "observation": 0,
+            "corruptBrier": 1.3651734671420923,
+            "repairedBrier": 1.3417417217068088,
+            "recovery": 0.02343174543528348,
+            "improvedMass": 0.8828125,
+            "worsenedMass": 0.1171875,
+            "tiedMass": 0
+          },
+          {
+            "observation": 1,
+            "corruptBrier": 0.2123395039676153,
+            "repairedBrier": 1.3417417217068088,
+            "recovery": -1.1294022177391936,
+            "improvedMass": 0.05859375,
+            "worsenedMass": 0.94140625,
+            "tiedMass": 0
+          }
+        ],
+        "workPerRead": 60754
+      },
+      "seenBrier": 0.2245324945943447
+    },
+    {
+      "seed": 47,
+      "model": "B",
+      "parameters": 19002,
+      "cap": 2768462720,
+      "spent": 2638675712,
+      "steps": 128,
+      "forwardEvaluations": 384,
+      "gradientEvaluations": 128,
+      "terminal": "budget_exhausted",
+      "before": 0.729710867133869,
+      "after": 0.5512404860222336,
+      "matchedBrier": 0.7930506929316304,
+      "independentMemoryBrier": 0.5591517377851318,
+      "plan": {
+        "forward": 3057832,
+        "gradient": 11441158
+      },
+      "correction": {
+        "corruptBrier": 0.5788135710310277,
+        "repairedBrier": 0.7930506929316304,
+        "recovery": -0.21423712190060273,
+        "improvedMass": 0.470703125,
+        "worsenedMass": 0.529296875,
+        "tiedMass": 0,
+        "observations": [
+          {
+            "observation": 0,
+            "corruptBrier": 0.8723023523135048,
+            "repairedBrier": 0.7930506929316304,
+            "recovery": 0.0792516593818744,
+            "improvedMass": 0.8828125,
+            "worsenedMass": 0.1171875,
+            "tiedMass": 0
+          },
+          {
+            "observation": 1,
+            "corruptBrier": 0.2853247897485506,
+            "repairedBrier": 0.7930506929316304,
+            "recovery": -0.5077259031830799,
+            "improvedMass": 0.05859375,
+            "worsenedMass": 0.94140625,
+            "tiedMass": 0
+          }
+        ],
+        "workPerRead": 62901
+      },
+      "seenBrier": 0.3607914163765869
+    },
+    {
+      "seed": 47,
+      "model": "E+pooling",
+      "parameters": 19002,
+      "cap": 2768462720,
+      "spent": 2542868128,
+      "steps": 128,
+      "forwardEvaluations": 380,
+      "gradientEvaluations": 128,
+      "terminal": "budget_exhausted",
+      "before": 0.7296127180866461,
+      "after": 0.5712791932742602,
+      "matchedBrier": 0.7376834287622134,
+      "independentMemoryBrier": 0.5533607894552475,
+      "plan": {
+        "forward": 2954776,
+        "gradient": 11094166
+      },
+      "correction": {
+        "corruptBrier": 0.5686165892026538,
+        "repairedBrier": 0.7376834287622134,
+        "recovery": -0.16906683955955962,
+        "improvedMass": 0.470703125,
+        "worsenedMass": 0.529296875,
+        "tiedMass": 0,
+        "observations": [
+          {
+            "observation": 0,
+            "corruptBrier": 0.8132270911289851,
+            "repairedBrier": 0.7376834287622134,
+            "recovery": 0.07554366236677168,
+            "improvedMass": 0.8828125,
+            "worsenedMass": 0.1171875,
+            "tiedMass": 0
+          },
+          {
+            "observation": 1,
+            "corruptBrier": 0.32400608727632246,
+            "repairedBrier": 0.7376834287622134,
+            "recovery": -0.4136773414858909,
+            "improvedMass": 0.05859375,
+            "worsenedMass": 0.94140625,
+            "tiedMass": 0
+          }
+        ],
+        "workPerRead": 60754
+      },
+      "seenBrier": 0.38365435683190224
+    }
+  ],
+  "activeOnly": true,
+  "diagnostic": "transfer",
+  "trainingQueryCombinations": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "heldOutQuery": [
+    1,
+    1
+  ],
+  "fittedCounts": {
+    "rawPairLookup": {
+      "matchedBrier": 0.50075,
+      "independentMemoryBrier": 0.50075,
+      "positiveForecastByHistory": [
+        0.485,
+        0.485,
+        0.485,
+        0.485
+      ],
+      "correction": {
+        "corruptBrier": 0.50075,
+        "repairedBrier": 0.50075,
+        "recovery": 0,
+        "improvedMass": 0,
+        "worsenedMass": 0,
+        "tiedMass": 1,
+        "observations": [
+          {
+            "observation": 0,
+            "corruptBrier": 0.50075,
+            "repairedBrier": 0.50075,
+            "recovery": 0,
+            "improvedMass": 0,
+            "worsenedMass": 0,
+            "tiedMass": 1
+          },
+          {
+            "observation": 1,
+            "corruptBrier": 0.50075,
+            "repairedBrier": 0.50075,
+            "recovery": 0,
+            "improvedMass": 0,
+            "worsenedMass": 0,
+            "tiedMass": 1
+          }
+        ]
+      }
+    },
+    "normalizedPairLookup": {
+      "selectedMask": 3,
+      "candidateLooNll": [
+        {
+          "mask": 0,
+          "trainingLooNll": 0.7336583069401569
+        },
+        {
+          "mask": 1,
+          "trainingLooNll": 0.7336583069401567
+        },
+        {
+          "mask": 2,
+          "trainingLooNll": 0.7361207339469137
+        },
+        {
+          "mask": 3,
+          "trainingLooNll": 0.3679643701460504
+        }
+      ],
+      "seenBrier": 0.17469902306828922,
+      "correction": {
+        "corruptBrier": 0.5346205657785916,
+        "repairedBrier": 0.17469902306828922,
+        "recovery": 0.35992154271030247,
+        "improvedMass": 1,
+        "worsenedMass": 0,
+        "tiedMass": 0,
+        "observations": [
+          {
+            "observation": 0,
+            "corruptBrier": 0.5346205657785917,
+            "repairedBrier": 0.17469902306828922,
+            "recovery": 0.3599215427103025,
+            "improvedMass": 1,
+            "worsenedMass": 0,
+            "tiedMass": 0
+          },
+          {
+            "observation": 1,
+            "corruptBrier": 0.5346205657785916,
+            "repairedBrier": 0.17469902306828922,
+            "recovery": 0.3599215427103024,
+            "improvedMass": 1,
+            "worsenedMass": 0,
+            "tiedMass": 0
+          }
+        ]
+      }
+    }
+  }
+}
