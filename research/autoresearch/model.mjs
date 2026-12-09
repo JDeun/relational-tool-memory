@@ -1,5 +1,5 @@
 // Coefficients are ordered by the public terms they compose.
-const terms = [1, 2, 4];
+const terms = [1, 2, 4, 3, 5, 6];
 
 function effect(x, weights) {
   return terms.reduce((y, term, i) => (weights >> i & 1) && (x & term) === term ? y ^ 1 : y, 0);
