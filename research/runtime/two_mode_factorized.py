@@ -30,8 +30,8 @@ def probabilities(params, signals, arm):
     return 0.99 * torch.stack((1 - p, p), dim=-1) + 0.00485
 
 
-def initial(seed):
-    draws = [hashlib.sha256(f"rtm/two-mode/094/{seed}/{i}".encode()).digest() for i in range(12)]
+def initial(seed, domain="rtm/two-mode/094"):
+    draws = [hashlib.sha256(f"{domain}/{seed}/{i}".encode()).digest() for i in range(12)]
     return torch.tensor([1.5 * int.from_bytes(draw[:2], "big") / 65536 - 0.75 for draw in draws], dtype=torch.float64)
 
 
@@ -88,12 +88,8 @@ def experiment():
             "keepInteraction": keep, "keepQueryFactorization": keep_query, "splits": splits, "training": training}
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--verify", type=Path)
-    args = parser.parse_args()
-    report = experiment()
-    if args.verify:
+def verify_or_print(report, expected):
+    if expected:
         def rounded(value):
             if isinstance(value, dict):
                 return {k: rounded(v) for k, v in value.items()}
@@ -101,6 +97,12 @@ if __name__ == "__main__":
                 return [rounded(v) for v in value]
             return round(value, 9) if isinstance(value, float) else value
 
-        assert rounded(report) == rounded(json.loads(args.verify.read_text()))
+        assert rounded(report) == rounded(json.loads(expected.read_text()))
     else:
         print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--verify", type=Path)
+    verify_or_print(experiment(), parser.parse_args().verify)
