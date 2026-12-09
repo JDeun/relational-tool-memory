@@ -13,14 +13,7 @@ def cases_for_states(prior):
     return [{"x": [2 + (n >> i & 1) for i in range(8, -1, -1)], "p0": prior} for n in range(STATES)]
 
 
-def optimize(case, cohort, constants, shapes, device):
-    counts = torch.tensor(cohort["train"], dtype=torch.float64, device=device)[:, :CLASSES]
-    seen = counts.sum(dim=1) > 0
-    queries = [q for q, active in zip(cases_for_states(cohort["prior"]), seen.tolist(), strict=True) if active]
-    counts = counts[seen]
-    mass = counts.sum()
-    params = torch.tensor(case["params"], dtype=torch.float64, device=device)
-    plan, cap = case["cost"], case["cap"]
+def projected_fit(params, plan, cap, loss):
     paid = {"forward": 0, "gradient": 0, "spent": 0}
 
     def reserve(name):
@@ -30,12 +23,7 @@ def optimize(case, cohort, constants, shapes, device):
         paid["spent"] += plan[name]
         return True
 
-    def loss(weights):
-        p = read_batch(weights, queries, cohort["support"], case["kind"], case.get("structure"), constants, shapes,
-                       memory_mask=case.get("memoryMask"))["p"]
-        return -(counts * p.log()).sum() / mass + constants["l2"] * weights.square().mean() / 2
-
-    assert mass > 0 and reserve("forward") and reserve("forward")
+    assert reserve("forward") and reserve("forward")
     initial = loss(params).item()
     steps = 0
     terminal = "budget_exhausted"
@@ -75,6 +63,23 @@ def optimize(case, cohort, constants, shapes, device):
     assert trained <= initial and paid["spent"] <= cap and steps > 0
     return {"params": params.tolist(), "training": {"cap": cap, **paid, "steps": steps, "terminal": terminal,
                                                      "initial": initial, "trained": trained}}
+
+
+def optimize(case, cohort, constants, shapes, device):
+    counts = torch.tensor(cohort["train"], dtype=torch.float64, device=device)[:, :CLASSES]
+    seen = counts.sum(dim=1) > 0
+    queries = [q for q, active in zip(cases_for_states(cohort["prior"]), seen.tolist(), strict=True) if active]
+    counts = counts[seen]
+    mass = counts.sum()
+    params = torch.tensor(case["params"], dtype=torch.float64, device=device)
+
+    def loss(weights):
+        p = read_batch(weights, queries, cohort["support"], case["kind"], case.get("structure"), constants, shapes,
+                       memory_mask=case.get("memoryMask"))["p"]
+        return -(counts * p.log()).sum() / mass + constants["l2"] * weights.square().mean() / 2
+
+    assert mass > 0
+    return projected_fit(params, case["cost"], case["cap"], loss)
 
 
 def run(data, stage, device):
