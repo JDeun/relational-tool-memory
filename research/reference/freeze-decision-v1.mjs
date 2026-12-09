@@ -49,7 +49,7 @@ function aboveRadius(gap, denominator, groups, factor, logCap) {
   return gap > 0n && gap * gap * 2n * groups > factor * logCap * denominator * denominator;
 }
 
-function candidateScore(groups, comparisons) {
+function candidateScore(groups, comparisons, minimumConfidence = 60n) {
   const G = BigInt(groups.length), totalWeight = G * weightScale;
   let gain = 0n, accepted = 0n, possibleErrors = 0n;
   const logCap = ceilLog2(60n * BigInt(comparisons)); // ln(3K/.05) <= ceil(log2(60K)).
@@ -60,7 +60,7 @@ function candidateScore(groups, comparisons) {
       const minimum = differences.reduce((a, b) => a < b ? a : b);
       gain += weight * (y === null ? minimum : differences[y]);
       const top = candidate.reduce((best, p, k) => p > candidate[best] ? k : best, 0);
-      if (eligible && 5n * candidate[top] >= 3n * Q) {
+      if (eligible && 100n * candidate[top] >= minimumConfidence * Q) {
         accepted += weight;
         if (y === null || y !== top) possibleErrors += weight;
       }
@@ -80,6 +80,16 @@ function sealDecision(plan, admission) {
     && plan.holdoutGroups.length <= caps.heldoutGroups
     && plan.holdoutGroups.every(g => g.queries.length <= caps.callsPerGroup), "frozen decision limits");
   const validation = sealEvaluation(plan);
+  const confidence = new Map();
+  if (plan.actionConfidencePercent !== undefined) {
+    const thresholds = plan.actionConfidencePercent;
+    assert(thresholds && typeof thresholds === "object" && !Array.isArray(thresholds), "action confidence map");
+    for (const [id, percent] of Object.entries(thresholds)) {
+      assert(plan.candidates.some(candidate => candidate.id === id) && [60, 90].includes(percent),
+        "unregistered candidate or action confidence");
+      confidence.set(id, percent);
+    }
+  }
   const groups = plan.holdoutGroups.map(group => group.queries.map(({id, baseline}) => ({id, baseline: quantize(baseline)})));
   const candidates = plan.candidates.map(candidate => ({id: candidate.id,
     forecasts: new Map(candidate.forecasts.map(({id, p}) => [id, quantize(p)]))}));
@@ -93,16 +103,18 @@ function sealDecision(plan, admission) {
     ready.set(id, completeScope && knownGroups >= 2 && 4 * knownGroups >= 3 * totalGroups);
   }
   assert.equal(ready.size, ids.size, "missing sealed support summary");
-  const binding = createHash("sha256").update(canonical({
+  const identity = {
     protocol: "rtm/freeze-decision/1", input: validation.binding, admission: [...ready].sort(),
-  })).digest("hex");
+  };
+  if (confidence.size) identity.actionConfidencePercent = Object.fromEntries(confidence);
+  const binding = createHash("sha256").update(canonical(identity)).digest("hex");
   return {binding, evaluate(labels) {
     validation.evaluate(labels); // Reuse complete-label admission and one-use state.
     const outcome = new Map(labels.map(({id, y}) => [id, y]));
     const results = candidates.map(candidate => ({id: candidate.id, ...candidateScore(
       groups.map(group => group.map(({id, baseline}) => ({baseline,
         candidate: candidate.forecasts.get(id), eligible: ready.get(id), y: outcome.get(id)}))),
-      candidates.length,
+      candidates.length, BigInt(confidence.get(candidate.id) ?? 60),
     )}));
     const selected = results.filter(result => result.certified).sort((a, b) => {
       const ga = BigInt(a.gain), gb = BigInt(b.gain);
@@ -159,6 +171,24 @@ function run() {
     const received = sealed.evaluate([{id: "q", y: 0}]);
     assert(BigInt(received.results[0].gain) > 0n);
     assert.throws(() => sealed.evaluate([{id: "q", y: 0}]), /already opened/);
+  });
+  test("a sealed action confidence changes acceptance without changing probability gain", () => {
+    const plan = {searchGroups: ["search"], alpha: .05, minGain: .01,
+      holdoutGroups: [{id: "final", queries: [{id: "q", baseline: uniform}]}],
+      candidates: [{id: "candidate", forecasts: [{id: "q", p: strong}]}]};
+    const proof = [{id: "q", totalGroups: 4, knownGroups: 4, completeScope: true}];
+    const defaultPolicy = sealDecision(plan, proof);
+    const thresholds = {candidate: 90};
+    const selectivePolicy = sealDecision({...plan, actionConfidencePercent: thresholds}, proof);
+    assert.notEqual(defaultPolicy.binding, selectivePolicy.binding);
+    thresholds.candidate = 60;
+    const labels = [{id: "q", y: 0}];
+    const [before, after] = [defaultPolicy, selectivePolicy].map(policy => policy.evaluate(labels).results[0]);
+    assert.equal(before.gain, after.gain);
+    assert.equal(before.accepted, before.totalWeight);
+    assert.equal(after.accepted, "0");
+    assert.throws(() => sealDecision({...plan, actionConfidencePercent: {unknown: 90}}, proof), /unregistered candidate/);
+    assert.throws(() => sealDecision({...plan, actionConfidencePercent: {candidate: 70}}, proof), /action confidence/);
   });
   return {passed: tests.length, tests, metrics};
 }
