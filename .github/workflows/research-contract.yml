@@ -190,6 +190,7 @@ jobs:
           }
           verify_fixture 078
           verify_fixture 079 --calibration
+          verify_fixture 080 --new-csv
       - name: Install PyTorch CPU build
         run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
       - name: Compare PyTorch CPU against the frozen Node reference
