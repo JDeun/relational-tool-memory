@@ -1,5 +1,8 @@
+import math
+
 import torch
 from torch import nn
+from torch.nn.functional import binary_cross_entropy_with_logits, cross_entropy
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
@@ -49,3 +52,43 @@ class QwenBridge(nn.Module):
 
         with model.model.layers[LAYER].register_forward_hook(inject):
             return model(input_ids, use_cache=False, logits_to_keep=1).logits[:, -1]
+
+
+def fit_memory_bridge(model, prefix, answer_ids, memory, labels, batch_size):
+    assert len(memory) == len(labels) and len(memory) % batch_size == 0
+    bridge = QwenBridge()
+    parameters = sum(p.numel() for p in bridge.parameters() if p.requires_grad)
+    assert parameters == 66625
+    optimizer = torch.optim.Adam(bridge.parameters(), lr=0.002)
+    trajectory = []
+    for start in range(0, len(memory), batch_size):
+        stop = start + batch_size
+        optimizer.zero_grad(set_to_none=True)
+        logits = bridge.logits(model, prefix.repeat(batch_size, 1), memory[start:stop])[:, answer_ids]
+        loss = cross_entropy(logits, labels[start:stop])
+        loss.backward()
+        assert all(p.grad is not None and torch.isfinite(p.grad).all().item() for p in bridge.parameters())
+        optimizer.step()
+        bridge.project()
+        trajectory.append(loss.item())
+    return bridge, {"parameters": parameters, "training_forwards": len(trajectory), "backwards": len(trajectory),
+                    "train_loss": trajectory, "projection_norm": bridge.projection.double().norm().item()}
+
+
+def fit_affine(logits, labels):
+    x = torch.tensor(logits, dtype=torch.float64)
+    y = torch.tensor(labels, dtype=torch.float64)
+    coeff = torch.zeros(2, dtype=torch.float64, requires_grad=True)
+    optimizer = torch.optim.LBFGS([coeff], max_iter=32, line_search_fn="strong_wolfe")
+
+    def objective():
+        optimizer.zero_grad()
+        scale = coeff[0].clamp(-4, 5).exp()
+        loss = binary_cross_entropy_with_logits(x * scale + coeff[1], y) + 0.001 * coeff.square().sum()
+        loss.backward()
+        return loss
+
+    optimizer.step(objective)
+    scale, bias = coeff[0].clamp(-4, 5).exp().item(), coeff[1].item()
+    assert math.isfinite(scale) and scale > 0 and math.isfinite(bias)
+    return {"scale": scale, "bias": bias}

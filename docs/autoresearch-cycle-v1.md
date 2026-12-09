@@ -816,3 +816,21 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/paired_reliability.py
 ```sh
 node research/autoresearch/attested-reliability-run.mjs
 ```
+
+## 신뢰도 유형을 입력에 보존한 Qwen
+
+084는 쌍의 유형마다 XOR·확인 조합 네 개의 빈도를 따로 담은 64차원 벡터와 같은 빈도를 유형에 상관없이 합친 벡터를 비교했다. 두 입력 모두 노름을 8로 맞추고 같은 동결 Qwen, 어댑터 크기, 학습 120건과 확률 보정 40건을 사용했다. 두 어댑터의 학습은 각각 20회, 보정 추론은 5회, 평가 추론은 52회였다. 비교한 두 직접 판정기는 두 부분의 자료 160건을 함께 사용했다.
+
+| 두 실행 유형의 잔차 | 유형 보존 Qwen Brier | 유형 통합 Qwen Brier | 직접 유형 Brier | 유형 보존 Qwen 수용률 / 수용 내 오류율 |
+| --- | ---: | ---: | ---: | ---: |
+| 6.25% · 25% | 0.144036 | 0.224769 | 0.117593 | 64.94% / 2.47% |
+| 12.5% · 31.25% | 0.286117 | 0.341876 | 0.262151 | 53.26% / 8.91% |
+| 12.5% · 12.5% | 0.199424 | 0.167648 | 0.197602 | 60.94% / 4.30% |
+
+유형 보존 입력은 이질적인 두 조건에서 Qwen의 Brier를 각각 0.080733과 0.055760 낮췄다. 직접 유형 기준과의 차이는 0.026444와 0.023966으로 모두 사전 허용치 0.02를 넘었다. 어댑터 입력 표현은 유지하고, 도구 판정에는 직접 유형 우도를 사용한다. 두 실제 오류율이 같을 때는 유형 보존 Qwen이 유형 통합 Qwen보다 Brier가 0.031776 높았다.
+
+실제 워드·CSV 복원 영수증의 검증된 비트 32건에서도 유형 연결을 정정하면 두 도구에서 각각 8건의 어댑터 행동이 바뀌었다. 정정 후 각각 12건을 수용했고 그중 오판은 없었다. 유형을 합친 어댑터의 출력은 정정 전후 동일했다. 이 평가는 083의 제어된 복원 일정에서 오프라인으로 수행했다. Qwen의 판정을 게시하거나 이 사례에서 학습하지 않았다. [084 사전 등록](../research-history/autoresearch-program.md#실행-084--신뢰도-관계를-보존한-동결-qwen의-입력) · [원시 결과](../research/results/rtm-autoresearch-084.json)
+
+```sh
+node research/autoresearch/attested-reliability-run.mjs --evidence | python research/runtime/qwen-reliability-types.py
+```
