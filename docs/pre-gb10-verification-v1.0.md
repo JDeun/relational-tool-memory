@@ -2,6 +2,8 @@
 
 2026-12-09. [최종 설계](pre-gb10-design-v1.0.md)와 [실험 인계](pre-gb10-experiment-v1.0.md)는 원문과 병렬 트랙을 유지하면서 첫 GB10 실험 범위를 동결한다. 로컬에서 연구 계약 33개 및 신규 동결 fixture 25개가 통과했다. 고정 예제와 독립 재생은 설계 계약을 검증하며 실제 장치 측정 및 효과는 실험 단계에서 판정한다. [로컬 실행 결과](../research/results/pre-gb10-design-v1.json)
 
+GitHub Actions의 Ubuntu·Node 22에서 참조 커밋 `456522a307e3cda457afb951e01984c00463e844`의 같은 계약 33/33개가 통과했다. `pre-gb10-design-v1.0` 태그는 검증된 참조와 이 증거를 함께 고정한다. [독립 검증 실행](https://github.com/JDeun/relational-tool-memory/actions/runs/48191982265)
+
 ## 수학·구현 판정
 
 | 기존 관문 | 이 릴리스의 확인 근거 |
@@ -14,13 +16,15 @@
 | G06 불확실성 | 원인과 결측을 구별한다. independent reset 가정, 동시 오류 예산, 정수 Brier gain 및 기권·coverage·위험 경계를 고정했다. 014의 score-overfitting 반례와 015의 일회성 holdout receipt를 검증했다. [정확 판정](../research/reference/freeze-decision-v1.mjs) · [기존 결측 증명](mathematical-uncertainty-v0.2.md) |
 | G07 추적성 | 아래 표에서 개념 P01–P23을 작동 계약, 검증 반례 또는 지정된 후속 실증에 연결한다. |
 | G08 선행성 | 확인 가능한 원문과 코드 깊이를 표시하고 텍스트·외부 기억·LoRA·통계 대조를 보존한다. 도구 관계·상보 기억·근거 저장·수정 일반론에 신규성을 주장하지 않는다. [통합 비교](design-integration-review-v0.1.md#근접-연구와-대조-설계)와 아래 추가 기록. |
-| G09 독립 실행·최종 범위 | 단일 writer와 유한 정보 계약의 V1을 동결한다. 검증 회귀 실행은 GitHub Actions Node 22에서 별도로 확인한다. 장치 재현·학습·외부 논문 리뷰는 그 목적에 따른 증거로 기록한다. |
+| G09 독립 실행·최종 범위 | 단일 writer와 유한 정보 계약의 V1을 동결했다. GitHub Actions Node 22에서 전체 검증을 재현했다. 장치 재현·학습·외부 논문 리뷰는 그 목적에 따른 증거로 기록한다. |
 
 ### 정수 채택 경계의 증명
 
 각 binary64 확률을 dyadic 정수로 정확히 해석한다. 정규화한 각 성분의 Q배에서 바닥을 취하고 남은 정수 질량을 큰 remainder 순서대로 1씩 더하면 합은 Q다. 각 좌표는 정규화 전사값과 1/Q 이내다. Brier 차의 분자는 정수이며, 그룹 크기 1–32의 분모는 32!에 나누어 떨어진다. 결측의 최솟값은 각 실현의 실제 gain 이하, 최악 오류는 실제 수용 오류 이상이다. 결측 메커니즘이 MNAR여도 이 점별 부등식이 유지된다.
 
 평가 전 고정된 함수와 독립 reset 아래 3K개의 단측 Hoeffding 사건을 합친다. 폭 4인 Brier 차의 반경은 4e, coverage와 오류의 폭은 1이므로 반경은 e다. 여기서 e의 제곱은 `ceil(log₂(60K))/(2G)`다. 이는 실제 로그 항을 위에서 감싼다. gain−.01이 4e보다 크고 coverage−.25가 e보다 클 때, `coverage−10×possibleErrors > 11e`면 모집단 coverage 하한과 함께 risk≤.10을 보장한다. 양의 차이를 먼저 검사한 후 제곱을 비교하면 이 세 조건을 반올림 없이 결정한다. 실제 후보가 독립군이 입력되기 전에 고정됐다는 가정과 다중 비교 수가 보장의 일부다.
+
+고정 family 순환에서 reset의 분포는 family마다 달라도 된다. 이 경우 경계가 적용되는 모수는 사전 고정한 family·호출 혼합의 평균이며, 다른 혼합에서의 분포 전이는 별도 실험 대상이다.
 
 ## P01–P23 추적
 

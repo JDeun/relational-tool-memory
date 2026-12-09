@@ -153,6 +153,6 @@ Pilot 010: local formation/compression/revision and sharp missing-label gain bou
 | 018 | 산술 원장과 B 고정-membership 미분 5/5, LLM 결합 3/3, 서명부터 게시 복구·평가까지 통합 4/4 |
 | 019 | 호출·가족 분할·조합 전이·label mask를 고정한 CPU 환경 4/4 |
 
-신규 실행 25/25, 기존 회귀를 포함한 33/33 단계가 Mac에서 통과했다. v1에서는 주 설계를 Track B로 고정하고 Track A를 필수 대조군으로 사용한다. [검증 장부](../docs/pre-gb10-verification-v1.0.md) · [실험 계약](../docs/pre-gb10-experiment-v1.0.md).
+신규 실행 25/25, 기존 회귀를 포함한 33/33 단계가 Mac에서 통과했다. GitHub Actions Node 22의 독립 실행도 33/33 단계가 통과했다. v1에서는 주 설계를 Track B로 고정하고 Track A를 필수 대조군으로 사용한다. [독립 실행](https://github.com/JDeun/relational-tool-memory/actions/runs/48191982265) · [검증 장부](../docs/pre-gb10-verification-v1.0.md) · [실험 계약](../docs/pre-gb10-experiment-v1.0.md).
 
 [독립 Node 22 CI](https://github.com/JDeun/relational-tool-memory/actions/runs/48071257361)에서 `3f23246`의 참조 검증 27개가 모두 통과했다.
