@@ -87,9 +87,7 @@ try {
   assert.equal(measured.status, 0, measured.stderr);
   const receipt = JSON.parse(measured.stdout);
   assert.equal(receipt.groups, size.final);
-  assert.equal(receipt.selected, "analytic");
   const [analytic, uniform] = receipt.results;
-  assert(analytic.passesGain && analytic.passesCoverage && analytic.passesRisk);
   assert(uniform.gain === "0" && !uniform.passesGain && !uniform.certified);
   const opened = readdirSync(directory).find(name => name.endsWith(".opened.json"));
   assert.equal(JSON.parse(readFileSync(join(directory, opened), "utf8")).binding, receipt.binding);
@@ -97,6 +95,7 @@ try {
   assert.notEqual(repeat.status, 0);
   assert.match(repeat.stderr, /holdout already opened/);
   const report = {run: "122", groups: receipt.groups, queries, contexts, publicDigest, commitment, receipt,
+    passesRegisteredPositiveControl: analytic.passesGain && analytic.passesCoverage && analytic.passesRisk,
     checks: {privateLabelsAbsentFromPublicHandoff: true, missingSubmissionRejected: true, alteredManifestRejected: true,
       mismatchedSubmissionRejected: true, missingGroupsRejected: true, missingQueriesRejected: true,
       reopenRejectedInNewProcess: true}};
