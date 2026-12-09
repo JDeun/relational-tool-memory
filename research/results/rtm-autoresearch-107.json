@@ -1,0 +1,792 @@
+{
+  "run": "107",
+  "keepPerStage": true,
+  "training": {
+    "episodes": 3072,
+    "hazardSixteenths": [
+      1,
+      13
+    ],
+    "noiseSixteenths": [
+      1,
+      2
+    ],
+    "calls": {
+      "decompress": 10757,
+      "parse": 9188
+    },
+    "digest": "cd8cacd152f8bb0d43e44c6bc3eeeaa8f7b2ba003f8cd1484c4e5c9aeb194c1e"
+  },
+  "splits": [
+    {
+      "split": "nominal",
+      "episodes": 1536,
+      "hazardSixteenths": [
+        1,
+        13
+      ],
+      "noiseSixteenths": [
+        1,
+        2
+      ],
+      "calls": {
+        "decompress": 6112,
+        "parse": 5423
+      },
+      "digest": "bf0297b1e28e3cd19f4f6aeef7090318b61611472c6b31a9879b8afae220bf65",
+      "oracleBrier": 0.2061342167846305,
+      "runs": [
+        {
+          "seed": 11,
+          "perStage": {
+            "clean": 0.20715423203760794,
+            "dirty": 0.48586707842898796,
+            "restored": 0.20715423203760794,
+            "repairError": 0.0
+          },
+          "pooled": {
+            "clean": 0.23626130030627737,
+            "dirty": 0.5101317944528984,
+            "restored": 0.23626130030627737,
+            "repairError": 0.0
+          },
+          "keepAll": {
+            "clean": 0.2470375696472367,
+            "dirty": 0.3229154109973515,
+            "restored": 0.2470375696472367,
+            "repairError": 0.0
+          },
+          "resetAll": {
+            "clean": 0.2938153843843887,
+            "dirty": 0.5862515841804106,
+            "restored": 0.2938153843843887,
+            "repairError": 0.0
+          },
+          "directPerStage": {
+            "clean": 0.20704193406477647,
+            "dirty": 0.49316608648090027,
+            "restored": 0.20704193406477647,
+            "repairError": 0.0
+          }
+        },
+        {
+          "seed": 23,
+          "perStage": {
+            "clean": 0.20716826962055004,
+            "dirty": 0.48376032026617616,
+            "restored": 0.20716826962055004,
+            "repairError": 0.0
+          },
+          "pooled": {
+            "clean": 0.2365868185612565,
+            "dirty": 0.5064965533735283,
+            "restored": 0.2365868185612565,
+            "repairError": 0.0
+          },
+          "keepAll": {
+            "clean": 0.2470284945341399,
+            "dirty": 0.3229156529831173,
+            "restored": 0.2470284945341399,
+            "repairError": 0.0
+          },
+          "resetAll": {
+            "clean": 0.29389301263067286,
+            "dirty": 0.5844392075376658,
+            "restored": 0.29389301263067286,
+            "repairError": 0.0
+          },
+          "directPerStage": {
+            "clean": 0.20704193406477647,
+            "dirty": 0.49316608648090027,
+            "restored": 0.20704193406477647,
+            "repairError": 0.0
+          }
+        },
+        {
+          "seed": 47,
+          "perStage": {
+            "clean": 0.20707541483705807,
+            "dirty": 0.4876587340340332,
+            "restored": 0.20707541483705807,
+            "repairError": 0.0
+          },
+          "pooled": {
+            "clean": 0.23602618793210148,
+            "dirty": 0.5135680278706061,
+            "restored": 0.23602618793210148,
+            "repairError": 0.0
+          },
+          "keepAll": {
+            "clean": 0.24699785968183388,
+            "dirty": 0.3227874345081449,
+            "restored": 0.24699785968183388,
+            "repairError": 0.0
+          },
+          "resetAll": {
+            "clean": 0.29385571855566245,
+            "dirty": 0.5877014184427335,
+            "restored": 0.29385571855566245,
+            "repairError": 0.0
+          },
+          "directPerStage": {
+            "clean": 0.20704193406477647,
+            "dirty": 0.49316608648090027,
+            "restored": 0.20704193406477647,
+            "repairError": 0.0
+          }
+        }
+      ],
+      "median": {
+        "perStage": {
+          "clean": 0.20715423203760794,
+          "dirty": 0.48586707842898796,
+          "restored": 0.20715423203760794
+        },
+        "pooled": {
+          "clean": 0.23626130030627737,
+          "dirty": 0.5101317944528984,
+          "restored": 0.23626130030627737
+        },
+        "keepAll": {
+          "clean": 0.2470284945341399,
+          "dirty": 0.3229154109973515,
+          "restored": 0.2470284945341399
+        },
+        "resetAll": {
+          "clean": 0.29385571855566245,
+          "dirty": 0.5862515841804106,
+          "restored": 0.29385571855566245
+        },
+        "directPerStage": {
+          "clean": 0.20704193406477647,
+          "dirty": 0.49316608648090027,
+          "restored": 0.20704193406477647
+        }
+      }
+    },
+    {
+      "split": "shifted",
+      "episodes": 1536,
+      "hazardSixteenths": [
+        1,
+        13
+      ],
+      "noiseSixteenths": [
+        2,
+        3
+      ],
+      "calls": {
+        "decompress": 6176,
+        "parse": 5331
+      },
+      "digest": "4dcf6cd25c242d670448ca97cb4631d06f72fef96f397d4f3cf408c26786155d",
+      "oracleBrier": 0.2248251084406091,
+      "runs": [
+        {
+          "seed": 11,
+          "perStage": {
+            "clean": 0.22719094466253087,
+            "dirty": 0.47113414494360173,
+            "restored": 0.22719094466253087,
+            "repairError": 0.0
+          },
+          "pooled": {
+            "clean": 0.2539377803393621,
+            "dirty": 0.4984870161070886,
+            "restored": 0.2539377803393621,
+            "repairError": 0.0
+          },
+          "keepAll": {
+            "clean": 0.25290112418846245,
+            "dirty": 0.338276802603825,
+            "restored": 0.25290112418846245,
+            "repairError": 0.0
+          },
+          "resetAll": {
+            "clean": 0.2995019452248393,
+            "dirty": 0.5477020681437504,
+            "restored": 0.2995019452248393,
+            "repairError": 0.0
+          },
+          "directPerStage": {
+            "clean": 0.22734861544174545,
+            "dirty": 0.477851754766175,
+            "restored": 0.22734861544174545,
+            "repairError": 0.0
+          }
+        },
+        {
+          "seed": 23,
+          "perStage": {
+            "clean": 0.22704683210883322,
+            "dirty": 0.46938217113320563,
+            "restored": 0.22704683210883322,
+            "repairError": 0.0
+          },
+          "pooled": {
+            "clean": 0.25385254916711236,
+            "dirty": 0.4954566689356126,
+            "restored": 0.25385254916711236,
+            "repairError": 0.0
+          },
+          "keepAll": {
+            "clean": 0.2528601729002369,
+            "dirty": 0.33825220247450577,
+            "restored": 0.2528601729002369,
+            "repairError": 0.0
+          },
+          "resetAll": {
+            "clean": 0.2993867453333687,
+            "dirty": 0.5460851083183633,
+            "restored": 0.2993867453333687,
+            "repairError": 0.0
+          },
+          "directPerStage": {
+            "clean": 0.22734861544174545,
+            "dirty": 0.477851754766175,
+            "restored": 0.22734861544174545,
+            "repairError": 0.0
+          }
+        },
+        {
+          "seed": 47,
+          "perStage": {
+            "clean": 0.22708955089891147,
+            "dirty": 0.4730329081682921,
+            "restored": 0.22708955089891147,
+            "repairError": 0.0
+          },
+          "pooled": {
+            "clean": 0.2536723617118765,
+            "dirty": 0.5017533795242649,
+            "restored": 0.2536723617118765,
+            "repairError": 0.0
+          },
+          "keepAll": {
+            "clean": 0.2527581679123269,
+            "dirty": 0.33836670430178456,
+            "restored": 0.2527581679123269,
+            "repairError": 0.0
+          },
+          "resetAll": {
+            "clean": 0.29950679765730737,
+            "dirty": 0.5492104917022194,
+            "restored": 0.29950679765730737,
+            "repairError": 0.0
+          },
+          "directPerStage": {
+            "clean": 0.22734861544174545,
+            "dirty": 0.477851754766175,
+            "restored": 0.22734861544174545,
+            "repairError": 0.0
+          }
+        }
+      ],
+      "median": {
+        "perStage": {
+          "clean": 0.22708955089891147,
+          "dirty": 0.47113414494360173,
+          "restored": 0.22708955089891147
+        },
+        "pooled": {
+          "clean": 0.25385254916711236,
+          "dirty": 0.4984870161070886,
+          "restored": 0.25385254916711236
+        },
+        "keepAll": {
+          "clean": 0.2528601729002369,
+          "dirty": 0.338276802603825,
+          "restored": 0.2528601729002369
+        },
+        "resetAll": {
+          "clean": 0.2995019452248393,
+          "dirty": 0.5477020681437504,
+          "restored": 0.2995019452248393
+        },
+        "directPerStage": {
+          "clean": 0.22734861544174545,
+          "dirty": 0.477851754766175,
+          "restored": 0.22734861544174545
+        }
+      }
+    },
+    {
+      "split": "reversed",
+      "episodes": 1024,
+      "hazardSixteenths": [
+        13,
+        1
+      ],
+      "noiseSixteenths": [
+        2,
+        3
+      ],
+      "calls": {
+        "decompress": 4138,
+        "parse": 3527
+      },
+      "digest": "16acc31d6600a40896b7bd9f982321108031098e7bc96978c955a7295d8e099f",
+      "oracleBrier": 0.24067057133517705,
+      "runs": [
+        {
+          "seed": 11,
+          "perStage": {
+            "clean": 0.3317797707046089,
+            "dirty": 0.5121767060491824,
+            "restored": 0.3317797707046089,
+            "repairError": 0.0
+          },
+          "pooled": {
+            "clean": 0.27129108022760456,
+            "dirty": 0.4968866810870128,
+            "restored": 0.27129108022760456,
+            "repairError": 0.0
+          },
+          "keepAll": {
+            "clean": 0.3374450006203256,
+            "dirty": 0.4084895972162214,
+            "restored": 0.3374450006203256,
+            "repairError": 0.0
+          },
+          "resetAll": {
+            "clean": 0.3002432170109298,
+            "dirty": 0.5363124373801422,
+            "restored": 0.3002432170109298,
+            "repairError": 0.0
+          },
+          "directPerStage": {
+            "clean": 0.3323136630780405,
+            "dirty": 0.517649669552855,
+            "restored": 0.3323136630780405,
+            "repairError": 0.0
+          }
+        },
+        {
+          "seed": 23,
+          "perStage": {
+            "clean": 0.3314896062063,
+            "dirty": 0.5104756790445787,
+            "restored": 0.3314896062063,
+            "repairError": 0.0
+          },
+          "pooled": {
+            "clean": 0.2708825083743785,
+            "dirty": 0.4938294611735711,
+            "restored": 0.2708825083743785,
+            "repairError": 0.0
+          },
+          "keepAll": {
+            "clean": 0.33715429408041653,
+            "dirty": 0.40826861801929093,
+            "restored": 0.33715429408041653,
+            "repairError": 0.0
+          },
+          "resetAll": {
+            "clean": 0.3001274493805841,
+            "dirty": 0.5346984912280004,
+            "restored": 0.3001274493805841,
+            "repairError": 0.0
+          },
+          "directPerStage": {
+            "clean": 0.3323136630780405,
+            "dirty": 0.517649669552855,
+            "restored": 0.3323136630780405,
+            "repairError": 0.0
+          }
+        },
+        {
+          "seed": 47,
+          "perStage": {
+            "clean": 0.3318847046705183,
+            "dirty": 0.5132206548208589,
+            "restored": 0.3318847046705183,
+            "repairError": 0.0
+          },
+          "pooled": {
+            "clean": 0.2717920420043459,
+            "dirty": 0.49966760915966707,
+            "restored": 0.2717920420043459,
+            "repairError": 0.0
+          },
+          "keepAll": {
+            "clean": 0.3374531488157322,
+            "dirty": 0.40849127622196635,
+            "restored": 0.3374531488157322,
+            "repairError": 0.0
+          },
+          "resetAll": {
+            "clean": 0.3003931345998448,
+            "dirty": 0.5377014038489099,
+            "restored": 0.3003931345998448,
+            "repairError": 0.0
+          },
+          "directPerStage": {
+            "clean": 0.3323136630780405,
+            "dirty": 0.517649669552855,
+            "restored": 0.3323136630780405,
+            "repairError": 0.0
+          }
+        }
+      ],
+      "median": {
+        "perStage": {
+          "clean": 0.3317797707046089,
+          "dirty": 0.5121767060491824,
+          "restored": 0.3317797707046089
+        },
+        "pooled": {
+          "clean": 0.27129108022760456,
+          "dirty": 0.4968866810870128,
+          "restored": 0.27129108022760456
+        },
+        "keepAll": {
+          "clean": 0.3374450006203256,
+          "dirty": 0.4084895972162214,
+          "restored": 0.3374450006203256
+        },
+        "resetAll": {
+          "clean": 0.3002432170109298,
+          "dirty": 0.5363124373801422,
+          "restored": 0.3002432170109298
+        },
+        "directPerStage": {
+          "clean": 0.3323136630780405,
+          "dirty": 0.517649669552855,
+          "restored": 0.3323136630780405
+        }
+      }
+    }
+  ],
+  "fits": [
+    {
+      "seed": 11,
+      "method": "perStage",
+      "strength": [
+        2.2765593932312944,
+        2.178564538097561
+      ],
+      "hazard": [
+        0.11878908355424532,
+        0.7307939165777956
+      ],
+      "ledger": {
+        "cap": 5504,
+        "forward": 130,
+        "gradient": 128,
+        "spent": 386,
+        "steps": 128,
+        "terminal": "budget_exhausted",
+        "initial": 0.3804681077100071,
+        "trained": 0.32524444662792723
+      }
+    },
+    {
+      "seed": 11,
+      "method": "pooled",
+      "strength": [
+        2.1530977872866788,
+        2.1849515762500316
+      ],
+      "hazard": [
+        0.4126214411784047,
+        0.4126214411784047
+      ],
+      "ledger": {
+        "cap": 5504,
+        "forward": 130,
+        "gradient": 128,
+        "spent": 386,
+        "steps": 128,
+        "terminal": "budget_exhausted",
+        "initial": 0.3804681077100071,
+        "trained": 0.3725274198651708
+      }
+    },
+    {
+      "seed": 11,
+      "method": "keepAll",
+      "strength": [
+        1.8698074639065974,
+        0.4253463526088307
+      ],
+      "hazard": [
+        0.0,
+        0.0
+      ],
+      "ledger": {
+        "cap": 5504,
+        "forward": 130,
+        "gradient": 128,
+        "spent": 386,
+        "steps": 128,
+        "terminal": "budget_exhausted",
+        "initial": 0.4917429155237116,
+        "trained": 0.36929456936807126
+      }
+    },
+    {
+      "seed": 11,
+      "method": "resetAll",
+      "strength": [
+        2.416186853393138,
+        1.9872851144723211
+      ],
+      "hazard": [
+        1.0,
+        1.0
+      ],
+      "ledger": {
+        "cap": 5504,
+        "forward": 130,
+        "gradient": 128,
+        "spent": 386,
+        "steps": 128,
+        "terminal": "budget_exhausted",
+        "initial": 0.4560032293822745,
+        "trained": 0.44936196802050377
+      }
+    },
+    {
+      "seed": 11,
+      "method": "directPerStage",
+      "strength": [
+        2.105580105697228,
+        1.9987693042050787
+      ],
+      "hazard": [
+        0.11936123896006758,
+        0.7311476684335181
+      ],
+      "ledger": {
+        "cap": 5504,
+        "forward": 130,
+        "gradient": 128,
+        "spent": 386,
+        "steps": 128,
+        "terminal": "budget_exhausted",
+        "initial": 0.3770466394725916,
+        "trained": 0.3250179118447335
+      }
+    },
+    {
+      "seed": 23,
+      "method": "perStage",
+      "strength": [
+        2.314456752612352,
+        2.2188094736534727
+      ],
+      "hazard": [
+        0.118645732238246,
+        0.7305222287064841
+      ],
+      "ledger": {
+        "cap": 5504,
+        "forward": 130,
+        "gradient": 128,
+        "spent": 386,
+        "steps": 128,
+        "terminal": "budget_exhausted",
+        "initial": 0.3814104674048175,
+        "trained": 0.32535655984934536
+      }
+    },
+    {
+      "seed": 23,
+      "method": "pooled",
+      "strength": [
+        2.1939712783121137,
+        2.1942448689458764
+      ],
+      "hazard": [
+        0.4120581854283696,
+        0.4120581854283696
+      ],
+      "ledger": {
+        "cap": 5504,
+        "forward": 130,
+        "gradient": 128,
+        "spent": 386,
+        "steps": 128,
+        "terminal": "budget_exhausted",
+        "initial": 0.3814104674048175,
+        "trained": 0.3727713752551751
+      }
+    },
+    {
+      "seed": 23,
+      "method": "keepAll",
+      "strength": [
+        1.9081515033504193,
+        0.4380680651376112
+      ],
+      "hazard": [
+        0.0,
+        0.0
+      ],
+      "ledger": {
+        "cap": 5504,
+        "forward": 130,
+        "gradient": 128,
+        "spent": 386,
+        "steps": 128,
+        "terminal": "budget_exhausted",
+        "initial": 0.4846683955106839,
+        "trained": 0.36929156531699914
+      }
+    },
+    {
+      "seed": 23,
+      "method": "resetAll",
+      "strength": [
+        2.445923936334579,
+        2.0253846799409376
+      ],
+      "hazard": [
+        1.0,
+        1.0
+      ],
+      "ledger": {
+        "cap": 5504,
+        "forward": 130,
+        "gradient": 128,
+        "spent": 386,
+        "steps": 128,
+        "terminal": "budget_exhausted",
+        "initial": 0.45688155260893365,
+        "trained": 0.44952743673658374
+      }
+    },
+    {
+      "seed": 23,
+      "method": "directPerStage",
+      "strength": [
+        2.105580105697228,
+        1.9987693042050787
+      ],
+      "hazard": [
+        0.11936123896006758,
+        0.7311476684335181
+      ],
+      "ledger": {
+        "cap": 5504,
+        "forward": 130,
+        "gradient": 128,
+        "spent": 386,
+        "steps": 128,
+        "terminal": "budget_exhausted",
+        "initial": 0.3770466394725916,
+        "trained": 0.3250179118447335
+      }
+    },
+    {
+      "seed": 47,
+      "method": "perStage",
+      "strength": [
+        2.2473912848889213,
+        2.1251170290041914
+      ],
+      "hazard": [
+        0.11902526128764203,
+        0.7308396246434969
+      ],
+      "ledger": {
+        "cap": 5504,
+        "forward": 130,
+        "gradient": 128,
+        "spent": 386,
+        "steps": 128,
+        "terminal": "budget_exhausted",
+        "initial": 0.37965107565360495,
+        "trained": 0.325251648400409
+      }
+    },
+    {
+      "seed": 47,
+      "method": "pooled",
+      "strength": [
+        2.121448645959544,
+        2.1660617424472566
+      ],
+      "hazard": [
+        0.41281165900784383,
+        0.41281165900784383
+      ],
+      "ledger": {
+        "cap": 5504,
+        "forward": 130,
+        "gradient": 128,
+        "spent": 386,
+        "steps": 128,
+        "terminal": "budget_exhausted",
+        "initial": 0.37965107565360495,
+        "trained": 0.37234733203951226
+      }
+    },
+    {
+      "seed": 47,
+      "method": "keepAll",
+      "strength": [
+        1.8419114803549141,
+        0.40928127295510036
+      ],
+      "hazard": [
+        0.0,
+        0.0
+      ],
+      "ledger": {
+        "cap": 5504,
+        "forward": 130,
+        "gradient": 128,
+        "spent": 386,
+        "steps": 128,
+        "terminal": "budget_exhausted",
+        "initial": 0.5006955359656184,
+        "trained": 0.36923938563719866
+      }
+    },
+    {
+      "seed": 47,
+      "method": "resetAll",
+      "strength": [
+        2.391661360465078,
+        1.93815627314178
+      ],
+      "hazard": [
+        1.0,
+        1.0
+      ],
+      "ledger": {
+        "cap": 5504,
+        "forward": 130,
+        "gradient": 128,
+        "spent": 386,
+        "steps": 128,
+        "terminal": "budget_exhausted",
+        "initial": 0.45527019166083965,
+        "trained": 0.44928503018039456
+      }
+    },
+    {
+      "seed": 47,
+      "method": "directPerStage",
+      "strength": [
+        2.105580105697228,
+        1.9987693042050787
+      ],
+      "hazard": [
+        0.11936123896006758,
+        0.7311476684335181
+      ],
+      "ledger": {
+        "cap": 5504,
+        "forward": 130,
+        "gradient": 128,
+        "spent": 386,
+        "steps": 128,
+        "terminal": "budget_exhausted",
+        "initial": 0.3770466394725916,
+        "trained": 0.3250179118447335
+      }
+    }
+  ]
+}

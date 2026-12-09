@@ -244,6 +244,8 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_slot_role_rollup.py --verify research/results/rtm-autoresearch-105.json
       - name: Replay stage-local retention and correction on physical decoders
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_stage_revision.py --verify research/results/rtm-autoresearch-106.json
+      - name: Replay hidden stage revisions and learn retention rates
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_hidden_stage_revision.py --verify research/results/rtm-autoresearch-107.json
       - name: Compare PyTorch CPU against the frozen Node reference
         run: node research/runtime/check-parity.mjs cpu
       - name: Check which tool-memory signals identify the result
