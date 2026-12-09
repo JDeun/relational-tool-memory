@@ -88,6 +88,10 @@ jobs:
         run: node research/reference/freeze-integration-v1.mjs
       - name: Frozen scenario, split and observation-mask contract
         run: node research/reference/freeze-environment-v1.mjs
+      - name: Exact feasibility of the frozen experiment
+        run: node research/reference/freeze-feasibility-v1.mjs
+      - name: Complete holdout labels with single-use receipts
+        run: node research/reference/freeze-gold-evaluation-v1.1.mjs
   pytorch-parity:
     runs-on: ubuntu-latest
     timeout-minutes: 10

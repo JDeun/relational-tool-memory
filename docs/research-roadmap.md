@@ -10,7 +10,7 @@ GitHub 연결에서는 네이티브 Milestone 생성/조회가 지원되지 않�
 | M1 Prior Art & Novelty | v1 설계 범위 완료 | [#1](https://github.com/JDeun/relational-tool-memory/issues/1) · 검증할 차이와 대조군 확정, 논문의 신규성 판정은 M8 |
 | M2 Logical Formalization | v1 동결 | [#2](https://github.com/JDeun/relational-tool-memory/issues/2) · P01~P23 추적, 정보 가용성, 사건·범위·복구 계약 |
 | M3 Mathematical Formalization | v1 동결 | [#3](https://github.com/JDeun/relational-tool-memory/issues/3) · 수식, 불변 조건, 반례, 로컬 참조 검증 |
-| M4 Memory Proof of Concept | GB10 실험 대기 | [#4](https://github.com/JDeun/relational-tool-memory/issues/4) · 장치 실행과 참조 일치부터 검증한 뒤 대조군, 정정·전이와 비용 측정 |
+| M4 Memory Proof of Concept | GB10 실험 대기 | [#4](https://github.com/JDeun/relational-tool-memory/issues/4) · CUDA 참조 일치 후 대조군, 정정·전이와 비용 측정. [확인용 평가 v1.1](m4-evaluation-v1.1.md) |
 | M5 Neural Memory Architecture | 대기 | [#5](https://github.com/JDeun/relational-tool-memory/issues/5): 학습 가능한 인코더와 관계 표현의 증분 효과 |
 | M6 LLM Integration | 대기 | [#6](https://github.com/JDeun/relational-tool-memory/issues/6): 동결 백본과 조건부 결합, 기존 능력·비용 검증 |
 | M7 Experimental Validation | 대기 | [#7](https://github.com/JDeun/relational-tool-memory/issues/7): 독립 holdout, 사전 정의한 지표·통계·동일 예산, 부정적 결과 포함 |

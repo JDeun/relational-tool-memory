@@ -1,0 +1,51 @@
+{
+  "finalFamilies": [
+    6,
+    9,
+    13,
+    14
+  ],
+  "callsPerReset": 16,
+  "contexts": 2048,
+  "masked": {
+    "minimumRiskAt25PercentCoverage": {
+      "numerator": "26717",
+      "denominator": "131072",
+      "value": 0.20383453369140625
+    },
+    "minimumRiskAt50PercentCoverage": {
+      "numerator": "65629",
+      "denominator": "262144",
+      "value": 0.2503547668457031
+    },
+    "maximumCoverageAt10PercentRisk": {
+      "numerator": "5925",
+      "denominator": "60416",
+      "value": 0.09807004766949153
+    }
+  },
+  "complete": {
+    "minimumRiskAt25PercentCoverage": {
+      "numerator": "177",
+      "denominator": "4096",
+      "value": 0.043212890625
+    },
+    "minimumRiskAt50PercentCoverage": {
+      "numerator": "433",
+      "denominator": "8192",
+      "value": 0.0528564453125
+    },
+    "maximumCoverageAt10PercentRisk": {
+      "numerator": "1",
+      "denominator": "1",
+      "value": 1
+    }
+  },
+  "completeAtHalfCoverage": {
+    "groups": 16384,
+    "comparisons": 8,
+    "radius": 0.016572815184059706,
+    "expectedRiskGateMargin": 0.05341680641284324,
+    "expectedCoverageGateMargin": 0.2334271848159403
+  }
+}

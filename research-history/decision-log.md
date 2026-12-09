@@ -100,3 +100,4 @@ Pilot 009/010의 Node 22 CI를 각각 21/22 verification steps success로 확인
 | D-046 | 지속 관계 상태 B를 주 설계로, 질의 조건부 A를 동일 정보·예산 대조군으로 고정한다. | [최종 설계](../docs/pre-gb10-design-v1.0.md) |
 | D-047 | NLL로 학습하고, 최종 동결 비교에서는 독립 reset별 정수 Brier gain·coverage·risk를 동시에 적용한다. | [정수 판정 증명](../docs/pre-gb10-verification-v1.0.md#정수-채택-경계의-증명) |
 | D-048 | 최초 LLM 결합의 백본 리비전과 layer, 학습 어댑터와 장치 일치 기준을 고정한다. | [백본·결합](../docs/pre-gb10-design-v1.0.md#6-llm-내부-어댑터) · [GB10 실험 계약](../docs/pre-gb10-experiment-v1.0.md) |
+| D-049 | 합성 실험의 확인용 평가는 사전 봉인한 평가자 전용 완전 정답을 쓰고, 학습·탐색의 결측 과정과 정수 판정 수치를 계승한다. | [v1의 불가능성 및 v1.1 평가 계약](../docs/m4-evaluation-v1.1.md) |
