@@ -1,0 +1,192 @@
+{
+  "runs": [
+    {
+      "world": "main-effects",
+      "seed": 11,
+      "scores": {
+        "complete": {
+          "zeroImpute": 0.1325089097312886,
+          "uniformComplete": 0.1325089097312886,
+          "supportCount": 0.1325089097312886
+        },
+        "asymmetric": {
+          "zeroImpute": 0.17987903993614146,
+          "uniformComplete": 0.15269914999759462,
+          "supportCount": 0.13756117168879495
+        },
+        "uniform": {
+          "zeroImpute": 0.18258086194997125,
+          "uniformComplete": 0.15374317666038145,
+          "supportCount": 0.13858301090325234
+        },
+        "reversed": {
+          "zeroImpute": 0.1798790399361415,
+          "uniformComplete": 0.15269914999759465,
+          "supportCount": 0.137561171688795
+        }
+      }
+    },
+    {
+      "world": "pair-interaction",
+      "seed": 11,
+      "scores": {
+        "complete": {
+          "zeroImpute": 0.1325089097312886,
+          "uniformComplete": 0.1325089097312886,
+          "supportCount": 0.1325089097312886
+        },
+        "asymmetric": {
+          "zeroImpute": 0.1798790399361415,
+          "uniformComplete": 0.15269914999759462,
+          "supportCount": 0.13756117168879495
+        },
+        "uniform": {
+          "zeroImpute": 0.18258086194997125,
+          "uniformComplete": 0.15374317666038145,
+          "supportCount": 0.13858301090325234
+        },
+        "reversed": {
+          "zeroImpute": 0.17987903993614143,
+          "uniformComplete": 0.15269914999759465,
+          "supportCount": 0.137561171688795
+        }
+      }
+    },
+    {
+      "world": "main-effects",
+      "seed": 23,
+      "scores": {
+        "complete": {
+          "zeroImpute": 0.13121540821614175,
+          "uniformComplete": 0.13121540821614175,
+          "supportCount": 0.13121540821614175
+        },
+        "asymmetric": {
+          "zeroImpute": 0.1519512959633561,
+          "uniformComplete": 0.1488820753928331,
+          "supportCount": 0.13715608118805397
+        },
+        "uniform": {
+          "zeroImpute": 0.1552057675320722,
+          "uniformComplete": 0.15004189727464512,
+          "supportCount": 0.1382252873866378
+        },
+        "reversed": {
+          "zeroImpute": 0.15195129596335616,
+          "uniformComplete": 0.14888207539283305,
+          "supportCount": 0.13715608118805397
+        }
+      }
+    },
+    {
+      "world": "pair-interaction",
+      "seed": 23,
+      "scores": {
+        "complete": {
+          "zeroImpute": 0.13121540821614175,
+          "uniformComplete": 0.13121540821614175,
+          "supportCount": 0.13121540821614175
+        },
+        "asymmetric": {
+          "zeroImpute": 0.15195129596335613,
+          "uniformComplete": 0.1488820753928331,
+          "supportCount": 0.137156081188054
+        },
+        "uniform": {
+          "zeroImpute": 0.15520576753207224,
+          "uniformComplete": 0.15004189727464518,
+          "supportCount": 0.13822528738663778
+        },
+        "reversed": {
+          "zeroImpute": 0.15195129596335616,
+          "uniformComplete": 0.14888207539283305,
+          "supportCount": 0.13715608118805395
+        }
+      }
+    },
+    {
+      "world": "main-effects",
+      "seed": 47,
+      "scores": {
+        "complete": {
+          "zeroImpute": 0.1422025276605416,
+          "uniformComplete": 0.1422025276605416,
+          "supportCount": 0.1422025276605416
+        },
+        "asymmetric": {
+          "zeroImpute": 0.2231639173934328,
+          "uniformComplete": 0.1685163346925112,
+          "supportCount": 0.1486542416152915
+        },
+        "uniform": {
+          "zeroImpute": 0.2250933740443237,
+          "uniformComplete": 0.1694788351698487,
+          "supportCount": 0.14954313575509942
+        },
+        "reversed": {
+          "zeroImpute": 0.22316391739343278,
+          "uniformComplete": 0.16851633469251123,
+          "supportCount": 0.14865424161529145
+        }
+      }
+    },
+    {
+      "world": "pair-interaction",
+      "seed": 47,
+      "scores": {
+        "complete": {
+          "zeroImpute": 0.1422025276605416,
+          "uniformComplete": 0.1422025276605416,
+          "supportCount": 0.1422025276605416
+        },
+        "asymmetric": {
+          "zeroImpute": 0.2231639173934328,
+          "uniformComplete": 0.16851633469251126,
+          "supportCount": 0.1486542416152915
+        },
+        "uniform": {
+          "zeroImpute": 0.2250933740443237,
+          "uniformComplete": 0.16947883516984874,
+          "supportCount": 0.14954313575509945
+        },
+        "reversed": {
+          "zeroImpute": 0.22316391739343278,
+          "uniformComplete": 0.16851633469251123,
+          "supportCount": 0.14865424161529148
+        }
+      }
+    }
+  ],
+  "summary": {
+    "complete": {
+      "zeroImpute": 0.13530894853599065,
+      "uniformComplete": 0.13530894853599065,
+      "supportCount": 0.13530894853599065
+    },
+    "asymmetric": {
+      "zeroImpute": 0.1849980844309768,
+      "uniformComplete": 0.156699186694313,
+      "supportCount": 0.14112383149738014
+    },
+    "uniform": {
+      "zeroImpute": 0.18762666784212237,
+      "uniformComplete": 0.1577546363682918,
+      "supportCount": 0.1421171446816632
+    },
+    "reversed": {
+      "zeroImpute": 0.1849980844309768,
+      "uniformComplete": 0.156699186694313,
+      "supportCount": 0.14112383149738014
+    }
+  },
+  "means": {
+    "zeroImpute": 0.18587427890135866,
+    "uniformComplete": 0.15705100325230592,
+    "supportCount": 0.14145493589214117
+  },
+  "gain": 0.01559606736016475,
+  "keep": true,
+  "additionalTrainingViewsPerEnvironment": 16,
+  "countBuckets": 15,
+  "maximumCompletionReads": 16
+}
