@@ -852,3 +852,21 @@ node research/autoresearch/attested-reliability-run.mjs --evidence | python rese
 ```sh
 node research/autoresearch/attested-reliability-run.mjs --evidence | python research/runtime/qwen-reliability-types.py --question-polarity
 ```
+
+## 질문 방향을 부호로 전달한 Qwen
+
+086은 실패와 성공 문형을 모두 학습시킨 두 Qwen 어댑터를 비교했다. 후보는 호스트가 선언한 질문 방향에 맞춰 기억 벡터를 $+m$ 또는 $-m$으로 전달했다. 대조는 항상 $+m$을 넣고 질문 문장만 다르게 제시했다. 두 후보 모두 같은 학습 120건과 보정 40건, 20회 업데이트와 동일한 기억 노름을 사용했다. 평가에는 085에서도 사용하지 않은 새 문형 네 개를 썼다.
+
+| 유형별 잔차 오류율 | 문장만 사용한 최악 Brier | 부호를 전달한 최악 Brier | 기본 Qwen 확률 변환 Brier | 직접 유형 판정 Brier |
+| --- | ---: | ---: | ---: | ---: |
+| 6.25% · 25% | 0.338216 | 0.198680 | 0.144036 | 0.117593 |
+| 12.5% · 31.25% | 0.416977 | 0.306275 | 0.286117 | 0.262151 |
+| 12.5% · 12.5% | 0.360528 | 0.225724 | 0.199424 | 0.197602 |
+
+두 이질 조건의 최악 문형 Brier는 문장만 사용했을 때보다 각각 0.139536, 0.110702 낮아졌다. 반대 질문 확률의 기대 절대차도 0.2335–0.2640에서 0.0545–0.0772로 줄어, 부호 후보는 일관성 기준 0.10을 통과했다. 기본 Qwen 확률을 방향에 맞게 변환한 대조와의 최악 격차는 0.054644와 0.020158이었다. 두 조건 모두 0.02를 넘었으므로 질문 전이 전체 기준과 직접 판정 채택 기준은 통과하지 못했다.
+
+정정된 워드·CSV 영수증에서는 부호 후보가 문형과 도구별로 16건 중 4–10건을 확답했고 오판은 없었다. 이는 제어된 오프라인 진단이다. 질문 방향은 실험에서 외부 입력으로 주어졌으며, 자연어에서 방향을 판별하는 능력을 측정하지 않았다. [086 사전 등록](../research-history/autoresearch-program.md#실행-086--질문-방향을-명시한-qwen-기억-입력) · [원시 결과](../research/results/rtm-autoresearch-086.json)
+
+```sh
+node research/autoresearch/attested-reliability-run.mjs --evidence | python research/runtime/qwen-reliability-types.py --signed-question
+```
