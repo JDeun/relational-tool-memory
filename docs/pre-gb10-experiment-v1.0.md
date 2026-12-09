@@ -30,6 +30,20 @@ python3 research/runtime/check-cuda.py
 node research/runtime/check-parity.mjs cuda
 ```
 
+### 고정 Qwen 체크포인트의 CPU 연결 검사
+
+`torch==2.15.0`과 `transformers==4.57.6`을 사용해 Mac에서 Qwen3의 실제 28개 디코더 레이어로 구성한 임의 가중치 모델을 실행했다. FP32 순전파 8회와 역전파 1회에서 비활성 logits의 최대 차이는 0이었고 세 어댑터 파라미터에 유한한 기울기가 전달됐다. 정정한 기억으로 다시 만든 캐시의 최대 logit 오차는 3.70e-6, 기존 캐시를 사용한 오차는 1.33e-4였다. [CPU 예비 결과](../research/results/rtm-qwen-cpu-wiring-smoke.json)
+
+```sh
+python3 research/runtime/check-qwen-adapter.py --synthetic
+```
+
+기본 명령으로 [037의 고정 체크포인트](../research-history/autoresearch-program.md#실행-037--동결-체크포인트의-cpu-결합-검증)에서 같은 조건을 확인했다. 비활성 logits는 정확히 일치했고, 어댑터 파라미터 66,625개에 대한 세 기울기 벡터는 각각 유한하고 0이 아니었다. 순전파 8회와 역전파 1회에서 정정된 캐시의 최대 logit 오차는 2.77e-5, 기존 캐시의 오차는 0.00609였다. 이 진단에서는 상반된 고정 기억을 사용했다. 학습된 기억의 효용 및 GB10의 CUDA/BF16 실행은 별도 검증한다. [고정 가중치 실행 결과](../research/results/rtm-autoresearch-037.json)
+
+```sh
+python3 research/runtime/check-qwen-adapter.py
+```
+
 ## 2. M4의 최초 고정 환경
 
 논리 공개 필드의 사전은 operation convert/translate, input unit m/kg, output unit cm/g, protocol rpc/http, schema scalar/vector, auth valid/invalid, network online/offline, input band small/large, action shape one/two다. 이름 ID는 기능과 무관하게 새로 생성하고 입력 feature에는 제공하지 않는다. 두 값의 index를 각각 0, 1이라 한다.

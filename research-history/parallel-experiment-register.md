@@ -211,6 +211,10 @@ v1 평가 조건의 반례를 보존하고 확인용 평가에서 완전 라벨�
 
 한 번의 호출을 목표에 가장 유용한 해제기에 배정하면 단일 스트림의 새 설정에서 Brier가 0이었다. 두 대조군은 각각 0.333333, 0.25였다. 두 gzip 멤버를 연결한 새 범위에서는 후보의 Brier가 2.0으로 악화됐다. [원시 결과](../research/results/rtm-autoresearch-036.json) · [방법과 해석](../docs/autoresearch-cycle-v1.md#실제-압축-도구에서-시험-관측-선택)
 
+## 실행 037 · 실제 Qwen 체크포인트의 CPU 결합
+
+고정 Qwen3-0.6B-Base 가중치를 Mac CPU로 로드했다. 순전파 8회와 역전파 1회에서 비활성 logits의 정확한 항등과 생략된 기억 읽기, 어댑터의 유한한 기울기, 동결 백본의 기울기 미생성을 확인했다. 정정된 캐시의 최대 logit 오차는 2.77e-5이고 기존 캐시는 0.00609였다. [원시 결과](../research/results/rtm-autoresearch-037.json) · [재현 절차](../docs/pre-gb10-experiment-v1.0.md#고정-qwen-체크포인트의-cpu-연결-검사)
+
 ## 실행 038 · 로컬 Gemma와 관계 집계표
 
 모델 24회 호출에서 원시 행, 범위별 집계표, 조건부 빈도 직접 조회의 예측이 모두 일치했다. 정정 후 평균 Brier는 0.25였고, 집계표는 입력 토큰을 1,328개에서 944개로 줄였다. 연결 범위의 관측 모호성은 그대로 남았다. [원시 결과](../research/results/rtm-autoresearch-038.json) · [방법과 해석](../docs/autoresearch-cycle-v1.md#로컬-gemma에-제공한-관계-기억)
