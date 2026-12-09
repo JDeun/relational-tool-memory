@@ -178,3 +178,7 @@ v1 평가 조건의 반례를 보존하고 확인용 평가에서 완전 라벨�
 ## 실행 025 · Track B 업데이트 수 대조
 
 2026-12-09. [사전 등록](autoresearch-program.md#실행-025--2026-12-09). 같은 24개 환경과 세 seed의 B가 128회 업데이트를 완료했다. Brier 중앙값은 0.223819이고, 일반 pooling의 0.225224에 근접하는 동안 산술 비용을 약 3.01배 썼다. 독립 기억 교체 후 Brier는 0.790–0.799였다. 동일 비용에서의 약점과 업데이트 수를 맞췄을 때의 학습 가능성을 함께 기록한다. [결과](../research/results/rtm-memory-fit-b-steps-v1.json) · [대조 해석](../docs/memory-identification.md#track-b의-업데이트-수-대조)
+
+## 실행 026 · 구조적으로 빈 슬롯 제외
+
+2026-12-09. [사전 등록](autoresearch-program.md#실행-026--2026-12-09). 6개 조건과 3개 seed에서 밀집·활성 슬롯 경로의 예측, 상태, 손실 및 342,036개 기울기 좌표가 정확히 일치했다. 같은 예산에서 Brier 중앙값은 0.530052에서 0.223653으로 바뀌었다. 같은 예산의 일반 pooling은 0.225224다. 이 결과를 통해 모델과 계산 경로의 영향을 구분한다. [일치 검사](../research/results/rtm-active-slots-parity-v1.json) · [학습 결과](../research/results/rtm-memory-fit-active-v1.json)

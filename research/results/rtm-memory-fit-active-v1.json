@@ -1,0 +1,102 @@
+{
+  "node": "v24.23.0",
+  "arch": "arm64",
+  "device": "cpu",
+  "trainingEnvironments": 24,
+  "trainingDigest": "e3aa7e38f7dffb37eb599db8d0273388128a64f9eb7df32664a16e768e86ee63",
+  "priorBrier": 0.50075,
+  "pairOracleBrier": 0.16800331858407078,
+  "runs": [
+    {
+      "seed": 11,
+      "model": "B",
+      "parameters": 19002,
+      "cap": 1388488064,
+      "spent": 1387039944,
+      "steps": 123,
+      "forwardEvaluations": 434,
+      "gradientEvaluations": 124,
+      "terminal": "budget_exhausted",
+      "before": 0.7457547133405481,
+      "after": 0.2478628854093656,
+      "matchedBrier": 0.2236529637547529,
+      "independentMemoryBrier": 0.7934292543516681,
+      "plan": {
+        "forward": 1547920,
+        "gradient": 5768086
+      }
+    },
+    {
+      "seed": 23,
+      "model": "B",
+      "parameters": 19002,
+      "cap": 1388488064,
+      "spent": 1388441408,
+      "steps": 127,
+      "forwardEvaluations": 420,
+      "gradientEvaluations": 128,
+      "terminal": "budget_exhausted",
+      "before": 0.7053293122808482,
+      "after": 0.2501001365695272,
+      "matchedBrier": 0.21998946999175725,
+      "independentMemoryBrier": 0.7963580820680145,
+      "plan": {
+        "forward": 1547920,
+        "gradient": 5768086
+      }
+    },
+    {
+      "seed": 47,
+      "model": "B",
+      "parameters": 19002,
+      "cap": 1388488064,
+      "spent": 1385769162,
+      "steps": 127,
+      "forwardEvaluations": 422,
+      "gradientEvaluations": 127,
+      "terminal": "budget_exhausted",
+      "before": 0.7257056401964861,
+      "after": 0.24015099955591426,
+      "matchedBrier": 0.22813247118488694,
+      "independentMemoryBrier": 0.7904025059070455,
+      "plan": {
+        "forward": 1547920,
+        "gradient": 5768086
+      }
+    }
+  ],
+  "budgetMultiplier": 64,
+  "fittedCounts": {
+    "intercept": {
+      "matchedBrier": 0.525803550295858,
+      "independentMemoryBrier": 0.525803550295858,
+      "positiveForecastByHistory": [
+        0.3730769230769231,
+        0.3730769230769231,
+        0.3730769230769231,
+        0.3730769230769231
+      ]
+    },
+    "outcomeCount": {
+      "matchedBrier": 0.5186450010761019,
+      "independentMemoryBrier": 0.5186450010761018,
+      "positiveForecastByHistory": [
+        0.388,
+        0.39681818181818185,
+        0.39681818181818185,
+        0.3233333333333333
+      ]
+    },
+    "orderedPairs": {
+      "matchedBrier": 0.17504003263180273,
+      "independentMemoryBrier": 0.7903837826318028,
+      "positiveForecastByHistory": [
+        0.388,
+        0.873,
+        0.06928571428571428,
+        0.3233333333333333
+      ]
+    }
+  },
+  "activeOnly": true
+}

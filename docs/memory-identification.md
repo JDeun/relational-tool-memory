@@ -83,3 +83,23 @@ B와 pooling의 작은 점수 차이로 우위를 판정하기에는 이 진단�
 ```sh
 node research/reference/memory-fit-pilot-v1.mjs b-steps
 ```
+
+## 활성 슬롯만 계산한 Track B
+
+기존 슬롯을 생성한 뒤 덮어쓰는 경로와, 구조적으로 질량이 0인 슬롯의 읽기 연산을 생략했다. 관계 수식과 저장 상태의 고정 폭을 유지했다. 빈 근거, 결측 입력, 정정, 전체 슬롯 사용을 포함한 6개 조건과 3개 seed에서 확률·상태·손실과 342,036개 기울기 좌표가 밀집 경로와 정확히 일치했다. 연산 계획의 forward·gradient 비용은 실제 채점 원장과 일치했다. [사전 등록](../research-history/autoresearch-program.md#실행-026--2026-12-09) · [일치 검사](../research/results/rtm-active-slots-parity-v1.json)
+
+| 같은 산술 예산의 후보 | 수락 업데이트 | 모집단 Brier 중앙값 |
+| --- | ---: | ---: |
+| 기존 Track B | 49 | 0.530052 |
+| 활성 슬롯 Track B | 123–127 | 0.223653 |
+| E+pooling | 126–128 | 0.225224 |
+| 같은 자료로 학습한 쌍별 빈도표 | — | 0.175040 |
+
+같은 훈련 배치에서 활성 슬롯 경로의 forward 계획은 67.6%, gradient 계획은 64.3% 줄었다. 같은 계산 상한에서 B의 점수는 pooling과 비슷해졌다. B와 pooling의 작은 점수 차이로 구조 우위를 채택하기에는 진단의 범위가 좁다. [연산 원장과 전체 seed 결과](../research/results/rtm-memory-fit-active-v1.json)
+
+관측 정정의 계보와 질의 독립 관계 상태는 계속 연구할 후보로 둔다. 구조의 채택 판단은 활성 슬롯 경로를 E+pooling과 삭제·정정을 지원하는 단순 조합 빈도표에 대조해 내린다. 같은 사건과 질의를 두고 정정된 관계의 예측 회복, 관련 없는 질의의 변화, 정정·읽기 비용을 함께 측정한다. 더 단순한 대조군이 이 조건에서 같은 결과를 내면 복잡한 관계 레이어는 진단 범위에서 채택하지 않는다.
+
+```sh
+node research/reference/freeze-active-slots-v1.mjs
+node research/reference/memory-fit-pilot-v1.mjs b-active
+```

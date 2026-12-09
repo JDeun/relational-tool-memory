@@ -10,9 +10,10 @@ const status = bit => bit ? 4 : 0;
 const query = {x: features(1, 0), p0: [.485, .01, .01, .01, .485]};
 const seedList = [11, 23, 47];
 const settings = process.argv[2] ?? "8";
-assert(["8", "64", "b-steps"].includes(settings), "usage: memory-fit-pilot-v1.mjs [8|64|b-steps]");
+assert(["8", "64", "b-steps", "b-active"].includes(settings), "usage: memory-fit-pilot-v1.mjs [8|64|b-steps|b-active]");
 const updateDiagnostic = settings === "b-steps";
-const budgetMultiplier = Number(settings);
+const activeOnly = settings === "b-active";
+const budgetMultiplier = activeOnly ? 64 : Number(settings);
 function caseFrom(id, evidence, y) {
   return {
     query: {...query, g: id, y: y === null ? null : status(y)},
@@ -70,9 +71,9 @@ for (const seed of seedList) {
   const anchor = initialize(seed, "B");
   const bind = item => ({...item, structure: evolve({next: 1, slots: []}, observations(anchor, item.rows).z)});
   const fixedBatch = training.map(bind);
-  const sealed = sealWorkBudget(digest(training), sourceBatch, fixedBatch, seed);
+  const sealed = sealWorkBudget(digest(training), sourceBatch, fixedBatch, seed, {activeOnly});
   const fixedLaw = law.map(bind);
-  for (const model of updateDiagnostic ? ["B"] : ["A", "B", "E-only", "E+pooling"]) {
+  for (const model of updateDiagnostic || activeOnly ? ["B"] : ["A", "B", "E-only", "E+pooling"]) {
     const isB = model === "B";
     const arch = models[model];
     const pair = model === "A" || isB;
@@ -95,12 +96,13 @@ for (const seed of seedList) {
     const after = objectiveAt(params, false).loss;
     assert(after < before, "fitting decreases the objective");
     const forecasts = law.map((state, i) => isB
-      ? relationGraph(params, state.query, state.rows, fixedLaw[i].structure, false).p
+      ? relationGraph(params, state.query, state.rows, fixedLaw[i].structure, false, undefined, {activeOnly}).p
       : evaluate(arch, params, asQuery(state), {grad: false}).p);
     result.push({seed, model, parameters: params.length, cap, spent: meter.used, steps,
       forwardEvaluations: meter.forward, gradientEvaluations: meter.gradient, terminal, before, after,
       matchedBrier: mean((state, i) => brier(forecasts[i], state.positive)),
       independentMemoryBrier: mean(state => mean((_, j) => brier(forecasts[j], state.positive))),
+      ...(activeOnly ? {plan: {forward: cost.F, gradient: cost.G}} : {}),
     });
   }
 }
@@ -116,4 +118,5 @@ if (budgetMultiplier === 64) {
   };
 }
 if (updateDiagnostic) report.maximumGradientCalls = 128;
+if (activeOnly) report.activeOnly = true;
 console.log(JSON.stringify(report, null, 2));

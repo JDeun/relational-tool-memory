@@ -118,10 +118,10 @@ class FrozenEvidencePolicy{
  }
 }
 
-function graphSetup(p,q,T=new M.VectorTape()){
+function graphSetup(p,q,T=new M.VectorTape(),{prototypeBank=true}={}){
  const W=B.weights(T,p),F=M.feature(T,W,q.x),h=T.tanh(T.affine(W.Wh,F.x,C.H)),kq=T.tanh(T.plus(T.affine(W.Wk,F.x,C.M),T.affine(W.Wq,h,C.M,false)));
  const p0=q.p0??Array(5).fill(.2);check(p0.length===5&&p0.every(v=>Number.isFinite(v)&&v>=.01)&&Math.abs(sum(p0)-1)<1e-12,"prior");
- return {T,W,F,h,kq,p0,ready:F.mask.every(Boolean),slots:B.prototypes(T,W),inv:T.c(1/Math.sqrt(C.M))};
+ return {T,W,F,h,kq,p0,ready:F.mask.every(Boolean),slots:prototypeBank?B.prototypes(T,W):[],inv:T.c(1/Math.sqrt(C.M))};
 }
 
 function encode(T,W,rows){return rows.map(r=>({...B.encodeRow(T,W,r),f:M.feature(T,W,r.x),w:r.w}));}
@@ -148,12 +148,12 @@ function stateValues(K){return K.map(r=>({S:vec(r.S),n:r.n.v[0]}));}
 
 function validState(K,mass){check(K.length===C.P&&K.every(r=>r.S.length===C.M&&r.n>=0&&r.n<=mass/C.P+1e-12&&r.S.every(v=>Number.isFinite(v)&&Math.abs(v)<=r.n+1e-12))&&sum(K.map(r=>r.n))<=mass+1e-12,"state mass");}
 
-function finish(G,fs,K,q,needGrad){
+function finish(G,fs,K,q,needGrad,slotLimit=C.P){
  const {T,W,h,kq,p0,ready,slots,inv}=G;
  let se=T.zero(C.M),ne=T.c(C.eps),rr=T.zero(C.M),rn=T.c(C.eps);
  if(ready){
   for(const i of fs){const b=T.scale(T.exp(T.scale(T.dot(kq,i.k),inv)),T.c(i.w));se=T.plus(se,T.scale(i.u,b));ne=T.plus(ne,b);}
-  for(let r=0;r<C.P;r++){
+  for(let r=0;r<slotLimit;r++){
    const {S,n}=K[r],slot=slots[r],z=T.cat(T.divide(S,T.plus(n,T.c(C.eps))),T.log(T.plus(n,T.c(1))));
    const val=T.tanh(T.affine(W.Wr,T.cat(slot.c,z),C.M)),a=T.had(n,T.exp(T.scale(T.dot(kq,slot.k),inv)));
    rr=T.plus(rr,T.scale(val,a));rn=T.plus(rn,a);

@@ -1,0 +1,40 @@
+{
+  "cases": 6,
+  "seeds": 3,
+  "comparedCoordinates": 342036,
+  "budgets": [
+    {
+      "seed": 11,
+      "forward": {
+        "dense": 1530739,
+        "active": 922740
+      },
+      "gradient": {
+        "dense": 5119471,
+        "active": 3154112
+      }
+    },
+    {
+      "seed": 23,
+      "forward": {
+        "dense": 1530739,
+        "active": 922740
+      },
+      "gradient": {
+        "dense": 5119471,
+        "active": 3154112
+      }
+    },
+    {
+      "seed": 47,
+      "forward": {
+        "dense": 1530739,
+        "active": 922740
+      },
+      "gradient": {
+        "dense": 5119471,
+        "active": 3154112
+      }
+    }
+  ]
+}

@@ -92,6 +92,8 @@ jobs:
         run: node research/reference/freeze-feasibility-v1.mjs
       - name: Complete holdout labels with single-use receipts
         run: node research/reference/freeze-gold-evaluation-v1.1.mjs
+      - name: Verify zero-mass slot removal and equal predictions and gradients
+        run: node research/reference/freeze-active-slots-v1.mjs
   pytorch-parity:
     runs-on: ubuntu-latest
     timeout-minutes: 10

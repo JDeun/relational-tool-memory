@@ -26,7 +26,7 @@ function initialize(seed, kind) {
   });
 }
 
-function objectiveB(params, batch, {grad = false, plan = false} = {}) {
+function objectiveB(params, batch, {grad = false, plan = false, activeOnly = false} = {}) {
   validateParams(params);
   assert([...inactiveB].every(index => params[index] === 0), "inactive B weights must stay fixed");
   const sizes = new Map(), cost = costZero(), derivative = new Float64Array(N);
@@ -36,7 +36,7 @@ function objectiveB(params, batch, {grad = false, plan = false} = {}) {
     if (query.y === null) continue;
     assert(rows.length <= caps.support, "support cap");
     const tape = countTape(grad, plan);
-    const actual = relationGraph(params, query, rows, structure, grad, tape);
+    const actual = relationGraph(params, query, rows, structure, grad, tape, {activeOnly});
     addCost(cost, tape.cost);
     const share = 1 / sizes.get(query.g);
     mass += share;
@@ -55,7 +55,7 @@ function objectiveB(params, batch, {grad = false, plan = false} = {}) {
   return {cost, work: work(cost), loss: loss / mass + C.l2 * regularizer / (2 * N), grad: gradient};
 }
 
-function sealWorkBudget(inputIdentity, baselineBatch, candidateBatch, seed) {
+function sealWorkBudget(inputIdentity, baselineBatch, candidateBatch, seed, {activeOnly = false} = {}) {
   assert(/^[0-9a-f]{64}$/.test(inputIdentity), "frozen input binding");
   assert(baselineBatch.length === candidateBatch.length && baselineBatch.length > 0, "matched batch");
   for (let index = 0; index < baselineBatch.length; index++) {
@@ -69,14 +69,14 @@ function sealWorkBudget(inputIdentity, baselineBatch, candidateBatch, seed) {
   const archA = layout("ER", C.H);
   const a = budgetPlan(archA, frozenA);
   const initialized = initialize(seed, "B");
-  const forward = objectiveB(initialized, frozenB, {plan: true});
-  const backward = objectiveB(initialized, frozenB, {grad: true, plan: true});
+  const forward = objectiveB(initialized, frozenB, {plan: true, activeOnly});
+  const backward = objectiveB(initialized, frozenB, {grad: true, plan: true, activeOnly});
   const b = {F: forward.work, G: backward.work, forward: forward.cost, gradient: backward.cost};
   const reference = caps.gradient * (a.F + a.G);
   assert(Number.isSafeInteger(reference), "budget range");
   const limits = [reference / 4, reference / 2, reference];
   const binding = createHash("sha256").update(canonical({schema: "rtm/frozen-budget/1",
-    inputIdentity, seed, frozenA, frozenB, a, b, limits})).digest("hex");
+    inputIdentity, seed, frozenA, frozenB, a, b, limits, ...(activeOnly ? {activeOnly} : {})})).digest("hex");
   return {binding, ...JSON.parse(canonical({a, b, limits})), meter(kind, index) {
     assert(["A", "B"].includes(kind) && Number.isInteger(index) && index >= 0 && index < limits.length, "budget selector");
     const selected = kind === "A" ? a : b;
@@ -84,7 +84,7 @@ function sealWorkBudget(inputIdentity, baselineBatch, candidateBatch, seed) {
   }, evaluate(kind, params, grad) {
     assert(["A", "B"].includes(kind) && typeof grad === "boolean", "sealed evaluator");
     const result = kind === "A" ? objective(archA, params, frozenA, {grad})
-      : objectiveB(params, frozenB, {grad});
+      : objectiveB(params, frozenB, {grad, activeOnly});
     assert.equal(result.work, (kind === "A" ? a : b)[grad ? "G" : "F"], "planned and metered work differ");
     return result;
   }};
