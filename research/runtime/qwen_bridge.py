@@ -42,7 +42,7 @@ class QwenBridge(nn.Module):
         self.projection.mul_(limit / max(limit, norm))
         assert self.projection.double().norm().item() <= PROJECTION_CAP
 
-    def logits(self, model, input_ids, memory):
+    def logits(self, model, input_ids, memory, *, attention_mask=None, position_ids=None):
         assert memory.shape == (input_ids.shape[0], 64)
 
         def inject(_layer, _args, hidden):
@@ -52,7 +52,8 @@ class QwenBridge(nn.Module):
             return torch.cat((hidden[:, :-1], adjusted.unsqueeze(1)), dim=1)
 
         with model.model.layers[LAYER].register_forward_hook(inject):
-            return model(input_ids, use_cache=False, logits_to_keep=1).logits[:, -1]
+            return model(input_ids, attention_mask=attention_mask, position_ids=position_ids,
+                         use_cache=False, logits_to_keep=1).logits[:, -1]
 
 
 def fit_memory_bridge(model, prefix, answer_ids, memory, labels, batch_size):
