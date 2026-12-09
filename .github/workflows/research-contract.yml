@@ -100,6 +100,10 @@ jobs:
         run: node research/autoresearch/prepare.mjs
       - name: Check incremental corrections in relation coordinates
         run: node research/autoresearch/check-evidence-state.mjs
+      - name: Compare partial evidence readouts across missingness laws
+        run: node research/autoresearch/check-partial-support.mjs
+      - name: Reconcile partial relation evidence with signed ledger replay
+        run: node research/autoresearch/check-signed-support.mjs
   pytorch-parity:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -111,6 +115,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Evaluate actual decompression tools at a fixed call budget
+        run: python research/autoresearch/tool-probe.py
       - name: Install PyTorch CPU build
         run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
       - name: Compare PyTorch CPU against the frozen Node reference

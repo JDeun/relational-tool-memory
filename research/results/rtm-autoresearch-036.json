@@ -1,0 +1,94 @@
+{
+  "run": "036",
+  "python": "3.13.13",
+  "zlib": "1.2.12",
+  "training_profiles": [
+    {
+      "probe_outcomes": {
+        "raw": true,
+        "zlib": false,
+        "gzip-wrapper": false,
+        "auto-wrapper": false
+      },
+      "target": false
+    },
+    {
+      "probe_outcomes": {
+        "raw": true,
+        "zlib": false,
+        "gzip-wrapper": false,
+        "auto-wrapper": false
+      },
+      "target": false
+    },
+    {
+      "probe_outcomes": {
+        "raw": false,
+        "zlib": true,
+        "gzip-wrapper": false,
+        "auto-wrapper": true
+      },
+      "target": false
+    },
+    {
+      "probe_outcomes": {
+        "raw": false,
+        "zlib": true,
+        "gzip-wrapper": false,
+        "auto-wrapper": true
+      },
+      "target": false
+    },
+    {
+      "probe_outcomes": {
+        "raw": false,
+        "zlib": false,
+        "gzip-wrapper": true,
+        "auto-wrapper": true
+      },
+      "target": true
+    },
+    {
+      "probe_outcomes": {
+        "raw": false,
+        "zlib": false,
+        "gzip-wrapper": true,
+        "auto-wrapper": true
+      },
+      "target": true
+    }
+  ],
+  "targeted_probe": "gzip-wrapper",
+  "most_successful_probe": "auto-wrapper",
+  "training_expected_brier_by_probe": {
+    "raw": 0.3333333333333333,
+    "zlib": 0.3333333333333333,
+    "gzip-wrapper": 0.0,
+    "auto-wrapper": 0.3333333333333333
+  },
+  "policy_probe_calls_per_case": 1,
+  "offline_tool_calls": 110,
+  "single_stream": {
+    "cases": 12,
+    "mean_brier": {
+      "prior": 0.4444444444444444,
+      "targeted": 0.0,
+      "most_successful": 0.3333333333333333,
+      "uniform_random": 0.25,
+      "targeted_corrupted": 2.0,
+      "targeted_corrected": 0.0
+    }
+  },
+  "concatenated_gzip": {
+    "cases": 4,
+    "mean_brier": {
+      "prior": 0.8888888888888888,
+      "targeted": 2.0,
+      "most_successful": 2.0,
+      "uniform_random": 1.25,
+      "targeted_corrupted": 0.0,
+      "targeted_corrected": 2.0
+    }
+  },
+  "decision": "keep_single_stream"
+}
