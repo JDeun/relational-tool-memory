@@ -1,8 +1,6 @@
 import assert from "node:assert/strict";
-import {csvFixtures, scopedCsv} from "./csv-relation.mjs";
 import {recordingNoise as drift} from "./dependence-fixtures.mjs";
-import {fit} from "./model.mjs";
-import {word16Episode, word16Failure} from "./word-codec-fixtures.mjs";
+import {workerFixtures} from "./worker-fixtures.mjs";
 
 const healthyOdds = (1 - drift) / drift;
 const layouts = {
@@ -21,24 +19,6 @@ function perRevision(rows) {
     revisions.set(row.revision, row);
   }
   return [...revisions.values()];
-}
-
-function wordFixtures() {
-  let readerCalls = 0;
-  const read = (...args) => {
-    readerCalls++;
-    return word16Failure(...args);
-  };
-  const training = Array.from({length: 48}, (_, i) => word16Episode("train", i, i % 3, read));
-  const cases = Array.from({length: 16}, (_, i) => {
-    const support = Array.from({length: 11}, (_, j) => {
-      const x = j % 2 * 2;
-      const name = `worker-${i}-job-${j}`;
-      return {x, normal: read(name, x, i % 2), drifted: read(name, x ^ 2, i % 2)};
-    });
-    return {query: 3, support, outcome: read(`worker-${i}-target`, 3, i % 2)};
-  });
-  return {model: fit(training, 64), cases, readerCalls};
 }
 
 function measure(cases, revisions, groups) {
@@ -83,29 +63,15 @@ function measure(cases, revisions, groups) {
     afterFaultRepair: mean(afterFaultRepair, massAfter)};
 }
 
-function evaluate(family, {model, cases, readerCalls}) {
-  assert.equal(readerCalls, 512);
-  assert.equal(cases.length, 16);
-  assert.equal(cases.reduce((sum, row) => sum + row.outcome, 0), cases.length / 2);
-  const normalized = cases.map(({query, support, outcome}) => {
-    const orientation = model.vote({x: query, y: 0});
-    const aligned = support.map(({x, normal, drifted}) => ({
-      normal: model.vote({x, y: normal}) ^ orientation,
-      drifted: model.vote({x, y: drifted}) ^ orientation,
-    }));
-    assert(aligned.every(row => row.normal === outcome && row.drifted !== outcome));
-    return {support: aligned, outcome};
-  });
-  const shared = measure(normalized, layouts.shared, 4);
-  const separate = measure(normalized, layouts.separate, 11);
+function evaluate({family, mask, cases, readerCalls}) {
+  const shared = measure(cases, layouts.shared, 4);
+  const separate = measure(cases, layouts.separate, 11);
   const keep = shared.before.perExecution - shared.before.perRevision >= 0.01 &&
     separate.before.perExecution === separate.before.perRevision &&
     shared.afterFaultRepair.firstExecution - shared.afterFaultRepair.perRevision >= 0.01 &&
     shared.afterFaultRepair.withInvalidation === shared.afterFaultRepair.perRevision;
-  return {family, mask: model.selected, cases: cases.length, readerCalls, shared, separate, keep};
+  return {family, mask, cases: cases.length, readerCalls, shared, separate, keep};
 }
 
-const csv = csvFixtures(["worker-settings"]);
-const families = [evaluate("word", wordFixtures()),
-  evaluate("plain_csv", {...csv, model: scopedCsv(csv.training).regular})];
+const families = workerFixtures().map(evaluate);
 console.log(JSON.stringify({run: "061", settingDrift: drift, layouts, families}, null, 2));
