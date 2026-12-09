@@ -1188,3 +1188,22 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_anchored_interaction.p
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_serial_pipeline.py --verify research/results/rtm-autoresearch-103.json
 ```
+
+## 역할 슬롯의 결과 정정 비용
+
+104는 099의 세 슬롯 배정을 고정하고 각 역할을 균등하게 복제했다. 기존 Track B 커널의 행별 이진 부동소수점 기여도를 공통 분모의 정수로 변환했다. 증분 슬롯은 결과가 바뀐 한 행의 기여도를 이전 통에서 빼 새 통에 더했다. 전체 재집계는 같은 캐시된 기여도에서 모든 행을 다시 합쳤고, 직접 증분은 슬롯 없는 역할별 결과 개수를 갱신했다. 세 방법 모두 현재 리비전을 확인한 뒤 103의 단계별 성공 확률 결합으로 네 질의를 다시 읽었다.
+
+| 활성 관측 수 | 슬롯 전체 재집계 (µs) | 슬롯 증분 (µs) | 직접 증분 (µs) | 전체 재집계 대비 절감 | 직접 증분 대비 비율 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 4 | 3.91 | 3.31 | 2.04 | 15.3% | 1.62배 |
+| 16 | 5.10 | 3.57 | 2.07 | 30.0% | 1.72배 |
+| 64 | 8.39 | 3.63 | 2.05 | 56.7% | 1.77배 |
+| 256 | 21.02 | 3.68 | 2.03 | 82.5% | 1.81배 |
+
+Apple M4 CPU에서 방법별로 정정 768건이 들어 있는 다섯 배치를 측정했다. 표는 배치 시간 중앙값을 정정 건수로 나눈 값이다. 64·256건에서 전체 재집계 대비 절감 하한 50%를 넘었으나, 직접 증분 대비 1.20배 상한은 두 조건에서 초과했다. 사후 반복 계측에서 256개의 비율은 1.80배였으며 판정에는 첫 실행을 사용했다. 집계 및 읽기의 처리 시간이며, 디스크·서명·새 슬롯 배정·디코더 시간은 제외했다.
+
+네 크기의 모든 정정에서 증분 슬롯과 재집계의 정수 상태 및 네 질의 확률이 정확히 일치했다. 기존 부동소수점 PyTorch 쓰기와의 최대 질량 차이는 $1.43\times10^{-14}$ 미만이었다. 역정정은 최초 상태를 복원했고, 중복 전송과 잘못된 리비전·범위는 상태를 바꾸지 않았다. 초기 배정이 유효함을 가정한 결과 정정 진단이다. [104 사전 등록](../research-history/autoresearch-program.md#실행-104--역할-슬롯의-결과-정정-비용) · [전체 결과](../research/results/rtm-autoresearch-104.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_slot_correction_cost.py --verify research/results/rtm-autoresearch-104.json
+```
