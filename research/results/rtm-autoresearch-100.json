@@ -1,0 +1,1358 @@
+{
+  "run": "100",
+  "keepCompletion": true,
+  "passesOriginal": true,
+  "passesFresh": true,
+  "passesCorrection": true,
+  "freshSummary": {
+    "bilinear": {
+      "aboveHalf": 16,
+      "max": 1.3095559045081913,
+      "medians": [
+        0.5000447276236961,
+        0.500046388691067
+      ]
+    },
+    "queryTable": {
+      "aboveHalf": 8,
+      "max": 0.9517760092134103,
+      "medians": [
+        0.3736528578251017,
+        0.44279988637769185
+      ]
+    },
+    "completion": {
+      "aboveHalf": 6,
+      "max": 0.5002090356110342,
+      "medians": [
+        0.32682328183727627,
+        0.4389877229961205
+      ]
+    }
+  },
+  "original099": {
+    "held": 3,
+    "digest": "78eb324e10e3c2895ea82be612e67d289e463870a4c62b5e5d1436de904c635a",
+    "runs": [
+      {
+        "seed": 11,
+        "denominator": 0.5974811536796978,
+        "gain": 0.646387352413333,
+        "scores": [
+          {
+            "bilinear": {
+              "clean": 1.6299890022603152,
+              "dirty": 1.5422791358425225,
+              "restored": 1.6299890022603152,
+              "retry": 1.6299890022603152
+            },
+            "queryTable": {
+              "clean": 1.2884481620567245,
+              "dirty": 0.5498375284908695,
+              "restored": 1.2884481620567245,
+              "retry": 1.2884481620567245
+            },
+            "completion": {
+              "clean": 0.21266892863426937,
+              "dirty": 0.5227149258105195,
+              "restored": 0.21266892863426937,
+              "retry": 0.21266892863426937
+            }
+          },
+          {
+            "bilinear": {
+              "clean": 1.3607715932000275,
+              "dirty": 1.2911385206400354,
+              "restored": 1.3607715932000275,
+              "retry": 1.3607715932000275
+            },
+            "queryTable": {
+              "clean": 1.0352736675636773,
+              "dirty": 0.5656540486841546,
+              "restored": 1.0352736675636773,
+              "retry": 1.0352736675636773
+            },
+            "completion": {
+              "clean": 0.3653300568069435,
+              "dirty": 0.555214680483102,
+              "restored": 0.3653300568069435,
+              "retry": 0.3653300568069435
+            }
+          }
+        ],
+        "correction": {
+          "bilinear": {
+            "restored": 0.0,
+            "retry": 0.0
+          },
+          "queryTable": {
+            "restored": 0.0,
+            "retry": 0.0
+          },
+          "completion": {
+            "restored": 0.0,
+            "retry": 0.0
+          }
+        },
+        "training": {
+          "bilinear": {
+            "cap": 5504,
+            "forward": 189,
+            "gradient": 128,
+            "spent": 445,
+            "steps": 128,
+            "terminal": "budget_exhausted",
+            "initial": 0.6948470677977314,
+            "trained": 0.483003374604011
+          },
+          "queryTable": {
+            "cap": 5504,
+            "forward": 130,
+            "gradient": 128,
+            "spent": 386,
+            "steps": 128,
+            "terminal": "budget_exhausted",
+            "initial": 0.7036624979390167,
+            "trained": 0.35390268544520936
+          }
+        }
+      },
+      {
+        "seed": 23,
+        "denominator": 0.6246153706252799,
+        "gain": 0.6752884878431057,
+        "scores": [
+          {
+            "bilinear": {
+              "clean": 0.21265421101140575,
+              "dirty": 0.5222222757290973,
+              "restored": 0.21265421101140575,
+              "retry": 0.21265421101140575
+            },
+            "queryTable": {
+              "clean": 0.44190116373869975,
+              "dirty": 0.49916765818115616,
+              "restored": 0.44190116373869975,
+              "retry": 0.44190116373869975
+            },
+            "completion": {
+              "clean": 0.21266001913292448,
+              "dirty": 0.5224337033039355,
+              "restored": 0.21266001913292448,
+              "retry": 0.21266001913292448
+            }
+          },
+          {
+            "bilinear": {
+              "clean": 0.36527881542271545,
+              "dirty": 0.5548692304790884,
+              "restored": 0.36527881542271545,
+              "retry": 0.36527881542271545
+            },
+            "queryTable": {
+              "clean": 0.4639178074177761,
+              "dirty": 0.49992228695234825,
+              "restored": 0.4639178074177761,
+              "retry": 0.4639178074177761
+            },
+            "completion": {
+              "clean": 0.3653039758480374,
+              "dirty": 0.5550206008177534,
+              "restored": 0.3653039758480374,
+              "retry": 0.3653039758480374
+            }
+          }
+        ],
+        "correction": {
+          "bilinear": {
+            "restored": 0.0,
+            "retry": 0.0
+          },
+          "queryTable": {
+            "restored": 0.0,
+            "retry": 0.0
+          },
+          "completion": {
+            "restored": 0.0,
+            "retry": 0.0
+          }
+        },
+        "training": {
+          "bilinear": {
+            "cap": 5504,
+            "forward": 130,
+            "gradient": 128,
+            "spent": 386,
+            "steps": 128,
+            "terminal": "budget_exhausted",
+            "initial": 0.6908595726606683,
+            "trained": 0.35391182013428835
+          },
+          "queryTable": {
+            "cap": 5504,
+            "forward": 130,
+            "gradient": 128,
+            "spent": 386,
+            "steps": 128,
+            "terminal": "budget_exhausted",
+            "initial": 0.7097416822128667,
+            "trained": 0.35390183196561836
+          }
+        }
+      },
+      {
+        "seed": 47,
+        "denominator": 0.7322160187331502,
+        "gain": 0.7920291088742081,
+        "scores": [
+          {
+            "bilinear": {
+              "clean": 0.2126615036277683,
+              "dirty": 0.5261150618896764,
+              "restored": 0.2126615036277683,
+              "retry": 0.2126615036277683
+            },
+            "queryTable": {
+              "clean": 0.2958240590573396,
+              "dirty": 0.5027103879147189,
+              "restored": 0.2958240590573396,
+              "retry": 0.2958240590573396
+            },
+            "completion": {
+              "clean": 0.212668471201436,
+              "dirty": 0.5231766173847783,
+              "restored": 0.212668471201436,
+              "retry": 0.212668471201436
+            }
+          },
+          {
+            "bilinear": {
+              "clean": 0.3651121669388397,
+              "dirty": 0.557172808649921,
+              "restored": 0.3651121669388397,
+              "retry": 0.3651121669388397
+            },
+            "queryTable": {
+              "clean": 0.38087283989305876,
+              "dirty": 0.5100637807321398,
+              "restored": 0.38087283989305876,
+              "retry": 0.38087283989305876
+            },
+            "completion": {
+              "clean": 0.36532537070413384,
+              "dirty": 0.5555026600113887,
+              "restored": 0.36532537070413384,
+              "retry": 0.36532537070413384
+            }
+          }
+        ],
+        "correction": {
+          "bilinear": {
+            "restored": 0.0,
+            "retry": 0.0
+          },
+          "queryTable": {
+            "restored": 0.0,
+            "retry": 0.0
+          },
+          "completion": {
+            "restored": 0.0,
+            "retry": 0.0
+          }
+        },
+        "training": {
+          "bilinear": {
+            "cap": 5504,
+            "forward": 130,
+            "gradient": 128,
+            "spent": 386,
+            "steps": 128,
+            "terminal": "budget_exhausted",
+            "initial": 0.6933376224479213,
+            "trained": 0.35391012642978564
+          },
+          "queryTable": {
+            "cap": 5504,
+            "forward": 130,
+            "gradient": 128,
+            "spent": 386,
+            "steps": 128,
+            "terminal": "budget_exhausted",
+            "initial": 0.6949546143098152,
+            "trained": 0.3538998440430547
+          }
+        }
+      }
+    ]
+  },
+  "freshWorlds": [
+    {
+      "held": 0,
+      "digest": "b66d05437b196df2541af4df771cacf72dd0bb51c9fb35c404f18557735ca6c8",
+      "noiseSixteenths": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          2
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "denominator": -0.670657976089019,
+          "gain": 0.6435149335155556,
+          "scores": [
+            {
+              "bilinear": {
+                "clean": 0.5020327228550883,
+                "dirty": 0.5031715345508535,
+                "restored": 0.5020327228550883,
+                "retry": 0.5020327228550883
+              },
+              "queryTable": {
+                "clean": 0.3839297747286877,
+                "dirty": 0.5119570682107986,
+                "restored": 0.3839297747286877,
+                "retry": 0.3839297747286877
+              },
+              "completion": {
+                "clean": 0.2616585769711488,
+                "dirty": 0.5846100363779697,
+                "restored": 0.2616585769711488,
+                "retry": 0.2616585769711488
+              }
+            },
+            {
+              "bilinear": {
+                "clean": 0.5013791021966786,
+                "dirty": 0.5020863307714203,
+                "restored": 0.5013791021966786,
+                "retry": 0.5013791021966786
+              },
+              "queryTable": {
+                "clean": 0.43231498506711497,
+                "dirty": 0.5100101287848379,
+                "restored": 0.43231498506711497,
+                "retry": 0.43231498506711497
+              },
+              "completion": {
+                "clean": 0.3979524935748322,
+                "dirty": 0.5868271548654002,
+                "restored": 0.3979524935748322,
+                "retry": 0.3979524935748322
+              }
+            }
+          ],
+          "correction": {
+            "bilinear": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "queryTable": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "completion": {
+              "restored": 0.0,
+              "retry": 0.0
+            }
+          },
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6947535599482457,
+              "trained": 0.6928385580970717
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7116877548732241,
+              "trained": 0.3916786545422067
+            }
+          }
+        },
+        {
+          "seed": 23,
+          "denominator": -0.6339684597837028,
+          "gain": 0.608613887227491,
+          "scores": [
+            {
+              "bilinear": {
+                "clean": 0.49969332488664553,
+                "dirty": 0.49993081165822917,
+                "restored": 0.49969332488664553,
+                "retry": 0.49969332488664553
+              },
+              "queryTable": {
+                "clean": 0.3429567640024985,
+                "dirty": 0.5197695003079046,
+                "restored": 0.3429567640024985,
+                "retry": 0.3429567640024985
+              },
+              "completion": {
+                "clean": 0.2616501525790904,
+                "dirty": 0.5849810209672376,
+                "restored": 0.2616501525790904,
+                "retry": 0.2616501525790904
+              }
+            },
+            {
+              "bilinear": {
+                "clean": 0.4998413911897395,
+                "dirty": 0.4999866282492341,
+                "restored": 0.4998413911897395,
+                "retry": 0.4998413911897395
+              },
+              "queryTable": {
+                "clean": 0.41110956430593093,
+                "dirty": 0.51788271888723,
+                "restored": 0.41110956430593093,
+                "retry": 0.41110956430593093
+              },
+              "completion": {
+                "clean": 0.39795209007468435,
+                "dirty": 0.5870571319404738,
+                "restored": 0.39795209007468435,
+                "retry": 0.39795209007468435
+              }
+            }
+          ],
+          "correction": {
+            "bilinear": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "queryTable": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "completion": {
+              "restored": 0.0,
+              "retry": 0.0
+            }
+          },
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6983754985528282,
+              "trained": 0.6935118023348285
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6933484118488928,
+              "trained": 0.39167984073201884
+            }
+          }
+        },
+        {
+          "seed": 47,
+          "denominator": 0.20896009307085203,
+          "gain": 0.2700610031935196,
+          "scores": [
+            {
+              "bilinear": {
+                "clean": 0.5000071666171322,
+                "dirty": 0.5000404818458293,
+                "restored": 0.5000071666171322,
+                "retry": 0.5000071666171322
+              },
+              "queryTable": {
+                "clean": 0.5007135233805694,
+                "dirty": 0.5018096157394847,
+                "restored": 0.5007135233805694,
+                "retry": 0.5007135233805694
+              },
+              "completion": {
+                "clean": 0.5001766067547495,
+                "dirty": 0.5004180460952675,
+                "restored": 0.5001766067547495,
+                "retry": 0.5001766067547495
+              }
+            },
+            {
+              "bilinear": {
+                "clean": 0.5000115098560995,
+                "dirty": 0.5000336018555447,
+                "restored": 0.5000115098560995,
+                "retry": 0.5000115098560995
+              },
+              "queryTable": {
+                "clean": 0.5008601976883075,
+                "dirty": 0.5016750255246143,
+                "restored": 0.5008601976883075,
+                "retry": 0.5008601976883075
+              },
+              "completion": {
+                "clean": 0.5002090356110342,
+                "dirty": 0.5003911474154559,
+                "restored": 0.5002090356110342,
+                "retry": 0.5002090356110342
+              }
+            }
+          ],
+          "correction": {
+            "bilinear": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "queryTable": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "completion": {
+              "restored": 0.0,
+              "retry": 0.0
+            }
+          },
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6937132937785963,
+              "trained": 0.693526419541976
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6937373244489562,
+              "trained": 0.693282051269467
+            }
+          }
+        }
+      ]
+    },
+    {
+      "held": 1,
+      "digest": "8081c9ac994b41c0716d9dbf05f43b2933ec6386254da1751ff9df690bf37272",
+      "noiseSixteenths": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          3,
+          2,
+          3
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "denominator": -0.544799624643496,
+          "gain": -0.6576493429867267,
+          "scores": [
+            {
+              "bilinear": {
+                "clean": 0.5057904096198853,
+                "dirty": 0.5062160486435195,
+                "restored": 0.5057904096198853,
+                "retry": 0.5057904096198853
+              },
+              "queryTable": {
+                "clean": 0.3388345489778619,
+                "dirty": 0.5201369713512702,
+                "restored": 0.3388345489778619,
+                "retry": 0.3388345489778619
+              },
+              "completion": {
+                "clean": 0.3268107088112545,
+                "dirty": 0.5516658031100319,
+                "restored": 0.3268107088112545,
+                "retry": 0.3268107088112545
+              }
+            },
+            {
+              "bilinear": {
+                "clean": 0.5037009609931163,
+                "dirty": 0.503955612001705,
+                "restored": 0.5037009609931163,
+                "retry": 0.5037009609931163
+              },
+              "queryTable": {
+                "clean": 0.4212973941930665,
+                "dirty": 0.5279692284903839,
+                "restored": 0.4212973941930665,
+                "retry": 0.4212973941930665
+              },
+              "completion": {
+                "clean": 0.4389709615654733,
+                "dirty": 0.5697698090085113,
+                "restored": 0.4389709615654733,
+                "retry": 0.4389709615654733
+              }
+            }
+          ],
+          "correction": {
+            "bilinear": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "queryTable": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "completion": {
+              "restored": 0.0,
+              "retry": 0.0
+            }
+          },
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6933995496127483,
+              "trained": 0.6889648889185486
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7118950798940507,
+              "trained": 0.47759766540271903
+            }
+          }
+        },
+        {
+          "seed": 23,
+          "denominator": 0.5042226932043601,
+          "gain": 0.6086608217242901,
+          "scores": [
+            {
+              "bilinear": {
+                "clean": 0.5058768945656904,
+                "dirty": 0.5016687773494488,
+                "restored": 0.5058768945656904,
+                "retry": 0.5058768945656904
+              },
+              "queryTable": {
+                "clean": 0.9517760092134103,
+                "dirty": 0.5455984346817752,
+                "restored": 0.9517760092134103,
+                "retry": 0.9517760092134103
+              },
+              "completion": {
+                "clean": 0.3268202255277126,
+                "dirty": 0.5519338277582289,
+                "restored": 0.3268202255277126,
+                "retry": 0.3268202255277126
+              }
+            },
+            {
+              "bilinear": {
+                "clean": 0.5036848365162857,
+                "dirty": 0.5011769643741619,
+                "restored": 0.5036848365162857,
+                "retry": 0.5036848365162857
+              },
+              "queryTable": {
+                "clean": 0.79572037100122,
+                "dirty": 0.5520108789094145,
+                "restored": 0.79572037100122,
+                "retry": 0.79572037100122
+              },
+              "completion": {
+                "clean": 0.438984163031941,
+                "dirty": 0.5699407452168808,
+                "restored": 0.438984163031941,
+                "retry": 0.438984163031941
+              }
+            }
+          ],
+          "correction": {
+            "bilinear": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "queryTable": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "completion": {
+              "restored": 0.0,
+              "retry": 0.0
+            }
+          },
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6989996683175339,
+              "trained": 0.686549980695529
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7005955404508972,
+              "trained": 0.47759497964187925
+            }
+          }
+        },
+        {
+          "seed": 47,
+          "denominator": -0.6159319212429397,
+          "gain": -0.7434327989191721,
+          "scores": [
+            {
+              "bilinear": {
+                "clean": 0.5000501309570069,
+                "dirty": 0.5004333427982999,
+                "restored": 0.5000501309570069,
+                "retry": 0.5000501309570069
+              },
+              "queryTable": {
+                "clean": 0.32558062766149637,
+                "dirty": 0.5351875588793006,
+                "restored": 0.32558062766149637,
+                "retry": 0.32558062766149637
+              },
+              "completion": {
+                "clean": 0.3268263381468399,
+                "dirty": 0.5521989878195747,
+                "restored": 0.3268263381468399,
+                "retry": 0.3268263381468399
+              }
+            },
+            {
+              "bilinear": {
+                "clean": 0.5001042348397723,
+                "dirty": 0.5003406584654871,
+                "restored": 0.5001042348397723,
+                "retry": 0.5001042348397723
+              },
+              "queryTable": {
+                "clean": 0.4248552276616051,
+                "dirty": 0.5475493855799517,
+                "restored": 0.4248552276616051,
+                "retry": 0.4248552276616051
+              },
+              "completion": {
+                "clean": 0.4389912829603,
+                "dirty": 0.5701025415830805,
+                "restored": 0.4389912829603,
+                "retry": 0.4389912829603
+              }
+            }
+          ],
+          "correction": {
+            "bilinear": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "queryTable": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "completion": {
+              "restored": 0.0,
+              "retry": 0.0
+            }
+          },
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6936405220023389,
+              "trained": 0.6931154567843457
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6936071173009442,
+              "trained": 0.477592844892188
+            }
+          }
+        }
+      ]
+    },
+    {
+      "held": 2,
+      "digest": "85edfbe28f2e60eb3621558914c15078c2236a970ec0426335f93e19e2c1cb1d",
+      "noiseSixteenths": [
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          2
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "denominator": 0.5530815540439143,
+          "gain": -0.6453615431021987,
+          "scores": [
+            {
+              "bilinear": {
+                "clean": 0.31461569351162,
+                "dirty": 0.4765522615018226,
+                "restored": 0.31461569351162,
+                "retry": 0.31461569351162
+              },
+              "queryTable": {
+                "clean": 0.317230417160441,
+                "dirty": 0.48409619540799687,
+                "restored": 0.317230417160441,
+                "retry": 0.317230417160441
+              },
+              "completion": {
+                "clean": 0.31468161344117707,
+                "dirty": 0.48002184013936866,
+                "restored": 0.31468161344117707,
+                "retry": 0.31468161344117707
+              }
+            },
+            {
+              "bilinear": {
+                "clean": 0.4342291022216605,
+                "dirty": 0.5167897281516137,
+                "restored": 0.4342291022216605,
+                "retry": 0.4342291022216605
+              },
+              "queryTable": {
+                "clean": 0.4220767737930909,
+                "dirty": 0.5114431499981698,
+                "restored": 0.4220767737930909,
+                "retry": 0.4220767737930909
+              },
+              "completion": {
+                "clean": 0.4342370600126662,
+                "dirty": 0.5187916565074127,
+                "restored": 0.4342370600126662,
+                "retry": 0.4342370600126662
+              }
+            }
+          ],
+          "correction": {
+            "bilinear": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "queryTable": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "completion": {
+              "restored": 0.0,
+              "retry": 0.0
+            }
+          },
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6946521143571669,
+              "trained": 0.4821810465667098
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7048475000241896,
+              "trained": 0.48214878025504
+            }
+          }
+        },
+        {
+          "seed": 23,
+          "denominator": -0.5150899767883466,
+          "gain": 0.6013460156435589,
+          "scores": [
+            {
+              "bilinear": {
+                "clean": 1.3095559045081913,
+                "dirty": 0.7592439402389064,
+                "restored": 1.3095559045081913,
+                "retry": 1.3095559045081913
+              },
+              "queryTable": {
+                "clean": 0.31428310075514954,
+                "dirty": 0.48410206197862166,
+                "restored": 0.31428310075514954,
+                "retry": 0.31428310075514954
+              },
+              "completion": {
+                "clean": 0.3146408430965484,
+                "dirty": 0.48198288915433457,
+                "restored": 0.3146408430965484,
+                "retry": 0.3146408430965484
+              }
+            },
+            {
+              "bilinear": {
+                "clean": 1.0655969701312409,
+                "dirty": 0.7272612367349096,
+                "restored": 1.0655969701312409,
+                "retry": 1.0655969701312409
+              },
+              "queryTable": {
+                "clean": 0.42740130968483814,
+                "dirty": 0.5164386458567072,
+                "restored": 0.42740130968483814,
+                "retry": 0.42740130968483814
+              },
+              "completion": {
+                "clean": 0.4341837960997273,
+                "dirty": 0.5198904109535083,
+                "restored": 0.4341837960997273,
+                "retry": 0.4341837960997273
+              }
+            }
+          ],
+          "correction": {
+            "bilinear": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "queryTable": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "completion": {
+              "restored": 0.0,
+              "retry": 0.0
+            }
+          },
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6953159306027441,
+              "trained": 0.5686232254579323
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6952359411868229,
+              "trained": 0.48214919719284133
+            }
+          }
+        },
+        {
+          "seed": 47,
+          "denominator": -0.5165066593923511,
+          "gain": -0.23301971924557932,
+          "scores": [
+            {
+              "bilinear": {
+                "clean": 0.5000393242903853,
+                "dirty": 0.49995571479834533,
+                "restored": 0.5000393242903853,
+                "retry": 0.5000393242903853
+              },
+              "queryTable": {
+                "clean": 0.5000257221532521,
+                "dirty": 0.5001987179708093,
+                "restored": 0.5000257221532521,
+                "retry": 0.5000257221532521
+              },
+              "completion": {
+                "clean": 0.5000750804419598,
+                "dirty": 0.5005011162095778,
+                "restored": 0.5000750804419598,
+                "retry": 0.5000750804419598
+              }
+            },
+            {
+              "bilinear": {
+                "clean": 0.500024738876296,
+                "dirty": 0.4999757955966843,
+                "restored": 0.500024738876296,
+                "retry": 0.500024738876296
+              },
+              "queryTable": {
+                "clean": 0.5000458144823745,
+                "dirty": 0.5001668810592776,
+                "restored": 0.5000458144823745,
+                "retry": 0.5000458144823745
+              },
+              "completion": {
+                "clean": 0.5001274934924905,
+                "dirty": 0.5004305786157761,
+                "restored": 0.5001274934924905,
+                "retry": 0.5001274934924905
+              }
+            }
+          ],
+          "correction": {
+            "bilinear": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "queryTable": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "completion": {
+              "restored": 0.0,
+              "retry": 0.0
+            }
+          },
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6936692100807921,
+              "trained": 0.6934838329160838
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6942248792968303,
+              "trained": 0.6929893594180584
+            }
+          }
+        }
+      ]
+    },
+    {
+      "held": 3,
+      "digest": "9adcb415cee9d7148d598b089e1dca647ebe6ff52942a622065cec6577fd3f25",
+      "noiseSixteenths": [
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          4,
+          2,
+          3
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "denominator": -0.48624019251125467,
+          "gain": -0.5602589685560345,
+          "scores": [
+            {
+              "bilinear": {
+                "clean": 0.49991401949315023,
+                "dirty": 0.49989082271861585,
+                "restored": 0.49991401949315023,
+                "retry": 0.49991401949315023
+              },
+              "queryTable": {
+                "clean": 0.36337594092151565,
+                "dirty": 0.5521128722976778,
+                "restored": 0.36337594092151565,
+                "retry": 0.36337594092151565
+              },
+              "completion": {
+                "clean": 0.36380669729229276,
+                "dirty": 0.5572802082959135,
+                "restored": 0.36380669729229276,
+                "retry": 0.36380669729229276
+              }
+            },
+            {
+              "bilinear": {
+                "clean": 0.4999510593761008,
+                "dirty": 0.49993780538828525,
+                "restored": 0.4999510593761008,
+                "retry": 0.4999510593761008
+              },
+              "queryTable": {
+                "clean": 0.4532847876882687,
+                "dirty": 0.5615125859288393,
+                "restored": 0.4532847876882687,
+                "retry": 0.4532847876882687
+              },
+              "completion": {
+                "clean": 0.4565121847114455,
+                "dirty": 0.5674814296376858,
+                "restored": 0.4565121847114455,
+                "retry": 0.4565121847114455
+              }
+            }
+          ],
+          "correction": {
+            "bilinear": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "queryTable": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "completion": {
+              "restored": 0.0,
+              "retry": 0.0
+            }
+          },
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6944815442280872,
+              "trained": 0.6903661401921776
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6992912944898507,
+              "trained": 0.5453659902827087
+            }
+          }
+        },
+        {
+          "seed": 23,
+          "denominator": 0.5064463366159381,
+          "gain": 0.5834578802772088,
+          "scores": [
+            {
+              "bilinear": {
+                "clean": 0.36413164121970854,
+                "dirty": 0.5571278762169033,
+                "restored": 0.36413164121970854,
+                "retry": 0.36413164121970854
+              },
+              "queryTable": {
+                "clean": 0.4736877261534812,
+                "dirty": 0.49984464268134154,
+                "restored": 0.4736877261534812,
+                "retry": 0.4736877261534812
+              },
+              "completion": {
+                "clean": 0.3637898614002971,
+                "dirty": 0.557281269672395,
+                "restored": 0.3637898614002971,
+                "retry": 0.3637898614002971
+              }
+            },
+            {
+              "bilinear": {
+                "clean": 0.45677842508344,
+                "dirty": 0.5674813225099797,
+                "restored": 0.45677842508344,
+                "retry": 0.45677842508344
+              },
+              "queryTable": {
+                "clean": 0.4852802765507637,
+                "dirty": 0.5002309854215219,
+                "restored": 0.4852802765507637,
+                "retry": 0.4852802765507637
+              },
+              "completion": {
+                "clean": 0.4564839768436416,
+                "dirty": 0.5674678167092644,
+                "restored": 0.4564839768436416,
+                "retry": 0.4564839768436416
+              }
+            }
+          ],
+          "correction": {
+            "bilinear": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "queryTable": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "completion": {
+              "restored": 0.0,
+              "retry": 0.0
+            }
+          },
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6982897257377226,
+              "trained": 0.5455140179054667
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7045041827320169,
+              "trained": 0.5453646712032435
+            }
+          }
+        },
+        {
+          "seed": 47,
+          "denominator": 0.4550860450201754,
+          "gain": 0.1654819691062328,
+          "scores": [
+            {
+              "bilinear": {
+                "clean": 0.5000615561744647,
+                "dirty": 0.5001089800439049,
+                "restored": 0.5000615561744647,
+                "retry": 0.5000615561744647
+              },
+              "queryTable": {
+                "clean": 0.500092493983532,
+                "dirty": 0.5002134960145815,
+                "restored": 0.500092493983532,
+                "retry": 0.500092493983532
+              },
+              "completion": {
+                "clean": 0.5000366181298599,
+                "dirty": 0.500115186238341,
+                "restored": 0.5000366181298599,
+                "retry": 0.5000366181298599
+              }
+            },
+            {
+              "bilinear": {
+                "clean": 0.500068038505838,
+                "dirty": 0.5000969446212351,
+                "restored": 0.500068038505838,
+                "retry": 0.500068038505838
+              },
+              "queryTable": {
+                "clean": 0.5001101776946448,
+                "dirty": 0.500180762474279,
+                "restored": 0.5001101776946448,
+                "retry": 0.5001101776946448
+              },
+              "completion": {
+                "clean": 0.5000481841797667,
+                "dirty": 0.5000937650916074,
+                "restored": 0.5000481841797667,
+                "retry": 0.5000481841797667
+              }
+            }
+          ],
+          "correction": {
+            "bilinear": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "queryTable": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "completion": {
+              "restored": 0.0,
+              "retry": 0.0
+            }
+          },
+          "training": {
+            "bilinear": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6936467016424679,
+              "trained": 0.6934085953223298
+            },
+            "queryTable": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6944656847854346,
+              "trained": 0.6932705750658181
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

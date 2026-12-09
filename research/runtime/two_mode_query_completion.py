@@ -17,12 +17,12 @@ def expected_bits(hidden, held, query, mask):
     return support, target
 
 
-def training_counts(held, mask, rates):
+def training_counts(held, mask, rates, domain="rtm/two-mode/095/data"):
     seen = [query for query in range(4) if query != held]
     episodes = []
     counts = torch.zeros((16, 4, 2), dtype=torch.float64)
     for i in range(3072):
-        draw = hashlib.sha256(f"rtm/two-mode/095/data/{held}/{i}".encode()).digest()
+        draw = hashlib.sha256(f"{domain}/{held}/{i}".encode()).digest()
         hidden = (draw[0] & 1) | ((draw[1] & 1) << 1)
         query = seen[i % 3]
         support, target = expected_bits(hidden, held, query, mask)
