@@ -56,10 +56,9 @@ function budgetForCompleteQueries(cohort, seed, membership) {
   const one = seal(cohort.support, sample.slice(0, 1), seed, membership, identity);
   const two = seal(cohort.support, sample, seed, membership, identity);
   const n = totalKnown(cohort.train);
-  const F = plan => plan.F; const G = plan => plan.G;
-  const extend = (kind, pick) => pick(one[kind]) + (n - 1) * (pick(two[kind]) - pick(one[kind]));
-  const a = {forward: extend("a", F), gradient: extend("a", G)};
-  const b = {forward: extend("b", F), gradient: extend("b", G)};
+  const extend = kind => ({forward: one[kind].F + (n - 1) * (two[kind].F - one[kind].F),
+    gradient: one[kind].G + (n - 1) * (two[kind].G - one[kind].G)});
+  const a = extend("a"), b = extend("b");
   const cap = 32 * (a.forward + a.gradient);
   assert([cap, ...Object.values(a), ...Object.values(b)].every(Number.isSafeInteger));
   return {a, b, cap, binding: digest({identity, seed, membership, a, b, cap})};
@@ -139,7 +138,8 @@ const runs = learned.map(({scope, seed, kind, training: fit, planDigest, structu
 const comparisons = Object.fromEntries(Object.entries(data).map(([scope, cohort]) => {
   const median = kind => runs.filter(row => row.scope === scope && row.kind === kind).map(row => row.score.brier).sort((a, b) => a - b)[1];
   return [scope, {A: median("A"), B: median("B"), unit: score(predictions.unit[scope], cohort),
-    support: cohort.support.length, trainCalls: totalCalls(cohort.train), observedTrain: totalKnown(cohort.train)}];
+    support: cohort.support.length, observedSupport: cohort.support.filter(row => row.y !== null).length,
+    trainCalls: totalCalls(cohort.train), observedTrain: totalKnown(cohort.train)}];
 }));
 const keepB = Object.values(comparisons).every(({A, B, unit}) => B <= A + 0.02 && B <= unit.brier + 0.02);
 assert(performance.now() - started <= 300_000);

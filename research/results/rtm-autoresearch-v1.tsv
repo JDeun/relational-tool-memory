@@ -61,3 +61,4 @@ run	commit	task	brier	candidate_limit	status	description
 088	94524e7	m4_observed_unit_pair_control	0.1665798158		keep	Unit interaction improves held-out matched-family Brier by 0.096683 and the worst possible missing-label completion still improves by 0.049589
 089	c5e0318	m4_ab_observed_pilot	0.5233375691		discard	At the equal low budget B updates twice as often and corrects exactly, but exceeds the A margin on search and trails the simple unit control on both evaluation splits
 090	a0a157b	m4_shared_support_batch			keep	All 3,072 probability simplexes and 228,024 gradient coordinates match the Node reference; a 4,088-query CPU batch completes for both tracks
+091	d686121	m4_full_observed_ab	0.2820134623		discard	At equal metered work B beats A on both observed evaluations but trails the unit control by 0.071091 and 0.055875

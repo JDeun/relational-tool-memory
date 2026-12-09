@@ -939,3 +939,20 @@ node research/reference/m4-pilot-cohort.mjs | node research/reference/m4-ab-obse
 ```sh
 node research/reference/m4-pilot-cohort.mjs | node research/runtime/check-m4-batch.mjs cpu
 ```
+
+## 공개 M4 전체 관측을 사용한 A/B 학습
+
+091은 공개 파일럿에서 지원 reset 8개를 빼고 남은 전체 65,408개 훈련 호출을 사용했다. 탐색 65,536개 호출을 평가했다. 별도 학습에서는 family 15의 훈련과 지원 관측을 제외하고 그 family의 8,176개 호출을 채점했다. 범주와 prior, 지원이 같은 질의는 결과별 관측 건수로 합산해 동일한 그룹 균등 NLL을 계산했다. 비용 원장은 합치기 전 질의 수에 맞춰 부과했다.
+
+| 평가 자료 | Track A Brier 중앙값 | Track B Brier 중앙값 | 단위 교호항 Brier |
+| --- | ---: | ---: | ---: |
+| 전체 공개 탐색 | 0.305695 | 0.282013 | 0.210923 |
+| 전체를 제외했던 단위 일치 family 15 | 0.254879 | 0.212465 | 0.156590 |
+
+같은 낮은 비용 구간에서 B는 A보다 탐색 Brier를 0.023681, 단위 일치 진단을 0.042414 낮췄다. 단위 교호항과의 차이는 각각 0.071091과 0.055875로, 허용치 0.02를 넘었다. 탐색의 관측 라벨 수용 내 오류율은 B에서 초기화별 16.14–17.04%였다. family 15를 제외한 평가에서는 남은 지원 일곱 건 중 다섯 건만 관측돼 기존 지원 기준에 따라 모든 판정을 보류했다. 이 경우 Brier는 확률을 비교한 값이다.
+
+기존 089의 여섯 실행에서 수락 업데이트 수, 예약 비용, 평가 횟수와 중단 이유가 새 경로에서 정확히 일치했다. 훈련 전후 손실의 최대 차이는 $4.45\times10^{-16}$ 이하였다. 이 실행의 결과에는 잠긴 최종 라벨 또는 GB10 성능이 포함되지 않는다. [091 사전 등록](../research-history/autoresearch-program.md#실행-091--공개-m4-전체-관측과-동일-비용-ab-학습) · [전체 결과](../research/results/rtm-autoresearch-091.json)
+
+```sh
+node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu
+```

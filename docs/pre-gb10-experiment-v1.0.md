@@ -79,6 +79,8 @@ M4/M5 비교군은 prior-only, group-additive, group-interaction, E-only, 동일
 
 같은 공개 파일럿에서 지정한 8개 지원 reset과 32개 훈련 질의를 선택해 A와 활성 슬롯 B를 동일 비용 구간에서 실행할 수 있다. 별도 256개 질의의 예측과 시드별 비용 원장, 지원 정정 후 복원 결과를 함께 확인한다. [Track A/B 파일럿 089](autoresearch-cycle-v1.md#m4-공개-관측으로-비교한-track-ab)
 
+공개 훈련의 나머지 4,088 reset과 탐색 4,096 reset의 전체 호출을 쓰는 실행은 `node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu`다. 텐서에서 같은 범주의 결과 개수를 합쳐 계산하고 Node 원장의 비용은 합치기 전 질의 수로 부과한다. family 15를 제외한 보조 학습·평가도 함께 실행한다. 공개 파일럿의 비용과 구현 검증이며 확인용 라벨 공개는 별도로 체결한다. [전체 관측 실행 091](autoresearch-cycle-v1.md#공개-m4-전체-관측을-사용한-ab-학습)
+
 동일 원본과 weight에서 정정 replay가 불일치하면 성능과 관계없이 해당 구현은 실패다. 단순 대조군과 차이가 없으면 새 관계 구조의 우위를 주장하지 않는다. 학습·관측 수·환경 호출 또는 최종 표본을 결과를 본 뒤 바꾸는 테스트는 새로운 실행과 독립 holdout이 필요하다.
 
 M6에서는 [고정 Qwen 백본 및 어댑터](pre-gb10-design-v1.0.md#6-llm-내부-어댑터)를 사용한다. 동일 토큰·도구·샘플 예산의 plain frozen, LoRA, 무관 기억, E-only, 동일 경험의 텍스트 통찰 대조를 포함한다. 텍스트 요약 및 반성 호출도 비용에 넣는다. M4에서 입증되지 않은 효과를 M6의 큰 모델 결과로 대체하지 않는다.
