@@ -1521,3 +1521,20 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_route_fee_transfer.py --v
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_prose_fees.py --verify research/results/rtm-autoresearch-121.json
 ```
+
+## M4 최종 규모의 평가 인계 리허설
+
+122는 공개 시드로 16,384개 reset의 262,144개 질의를 생성했다. 평가자 도구는 공개 입력 파일에서 라벨과 시드를 제외하고 라벨 commitment를 함께 전달했다. 공개 파일 변조, 제출 누락, 다른 공개 자료를 지목한 제출, 그룹 누락, 질의 누락을 모두 거부했다. 새 프로세스에서 봉인된 예측과 완전 라벨을 채점한 뒤 또 다른 프로세스에서 같은 평가를 다시 열 수 없음을 확인했다.
+
+| 리허설 확인 용도 | 균등 대조 대비 Brier 이득 | 수용률 | 수용 내 오류율 | 인증 |
+| --- | ---: | ---: | ---: | --- |
+| 공개 분기 법칙의 분석 예측 | 0.65166 | 100% | 8.50% | 위험 기준 미달 |
+| 균등 예측 | 0 | 0% | 해당 없음 | 미달 |
+
+원래 양성 확인은 분석 예측이 세 기준을 모두 통과해야 했다. 분석 예측에서 모든 지원이 충분하다고 가정하자 고정 신뢰도 경계 0.60을 모든 질의가 넘었다. 두 비교, 16,384개 그룹 및 수용률 100%에서 위험 인증에 필요한 관측 오류율은 약 8.392% 미만이다. 실제 8.503%는 이를 초과했다. 채점기는 이 결과를 인증하지 않았고, 사전 등록한 통과 기준에 따라 양성 확인의 실패를 보존했다. v1.1의 사전 가능성 계산은 높은 신뢰도 사례를 선별해 수용할 수 있는 정책의 경계였다.
+
+이 실행은 파일 인계와 채점 절차를 검증한다. 사용한 분기 법칙은 환경에서 공개됐고 지원 증명은 리허설용 가정이다. 비공개 최종 평가, Track B 학습 성능, 운영 계정 격리 및 GB10은 별도 상태다. [122 사전 등록](../research-history/autoresearch-program.md#실행-122--m4-최종-규모의-평가-인계-리허설) · [전체 결과](../research/results/rtm-autoresearch-122.json) · [평가 명령](m4-evaluation-v1.1.md#3-전체-크기의-입력과-예측-인계)
+
+```sh
+node research/runtime/m4-gold-rehearsal.mjs --verify research/results/rtm-autoresearch-122.json
+```

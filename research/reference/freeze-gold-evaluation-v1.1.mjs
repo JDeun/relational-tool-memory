@@ -20,11 +20,14 @@ function goldCommitment(salt, labels) {
   return digest({version: "rtm/gold-labels/1", salt, labels: sorted});
 }
 
-function evaluateGoldHoldout(directory, holdoutId, plan, support, commitment, reveal) {
+function evaluateGoldHoldout(directory, holdoutId, plan, support, commitment, reveal, submissionDigest) {
   assert(typeof commitment === "string" && hex256.test(commitment) && typeof reveal === "function",
     "gold evaluation commitment and reader");
+  assert(submissionDigest === undefined || hex256.test(submissionDigest), "forecast submission digest");
   const score = sealDecision(plan, support);
-  const binding = digest({version: "rtm/gold-evaluation/1", plan: score.binding, commitment});
+  const identity = {version: "rtm/gold-evaluation/1", plan: score.binding, commitment};
+  if (submissionDigest !== undefined) identity.submissionDigest = submissionDigest;
+  const binding = digest(identity);
   return evaluateHoldout(directory, holdoutId, {binding, evaluate({salt, labels}) {
     assert.equal(goldCommitment(salt, labels), commitment, "gold label commitment mismatch");
     return {...score.evaluate(labels), binding};
