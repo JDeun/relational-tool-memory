@@ -34,3 +34,4 @@ run	commit	task	brier	candidate_limit	status	description
 061	7deb53a	shared_worker_settings	0.04977518734388004		keep	Shared settings lower Brier from 0.249980; invalidation after a known fault lowers 1.992153 to 0.024489
 062	e96e79a	partial_worker_dependence	0.202830307996		keep	Matched likelihood improves on calibrated majority; low noise shift fails; audited reversal lowers Brier from 0.332742 to 0.070387
 063	378a2f6	unlabeled_worker_calibration	0.0805543240201		discard	Improves the low shift but fails the matched and high error margins at 128 calibration triples
+064	7b5bdef	predictive_worker_calibration	0.08061628569		discard	Posterior integration improves on moment inversion at medium and high error but loses to posterior mean and fails the matched gate

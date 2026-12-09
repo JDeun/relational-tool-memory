@@ -1,0 +1,217 @@
+{
+  "run": "064",
+  "budgets": [
+    32,
+    128
+  ],
+  "gridWidths": [
+    20,
+    40
+  ],
+  "families": [
+    {
+      "family": "word",
+      "mask": 3,
+      "readerCalls": 560,
+      "conditions": [
+        {
+          "calibrationLocal": 0.0625,
+          "local": 0.0625,
+          "fixedGroup": 0.1035883759,
+          "momentGroup128": 0.08055432402,
+          "momentMajority128": 0.08054492815,
+          "oracle": 0.07986595566,
+          "priorOnly": 0.1129451086,
+          "calibrated": {
+            "32": {
+              "predictive": 0.08682893262,
+              "meanRates": 0.08445836261,
+              "predictiveP90": 0.09885019446
+            },
+            "128": {
+              "predictive": 0.08061628569,
+              "meanRates": 0.08052915938,
+              "predictiveP90": 0.08164774458
+            }
+          },
+          "refined128": 0.08061574758
+        },
+        {
+          "calibrationLocal": 0.25,
+          "local": 0.25,
+          "fixedGroup": 0.202830308,
+          "momentGroup128": 0.2351346561,
+          "momentMajority128": 0.2321363831,
+          "oracle": 0.202830308,
+          "priorOnly": 0.2477240384,
+          "calibrated": {
+            "32": {
+              "predictive": 0.2385724363,
+              "meanRates": 0.2281170089,
+              "predictiveP90": 0.2705535889
+            },
+            "128": {
+              "predictive": 0.2198660228,
+              "meanRates": 0.2162593394,
+              "predictiveP90": 0.248868907
+            }
+          },
+          "refined128": 0.2198853347
+        },
+        {
+          "calibrationLocal": 0.375,
+          "local": 0.375,
+          "fixedGroup": 0.3857756666,
+          "momentGroup128": 0.4251219631,
+          "momentMajority128": 0.4297622798,
+          "oracle": 0.3647112841,
+          "priorOnly": 0.3795259405,
+          "calibrated": {
+            "32": {
+              "predictive": 0.3855782335,
+              "meanRates": 0.3788360104,
+              "predictiveP90": 0.399171704
+            },
+            "128": {
+              "predictive": 0.3894591572,
+              "meanRates": 0.3843444119,
+              "predictiveP90": 0.4093944959
+            }
+          },
+          "refined128": 0.3895317502
+        },
+        {
+          "calibrationLocal": 0.25,
+          "local": 0.0625,
+          "fixedGroup": 0.1035883759,
+          "momentGroup128": 0.1595535488,
+          "momentMajority128": 0.1352713224,
+          "oracle": 0.07986595566,
+          "priorOnly": 0.1129451086,
+          "calibrated": {
+            "32": {
+              "predictive": 0.1278119661,
+              "meanRates": 0.1283788611,
+              "predictiveP90": 0.1667945183
+            },
+            "128": {
+              "predictive": 0.1199104904,
+              "meanRates": 0.1173560039,
+              "predictiveP90": 0.1489385595
+            }
+          },
+          "refined128": 0.1199432099
+        }
+      ],
+      "checks": {
+        "lowNoise": true,
+        "otherNoise": false,
+        "posteriorIntegration": false,
+        "gridResolution": true
+      },
+      "keep": false
+    },
+    {
+      "family": "plain_csv",
+      "mask": 1,
+      "readerCalls": 560,
+      "conditions": [
+        {
+          "calibrationLocal": 0.0625,
+          "local": 0.0625,
+          "fixedGroup": 0.1035883759,
+          "momentGroup128": 0.08055432402,
+          "momentMajority128": 0.08054492815,
+          "oracle": 0.07986595566,
+          "priorOnly": 0.1129451086,
+          "calibrated": {
+            "32": {
+              "predictive": 0.08682893262,
+              "meanRates": 0.08445836261,
+              "predictiveP90": 0.09885019446
+            },
+            "128": {
+              "predictive": 0.08061628569,
+              "meanRates": 0.08052915938,
+              "predictiveP90": 0.08164774458
+            }
+          },
+          "refined128": 0.08061574758
+        },
+        {
+          "calibrationLocal": 0.25,
+          "local": 0.25,
+          "fixedGroup": 0.202830308,
+          "momentGroup128": 0.2351346561,
+          "momentMajority128": 0.2321363831,
+          "oracle": 0.202830308,
+          "priorOnly": 0.2477240384,
+          "calibrated": {
+            "32": {
+              "predictive": 0.2385724363,
+              "meanRates": 0.2281170089,
+              "predictiveP90": 0.2705535889
+            },
+            "128": {
+              "predictive": 0.2198660228,
+              "meanRates": 0.2162593394,
+              "predictiveP90": 0.248868907
+            }
+          },
+          "refined128": 0.2198853347
+        },
+        {
+          "calibrationLocal": 0.375,
+          "local": 0.375,
+          "fixedGroup": 0.3857756666,
+          "momentGroup128": 0.4251219631,
+          "momentMajority128": 0.4297622798,
+          "oracle": 0.3647112841,
+          "priorOnly": 0.3795259405,
+          "calibrated": {
+            "32": {
+              "predictive": 0.3855782335,
+              "meanRates": 0.3788360104,
+              "predictiveP90": 0.399171704
+            },
+            "128": {
+              "predictive": 0.3894591572,
+              "meanRates": 0.3843444119,
+              "predictiveP90": 0.4093944959
+            }
+          },
+          "refined128": 0.3895317502
+        },
+        {
+          "calibrationLocal": 0.25,
+          "local": 0.0625,
+          "fixedGroup": 0.1035883759,
+          "momentGroup128": 0.1595535488,
+          "momentMajority128": 0.1352713224,
+          "oracle": 0.07986595566,
+          "priorOnly": 0.1129451086,
+          "calibrated": {
+            "32": {
+              "predictive": 0.1278119661,
+              "meanRates": 0.1283788611,
+              "predictiveP90": 0.1667945183
+            },
+            "128": {
+              "predictive": 0.1199104904,
+              "meanRates": 0.1173560039,
+              "predictiveP90": 0.1489385595
+            }
+          },
+          "refined128": 0.1199432099
+        }
+      ],
+      "checks": {
+        "lowNoise": true,
+        "otherNoise": false,
+        "posteriorIntegration": false,
+        "gridResolution": true
+      },
+      "keep": false
+    }
+  ]
+}
