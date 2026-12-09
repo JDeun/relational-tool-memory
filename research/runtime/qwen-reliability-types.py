@@ -8,6 +8,7 @@ from time import monotonic
 
 import torch
 
+import paired_question_evaluation as question
 from paired_reliability import generate_source
 from paired_type_evaluation import ARCHIVE, evaluate, evaluation_grid, histogram, read_fixture
 from qwen_bridge import MODEL, REVISION, fit_affine, fit_memory_bridge, load_checkpoint
@@ -43,7 +44,47 @@ def log_odds(model, bridge, prefix, ids, hists, typed):
     return result
 
 
+def question_transfer(model, tokenizer, prefix, ids, train, grid, physical, payload, computed_at):
+    data = (ARCHIVE / "rtm-autoresearch-084.json").read_bytes()
+    expected = json.loads(data)
+    fixture_hash = hashlib.sha256(payload).hexdigest()
+    assert (expected["model"], expected["revision"], expected["fixture_sha256"]) == (MODEL, REVISION, fixture_hash)
+    sampled = [histogram(codes, last) for codes, last, _ in train]
+    labels = torch.tensor([y for _, _, y in train])
+    bridge, adapter = fit_memory_bridge(model, prefix, ids, memory(sampled, True), labels, BATCH)
+    assert all(math.isclose(value, archived, rel_tol=0, abs_tol=1e-6)
+               for value, archived in zip(adapter["train_loss"], expected["adapter"]["typed"]["train_loss"], strict=True))
+    assert math.isclose(adapter["projection_norm"], expected["adapter"]["typed"]["projection_norm"], rel_tol=0, abs_tol=1e-6)
+    mapping = expected["adapter"]["typed"]["calibration"]
+    original = log_odds(model, bridge, prefix, ids, grid, True)
+    probabilities = [question.sigmoid(mapping["scale"] * value + mapping["bias"]) for value in original]
+    replay_error = max(abs(a - b) for a, b in zip(probabilities, expected["probabilities"]["typed"], strict=True))
+    assert replay_error <= 1e-6
+
+    def off(tokens):
+        with torch.no_grad():
+            logits = model(tokens, use_cache=False, logits_to_keep=1).logits[0, -1, ids].double()
+            return (logits[1] - logits[0]).item()
+
+    frozen = off(prefix)
+    readouts = {}
+    for key, prompt in question.QUESTIONS.items():
+        tokens = tokenizer(prompt, add_special_tokens=False, return_tensors="pt").input_ids
+        readouts[key] = {"active": log_odds(model, bridge, tokens, ids, grid, True), "off": off(tokens), "tokens": tokens.shape[-1]}
+    assert all(not p.requires_grad and p.grad is None for p in model.parameters())
+    analysis = question.evaluate(readouts, frozen, physical, expected)
+    seconds = monotonic() - computed_at
+    signal.alarm(0)
+    assert seconds <= MAX_SECONDS
+    return {"run": "085", "model": MODEL, "revision": REVISION, "device": "cpu",
+            "platform": f"{platform.system()} {platform.machine()}", "pytorch": torch.__version__, "compute_seconds": seconds,
+            "fixture_sha256": fixture_hash, "archive_sha256": hashlib.sha256(data).hexdigest(), "adapter": adapter,
+            "original_replay_error": replay_error, "original_off": frozen, "prompts": question.QUESTIONS,
+            "readouts": readouts, "eval_forwards_per_prompt": math.ceil(len(grid) / EVAL_BATCH), "analysis": analysis}
+
+
 def main():
+    assert sys.argv[1:] in ([], ["--question-polarity"])
     payload = sys.stdin.buffer.read()
     physical = read_fixture(payload)
     _, _, grid = evaluation_grid(physical)
@@ -61,6 +102,10 @@ def main():
     ids = [token[0] for token in tokens]
     computed_at = monotonic()
     signal.alarm(MAX_SECONDS)
+    if sys.argv[1:] == ["--question-polarity"]:
+        report = question_transfer(model, tokenizer, prefix, ids, train, grid, physical, payload, computed_at)
+        print(json.dumps(report, indent=2))
+        return
     adapter = {}
     estimates = {}
     for name, typed in [("typed", True), ("pooled", False)]:
