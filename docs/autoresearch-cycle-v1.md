@@ -1299,3 +1299,22 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_unlabeled_hazard.py --
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_paired_hazard_calibration.py --verify research/results/rtm-autoresearch-109.json
 ```
+
+## 동결 Qwen에 재보정한 단계별 기억 전달
+
+110은 실제 Qwen3-0.6B-Base 체크포인트를 Mac CPU에서 실행했다. 109의 상태 판독기가 계산한 요청별 단계 성공 확률 두 개를 어댑터와 짧은 텍스트, 직접 계산에 같은 정밀도로 보냈다. 120개 종단 라벨로 어댑터를 학습하고 별도 120개로 yes/no 로그 오즈를 보정했다. 두 평가용 보정법에 같은 어댑터 파라미터와 같은 응답 보정 계수를 적용했다. 평가 질의 11, bzip2/xz 압축과 탭/파이프 구분자는 어댑터와 응답 보정 학습에서 제외했다.
+
+| 조건 | Qwen 어댑터 · 동일 잡음 가정 | Qwen 어댑터 · 공동 보정 | Qwen 짧은 텍스트 · 공동 보정 | 직접 계산 · 공동 보정 |
+| --- | ---: | ---: | ---: | ---: |
+| 갱신율·잡음 유지 | 0.200474 | 0.202716 | 0.371224 | 0.173419 |
+| 현재 잡음 증가 | 0.297737 | 0.264775 | 0.365524 | 0.250755 |
+| 단계 간 갱신율 교환 · 현재 잡음 증가 | 0.316170 | 0.291936 | 0.392534 | 0.265226 |
+| 현재 두 관측이 같은 오류를 공유 | 0.323381 | 0.329726 | 0.392420 | 0.348741 |
+
+표는 분할당 새 평가 1,024건과 슬롯 초기화 seed 23의 Brier다. 현재 잡음이 증가한 두 독립 조건의 Brier가 각각 0.03296 및 0.02423 낮아져 보정 효과의 전달 기준을 통과했다. 종단 질의 라벨 없이 환경별 보정에 지원 6,144회를 사용했다. 주 조건의 직접 계산은 공동 보정 어댑터보다 Brier가 0.01402~0.02930 낮았다. 세 조건 중 두 조건에서 사전 허용 격차 0.02를 넘어 어댑터 사용 기준은 탈락했다.
+
+어댑터 질의는 19개 입력 토큰, 짧은 텍스트 질의는 39개를 사용했다. 학습 순전파·역전파는 각 20회였고, 응답 보정과 평가에 중복을 제거한 순전파 배치를 각각의 판독기에 114회와 61회 사용했다. 네 조건 모두에서 잘못 기록한 지원을 물리적으로 다시 읽은 후 동일한 단계별 입력과 예측 확률을 복원했다. 이 수치는 yes/no 토큰 두 개로 제한하고 별도로 보정한 점수다. 공동 보정 어댑터가 원래 어휘 분포에서 두 답 토큰에 준 확률 질량은 0.121~0.124%였다. GitHub 검증은 디코더 호출과 입력 재구성 후 보관된 Qwen 출력으로 판정을 재계산한다. [110 사전 등록](../research-history/autoresearch-program.md#실행-110--동결-qwen에-재보정한-단계별-기억-전달) · [전체 결과](../research/results/rtm-autoresearch-110.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_stage_calibration.py --verify research/results/rtm-autoresearch-110.json
+```
