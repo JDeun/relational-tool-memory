@@ -76,7 +76,7 @@ def experiment():
     results = []
     for held, (mask, rates) in enumerate(worlds):
         counts, digest = training_counts(held, mask, rates)
-        noise_conditions = [rates, tuple(rate + 1 for rate in rates)]
+        noise_conditions = [list(rates), [rate + 1 for rate in rates]]
         distributions = [exact_distribution(held, mask, condition, patterns) for condition in noise_conditions]
         rows = []
         for seed in (11, 23, 47):
