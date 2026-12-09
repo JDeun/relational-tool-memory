@@ -93,3 +93,4 @@ run	commit	task	brier	candidate_limit	status	description
 120	347c260	qwen_unseen_route_fees			keep	Three live comparisons match direct choice on all 72 fresh physical cases under both fee schedules and recover all 8 price-induced switches and every corrected trace
 121	23fd0f1	qwen_prose_fee_grounding			discard	Frozen Qwen recovers 0 of 72 fee vectors and falsely resolves 2 incomplete requests; bounded grammar matches 72 fee vectors and decisions and abstains on all 24 ambiguous requests
 122	958daf8	m4_gold_handoff_rehearsal	0.6516597913		discard	Full-size public handoff scores 262144 queries once; the analytic positive control accepts all, with 8.503 percent error above the prespecified two-comparison certificate boundary
+123	0c9b1e2	m4_selective_confidence	0.6522395147		keep	Fresh public reset cohort preserves exact Brier gain; the predeclared 90 percent action threshold certifies with 82.91 percent coverage and 5.69 percent conditional error

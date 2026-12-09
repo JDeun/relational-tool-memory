@@ -1,0 +1,67 @@
+{
+  "run": "123",
+  "groups": 16384,
+  "queries": 262144,
+  "contexts": 128,
+  "publicDigest": "41ae8b8230375978d6dae0e9c9260caf1f8700ce1dd747a17126955720a108bc",
+  "commitment": "c197c64cb5100f7f1b08f63dabff7d7baa1e17b2184aa7d276a0d12f9ad60a43",
+  "receipt": {
+    "binding": "9369ea14cc47b2637dab11851f8817ee02705cee9f1adfc6e6929b9b605f1985",
+    "groups": 16384,
+    "results": [
+      {
+        "id": "analytic",
+        "gain": "12076988528690850361245308656140196522229760000000",
+        "gainDenominator": "18516186549441702011780968833504547952394240000000",
+        "accepted": "4311135632321634798259699911229440000000",
+        "possibleErrors": "364304643734698692516513337835520000000",
+        "totalWeight": "4311135632321634798259699911229440000000",
+        "logCap": 7,
+        "passesGain": true,
+        "passesCoverage": true,
+        "passesRisk": false,
+        "certified": false
+      },
+      {
+        "id": "analytic-selective",
+        "gain": "12076988528690850361245308656140196522229760000000",
+        "gainDenominator": "18516186549441702011780968833504547952394240000000",
+        "accepted": "3574550191357684828093479439564800000000",
+        "possibleErrors": "203252125853969896208540463267840000000",
+        "totalWeight": "4311135632321634798259699911229440000000",
+        "logCap": 7,
+        "passesGain": true,
+        "passesCoverage": true,
+        "passesRisk": true,
+        "certified": true
+      }
+    ],
+    "selected": "analytic-selective"
+  },
+  "passesRegisteredSelectivePolicy": true,
+  "population": {
+    "states": 2048,
+    "unitsPerState": 16384,
+    "policies": [
+      {
+        "percent": 60,
+        "acceptedStates": 2048,
+        "errorMassUnits": 2837504
+      },
+      {
+        "percent": 90,
+        "acceptedStates": 1694,
+        "errorMassUnits": 1572864
+      }
+    ]
+  },
+  "checks": {
+    "privateLabelsAbsentFromPublicHandoff": true,
+    "missingSubmissionRejected": true,
+    "alteredManifestRejected": true,
+    "mismatchedSubmissionRejected": true,
+    "missingGroupsRejected": true,
+    "missingQueriesRejected": true,
+    "reopenRejectedInNewProcess": true
+  }
+}
