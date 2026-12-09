@@ -1,28 +1,11 @@
 import assert from "node:assert/strict";
-import {counts, grid, gridWidth, posteriorMean, sampleRecords, score, seeds, traceLog} from "./audit-calibration.mjs";
+import {grid, gridWidth, posteriorMean, sampleRecords, score, seeds} from "./audit-calibration.mjs";
 import {testCells} from "./calibration-fixtures.mjs";
 import {physicalOutcomes} from "./partial-dependence-model.mjs";
+import {auditsPerRevision, current, paired, previous, revisionLogs, shareSetting} from "./revision-fixtures.mjs";
 import {workerFixtures} from "./worker-fixtures.mjs";
 
-const previous = {count: 96, settingRate: 1 / 8, localRate: 1 / 4};
-const current = [
-  {count: 32, settingRate: 1 / 8, localRate: 1 / 16},
-  {count: 32, settingRate: 1 / 8, localRate: 3 / 8},
-  {count: 32, settingRate: 1 / 8, localRate: 1 / 4},
-  {count: 32, settingRate: 3 / 8, localRate: 1 / 16},
-];
-const auditsPerRevision = 16;
 const policies = ["pooled", "currentOnly", "sharedSetting"];
-
-function shareSetting(oldLogs, newLogs, width) {
-  const bySetting = Array.from({length: width}, (_, i) => {
-    const logs = oldLogs.slice(i * width, (i + 1) * width);
-    const largest = Math.max(...logs);
-    const sum = logs.reduce((total, log) => total + Math.exp(log - largest), 0);
-    return largest + Math.log(sum / width);
-  });
-  return newLogs.map((log, i) => log + bySetting[Math.floor(i / width)]);
-}
 
 const hand = shareSetting([1, 3, 2, 8].map(Math.log), [2, 1, 5, 4].map(Math.log), 2);
 [4, 2, 25, 20].forEach((mass, i) => assert(Math.abs(Math.exp(hand[i]) - mass) < 1e-12));
@@ -30,23 +13,12 @@ const noHistory = grid.map(() => 0);
 assert.deepEqual(shareSetting(noHistory, grid.map(p => p.setting), gridWidth), grid.map(p => p.setting));
 
 function fit(oldRecords, newRecords) {
-  const oldCounts = counts(oldRecords, auditsPerRevision);
-  const newCounts = counts(newRecords, auditsPerRevision);
-  assert.equal(oldCounts.audits + newCounts.audits, 32);
-  const oldLogs = grid.map(p => traceLog(oldCounts, p));
-  const newLogs = grid.map(p => traceLog(newCounts, p));
+  const {oldLogs, newLogs} = revisionLogs(oldRecords, newRecords);
   return {
     pooled: posteriorMean(oldLogs.map((log, i) => log + newLogs[i])),
     currentOnly: posteriorMean(newLogs),
     sharedSetting: posteriorMean(shareSetting(oldLogs, newLogs, gridWidth)),
   };
-}
-
-function paired(runs, baseline) {
-  const deltas = runs.map(row => row[baseline] - row.sharedSetting);
-  const gain = deltas.reduce((sum, delta) => sum + delta, 0) / deltas.length;
-  const variance = deltas.reduce((sum, delta) => sum + (delta - gain) ** 2, 0) / (deltas.length - 1);
-  return {gain, standardError: Math.sqrt(variance / deltas.length)};
 }
 
 function evaluate({family, mask, readerCalls, cases, calibration, auditLabels}) {
@@ -67,8 +39,8 @@ function evaluate({family, mask, readerCalls, cases, calibration, auditLabels}) 
       ["setting", "local"].map(rate => [rate, runs.reduce((sum, row) => sum + row.mean[policy][rate], 0) / runs.length]),
     )]));
     const scored = runs.map(row => row.scores);
-    return {phase, fixed, oracle, brier, meanRates, versusCurrent: paired(scored, "currentOnly"),
-      versusPooled: paired(scored, "pooled")};
+    return {phase, fixed, oracle, brier, meanRates, versusCurrent: paired(scored, "currentOnly", "sharedSetting"),
+      versusPooled: paired(scored, "pooled", "sharedSetting")};
   });
   const shifts = conditions.slice(0, 2);
   const passes = (comparison, threshold) =>
