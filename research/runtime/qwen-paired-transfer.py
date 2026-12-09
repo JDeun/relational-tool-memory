@@ -4,13 +4,13 @@ import math
 import platform
 import signal
 import sys
-from pathlib import Path
 from statistics import mean
 from time import monotonic
 
 import torch
 from torch.nn.functional import binary_cross_entropy_with_logits, cross_entropy
 
+from paired_exchangeability import SOURCE, STATES, evaluate
 from qwen_bridge import MODEL, REVISION, QwenBridge, load_checkpoint
 
 
@@ -88,7 +88,53 @@ def roc_auc(logits, rows):
     return mean(float(p > n) + 0.5 * (p == n) for p in positive for n in negative)
 
 
+def fit_bridge(model, prefix, answer_ids, train, corrected):
+    bridge = QwenBridge()
+    parameters = sum(p.numel() for p in bridge.parameters() if p.requires_grad)
+    assert parameters == 66625
+    optimizer = torch.optim.Adam(bridge.parameters(), lr=0.002)
+    memory = features(train, corrected)
+    labels = torch.tensor([row["target"] for row in train])
+    trajectory = []
+    for start in range(0, len(train), BATCH):
+        stop = start + BATCH
+        optimizer.zero_grad(set_to_none=True)
+        logits = bridge.logits(model, prefix.repeat(BATCH, 1), memory[start:stop])[:, answer_ids]
+        loss = cross_entropy(logits, labels[start:stop])
+        loss.backward()
+        assert all(p.grad is not None and torch.isfinite(p.grad).all().item() for p in bridge.parameters())
+        optimizer.step()
+        bridge.project()
+        trajectory.append(loss.item())
+    return bridge, {"parameters": parameters, "training_forwards": STEPS, "backwards": STEPS,
+                    "train_loss": trajectory, "projection_norm": bridge.projection.double().norm().item()}
+
+
+def exchangeability(model, prefix, answer_ids, payload, train, calibration, computed_at):
+    source = json.loads(SOURCE.read_text())
+    data_hash = hashlib.sha256(payload).hexdigest()
+    assert source["dataset_sha256"] == data_hash and (source["model"], source["revision"]) == (MODEL, REVISION)
+    bridge, adapter = fit_bridge(model, prefix, answer_ids, train, True)
+    mapping = source["maps"]["corrected"]
+    probabilities = []
+    with torch.no_grad():
+        for batch in features([{"bits": bits} for bits in STATES], True).split(EVAL_BATCH):
+            logits = bridge.logits(model, prefix.repeat(len(batch), 1), batch)[:, answer_ids].double()
+            odds = logits[:, 1] - logits[:, 0]
+            probabilities.extend((mapping["scale"] * odds + mapping["bias"]).sigmoid().tolist())
+    assert all(not p.requires_grad and p.grad is None for p in model.parameters())
+    analysis = evaluate(probabilities, [*train, *calibration], source["direct_errors"])
+    seconds = monotonic() - computed_at
+    signal.alarm(0)
+    assert seconds <= MAX_SECONDS
+    return {"run": "081", "model": MODEL, "revision": REVISION, "dataset_sha256": data_hash,
+            "platform": f"{platform.system()} {platform.machine()}", "pytorch": torch.__version__, "device": "cpu",
+            "compute_seconds": seconds, "adapter": adapter, "evaluation_rows": len(STATES),
+            "evaluation_forwards": math.ceil(len(STATES) / EVAL_BATCH), "probabilities": probabilities, "analysis": analysis}
+
+
 def main():
+    assert sys.argv[1:] in ([], ["--exchangeability"])
     payload = sys.stdin.buffer.read()
     data = json.loads(payload)
     train, holdout = data["train"], data["holdout"]
@@ -96,8 +142,7 @@ def main():
     new_csv = data["run"] == "080"
     source = None
     if new_csv:
-        path = Path(__file__).resolve().parents[1] / "results" / "rtm-autoresearch-079.json"
-        source = json.loads(path.read_text())
+        source = json.loads(SOURCE.read_text())
         assert (source["model"], source["revision"]) == (MODEL, REVISION)
     evaluation = [case["rows"] for case in holdout]
     if calibration is not None:
@@ -125,6 +170,9 @@ def main():
 
     computed_at = monotonic()
     signal.alarm(MAX_SECONDS)
+    if sys.argv[1:] == ["--exchangeability"]:
+        print(json.dumps(exchangeability(model, prefix, answer_ids, payload, train, calibration, computed_at), indent=2))
+        return
     with torch.no_grad():
         off = model(prefix, use_cache=False, logits_to_keep=1).logits[0, -1, answer_ids].softmax(dim=-1)[1].item()
 
@@ -132,24 +180,7 @@ def main():
     predictions = {}
     odds = {}
     for name, corrected in [("raw", False), ("corrected", True)]:
-        bridge = QwenBridge()
-        parameters = sum(p.numel() for p in bridge.parameters() if p.requires_grad)
-        assert parameters == 66625
-        optimizer = torch.optim.Adam(bridge.parameters(), lr=0.002)
-        memory = features(train, corrected)
-        labels = torch.tensor([row["target"] for row in train])
-        trajectory = []
-        for start in range(0, len(train), BATCH):
-            stop = start + BATCH
-            optimizer.zero_grad(set_to_none=True)
-            logits = bridge.logits(model, prefix.repeat(BATCH, 1), memory[start:stop])[:, answer_ids]
-            loss = cross_entropy(logits, labels[start:stop])
-            loss.backward()
-            assert all(p.grad is not None and torch.isfinite(p.grad).all().item() for p in bridge.parameters())
-            optimizer.step()
-            bridge.project()
-            trajectory.append(loss.item())
-
+        bridge, options[name] = fit_bridge(model, prefix, answer_ids, train, corrected)
         values = []
         log_odds = []
         with torch.no_grad():
@@ -164,9 +195,7 @@ def main():
                 log_odds.append(differences)
         predictions[name] = values
         odds[name] = log_odds
-        options[name] = {"parameters": parameters, "training_forwards": STEPS, "backwards": STEPS,
-                         "eval_forwards": sum(math.ceil(len(rows) / EVAL_BATCH) for rows in evaluation),
-                         "train_loss": trajectory, "projection_norm": bridge.projection.double().norm().item()}
+        options[name]["eval_forwards"] = sum(math.ceil(len(rows) / EVAL_BATCH) for rows in evaluation)
     assert all(not p.requires_grad and p.grad is None for p in model.parameters())
 
     if source is not None:
@@ -191,9 +220,9 @@ def main():
         if maps is not None:
             entry["auc"] = {}
             for name, mapping in maps.items():
-                source = odds[name][i]
-                mapped = [mapping["scale"] * value + mapping["bias"] for value in source]
-                entry["auc"][name] = roc_auc(source, rows)
+                original_odds = odds[name][i]
+                mapped = [mapping["scale"] * value + mapping["bias"] for value in original_odds]
+                entry["auc"][name] = roc_auc(original_odds, rows)
                 assert entry["auc"][name] == roc_auc(mapped, rows)
                 probability[f"{name}_calibrated"] = torch.tensor(mapped, dtype=torch.float64).sigmoid().tolist()
         entry["scores"] = {name: metrics(values, rows) for name, values in probability.items()}
