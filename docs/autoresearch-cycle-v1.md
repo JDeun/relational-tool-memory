@@ -905,3 +905,20 @@ node research/reference/freeze-unit-separation-v1.mjs
 ```sh
 node research/reference/m4-pilot-cohort.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/m4-observed-controls.py
 ```
+
+## M4 공개 관측으로 비교한 Track A/B
+
+089는 088의 자료에서 독립 지원 reset 8개, 훈련 질의 32개, 평가 질의 256개를 사전 선택했다. 지원에서는 6건, 훈련에서는 26건의 라벨이 관측됐다. A와 B는 같은 근거를 쓰고 초기화 11·23·47마다 산술 비용 상한 1,106,714,112를 적용했다. A는 초기화마다 31회, 활성 슬롯 B는 64회 업데이트를 수락했다. 단위 교호항 대조는 같은 지원과 훈련 라벨에 088의 128회 고정 업데이트를 사용했다.
+
+| 평가 자료 | Track A Brier 중앙값 | Track B Brier 중앙값 | 단위 교호항 Brier |
+| --- | ---: | ---: | ---: |
+| 학습 family의 별도 reset | 0.269900 | 0.284014 | 0.188875 |
+| 공개 탐색 family | 0.499415 | 0.523338 | 0.341349 |
+
+B는 학습 family의 별도 reset에서는 A와의 격차가 사전 허용치인 0.02 이내였다. 탐색 격차는 0.023923이었고, 단위 교호항과의 차이는 두 평가 모두 0.02를 넘었다. 이번 파일럿의 B는 채택 기준을 통과하지 못했다. B는 네 활성 슬롯으로 평가 256건의 순전파에 37,009,152 산술 단위를 사용했고, A는 77,723,136 단위를 사용했다. 구조 재생의 실행 시간과 하드웨어 처리량은 이 두 수치에 들어가지 않는다.
+
+지원 하나의 라벨을 바꾼 뒤 새 리비전으로 정정하자, 모든 초기화에서 A와 B의 예측이 깨끗한 뷰의 값과 정확히 일치했다. B의 정정에 따른 Brier 변화량은 탐색에서 −0.000220부터 +0.000148까지였다. 이 파일럿은 계산 및 정정 재현을 검증하며, 전체 M4 규모의 학습과 최종 라벨을 이용한 확인 평가는 별도로 진행한다. [089 사전 등록](../research-history/autoresearch-program.md#실행-089--m4-공개-관측의-동일-비용-track-ab-파일럿) · [전체 결과](../research/results/rtm-autoresearch-089.json)
+
+```sh
+node research/reference/m4-pilot-cohort.mjs | node research/reference/m4-ab-observed-pilot.mjs
+```
