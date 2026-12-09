@@ -1044,3 +1044,23 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/two_mode_query_completion.py -
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_channel_interaction.py
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_channel_interaction.py --verify research/results/rtm-autoresearch-096.json
 ```
+
+## 실제 디코더 호출의 어댑터·텍스트·직접 판독 비교
+
+097은 096에서 학습한 동결 Qwen 어댑터의 동일 관계 표현을 압축과 CSV에 적용했다. 실제 데이터를 생성해 zlib/gzip 또는 두 CSV 구분자로 복원했고, 예상 내용과 디코더 출력이 일치하는지로 관측과 목표를 정했다. 도구별 256개 에피소드에서 네 지원과 질의를 실행하고 첫 지원을 다시 읽어 기록의 잘못된 결과를 정정했다. 각 도구의 실호출 1,536번은 세 판독 방식에서 공유했다. 텍스트는 부호를 적용한 두 채널 차이와 교호항을 같은 모델에 적어 줬고, 직접 판독은 그 교호항을 사용했다. 세 방식 모두 096의 동일한 120건으로 보정했으며 보류 도구에서는 재보정하지 않았다.
+
+| 도구 | 어댑터 Brier | 텍스트 Brier | 직접 Brier | 어댑터−텍스트 상한 | 어댑터−직접 상한 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 압축 | 0.311003 | 0.452151 | 0.287370 | −0.101225 | 0.040186 |
+| CSV | 0.398892 | 0.476421 | 0.400806 | −0.038408 | 0.017573 |
+
+상한은 에피소드 단위 짝 부트스트랩의 단측 95% 값이다. 양쪽 대조에 대한 허용 상한은 0.02였다. CSV는 전체 기준을 통과했다. 압축에서 직접 판독 대비 관측 차이 0.023633과 상한 0.040186이 모두 허용치를 초과해 전체 채택 판정은 기각됐다.
+
+두 도구에서 어댑터는 질문을 포함한 입력을 텍스트 45개에서 8개로 줄였다. 이 값은 텍스트 토큰만 세며 호스트의 관계 계산과 64차원 벡터 전달의 비용은 포함하지 않는다. 첫 지원의 잘못 기록된 결과를 정정하자 후보 Brier는 압축에서 0.590995에서 0.311003으로, CSV에서는 0.578291에서 0.398892로 낮아졌다. 원래 확률과 정정 확률은 평가 사례 전체에서 일치했다. 출력은 보정한 yes/no 확률을 측정했고 원래 단어 집합에서 두 답의 질량은 약 5.3%였다. 인코딩과 옵션의 관계는 실험에서 구성했다.
+
+로컬의 두 체크포인트 실행은 결과 JSON이 바이트 단위로 일치했다. GitHub CI는 두 디코더를 다시 실행해 에피소드 해시를 확인하고, 저장된 Qwen 로짓과 부트스트랩으로 표를 재현한다. [097 사전 등록](../research-history/autoresearch-program.md#실행-097--실제-디코더-호출의-어댑터텍스트직접-판독-비교) · [전체 결과](../research/results/rtm-autoresearch-097.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_physical_readout.py
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_physical_readout.py --verify research/results/rtm-autoresearch-097.json
+```
