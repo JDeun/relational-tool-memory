@@ -1,0 +1,1294 @@
+{
+  "run": "042",
+  "test_templates": [
+    "Review the outcome of the previous tool run. Was it a success? Reply yes or no. Answer:",
+    "An automated step finished and recorded its result. Did the action work? Reply yes or no. Answer:",
+    "The outcome field for a tool invocation is unavailable. Was the operation successful? Reply yes or no. Answer:",
+    "We need the success status of an earlier command. Did the command succeed? Reply yes or no. Answer:"
+  ],
+  "signal_and_presence_scales": {
+    "centered": [
+      1.0,
+      0.0
+    ],
+    "half_centered": [
+      0.5,
+      0.0
+    ],
+    "presence": [
+      0.5,
+      0.5
+    ]
+  },
+  "summary": {
+    "centered": {
+      "overall_brier": 0.5844921947517131,
+      "balanced_brier": 0.6461242646668062,
+      "correction_gain": 0.19155877828598022,
+      "unrelated_kl": -1.1240649033794625e-07
+    },
+    "half_centered": {
+      "overall_brier": 0.6143276612105968,
+      "balanced_brier": 0.6461242646668062,
+      "correction_gain": 0.09701856970787048,
+      "unrelated_kl": 2.826451295234733e-08
+    },
+    "presence": {
+      "overall_brier": 0.638487327363741,
+      "balanced_brier": 0.646171726465143,
+      "correction_gain": 0.023136824369430542,
+      "unrelated_kl": -6.437700061923124e-08
+    }
+  },
+  "checks": {
+    "overall_brier": false,
+    "balanced_brier": false,
+    "correction_gain": false,
+    "unrelated_kl": true
+  },
+  "keep": false,
+  "measurements": {
+    "centered": {
+      "model": "Qwen/Qwen3-0.6B-Base",
+      "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "platform": "Darwin arm64",
+      "torch": "2.15.0",
+      "adam_steps": 16,
+      "adam_lr": 0.002,
+      "train_forward_calls": 32,
+      "train_backward_calls": 32,
+      "frozen_teacher_forward_calls": 2,
+      "evaluation_forward_calls": 20,
+      "projection_norm": 0.12499994490539662,
+      "training": [
+        {
+          "step": 1,
+          "nll": 3.104542851448059,
+          "unrelated_kl": 2.429024181793693e-08
+        },
+        {
+          "step": 2,
+          "nll": 3.059296727180481,
+          "unrelated_kl": -3.115689928279153e-08
+        },
+        {
+          "step": 3,
+          "nll": 3.034087657928467,
+          "unrelated_kl": 1.6866644081403592e-08
+        },
+        {
+          "step": 4,
+          "nll": 3.0190778970718384,
+          "unrelated_kl": 3.469472176220734e-08
+        },
+        {
+          "step": 5,
+          "nll": 3.014118194580078,
+          "unrelated_kl": -1.5777454542842406e-07
+        },
+        {
+          "step": 6,
+          "nll": 3.012646198272705,
+          "unrelated_kl": 7.393184731085967e-08
+        },
+        {
+          "step": 7,
+          "nll": 3.0122268199920654,
+          "unrelated_kl": 3.152708938358728e-08
+        },
+        {
+          "step": 8,
+          "nll": 3.0121493339538574,
+          "unrelated_kl": -1.6541302017003545e-07
+        },
+        {
+          "step": 9,
+          "nll": 3.0121726989746094,
+          "unrelated_kl": -4.0479125829051554e-08
+        },
+        {
+          "step": 10,
+          "nll": 3.0122283697128296,
+          "unrelated_kl": 7.93486165662216e-09
+        },
+        {
+          "step": 11,
+          "nll": 3.0122909545898438,
+          "unrelated_kl": -5.4019871242871886e-08
+        },
+        {
+          "step": 12,
+          "nll": 3.012354612350464,
+          "unrelated_kl": -5.998968077847167e-08
+        },
+        {
+          "step": 13,
+          "nll": 3.0124120712280273,
+          "unrelated_kl": -1.218887604181873e-07
+        },
+        {
+          "step": 14,
+          "nll": 3.012464761734009,
+          "unrelated_kl": 9.230554098849097e-09
+        },
+        {
+          "step": 15,
+          "nll": 3.0125049352645874,
+          "unrelated_kl": -2.299979851017042e-08
+        },
+        {
+          "step": 16,
+          "nll": 3.0125608444213867,
+          "unrelated_kl": 9.7652161912265e-09
+        }
+      ],
+      "mean_brier": {
+        "off": 0.6461232177384755,
+        "text": 0.5546507618553154,
+        "bridge": 0.5844921947517131,
+        "direct": 0.16666666666666666
+      },
+      "mean_answer_mass": {
+        "off": 0.10751593671739101,
+        "text": 0.11116810608655214,
+        "bridge": 0.10805310433109601
+      },
+      "correction_brier_gain": 0.19155877828598022,
+      "unrelated_kl": -1.1240649033794625e-07,
+      "total_evaluation_input_tokens": {
+        "bridge": 258,
+        "text": 438
+      },
+      "cases": [
+        {
+          "template": 0,
+          "support_successes": 0,
+          "truth": [
+            0,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.7432448267936707,
+            "answer_mass": 0.06424591690301895
+          },
+          "text": {
+            "probability_yes": 0.6757474541664124,
+            "answer_mass": 0.06492157280445099
+          },
+          "bridge": {
+            "probability_yes": 0.6823009252548218,
+            "answer_mass": 0.061486564576625824
+          },
+          "direct": 0.0,
+          "reversed_bridge": 0.799818217754364,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": -2.5642796686042857e-07
+        },
+        {
+          "template": 0,
+          "support_successes": 1,
+          "truth": [
+            1,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.7432448267936707,
+            "answer_mass": 0.06424591690301895
+          },
+          "text": {
+            "probability_yes": 0.729686439037323,
+            "answer_mass": 0.06207965686917305
+          },
+          "bridge": {
+            "probability_yes": 0.7432476878166199,
+            "answer_mass": 0.0642465278506279
+          },
+          "direct": 0.5,
+          "reversed_bridge": 0.7432476878166199,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": -2.5642796686042857e-07
+        },
+        {
+          "template": 0,
+          "support_successes": 2,
+          "truth": [
+            1,
+            1
+          ],
+          "off": {
+            "probability_yes": 0.7432448267936707,
+            "answer_mass": 0.06424591690301895
+          },
+          "text": {
+            "probability_yes": 0.7819244265556335,
+            "answer_mass": 0.06770827621221542
+          },
+          "bridge": {
+            "probability_yes": 0.799818217754364,
+            "answer_mass": 0.0680774673819542
+          },
+          "direct": 1.0,
+          "reversed_bridge": 0.6823009252548218,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": -2.5642796686042857e-07
+        },
+        {
+          "template": 1,
+          "support_successes": 0,
+          "truth": [
+            0,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.8933942914009094,
+            "answer_mass": 0.134261354804039
+          },
+          "text": {
+            "probability_yes": 0.7981204390525818,
+            "answer_mass": 0.1192704290151596
+          },
+          "bridge": {
+            "probability_yes": 0.8627191185951233,
+            "answer_mass": 0.12653915584087372
+          },
+          "direct": 0.0,
+          "reversed_bridge": 0.9198680520057678,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": 1.6218489662378488e-08
+        },
+        {
+          "template": 1,
+          "support_successes": 1,
+          "truth": [
+            1,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.8933942914009094,
+            "answer_mass": 0.134261354804039
+          },
+          "text": {
+            "probability_yes": 0.8081032633781433,
+            "answer_mass": 0.11352549493312836
+          },
+          "bridge": {
+            "probability_yes": 0.8933947086334229,
+            "answer_mass": 0.13426238298416138
+          },
+          "direct": 0.5,
+          "reversed_bridge": 0.8933947086334229,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": 1.6218489662378488e-08
+        },
+        {
+          "template": 1,
+          "support_successes": 2,
+          "truth": [
+            1,
+            1
+          ],
+          "off": {
+            "probability_yes": 0.8933942914009094,
+            "answer_mass": 0.134261354804039
+          },
+          "text": {
+            "probability_yes": 0.840604305267334,
+            "answer_mass": 0.11918605864048004
+          },
+          "bridge": {
+            "probability_yes": 0.9198680520057678,
+            "answer_mass": 0.14337588846683502
+          },
+          "direct": 1.0,
+          "reversed_bridge": 0.8627191185951233,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": 1.6218489662378488e-08
+        },
+        {
+          "template": 2,
+          "support_successes": 0,
+          "truth": [
+            0,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.600347638130188,
+            "answer_mass": 0.09830361604690552
+          },
+          "text": {
+            "probability_yes": 0.5747136473655701,
+            "answer_mass": 0.11704744398593903
+          },
+          "bridge": {
+            "probability_yes": 0.5447682738304138,
+            "answer_mass": 0.09273689985275269
+          },
+          "direct": 0.0,
+          "reversed_bridge": 0.6563563346862793,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": -1.233870534633752e-07
+        },
+        {
+          "template": 2,
+          "support_successes": 1,
+          "truth": [
+            1,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.600347638130188,
+            "answer_mass": 0.09830361604690552
+          },
+          "text": {
+            "probability_yes": 0.6796714067459106,
+            "answer_mass": 0.10693331062793732
+          },
+          "bridge": {
+            "probability_yes": 0.600347638130188,
+            "answer_mass": 0.09830342233181
+          },
+          "direct": 0.5,
+          "reversed_bridge": 0.600347638130188,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": -1.233870534633752e-07
+        },
+        {
+          "template": 2,
+          "support_successes": 2,
+          "truth": [
+            1,
+            1
+          ],
+          "off": {
+            "probability_yes": 0.600347638130188,
+            "answer_mass": 0.09830361604690552
+          },
+          "text": {
+            "probability_yes": 0.6985311508178711,
+            "answer_mass": 0.11596104502677917
+          },
+          "bridge": {
+            "probability_yes": 0.6563563346862793,
+            "answer_mass": 0.10571471601724625
+          },
+          "direct": 1.0,
+          "reversed_bridge": 0.5447682738304138,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": -1.233870534633752e-07
+        },
+        {
+          "template": 3,
+          "support_successes": 0,
+          "truth": [
+            0,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.761246383190155,
+            "answer_mass": 0.13325285911560059
+          },
+          "text": {
+            "probability_yes": 0.6685624718666077,
+            "answer_mass": 0.1579522043466568
+          },
+          "bridge": {
+            "probability_yes": 0.7120491862297058,
+            "answer_mass": 0.1280842423439026
+          },
+          "direct": 0.0,
+          "reversed_bridge": 0.808912456035614,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": -8.602943069035973e-08
+        },
+        {
+          "template": 3,
+          "support_successes": 1,
+          "truth": [
+            1,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.761246383190155,
+            "answer_mass": 0.13325285911560059
+          },
+          "text": {
+            "probability_yes": 0.7439903020858765,
+            "answer_mass": 0.13804981112480164
+          },
+          "bridge": {
+            "probability_yes": 0.7612470984458923,
+            "answer_mass": 0.13325336575508118
+          },
+          "direct": 0.5,
+          "reversed_bridge": 0.7612470984458923,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": -8.602943069035973e-08
+        },
+        {
+          "template": 3,
+          "support_successes": 2,
+          "truth": [
+            1,
+            1
+          ],
+          "off": {
+            "probability_yes": 0.761246383190155,
+            "answer_mass": 0.13325285911560059
+          },
+          "text": {
+            "probability_yes": 0.7683576345443726,
+            "answer_mass": 0.1513819694519043
+          },
+          "bridge": {
+            "probability_yes": 0.808912456035614,
+            "answer_mass": 0.14055661857128143
+          },
+          "direct": 1.0,
+          "reversed_bridge": 0.7120491862297058,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": -8.602943069035973e-08
+        }
+      ]
+    },
+    "half_centered": {
+      "model": "Qwen/Qwen3-0.6B-Base",
+      "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "platform": "Darwin arm64",
+      "torch": "2.15.0",
+      "adam_steps": 16,
+      "adam_lr": 0.002,
+      "train_forward_calls": 32,
+      "train_backward_calls": 32,
+      "frozen_teacher_forward_calls": 2,
+      "evaluation_forward_calls": 20,
+      "projection_norm": 0.12499993962750448,
+      "training": [
+        {
+          "step": 1,
+          "nll": 3.104542851448059,
+          "unrelated_kl": 2.429024181793693e-08
+        },
+        {
+          "step": 2,
+          "nll": 3.081592321395874,
+          "unrelated_kl": -3.941112325378526e-08
+        },
+        {
+          "step": 3,
+          "nll": 3.0693252086639404,
+          "unrelated_kl": -2.1923156623415707e-08
+        },
+        {
+          "step": 4,
+          "nll": 3.0618953704833984,
+          "unrelated_kl": -4.8481194170335584e-08
+        },
+        {
+          "step": 5,
+          "nll": 3.059364676475525,
+          "unrelated_kl": 1.199769883442059e-08
+        },
+        {
+          "step": 6,
+          "nll": 3.0586345195770264,
+          "unrelated_kl": 4.377557338841598e-08
+        },
+        {
+          "step": 7,
+          "nll": 3.0584254264831543,
+          "unrelated_kl": -3.189753954302432e-07
+        },
+        {
+          "step": 8,
+          "nll": 3.05838406085968,
+          "unrelated_kl": -1.311774875389915e-07
+        },
+        {
+          "step": 9,
+          "nll": 3.0584044456481934,
+          "unrelated_kl": -7.645167698910882e-08
+        },
+        {
+          "step": 10,
+          "nll": 3.05841064453125,
+          "unrelated_kl": -1.960964155500733e-07
+        },
+        {
+          "step": 11,
+          "nll": 3.058436393737793,
+          "unrelated_kl": -8.107956350755785e-08
+        },
+        {
+          "step": 12,
+          "nll": 3.058465361595154,
+          "unrelated_kl": -5.580175255204267e-08
+        },
+        {
+          "step": 13,
+          "nll": 3.0584882497787476,
+          "unrelated_kl": -9.0114767203886e-08
+        },
+        {
+          "step": 14,
+          "nll": 3.058511972427368,
+          "unrelated_kl": -2.4719170710341132e-08
+        },
+        {
+          "step": 15,
+          "nll": 3.05852735042572,
+          "unrelated_kl": 4.5106926638283085e-08
+        },
+        {
+          "step": 16,
+          "nll": 3.058549642562866,
+          "unrelated_kl": -8.891658431764426e-08
+        }
+      ],
+      "mean_brier": {
+        "off": 0.6461232177384755,
+        "text": 0.5546507618553154,
+        "bridge": 0.6143276612105968,
+        "direct": 0.16666666666666666
+      },
+      "mean_answer_mass": {
+        "off": 0.10751593671739101,
+        "text": 0.11116810608655214,
+        "bridge": 0.10761463176459074
+      },
+      "correction_brier_gain": 0.09701856970787048,
+      "unrelated_kl": 2.826451295234733e-08,
+      "total_evaluation_input_tokens": {
+        "bridge": 258,
+        "text": 438
+      },
+      "cases": [
+        {
+          "template": 0,
+          "support_successes": 0,
+          "truth": [
+            0,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.7432448267936707,
+            "answer_mass": 0.06424591690301895
+          },
+          "text": {
+            "probability_yes": 0.6757474541664124,
+            "answer_mass": 0.06492157280445099
+          },
+          "bridge": {
+            "probability_yes": 0.7125147581100464,
+            "answer_mass": 0.06231870874762535
+          },
+          "direct": 0.0,
+          "reversed_bridge": 0.7727239727973938,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": -1.4876650311634876e-07
+        },
+        {
+          "template": 0,
+          "support_successes": 1,
+          "truth": [
+            1,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.7432448267936707,
+            "answer_mass": 0.06424591690301895
+          },
+          "text": {
+            "probability_yes": 0.729686439037323,
+            "answer_mass": 0.06207965686917305
+          },
+          "bridge": {
+            "probability_yes": 0.7432476878166199,
+            "answer_mass": 0.0642465278506279
+          },
+          "direct": 0.5,
+          "reversed_bridge": 0.7432476878166199,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": -1.4876650311634876e-07
+        },
+        {
+          "template": 0,
+          "support_successes": 2,
+          "truth": [
+            1,
+            1
+          ],
+          "off": {
+            "probability_yes": 0.7432448267936707,
+            "answer_mass": 0.06424591690301895
+          },
+          "text": {
+            "probability_yes": 0.7819244265556335,
+            "answer_mass": 0.06770827621221542
+          },
+          "bridge": {
+            "probability_yes": 0.7727239727973938,
+            "answer_mass": 0.06639298051595688
+          },
+          "direct": 1.0,
+          "reversed_bridge": 0.7125147581100464,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": -1.4876650311634876e-07
+        },
+        {
+          "template": 1,
+          "support_successes": 0,
+          "truth": [
+            0,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.8933942914009094,
+            "answer_mass": 0.134261354804039
+          },
+          "text": {
+            "probability_yes": 0.7981204390525818,
+            "answer_mass": 0.1192704290151596
+          },
+          "bridge": {
+            "probability_yes": 0.8782748579978943,
+            "answer_mass": 0.1295251101255417
+          },
+          "direct": 0.0,
+          "reversed_bridge": 0.9073821306228638,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": -1.676592198407434e-08
+        },
+        {
+          "template": 1,
+          "support_successes": 1,
+          "truth": [
+            1,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.8933942914009094,
+            "answer_mass": 0.134261354804039
+          },
+          "text": {
+            "probability_yes": 0.8081032633781433,
+            "answer_mass": 0.11352549493312836
+          },
+          "bridge": {
+            "probability_yes": 0.8933947086334229,
+            "answer_mass": 0.13426238298416138
+          },
+          "direct": 0.5,
+          "reversed_bridge": 0.8933947086334229,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": -1.676592198407434e-08
+        },
+        {
+          "template": 1,
+          "support_successes": 2,
+          "truth": [
+            1,
+            1
+          ],
+          "off": {
+            "probability_yes": 0.8933942914009094,
+            "answer_mass": 0.134261354804039
+          },
+          "text": {
+            "probability_yes": 0.840604305267334,
+            "answer_mass": 0.11918605864048004
+          },
+          "bridge": {
+            "probability_yes": 0.9073821306228638,
+            "answer_mass": 0.13921351730823517
+          },
+          "direct": 1.0,
+          "reversed_bridge": 0.8782748579978943,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": -1.676592198407434e-08
+        },
+        {
+          "template": 2,
+          "support_successes": 0,
+          "truth": [
+            0,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.600347638130188,
+            "answer_mass": 0.09830361604690552
+          },
+          "text": {
+            "probability_yes": 0.5747136473655701,
+            "answer_mass": 0.11704744398593903
+          },
+          "bridge": {
+            "probability_yes": 0.5724366307258606,
+            "answer_mass": 0.09490767121315002
+          },
+          "direct": 0.0,
+          "reversed_bridge": 0.6283254623413086,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": 2.0328150185378036e-07
+        },
+        {
+          "template": 2,
+          "support_successes": 1,
+          "truth": [
+            1,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.600347638130188,
+            "answer_mass": 0.09830361604690552
+          },
+          "text": {
+            "probability_yes": 0.6796714067459106,
+            "answer_mass": 0.10693331062793732
+          },
+          "bridge": {
+            "probability_yes": 0.600347638130188,
+            "answer_mass": 0.09830342233181
+          },
+          "direct": 0.5,
+          "reversed_bridge": 0.600347638130188,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": 2.0328150185378036e-07
+        },
+        {
+          "template": 2,
+          "support_successes": 2,
+          "truth": [
+            1,
+            1
+          ],
+          "off": {
+            "probability_yes": 0.600347638130188,
+            "answer_mass": 0.09830361604690552
+          },
+          "text": {
+            "probability_yes": 0.6985311508178711,
+            "answer_mass": 0.11596104502677917
+          },
+          "bridge": {
+            "probability_yes": 0.6283254623413086,
+            "answer_mass": 0.10206041485071182
+          },
+          "direct": 1.0,
+          "reversed_bridge": 0.5724366307258606,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": 2.0328150185378036e-07
+        },
+        {
+          "template": 3,
+          "support_successes": 0,
+          "truth": [
+            0,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.761246383190155,
+            "answer_mass": 0.13325285911560059
+          },
+          "text": {
+            "probability_yes": 0.6685624718666077,
+            "answer_mass": 0.1579522043466568
+          },
+          "bridge": {
+            "probability_yes": 0.736596405506134,
+            "answer_mass": 0.12964844703674316
+          },
+          "direct": 0.0,
+          "reversed_bridge": 0.7854282259941101,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": 7.530897505603207e-08
+        },
+        {
+          "template": 3,
+          "support_successes": 1,
+          "truth": [
+            1,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.761246383190155,
+            "answer_mass": 0.13325285911560059
+          },
+          "text": {
+            "probability_yes": 0.7439903020858765,
+            "answer_mass": 0.13804981112480164
+          },
+          "bridge": {
+            "probability_yes": 0.7612470984458923,
+            "answer_mass": 0.13325336575508118
+          },
+          "direct": 0.5,
+          "reversed_bridge": 0.7612470984458923,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": 7.530897505603207e-08
+        },
+        {
+          "template": 3,
+          "support_successes": 2,
+          "truth": [
+            1,
+            1
+          ],
+          "off": {
+            "probability_yes": 0.761246383190155,
+            "answer_mass": 0.13325285911560059
+          },
+          "text": {
+            "probability_yes": 0.7683576345443726,
+            "answer_mass": 0.1513819694519043
+          },
+          "bridge": {
+            "probability_yes": 0.7854282259941101,
+            "answer_mass": 0.13724303245544434
+          },
+          "direct": 1.0,
+          "reversed_bridge": 0.736596405506134,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": 7.530897505603207e-08
+        }
+      ]
+    },
+    "presence": {
+      "model": "Qwen/Qwen3-0.6B-Base",
+      "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "platform": "Darwin arm64",
+      "torch": "2.15.0",
+      "adam_steps": 16,
+      "adam_lr": 0.002,
+      "train_forward_calls": 32,
+      "train_backward_calls": 32,
+      "frozen_teacher_forward_calls": 2,
+      "evaluation_forward_calls": 20,
+      "projection_norm": 0.12499993620202678,
+      "training": [
+        {
+          "step": 1,
+          "nll": 3.104542851448059,
+          "unrelated_kl": 2.429024181793693e-08
+        },
+        {
+          "step": 2,
+          "nll": 3.0041784048080444,
+          "unrelated_kl": -3.418626004503267e-08
+        },
+        {
+          "step": 3,
+          "nll": 2.950525641441345,
+          "unrelated_kl": -3.358490907601208e-08
+        },
+        {
+          "step": 4,
+          "nll": 2.918941617012024,
+          "unrelated_kl": -1.7638189042656904e-07
+        },
+        {
+          "step": 5,
+          "nll": 2.9087859392166138,
+          "unrelated_kl": -1.3669318121856122e-07
+        },
+        {
+          "step": 6,
+          "nll": 2.9060065746307373,
+          "unrelated_kl": -4.521042296090627e-08
+        },
+        {
+          "step": 7,
+          "nll": 2.905248761177063,
+          "unrelated_kl": -9.484454288610777e-08
+        },
+        {
+          "step": 8,
+          "nll": 2.905062675476074,
+          "unrelated_kl": 8.108424154329441e-09
+        },
+        {
+          "step": 9,
+          "nll": 2.9050424098968506,
+          "unrelated_kl": 3.117945368558139e-08
+        },
+        {
+          "step": 10,
+          "nll": 2.9050800800323486,
+          "unrelated_kl": -3.029385498010129e-08
+        },
+        {
+          "step": 11,
+          "nll": 2.9051413536071777,
+          "unrelated_kl": -2.7313156181207887e-07
+        },
+        {
+          "step": 12,
+          "nll": 2.9052042961120605,
+          "unrelated_kl": -6.088464132858462e-08
+        },
+        {
+          "step": 13,
+          "nll": 2.9052603244781494,
+          "unrelated_kl": 2.2399505361647698e-08
+        },
+        {
+          "step": 14,
+          "nll": 2.905300736427307,
+          "unrelated_kl": 2.8660148032599864e-08
+        },
+        {
+          "step": 15,
+          "nll": 2.905355453491211,
+          "unrelated_kl": -2.0960230173727723e-07
+        },
+        {
+          "step": 16,
+          "nll": 2.905403733253479,
+          "unrelated_kl": 4.0438926873775927e-08
+        }
+      ],
+      "mean_brier": {
+        "off": 0.6461232177384755,
+        "text": 0.5546507618553154,
+        "bridge": 0.638487327363741,
+        "direct": 0.16666666666666666
+      },
+      "mean_answer_mass": {
+        "off": 0.10751593671739101,
+        "text": 0.11116810608655214,
+        "bridge": 0.12657561339437962
+      },
+      "correction_brier_gain": 0.023136824369430542,
+      "unrelated_kl": -6.437700061923124e-08,
+      "total_evaluation_input_tokens": {
+        "bridge": 258,
+        "text": 438
+      },
+      "cases": [
+        {
+          "template": 0,
+          "support_successes": 0,
+          "truth": [
+            0,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.7432448267936707,
+            "answer_mass": 0.06424591690301895
+          },
+          "text": {
+            "probability_yes": 0.6757474541664124,
+            "answer_mass": 0.06492157280445099
+          },
+          "bridge": {
+            "probability_yes": 0.7329351305961609,
+            "answer_mass": 0.0756014958024025
+          },
+          "direct": 0.0,
+          "reversed_bridge": 0.7467436790466309,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": -3.510014039420639e-07
+        },
+        {
+          "template": 0,
+          "support_successes": 1,
+          "truth": [
+            1,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.7432448267936707,
+            "answer_mass": 0.06424591690301895
+          },
+          "text": {
+            "probability_yes": 0.729686439037323,
+            "answer_mass": 0.06207965686917305
+          },
+          "bridge": {
+            "probability_yes": 0.7398726940155029,
+            "answer_mass": 0.07567737996578217
+          },
+          "direct": 0.5,
+          "reversed_bridge": 0.7398726940155029,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": -3.510014039420639e-07
+        },
+        {
+          "template": 0,
+          "support_successes": 2,
+          "truth": [
+            1,
+            1
+          ],
+          "off": {
+            "probability_yes": 0.7432448267936707,
+            "answer_mass": 0.06424591690301895
+          },
+          "text": {
+            "probability_yes": 0.7819244265556335,
+            "answer_mass": 0.06770827621221542
+          },
+          "bridge": {
+            "probability_yes": 0.7467436790466309,
+            "answer_mass": 0.07575811445713043
+          },
+          "direct": 1.0,
+          "reversed_bridge": 0.7329351305961609,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": -3.510014039420639e-07
+        },
+        {
+          "template": 1,
+          "support_successes": 0,
+          "truth": [
+            0,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.8933942914009094,
+            "answer_mass": 0.134261354804039
+          },
+          "text": {
+            "probability_yes": 0.7981204390525818,
+            "answer_mass": 0.1192704290151596
+          },
+          "bridge": {
+            "probability_yes": 0.8874479532241821,
+            "answer_mass": 0.15228204429149628
+          },
+          "direct": 0.0,
+          "reversed_bridge": 0.8948568105697632,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": -1.3600337922525796e-07
+        },
+        {
+          "template": 1,
+          "support_successes": 1,
+          "truth": [
+            1,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.8933942914009094,
+            "answer_mass": 0.134261354804039
+          },
+          "text": {
+            "probability_yes": 0.8081032633781433,
+            "answer_mass": 0.11352549493312836
+          },
+          "bridge": {
+            "probability_yes": 0.8911913633346558,
+            "answer_mass": 0.15261147916316986
+          },
+          "direct": 0.5,
+          "reversed_bridge": 0.8911913633346558,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": -1.3600337922525796e-07
+        },
+        {
+          "template": 1,
+          "support_successes": 2,
+          "truth": [
+            1,
+            1
+          ],
+          "off": {
+            "probability_yes": 0.8933942914009094,
+            "answer_mass": 0.134261354804039
+          },
+          "text": {
+            "probability_yes": 0.840604305267334,
+            "answer_mass": 0.11918605864048004
+          },
+          "bridge": {
+            "probability_yes": 0.8948568105697632,
+            "answer_mass": 0.15293726325035095
+          },
+          "direct": 1.0,
+          "reversed_bridge": 0.8874479532241821,
+          "text_tokens": 36,
+          "bridge_tokens": 21,
+          "unrelated_kl": -1.3600337922525796e-07
+        },
+        {
+          "template": 2,
+          "support_successes": 0,
+          "truth": [
+            0,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.600347638130188,
+            "answer_mass": 0.09830361604690552
+          },
+          "text": {
+            "probability_yes": 0.5747136473655701,
+            "answer_mass": 0.11704744398593903
+          },
+          "bridge": {
+            "probability_yes": 0.6023357510566711,
+            "answer_mass": 0.1169162467122078
+          },
+          "direct": 0.0,
+          "reversed_bridge": 0.6157266497612,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": 1.970419276631219e-07
+        },
+        {
+          "template": 2,
+          "support_successes": 1,
+          "truth": [
+            1,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.600347638130188,
+            "answer_mass": 0.09830361604690552
+          },
+          "text": {
+            "probability_yes": 0.6796714067459106,
+            "answer_mass": 0.10693331062793732
+          },
+          "bridge": {
+            "probability_yes": 0.6090274453163147,
+            "answer_mass": 0.11745289713144302
+          },
+          "direct": 0.5,
+          "reversed_bridge": 0.6090274453163147,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": 1.970419276631219e-07
+        },
+        {
+          "template": 2,
+          "support_successes": 2,
+          "truth": [
+            1,
+            1
+          ],
+          "off": {
+            "probability_yes": 0.600347638130188,
+            "answer_mass": 0.09830361604690552
+          },
+          "text": {
+            "probability_yes": 0.6985311508178711,
+            "answer_mass": 0.11596104502677917
+          },
+          "bridge": {
+            "probability_yes": 0.6157266497612,
+            "answer_mass": 0.11799921095371246
+          },
+          "direct": 1.0,
+          "reversed_bridge": 0.6023357510566711,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": 1.970419276631219e-07
+        },
+        {
+          "template": 3,
+          "support_successes": 0,
+          "truth": [
+            0,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.761246383190155,
+            "answer_mass": 0.13325285911560059
+          },
+          "text": {
+            "probability_yes": 0.6685624718666077,
+            "answer_mass": 0.1579522043466568
+          },
+          "bridge": {
+            "probability_yes": 0.7585078477859497,
+            "answer_mass": 0.1604154109954834
+          },
+          "direct": 0.0,
+          "reversed_bridge": 0.770173192024231,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": 3.245485302727502e-08
+        },
+        {
+          "template": 3,
+          "support_successes": 1,
+          "truth": [
+            1,
+            0
+          ],
+          "off": {
+            "probability_yes": 0.761246383190155,
+            "answer_mass": 0.13325285911560059
+          },
+          "text": {
+            "probability_yes": 0.7439903020858765,
+            "answer_mass": 0.13804981112480164
+          },
+          "bridge": {
+            "probability_yes": 0.7643612623214722,
+            "answer_mass": 0.16055774688720703
+          },
+          "direct": 0.5,
+          "reversed_bridge": 0.7643612623214722,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": 3.245485302727502e-08
+        },
+        {
+          "template": 3,
+          "support_successes": 2,
+          "truth": [
+            1,
+            1
+          ],
+          "off": {
+            "probability_yes": 0.761246383190155,
+            "answer_mass": 0.13325285911560059
+          },
+          "text": {
+            "probability_yes": 0.7683576345443726,
+            "answer_mass": 0.1513819694519043
+          },
+          "bridge": {
+            "probability_yes": 0.770173192024231,
+            "answer_mass": 0.1606980711221695
+          },
+          "direct": 1.0,
+          "reversed_bridge": 0.7585078477859497,
+          "text_tokens": 37,
+          "bridge_tokens": 22,
+          "unrelated_kl": 3.245485302727502e-08
+        }
+      ]
+    }
+  }
+}

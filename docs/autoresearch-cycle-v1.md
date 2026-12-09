@@ -136,3 +136,19 @@ python3 research/autoresearch/member-scope.py
 ```sh
 python3 research/runtime/qwen-memory-readout.py
 ```
+
+## 균형 관측을 0으로 전달하는 문제
+
+041의 중심화 입력에서 성공 1회와 실패 1회는 기억 벡터 0을 만든다. 이때 `Wm = 0`이므로 어댑터 가중치를 어떻게 학습해도 그 기억 자체로 출력을 바꿀 수 없다. 관측 존재를 나타내는 직교 방향을 추가하고, 기존 신호의 크기를 유지한 기준선과 절반으로만 줄인 기준선을 같은 예산으로 비교했다.
+
+| 인코딩 | 전체 Brier | 성공·실패 각 1회 Brier | 극단 기록 정정의 Brier 개선 |
+| --- | ---: | ---: | ---: |
+| 기존 중심화 | 0.5845 | 0.6461 | 0.1916 |
+| 중심화 신호 절반 | 0.6143 | 0.6461 | 0.0970 |
+| 절반 신호와 관측 여부 | 0.6385 | 0.6462 | 0.0231 |
+
+성공과 실패가 균형인 관측에서 nonzero 기억을 만들 수 있었지만, 이 학습 조건에서는 예측이 개선되지 않았다. 정정 회복량도 사전 기준 0.03보다 낮았다. 이 관측 부호를 채택하지 않았다. 지원 수가 다른 사건이나 부분 관측에서 같은 결론을 내릴 수는 없다. [042 사전 등록](../research-history/autoresearch-program.md#실행-042--균형-관측과-기억-없음의-표현-분리) · [원시 결과](../research/results/rtm-autoresearch-042.json)
+
+```sh
+python3 research/runtime/qwen-memory-readout.py --compare-presence
+```
