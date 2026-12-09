@@ -1,0 +1,574 @@
+{
+  "run": "089",
+  "fixtureDigest": "f867cf698a800d98335c0f27ccff430f58b8e71946360ea73bb5c7cabcf98578",
+  "support": 8,
+  "observedSupport": 6,
+  "train": 32,
+  "observedTrain": 26,
+  "correctedCapture": "support-1",
+  "unit": {
+    "allocated_parameters": 230,
+    "steps": 128,
+    "seen": {
+      "queries": 128,
+      "known": 94,
+      "brier": 0.1888748951496991,
+      "nll": 0.37574368338998754,
+      "accepted": 116,
+      "acceptedKnown": 84,
+      "wrongKnown": 7
+    },
+    "search": {
+      "queries": 128,
+      "known": 90,
+      "brier": 0.34134928122551955,
+      "nll": 0.6573593406834498,
+      "accepted": 113,
+      "acceptedKnown": 79,
+      "wrongKnown": 15
+    }
+  },
+  "comparisons": {
+    "seen": {
+      "A": 0.2699004823195449,
+      "B": 0.28401387945766043,
+      "unit": 0.1888748951496991
+    },
+    "search": {
+      "A": 0.49941504376418794,
+      "B": 0.5233375690897107,
+      "unit": 0.34134928122551955
+    }
+  },
+  "keepB": false,
+  "runs": [
+    {
+      "seed": 11,
+      "kind": "A",
+      "planDigest": "23fad1a80d3e8f8243b8c59a375d516feab84af528dcf5f5bf6f6a021e7b6bda",
+      "training": {
+        "cap": 1106714112,
+        "spent": 1087993448,
+        "steps": 31,
+        "forward": 33,
+        "gradient": 31,
+        "terminal": "budget_exhausted",
+        "initial": 1.5878225193435298,
+        "trained": 0.021443609652153816
+      },
+      "primary": {
+        "seen": {
+          "queries": 128,
+          "known": 94,
+          "brier": 0.269304034580603,
+          "nll": 0.5330926601132934,
+          "accepted": 122,
+          "acceptedKnown": 88,
+          "wrongKnown": 13
+        },
+        "search": {
+          "queries": 128,
+          "known": 90,
+          "brier": 0.4977004898151145,
+          "nll": 1.2869268760914196,
+          "accepted": 121,
+          "acceptedKnown": 85,
+          "wrongKnown": 24
+        }
+      },
+      "correction": {
+        "fault": {
+          "seen": {
+            "queries": 128,
+            "known": 94,
+            "brier": 0.26965465893967305,
+            "nll": 0.5335158791493085,
+            "accepted": 122,
+            "acceptedKnown": 88,
+            "wrongKnown": 13
+          },
+          "search": {
+            "queries": 128,
+            "known": 90,
+            "brier": 0.49779750423756136,
+            "nll": 1.2867328758334238,
+            "accepted": 121,
+            "acceptedKnown": 85,
+            "wrongKnown": 24
+          }
+        },
+        "repair": {
+          "seen": {
+            "queries": 128,
+            "known": 94,
+            "brier": 0.269304034580603,
+            "nll": 0.5330926601132934,
+            "accepted": 122,
+            "acceptedKnown": 88,
+            "wrongKnown": 13
+          },
+          "search": {
+            "queries": 128,
+            "known": 90,
+            "brier": 0.4977004898151145,
+            "nll": 1.2869268760914196,
+            "accepted": 121,
+            "acceptedKnown": 85,
+            "wrongKnown": 24
+          }
+        },
+        "maxRepairError": 0,
+        "readWork": {
+          "clean": 77723136,
+          "dirty": 77723136,
+          "restored": 77723136
+        },
+        "activeSlots": 36,
+        "recovery": {
+          "seen": 0.00035062435907007306,
+          "search": 0.00009701442244686165
+        }
+      }
+    },
+    {
+      "seed": 11,
+      "kind": "B",
+      "planDigest": "23fad1a80d3e8f8243b8c59a375d516feab84af528dcf5f5bf6f6a021e7b6bda",
+      "training": {
+        "cap": 1106714112,
+        "spent": 1103286102,
+        "steps": 64,
+        "forward": 66,
+        "gradient": 65,
+        "terminal": "budget_exhausted",
+        "initial": 1.5875875537678277,
+        "trained": 0.012618798715328216
+      },
+      "primary": {
+        "seen": {
+          "queries": 128,
+          "known": 94,
+          "brier": 0.28401387945766043,
+          "nll": 0.5910024710959103,
+          "accepted": 122,
+          "acceptedKnown": 89,
+          "wrongKnown": 14
+        },
+        "search": {
+          "queries": 128,
+          "known": 90,
+          "brier": 0.5156848123860353,
+          "nll": 1.3508400053376928,
+          "accepted": 124,
+          "acceptedKnown": 87,
+          "wrongKnown": 26
+        }
+      },
+      "correction": {
+        "fault": {
+          "seen": {
+            "queries": 128,
+            "known": 94,
+            "brier": 0.28452071112956356,
+            "nll": 0.5915770116570755,
+            "accepted": 122,
+            "acceptedKnown": 89,
+            "wrongKnown": 14
+          },
+          "search": {
+            "queries": 128,
+            "known": 90,
+            "brier": 0.5158328541884976,
+            "nll": 1.3506104752213777,
+            "accepted": 124,
+            "acceptedKnown": 87,
+            "wrongKnown": 26
+          }
+        },
+        "repair": {
+          "seen": {
+            "queries": 128,
+            "known": 94,
+            "brier": 0.28401387945766043,
+            "nll": 0.5910024710959103,
+            "accepted": 122,
+            "acceptedKnown": 89,
+            "wrongKnown": 14
+          },
+          "search": {
+            "queries": 128,
+            "known": 90,
+            "brier": 0.5156848123860353,
+            "nll": 1.3508400053376928,
+            "accepted": 124,
+            "acceptedKnown": 87,
+            "wrongKnown": 26
+          }
+        },
+        "maxRepairError": 0,
+        "readWork": {
+          "clean": 37009152,
+          "dirty": 37009152,
+          "restored": 37009152
+        },
+        "activeSlots": 4,
+        "recovery": {
+          "seen": 0.0005068316719031296,
+          "search": 0.00014804180246230647
+        }
+      }
+    },
+    {
+      "seed": 23,
+      "kind": "A",
+      "planDigest": "f5336e1562fcfd4dae337a6438acb36dcb6ec32f3c6e1c14c18f47382968be83",
+      "training": {
+        "cap": 1106714112,
+        "spent": 1095925524,
+        "steps": 31,
+        "forward": 34,
+        "gradient": 31,
+        "terminal": "budget_exhausted",
+        "initial": 1.533037306556022,
+        "trained": 0.02163758532622055
+      },
+      "primary": {
+        "seen": {
+          "queries": 128,
+          "known": 94,
+          "brier": 0.28248437319967595,
+          "nll": 0.547971084607429,
+          "accepted": 120,
+          "acceptedKnown": 88,
+          "wrongKnown": 14
+        },
+        "search": {
+          "queries": 128,
+          "known": 90,
+          "brier": 0.5038529058375826,
+          "nll": 1.2910945462514183,
+          "accepted": 124,
+          "acceptedKnown": 88,
+          "wrongKnown": 27
+        }
+      },
+      "correction": {
+        "fault": {
+          "seen": {
+            "queries": 128,
+            "known": 94,
+            "brier": 0.2825894159828118,
+            "nll": 0.5480795744029161,
+            "accepted": 121,
+            "acceptedKnown": 89,
+            "wrongKnown": 14
+          },
+          "search": {
+            "queries": 128,
+            "known": 90,
+            "brier": 0.5036568563040293,
+            "nll": 1.29045255259505,
+            "accepted": 124,
+            "acceptedKnown": 88,
+            "wrongKnown": 27
+          }
+        },
+        "repair": {
+          "seen": {
+            "queries": 128,
+            "known": 94,
+            "brier": 0.28248437319967595,
+            "nll": 0.547971084607429,
+            "accepted": 120,
+            "acceptedKnown": 88,
+            "wrongKnown": 14
+          },
+          "search": {
+            "queries": 128,
+            "known": 90,
+            "brier": 0.5038529058375826,
+            "nll": 1.2910945462514183,
+            "accepted": 124,
+            "acceptedKnown": 88,
+            "wrongKnown": 27
+          }
+        },
+        "maxRepairError": 0,
+        "readWork": {
+          "clean": 77723136,
+          "dirty": 77723136,
+          "restored": 77723136
+        },
+        "activeSlots": 36,
+        "recovery": {
+          "seen": 0.0001050427831358336,
+          "search": -0.00019604953355323307
+        }
+      }
+    },
+    {
+      "seed": 23,
+      "kind": "B",
+      "planDigest": "f5336e1562fcfd4dae337a6438acb36dcb6ec32f3c6e1c14c18f47382968be83",
+      "training": {
+        "cap": 1106714112,
+        "spent": 1093965010,
+        "steps": 64,
+        "forward": 67,
+        "gradient": 64,
+        "terminal": "budget_exhausted",
+        "initial": 1.5324800109451,
+        "trained": 0.01266197393159618
+      },
+      "primary": {
+        "seen": {
+          "queries": 128,
+          "known": 94,
+          "brier": 0.30502907716797595,
+          "nll": 0.6160763956702524,
+          "accepted": 120,
+          "acceptedKnown": 88,
+          "wrongKnown": 16
+        },
+        "search": {
+          "queries": 128,
+          "known": 90,
+          "brier": 0.5285540977302742,
+          "nll": 1.3615118680496883,
+          "accepted": 127,
+          "acceptedKnown": 90,
+          "wrongKnown": 29
+        }
+      },
+      "correction": {
+        "fault": {
+          "seen": {
+            "queries": 128,
+            "known": 94,
+            "brier": 0.30519782521876027,
+            "nll": 0.6162704824767494,
+            "accepted": 120,
+            "acceptedKnown": 88,
+            "wrongKnown": 16
+          },
+          "search": {
+            "queries": 128,
+            "known": 90,
+            "brier": 0.5283342153231806,
+            "nll": 1.3608097146195617,
+            "accepted": 127,
+            "acceptedKnown": 90,
+            "wrongKnown": 29
+          }
+        },
+        "repair": {
+          "seen": {
+            "queries": 128,
+            "known": 94,
+            "brier": 0.30502907716797595,
+            "nll": 0.6160763956702524,
+            "accepted": 120,
+            "acceptedKnown": 88,
+            "wrongKnown": 16
+          },
+          "search": {
+            "queries": 128,
+            "known": 90,
+            "brier": 0.5285540977302742,
+            "nll": 1.3615118680496883,
+            "accepted": 127,
+            "acceptedKnown": 90,
+            "wrongKnown": 29
+          }
+        },
+        "maxRepairError": 0,
+        "readWork": {
+          "clean": 37009152,
+          "dirty": 37009152,
+          "restored": 37009152
+        },
+        "activeSlots": 4,
+        "recovery": {
+          "seen": 0.00016874805078431754,
+          "search": -0.00021988240709358564
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "kind": "A",
+      "planDigest": "5040b7b80d60f942e4cc26bb7f3e656f66e566ff783751507feb3777f658f6ea",
+      "training": {
+        "cap": 1106714112,
+        "spent": 1095925524,
+        "steps": 31,
+        "forward": 34,
+        "gradient": 31,
+        "terminal": "budget_exhausted",
+        "initial": 1.5574436031239185,
+        "trained": 0.02119019937870956
+      },
+      "primary": {
+        "seen": {
+          "queries": 128,
+          "known": 94,
+          "brier": 0.2699004823195449,
+          "nll": 0.5330205375192125,
+          "accepted": 119,
+          "acceptedKnown": 87,
+          "wrongKnown": 13
+        },
+        "search": {
+          "queries": 128,
+          "known": 90,
+          "brier": 0.49941504376418794,
+          "nll": 1.273999097273148,
+          "accepted": 122,
+          "acceptedKnown": 88,
+          "wrongKnown": 27
+        }
+      },
+      "correction": {
+        "fault": {
+          "seen": {
+            "queries": 128,
+            "known": 94,
+            "brier": 0.270141340244906,
+            "nll": 0.533383182330836,
+            "accepted": 119,
+            "acceptedKnown": 87,
+            "wrongKnown": 13
+          },
+          "search": {
+            "queries": 128,
+            "known": 90,
+            "brier": 0.4992859618493077,
+            "nll": 1.2732002477423146,
+            "accepted": 122,
+            "acceptedKnown": 88,
+            "wrongKnown": 27
+          }
+        },
+        "repair": {
+          "seen": {
+            "queries": 128,
+            "known": 94,
+            "brier": 0.2699004823195449,
+            "nll": 0.5330205375192125,
+            "accepted": 119,
+            "acceptedKnown": 87,
+            "wrongKnown": 13
+          },
+          "search": {
+            "queries": 128,
+            "known": 90,
+            "brier": 0.49941504376418794,
+            "nll": 1.273999097273148,
+            "accepted": 122,
+            "acceptedKnown": 88,
+            "wrongKnown": 27
+          }
+        },
+        "maxRepairError": 0,
+        "readWork": {
+          "clean": 77723136,
+          "dirty": 77723136,
+          "restored": 77723136
+        },
+        "activeSlots": 36,
+        "recovery": {
+          "seen": 0.00024085792536110429,
+          "search": -0.000129081914880258
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "kind": "B",
+      "planDigest": "5040b7b80d60f942e4cc26bb7f3e656f66e566ff783751507feb3777f658f6ea",
+      "training": {
+        "cap": 1106714112,
+        "spent": 1093965010,
+        "steps": 64,
+        "forward": 67,
+        "gradient": 64,
+        "terminal": "budget_exhausted",
+        "initial": 1.5574105655436452,
+        "trained": 0.012551564087274408
+      },
+      "primary": {
+        "seen": {
+          "queries": 128,
+          "known": 94,
+          "brier": 0.28381540913896774,
+          "nll": 0.589961017755962,
+          "accepted": 119,
+          "acceptedKnown": 87,
+          "wrongKnown": 13
+        },
+        "search": {
+          "queries": 128,
+          "known": 90,
+          "brier": 0.5233375690897107,
+          "nll": 1.3536406465208937,
+          "accepted": 126,
+          "acceptedKnown": 89,
+          "wrongKnown": 28
+        }
+      },
+      "correction": {
+        "fault": {
+          "seen": {
+            "queries": 128,
+            "known": 94,
+            "brier": 0.2840986091473383,
+            "nll": 0.5904029341316706,
+            "accepted": 119,
+            "acceptedKnown": 87,
+            "wrongKnown": 13
+          },
+          "search": {
+            "queries": 128,
+            "known": 90,
+            "brier": 0.5232119239429347,
+            "nll": 1.3529212156067527,
+            "accepted": 126,
+            "acceptedKnown": 89,
+            "wrongKnown": 28
+          }
+        },
+        "repair": {
+          "seen": {
+            "queries": 128,
+            "known": 94,
+            "brier": 0.28381540913896774,
+            "nll": 0.589961017755962,
+            "accepted": 119,
+            "acceptedKnown": 87,
+            "wrongKnown": 13
+          },
+          "search": {
+            "queries": 128,
+            "known": 90,
+            "brier": 0.5233375690897107,
+            "nll": 1.3536406465208937,
+            "accepted": 126,
+            "acceptedKnown": 89,
+            "wrongKnown": 28
+          }
+        },
+        "maxRepairError": 0,
+        "readWork": {
+          "clean": 37009152,
+          "dirty": 37009152,
+          "restored": 37009152
+        },
+        "activeSlots": 4,
+        "recovery": {
+          "seen": 0.00028320000837056547,
+          "search": -0.00012564514677604333
+        }
+      }
+    }
+  ]
+}

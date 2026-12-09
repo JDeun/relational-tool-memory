@@ -14,6 +14,8 @@ import {relationGraph, replay} from "./math-parallel-pilot-v0.8.mjs";
 const started = performance.now();
 const checkTime = () => assert(performance.now() - started <= 300_000, "CPU cap exceeded");
 const digest = value => createHash("sha256").update(canonical(value)).digest("hex");
+const [, , option, expectedReport] = process.argv;
+assert(process.argv.length === 2 || process.argv.length === 4 && option === "--verify");
 const fixture = JSON.parse(readFileSync(new URL("../results/rtm-autoresearch-088.json", import.meta.url), "utf8"));
 const arch = layout("ER", 64);
 const seeds = [11, 23, 47];
@@ -143,6 +145,13 @@ const median = (kind, scope) => runs.filter(run => run.kind === kind).map(run =>
 const comparisons = Object.fromEntries(Object.keys(heldout).map(scope => [scope, {A: median("A", scope), B: median("B", scope), unit: unit[scope].brier}]));
 const keepB = Object.values(comparisons).every(({A, B, unit}) => B <= A + 0.02 && B <= unit + 0.02);
 checkTime();
-console.log(JSON.stringify({run: "089", fixtureDigest, support: support.length, observedSupport: observed.length,
+const report = {run: "089", fixtureDigest, support: support.length, observedSupport: observed.length,
   train: training.length, observedTrain: training.filter(row => row.y !== null).length, correctedCapture: support[badIndex].capture,
-  unit, comparisons, keepB, runs}, null, 2));
+  unit, comparisons, keepB, runs};
+if (expectedReport) {
+  const comparable = value => JSON.parse(JSON.stringify(value, (_, field) => typeof field === "number" &&
+    !Number.isInteger(field) ? Number(field.toFixed(10)) : field));
+  assert.deepEqual(comparable(report), comparable(JSON.parse(readFileSync(expectedReport, "utf8"))));
+} else {
+  console.log(JSON.stringify(report, null, 2));
+}

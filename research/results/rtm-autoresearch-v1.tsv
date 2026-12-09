@@ -59,3 +59,4 @@ run	commit	task	brier	candidate_limit	status	description
 086	b40b8a2	qwen_signed_question	0.1986798893		discard	Explicit direction improves worst-question Brier and passes complement consistency; adaptive readout still misses the routed Qwen Brier margin in both conditions
 087	657abe6	m4_unit_split_separation	0.1724103958		keep	Search cannot distinguish the unit relation at any public input; final public contexts expose a 0.172410 exact Brier difference without opening labels
 088	94524e7	m4_observed_unit_pair_control	0.1665798158		keep	Unit interaction improves held-out matched-family Brier by 0.096683 and the worst possible missing-label completion still improves by 0.049589
+089	c5e0318	m4_ab_observed_pilot	0.5233375691		discard	At the equal low budget B updates twice as often and corrects exactly, but exceeds the A margin on search and trails the simple unit control on both evaluation splits
