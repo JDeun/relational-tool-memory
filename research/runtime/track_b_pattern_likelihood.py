@@ -107,9 +107,7 @@ def likelihood_parameters(moment_params, estimates):
     return first, hazard, last
 
 
-def evaluate_condition(domain, condition, fits, kernels):
-    split, hazard, late, separate, cross_shared = condition
-    support, support_meta, shared = episodes(f"{split}-cal", hazard, late, separate, cross_shared, support_only=True, domain=domain)
+def fit_support(support, shared):
     stats = calibration(support)
     histograms = stage_histograms(support, shared)
     estimates = [grid_fit(*counts) for counts in histograms]
@@ -118,6 +116,13 @@ def evaluate_condition(domain, condition, fits, kernels):
         products = patterns(4)[:, 2:].prod(dim=1)
         between.append((products * distinct).sum() / distinct.sum().clamp_min(1))
     grouped_stats = stats[0], stats[1], torch.stack(between), stats[3]
+    return stats, grouped_stats, estimates, [int(distinct.sum()) for _, distinct in histograms]
+
+
+def evaluate_condition(domain, condition, fits, kernels):
+    split, hazard, late, separate, cross_shared = condition
+    support, support_meta, shared = episodes(f"{split}-cal", hazard, late, separate, cross_shared, support_only=True, domain=domain)
+    stats, grouped_stats, estimates, cross_counts = fit_support(support, shared)
     rows, test_meta, shared = episodes(f"{split}-eval", hazard, late, separate, cross_shared, support_only=False, domain=domain)
     assert all(row["query"] == 3 for row in rows)
     signals = {key: torch.tensor([row[key] for row in rows], dtype=torch.float64) for key in ("old", "clean", "dirty", "restored")}
@@ -145,7 +150,7 @@ def evaluate_condition(domain, condition, fits, kernels):
         runs.append(run)
     medians = {name: median(run[name]["clean"] for run in runs) for name in options}
     return {"calibration": support_meta, "evaluation": test_meta, "fit": estimates, "runs": runs, "medianBrier": medians,
-            "crossContextCount": [int(distinct.sum()) for _, distinct in histograms]}
+            "crossContextCount": cross_counts}
 
 
 def evaluate():

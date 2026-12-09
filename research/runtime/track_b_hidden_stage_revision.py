@@ -22,8 +22,9 @@ TRAIN_HAZARD = (1, 13)
 
 
 def episode_data(split, count, rates, hazard, *, domain="rtm/hidden-stage-revision/107", calibration=False,
-                 late_rates=None, paired=False, shared_current_error=False):
+                 late_rates=None, paired=False, shared_current_error=False, control_rates=None):
     assert paired or not shared_current_error
+    assert control_rates is None or (calibration and paired)
     train = split == "train"
     codecs = TRAIN_CODEC if train else TEST_CODEC
     delimiters = (",", ";") if train else ("\t", "|")
@@ -40,15 +41,17 @@ def episode_data(split, count, rates, hazard, *, domain="rtm/hidden-stage-revisi
         current_record = encode_record(codecs, delimiters, *current, cells)
         history = StageHistory()
 
-        def read(capture, channel, intended, phase, record, revision=1):
+        def read(capture, channel, intended, phase, record, revision=1, expected=cells):
             noise = late_rates if phase == 1 and late_rates is not None else rates
+            if capture == 5 and control_rates is not None:
+                noise = control_rates
             noise_capture = 4 if shared_current_error and capture == 5 else capture
             effective = intended ^ int(draw[8 + noise_capture] < 16 * noise[channel])
             payload, packet = record
             if channel == 0:
                 failed = uncompress(codecs, calls, packet, effective) != payload
             else:
-                failed = not parse(delimiters, calls, payload, effective, cells)
+                failed = not parse(delimiters, calls, payload, effective, expected)
             return Observation(capture, channel, phase, intended, int(failed), revision)
 
         for capture in range(4):
@@ -57,11 +60,19 @@ def episode_data(split, count, rates, hazard, *, domain="rtm/hidden-stage-revisi
         before = history.snapshot("scoped", (0, 0))
         fresh = read(4, stage, direction, 1, current_record)
         history.record(fresh)
-        if paired:
+        if control_rates is not None:
+            control_direction = direction ^ 1
+            control_cells = [["check" + cells[0][0], cells[0][1]]]
+            control = encode_record(codecs, delimiters, control_direction, control_direction, control_cells)
+            control_failed = read(5, stage, control_direction, 1, control, expected=control_cells).failed
+        elif paired:
             history.record(read(5, stage, direction ^ 1, 1, current_record))
         clean = history.snapshot("scoped", (1, 1))
         if calibration:
-            data.append({"old": before, "clean": clean})
+            row = {"old": before, "clean": clean}
+            if control_rates is not None:
+                row["controlFailed"] = control_failed
+            data.append(row)
             continue
         dirty = restored = None
         if not train:
