@@ -1150,3 +1150,24 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_query_completion.py --
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_moment_initialization.py --verify research/results/rtm-autoresearch-101.json
 ```
+
+## 교호항 계수를 고정한 슬롯 판독
+
+102는 두 판독에 101의 모멘트 초기화와 100의 보류 질의 계수 복원을 제공했다. 후보의 교호항 계수만 1로 고정했고, 다른 11개 좌표의 초기값과 학습 방식은 같다. 할당 좌표는 양쪽 12개이며 실제 학습 원장 지출의 최대는 양쪽 모두 386이었다.
+
+| 평가 자료와 지표 | 교호항 계수 학습 | 교호항 계수 1로 고정 |
+| --- | ---: | ---: |
+| 101 재사용 · Brier 0.5 초과 | 6/24 | 0/24 |
+| 101 재사용 · 최악 Brier | 0.503886 | 0.469118 |
+| 새 환경 · 학습 반전율 Brier 중앙값 | 0.378382 | 0.362554 |
+| 새 환경 · 반전율 각각 +6.25%p Brier 중앙값 | 0.457931 | 0.453688 |
+| 새 환경 · 최악 Brier | 0.482471 | 0.469110 |
+| 새 환경 · Brier 0.5 초과 | 0/24 | 0/24 |
+
+101에서 실패한 여섯 평가의 Brier는 각각 최소 0.034770 낮아졌다. 새 24개 평가에서는 두 방식 모두 0.5 이하였고 후보는 최대 Brier 및 두 중앙값 기준을 통과했다. 정정과 같은 군집의 재시도 뒤 보류 예측은 두 방식에서 원래 확률과 정확히 일치했다.
+
+별도 기전 계산은 두 채널 초기값을 두고 절편과 선형 판독 계수, 질의 계수를 0으로 놓는다. 교호항 계수까지 0이면 질의 계수의 자료 손실 기울기는 0이다. 교호항 계수를 1로 두면, 관측 질의의 기울기는 각 패턴의 두 채널 곱에 그 패턴의 음성·양성 관측 건수 차이를 가중한 합에 비례한다. 자동미분이 이 수식과 일치했고, 고정 후보의 기울기 절댓값은 두 자료를 합친 모든 비교에서 0.004417–0.068496이었다. 이는 두 형태가 가상 영점에서 다르게 동작함을 확인하는 진단이다. 101의 실제 훈련이 정확히 그 영점에 도달했는지는 검증하지 않았다. [102 사전 등록](../research-history/autoresearch-program.md#실행-102--교호항-계수를-고정한-슬롯-판독) · [전체 결과](../research/results/rtm-autoresearch-102.json)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_anchored_interaction.py --verify research/results/rtm-autoresearch-102.json
+```

@@ -1,0 +1,2103 @@
+{
+  "run": "102",
+  "keepAnchored": true,
+  "passesPrevious": true,
+  "passesFresh": true,
+  "passesCorrection": true,
+  "previousSummary": {
+    "moment": {
+      "aboveHalf": 6,
+      "max": 0.5038856263165894,
+      "medians": [
+        0.388901909828457,
+        0.46375312316533807
+      ]
+    },
+    "anchored": {
+      "aboveHalf": 0,
+      "max": 0.46911780929026453,
+      "medians": [
+        0.3717734061278226,
+        0.4576952616383464
+      ]
+    }
+  },
+  "freshSummary": {
+    "moment": {
+      "aboveHalf": 0,
+      "max": 0.48247080854187685,
+      "medians": [
+        0.37838202690540235,
+        0.4579307885911712
+      ]
+    },
+    "anchored": {
+      "aboveHalf": 0,
+      "max": 0.46911014911646937,
+      "medians": [
+        0.3625539875291796,
+        0.4536877918249078
+      ]
+    }
+  },
+  "previousWorlds": [
+    {
+      "cohort": "101",
+      "held": 0,
+      "mask": 3,
+      "trainDigest": "d1e504ef5e43373f15b1bcb35e9e79afbcf3ec02123814c61c7f437959f4bace",
+      "noiseSixteenths": [
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          3,
+          4,
+          2
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              -0.05653464982459231,
+              -0.050877009893805065,
+              0.05329224960590787
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7052993900190954,
+              "trained": 0.5304553570160496
+            },
+            "scores": [
+              {
+                "clean": 0.3462558371300284,
+                "dirty": 0.541028004286997,
+                "restored": 0.3462558371300284,
+                "retry": 0.3462558371300284
+              },
+              {
+                "clean": 0.4439958959163576,
+                "dirty": 0.5500204533914954,
+                "restored": 0.4439958959163576,
+                "retry": 0.4439958959163576
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.6100533354942687,
+            "gain": 0.5754811651039398
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7275030650586563,
+              "trained": 0.5304557704581742
+            },
+            "scores": [
+              {
+                "clean": 0.346251283132582,
+                "dirty": 0.5410192590055477,
+                "restored": 0.346251283132582,
+                "retry": 0.346251283132582
+              },
+              {
+                "clean": 0.4439911155572567,
+                "dirty": 0.5500131474010223,
+                "restored": 0.4439911155572567,
+                "retry": 0.4439911155572567
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.6582533254198504,
+            "gain": -0.6209551814830419
+          }
+        },
+        {
+          "seed": 23,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              0.028692589748799534,
+              0.025821999929402484,
+              -0.027038270715592286
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7024289230954887,
+              "trained": 0.5304569117531006
+            },
+            "scores": [
+              {
+                "clean": 0.34622851497090834,
+                "dirty": 0.5409842735212718,
+                "restored": 0.34622851497090834,
+                "retry": 0.34622851497090834
+              },
+              {
+                "clean": 0.4439712848074747,
+                "dirty": 0.5499848046286089,
+                "restored": 0.4439712848074747,
+                "retry": 0.4439712848074747
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.5713291021636707,
+            "gain": 0.5390246032477244
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7035892934996391,
+              "trained": 0.5304566420949997
+            },
+            "scores": [
+              {
+                "clean": 0.3462507360807755,
+                "dirty": 0.5410176773719304,
+                "restored": 0.3462507360807755,
+                "retry": 0.3462507360807755
+              },
+              {
+                "clean": 0.44399052024078134,
+                "dirty": 0.5500119450405772,
+                "restored": 0.44399052024078134,
+                "retry": 0.44399052024078134
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.6579043329342592,
+            "gain": 0.6206270047065011
+          }
+        },
+        {
+          "seed": 47,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              -0.005564315063868,
+              -0.005008293506232413,
+              0.005240546094384994
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6960253540747271,
+              "trained": 0.6927761830268221
+            },
+            "scores": [
+              {
+                "clean": 0.49997098725425904,
+                "dirty": 0.5001488166676357,
+                "restored": 0.49997098725425904,
+                "retry": 0.49997098725425904
+              },
+              {
+                "clean": 0.5000585615203046,
+                "dirty": 0.5001585085753759,
+                "restored": 0.5000585615203046,
+                "retry": 0.5000585615203046
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.3139913393044035,
+            "gain": 0.19017618551780613
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7007790478261323,
+              "trained": 0.5304560666378135
+            },
+            "scores": [
+              {
+                "clean": 0.3462521926775579,
+                "dirty": 0.5410167770091061,
+                "restored": 0.3462521926775579,
+                "retry": 0.3462521926775579
+              },
+              {
+                "clean": 0.44399203122273456,
+                "dirty": 0.5500121574904691,
+                "restored": 0.44399203122273456,
+                "retry": 0.44399203122273456
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.7153167612176321,
+            "gain": 0.6747835193907803
+          }
+        }
+      ]
+    },
+    {
+      "cohort": "101",
+      "held": 1,
+      "mask": 1,
+      "trainDigest": "9f8faa252f50aad1996eca340008eea845f4af6a644fde19a9ce0567f0303d8e",
+      "noiseSixteenths": [
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          3,
+          3,
+          4
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              -0.04492181427383989,
+              -0.04571745446671964,
+              0.05082592438730826
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7077473961989438,
+              "trained": 0.5862287844231959
+            },
+            "scores": [
+              {
+                "clean": 0.3989348937110339,
+                "dirty": 0.5259814759802952,
+                "restored": 0.3989348937110339,
+                "retry": 0.3989348937110339
+              },
+              {
+                "clean": 0.46912065528122365,
+                "dirty": 0.5349029883589921,
+                "restored": 0.46912065528122365,
+                "retry": 0.46912065528122365
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.49347382020678787,
+            "gain": -0.5269458819601083
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7049450137189385,
+              "trained": 0.58622857421808
+            },
+            "scores": [
+              {
+                "clean": 0.39893202518443005,
+                "dirty": 0.5258535397673132,
+                "restored": 0.39893202518443005,
+                "retry": 0.39893202518443005
+              },
+              {
+                "clean": 0.46911660062441096,
+                "dirty": 0.5348294566419308,
+                "restored": 0.46911660062441096,
+                "retry": 0.46911660062441096
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.5201916832870036,
+            "gain": -0.5554373256900667
+          }
+        },
+        {
+          "seed": 23,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              0.02279370383885622,
+              0.023209305703463776,
+              -0.025814645906821095
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.710153553385847,
+              "trained": 0.5862552542596985
+            },
+            "scores": [
+              {
+                "clean": 0.3990215717165385,
+                "dirty": 0.5254105716386577,
+                "restored": 0.3990215717165385,
+                "retry": 0.3990215717165385
+              },
+              {
+                "clean": 0.4691947220970298,
+                "dirty": 0.5346181081152019,
+                "restored": 0.4691947220970298,
+                "retry": 0.4691947220970298
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.4447661732274182,
+            "gain": 0.47502508111209857
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7195691295214894,
+              "trained": 0.5862299547635557
+            },
+            "scores": [
+              {
+                "clean": 0.3989366441869478,
+                "dirty": 0.5257044934702608,
+                "restored": 0.3989366441869478,
+                "retry": 0.3989366441869478
+              },
+              {
+                "clean": 0.46911780929026453,
+                "dirty": 0.53474676745106,
+                "restored": 0.46911780929026453,
+                "retry": 0.46911780929026453
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.5115844573699828,
+            "gain": 0.5461979740926435
+          }
+        },
+        {
+          "seed": 47,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              -0.004417018168605809,
+              -0.004504235736118384,
+              0.005014405267967224
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6966181880904249,
+              "trained": 0.6925510750543924
+            },
+            "scores": [
+              {
+                "clean": 0.5036388160629204,
+                "dirty": 0.5032556003476356,
+                "restored": 0.5036388160629204,
+                "retry": 0.5036388160629204
+              },
+              {
+                "clean": 0.5038856263165894,
+                "dirty": 0.5036535420785315,
+                "restored": 0.5038856263165894,
+                "retry": 0.5038856263165894
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.11391083663384344,
+            "gain": -0.8322116155574332
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6960991187968567,
+              "trained": 0.5862282540261525
+            },
+            "scores": [
+              {
+                "clean": 0.3989308147391016,
+                "dirty": 0.5258618654145053,
+                "restored": 0.3989308147391016,
+                "retry": 0.3989308147391016
+              },
+              {
+                "clean": 0.4691156685254909,
+                "dirty": 0.5348335576875578,
+                "restored": 0.4691156685254909,
+                "retry": 0.4691156685254909
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.6125960061936115,
+            "gain": -0.6540973934515046
+          }
+        }
+      ]
+    },
+    {
+      "cohort": "101",
+      "held": 2,
+      "mask": 0,
+      "trainDigest": "469d64e7bee24357238db7801c75b8835c0f8e65060d5b72ce0f3769b9618412",
+      "noiseSixteenths": [
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          4,
+          2,
+          3
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              -0.05064714560292271,
+              -0.05005389065403525,
+              -0.0591917244953367
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7058690981159498,
+              "trained": 0.5543255230132399
+            },
+            "scores": [
+              {
+                "clean": 0.36466091236302867,
+                "dirty": 0.5849513128114496,
+                "restored": 0.36466091236302867,
+                "retry": 0.36466091236302867
+              },
+              {
+                "clean": 0.4583855910494525,
+                "dirty": 0.5844943057609743,
+                "restored": 0.4583855910494525,
+                "retry": 0.4583855910494525
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.47614520494910223,
+            "gain": -0.6060695729875374
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7519040910233096,
+              "trained": 0.5543268346193335
+            },
+            "scores": [
+              {
+                "clean": 0.3646089604305224,
+                "dirty": 0.5848959784661446,
+                "restored": 0.3646089604305224,
+                "retry": 0.3646089604305224
+              },
+              {
+                "clean": 0.4582865834743266,
+                "dirty": 0.5844031635195077,
+                "restored": 0.4582865834743266,
+                "retry": 0.4582865834743266
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.5173833982178407,
+            "gain": 0.6577757563672274
+          }
+        },
+        {
+          "seed": 23,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              0.025734023265385524,
+              0.02536476236996022,
+              0.030053518218551366
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7004118262629777,
+              "trained": 0.5543290386799338
+            },
+            "scores": [
+              {
+                "clean": 0.3645995970074433,
+                "dirty": 0.5848794125898598,
+                "restored": 0.3645995970074433,
+                "retry": 0.3645995970074433
+              },
+              {
+                "clean": 0.45829806429279407,
+                "dirty": 0.5844009960623282,
+                "restored": 0.45829806429279407,
+                "retry": 0.45829806429279407
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.4355863818840981,
+            "gain": -0.5538634559245768
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6982656839216529,
+              "trained": 0.5543270588504866
+            },
+            "scores": [
+              {
+                "clean": 0.36463049889276844,
+                "dirty": 0.5849192706291381,
+                "restored": 0.36463049889276844,
+                "retry": 0.36463049889276844
+              },
+              {
+                "clean": 0.4583316672350265,
+                "dirty": 0.5844433087536158,
+                "restored": 0.4583316672350265,
+                "retry": 0.4583316672350265
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.511053717902653,
+            "gain": -0.6500765430498909
+          }
+        },
+        {
+          "seed": 47,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              -0.0050023036801268,
+              -0.004902104886282747,
+              -0.005831638674074415
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6963225763776105,
+              "trained": 0.6933342532532923
+            },
+            "scores": [
+              {
+                "clean": 0.49999120922950335,
+                "dirty": 0.5000351618574344,
+                "restored": 0.49999120922950335,
+                "retry": 0.49999120922950335
+              },
+              {
+                "clean": 0.5000058040008153,
+                "dirty": 0.500030558069546,
+                "restored": 0.5000058040008153,
+                "retry": 0.5000058040008153
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.489103020505702,
+            "gain": -0.15465884022898413
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6949492132251672,
+              "trained": 0.5543226602741851
+            },
+            "scores": [
+              {
+                "clean": 0.3647219320210353,
+                "dirty": 0.5849496911156664,
+                "restored": 0.3647219320210353,
+                "retry": 0.3647219320210353
+              },
+              {
+                "clean": 0.458521271118783,
+                "dirty": 0.5845733744214554,
+                "restored": 0.458521271118783,
+                "retry": 0.458521271118783
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.654316886734399,
+            "gain": 0.8342126927521256
+          }
+        }
+      ]
+    },
+    {
+      "cohort": "101",
+      "held": 3,
+      "mask": 2,
+      "trainDigest": "22caa0d317415ac479e31f435d9c73f2fa3301f5a1decc9087f49b74563b0aff",
+      "noiseSixteenths": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              0.05619789305262539,
+              0.05498781988792561,
+              -0.05356549547831277
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7074783039386463,
+              "trained": 0.5617535740950895
+            },
+            "scores": [
+              {
+                "clean": 0.3788196631215455,
+                "dirty": 0.54867464922768,
+                "restored": 0.3788196631215455,
+                "retry": 0.3788196631215455
+              },
+              {
+                "clean": 0.45706824526626244,
+                "dirty": 0.5455901003822081,
+                "restored": 0.45706824526626244,
+                "retry": 0.45706824526626244
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.49132110997457007,
+            "gain": -0.47235998932420464
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7257569065315391,
+              "trained": 0.5617504883719866
+            },
+            "scores": [
+              {
+                "clean": 0.3788532021961102,
+                "dirty": 0.5489148499935408,
+                "restored": 0.3788532021961102,
+                "retry": 0.3788532021961102
+              },
+              {
+                "clean": 0.4571039398023662,
+                "dirty": 0.5457445060525257,
+                "restored": 0.4571039398023662,
+                "retry": 0.4571039398023662
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.5340982539902961,
+            "gain": 0.5134519101984766
+          }
+        },
+        {
+          "seed": 23,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              -0.028496736005126207,
+              -0.02789153824576352,
+              0.027177903567960147
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7181736760257289,
+              "trained": 0.5617617193690757
+            },
+            "scores": [
+              {
+                "clean": 0.3788689259458801,
+                "dirty": 0.5455595601401542,
+                "restored": 0.3788689259458801,
+                "retry": 0.3788689259458801
+              },
+              {
+                "clean": 0.45705283970420946,
+                "dirty": 0.5437478648900608,
+                "restored": 0.45705283970420946,
+                "retry": 0.45705283970420946
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.5108485308667876,
+            "gain": -0.4903542380587604
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.731678667603912,
+              "trained": 0.5617512589660704
+            },
+            "scores": [
+              {
+                "clean": 0.3788353779854544,
+                "dirty": 0.5471045040452721,
+                "restored": 0.3788353779854544,
+                "retry": 0.3788353779854544
+              },
+              {
+                "clean": 0.4570513823951155,
+                "dirty": 0.5446570471134271,
+                "restored": 0.4570513823951155,
+                "retry": 0.4570513823951155
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.5767873128343962,
+            "gain": -0.5540367294769447
+          }
+        },
+        {
+          "seed": 47,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              0.005518031905038067,
+              0.0054017205235954106,
+              -0.005266535299616709
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6961825953499621,
+              "trained": 0.6925401628492912
+            },
+            "scores": [
+              {
+                "clean": 0.5001800838054693,
+                "dirty": 0.5000430619664862,
+                "restored": 0.5001800838054693,
+                "retry": 0.5001800838054693
+              },
+              {
+                "clean": 0.5001157052425853,
+                "dirty": 0.5000371849706693,
+                "restored": 0.5001157052425853,
+                "retry": 0.5001157052425853
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.5083690626998021,
+            "gain": 0.08261778124555981
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6971742122096165,
+              "trained": 0.5617498742957733
+            },
+            "scores": [
+              {
+                "clean": 0.3788248802346099,
+                "dirty": 0.5471948036669112,
+                "restored": 0.3788248802346099,
+                "retry": 0.3788248802346099
+              },
+              {
+                "clean": 0.4570458628260744,
+                "dirty": 0.5447104848867435,
+                "restored": 0.4570458628260744,
+                "retry": 0.4570458628260744
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.6950118504759268,
+            "gain": 0.6677370764770694
+          }
+        }
+      ]
+    }
+  ],
+  "freshWorlds": [
+    {
+      "cohort": "102",
+      "held": 0,
+      "mask": 2,
+      "trainDigest": "3b31b1b6c9b3f5fdf72162e473a3e6c06022d51e4aa6be94a17330813a76ebf3",
+      "noiseSixteenths": [
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          3,
+          3
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              0.06662551940720923,
+              -0.06474000807247932,
+              -0.06849608139764263
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7214296612172284,
+              "trained": 0.4955087842462588
+            },
+            "scores": [
+              {
+                "clean": 0.324792519771992,
+                "dirty": 0.5533610221463312,
+                "restored": 0.324792519771992,
+                "retry": 0.324792519771992
+              },
+              {
+                "clean": 0.42825304796501307,
+                "dirty": 0.5558413149125803,
+                "restored": 0.42825304796501307,
+                "retry": 0.42825304796501307
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.604315367585196,
+            "gain": 0.5624530122211355
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7737415837683624,
+              "trained": 0.495509127583954
+            },
+            "scores": [
+              {
+                "clean": 0.32479185347371675,
+                "dirty": 0.5532529394780912,
+                "restored": 0.32479185347371675,
+                "retry": 0.32479185347371675
+              },
+              {
+                "clean": 0.42824505810487207,
+                "dirty": 0.5557706071956924,
+                "restored": 0.42824505810487207,
+                "retry": 0.42824505810487207
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.6565909879549697,
+            "gain": -0.610970475505092
+          }
+        },
+        {
+          "seed": 23,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              -0.03379289829624908,
+              0.032871435129947224,
+              0.0347635995053911
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.721054667433721,
+              "trained": 0.4993652151406472
+            },
+            "scores": [
+              {
+                "clean": 0.32869638868305817,
+                "dirty": 0.5323396528273325,
+                "restored": 0.32869638868305817,
+                "retry": 0.32869638868305817
+              },
+              {
+                "clean": 0.4276266247463113,
+                "dirty": 0.5414364304998196,
+                "restored": 0.4276266247463113,
+                "retry": 0.4276266247463113
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.6210671469762455,
+            "gain": 0.4985888191201876
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7413539254741977,
+              "trained": 0.4955760336922702
+            },
+            "scores": [
+              {
+                "clean": 0.3248128880059729,
+                "dirty": 0.5457927756652028,
+                "restored": 0.3248128880059729,
+                "retry": 0.3248128880059729
+              },
+              {
+                "clean": 0.42786605078138346,
+                "dirty": 0.5510063427131067,
+                "restored": 0.42786605078138346,
+                "retry": 0.42786605078138346
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.6536182758334389,
+            "gain": 0.6005873109150903
+          }
+        },
+        {
+          "seed": 47,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              0.006544833903318447,
+              -0.006379537761224124,
+              -0.00674194406238914
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.695998388041637,
+              "trained": 0.4955094737040563
+            },
+            "scores": [
+              {
+                "clean": 0.3247843779204881,
+                "dirty": 0.5534708315685672,
+                "restored": 0.3247843779204881,
+                "retry": 0.3247843779204881
+              },
+              {
+                "clean": 0.42827077309703504,
+                "dirty": 0.5559225882317742,
+                "restored": 0.42827077309703504,
+                "retry": 0.42827077309703504
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.6643063157460716,
+            "gain": -0.6188414397900092
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.692033417007772,
+              "trained": 0.49550948841985365
+            },
+            "scores": [
+              {
+                "clean": 0.3247913103848925,
+                "dirty": 0.5532095060360839,
+                "restored": 0.3247913103848925,
+                "retry": 0.3247913103848925
+              },
+              {
+                "clean": 0.4282459778712473,
+                "dirty": 0.5557453952617124,
+                "restored": 0.4282459778712473,
+                "retry": 0.4282459778712473
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.7157722992343235,
+            "gain": -0.6660784204527019
+          }
+        }
+      ]
+    },
+    {
+      "cohort": "102",
+      "held": 1,
+      "mask": 0,
+      "trainDigest": "e15d9edfffa4e0f13209cd5309de78d13e0f69e8f792e57fa1ad9392e4985922",
+      "noiseSixteenths": [
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          4,
+          3,
+          2
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              -0.056536322599996656,
+              -0.05699348649756851,
+              -0.055199727446161695
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7119177250749241,
+              "trained": 0.5098216004465989
+            },
+            "scores": [
+              {
+                "clean": 0.34672501070244677,
+                "dirty": 0.5339908151868276,
+                "restored": 0.34672501070244677,
+                "retry": 0.34672501070244677
+              },
+              {
+                "clean": 0.44940224224873326,
+                "dirty": 0.5565404284093664,
+                "restored": 0.44940224224873326,
+                "retry": 0.44940224224873326
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.5988312240075332,
+            "gain": -0.5878087205539675
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7652192572937587,
+              "trained": 0.5098221421863174
+            },
+            "scores": [
+              {
+                "clean": 0.34672091517255027,
+                "dirty": 0.5339782874327381,
+                "restored": 0.34672091517255027,
+                "retry": 0.34672091517255027
+              },
+              {
+                "clean": 0.4493980293266394,
+                "dirty": 0.5565314645972559,
+                "restored": 0.4493980293266394,
+                "retry": 0.4493980293266394
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.6614039545017684,
+            "gain": 0.6492471813858006
+          }
+        },
+        {
+          "seed": 23,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              0.02872906693980329,
+              0.02892553972173068,
+              0.028037708944822038
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7110171512539986,
+              "trained": 0.6515608216006953
+            },
+            "scores": [
+              {
+                "clean": 0.4650010135501888,
+                "dirty": 0.5046343422686974,
+                "restored": 0.4650010135501888,
+                "retry": 0.4650010135501888
+              },
+              {
+                "clean": 0.48247080854187685,
+                "dirty": 0.5050805204988652,
+                "restored": 0.48247080854187685,
+                "retry": 0.48247080854187685
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.35009274352276953,
+            "gain": -0.2598652551573796
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.724024639355407,
+              "trained": 0.5098234769133916
+            },
+            "scores": [
+              {
+                "clean": 0.34671045582210525,
+                "dirty": 0.533947343337955,
+                "restored": 0.34671045582210525,
+                "retry": 0.34671045582210525
+              },
+              {
+                "clean": 0.4493884977567854,
+                "dirty": 0.5565104552696194,
+                "restored": 0.4493884977567854,
+                "retry": 0.4493884977567854
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.6549166400583085,
+            "gain": -0.6429345721719713
+          }
+        },
+        {
+          "seed": 47,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              -0.0055876495131815754,
+              -0.005611181425900275,
+              -0.005448604414650474
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.693548116954326,
+              "trained": 0.5098212781435253
+            },
+            "scores": [
+              {
+                "clean": 0.346720410078309,
+                "dirty": 0.5339862196062626,
+                "restored": 0.346720410078309,
+                "retry": 0.346720410078309
+              },
+              {
+                "clean": 0.4493953079900087,
+                "dirty": 0.5565334891901167,
+                "restored": 0.4493953079900087,
+                "retry": 0.4493953079900087
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.6773569469470591,
+            "gain": 0.6648433018469115
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6902088243678175,
+              "trained": 0.5098217198203115
+            },
+            "scores": [
+              {
+                "clean": 0.3467227929115576,
+                "dirty": 0.5339829685600547,
+                "restored": 0.3467227929115576,
+                "retry": 0.3467227929115576
+              },
+              {
+                "clean": 0.44939980870913615,
+                "dirty": 0.5565348115472114,
+                "restored": 0.44939980870913615,
+                "retry": 0.44939980870913615
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.7368009930659994,
+            "gain": 0.7232482808867479
+          }
+        }
+      ]
+    },
+    {
+      "cohort": "102",
+      "held": 2,
+      "mask": 3,
+      "trainDigest": "c391eb0b676c8d19e78d1c702669c551cfa186a776dbd26ba1ff37c771676d8b",
+      "noiseSixteenths": [
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          3,
+          2,
+          4
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              -0.05607507160820216,
+              0.05690299565455981,
+              -0.0566986504985865
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7075316876633332,
+              "trained": 0.5564381497582428
+            },
+            "scores": [
+              {
+                "clean": 0.3783806994495922,
+                "dirty": 0.5421176028948967,
+                "restored": 0.3783806994495922,
+                "retry": 0.3783806994495922
+              },
+              {
+                "clean": 0.4579005280896462,
+                "dirty": 0.5475251930601568,
+                "restored": 0.4579005280896462,
+                "retry": 0.4579005280896462
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.503366507193039,
+            "gain": 0.4993946087563094
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7174993835896765,
+              "trained": 0.5563919552985851
+            },
+            "scores": [
+              {
+                "clean": 0.3783953726067507,
+                "dirty": 0.5426512520977145,
+                "restored": 0.3783953726067507,
+                "retry": 0.3783953726067507
+              },
+              {
+                "clean": 0.4579905141885519,
+                "dirty": 0.5478774076828942,
+                "restored": 0.4579905141885519,
+                "retry": 0.4579905141885519
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.5418557816585126,
+            "gain": -0.5384991173219622
+          }
+        },
+        {
+          "seed": 23,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              0.02847744762938949,
+              -0.028885964295876605,
+              0.028768124512369667
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7072453497315617,
+              "trained": 0.5564218800345907
+            },
+            "scores": [
+              {
+                "clean": 0.3783833543612125,
+                "dirty": 0.5421306760599943,
+                "restored": 0.3783833543612125,
+                "retry": 0.3783833543612125
+              },
+              {
+                "clean": 0.4579610490926962,
+                "dirty": 0.5475702515448282,
+                "restored": 0.4579610490926962,
+                "retry": 0.4579610490926962
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.45551172343290475,
+            "gain": 0.4527642885705137
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7184178911528711,
+              "trained": 0.5563941031692355
+            },
+            "scores": [
+              {
+                "clean": 0.3783851821468016,
+                "dirty": 0.5425455528047735,
+                "restored": 0.3783851821468016,
+                "retry": 0.3783851821468016
+              },
+              {
+                "clean": 0.45797577494067954,
+                "dirty": 0.5478123240981705,
+                "restored": 0.45797577494067954,
+                "retry": 0.45797577494067954
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.5330748701332922,
+            "gain": 0.5297826879189856
+          }
+        },
+        {
+          "seed": 47,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              -0.0055295995474026255,
+              0.005604171704815632,
+              -0.0055749208379773695
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6941126868231612,
+              "trained": 0.5563893396389575
+            },
+            "scores": [
+              {
+                "clean": 0.3784125137201304,
+                "dirty": 0.5425506062239761,
+                "restored": 0.3784125137201304,
+                "retry": 0.3784125137201304
+              },
+              {
+                "clean": 0.4580181615432928,
+                "dirty": 0.5478282634908295,
+                "restored": 0.4580181615432928,
+                "retry": 0.4580181615432928
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.6582998698132815,
+            "gain": -0.6542345764048171
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6872714958342813,
+              "trained": 0.5563893656356738
+            },
+            "scores": [
+              {
+                "clean": 0.378412233942002,
+                "dirty": 0.5426145178070443,
+                "restored": 0.378412233942002,
+                "retry": 0.378412233942002
+              },
+              {
+                "clean": 0.4580173527621601,
+                "dirty": 0.5478647710703193,
+                "restored": 0.4580173527621601,
+                "retry": 0.4580173527621601
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.6842909007158399,
+            "gain": -0.6800683082306948
+          }
+        }
+      ]
+    },
+    {
+      "cohort": "102",
+      "held": 3,
+      "mask": 1,
+      "trainDigest": "e4d2841d62cfbd1f4ff60d4f77e9fbb04a2d40e1d849ba6d98f02de5bcbd5652",
+      "noiseSixteenths": [
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          3,
+          4,
+          3
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 11,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              0.04750496367380938,
+              -0.05117543831026215,
+              0.04854057943967216
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7009218280144207,
+              "trained": 0.5592328261446914
+            },
+            "scores": [
+              {
+                "clean": 0.3871672545825713,
+                "dirty": 0.5419348049822696,
+                "restored": 0.3871672545825713,
+                "retry": 0.3871672545825713
+              },
+              {
+                "clean": 0.46921361504722847,
+                "dirty": 0.5487218074063493,
+                "restored": 0.46921361504722847,
+                "retry": 0.46921361504722847
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.5032583616949813,
+            "gain": 0.5403168977333155
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7066563889148729,
+              "trained": 0.5592120047848018
+            },
+            "scores": [
+              {
+                "clean": 0.3871467694026338,
+                "dirty": 0.5417261525581564,
+                "restored": 0.3871467694026338,
+                "retry": 0.3871467694026338
+              },
+              {
+                "clean": 0.46911014911646937,
+                "dirty": 0.5485269055571299,
+                "restored": 0.46911014911646937,
+                "retry": 0.46911014911646937
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": -0.5523758209383125,
+            "gain": 0.5911273596744875
+          }
+        },
+        {
+          "seed": 23,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              -0.024078848356803868,
+              0.025955552695117103,
+              -0.02466813889352424
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6954026385826747,
+              "trained": 0.5592112617736139
+            },
+            "scores": [
+              {
+                "clean": 0.38714714148815976,
+                "dirty": 0.5417373569839136,
+                "restored": 0.38714714148815976,
+                "retry": 0.38714714148815976
+              },
+              {
+                "clean": 0.46911124949942656,
+                "dirty": 0.5485338943502285,
+                "restored": 0.46911124949942656,
+                "retry": 0.46911124949942656
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.5152912505853298,
+            "gain": -0.5514540181333722
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6808779492327997,
+              "trained": 0.5592112313089133
+            },
+            "scores": [
+              {
+                "clean": 0.3871464152142343,
+                "dirty": 0.5417315978817596,
+                "restored": 0.3871464152142343,
+                "retry": 0.3871464152142343
+              },
+              {
+                "clean": 0.46910797927263687,
+                "dirty": 0.5485283416084641,
+                "restored": 0.46910797927263687,
+                "retry": 0.46910797927263687
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.588062238698319,
+            "gain": -0.6292745187008854
+          }
+        },
+        {
+          "seed": 47,
+          "gradientProbe": {
+            "unanchored": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "anchored": [
+              0.004656607441638061,
+              -0.005027754459862613,
+              0.0047972879492210446
+            ]
+          },
+          "moment": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.6964212079378802,
+              "trained": 0.5592626302090601
+            },
+            "scores": [
+              {
+                "clean": 0.3870723822584692,
+                "dirty": 0.5392668672697855,
+                "restored": 0.3870723822584692,
+                "retry": 0.3870723822584692
+              },
+              {
+                "clean": 0.46870558772369464,
+                "dirty": 0.5468770518325217,
+                "restored": 0.46870558772369464,
+                "retry": 0.46870558772369464
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.6605247791335251,
+            "gain": -0.6977663167499653
+          },
+          "anchored": {
+            "training": {
+              "cap": 5504,
+              "forward": 130,
+              "gradient": 128,
+              "spent": 386,
+              "steps": 128,
+              "terminal": "budget_exhausted",
+              "initial": 0.7008584561093945,
+              "trained": 0.5592098210311062
+            },
+            "scores": [
+              {
+                "clean": 0.3871463466814239,
+                "dirty": 0.5417139691593695,
+                "restored": 0.3871463466814239,
+                "retry": 0.3871463466814239
+              },
+              {
+                "clean": 0.4691078845808061,
+                "dirty": 0.5485184524515527,
+                "restored": 0.4691078845808061,
+                "retry": 0.4691078845808061
+              }
+            ],
+            "correction": {
+              "restored": 0.0,
+              "retry": 0.0
+            },
+            "denominator": 0.6924578583961427,
+            "gain": -0.7409830664293912
+          }
+        }
+      ]
+    }
+  ]
+}
