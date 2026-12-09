@@ -15,7 +15,6 @@ QUESTIONS = {
     "validity_failure": "Does restoration produce an invalid record? Answer:",
     "validity_success": "Does restoration produce a valid record? Answer:",
 }
-POLICIES = ("native", "centered", "routed_qwen", "off", "routed_direct")
 
 
 def sigmoid(value):
@@ -36,9 +35,8 @@ def consistency(failure, success, weights):
 
 
 def evaluate(raw, original_off, physical, archive):
-    states, by_state, grid = evaluation_grid(physical)
+    _, _, grid = evaluation_grid(physical)
     assert [list(hist) for hist in grid] == archive["grid"]
-    indices = {hist: i for i, hist in enumerate(grid)}
     mapping = archive["adapter"]["typed"]["calibration"]
     question_probs = {}
     canonical = archive["probabilities"]["typed"]
@@ -52,19 +50,26 @@ def evaluate(raw, original_off, physical, archive):
         if key.endswith("_success"):
             probs = {policy: [1 - p for p in values] for policy, values in probs.items()}
         question_probs[key] = {**probs, "routed_qwen": canonical}
+    return score_questions(question_probs, physical, ("native", "centered"))
+
+
+def score_questions(question_probs, physical, candidates):
+    states, by_state, grid = evaluation_grid(physical)
+    indices = {hist: i for i, hist in enumerate(grid)}
+    policies = (*question_probs["error_failure"], "routed_direct")
     pair, _, last_rate = fitted_laws(generate_source())
     direct = posterior(masses(pair, last_rate, states))
     expanded = {key: {**{policy: [p[indices[h]] for h in by_state] for policy, p in values.items()},
                        "routed_direct": direct} for key, values in question_probs.items()}
     conditions = []
-    passed = {"native": True, "centered": True}
+    passed = dict.fromkeys(candidates, True)
     for setting, local, residual in CONDITIONS:
         pair_law = [joint_law(setting, local, rate)[0] for rate in residual]
         last = joint_law(setting, local, LAST_RESIDUAL)[1]
         weights = masses(pair_law, last, states)
         question_scores = {key: {policy: score(p, weights) for policy, p in values.items()} for key, values in expanded.items()}
         pairs = {name: {policy: consistency(expanded[f"{name}_failure"][policy], expanded[f"{name}_success"][policy], weights)
-                        for policy in POLICIES} for name in ("error", "validity")}
+                        for policy in policies} for name in ("error", "validity")}
         if residual[0] != residual[1]:
             for policy in passed:
                 passed[policy] &= all(q[policy]["brier"] <= q["routed_qwen"]["brier"] + 0.02 for q in question_scores.values())
