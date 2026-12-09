@@ -43,6 +43,10 @@ export function issueCapturedReadReceipt(request, state, failed, signingKey) {
 }
 
 export function verifiedPairXor(group, envelopes, trustKey) {
+  return verifiedPairEvidence(group, envelopes, trustKey)?.vote ?? null;
+}
+
+export function verifiedPairEvidence(group, envelopes, trustKey) {
   if (!id(group.capture) || !id(group.worker) || !id(group.revision) ||
     group.supports.length !== 1 || envelopes?.length !== 2) return null;
   const [support] = group.supports;
@@ -53,7 +57,8 @@ export function verifiedPairXor(group, envelopes, trustKey) {
   const verified = [support, probe].map((job, i) =>
     verifyBound({...binding(job), schema: capturedSchema, capture: group.capture}, envelopes[i], trustKey));
   if (!verified.every(row => row?.worker === group.worker && row?.revision === group.revision)) return null;
-  return Number(verified[0].failed) ^ support.normalization ^ Number(verified[1].failed);
+  const probeBit = Number(verified[1].failed);
+  return {vote: Number(verified[0].failed) ^ support.normalization ^ probeBit, probeBit};
 }
 
 export function boundProbeGroup(group, envelopes, trustKey) {

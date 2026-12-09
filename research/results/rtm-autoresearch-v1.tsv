@@ -53,3 +53,4 @@ run	commit	task	brier	candidate_limit	status	description
 080	9f86ae6	qwen_frozen_calibration_new_csv	0.0249155558		discard	Reject decision-path promotion; two conditions pass the margin but the matched high-residual condition misses it by 0.004877
 081	f5ee595	qwen_pair_exchangeability	0.0307061792		keep	Order averaging reduces exact Brier by at least 0.017249 in both high-residual conditions and passes the direct-comparison margin in all three
 082	03a2031	paired_reliability_provenance	0.1175925111		keep	Trusted pair types lower exact Brier by 0.065225 and 0.060731; inverted types increase selective risk and the shifted fallback narrowly misses the risk gate
+083	03ae7e5	attested_reliability_correction			keep	Correction fences all 32 stale submissions and reuses actual signed restore evidence; 28 corrected decisions accepted with no errors in the controlled fixtures

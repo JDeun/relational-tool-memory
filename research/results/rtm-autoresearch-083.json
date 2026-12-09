@@ -1,0 +1,45 @@
+{
+  "run": "083",
+  "families": [
+    {
+      "family": "word",
+      "fixtureReads": 728,
+      "physicalReads": 176,
+      "blockedStale": 16,
+      "hiddenHistorical": 16,
+      "changedDecision": 8,
+      "sameEvidence": 16,
+      "idempotent": 16,
+      "mismatchedProofs": 33,
+      "blockedReversion": 1,
+      "staleComparator": {
+        "accepted": 16,
+        "wrong": 8
+      },
+      "corrected": {
+        "accepted": 14,
+        "wrong": 0
+      }
+    },
+    {
+      "family": "plain_csv",
+      "fixtureReads": 728,
+      "physicalReads": 176,
+      "blockedStale": 16,
+      "hiddenHistorical": 16,
+      "changedDecision": 8,
+      "sameEvidence": 16,
+      "idempotent": 16,
+      "mismatchedProofs": 33,
+      "blockedReversion": 1,
+      "staleComparator": {
+        "accepted": 16,
+        "wrong": 8
+      },
+      "corrected": {
+        "accepted": 14,
+        "wrong": 0
+      }
+    }
+  ]
+}
