@@ -834,3 +834,21 @@ node research/autoresearch/attested-reliability-run.mjs
 ```sh
 node research/autoresearch/attested-reliability-run.mjs --evidence | python research/runtime/qwen-reliability-types.py
 ```
+
+## 질문 방향을 바꾼 Qwen 전이 검사
+
+085는 084에서 학습한 어댑터를 다시 구성하고, 원래 문형의 416개 확률을 최대 오차 $1.12\times10^{-16}$ 이내로 재현했다. 같은 기억을 실패와 성공을 반대로 묻는 새 문형 두 쌍에 전달했다. 084 보정을 그대로 적용하는 방식과, 문형별 동결 Qwen의 기본 로그 오즈를 빼고 원래 문형의 기본값을 더한 방식을 비교했다. 기본 문형의 확률에 질문의 방향을 명시적으로 적용하는 방식을 대조했다.
+
+| 유형별 잔차 오류율 | 기본 문형 변환 Brier | 기존 보정 그대로 Brier | 기본 편향 조정 후 실패 질문 Brier | 기본 편향 조정 후 성공 질문 Brier |
+| --- | ---: | ---: | ---: | ---: |
+| 6.25% · 25% | 0.1440 | 0.8126–1.0000 | 0.1502–0.1512 | 1.1075–1.2009 |
+| 12.5% · 31.25% | 0.2861 | 0.8683–1.0000 | 0.2838–0.2856 | 0.9930–1.0536 |
+| 12.5% · 12.5% | 0.1994 | 0.8092–1.0000 | 0.2031–0.2041 | 1.0859–1.1700 |
+
+기존 보정은 질문에 관계없이 한 결과에 치우쳐 Brier가 높았다. 기본 편향을 조정하면 실패 질문 두 개는 기본 문형과의 허용 차이 0.02 안에 들었다. 성공 질문에서는 오차가 컸고, 이질적인 두 조건의 질문 쌍에서 상보 확률의 기대 절대차는 0.5601–0.6488이었다. 양쪽을 확답한 경우 원래 `yes`·`no` 응답은 모두 같았다. 반대 질문에 대한 서로 다른 답이 나와도 예측이 한 결과에 치우치면 상보 일관성만 통과할 수 있으므로 Brier와 함께 평가했다. 두 방식 모두 사전 전이 기준에 실패했다.
+
+정정된 워드·CSV 복원 영수증에서도 기본 편향을 조정한 실패 질문은 문형과 도구마다 16건 중 10건을 수용해 오판이 없었다. 성공 질문에서는 각각 수용한 6건이 모두 오판이었다. 이 검증은 동결 어댑터, 네 영문 질문과 지정된 도구 사례에 한정한다. [085 사전 등록](../research-history/autoresearch-program.md#실행-085--동결-qwen-기억의-질문-방향-전이) · [원시 결과](../research/results/rtm-autoresearch-085.json)
+
+```sh
+node research/autoresearch/attested-reliability-run.mjs --evidence | python research/runtime/qwen-reliability-types.py --question-polarity
+```
