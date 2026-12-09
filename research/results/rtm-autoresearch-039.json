@@ -1,0 +1,527 @@
+{
+  "run": "039",
+  "python": "3.13.13",
+  "zlib": "1.2.12",
+  "training": [
+    {
+      "fixture": "train-raw-1",
+      "kind": "raw",
+      "first": "invalid",
+      "second": false,
+      "target": false
+    },
+    {
+      "fixture": "train-raw-9",
+      "kind": "raw",
+      "first": "invalid",
+      "second": false,
+      "target": false
+    },
+    {
+      "fixture": "train-zlib-1",
+      "kind": "zlib",
+      "first": "invalid",
+      "second": false,
+      "target": false
+    },
+    {
+      "fixture": "train-zlib-9",
+      "kind": "zlib",
+      "first": "invalid",
+      "second": false,
+      "target": false
+    },
+    {
+      "fixture": "train-single-1",
+      "kind": "single",
+      "first": "complete",
+      "second": false,
+      "target": true
+    },
+    {
+      "fixture": "train-single-9",
+      "kind": "single",
+      "first": "complete",
+      "second": false,
+      "target": true
+    },
+    {
+      "fixture": "train-joined-1",
+      "kind": "joined",
+      "first": "trailing",
+      "second": true,
+      "target": true
+    },
+    {
+      "fixture": "train-joined-9",
+      "kind": "joined",
+      "first": "trailing",
+      "second": true,
+      "target": true
+    },
+    {
+      "fixture": "train-truncated_second-1",
+      "kind": "truncated_second",
+      "first": "trailing",
+      "second": false,
+      "target": false
+    },
+    {
+      "fixture": "train-truncated_second-9",
+      "kind": "truncated_second",
+      "first": "trailing",
+      "second": false,
+      "target": false
+    }
+  ],
+  "expected_gain_by_first_probe": {
+    "complete": 0.0,
+    "invalid": 0.0,
+    "trailing": 0.5
+  },
+  "max_second_calls": 8,
+  "direct_target_calls_per_case": 1,
+  "offline_calls_including_targets": 102,
+  "heldout_mixture": {
+    "cases": [
+      {
+        "fixture": "test-raw-0",
+        "kind": "raw",
+        "first": "invalid",
+        "second": false,
+        "target": false,
+        "first_probability": 0.0,
+        "second_probability": 0.0,
+        "targeted_calls_second": false,
+        "gate_calls_second": false,
+        "losses": {
+          "first_only": 0.0,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.0
+        }
+      },
+      {
+        "fixture": "test-raw-1",
+        "kind": "raw",
+        "first": "invalid",
+        "second": false,
+        "target": false,
+        "first_probability": 0.0,
+        "second_probability": 0.0,
+        "targeted_calls_second": false,
+        "gate_calls_second": false,
+        "losses": {
+          "first_only": 0.0,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.0
+        }
+      },
+      {
+        "fixture": "test-zlib-0",
+        "kind": "zlib",
+        "first": "invalid",
+        "second": false,
+        "target": false,
+        "first_probability": 0.0,
+        "second_probability": 0.0,
+        "targeted_calls_second": false,
+        "gate_calls_second": false,
+        "losses": {
+          "first_only": 0.0,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.0
+        }
+      },
+      {
+        "fixture": "test-zlib-1",
+        "kind": "zlib",
+        "first": "invalid",
+        "second": false,
+        "target": false,
+        "first_probability": 0.0,
+        "second_probability": 0.0,
+        "targeted_calls_second": false,
+        "gate_calls_second": false,
+        "losses": {
+          "first_only": 0.0,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.0
+        }
+      },
+      {
+        "fixture": "test-single-0",
+        "kind": "single",
+        "first": "complete",
+        "second": false,
+        "target": true,
+        "first_probability": 1.0,
+        "second_probability": 1.0,
+        "targeted_calls_second": false,
+        "gate_calls_second": false,
+        "losses": {
+          "first_only": 0.0,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.0
+        }
+      },
+      {
+        "fixture": "test-single-1",
+        "kind": "single",
+        "first": "complete",
+        "second": false,
+        "target": true,
+        "first_probability": 1.0,
+        "second_probability": 1.0,
+        "targeted_calls_second": false,
+        "gate_calls_second": false,
+        "losses": {
+          "first_only": 0.0,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.0
+        }
+      },
+      {
+        "fixture": "test-single-2",
+        "kind": "single",
+        "first": "complete",
+        "second": false,
+        "target": true,
+        "first_probability": 1.0,
+        "second_probability": 1.0,
+        "targeted_calls_second": false,
+        "gate_calls_second": false,
+        "losses": {
+          "first_only": 0.0,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.0
+        }
+      },
+      {
+        "fixture": "test-single-3",
+        "kind": "single",
+        "first": "complete",
+        "second": false,
+        "target": true,
+        "first_probability": 1.0,
+        "second_probability": 1.0,
+        "targeted_calls_second": false,
+        "gate_calls_second": false,
+        "losses": {
+          "first_only": 0.0,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.0
+        }
+      },
+      {
+        "fixture": "test-joined-0",
+        "kind": "joined",
+        "first": "trailing",
+        "second": true,
+        "target": true,
+        "first_probability": 0.5,
+        "second_probability": 1.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.25
+        }
+      },
+      {
+        "fixture": "test-joined-1",
+        "kind": "joined",
+        "first": "trailing",
+        "second": true,
+        "target": true,
+        "first_probability": 0.5,
+        "second_probability": 1.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.25
+        }
+      },
+      {
+        "fixture": "test-joined-2",
+        "kind": "joined",
+        "first": "trailing",
+        "second": true,
+        "target": true,
+        "first_probability": 0.5,
+        "second_probability": 1.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.25
+        }
+      },
+      {
+        "fixture": "test-joined-3",
+        "kind": "joined",
+        "first": "trailing",
+        "second": true,
+        "target": true,
+        "first_probability": 0.5,
+        "second_probability": 1.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.25
+        }
+      },
+      {
+        "fixture": "test-truncated_second-0",
+        "kind": "truncated_second",
+        "first": "trailing",
+        "second": false,
+        "target": false,
+        "first_probability": 0.5,
+        "second_probability": 0.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.25
+        }
+      },
+      {
+        "fixture": "test-truncated_second-1",
+        "kind": "truncated_second",
+        "first": "trailing",
+        "second": false,
+        "target": false,
+        "first_probability": 0.5,
+        "second_probability": 0.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.25
+        }
+      },
+      {
+        "fixture": "test-truncated_second-2",
+        "kind": "truncated_second",
+        "first": "trailing",
+        "second": false,
+        "target": false,
+        "first_probability": 0.5,
+        "second_probability": 0.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.25
+        }
+      },
+      {
+        "fixture": "test-truncated_second-3",
+        "kind": "truncated_second",
+        "first": "trailing",
+        "second": false,
+        "target": false,
+        "first_probability": 0.5,
+        "second_probability": 0.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 0.0,
+          "trailing_gate": 0.0,
+          "uniform_expected": 0.25
+        }
+      }
+    ],
+    "mean_brier": {
+      "first_only": 0.25,
+      "targeted": 0.0,
+      "trailing_gate": 0.0,
+      "uniform_expected": 0.125
+    },
+    "calls": {
+      "first_only": 16,
+      "targeted": 24,
+      "trailing_gate": 24,
+      "uniform_expected": 24
+    }
+  },
+  "heldout_shift": {
+    "cases": [
+      {
+        "fixture": "stress-padding-0",
+        "kind": "padding",
+        "first": "trailing",
+        "second": false,
+        "target": true,
+        "first_probability": 0.5,
+        "second_probability": 0.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 2.0,
+          "trailing_gate": 2.0,
+          "uniform_expected": 2.0
+        }
+      },
+      {
+        "fixture": "stress-padding-1",
+        "kind": "padding",
+        "first": "trailing",
+        "second": false,
+        "target": true,
+        "first_probability": 0.5,
+        "second_probability": 0.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 2.0,
+          "trailing_gate": 2.0,
+          "uniform_expected": 2.0
+        }
+      },
+      {
+        "fixture": "stress-padding-2",
+        "kind": "padding",
+        "first": "trailing",
+        "second": false,
+        "target": true,
+        "first_probability": 0.5,
+        "second_probability": 0.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 2.0,
+          "trailing_gate": 2.0,
+          "uniform_expected": 2.0
+        }
+      },
+      {
+        "fixture": "stress-padding-3",
+        "kind": "padding",
+        "first": "trailing",
+        "second": false,
+        "target": true,
+        "first_probability": 0.5,
+        "second_probability": 0.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 2.0,
+          "trailing_gate": 2.0,
+          "uniform_expected": 2.0
+        }
+      },
+      {
+        "fixture": "stress-truncated_third-0",
+        "kind": "truncated_third",
+        "first": "trailing",
+        "second": true,
+        "target": false,
+        "first_probability": 0.5,
+        "second_probability": 1.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 2.0,
+          "trailing_gate": 2.0,
+          "uniform_expected": 2.0
+        }
+      },
+      {
+        "fixture": "stress-truncated_third-1",
+        "kind": "truncated_third",
+        "first": "trailing",
+        "second": true,
+        "target": false,
+        "first_probability": 0.5,
+        "second_probability": 1.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 2.0,
+          "trailing_gate": 2.0,
+          "uniform_expected": 2.0
+        }
+      },
+      {
+        "fixture": "stress-truncated_third-2",
+        "kind": "truncated_third",
+        "first": "trailing",
+        "second": true,
+        "target": false,
+        "first_probability": 0.5,
+        "second_probability": 1.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 2.0,
+          "trailing_gate": 2.0,
+          "uniform_expected": 2.0
+        }
+      },
+      {
+        "fixture": "stress-truncated_third-3",
+        "kind": "truncated_third",
+        "first": "trailing",
+        "second": true,
+        "target": false,
+        "first_probability": 0.5,
+        "second_probability": 1.0,
+        "targeted_calls_second": true,
+        "gate_calls_second": true,
+        "losses": {
+          "first_only": 0.5,
+          "targeted": 2.0,
+          "trailing_gate": 2.0,
+          "uniform_expected": 2.0
+        }
+      }
+    ],
+    "mean_brier": {
+      "first_only": 0.5,
+      "targeted": 2.0,
+      "trailing_gate": 2.0,
+      "uniform_expected": 2.0
+    },
+    "calls": {
+      "first_only": 8,
+      "targeted": 16,
+      "trailing_gate": 16,
+      "uniform_expected": 16
+    }
+  },
+  "keep_adaptive_allocation": true,
+  "learned_policy_beats_trailing_gate": false
+}
