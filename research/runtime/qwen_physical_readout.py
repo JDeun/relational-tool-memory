@@ -44,7 +44,12 @@ def decoder_job(tool, encoding, payload):
     return failed
 
 
-def physical_rows(tool, rates, domain="rtm/two-mode/097"):
+def physical_rows(tool, rates, domain="rtm/two-mode/097", *, episode_count=256):
+    if len(rates) == 3:
+        directional_rates = [rates[0], rates[0], rates[1], rates[1], rates[2]]
+    else:
+        directional_rates = rates
+    assert len(directional_rates) == 5
     rows, calls = [], 0
 
     def read(decode, option):
@@ -52,11 +57,11 @@ def physical_rows(tool, rates, domain="rtm/two-mode/097"):
         calls += 1
         return decode(option)
 
-    for i in range(256):
+    for i in range(episode_count):
         draw = hashlib.sha256(f"{domain}/{tool}/{i}".encode()).digest()
         hidden = (draw[0] & 1) | ((draw[1] & 1) << 1)
         support, target = expected_bits(hidden, HELD, HELD, MASK)
-        noisy = [int(draw[2 + j] < rates[min(j // 2, 2)] * 16) for j in range(5)]
+        noisy = [int(draw[2 + j] < rate * 16) for j, rate in enumerate(directional_rates)]
         # The fixture chooses formats, but only decoder results enter the observation record.
         decoders = [decoder_job(tool, value ^ (j % 2), draw[7:] + bytes([j])) for j, value in enumerate(support)]
         observed = [read(decode, (j % 2) ^ noisy[j]) for j, decode in enumerate(decoders)]
@@ -69,7 +74,7 @@ def physical_rows(tool, rates, domain="rtm/two-mode/097"):
         repaired = (pattern & ~1) | repaired_bit
         rows.append([pattern, pattern ^ 1, repaired, outcome])  # Clean, erroneous record, and re-read revision.
 
-    assert calls == 1536
+    assert calls == 6 * episode_count
     digest = hashlib.sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest()
     return torch.tensor(rows), {"digest": digest, "calls": calls, "episodes": len(rows), "noiseSixteenths": list(rates)}
 
