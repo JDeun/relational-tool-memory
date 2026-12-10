@@ -1791,3 +1791,17 @@ PYTHONPATH=/path/to/qwen35-runtime HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 \
   /path/to/cuda-python research/runtime/qwen_prompt_transfer.py --checkpoint /path/to/qwen35-checkpoint
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_prompt_transfer.py --verify research/results/rtm-autoresearch-135.json
 ```
+
+## 직접 사후확률을 목표로 학습한 방향별 판독
+
+136은 134의 학습 사례 360개, 입력, 업데이트 60회와 동결 Qwen3.5를 유지했다. 내부 기억 어댑터와 텍스트 LoRA를 각각 기존 이진 라벨 및 직접 통계에서 계산한 사후확률로 학습했다. 보정은 135와 같은 기존 압축의 48개 패턴에서 모든 방식에 적용했다. 이전 CSV의 기준 로짓은 이진 목표 두 모델에서 정확히 재현됐다. GB10 FP32에서 새 압축·CSV 오류 프로필 네 개와 두 보류 질문을 평가했으며, 새 물리 사례는 4,096건이었다. [136 사전 등록](../research-history/autoresearch-program.md#실행-136--직접-사후확률을-목표로-학습한-방향별-판독)
+
+소프트 목표의 내부 판독은 이진 목표 대비 여덟 조건에서 Brier를 0.0194~0.0377 낮췄다. 직접 통계와 동일 목표 LoRA 대비 Brier 차이의 단측 상한은 최악 조건에서도 각각 0.0047과 0.0068로 기준 0.02 안에 들었다. 직접 통계와 이진 선택 정확도가 같았고 역할과 관측 정정 뒤 확률이 정확히 복원됐다. 16패턴의 순서 역전은 여덟 조건을 합해 107건에서 66건으로 줄었다.
+
+보류 문구에서 요청 입력은 소프트 목표 LoRA의 31개에서 내부 기억 8개 토큰으로 줄었다. 한 번의 GB10 단일 요청 비교에서 지연 중앙값은 각각 60.6ms와 54.5ms였고, 짝별 절감률은 10.2%로 기준 20%에 못 미쳤다. 품질 기준은 통과했고 전체 채택에는 미달했다. 이 결과는 통제된 방향별 기억의 두 답 판독에 적용된다. [전체 실행 결과](../research/results/rtm-autoresearch-136.json) · [Track A/B 실제 기억의 연결 점검](pre-gb10-experiment-v1.0.md#track-ab의-실제-기억과-qwen-연결)
+
+```sh
+PYTHONPATH=/path/to/qwen35-runtime HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 \
+  /path/to/cuda-python research/runtime/qwen_soft_targets.py --checkpoint /path/to/qwen35-checkpoint
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_soft_targets.py --verify research/results/rtm-autoresearch-136.json
+```

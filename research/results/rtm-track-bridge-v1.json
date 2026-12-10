@@ -1,0 +1,25 @@
+{
+  "model": "Qwen/Qwen3.5-0.8B-Base",
+  "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "device": "cpu",
+  "fixtureSha256": "b7688ccc1ce2be59579f276bad9d5f6c2c91b8cf725559591693a81212a28c48",
+  "initialWeights": 11,
+  "projectionSeed": 47,
+  "disabledError": 0.0,
+  "cases": {
+    "A": {
+      "experienceCorrectionChange": 0.2687358856201172,
+      "relationCorrectionChange": 0.00912347063422203,
+      "memoryReturnError": 0.0,
+      "logitCorrectionChange": 0.005146026611328125,
+      "logitReturnError": 0.0
+    },
+    "B": {
+      "experienceCorrectionChange": 0.2687358856201172,
+      "relationCorrectionChange": 0.02425144612789154,
+      "memoryReturnError": 0.0,
+      "logitCorrectionChange": 0.005396842956542969,
+      "logitReturnError": 0.0
+    }
+  }
+}

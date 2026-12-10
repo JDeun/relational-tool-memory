@@ -50,6 +50,17 @@ PYTHONPATH=/path/to/qwen35-runtime HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 \
 
 Qwen은 기존 CUDA PyTorch Python에 독립 디렉터리의 Transformers 5.14.0을 연결했다. 최초 실행에서 Triton의 컴파일에 Python 헤더가 없어 Ubuntu의 `libpython3.12-dev`를 작업 디렉터리에 추출해 `CPATH`에 해당 `usr/include/python3.12`와 `usr/include`를 추가했다. Triton 3.9.0이 CUDA 장치 0을 인식하는 것을 확인했다. Qwen3.5 선형 어텐션은 PyTorch 구현을 사용했다. 이 범위는 장비와 모델 연결을 확인하며, BF16 캐시 정정 및 도구 성능 비교는 별도 실행으로 기록한다.
 
+### Track A/B의 실제 기억과 Qwen 연결
+
+원래 설계의 연결을 확인하기 위해, 동일한 Node 참조 관측에서 Track A의 질의 조건부 pair 읽기와 Track B의 지속 슬롯 replay를 거쳤다. 각 방식의 32차원 경험과 32차원 관계 출력을 그대로 동결 Qwen3.5의 11번 층 뒤에 전달했다. seed 11의 초기 Track 가중치와 seed 47의 고정 어댑터 투영을 사용했다. 한 관측을 오류 리비전으로 바꿨다가 정정했을 때 두 경로 모두 경험과 관계 값이 변했고, 정정 후에는 원래 64차원 기억과 로짓이 정확히 복원됐다. 투영에 0 기억을 주었을 때도 백본과 로짓이 일치했다. [연결 점검 결과](../research/results/rtm-track-bridge-v1.json)
+
+```sh
+node research/runtime/track-bridge-fixture.mjs | \
+  PYTHONDONTWRITEBYTECODE=1 python research/runtime/check-track-bridge.py /path/to/qwen3.5-0.8b-base
+```
+
+실험 133~136은 방향별 신뢰도를 통제한 기억 신호로 LLM 판독을 분리해 평가했다. 여기서는 원래 A/B 참조의 전체 64차원 벡터를 연결했다. 초기값의 단일 정정 점검을 마쳤으며, 원래 가설의 채택 판단에는 학습된 Track A/B와 단순 통계의 동일 자료·예산 성능 비교가 필요하다. [최종 설계의 연구 질문](pre-gb10-design-v1.0.md#1-설계-선택과-연구-질문)
+
 ### 고정 Qwen 체크포인트의 CPU 연결 검사
 
 `torch==2.15.0`과 `transformers==4.57.6`을 사용해 Mac에서 Qwen3의 실제 28개 디코더 레이어로 구성한 임의 가중치 모델을 실행했다. FP32 순전파 8회와 역전파 1회에서 비활성 logits의 최대 차이는 0이었고 세 어댑터 파라미터에 유한한 기울기가 전달됐다. 정정한 기억으로 다시 만든 캐시의 최대 logit 오차는 3.70e-6, 기존 캐시를 사용한 오차는 1.33e-4였다. [CPU 예비 결과](../research/results/rtm-qwen-cpu-wiring-smoke.json)
