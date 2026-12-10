@@ -1908,3 +1908,13 @@ node research/reference/m4-joint-pair-check.mjs --verify research/results/rtm-au
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair.py --verify research/results/rtm-autoresearch-144.json
 ```
+
+## 단계별 결과를 보존하는 GB10 재실행
+
+145는 144의 입력·학습·채점 조건과 600초 상한을 유지했다. 판독기마다 적합 파라미터와 학습 원장을 먼저 보관하고, 같은 판독기의 보류 문구 두 개에 대한 정상·오기록·복원 로그 오즈를 이어서 저장했다. 결과는 모델 리비전, 코드 커밋, 자료 digest, 실행 ID에 묶었다. 중단 뒤 결과 조회, 중복 이름 거부, 가중치 무결성 확인, 다른 실행 결과의 혼합 거부를 Mac에서 검증했다. [145 사전 등록](../research-history/autoresearch-program.md#실행-145--단계별-결과를-보존하는-gb10-재실행)
+
+GB10에서 행 선택 학습과 보류 판독은 로드 후 255.6초와 259.7초, 전체 표 방식은 272.5초와 275.9초에 완료됐다. 재실행은 텍스트 LoRA 학습에서 600초 상한에 도달했다. 시작 직전 GPU 사용률은 94%, 가용 메모리는 약 5.12GiB였다. 두 내부 어댑터의 가중치 파일과 로그 오즈를 Mac으로 회수해 digest와 텐서 형상을 확인했다. 모델 로드부터 전체 표 보류 판독까지 완료 기록 다섯 개를 보존했다. 전체 채점 판정은 `incomplete`다. [단계별 실행 기록](../research/results/rtm-autoresearch-145.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair.py --verify research/results/rtm-autoresearch-145.json
+```

@@ -12,6 +12,7 @@ from time import monotonic, perf_counter_ns
 import torch
 
 from qwen35_checkpoint import AFTER_LAYER, FILES, MODEL, REVISION, load_checkpoint
+from qwen_joint_pair_receipts import ARMS, CAP_SECONDS, STAGES, ReceiptWriter, binding, complete_payload, read_receipts, validate
 from qwen_physical_lora import encode, logits, train_lora
 from two_mode_factorized import verify_or_print
 
@@ -21,7 +22,6 @@ QUESTIONS = (
     "The first observation was {cue}. Does step two produce result 1? Answer:",
     "Observation one is {cue}. Predict whether observation two equals 1. Answer:",
 )
-ARMS = ("addressed", "table", "text")
 BATCH = 6
 INFERENCE_BATCH = 16
 REPEATS = 24
@@ -66,7 +66,7 @@ def mapped(values, anchor, scale):
              - torch.tensor(anchor, dtype=torch.float64).repeat(len(values) // 2)) * scale).sigmoid()
 
 
-def measure(checkpoint, fixture):
+def measure(checkpoint, fixture, receipts=None):
     import transformers
 
     from qwen_bridge import QwenBridge
@@ -77,9 +77,21 @@ def measure(checkpoint, fixture):
     torch.backends.cudnn.allow_tf32 = False
     model, tokenizer = load_checkpoint(checkpoint)
     model.to(device)
-    signal.alarm(600)
+    signal.alarm(CAP_SECONDS)
     started = monotonic()
-    print("144: checkpoint ready on CUDA", file=sys.stderr, flush=True)
+
+    def elapsed():
+        return monotonic() - started
+
+    def stage_log(label):
+        print(f"{label} at {elapsed():.1f}s", file=sys.stderr, flush=True)
+
+    environment = {"model": MODEL, "revision": REVISION, "files": FILES, "gpu": torch.cuda.get_device_name(device),
+                   "device": "cuda", "precision": "float32", "pytorch": torch.__version__, "cuda": torch.version.cuda,
+                   "transformers": transformers.__version__, "trainingBlankForwards": 1}
+    if receipts:
+        receipts.record("loaded", elapsed(), environment)
+    stage_log("Checkpoint ready on CUDA")
     tokenizer.padding_side = "left"
     layer_path = f"model.language_model.layers.{AFTER_LAYER}"
     projection = model.get_submodule(layer_path).self_attn.o_proj
@@ -114,7 +126,8 @@ def measure(checkpoint, fixture):
     batch = encode(tokenizer, train_prompts[:BATCH]).to(device)
     with torch.no_grad():
         zero = odds(batch)
-    for arm in ARMS[:2]:
+
+    def fit_internal(arm):
         bridge = QwenBridge(layer_path).to(device)
         bridges[arm] = bridge
         optimizer = torch.optim.Adam(bridge.parameters(), lr=0.002)
@@ -129,16 +142,10 @@ def measure(checkpoint, fixture):
             optimizer.step()
             bridge.project()
             loss_log.append(loss.item())
-        fits[arm] = {"parameters": sum(p.numel() for p in bridge.parameters()), "loss": loss_log,
-                     "inputTokens": len(loss_log) * batch.attention_mask.sum().item(),
-                     "paddedTokens": len(loss_log) * batch.input_ids.numel(),
-                     "projectionNorm": bridge.projection.double().norm().item()}
-        print(f"144: {arm} fit at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
-
-    text_features = torch.tensor([row[:3] for row in training], dtype=torch.float32) * 4
-    merged, fits["text"] = train_lora(model, projection, tokenizer, ids, text_features, targets,
-                                     render=lambda row: text_prompt(row, QUESTIONS[0]), token_cap=20000)
-    print(f"144: text fit at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
+        return {"parameters": sum(p.numel() for p in bridge.parameters()), "loss": loss_log,
+                "inputTokens": len(loss_log) * batch.attention_mask.sum().item(),
+                "paddedTokens": len(loss_log) * batch.input_ids.numel(),
+                "projectionNorm": bridge.projection.double().norm().item()}
 
     def read(rows, question, arm):
         return [value for first in range(0, len(rows), INFERENCE_BATCH)
@@ -148,9 +155,21 @@ def measure(checkpoint, fixture):
     samples = {arm: [] for arm in timing_arms}
     tokens = {arm: [] for arm in timing_arms}
     try:
-        with torch.no_grad():
-            for arm in ARMS:
-                projection.weight = merged if arm == "text" else original
+        for arm in ARMS:
+            if arm == "text":
+                text_features = torch.tensor([row[:3] for row in training], dtype=torch.float32) * 4
+                merged, fits[arm] = train_lora(model, projection, tokenizer, ids, text_features, targets,
+                                              render=lambda row: text_prompt(row, QUESTIONS[0]), token_cap=20000)
+                fitted = {"o_proj.weight": merged}
+                projection.weight = merged
+            else:
+                fits[arm] = fit_internal(arm)
+                fitted = bridges[arm].state_dict()
+            if receipts:
+                receipts.fit(arm, elapsed, fits[arm], fitted)
+            stage_log(f"{arm} fit")
+
+            with torch.no_grad():
                 questions = []
                 for question in QUESTIONS[1:]:
                     anchor = read(neutral, question, arm)
@@ -160,8 +179,11 @@ def measure(checkpoint, fixture):
                                 for revision in ("clean", "dirty", "restored")} for item in fixture["held"]]
                     questions.append({"anchor": anchor, "calibration": raw_train, "scale": scale, "cohorts": cohorts})
                 reports[arm] = questions
-                print(f"144: {arm} held evaluation at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
+            if receipts:
+                receipts.record(f"{arm}-held", elapsed(), questions)
+            stage_log(f"{arm} held evaluation")
 
+        with torch.no_grad():
             rng = random.Random(14421)
             for repeat in range(4):
                 for row in examples(fixture["held"][0]["profiles"]):
@@ -176,27 +198,27 @@ def measure(checkpoint, fixture):
                         result, length = request([row], QUESTIONS[1], arm)
                         ((result.double() - fit["anchor"][cue]) * fit["scale"]).sigmoid().item()
                         torch.cuda.synchronize(device)
-                        elapsed = perf_counter_ns() - begin
+                        duration = perf_counter_ns() - begin
                         if repeat:
-                            samples[arm].append(elapsed)
+                            samples[arm].append(duration)
                             tokens[arm].extend(length)
     finally:
         projection.weight = original
     assert all(p.grad is None and not p.requires_grad for p in model.parameters())
-    elapsed = monotonic() - started
-    assert elapsed <= 600
+    timing = {"samplesNs": samples, "tokens": tokens}
+    seconds = elapsed()
+    assert seconds <= CAP_SECONDS
+    if receipts:
+        receipts.record("timing", seconds, timing)
     signal.alarm(0)
-    return {"model": MODEL, "revision": REVISION, "files": FILES, "gpu": torch.cuda.get_device_name(device),
-            "device": "cuda", "precision": "float32", "pytorch": torch.__version__, "cuda": torch.version.cuda,
-            "transformers": transformers.__version__, "seconds": elapsed, "fits": fits, "reports": reports,
-            "trainingBlankForwards": 1, "timing": {"samplesNs": samples, "tokens": tokens}}
+    return {**environment, "seconds": seconds, "fits": fits, "reports": reports, "timing": timing}
 
 
 def score(record, fixture):
     assert (record["model"], record["revision"], record["files"]) == (MODEL, REVISION, FILES)
     assert (record["gpu"], record["device"], record["precision"], record["transformers"]) == (
         "NVIDIA GB10", "cuda", "float32", "5.14.0")
-    assert 0 < record["seconds"] <= 600 and tuple(record["fits"]) == tuple(record["reports"]) == ARMS
+    assert 0 < record["seconds"] <= CAP_SECONDS and tuple(record["fits"]) == tuple(record["reports"]) == ARMS
     assert record["trainingBlankForwards"] == 1
     for arm, fit in record["fits"].items():
         assert 0 < fit["inputTokens"] <= fit["paddedTokens"] <= 20000
@@ -243,18 +265,57 @@ def score(record, fixture):
             "passQuality": quality, "passCost": cost, "keep": quality and cost}
 
 
+def receipt_report(run_binding, stages, exit_status, preflight, fixture):
+    validate(stages, run_binding)
+    finished = len(stages) == len(STAGES)
+    assert exit_status != 0 or finished, "successful run without all receipts"
+    result = {**run_binding, "postLoadCapSeconds": CAP_SECONDS, "exitStatus": exit_status, "preflight": preflight,
+              "status": "scored" if finished else "incomplete", "stages": stages,
+              "scoredConditions": 6 if finished else 0}
+    if finished:
+        result["scores"] = score(complete_payload(stages), fixture)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser()
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--checkpoint", type=Path)
+    action.add_argument("--collect", type=Path, help="collect an attempt's preflight, exit status and durable receipts")
     action.add_argument("--verify", type=Path)
+    parser.add_argument("--receipt-dir", type=Path)
+    parser.add_argument("--source")
+    parser.add_argument("--attempt")
     args = parser.parse_args()
     raw = sys.stdin.buffer.read()
     fixture = json.loads(raw)
     assert fixture["schema"] == "rtm/m4-pair-lm-fixture/1"
-    identity = {"run": "144", "fixtureDigest": sha256(raw).hexdigest()}
+    fixture_digest = sha256(raw).hexdigest()
+    if args.collect or args.receipt_dir:
+        if not (args.source and args.attempt):
+            parser.error("receipt modes require --source and --attempt")
+        run_binding = binding(fixture_digest, args.source, args.attempt)
+        if args.collect:
+            if args.receipt_dir:
+                parser.error("--receipt-dir requires --checkpoint")
+            stages = read_receipts(args.collect / "receipts", run_binding)
+            exit_status = int((args.collect / "exit-status").read_text())
+            preflight = json.loads((args.collect / "preflight.json").read_text())
+            verify_or_print(receipt_report(run_binding, stages, exit_status, preflight, fixture), None)
+        elif args.checkpoint:
+            measure(args.checkpoint, fixture, ReceiptWriter(args.receipt_dir, run_binding))
+        else:
+            parser.error("--receipt-dir requires --checkpoint")
+        return
+
+    identity = {"run": "144", "fixtureDigest": fixture_digest}
     if args.verify:
         record = json.loads(args.verify.read_text())
+        if record["run"] == "145":
+            run_binding = binding(fixture_digest, record["source"], record["attempt"])
+            verify_or_print(receipt_report(run_binding, record["stages"], record["exitStatus"], record["preflight"], fixture),
+                            args.verify)
+            return
         assert all(record[key] == value for key, value in identity.items())
         if record.get("status") == "incomplete":
             assert record["scoredConditions"] == 0 and len(record["attempts"]) > 0
