@@ -81,9 +81,7 @@ def addressed_rows(case, revision, arm):
     return [(cue, 32, 0, normalize(vector, cue) if arm == "normalized" else vector) for cue in (0, 1)]
 
 
-def measure(checkpoint, fixture, cases, weights, device):
-    calibration = examples(fixture["train"])
-    neutral = [row for row in calibration if row[2] == 8]
+def addressed_input_registry():
     registry = {}
 
     def register(rows):
@@ -96,6 +94,13 @@ def measure(checkpoint, fixture, cases, weights, device):
             keys.append(key)
         return keys
 
+    return registry, register
+
+
+def measure(checkpoint, fixture, cases, weights, device):
+    calibration = examples(fixture["train"])
+    neutral = [row for row in calibration if row[2] == 8]
+    registry, register = addressed_input_registry()
     anchor_keys, train_keys = register(neutral), register(calibration)
     coordinates = [{arm: {revision: register(addressed_rows(case, revision, arm)) for revision in REVISIONS}
                     for arm in ARMS} for case in cases]
