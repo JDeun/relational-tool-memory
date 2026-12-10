@@ -1,0 +1,54 @@
+{
+  "run": "139",
+  "fixtureDigest": "f867cf698a800d98335c0f27ccff430f58b8e71946360ea73bb5c7cabcf98578",
+  "cohorts": {
+    "train": {
+      "calls": 65408,
+      "differing": 0
+    },
+    "search": {
+      "calls": 65536,
+      "differing": 0
+    },
+    "support": {
+      "calls": 8,
+      "differing": 0
+    }
+  },
+  "identical": true,
+  "total": 2048,
+  "affected": 276,
+  "lowerBounds": {
+    "all": {
+      "numerator": 301880917440,
+      "denominator": 35184372088832,
+      "expectedBrierRegret": 0.008579971718063462
+    },
+    "affected": {
+      "numerator": 301880917440,
+      "denominator": 4741643894784,
+      "expectedBrierRegret": 0.06366587709635496
+    }
+  },
+  "probe": {
+    "bits": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "visibleReject": [
+      0,
+      0.5625
+    ],
+    "minimumIndependentCalls": 4,
+    "falseNegative": 0.0366363525390625,
+    "falseNegativeOneFewer": 0.083740234375
+  },
+  "keep": true
+}
