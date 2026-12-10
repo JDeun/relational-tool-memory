@@ -23,6 +23,7 @@ QUESTIONS = (
 )
 ARMS = ("addressed", "table", "text")
 BATCH = 6
+INFERENCE_BATCH = 16
 REPEATS = 24
 
 
@@ -78,6 +79,7 @@ def measure(checkpoint, fixture):
     model.to(device)
     signal.alarm(600)
     started = monotonic()
+    print("144: checkpoint ready on CUDA", file=sys.stderr, flush=True)
     tokenizer.padding_side = "left"
     layer_path = f"model.language_model.layers.{AFTER_LAYER}"
     projection = model.get_submodule(layer_path).self_attn.o_proj
@@ -107,36 +109,40 @@ def measure(checkpoint, fixture):
         return raw, batch.attention_mask.sum(dim=1).tolist()
 
     bridges, fits, reports = {}, {}, {}
+    train_prompts = [QUESTIONS[0].format(cue=row[0]) for row in training]
+    assert train_prompts == train_prompts[:BATCH] * (len(training) // BATCH)
+    batch = encode(tokenizer, train_prompts[:BATCH]).to(device)
+    with torch.no_grad():
+        zero = odds(batch)
     for arm in ARMS[:2]:
         bridge = QwenBridge(layer_path).to(device)
         bridges[arm] = bridge
         optimizer = torch.optim.Adam(bridge.parameters(), lr=0.002)
-        loss_log, tokens, padded = [], 0, 0
-        for first in range(0, len(training), BATCH):
-            prompts, memory = model_input(training[first:first + BATCH], QUESTIONS[0], arm, device)
-            batch = encode(tokenizer, prompts).to(device)
-            with torch.no_grad():
-                zero = odds(batch)
+        _, memory = model_input(calibration, QUESTIONS[0], arm, device)
+        loss_log = []
+        for rows, labels in zip(memory.repeat(REPEATS, 1).split(BATCH), targets.split(BATCH), strict=True):
             optimizer.zero_grad(set_to_none=True)
-            delta = odds(batch, bridge, memory) - zero
-            loss = torch.nn.functional.binary_cross_entropy_with_logits(delta, targets[first:first + BATCH, 1])
+            delta = odds(batch, bridge, rows) - zero
+            loss = torch.nn.functional.binary_cross_entropy_with_logits(delta, labels[:, 1])
             loss.backward()
             assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in bridge.parameters())
             optimizer.step()
             bridge.project()
             loss_log.append(loss.item())
-            tokens += batch.attention_mask.sum().item()
-            padded += batch.input_ids.numel()
         fits[arm] = {"parameters": sum(p.numel() for p in bridge.parameters()), "loss": loss_log,
-                     "inputTokens": tokens, "paddedTokens": padded, "projectionNorm": bridge.projection.double().norm().item()}
+                     "inputTokens": len(loss_log) * batch.attention_mask.sum().item(),
+                     "paddedTokens": len(loss_log) * batch.input_ids.numel(),
+                     "projectionNorm": bridge.projection.double().norm().item()}
+        print(f"144: {arm} fit at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
 
     text_features = torch.tensor([row[:3] for row in training], dtype=torch.float32) * 4
     merged, fits["text"] = train_lora(model, projection, tokenizer, ids, text_features, targets,
                                      render=lambda row: text_prompt(row, QUESTIONS[0]), token_cap=20000)
+    print(f"144: text fit at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
 
     def read(rows, question, arm):
-        return [value for first in range(0, len(rows), BATCH)
-                for value in request(rows[first:first + BATCH], question, arm)[0].double().tolist()]
+        return [value for first in range(0, len(rows), INFERENCE_BATCH)
+                for value in request(rows[first:first + INFERENCE_BATCH], question, arm)[0].double().tolist()]
 
     timing_arms = ("addressed", "text")
     samples = {arm: [] for arm in timing_arms}
@@ -154,6 +160,7 @@ def measure(checkpoint, fixture):
                                 for revision in ("clean", "dirty", "restored")} for item in fixture["held"]]
                     questions.append({"anchor": anchor, "calibration": raw_train, "scale": scale, "cohorts": cohorts})
                 reports[arm] = questions
+                print(f"144: {arm} held evaluation at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
 
             rng = random.Random(14421)
             for repeat in range(4):
@@ -182,7 +189,7 @@ def measure(checkpoint, fixture):
     return {"model": MODEL, "revision": REVISION, "files": FILES, "gpu": torch.cuda.get_device_name(device),
             "device": "cuda", "precision": "float32", "pytorch": torch.__version__, "cuda": torch.version.cuda,
             "transformers": transformers.__version__, "seconds": elapsed, "fits": fits, "reports": reports,
-            "timing": {"samplesNs": samples, "tokens": tokens}}
+            "trainingBlankForwards": 1, "timing": {"samplesNs": samples, "tokens": tokens}}
 
 
 def score(record, fixture):
@@ -190,6 +197,7 @@ def score(record, fixture):
     assert (record["gpu"], record["device"], record["precision"], record["transformers"]) == (
         "NVIDIA GB10", "cuda", "float32", "5.14.0")
     assert 0 < record["seconds"] <= 600 and tuple(record["fits"]) == tuple(record["reports"]) == ARMS
+    assert record["trainingBlankForwards"] == 1
     for arm, fit in record["fits"].items():
         assert 0 < fit["inputTokens"] <= fit["paddedTokens"] <= 20000
         if arm == "text":
