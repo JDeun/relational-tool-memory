@@ -113,3 +113,4 @@ run	commit	task	brier	candidate_limit	status	description
 140	79a55c2	m4_targeted_probe_readout		4	discard	All seven frozen memories restore exactly after correction; B-23 beats its episodic control, but every B seed loses to the reject-seen direct statistic on both held queries
 141	21dec8a	m4_probe_count_recovery		4	keep	All seven episodic readouts exactly reconstruct counts and the Bayes posterior across both held queries and all 256 histories; correction restores all forecasts exactly
 142	3a19fa3	m4_pairing_invariance	0.5	24	keep	All original A/B memory paths collide across 24 equal-weight pairings and revision-matched corrections; direct paired counts distinguish three laws and the extreme minimax regret is 0.5
+143	316dd2d	m4_joint_pair_state		2	keep	The explicit joint state matches paired direct probabilities across 24 pairings, restores all corrections, and recomputes at most two groups per admitted event

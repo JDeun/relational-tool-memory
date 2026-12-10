@@ -2,31 +2,16 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {performance} from "node:perf_hooks";
 import {initialize} from "./freeze-budget-v1.mjs";
+import {cross, identity, marginal, pairings, snapshot} from "./m4-pairing-fixture.mjs";
 import {budgetRows, weightedForward} from "./math-parallel-pilot-v0.7.mjs";
 import {relationGraph, replay} from "./math-parallel-pilot-v0.8.mjs";
 
 const start = performance.now();
 const seeds = [11, 23, 47];
-const marginal = [0, 0, 1, 1];
-const identity = [0, 1, 2, 3], cross = [2, 3, 0, 1];
 const queries = [0, 1].map(y => ({x: [3, 2, 2, 2, 2, 2, 2, 2, y + 2], p0: Array(5).fill(0.2), y: null}));
 const shape = p => [p, 1 - p, 0, 0, 0];
 const distance = (a, b) => a.reduce((sum, x, i) => sum + (x - b[i]) ** 2, 0);
 const difference = (a, b) => Math.max(...a.map((x, i) => Math.abs(x - b[i])));
-
-function permutations(xs) {
-  return xs.length === 0 ? [[]] : xs.flatMap((x, i) => permutations(xs.filter((_, j) => i !== j))
-    .map(remaining => [x, ...remaining]));
-}
-
-function snapshot(pairing, version = 1) {
-  return [0, 1].flatMap(role => marginal.map((y, i) => {
-    const capture = `stage-${role}-${i}`;
-    const g = `pair-${role === 0 ? i : pairing.indexOf(i)}`;
-    return {capture, revision: `${capture}-${role === 0 ? 1 : version}`, g, cluster: g, rho: 1, importance: 1,
-      x: [role + 2, 2, 2, 2, 2, 2, 2, 2, 2], y};
-  }));
-}
 
 function admitted(rows) {
   const view = budgetRows(rows);
@@ -42,7 +27,6 @@ function direct(rows) {
   return [0, 1].map(y => shape(left.filter(row => row.y === y && right.get(row.g) === 0).length / 2));
 }
 
-const pairings = permutations(identity);
 const alternatives = pairings.map(pairing => snapshot(pairing));
 const initial = alternatives[0];
 const projected = admitted(initial);

@@ -1,0 +1,47 @@
+{
+  "run": "143",
+  "pairings": 24,
+  "directPatterns": 3,
+  "maxForecastError": 0,
+  "pairingCorrection": {
+    "wrongDelta": 0.5,
+    "restoreError": 0
+  },
+  "runs": [
+    {
+      "size": 64,
+      "updates": 10,
+      "maxGroupsPerEvent": 2,
+      "groupUpdates": 14,
+      "fullScanGroups": 704,
+      "duplicateReceipts": 1,
+      "invalidEventsRejected": 2,
+      "maxForecastError": 0,
+      "changes": [
+        0.0769230769231,
+        0.0769230769231,
+        0.0641025641026,
+        0.0681818181818
+      ],
+      "maxRestore": 0
+    },
+    {
+      "size": 256,
+      "updates": 10,
+      "maxGroupsPerEvent": 2,
+      "groupUpdates": 14,
+      "fullScanGroups": 2816,
+      "duplicateReceipts": 1,
+      "invalidEventsRejected": 2,
+      "maxForecastError": 0,
+      "changes": [
+        0.0192307692308,
+        0.0196078431373,
+        0.0160784313725,
+        0.0156862745098
+      ],
+      "maxRestore": 0
+    }
+  ],
+  "keep": true
+}
