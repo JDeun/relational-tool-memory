@@ -1868,3 +1868,13 @@ node research/reference/m4-pilot-cohort.mjs | node research/reference/m4-held-co
 ```bash
 node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --unit-prior --verify-targeted-probe research/results/rtm-autoresearch-140.json
 ```
+
+## 경험 기억에서의 범주 건수 복원
+
+141은 140의 관측 네 건이 동결 경험 벡터에 얼마나 남아 있는지 검사했다. 한 질의를 고정하면 네 건의 입력이 같아 각 건의 경험 가중치 $a$가 같다. 배경 지원의 정규화 전 기여를 $C_y$, 전체 공통 분모를 $Z$, 범주 건수를 $n_y$라 하면 경험 벡터의 결과 좌표는 $E_y=(C_y+a n_y)/Z$다. 네 건이 결측인 가상 벡터 $E^{\text{결측}}$과 네 건이 `OK`인 가상 벡터로 기울기 $s=a/Z$를 구했다. 그러면 $n_y=(E_y-E_y^{\text{결측}})/s+4\,\mathbf{1}[y=\text{결측}]$이다. 두 가상 벡터는 같은 인코더와 지원으로 계산했다. [141 사전 등록](../research-history/autoresearch-program.md#실행-141--경험-기억에서의-범주-건수-복원)
+
+일곱 경로와 두 보류 질의의 관측 순서 256개 및 두 정정 뷰에서 모든 정수 건수가 일치했다. 반올림 전 절대 오차는 최대 1.78e-15였고, 복원한 건수로 계산한 사후확률은 완전 직접 통계와 정확히 일치했다. 첫 관측을 입력 거절로 잘못 기록하자 결과 확률의 최대 차이는 두 질의에서 0.7254였으며, 정정하면 정확히 복원됐다. 입력이 동일하고 배경 지원이 고정된 조건에서는 경험 좌표에 완전 직접 통계가 쓰는 정보가 모두 보존됐다. 140에서 관측한 오차를 판독 방식의 한계로 좁힐 수 있다. [전체 검증 결과](../research/results/rtm-autoresearch-141.json)
+
+```bash
+node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --unit-prior --verify-probe-counts research/results/rtm-autoresearch-141.json
+```
