@@ -1,0 +1,257 @@
+import argparse
+from hashlib import sha256
+import json
+from math import isclose
+from pathlib import Path
+import random
+import signal
+from statistics import median
+import sys
+from time import monotonic, perf_counter_ns
+
+import torch
+
+from qwen35_checkpoint import AFTER_LAYER, FILES, MODEL, REVISION, load_checkpoint
+from qwen_physical_lora import encode, logits, train_lora
+from two_mode_factorized import verify_or_print
+
+
+QUESTIONS = (
+    "Given that the first result was {cue}, will the second result be 1? Answer:",
+    "The first observation was {cue}. Does step two produce result 1? Answer:",
+    "Observation one is {cue}. Predict whether observation two equals 1. Answer:",
+)
+ARMS = ("addressed", "table", "text")
+BATCH = 6
+REPEATS = 24
+
+
+def examples(profiles, revision="clean"):
+    return [(cue, profile["n"], profile[revision]["diagonal"], profile[revision]["vector"])
+            for profile in profiles for cue in (0, 1)]
+
+
+def teacher(rows):
+    return torch.tensor([(k if cue == 1 else n - k) / n for cue, n, k, _ in rows], dtype=torch.float64)
+
+
+def text_prompt(features, question):
+    cue, n, k = (int(value) for value in features)
+    return f"Paired counts 00={k}, 01={n-k}, 10={n-k}, 11={k}. {question.format(cue=cue)}"
+
+
+def model_input(rows, question, arm, device):
+    if arm == "text":
+        return [text_prompt(row[:3], question) for row in rows], None
+    text = [question.format(cue=cue) for cue, _, _, _ in rows]
+    memory = torch.zeros((len(rows), 64), dtype=torch.float32, device=device)
+    memory[:, :5] = torch.tensor([[cue, 0.5, 0.5, 0.5, 0.5] for cue, _, _, _ in rows], device=device)
+    tables = torch.tensor([vector for _, _, _, vector in rows], dtype=torch.float32, device=device)
+    if arm == "table":
+        memory[:, 32:] = tables
+    else:
+        memory[:, 32:37] = torch.stack([table[cue * 5:cue * 5 + 5] for table, (cue, *_) in zip(tables, rows, strict=True)])
+        memory[:, 57] = tables[:, 25]
+    return text, memory
+
+
+def slope(odds, target, anchor):
+    x = torch.tensor(odds, dtype=torch.float64) - torch.tensor(anchor, dtype=torch.float64).repeat(len(odds) // 2)
+    return max(1e-6, (x @ target.logit()).item() / max(1e-12, x.square().sum().item()))
+
+
+def mapped(values, anchor, scale):
+    return ((torch.tensor(values, dtype=torch.float64)
+             - torch.tensor(anchor, dtype=torch.float64).repeat(len(values) // 2)) * scale).sigmoid()
+
+
+def measure(checkpoint, fixture):
+    import transformers
+
+    from qwen_bridge import QwenBridge
+
+    device = torch.device("cuda:0")
+    torch.set_num_threads(4)
+    torch.set_float32_matmul_precision("highest")
+    torch.backends.cudnn.allow_tf32 = False
+    model, tokenizer = load_checkpoint(checkpoint)
+    model.to(device)
+    signal.alarm(600)
+    started = monotonic()
+    tokenizer.padding_side = "left"
+    layer_path = f"model.language_model.layers.{AFTER_LAYER}"
+    projection = model.get_submodule(layer_path).self_attn.o_proj
+    original = projection.weight
+    ids = [tokenizer(word, add_special_tokens=False).input_ids for word in (" no", " yes")]
+    assert all(len(row) == 1 for row in ids) and ids[0] != ids[1]
+    ids = [row[0] for row in ids]
+    calibration = examples(fixture["train"])
+    neutral = [row for row in calibration if row[2] == 8]
+    assert len(neutral) == 2
+    training = calibration * REPEATS
+    p = teacher(training).to(device=device, dtype=torch.float32)
+    targets = torch.stack((1 - p, p), dim=1)
+
+    def odds(batch, bridge=None, memory=None):
+        if bridge is None:
+            raw = logits(model, batch)
+        else:
+            raw = bridge.logits(model, batch.input_ids, memory, attention_mask=batch.attention_mask,
+                                position_ids=batch.position_ids)
+        return raw[:, ids].diff(dim=1).flatten()
+
+    def request(rows, question, arm):
+        prompts, memory = model_input(rows, question, arm, device)
+        batch = encode(tokenizer, prompts).to(device)
+        raw = odds(batch, bridges.get(arm), memory)
+        return raw, batch.attention_mask.sum(dim=1).tolist()
+
+    bridges, fits, reports = {}, {}, {}
+    for arm in ARMS[:2]:
+        bridge = QwenBridge(layer_path).to(device)
+        bridges[arm] = bridge
+        optimizer = torch.optim.Adam(bridge.parameters(), lr=0.002)
+        loss_log, tokens, padded = [], 0, 0
+        for first in range(0, len(training), BATCH):
+            prompts, memory = model_input(training[first:first + BATCH], QUESTIONS[0], arm, device)
+            batch = encode(tokenizer, prompts).to(device)
+            with torch.no_grad():
+                zero = odds(batch)
+            optimizer.zero_grad(set_to_none=True)
+            delta = odds(batch, bridge, memory) - zero
+            loss = torch.nn.functional.binary_cross_entropy_with_logits(delta, targets[first:first + BATCH, 1])
+            loss.backward()
+            assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in bridge.parameters())
+            optimizer.step()
+            bridge.project()
+            loss_log.append(loss.item())
+            tokens += batch.attention_mask.sum().item()
+            padded += batch.input_ids.numel()
+        fits[arm] = {"parameters": sum(p.numel() for p in bridge.parameters()), "loss": loss_log,
+                     "inputTokens": tokens, "paddedTokens": padded, "projectionNorm": bridge.projection.double().norm().item()}
+
+    text_features = torch.tensor([row[:3] for row in training], dtype=torch.float32) * 4
+    merged, fits["text"] = train_lora(model, projection, tokenizer, ids, text_features, targets,
+                                     render=lambda row: text_prompt(row, QUESTIONS[0]), token_cap=20000)
+
+    def read(rows, question, arm):
+        return [value for first in range(0, len(rows), BATCH)
+                for value in request(rows[first:first + BATCH], question, arm)[0].double().tolist()]
+
+    timing_arms = ("addressed", "text")
+    samples = {arm: [] for arm in timing_arms}
+    tokens = {arm: [] for arm in timing_arms}
+    try:
+        with torch.no_grad():
+            for arm in ARMS:
+                projection.weight = merged if arm == "text" else original
+                questions = []
+                for question in QUESTIONS[1:]:
+                    anchor = read(neutral, question, arm)
+                    raw_train = read(calibration, question, arm)
+                    scale = slope(raw_train, teacher(calibration), anchor)
+                    cohorts = [{revision: read(examples(item["profiles"], revision), question, arm)
+                                for revision in ("clean", "dirty", "restored")} for item in fixture["held"]]
+                    questions.append({"anchor": anchor, "calibration": raw_train, "scale": scale, "cohorts": cohorts})
+                reports[arm] = questions
+
+            rng = random.Random(14421)
+            for repeat in range(4):
+                for row in examples(fixture["held"][0]["profiles"]):
+                    order = list(timing_arms)
+                    rng.shuffle(order)
+                    for arm in order:
+                        projection.weight = merged if arm == "text" else original
+                        cue = row[0]
+                        fit = reports[arm][0]
+                        torch.cuda.synchronize(device)
+                        begin = perf_counter_ns()
+                        result, length = request([row], QUESTIONS[1], arm)
+                        ((result.double() - fit["anchor"][cue]) * fit["scale"]).sigmoid().item()
+                        torch.cuda.synchronize(device)
+                        elapsed = perf_counter_ns() - begin
+                        if repeat:
+                            samples[arm].append(elapsed)
+                            tokens[arm].extend(length)
+    finally:
+        projection.weight = original
+    assert all(p.grad is None and not p.requires_grad for p in model.parameters())
+    elapsed = monotonic() - started
+    assert elapsed <= 600
+    signal.alarm(0)
+    return {"model": MODEL, "revision": REVISION, "files": FILES, "gpu": torch.cuda.get_device_name(device),
+            "device": "cuda", "precision": "float32", "pytorch": torch.__version__, "cuda": torch.version.cuda,
+            "transformers": transformers.__version__, "seconds": elapsed, "fits": fits, "reports": reports,
+            "timing": {"samplesNs": samples, "tokens": tokens}}
+
+
+def score(record, fixture):
+    assert (record["model"], record["revision"], record["files"]) == (MODEL, REVISION, FILES)
+    assert (record["gpu"], record["device"], record["precision"], record["transformers"]) == (
+        "NVIDIA GB10", "cuda", "float32", "5.14.0")
+    assert 0 < record["seconds"] <= 600 and tuple(record["fits"]) == tuple(record["reports"]) == ARMS
+    for arm, fit in record["fits"].items():
+        assert 0 < fit["inputTokens"] <= fit["paddedTokens"] <= 20000
+        if arm == "text":
+            assert fit["rank"] == 21 and fit["parameters"] == 64512 and len(fit["trainLoss"]) == 56
+        else:
+            assert fit["parameters"] == 66625 and len(fit["loss"]) == 56 and fit["projectionNorm"] <= 1 / 8
+
+    calibration = teacher(examples(fixture["train"]))
+    results = []
+    for i, cohort in enumerate(fixture["held"]):
+        direct = teacher(examples(cohort["profiles"]))
+        wrong_direction = teacher(examples(cohort["profiles"], "dirty")) - direct
+        for j, question in enumerate(QUESTIONS[1:]):
+            predictions, repairs = {}, {}
+            for arm in ARMS:
+                fit = record["reports"][arm][j]
+                assert isclose(fit["scale"], slope(fit["calibration"], calibration, fit["anchor"]), abs_tol=1e-12)
+                current, dirty, restored = (mapped(fit["cohorts"][i][revision], fit["anchor"], fit["scale"])
+                                            for revision in ("clean", "dirty", "restored"))
+                change = (dirty - current) * wrong_direction.sign()
+                repairs[arm] = {"minSignedChange": change.min().item(), "restoreError": (current - restored).abs().max().item()}
+                predictions[arm] = current
+            predictions["marginal"] = torch.full_like(direct, 0.5)
+            excess = {arm: (2 * (forecast - direct).square()).mean().item() for arm, forecast in predictions.items()}
+            gain = {arm: excess[arm] - excess["addressed"] for arm in ("table", "text", "marginal")}
+            repair = repairs["addressed"]
+            passed = (excess["addressed"] <= 0.02 and gain["text"] >= -0.01 and gain["marginal"] >= 0.05
+                      and repair["minSignedChange"] >= 0.001 and repair["restoreError"] <= 1e-6)
+            results.append({"n": cohort["n"], "wording": question, "excessBrier": excess, "gain": gain,
+                            "repairs": repairs, "passQuality": passed})
+
+    timing = record["timing"]
+    a, b = (timing["samplesNs"][arm] for arm in ("addressed", "text"))
+    ta, tb = (timing["tokens"][arm] for arm in ("addressed", "text"))
+    assert all(len(values) == 48 and min(values) > 0 for values in (a, b, ta, tb))
+    reduction = 1 - median(x / y for x, y in zip(a, b, strict=True))
+    token_gain = 1 - sum(ta) / sum(tb)
+    addressed_wins = sum(row["gain"]["table"] >= 0.01 for row in results)
+    quality = all(row["passQuality"] for row in results) and addressed_wins >= 4
+    cost = reduction >= 0.20 and token_gain >= 0.25
+    return {"rows": results, "addressedWins": addressed_wins, "latencyMedianMs": {"addressed": median(a) / 1e6,
+            "text": median(b) / 1e6}, "pairedLatencyGain": reduction, "tokenGain": token_gain,
+            "passQuality": quality, "passCost": cost, "keep": quality and cost}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--checkpoint", type=Path)
+    action.add_argument("--verify", type=Path)
+    args = parser.parse_args()
+    raw = sys.stdin.buffer.read()
+    fixture = json.loads(raw)
+    assert fixture["schema"] == "rtm/m4-pair-lm-fixture/1"
+    identity = {"run": "144", "fixtureDigest": sha256(raw).hexdigest()}
+    if args.verify:
+        record = json.loads(args.verify.read_text())
+        assert all(record[key] == value for key, value in identity.items())
+    else:
+        record = {**identity, **measure(args.checkpoint, fixture)}
+    verify_or_print({**record, "scores": score(record, fixture)}, args.verify)
+
+
+if __name__ == "__main__":
+    main()
