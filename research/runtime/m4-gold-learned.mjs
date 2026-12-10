@@ -13,6 +13,7 @@ const read = path => JSON.parse(readFileSync(path, "utf8"));
 const stateOf = x => x.reduce((n, category) => 2 * n + category - 2, 0);
 const finalStates = Array.from({length: 512}, (_, i) => i).filter(i => families.final.includes(i >> 5));
 const confidence = 90;
+const includesEpisodic = variant => variant === "unit-prior" || variant === "qwen-memory";
 
 function populationGaps({forecasts}) {
   const byFamily = Object.fromEntries(families.final.map(id => [id, {states: 0, sums: seeds.map(() => 0)}]));
@@ -45,9 +46,9 @@ function submit(publicPath, forecastPath, output) {
   const forecastBytes = readFileSync(forecastPath, "utf8");
   const {states, forecasts, searchGroups, support, schema, variant} = JSON.parse(forecastBytes);
   assert.equal(schema, "rtm/m4-learned-families/1");
-  assert(variant === undefined || variant === "unit-prior", "unknown learned forecast variant");
+  assert(variant === undefined || includesEpisodic(variant), "unknown learned forecast variant");
   const arms = [...seeds.flatMap(seed => [`A-${seed}`, `B-${seed}`,
-    ...(seed === 23 && variant === "unit-prior" ? ["B-23-episodic"] : [])]), "unit"];
+    ...(seed === 23 && includesEpisodic(variant) ? ["B-23-episodic"] : [])]), "unit"];
   assert.deepEqual(states, finalStates);
   assert.deepEqual(Object.keys(forecasts), arms);
   assert.equal(searchGroups.length, size.search);
@@ -90,8 +91,34 @@ function rehearse(forecastPath, checkPath) {
   }
   try {
     const archived = read(forecastPath);
-    const unitPrior = archived.variant === "unit-prior";
-    const runId = unitPrior ? "125" : "124";
+    const unitPrior = includesEpisodic(archived.variant);
+    const bridge = archived.variant === "qwen-memory" ? archived.bridge : undefined;
+    const runId = bridge ? "137" : unitPrior ? "125" : "124";
+    let correctionPass = true;
+    if (bridge) {
+      const original = read(new URL("../results/rtm-autoresearch-125-forecasts.json", import.meta.url));
+      assert.equal(archived.fixtureDigest, original.fixtureDigest);
+      assert.deepEqual(archived.work, original.work);
+      assert.deepEqual(archived.forecasts.unit, original.forecasts.unit);
+      assert.deepEqual(archived.searchGroups, original.searchGroups);
+      assert.equal(archived.device, "cuda");
+      assert.equal(bridge.gpu, "NVIDIA GB10");
+      assert.equal(bridge.precision, "float32");
+      assert(bridge.zeroError <= 1e-7 && bridge.zeroError >= 0 && bridge.seconds <= 900);
+      assert.equal(bridge.trainStates, 224);
+      assert.equal(bridge.epochs, 2);
+      assert.equal(bridge.shuffleSeed, 13701);
+      assert.deepEqual(Object.keys(bridge.training), Object.keys(archived.work));
+      assert.deepEqual(Object.keys(bridge.correction), Object.keys(archived.work));
+      assert.deepEqual(Object.keys(bridge.standaloneForecastErrors), Object.keys(archived.forecasts));
+      assert(Object.values(bridge.standaloneForecastErrors).every(error => error >= 0 && error <= 1e-8));
+      const costs = Object.values(bridge.training);
+      assert(costs.every(row => row.parameters === 66625 && row.forwards === 56 && row.backwards === 56
+        && row.paddedTokens === costs[0].paddedTokens && row.paddedTokens > 0
+        && row.projectionNorm >= 0 && row.projectionNorm <= 0.125 && row.loss.length === 56));
+      correctionPass = Object.values(bridge.correction).every(row => row.restoreError <= 1e-6 && row.restoreError >= 0)
+        && seeds.some(seed => bridge.correction[`B-${seed}`].wrongDelta > 1e-7);
+    }
     assert.deepEqual(archived.support, {totalGroups: 8, knownGroups: 6});
     const {publicDigest, commitment} = prepare(evaluator, publicPath, i => sha(`rtm/m4-gold-rehearsal/${runId}/${i}`));
     const published = run("./m4-gold-learned.mjs", ["submit", publicPath, forecastPath, submission]);
@@ -110,9 +137,10 @@ function rehearse(forecastPath, checkPath) {
     });
     const median = key => paired.map(row => BigInt(row[key])).sort((a, b) => a < b ? -1 : Number(a > b))[1];
     const gainVsEpisodic = unitPrior ? BigInt(scored.get("B-23").gain) - BigInt(scored.get("B-23-episodic").gain) : null;
-    const keepB = 100n * median("gainVsUnit") >= denominator && 100n * median("gainVsA") >= denominator
+    const keepB = correctionPass && 100n * median("gainVsUnit") >= denominator && 100n * median("gainVsA") >= denominator
       && paired.filter(row => row.certified).length >= 2 && (gainVsEpisodic === null || 200n * gainVsEpisodic >= denominator);
     const report = {run: runId, ...published, commitment, confidence, keepB, paired,
+      ...(bridge ? {correctionPass} : {}),
       ...(gainVsEpisodic === null ? {} : {gainVsEpisodic: gainVsEpisodic.toString()}), receipt,
       postHocPopulation: populationGaps(archived)};
     const output = JSON.stringify(report, null, 2) + "\n";
