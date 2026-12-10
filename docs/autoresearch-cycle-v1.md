@@ -1940,3 +1940,17 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_jo
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair_oracle.py --verify research/results/rtm-autoresearch-147.json
 ```
+
+## 새 문구에서의 관측 단서별 보정
+
+148은 145의 고정 가중치와 자료가 일치하는지 확인한 뒤 동결 Qwen을 GB10에 올리다가 CUDA 메모리 부족으로 중단됐다. 시작 직전 GPU 사용률은 95%, 가용 메모리는 약 5.15GiB였다. 보류 예측을 쓰기 전이었고 판정은 `incomplete`다. [148 사전 등록](../research-history/autoresearch-program.md#실행-148--새-문구에서의-관측-단서별-보정) · [실행 기록](../research/results/rtm-autoresearch-148.json)
+
+## 새 문구 보정의 Mac CPU 대조
+
+149는 같은 동결 체크포인트와 행 선택 어댑터로 Mac CPU FP32에서 세 새 문구를 모두 판독했다. 각 문구에서 같은 모델 로짓과 학습 지원 14개를 사용해 공통 기울기와 단서별 기울기를 맞췄다. 보류 지원 세 크기에서 예측·오기록·정정을 채점했으며 모델 로드 뒤 193.02초에 완료했다. [149 사전 등록](../research-history/autoresearch-program.md#실행-149--새-문구-보정의-mac-cpu-대조)
+
+단서별 보정은 아홉 조건 모두에서 공통 보정보다 Brier를 낮췄다. 관측을 정정하자 원래 확률이 정확히 복원됐다. 직접 통계 대비 추가 Brier는 0.00073~0.00146이었다. 문구 `Observation A returned {cue}…`의 이득은 세 크기에서 0.00929~0.01092였고, 전체 아홉 조건의 개선 중앙값은 0.000606이었다. 조건별 품질·정정 기준은 모두 통과했으며 중앙값 기준 0.003에 미달해 최종 판정은 `discard`다. [예측 및 채점](../research/results/rtm-autoresearch-149.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair_cue.py --verify research/results/rtm-autoresearch-149.json
+```

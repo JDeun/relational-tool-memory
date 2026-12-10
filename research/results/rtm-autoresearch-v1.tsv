@@ -118,3 +118,5 @@ run	commit	task	brier	candidate_limit	status	description
 145	8fb0c56	gb10_joint_pair_stage_receipts		600	incomplete	The addressed and full-table adapters both completed and their weights and held logits were recovered; text LoRA reached the cap before the matched evaluation completed
 146	fc28669	gb10_joint_pair_completion		1200	incomplete	Both internal adapters replay exactly; text LoRA reaches the cap and addressed memory wins only three of the required four held comparisons, ruling out adoption of this fixed candidate
 147	324e88d	pair_readout_oracle_bounds			diagnostic	Even a Bayes-optimal candidate can win at most three fixed comparisons; each cue separately admits a zero monotone excess floor
+148	0830d62	gb10_joint_pair_cue_calibration		180	incomplete	GB10 CUDA allocation failed while moving the checkpoint with zero predictions produced
+149	45ca1f5	mac_joint_pair_cue_calibration		300	discard	Cue-specific calibration improves all nine held conditions and exactly restores probabilities; median Brier gain 0.000606 misses the frozen 0.003 threshold
