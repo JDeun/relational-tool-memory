@@ -1738,3 +1738,31 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_native_anchor.py --preser
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/directional_reliability.py --verify research/results/rtm-autoresearch-133.json
 ```
+
+## GB10에서 방향별 기억을 읽는 Qwen3.5
+
+134는 동결 Qwen3.5-0.8B-Base의 11번 층에서 기존 관측 대비와 방향별 신뢰도를 보존한 기억을 비교했다. 내부 기억의 폭과 파라미터 수는 각각 64차원과 66,625개였다. 텍스트 LoRA에는 방향별 기억과 같은 세 값을 주었으며 64,512개 파라미터를 학습했다. 세 방식은 압축 학습 360건, 보정 360건, Adam 업데이트 60회를 공유했다. 학습 입력은 내부 기억에서 2,880토큰, LoRA에서 11,160토큰이었다. GB10에서 FP32 eager와 PyTorch 선형 어텐션 구현을 사용했다. [134 사전 등록](../research-history/autoresearch-program.md#실행-134--gb10에서-방향별-기억을-읽는-qwen35)
+
+보류 오류율 두 개와 압축·CSV에서 새 사례 4,096건을 평가했다. 학습·보정·알려진 입력·정정 재읽기를 포함한 실제 디코더 호출은 37,856회였다. 새 질문의 Brier는 다음과 같다.
+
+| 조건 | 기존 내부 기억 | 방향별 내부 기억 | 동일 정보 텍스트 LoRA | 직접 전수 통계 |
+| --- | ---: | ---: | ---: | ---: |
+| 압축 왼쪽 방향 | 0.4632 | 0.3989 | 0.4615 | 0.3521 |
+| 압축 오른쪽 방향 | 0.4778 | 0.4454 | 0.4926 | 0.4083 |
+| CSV 왼쪽 방향 | 0.4796 | 0.4409 | 0.5127 | 0.3987 |
+| CSV 오른쪽 방향 | 0.4652 | 0.4345 | 0.4799 | 0.3987 |
+
+방향별 내부 기억은 기존 기억의 Brier를 0.0307~0.0643 낮췄고, LoRA와의 짝 차이 상한도 주 네 조건에서 모두 음수였다. 역할 연결을 되돌리고 첫 관측을 실제로 다시 읽었을 때 원래 확률이 정확히 복원됐다. 기존 학습 문구에서는 방향별 내부 기억의 이진 선택이 직접 통계의 정확도와 네 조건에서 같았다. 새 질문에서는 직접 통계 대비 Brier 차이의 단측 상한이 0.0480~0.0595로 사전 기준 0.02를 넘었다.
+
+사후 분석에서 질문만 바꿨을 때 같은 기억의 실패 로그 오즈가 64개 입력 패턴에서 0.013~0.825 높아졌다. 네 조건에서 평균 증가량은 0.305~0.322였고, 조건별 평균을 빼도 패턴별 최대 차이가 0.434~0.507 남았다. 현재 보정은 질문을 바꿀 때 생기는 전체 이동과 패턴별 변화를 함께 보정해야 한다.
+
+보류 문구의 요청 입력은 내부 기억 9토큰, 텍스트 LoRA 32토큰으로 71.9% 줄었다. 첫 GB10 실행의 지연 중앙값은 96.9ms와 120.1ms였고, 반복 실행에서는 95.5ms와 119.0ms였다. 짝지은 절감률은 19.1%와 20.3%로 기준 20% 양쪽에 걸쳤다. 같은 CSV 조건의 16개 패턴을 사용했으며 도구 실행은 시간 측정에서 제외했다. 별도 재학습에서 보정값과 보류 로짓이 모두 정확히 일치했고, 두 실행 모두 직접 통계 대비 채택 기준에 미달했다. 평가는 두 답에 조건화한 확률을 사용했다. [첫 실행](../research/results/rtm-autoresearch-134.json) · [반복 실행](../research/results/rtm-autoresearch-134-repeat.json)
+
+첫 시도에서 텍스트 평가가 세 좌표 대신 64차원 벡터를 변환 함수에 전달해 중단됐다. 학습과 평가의 텍스트 경로가 같은 변환 함수를 사용하도록 수정한 뒤, 사전 등록한 자료와 비교 기준을 그대로 실행했다.
+
+```sh
+PYTHONPATH=/path/to/qwen35-runtime HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 \
+  /path/to/cuda-python research/runtime/qwen_directional.py --checkpoint /path/to/qwen35-checkpoint
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_directional.py --verify research/results/rtm-autoresearch-134.json
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_directional.py --verify research/results/rtm-autoresearch-134-repeat.json
+```

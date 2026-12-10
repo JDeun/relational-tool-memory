@@ -60,7 +60,7 @@ class QwenBridge(nn.Module):
 
 def fit_memory_bridge(model, prefix, answer_ids, memory, labels, batch_size, *, full_vocab=False, layer_path=LAYER_PATH):
     assert len(memory) == len(labels) and len(memory) % batch_size == 0
-    bridge = QwenBridge(layer_path)
+    bridge = QwenBridge(layer_path).to(prefix.device)
     parameters = sum(p.numel() for p in bridge.parameters() if p.requires_grad)
     assert parameters == 66625
     optimizer = torch.optim.Adam(bridge.parameters(), lr=0.002)

@@ -104,3 +104,4 @@ run	commit	task	brier	candidate_limit	status	description
 131	86ddc88	qwen35_hybrid_cache			keep	Frozen Qwen3.5 CPU replay requires fresh KV and linear states in the fixed probe; max full replay error is 3.25e-5 and both partial refreshes exceed tolerance
 132	878a4e0	qwen35_physical_lora			discard	Qwen3.5 internal memory matches LoRA binary choices, restores every forecast and uses 8 vs 27 tokens; all four Brier gates fail and the CPU latency gain is 1.9 percent
 133	ba73aba	directional_reliability			keep	On six asymmetric physical conditions, keeping direction lowers Brier 0.039 to 0.150 against optimal collapsed summaries; factorized forecasts and both repairs exactly match the full direct reference
+134	bd0c148	gb10_directional_readout			discard	On GB10 direction-aware internal memory beats collapsed memory and matched text LoRA on every held prompt and cohort, but fails direct-readout noninferiority and the first latency gate
