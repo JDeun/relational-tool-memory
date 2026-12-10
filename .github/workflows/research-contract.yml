@@ -111,6 +111,9 @@ jobs:
       - name: Reproduce sealed M4 scores for GB10 Track A/B forecasts
         timeout-minutes: 4
         run: node research/runtime/m4-gold-learned.mjs rehearse research/results/rtm-autoresearch-137-forecasts.json --verify research/results/rtm-autoresearch-137.json
+      - name: Reproduce sealed M4 scores for the frozen linear readout
+        timeout-minutes: 4
+        run: node research/runtime/m4-gold-learned.mjs rehearse research/results/rtm-autoresearch-138-forecasts.json --verify research/results/rtm-autoresearch-138.json
       - name: Verify zero-mass slot removal and equal predictions and gradients
         run: node research/reference/freeze-active-slots-v1.mjs
       - name: Evaluate compositional evidence transport on the frozen benchmark

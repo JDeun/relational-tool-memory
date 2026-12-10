@@ -1827,3 +1827,15 @@ PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_soft_targets.py --verify 
 ```bash
 node research/runtime/m4-gold-learned.mjs rehearse research/results/rtm-autoresearch-137-forecasts.json --verify research/results/rtm-autoresearch-137.json
 ```
+
+## 동결 기억의 직접 선형 판독
+
+138은 137과 같은 A·B 인코더와 관측을 Mac에서 재현해 경험과 관계 기억을 동결했다. 125의 standalone 예측은 정확히 일치했다. 일곱 개의 64×5 행렬을 같은 224개 공개 훈련 상태에서 적합했다. 첫 적합은 기울기 허용치를 넘겼다. 보류 예측을 제출하기 전에 LBFGS의 이력 길이를 10에서 64로 늘렸고, 사전 등록한 목적함수와 128회 상한은 그대로 적용했다. 최종 적합의 최대 절대 기울기는 1.16e-7이었고, 일곱 선형 판독의 전체 실행은 1.22초였다. [138 사전 등록](../research-history/autoresearch-program.md#실행-138--동결-기억의-직접-선형-판독) · [예측과 비용 원장](../research/results/rtm-autoresearch-138-forecasts.json)
+
+새 공개 reset 16,384개와 질의 262,144건에서 B의 단위 교호항 대비 Brier 이득 중앙값은 −0.000242였다. 짝지은 A 대비 중앙값은 0.000683이었으며, 초기화 23의 경험 전용 대비 이득은 0.00000496이었다. 기준은 각각 0.01, 0.01, 0.005였다. B 세 개의 수용률은 64.77~65.73%, 수용 내 오류율은 6.54~6.55%였다. 세 B 모두 이득 인증을 받지 못했다. 잘못된 관측을 입력하자 B의 예측 확률이 최대 0.0205~0.0241 변했고, 정정하면 일곱 경로의 확률이 모두 정확히 복원됐다. 현재 판독의 채택 판정은 `discard`다. [봉인 채점](../research/results/rtm-autoresearch-138.json)
+
+공개 모집단의 같은 2,048개 상태에서 선형 B의 기대 Brier는 137의 Qwen B보다 초기화에 따라 0.00032~0.00073 낮았다. 직접 선형 판독은 이 기억에서 Qwen 연결보다 일부 예측 신호를 더 읽었지만, 원래 Track B의 관계 기억이 단순 통계에 의미 있는 추가 이득을 준다는 결과는 두 판독에서 모두 얻지 못했다. 이 비교는 관측이 고정된 공개 M4에 적용된다.
+
+```bash
+node research/runtime/m4-gold-learned.mjs rehearse research/results/rtm-autoresearch-138-forecasts.json --verify research/results/rtm-autoresearch-138.json
+```
