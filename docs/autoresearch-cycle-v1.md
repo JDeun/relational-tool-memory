@@ -1849,3 +1849,22 @@ node research/runtime/m4-gold-learned.mjs rehearse research/results/rtm-autorese
 ```bash
 node research/reference/m4-pilot-cohort.mjs | node research/reference/m4-held-composition.mjs --verify research/results/rtm-autoresearch-139.json
 ```
+
+## 같은 표적 관측에서의 관계 기억 판독
+
+140은 실험 125의 A·B 인코더와 기존 예측을 정확히 재현했다. 실험 139의 두 규칙 아래에서 원래 지원 여덟 건에 같은 네 표적 관측을 더했다. 관측 다중집합 35개를 표적 입력에서만 사용해 일곱 판독기를 적합했다. 두 보류 질의에서는 256개 관측 순서를 전수 열거해 생성확률로 가중했다. 모든 판독에 같은 두 결과 분포를 제공했고, 지원으로부터 어떤 규칙이 적용되는지를 예측하는 부분만 달리했다. [140 사전 등록](../research-history/autoresearch-program.md#실행-140--같은-표적-관측에서의-관계-기억-판독)
+
+| 방식 | 보류 질의 1 기대 Brier | 보류 질의 2 기대 Brier |
+| --- | ---: | ---: |
+| 표적 관측 없음 | 0.58777 | 0.46875 |
+| 입력 거절을 한 번이라도 관측했는지만 사용 | 0.36622 | 0.20738 |
+| 네 결과의 전체 범주 수를 사용 | 0.36133 | 0.20161 |
+| B-11 | 0.38716 | 0.24023 |
+| B-23 | 0.39431 | 0.23473 |
+| B-47 | 0.42412 | 0.24190 |
+
+네 관측은 정보를 제공했으나 B 세 개는 두 질의 모두에서 입력 거절 여부만 사용하는 통계보다 Brier가 높았다. B-23의 경험 전용 대비 이득은 0.00508과 0.00142로 두 질의에서 절제 기준을 통과했다. 짝지은 A 대비 기준을 두 질의 모두에서 통과한 B도 초기화 23 하나였다. 오기록 뒤 B의 예측 확률은 최소 0.140에서 최대 0.251까지 바뀌었고, 정정 후 일곱 경로 전부에서 원래 확률을 정확히 복원했다. 최종 채택 판정은 `discard`다. 두 합성 규칙과 네 표적 관측에 대한 결과다. [전체 채점](../research/results/rtm-autoresearch-140.json)
+
+```bash
+node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --unit-prior --verify-targeted-probe research/results/rtm-autoresearch-140.json
+```
