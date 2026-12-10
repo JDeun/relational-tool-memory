@@ -1,5 +1,6 @@
 import argparse
 from functools import partial
+from itertools import combinations, groupby
 import json
 from math import fsum, log
 from pathlib import Path
@@ -58,6 +59,26 @@ def transported_calibrations(report, question, training):
             "posteriorAligned": report["posteriorCalibration"][question]}
 
 
+def monotone_diagnostic(odds, joint):
+    # Pool adjacent groups whose posterior means violate the order of the log odds.
+    posterior = failure_probability(joint)
+    groups = []
+    for _, group in groupby(sorted(range(len(odds)), key=odds.__getitem__), key=odds.__getitem__):
+        indices = list(group)
+        groups.append((sum(sum(joint[i]) for i in indices), sum(joint[i][1] for i in indices), indices))
+        while len(groups) > 1:
+            a, b, left = groups[-2]
+            c, d, right = groups[-1]
+            if b * c <= d * a:
+                break
+            groups[-2:] = [(a + c, b + d, left + right)]
+    floor = sum(2 * sum(joint[i]) * (posterior[i] - mass / weight) ** 2
+                for weight, mass, indices in groups for i in indices)
+    inversions = sum((odds[i] - odds[j]) * float(posterior[i] - posterior[j]) < 0
+                     for i, j in combinations(range(len(odds)), 2))
+    return {"expectedExcessBrierFloor": float(floor), "inversions": inversions}
+
+
 def score(training, evaluation, record, targets):
     validate_run(record)
     previous = json.loads((Path(__file__).resolve().parents[1] / "results/rtm-autoresearch-134.json").read_text())
@@ -76,7 +97,8 @@ def score(training, evaluation, record, targets):
     scores = []
     for i, (key, case) in enumerate(evaluation.items()):
         clean, dirty, reread, labels = case["rows"]["evaluation"].T
-        direct = torch.tensor(direct_probabilities(case["rates"]), dtype=torch.float64)[clean]
+        joint, _ = joint_table(case["rates"])
+        direct = torch.tensor([float(p) for p in failure_probability(joint)], dtype=torch.float64)[clean]
         for j, question in enumerate(QUESTIONS):
             raw = candidate["readouts"][key][question]
             mapping = maps[question]
@@ -111,7 +133,8 @@ def score(training, evaluation, record, targets):
                     and max(replay["reboundError"], replay["rereadError"]) <= 1e-6)
             scores.append({"cohort": key, "question": question, "gain": point_gain, "lower95": lower,
                            "upper95": upper, "brier": {name: losses.mean().item() for name, losses in brier_loss.items()},
-                           "accuracy": accuracy, "replay": replay, "keep": keep})
+                           "accuracy": accuracy, "replay": replay,
+                           "postHocMonotone": monotone_diagnostic(raw["initial"], joint), "keep": keep})
     timing = timing_summary(record["timing"])
     quality = all(row["keep"] for row in scores)
     cost = timing["pairedLatencyGain"] >= 0.20 and timing["tokenGain"] >= 0.25

@@ -1766,3 +1766,28 @@ PYTHONPATH=/path/to/qwen35-runtime HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 \
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_directional.py --verify research/results/rtm-autoresearch-134.json
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_directional.py --verify research/results/rtm-autoresearch-134-repeat.json
 ```
+
+## 직접 사후확률을 기준으로 한 문구별 보정
+
+135는 134의 동결 Qwen3.5와 세 어댑터를 GB10에서 재학습했다. 이전 CSV 조건의 고정 문구에서 세 모델의 16개 로그 오즈가 모두 보관값과 정확히 일치했다. 후보는 기존 압축 세 조건의 48개 기억 패턴에서만, 질문별 모델 로그 오즈에 직접 전수 통계의 로그 오즈를 맞췄다. 새 압축·CSV 자료에서의 보정에는 학습한 기울기와 절편만 사용했다. 같은 보정은 텍스트 LoRA에도 적용했다. 새 보류 오류율과 두 문구는 실제 디코더 사례 4,096건을 공유했으며, 알려진 입력과 재읽기를 포함한 호출은 39,136회였다. [135 사전 등록](../research-history/autoresearch-program.md#실행-135--직접-사후확률을-기준으로-한-문구별-보정)
+
+| 도구·프로필 | 질문 | Brier 이득 | 직접 통계 대비 Brier 차이 상한 |
+| --- | --- | ---: | ---: |
+| 압축 첫 조건 | 첫 문구 | 0.0072 | 0.0449 |
+| 압축 첫 조건 | 둘째 문구 | 0.0056 | 0.0393 |
+| 압축 둘째 조건 | 첫 문구 | 0.0032 | 0.0262 |
+| 압축 둘째 조건 | 둘째 문구 | 0.0060 | 0.0230 |
+| CSV 첫 조건 | 첫 문구 | 0.0062 | 0.0415 |
+| CSV 첫 조건 | 둘째 문구 | 0.0055 | 0.0359 |
+| CSV 둘째 조건 | 첫 문구 | 0.0076 | 0.0327 |
+| CSV 둘째 조건 | 둘째 문구 | 0.0055 | 0.0279 |
+
+모든 Brier 이득은 사전 기준 0.01보다 작았고, 직접 통계 대비 차이의 단측 상한은 여덟 조건에서 0.02를 넘었다. 기존 문구의 로그 오즈를 목표로 한 정렬과 이전 압축 라벨 360개로 문구마다 맞춘 방식도 후보와 Brier 차이가 최대 0.0004 이내였다. 후보는 같은 보정을 거친 LoRA보다 여덟 조건에서 Brier가 낮았고, 역할 연결과 관측을 실제로 정정한 뒤 확률이 정확히 복원됐다. 첫 CSV 문구에서 입력은 33개에서 10개 토큰으로 줄었다. GB10 지연 중앙값은 내부 기억 94.8ms, LoRA 118.0ms였고, 짝지은 절감률 중앙값은 18.1%였다. [전체 실행 결과](../research/results/rtm-autoresearch-135.json)
+
+사후 분석에서는 16개 패턴의 모델 로그 오즈와 직접 확률을 비교했다. 여덟 조건에서 120개 순서쌍 중 12~17개의 순서가 뒤집혔다. 보류 조건에서 추정한 결합 확률로 각 패턴을 가중하고, 순서만 보존하는 최선의 확률 함수까지 허용해도 기대 Brier는 직접 통계보다 0.0017~0.0098 높았다. 이 값은 보류 조건의 확률을 이용한 진단 하한이며, 별도로 맞춘 보정 성능으로 채점하지 않았다.
+
+```sh
+PYTHONPATH=/path/to/qwen35-runtime HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 \
+  /path/to/cuda-python research/runtime/qwen_prompt_transfer.py --checkpoint /path/to/qwen35-checkpoint
+PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_prompt_transfer.py --verify research/results/rtm-autoresearch-135.json
+```

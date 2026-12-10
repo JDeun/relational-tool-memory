@@ -105,3 +105,4 @@ run	commit	task	brier	candidate_limit	status	description
 132	878a4e0	qwen35_physical_lora			discard	Qwen3.5 internal memory matches LoRA binary choices, restores every forecast and uses 8 vs 27 tokens; all four Brier gates fail and the CPU latency gain is 1.9 percent
 133	ba73aba	directional_reliability			keep	On six asymmetric physical conditions, keeping direction lowers Brier 0.039 to 0.150 against optimal collapsed summaries; factorized forecasts and both repairs exactly match the full direct reference
 134	bd0c148	gb10_directional_readout			discard	On GB10 direction-aware internal memory beats collapsed memory and matched text LoRA on every held prompt and cohort, but fails direct-readout noninferiority and the first latency gate
+135	658d708	gb10_posterior_prompt_alignment			discard	Posterior-anchored calibration improves all eight held wording conditions by 0.0032 to 0.0076 Brier but fails the improvement, direct noninferiority, and latency thresholds
