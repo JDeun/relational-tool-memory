@@ -124,3 +124,4 @@ run	commit	task	brier	candidate_limit	status	description
 151	26a22ec	gb10_joint_pair_sparse_smoothing		180	keep	All eight sparse-support conditions pass; median Brier gain is 0.01253 with exact correction recovery over 7280 decoder calls
 152	e0a15f7	joint_pair_sparse_smoothing_risk		30	discard	Frozen forecasts pass the 0.20 to 0.80 range; full-range shrinkage fails with worst Brier degradation 0.04229 against the normalized internal reader
 153	ebdcf4e	gb10_joint_pair_selective_dispatch		300	discard	Decision and repair gates pass with 34.85 percent token saving; 3.28 percent paired latency saving misses 20 percent and raw direct statistics match all 896 actions
+154	49242d9	gb10_joint_pair_prefix_continuation		360	keep	Frozen-prefix branches preserve all full-forward decisions and exact repair; 144 cached request pairs yield 56.28 percent median paired latency saving
