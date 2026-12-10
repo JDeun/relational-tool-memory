@@ -1839,3 +1839,13 @@ node research/runtime/m4-gold-learned.mjs rehearse research/results/rtm-autorese
 ```bash
 node research/runtime/m4-gold-learned.mjs rehearse research/results/rtm-autoresearch-138-forecasts.json --verify research/results/rtm-autoresearch-138.json
 ```
+
+## 보류 조합의 식별 한계와 검증 호출 수
+
+139는 단위가 같은 `scalar/large/two`에서만 입력 거절이 달라지는 두 규칙을 비교했다. 훈련 65,408건, 탐색 65,536건, 고정 지원 8건의 모든 입력에서 두 결과 분포가 정확히 같았다. 두 규칙 중 어느 쪽인지 알려주는 추가 정보가 없으면, 두 세계에서 같은 예측을 내게 된다. 임의의 예측 $p$에 대해 두 세계의 평균 Brier 후회는 $\|p-(q_0+q_1)/2\|_2^2 + \|q_0-q_1\|_2^2/4$다. 중점은 두 세계에서 이 하한을 똑같이 달성한다. [139 사전 등록](../research-history/autoresearch-program.md#실행-139--보류-조합의-식별-한계와-검증-호출-수)
+
+공개 최종 분포의 2,048개 상태를 열거한 결과, 두 분포는 276개 상태에서 달랐다. 더 불리한 규칙 아래의 기대 Brier 후회 하한은 전체에서 0.00858, 영향 구간에서 0.06367이었다. 단위를 맞춘 `convert/kg/g/rpc/scalar/valid/online/large/two`를 새 reset에 넣으면 관측된 입력 거절의 확률은 두 규칙에서 각각 0과 9/16이다. 한 번이라도 관측된 입력 거절이 나오면 두 번째 규칙으로 판단할 때 거짓 양성은 0이다. 세 번 호출의 거짓 음성은 8.37%, 네 번 호출은 3.66%다. 사전 기준을 통과했다. 이 값은 입력을 제어할 수 있고 reset이 독립이라는 조건에서 계산한 것이며, 실제 도구 호출은 수행하지 않았다. [정수 계산과 검증 장부](../research/results/rtm-autoresearch-139.json)
+
+```bash
+node research/reference/m4-pilot-cohort.mjs | node research/reference/m4-held-composition.mjs --verify research/results/rtm-autoresearch-139.json
+```
