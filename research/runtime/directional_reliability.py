@@ -29,12 +29,12 @@ PROBES = 256
 EPISODES = 2048
 
 
-def known_input_errors(tool, profile, rates):
+def known_input_errors(tool, profile, rates, *, domain=DOMAIN):
     errors = [0] * len(rates)
     evidence = sha256()
     for role, rate in enumerate(rates):
         for i in range(PROBES):
-            draw = sha256(f"{DOMAIN}/probe/{profile}/{tool}/{role}/{i}".encode()).digest()
+            draw = sha256(f"{domain}/probe/{profile}/{tool}/{role}/{i}".encode()).digest()
             expected = i & 1
             reverses_option = int(draw[0] < rate * 16)
             observed = decoder_job(tool, expected, draw[1:])(reverses_option)

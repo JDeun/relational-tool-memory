@@ -35,20 +35,24 @@ def text_inputs(vectors):
     return [compact_prompt(row) for row in vectors[:, :3] / 4]
 
 
-def train_lora(model, layer, tokenizer, answer_ids, vectors, labels):
+def train_lora(model, layer, tokenizer, answer_ids, vectors, labels, *, render=compact_prompt,
+               token_cap=TRAIN_TOKEN_CAP):
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(12601)
         down = nn.Linear(layer.in_features, RANK, bias=False)
         up = nn.Linear(RANK, layer.out_features, bias=False)
         nn.init.zeros_(up.weight)
+    device = layer.weight.device
+    down.to(device)
+    up.to(device)
     parameters = [down.weight, up.weight]
     count = sum(p.numel() for p in parameters)
     assert count == 64512
     optimizer = torch.optim.Adam(parameters, lr=0.002)
-    prompts = text_inputs(vectors)
-    batches = [encode(tokenizer, prompts[i:i + 6]) for i in range(0, len(prompts), 6)]
+    prompts = [render(row) for row in vectors[:, :3] / 4]
+    batches = [encode(tokenizer, prompts[i:i + 6]).to(device) for i in range(0, len(prompts), 6)]
     padded_tokens = sum(batch.input_ids.numel() for batch in batches)
-    assert padded_tokens <= TRAIN_TOKEN_CAP
+    assert padded_tokens <= token_cap
 
     def apply(_layer, args, output):
         return output + up(down(args[0]))
