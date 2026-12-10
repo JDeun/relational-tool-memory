@@ -1954,3 +1954,13 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_jo
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair_cue.py --verify research/results/rtm-autoresearch-149.json
 ```
+
+## 불균형한 관측 범위에서의 관계 행 정규화
+
+150은 압축·CSV 디코더 호출 1,280회에서 실제 성공·실패를 읽어 관측 쌍을 만들었다. 왼쪽 결과의 빈도를 달리하되 두 관계의 조건부 비율을 고정했다. 오른쪽 관측의 연결을 바꾸고 다음 리비전에서 복원했다. 기존 방식은 선택한 행의 공동 질량을 사용하고, 후보는 같은 행의 조건부 분포를 학습 때의 행 질량에 맞췄다. 두 방식에 동결 가중치와 단서별 보정기를 공통으로 적용했다. 판독기가 실제로 받는 FP32 좌표가 같은 입력은 문구별로 한 번 읽었다. [150 사전 등록](../research-history/autoresearch-program.md#실행-150--불균형한-관측-범위에서의-관계-행-정규화)
+
+GB10 FP32에서 모델 로드 뒤 평가를 25.92초에 끝냈다. 문구당 서로 다른 모델 입력은 56개였다. 두 도구는 별도로 실행했으며, 같은 공동 관측표를 구성한 조건은 같은 예측을 냈다. 불균형한 16개 조건에서 직접 통계 대비 추가 Brier는 기존 0.02373~0.05283, 후보 0.00100~0.00101이었다. 짝지은 개선 중앙값은 0.03718로 기준 0.01을 통과했다. 모든 오기록 예측이 직접 통계와 같은 방향으로 0.0314 이상 바뀌었고, 정정하면 원래 확률이 정확히 복원됐다. 왼쪽 두 결과가 16회씩 관측된 대조에서는 두 방식의 예측이 모두 일치했다. 관측 빈도 변화에 대한 이 실험의 판정은 `keep`이다. [예측 및 채점](../research/results/rtm-autoresearch-150.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair_unequal.py --verify research/results/rtm-autoresearch-150.json
+```
