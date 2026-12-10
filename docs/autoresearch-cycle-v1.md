@@ -1898,3 +1898,13 @@ node research/reference/m4-pairing-invariance.mjs --verify research/results/rtm-
 ```bash
 node research/reference/m4-joint-pair-check.mjs --verify research/results/rtm-autoresearch-143.json
 ```
+
+## 관측 결과로 주소를 정한 관계 기억의 GB10 판독
+
+144는 143의 관계 쓰기를 통해 주변 건수는 같고 공동 결과만 다른 지원을 만들었다. 각 조건에서 왼쪽 관측값을 단서로 오른쪽 결과를 예측했다. 전체 표 어댑터, 단서가 가리키는 행의 어댑터, 같은 공동 건수를 읽는 텍스트 LoRA를 같은 소프트 목표와 56회 업데이트로 학습했다. 평가의 두 문구는 학습에 쓰지 않았으며, 문구별 로그 오즈 보정에는 학습 지원 14개만 사용했다. 세 보류 집합은 한 역할 결과당 지원 16·8·24건을 사용했다. [144 사전 등록](../research-history/autoresearch-program.md#실행-144--관측-결과로-주소를-정한-관계-기억의-gb10-판독)
+
+두 GB10 실행 모두 모델 로드 뒤 600초 상한에서 종료됐다. 두 번째는 동일한 0 기억 배치를 재사용하고 보류 일괄 판독의 배치 상한을 늘렸다. 첫 모델의 학습은 로드 후 160.1초, 전체 표 학습은 197.1초, 텍스트 LoRA는 522.5초에 완료됐다. 재시도 직전 GPU 사용률은 88%, 가용 메모리는 5.1GiB였다. 두 실행에서 예측 제출 파일은 0바이트였고 채점한 조건은 0개다. 144의 판정은 `incomplete`다. CI는 같은 학습·보류 자료와 정정 벡터를 재생하고 자료 digest를 확인한다. [실행 기록](../research/results/rtm-autoresearch-144.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair.py --verify research/results/rtm-autoresearch-144.json
+```
