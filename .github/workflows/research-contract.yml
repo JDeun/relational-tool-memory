@@ -237,6 +237,9 @@ jobs:
         run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --verify research/results/rtm-autoresearch-091.json --verify-forecasts research/results/rtm-autoresearch-124-forecasts.json
       - name: Refit M4 residual forecasts with the shared unit prior
         run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --unit-prior --verify-forecasts research/results/rtm-autoresearch-125-forecasts.json
+      - name: Refit the frozen M4 memories and verify the targeted probe comparison
+        timeout-minutes: 5
+        run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --unit-prior --verify-targeted-probe research/results/rtm-autoresearch-140.json
       - name: Refit Track B memory ablations on fresh observed evaluation cohorts
         run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --memory-ablation --verify research/results/rtm-autoresearch-092.json
       - name: Refit the composed hidden-state memory pilot and verify correction

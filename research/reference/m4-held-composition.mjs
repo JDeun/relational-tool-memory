@@ -1,32 +1,12 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {performance} from "node:perf_hooks";
-import {calls, families, outcomeMasses, scenarioBits} from "./freeze-environment-v1.mjs";
+import {calls, families, scenarioBits} from "./freeze-environment-v1.mjs";
+import {laws, mass, probeBits, visibleLaw} from "./m4-composition-laws.mjs";
 import {pilotViews} from "./m4-pilot-views.mjs";
-import {STATUS} from "./outcome-transfer-v0.1.mjs";
 
 const started = performance.now();
-const mass = 65_536;
-const labels = Object.keys(STATUS);
-const ok = labels.indexOf("OK"), rejected = labels.indexOf("INPUT_REJECTED"), other = labels.indexOf("OTHER_ERROR");
 const bitsOf = state => Array.from({length: 9}, (_, i) => state >> (8 - i) & 1);
-const isAffected = x => x[1] === x[2] && x[4] === 0 && x[7] === 1 && x[8] === 1;
-
-function laws(x) {
-  const base = outcomeMasses(x).map(p => p * mass);
-  const shifted = base.slice();
-  if (isAffected(x)) {
-    assert.equal(base[rejected], 0);
-    for (const id of [ok, other]) {
-      const moved = 3 * base[id] / 4;
-      shifted[id] -= moved;
-      shifted[rejected] += moved;
-    }
-  }
-  assert(shifted.every(value => Number.isSafeInteger(value) && value >= 0));
-  assert.equal(shifted.reduce((sum, value) => sum + value, 0), mass);
-  return [base, shifted];
-}
 
 function distance(x) {
   const [base, shifted] = laws(x);
@@ -59,8 +39,7 @@ const bound = n => {
 };
 const lowerBounds = {all: bound(total), affected: bound(affected)};
 
-const probeBits = [0, 1, 1, 0, 0, 0, 0, 1, 1];
-const visibleReject = laws(probeBits).map(row => row[rejected] / mass * 3 / 4);
+const visibleReject = laws(probeBits).map(row => visibleLaw(row)[1]);
 const misses = n => (1 - visibleReject[1]) ** n;
 const needed = Array.from({length: 32}, (_, i) => i + 1).find(n => misses(n) <= 0.05);
 assert(needed !== undefined);
