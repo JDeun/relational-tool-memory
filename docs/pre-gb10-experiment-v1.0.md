@@ -33,6 +33,23 @@ node research/runtime/check-parity.mjs cuda
 node research/reference/m4-pilot-cohort.mjs | node research/runtime/check-m4-batch.mjs cuda
 ```
 
+### GB10의 실제 장비 검증
+
+Tailscale 중계 경로에서 SSH 호스트 키를 확인하고 로그인했다. Linux aarch64, NVIDIA GB10 연산 기능 12.1, 드라이버 580.178.04에서 Python 3.12.3과 기존 PyTorch 2.15.0+cu132 환경을 사용했다. 연구 디렉터리에는 공식 ARM64 Node.js v22.23.3 바이너리를 SHA-256 대조 후 배치했다. [Node.js 배포 파일과 체크섬](https://nodejs.org/download/release/v22.23.3/)
+
+- CUDA의 FP64 행렬곱을 CPU와 대조했고, FP32와 BF16 행렬곱의 역전파를 통과했다.
+- CUDA의 A/B 순전파 10회와 기울기 좌표 152,016개를 Node 참조와 대조했다. 최대 오차는 3.06e-16 이하였다. 정수화한 분포, 채택 및 기권이 일치했다.
+- M4에서 공개 질의 4,088건의 일괄 목적함수와 역전파를 검증했다. 별도 참조 대조에서 정수화 분포 3,072개와 기울기 좌표 228,024개가 일치했다. CPU 보관 결과의 일괄 손실과 최대 기울기 차이는 최대 4.45e-16이었다.
+
+실제 Qwen3.5-0.8B-Base의 고정 가중치에서 BF16 백본과 FP32 어댑터를 함께 실행했다. 기억이 0일 때 백본 로짓과 정확히 일치했고, 고정 기억을 적용한 로짓은 최대 0.2285 달라졌다. 66,625개 어댑터 파라미터를 이루는 세 텐서에 유한한 비영 기울기가 전달됐다. 동일 환경에서 이 검사를 반복해 결과 JSON이 일치했다. [GPU 로그](../research/results/rtm-gb10-preflight-v1.json) · [고정 모델 리비전](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/tree/dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68)
+
+```sh
+PYTHONPATH=/path/to/qwen35-runtime HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 \
+  /path/to/cuda-python research/runtime/check-gb10-qwen35.py /path/to/qwen35-checkpoint
+```
+
+Qwen은 기존 CUDA PyTorch Python에 독립 디렉터리의 Transformers 5.14.0을 연결했다. 최초 실행에서 Triton의 컴파일에 Python 헤더가 없어 Ubuntu의 `libpython3.12-dev`를 작업 디렉터리에 추출해 `CPATH`에 해당 `usr/include/python3.12`와 `usr/include`를 추가했다. Triton 3.9.0이 CUDA 장치 0을 인식하는 것을 확인했다. Qwen3.5 선형 어텐션은 PyTorch 구현을 사용했다. 이 범위는 장비와 모델 연결을 확인하며, BF16 캐시 정정 및 도구 성능 비교는 별도 실행으로 기록한다.
+
 ### 고정 Qwen 체크포인트의 CPU 연결 검사
 
 `torch==2.15.0`과 `transformers==4.57.6`을 사용해 Mac에서 Qwen3의 실제 28개 디코더 레이어로 구성한 임의 가중치 모델을 실행했다. FP32 순전파 8회와 역전파 1회에서 비활성 logits의 최대 차이는 0이었고 세 어댑터 파라미터에 유한한 기울기가 전달됐다. 정정한 기억으로 다시 만든 캐시의 최대 logit 오차는 3.70e-6, 기존 캐시를 사용한 오차는 1.33e-4였다. [CPU 예비 결과](../research/results/rtm-qwen-cpu-wiring-smoke.json)
