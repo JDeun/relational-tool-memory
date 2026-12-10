@@ -13,7 +13,7 @@ MAX_ITER = 128
 
 def fit_readout(prior, features, counts):
     weights = torch.zeros((64, 5), dtype=torch.float64, requires_grad=True)
-    optimizer = torch.optim.LBFGS([weights], max_iter=MAX_ITER, history_size=10,
+    optimizer = torch.optim.LBFGS([weights], max_iter=MAX_ITER, history_size=64,
                                   tolerance_grad=1e-10, tolerance_change=1e-14,
                                   line_search_fn="strong_wolfe")
     mass = counts.sum()
