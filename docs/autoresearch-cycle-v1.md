@@ -1888,3 +1888,13 @@ node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-obse
 ```bash
 node research/reference/m4-pairing-invariance.mjs --verify research/results/rtm-autoresearch-142.json
 ```
+
+## 정정 가능한 관측 쌍의 관계 쓰기
+
+143에서는 그룹에 왼쪽·오른쪽의 알려진 결과가 각각 한 건 있을 때만 하나의 관측 쌍을 저장했다. 기존 이벤트 계약을 통과한 변경에서 이전·새 그룹의 기여를 빼고 더했다. 결측이나 중복 역할이 있는 그룹은 쌍이 완성될 때까지 기여량이 0이다. 32차원 관계 벡터는 25개 공동 건수와 총질량을 $n+0.25$로 나눈 값에 여섯 개의 0을 더한 것이다. 조건부 행을 다시 정규화하면 전체 지원을 스캔한 통계와 같은 분포를 얻는다. [143 사전 등록](../research-history/autoresearch-program.md#실행-143--정정-가능한-관측-쌍의-관계-쓰기)
+
+142의 24개 연결에서 직접 쌍 통계와 세 종류의 조건부 예측을 일치시켰다. 두 오른쪽 관측의 연결을 바꾸자 예측 확률이 최대 0.5 바뀌었고 새 리비전으로 정정하면 원래 예측을 복원했다. 64쌍·256쌍에서 각각 열 번의 유효 이벤트와 중복 영수증 한 번, 무효 이벤트 두 번을 검사했다. 후보의 그룹 재계산은 두 크기에서 각각 14회였고 변경당 최대 2개였다. 직접 대조는 재시도 확인을 포함해 704개와 2,816개 그룹을 방문했다. 이는 집계 방문 수를 비교한 값이다. 모든 승인 시점의 25개 정수 집계와 최종 복원은 직접 재생과 정확히 일치했다. [전체 검증 결과](../research/results/rtm-autoresearch-143.json)
+
+```bash
+node research/reference/m4-joint-pair-check.mjs --verify research/results/rtm-autoresearch-143.json
+```

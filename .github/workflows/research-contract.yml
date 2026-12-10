@@ -120,6 +120,9 @@ jobs:
       - name: Verify the equal-weight observation pairing counterexample
         timeout-minutes: 1
         run: node research/reference/m4-pairing-invariance.mjs --verify research/results/rtm-autoresearch-142.json
+      - name: Verify correction-aware observation pair state
+        timeout-minutes: 1
+        run: node research/reference/m4-joint-pair-check.mjs --verify research/results/rtm-autoresearch-143.json
       - name: Verify zero-mass slot removal and equal predictions and gradients
         run: node research/reference/freeze-active-slots-v1.mjs
       - name: Evaluate compositional evidence transport on the frozen benchmark
