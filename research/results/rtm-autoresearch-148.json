@@ -1,0 +1,18 @@
+{
+  "run": "148",
+  "fixtureDigest": "f48464dd7fceb3c29cf7c57cefd5bfd24a53480b9be0c1df89b38af4c7fdd9d7",
+  "parentDigest": "6d670bc4f52d65493463d148e36a3242c2eb404a0a6a44fd8a2a87a3be703d0d",
+  "weightsDigest": "32f3a2ef079f77e1f87cd360324846ae2e817cfd9d74ff7b8878b4dcf58e0c77",
+  "source": "0830d62dfefa2d696d47640ea4a1c32885f6fffe",
+  "status": "incomplete",
+  "exitStatus": 1,
+  "failure": "CUDA out of memory while moving the checkpoint to GB10",
+  "predictionBytes": 0,
+  "preflight": {
+    "gpu": "NVIDIA GB10",
+    "driver": "580.178.04",
+    "gpuUtilizationPercent": 95,
+    "availableMemoryKiB": 5400204,
+    "usedSwapKiB": 4849500
+  }
+}
