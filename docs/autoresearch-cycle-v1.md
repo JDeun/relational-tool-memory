@@ -1878,3 +1878,13 @@ node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-obse
 ```bash
 node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --unit-prior --verify-probe-counts research/results/rtm-autoresearch-141.json
 ```
+
+## 개별 결과가 같은 관측 쌍의 식별 한계
+
+142는 두 역할의 관측 네 건씩을 같게 유지하고, 완전한 지원 스냅샷에서 일대일 연결만 24가지로 바꿨다. 모든 묶음이 두 관측을 포함하므로 행별 가중치는 항상 1/2이다. A의 경험 및 pair 읽기는 descriptor·결과·행별 가중치에서 계산한다. B의 슬롯 전이는 게시 시점별 revision·descriptor·질량에서 계산하고, 슬롯 내용도 행의 결과를 가중 합산한다. 각 게시에서 이 입력이 같으면 그룹 연결은 두 기억과 예측에 드러나지 않는다. 위 전제가 유지되는 한 판독기나 백본을 교체해도 두 세계에서 받는 기억은 같다. [142 사전 등록](../research-history/autoresearch-program.md#실행-142--개별-결과가-같은-관측-쌍의-식별-한계)
+
+세 초기화의 A·B와 두 질의 모두에서 경험·관계 기억 및 예측이 사전 고정한 1e-12 안에서 같았다. 직접 쌍 통계는 세 조건부 결과 분포를 구별했다. 결과가 항상 같은 세계와 항상 반대인 세계를 구분 못할 때 두 세계 중 불리한 쪽의 평균 Brier 후회는 최소 0.5다. 직접 쌍 통계의 정정 전후 확률 최대 변화는 두 질의 모두 1이었고 원래 연결을 복원하면 예측도 정확히 돌아왔다. A·B에서는 같은 revision을 게시한 대조와의 확률 차이가 모든 시점에서 허용 오차 이하였다. 이는 행별 입력과 가중치가 같은 완전 지원에서 관측 쌍의 교호 신호가 빠지는 구조적 반례다. [전체 검증 결과](../research/results/rtm-autoresearch-142.json)
+
+```bash
+node research/reference/m4-pairing-invariance.mjs --verify research/results/rtm-autoresearch-142.json
+```
