@@ -1930,3 +1930,13 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_jo
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair.py --verify research/results/rtm-autoresearch-146.json
 ```
+
+## 문구별 개선 상한과 단조 보정의 한계
+
+147은 146의 보관 예측에서 문구별 개선 상한을 계산했다. 참 조건부 확률을 예측하면 기대 Brier가 최소가 된다. 따라서 전체 표 방식이 참 확률에서 벗어난 만큼이 다른 판독의 최대 개선 폭이다. 둘째 문구의 세 비교에서 전체 표의 추가 Brier는 0.00711~0.00839였다. 참 확률을 그대로 출력하는 경우에도 기준 0.01을 달성할 수 있는 곳은 여섯 곳 중 세 곳뿐이다. 146의 기준과 결과는 그대로 보관한다. [147 사전 등록](../research-history/autoresearch-program.md#실행-147--문구별-개선-상한과-단조-보정의-한계)
+
+둘째 문구의 지원 크기 16과 24에서 두 단서에 같은 단조 함수를 쓰면 가능한 최소 추가 Brier는 0.00781과 0.00694다. 단서마다 함수를 따로 허용하면 여섯 조건 모두에서 하한이 0이다. 각 단서 안의 로짓 순서에는 참 확률의 순서가 남았다. 이 계산은 이미 관측한 보류 확률을 쓴 오라클 분석이다. 새 문구에서도 같은 효과를 얻을 수 있는지는 학습 지원만으로 보정기를 맞춰 별도로 검증해야 한다. [전체 계산 결과](../research/results/rtm-autoresearch-147.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair_oracle.py --verify research/results/rtm-autoresearch-147.json
+```
