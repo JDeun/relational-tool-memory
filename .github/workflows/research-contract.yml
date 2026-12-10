@@ -258,6 +258,19 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_physical_lora.py --verify research/results/rtm-autoresearch-132.json
       - name: Recreate direction-specific physical observations and corrected forecasts
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/directional_reliability.py --verify research/results/rtm-autoresearch-133.json
+      - name: Rescore GB10 directional memory transfer and matched text LoRA
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_directional.py --verify research/results/rtm-autoresearch-134.json
+          PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_directional.py --verify research/results/rtm-autoresearch-134-repeat.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          results = Path("research/results")
+          original = json.loads((results / "rtm-autoresearch-134.json").read_text())
+          repeat = json.loads((results / "rtm-autoresearch-134-repeat.json").read_text())
+          assert original["reports"] == repeat["reports"]
+          PY
       - name: Refit role-preserving Track B slot readouts and replay corrections
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_role_readout.py --verify research/results/rtm-autoresearch-099.json
       - name: Verify query completion on the failed initialization and fresh slot cohorts
