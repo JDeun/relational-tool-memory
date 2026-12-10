@@ -66,6 +66,7 @@ def measure(checkpoint, support, cases, schedule, weights):
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("highest")
     torch.backends.cudnn.allow_tf32 = False
+    torch.cuda.init()
     model, tokenizer = load_checkpoint(checkpoint)
     model.to(device)
     signal.alarm(CAP_SECONDS)
