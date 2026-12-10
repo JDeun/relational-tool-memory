@@ -21,8 +21,9 @@ const unitPrior = options[0] === "--unit-prior";
 if (ablation || unitPrior) options.shift();
 const expectedReport = unitPrior ? undefined : options[1];
 const [forecastMode, forecastFile] = unitPrior ? options : options.slice(2);
+const bridgeExport = unitPrior && forecastMode === "--export-bridge" && forecastFile;
 const forecastCommand = forecastFile && ["--export-forecasts", "--verify-forecasts"].includes(forecastMode);
-assert(["cpu", "cuda"].includes(device) && (unitPrior ? options.length === 2 && forecastCommand
+assert(["cpu", "cuda"].includes(device) && (unitPrior ? options.length === 2 && (forecastCommand || bridgeExport)
   : options.length === 0 || options[0] === "--verify" && expectedReport
     && (options.length === 2 || options.length === 4 && !ablation && forecastCommand)));
 const digest = value => createHash("sha256").update(canonical(value)).digest("hex");
@@ -257,7 +258,40 @@ if (forecastMode) {
     support: {totalGroups, knownGroups}, work, ...(unitPrior ? {variant: "unit-prior"} : {})};
   const probabilities = Object.values(forecasts).flat(2);
   assert(probabilities.every(Number.isFinite));
-  if (forecastMode === "--export-forecasts") {
+  if (bridgeExport) {
+    const original = JSON.parse(readFileSync(new URL("../results/rtm-autoresearch-125-forecasts.json", import.meta.url), "utf8"));
+    assert.deepEqual(work, original.work, "125 training ledger");
+    assert.deepEqual(searchGroups, original.searchGroups);
+    assert.deepEqual(identity.support, original.support);
+    const forecastErrors = Object.fromEntries(Object.entries(forecasts).map(([id, matrix]) => [id,
+      Math.max(...matrix.flatMap((row, i) => row.map((p, j) => Math.abs(p - original.forecasts[id][i][j]))))]));
+    assert(Math.max(...Object.values(forecastErrors)) <= 1e-8, "125 standalone forecasts");
+    const train = cohorts.search.train;
+    const trainStates = train.flatMap((row, i) => row.slice(0, 5).some(Boolean) ? [i] : []);
+    assert.equal(trainStates.length, 224);
+    const index = support.findIndex(row => row.y !== null);
+    assert(index >= 0);
+    const revise = (revision, y) => support.map((row, i) => i === index
+      ? {...row, revision: `${row.capture}-${revision}`, y} : row);
+    const wrong = revise(2, (support[index].y + 1) % 5);
+    const restored = revise(3, support[index].y);
+    const views = {search: {...weighted.search, states: [...trainStates, ...states]},
+      wrong: {...weighted.search, support: budgetRows(wrong).rows, states},
+      restored: {...weighted.search, support: budgetRows(restored).rows, states}};
+    const prefix = support.map((_, i) => support.slice(0, i + 1));
+    const versioned = [...learned, ...["wrong", "restored"].flatMap(scope => learned.map(item => ({
+      ...item, scope, structure: item.kind === "B"
+        ? replay(item.params, scope === "wrong" ? [...prefix, wrong] : [...prefix, wrong, restored]).at(-1) : undefined,
+    })))];
+    const memory = child("memory", versioned, views);
+    const vectors = Object.fromEntries(Object.keys(work).map((id, i) => [id, {
+      fitAndFinal: memory[i], wrong: memory[i + learned.length], restored: memory[i + 2 * learned.length],
+    }]));
+    writeFileSync(forecastFile, JSON.stringify({...identity, schema: "rtm/m4-qwen-bridge-input/1",
+      trainStates, trainCounts: trainStates.map(i => train[i].slice(0, 5)), forecastErrors,
+      correction: {capture: support[index].capture, wrong: wrong[index].y, restored: restored[index].y},
+      prior: views.search.states.map(i => predictions.unit.search[i]), vectors}) + "\n", {flag: "wx"});
+  } else if (forecastMode === "--export-forecasts") {
     writeFileSync(forecastFile, JSON.stringify({...identity, forecasts}) + "\n", {flag: "wx"});
   } else {
     const {forecasts: saved, ...savedIdentity} = JSON.parse(readFileSync(forecastFile, "utf8"));

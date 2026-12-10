@@ -110,9 +110,15 @@ def run(data, stage, device):
         for case in data["cases"]:
             cohort = data["cohorts"][case["scope"]]
             params = torch.tensor(case["params"], dtype=torch.float64, device=device)
-            p = read_batch(params, cases_for_states(cohort), cohort["support"], case["kind"],
-                           case.get("structure"), constants, shapes, memory_mask=case.get("memoryMask"))["p"]
-            forecasts.append(p.tolist())
+            queries = cases_for_states(cohort)
+            if stage == "memory":
+                queries = [queries[i] for i in cohort["states"]]
+            result = read_batch(params, queries, cohort["support"], case["kind"],
+                                case.get("structure"), constants, shapes, memory_mask=case.get("memoryMask"))
+            output = torch.cat((result["mE"], result["mR"]), dim=1) if stage == "memory" else result["p"]
+            forecasts.append(output.tolist())
+    if stage == "memory":
+        return forecasts
     unit = {key: cohort["priorByState"] if "priorByState" in cohort else unit_predictions(cohort, device)
             for key, cohort in data["cohorts"].items()}
     return {"forecasts": forecasts, "unit": unit}
@@ -120,7 +126,7 @@ def run(data, stage, device):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=("fit", "read", "prior"))
+    parser.add_argument("stage", choices=("fit", "read", "prior", "memory"))
     parser.add_argument("device", choices=("cpu", "cuda"))
     args = parser.parse_args()
     device = torch.device(args.device)

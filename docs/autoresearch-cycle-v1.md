@@ -1805,3 +1805,25 @@ PYTHONPATH=/path/to/qwen35-runtime HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 \
   /path/to/cuda-python research/runtime/qwen_soft_targets.py --checkpoint /path/to/qwen35-checkpoint
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_soft_targets.py --verify research/results/rtm-autoresearch-136.json
 ```
+
+## 학습한 Track A/B와 Qwen의 통합 M4 평가
+
+137은 실험 125의 실제 학습된 경험 32차원과 관계 32차원을 동결 Qwen3.5-0.8B-Base의 11번 층 뒤에서 읽었다. GB10의 CPU에서 125의 학습 산술 원장을 정확히 재현했고 standalone 확률의 최대 차이는 3.33e-16이었다. GPU에서는 공개 훈련 상태 224개에 같은 관측 빈도 목표를 적용해 일곱 어댑터를 각각 56회 업데이트했다. 어댑터당 배치 패딩을 포함해 28,672개 토큰을 사용했다. Qwen 모델 로드 뒤 전체 실행은 141.45초였다. [137 사전 등록](../research-history/autoresearch-program.md#실행-137--학습한-track-ab와-qwen의-통합-m4-평가)
+
+기억을 0으로 두면 단위 교호항 사전분포를 최대 오차 2.22e-16으로 복원했다. 지원 관측 하나에 잘못된 결과를 기록하자 Track B 세 개의 확률은 각각 최대 0.000643, 0.000587, 0.000543만큼 변했다. 같은 관측을 다음 리비전에서 정정하고 고정된 가중치로 다시 읽자 일곱 경로 모두에서 원래 확률이 정확히 복원됐다. [GB10 예측과 비용 원장](../research/results/rtm-autoresearch-137-forecasts.json)
+
+새 공개 reset 16,384개와 질의 262,144건을 별도 프로세스에서 봉인하고 채점했다. 표는 양수가 개선을 뜻하는 Brier 차이다.
+
+| 초기화 | B의 단위 교호항 대비 이득 | B의 짝지은 A 대비 이득 |
+| --- | ---: | ---: |
+| 11 | −0.000890 | −0.000089 |
+| 23 | −0.000900 | −0.000126 |
+| 47 | −0.000859 | −0.000077 |
+
+두 중앙값은 각각 −0.000890과 −0.000089로 기준 0.01에 미달했다. B-23은 경험 전용 B보다 Brier를 0.000038 낮췄고, 기준은 0.005였다. 일곱 어댑터 모두 0.90 행동 경계에서 질의의 65.50%에 답했고, 답변 내 오류율은 6.55%였다. 단위 교호항은 각각 67.47%와 6.41%였다. 모든 방식이 수용률과 위험 기준을 통과했고, 이득까지 인증받은 B는 0개였다. 정정 기준은 통과했으며 현재 통합 방식의 채택 판정은 `discard`다. [봉인 채점](../research/results/rtm-autoresearch-137.json)
+
+공개 생성 법칙을 열거한 사후 진단에서도 Brier는 세 B와 네 family 모두에서 단위 교호항보다 높았다. 같은 모집단에서 참 분포와 양자화한 단위 교호항 분포의 평균 제곱 차이는 0.02270이다. 이는 같은 공개 입력을 쓰는 이상적 예측기의 기대 Brier 개선 상한으로, 채택 기준 0.01을 넘는다. 실험 137은 공개 M4 리허설의 결과이며 비공개 최종 채점은 수행하지 않았다.
+
+```bash
+node research/runtime/m4-gold-learned.mjs rehearse research/results/rtm-autoresearch-137-forecasts.json --verify research/results/rtm-autoresearch-137.json
+```
