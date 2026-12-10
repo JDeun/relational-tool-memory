@@ -13,14 +13,22 @@ SCHEMA = "rtm/qwen-joint-pair-receipt/1"
 CAP_SECONDS = 600
 ARMS = ("addressed", "table", "text")
 STAGES = ("loaded", *(f"{arm}-{part}" for arm in ARMS for part in ("fit", "held")), "timing")
+REPLAY_STAGES = ("loaded", "internal-replay", "text-fit", "text-held", "timing")
 
 
-def binding(fixture_digest, source, attempt):
+def binding(fixture_digest, source, attempt, parent_digest=None):
     assert re.fullmatch(r"[0-9a-f]{64}", fixture_digest)
     assert re.fullmatch(r"[0-9a-f]{40}", source)
     assert re.fullmatch(r"[0-9a-z][0-9a-z-]{0,79}", attempt)
-    return {"run": "145", "fixtureDigest": fixture_digest, "source": source, "attempt": attempt,
-            "model": MODEL, "revision": REVISION}
+    common = {"fixtureDigest": fixture_digest, "source": source, "attempt": attempt, "model": MODEL, "revision": REVISION}
+    if parent_digest is None:
+        return {"run": "145", **common}
+    assert re.fullmatch(r"[0-9a-f]{64}", parent_digest)
+    return {"run": "146", **common, "parentDigest": parent_digest}
+
+
+def stage_order(run_binding):
+    return {"145": STAGES, "146": REPLAY_STAGES}[run_binding["run"]]
 
 
 def publish(path, data):
@@ -50,12 +58,13 @@ class ReceiptWriter:
     def __init__(self, directory, run_binding):
         self.directory = directory
         self.binding = run_binding
+        self.order = stage_order(run_binding)
         self.next_stage = 0
         self.elapsed = 0.0
         directory.mkdir()
 
     def record(self, stage, elapsed, data):
-        assert stage == STAGES[self.next_stage], "receipt order"
+        assert stage == self.order[self.next_stage], "receipt order"
         assert self.elapsed <= elapsed <= CAP_SECONDS, "receipt time cap"
         row = {"schema": SCHEMA, "binding": self.binding, "stage": stage, "seconds": elapsed, "data": data}
         publish(self.directory / f"{stage}.json", (json.dumps(row, allow_nan=False) + "\n").encode())
@@ -66,7 +75,7 @@ class ReceiptWriter:
         import torch
 
         name = f"{arm}-fit"
-        assert name == STAGES[self.next_stage]
+        assert name == self.order[self.next_stage]
         cpu = {key: tensor.detach().cpu().contiguous() for key, tensor in tensors.items()}
         shapes = tensor_shapes(cpu)
         buf = BytesIO()
@@ -79,9 +88,10 @@ class ReceiptWriter:
 
 
 def validate(stages, run_binding):
-    assert len(stages) <= len(STAGES)
+    order = stage_order(run_binding)
+    assert len(stages) <= len(order)
     elapsed = 0.0
-    for receipt, expected in zip(stages, STAGES):
+    for receipt, expected in zip(stages, order):
         assert receipt["schema"] == SCHEMA and receipt["binding"] == run_binding, "foreign receipt"
         assert receipt["stage"] == expected, "incomplete receipt prefix"
         assert elapsed <= receipt["seconds"] <= CAP_SECONDS, "receipt time cap"
@@ -92,25 +102,39 @@ def validate(stages, run_binding):
             assert weights["bytes"] > 0 and re.fullmatch(r"[0-9a-f]{64}", weights["sha256"])
 
 
-def read_receipts(directory, run_binding):
+def load_weights(directory, artifact):
     import torch
 
-    paths = (directory / f"{stage}.json" for stage in STAGES)
+    raw = (directory / artifact["file"]).read_bytes()
+    assert len(raw) == artifact["bytes"] and sha256(raw).hexdigest() == artifact["sha256"], "weight digest"
+    tensors = torch.load(BytesIO(raw), map_location="cpu", weights_only=True)
+    assert tensor_shapes(tensors) == artifact["shapes"], "weight shape"
+    return tensors
+
+
+def read_receipts(directory, run_binding):
+    paths = (directory / f"{stage}.json" for stage in stage_order(run_binding))
     rows = [json.loads(path.read_text()) for path in paths if path.is_file()]
     validate(rows, run_binding)
     for receipt in rows:
         if receipt["stage"].endswith("-fit"):
-            artifact = receipt["data"]["weights"]
-            raw = (directory / artifact["file"]).read_bytes()
-            assert len(raw) == artifact["bytes"] and sha256(raw).hexdigest() == artifact["sha256"], "weight digest"
-            tensors = torch.load(BytesIO(raw), map_location="cpu", weights_only=True)
-            assert tensor_shapes(tensors) == artifact["shapes"], "weight shape"
+            load_weights(directory, receipt["data"]["weights"])
     return rows
 
 
-def complete_payload(stages):
-    assert tuple(receipt["stage"] for receipt in stages) == STAGES
+def complete_payload(stages, parent=None):
+    assert tuple(receipt["stage"] for receipt in stages) == (STAGES if parent is None else REPLAY_STAGES)
     data = {receipt["stage"]: receipt["data"] for receipt in stages}
-    return {**data["loaded"], "seconds": stages[-1]["seconds"],
-            "fits": {arm: data[f"{arm}-fit"]["fit"] for arm in ARMS},
-            "reports": {arm: data[f"{arm}-held"] for arm in ARMS}, "timing": data["timing"]}
+    if parent is None:
+        fits = {arm: data[f"{arm}-fit"]["fit"] for arm in ARMS}
+        reports = {arm: data[f"{arm}-held"] for arm in ARMS}
+    else:
+        prior = {receipt["stage"]: receipt["data"] for receipt in parent["stages"]}
+        assert data["loaded"] == prior["loaded"], "changed CUDA model environment"
+        replay = data["internal-replay"]
+        assert replay["passed"], "replay parity failed"
+        fits = {arm: prior[f"{arm}-fit"]["fit"] for arm in ARMS[:2]}
+        reports = dict(replay["reports"])
+        fits["text"] = data["text-fit"]["fit"]
+        reports["text"] = data["text-held"]
+    return {**data["loaded"], "seconds": stages[-1]["seconds"], "fits": fits, "reports": reports, "timing": data["timing"]}

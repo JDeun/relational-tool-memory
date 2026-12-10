@@ -116,3 +116,5 @@ run	commit	task	brier	candidate_limit	status	description
 143	316dd2d	m4_joint_pair_state		2	keep	The explicit joint state matches paired direct probabilities across 24 pairings, restores all corrections, and recomputes at most two groups per admitted event
 144	aed8cdd	gb10_addressed_joint_pair_readout		600	incomplete	Both runs hit the post-load cap without a forecast artifact; the retry finished all three fits by 522.5 seconds on a device with 5.1 GiB available at preflight
 145	8fb0c56	gb10_joint_pair_stage_receipts		600	incomplete	The addressed and full-table adapters both completed and their weights and held logits were recovered; text LoRA reached the cap before the matched evaluation completed
+146	fc28669	gb10_joint_pair_completion		1200	incomplete	Both internal adapters replay exactly; text LoRA reaches the cap and addressed memory wins only three of the required four held comparisons, ruling out adoption of this fixed candidate
+147	324e88d	pair_readout_oracle_bounds			diagnostic	Even a Bayes-optimal candidate can win at most three fixed comparisons; each cue separately admits a zero monotone excess floor

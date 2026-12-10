@@ -1918,3 +1918,25 @@ GB10에서 행 선택 학습과 보류 판독은 로드 후 255.6초와 259.7초
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair.py --verify research/results/rtm-autoresearch-145.json
 ```
+
+## 회수한 가중치의 재생과 전체 대조
+
+146은 145에서 보존한 두 내부 어댑터를 같은 GB10 백본에서 재생했다. 회수한 가중치와 원래 실행의 결과를 자료 digest와 함께 검증하고, 두 보류 문구의 보정 입력 및 정상·오기록·복원 로그 오즈를 다시 계산했다. 텍스트 LoRA만 새로 학습하는 후속 실행으로 등록했고, 145의 600초와 새 600초를 합쳐 명시적 실행 예산은 1,200초로 두었다. [146 사전 등록](../research-history/autoresearch-program.md#실행-146--회수한-가중치의-재생과-전체-대조)
+
+두 내부 어댑터의 로그 오즈와 예측 확률은 모두 정확히 일치했고, 이 확인은 로드 뒤 33.6초에 완료됐다. 시작 직전 GPU 사용률은 91%, 가용 메모리는 약 4.83GiB였다. 같은 GB10 실행은 텍스트 LoRA 학습 도중 600초 상한에 도달했다. 텍스트 예측과 지연의 전체 채점 판정은 `incomplete`다. [실행 기록과 회수한 예측](../research/results/rtm-autoresearch-146.json)
+
+보존된 내부 두 방식만 사후 진단했다. 행 선택의 직접 통계 대비 Brier 차이는 여섯 조건에서 0.00178~0.01968이었다. 오기록으로 인한 변화는 직접 통계와 같은 방향으로 모두 0.0207 이상이었고, 정정 뒤 확률은 정확히 복원됐다. 첫 문구에서는 행 선택이 전체 표보다 세 집합에서 Brier를 0.0951~0.1119 낮췄고, 둘째 문구에서는 0.0096~0.0113 높였다. 전체 표 대비 0.01 이상 개선한 조건은 여섯 곳 중 세 곳이다. 채택에 네 곳이 필요하므로, 이 고정 후보의 전체 채택은 남은 텍스트·지연 결과와 관계없이 배제된다.
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair.py --verify research/results/rtm-autoresearch-146.json
+```
+
+## 문구별 개선 상한과 단조 보정의 한계
+
+147은 146의 보관 예측에서 문구별 개선 상한을 계산했다. 참 조건부 확률을 예측하면 기대 Brier가 최소가 된다. 따라서 전체 표 방식이 참 확률에서 벗어난 만큼이 다른 판독의 최대 개선 폭이다. 둘째 문구의 세 비교에서 전체 표의 추가 Brier는 0.00711~0.00839였다. 참 확률을 그대로 출력하는 경우에도 기준 0.01을 달성할 수 있는 곳은 여섯 곳 중 세 곳뿐이다. 146의 기준과 결과는 그대로 보관한다. [147 사전 등록](../research-history/autoresearch-program.md#실행-147--문구별-개선-상한과-단조-보정의-한계)
+
+둘째 문구의 지원 크기 16과 24에서 두 단서에 같은 단조 함수를 쓰면 가능한 최소 추가 Brier는 0.00781과 0.00694다. 단서마다 함수를 따로 허용하면 여섯 조건 모두에서 하한이 0이다. 각 단서 안의 로짓 순서에는 참 확률의 순서가 남았다. 이 계산은 이미 관측한 보류 확률을 쓴 오라클 분석이다. 새 문구에서도 같은 효과를 얻을 수 있는지는 학습 지원만으로 보정기를 맞춰 별도로 검증해야 한다. [전체 계산 결과](../research/results/rtm-autoresearch-147.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair_oracle.py --verify research/results/rtm-autoresearch-147.json
+```
