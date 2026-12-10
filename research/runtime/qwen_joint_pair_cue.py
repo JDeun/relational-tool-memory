@@ -3,6 +3,7 @@ from hashlib import sha256
 import json
 from math import isclose
 from pathlib import Path
+import platform
 import signal
 from statistics import median
 import sys
@@ -23,6 +24,7 @@ QUESTIONS = (
     "The earlier step ended with result {cue}. Is result 1 expected from the later step? Answer:",
 )
 CAP_SECONDS = 180
+CPU_CAP_SECONDS = 300
 
 
 def scales(odds, target, anchor):
@@ -39,7 +41,7 @@ def probabilities(odds, anchor, coefficients):
 
 
 @torch.no_grad()
-def measure(checkpoint, fixture, weights):
+def measure(checkpoint, fixture, weights, device):
     import transformers
 
     from qwen_bridge import QwenBridge
@@ -47,10 +49,10 @@ def measure(checkpoint, fixture, weights):
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("highest")
     torch.backends.cudnn.allow_tf32 = False
-    device = torch.device("cuda:0")
     model, tokenizer = load_checkpoint(checkpoint)
     model.to(device)
-    signal.alarm(CAP_SECONDS)
+    cap = CAP_SECONDS if device.type == "cuda" else CPU_CAP_SECONDS
+    signal.alarm(cap)
     started = monotonic()
     tokenizer.padding_side = "left"
     bridge = QwenBridge(f"model.language_model.layers.{AFTER_LAYER}").to(device)
@@ -79,20 +81,26 @@ def measure(checkpoint, fixture, weights):
                    for revision in ("clean", "dirty", "restored")} for group in fixture["held"]]
         reports.append({"anchor": anchor, "calibration": fitted, "scales": scales(fitted, teacher(calibration), anchor),
                         "groups": groups})
-        print(f"148: wording {j} completed at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
+        print(f"{device.type}: wording {j} completed at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
     seconds = monotonic() - started
-    assert seconds <= CAP_SECONDS and all(not parameter.requires_grad for parameter in model.parameters())
+    assert seconds <= cap and all(not parameter.requires_grad for parameter in model.parameters())
     signal.alarm(0)
-    return {"model": MODEL, "revision": REVISION, "files": FILES, "gpu": torch.cuda.get_device_name(device),
-            "device": "cuda", "precision": "float32", "pytorch": torch.__version__, "cuda": torch.version.cuda,
+    hardware = ({"gpu": torch.cuda.get_device_name(device), "cuda": torch.version.cuda} if device.type == "cuda" else
+                {"system": platform.system(), "architecture": platform.machine()})
+    return {"model": MODEL, "revision": REVISION, "files": FILES, **hardware,
+            "device": device.type, "precision": "float32", "pytorch": torch.__version__,
             "transformers": transformers.__version__, "seconds": seconds, "reports": reports}
 
 
 def score(record, fixture):
     assert (record["model"], record["revision"], record["files"]) == (MODEL, REVISION, FILES)
-    assert (record["gpu"], record["device"], record["precision"], record["transformers"]) == (
-        "NVIDIA GB10", "cuda", "float32", "5.14.0")
-    assert 0 < record["seconds"] <= CAP_SECONDS
+    assert (record["precision"], record["transformers"]) == ("float32", "5.14.0")
+    if record["run"] == "149":
+        assert (record["system"], record["architecture"], record["device"]) == ("Darwin", "arm64", "cpu")
+        assert 0 < record["seconds"] <= CPU_CAP_SECONDS
+    else:
+        assert record["run"] == "148" and (record["gpu"], record["device"]) == ("NVIDIA GB10", "cuda")
+        assert 0 < record["seconds"] <= CAP_SECONDS
     train = teacher(examples(fixture["train"]))
     rows = []
     for question, report in zip(QUESTIONS, record["reports"], strict=True):
@@ -126,6 +134,7 @@ def main():
     mode.add_argument("--checkpoint", type=Path)
     mode.add_argument("--verify", type=Path)
     parser.add_argument("--parent-receipts", type=Path)
+    parser.add_argument("--cpu-control", action="store_true")
     args = parser.parse_args()
     raw = sys.stdin.buffer.read()
     fixture = json.loads(raw)
@@ -133,16 +142,20 @@ def main():
     assert fixture["schema"] == "rtm/m4-pair-lm-fixture/1"
     parent, binding, parent_digest = parent_record(digest)
     addressed = parent["stages"][1]["data"]["weights"]
-    identity = {"run": "148", "fixtureDigest": digest, "parentDigest": parent_digest, "weightsDigest": addressed["sha256"]}
+    identity = {"fixtureDigest": digest, "parentDigest": parent_digest, "weightsDigest": addressed["sha256"]}
     if args.verify:
         record = json.loads(args.verify.read_text())
         assert all(record[key] == value for key, value in identity.items())
+        if record.get("status") == "incomplete":
+            assert record["run"] == "148" and record["exitStatus"] != 0 and record["predictionBytes"] == 0
+            return
     else:
         if not args.parent_receipts:
             parser.error("--parent-receipts is required with --checkpoint")
         assert read_receipts(args.parent_receipts, binding) == parent["stages"], "changed parent receipts"
         weights = load_weights(args.parent_receipts, addressed)
-        record = {**identity, **measure(args.checkpoint, fixture, weights)}
+        device = torch.device("cpu" if args.cpu_control else "cuda:0")
+        record = {"run": "149" if args.cpu_control else "148", **identity, **measure(args.checkpoint, fixture, weights, device)}
     verify_or_print({**record, "scores": score(record, fixture)}, args.verify)
 
 
