@@ -1997,3 +1997,15 @@ GB10 FP32에서 로드 후 101.47초가 걸렸다. 어댑터의 최적 선택 �
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair_dispatch.py --verify research/results/rtm-autoresearch-153.json
 ```
+
+## 정정 가능한 고정 문맥 캐시에서의 단일 요청 비용
+
+154는 153의 관측 및 디코더 근거를 재생했다. 문구와 단서마다 고정 문맥을 두 방식에서 한 번 처리했다. 어댑터는 마지막 콜론 한 토큰에 관계 기억을 결합했다. 텍스트는 고정 문맥 뒤에 같은 기약분수와 답변 표지를 붙여 계측 사례에서 7~8개 토큰을 새로 처리했다. 두 방식 모두 변경 가능한 합성곱·순환 텐서를 요청마다 복사하고 고정 KV 텐서를 공유했다. 전후 캐시의 텐서 주소·길이·변경 버전은 모두 같았다. [154 사전 등록](../research-history/autoresearch-program.md#실행-154--정정-가능한-고정-문맥-캐시에서의-단일-요청-비용)
+
+GB10 FP32에서 모델 로드 뒤 평가에 132.50초가 걸렸다. 전체 문장을 다시 읽는 참조와 비교한 최대 답 로짓 오차는 0.00002480, 최대 보정 확률 오차는 0.00008560이었다. 다음 고정 토큰을 처리하는 검사도 이 범위에 포함된다. 캐시 사용으로 달라진 실행 결정은 0건이었다. 어댑터의 오기록 확률은 기대 방향으로 0.06193 이상 이동했고 정정 뒤의 확률과 결정은 정확히 복원됐다.
+
+정상 상태의 144쌍에서 중앙 지연은 어댑터 39.18ms, 텍스트 82.28ms였다. 짝별 감소율 중앙값은 56.28%로 기준 20%를 넘었다. 95백분위는 각각 63.33ms와 163.00ms였다. 이는 고정 문맥 준비 이후의 요청 지연이다. 문구·단서·방식별 고정 캐시는 각각 약 20MiB였으며 준비 시간은 첫 CUDA 실행을 포함해 0.15~12.71초였다. 실행 전 GPU 사용률은 92%였다. 기존 문맥을 재사용하며 Qwen 답변을 계산하는 이 조건의 판정은 `keep`이다. [캐시 품질 및 시간 기록](../research/results/rtm-autoresearch-154.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair_prefix.py --verify research/results/rtm-autoresearch-154.json
+```
