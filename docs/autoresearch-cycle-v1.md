@@ -1985,3 +1985,15 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_jo
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair_sparse_risk.py \
   --parent research/results/rtm-autoresearch-151.json --verify research/results/rtm-autoresearch-152.json
 ```
+
+## 희소 관계 기억으로 디코더 실행 여부 결정
+
+153은 151의 물리 관측을 재생하고, 각 배치의 다음 디코더를 두 옵션으로 실행해 성공과 실패를 확인했다. 총 호출은 7,504회다. 실패 확률과 대체 경로의 확정 손실을 비교하는 같은 규칙을 어댑터, 정확한 실패 비율을 적은 짧은 텍스트와 직접 계산에 적용했다. 두 모델에 같은 동결 Qwen3.5와 보정 절차를 썼다. 두 참 실패 확률, 두 보류 문구, 네 대체 손실에서 기대 손실을 계산했다. [153 사전 등록](../research-history/autoresearch-program.md#실행-153--희소-관계-기억으로-디코더-실행-여부-결정)
+
+GB10 FP32에서 로드 후 101.47초가 걸렸다. 어댑터의 최적 선택 대비 추가 기대 손실은 관측 4건에 0.01875, 8건에 0.01130이었다. 짧은 텍스트 대비 여덟 조건 모두에서 손실이 0.01001~0.03779 낮았고, 직접 수축 통계 대비 품질 기준을 충족했다. 오기록은 기대 방향으로 예측 확률을 0.06193 이상 바꿨고 실제 재독출로 정정하자 예측 확률과 실행 결정 모두 원복됐다. 실행 뒤 추가한 진단에서 어댑터의 정상 결정 896건은 표본 비율의 직접 판독과 모두 일치했고, 직접 수축 통계와는 32건이 달랐다.
+
+정상 상태 단일 요청 144쌍에서 토큰은 중앙값 34.85% 줄었다. 요청 지연 중앙값은 어댑터 164.91ms, 텍스트 166.41ms, 직접 계산 0.010ms였다. 짝별 지연 감소율의 중앙값은 3.28%로 사전 기준 20%에 미달했고, 두 문구를 나누면 각각 -1.55%와 9.32%였다. 장비의 실행 전 GPU 사용률은 95%였다. 주 판정은 `discard`다. 현재처럼 대체 비용이 이미 수치로 주어져 디코더 실행 여부만 결정하는 조건에서는 직접 판독으로 같은 행동을 더 낮은 비용에 얻었다. [예측·시간 기록 및 채점](../research/results/rtm-autoresearch-153.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair_dispatch.py --verify research/results/rtm-autoresearch-153.json
+```
