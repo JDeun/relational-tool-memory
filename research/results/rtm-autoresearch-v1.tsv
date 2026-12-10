@@ -107,3 +107,4 @@ run	commit	task	brier	candidate_limit	status	description
 134	bd0c148	gb10_directional_readout			discard	On GB10 direction-aware internal memory beats collapsed memory and matched text LoRA on every held prompt and cohort, but fails direct-readout noninferiority and the first latency gate
 135	658d708	gb10_posterior_prompt_alignment			discard	Posterior-anchored calibration improves all eight held wording conditions by 0.0032 to 0.0076 Brier but fails the improvement, direct noninferiority, and latency thresholds
 136	940340e	gb10_soft_posterior_targets			discard	Soft targets pass all eight held probability and correction gates, with fewer rank inversions and 8 vs 31 tokens; the 10.2 percent paired latency gain misses the overall adoption gate
+137	a8fa22b	gb10_trained_ab_m4_bridge	-0.0008904443		discard	All seven learned-memory Qwen readouts restore exactly, but every B seed loses to its paired A and the unit prior; the B-23 relation gain is 0.000038 Brier
