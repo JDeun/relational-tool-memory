@@ -41,7 +41,7 @@ def probabilities(odds, anchor, coefficients):
 
 
 @torch.no_grad()
-def measure(checkpoint, fixture, weights, device):
+def frozen_readout(checkpoint, weights, device, cap, evaluate):
     import transformers
 
     from qwen_bridge import QwenBridge
@@ -51,7 +51,6 @@ def measure(checkpoint, fixture, weights, device):
     torch.backends.cudnn.allow_tf32 = False
     model, tokenizer = load_checkpoint(checkpoint)
     model.to(device)
-    cap = CAP_SECONDS if device.type == "cuda" else CPU_CAP_SECONDS
     signal.alarm(cap)
     started = monotonic()
     tokenizer.padding_side = "left"
@@ -71,17 +70,7 @@ def measure(checkpoint, fixture, weights, device):
             odds.extend(forecast[:, columns].diff(dim=1).flatten().double().tolist())
         return odds
 
-    calibration = examples(fixture["train"])
-    neutral = [row for row in calibration if row[2] == 8]
-    reports = []
-    for j, question in enumerate(QUESTIONS, 1):
-        anchor = read(neutral, question)
-        fitted = read(calibration, question)
-        groups = [{revision: read(examples(group["profiles"], revision), question)
-                   for revision in ("clean", "dirty", "restored")} for group in fixture["held"]]
-        reports.append({"anchor": anchor, "calibration": fitted, "scales": scales(fitted, teacher(calibration), anchor),
-                        "groups": groups})
-        print(f"{device.type}: wording {j} completed at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
+    reports = evaluate(read, started)
     seconds = monotonic() - started
     assert seconds <= cap and all(not parameter.requires_grad for parameter in model.parameters())
     signal.alarm(0)
@@ -90,6 +79,26 @@ def measure(checkpoint, fixture, weights, device):
     return {"model": MODEL, "revision": REVISION, "files": FILES, **hardware,
             "device": device.type, "precision": "float32", "pytorch": torch.__version__,
             "transformers": transformers.__version__, "seconds": seconds, "reports": reports}
+
+
+def measure(checkpoint, fixture, weights, device):
+    calibration = examples(fixture["train"])
+    neutral = [row for row in calibration if row[2] == 8]
+
+    def evaluate(read, started):
+        reports = []
+        for j, question in enumerate(QUESTIONS, 1):
+            anchor = read(neutral, question)
+            fitted = read(calibration, question)
+            groups = [{revision: read(examples(group["profiles"], revision), question)
+                       for revision in ("clean", "dirty", "restored")} for group in fixture["held"]]
+            reports.append({"anchor": anchor, "calibration": fitted, "scales": scales(fitted, teacher(calibration), anchor),
+                            "groups": groups})
+            print(f"{device.type}: wording {j} completed at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
+        return reports
+
+    cap = CAP_SECONDS if device.type == "cuda" else CPU_CAP_SECONDS
+    return frozen_readout(checkpoint, weights, device, cap, evaluate)
 
 
 def score(record, fixture):
