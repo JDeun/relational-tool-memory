@@ -15,7 +15,7 @@ from directional_reliability import (
 )
 from qwen35_checkpoint import AFTER_LAYER, FILES, MODEL, REVISION, load_checkpoint
 from qwen_channel_interaction import HELD, MASK, PROMPT, calibrated
-from qwen_physical_lora import encode, logits, train_lora
+from qwen_physical_lora import encode, logits, text_inputs, train_lora
 from qwen_physical_readout import physical_rows
 from two_mode_factorized import verify_or_print
 from two_mode_query_completion import expected_bits
@@ -105,7 +105,7 @@ def measure(checkpoint, training, evaluation):
 
     def predict(arm, rows, question):
         if arm == "text":
-            batch = encode(tokenizer, [text_prompt(row / 4, question) for row in rows])
+            batch = encode(tokenizer, text_inputs(rows, lambda row: text_prompt(row, question)))
             lengths = batch.attention_mask.sum(dim=1).tolist()
             raw = logits(model, batch.to(device))
         else:

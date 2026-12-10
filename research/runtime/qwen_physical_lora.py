@@ -31,8 +31,8 @@ def logits(model, batch):
     return model(**batch, use_cache=False, logits_to_keep=1).logits[:, -1]
 
 
-def text_inputs(vectors):
-    return [compact_prompt(row) for row in vectors[:, :3] / 4]
+def text_inputs(vectors, render=compact_prompt):
+    return [render(row) for row in vectors[:, :3] / 4]
 
 
 def train_lora(model, layer, tokenizer, answer_ids, vectors, labels, *, render=compact_prompt,
@@ -49,7 +49,7 @@ def train_lora(model, layer, tokenizer, answer_ids, vectors, labels, *, render=c
     count = sum(p.numel() for p in parameters)
     assert count == 64512
     optimizer = torch.optim.Adam(parameters, lr=0.002)
-    prompts = [render(row) for row in vectors[:, :3] / 4]
+    prompts = text_inputs(vectors, render)
     batches = [encode(tokenizer, prompts[i:i + 6]).to(device) for i in range(0, len(prompts), 6)]
     padded_tokens = sum(batch.input_ids.numel() for batch in batches)
     assert padded_tokens <= token_cap
