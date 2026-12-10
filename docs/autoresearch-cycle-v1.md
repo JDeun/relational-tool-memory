@@ -1964,3 +1964,13 @@ GB10 FP32에서 모델 로드 뒤 평가를 25.92초에 끝냈다. 문구당 서
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair_unequal.py --verify research/results/rtm-autoresearch-150.json
 ```
+
+## 희소한 관측의 결과 비율 수축
+
+151은 참 조건부 확률을 0.25 또는 0.75로 두고, 관측이 4건 또는 8건인 행에서 가능한 성공 건수를 전부 재생했다. 압축·CSV의 실제 디코더를 호출해 관측 112배치를 만들고, 각 배치에서 잘못 기록한 관측을 한 번 재독출했다. 총 호출은 7,280회였다. 두 방식은 150의 행 질량, 동결 어댑터, 단서별 보정기를 공유했다. 기존 방식은 표본 비율을, 후보는 성공과 실패에 각각 한 건을 더한 비율을 읽었다. 기대 Brier에서 각 성공 건수는 참 확률 아래 이항 확률로 가중했다. [151 사전 등록](../research-history/autoresearch-program.md#실행-151--희소한-관측의-결과-비율-수축)
+
+GB10 FP32에서 모델 로드 뒤 21.81초가 걸렸고, 문구별 고유 모델 입력은 42개였다. 두 도구는 따로 실행했으며, 같은 관측표에서는 같은 예측이 나왔다. 관측 4건에서 Brier 개선은 0.01922~0.01924, 8건에서는 0.00584였다. 여덟 조건의 짝지은 개선 중앙값 0.01253은 사전 기준 0.01을 넘었다. 이 분포에서 후보의 기대 Brier는 같은 수축 비율의 직접 판독보다 0.00070~0.00327 낮았다. 모든 오기록 예측이 직접 수축과 같은 방향으로 0.06218 이상 바뀌었고, 정정 뒤 원래 확률과의 차이는 0이었다. 이 희소 조건의 판정은 `keep`이다. 이 비교가 다루는 분포는 사전 등록한 두 확률이며, 다른 확률이나 도구를 선택하는 작업에서의 성능은 별도로 검증해야 한다. [예측 및 채점](../research/results/rtm-autoresearch-151.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair_sparse.py --verify research/results/rtm-autoresearch-151.json
+```
