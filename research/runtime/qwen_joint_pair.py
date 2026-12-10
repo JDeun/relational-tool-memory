@@ -256,6 +256,10 @@ def main():
     if args.verify:
         record = json.loads(args.verify.read_text())
         assert all(record[key] == value for key, value in identity.items())
+        if record.get("status") == "incomplete":
+            assert record["scoredConditions"] == 0 and len(record["attempts"]) > 0
+            assert all(attempt["predictionBytes"] == 0 for attempt in record["attempts"])
+            return
     else:
         record = {**identity, **measure(args.checkpoint, fixture)}
     verify_or_print({**record, "scores": score(record, fixture)}, args.verify)
