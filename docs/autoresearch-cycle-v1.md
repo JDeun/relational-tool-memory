@@ -1974,3 +1974,14 @@ GB10 FP32에서 모델 로드 뒤 21.81초가 걸렸고, 문구별 고유 모델
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair_sparse.py --verify research/results/rtm-autoresearch-151.json
 ```
+
+## 관측이 적을 때 확률 수축의 적용 범위
+
+152는 151의 로짓과 실제 디코더 근거를 재생했다. 성공 건수·희소 단서·관측 수가 같은 경우의 입력 주소와 로짓을 확인한 뒤, 참 확률 0~1을 0.01 간격으로 바꾸며 동일 관측에 이항 가중치를 적용했다. 0.25와 0.75에서 얻은 평균은 151의 여덟 조건을 재현했다. [152 사전 등록](../research-history/autoresearch-program.md#실행-152--관측이-적을-때-확률-수축의-적용-범위)
+
+사전 지정한 0.20~0.80 구간에서 후보의 기존 내부 판독 대비 최대 Brier 악화는 0.00015, 두 직접 기준 중 더 나은 쪽 대비 최대 악화는 0.00991이었다. 전체 구간에서는 각각 0.04229와 0.05701까지 커졌다. 관측 4건에서 개선의 부호는 0.17~0.18 및 0.82~0.83 사이에서 바뀌었다. 8건에서는 문구에 따라 0.19~0.20 또는 0.20~0.21에서 이득이 시작됐고, 두 문구 모두 0.80~0.81 사이에서 사라졌다. 전 범위 기본값의 판정은 `discard`이고, 사전 지정한 중간 구간은 `keep`이다. 이 범위 판정은 참 확률을 알고 재가중한 결과다. 실제 사용 시 관측만으로 어느 구간인지 판별하는 절차는 별도로 검증해야 한다. [재채점 결과](../research/results/rtm-autoresearch-152.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair_sparse_risk.py \
+  --parent research/results/rtm-autoresearch-151.json --verify research/results/rtm-autoresearch-152.json
+```

@@ -122,3 +122,4 @@ run	commit	task	brier	candidate_limit	status	description
 149	45ca1f5	mac_joint_pair_cue_calibration		300	discard	Cue-specific calibration improves all nine held conditions and exactly restores probabilities; median Brier gain 0.000606 misses the frozen 0.003 threshold
 150	3ea1a3b	gb10_joint_pair_unequal_support		180	keep	All sixteen unequal-support conditions pass; median Brier gain is 0.03718 with exact balanced parity and correction recovery across compression and CSV observations
 151	26a22ec	gb10_joint_pair_sparse_smoothing		180	keep	All eight sparse-support conditions pass; median Brier gain is 0.01253 with exact correction recovery over 7280 decoder calls
+152	e0a15f7	joint_pair_sparse_smoothing_risk		30	discard	Frozen forecasts pass the 0.20 to 0.80 range; full-range shrinkage fails with worst Brier degradation 0.04229 against the normalized internal reader
