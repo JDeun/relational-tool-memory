@@ -1,4 +1,5 @@
 import torch
+from torch.nn.functional import one_hot
 
 from rtm_forward import read_batch
 
@@ -101,3 +102,50 @@ def decode(data):
             "alternateOrderMass": float(mass[alternate_order].sum()), "separation": separation.tolist(),
             "scores": scores, "paired": paired, "gainVsEpisodic": episodic,
             "correction": correction, "correctionPass": correction_pass, "keepB": keep}
+
+
+def recover_counts(data):
+    torch.set_num_threads(1)
+    fixture = data["cohorts"]
+    histories = fixture["histories"]
+    clean_index = fixture["correctionIndex"]
+    original = histories[clean_index]
+    wrong = [1, *original[1:]]
+    observed = torch.tensor([*histories, wrong, original])
+    assert observed.shape == (258, 4) and original[0] == 0
+    # Direct comparison sees the categorical observations. Memory recovery sees only the coordinates.
+    expected = one_hot(observed, num_classes=4).sum(dim=1)
+    visible = torch.tensor(fixture["visible"], dtype=torch.float64)
+    direct_likelihood = visible[:, observed].prod(dim=-1)
+    direct = direct_likelihood[1] / direct_likelihood.sum(dim=0)
+    all_ok, all_missing = histories.index([0] * 4), histories.index([3] * 4)
+    held = fixture["descriptors"][1:]
+    queries = [{"x": [bit + 2 for bit in bits], "p0": [0.2] * 5} for bits in held]
+    laws = torch.tensor(fixture["outcomeLaws"][1:], dtype=torch.float64)
+    max_class_gap = (laws[:, 1] - laws[:, 0]).abs().amax(dim=1)
+
+    arms = {}
+    for case in data["cases"]:
+        vectors = memory_views(case, queries, fixture["views"], data["constants"], data["shapes"])
+        coordinates = vectors[..., [0, 1, 4, 5]]
+        intercept = coordinates[all_missing]
+        slope = (coordinates[all_ok, :, 0] - intercept[:, 0]) / 4
+        assert (slope > 0).all()
+        fractional = (coordinates - intercept) / slope[:, None]
+        fractional[..., 3] += 4
+        error = (fractional - expected[:, None, :]).abs().amax(dim=(0, 2))
+        recovered = fractional.round().to(torch.int64)
+        exact = (recovered == expected[:, None, :]).all().item()
+        assert (recovered >= 0).all() and (recovered.sum(dim=-1) == 4).all()
+        likelihood = visible[:, None, None, :].pow(recovered).prod(dim=-1)
+        posterior = likelihood[1] / likelihood.sum(dim=0)
+        posterior_error = (posterior - direct[:, None]).abs().amax(dim=0)
+        wrong_delta = (posterior[-2] - posterior[clean_index]).abs() * max_class_gap
+        restore = (posterior[-1] - posterior[clean_index]).abs() * max_class_gap
+        passed = (max(error) <= 1e-9 and exact and max(posterior_error) <= 1e-12
+                  and min(wrong_delta) >= 1e-7 and max(restore) <= 1e-6)
+        arms[case["id"]] = {"slope": slope.tolist(), "countError": error.tolist(), "countsExact": exact,
+                            "posteriorError": posterior_error.tolist(), "wrongDelta": wrong_delta.tolist(),
+                            "restoreError": restore.tolist(), "passed": bool(passed)}
+    return {"scoredHistories": len(histories), "additionalCorrectionViews": len(observed) - len(histories),
+            "arms": arms, "keep": all(row["passed"] for row in arms.values())}

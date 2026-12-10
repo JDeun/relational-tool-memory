@@ -1,0 +1,353 @@
+{
+  "run": "141",
+  "fixtureDigest": "f867cf698a800d98335c0f27ccff430f58b8e71946360ea73bb5c7cabcf98578",
+  "work": {
+    "A-11": {
+      "cap": 2174304678528,
+      "spent": 2137495580948,
+      "steps": 31,
+      "forward": 33,
+      "gradient": 31,
+      "terminal": "budget_exhausted",
+      "planDigest": "fcf4632dd59d5d6ecbe9c63f315df259ec61157c49187f6aa6a1a4d2ce0b911c"
+    },
+    "B-11": {
+      "cap": 2174304678528,
+      "spent": 2166229526200,
+      "steps": 65,
+      "forward": 67,
+      "gradient": 65,
+      "terminal": "budget_exhausted",
+      "planDigest": "fcf4632dd59d5d6ecbe9c63f315df259ec61157c49187f6aa6a1a4d2ce0b911c"
+    },
+    "A-23": {
+      "cap": 2174304678528,
+      "spent": 2137495580948,
+      "steps": 31,
+      "forward": 33,
+      "gradient": 31,
+      "terminal": "budget_exhausted",
+      "planDigest": "0e9f66a86a1517ab088830115c445dedf2a26a40ec00ca4d949fbd18f662df01"
+    },
+    "B-23": {
+      "cap": 2174304678528,
+      "spent": 2166229526200,
+      "steps": 65,
+      "forward": 67,
+      "gradient": 65,
+      "terminal": "budget_exhausted",
+      "planDigest": "0e9f66a86a1517ab088830115c445dedf2a26a40ec00ca4d949fbd18f662df01"
+    },
+    "B-23-episodic": {
+      "cap": 2174304678528,
+      "spent": 2166229526200,
+      "steps": 65,
+      "forward": 67,
+      "gradient": 65,
+      "terminal": "budget_exhausted",
+      "planDigest": "0e9f66a86a1517ab088830115c445dedf2a26a40ec00ca4d949fbd18f662df01"
+    },
+    "A-47": {
+      "cap": 2174304678528,
+      "spent": 2137495580948,
+      "steps": 31,
+      "forward": 33,
+      "gradient": 31,
+      "terminal": "budget_exhausted",
+      "planDigest": "1dd9a931e927ae5012795517ecb44e4cb0a7cd4bbb5d03c9d54f71d706a7147c"
+    },
+    "B-47": {
+      "cap": 2174304678528,
+      "spent": 2166229526200,
+      "steps": 65,
+      "forward": 67,
+      "gradient": 65,
+      "terminal": "budget_exhausted",
+      "planDigest": "1dd9a931e927ae5012795517ecb44e4cb0a7cd4bbb5d03c9d54f71d706a7147c"
+    }
+  },
+  "forecastErrors": {
+    "A-11": 0,
+    "B-11": 0,
+    "A-23": 0,
+    "B-23": 0,
+    "B-23-episodic": 0,
+    "A-47": 0,
+    "B-47": 0,
+    "unit": 0
+  },
+  "sameSupport": 8,
+  "probeCalls": 4,
+  "probeBits": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+  ],
+  "held": [
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ]
+  ],
+  "visible": [
+    [
+      0.76171875,
+      0,
+      0.140625,
+      0.09765625
+    ],
+    [
+      0.1904296875,
+      0.5625,
+      0.03515625,
+      0.2119140625
+    ]
+  ],
+  "outcomeLaws": [
+    [
+      [
+        0.8125,
+        0,
+        0,
+        0,
+        0.1875
+      ],
+      [
+        0.203125,
+        0.75,
+        0,
+        0,
+        0.046875
+      ]
+    ],
+    [
+      [
+        0.8125,
+        0,
+        0,
+        0,
+        0.1875
+      ],
+      [
+        0.203125,
+        0.75,
+        0,
+        0,
+        0.046875
+      ]
+    ],
+    [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.25,
+        0.75,
+        0,
+        0,
+        0
+      ]
+    ]
+  ],
+  "scoredHistories": 256,
+  "additionalCorrectionViews": 2,
+  "arms": {
+    "A-11": {
+      "slope": [
+        0.08514670048221115,
+        0.09072527542763889
+      ],
+      "countError": [
+        1.7763568394002505e-15,
+        4.440892098500626e-16
+      ],
+      "countsExact": true,
+      "posteriorError": [
+        0,
+        0
+      ],
+      "wrongDelta": [
+        0.7254042617500378,
+        0.7254042617500378
+      ],
+      "restoreError": [
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "B-11": {
+      "slope": [
+        0.0849576654478746,
+        0.09047564444605675
+      ],
+      "countError": [
+        8.881784197001252e-16,
+        8.881784197001252e-16
+      ],
+      "countsExact": true,
+      "posteriorError": [
+        0,
+        0
+      ],
+      "wrongDelta": [
+        0.7254042617500378,
+        0.7254042617500378
+      ],
+      "restoreError": [
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "A-23": {
+      "slope": [
+        0.08495121962549802,
+        0.0962726573733478
+      ],
+      "countError": [
+        4.440892098500626e-16,
+        4.440892098500626e-16
+      ],
+      "countsExact": true,
+      "posteriorError": [
+        0,
+        0
+      ],
+      "wrongDelta": [
+        0.7254042617500378,
+        0.7254042617500378
+      ],
+      "restoreError": [
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "B-23": {
+      "slope": [
+        0.08458978708316635,
+        0.09590237715504034
+      ],
+      "countError": [
+        8.881784197001252e-16,
+        8.881784197001252e-16
+      ],
+      "countsExact": true,
+      "posteriorError": [
+        0,
+        0
+      ],
+      "wrongDelta": [
+        0.7254042617500378,
+        0.7254042617500378
+      ],
+      "restoreError": [
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "B-23-episodic": {
+      "slope": [
+        0.08459759585828348,
+        0.09591171688968446
+      ],
+      "countError": [
+        4.440892098500626e-16,
+        8.881784197001252e-16
+      ],
+      "countsExact": true,
+      "posteriorError": [
+        0,
+        0
+      ],
+      "wrongDelta": [
+        0.7254042617500378,
+        0.7254042617500378
+      ],
+      "restoreError": [
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "A-47": {
+      "slope": [
+        0.09223516570451352,
+        0.10599324058930003
+      ],
+      "countError": [
+        4.440892098500626e-16,
+        8.881784197001252e-16
+      ],
+      "countsExact": true,
+      "posteriorError": [
+        0,
+        0
+      ],
+      "wrongDelta": [
+        0.7254042617500378,
+        0.7254042617500378
+      ],
+      "restoreError": [
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "B-47": {
+      "slope": [
+        0.09318541943159082,
+        0.10686160976184982
+      ],
+      "countError": [
+        8.881784197001252e-16,
+        8.881784197001252e-16
+      ],
+      "countsExact": true,
+      "posteriorError": [
+        0,
+        0
+      ],
+      "wrongDelta": [
+        0.7254042617500378,
+        0.7254042617500378
+      ],
+      "restoreError": [
+        0,
+        0
+      ],
+      "passed": true
+    }
+  },
+  "keep": true
+}
