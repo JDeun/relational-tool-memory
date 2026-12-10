@@ -17,7 +17,7 @@ function probeRows(sequence, firstRevision = 1) {
   });
 }
 
-export function targetedProbe(support, learned, child) {
+export function targetedProbe(support, learned, child, stage) {
   const deadline = performance.now() + 120_000;
   const histories = Array.from({length: 256}, (_, i) => Array.from({length: 4}, (_, j) => i >> (6 - 2 * j) & 3));
   const chronology = [...support, ...probeRows(original)];
@@ -35,7 +35,7 @@ export function targetedProbe(support, learned, child) {
   const visible = laws(probeBits).map(visibleLaw);
   const correctionIndex = histories.findIndex(sequence => sequence.every((value, i) => value === original[i]));
   assert(correctionIndex >= 0);
-  const report = child("probe", cases, {descriptors, histories, views, outcomeLaws, visible, correctionIndex}, deadline);
+  const report = child(stage, cases, {descriptors, histories, views, outcomeLaws, visible, correctionIndex}, deadline);
   assert(performance.now() <= deadline);
   return {sameSupport: support.length, probeCalls: original.length, probeBits, held, visible, outcomeLaws, ...report};
 }

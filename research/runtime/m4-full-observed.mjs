@@ -23,7 +23,9 @@ if (ablation || unitPrior) options.shift();
 const expectedReport = unitPrior ? undefined : options[1];
 const [forecastMode, forecastFile] = unitPrior ? options : options.slice(2);
 const bridgeExport = unitPrior && forecastMode === "--export-bridge" && forecastFile;
-const probeMode = device === "cpu" && unitPrior && ["--targeted-probe", "--verify-targeted-probe"].includes(forecastMode) && forecastFile;
+const probeCounts = ["--probe-counts", "--verify-probe-counts"].includes(forecastMode);
+const probeMode = device === "cpu" && unitPrior && forecastFile &&
+  (probeCounts || ["--targeted-probe", "--verify-targeted-probe"].includes(forecastMode));
 const forecastCommand = forecastFile && ["--export-forecasts", "--verify-forecasts"].includes(forecastMode);
 assert(["cpu", "cuda"].includes(device) && (unitPrior ? options.length === 2 && (forecastCommand || bridgeExport || probeMode)
   : options.length === 0 || options[0] === "--verify" && expectedReport
@@ -271,8 +273,10 @@ if (forecastMode) {
     assert(Math.max(...Object.values(forecastErrors)) <= 1e-8, "125 standalone forecasts");
   }
   if (probeMode) {
-    const report = {run: "140", fixtureDigest, work, forecastErrors, ...targetedProbe(support, learned, child)};
-    if (forecastMode === "--verify-targeted-probe") {
+    const stage = probeCounts ? "probe-counts" : "probe";
+    const report = {run: probeCounts ? "141" : "140", fixtureDigest, work, forecastErrors,
+      ...targetedProbe(support, learned, child, stage)};
+    if (forecastMode.startsWith("--verify-")) {
       assert.deepEqual(comparable(report), comparable(JSON.parse(readFileSync(forecastFile, "utf8"))));
     } else {
       writeFileSync(forecastFile, JSON.stringify(report, null, 2) + "\n", {flag: "wx"});
