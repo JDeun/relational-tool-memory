@@ -199,14 +199,18 @@ def quality(report, cases, policy, question):
         forecasts = {arm: [probability(odds, report[arm]["anchor"][cue], policy[arm][cue])
                            for odds in predictions[arm][i]] for arm in MODELS}
         clean, dirty, restored = forecasts["adapter"]
-        losses = {arm: actual_loss(decisions(values[0]), case) for arm, values in forecasts.items()}
-        losses["direct"] = actual_loss(decisions(float(rate(case, "clean"))), case)
-        losses["directRaw"] = actual_loss(decisions(float(rate(case, "clean", shrink=False))), case)
+        choices = {arm: decisions(values[0]) for arm, values in forecasts.items()}
+        choices["direct"] = decisions(float(rate(case, "clean")))
+        choices["directRaw"] = decisions(float(rate(case, "clean", shrink=False)))
+        losses = {arm: actual_loss(selection, case) for arm, selection in choices.items()}
         losses["oracle"] = actual_loss(decisions(case["truth"] / 4), case)
+        disagreements = {arm: sum(a != b for a, b in zip(choices["adapter"], choices[arm], strict=True))
+                         for arm in ("direct", "directRaw")}
         numerator, denominator = sample_weight(case)
         signed_change = (dirty - clean) * (1 if case["dirtyCount"] > case["count"] else -1)
         groups[case["tool"], case["n"]].append((numerator / denominator / 4, losses, signed_change,
-                                               abs(restored - clean), decisions(restored) != decisions(clean)))
+                                               abs(restored - clean), decisions(restored) != choices["adapter"],
+                                               disagreements))
     results = []
     for (tool, n), rows in groups.items():
         assert fsum(row[0] for row in rows) == 1
@@ -219,6 +223,7 @@ def quality(report, cases, policy, question):
                 and direction >= 0.001 and restore <= 1e-6 and changed == 0)
         results.append({"tool": tool, "rareSupport": n, "wording": question, "regret": regret,
                         "minSignedChange": direction, "restoreError": restore, "changedRestoredChoices": changed,
+                        "choiceDisagreements": {arm: sum(row[5][arm] for row in rows) for arm in ("direct", "directRaw")},
                         "keep": keep})
     return results
 
@@ -257,7 +262,7 @@ def score(record, support, cases):
     assert 0 < record["seconds"] <= CAP_SECONDS[device]
     _, schedules = scheduled(cases)
     training = teacher(examples(support["train"]))
-    rows, timings = [], []
+    rows, timings, wording_costs = [], [], []
     for question, report, schedule in zip(QUESTIONS, record["reports"], schedules, strict=True):
         arms = report["arms"]
         assert set(arms) == set(MODELS) and all(fit["setupTokens"] > 0 for fit in arms.values())
@@ -265,11 +270,13 @@ def score(record, support, cases):
         rows.extend(quality(arms, cases, policy, question))
         check_timings(report["timings"], schedule if device == "cuda" else [], cases, arms, policy)
         timings.extend(report["timings"])
+        if device == "cuda":
+            wording_costs.append({"wording": question, **cost(report["timings"])})
     assert len(rows) == 8
     correctness = all(row["keep"] for row in rows)
     speed = cost(timings) if device == "cuda" else None
     return {"qualityKeep": correctness, "cost": speed, "keep": correctness and speed["keep"] if speed else None,
-            "rows": rows}
+            "costByWording": wording_costs, "rows": rows}
 
 
 def main():
