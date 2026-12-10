@@ -1,0 +1,243 @@
+{
+  "run": "152",
+  "parentDigest": "fcd8614b161381d325e6bddbf69cc64edeade80bf81f0519fc90f067a22eb67f",
+  "physicalCalls": 7280,
+  "evidenceDigest": "244f8fd36404df105fd0eb95c984780ff99d4bea3bf2942a3ac813fdf2abea37",
+  "physicalFixtureDigest": "9f91aafb76255f9210a888122c479b3dee75f99c4f68f68d0712b888f7860a02",
+  "rows": [
+    {
+      "tool": "compression",
+      "wording": "The earlier call returned {cue}. Is the later call likely to return 1? Answer:",
+      "rareSupport": 4,
+      "signChangesPercent": [
+        [
+          17,
+          18
+        ],
+        [
+          82,
+          83
+        ]
+      ],
+      "all": {
+        "minGain": -0.04229307663859281,
+        "minGainAtPercent": 0,
+        "maxDirectGap": 0.05700705414350149,
+        "maxDirectGapAtPercent": 0,
+        "keep": false
+      },
+      "interior": {
+        "minGain": 0.005769333735570724,
+        "minGainAtPercent": 20,
+        "maxDirectGap": 0.009830255986091302,
+        "maxDirectGapAtPercent": 51,
+        "keep": true
+      }
+    },
+    {
+      "tool": "compression",
+      "wording": "The earlier call returned {cue}. Is the later call likely to return 1? Answer:",
+      "rareSupport": 8,
+      "signChangesPercent": [
+        [
+          20,
+          21
+        ],
+        [
+          80,
+          81
+        ]
+      ],
+      "all": {
+        "minGain": -0.01885604870989257,
+        "minGainAtPercent": 0,
+        "maxDirectGap": 0.03357002621480125,
+        "maxDirectGapAtPercent": 0,
+        "keep": false
+      },
+      "interior": {
+        "minGain": -0.00014700869319560564,
+        "minGainAtPercent": 20,
+        "maxDirectGap": 0.009351018090500797,
+        "maxDirectGapAtPercent": 51,
+        "keep": true
+      }
+    },
+    {
+      "tool": "csv",
+      "wording": "The earlier call returned {cue}. Is the later call likely to return 1? Answer:",
+      "rareSupport": 4,
+      "signChangesPercent": [
+        [
+          17,
+          18
+        ],
+        [
+          82,
+          83
+        ]
+      ],
+      "all": {
+        "minGain": -0.04229307663859281,
+        "minGainAtPercent": 0,
+        "maxDirectGap": 0.05700705414350149,
+        "maxDirectGapAtPercent": 0,
+        "keep": false
+      },
+      "interior": {
+        "minGain": 0.005769333735570724,
+        "minGainAtPercent": 20,
+        "maxDirectGap": 0.009830255986091302,
+        "maxDirectGapAtPercent": 51,
+        "keep": true
+      }
+    },
+    {
+      "tool": "csv",
+      "wording": "The earlier call returned {cue}. Is the later call likely to return 1? Answer:",
+      "rareSupport": 8,
+      "signChangesPercent": [
+        [
+          20,
+          21
+        ],
+        [
+          80,
+          81
+        ]
+      ],
+      "all": {
+        "minGain": -0.01885604870989257,
+        "minGainAtPercent": 0,
+        "maxDirectGap": 0.03357002621480125,
+        "maxDirectGapAtPercent": 0,
+        "keep": false
+      },
+      "interior": {
+        "minGain": -0.00014700869319560564,
+        "minGainAtPercent": 20,
+        "maxDirectGap": 0.009351018090500797,
+        "maxDirectGapAtPercent": 51,
+        "keep": true
+      }
+    },
+    {
+      "tool": "compression",
+      "wording": "Given outcome {cue} from the first operation, predict whether the next outcome equals one. Answer:",
+      "rareSupport": 4,
+      "signChangesPercent": [
+        [
+          17,
+          18
+        ],
+        [
+          82,
+          83
+        ]
+      ],
+      "all": {
+        "minGain": -0.041567052415320785,
+        "minGainAtPercent": 0,
+        "maxDirectGap": 0.05535281649134366,
+        "maxDirectGapAtPercent": 0,
+        "keep": false
+      },
+      "interior": {
+        "minGain": 0.006206462622792279,
+        "minGainAtPercent": 20,
+        "maxDirectGap": 0.009914131797848863,
+        "maxDirectGapAtPercent": 50,
+        "keep": true
+      }
+    },
+    {
+      "tool": "compression",
+      "wording": "Given outcome {cue} from the first operation, predict whether the next outcome equals one. Answer:",
+      "rareSupport": 8,
+      "signChangesPercent": [
+        [
+          19,
+          20
+        ],
+        [
+          80,
+          81
+        ]
+      ],
+      "all": {
+        "minGain": -0.018394243676300097,
+        "minGainAtPercent": 0,
+        "maxDirectGap": 0.03218000775232297,
+        "maxDirectGapAtPercent": 0,
+        "keep": false
+      },
+      "interior": {
+        "minGain": 0.00015927015789719834,
+        "minGainAtPercent": 20,
+        "maxDirectGap": 0.009418347693846599,
+        "maxDirectGapAtPercent": 50,
+        "keep": true
+      }
+    },
+    {
+      "tool": "csv",
+      "wording": "Given outcome {cue} from the first operation, predict whether the next outcome equals one. Answer:",
+      "rareSupport": 4,
+      "signChangesPercent": [
+        [
+          17,
+          18
+        ],
+        [
+          82,
+          83
+        ]
+      ],
+      "all": {
+        "minGain": -0.041567052415320785,
+        "minGainAtPercent": 0,
+        "maxDirectGap": 0.05535281649134366,
+        "maxDirectGapAtPercent": 0,
+        "keep": false
+      },
+      "interior": {
+        "minGain": 0.006206462622792279,
+        "minGainAtPercent": 20,
+        "maxDirectGap": 0.009914131797848863,
+        "maxDirectGapAtPercent": 50,
+        "keep": true
+      }
+    },
+    {
+      "tool": "csv",
+      "wording": "Given outcome {cue} from the first operation, predict whether the next outcome equals one. Answer:",
+      "rareSupport": 8,
+      "signChangesPercent": [
+        [
+          19,
+          20
+        ],
+        [
+          80,
+          81
+        ]
+      ],
+      "all": {
+        "minGain": -0.018394243676300097,
+        "minGainAtPercent": 0,
+        "maxDirectGap": 0.03218000775232297,
+        "maxDirectGapAtPercent": 0,
+        "keep": false
+      },
+      "interior": {
+        "minGain": 0.00015927015789719834,
+        "minGainAtPercent": 20,
+        "maxDirectGap": 0.009418347693846599,
+        "maxDirectGapAtPercent": 50,
+        "keep": true
+      }
+    }
+  ],
+  "defaultKeep": false,
+  "interiorKeep": true
+}
