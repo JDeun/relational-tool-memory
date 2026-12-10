@@ -13,6 +13,7 @@ import {budgetRows} from "../reference/math-parallel-pilot-v0.7.mjs";
 import {replay} from "../reference/math-parallel-pilot-v0.8.mjs";
 import {pilotViews} from "../reference/m4-pilot-views.mjs";
 import {STATUS} from "../reference/outcome-transfer-v0.1.mjs";
+import {targetedProbe} from "./m4-targeted-probe.mjs";
 
 const started = performance.now();
 const [, , device = "cpu", ...options] = process.argv;
@@ -22,8 +23,9 @@ if (ablation || unitPrior) options.shift();
 const expectedReport = unitPrior ? undefined : options[1];
 const [forecastMode, forecastFile] = unitPrior ? options : options.slice(2);
 const bridgeExport = unitPrior && forecastMode === "--export-bridge" && forecastFile;
+const probeMode = device === "cpu" && unitPrior && ["--targeted-probe", "--verify-targeted-probe"].includes(forecastMode) && forecastFile;
 const forecastCommand = forecastFile && ["--export-forecasts", "--verify-forecasts"].includes(forecastMode);
-assert(["cpu", "cuda"].includes(device) && (unitPrior ? options.length === 2 && (forecastCommand || bridgeExport)
+assert(["cpu", "cuda"].includes(device) && (unitPrior ? options.length === 2 && (forecastCommand || bridgeExport || probeMode)
   : options.length === 0 || options[0] === "--verify" && expectedReport
     && (options.length === 2 || options.length === 4 && !ablation && forecastCommand)));
 const digest = value => createHash("sha256").update(canonical(value)).digest("hex");
@@ -110,8 +112,8 @@ function budgetForCompleteQueries(cohort, seed, membership) {
 
 const weighted = Object.fromEntries(Object.entries(cohorts).map(([key, cohort]) => [key, {...cohort, support: budgetRows(cohort.support).rows}]));
 const runtime = fileURLToPath(new URL("./m4_fit_torch.py", import.meta.url));
-function child(stage, inputs, data) {
-  const remaining = 300_000 - (performance.now() - started);
+function child(stage, inputs, data, deadline = started + 300_000) {
+  const remaining = deadline - performance.now();
   assert(remaining > 0);
   const run = spawnSync(process.env.PYTHON ?? "python3", [runtime, stage, device], {
     input: JSON.stringify({constants: C, shapes, cases: inputs, cohorts: data}), encoding: "utf8",
@@ -232,9 +234,9 @@ const common = {fixtureDigest, device, heldFamily, sentinelChecks, comparisons, 
 const report = ablation ? {run: "092", ...common, fresh, replayChecks, frozenRuns,
   keepRelation: Object.values(comparisons).every(c => c.episodic_only - c.full >= 0.01 && c.no_memory > c.full)} :
   {run: "091", ...common, keepB: Object.values(comparisons).every(({A, B, unit}) => B <= A + 0.02 && B <= unit.brier + 0.02)};
+const comparable = value => JSON.parse(JSON.stringify(value, (_, field) => typeof field === "number" &&
+  !Number.isInteger(field) ? Number(field.toFixed(9)) : field));
 if (expectedReport) {
-  const comparable = value => JSON.parse(JSON.stringify(value, (_, field) => typeof field === "number" &&
-    !Number.isInteger(field) ? Number(field.toFixed(9)) : field));
   assert.deepEqual(comparable(report), comparable(JSON.parse(readFileSync(expectedReport, "utf8"))));
 } else if (!unitPrior) {
   console.log(JSON.stringify(report, null, 2));
@@ -258,14 +260,24 @@ if (forecastMode) {
     support: {totalGroups, knownGroups}, work, ...(unitPrior ? {variant: "unit-prior"} : {})};
   const probabilities = Object.values(forecasts).flat(2);
   assert(probabilities.every(Number.isFinite));
-  if (bridgeExport) {
+  let forecastErrors;
+  if (bridgeExport || probeMode) {
     const original = JSON.parse(readFileSync(new URL("../results/rtm-autoresearch-125-forecasts.json", import.meta.url), "utf8"));
     assert.deepEqual(work, original.work, "125 training ledger");
     assert.deepEqual(searchGroups, original.searchGroups);
     assert.deepEqual(identity.support, original.support);
-    const forecastErrors = Object.fromEntries(Object.entries(forecasts).map(([id, matrix]) => [id,
+    forecastErrors = Object.fromEntries(Object.entries(forecasts).map(([id, matrix]) => [id,
       Math.max(...matrix.flatMap((row, i) => row.map((p, j) => Math.abs(p - original.forecasts[id][i][j]))))]));
     assert(Math.max(...Object.values(forecastErrors)) <= 1e-8, "125 standalone forecasts");
+  }
+  if (probeMode) {
+    const report = {run: "140", fixtureDigest, work, forecastErrors, ...targetedProbe(support, learned, child)};
+    if (forecastMode === "--verify-targeted-probe") {
+      assert.deepEqual(comparable(report), comparable(JSON.parse(readFileSync(forecastFile, "utf8"))));
+    } else {
+      writeFileSync(forecastFile, JSON.stringify(report, null, 2) + "\n", {flag: "wx"});
+    }
+  } else if (bridgeExport) {
     const train = cohorts.search.train;
     const trainStates = train.flatMap((row, i) => row.slice(0, 5).some(Boolean) ? [i] : []);
     assert.equal(trainStates.length, 224);

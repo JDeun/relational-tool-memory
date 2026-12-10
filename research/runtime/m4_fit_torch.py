@@ -100,6 +100,12 @@ def optimize(case, cohort, constants, shapes, device):
 
 
 def run(data, stage, device):
+    if stage == "probe":
+        from m4_probe_fit import decode
+
+        assert device.type == "cpu"
+        with torch.no_grad():
+            return decode(data)
     constants, shapes = data["constants"], data["shapes"]
     if stage == "fit":
         return [optimize(case, data["cohorts"][case["scope"]], constants, shapes, device) for case in data["cases"]]
@@ -126,7 +132,7 @@ def run(data, stage, device):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=("fit", "read", "prior", "memory"))
+    parser.add_argument("stage", choices=("fit", "read", "prior", "memory", "probe"))
     parser.add_argument("device", choices=("cpu", "cuda"))
     args = parser.parse_args()
     device = torch.device(args.device)
