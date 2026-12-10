@@ -273,6 +273,10 @@ jobs:
           PY
       - name: Rescore posterior-anchored calibration on unseen GB10 prompts
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_prompt_transfer.py --verify research/results/rtm-autoresearch-135.json
+      - name: Rescore the matched soft posterior training on GB10
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_soft_targets.py --verify research/results/rtm-autoresearch-136.json
+      - name: Build Track A and B bridge fixtures through reference replay
+        run: node research/runtime/track-bridge-fixture.mjs > /dev/null
       - name: Refit role-preserving Track B slot readouts and replay corrections
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/track_b_role_readout.py --verify research/results/rtm-autoresearch-099.json
       - name: Verify query completion on the failed initialization and fresh slot cohorts
