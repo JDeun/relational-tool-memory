@@ -12,7 +12,9 @@ from time import monotonic, perf_counter_ns
 import torch
 
 from qwen35_checkpoint import AFTER_LAYER, FILES, MODEL, REVISION, load_checkpoint
-from qwen_joint_pair_receipts import ARMS, CAP_SECONDS, STAGES, ReceiptWriter, binding, complete_payload, read_receipts, validate
+from qwen_joint_pair_receipts import (
+    ARMS, CAP_SECONDS, STAGES, ReceiptWriter, binding, complete_payload, load_weights, read_receipts, stage_order, validate,
+)
 from qwen_physical_lora import encode, logits, train_lora
 from two_mode_factorized import verify_or_print
 
@@ -66,7 +68,37 @@ def mapped(values, anchor, scale):
              - torch.tensor(anchor, dtype=torch.float64).repeat(len(values) // 2)) * scale).sigmoid()
 
 
-def measure(checkpoint, fixture, receipts=None):
+def parent_record(fixture_digest):
+    raw = (Path(__file__).resolve().parents[1] / "results" / "rtm-autoresearch-145.json").read_bytes()
+    parent = json.loads(raw)
+    parent_binding = binding(fixture_digest, parent["source"], parent["attempt"])
+    assert all(parent[key] == value for key, value in parent_binding.items())
+    validate(parent["stages"], parent_binding)
+    assert parent["status"] == "incomplete" and parent["exitStatus"] == 142 and parent["postLoadCapSeconds"] == CAP_SECONDS
+    assert tuple(row["stage"] for row in parent["stages"]) == STAGES[:5]
+    return parent, parent_binding, sha256(raw).hexdigest()
+
+
+def compare_internal(reports, parent):
+    expected = {row["stage"]: row["data"] for row in parent["stages"]}
+    errors = {}
+    for arm in ARMS[:2]:
+        odds_error, probability_error = 0.0, 0.0
+        for actual, old in zip(reports[arm], expected[f"{arm}-held"], strict=True):
+            comparisons = [(actual[key], old[key]) for key in ("anchor", "calibration")]
+            for current, saved in zip(actual["cohorts"], old["cohorts"], strict=True):
+                comparisons.extend((current[key], saved[key]) for key in ("clean", "dirty", "restored"))
+            for current, saved in comparisons:
+                odds_error = max(odds_error, *(abs(x - y) for x, y in zip(current, saved, strict=True)))
+                new_p = mapped(current, old["anchor"], old["scale"])
+                old_p = mapped(saved, old["anchor"], old["scale"])
+                probability_error = max(probability_error, (new_p - old_p).abs().max().item())
+        errors[arm] = {"odds": odds_error, "probability": probability_error}
+    passed = all(error["odds"] <= 1e-4 and error["probability"] <= 1e-5 for error in errors.values())
+    return {"errors": errors, "passed": passed, "reports": reports}
+
+
+def measure(checkpoint, fixture, receipts=None, parent=None, inherited=None):
     import transformers
 
     from qwen_bridge import QwenBridge
@@ -92,6 +124,8 @@ def measure(checkpoint, fixture, receipts=None):
     if receipts:
         receipts.record("loaded", elapsed(), environment)
     stage_log("Checkpoint ready on CUDA")
+    if parent:
+        assert environment == parent["stages"][0]["data"], "changed CUDA model environment"
     tokenizer.padding_side = "left"
     layer_path = f"model.language_model.layers.{AFTER_LAYER}"
     projection = model.get_submodule(layer_path).self_attn.o_proj
@@ -121,11 +155,12 @@ def measure(checkpoint, fixture, receipts=None):
         return raw, batch.attention_mask.sum(dim=1).tolist()
 
     bridges, fits, reports = {}, {}, {}
-    train_prompts = [QUESTIONS[0].format(cue=row[0]) for row in training]
-    assert train_prompts == train_prompts[:BATCH] * (len(training) // BATCH)
-    batch = encode(tokenizer, train_prompts[:BATCH]).to(device)
-    with torch.no_grad():
-        zero = odds(batch)
+    if not parent:
+        train_prompts = [QUESTIONS[0].format(cue=row[0]) for row in training]
+        assert train_prompts == train_prompts[:BATCH] * (len(training) // BATCH)
+        batch = encode(tokenizer, train_prompts[:BATCH]).to(device)
+        with torch.no_grad():
+            zero = odds(batch)
 
     def fit_internal(arm):
         bridge = QwenBridge(layer_path).to(device)
@@ -151,11 +186,34 @@ def measure(checkpoint, fixture, receipts=None):
         return [value for first in range(0, len(rows), INFERENCE_BATCH)
                 for value in request(rows[first:first + INFERENCE_BATCH], question, arm)[0].double().tolist()]
 
+    @torch.no_grad()
+    def read_held(arm):
+        questions = []
+        for question in QUESTIONS[1:]:
+            anchor = read(neutral, question, arm)
+            raw_train = read(calibration, question, arm)
+            scale = slope(raw_train, teacher(calibration), anchor)
+            cohorts = [{revision: read(examples(item["profiles"], revision), question, arm)
+                        for revision in ("clean", "dirty", "restored")} for item in fixture["held"]]
+            questions.append({"anchor": anchor, "calibration": raw_train, "scale": scale, "cohorts": cohorts})
+        return questions
+
     timing_arms = ("addressed", "text")
     samples = {arm: [] for arm in timing_arms}
     tokens = {arm: [] for arm in timing_arms}
     try:
-        for arm in ARMS:
+        if parent:
+            for arm in ARMS[:2]:
+                bridge = QwenBridge(layer_path).to(device)
+                bridge.load_state_dict(inherited[arm], strict=True)
+                bridges[arm] = bridge
+                reports[arm] = read_held(arm)
+            replayed = compare_internal(dict(reports), parent)
+            receipts.record("internal-replay", elapsed(), replayed)
+            assert replayed["passed"], replayed["errors"]
+            stage_log("Internal forecasts replayed")
+
+        for arm in ("text",) if parent else ARMS:
             if arm == "text":
                 text_features = torch.tensor([row[:3] for row in training], dtype=torch.float32) * 4
                 merged, fits[arm] = train_lora(model, projection, tokenizer, ids, text_features, targets,
@@ -169,18 +227,9 @@ def measure(checkpoint, fixture, receipts=None):
                 receipts.fit(arm, elapsed, fits[arm], fitted)
             stage_log(f"{arm} fit")
 
-            with torch.no_grad():
-                questions = []
-                for question in QUESTIONS[1:]:
-                    anchor = read(neutral, question, arm)
-                    raw_train = read(calibration, question, arm)
-                    scale = slope(raw_train, teacher(calibration), anchor)
-                    cohorts = [{revision: read(examples(item["profiles"], revision), question, arm)
-                                for revision in ("clean", "dirty", "restored")} for item in fixture["held"]]
-                    questions.append({"anchor": anchor, "calibration": raw_train, "scale": scale, "cohorts": cohorts})
-                reports[arm] = questions
+            reports[arm] = read_held(arm)
             if receipts:
-                receipts.record(f"{arm}-held", elapsed(), questions)
+                receipts.record(f"{arm}-held", elapsed(), reports[arm])
             stage_log(f"{arm} held evaluation")
 
         with torch.no_grad():
@@ -265,15 +314,23 @@ def score(record, fixture):
             "passQuality": quality, "passCost": cost, "keep": quality and cost}
 
 
-def receipt_report(run_binding, stages, exit_status, preflight, fixture):
+def receipt_report(run_binding, stages, exit_status, preflight, fixture, parent=None):
     validate(stages, run_binding)
-    finished = len(stages) == len(STAGES)
+    finished = len(stages) == len(stage_order(run_binding))
     assert exit_status != 0 or finished, "successful run without all receipts"
     result = {**run_binding, "postLoadCapSeconds": CAP_SECONDS, "exitStatus": exit_status, "preflight": preflight,
               "status": "scored" if finished else "incomplete", "stages": stages,
               "scoredConditions": 6 if finished else 0}
+    if parent:
+        result["pairedBudgetSeconds"] = parent["postLoadCapSeconds"] + CAP_SECONDS
+        if len(stages) >= 2:
+            replay = stages[1]["data"]
+            recalculated = compare_internal(replay["reports"], parent)
+            assert replay["passed"] == recalculated["passed"]
+            assert all(isclose(value, recalculated["errors"][arm][field], abs_tol=1e-12)
+                       for arm, errors in replay["errors"].items() for field, value in errors.items())
     if finished:
-        result["scores"] = score(complete_payload(stages), fixture)
+        result["scores"] = score(complete_payload(stages, parent), fixture)
     return result
 
 
@@ -284,6 +341,7 @@ def main():
     action.add_argument("--collect", type=Path, help="collect an attempt's preflight, exit status and durable receipts")
     action.add_argument("--verify", type=Path)
     parser.add_argument("--receipt-dir", type=Path)
+    parser.add_argument("--parent-receipts", type=Path)
     parser.add_argument("--source")
     parser.add_argument("--attempt")
     args = parser.parse_args()
@@ -294,16 +352,23 @@ def main():
     if args.collect or args.receipt_dir:
         if not (args.source and args.attempt):
             parser.error("receipt modes require --source and --attempt")
-        run_binding = binding(fixture_digest, args.source, args.attempt)
+        parent, inherited, parent_digest = None, None, None
+        if args.parent_receipts:
+            parent, parent_binding, parent_digest = parent_record(fixture_digest)
+            assert read_receipts(args.parent_receipts, parent_binding) == parent["stages"], "changed parent receipts"
+            if args.checkpoint:
+                inherited = {row["stage"].removesuffix("-fit"): load_weights(args.parent_receipts, row["data"]["weights"])
+                             for row in parent["stages"] if row["stage"].endswith("-fit")}
+        run_binding = binding(fixture_digest, args.source, args.attempt, parent_digest)
         if args.collect:
             if args.receipt_dir:
                 parser.error("--receipt-dir requires --checkpoint")
             stages = read_receipts(args.collect / "receipts", run_binding)
             exit_status = int((args.collect / "exit-status").read_text())
             preflight = json.loads((args.collect / "preflight.json").read_text())
-            verify_or_print(receipt_report(run_binding, stages, exit_status, preflight, fixture), None)
+            verify_or_print(receipt_report(run_binding, stages, exit_status, preflight, fixture, parent), None)
         elif args.checkpoint:
-            measure(args.checkpoint, fixture, ReceiptWriter(args.receipt_dir, run_binding))
+            measure(args.checkpoint, fixture, ReceiptWriter(args.receipt_dir, run_binding), parent, inherited)
         else:
             parser.error("--receipt-dir requires --checkpoint")
         return
@@ -311,9 +376,10 @@ def main():
     identity = {"run": "144", "fixtureDigest": fixture_digest}
     if args.verify:
         record = json.loads(args.verify.read_text())
-        if record["run"] == "145":
-            run_binding = binding(fixture_digest, record["source"], record["attempt"])
-            verify_or_print(receipt_report(run_binding, record["stages"], record["exitStatus"], record["preflight"], fixture),
+        if record["run"] in ("145", "146"):
+            parent, _, parent_digest = parent_record(fixture_digest) if record["run"] == "146" else (None, None, None)
+            run_binding = binding(fixture_digest, record["source"], record["attempt"], parent_digest)
+            verify_or_print(receipt_report(run_binding, record["stages"], record["exitStatus"], record["preflight"], fixture, parent),
                             args.verify)
             return
         assert all(record[key] == value for key, value in identity.items())
