@@ -263,6 +263,30 @@ def measure(checkpoint, fixture, receipts=None, parent=None, inherited=None):
     return {**environment, "seconds": seconds, "fits": fits, "reports": reports, "timing": timing}
 
 
+def held_comparisons(reports, fixture):
+    calibration = teacher(examples(fixture["train"]))
+    results = []
+    for i, cohort in enumerate(fixture["held"]):
+        direct = teacher(examples(cohort["profiles"]))
+        wrong_direction = teacher(examples(cohort["profiles"], "dirty")) - direct
+        for j, question in enumerate(QUESTIONS[1:]):
+            predictions, repairs = {}, {}
+            for arm, questions in reports.items():
+                fit = questions[j]
+                assert isclose(fit["scale"], slope(fit["calibration"], calibration, fit["anchor"]), abs_tol=1e-12)
+                current, dirty, restored = (mapped(fit["cohorts"][i][revision], fit["anchor"], fit["scale"])
+                                            for revision in ("clean", "dirty", "restored"))
+                change = (dirty - current) * wrong_direction.sign()
+                repairs[arm] = {"minSignedChange": change.min().item(), "restoreError": (current - restored).abs().max().item()}
+                predictions[arm] = current
+            predictions["marginal"] = torch.full_like(direct, 0.5)
+            excess = {arm: (2 * (forecast - direct).square()).mean().item() for arm, forecast in predictions.items()}
+            gain = {arm: value - excess["addressed"] for arm, value in excess.items() if arm != "addressed"}
+            results.append({"n": cohort["n"], "wording": question, "excessBrier": excess, "gain": gain,
+                            "repairs": repairs})
+    return results
+
+
 def score(record, fixture):
     assert (record["model"], record["revision"], record["files"]) == (MODEL, REVISION, FILES)
     assert (record["gpu"], record["device"], record["precision"], record["transformers"]) == (
@@ -276,29 +300,11 @@ def score(record, fixture):
         else:
             assert fit["parameters"] == 66625 and len(fit["loss"]) == 56 and fit["projectionNorm"] <= 1 / 8
 
-    calibration = teacher(examples(fixture["train"]))
-    results = []
-    for i, cohort in enumerate(fixture["held"]):
-        direct = teacher(examples(cohort["profiles"]))
-        wrong_direction = teacher(examples(cohort["profiles"], "dirty")) - direct
-        for j, question in enumerate(QUESTIONS[1:]):
-            predictions, repairs = {}, {}
-            for arm in ARMS:
-                fit = record["reports"][arm][j]
-                assert isclose(fit["scale"], slope(fit["calibration"], calibration, fit["anchor"]), abs_tol=1e-12)
-                current, dirty, restored = (mapped(fit["cohorts"][i][revision], fit["anchor"], fit["scale"])
-                                            for revision in ("clean", "dirty", "restored"))
-                change = (dirty - current) * wrong_direction.sign()
-                repairs[arm] = {"minSignedChange": change.min().item(), "restoreError": (current - restored).abs().max().item()}
-                predictions[arm] = current
-            predictions["marginal"] = torch.full_like(direct, 0.5)
-            excess = {arm: (2 * (forecast - direct).square()).mean().item() for arm, forecast in predictions.items()}
-            gain = {arm: excess[arm] - excess["addressed"] for arm in ("table", "text", "marginal")}
-            repair = repairs["addressed"]
-            passed = (excess["addressed"] <= 0.02 and gain["text"] >= -0.01 and gain["marginal"] >= 0.05
-                      and repair["minSignedChange"] >= 0.001 and repair["restoreError"] <= 1e-6)
-            results.append({"n": cohort["n"], "wording": question, "excessBrier": excess, "gain": gain,
-                            "repairs": repairs, "passQuality": passed})
+    results = held_comparisons(record["reports"], fixture)
+    for row in results:
+        gain, repair = row["gain"], row["repairs"]["addressed"]
+        row["passQuality"] = (row["excessBrier"]["addressed"] <= 0.02 and gain["text"] >= -0.01 and gain["marginal"] >= 0.05
+                              and repair["minSignedChange"] >= 0.001 and repair["restoreError"] <= 1e-6)
 
     timing = record["timing"]
     a, b = (timing["samplesNs"][arm] for arm in ("addressed", "text"))
@@ -329,6 +335,11 @@ def receipt_report(run_binding, stages, exit_status, preflight, fixture, parent=
             assert replay["passed"] == recalculated["passed"]
             assert all(isclose(value, recalculated["errors"][arm][field], abs_tol=1e-12)
                        for arm, errors in replay["errors"].items() for field, value in errors.items())
+            if not finished and replay["passed"]:
+                rows = held_comparisons(replay["reports"], fixture)
+                wins = sum(row["gain"]["table"] >= 0.01 for row in rows)
+                result["internalComparison"] = {"rows": rows, "addressedWins": wins, "requiredWins": 4,
+                                                "adoptionRuledOutByInternalComparison": wins < 4}
     if finished:
         result["scores"] = score(complete_payload(stages, parent), fixture)
     return result

@@ -51,6 +51,17 @@ class ReceiptTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "weight digest"):
             read_receipts(self.root, self.binding)
 
+    def test_continuation_binds_the_parent_and_requires_replay_first(self):
+        resumed = binding("a" * 64, "b" * 40, "cpu-check", "c" * 64)
+        writer = ReceiptWriter(self.root, resumed)
+        writer.record("loaded", 0, {})
+        with self.assertRaisesRegex(AssertionError, "receipt order"):
+            writer.record("text-fit", 1, {})
+        writer.record("internal-replay", 1, {"passed": True})
+        self.assertEqual(read_receipts(self.root, resumed)[-1]["stage"], "internal-replay")
+        with self.assertRaisesRegex(AssertionError, "foreign receipt"):
+            read_receipts(self.root, {**resumed, "parentDigest": "d" * 64})
+
     def test_interrupted_publish_has_no_final_name_and_existing_name_is_exclusive(self):
         self.root.mkdir()
         completed = self.root / "loaded.json"
