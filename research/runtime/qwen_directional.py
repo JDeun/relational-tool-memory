@@ -24,6 +24,8 @@ from two_mode_query_completion import expected_bits
 DOMAIN = "rtm/two-mode/134"
 HOLDOUT = "Is this decoder likely to fail? Answer:"
 ARM_NAMES = ("legacy", "directional", "text")
+TEACHER_ARMS = ("directional", "text", "softDirectional", "softText")
+TEXT_ARMS = {"text", "softText"}
 TRAIN_RATES = (("a", (1, 5, 2, 4, 1)), ("b", (5, 1, 4, 2, 2)), ("c", (2, 6, 1, 5, 3)))
 HELD_RATES = (("left", (1, 7, 2, 6, 2)), ("right", (6, 2, 7, 1, 3)))
 TRAIN_EPISODES = 120
@@ -61,7 +63,7 @@ def text_prompt(row, question):
 
 
 def measure(checkpoint, training, evaluation, *, questions=(PROMPT, HOLDOUT), timing_case=("csv-left", HOLDOUT, 13421),
-            aligner=None):
+            aligner=None, soft_targets=None):
     import transformers
 
     from qwen_bridge import fit_affine, fit_memory_bridge
@@ -86,26 +88,33 @@ def measure(checkpoint, training, evaluation, *, questions=(PROMPT, HOLDOUT), ti
     ids = [tokens(answer).item() for answer in (" no", " yes")]
     assert ids[0] != ids[1]
     y = torch.stack([case["rows"]["train"][:, 3] for case in training], dim=1).flatten().to(device)
+    arms = ARM_NAMES
+    if soft_targets is not None:
+        assert soft_targets.shape == (len(y), 2) and torch.allclose(soft_targets.sum(dim=1), torch.ones(len(y)))
+        assert ((soft_targets >= 0) & (soft_targets <= 1)).all()
+        soft_targets = soft_targets.to(device)
+        arms = TEACHER_ARMS
     cal_y = torch.cat([case["rows"]["calibration"][:, 3] for case in training]).tolist()
     cal_i = torch.cat([case["rows"]["calibration"][:, 0] + 16 * i for i, case in enumerate(training)])
     fits, bridges, reports = {}, {}, {}
-    merged = None
-    for arm in ARM_NAMES:
+    merged = {}
+    for arm in arms:
         train_tables = [decoder_vectors(arm, case["rates"]) for case in training]
         memory = torch.stack([table[case["rows"]["train"][:, 0]] for table, case in
                               zip(train_tables, training, strict=True)], dim=1).flatten(0, 1)
-        if arm == "text":
-            merged, fit = train_lora(model, layer, tokenizer, ids, memory, y,
-                                     render=lambda row: text_prompt(row, PROMPT), token_cap=TOKEN_CAP)
+        targets = soft_targets if arm in ("softDirectional", "softText") else y
+        if arm in TEXT_ARMS:
+            merged[arm], fit = train_lora(model, layer, tokenizer, ids, memory, targets,
+                                          render=lambda row: text_prompt(row, PROMPT), token_cap=TOKEN_CAP)
         else:
-            bridge, fit = fit_memory_bridge(model, prefixes[PROMPT], ids, memory.to(device), y, batch_size=6,
+            bridge, fit = fit_memory_bridge(model, prefixes[PROMPT], ids, memory.to(device), targets, batch_size=6,
                                             layer_path=layer_path)
             bridges[arm] = bridge
             fit["inputTokens"] = fit["paddedTokens"] = len(y) * prefixes[PROMPT].numel()
         fits[arm] = fit
 
     def predict(arm, rows, question):
-        if arm == "text":
+        if arm in TEXT_ARMS:
             batch = encode(tokenizer, text_inputs(rows, lambda row: text_prompt(row, question)))
             lengths = batch.attention_mask.sum(dim=1).tolist()
             raw = logits(model, batch.to(device))
@@ -120,8 +129,8 @@ def measure(checkpoint, training, evaluation, *, questions=(PROMPT, HOLDOUT), ti
             return [value for chunk in rows.split(8) for value in predict(arm, chunk, question)[0].tolist()]
 
     try:
-        for arm in ARM_NAMES:
-            layer.weight = merged if arm == "text" else original
+        for arm in arms:
+            layer.weight = merged.get(arm, original)
             cal = torch.cat([decoder_vectors(arm, case["rates"]) for case in training])
             cal_odds = table(arm, cal, PROMPT)
             mapping = fit_affine([cal_odds[i] for i in cal_i.tolist()], cal_y)
@@ -141,7 +150,7 @@ def measure(checkpoint, training, evaluation, *, questions=(PROMPT, HOLDOUT), ti
                                  for question in questions}
             reports[arm] = {**calibration, "readouts": readouts}
 
-        arms = ("directional", "text")
+        arms = ("softDirectional", "softText") if soft_targets is not None else ("directional", "text")
         key, question, seed = timing_case
         timing_vectors = decoder_vectors("directional", evaluation[key]["rates"])
         samples = {arm: [] for arm in arms}
@@ -158,7 +167,7 @@ def measure(checkpoint, training, evaluation, *, questions=(PROMPT, HOLDOUT), ti
                     order = list(arms)
                     rng.shuffle(order)
                     for arm in order:
-                        layer.weight = merged if arm == "text" else original
+                        layer.weight = merged.get(arm, original)
                         torch.cuda.synchronize(device)
                         start = perf_counter_ns()
                         vector = torch.zeros((1, 64))
@@ -191,7 +200,7 @@ def validate_run(record):
         "NVIDIA GB10", "cuda", "float32", "5.14.0")
     for name, fit in record["fits"].items():
         assert 0 < fit["inputTokens"] <= fit["paddedTokens"] <= TOKEN_CAP
-        if name == "text":
+        if name in TEXT_ARMS:
             assert fit["parameters"] == 64512 and len(fit["trainLoss"]) == 60
             assert fit["rank"] == 21 and fit["mergedMaxLogOddsError"] <= 2e-4
         else:
@@ -199,12 +208,12 @@ def validate_run(record):
             assert fit["projection_norm"] <= 1 / 8
 
 
-def timing_summary(timing):
+def timing_summary(timing, arms=("directional", "text")):
     assert max(timing["singleVsBatchError"].values()) <= 1e-4
-    a, b = timing["samplesNs"]["directional"], timing["samplesNs"]["text"]
-    ta, tb = timing["tokens"]["directional"], timing["tokens"]["text"]
+    a, b = (timing["samplesNs"][name] for name in arms)
+    ta, tb = (timing["tokens"][name] for name in arms)
     assert all(len(measurements) == 48 and min(measurements) > 0 for measurements in (a, b, ta, tb))
-    return {"latencyMedianMs": {"directional": median(a) / 1e6, "text": median(b) / 1e6},
+    return {"latencyMedianMs": dict(zip(arms, (median(a) / 1e6, median(b) / 1e6), strict=True)),
             "pairedLatencyGain": 1 - median(x / y for x, y in zip(a, b, strict=True)),
             "tokenGain": 1 - sum(ta) / sum(tb)}
 

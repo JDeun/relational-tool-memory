@@ -79,17 +79,23 @@ def monotone_diagnostic(odds, joint):
     return {"expectedExcessBrierFloor": float(floor), "inversions": inversions}
 
 
-def score(training, evaluation, record, targets):
-    validate_run(record)
+def verify_134_reference(reports, arms):
     previous = json.loads((Path(__file__).resolve().parents[1] / "results/rtm-autoresearch-134.json").read_text())
     check = {}
-    for arm, report in record["reports"].items():
+    for arm in arms:
         check[arm] = max(abs(x - y) for x, y in zip(
-            report["readouts"][SENTINEL][HOLDOUT]["initial"],
+            reports[arm]["readouts"][SENTINEL][HOLDOUT]["initial"],
             previous["reports"][arm]["readouts"]["csv-left"][HOLDOUT]["initial"], strict=True))
+    assert max(check.values()) <= 1e-5
+    return check
+
+
+def score(training, evaluation, record, targets):
+    validate_run(record)
+    check = verify_134_reference(record["reports"], ARM_NAMES)
+    for report in record["reports"].values():
         replayed = align_posterior(report["anchorOdds"], targets=targets)
         assert report["posteriorCalibration"] == replayed
-    assert max(check.values()) <= 1e-5
     candidate = record["reports"]["directional"]
     text = record["reports"]["text"]
     legacy = record["reports"]["legacy"]
