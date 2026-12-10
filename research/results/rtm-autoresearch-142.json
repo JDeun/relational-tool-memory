@@ -1,0 +1,107 @@
+{
+  "run": "142",
+  "pairings": 24,
+  "directPatterns": 3,
+  "minimaxRegret": 0.5,
+  "directDelta": [
+    1,
+    1
+  ],
+  "directRestore": [
+    0,
+    0
+  ],
+  "inputs": [
+    {
+      "kind": "A",
+      "seed": 11,
+      "maxDifferences": {
+        "mE": 0,
+        "mR": 0,
+        "p": 0
+      },
+      "correctionGap": [
+        0,
+        0,
+        0
+      ],
+      "worstExtremeRegret": 0.8318784924114
+    },
+    {
+      "kind": "A",
+      "seed": 23,
+      "maxDifferences": {
+        "mE": 0,
+        "mR": 0,
+        "p": 0
+      },
+      "correctionGap": [
+        0,
+        0,
+        0
+      ],
+      "worstExtremeRegret": 0.790485602395
+    },
+    {
+      "kind": "A",
+      "seed": 47,
+      "maxDifferences": {
+        "mE": 0,
+        "mR": 0,
+        "p": 0
+      },
+      "correctionGap": [
+        0,
+        0,
+        0
+      ],
+      "worstExtremeRegret": 0.8239630805698
+    },
+    {
+      "kind": "B",
+      "seed": 11,
+      "maxDifferences": {
+        "mE": 0,
+        "mR": 0,
+        "p": 0
+      },
+      "correctionGap": [
+        0,
+        0,
+        0
+      ],
+      "worstExtremeRegret": 0.8328368255722
+    },
+    {
+      "kind": "B",
+      "seed": 23,
+      "maxDifferences": {
+        "mE": 0,
+        "mR": 0,
+        "p": 0
+      },
+      "correctionGap": [
+        0,
+        0,
+        0
+      ],
+      "worstExtremeRegret": 0.7911787652994
+    },
+    {
+      "kind": "B",
+      "seed": 47,
+      "maxDifferences": {
+        "mE": 0,
+        "mR": 0,
+        "p": 0
+      },
+      "correctionGap": [
+        0,
+        0,
+        0
+      ],
+      "worstExtremeRegret": 0.8244380226339
+    }
+  ],
+  "keep": true
+}
