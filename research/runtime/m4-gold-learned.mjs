@@ -13,7 +13,7 @@ const read = path => JSON.parse(readFileSync(path, "utf8"));
 const stateOf = x => x.reduce((n, category) => 2 * n + category - 2, 0);
 const finalStates = Array.from({length: 512}, (_, i) => i).filter(i => families.final.includes(i >> 5));
 const confidence = 90;
-const includesEpisodic = variant => variant === "unit-prior" || variant === "qwen-memory";
+const includesEpisodic = variant => ["unit-prior", "qwen-memory", "linear-memory"].includes(variant);
 
 function populationGaps({forecasts}) {
   const byFamily = Object.fromEntries(families.final.map(id => [id, {states: 0, sums: seeds.map(() => 0)}]));
@@ -36,6 +36,13 @@ function populationGaps({forecasts}) {
   const summary = ({states, sums}) => ({states, higherBrierBySeed: sums.map(total => total / states)});
   return {seeds, byFamily: Object.fromEntries(Object.entries(byFamily).map(([id, entry]) => [id, summary(entry)])),
     heldCombination: summary(heldCombination), otherInputs: summary(otherInputs)};
+}
+
+function comparePopulation(candidate, reference) {
+  const differences = (a, b) => a.higherBrierBySeed.map((value, i) => value - b.higherBrierBySeed[i]);
+  const byFamily = Object.fromEntries(families.final.map(id => [id, differences(candidate.byFamily[id], reference.byFamily[id])]));
+  const overall = seeds.map((_, i) => Object.values(byFamily).reduce((sum, row) => sum + row[i], 0) / families.final.length);
+  return {seeds, higherBrierVsQwenBySeed: overall, byFamily};
 }
 
 function submit(publicPath, forecastPath, output) {
@@ -93,31 +100,48 @@ function rehearse(forecastPath, checkPath) {
     const archived = read(forecastPath);
     const unitPrior = includesEpisodic(archived.variant);
     const bridge = archived.variant === "qwen-memory" ? archived.bridge : undefined;
-    const runId = bridge ? "137" : unitPrior ? "125" : "124";
+    const linear = archived.variant === "linear-memory" ? archived.linear : undefined;
+    const qwen = linear ? read(new URL("../results/rtm-autoresearch-137-forecasts.json", import.meta.url)) : undefined;
+    const runId = linear ? "138" : bridge ? "137" : unitPrior ? "125" : "124";
+    const readout = bridge ?? linear;
     let correctionPass = true;
-    if (bridge) {
+    if (readout) {
       const original = read(new URL("../results/rtm-autoresearch-125-forecasts.json", import.meta.url));
       assert.equal(archived.fixtureDigest, original.fixtureDigest);
       assert.deepEqual(archived.work, original.work);
       assert.deepEqual(archived.forecasts.unit, original.forecasts.unit);
       assert.deepEqual(archived.searchGroups, original.searchGroups);
+      assert(readout.zeroError >= 0 && readout.zeroError <= 1e-7);
+      assert.equal(readout.trainStates, 224);
+      assert.deepEqual(Object.keys(readout.training), Object.keys(archived.work));
+      assert.deepEqual(Object.keys(readout.correction), Object.keys(archived.work));
+      assert.deepEqual(Object.keys(readout.standaloneForecastErrors), Object.keys(archived.forecasts));
+      assert(Object.values(readout.standaloneForecastErrors).every(error => error >= 0 && error <= 1e-8));
+      correctionPass = Object.values(readout.correction).every(row => row.restoreError <= 1e-6 && row.restoreError >= 0)
+        && seeds.some(seed => readout.correction[`B-${seed}`].wrongDelta > 1e-7);
+    }
+    if (bridge) {
       assert.equal(archived.device, "cuda");
       assert.equal(bridge.gpu, "NVIDIA GB10");
       assert.equal(bridge.precision, "float32");
-      assert(bridge.zeroError <= 1e-7 && bridge.zeroError >= 0 && bridge.seconds <= 900);
-      assert.equal(bridge.trainStates, 224);
+      assert(bridge.seconds <= 900);
       assert.equal(bridge.epochs, 2);
       assert.equal(bridge.shuffleSeed, 13701);
-      assert.deepEqual(Object.keys(bridge.training), Object.keys(archived.work));
-      assert.deepEqual(Object.keys(bridge.correction), Object.keys(archived.work));
-      assert.deepEqual(Object.keys(bridge.standaloneForecastErrors), Object.keys(archived.forecasts));
-      assert(Object.values(bridge.standaloneForecastErrors).every(error => error >= 0 && error <= 1e-8));
       const costs = Object.values(bridge.training);
       assert(costs.every(row => row.parameters === 66625 && row.forwards === 56 && row.backwards === 56
         && row.paddedTokens === costs[0].paddedTokens && row.paddedTokens > 0
         && row.projectionNorm >= 0 && row.projectionNorm <= 0.125 && row.loss.length === 56));
-      correctionPass = Object.values(bridge.correction).every(row => row.restoreError <= 1e-6 && row.restoreError >= 0)
-        && seeds.some(seed => bridge.correction[`B-${seed}`].wrongDelta > 1e-7);
+    }
+    if (linear) {
+      assert.deepEqual(linear.correctionSource, qwen.bridge.correctionSource);
+      assert.equal(archived.device, "cpu");
+      assert.equal(linear.precision, "float64");
+      assert.equal(linear.penalty, 0.001);
+      assert.equal(linear.maxIterations, 128);
+      assert(linear.seconds > 0 && linear.seconds <= 30);
+      assert(Object.values(linear.training).every(row => row.finalLoss <= row.initialLoss
+        && row.maxGradient >= 0 && row.maxGradient <= 1e-6 && row.iterations >= 0
+        && row.iterations <= linear.maxIterations && row.evaluations >= row.iterations));
     }
     assert.deepEqual(archived.support, {totalGroups: 8, knownGroups: 6});
     const {publicDigest, commitment} = prepare(evaluator, publicPath, i => sha(`rtm/m4-gold-rehearsal/${runId}/${i}`));
@@ -139,10 +163,11 @@ function rehearse(forecastPath, checkPath) {
     const gainVsEpisodic = unitPrior ? BigInt(scored.get("B-23").gain) - BigInt(scored.get("B-23-episodic").gain) : null;
     const keepB = correctionPass && 100n * median("gainVsUnit") >= denominator && 100n * median("gainVsA") >= denominator
       && paired.filter(row => row.certified).length >= 2 && (gainVsEpisodic === null || 200n * gainVsEpisodic >= denominator);
+    const postHocPopulation = populationGaps(archived);
     const report = {run: runId, ...published, commitment, confidence, keepB, paired,
-      ...(bridge ? {correctionPass} : {}),
-      ...(gainVsEpisodic === null ? {} : {gainVsEpisodic: gainVsEpisodic.toString()}), receipt,
-      postHocPopulation: populationGaps(archived)};
+      ...(readout ? {correctionPass} : {}),
+      ...(gainVsEpisodic === null ? {} : {gainVsEpisodic: gainVsEpisodic.toString()}), receipt, postHocPopulation};
+    if (linear) report.postHocQwenDifference = comparePopulation(postHocPopulation, populationGaps(qwen));
     const output = JSON.stringify(report, null, 2) + "\n";
     if (checkPath) assert.equal(output, readFileSync(checkPath, "utf8"));
     else process.stdout.write(output);
