@@ -31,10 +31,10 @@ EVAL_EPISODES = 1024
 TOKEN_CAP = 20000
 
 
-def cohort(tool, profile, rates, partitions):
-    counts, digest = known_input_errors(tool, profile, rates, domain=DOMAIN)
+def cohort(tool, profile, rates, partitions, *, domain=DOMAIN):
+    counts, digest = known_input_errors(tool, profile, rates, domain=domain)
     estimates = tuple(Fraction(count + 1, PROBES + 2) for count in counts)
-    datasets = {name: physical_rows(tool, rates, f"{DOMAIN}/{name}/{profile}", episode_count=size)
+    datasets = {name: physical_rows(tool, rates, f"{domain}/{name}/{profile}", episode_count=size)
                 for name, size in partitions.items()}
     return {"rates": estimates, "rows": {name: rows for name, (rows, _) in datasets.items()},
             "identity": {"tool": tool, "profile": profile, "probeDigest": digest, "errors": counts,
@@ -60,7 +60,8 @@ def text_prompt(row, question):
     return f"Evidence {a:+.3f},{b:+.3f}. Failure signal {c:+.3f}. {question}"
 
 
-def measure(checkpoint, training, evaluation):
+def measure(checkpoint, training, evaluation, *, questions=(PROMPT, HOLDOUT), timing_case=("csv-left", HOLDOUT, 13421),
+            aligner=None):
     import transformers
 
     from qwen_bridge import fit_affine, fit_memory_bridge
@@ -81,7 +82,7 @@ def measure(checkpoint, training, evaluation):
     def tokens(text):
         return tokenizer(text, return_tensors="pt", add_special_tokens=False).input_ids.to(device)
 
-    prefixes = {question: tokens(question) for question in (PROMPT, HOLDOUT)}
+    prefixes = {question: tokens(question) for question in questions}
     ids = [tokens(answer).item() for answer in (" no", " yes")]
     assert ids[0] != ids[1]
     y = torch.stack([case["rows"]["train"][:, 3] for case in training], dim=1).flatten().to(device)
@@ -124,6 +125,10 @@ def measure(checkpoint, training, evaluation):
             cal = torch.cat([decoder_vectors(arm, case["rates"]) for case in training])
             cal_odds = table(arm, cal, PROMPT)
             mapping = fit_affine([cal_odds[i] for i in cal_i.tolist()], cal_y)
+            calibration = {"calibration": mapping}
+            if aligner is not None:
+                anchors = {q: cal_odds if q == PROMPT else table(arm, cal, q) for q in questions}
+                calibration.update(anchorOdds=anchors, posteriorCalibration=aligner(anchors))
             readouts = {}
             for key, case in evaluation.items():
                 estimates = case["rates"]
@@ -133,18 +138,20 @@ def measure(checkpoint, training, evaluation):
                 readouts[key] = {question: {revision: table(arm, vectors, question)
                                             for revision, vectors in (("initial", initial), ("stale", stale),
                                                                       ("restored", restored))}
-                                 for question in (PROMPT, HOLDOUT)}
-            reports[arm] = {"calibration": mapping, "readouts": readouts}
+                                 for question in questions}
+            reports[arm] = {**calibration, "readouts": readouts}
 
         arms = ("directional", "text")
-        key = "csv-left"
+        key, question, seed = timing_case
         timing_vectors = decoder_vectors("directional", evaluation[key]["rates"])
         samples = {arm: [] for arm in arms}
         measured_tokens = {arm: [] for arm in arms}
         maximum_deltas = dict.fromkeys(arms, 0.0)
-        expected = {arm: calibrated(reports[arm]["readouts"][key][HOLDOUT]["initial"],
-                                    reports[arm]["calibration"])[:, 1].tolist() for arm in arms}
-        rng = random.Random(13421)
+        mappings = {arm: reports[arm].get("posteriorCalibration", {}).get(question, reports[arm]["calibration"])
+                    for arm in arms}
+        expected = {arm: calibrated(reports[arm]["readouts"][key][question]["initial"],
+                                    mappings[arm])[:, 1].tolist() for arm in arms}
+        rng = random.Random(seed)
         with torch.no_grad():
             for repeat in range(4):
                 for i, features in enumerate(timing_vectors[:, :3].tolist()):
@@ -156,8 +163,8 @@ def measure(checkpoint, training, evaluation):
                         start = perf_counter_ns()
                         vector = torch.zeros((1, 64))
                         vector[0, :3] = torch.tensor(features)
-                        odds, lengths = predict(arm, vector, HOLDOUT)
-                        fit = reports[arm]["calibration"]
+                        odds, lengths = predict(arm, vector, question)
+                        fit = mappings[arm]
                         probability = (odds * fit["scale"] + fit["bias"]).sigmoid().item()
                         torch.cuda.synchronize(device)
                         duration = perf_counter_ns() - start
@@ -178,7 +185,7 @@ def measure(checkpoint, training, evaluation):
                                                       "singleVsBatchError": maximum_deltas}}
 
 
-def summarize(evaluation, record):
+def validate_run(record):
     assert (record["model"], record["revision"], record["files"]) == (MODEL, REVISION, FILES)
     assert (record["gpu"], record["device"], record["precision"], record["transformers"]) == (
         "NVIDIA GB10", "cuda", "float32", "5.14.0")
@@ -190,6 +197,20 @@ def summarize(evaluation, record):
         else:
             assert fit["parameters"] == 66625 and fit["training_forwards"] == fit["backwards"] == 60
             assert fit["projection_norm"] <= 1 / 8
+
+
+def timing_summary(timing):
+    assert max(timing["singleVsBatchError"].values()) <= 1e-4
+    a, b = timing["samplesNs"]["directional"], timing["samplesNs"]["text"]
+    ta, tb = timing["tokens"]["directional"], timing["tokens"]["text"]
+    assert all(len(measurements) == 48 and min(measurements) > 0 for measurements in (a, b, ta, tb))
+    return {"latencyMedianMs": {"directional": median(a) / 1e6, "text": median(b) / 1e6},
+            "pairedLatencyGain": 1 - median(x / y for x, y in zip(a, b, strict=True)),
+            "tokenGain": 1 - sum(ta) / sum(tb)}
+
+
+def summarize(evaluation, record):
+    validate_run(record)
     rows = []
     for cohort_index, (key, case) in enumerate(evaluation.items()):
         clean, dirty, reread, y = case["rows"]["evaluation"].T
@@ -223,16 +244,10 @@ def summarize(evaluation, record):
                          "upperCandidateDifference": upper, "replay": repairs,
                          "keep": gain >= 0.02 and lower > 0 and max(upper.values()) <= 0.02
                          and max(r["maxError"] for r in repairs.values()) <= 1e-6})
-    timing = record["timing"]
-    assert max(timing["singleVsBatchError"].values()) <= 1e-4
-    a, b = timing["samplesNs"]["directional"], timing["samplesNs"]["text"]
-    ta, tb = timing["tokens"]["directional"], timing["tokens"]["text"]
-    assert all(len(measurements) == 48 and min(measurements) > 0 for measurements in (a, b, ta, tb))
-    speed = 1 - median(x / y for x, y in zip(a, b, strict=True))
-    tokens = 1 - sum(ta) / sum(tb)
-    return {"latencyMedianMs": {"directional": median(a) / 1e6, "text": median(b) / 1e6},
-            "pairedLatencyGain": speed, "tokenGain": tokens, "rows": rows,
-            "keep": speed >= 0.20 and tokens >= 0.25 and all(row["keep"] for row in rows if row["question"] == HOLDOUT)}
+    timing = timing_summary(record["timing"])
+    return {**timing, "rows": rows,
+            "keep": timing["pairedLatencyGain"] >= 0.20 and timing["tokenGain"] >= 0.25
+            and all(row["keep"] for row in rows if row["question"] == HOLDOUT)}
 
 
 def main():

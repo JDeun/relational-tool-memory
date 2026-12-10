@@ -3,7 +3,6 @@ import math
 import torch
 from torch import nn
 from torch.nn.functional import binary_cross_entropy_with_logits, cross_entropy
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
 MODEL = "Qwen/Qwen3-0.6B-Base"
@@ -14,6 +13,8 @@ PROJECTION_CAP = 1 / 8
 
 
 def load_checkpoint(*, device="cpu", dtype=torch.float32):
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
     tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION, token=False)
     model = AutoModelForCausalLM.from_pretrained(
         MODEL, revision=REVISION, dtype=dtype, attn_implementation="eager",
