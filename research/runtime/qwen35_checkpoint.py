@@ -2,7 +2,7 @@ from hashlib import file_digest
 
 
 MODEL = "Qwen/Qwen3.5-0.8B-Base"
-REVISION = "dc7cdfe2ee4154fa7e30f5b51ca41bfa401744e68"
+REVISION = "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68"
 AFTER_LAYER = 11
 KV_LAYERS = tuple(range(3, 24, 4))
 FILES = {

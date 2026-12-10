@@ -49,7 +49,7 @@ python3 research/runtime/check-qwen-adapter.py
 
 ### Qwen3.5 하이브리드 캐시 검증
 
-Transformers 5.14.0과 PyTorch 2.15.0 환경에서 공개 고정 리비전의 구성·토크나이저·가중치 파일을 한 디렉터리에 둔다. 스크립트는 파일의 SHA-256을 검증하고 Mac CPU FP32에서 4가지 캐시 조합을 비교한다. [고정 체크포인트](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/tree/dc7cdfe2ee4154fa7e30f5b51ca41bfa401744e68)
+Transformers 5.14.0과 PyTorch 2.15.0 환경에서 공개 고정 리비전의 구성·토크나이저·가중치 파일을 한 디렉터리에 둔다. 스크립트는 파일의 SHA-256을 검증하고 Mac CPU FP32에서 4가지 캐시 조합을 비교한다. [고정 체크포인트](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/tree/dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68)
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python research/runtime/check-qwen35-hybrid.py --checkpoint /path/to/qwen3.5-0.8b-base
