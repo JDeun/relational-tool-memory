@@ -132,6 +132,10 @@ if __name__ == "__main__":
     if args.verify:
         artifact = json.loads(args.verify.read_bytes())
         assert artifact["run"] == "175" and artifact["scores"] == lesson(artifact)
+        replica = artifact["replication"]
+        assert replica["platform"] == "Linux aarch64 (GB10)" and replica["git"] != artifact["git"]
+        evidence = {key: artifact[key] for key in ("patches", "rows", "repairs", "scores")}
+        assert replica["artifactDigest"] == sha256(canonical(evidence)).hexdigest()
     else:
         project = Path(__file__).resolve().parents[2]
         record = {"run": "175", "snapshot": SNAPSHOT, **observe(project)}

@@ -145,3 +145,4 @@ run	commit	task	brier	candidate_limit	status	description
 172	5cece8d	archive_single_bf16_merge_rounding		180	discard	One BF16 rounding of the merged residual in FP32 reproduces no direction failure; all fourteen corrections move forward and restore exactly on the second attempt
 173	31b0cc6	archive_same_information_fp32_dora		540	keep	Relative to the better frozen or learned text arm the addressed readout lowers Brier by 0.00969 to 0.09742 and prompt tokens by 38.89 to 42.42 percent; all small corrections pass
 174	7b92892	archive_fp32_individual_revision_stream		180	keep	Across 64 revisions and two wordings all 128 changed model predictions follow the direct rate; 384 unaffected comparisons and final restoration remain exact
+175	e6c9a5e	public_git_patch_triple_transfer		180	discard	Mac and GB10 observed identical outcomes across 1176 checks; triple Brier exceeds pair Brier by 0.000008 and 0.03680; integer counts and predictions restore exactly
