@@ -2280,3 +2280,20 @@ python research/runtime/git_patch_triple_forecast.py --verify research/results/r
 ```bash
 python research/runtime/zero_support_pair_backoff.py --verify research/results/rtm-autoresearch-176.json
 ```
+
+## 새 조건에서의 쌍 통계 보완
+
+177은 새 Git 패치 80개와 별도 시드의 ZIP·TAR에서 A·B 값쌍 네 개를 하나씩 과거 자료에서 가렸다. 해당 값쌍의 보류 사례를 채점했고 세 방식 모두 가린 관측을 사용하지 않았다. Mac과 GB10 Linux에서 패치와 적용 검사 결과, 아카이브 관측 해시와 점수가 일치했다. Git 적용 검사 480회와 아카이브 검사 4,608회를 각각 실행했다. [177 사전 등록](../research-history/autoresearch-program.md#실행-177--새-조건에서의-쌍-통계-보완)
+
+| 보류 범위 | 사례 | 균등 Brier | 전체 실패율 Brier | 쌍 보완 Brier |
+|---|---:|---:|---:|---:|
+| Git · 1단계 | 40 | 0.25000 | 0.83855 | 0.10768 |
+| Git · 8단계 | 40 | 0.25000 | 0.29819 | 0.22951 |
+| ZIP | 512 | 0.25000 | 0.31683 | 0.38323 |
+| TAR | 512 | 0.25000 | 0.32744 | 0.39526 |
+
+쌍 보완은 Git의 두 범위에서 채택 기준을 통과했다. ZIP·TAR에서는 균등 대조 대비 Brier가 0.13323~0.14526 높아 전체 판정은 `discard`다. 예를 들어 ZIP의 가린 조건 00에서는 쌍 보완이 실패 확률을 0.96458로 주었고 실제로는 184건 중 88건이 실패했다. 이 결과의 적용 범위는 해당 A·B 조건의 과거 관측을 제거한 상황이다. [조건별 예측과 점수](../research/results/rtm-autoresearch-177.json)
+
+```bash
+python research/runtime/masked_cold_start_backoff.py --verify research/results/rtm-autoresearch-177.json
+```

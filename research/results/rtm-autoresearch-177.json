@@ -1,0 +1,2765 @@
+{
+  "run": "177",
+  "snapshot": "6e921aab7384267492073786f8c895c5d878813f",
+  "manifestOffset": 384,
+  "earlierGitDigests": [
+    "bbd4a590caceb8c9d6469d8fe412cc5411f8f9c3408b73df9083ac6f284002df",
+    "73724085541c0922976957a47ffb8f8f4b32d2a64336e876dab277ba7cf6c459"
+  ],
+  "git": "git version 2.50.1 (Apple Git-155)",
+  "patches": [
+    {
+      "timestamp": 1796917093,
+      "patchCommit": "4da1ea0f1bd1200e6d548307aaa6693f997723a5",
+      "parent": "79a55c27e853ea93387860e33ecd1d13f8b93ffa",
+      "bytes": 5141,
+      "patchSha256": "369f56e917b65d110936f18ce38f13f1720dbb43a3d941cfdcfb5752214fee11",
+      "bases": [
+        "f13f71a992855197543a9ca33af525b29cd50fba",
+        "35046218323a628fe2e026cce11c47f232d98d86"
+      ]
+    },
+    {
+      "timestamp": 1796917152,
+      "patchCommit": "dfbcb110c5a1c8fe4154419b02785b8c62224802",
+      "parent": "4da1ea0f1bd1200e6d548307aaa6693f997723a5",
+      "bytes": 3598,
+      "patchSha256": "39ee560cedc1619ebd0970c23327e26958948bf5e6503570aae67623f0626547",
+      "bases": [
+        "79a55c27e853ea93387860e33ecd1d13f8b93ffa",
+        "52403ed27f29f8343617c65ea45cf844532e975e"
+      ]
+    },
+    {
+      "timestamp": 1796917211,
+      "patchCommit": "21dec8a1676a2643a3e1be315577d803657914fa",
+      "parent": "dfbcb110c5a1c8fe4154419b02785b8c62224802",
+      "bytes": 8023,
+      "patchSha256": "950f1247c674f5b579bbf0380afe6252a72398eb61d110076dfd911c0537bc80",
+      "bases": [
+        "4da1ea0f1bd1200e6d548307aaa6693f997723a5",
+        "18e7b1d6c79afb6a98efaf935c2920ec41d9528b"
+      ]
+    },
+    {
+      "timestamp": 1796917285,
+      "patchCommit": "fdd7452075c6a97e0fb4716842f773a119cc3b55",
+      "parent": "21dec8a1676a2643a3e1be315577d803657914fa",
+      "bytes": 4862,
+      "patchSha256": "52cbfcca750c4167be98c4870225ca6d9d1c7caa0acc297e8418a7445ee50f78",
+      "bases": [
+        "dfbcb110c5a1c8fe4154419b02785b8c62224802",
+        "5aa2eaa52e2c2af7c73135f52b7f6975ee432050"
+      ]
+    },
+    {
+      "timestamp": 1796917407,
+      "patchCommit": "da6ebec6948cd0413a64ff03c575c1352d3dfab9",
+      "parent": "fdd7452075c6a97e0fb4716842f773a119cc3b55",
+      "bytes": 4263,
+      "patchSha256": "7978f2a599c0f788e35cc50cf9708948cce21c410b4721ddb670b65b3ef0742b",
+      "bases": [
+        "21dec8a1676a2643a3e1be315577d803657914fa",
+        "4a7e24a4d88b8328c5a96f00b352efd04b6ce01a"
+      ]
+    },
+    {
+      "timestamp": 1796917529,
+      "patchCommit": "e89bc74bbe705bbc0f9710684890954b66cb8488",
+      "parent": "3a19fa36d47b111853e2b536119388f2bca39453",
+      "bytes": 4924,
+      "patchSha256": "5a02a748fccaef2ec32d2017ccafdb4aed58a291a56fd1f09f7c3adc33604245",
+      "bases": [
+        "da6ebec6948cd0413a64ff03c575c1352d3dfab9",
+        "db41735864877b67532558ebc508b84028ebe1b0"
+      ]
+    },
+    {
+      "timestamp": 1796918235,
+      "patchCommit": "9b529dcc9334196f7df82206c8f4e353aa5223ae",
+      "parent": "e0667d39a353597621f832e1b1334385cb9a97b8",
+      "bytes": 3877,
+      "patchSha256": "99b32e3f0cbdbeec212ed27f79177ccea9dcf83f11312c7ae3211ba5db49bac3",
+      "bases": [
+        "52470def61664474d24b4f73842c3d509f2ecb50",
+        "52403ed27f29f8343617c65ea45cf844532e975e"
+      ]
+    },
+    {
+      "timestamp": 1796918347,
+      "patchCommit": "316dd2d41befe1afb74de10b55424ebf936cb30a",
+      "parent": "9b529dcc9334196f7df82206c8f4e353aa5223ae",
+      "bytes": 2172,
+      "patchSha256": "0645d1de96e5791dcdc74871c37371195ae3c57b423e78d882799c3c1cc1e18b",
+      "bases": [
+        "e0667d39a353597621f832e1b1334385cb9a97b8",
+        "18e7b1d6c79afb6a98efaf935c2920ec41d9528b"
+      ]
+    },
+    {
+      "timestamp": 1796918418,
+      "patchCommit": "e766f2bedf09d6b0f9159428f968bf7310f2e1bb",
+      "parent": "316dd2d41befe1afb74de10b55424ebf936cb30a",
+      "bytes": 4636,
+      "patchSha256": "b9b85d6949d4cef48ca9908525e8dea2bd09be0a8f27718360dafb7f41e1aaf7",
+      "bases": [
+        "9b529dcc9334196f7df82206c8f4e353aa5223ae",
+        "5aa2eaa52e2c2af7c73135f52b7f6975ee432050"
+      ]
+    },
+    {
+      "timestamp": 1796918537,
+      "patchCommit": "ed866457a09418452c54fc422564946fdf58604b",
+      "parent": "e766f2bedf09d6b0f9159428f968bf7310f2e1bb",
+      "bytes": 5157,
+      "patchSha256": "47c246000fb4dda0252c087115ffc77086ed294f5535e2e2ddbf21683e6fd574",
+      "bases": [
+        "316dd2d41befe1afb74de10b55424ebf936cb30a",
+        "4a7e24a4d88b8328c5a96f00b352efd04b6ce01a"
+      ]
+    },
+    {
+      "timestamp": 1796935187,
+      "patchCommit": "aed8cddc662afc8164e60c79fd7b53e5440ce9ad",
+      "parent": "8130fb580c33bb81ecfb69141a3c44e066b0d5d2",
+      "bytes": 8129,
+      "patchSha256": "6483be353b7677fada0d58729bd460559c7bd44e28e25de62aa60d6bcaef1c91",
+      "bases": [
+        "ed866457a09418452c54fc422564946fdf58604b",
+        "db41735864877b67532558ebc508b84028ebe1b0"
+      ]
+    },
+    {
+      "timestamp": 1796936431,
+      "patchCommit": "119fd0e335c5c0cc86fceb98e5e77e7cba103dfc",
+      "parent": "aed8cddc662afc8164e60c79fd7b53e5440ce9ad",
+      "bytes": 5291,
+      "patchSha256": "278fb16a3c7e36add125b189111b873df241b32f6bce21a439a020083aa9840d",
+      "bases": [
+        "8130fb580c33bb81ecfb69141a3c44e066b0d5d2",
+        "8981de4b3877111b0713ab5a8f80aa8d6381ceb2"
+      ]
+    },
+    {
+      "timestamp": 1796936533,
+      "patchCommit": "ffeffb672092daaabfacd4fd2a192a08531228e5",
+      "parent": "119fd0e335c5c0cc86fceb98e5e77e7cba103dfc",
+      "bytes": 2911,
+      "patchSha256": "fb8ed4df46ac23148f49ca1ad1c58cef5d75055af2ba37a832b334af32a37cc7",
+      "bases": [
+        "aed8cddc662afc8164e60c79fd7b53e5440ce9ad",
+        "52470def61664474d24b4f73842c3d509f2ecb50"
+      ]
+    },
+    {
+      "timestamp": 1796937427,
+      "patchCommit": "8fb0c56fa7783498c0747446da2198d4d8901cad",
+      "parent": "31d9137fe838e0030c973c186be9670a9585fdb4",
+      "bytes": 11353,
+      "patchSha256": "7761aa4a5acd65c0d920dd24ca0876921b67de4273efee0a073724b04934905d",
+      "bases": [
+        "ffeffb672092daaabfacd4fd2a192a08531228e5",
+        "9b529dcc9334196f7df82206c8f4e353aa5223ae"
+      ]
+    },
+    {
+      "timestamp": 1796938341,
+      "patchCommit": "f4062195cd0c3a6616aa3707eaaa9639e1a32203",
+      "parent": "8fb0c56fa7783498c0747446da2198d4d8901cad",
+      "bytes": 4392,
+      "patchSha256": "7901d8930e10e4c0c827c60dc4d871e08cf06963c7cbc8cc569b643a2dae11c0",
+      "bases": [
+        "31d9137fe838e0030c973c186be9670a9585fdb4",
+        "316dd2d41befe1afb74de10b55424ebf936cb30a"
+      ]
+    },
+    {
+      "timestamp": 1796938417,
+      "patchCommit": "396a2791390394734f83bf3ec352148b522a5d41",
+      "parent": "f4062195cd0c3a6616aa3707eaaa9639e1a32203",
+      "bytes": 3102,
+      "patchSha256": "6e752b60215d56c625f924554aeb16a5be4ac388c4e8113f6a4e760dd9498bdb",
+      "bases": [
+        "8fb0c56fa7783498c0747446da2198d4d8901cad",
+        "e766f2bedf09d6b0f9159428f968bf7310f2e1bb"
+      ]
+    },
+    {
+      "timestamp": 1796938590,
+      "patchCommit": "fc28669f0cd1a0ff6440379f521cd088c926e339",
+      "parent": "396a2791390394734f83bf3ec352148b522a5d41",
+      "bytes": 17851,
+      "patchSha256": "fdbca273af3d5dcccbe1274ced0ccebadfe7e5d424dc12988aa65f15a2516a24",
+      "bases": [
+        "f4062195cd0c3a6616aa3707eaaa9639e1a32203",
+        "ed866457a09418452c54fc422564946fdf58604b"
+      ]
+    },
+    {
+      "timestamp": 1796939505,
+      "patchCommit": "5b1812de35bf1e2f177e6dedb8e790fc1508d970",
+      "parent": "31461836e6ac7a2f282c5268241821f2f1304de8",
+      "bytes": 11355,
+      "patchSha256": "c88737e219eef0df5572af8c2c335eb2a76272b36bc737ae217f2e3a3d22334b",
+      "bases": [
+        "fc28669f0cd1a0ff6440379f521cd088c926e339",
+        "aed8cddc662afc8164e60c79fd7b53e5440ce9ad"
+      ]
+    },
+    {
+      "timestamp": 1796939570,
+      "patchCommit": "11b764a38e4e85cfdbcffed2459e590ef336fc8c",
+      "parent": "5b1812de35bf1e2f177e6dedb8e790fc1508d970",
+      "bytes": 2984,
+      "patchSha256": "2367f216ab4df981ece31a344e354aeb4cd752f7b14bd4cd3593d6a0c0883adf",
+      "bases": [
+        "31461836e6ac7a2f282c5268241821f2f1304de8",
+        "119fd0e335c5c0cc86fceb98e5e77e7cba103dfc"
+      ]
+    },
+    {
+      "timestamp": 1796939672,
+      "patchCommit": "d54ac020a57d1dd441cfbed7532d2edf04c68368",
+      "parent": "324e88dda64ad2ecb69bd5641457c0dba25f3b18",
+      "bytes": 4424,
+      "patchSha256": "917b3d8fbf3cccb2de3b2fb901a3a529f26b123e09f7a0909910928e230eff80",
+      "bases": [
+        "11b764a38e4e85cfdbcffed2459e590ef336fc8c",
+        "31d9137fe838e0030c973c186be9670a9585fdb4"
+      ]
+    },
+    {
+      "timestamp": 1796939734,
+      "patchCommit": "f69635a8ed8cb7ba848f9a9800da638f750e521e",
+      "parent": "d54ac020a57d1dd441cfbed7532d2edf04c68368",
+      "bytes": 3103,
+      "patchSha256": "ff45eb95a6cf88436d6f64f0032b02fc625689e4784cc379b152b215205a960c",
+      "bases": [
+        "324e88dda64ad2ecb69bd5641457c0dba25f3b18",
+        "8fb0c56fa7783498c0747446da2198d4d8901cad"
+      ]
+    },
+    {
+      "timestamp": 1796940149,
+      "patchCommit": "543498be09f756ecc591e3f2d7e5fdfe7bc6d8c9",
+      "parent": "0830d62dfefa2d696d47640ea4a1c32885f6fffe",
+      "bytes": 2342,
+      "patchSha256": "f696484fbf2f923a5b17ddf51d9ee1553f525f3fbcc14deda46c0e03ab8abc92",
+      "bases": [
+        "f69635a8ed8cb7ba848f9a9800da638f750e521e",
+        "396a2791390394734f83bf3ec352148b522a5d41"
+      ]
+    },
+    {
+      "timestamp": 1796940187,
+      "patchCommit": "45ca1f5081263c2ded3a44cca1fa2a4b0399f300",
+      "parent": "543498be09f756ecc591e3f2d7e5fdfe7bc6d8c9",
+      "bytes": 5640,
+      "patchSha256": "107c09b4402b389e10b73874c3b63d5fdd888120d02e59a47222f84026cac5d6",
+      "bases": [
+        "0830d62dfefa2d696d47640ea4a1c32885f6fffe",
+        "fc28669f0cd1a0ff6440379f521cd088c926e339"
+      ]
+    },
+    {
+      "timestamp": 1796940472,
+      "patchCommit": "326f8170809db1569acfeb7b2cc2b91f24688646",
+      "parent": "45ca1f5081263c2ded3a44cca1fa2a4b0399f300",
+      "bytes": 4796,
+      "patchSha256": "a22f471f7da6b1dc2c485396931206fe7a7f47de762223c63fad92a82c0a3a94",
+      "bases": [
+        "543498be09f756ecc591e3f2d7e5fdfe7bc6d8c9",
+        "31461836e6ac7a2f282c5268241821f2f1304de8"
+      ]
+    },
+    {
+      "timestamp": 1796940602,
+      "patchCommit": "64fa987d834299d87a671250c9f956fdb93fd70e",
+      "parent": "326f8170809db1569acfeb7b2cc2b91f24688646",
+      "bytes": 3323,
+      "patchSha256": "15844f62baaffb57fe19b35dfc437372fb425b6432921774a96d8163ff2ef04d",
+      "bases": [
+        "45ca1f5081263c2ded3a44cca1fa2a4b0399f300",
+        "5b1812de35bf1e2f177e6dedb8e790fc1508d970"
+      ]
+    },
+    {
+      "timestamp": 1796941351,
+      "patchCommit": "3ea1a3b1c8ff3beffc3e212c84fe16978ba64c18",
+      "parent": "afe47752c3de252819924ff0490ee35525209645",
+      "bytes": 3329,
+      "patchSha256": "105111e4e995a24735820cb2f77740315aee05f006ec00ed2e4cdc48aebee497",
+      "bases": [
+        "64fa987d834299d87a671250c9f956fdb93fd70e",
+        "324e88dda64ad2ecb69bd5641457c0dba25f3b18"
+      ]
+    },
+    {
+      "timestamp": 1796942197,
+      "patchCommit": "a1d6e526ca9020007d2d28c227e871a463a7adf4",
+      "parent": "3ea1a3b1c8ff3beffc3e212c84fe16978ba64c18",
+      "bytes": 4852,
+      "patchSha256": "2c9182242188423b6e110a5766e9c4fffd844c9fb36e4a56d2f78cf0a87e0b9d",
+      "bases": [
+        "afe47752c3de252819924ff0490ee35525209645",
+        "d54ac020a57d1dd441cfbed7532d2edf04c68368"
+      ]
+    },
+    {
+      "timestamp": 1796942302,
+      "patchCommit": "e84276f930d439b3adbdeda94b3a6b298081ee8d",
+      "parent": "a1d6e526ca9020007d2d28c227e871a463a7adf4",
+      "bytes": 4382,
+      "patchSha256": "6cb8b373a33e915c59aeb2a464c2933afa553355440e4e777fb002a744969aef",
+      "bases": [
+        "3ea1a3b1c8ff3beffc3e212c84fe16978ba64c18",
+        "f69635a8ed8cb7ba848f9a9800da638f750e521e"
+      ]
+    },
+    {
+      "timestamp": 1796942546,
+      "patchCommit": "26a22ecc8b7c4fae51fe55d0659019112acf89f2",
+      "parent": "e84276f930d439b3adbdeda94b3a6b298081ee8d",
+      "bytes": 4499,
+      "patchSha256": "57a0e82afe1664212e258289116971776ef57f5fc803b0960aa41139112f041f",
+      "bases": [
+        "a1d6e526ca9020007d2d28c227e871a463a7adf4",
+        "0830d62dfefa2d696d47640ea4a1c32885f6fffe"
+      ]
+    },
+    {
+      "timestamp": 1796943112,
+      "patchCommit": "c40bbf91e571de9a18589ace42bc3e4eede6e406",
+      "parent": "9a7550cbf0091dba2f7ae00f584b235bd3c47f37",
+      "bytes": 4939,
+      "patchSha256": "3020411007d8207a0c88af714ad215b6cfa5495846ae5b463dd523e3a660963b",
+      "bases": [
+        "26a22ecc8b7c4fae51fe55d0659019112acf89f2",
+        "45ca1f5081263c2ded3a44cca1fa2a4b0399f300"
+      ]
+    },
+    {
+      "timestamp": 1796943203,
+      "patchCommit": "9555bfc86b2d6f218495e61161128c37a7f0a419",
+      "parent": "c40bbf91e571de9a18589ace42bc3e4eede6e406",
+      "bytes": 3570,
+      "patchSha256": "cec7acc733dfae15be62a7d4738ab42a699ee51b53c733e673e12c29d1cb4b82",
+      "bases": [
+        "9a7550cbf0091dba2f7ae00f584b235bd3c47f37",
+        "326f8170809db1569acfeb7b2cc2b91f24688646"
+      ]
+    },
+    {
+      "timestamp": 1796943309,
+      "patchCommit": "135e6200776489ab5782355dfd1acc1fc2747903",
+      "parent": "e0a15f766cce3e00fcb0a08d267d10c67e3e50c2",
+      "bytes": 4664,
+      "patchSha256": "83689c49c9b15a30b205a5e0f3cbfec8ac6567ba51e7e71bdab2ad9961e6f51a",
+      "bases": [
+        "9555bfc86b2d6f218495e61161128c37a7f0a419",
+        "afe47752c3de252819924ff0490ee35525209645"
+      ]
+    },
+    {
+      "timestamp": 1796943894,
+      "patchCommit": "0c655230e8ad77648ca08f018284339142fe5e35",
+      "parent": "2621959259f4835f0d717193393acceb41dfb5a8",
+      "bytes": 5015,
+      "patchSha256": "0bdd7368287d53f9b17594f3b3844329e7d2f1e99d06a901ace727f4643e6378",
+      "bases": [
+        "aa53897c53916351a9259a970749b1060d542a72",
+        "e0667d39a353597621f832e1b1334385cb9a97b8"
+      ]
+    },
+    {
+      "timestamp": 1796944533,
+      "patchCommit": "aec1609b316b5feda12086166f586ae0a8c842d3",
+      "parent": "ebdcf4e2cb92982a0f62407f91a3be58988a3b1b",
+      "bytes": 9297,
+      "patchSha256": "67cc1930b5022e7eab987ee19c88ee3538aa30d72baf199a3f73e6fe96d127b1",
+      "bases": [
+        "0c655230e8ad77648ca08f018284339142fe5e35",
+        "38e71cb4a84da5cc04144829453ce5bac7715ce5"
+      ]
+    },
+    {
+      "timestamp": 1796944688,
+      "patchCommit": "2c8e1d3bed0d005554a0a4d0910c9a3999d13234",
+      "parent": "aec1609b316b5feda12086166f586ae0a8c842d3",
+      "bytes": 5738,
+      "patchSha256": "4f3b223c2e6f2979dcb8f785c9348c97a3ee1f3cf9e2d714765f58ddde423762",
+      "bases": [
+        "ebdcf4e2cb92982a0f62407f91a3be58988a3b1b",
+        "98e4e385714a2e67d457abe444a4ca6d02f603f2"
+      ]
+    },
+    {
+      "timestamp": 1796945303,
+      "patchCommit": "3484dcda3381a3932e62da36e08a13cc2fc16911",
+      "parent": "fd705ab4c97ef7a6cc71d569517a66117519ae96",
+      "bytes": 5354,
+      "patchSha256": "f4aa6c3ff4f6f7b6402040726c9430dfdb1d1966197c97631beba7edac238df2",
+      "bases": [
+        "49242d9cc4a37387eb022220fe8765b7ef448a4c",
+        "138c9a952073d744c7e3066e1101fa6b31c0fa1b"
+      ]
+    },
+    {
+      "timestamp": 1796945410,
+      "patchCommit": "938dac0664c8fa93185ccc6b1ac6b284f91198b3",
+      "parent": "3484dcda3381a3932e62da36e08a13cc2fc16911",
+      "bytes": 4705,
+      "patchSha256": "e370746ad1720fbc41df4dc658bf63c2c9c6fe88f28f1cbe4d7964194282e00a",
+      "bases": [
+        "fd705ab4c97ef7a6cc71d569517a66117519ae96",
+        "aa53897c53916351a9259a970749b1060d542a72"
+      ]
+    },
+    {
+      "timestamp": 1796946424,
+      "patchCommit": "8226348065893e62ffbf20678caff2ef78c1938c",
+      "parent": "8d56877a0977803dd9ac32cd3cfa95b9ab4cf91d",
+      "bytes": 593,
+      "patchSha256": "4afda50a04cf57f068e67a7ddf769c87d93ae43bd768babed29c02426dd69638",
+      "bases": [
+        "eaf17c12d7a9b6d626c87f936521fe213e3590da",
+        "ebdcf4e2cb92982a0f62407f91a3be58988a3b1b"
+      ]
+    },
+    {
+      "timestamp": 1796947158,
+      "patchCommit": "ab131c504757ff2fd842ab2bd696cb947d512850",
+      "parent": "8226348065893e62ffbf20678caff2ef78c1938c",
+      "bytes": 5954,
+      "patchSha256": "eb7d72b1a185e1f1e3af62b3ebd00a7b81f35cd014e3b992a26f797f2ef2d4e2",
+      "bases": [
+        "8d56877a0977803dd9ac32cd3cfa95b9ab4cf91d",
+        "aec1609b316b5feda12086166f586ae0a8c842d3"
+      ]
+    },
+    {
+      "timestamp": 1796947235,
+      "patchCommit": "923c6774217caddb185f3a84375db9eacf97320c",
+      "parent": "ab131c504757ff2fd842ab2bd696cb947d512850",
+      "bytes": 4562,
+      "patchSha256": "7ba0be453e630b95e2ccab9493df9fedd6fa8ec19040406f3b4a5a8c9b6943df",
+      "bases": [
+        "8226348065893e62ffbf20678caff2ef78c1938c",
+        "2c8e1d3bed0d005554a0a4d0910c9a3999d13234"
+      ]
+    },
+    {
+      "timestamp": 1796947448,
+      "patchCommit": "08ae8d41522d1244cf76f986e5ec553b4340e0a6",
+      "parent": "432b657cfc7d5afef838ff8e6e68e219768d223a",
+      "bytes": 5306,
+      "patchSha256": "02a9677dbd983818f8ce323215f6f954289f0b9a1191244cc45d97d02808f321",
+      "bases": [
+        "923c6774217caddb185f3a84375db9eacf97320c",
+        "fd705ab4c97ef7a6cc71d569517a66117519ae96"
+      ]
+    },
+    {
+      "timestamp": 1796947544,
+      "patchCommit": "b530a1886008036aa46cac349096741aa02780b2",
+      "parent": "08ae8d41522d1244cf76f986e5ec553b4340e0a6",
+      "bytes": 3922,
+      "patchSha256": "58cb4a479a2b0ce264a8d2bcc0c5897e67b013e28750ed7f6479a1ef5c8ad0fd",
+      "bases": [
+        "432b657cfc7d5afef838ff8e6e68e219768d223a",
+        "3484dcda3381a3932e62da36e08a13cc2fc16911"
+      ]
+    },
+    {
+      "timestamp": 1796947627,
+      "patchCommit": "933044a10cef153b667464fa719c5c089a7bdde9",
+      "parent": "b530a1886008036aa46cac349096741aa02780b2",
+      "bytes": 1177,
+      "patchSha256": "8ae6f302a7282809f4b4c437684dba944119b3465061723b4d00cc64ec60054b",
+      "bases": [
+        "08ae8d41522d1244cf76f986e5ec553b4340e0a6",
+        "938dac0664c8fa93185ccc6b1ac6b284f91198b3"
+      ]
+    },
+    {
+      "timestamp": 1796947836,
+      "patchCommit": "668d2b192f36213cf74878e62560307713fc4606",
+      "parent": "933044a10cef153b667464fa719c5c089a7bdde9",
+      "bytes": 4824,
+      "patchSha256": "179a0660fe89d0ba4e77671fdc9f91ca1f2f3bc9fb4b1489e208670b50d38294",
+      "bases": [
+        "b530a1886008036aa46cac349096741aa02780b2",
+        "eaf17c12d7a9b6d626c87f936521fe213e3590da"
+      ]
+    },
+    {
+      "timestamp": 1796948008,
+      "patchCommit": "9b9fc97a4573611b470ad3da974cff435ebcd861",
+      "parent": "668d2b192f36213cf74878e62560307713fc4606",
+      "bytes": 1736,
+      "patchSha256": "3a9355eb68665337b0870aee9dd60b7317f235bcee90241ddc855e447ec9ce14",
+      "bases": [
+        "933044a10cef153b667464fa719c5c089a7bdde9",
+        "8d56877a0977803dd9ac32cd3cfa95b9ab4cf91d"
+      ]
+    },
+    {
+      "timestamp": 1796948667,
+      "patchCommit": "4470232145eaca721d0d0e9cd8bb616902edfa1f",
+      "parent": "ad2b1ffa7a0581924b2d6029c9f29a60c094da6e",
+      "bytes": 4244,
+      "patchSha256": "a98c72c68a159ec465fc4c4f7a6afc9456d21bb4cbeae43262a92ab09185744f",
+      "bases": [
+        "0141bf3ffa68ea36b3e79250ae399a08b5c5bd05",
+        "138c9a952073d744c7e3066e1101fa6b31c0fa1b"
+      ]
+    },
+    {
+      "timestamp": 1796948841,
+      "patchCommit": "fd3f5c0dafb95a6c69e5e93d006b36895002cc87",
+      "parent": "4470232145eaca721d0d0e9cd8bb616902edfa1f",
+      "bytes": 5514,
+      "patchSha256": "2fba80143819e470bb61fe632e460f263ae36b03a3a1fc4137d570be4b893ffb",
+      "bases": [
+        "ad2b1ffa7a0581924b2d6029c9f29a60c094da6e",
+        "aa53897c53916351a9259a970749b1060d542a72"
+      ]
+    },
+    {
+      "timestamp": 1796950641,
+      "patchCommit": "e216b10c63d9a46dfc91e0895a515f652ef2343a",
+      "parent": "fd3f5c0dafb95a6c69e5e93d006b36895002cc87",
+      "bytes": 5125,
+      "patchSha256": "47e083ed727bb928010055b20af799b87f15cc5d6f8c26df7123f95c808dbe05",
+      "bases": [
+        "4470232145eaca721d0d0e9cd8bb616902edfa1f",
+        "2621959259f4835f0d717193393acceb41dfb5a8"
+      ]
+    },
+    {
+      "timestamp": 1796950738,
+      "patchCommit": "3f03c5fd132744c3b22473e005e5a9661c88632c",
+      "parent": "e216b10c63d9a46dfc91e0895a515f652ef2343a",
+      "bytes": 4336,
+      "patchSha256": "15ac87248b9180de3f6c0ba09195bb28c53aee9e966aa093e2d15906000ddc69",
+      "bases": [
+        "fd3f5c0dafb95a6c69e5e93d006b36895002cc87",
+        "edeb062795e20353520e09c8edbb0a172c32cc6b"
+      ]
+    },
+    {
+      "timestamp": 1796951703,
+      "patchCommit": "48768fd45fc9f6d664d9de41e347735abe0cc83a",
+      "parent": "e4dbddab7348deb8644668216faa79789f920836",
+      "bytes": 2952,
+      "patchSha256": "f35bebc9658e2343c6777615fe59df102d262f6950252ae34fe6b2f072b4891b",
+      "bases": [
+        "98918731f65f3081cf4f517ad0a9a46f14cfa050",
+        "d4cc222cc57f7233f2df20b32bfaa365d9876bc7"
+      ]
+    },
+    {
+      "timestamp": 1796951754,
+      "patchCommit": "b7f09110dcdcb90a0743dc1c6e890d89a0469220",
+      "parent": "48768fd45fc9f6d664d9de41e347735abe0cc83a",
+      "bytes": 8304,
+      "patchSha256": "6b9221deab79b761be503d2ab0a4431dd21f57517cc0d22d175da8840df8b07b",
+      "bases": [
+        "e4dbddab7348deb8644668216faa79789f920836",
+        "0141bf3ffa68ea36b3e79250ae399a08b5c5bd05"
+      ]
+    },
+    {
+      "timestamp": 1796951828,
+      "patchCommit": "29c3800586f27919bcc60c0fb40269243783d4d3",
+      "parent": "b7f09110dcdcb90a0743dc1c6e890d89a0469220",
+      "bytes": 6614,
+      "patchSha256": "1de8e6fddee9eff527b1998f3346f07d6346ce7c49ff6956b363e0ea67e9dcae",
+      "bases": [
+        "48768fd45fc9f6d664d9de41e347735abe0cc83a",
+        "ad2b1ffa7a0581924b2d6029c9f29a60c094da6e"
+      ]
+    },
+    {
+      "timestamp": 1796952266,
+      "patchCommit": "db5a3feabca104e9eaafca15c9c1f2988744a0a1",
+      "parent": "29c3800586f27919bcc60c0fb40269243783d4d3",
+      "bytes": 8449,
+      "patchSha256": "b3a019d9877b932355f0fe8a285c0fee07ec13ca307d076d6b155d1eecd89030",
+      "bases": [
+        "b7f09110dcdcb90a0743dc1c6e890d89a0469220",
+        "4470232145eaca721d0d0e9cd8bb616902edfa1f"
+      ]
+    },
+    {
+      "timestamp": 1796952323,
+      "patchCommit": "e800579aed031cc398a12bb8acc323af421c8504",
+      "parent": "db5a3feabca104e9eaafca15c9c1f2988744a0a1",
+      "bytes": 2531,
+      "patchSha256": "82b789d184544b8070f3490c7096c0adbfcab98fafc1d1004821e82f6eb6d37e",
+      "bases": [
+        "29c3800586f27919bcc60c0fb40269243783d4d3",
+        "fd3f5c0dafb95a6c69e5e93d006b36895002cc87"
+      ]
+    },
+    {
+      "timestamp": 1796955850,
+      "patchCommit": "cf44101bc92519a8f2357c7ab419f1d4239e397f",
+      "parent": "e800579aed031cc398a12bb8acc323af421c8504",
+      "bytes": 6458,
+      "patchSha256": "2853859700e33adcf6bd38c1fa28c270a1d0ec3317ec2f91f8eaf05941fcab74",
+      "bases": [
+        "db5a3feabca104e9eaafca15c9c1f2988744a0a1",
+        "e216b10c63d9a46dfc91e0895a515f652ef2343a"
+      ]
+    },
+    {
+      "timestamp": 1796956374,
+      "patchCommit": "9b9d75c84eafdc3116dac1f3d0a0d23748e697e8",
+      "parent": "574bb4f5fd49a2099fb79807957f2ea1d7745fe1",
+      "bytes": 8343,
+      "patchSha256": "0aed383f59034e7302a70e6846a1db26607f6edb85cc76635bf783a86fa21652",
+      "bases": [
+        "cf44101bc92519a8f2357c7ab419f1d4239e397f",
+        "98918731f65f3081cf4f517ad0a9a46f14cfa050"
+      ]
+    },
+    {
+      "timestamp": 1796956430,
+      "patchCommit": "b5ef2ebe8da29b675f9b3b9f78ea9940c273cb28",
+      "parent": "9b9d75c84eafdc3116dac1f3d0a0d23748e697e8",
+      "bytes": 3201,
+      "patchSha256": "507f6228c9d71517498f36cca8cb5b7790d2247498a14be828d594baa8444e78",
+      "bases": [
+        "574bb4f5fd49a2099fb79807957f2ea1d7745fe1",
+        "e4dbddab7348deb8644668216faa79789f920836"
+      ]
+    },
+    {
+      "timestamp": 1796956579,
+      "patchCommit": "1db6ac24072ba8d6eabb38f9223598b9c76274bb",
+      "parent": "20c57cb5cb3ad5d69412323ec92c66e3951f3f81",
+      "bytes": 6801,
+      "patchSha256": "70aa39e992c411498bc7f68bd901d77185967db45bf8042eb207c23054ab1dd3",
+      "bases": [
+        "b5ef2ebe8da29b675f9b3b9f78ea9940c273cb28",
+        "b7f09110dcdcb90a0743dc1c6e890d89a0469220"
+      ]
+    },
+    {
+      "timestamp": 1796956769,
+      "patchCommit": "fa345e79b035596cefb07e7848501c4503c3e2f7",
+      "parent": "1db6ac24072ba8d6eabb38f9223598b9c76274bb",
+      "bytes": 3175,
+      "patchSha256": "27588b0029e638d0c6c8d8c9091d250ef61d33cd10c3b29e029095e71f15e633",
+      "bases": [
+        "20c57cb5cb3ad5d69412323ec92c66e3951f3f81",
+        "29c3800586f27919bcc60c0fb40269243783d4d3"
+      ]
+    },
+    {
+      "timestamp": 1796956896,
+      "patchCommit": "0a590378a56d5b2bb383d46d5a35ded9be18a441",
+      "parent": "fa345e79b035596cefb07e7848501c4503c3e2f7",
+      "bytes": 15121,
+      "patchSha256": "e262f6ea70eaab61700716489d72210b92d1392382f63c585a976c57d6f58726",
+      "bases": [
+        "1db6ac24072ba8d6eabb38f9223598b9c76274bb",
+        "db5a3feabca104e9eaafca15c9c1f2988744a0a1"
+      ]
+    },
+    {
+      "timestamp": 1796957218,
+      "patchCommit": "dcec12ea92e90afb09e30e689ca3a5b1196bda3e",
+      "parent": "af5fbc6e19304c158891940e27b0c4e6a4ab8de6",
+      "bytes": 3408,
+      "patchSha256": "f19c8ebd455aa35db068d67534857387f1151c552a2da995f637465e73a10324",
+      "bases": [
+        "edb7a3848da540869320d887b250d209f19cf6dd",
+        "8c76a540731ab1b7152bcc1ad7b413d1e205a47b"
+      ]
+    },
+    {
+      "timestamp": 1796957404,
+      "patchCommit": "796a963cd3960b90bb87ba6c89c30648c1acba4b",
+      "parent": "d5899a182f50cccf229e5aba2845204f255cc026",
+      "bytes": 4414,
+      "patchSha256": "50a1e8c615a967c54fc28b9e8ecd5c32c8f3056fdd21aa27af23ffc589512735",
+      "bases": [
+        "02ff834f91ea1cb206b19bfc3aea1fc5bb75c60b",
+        "574bb4f5fd49a2099fb79807957f2ea1d7745fe1"
+      ]
+    },
+    {
+      "timestamp": 1796957423,
+      "patchCommit": "32d670235dd4553651f8252916159f44aad201af",
+      "parent": "796a963cd3960b90bb87ba6c89c30648c1acba4b",
+      "bytes": 1894,
+      "patchSha256": "d4fb3cf967082b45d6c02a5a7806ea6a05650a6bfb2a90770e73fd396b88d244",
+      "bases": [
+        "d5899a182f50cccf229e5aba2845204f255cc026",
+        "9b9d75c84eafdc3116dac1f3d0a0d23748e697e8"
+      ]
+    },
+    {
+      "timestamp": 1796957499,
+      "patchCommit": "25509412a2867e69eeae9254c23de8d1bcdeee72",
+      "parent": "0f508d721d638411054ad34b09046671bd956146",
+      "bytes": 4400,
+      "patchSha256": "cc45faee1cd9e65ad4d4f4512723675f38c9459d5d7d996a8cb67cdb4152760c",
+      "bases": [
+        "15f3829a3514f7c58b3b3de8f9e327a62f1cde23",
+        "0141bf3ffa68ea36b3e79250ae399a08b5c5bd05"
+      ]
+    },
+    {
+      "timestamp": 1796957546,
+      "patchCommit": "1c1dcca1035abd55d01339f952ef6c30948d9971",
+      "parent": "25509412a2867e69eeae9254c23de8d1bcdeee72",
+      "bytes": 3408,
+      "patchSha256": "2a42230a115c82fbbc07be9540644356ef87e958e4f3efa5d97eeabef6b19ecd",
+      "bases": [
+        "0f508d721d638411054ad34b09046671bd956146",
+        "ad2b1ffa7a0581924b2d6029c9f29a60c094da6e"
+      ]
+    },
+    {
+      "timestamp": 1796957656,
+      "patchCommit": "2c97ecaa1f035ed1d562ba1a72a6e90b69c098c0",
+      "parent": "1c1dcca1035abd55d01339f952ef6c30948d9971",
+      "bytes": 5676,
+      "patchSha256": "c340de0a2c5bb7da1e893b64c867bd473020268ee3d4f75e3be8813fd243e3e0",
+      "bases": [
+        "25509412a2867e69eeae9254c23de8d1bcdeee72",
+        "70da440980a828420997cca64cc233cdd131b229"
+      ]
+    },
+    {
+      "timestamp": 1796959726,
+      "patchCommit": "5f42fcb651e1bfe7655b1cae42298a99acae121b",
+      "parent": "2c97ecaa1f035ed1d562ba1a72a6e90b69c098c0",
+      "bytes": 4471,
+      "patchSha256": "7b42b870144d628ee52c26bceb818b2a9c0fce388b0dbc9d9c412ee331eb84a2",
+      "bases": [
+        "1c1dcca1035abd55d01339f952ef6c30948d9971",
+        "b6f0aa3f510c920fbcdfae7eeea9d5657421c76b"
+      ]
+    },
+    {
+      "timestamp": 1796959771,
+      "patchCommit": "d4a98df17b37933a4a586f609f075a82bf44ab5b",
+      "parent": "5f42fcb651e1bfe7655b1cae42298a99acae121b",
+      "bytes": 3112,
+      "patchSha256": "2bd59f9f1567012b9c7e2d014452a9bd45bbfabf6ea6206f057e0b1f0d41332e",
+      "bases": [
+        "2c97ecaa1f035ed1d562ba1a72a6e90b69c098c0",
+        "edb7a3848da540869320d887b250d209f19cf6dd"
+      ]
+    },
+    {
+      "timestamp": 1796959837,
+      "patchCommit": "3fb11ba6d4ee5c409d90f24981d0395c73bce9e2",
+      "parent": "ca38edf21c05019850c633d0fffd9b09128a5959",
+      "bytes": 1625,
+      "patchSha256": "b7f88b9311f2a509a1753457282417ce748b9b9da1054743df63e29a2d77433f",
+      "bases": [
+        "d4a98df17b37933a4a586f609f075a82bf44ab5b",
+        "dcec12ea92e90afb09e30e689ca3a5b1196bda3e"
+      ]
+    },
+    {
+      "timestamp": 1796960645,
+      "patchCommit": "bc49592f81f03082a3863d17233a801f3bd4d82b",
+      "parent": "4dea6fd2cb2ae98f8e156877cdadc0dd1a9cc31d",
+      "bytes": 3382,
+      "patchSha256": "e275491ee51d1d6f5a19f4dd821d3b4243b62fb4a761082a63674f77dc442da0",
+      "bases": [
+        "af83bccec129eb33918668ecc5ecc6b240236830",
+        "ad2b1ffa7a0581924b2d6029c9f29a60c094da6e"
+      ]
+    },
+    {
+      "timestamp": 1796960727,
+      "patchCommit": "869103ca7c2946ab5049505f4a912d82750e934a",
+      "parent": "bc49592f81f03082a3863d17233a801f3bd4d82b",
+      "bytes": 3336,
+      "patchSha256": "b15b601857aed3cbc40480c597aebe0cedeb23dc7bef8e5a6f9e3a9874f79516",
+      "bases": [
+        "4dea6fd2cb2ae98f8e156877cdadc0dd1a9cc31d",
+        "70da440980a828420997cca64cc233cdd131b229"
+      ]
+    },
+    {
+      "timestamp": 1796966997,
+      "patchCommit": "f48cbddec9ad563a824c046456efd4642b1ee836",
+      "parent": "869103ca7c2946ab5049505f4a912d82750e934a",
+      "bytes": 4405,
+      "patchSha256": "0fe481155c7e168274bdf6de8b5b2533bee0b14a67cc840db06b0d5a1d79325f",
+      "bases": [
+        "bc49592f81f03082a3863d17233a801f3bd4d82b",
+        "b6f0aa3f510c920fbcdfae7eeea9d5657421c76b"
+      ]
+    },
+    {
+      "timestamp": 1796967061,
+      "patchCommit": "f57f32cb8fb7c0e4d91a4253ea8d383c9b29f645",
+      "parent": "f48cbddec9ad563a824c046456efd4642b1ee836",
+      "bytes": 2287,
+      "patchSha256": "c9b320ddbad464f0f038e743d44f4bdf09249613c335daf5d7e356654edd4908",
+      "bases": [
+        "869103ca7c2946ab5049505f4a912d82750e934a",
+        "edb7a3848da540869320d887b250d209f19cf6dd"
+      ]
+    },
+    {
+      "timestamp": 1796967178,
+      "patchCommit": "e05bc58690518a15f9dc207259e5f8188c4163d4",
+      "parent": "f57f32cb8fb7c0e4d91a4253ea8d383c9b29f645",
+      "bytes": 4448,
+      "patchSha256": "9a44a1f27870ad8f80ff5bd2365ef660e3da88ddbd7cc13f00cac038ee6abba9",
+      "bases": [
+        "f48cbddec9ad563a824c046456efd4642b1ee836",
+        "af5fbc6e19304c158891940e27b0c4e6a4ab8de6"
+      ]
+    },
+    {
+      "timestamp": 1796967272,
+      "patchCommit": "df96d0fa2e34478abca76facc739cf8e21ab906b",
+      "parent": "e05bc58690518a15f9dc207259e5f8188c4163d4",
+      "bytes": 3378,
+      "patchSha256": "1f964ed5a57dba5d48dfc4cac797af0fce9383456fb1e6be2302c343bf9be957",
+      "bases": [
+        "f57f32cb8fb7c0e4d91a4253ea8d383c9b29f645",
+        "a6b938e4e2cbc61668e8e9371b5e8c6add3ae5e4"
+      ]
+    },
+    {
+      "timestamp": 1796967328,
+      "patchCommit": "c3164ac7b851eb2430d0c3eb8112ce9b5b89bc12",
+      "parent": "df96d0fa2e34478abca76facc739cf8e21ab906b",
+      "bytes": 9208,
+      "patchSha256": "bb8617872830edfee97077f4516a5754e0266622908e77ee0fcfccd8615ea315",
+      "bases": [
+        "e05bc58690518a15f9dc207259e5f8188c4163d4",
+        "c44c21937b97f4266e737eb842fe0f61da455beb"
+      ]
+    },
+    {
+      "timestamp": 1796967359,
+      "patchCommit": "1f647d17de53991c8201758223653870dcccaa51",
+      "parent": "c3164ac7b851eb2430d0c3eb8112ce9b5b89bc12",
+      "bytes": 886,
+      "patchSha256": "2c8fe88456321b9475cb4f8c575b61f0a5a65a58577b7ecc5296bfd3d7eaed54",
+      "bases": [
+        "df96d0fa2e34478abca76facc739cf8e21ab906b",
+        "af83bccec129eb33918668ecc5ecc6b240236830"
+      ]
+    },
+    {
+      "timestamp": 1796968192,
+      "patchCommit": "7e179e490302d5ee01befecd7cee45794e8bdc99",
+      "parent": "7dfdc0f1b2500e9a5e9859b11a03599e23838b09",
+      "bytes": 3390,
+      "patchSha256": "dbaff139ebec6ee4559173da6663608db3cad2bee83821311c730ab18d9df475",
+      "bases": [
+        "937e11c5547e0cd18238db480acb66a92af82c97",
+        "b6f0aa3f510c920fbcdfae7eeea9d5657421c76b"
+      ]
+    },
+    {
+      "timestamp": 1796968260,
+      "patchCommit": "2154c2ff0407e40cc576317bb2120d0bf13a1cad",
+      "parent": "7e179e490302d5ee01befecd7cee45794e8bdc99",
+      "bytes": 2483,
+      "patchSha256": "9a7792b28004e1ba3559805a0ec0fbda145c1ddcc97310d9580b652c69b0847a",
+      "bases": [
+        "7dfdc0f1b2500e9a5e9859b11a03599e23838b09",
+        "edb7a3848da540869320d887b250d209f19cf6dd"
+      ]
+    },
+    {
+      "timestamp": 1796968405,
+      "patchCommit": "45d07afa8ecde0d6810556eef3659ef349355cfc",
+      "parent": "2154c2ff0407e40cc576317bb2120d0bf13a1cad",
+      "bytes": 9252,
+      "patchSha256": "6f910600e212e0eff06210868bac5d07633bb877a09c7bfdb40a0bd12889195e",
+      "bases": [
+        "7e179e490302d5ee01befecd7cee45794e8bdc99",
+        "af5fbc6e19304c158891940e27b0c4e6a4ab8de6"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "index": 0,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 0,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 1,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 1,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 2,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 2,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 3,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 3,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 4,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 4,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 5,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 5,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 6,
+      "lag": 1,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 6,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 7,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 7,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 8,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 8,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 9,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 9,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 10,
+      "lag": 1,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 10,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 11,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 11,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 12,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 12,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 13,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 13,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 14,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 14,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 15,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 15,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 16,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 16,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 17,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 17,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 18,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 18,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 19,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 19,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 20,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 20,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 21,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 21,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 22,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 22,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 23,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 23,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 24,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 24,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 25,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 25,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 26,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 26,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 27,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 27,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 28,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 28,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 29,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 29,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 30,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 30,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 31,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 31,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 32,
+      "lag": 1,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 32,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 33,
+      "lag": 1,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 33,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 34,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 34,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 35,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 35,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 36,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 36,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 37,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 37,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 38,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 38,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 39,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 39,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 40,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 40,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 41,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 41,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 42,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 42,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 43,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 43,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 44,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 44,
+      "lag": 8,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 45,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 45,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 46,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 46,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 47,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 47,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 48,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 48,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 49,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 49,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 50,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 50,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 51,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 51,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 52,
+      "lag": 1,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 52,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 53,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 53,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 54,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 54,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 55,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 55,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 56,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 56,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 57,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 57,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 58,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 58,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 59,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 59,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 60,
+      "lag": 1,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 60,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 61,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 61,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 62,
+      "lag": 1,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 62,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 63,
+      "lag": 1,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 63,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 64,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 64,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 65,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 65,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 66,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 66,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 67,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 67,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 68,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 68,
+      "lag": 8,
+      "bits": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "index": 69,
+      "lag": 1,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 69,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 70,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 70,
+      "lag": 8,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 71,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 71,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 72,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 72,
+      "lag": 8,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 73,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 73,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 74,
+      "lag": 1,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 74,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 75,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 75,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 76,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 76,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 77,
+      "lag": 1,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 77,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 78,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 78,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "index": 79,
+      "lag": 1,
+      "bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 79,
+      "lag": 8,
+      "bits": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "repairs": [],
+  "scores": {
+    "archiveEvidenceDigest": "34dac2434a266ca41a067c9b306fae7db6a1ed27a30cbe76823277123dc61fcb",
+    "gitPhysicalCalls": 480,
+    "archivePhysicalCalls": 4608,
+    "groups": [
+      {
+        "tool": "git-lag-1",
+        "history": 40,
+        "held": 40,
+        "heldContexts": 2,
+        "folds": [
+          {
+            "context": [
+              0,
+              0
+            ],
+            "pastRemoved": 36,
+            "pastRemaining": 4,
+            "held": 33,
+            "strictFailures": 0,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.9,
+              "pairBackoff": 0.34707286025151396
+            },
+            "squaredLoss": {
+              "uniform": 8.25,
+              "pooled": 26.73,
+              "pairBackoff": 3.975165820664509
+            },
+            "pairFitSteps": 14,
+            "pairFitMaxError": 1.7474910407599964e-13
+          },
+          {
+            "context": [
+              0,
+              1
+            ],
+            "pastRemoved": 0,
+            "pastRemaining": 40,
+            "held": 0,
+            "strictFailures": 0,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.10975609756097561,
+              "pairBackoff": 0.33531198892162595
+            },
+            "squaredLoss": {
+              "uniform": 0.0,
+              "pooled": 0.0,
+              "pairBackoff": 0.0
+            },
+            "pairFitSteps": 24,
+            "pairFitMaxError": 7.962554227081142e-13
+          },
+          {
+            "context": [
+              1,
+              0
+            ],
+            "pastRemoved": 0,
+            "pastRemaining": 40,
+            "held": 0,
+            "strictFailures": 0,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.10975609756097561,
+              "pairBackoff": 0.33531198891076586
+            },
+            "squaredLoss": {
+              "uniform": 0.0,
+              "pooled": 0.0,
+              "pairBackoff": 0.0
+            },
+            "pairFitSteps": 24,
+            "pairFitMaxError": 7.962554227081142e-13
+          },
+          {
+            "context": [
+              1,
+              1
+            ],
+            "pastRemoved": 4,
+            "pastRemaining": 36,
+            "held": 7,
+            "strictFailures": 7,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.013513513513513514,
+              "pairBackoff": 0.7821786291189285
+            },
+            "squaredLoss": {
+              "uniform": 1.75,
+              "pooled": 6.812089116143171,
+              "pairBackoff": 0.332123047287565
+            },
+            "pairFitSteps": 22,
+            "pairFitMaxError": 8.381073612895307e-13
+          }
+        ],
+        "brier": {
+          "uniform": 0.25,
+          "pooled": 0.8385522279035793,
+          "pairBackoff": 0.10768222169880184
+        },
+        "gainAgainstUniform": 0.14231777830119816,
+        "gapToPooled": -0.7308700062047775,
+        "keep": true
+      },
+      {
+        "tool": "git-lag-8",
+        "history": 40,
+        "held": 40,
+        "heldContexts": 3,
+        "folds": [
+          {
+            "context": [
+              0,
+              0
+            ],
+            "pastRemoved": 0,
+            "pastRemaining": 40,
+            "held": 3,
+            "strictFailures": 0,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.9878048780487805,
+              "pairBackoff": 0.21232807265083647
+            },
+            "squaredLoss": {
+              "uniform": 0.75,
+              "pooled": 2.927275431290898,
+              "pairBackoff": 0.1352496313068567
+            },
+            "pairFitSteps": 23,
+            "pairFitMaxError": 5.042320727621785e-13
+          },
+          {
+            "context": [
+              0,
+              1
+            ],
+            "pastRemoved": 0,
+            "pastRemaining": 40,
+            "held": 0,
+            "strictFailures": 0,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.9878048780487805,
+              "pairBackoff": 0.7876719273352448
+            },
+            "squaredLoss": {
+              "uniform": 0.0,
+              "pooled": 0.0,
+              "pairBackoff": 0.0
+            },
+            "pairFitSteps": 23,
+            "pairFitMaxError": 5.042320727621785e-13
+          },
+          {
+            "context": [
+              1,
+              0
+            ],
+            "pastRemoved": 0,
+            "pastRemaining": 40,
+            "held": 1,
+            "strictFailures": 1,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.9878048780487805,
+              "pairBackoff": 0.7876719273412767
+            },
+            "squaredLoss": {
+              "uniform": 0.25,
+              "pooled": 0.00014872099940511625,
+              "pairBackoff": 0.0450832104389681
+            },
+            "pairFitSteps": 23,
+            "pairFitMaxError": 5.042320727621785e-13
+          },
+          {
+            "context": [
+              1,
+              1
+            ],
+            "pastRemoved": 40,
+            "pastRemaining": 0,
+            "held": 36,
+            "strictFailures": 36,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.5,
+              "pairBackoff": 0.5
+            },
+            "squaredLoss": {
+              "uniform": 9.0,
+              "pooled": 9.0,
+              "pairBackoff": 9.0
+            },
+            "pairFitSteps": 1,
+            "pairFitMaxError": 0.0
+          }
+        ],
+        "brier": {
+          "uniform": 0.25,
+          "pooled": 0.29818560380725756,
+          "pairBackoff": 0.22950832104364563
+        },
+        "gainAgainstUniform": 0.02049167895635437,
+        "gapToPooled": -0.06867728276361193,
+        "keep": true
+      },
+      {
+        "tool": "zip",
+        "history": 256,
+        "held": 512,
+        "heldContexts": 4,
+        "folds": [
+          {
+            "context": [
+              0,
+              0
+            ],
+            "pastRemoved": 97,
+            "pastRemaining": 159,
+            "held": 184,
+            "strictFailures": 88,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.340625,
+              "pairBackoff": 0.9645793648107154
+            },
+            "squaredLoss": {
+              "uniform": 46.0,
+              "pooled": 49.398671875000005,
+              "pairBackoff": 89.43008838074444
+            },
+            "pairFitSteps": 32,
+            "pairFitMaxError": 6.824540932370837e-13
+          },
+          {
+            "context": [
+              0,
+              1
+            ],
+            "pastRemoved": 40,
+            "pastRemaining": 216,
+            "held": 115,
+            "strictFailures": 115,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.2465437788018433,
+              "pairBackoff": 0.47185241109007
+            },
+            "squaredLoss": {
+              "uniform": 28.75,
+              "pooled": 65.28507188515364,
+              "pairBackoff": 32.07808570220784
+            },
+            "pairFitSteps": 18,
+            "pairFitMaxError": 5.823674875671259e-13
+          },
+          {
+            "context": [
+              1,
+              0
+            ],
+            "pastRemoved": 82,
+            "pastRemaining": 174,
+            "held": 136,
+            "strictFailures": 24,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.4828571428571429,
+              "pairBackoff": 0.00320930943162479
+            },
+            "squaredLoss": {
+              "uniform": 34.0,
+              "pooled": 32.531395918367345,
+              "pairBackoff": 23.847353901997806
+            },
+            "pairFitSteps": 319,
+            "pairFitMaxError": 9.395262345890387e-13
+          },
+          {
+            "context": [
+              1,
+              1
+            ],
+            "pastRemoved": 37,
+            "pastRemaining": 219,
+            "held": 77,
+            "strictFailures": 13,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.4022727272727273,
+              "pairBackoff": 0.8900369216260677
+            },
+            "squaredLoss": {
+              "uniform": 19.25,
+              "pooled": 15.001306818181819,
+              "pairBackoff": 50.85580062075798
+            },
+            "pairFitSteps": 12,
+            "pairFitMaxError": 1.7907897387203775e-13
+          }
+        ],
+        "brier": {
+          "uniform": 0.25,
+          "pooled": 0.3168289970638727,
+          "pairBackoff": 0.38322525118302353
+        },
+        "gainAgainstUniform": -0.13322525118302353,
+        "gapToPooled": 0.06639625411915084,
+        "keep": false
+      },
+      {
+        "tool": "tar",
+        "history": 256,
+        "held": 512,
+        "heldContexts": 4,
+        "folds": [
+          {
+            "context": [
+              0,
+              0
+            ],
+            "pastRemoved": 85,
+            "pastRemaining": 171,
+            "held": 184,
+            "strictFailures": 87,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.48546511627906974,
+              "pairBackoff": 0.9828464544490843
+            },
+            "squaredLoss": {
+              "uniform": 46.0,
+              "pooled": 45.893523526230396,
+              "pairBackoff": 93.72635308211633
+            },
+            "pairFitSteps": 28,
+            "pairFitMaxError": 7.259193246511586e-13
+          },
+          {
+            "context": [
+              0,
+              1
+            ],
+            "pastRemoved": 66,
+            "pastRemaining": 190,
+            "held": 118,
+            "strictFailures": 118,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.31151832460732987,
+              "pairBackoff": 0.5008727926911609
+            },
+            "squaredLoss": {
+              "uniform": 29.5,
+              "pooled": 55.93282804747677,
+              "pairBackoff": 29.39710035095866
+            },
+            "pairFitSteps": 18,
+            "pairFitMaxError": 4.143352327901084e-13
+          },
+          {
+            "context": [
+              1,
+              0
+            ],
+            "pastRemoved": 62,
+            "pastRemaining": 194,
+            "held": 126,
+            "strictFailures": 16,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.5923076923076923,
+              "pairBackoff": 0.0033421385796885703
+            },
+            "squaredLoss": {
+              "uniform": 31.5,
+              "pooled": 41.2505325443787,
+              "pairBackoff": 15.894458971625982
+            },
+            "pairFitSteps": 348,
+            "pairFitMaxError": 9.50878265015831e-13
+          },
+          {
+            "context": [
+              1,
+              1
+            ],
+            "pastRemoved": 43,
+            "pastRemaining": 213,
+            "held": 84,
+            "strictFailures": 11,
+            "forecasts": {
+              "uniform": 0.5,
+              "pooled": 0.5537383177570093,
+              "pairBackoff": 0.9312211134774068
+            },
+            "squaredLoss": {
+              "uniform": 21.0,
+              "pooled": 24.574351471744254,
+              "pairBackoff": 63.35564752712956
+            },
+            "pairFitSteps": 12,
+            "pairFitMaxError": 4.026778910315443e-13
+          }
+        ],
+        "brier": {
+          "uniform": 0.25,
+          "pooled": 0.32744381951138696,
+          "pairBackoff": 0.3952608592418565
+        },
+        "gainAgainstUniform": -0.1452608592418565,
+        "gapToPooled": 0.06781703973046954,
+        "keep": false
+      }
+    ],
+    "keep": false
+  },
+  "source": "e655fb7906f118ae6dc788df62c4cac36fb9fe24",
+  "replication": {
+    "platform": "Linux aarch64 (GB10)",
+    "git": "git version 2.43.0",
+    "artifactDigest": "843d1caa0406fe6968f1344b61f13b94c0873d3c75ef4a65e51344fc87578b54"
+  }
+}

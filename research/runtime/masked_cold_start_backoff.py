@@ -5,7 +5,7 @@ from math import fsum
 from pathlib import Path
 import signal
 
-from archive_triple_forecast import CELLS, CONTEXTS, HELD, HISTORY, TOOLS, collect, conditional, pair_only
+from archive_triple_forecast import CELLS, CONTEXTS, HELD, HISTORY, TOOLS, canonical, collect, conditional, pair_only
 from git_patch_triple_forecast import LAGS, SNAPSHOT, observe, verify_transcript
 from zero_support_pair_backoff import predict
 
@@ -83,6 +83,10 @@ if __name__ == "__main__":
         result = json.loads(args.verify.read_bytes())
         assert all(result[key] == value for key, value in identity.items())
         assert result["scores"] == evaluate(result, [json.loads(source) for source in predecessors])
+        twin = result["replication"]
+        assert twin["platform"] == "Linux aarch64 (GB10)" and twin["git"] != result["git"]
+        evidence = {key: result[key] for key in ("patches", "rows", "repairs", "scores")}
+        assert twin["artifactDigest"] == sha256(canonical(evidence)).hexdigest()
     else:
         record = {**identity, **observe(project, offset=OFFSET, limit=GIT_HISTORY + GIT_HELD, repair_indices=())}
         print(json.dumps({**record, "scores": evaluate(record, [json.loads(source) for source in predecessors])}, indent=2))
