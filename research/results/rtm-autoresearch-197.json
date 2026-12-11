@@ -1,0 +1,57 @@
+{
+  "run": 197,
+  "model": {
+    "checkpoint": "Qwen/Qwen3.5-0.8B-Base",
+    "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "device": "cpu"
+  },
+  "tools": {
+    "http-api": {
+      "nativeProtocol": null,
+      "observations": 126,
+      "interventions": 1,
+      "finalRevision": 5,
+      "relation": {
+        "operation": "and",
+        "fields": [
+          "field1",
+          "field5"
+        ]
+      },
+      "probability": 0.8739941737248035,
+      "exactRepair": true
+    },
+    "mcp-stdio": {
+      "nativeProtocol": "2026-07-28",
+      "observations": 119,
+      "interventions": 1,
+      "finalRevision": 5,
+      "relation": {
+        "operation": "and",
+        "fields": [
+          "field0",
+          "field1"
+        ]
+      },
+      "probability": 0.13350519149392454,
+      "exactRepair": true
+    },
+    "flask-wsgi": {
+      "nativeProtocol": null,
+      "observations": 105,
+      "interventions": 1,
+      "finalRevision": 5,
+      "relation": {
+        "operation": "and",
+        "fields": [
+          "field0",
+          "field2"
+        ]
+      },
+      "probability": 0.13350519149392454,
+      "exactRepair": true
+    }
+  },
+  "ledgerAudit": true,
+  "source": "7a39be6"
+}
