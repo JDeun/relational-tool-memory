@@ -131,14 +131,19 @@ def restored(weights):
     return head
 
 
+def consistent_hypotheses(observed):
+    size = len(observed[0][0])
+    rules = [("one", (i,)) for i in range(size)] + [(op, pair) for op in OPS for pair in combinations(range(size), 2)]
+    return [rule for rule in rules if compatible(rule, observed)]
+
+
 def holdout():
-    full = [("one", (i,)) for i in range(7)] + [(op, pair) for op in OPS for pair in combinations(range(7), 2)]
     for tool, op, episode in product(TOOLS, (*OPS, "parity3"), range(12)):
         name = f"{tool}/{op}/{episode}"
         rng = Random(f"rtm/182/held/{name}")
         observed, truths, blocked = table(7, 2 + episode % 3, op, rng,
                                           lambda rule, bits: observe(tool, rule, bits))
-        fits = [rule for rule in full if compatible(rule, observed)]
+        fits = consistent_hypotheses(observed)
         assert fits == ([] if op == "parity3" else truths)
         yield name, tool, observed, truths, blocked, fits
 
