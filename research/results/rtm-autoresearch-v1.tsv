@@ -152,3 +152,4 @@ run	commit	task	brier	candidate_limit	status	description
 179	c0b1ab0	bounded_relation_and_causal_probe_pilot		120	discard	Frozen Qwen chooses the correct relation and identifies the hidden cause in 8 of 24 cases; exact table rule identifies all 24
 180	472d789	structured_causal_hypothesis_generation		600	discard	Gemma emits no observation-consistent formula across the twelve identifiable tables; the finite grammar control resolves all 36 identifiable worlds within two checks
 181	d65a1a3	causal_alias_transfer		600	discard	Alias closure improves Gemma from 0 to 8 of 48 versus threshold 44; finite grammar resolves all 48 with 52 required abstentions and exact correction
+182	df45481	learned_relational_candidate_proposals		180	keep	The trained neural proposal head covers 72 of 72 held tables and resolves 216 of 216 worlds with 240 abstentions; random initialization resolves 57
