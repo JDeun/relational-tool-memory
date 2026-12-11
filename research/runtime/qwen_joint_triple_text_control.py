@@ -33,6 +33,10 @@ ARMS = ("addressed", "textFrozen", "textLoRA")
 TEXT = ARMS[1:]
 
 
+def arm_names(run):
+    return (*ARMS[:2], "textDoRA") if run == "163" else ARMS
+
+
 def prompt(question, p, *, fixed=False):
     ratio = Fraction(p).limit_denominator(40)
     assert abs(float(ratio) - p) <= 1e-12
@@ -85,14 +89,17 @@ def measure(checkpoint, weights, device, evidence, support, identity, fit_receip
     targets = torch.stack((1 - expected, expected), dim=1)
     assert len(training) == 336 and len(training) // BATCH == 56
     run = identity["run"]
-    fixed = run == "161"
+    arms = arm_names(run)
+    fixed = run in ("161", "163")
+    use_dora = run == "163"
 
     def progress(steps):
         print(f"{run}: {steps}/56 LoRA updates at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
 
-    print(f"{run}: fitting matched text LoRA on {device.type}", file=sys.stderr, flush=True)
+    print(f"{run}: fitting matched {arms[2]} on {device.type}", file=sys.stderr, flush=True)
     merged, fit = train_lora(model, projection, tokenizer, ids, features, targets,
-                             render=partial(render_training, fixed=fixed), token_cap=TRAIN_TOKEN_CAP, progress=progress)
+                             render=partial(render_training, fixed=fixed), token_cap=TRAIN_TOKEN_CAP,
+                             progress=progress, use_dora=use_dora)
     training_done = monotonic()
     receipt = {}
     if fit_receipt:
@@ -101,7 +108,7 @@ def measure(checkpoint, weights, device, evidence, support, identity, fit_receip
         payload = buffer.getvalue()
         publish(fit_receipt, payload)
         receipt = {"fitReceiptSha256": sha256(payload).hexdigest()}
-    print(f"{run}: text LoRA fit completed at {training_done - started:.1f}s", file=sys.stderr, flush=True)
+    print(f"{run}: {arms[2]} fit completed at {training_done - started:.1f}s", file=sys.stderr, flush=True)
     points = point_sets(evidence)
 
     @torch.no_grad()
@@ -127,8 +134,8 @@ def measure(checkpoint, weights, device, evidence, support, identity, fit_receip
     try:
         for question in QUESTIONS:
             report = {}
-            for arm, by_a in zip(ARMS, points, strict=True):
-                projection.weight = merged if arm == "textLoRA" else original
+            for arm, by_a in zip(arms, points, strict=True):
+                projection.weight = merged if arm == arms[2] else original
                 report[arm] = [read(arm, pairs, question.replace("{a}", str(a))) for a, pairs in enumerate(by_a)]
             reports.append(report)
             print(f"{run}: wording {len(reports)} completed at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
@@ -145,9 +152,9 @@ def measure(checkpoint, weights, device, evidence, support, identity, fit_receip
             "evaluationStageSeconds": seconds - (training_done - started), "fit": fit, "reports": reports, **receipt}
 
 
-def calibrators(report, original, points):
+def calibrators(report, original, points, arms):
     tables = {arm: [dict(zip(keys, observations, strict=True)) for keys, observations in
-                    zip(by_a, report[arm], strict=True)] for arm, by_a in zip(ARMS, points, strict=True)}
+                    zip(by_a, report[arm], strict=True)] for arm, by_a in zip(arms, points, strict=True)}
     assert all(isfinite(odds) and isinstance(tokens, int) and tokens > 0 for by_a in tables.values()
                for table in by_a for odds, tokens in table.values())
     _, addressed_slopes = decoder_for(original)
@@ -155,7 +162,7 @@ def calibrators(report, original, points):
                              for values in original["oddsByLeft"]]}
     slopes = {"addressed": addressed_slopes}
     targets = torch.tensor([p for p in CALIBRATION for _ in (0, 1)], dtype=torch.float64)
-    for arm in TEXT:
+    for arm in arms[1:]:
         anchors[arm] = [[table[b, 0.5][0] for b in (0, 1)] for table in tables[arm]]
         slopes[arm] = [scales([table[b, p][0] for p in CALIBRATION for b in (0, 1)], targets, neutral)["byCue"]
                        for table, neutral in zip(tables[arm], anchors[arm], strict=True)]
@@ -167,7 +174,7 @@ def calibrators(report, original, points):
     return decode, slopes
 
 
-def score(record, evidence, calibrated):
+def score(record, evidence, calibrated, lora_control=None):
     assert (record["model"], record["revision"], record["files"], record["precision"], record["transformers"]) == (
         MODEL, REVISION, FILES, "float32", "5.14.0")
     device = record["device"]
@@ -177,36 +184,47 @@ def score(record, evidence, calibrated):
         assert record["gpu"] == "NVIDIA GB10"
     else:
         assert (record["system"], record["architecture"]) == ("Darwin", "arm64")
+    arms = arm_names(record["run"])
     fit = record["fit"]
-    assert fit["parameters"] == 64512 and fit["rank"] == 21
+    expected = 65536 if record["run"] == "163" else 64512
+    assert fit["parameters"] == expected and fit["rank"] == 21
+    if record["run"] == "163":
+        assert fit["magnitudeParameters"] == 1024 and lora_control is not None
     assert len(fit["trainLoss"]) == 56 and all(isfinite(loss) and loss >= 0 for loss in fit["trainLoss"])
     assert 0 < fit["inputTokens"] <= fit["paddedTokens"] <= TRAIN_TOKEN_CAP
     assert 0 <= fit["mergedMaxLogOddsError"] <= 2e-4
 
     points, groups = point_sets(evidence), []
+    lora_groups = {(group["tool"], group["wording"]): group for group in lora_control["scores"]["groups"]} if lora_control else {}
     for question, report, original in zip(QUESTIONS, record["reports"], calibrated["reports"], strict=True):
-        decode, slopes = calibrators(report, original, points)
+        decode, slopes = calibrators(report, original, points, arms)
         for tool in TOOLS:
             rows = [row for row in evidence["rows"] if row["tool"] == tool]
             entries = []
             for row in rows:
                 for index, (a, b) in enumerate(CONTEXTS):
                     p = [row[state]["forecast"][index] for state in STATES]
-                    results = {arm: [decode(arm, a, b, value) for value in p] for arm in ARMS}
+                    results = {arm: [decode(arm, a, b, value) for value in p] for arm in arms}
                     entries.append((row["support"][index], p[0], results))
             weight = sum(n for n, *_ in entries)
             assert weight == 80
             loss = {arm: fsum(n * 2 * (results[arm][0][0] - p)**2 for n, p, results in entries) / weight
-                    for arm in ARMS}
-            tokens = {arm: fsum(n * results[arm][0][1] for n, _, results in entries) / weight for arm in ARMS}
+                    for arm in arms}
+            tokens = {arm: fsum(n * results[arm][0][1] for n, _, results in entries) / weight for arm in arms}
             restore = {arm: max(abs(results[arm][0][0] - results[arm][2][0]) for _, _, results in entries)
-                       for arm in ARMS}
-            advantage = min(loss[arm] for arm in TEXT) - loss["addressed"]
-            saving = min(1 - tokens["addressed"] / tokens[arm] for arm in TEXT)
+                       for arm in arms}
+            dora = {}
+            if lora_control is not None:
+                prior = lora_groups[tool, question]
+                loss["textLoRA"] = prior["excessBrier"]["textLoRA"]
+                assert prior["weightedInputTokens"]["textLoRA"] == tokens["textDoRA"]
+                dora = {"DoRABrierGainVsLoRA": loss["textLoRA"] - loss["textDoRA"]}
+            advantage = min(value for arm, value in loss.items() if arm != "addressed") - loss["addressed"]
+            saving = min(1 - tokens["addressed"] / tokens[arm] for arm in arms[1:])
             keep = loss["addressed"] <= 0.02 and advantage >= -0.002 and restore["addressed"] <= 1e-6 and saving >= 0.25
             groups.append({"tool": tool, "wording": question, "calibrationSlopes": slopes, "excessBrier": loss,
                            "advantageVsBestText": advantage, "weightedInputTokens": tokens,
-                           "minimumTokenSaving": saving, "restoreError": restore, "keep": keep})
+                           "minimumTokenSaving": saving, "restoreError": restore, "keep": keep, **dora})
     return {"groups": groups, "keep": len(groups) == 4 and all(row["keep"] for row in groups)}
 
 
@@ -217,7 +235,7 @@ def main():
     action.add_argument("--verify", type=Path)
     parser.add_argument("--parent-receipts", type=Path)
     parser.add_argument("--cpu-control", action="store_true")
-    parser.add_argument("--run", choices=("159", "160", "161"), default="159")
+    parser.add_argument("--run", choices=("159", "160", "161", "163"), default="159")
     parser.add_argument("--fit-receipt", type=Path)
     args = parser.parse_args()
     evidence = observe()
@@ -241,6 +259,13 @@ def main():
         reduced = json.loads(control)
         assert reduced["run"] == "160" and all(reduced[key] == value for key, value in identity.items() if key != "run")
         identity.update(textDenominator=FIXED_DENOMINATOR, reducedFractionArtifactDigest=sha256(control).hexdigest())
+    lora = None
+    if args.run == "163":
+        control = (RESULTS / "rtm-autoresearch-161.json").read_bytes()
+        lora = json.loads(control)
+        assert lora["run"] == "161" and all(lora[key] == value for key, value in identity.items() if key != "run")
+        assert lora["textDenominator"] == FIXED_DENOMINATOR
+        identity.update(textDenominator=FIXED_DENOMINATOR, loraArtifactDigest=sha256(control).hexdigest())
     if args.verify:
         record = json.loads(args.verify.read_text())
         assert all(record[key] == value for key, value in identity.items())
@@ -254,7 +279,7 @@ def main():
     else:
         if not args.parent_receipts:
             parser.error("--checkpoint requires --parent-receipts")
-        if args.run in ("160", "161") and (not args.cpu_control or not args.fit_receipt):
+        if args.run in ("160", "161", "163") and (not args.cpu_control or not args.fit_receipt):
             parser.error(f"run {args.run} requires --cpu-control and --fit-receipt")
         assert read_receipts(args.parent_receipts, binding) == parent["stages"], "changed parent receipts"
         weights = load_weights(args.parent_receipts, saved_weights)
@@ -262,9 +287,9 @@ def main():
         if device.type == "cuda":
             torch.cuda.init()
         record = {**identity, **measure(args.checkpoint, weights, device, evidence, support, identity, args.fit_receipt)}
-    if args.run in ("160", "161"):
+    if args.run in ("160", "161", "163"):
         assert record["device"] == "cpu" and len(bytes.fromhex(record["fitReceiptSha256"])) == 32
-    scores = score(record, evidence, archived)
+    scores = score(record, evidence, archived, lora)
     if args.run == "161":
         changes = []
         for old, current in zip(reduced["scores"]["groups"], scores["groups"], strict=True):
