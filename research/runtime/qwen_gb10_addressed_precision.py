@@ -26,16 +26,13 @@ LAYER_PATH = f"model.language_model.layers.{AFTER_LAYER}"
 
 
 @torch.no_grad()
-def measure(checkpoint, precision, weights, evidence):
+def read_cohorts(checkpoint, precision, weights, cohorts):
     torch.set_float32_matmul_precision("highest")
     torch.backends.cudnn.allow_tf32 = False
     model, tokenizer, columns, _, hardware = load_backbone(checkpoint, nf4=precision == "nf4")
     bridge = QwenBridge(LAYER_PATH).to(DEVICE).requires_grad_(False)
     bridge.load_state_dict(weights, strict=True)
     assert bridge.projection.dtype == torch.float32
-    points = point_sets(evidence)
-    standards = [(b, p) for p in CALIBRATION for b in (0, 1)]
-
     def read(selected, question):
         odds = []
         for index in range(0, len(selected), INFERENCE_BATCH):
@@ -52,13 +49,18 @@ def measure(checkpoint, precision, weights, evidence):
         return [{"oddsByLeft": [read(selected, wording.replace("{a}", str(a)))
                                 for a, selected in enumerate(points_by_left)]} for wording in QUESTIONS]
 
-    calibration = read_wordings([standards, standards])
-    held = read_wordings(points)
-    repeated = read_wordings(points)
+    reports = {name: read_wordings(points) for name, points in cohorts.items()}
     torch.cuda.synchronize(DEVICE)
-    return {**hardware, "precision": precision, "calibration": calibration, "reports": held, "repeated": repeated,
+    return {**hardware, "precision": precision, **reports,
             "bridgeDtype": str(bridge.projection.dtype), "peakAllocatedBytes": torch.cuda.max_memory_allocated(DEVICE),
             "peakReservedBytes": torch.cuda.max_memory_reserved(DEVICE)}
+
+
+def measure(checkpoint, precision, weights, evidence):
+    standards = [(b, p) for p in CALIBRATION for b in (0, 1)]
+    points = point_sets(evidence)
+    return read_cohorts(checkpoint, precision, weights,
+                        {"calibration": [standards, standards], "reports": points, "repeated": points})
 
 
 def validate(record, identity, precision):
