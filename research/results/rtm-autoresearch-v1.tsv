@@ -132,3 +132,4 @@ run	commit	task	brier	candidate_limit	status	description
 159	9891873	gb10_matched_triple_text_control		540	incomplete	Text LoRA training started but hit the 540-second GB10 cap before completion; no held scores were produced
 160	b7f0911	cpu_matched_triple_text_control		1200	keep	Same-information reduced-fraction LoRA and frozen text baseline lose to internal readout on all four groups; addressed prompts reduce tokens by at least 30.38 percent
 161	cf44101	cpu_fixed_denominator_triple_text_control		1200	keep	Fixed-denominator text improves LoRA Brier by 0.0641 to 0.0872; addressed readout retains at least 0.0343 Brier advantage, 46.34 percent fewer tokens and exact restoration
+162	20c57cb	triple_monotone_calibration_sensitivity		30	keep	Matched five-point monotone calibration preserves at least 0.03246 advantage and exact repair; the fixed-denominator LoRA held-order oracle floor is zero
