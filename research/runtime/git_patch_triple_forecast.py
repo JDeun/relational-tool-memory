@@ -28,7 +28,7 @@ def git(root, env, *arguments, data=None, accepted=(0,)):
     return result
 
 
-def manifest(root, env, *, offset=0):
+def manifest(root, env, *, offset=0, limit=HISTORY + HELD):
     history = git(root, env, "log", "--no-merges", "--format=%ct %H %P", SNAPSHOT).stdout.decode().splitlines()
     candidates = sorted((int(time), oid, parents[0]) for time, oid, *parents in (row.split() for row in history) if parents)
     selected = []
@@ -48,16 +48,16 @@ def manifest(root, env, *, offset=0):
                  older.stdout.decode().strip()]
         selected.append(({"timestamp": timestamp, "patchCommit": oid, "parent": parent, "bytes": len(data),
                           "patchSha256": sha256(data).hexdigest(), "bases": bases}, data))
-        if len(selected) == HISTORY + HELD:
+        if len(selected) == limit:
             break
-    assert len(selected) == HISTORY + HELD, f"only {len(selected)} eligible patches"
+    assert len(selected) == limit, f"only {len(selected)} eligible patches"
     return selected
 
 
-def observe(root, *, offset=0):
+def observe(root, *, offset=0, limit=HISTORY + HELD, repair_indices=REPAIRS):
     env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_OPTIONAL_LOCKS="0", LC_ALL="C")
-    selected = manifest(root, env, offset=offset)
+    selected = manifest(root, env, offset=offset, limit=limit)
     rows = []
     with TemporaryDirectory(prefix="rtm-patch-check-") as scratch:
         index = Path(scratch) / "index"
@@ -76,7 +76,7 @@ def observe(root, *, offset=0):
                 bits = [inspect(data, fields) for fields in CHECKS]
                 rows.append({"index": index_in_history, "lag": lag, "bits": bits})
         repairs = []
-        for patch_index in REPAIRS:
+        for patch_index in repair_indices:
             entry, data = selected[patch_index]
             for lag, tree in zip(LAGS, entry["bases"], strict=True):
                 git(root, env, "read-tree", "--reset", tree)
@@ -85,18 +85,23 @@ def observe(root, *, offset=0):
     return {"git": version, "patches": [entry for entry, _ in selected], "rows": rows, "repairs": repairs}
 
 
-def lesson(report, *, include_trace=False):
-    patches, rows, repairs = (report[key] for key in ("patches", "rows", "repairs"))
-    assert report["snapshot"] == SNAPSHOT and len(patches) == HISTORY + HELD
+def verify_transcript(report, patch_count):
+    patches, rows = (report[key] for key in ("patches", "rows"))
+    assert report["snapshot"] == SNAPSHOT and len(patches) == patch_count
     order = [(entry["timestamp"], entry["patchCommit"]) for entry in patches]
     assert order == sorted(order) and len(set(order)) == len(order)
     for entry in patches:
         assert len(bytes.fromhex(entry["patchSha256"])) == 32 and 0 < entry["bytes"] <= 262_144
         assert len(entry["bases"]) == len(LAGS)
         assert all(len(bytes.fromhex(oid)) == 20 for oid in [entry["patchCommit"], entry["parent"], *entry["bases"]])
-    assert [(entry["index"], entry["lag"]) for entry in rows] == [(i, lag) for i in range(HISTORY + HELD) for lag in LAGS]
-    assert [(entry["index"], entry["lag"]) for entry in repairs] == [(i, lag) for i in REPAIRS for lag in LAGS]
+    assert [(entry["index"], entry["lag"]) for entry in rows] == [(i, lag) for i in range(patch_count) for lag in LAGS]
     assert all(tuple(row["bits"]) in CELLS for row in rows)
+
+
+def lesson(report, *, include_trace=False):
+    verify_transcript(report, HISTORY + HELD)
+    rows, repairs = (report[key] for key in ("rows", "repairs"))
+    assert [(entry["index"], entry["lag"]) for entry in repairs] == [(i, lag) for i in REPAIRS for lag in LAGS]
     cases, tests = [], []
     for lag in LAGS:
         observed = [tuple(row["bits"]) for row in rows if row["lag"] == lag]
