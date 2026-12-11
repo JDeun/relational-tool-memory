@@ -17,7 +17,7 @@ from qwen_joint_pair_cue import frozen_readout
 from qwen_joint_pair_dispatch import probability
 from qwen_joint_pair_receipts import load_weights, read_receipts
 from qwen_joint_triple_readout import (
-    CAP, CONTEXTS, POINTS, QUESTIONS, STATES, addressed, decoder_for, pair_forecast,
+    CAP, CONTEXTS, POINTS, QUESTIONS, STATES, addressed, fit_coefficients, pair_forecast,
 )
 from two_mode_factorized import verify_or_print
 
@@ -123,13 +123,15 @@ def score(record, evidence, calibration_artifact):
         assert record["gpu"] == "NVIDIA GB10"
     else:
         assert (record["system"], record["architecture"]) == ("Darwin", "arm64")
+    assert calibration_artifact["scores"]["keep"] and calibration_artifact["run"] == "157"
+    return evaluate(record["reports"], evidence, calibration_artifact["reports"], POINTS)
+
+
+def evaluate(reports, evidence, calibration, calibration_points):
     groups = []
     points = point_sets(evidence)
-    originals = calibration_artifact["reports"]
-    assert calibration_artifact["scores"]["keep"] and calibration_artifact["run"] == "157"
-    for question, report, original in zip(QUESTIONS, record["reports"], originals, strict=True):
-        _, slopes = decoder_for(original)
-        anchors = [left[2 * POINTS.index(0.5):2 * POINTS.index(0.5) + 2] for left in original["oddsByLeft"]]
+    for question, report, original in zip(QUESTIONS, reports, calibration, strict=True):
+        _, anchors, slopes = fit_coefficients(original, calibration_points)
         tables = [dict(zip(keys, odds, strict=True)) for keys, odds in zip(points, report["oddsByLeft"], strict=True)]
         assert all(isfinite(value) for table in tables for value in table.values())
 

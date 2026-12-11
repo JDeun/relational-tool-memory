@@ -61,15 +61,20 @@ def pair_forecast(projected, a, b):
     return (first[1] / sum(first) + second[1] / sum(second)) / 2
 
 
-def decoder_for(report):
+def fit_coefficients(report, points):
     assert len(report["oddsByLeft"]) == 2
-    tables = [dict(zip(((cue, p) for p in POINTS for cue in (0, 1)), odds, strict=True))
+    tables = [dict(zip(((cue, p) for p in points for cue in (0, 1)), odds, strict=True))
               for odds in report["oddsByLeft"]]
     assert all(isfinite(value) for table in tables for value in table.values())
     targets = torch.tensor([p for p in CALIBRATION for _ in (0, 1)], dtype=torch.float64)
     anchors = [[table[cue, 0.5] for cue in (0, 1)] for table in tables]
     by_left = [scales([table[cue, p] for p in CALIBRATION for cue in (0, 1)], targets, anchor)["byCue"]
                for table, anchor in zip(tables, anchors, strict=True)]
+    return tables, anchors, by_left
+
+
+def decoder_for(report):
+    tables, anchors, by_left = fit_coefficients(report, POINTS)
 
     def decode(a, b, p):
         point = min(EVALUATION, key=lambda value: abs(value - p))
