@@ -100,7 +100,7 @@ def experiment(choose):
                 reread = inspect(tool, bits, hidden)
             assert reread == result
             assert inspect(tool, tuple(int(i == oracle[0]) for i in range(3)), hidden) == int(oracle[0] == hidden)
-            results.append({"tool": tool, "repeat": repeat, "selected": pair, "relevant": relevant, "tested": chosen,
+            results.append({"tool": tool, "repeat": repeat, "selected": list(pair), "relevant": list(relevant), "tested": chosen,
                             "hidden": hidden, "outcome": result, "remaining": survivor})
     pairs_ok = sum(x["selected"] == x["relevant"] for x in results)
     identified = sum(x["remaining"] == [x["hidden"]] for x in results)
