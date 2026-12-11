@@ -1,0 +1,1697 @@
+{
+  "run": 195,
+  "model": {
+    "checkpoint": "Qwen/Qwen3.5-0.8B-Base",
+    "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "device": "cpu"
+  },
+  "weightsDigest": "32f3a2ef079f77e1f87cd360324846ae2e817cfd9d74ff7b8878b4dcf58e0c77",
+  "arcDatasetSha256": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "torch": "2.15.0",
+  "seconds": 310.6340785007924,
+  "tools": {
+    "groups": {
+      "base64": {
+        "episodes": [
+          {
+            "seed": 0,
+            "abstained": false,
+            "correct": true,
+            "expected": [
+              "and",
+              [
+                1,
+                2
+              ]
+            ],
+            "selected": [
+              "and",
+              [
+                1,
+                2
+              ]
+            ],
+            "checks": [
+              [
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                2,
+                [
+                  0,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                1
+              ]
+            ],
+            "withheldAfterRetraction": true,
+            "restored": true,
+            "instrument": "the input contains a byte outside the Base64 alphabet"
+          },
+          {
+            "seed": 1,
+            "abstained": false,
+            "correct": true,
+            "expected": [
+              "and",
+              [
+                2,
+                6
+              ]
+            ],
+            "selected": [
+              "and",
+              [
+                2,
+                6
+              ]
+            ],
+            "checks": [
+              [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                2,
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                1
+              ]
+            ],
+            "withheldAfterRetraction": true,
+            "restored": true,
+            "instrument": "the input contains a byte outside the Base64 alphabet"
+          },
+          {
+            "seed": 2,
+            "abstained": false,
+            "correct": true,
+            "expected": [
+              "and",
+              [
+                0,
+                6
+              ]
+            ],
+            "selected": [
+              "and",
+              [
+                0,
+                6
+              ]
+            ],
+            "checks": [
+              [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                0,
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                1
+              ]
+            ],
+            "withheldAfterRetraction": true,
+            "restored": true,
+            "instrument": "the input contains a byte outside the Base64 alphabet"
+          },
+          {
+            "seed": 3,
+            "abstained": false,
+            "correct": true,
+            "expected": [
+              "and",
+              [
+                3,
+                4
+              ]
+            ],
+            "selected": [
+              "and",
+              [
+                3,
+                4
+              ]
+            ],
+            "checks": [
+              [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                3,
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                1
+              ]
+            ],
+            "withheldAfterRetraction": true,
+            "restored": true,
+            "instrument": "the input contains a byte outside the Base64 alphabet"
+          }
+        ],
+        "held": 512,
+        "brier": {
+          "rtm": 0.01725212110358556,
+          "text": 0.24373356621828066,
+          "withoutRate": 0.20195834283087188,
+          "direct": 0.015625
+        },
+        "tokenMeans": {
+          "rtm": 19,
+          "text": 33,
+          "withoutRate": 19
+        },
+        "structuralPass": true,
+        "keep": true
+      },
+      "ini": {
+        "episodes": [
+          {
+            "seed": 0,
+            "abstained": false,
+            "correct": true,
+            "expected": [
+              "and",
+              [
+                0,
+                5
+              ]
+            ],
+            "selected": [
+              "and",
+              [
+                0,
+                5
+              ]
+            ],
+            "checks": [
+              [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                0,
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                1
+              ]
+            ],
+            "withheldAfterRetraction": true,
+            "restored": true,
+            "instrument": "the same option occurs twice within a section"
+          },
+          {
+            "seed": 1,
+            "abstained": false,
+            "correct": true,
+            "expected": [
+              "and",
+              [
+                0,
+                1
+              ]
+            ],
+            "selected": [
+              "and",
+              [
+                0,
+                1
+              ]
+            ],
+            "checks": [
+              [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                1,
+                [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                1
+              ]
+            ],
+            "withheldAfterRetraction": true,
+            "restored": true,
+            "instrument": "the same option occurs twice within a section"
+          },
+          {
+            "seed": 2,
+            "abstained": false,
+            "correct": true,
+            "expected": [
+              "and",
+              [
+                1,
+                3
+              ]
+            ],
+            "selected": [
+              "and",
+              [
+                1,
+                3
+              ]
+            ],
+            "checks": [
+              [
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                3,
+                [
+                  0,
+                  1,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                1
+              ]
+            ],
+            "withheldAfterRetraction": true,
+            "restored": true,
+            "instrument": "the same option occurs twice within a section"
+          },
+          {
+            "seed": 3,
+            "abstained": false,
+            "correct": true,
+            "expected": [
+              "and",
+              [
+                1,
+                2
+              ]
+            ],
+            "selected": [
+              "and",
+              [
+                1,
+                2
+              ]
+            ],
+            "checks": [
+              [
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                1,
+                [
+                  0,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                1
+              ]
+            ],
+            "withheldAfterRetraction": true,
+            "restored": true,
+            "instrument": "the same option occurs twice within a section"
+          }
+        ],
+        "held": 512,
+        "brier": {
+          "rtm": 0.01725212110358556,
+          "text": 0.24373356621828066,
+          "withoutRate": 0.20195834283087188,
+          "direct": 0.015625
+        },
+        "tokenMeans": {
+          "rtm": 19,
+          "text": 33,
+          "withoutRate": 19
+        },
+        "structuralPass": true,
+        "keep": true
+      },
+      "utf8": {
+        "episodes": [
+          {
+            "seed": 0,
+            "abstained": false,
+            "correct": true,
+            "expected": [
+              "or",
+              [
+                1,
+                2
+              ]
+            ],
+            "selected": [
+              "or",
+              [
+                1,
+                2
+              ]
+            ],
+            "checks": [
+              [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                2,
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                1
+              ]
+            ],
+            "withheldAfterRetraction": true,
+            "restored": true,
+            "instrument": "the suffix contains an invalid UTF-8 byte"
+          },
+          {
+            "seed": 1,
+            "abstained": false,
+            "correct": true,
+            "expected": [
+              "or",
+              [
+                0,
+                3
+              ]
+            ],
+            "selected": [
+              "or",
+              [
+                0,
+                3
+              ]
+            ],
+            "checks": [
+              [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                0,
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                1
+              ]
+            ],
+            "withheldAfterRetraction": true,
+            "restored": true,
+            "instrument": "the suffix contains an invalid UTF-8 byte"
+          },
+          {
+            "seed": 2,
+            "abstained": false,
+            "correct": true,
+            "expected": [
+              "or",
+              [
+                0,
+                5
+              ]
+            ],
+            "selected": [
+              "or",
+              [
+                0,
+                5
+              ]
+            ],
+            "checks": [
+              [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                0,
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                1
+              ]
+            ],
+            "withheldAfterRetraction": true,
+            "restored": true,
+            "instrument": "the suffix contains an invalid UTF-8 byte"
+          },
+          {
+            "seed": 3,
+            "abstained": false,
+            "correct": true,
+            "expected": [
+              "or",
+              [
+                1,
+                5
+              ]
+            ],
+            "selected": [
+              "or",
+              [
+                1,
+                5
+              ]
+            ],
+            "checks": [
+              [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                1,
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                1
+              ]
+            ],
+            "withheldAfterRetraction": true,
+            "restored": true,
+            "instrument": "the suffix contains an invalid UTF-8 byte"
+          }
+        ],
+        "held": 512,
+        "brier": {
+          "rtm": 0.016325924698066287,
+          "text": 0.2621800721944994,
+          "withoutRate": 0.37653931226678455,
+          "direct": 0.015625
+        },
+        "tokenMeans": {
+          "rtm": 19,
+          "text": 33,
+          "withoutRate": 19
+        },
+        "structuralPass": true,
+        "keep": true
+      }
+    },
+    "unsupported": [
+      {
+        "seed": 0,
+        "checks": [],
+        "abstained": true
+      },
+      {
+        "seed": 1,
+        "checks": [],
+        "abstained": true
+      },
+      {
+        "seed": 2,
+        "checks": [],
+        "abstained": true
+      },
+      {
+        "seed": 3,
+        "checks": [],
+        "abstained": true
+      }
+    ],
+    "keep": true
+  },
+  "arc": {
+    "cases": [
+      {
+        "id": "Mercury_7171605",
+        "correctOption": 3,
+        "base": {
+          "answer": 3,
+          "loss": 0.18590153871567186
+        },
+        "isolated": {
+          "answer": 3,
+          "loss": 0.18590153871567186
+        },
+        "forced": {
+          "answer": 3,
+          "loss": 0.1800079486072408
+        }
+      },
+      {
+        "id": "Mercury_178255",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.2468279686063787
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.2468279686063787
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.2369065792773249
+        }
+      },
+      {
+        "id": "Mercury_416645",
+        "correctOption": 3,
+        "base": {
+          "answer": 3,
+          "loss": 0.4541864739027807
+        },
+        "isolated": {
+          "answer": 3,
+          "loss": 0.4541864739027807
+        },
+        "forced": {
+          "answer": 3,
+          "loss": 0.4636866061189486
+        }
+      },
+      {
+        "id": "ACTAAP_2014_7_5",
+        "correctOption": 3,
+        "base": {
+          "answer": 1,
+          "loss": 1.153914010637401
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 1.153914010637401
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 1.1724207599165064
+        }
+      },
+      {
+        "id": "Mercury_7005880",
+        "correctOption": 2,
+        "base": {
+          "answer": 2,
+          "loss": 0.031735266397513034
+        },
+        "isolated": {
+          "answer": 2,
+          "loss": 0.031735266397513034
+        },
+        "forced": {
+          "answer": 2,
+          "loss": 0.03142722973576411
+        }
+      },
+      {
+        "id": "MDSA_2007_5_16",
+        "correctOption": 0,
+        "base": {
+          "answer": 3,
+          "loss": 1.5475216582736206
+        },
+        "isolated": {
+          "answer": 3,
+          "loss": 1.5475216582736206
+        },
+        "forced": {
+          "answer": 3,
+          "loss": 1.5518839607391282
+        }
+      },
+      {
+        "id": "Mercury_7218505",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.10141051110901013
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.10141051110901013
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.09455628777129972
+        }
+      },
+      {
+        "id": "TIMSS_1995_8_J1",
+        "correctOption": 2,
+        "base": {
+          "answer": 2,
+          "loss": 0.2811852877106463
+        },
+        "isolated": {
+          "answer": 2,
+          "loss": 0.2811852877106463
+        },
+        "forced": {
+          "answer": 2,
+          "loss": 0.2842071348143908
+        }
+      },
+      {
+        "id": "AKDE&ED_2012_8_20",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.05902725859068197
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.05902725859068197
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.056246024078343664
+        }
+      },
+      {
+        "id": "Mercury_7015995",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.16408500596258543
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.16408500596258543
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.1553306456192602
+        }
+      },
+      {
+        "id": "Mercury_188335",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.4791784133651623
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.4791784133651623
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.46262963639264293
+        }
+      },
+      {
+        "id": "Mercury_401684",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.48999500063771667
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.48999500063771667
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.4783355760101309
+        }
+      },
+      {
+        "id": "Mercury_7206938",
+        "correctOption": 0,
+        "base": {
+          "answer": 3,
+          "loss": 1.3292553170107717
+        },
+        "isolated": {
+          "answer": 3,
+          "loss": 1.3292553170107717
+        },
+        "forced": {
+          "answer": 3,
+          "loss": 1.3148634431995707
+        }
+      },
+      {
+        "id": "Mercury_SC_401265",
+        "correctOption": 3,
+        "base": {
+          "answer": 3,
+          "loss": 0.011523572870928154
+        },
+        "isolated": {
+          "answer": 3,
+          "loss": 0.011523572870928154
+        },
+        "forced": {
+          "answer": 3,
+          "loss": 0.011027068538552433
+        }
+      },
+      {
+        "id": "Mercury_7069020",
+        "correctOption": 0,
+        "base": {
+          "answer": 0,
+          "loss": 0.2670867381721892
+        },
+        "isolated": {
+          "answer": 0,
+          "loss": 0.2670867381721892
+        },
+        "forced": {
+          "answer": 0,
+          "loss": 0.2732776056585683
+        }
+      },
+      {
+        "id": "MCAS_1998_4_23",
+        "correctOption": 0,
+        "base": {
+          "answer": 1,
+          "loss": 2.3647626918015288
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 2.3647626918015288
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 2.343024689250152
+        }
+      },
+      {
+        "id": "Mercury_7267523",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.5328992349576714
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.5328992349576714
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.5107708614917285
+        }
+      },
+      {
+        "id": "MCAS_2003_5_33",
+        "correctOption": 2,
+        "base": {
+          "answer": 2,
+          "loss": 0.49840875283232283
+        },
+        "isolated": {
+          "answer": 2,
+          "loss": 0.49840875283232283
+        },
+        "forced": {
+          "answer": 2,
+          "loss": 0.48565412537918895
+        }
+      },
+      {
+        "id": "Mercury_SC_401678",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.09142028996039687
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.09142028996039687
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.09061259030482302
+        }
+      },
+      {
+        "id": "MEAP_2005_5_14",
+        "correctOption": 3,
+        "base": {
+          "answer": 3,
+          "loss": 1.2374440407134
+        },
+        "isolated": {
+          "answer": 3,
+          "loss": 1.2374440407134
+        },
+        "forced": {
+          "answer": 3,
+          "loss": 1.2656408033090714
+        }
+      },
+      {
+        "id": "Mercury_SC_LBS10273",
+        "correctOption": 3,
+        "base": {
+          "answer": 3,
+          "loss": 0.0990938279330716
+        },
+        "isolated": {
+          "answer": 3,
+          "loss": 0.0990938279330716
+        },
+        "forced": {
+          "answer": 3,
+          "loss": 0.09634797081478753
+        }
+      },
+      {
+        "id": "Mercury_7041668",
+        "correctOption": 3,
+        "base": {
+          "answer": 3,
+          "loss": 0.3442763617683013
+        },
+        "isolated": {
+          "answer": 3,
+          "loss": 0.3442763617683013
+        },
+        "forced": {
+          "answer": 3,
+          "loss": 0.3443473798894558
+        }
+      },
+      {
+        "id": "TAKS_2009_8_32",
+        "correctOption": 0,
+        "base": {
+          "answer": 3,
+          "loss": 1.2766123183710882
+        },
+        "isolated": {
+          "answer": 3,
+          "loss": 1.2766123183710882
+        },
+        "forced": {
+          "answer": 3,
+          "loss": 1.2792143374963856
+        }
+      },
+      {
+        "id": "MCAS_2004_9_15-v1",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.1964200212396457
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.1964200212396457
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.19306476581699383
+        }
+      },
+      {
+        "id": "LEAP_2009_8_10430",
+        "correctOption": 0,
+        "base": {
+          "answer": 0,
+          "loss": 0.20655311234430276
+        },
+        "isolated": {
+          "answer": 0,
+          "loss": 0.20655311234430276
+        },
+        "forced": {
+          "answer": 0,
+          "loss": 0.2003808509158228
+        }
+      },
+      {
+        "id": "Mercury_SC_400392",
+        "correctOption": 2,
+        "base": {
+          "answer": 2,
+          "loss": 0.666585742125713
+        },
+        "isolated": {
+          "answer": 2,
+          "loss": 0.666585742125713
+        },
+        "forced": {
+          "answer": 2,
+          "loss": 0.6450819499236609
+        }
+      },
+      {
+        "id": "Mercury_SC_405086",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.05104867161760981
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.05104867161760981
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.046563465761135694
+        }
+      },
+      {
+        "id": "ACTAAP_2014_7_3",
+        "correctOption": 3,
+        "base": {
+          "answer": 2,
+          "loss": 1.335238608850288
+        },
+        "isolated": {
+          "answer": 2,
+          "loss": 1.335238608850288
+        },
+        "forced": {
+          "answer": 2,
+          "loss": 1.351872514763415
+        }
+      },
+      {
+        "id": "Mercury_401912",
+        "correctOption": 0,
+        "base": {
+          "answer": 1,
+          "loss": 2.221864561931281
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 2.221864561931281
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 2.254067248055657
+        }
+      },
+      {
+        "id": "NAEP_2000_8_S21+4",
+        "correctOption": 2,
+        "base": {
+          "answer": 2,
+          "loss": 0.1331085702791633
+        },
+        "isolated": {
+          "answer": 2,
+          "loss": 0.1331085702791633
+        },
+        "forced": {
+          "answer": 2,
+          "loss": 0.13309222251638164
+        }
+      },
+      {
+        "id": "Mercury_7026355",
+        "correctOption": 0,
+        "base": {
+          "answer": 0,
+          "loss": 0.30533495523953075
+        },
+        "isolated": {
+          "answer": 0,
+          "loss": 0.30533495523953075
+        },
+        "forced": {
+          "answer": 0,
+          "loss": 0.30236662733413655
+        }
+      },
+      {
+        "id": "Mercury_7154315",
+        "correctOption": 0,
+        "base": {
+          "answer": 0,
+          "loss": 0.5589819796148049
+        },
+        "isolated": {
+          "answer": 0,
+          "loss": 0.5589819796148049
+        },
+        "forced": {
+          "answer": 0,
+          "loss": 0.5277698759037708
+        }
+      },
+      {
+        "id": "Mercury_400500",
+        "correctOption": 2,
+        "base": {
+          "answer": 2,
+          "loss": 0.11615299240030484
+        },
+        "isolated": {
+          "answer": 2,
+          "loss": 0.11615299240030484
+        },
+        "forced": {
+          "answer": 2,
+          "loss": 0.10981833660709082
+        }
+      },
+      {
+        "id": "Mercury_7159285",
+        "correctOption": 2,
+        "base": {
+          "answer": 2,
+          "loss": 0.09361195366240606
+        },
+        "isolated": {
+          "answer": 2,
+          "loss": 0.09361195366240606
+        },
+        "forced": {
+          "answer": 2,
+          "loss": 0.08826877657380672
+        }
+      },
+      {
+        "id": "MCAS_2010_8_12005",
+        "correctOption": 0,
+        "base": {
+          "answer": 0,
+          "loss": 0.1002226843160156
+        },
+        "isolated": {
+          "answer": 0,
+          "loss": 0.1002226843160156
+        },
+        "forced": {
+          "answer": 0,
+          "loss": 0.09493220282033922
+        }
+      },
+      {
+        "id": "NAEP_2000_4_S12+3",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.014082838494393549
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.014082838494393549
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.01224278393284418
+        }
+      },
+      {
+        "id": "Mercury_SC_402985",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.21316922520770562
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.21316922520770562
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.21032766836565794
+        }
+      },
+      {
+        "id": "MCAS_2004_8_7",
+        "correctOption": 3,
+        "base": {
+          "answer": 1,
+          "loss": 1.549592041636143
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 1.549592041636143
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 1.5619157133287838
+        }
+      },
+      {
+        "id": "Mercury_SC_401290",
+        "correctOption": 2,
+        "base": {
+          "answer": 2,
+          "loss": 0.16984455376051566
+        },
+        "isolated": {
+          "answer": 2,
+          "loss": 0.16984455376051566
+        },
+        "forced": {
+          "answer": 2,
+          "loss": 0.1759897736120257
+        }
+      },
+      {
+        "id": "Mercury_401523",
+        "correctOption": 0,
+        "base": {
+          "answer": 0,
+          "loss": 0.5961557520155467
+        },
+        "isolated": {
+          "answer": 0,
+          "loss": 0.5961557520155467
+        },
+        "forced": {
+          "answer": 0,
+          "loss": 0.5941722283937438
+        }
+      },
+      {
+        "id": "MCAS_2010_5_11984",
+        "correctOption": 0,
+        "base": {
+          "answer": 3,
+          "loss": 2.1682487987056653
+        },
+        "isolated": {
+          "answer": 3,
+          "loss": 2.1682487987056653
+        },
+        "forced": {
+          "answer": 3,
+          "loss": 2.2063622090446384
+        }
+      },
+      {
+        "id": "Mercury_7099190",
+        "correctOption": 2,
+        "base": {
+          "answer": 2,
+          "loss": 0.3100529797032679
+        },
+        "isolated": {
+          "answer": 2,
+          "loss": 0.3100529797032679
+        },
+        "forced": {
+          "answer": 2,
+          "loss": 0.30405875305417207
+        }
+      },
+      {
+        "id": "Mercury_7187373",
+        "correctOption": 3,
+        "base": {
+          "answer": 3,
+          "loss": 0.13509376474964546
+        },
+        "isolated": {
+          "answer": 3,
+          "loss": 0.13509376474964546
+        },
+        "forced": {
+          "answer": 3,
+          "loss": 0.14016628184211005
+        }
+      },
+      {
+        "id": "VASoL_2007_5_22",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.04328377400084476
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.04328377400084476
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.043277736089700265
+        }
+      },
+      {
+        "id": "Mercury_404132",
+        "correctOption": 1,
+        "base": {
+          "answer": 3,
+          "loss": 1.9169702327286937
+        },
+        "isolated": {
+          "answer": 3,
+          "loss": 1.9169702327286937
+        },
+        "forced": {
+          "answer": 3,
+          "loss": 1.915859693960524
+        }
+      },
+      {
+        "id": "Mercury_7132020",
+        "correctOption": 0,
+        "base": {
+          "answer": 0,
+          "loss": 0.22184757755764783
+        },
+        "isolated": {
+          "answer": 0,
+          "loss": 0.22184757755764783
+        },
+        "forced": {
+          "answer": 0,
+          "loss": 0.21690009868602583
+        }
+      },
+      {
+        "id": "Mercury_7098473",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 1.1873531803869684
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 1.1873531803869684
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 1.1729028351736128
+        }
+      },
+      {
+        "id": "Mercury_SC_407080",
+        "correctOption": 3,
+        "base": {
+          "answer": 0,
+          "loss": 1.9268599837817817
+        },
+        "isolated": {
+          "answer": 0,
+          "loss": 1.9268599837817817
+        },
+        "forced": {
+          "answer": 0,
+          "loss": 2.0157620472403828
+        }
+      },
+      {
+        "id": "Mercury_SC_407302",
+        "correctOption": 2,
+        "base": {
+          "answer": 2,
+          "loss": 0.8368970173924274
+        },
+        "isolated": {
+          "answer": 2,
+          "loss": 0.8368970173924274
+        },
+        "forced": {
+          "answer": 2,
+          "loss": 0.8444008566731698
+        }
+      },
+      {
+        "id": "NYSEDREGENTS_2008_8_5",
+        "correctOption": 1,
+        "base": {
+          "answer": 0,
+          "loss": 1.1745087089204744
+        },
+        "isolated": {
+          "answer": 0,
+          "loss": 1.1745087089204744
+        },
+        "forced": {
+          "answer": 0,
+          "loss": 1.1816312984392785
+        }
+      },
+      {
+        "id": "Mercury_401763",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.11713640339905514
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.11713640339905514
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.11229682702234882
+        }
+      },
+      {
+        "id": "FCAT_2008_5_2",
+        "correctOption": 3,
+        "base": {
+          "answer": 0,
+          "loss": 1.2318002783455961
+        },
+        "isolated": {
+          "answer": 0,
+          "loss": 1.2318002783455961
+        },
+        "forced": {
+          "answer": 0,
+          "loss": 1.259397699522797
+        }
+      },
+      {
+        "id": "Mercury_SC_401272",
+        "correctOption": 3,
+        "base": {
+          "answer": 3,
+          "loss": 0.8042616204181514
+        },
+        "isolated": {
+          "answer": 3,
+          "loss": 0.8042616204181514
+        },
+        "forced": {
+          "answer": 3,
+          "loss": 0.7965035102376499
+        }
+      },
+      {
+        "id": "TIMSS_1995_8_K18",
+        "correctOption": 0,
+        "base": {
+          "answer": 0,
+          "loss": 0.06516652451935655
+        },
+        "isolated": {
+          "answer": 0,
+          "loss": 0.06516652451935655
+        },
+        "forced": {
+          "answer": 0,
+          "loss": 0.06577218380424388
+        }
+      },
+      {
+        "id": "Mercury_400084",
+        "correctOption": 3,
+        "base": {
+          "answer": 1,
+          "loss": 1.2883331777595206
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 1.2883331777595206
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 1.2928517810070552
+        }
+      },
+      {
+        "id": "MCAS_2005_5_34",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.08861905611130563
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.08861905611130563
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.07927909860940296
+        }
+      },
+      {
+        "id": "MCAS_2000_8_29",
+        "correctOption": 1,
+        "base": {
+          "answer": 0,
+          "loss": 2.014568117509759
+        },
+        "isolated": {
+          "answer": 0,
+          "loss": 2.014568117509759
+        },
+        "forced": {
+          "answer": 0,
+          "loss": 2.0540506886409537
+        }
+      },
+      {
+        "id": "Mercury_SC_402171",
+        "correctOption": 3,
+        "base": {
+          "answer": 3,
+          "loss": 0.6738558293909915
+        },
+        "isolated": {
+          "answer": 3,
+          "loss": 0.6738558293909915
+        },
+        "forced": {
+          "answer": 3,
+          "loss": 0.6907095593984085
+        }
+      },
+      {
+        "id": "Mercury_411729",
+        "correctOption": 1,
+        "base": {
+          "answer": 0,
+          "loss": 2.9118882436415388
+        },
+        "isolated": {
+          "answer": 0,
+          "loss": 2.9118882436415388
+        },
+        "forced": {
+          "answer": 0,
+          "loss": 2.9514632059934005
+        }
+      },
+      {
+        "id": "Mercury_417143",
+        "correctOption": 3,
+        "base": {
+          "answer": 3,
+          "loss": 0.6036167003123694
+        },
+        "isolated": {
+          "answer": 3,
+          "loss": 0.6036167003123694
+        },
+        "forced": {
+          "answer": 3,
+          "loss": 0.6077151280650316
+        }
+      },
+      {
+        "id": "Mercury_7191433",
+        "correctOption": 2,
+        "base": {
+          "answer": 2,
+          "loss": 0.08184536633795209
+        },
+        "isolated": {
+          "answer": 2,
+          "loss": 0.08184536633795209
+        },
+        "forced": {
+          "answer": 2,
+          "loss": 0.08054200393660146
+        }
+      },
+      {
+        "id": "NYSEDREGENTS_2010_4_24",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.5109258275538938
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.5109258275538938
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.4945439855076529
+        }
+      },
+      {
+        "id": "Mercury_SC_417677",
+        "correctOption": 1,
+        "base": {
+          "answer": 1,
+          "loss": 0.020529258708138785
+        },
+        "isolated": {
+          "answer": 1,
+          "loss": 0.020529258708138785
+        },
+        "forced": {
+          "answer": 1,
+          "loss": 0.020465709856651304
+        }
+      },
+      {
+        "id": "Mercury_7013965",
+        "correctOption": 0,
+        "base": {
+          "answer": 0,
+          "loss": 0.09528494884174618
+        },
+        "isolated": {
+          "answer": 0,
+          "loss": 0.09528494884174618
+        },
+        "forced": {
+          "answer": 0,
+          "loss": 0.08951329084170528
+        }
+      }
+    ],
+    "scores": {
+      "base": {
+        "accuracy": 0.75,
+        "logLoss": 0.6594479246220781
+      },
+      "isolated": {
+        "accuracy": 0.75,
+        "logLoss": 0.6594479246220781
+      },
+      "forced": {
+        "accuracy": 0.75,
+        "logLoss": 0.6612620742450945
+      }
+    },
+    "maxVocabLogitDifference": 0.0,
+    "isolationPass": true,
+    "forcedKeep": false
+  },
+  "source": "4c7eecf",
+  "previousAttempt": {
+    "status": "crash",
+    "reason": "ARC diagnostic prompt placeholder was unresolved",
+    "metricsObserved": false
+  }
+}
