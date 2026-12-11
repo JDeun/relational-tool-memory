@@ -142,3 +142,4 @@ run	commit	task	brier	candidate_limit	status	description
 169	2154c2f	frozen_bf16_archive_triple_transfer		180	discard	Same-precision frozen GB10 readout leads the pair control by 0.01779 to 0.02069 Brier and restores exactly; small revision direction fails
 170	26b233d	archive_fp32_correction_control		180	keep	FP32 follows all 14 small revision directions with exact restoration and improves on the pair control by 0.01555 to 0.01952 binary Brier
 171	95614f7	archive_fp32_answer_projection		180	discard	FP32 answer projection on the same BF16 hidden states removes four ties but leaves three reversed corrections; Brier and exact restoration gates pass
+172	5cece8d	archive_single_bf16_merge_rounding		180	discard	One BF16 rounding of the merged residual in FP32 reproduces no direction failure; all fourteen corrections move forward and restore exactly on the second attempt

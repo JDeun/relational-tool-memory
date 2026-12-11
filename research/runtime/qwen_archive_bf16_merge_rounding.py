@@ -50,6 +50,12 @@ def main():
         record = {**identity, **measured, "calibration": calibration}
     else:
         record = json.loads(args.verify.read_bytes())
+        failed, completed = record["attempts"]
+        assert (failed["ordinal"], failed["exitStatus"], failed["status"], failed["stage"], failed["reason"]) == (
+            1, 1, "incomplete", "checkpointCudaTransfer", "CUDA_ERROR_OUT_OF_MEMORY")
+        assert len(bytes.fromhex(failed["logSha256"])) == 32
+        assert (completed["ordinal"], completed["exitStatus"], completed["status"]) == (2, 0, "completed")
+        assert completed["hostMemoryAvailableKiB"] > 0
     assert all(record[key] == value for key, value in identity.items())
     assert 0 < record["inferenceSeconds"] < record["seconds"] <= CAP
     assert 0 < record["peakAllocatedBytes"] <= record["peakReservedBytes"]

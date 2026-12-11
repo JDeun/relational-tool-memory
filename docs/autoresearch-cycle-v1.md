@@ -2211,3 +2211,13 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_ar
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_archive_fp32_head.py --verify research/results/rtm-autoresearch-171.json
 ```
+
+## 관계 기억 결합 직후 한 번의 BF16 반올림
+
+172는 170의 FP32 백본과 FP32 어댑터를 사용했다. 11번 층 뒤의 마지막 토큰에 기억을 더한 직후 그 벡터만 BF16으로 변환한 뒤 FP32로 되돌렸다. 이후 계산은 FP32로 유지했고 반올림 경로는 기존 다섯 합성 기준으로 보정했다. 첫 실행은 체크포인트를 CUDA로 옮기다 할당에 실패했다. 같은 소스와 장치에서 재실행이 완료됐고, 첫 실행의 종료 상태와 로그 해시도 보존했다. [172 사전 등록](../research-history/autoresearch-program.md#실행-172--관계-기억-결합-직후-한-번의-bf16-반올림)
+
+두 FP32 경로 모두 14건의 방향과 정확한 복원을 유지했다. 한 번 반올림한 경로의 최소 정방향 확률 변화는 0.01135였고, 쌍 전용 대조 대비 Brier 개선은 0.01486~0.01962였다. 해당 위치의 반올림만으로 방향 위반이 재현된다는 가설은 `discard`다. 재실행은 로드 포함 21.81초, 최대 CUDA 할당량 3.31 GiB였다. [실행 결과와 시도 기록](../research/results/rtm-autoresearch-172.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_archive_bf16_merge_rounding.py --verify research/results/rtm-autoresearch-172.json
+```
