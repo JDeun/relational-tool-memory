@@ -136,3 +136,4 @@ run	commit	task	brier	candidate_limit	status	description
 163	0a59037	cpu_fixed_denominator_triple_dora_control		1200	keep	DoRA lowers Brier by 0.000495 to 0.002986 versus LoRA; addressed readout retains 0.033775 to 0.035342 advantage with exact repair and 46.34 to 50 percent fewer tokens
 164	15f3829	gb10_nf4_lora_feasibility		300	keep	Two real NF4 LoRA updates on GB10; 35.89 seconds including load and 1.67 GiB peak CUDA allocation; held-out quality remains unmeasured
 165	2c97eca	gb10_bf16_vs_nf4_lora		420	discard	NF4 cuts peak CUDA allocation by 32.66 percent but raises held-out Brier by 0.09331 to 0.09708; both arms complete 56 steps and restore exactly
+166	ca38edf	gb10_nf4_monotone_calibration		30	discard	Matched monotone calibration narrows the NF4 Brier penalty to 0.03142 to 0.06022; no pair reverses and one held-out context ties

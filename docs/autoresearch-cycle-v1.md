@@ -2126,3 +2126,13 @@ NF4는 최대 할당량을 32.66% 줄여 메모리 기준 15%를 통과했다. B
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_gb10_nf4_control.py --verify research/results/rtm-autoresearch-165.json
 ```
+
+## NF4 로짓의 단조 보정과 순서 진단
+
+166은 165의 보관된 응답 로짓에 162의 다섯 기준 단조 보정을 적용했다. BF16의 직접 통계 대비 추가 Brier는 0.03163~0.04430, NF4는 0.07571~0.09185였다. NF4와 BF16의 차이는 0.03142~0.06022로 줄었고, 네 조건 모두 한도 0.005를 넘었다. 정정 오차는 두 방식에서 0이었다. [166 사전 등록](../research-history/autoresearch-program.md#실행-166--nf4-로짓의-단조-보정과-순서-진단)
+
+두 방식 모두 두 보류 세계의 순서가 역전된 단서 조합은 없었다. NF4는 두 번째 문구에서 조합 한 곳이 동률이었고 보류 정답을 허용한 최소 추가 Brier는 0.01538이었다. 첫 문구의 하한은 0이었다. 두 하한은 BF16 점수에 품질 허용치를 더한 값보다 낮았다. `discard`는 이번 다섯 기준 보정의 결과이며, 해당 순서와 양립하는 더 정확한 보정의 가능성은 남아 있다. [재채점 및 순서 하한](../research/results/rtm-autoresearch-166.json)
+
+```bash
+python research/runtime/qwen_gb10_nf4_monotone.py --verify research/results/rtm-autoresearch-166.json
+```
