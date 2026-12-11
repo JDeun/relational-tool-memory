@@ -359,6 +359,9 @@ jobs:
       - name: Replay competing causes against physical archive interventions
         timeout-minutes: 1
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/causal_probe_pilot.py --verify research/results/rtm-autoresearch-179.json
+      - name: Replay generated hypotheses against selective archive interventions
+        timeout-minutes: 1
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/structured_causal_discovery.py --verify research/results/rtm-autoresearch-180.json
       - name: Refit Track B memory ablations on fresh observed evaluation cohorts
         run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --memory-ablation --verify research/results/rtm-autoresearch-092.json
       - name: Refit the composed hidden-state memory pilot and verify correction

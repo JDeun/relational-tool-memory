@@ -2317,3 +2317,13 @@ Mac FP32에서 모델은 24건 중 8건에서 관계를 올바르게 선택했�
 ```bash
 python research/runtime/causal_probe_pilot.py --verify research/results/rtm-autoresearch-179.json
 ```
+
+## 모델 제안과 실제 검사 분리
+
+180은 다섯 이진 필드의 ZIP·TAR 관찰 표를 동결 Gemma 4 12B IT Q4_0에 주고, 최대 네 개의 단항·이항 후보식을 JSON으로 생성하게 했다. 구조화 응답은 최대 256토큰이며 별도 추론 모드를 끈 Mac Ollama 0.40.15를 사용했다. 검사기는 관찰과 불일치하는 식을 걸러낸 뒤 두 번의 단일 필드 개입으로 후보를 가른다. [180 사전 등록](../research-history/autoresearch-program.md#실행-180--모델이-조합-관계를-제안하고-실험으로-가설을-검증)
+
+모델 호출 16번을 265.59초에 완료했다. 구분 가능 세계를 만드는 12개 표 모두에서 관찰과 일치하는 후보를 생성하지 못했다. 구분 가능 36건에서 0건을 확인했고, 사전 기준은 33건이었다. 구분 불가·문법 밖 40건을 모두 보류했고 틀린 확정은 0건이었다. 모델 제안에서 실제 개입까지 이어진 건수는 0건이다. 같은 문법을 전수 확인하는 대조군은 최대 두 번의 개입으로 36건을 모두 풀었고 오기록 후 재검사도 36건 모두 정확히 복원했다. 판정은 모델 제안 방식의 `discard`다. 동일한 관찰에서 검사 없이 한쪽을 선택하면 균형 설계의 기대 확인 수는 12건이다. [모델 응답, 후보와 검사 기록](../research/results/rtm-autoresearch-180.json)
+
+```bash
+python research/runtime/structured_causal_discovery.py --verify research/results/rtm-autoresearch-180.json
+```
