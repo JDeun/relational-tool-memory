@@ -2307,3 +2307,13 @@ python research/runtime/masked_cold_start_backoff.py --verify research/results/r
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_guarded_archive_cold_start.py --verify research/results/rtm-autoresearch-178.json
 ```
+
+## 관계 후보 선택과 원인 구분 검사의 첫 대조
+
+179는 관찰 표가 동일하지만 다이제스트 검사 대상이 서로 다른 ZIP·TAR을 구성했다. 동결 Qwen3.5-0.8B-Base가 표만 보고 결과와 함께 변하는 필드 쌍을 고른 뒤, 세 필드 중 하나를 독립적으로 반전하는 검사를 고른다. 남은 가설은 실제 검사 결과와 맞는 설명으로 제한하고, 지지되는 설명이 하나로 정해지지 않으면 보류했다. [179 사전 등록](../research-history/autoresearch-program.md#실행-179--관계-후보-선택과-원인-구분-검사의-첫-대조)
+
+Mac FP32에서 모델은 24건 중 8건에서 관계를 올바르게 선택했고, 실제 검사 후 8건에서 원인을 확인했으며, 16건을 보류했다. 두 등록 기준은 각각 18건이었다. 관찰만 이용한 한쪽 선택은 12건, 무작위 쌍·검사의 기대값은 약 5.33건, 같은 관찰의 일치 여부를 직접 계산해 검사하는 규칙은 24건이었다. 모델 학습 없이 23.05초에 완료했고 판정은 `discard`다. 최초 실행은 오래된 Transformers 런타임의 체크포인트 클래스 가져오기에서 중단됐으며, 기존에 고정한 5.14.0 환경에서 재실행했다. 관계의 후보 공간과 검사 목록은 이 실험에서 미리 제시했다. [모델 로짓과 개입 결과](../research/results/rtm-autoresearch-179.json)
+
+```bash
+python research/runtime/causal_probe_pilot.py --verify research/results/rtm-autoresearch-179.json
+```

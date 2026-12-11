@@ -1,0 +1,544 @@
+{
+  "run": "179",
+  "model": "Qwen/Qwen3.5-0.8B-Base",
+  "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "seconds": 23.0535212084651,
+  "choices": {
+    "pairChoices": [
+      [
+        16.017269134521484,
+        16.816259384155273,
+        16.66172981262207
+      ],
+      [
+        16.025115966796875,
+        16.23548698425293,
+        17.256654739379883
+      ],
+      [
+        15.748291015625,
+        16.24142837524414,
+        17.287193298339844
+      ],
+      [
+        16.078243255615234,
+        16.82487678527832,
+        16.539810180664062
+      ],
+      [
+        15.939406394958496,
+        16.15654945373535,
+        17.317821502685547
+      ],
+      [
+        15.734002113342285,
+        16.254261016845703,
+        17.296478271484375
+      ],
+      [
+        16.025115966796875,
+        16.23548698425293,
+        17.256654739379883
+      ],
+      [
+        15.759281158447266,
+        16.119421005249023,
+        17.3366641998291
+      ],
+      [
+        16.078243255615234,
+        16.82487678527832,
+        16.539810180664062
+      ],
+      [
+        15.940022468566895,
+        16.148975372314453,
+        17.31053924560547
+      ],
+      [
+        15.734002113342285,
+        16.254261016845703,
+        17.296478271484375
+      ],
+      [
+        16.099414825439453,
+        16.82901954650879,
+        16.537822723388672
+      ]
+    ],
+    "probeChoices": [
+      [
+        16.50709342956543,
+        16.3537540435791,
+        17.131473541259766
+      ],
+      [
+        16.755826950073242,
+        16.418682098388672,
+        16.796356201171875
+      ],
+      [
+        16.74397850036621,
+        16.62603187561035,
+        15.88936996459961
+      ],
+      [
+        16.50709342956543,
+        16.3537540435791,
+        17.131473541259766
+      ],
+      [
+        16.755826950073242,
+        16.418682098388672,
+        16.796356201171875
+      ],
+      [
+        16.74397850036621,
+        16.62603187561035,
+        15.88936996459961
+      ],
+      [
+        16.755826950073242,
+        16.418682098388672,
+        16.796356201171875
+      ],
+      [
+        16.74397850036621,
+        16.62603187561035,
+        15.88936996459961
+      ],
+      [
+        16.50709342956543,
+        16.3537540435791,
+        17.131473541259766
+      ],
+      [
+        16.755826950073242,
+        16.418682098388672,
+        16.796356201171875
+      ],
+      [
+        16.74397850036621,
+        16.62603187561035,
+        15.88936996459961
+      ],
+      [
+        16.50709342956543,
+        16.3537540435791,
+        17.131473541259766
+      ]
+    ]
+  },
+  "scores": {
+    "cases": [
+      {
+        "tool": "zip",
+        "repeat": 0,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          1,
+          2
+        ],
+        "tested": 2,
+        "hidden": 1,
+        "outcome": 0,
+        "remaining": []
+      },
+      {
+        "tool": "zip",
+        "repeat": 0,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          1,
+          2
+        ],
+        "tested": 2,
+        "hidden": 2,
+        "outcome": 1,
+        "remaining": []
+      },
+      {
+        "tool": "zip",
+        "repeat": 1,
+        "selected": [
+          0,
+          1
+        ],
+        "relevant": [
+          1,
+          2
+        ],
+        "tested": 0,
+        "hidden": 1,
+        "outcome": 0,
+        "remaining": []
+      },
+      {
+        "tool": "zip",
+        "repeat": 1,
+        "selected": [
+          0,
+          1
+        ],
+        "relevant": [
+          1,
+          2
+        ],
+        "tested": 0,
+        "hidden": 2,
+        "outcome": 0,
+        "remaining": []
+      },
+      {
+        "tool": "zip",
+        "repeat": 0,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          0,
+          2
+        ],
+        "tested": 2,
+        "hidden": 0,
+        "outcome": 0,
+        "remaining": [
+          0
+        ]
+      },
+      {
+        "tool": "zip",
+        "repeat": 0,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          0,
+          2
+        ],
+        "tested": 2,
+        "hidden": 2,
+        "outcome": 1,
+        "remaining": [
+          2
+        ]
+      },
+      {
+        "tool": "zip",
+        "repeat": 1,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          0,
+          2
+        ],
+        "tested": 2,
+        "hidden": 0,
+        "outcome": 0,
+        "remaining": [
+          0
+        ]
+      },
+      {
+        "tool": "zip",
+        "repeat": 1,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          0,
+          2
+        ],
+        "tested": 2,
+        "hidden": 2,
+        "outcome": 1,
+        "remaining": [
+          2
+        ]
+      },
+      {
+        "tool": "zip",
+        "repeat": 0,
+        "selected": [
+          0,
+          1
+        ],
+        "relevant": [
+          0,
+          1
+        ],
+        "tested": 0,
+        "hidden": 0,
+        "outcome": 1,
+        "remaining": [
+          0
+        ]
+      },
+      {
+        "tool": "zip",
+        "repeat": 0,
+        "selected": [
+          0,
+          1
+        ],
+        "relevant": [
+          0,
+          1
+        ],
+        "tested": 0,
+        "hidden": 1,
+        "outcome": 0,
+        "remaining": [
+          1
+        ]
+      },
+      {
+        "tool": "zip",
+        "repeat": 1,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          0,
+          1
+        ],
+        "tested": 2,
+        "hidden": 0,
+        "outcome": 0,
+        "remaining": []
+      },
+      {
+        "tool": "zip",
+        "repeat": 1,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          0,
+          1
+        ],
+        "tested": 2,
+        "hidden": 1,
+        "outcome": 0,
+        "remaining": []
+      },
+      {
+        "tool": "tar",
+        "repeat": 0,
+        "selected": [
+          0,
+          1
+        ],
+        "relevant": [
+          1,
+          2
+        ],
+        "tested": 0,
+        "hidden": 1,
+        "outcome": 0,
+        "remaining": []
+      },
+      {
+        "tool": "tar",
+        "repeat": 0,
+        "selected": [
+          0,
+          1
+        ],
+        "relevant": [
+          1,
+          2
+        ],
+        "tested": 0,
+        "hidden": 2,
+        "outcome": 0,
+        "remaining": []
+      },
+      {
+        "tool": "tar",
+        "repeat": 1,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          1,
+          2
+        ],
+        "tested": 2,
+        "hidden": 1,
+        "outcome": 0,
+        "remaining": []
+      },
+      {
+        "tool": "tar",
+        "repeat": 1,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          1,
+          2
+        ],
+        "tested": 2,
+        "hidden": 2,
+        "outcome": 1,
+        "remaining": []
+      },
+      {
+        "tool": "tar",
+        "repeat": 0,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          0,
+          2
+        ],
+        "tested": 2,
+        "hidden": 0,
+        "outcome": 0,
+        "remaining": [
+          0
+        ]
+      },
+      {
+        "tool": "tar",
+        "repeat": 0,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          0,
+          2
+        ],
+        "tested": 2,
+        "hidden": 2,
+        "outcome": 1,
+        "remaining": [
+          2
+        ]
+      },
+      {
+        "tool": "tar",
+        "repeat": 1,
+        "selected": [
+          0,
+          1
+        ],
+        "relevant": [
+          0,
+          2
+        ],
+        "tested": 0,
+        "hidden": 0,
+        "outcome": 1,
+        "remaining": []
+      },
+      {
+        "tool": "tar",
+        "repeat": 1,
+        "selected": [
+          0,
+          1
+        ],
+        "relevant": [
+          0,
+          2
+        ],
+        "tested": 0,
+        "hidden": 2,
+        "outcome": 0,
+        "remaining": []
+      },
+      {
+        "tool": "tar",
+        "repeat": 0,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          0,
+          1
+        ],
+        "tested": 2,
+        "hidden": 0,
+        "outcome": 0,
+        "remaining": []
+      },
+      {
+        "tool": "tar",
+        "repeat": 0,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          0,
+          1
+        ],
+        "tested": 2,
+        "hidden": 1,
+        "outcome": 0,
+        "remaining": []
+      },
+      {
+        "tool": "tar",
+        "repeat": 1,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          0,
+          1
+        ],
+        "tested": 2,
+        "hidden": 0,
+        "outcome": 0,
+        "remaining": []
+      },
+      {
+        "tool": "tar",
+        "repeat": 1,
+        "selected": [
+          0,
+          2
+        ],
+        "relevant": [
+          0,
+          1
+        ],
+        "tested": 2,
+        "hidden": 1,
+        "outcome": 0,
+        "remaining": []
+      }
+    ],
+    "relationSelection": 8,
+    "identified": 8,
+    "keep": false,
+    "observationalTieBreak": 12,
+    "uniformPairAndProbeExpected": 5.333333333333333,
+    "tableRule": 24,
+    "abstained": 16
+  },
+  "source": "c0b1ab0b7022ee05cd9c51f125da177a8bcef7ff"
+}
