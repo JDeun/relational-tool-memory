@@ -137,3 +137,4 @@ run	commit	task	brier	candidate_limit	status	description
 164	15f3829	gb10_nf4_lora_feasibility		300	keep	Two real NF4 LoRA updates on GB10; 35.89 seconds including load and 1.67 GiB peak CUDA allocation; held-out quality remains unmeasured
 165	2c97eca	gb10_bf16_vs_nf4_lora		420	discard	NF4 cuts peak CUDA allocation by 32.66 percent but raises held-out Brier by 0.09331 to 0.09708; both arms complete 56 steps and restore exactly
 166	ca38edf	gb10_nf4_monotone_calibration		30	discard	Matched monotone calibration narrows the NF4 Brier penalty to 0.03142 to 0.06022; no pair reverses and one held-out context ties
+167	869103c	gb10_frozen_memory_bf16_vs_nf4		180	discard	BF16 memory readout passes every gate; NF4 saves 47.39 percent peak CUDA allocation but adds 0.01209 to 0.02187 Brier; both restore exactly
