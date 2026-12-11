@@ -9,7 +9,7 @@ import torch
 
 from qwen_archive_triple_transfer import cohorts, score
 from qwen_gb10_addressed_precision import CAP
-from qwen_joint_pair import parent_record
+from qwen_joint_pair import INFERENCE_BATCH, parent_record
 from qwen_joint_pair_cue import frozen_readout
 from qwen_joint_pair_receipts import load_weights, read_receipts
 from qwen_joint_triple_readout import CONTEXTS, POINTS, QUESTIONS, addressed
@@ -17,7 +17,7 @@ from qwen_joint_triple_transfer import RESULTS
 from two_mode_factorized import verify_or_print
 
 
-def measure(checkpoint, weights, inputs, *, merged_residual_dtype=None):
+def measure(checkpoint, weights, inputs, *, merged_residual_dtype=None, inference_batch=INFERENCE_BATCH):
     device = torch.device("cuda:0")
     assert torch.cuda.get_device_capability(device) == (12, 1)
     torch.cuda.reset_peak_memory_stats(device)
@@ -32,7 +32,8 @@ def measure(checkpoint, weights, inputs, *, merged_residual_dtype=None):
         return results
 
     started = monotonic()
-    result = frozen_readout(checkpoint, weights, device, CAP, evaluate, merged_residual_dtype=merged_residual_dtype)
+    result = frozen_readout(checkpoint, weights, device, CAP, evaluate, merged_residual_dtype=merged_residual_dtype,
+                            inference_batch=inference_batch)
     odds = result.pop("reports")
     inference = result.pop("seconds")
     return {**result, "odds": odds, "inferenceSeconds": inference, "seconds": monotonic() - started,

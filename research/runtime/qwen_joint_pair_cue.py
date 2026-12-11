@@ -41,7 +41,7 @@ def probabilities(odds, anchor, coefficients):
 
 
 @torch.no_grad()
-def frozen_readout(checkpoint, weights, device, cap, evaluate, *, merged_residual_dtype=None):
+def frozen_readout(checkpoint, weights, device, cap, evaluate, *, merged_residual_dtype=None, inference_batch=INFERENCE_BATCH):
     import transformers
 
     from qwen_bridge import QwenBridge
@@ -62,8 +62,8 @@ def frozen_readout(checkpoint, weights, device, cap, evaluate, *, merged_residua
 
     def read(rows, question):
         odds = []
-        for i in range(0, len(rows), INFERENCE_BATCH):
-            prompts, memory = model_input(rows[i:i + INFERENCE_BATCH], question, "addressed", device)
+        for i in range(0, len(rows), inference_batch):
+            prompts, memory = model_input(rows[i:i + inference_batch], question, "addressed", device)
             batch = encode(tokenizer, prompts).to(device)
             forecast = bridge.logits(model, batch.input_ids, memory, attention_mask=batch.attention_mask,
                                      position_ids=batch.position_ids, merged_residual_dtype=merged_residual_dtype)
