@@ -2166,3 +2166,18 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_gb
 ```bash
 python research/runtime/archive_triple_forecast.py --verify research/results/rtm-autoresearch-168.json
 ```
+
+## 독립 추출 아카이브에 대한 동결 모델 전이
+
+169는 167의 GB10 BF16 백본, 같은 FP32 내부 어댑터와 보정을 고정했다. 168의 과거 정상·오기록·복원 결합표에서 산출한 확률만 읽고, 보류 아카이브 1,024개에서 직접 세 관측과 최대 엔트로피 쌍 대조를 함께 채점했다. 두 문구는 각각 같은 보류 자료를 평가했다. [169 사전 등록](../research-history/autoresearch-program.md#실행-169--독립-추출-아카이브에-대한-동결-모델-전이)
+
+| 보류 자료 | 어댑터 Brier | 직접 통계 Brier | 쌍 대조 Brier |
+|---|---:|---:|---:|
+| ZIP | 0.13526~0.13731 | 0.13663 | 0.15595 |
+| TAR | 0.14504~0.14556 | 0.14745 | 0.16334 |
+
+네 조건에서 모두 Brier 기준을 통과했다. 어댑터는 쌍 대조보다 0.01779~0.02069 낮았으며, 직접 통계와의 차이는 −0.00241~0.00068이었다. 원래 관측을 재검사한 뒤 확률과 변경되지 않은 행의 출력은 정확히 유지됐다. 그러나 변경된 행에서 네 건이 무반응이었고 ZIP 첫 문구의 한 건은 확률이 기대와 반대 방향으로 0.00736 움직였다. 작은 수정의 방향 기준을 통과하지 못해 판정은 `discard`다. GB10 실행은 로드 포함 22.90초였고 CUDA 최대 할당량은 1.64 GiB였다. [실행 로짓과 점수](../research/results/rtm-autoresearch-169.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_archive_triple_transfer.py --verify research/results/rtm-autoresearch-169.json
+```
