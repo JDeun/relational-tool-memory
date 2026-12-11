@@ -12,7 +12,7 @@ import torch
 
 from archive_triple_forecast import canonical
 from operational_ci_forecast import CAP, CUTOFF, MIN_SUPPORT, MODEL_ARTIFACTS, as_time, average_duration, cohort, mean_absolute, snapshot, supported
-from phase_relation_forecast import ANCHORS, encode_time, interpolate, ordered, score
+from phase_relation_forecast import ANCHORS, encode_time, interpolate, measure_with_anchors, ordered, score
 from qwen_causal_relation_memory import measure
 from qwen_joint_pair import parent_record
 from qwen_joint_pair_cue import frozen_readout
@@ -237,6 +237,7 @@ def main():
     modes.add_argument("--verify", type=Path)
     parser.add_argument("--hold", action="store_true")
     parser.add_argument("--live", type=Path)
+    parser.add_argument("--reuse-anchors", action="store_true")
     args = parser.parse_args()
     if args.snapshot:
         print(canonical(capture(args.snapshot, args.hold)).decode())
@@ -274,8 +275,19 @@ def main():
     if args.verify:
         record = json.loads(args.verify.read_bytes())
     else:
-        record = {**identity, **measure(args.checkpoint, load_weights(MODEL_ARTIFACTS, artifact), points),
-                  "wallSeconds": monotonic() - started}
+        weights = load_weights(MODEL_ARTIFACTS, artifact)
+        if args.reuse_anchors:
+            anchor_bytes = (RESULTS / "rtm-autoresearch-191.json").read_bytes()
+            measured = measure_with_anchors(args.checkpoint, weights, points["held"], json.loads(anchor_bytes))
+            measured["anchorDigest"] = sha256(anchor_bytes).hexdigest()
+        else:
+            measured = measure(args.checkpoint, weights, points)
+        record = {**identity, **measured, "wallSeconds": monotonic() - started}
+    if "anchorDigest" in record:
+        anchor_bytes = (RESULTS / "rtm-autoresearch-191.json").read_bytes()
+        assert record["anchorDigest"] == sha256(anchor_bytes).hexdigest()
+        for report, anchor in zip(record["reports"], json.loads(anchor_bytes)["reports"], strict=True):
+            assert report["phases"]["anchors"] == anchor["phases"]["anchors"]
     assert all(record[key] == value for key, value in identity.items()) and 0 < record["seconds"] <= record["wallSeconds"] <= CAP
     assert all(record[key] == old[key] for key in ("model", "revision", "files", "precision"))
     for report in record["reports"]:

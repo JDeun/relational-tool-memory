@@ -20,9 +20,10 @@ from operational_ci_forecast import (
 )
 from qwen_causal_relation_memory import measure
 from qwen_joint_pair import parent_record
+from qwen_joint_pair_cue import frozen_readout
 from qwen_joint_pair_dispatch import probability
 from qwen_joint_pair_receipts import load_weights
-from qwen_joint_triple_readout import CALIBRATION, CONTEXTS, QUESTIONS, fit_coefficients
+from qwen_joint_triple_readout import CALIBRATION, CONTEXTS, QUESTIONS, addressed, fit_coefficients
 from qwen_joint_triple_transfer import RESULTS
 from two_mode_factorized import verify_or_print
 
@@ -161,6 +162,22 @@ def interpolate(seconds, odds, raw):
         return seconds[0 if index == 0 else -1]
     fraction = (raw - odds[index - 1]) / (odds[index] - odds[index - 1])
     return seconds[index - 1] + fraction * (seconds[index] - seconds[index - 1])
+
+
+def measure_with_anchors(checkpoint, weights, points, reference):
+    def evaluate(read, _started):
+        reports = []
+        for question, saved in zip(QUESTIONS, reference["reports"], strict=True):
+            held = []
+            for a in (0, 1):
+                addresses = [(b, p) for left, b, p in points if left == a]
+                if addresses:
+                    odds = read([addressed(b, p) for b, p in addresses], question.replace("{a}", str(a)))
+                    held.extend((a, b, p, value) for (b, p), value in zip(addresses, odds, strict=True))
+            reports.append({"calibration": saved["calibration"], "phases": {"anchors": saved["phases"]["anchors"], "held": held}})
+        return reports
+
+    return frozen_readout(checkpoint, weights, torch.device("cpu"), CAP, evaluate)
 
 
 def score(record, ledger, metadata, old_reports):

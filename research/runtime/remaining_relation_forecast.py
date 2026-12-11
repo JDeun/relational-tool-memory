@@ -13,11 +13,12 @@ import torch
 
 from archive_triple_forecast import canonical
 from operational_ci_forecast import CAP, MIN_SUPPORT, MODEL_ARTIFACTS, as_time, average_duration, mean_absolute, supported
-from phase_relation_forecast import ANCHORS, capture, encode_time, ordered, score, time_cases
+from phase_relation_forecast import ANCHORS, capture, encode_time, interpolate, measure_with_anchors, ordered, score, time_cases
 from qwen_causal_relation_memory import measure
 from qwen_joint_pair import parent_record
+from qwen_joint_pair_cue import frozen_readout
 from qwen_joint_pair_receipts import load_weights
-from qwen_joint_triple_readout import CONTEXTS
+from qwen_joint_triple_readout import CONTEXTS, QUESTIONS, addressed
 from qwen_joint_triple_transfer import RESULTS
 from startup_relation_forecast import END_LIMIT
 from two_mode_factorized import verify_or_print
@@ -129,6 +130,61 @@ def forecasts(development, held, transfer=None, more=None):
                     "held": len(ledger), "unavailable": len(test) - len(ledger), "excluded": excluded}
 
 
+def predict_live(checkpoint, weights, source, history):
+    policy = json.loads((RESULTS / "rtm-autoresearch-193.json").read_bytes())["scores"]
+    assert policy["keep"]
+    probe, amount = policy["probe"], policy["speedWeight"]
+    records = []
+    for run in source["runs"]:
+        if len(run["jobs"]) != 1:
+            continue
+        job = run["jobs"][0]
+        key = str(job["id"])
+        observed = source["elapsed"][key]
+        if job["status"] != "in_progress" or job["end"] is not None or probe not in observed:
+            continue
+        plan = list(dict.fromkeys(source["plans"][run["commit"]]))
+        if probe not in plan:
+            continue
+        phases = dict(source["timings"][key])
+        if probe not in phases:
+            continue
+        instant, _ = observed[probe]
+        prior = [row for row in history if row["end"] <= instant]
+        levels = [row["actualPhases"][probe] for row in prior if probe in row["actualPhases"]]
+        if len(levels) < MIN_SUPPORT:
+            continue
+        estimate, depth = remaining(prior, {"plan": plan, "observed": observed, "actualPhases": phases}, probe, amount)
+        if not depth:
+            continue
+        address = (int(run["event"] == "pull_request"), int(phases[probe] <= median(levels)), encode_time(estimate))
+        records.append({"run": run["run"], "job": job["id"], "forecastAt": instant, "point": address, "supportedPhases": depth})
+    if not records:
+        return {"probe": probe, "forecasts": []}
+    reference = json.loads((RESULTS / "rtm-autoresearch-191.json").read_bytes())["reports"]
+    addresses = sorted({row["point"] for row in records})
+
+    def evaluate(read, _started):
+        predictions = []
+        for question, report in zip(QUESTIONS, reference, strict=True):
+            decoded = {}
+            for a in (0, 1):
+                group = [(b, p) for left, b, p in addresses if left == a]
+                if not group:
+                    continue
+                odds = read([addressed(b, p) for b, p in group], question.replace("{a}", str(a)))
+                for (b, p), value in zip(group, odds, strict=True):
+                    anchors = [saved for left, right, _, saved in report["phases"]["anchors"] if (left, right) == (a, b)]
+                    decoded[a, b, p] = interpolate(ANCHORS, anchors, value)
+            predictions.append([decoded[row["point"]] for row in records])
+        return predictions
+
+    measured = frozen_readout(checkpoint, weights, torch.device("cpu"), CAP, evaluate)
+    for row, values in zip(records, zip(*measured["reports"], strict=True), strict=True):
+        row["estimatedSeconds"] = values
+    return {"probe": probe, "speedWeight": amount, "forecasts": records, "modelSeconds": measured["seconds"]}
+
+
 def main():
     parser = argparse.ArgumentParser()
     modes = parser.add_mutually_exclusive_group(required=True)
@@ -136,6 +192,8 @@ def main():
     modes.add_argument("--checkpoint", type=Path)
     modes.add_argument("--verify", type=Path)
     parser.add_argument("--transfer", action="store_true")
+    parser.add_argument("--live", type=Path)
+    parser.add_argument("--reuse-anchors", action="store_true")
     args = parser.parse_args()
     if args.snapshot:
         print(canonical(snapshot(args.snapshot, args.transfer)).decode())
@@ -151,6 +209,15 @@ def main():
     artifact = parent["stages"][1]["data"]["weights"]
     assert old["weightsDigest"] == artifact["sha256"] and old["scores"]["keep"]
     training, test = json.loads(train), json.loads(held)
+    if args.live:
+        if args.checkpoint is None:
+            parser.error("--live requires --checkpoint")
+        extra = json.loads((RESULTS / "rtm-autoresearch-194-past.json").read_bytes())
+        history = [row for origin in (training, test, extra) for row in series(origin)[0]]
+        output = predict_live(args.checkpoint, load_weights(MODEL_ARTIFACTS, artifact), snapshot(args.live, True), history)
+        print(canonical(output).decode())
+        signal.alarm(0)
+        return
     assert {row["run"] for row in training["runs"]}.isdisjoint(row["run"] for row in test["runs"])
     identity = {"run": "194" if args.transfer else "193", "developmentDigest": sha256(train).hexdigest(), "holdoutDigest": sha256(held).hexdigest(),
                 "parentDigest": digest, "weightsDigest": artifact["sha256"], "oldCalibration": sha256(old_bytes).hexdigest()}
@@ -166,8 +233,19 @@ def main():
     if args.verify:
         record = json.loads(args.verify.read_bytes())
     else:
-        record = {**identity, **measure(args.checkpoint, load_weights(MODEL_ARTIFACTS, artifact), points),
-                  "wallSeconds": monotonic() - started}
+        weights = load_weights(MODEL_ARTIFACTS, artifact)
+        if args.reuse_anchors:
+            anchor_bytes = (RESULTS / "rtm-autoresearch-191.json").read_bytes()
+            measured = measure_with_anchors(args.checkpoint, weights, points["held"], json.loads(anchor_bytes))
+            measured["anchorDigest"] = sha256(anchor_bytes).hexdigest()
+        else:
+            measured = measure(args.checkpoint, weights, points)
+        record = {**identity, **measured, "wallSeconds": monotonic() - started}
+    if "anchorDigest" in record:
+        anchor_bytes = (RESULTS / "rtm-autoresearch-191.json").read_bytes()
+        assert record["anchorDigest"] == sha256(anchor_bytes).hexdigest()
+        for report, anchor in zip(record["reports"], json.loads(anchor_bytes)["reports"], strict=True):
+            assert report["phases"]["anchors"] == anchor["phases"]["anchors"]
     assert all(record[key] == value for key, value in identity.items())
     assert 0 < record["seconds"] <= record["wallSeconds"] <= CAP
     assert all(record[key] == old[key] for key in ("model", "revision", "files", "precision"))

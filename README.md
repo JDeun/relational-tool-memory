@@ -8,6 +8,8 @@ RTM은 과거 도구 호출의 경험과 관계 패턴을 저장하고, 관측�
 
 추가 계측으로 최초 로그에 없던 조건을 32/36건에서 발견했습니다. 실제 CI의 독립 보류 기록에서는 작업 시간 예측이 단순 대조보다 정확하지 않아 운영 채택 기준을 통과하지 못했습니다. [미관측 조건 검증](docs/autoresearch-cycle-v1.md#최초-원장에-없던-변수의-계측과-발견) · [실제 CI 운영 평가](docs/autoresearch-cycle-v1.md#실제-ci-운영-기록의-보류-예측)
 
+실행 중 고정 계산 단계를 계측한 뒤에는 운영 시간 예측이 채택 기준을 통과했습니다. 최근 운영 코호트 26건의 평균절대오차는 단순 대조 99.96초에서 50.61~50.62초로 줄었습니다. [실행 중 계측과 운영 예측](docs/autonomous-relation-memory.md#운영-시간에-사용할-관계)
+
 ## 현재 상태
 
 - **GB10 전 초기 설계.** 질의 독립 Track B와 동일 정보·예산의 Track A를 최초 실험 기준선으로 동결했습니다. [초기 설계와 구조도](docs/pre-gb10-design-v1.0.md) · [설계 동결 태그](https://github.com/JDeun/relational-tool-memory/tree/pre-gb10-design-v1.0)
