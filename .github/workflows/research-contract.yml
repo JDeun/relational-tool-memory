@@ -382,6 +382,18 @@ jobs:
       - name: Replay affirmative frozen language priors on native validators
         timeout-minutes: 1
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_causal_prior.py --native --verify research/results/rtm-autoresearch-186.json
+      - name: Replay initial missing-variable instrument selection
+        timeout-minutes: 1
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/missing_tool_variable.py --verify research/results/rtm-autoresearch-187.json
+      - name: Replay real CI deadline forecasting from past completed jobs
+        timeout-minutes: 1
+        run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/operational_ci_forecast.py --verify research/results/rtm-autoresearch-188.json
+      - name: Replay held-out missing-variable discovery and restricted access
+        timeout-minutes: 1
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/missing_tool_variable.py --direct --verify research/results/rtm-autoresearch-189.json
+      - name: Replay chronological duration prediction on independent operational CI jobs
+        timeout-minutes: 1
+        run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/operational_ci_forecast.py --duration --verify research/results/rtm-autoresearch-190.json
       - name: Refit Track B memory ablations on fresh observed evaluation cohorts
         run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --memory-ablation --verify research/results/rtm-autoresearch-092.json
       - name: Refit the composed hidden-state memory pilot and verify correction

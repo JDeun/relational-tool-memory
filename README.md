@@ -6,6 +6,8 @@ RTM은 과거 도구 호출의 경험과 관계 패턴을 저장하고, 관측�
 
 자율 관계 기억 시제품은 관찰에서 후보를 학습하고, 실제 검사로 경쟁 원인을 구분한 뒤 확인된 관계를 Qwen 내부 예측에 사용합니다. JSON·CSV 파서와 SQLite 외래 키 검사에서 구조 변경, 근거 철회와 확률 복원을 검증했습니다. [자율 관계 기억 설계와 검증](docs/autonomous-relation-memory.md)
 
+추가 계측으로 최초 로그에 없던 조건을 32/36건에서 발견했습니다. 실제 CI의 독립 보류 기록에서는 작업 시간 예측이 단순 대조보다 정확하지 않아 운영 채택 기준을 통과하지 못했습니다. [미관측 조건 검증](docs/autoresearch-cycle-v1.md#최초-원장에-없던-변수의-계측과-발견) · [실제 CI 운영 평가](docs/autoresearch-cycle-v1.md#실제-ci-운영-기록의-보류-예측)
+
 ## 현재 상태
 
 - **GB10 전 초기 설계.** 질의 독립 Track B와 동일 정보·예산의 Track A를 최초 실험 기준선으로 동결했습니다. [초기 설계와 구조도](docs/pre-gb10-design-v1.0.md) · [설계 동결 태그](https://github.com/JDeun/relational-tool-memory/tree/pre-gb10-design-v1.0)
