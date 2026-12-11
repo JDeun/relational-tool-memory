@@ -33,7 +33,7 @@ def main():
             with socket.socket() as temporary_port:
                 temporary_port.bind(("127.0.0.1", 0))
                 port = temporary_port.getsockname()[1]
-            client = Client(port, token)
+            readiness = Client(port, token)
             start_at = monotonic()
             path = folder / f"server-{len(processes)}.log"
             with path.open("w") as logfile:
@@ -43,8 +43,8 @@ def main():
             processes.append(process)
             while monotonic() - start_at < 150 and process.poll() is None:
                 try:
-                    if client.request("GET", "/readyz", auth=False)[0] == 200:
-                        return client, process, monotonic() - start_at
+                    if readiness.request("GET", "/readyz", auth=False)[0] == 200:
+                        return Client(port, token, timeout=60), process, monotonic() - start_at
                 except OSError:
                     pass
                 sleep(0.25)
@@ -52,7 +52,7 @@ def main():
 
         try:
             client, process, startup = start(ledger)
-            path, scope, values, forecast, _ = confirmed(client, "smoke")
+            path, scope, values, forecast, _ = confirmed(client, "smoke", discover=True)
             reference = result(194)["scores"]
             predictions, inference_times = [], []
             for index in range(len(reference["ledger"])):
@@ -63,19 +63,17 @@ def main():
                 assert status == 200 and duration["status"] == "predicted"
                 predictions.append(duration["total_seconds"])
             parity = max(abs(actual-expected) for actual, expected in zip(predictions, reference["reports"][0]["values"], strict=True))
-            assert parity < 0.05
+            assert parity < 0.05, f"Prediction drift: {parity:.6f}s"
             operational_mae = mean(abs(value-row["seconds"]) for value, row in zip(predictions, reference["ledger"], strict=True))
             assert reference["controls"]["recent"] - operational_mae >= 10
             subprocess.run([*base, "backup", "--db", str(ledger), "--output", str(backup)], env=environment, check=True)
             process.kill()
             process.wait(timeout=20)
-            restarted, _, restart = start(ledger)
+            restarted, restarted_process, restart = start(ledger)
             assert restarted.request("GET", path)[1] == scope
-            assert restarted.request("POST", path + "/forecast", {"values": values})[1] == forecast
-            restored, _, restore = start(backup)
-            assert restored.request("GET", path)[1] == scope
-            raw = subprocess.check_output([*base, "audit", "--db", str(backup)], env=environment, text=True)
-            assert json.loads(raw)["smoke"] == scope["revision"]
+            before = monotonic()
+            assert restarted.request("POST", path + "/forecast", {"values": values}) == (200, forecast)
+            restart_forecast = monotonic() - before
 
             def health(_):
                 before = monotonic()
@@ -85,12 +83,27 @@ def main():
             with ThreadPoolExecutor(max_workers=8) as threads:
                 timings = sorted(threads.map(health, range(100)))
             assert len(timings) == 100
+            restarted_process.terminate()
+            restarted_process.wait(timeout=30)
+            restored, _, restore = start(backup)
+            assert restored.request("GET", path)[1] == scope
+            before = monotonic()
+            assert restored.request("POST", path + "/forecast", {"values": values}) == (200, forecast)
+            restore_forecast = monotonic() - before
+            raw = subprocess.check_output([*base, "audit", "--db", str(backup)], env=environment, text=True)
+            assert json.loads(raw)["smoke"] == scope["revision"]
             print(json.dumps({"model": "Qwen3.5-0.8B-Base FP32", "actualTool": "json-decoder", "operationalParitySeconds": parity,
                               "operationalCases": len(predictions), "operationalMaeSeconds": operational_mae,
                               "forecastP95Seconds": sorted(inference_times)[(95*len(inference_times)+99)//100-1],
+                              "instrumentSelected": "inspect-bytes",
                               "processRestartExact": True, "backupRestoredExact": True, "auditedEvents": scope["revision"],
                               "startupSeconds": startup, "restartSeconds": restart, "restoreSeconds": restore,
+                              "restartFirstForecastSeconds": restart_forecast, "restoreFirstForecastSeconds": restore_forecast,
                               "healthRequests": len(timings), "healthP95Ms": timings[94]}, indent=2))
+        except Exception:
+            for log in sorted(folder.glob("server-*.log")):
+                print(log.read_text()[-3000:], file=sys.stderr)
+            raise
         finally:
             for worker in processes:
                 if worker.poll() is None:

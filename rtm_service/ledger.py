@@ -27,13 +27,10 @@ class Ledger:
         fd = os.open(self.path, os.O_CREAT | os.O_RDWR, 0o600)
         os.close(fd)
         with self.connect() as db:
+            self.schema_version(db)
             db.execute("PRAGMA journal_mode=WAL")
         with self.connect(write=True) as db:
-            version = db.execute("PRAGMA user_version").fetchone()[0]
-            app = db.execute("PRAGMA application_id").fetchone()[0]
-            existing = db.execute("SELECT 1 FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' LIMIT 1").fetchone()
-            if (app, version) != (APPLICATION_ID, SCHEMA) and ((app, version) != (0, 0) or existing):
-                raise RuntimeError("Database is not an empty file or a supported RTM ledger.")
+            version = self.schema_version(db)
             db.execute("""CREATE TABLE IF NOT EXISTS memories (
                 name TEXT PRIMARY KEY, original TEXT NOT NULL, revision INTEGER NOT NULL, state TEXT NOT NULL)""")
             db.execute("""CREATE TABLE IF NOT EXISTS events (
@@ -43,6 +40,17 @@ class Ledger:
             if version == 0:
                 db.execute("PRAGMA user_version=1")
                 db.execute(f"PRAGMA application_id={APPLICATION_ID}")
+
+    @staticmethod
+    def schema_version(db):
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        app = db.execute("PRAGMA application_id").fetchone()[0]
+        if (app, version) == (APPLICATION_ID, SCHEMA):
+            return version
+        existing = db.execute("SELECT 1 FROM sqlite_master WHERE substr(name,1,7)!='sqlite_' LIMIT 1").fetchone()
+        if (app, version) == (0, 0) and existing is None:
+            return 0
+        raise RuntimeError("Database is not an empty file or a supported RTM ledger.")
 
     @contextmanager
     def connect(self, *, write=False):

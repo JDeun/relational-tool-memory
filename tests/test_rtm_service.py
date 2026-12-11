@@ -3,8 +3,9 @@ from http.client import HTTPConnection
 import json
 from pathlib import Path
 import socket
+import sqlite3
 from tempfile import TemporaryDirectory
-from threading import Thread
+from threading import BoundedSemaphore, Thread
 from time import monotonic, sleep
 import unittest
 
@@ -12,12 +13,13 @@ import torch
 import uvicorn
 
 from rtm_service.api import MAX_BODY, create_app
-from rtm_service.ledger import Ledger
+from rtm_service.ledger import Ledger, ServiceError
 from rtm_service.memory import MemoryEngine
-from rtm_service.model import proposal, result
+from rtm_service.model import QwenRuntime, proposal, result
 from rtm_service.workflow import OperationalForecast
 
-from causal_tool_validation import configured_world
+from causal_tool_validation import configured_world, specimen
+from missing_tool_variable import capture
 
 
 TOKEN = "t" * 40
@@ -38,15 +40,15 @@ class DeterministicReadout:
 class Client:
     host = "127.0.0.1"
 
-    def __init__(self, port, token=TOKEN):
-        self.port, self.token = port, token
+    def __init__(self, port, token=TOKEN, timeout=15):
+        self.port, self.token, self.timeout = port, token, timeout
 
     def request(self, method, path, payload=None, *, raw=None, auth=True):
         data = raw if raw is not None else json.dumps(payload).encode() if payload is not None else None
         headers = {"Authorization": f"Bearer {self.token}"} if auth else {}
         if data is not None:
             headers["Content-Type"] = "application/json"
-        conn = HTTPConnection(self.host, self.port, timeout=15)
+        conn = HTTPConnection(self.host, self.port, timeout=self.timeout)
         try:
             conn.request(method, path, body=data, headers=headers)
             response = conn.getresponse()
@@ -73,8 +75,17 @@ def confirmed(client, name, *, discover=False):
     assert client.request("POST", path + "/forecast", {"values": {fields[0]: 0}})[1]["status"] == "abstained"
     if discover:
         assert client.request("GET", path + "/probe")[1]["probe"] is None
+        status, instrument = client.request("POST", path + "/instruments", {
+            "purpose": "The tool decodes a JSON string from a raw record.",
+            "instruments": [{"id": "inspect-bytes", "description": "the JSON string contains an unescaped control character"},
+                            {"id": "format", "description": "headings are rendered in bold"},
+                            {"id": "progress", "description": "progress is formatted as a percent"}],
+        })
+        assert status == 200 and instrument["ranked_instruments"][0] == "inspect-bytes"
+        measurements = {f"o{i}": capture("json-decoder", 0, specimen("json-decoder", bits[latent]), bits)[1]
+                        for i, (bits, _) in enumerate(observed)}
         event = {"type": "instrument", "event_id": "scan", "expected_revision": 1, "field": FIELDS[latent], "probeable": False,
-                 "source": "json-byte-scan", "measurements": {f"o{i}": bits[latent] for i, (bits, _) in enumerate(observed)}}
+                 "source": instrument["ranked_instruments"][0], "measurements": measurements}
         assert client.request("POST", path + "/events", event)[0] == 201
         fields.append(FIELDS[latent])
     outcome = None
@@ -143,6 +154,7 @@ class Contracts(unittest.TestCase):
         self.assertIn("rtm_http_responses_total", self.client.request("GET", "/metrics")[1])
         path = "/v1/memories/invalid"
         self.assertEqual(self.client.request("PUT", path, raw=b'{"fields":[],"fields":[],"probe_fields":[]}')[0], 400)
+        self.assertEqual(self.client.request("PUT", path, raw=b'{"fields":[1e400,"x"],"probe_fields":[]}')[0], 400)
         self.assertEqual(self.client.request("PUT", path, raw=b' ' * (MAX_BODY+1))[0], 413)
         self.assertEqual(self.client.request("PUT", path, {"fields": ["a", "a"], "probe_fields": []})[0], 422)
 
@@ -170,6 +182,36 @@ class Contracts(unittest.TestCase):
         history = self.client.request("GET", path + "/events?limit=2")[1]["events"]
         self.assertEqual([row["revision"] for row in history], [1, 2])
         self.assertEqual(self.client.request("GET", path + "/events?after=9999999999999999999")[0], 422)
+
+    def test_audit_detects_snapshot_drift_and_model_slot_backpressure(self):
+        ledger = Ledger(Path(self.storage.name) / "drift.sqlite")
+        ledger.create("audit", ["a", "b"], ["a"])
+        with ledger.connect(write=True) as db:
+            db.execute("UPDATE memories SET revision=1 WHERE name='audit'")
+        with self.assertRaisesRegex(RuntimeError, "does not match"):
+            ledger.audit(self.engine.apply)
+
+        model = QwenRuntime.__new__(QwenRuntime)
+        model.slot = BoundedSemaphore(1)
+        with model.inference(), self.assertRaises(ServiceError) as raised:
+            with model.inference():
+                self.fail("the second request must not enter the model")
+        self.assertEqual((raised.exception.status, raised.exception.code), (503, "model_busy"))
+        with model.inference():
+            pass
+
+    def test_refuses_other_databases_without_changing_them(self):
+        path = Path(self.storage.name) / "unrelated.sqlite"
+        db = sqlite3.connect(path)
+        try:
+            db.execute("CREATE TABLE unrelated (name TEXT)")
+            db.commit()
+            with self.assertRaisesRegex(RuntimeError, "supported RTM ledger"):
+                Ledger(path)
+            self.assertEqual(db.execute("PRAGMA journal_mode").fetchone(), ("delete",))
+            self.assertEqual(db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall(), [("unrelated",)])
+        finally:
+            db.close()
 
     def test_new_instrument_and_conflict(self):
         path, state, _, _, _ = confirmed(self.client, "instrumented", discover=True)

@@ -1,0 +1,22 @@
+{
+  "model": "Qwen3.5-0.8B-Base FP32",
+  "actualTool": "json-decoder",
+  "operationalParitySeconds": 0.017689834031443752,
+  "operationalCases": 26,
+  "operationalMaeSeconds": 50.60989162722201,
+  "forecastP95Seconds": 3.8058040849864483,
+  "instrumentSelected": "inspect-bytes",
+  "processRestartExact": true,
+  "backupRestoredExact": true,
+  "auditedEvents": 3,
+  "startupSeconds": 12.221691835671663,
+  "restartSeconds": 12.423001082614064,
+  "restoreSeconds": 18.849621875211596,
+  "healthRequests": 100,
+  "healthP95Ms": 29.4199176132679,
+  "runtime_version": "1.0.0",
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64"
+  }
+}
