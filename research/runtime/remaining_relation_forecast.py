@@ -19,6 +19,7 @@ from qwen_joint_pair import parent_record
 from qwen_joint_pair_receipts import load_weights
 from qwen_joint_triple_readout import CONTEXTS
 from qwen_joint_triple_transfer import RESULTS
+from startup_relation_forecast import END_LIMIT
 from two_mode_factorized import verify_or_print
 
 
@@ -27,8 +28,8 @@ PROBES = ("Verify revision-fenced restore and recover completed execution receip
           "Run the equal-work M4 A and B pilot and replay its correction")
 
 
-def snapshot(source):
-    result = capture(source)
+def snapshot(source, transfer=False):
+    result = capture(source, size=None, cutoff=END_LIMIT) if transfer else capture(source)
     result["elapsed"], result["cleanup"] = {}, {}
     for line in source.read_text().splitlines():
         row = json.loads(line)
@@ -53,9 +54,10 @@ def snapshot(source):
 
 def series(source):
     rows, excluded = time_cases(source)
+    by_run = {row["run"]: row for row in source["runs"]}
     for row in rows:
         key = str(row["job"])
-        row.update(observed=source["elapsed"][key], cleanup=source["cleanup"].get(key, 0))
+        row.update(observed=source["elapsed"][key], cleanup=source["cleanup"].get(key, 0), event=by_run[row["run"]]["event"])
     return rows, excluded
 
 
@@ -82,7 +84,7 @@ def remaining(history, row, probe, amount):
         item["cleanup"] for item in history), len(known)
 
 
-def forecasts(development, held):
+def forecasts(development, held, transfer=None, more=None):
     past, _ = series(development)
     cases, excluded = series(held)
     split = 3 * len(cases) // 5
@@ -102,6 +104,11 @@ def forecasts(development, held):
         return average_duration(match if len(match) >= MIN_SUPPORT else history)
 
     single = min(range(5), key=lambda index: mean_absolute([by_field(before(train, row, probe), row, index) for row in common], target))
+    if transfer is not None:
+        train = past + cases + series(more)[0]
+        train.sort(key=lambda row: (row["start"], row["job"]))
+        test, excluded = series(transfer)
+        assert {row["run"] for row in train}.isdisjoint(row["run"] for row in test)
     ledger = []
     for row in test:
         if probe not in row["observed"]:
@@ -116,6 +123,8 @@ def forecasts(development, held):
                        "phaseDirect": limit, "linear": remaining(history, row, probe, 0)[0],
                        "mean": average_duration(history), "recent": average_duration(ordered(history)[-12:]),
                        "single": by_field(history, row, single)})
+        if transfer is not None:
+            ledger[-1]["event"] = row["event"]
     return ledger, {"probe": probe, "speedWeight": amount, "development": len(train), "candidateComparisonRows": len(common),
                     "held": len(ledger), "unavailable": len(test) - len(ledger), "excluded": excluded}
 
@@ -126,9 +135,10 @@ def main():
     modes.add_argument("--snapshot", type=Path)
     modes.add_argument("--checkpoint", type=Path)
     modes.add_argument("--verify", type=Path)
+    parser.add_argument("--transfer", action="store_true")
     args = parser.parse_args()
     if args.snapshot:
-        print(canonical(snapshot(args.snapshot)).decode())
+        print(canonical(snapshot(args.snapshot, args.transfer)).decode())
         return
     started = monotonic()
     signal.alarm(CAP)
@@ -142,9 +152,15 @@ def main():
     assert old["weightsDigest"] == artifact["sha256"] and old["scores"]["keep"]
     training, test = json.loads(train), json.loads(held)
     assert {row["run"] for row in training["runs"]}.isdisjoint(row["run"] for row in test["runs"])
-    identity = {"run": "193", "developmentDigest": sha256(train).hexdigest(), "holdoutDigest": sha256(held).hexdigest(),
+    identity = {"run": "194" if args.transfer else "193", "developmentDigest": sha256(train).hexdigest(), "holdoutDigest": sha256(held).hexdigest(),
                 "parentDigest": digest, "weightsDigest": artifact["sha256"], "oldCalibration": sha256(old_bytes).hexdigest()}
-    ledger, metadata = forecasts(training, test)
+    transfer = more = None
+    if args.transfer:
+        later = (RESULTS / "rtm-autoresearch-194-holdout.json").read_bytes()
+        extra = (RESULTS / "rtm-autoresearch-194-past.json").read_bytes()
+        identity.update(transferDigest=sha256(later).hexdigest(), pastDigest=sha256(extra).hexdigest())
+        transfer, more = json.loads(later), json.loads(extra)
+    ledger, metadata = forecasts(training, test, transfer, more)
     points = {"anchors": [(a, b, encode_time(seconds)) for a, b in CONTEXTS for seconds in ANCHORS],
               "held": sorted({row["point"] for row in ledger})}
     if args.verify:
@@ -159,6 +175,15 @@ def main():
         assert all([tuple(row[:3]) for row in report["phases"][phase]] == planned for phase, planned in points.items())
     scores = score(record, ledger, metadata, old["reports"])
     scores["probeElapsedSeconds"] = {"median": median(row["prefix"] for row in ledger), "max": max(row["prefix"] for row in ledger)}
+    if args.transfer:
+        strata = {}
+        for group, dispatched in (("passive", False), ("validationRuns", True)):
+            indices = [i for i, row in enumerate(ledger) if (row["event"] == "workflow_dispatch") == dispatched]
+            if indices:
+                y = [ledger[i]["seconds"] for i in indices]
+                strata[group] = {"n": len(indices), "mae": [mean_absolute([row["values"][i] for i in indices], y)
+                                                           for row in scores["reports"]]}
+        scores["strata"] = strata
     output = {**record, "scores": scores}
     if args.verify:
         verify_or_print(json.loads(canonical(output)), args.verify)

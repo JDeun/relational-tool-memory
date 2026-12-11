@@ -16,7 +16,7 @@ import torch
 
 from archive_triple_forecast import canonical
 from operational_ci_forecast import (
-    CAP, FILE, MIN_SUPPORT, MODEL_ARTIFACTS, as_time, average_duration, cohort, mean_absolute, prior_rows, snapshot, supported,
+    CAP, CUTOFF, FILE, MIN_SUPPORT, MODEL_ARTIFACTS, as_time, average_duration, cohort, mean_absolute, prior_rows, snapshot, supported,
 )
 from qwen_causal_relation_memory import measure
 from qwen_joint_pair import parent_record
@@ -48,8 +48,8 @@ def workflow_plan(commit):
     return plan
 
 
-def capture(source):
-    short = snapshot(source)
+def capture(source, *, size=120, cutoff=CUTOFF):
+    short = snapshot(source, size=size, cutoff=cutoff)
     runs = [json.loads(line) for line in source.read_text().splitlines()]
     short["plans"], short["timings"] = {}, {}
     for row in runs:
@@ -66,7 +66,7 @@ def capture(source):
 
 
 def time_cases(source):
-    rows, excluded = cohort(source)
+    rows, excluded = cohort(source, source["cutoff"])
     metadata = {row["run"]: row for row in source["runs"]}
     for row in rows:
         plan = source["plans"][metadata[row["run"]]["commit"]]
