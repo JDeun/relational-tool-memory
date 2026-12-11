@@ -1,0 +1,229 @@
+{
+  "run": "162",
+  "sourceArtifacts": {
+    "157": "370e92e4a0ec342762a33057822c810364cc108ff74e422f9a0e0e600968a7b1",
+    "160": "069769af734dc3aa7c1d01a4f019fed0c136a6f629cc422e572015b5552e3758",
+    "161": "35f3cb5a7cc62114eb90cbe456ed02365ef4153852aa04701b29e0471a9c103a"
+  },
+  "evidenceDigest": "7c97ea35a0532fd2815ec79fc6ecb94eef6b97e021ee00ca0e295e90d8c60ad6",
+  "physicalCalls": 544,
+  "rows": [
+    {
+      "originalRun": "160",
+      "tool": "uint32",
+      "wording": "Decoder one returned {a} and decoder two returned {cue}. Will decoder three fail? Answer:",
+      "excessBrier": {
+        "addressed": 4.779618090510025e-07,
+        "textFrozen": 0.15341477982814436,
+        "textLoRA": 0.09709037054209378
+      },
+      "improvementVsOriginal": {
+        "addressed": 0.0017485984716568267,
+        "textFrozen": 0.0864999167786771,
+        "textLoRA": 0.03020372157506941
+      },
+      "oracleMonotoneFloor": {
+        "addressed": 0.0,
+        "textFrozen": 0.015384615384615392,
+        "textLoRA": 0.015384615384615392
+      },
+      "advantageVsBestText": 0.09708989258028473,
+      "restoreError": {
+        "addressed": 0.0,
+        "textFrozen": 0.0,
+        "textLoRA": 0.0
+      },
+      "keep": true
+    },
+    {
+      "originalRun": "160",
+      "tool": "json",
+      "wording": "Decoder one returned {a} and decoder two returned {cue}. Will decoder three fail? Answer:",
+      "excessBrier": {
+        "addressed": 4.779618090510025e-07,
+        "textFrozen": 0.15341477982814436,
+        "textLoRA": 0.09709037054209378
+      },
+      "improvementVsOriginal": {
+        "addressed": 0.0017485984716568267,
+        "textFrozen": 0.0864999167786771,
+        "textLoRA": 0.03020372157506941
+      },
+      "oracleMonotoneFloor": {
+        "addressed": 0.0,
+        "textFrozen": 0.015384615384615392,
+        "textLoRA": 0.015384615384615392
+      },
+      "advantageVsBestText": 0.09708989258028473,
+      "restoreError": {
+        "addressed": 0.0,
+        "textFrozen": 0.0,
+        "textLoRA": 0.0
+      },
+      "keep": true
+    },
+    {
+      "originalRun": "160",
+      "tool": "uint32",
+      "wording": "Given bits {a} and {cue} from the first two runs, does the last decoder return one? Answer:",
+      "excessBrier": {
+        "addressed": 1.0304390766965068e-07,
+        "textFrozen": 0.1707096400274004,
+        "textLoRA": 0.10202736165459426
+      },
+      "improvementVsOriginal": {
+        "addressed": 0.001774771623026175,
+        "textFrozen": 0.10639371839197204,
+        "textLoRA": -0.0018736104203976728
+      },
+      "oracleMonotoneFloor": {
+        "addressed": 0.0,
+        "textFrozen": 0.0,
+        "textLoRA": 0.0
+      },
+      "advantageVsBestText": 0.1020272586106866,
+      "restoreError": {
+        "addressed": 0.0,
+        "textFrozen": 0.0,
+        "textLoRA": 0.0
+      },
+      "keep": true
+    },
+    {
+      "originalRun": "160",
+      "tool": "json",
+      "wording": "Given bits {a} and {cue} from the first two runs, does the last decoder return one? Answer:",
+      "excessBrier": {
+        "addressed": 1.0304390766965068e-07,
+        "textFrozen": 0.1707096400274004,
+        "textLoRA": 0.10202736165459426
+      },
+      "improvementVsOriginal": {
+        "addressed": 0.001774771623026175,
+        "textFrozen": 0.10639371839197204,
+        "textLoRA": -0.0018736104203976728
+      },
+      "oracleMonotoneFloor": {
+        "addressed": 0.0,
+        "textFrozen": 0.0,
+        "textLoRA": 0.0
+      },
+      "advantageVsBestText": 0.1020272586106866,
+      "restoreError": {
+        "addressed": 0.0,
+        "textFrozen": 0.0,
+        "textLoRA": 0.0
+      },
+      "keep": true
+    },
+    {
+      "originalRun": "161",
+      "tool": "uint32",
+      "wording": "Decoder one returned {a} and decoder two returned {cue}. Will decoder three fail? Answer:",
+      "excessBrier": {
+        "addressed": 4.779618090510025e-07,
+        "textFrozen": 0.10844966631699111,
+        "textLoRA": 0.03679184624080792
+      },
+      "improvementVsOriginal": {
+        "addressed": 0.0017485984716568267,
+        "textFrozen": -0.018641118998063352,
+        "textLoRA": 0.003285301214595873
+      },
+      "oracleMonotoneFloor": {
+        "addressed": 0.0,
+        "textFrozen": 0.03760683760683761,
+        "textLoRA": 0.0
+      },
+      "advantageVsBestText": 0.03679136827899887,
+      "restoreError": {
+        "addressed": 0.0,
+        "textFrozen": 0.0,
+        "textLoRA": 0.0
+      },
+      "keep": true
+    },
+    {
+      "originalRun": "161",
+      "tool": "json",
+      "wording": "Decoder one returned {a} and decoder two returned {cue}. Will decoder three fail? Answer:",
+      "excessBrier": {
+        "addressed": 4.779618090510025e-07,
+        "textFrozen": 0.10844966631699111,
+        "textLoRA": 0.03679184624080792
+      },
+      "improvementVsOriginal": {
+        "addressed": 0.0017485984716568267,
+        "textFrozen": -0.018641118998063352,
+        "textLoRA": 0.003285301214595873
+      },
+      "oracleMonotoneFloor": {
+        "addressed": 0.0,
+        "textFrozen": 0.03760683760683761,
+        "textLoRA": 0.0
+      },
+      "advantageVsBestText": 0.03679136827899887,
+      "restoreError": {
+        "addressed": 0.0,
+        "textFrozen": 0.0,
+        "textLoRA": 0.0
+      },
+      "keep": true
+    },
+    {
+      "originalRun": "161",
+      "tool": "uint32",
+      "wording": "Given bits {a} and {cue} from the first two runs, does the last decoder return one? Answer:",
+      "excessBrier": {
+        "addressed": 1.0304390766965068e-07,
+        "textFrozen": 0.08940954468613677,
+        "textLoRA": 0.032462934997425946
+      },
+      "improvementVsOriginal": {
+        "addressed": 0.001774771623026175,
+        "textFrozen": 0.00022304353445294633,
+        "textLoRA": 0.003581421052896744
+      },
+      "oracleMonotoneFloor": {
+        "addressed": 0.0,
+        "textFrozen": 0.06897546897546897,
+        "textLoRA": 0.0
+      },
+      "advantageVsBestText": 0.032462831953518276,
+      "restoreError": {
+        "addressed": 0.0,
+        "textFrozen": 0.0,
+        "textLoRA": 0.0
+      },
+      "keep": true
+    },
+    {
+      "originalRun": "161",
+      "tool": "json",
+      "wording": "Given bits {a} and {cue} from the first two runs, does the last decoder return one? Answer:",
+      "excessBrier": {
+        "addressed": 1.0304390766965068e-07,
+        "textFrozen": 0.08940954468613677,
+        "textLoRA": 0.032462934997425946
+      },
+      "improvementVsOriginal": {
+        "addressed": 0.001774771623026175,
+        "textFrozen": 0.00022304353445294633,
+        "textLoRA": 0.003581421052896744
+      },
+      "oracleMonotoneFloor": {
+        "addressed": 0.0,
+        "textFrozen": 0.06897546897546897,
+        "textLoRA": 0.0
+      },
+      "advantageVsBestText": 0.032462831953518276,
+      "restoreError": {
+        "addressed": 0.0,
+        "textFrozen": 0.0,
+        "textLoRA": 0.0
+      },
+      "keep": true
+    }
+  ],
+  "keep": true
+}

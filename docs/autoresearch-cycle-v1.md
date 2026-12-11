@@ -2081,3 +2081,13 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_jo
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_triple_text_control.py --run 161 --verify research/results/rtm-autoresearch-161.json
 ```
+
+## 단조 보정의 유연성이 텍스트와 내부 판독에 주는 영향
+
+162는 기약분수와 고정 분모를 쓴 160·161의 보관 로짓을 모두 다시 채점했다. 문구와 두 단서별로 각 방식의 기존 다섯 기준에서 단조 최소제곱 보정을 만들었다. 기준점 사이는 선형 보간하고 바깥에서는 끝값을 유지했다. 내부 어댑터의 기준은 157의 보관 로짓이다. 보류 정답은 점수와 별도 순서 하한을 계산할 때만 썼다. [162 사전 등록](../research-history/autoresearch-program.md#실행-162--단조-보정의-유연성이-텍스트와-내부-판독에-주는-영향)
+
+여덟 조건 모두에서 사전 기준을 통과했다. 더 유연하게 보정한 내부 어댑터의 직접 통계 대비 추가 Brier 최대값은 4.78e-7이고 정정 뒤 확률 차이는 0이었다. 가장 좋은 텍스트 대조와의 차이는 기약분수에서 0.0971~0.1020, 고정 분모에서 0.0325~0.0368이었다. 고정 분모 LoRA는 이전 보정보다 Brier가 0.00329~0.00358 낮아졌다. 그 LoRA의 보류 로짓 순서에 대한 이론적 단조 Brier 하한은 두 문구에서 모두 0이었다. 이는 관측된 순서와 양립하는 완전 보정이 존재한다는 뜻이다. 그 하한을 얻는 계산에는 보류 정답이 필요하다. 판정은 `keep`이며 기존 출력의 민감도 분석이다. [재채점과 단조 하한](../research/results/rtm-autoresearch-162.json)
+
+```bash
+python research/runtime/qwen_joint_triple_monotone.py --verify research/results/rtm-autoresearch-162.json
+```
