@@ -130,3 +130,4 @@ run	commit	task	brier	candidate_limit	status	description
 157	933044a	gb10_joint_triple_frozen_readout		180	keep	Frozen Qwen reduces Brier by at least 0.12309 against identical pair margins; direct triple gap stays below 0.00191 and repairs restore all forecasts
 158	fd3f5c0	cpu_joint_triple_imbalanced_transfer		420	keep	After GB10 allocation failure, preregistered Mac CPU control passes four groups on new decoders with frozen calibration and exact repair; midpoint Brier gain is at least 0.08258
 159	9891873	gb10_matched_triple_text_control		540	incomplete	Text LoRA training started but hit the 540-second GB10 cap before completion; no held scores were produced
+160	b7f0911	cpu_matched_triple_text_control		1200	keep	Same-information reduced-fraction LoRA and frozen text baseline lose to internal readout on all four groups; addressed prompts reduce tokens by at least 30.38 percent

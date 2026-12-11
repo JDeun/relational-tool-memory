@@ -299,6 +299,9 @@ jobs:
       - name: Verify the matched text control has no verdict at its recorded GB10 timeout
         timeout-minutes: 1
         run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_joint_triple_text_control.py --verify research/results/rtm-autoresearch-159.json
+      - name: Replay the matched Mac CPU text control and rescore same-information forecasts
+        timeout-minutes: 1
+        run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_joint_triple_text_control.py --run 160 --verify research/results/rtm-autoresearch-160.json
       - name: Refit Track B memory ablations on fresh observed evaluation cohorts
         run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --memory-ablation --verify research/results/rtm-autoresearch-092.json
       - name: Refit the composed hidden-state memory pilot and verify correction

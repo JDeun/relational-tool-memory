@@ -2061,3 +2061,13 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_jo
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_triple_text_control.py --verify research/results/rtm-autoresearch-159.json
 ```
+
+## 동일 텍스트 비교의 독립 Mac CPU 실행
+
+160은 159의 예제와 비교군을 고정하고 세 방식의 평가를 같은 Mac arm64 CPU FP32에서 수행했다. 부가 학습을 하지 않은 텍스트 Qwen과 학습한 텍스트 LoRA는 후보와 같은 조건부 비율을 기약분수로 받았다. LoRA의 56회 업데이트는 기존 어댑터를 학습한 336개 예제를 같은 순서와 소프트 목표로 사용했다. LoRA의 64,512개 좌표를 학습하는 데 패딩 포함 9,408개 입력 토큰을 썼다. 학습 완료 뒤 병합된 텐서와 학습 요약의 영수증을 저장했고, 병합 전후 로그 오즈 최대 차이는 1.63e-5 미만이었다. [160 사전 등록](../research-history/autoresearch-program.md#실행-160--동일-텍스트-비교의-독립-mac-cpu-실행)
+
+모델 로드 뒤 401.72초가 걸렸고 학습 단계는 349.65초였다. 직접 통계 대비 내부 어댑터의 추가 Brier는 두 문구에서 각각 0.001749와 0.001775였고, 텍스트 LoRA는 0.127294와 0.100154였다. 동결 텍스트보다 LoRA가 좋은 대조였으며, 내부 어댑터의 Brier는 이 LoRA보다 모든 조건에서 0.098379~0.125545 낮았다. 문구별 입력은 가중 평균 28.6→19.0개와 31.6→22.0개 토큰이었다. 세 방식 모두 관측 정정 전후에 원래 확률을 정확히 복원했다. 판정은 `keep`이다. 학습과 보류 평가의 분모가 달라지는 기약분수 형식에서 얻은 결과이며, 고정 분모 등 다른 수치 형식의 효과는 별도로 검증할 수 있다. [예측·학습 영수증 식별자·채점](../research/results/rtm-autoresearch-160.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_triple_text_control.py --run 160 --verify research/results/rtm-autoresearch-160.json
+```
