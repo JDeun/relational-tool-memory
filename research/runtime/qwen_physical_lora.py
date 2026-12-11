@@ -36,7 +36,7 @@ def text_inputs(vectors, render=compact_prompt):
 
 
 def train_lora(model, layer, tokenizer, answer_ids, vectors, labels, *, render=compact_prompt,
-               token_cap=TRAIN_TOKEN_CAP):
+               token_cap=TRAIN_TOKEN_CAP, progress=None):
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(12601)
         down = nn.Linear(layer.in_features, RANK, bias=False)
@@ -67,6 +67,8 @@ def train_lora(model, layer, tokenizer, answer_ids, vectors, labels, *, render=c
             assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in parameters)
             optimizer.step()
             losses.append(loss.item())
+            if progress is not None and len(losses) % 8 == 0:
+                progress(len(losses))
         seconds = monotonic() - started
         with torch.no_grad():
             hooked = logits(model, batches[0])[:, answer_ids].double().diff(dim=1)
