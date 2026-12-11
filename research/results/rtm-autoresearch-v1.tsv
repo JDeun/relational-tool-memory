@@ -157,3 +157,4 @@ run	commit	task	brier	candidate_limit	status	description
 184	2cc6acb	qwen_two_sided_probe_prior		420	discard	The two-sided Qwen prior confirms 16 of 32 aligned worlds versus 8 without a prior; it misses the 24-case gate and makes zero false confirmations
 185	f5ba195	autonomous_relations_native_validation_transfer		420	keep	All 36 relation states match native JSON CSV and SQLite behavior; all 12 repairs restore exactly and held binary Brier is 0.01703 to 0.01725
 186	4938324	affirmative_qwen_prior_native_transfer		420	keep	A single affirmative language prior resolves 28 of 36 aligned worlds versus 9 mechanically; misleading descriptions yield 4 correct and 32 abstentions with no false confirmation
+187	212d995	missing_variable_instrument_selection		420	discard	Qwen discovers 12 of 24 initially absent conditions versus 6 in fixed order; zero false publications and all 24 inaccessible cases abstain
