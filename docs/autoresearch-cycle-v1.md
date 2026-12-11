@@ -2023,3 +2023,13 @@ GB10 FP32에서 16개 세션을 모델 로드 후 278.22초에 마쳤다. 전체
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_pair_revision_cache.py --verify research/results/rtm-autoresearch-155.json
 ```
+
+## 쌍 통계가 같은 세 관측의 정정과 식별 한계
+
+156은 두 압축 환경과 두 CSV 환경에서 세 역할의 실패 비트를 실제로 읽어 각각 16개 관측 그룹을 구성했다. 두 환경의 A·B, A·C, B·C 공동 빈도는 같고, A·B가 주어졌을 때 C가 1일 확률 0.25와 0.75는 서로 교환된다. 공통 쌍 통계를 읽는 예측기가 두 환경에 같은 확률 $q$를 내면, 두 환경의 추가 이진 Brier 평균은 $2(q-0.5)^2+0.125$다. 따라서 두 환경 중 불리한 쪽에서도 피할 수 없는 추가 오차의 하한은 0.125다. [156 사전 등록](../research-history/autoresearch-program.md#실행-156--쌍-통계가-같은-세-관측의-정정과-식별-한계)
+
+새 결합 기억은 역할별 결과 5개에 대응하는 125개 정수 건수를 저장했다. 질의에는 앞의 두 결과로 선택한 다섯 건수와 행 질량을 32차원 입력에 담았다. 디코더는 지원 192회와 재독출 32회를 실행했다. 오기록을 적용하면 원래 쌍 빈도를 유지하면서 C의 조건부 확률이 반대 환경과 일치했고, 재독출을 적용하면 원래 확률과 쌍 빈도가 정확히 복원됐다. 전체 원본을 다시 집계한 기준과 물리 관측의 256개 게시 시점에서 정수 집계가 정확히 일치했고 확률 차이의 최대값은 1.11e-16이었다. 별도 5범주 검사는 결측, 역할 중복, 그룹 이동, 철회, 동일 재시도와 충돌을 재생했다. 한 정정에서 다시 집계한 그룹은 최대 두 개였다. 이 관계 상태의 판정은 `keep`이다. 동결 모델이 이 조건부 행을 해석하는 성능은 별도로 평가한다. [전체 관측 재생 결과](../research/results/rtm-autoresearch-156.json)
+
+```bash
+python research/runtime/observed_triple_witness.py --verify research/results/rtm-autoresearch-156.json
+```
