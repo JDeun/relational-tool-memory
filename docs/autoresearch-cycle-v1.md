@@ -2053,3 +2053,11 @@ GB10은 평가 전에 CUDA 메모리 할당에 실패했다. 사전 지정한 Ma
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_triple_transfer.py --verify research/results/rtm-autoresearch-158.json
 ```
+
+## 같은 관계 비율을 받는 학습 텍스트 대조
+
+159는 두 텍스트 대조에 후보와 같은 조건부 비율을 기약분수로 주는 비교를 사전 등록했다. GB10 FP32에서 모델 로드와 LoRA 학습 시작을 확인했다. 540초 상한에서 학습이 중단돼 완료된 학습과 예측 점수가 없었다. 실행 전 GPU 사용률은 95%였다. 판정은 `incomplete`다. 같은 평가의 Mac CPU 실행은 160으로 별도 등록했다. [159 사전 등록](../research-history/autoresearch-program.md#실행-159--같은-관계-비율을-받는-학습-텍스트-대조) · [중단 기록](../research/results/rtm-autoresearch-159.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_triple_text_control.py --verify research/results/rtm-autoresearch-159.json
+```
