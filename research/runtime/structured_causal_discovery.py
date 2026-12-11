@@ -83,15 +83,23 @@ def parse_proposals(content):
     return sorted(proposals)
 
 
-def choose_probe(candidates, observed, allowed):
-    best, split = None, 0
+def choose_probe(candidates, observed, allowed, *, prior=None):
+    best, rank = None, (0, 0)
     for base, _ in observed:
         for flip in allowed:
             intervention = tuple(1 - bit if i == flip else bit for i, bit in enumerate(base))
-            positive = sum(predict(rule, intervention) for rule in candidates)
-            separation = min(positive, len(candidates) - positive)
-            if separation > split:
-                best, split = (base, flip, intervention), separation
+            outcomes = [predict(rule, intervention) for rule in candidates]
+            positive = sum(outcomes)
+            negative = len(candidates) - positive
+            separation = min(positive, negative)
+            if separation == 0:
+                continue
+            preference = 0
+            if prior is not None:
+                preference = sum(prior[rule] for rule, value in zip(candidates, outcomes, strict=True)
+                                 if (value and positive == 1) or (not value and negative == 1))
+            if (separation, preference) > rank:
+                best, rank = (base, flip, intervention), (separation, preference)
     return best
 
 
