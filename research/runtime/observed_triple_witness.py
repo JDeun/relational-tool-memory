@@ -48,17 +48,21 @@ def physical_cases():
     return {"evidenceDigest": evidence.hexdigest(), "calls": calls, "cases": cases}
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--verify", type=Path)
-    args = parser.parse_args()
+def witness():
     started = monotonic()
     script = Path(__file__).resolve().parents[1] / "reference" / "m4-joint-triple-witness.mjs"
     raw = subprocess.check_output([os.environ.get("RTM_NODE", "node"), str(script)],
                                   input=json.dumps(physical_cases()).encode(), timeout=25)
     result = json.loads(raw)
     assert monotonic() - started < 30 and result["keep"]
-    verify_or_print(result, args.verify)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--verify", type=Path)
+    args = parser.parse_args()
+    verify_or_print(witness(), args.verify)
 
 
 if __name__ == "__main__":
