@@ -13,6 +13,7 @@ import torch
 
 from archive_triple_forecast import canonical
 from causal_relation_memory import CausalRelationMemory
+from causal_tool_validation import configured_world
 from learned_relation_proposals import TOOLS, observe, restored, table
 from qwen35_checkpoint import MODEL, REVISION, load_checkpoint
 from qwen_joint_triple_transfer import RESULTS
@@ -34,34 +35,68 @@ DESCRIPTIONS = (
      "the filename column is left aligned", "the progress message ends in a period",
      "the report orders its display labels by length"),
 )
+NATIVE = {
+    "json-decoder": (
+        "Python is decoding JSON that may have a literal control character inside a quoted string.",
+        ("JSON string decoding uses strict mode", "the decoder disallows literal control characters in strings",
+         "the parser's strict option is enabled"),
+    ),
+    "csv-reader": (
+        "Python is reading CSV that may end inside a quoted field before the closing quote.",
+        ("the CSV reader runs in strict mode", "the CSV parser rejects malformed quoted fields",
+         "the reader has its strict CSV option enabled"),
+    ),
+    "sqlite-foreign-keys": (
+        "SQLite is inserting a child record whose parent key might not exist.",
+        ("SQLite enforces foreign key constraints", "checking references to parent rows is enabled",
+         "foreign key enforcement is turned on for the connection"),
+    ),
+}
+NATIVE_DISTRACTORS = (
+    ("progress is shown with a percentage", "the output window uses a dark background", "the report headings are centered"),
+    ("the summary is displayed with numbered lines", "the report uses bold labels", "the progress text ends in a period"),
+    ("the output table is rendered with cell borders", "status panel labels are alphabetized", "the report column titles are blue"),
+)
 
 
-def cases():
-    for tool, wording, rotation in product(TOOLS, range(len(DESCRIPTIONS)), range(4)):
+def cases(native):
+    templates = product(NATIVE, range(3), range(4)) if native else product(TOOLS, range(len(DESCRIPTIONS)), range(4))
+    for tool, wording, rotation in templates:
         name = f"{tool}/{wording}/{rotation}"
-        rng = Random(f"rtm/184/held/{tool}/{wording}")
-        observed, rules, _ = table(7, 4, "and", rng, lambda rule, bits: observe(tool, rule, bits))
-        descriptions = DESCRIPTIONS[wording]
+        if native:
+            observed, rules, _, reader = configured_world(tool, f"rtm/186/held/{tool}/{wording}", 4)
+            question, hints = NATIVE[tool]
+            descriptions = (hints[wording], *NATIVE_DISTRACTORS[wording])
+        else:
+            rng = Random(f"rtm/184/held/{tool}/{wording}")
+            def reader(rule, bits, *, tool=tool):
+                return observe(tool, rule, bits)
+            observed, rules, _ = table(7, 4, "and", rng, reader)
+            question = f"A tool verifies the integrity of a stored {tool.upper()} record."
+            descriptions = DESCRIPTIONS[wording]
         fields = descriptions[-rotation:] + descriptions[:-rotation] if rotation else descriptions
-        yield name, tool, observed, rules, fields, rules[rotation], rules[(rotation + 1) % 4]
+        yield name, observed, rules, question, fields, rules[rotation], rules[(rotation + 1) % 4], reader
 
 
-def prompts():
-    for name, tool, _, _, fields, _, _ in cases():
+def prompts(native):
+    for name, _, _, question, fields, _, _, _ in cases(native):
         for index, description in enumerate(fields):
-            context = f"A tool verifies the integrity of a stored {tool.upper()} record. The condition is that {description}."
-            yield (name, index, 0), f"{context} Could this condition directly determine integrity check failure? Answer:"
-            yield (name, index, 1), f"{context} Is this condition unrelated to integrity check failure? Answer:"
+            context = f"{question} The condition is that {description}."
+            if native:
+                yield (name, index, 0), f"{context} Can this condition affect whether validation rejects the input? Answer:"
+            else:
+                yield (name, index, 0), f"{context} Could this condition directly determine integrity check failure? Answer:"
+                yield (name, index, 1), f"{context} Is this condition unrelated to integrity check failure? Answer:"
 
 
 @torch.inference_mode()
-def measure(checkpoint):
+def measure(checkpoint, native):
     model, tokenizer = load_checkpoint(checkpoint)
     tokenizer.padding_side = "left"
     numbers = [tokenizer(word, add_special_tokens=False).input_ids for word in (" no", " yes")]
     assert all(len(ids) == 1 for ids in numbers) and numbers[0] != numbers[1]
     ids = [row[0] for row in numbers]
-    requests = list(prompts())
+    requests = list(prompts(native))
     unique = list(dict.fromkeys(prompt for _, prompt in requests))
     scores = {}
     for offset in range(0, len(unique), 16):
@@ -72,18 +107,18 @@ def measure(checkpoint):
         print(f"language prior {offset + len(chunk)}/{len(unique)}", flush=True, file=sys.stderr)
     result = {}
     for (name, index, wording), prompt in requests:
-        result.setdefault(name, [[None, None] for _ in range(4)])[index][wording] = scores[prompt]
+        result.setdefault(name, [[None] * (1 if native else 2) for _ in range(4)])[index][wording] = scores[prompt]
     return result
 
 
-def evaluate(log_odds, propose):
+def evaluate(log_odds, propose, native):
     counts = {arm: {kind: {"correct": 0, "abstained": 0, "false": 0} for kind in ("aligned", "misleading")}
               for arm in ("noPrior", "languagePrior")}
     rows = []
-    for name, tool, observed, candidates, _, aligned, misleading in cases():
+    for name, observed, candidates, _, _, aligned, misleading, reader in cases(native):
         odds = log_odds[name]
-        assert len(odds) == 4 and all(len(row) == 2 and all(isfinite(value) for value in row) for row in odds)
-        evidence = [(positive - negative) / 2 for positive, negative in odds]
+        assert len(odds) == 4 and all(len(row) == (1 if native else 2) and all(isfinite(value) for value in row) for row in odds)
+        evidence = [row[0] if native else (row[0] - row[1]) / 2 for row in odds]
         # Only the prior over a uniquely resolvable outcome breaks a balanced-probe tie.
         prior = {rule: exp(score - max(evidence)) for rule, score in zip(candidates, evidence, strict=True)}
         table_rows = []
@@ -91,19 +126,19 @@ def evaluate(log_odds, propose):
             for arm, priorities in (("noPrior", None), ("languagePrior", prior)):
                 memory = CausalRelationMemory(observed, propose)
                 assert list(memory.proposals) == candidates
-                checks = memory.confirm(lambda bits: observe(tool, truth, bits), range(7), 1, prior=priorities)
+                checks = memory.confirm(lambda bits: reader(truth, bits), range(7), 1, prior=priorities)
                 result = memory.read()
                 confirmed = result.rule if result is not None else None
                 metric = "correct" if confirmed == truth else "abstained" if confirmed is None else "false"
                 counts[arm][kind][metric] += 1
                 table_rows.append((kind, arm, truth, confirmed, checks))
         rows.append({"case": name, "decisions": table_rows})
-    assert len(rows) == len(log_odds) == 32
+    assert len(rows) == len(log_odds) == (36 if native else 32)
     baseline = counts["noPrior"]["aligned"]["correct"]
     gain = counts["languagePrior"]["aligned"]["correct"] - baseline
     false = sum(count["false"] for arms in counts.values() for count in arms.values())
-    return {"summary": counts, "gain": gain, "randomExpected": 8, "traces": rows,
-            "keep": gain >= 12 and counts["languagePrior"]["aligned"]["correct"] >= 24 and false == 0}
+    return {"summary": counts, "gain": gain, "randomExpected": len(rows) // 4, "traces": rows,
+            "keep": gain >= 12 and counts["languagePrior"]["aligned"]["correct"] >= (27 if native else 24) and false == 0}
 
 
 def main():
@@ -111,6 +146,7 @@ def main():
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--checkpoint", type=Path)
     modes.add_argument("--verify", type=Path)
+    parser.add_argument("--native", action="store_true")
     args = parser.parse_args()
     started = monotonic()
     signal.alarm(CAP)
@@ -118,15 +154,16 @@ def main():
     proposal_bytes = (RESULTS / "rtm-autoresearch-182.json").read_bytes()
     proposal = json.loads(proposal_bytes)
     assert proposal["run"] == "182" and proposal["scores"]["keep"]
-    identity = {"run": "184", "model": MODEL, "revision": REVISION, "proposalDigest": sha256(proposal_bytes).hexdigest()}
+    identity = {"run": "186" if args.native else "184", "model": MODEL, "revision": REVISION,
+                "proposalDigest": sha256(proposal_bytes).hexdigest()}
     if args.verify:
         record = json.loads(args.verify.read_bytes())
     else:
-        log_odds = measure(args.checkpoint)
+        log_odds = measure(args.checkpoint, args.native)
         record = {**identity, "seconds": monotonic() - started, "odds": log_odds}
     assert all(record[key] == value for key, value in identity.items())
     assert 0 < record["seconds"] <= CAP
-    scores = evaluate(record["odds"], restored(proposal["weights"]["learned"]).propose)
+    scores = evaluate(record["odds"], restored(proposal["weights"]["learned"]).propose, args.native)
     if args.verify:
         assert json.loads(canonical(scores)) == record["scores"]
     else:

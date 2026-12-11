@@ -37,16 +37,21 @@ def validate(tool, strict, damaged):
     return 0
 
 
+def configured_world(tool, seed, aliases):
+    rows, truths, blocked = table(7, aliases, "and", Random(seed), lambda _rule, _bits: 0)
+    anchor = blocked[0]
+
+    def reader(rule, bits):
+        strict, = (index for index in rule[1] if index != anchor)
+        return validate(tool, bits[strict], bits[anchor])
+
+    observed = [(bits, reader(truths[0], bits)) for bits, _ in rows]
+    assert all(reader(truths[-1], bits) == expected for bits, expected in observed)
+    return observed, truths, blocked, reader
+
+
 def worlds():
     for tool, rotation in product(TOOLS, range(4)):
         name = f"{tool}/{rotation}"
-        rows, truths, blocked = table(7, 2, "and", Random(f"rtm/185/held/{name}"), lambda _rule, _bits: 0)
-        anchor = blocked[0]
-
-        def reader(rule, bits, *, tool=tool, anchor=anchor):
-            strict, = (index for index in rule[1] if index != anchor)
-            return validate(tool, bits[strict], bits[anchor])
-
-        observed = [(bits, reader(truths[0], bits)) for bits, _ in rows]
-        assert all(reader(truths[-1], bits) == expected for bits, expected in observed)
+        observed, truths, blocked, reader = configured_world(tool, f"rtm/185/held/{name}", 2)
         yield name, tool, "and", observed, truths, blocked, reader
