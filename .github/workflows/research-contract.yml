@@ -394,6 +394,18 @@ jobs:
       - name: Replay chronological duration prediction on independent operational CI jobs
         timeout-minutes: 1
         run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/operational_ci_forecast.py --duration --verify research/results/rtm-autoresearch-190.json
+      - name: Replay start-time phase relation and monotone Qwen calibration
+        timeout-minutes: 1
+        run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/phase_relation_forecast.py --verify research/results/rtm-autoresearch-191.json
+      - name: Replay startup probe forecasts and prospective receipts
+        timeout-minutes: 1
+        run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/startup_relation_forecast.py --verify research/results/rtm-autoresearch-192.json
+      - name: Replay remaining-plan forecasts after the fixed computation probe
+        timeout-minutes: 1
+        run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/remaining_relation_forecast.py --verify research/results/rtm-autoresearch-193.json
+      - name: Replay fixed-probe transfer to newer operating jobs
+        timeout-minutes: 1
+        run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/remaining_relation_forecast.py --transfer --verify research/results/rtm-autoresearch-194.json
       - name: Refit Track B memory ablations on fresh observed evaluation cohorts
         run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --memory-ablation --verify research/results/rtm-autoresearch-092.json
       - name: Refit the composed hidden-state memory pilot and verify correction

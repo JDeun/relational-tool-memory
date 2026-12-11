@@ -161,3 +161,7 @@ run	commit	task	brier	candidate_limit	status	description
 188	84ab54c	actual_ci_deadline_replay		420	incomplete	Real chronological holdout has 43 jobs over 480 seconds and five within threshold; Qwen Brier 0.12018 to 0.12056 versus marginal 0.10762
 189	fb082e0	direct_missing_variable_instrument_selection		420	keep	Qwen expands its observation schema and verifies 32 of 36 hidden tool conditions; all 36 restricted cases abstain and no false relation is published
 190	3b12afc	independent_actual_ci_duration_forecast		420	discard	Held MAE is 69.61 to 69.91 seconds versus 67.95 for a simple control and 63.32 for direct use of the same relation
+191	0dbd453	phase_relation_and_monotone_readout		420	discard	Monotone readout matches the phase memory to 0.002 seconds but held MAE 54.59 seconds misses the start-time baseline of 53.26
+192	1258cd5	startup_elapsed_probe_forecasts		420	discard	The early startup probe produces 152.66 to 152.67 seconds MAE versus 98.04; all eight prospective forecasts precede completion and replay within 0.018 seconds
+193	90c05a4	matched_phase_speed_remaining_plan		420	keep	Qwen held MAE is 20.25 versus 61.39 simple and 43.74 without speed adjustment across 46 jobs
+194	120115a	matched_phase_operational_transfer		420	keep	Qwen held MAE is 50.61 to 50.62 versus 99.96 simple and 77.42 without speed adjustment; all 26 later operating jobs are supported
