@@ -2151,3 +2151,18 @@ BF16은 네 조건에서 쌍 전용 중점 대조보다 Brier가 0.07955 이상 
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_gb10_addressed_precision.py --verify research/results/rtm-autoresearch-167.json
 ```
+
+## 독립 추출 아카이브의 검증 결과 결합
+
+168은 ZIP과 TAR에서 각 256개 과거 및 512개 보류 입력을 독립적으로 추출했다. 아카이브의 manifest 버전, 숫자의 문자열 표현, 끝 공백, 오래된 다이제스트를 난수로 정했다. 세 검사에서 실제 아카이브를 따로 열어 manifest, payload 숫자, 버전별 다이제스트의 실패 비트를 구했다. 결합 빈도는 이 실행 결과로 정해졌다. [168 사전 등록](../research-history/autoresearch-program.md#실행-168--독립-추출-아카이브의-검증-결과-결합)
+
+| 보류 아카이브 | 세 관측 결합 Brier | 최대 엔트로피 쌍 대조 Brier | 개선 |
+|---|---:|---:|---:|
+| ZIP 512개 | 0.13663 | 0.15595 | 0.01932 |
+| TAR 512개 | 0.14745 | 0.16334 | 0.01589 |
+
+두 형식에서 이진 Brier 개선 기준 0.005를 통과했다. 같은 가산 계수로 세 쌍을 맞춘 대조를 사용했고, 보류 관측은 점수 계산에만 사용했다. 과거 관측 32개를 잘못 기록한 뒤 같은 아카이브를 다시 읽어 복원했다. 총 4,640회 검사를 실행했고, 64개 수정 및 복원 단계에서 증분 집계와 전체 재집계의 건수가 모두 일치했다. 이 결과는 실험에서 생성한 입력의 결합 통계를 검증했다. 보류 아카이브에서 Qwen 판독의 품질은 별도 검증 대상이다. [형식별 관측과 점수](../research/results/rtm-autoresearch-168.json)
+
+```bash
+python research/runtime/archive_triple_forecast.py --verify research/results/rtm-autoresearch-168.json
+```
