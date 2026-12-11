@@ -33,15 +33,33 @@ INSTRUMENTS = {
 }
 DECOYS = ("read whether the status panel uses uppercase labels", "read whether progress is shown in percent",
           "read whether report headings use a dark background")
+DIRECT = {
+    "json-decoder": ("The tool decodes a JSON string from a raw record.",
+                     ("the JSON string contains an unescaped control character", "literal unescaped control characters are present in the string",
+                      "the raw text contains a control byte inside a JSON string")),
+    "csv-reader": ("The tool reads a CSV record with quoted fields.",
+                   ("the input ends before a quoted field is closed", "the CSV record contains an unmatched opening quote",
+                    "one of the CSV fields is missing its closing quote")),
+    "sqlite-foreign-keys": ("The SQLite tool inserts child rows that reference parent keys.",
+                            ("the referenced parent key is absent from the table", "the child refers to a parent row that does not exist",
+                             "no parent row matches the foreign key in the input")),
+}
+REPORT_FEATURES = ("headings are rendered in bold", "the status display uses dark colors", "progress is formatted as a percent")
 
 
-def batches():
-    for tool, wording, rotation in product(TOOLS, range(2), range(4)):
+def batches(direct):
+    for tool, wording, rotation in product(TOOLS, range(3 if direct else 2), range(4)):
         name = f"{tool}/{wording}/{rotation}"
-        descriptions = (INSTRUMENTS[tool][2][wording], *DECOYS)
         choices = tuple((index - rotation) % 4 for index in range(4))
-        prompts = [f"{INSTRUMENTS[tool][0]} Would it help explain rejection to {descriptions[index]}? Answer:"
-                   for index in choices]
+        if direct:
+            context, hints = DIRECT[tool]
+            descriptions = (hints[wording], *REPORT_FEATURES)
+            prompts = [f"{context} The measurement checks whether {descriptions[index]}. "
+                       "Can this condition affect whether validation rejects the input? Answer:" for index in choices]
+        else:
+            descriptions = (INSTRUMENTS[tool][2][wording], *DECOYS)
+            prompts = [f"{INSTRUMENTS[tool][0]} Would it help explain rejection to {descriptions[index]}? Answer:"
+                       for index in choices]
         yield name, tool, choices, prompts
 
 
@@ -57,17 +75,32 @@ def capture(tool, instrument, raw, bits):
     return variable, int(parent != child)
 
 
-def evaluate(odds, propose):
+def new_specimen(tool, hidden, salt):
+    if tool == "json-decoder":
+        return f'"value{chr(9 + salt % 2) if hidden else "-"}{salt}"'
+    if tool == "csv-reader":
+        return f'"row{salt}' if hidden else f'"row{salt}""text"'
+    key = 100 + salt
+    return key, key + hidden
+
+
+def evaluate(odds, propose, direct):
     audits = []
     correct = first_correct = false = initial = blocked = restored_rows = 0
-    for name, tool, choices, prompts in batches():
-        rows, truths, unused = table(7, 2, "and", Random(f"rtm/187/held/{name}"), lambda _rule, _bits: 0)
-        latent = unused[0]
+    for name, tool, choices, prompts in batches(direct):
+        seed = Random(f"rtm/{189 if direct else 187}/held/{name}")
+        rows, truths, excluded = table(7, 2, "and", seed, lambda _rule, _bits: 0)
+        latent = excluded[0]
         actual = truths[-1]
         setting, = (index for index in actual[1] if index != latent)
         visible = tuple(index for index in range(7) if index != latent)
         address = visible.index(setting)
-        raw = [(tuple(bits[index] for index in visible), specimen(tool, bits[latent])) for bits, _ in rows]
+        salt = seed.randrange(100)
+
+        def material(hidden):
+            return new_specimen(tool, hidden, salt) if direct else specimen(tool, hidden)
+
+        raw = [(tuple(bits[index] for index in visible), material(bits[latent])) for bits, _ in rows]
         observed = [(bits, reject(tool, bits[address], artifact)) for bits, artifact in raw]
         outcomes = {}
         for bits, value in observed:
@@ -80,8 +113,11 @@ def evaluate(odds, propose):
             measured = [capture(tool, instrument, artifact, bits) for bits, artifact in raw]
             expanded = [(bits + (measurement[1],), value) for (bits, value), measurement in zip(observed, measured, strict=True)]
             memory = CausalRelationMemory(expanded, propose)
-            checks = memory.confirm(lambda bits: reject(tool, bits[address], specimen(tool, bits[-1])),
-                                    range(7), LIMIT)
+            if instrument == 0:
+                checks = memory.confirm(lambda bits: reject(tool, bits[address], material(bits[-1])), range(7), LIMIT)
+            else:
+                assert not memory.competitors
+                checks = []
             state = memory.read()
             variable = measured[0][0]
             published = (variable, state.rule) if state is not None else None
@@ -105,10 +141,11 @@ def evaluate(odds, propose):
         audits.append({"case": name, "contradictoryVisibleRows": collisions, "instrument": chosen,
                        "published": result, "expected": expected, "restricted": no_access,
                        "checks": checks, "restrictedChecks": masked_checks, "retracted": retracted})
-    assert len(audits) == 24 and odds.keys() == {prompt for _, _, _, prompts in batches() for prompt in prompts}
-    return {"correct": correct, "firstInstrument": first_correct, "uniformExpected": 6, "false": false,
+    total = 36 if direct else 24
+    assert len(audits) == total and odds.keys() == {prompt for _, _, _, prompts in batches(direct) for prompt in prompts}
+    return {"correct": correct, "firstInstrument": first_correct, "uniformExpected": total // 4, "false": false,
             "initialAbstentions": initial, "restrictedAbstentions": blocked, "retracted": restored_rows,
-            "keep": correct >= 18 and false == 0 and initial == blocked == restored_rows == 24, "audits": audits}
+            "keep": correct >= 3 * total // 4 and false == 0 and initial == blocked == restored_rows == total, "audits": audits}
 
 
 def main():
@@ -116,19 +153,21 @@ def main():
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--checkpoint", type=Path)
     action.add_argument("--verify", type=Path)
+    parser.add_argument("--direct", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(4)
     started = monotonic()
     signal.alarm(CAP)
     proposal = (RESULTS / "rtm-autoresearch-182.json").read_bytes()
-    identity = {"run": "187", "model": MODEL, "revision": REVISION, "proposalDigest": sha256(proposal).hexdigest()}
+    identity = {"run": "189" if args.direct else "187", "model": MODEL, "revision": REVISION,
+                "proposalDigest": sha256(proposal).hexdigest()}
     if args.verify:
         record = json.loads(args.verify.read_bytes())
     else:
-        odds = yes_no_odds(args.checkpoint, (prompt for _, _, _, prompts in batches() for prompt in prompts))
+        odds = yes_no_odds(args.checkpoint, (prompt for _, _, _, prompts in batches(args.direct) for prompt in prompts))
         record = {**identity, "odds": odds, "seconds": monotonic() - started}
     assert all(record[key] == value for key, value in identity.items()) and 0 < record["seconds"] <= CAP
-    scores = evaluate(record["odds"], restored(json.loads(proposal)["weights"]["learned"]).propose)
+    scores = evaluate(record["odds"], restored(json.loads(proposal)["weights"]["learned"]).propose, args.direct)
     if args.verify:
         assert json.loads(canonical(scores)) == record["scores"]
     else:
