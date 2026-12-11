@@ -2,12 +2,11 @@
 
 RTM은 과거 도구 호출의 경험과 관계 패턴을 저장하고, 관측이 정정되면 관련 기억을 다시 계산하는 LLM 어댑터 연구입니다.
 
-![RTM 구조도. 도구 기록에서 읽은 64차원 기억이 동결 Qwen의 13번 레이어 뒤 어댑터에 들어간다.](docs/figures/rtm-v1-architecture.svg)
+**연구 결과:** 지원이 있는 관측 결합을 동결 Qwen3.5의 내부에 전달하고, 원본을 고치면 상태와 예측을 정확히 복원하는 시제품을 검증했습니다. GB10 FP32에서 동일 정보 텍스트 대비 예측·요청 토큰 기준, 단건 정정, 미관측 행의 판독 보류 기준을 통과했습니다. [검증된 최종 설계와 구조도](docs/observed-relation-design.md) · [실험 기록](docs/autoresearch-cycle-v1.md)
 
 ## 현재 상태
 
-- **설계 v1.0 동결.** 질의 독립 관계 상태를 보존하는 Track B가 주 설계이고, Track A가 동일 정보·예산의 대조군입니다. [최종 설계](docs/pre-gb10-design-v1.0.md) · [설계 동결 태그](https://github.com/JDeun/relational-tool-memory/tree/pre-gb10-design-v1.0)
-- **관측 결합 아키텍처.** 두세 관측의 결합을 정정하는 원장, 조건부 행, 동결 Qwen 어댑터와 캐시 경로를 설계도 및 GB10 근거와 함께 정리했습니다. [검증된 구조와 적용 범위](docs/observed-relation-design.md)
+- **GB10 전 초기 설계.** 질의 독립 Track B와 동일 정보·예산의 Track A를 최초 실험 기준선으로 동결했습니다. [초기 설계와 구조도](docs/pre-gb10-design-v1.0.md) · [설계 동결 태그](https://github.com/JDeun/relational-tool-memory/tree/pre-gb10-design-v1.0)
 - **로컬 검증 완료.** Node 참조의 수학·재생 계약과 PyTorch CPU의 예측·기억 상태·기울기 일치를 확인했습니다. [설계 검증 장부](docs/pre-gb10-verification-v1.0.md) · [CPU 대조 결과](research/results/rtm-pytorch-cpu-v1.json)
 - **M4 평가 v1.1.** 결측을 오답으로 세는 v1에서는 수용률 25%와 오류율 10%를 동시에 달성할 수 없음을 계산했습니다. 첫 확인 실험에서는 완전 정답을 평가자에게만 공개합니다. [계산 근거와 평가 계약](docs/m4-evaluation-v1.1.md)
 - **M4 전체 규모 평가 인계.** 공개 리허설에서 16,384개 reset의 입력·예측·정답을 분리해 채점했습니다. 분석 기준은 모든 질의를 수용했을 때 표본 오류율 8.50%를 기록했고, 두 비교에 적용하는 위험 기준을 통과하지 못했습니다. [실험 122](docs/autoresearch-cycle-v1.md#m4-최종-규모의-평가-인계-리허설)
