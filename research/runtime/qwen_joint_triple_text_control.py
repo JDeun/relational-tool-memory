@@ -1,6 +1,7 @@
 import argparse
 from fractions import Fraction
 from hashlib import sha256
+from io import BytesIO
 import json
 from math import fsum, isfinite
 from pathlib import Path
@@ -17,7 +18,7 @@ from qwen_joint_pair import BATCH, INFERENCE_BATCH, REPEATS, examples, model_inp
 from qwen_joint_pair import QUESTIONS as TRAIN_QUESTIONS
 from qwen_joint_pair_cue import scales
 from qwen_joint_pair_dispatch import probability
-from qwen_joint_pair_receipts import load_weights, read_receipts
+from qwen_joint_pair_receipts import load_weights, publish, read_receipts
 from qwen_joint_triple_readout import CALIBRATION, CONTEXTS, POINTS, QUESTIONS, STATES, addressed, decoder_for
 from qwen_joint_triple_transfer import RESULTS, TOOLS, observe
 from qwen_physical_lora import encode, logits, train_lora
@@ -51,7 +52,7 @@ def point_sets(evidence):
     return [[sorted(values if arm == "addressed" else values | anchor) for values in held] for arm in ARMS]
 
 
-def measure(checkpoint, weights, device, evidence, support):
+def measure(checkpoint, weights, device, evidence, support, identity, fit_receipt):
     import transformers
 
     torch.set_num_threads(4)
@@ -75,11 +76,23 @@ def measure(checkpoint, weights, device, evidence, support):
     expected = teacher(training).to(dtype=torch.float32, device=device)
     targets = torch.stack((1 - expected, expected), dim=1)
     assert len(training) == 336 and len(training) // BATCH == 56
-    print(f"159: fitting matched text LoRA on {device.type}", file=sys.stderr, flush=True)
+    run = identity["run"]
+
+    def progress(steps):
+        print(f"{run}: {steps}/56 LoRA updates at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
+
+    print(f"{run}: fitting matched text LoRA on {device.type}", file=sys.stderr, flush=True)
     merged, fit = train_lora(model, projection, tokenizer, ids, features, targets,
-                             render=render_training, token_cap=TRAIN_TOKEN_CAP)
+                             render=render_training, token_cap=TRAIN_TOKEN_CAP, progress=progress)
     training_done = monotonic()
-    print(f"159: text LoRA fit completed at {training_done - started:.1f}s", file=sys.stderr, flush=True)
+    receipt = {}
+    if fit_receipt:
+        buffer = BytesIO()
+        torch.save({"identity": identity, "fit": fit, "o_proj.weight": merged.detach().cpu()}, buffer)
+        payload = buffer.getvalue()
+        publish(fit_receipt, payload)
+        receipt = {"fitReceiptSha256": sha256(payload).hexdigest()}
+    print(f"{run}: text LoRA fit completed at {training_done - started:.1f}s", file=sys.stderr, flush=True)
     points = point_sets(evidence)
 
     @torch.no_grad()
@@ -109,7 +122,7 @@ def measure(checkpoint, weights, device, evidence, support):
                 projection.weight = merged if arm == "textLoRA" else original
                 report[arm] = [read(arm, pairs, question.replace("{a}", str(a))) for a, pairs in enumerate(by_a)]
             reports.append(report)
-            print(f"159: wording {len(reports)} completed at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
+            print(f"{run}: wording {len(reports)} completed at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
     finally:
         projection.weight = original
     seconds = monotonic() - started
@@ -120,7 +133,7 @@ def measure(checkpoint, weights, device, evidence, support):
     return {"model": MODEL, "revision": REVISION, "files": FILES, **hardware, "device": device.type,
             "precision": "float32", "pytorch": torch.__version__, "transformers": transformers.__version__,
             "seconds": seconds, "trainingStageSeconds": training_done - started,
-            "evaluationStageSeconds": seconds - (training_done - started), "fit": fit, "reports": reports}
+            "evaluationStageSeconds": seconds - (training_done - started), "fit": fit, "reports": reports, **receipt}
 
 
 def calibrators(report, original, points):
@@ -195,6 +208,8 @@ def main():
     action.add_argument("--verify", type=Path)
     parser.add_argument("--parent-receipts", type=Path)
     parser.add_argument("--cpu-control", action="store_true")
+    parser.add_argument("--run", choices=("159", "160"), default="159")
+    parser.add_argument("--fit-receipt", type=Path)
     args = parser.parse_args()
     evidence = observe()
     transfer = json.loads((RESULTS / "rtm-autoresearch-158.json").read_bytes())
@@ -209,21 +224,32 @@ def main():
     archived = json.loads(calibration)
     assert archived["weightsDigest"] == saved_weights["sha256"] and archived["parentDigest"] == parent_digest
     assert archived["calibrationFixtureDigest"] == digest and archived["run"] == "157" and archived["scores"]["keep"]
-    identity = {"run": "159", "calibrationFixtureDigest": digest, "parentDigest": parent_digest,
+    identity = {"run": args.run, "calibrationFixtureDigest": digest, "parentDigest": parent_digest,
                 "weightsDigest": saved_weights["sha256"], "calibrationArtifactDigest": sha256(calibration).hexdigest(),
                 "physicalCalls": evidence["calls"], "evidenceDigest": evidence["evidenceDigest"]}
     if args.verify:
         record = json.loads(args.verify.read_text())
         assert all(record[key] == value for key, value in identity.items())
+        if record.get("status") == "incomplete":
+            assert args.run == "159" and record["device"] == "cuda" and record["preflight"]["gpu"] == "NVIDIA GB10"
+            assert record["exitStatus"] == 142 and record["postLoadCapSeconds"] == CAP["cuda"]
+            assert record["interruptedStage"] == "textLoRAFit" and record["fitCompleted"] is False
+            assert record["completedWordings"] == 0 and record["scores"] is None
+            assert len(bytes.fromhex(record["logSha256"])) == 32
+            return
     else:
         if not args.parent_receipts:
             parser.error("--checkpoint requires --parent-receipts")
+        if args.run == "160" and (not args.cpu_control or not args.fit_receipt):
+            parser.error("run 160 requires --cpu-control and --fit-receipt")
         assert read_receipts(args.parent_receipts, binding) == parent["stages"], "changed parent receipts"
         weights = load_weights(args.parent_receipts, saved_weights)
         device = torch.device("cpu" if args.cpu_control else "cuda:0")
         if device.type == "cuda":
             torch.cuda.init()
-        record = {**identity, **measure(args.checkpoint, weights, device, evidence, support)}
+        record = {**identity, **measure(args.checkpoint, weights, device, evidence, support, identity, args.fit_receipt)}
+    if args.run == "160":
+        assert record["device"] == "cpu" and len(bytes.fromhex(record["fitReceiptSha256"])) == 32
     verify_or_print({**record, "scores": score(record, evidence, archived)}, args.verify)
 
 
