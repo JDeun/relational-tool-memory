@@ -2263,3 +2263,20 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_ar
 ```bash
 python research/runtime/git_patch_triple_forecast.py --verify research/results/rtm-autoresearch-175.json
 ```
+
+## 관측이 없는 행에서만 쌍 통계 사용
+
+176은 175에서 사용한 커밋과 겹치지 않는 후속 패치 192개와 별도 시드에서 생성한 ZIP·TAR을 시험했다. A·B 과거 관측이 있으면 세 관측 확률을 그대로 쓰고, 없으면 수정 창 이전에 적합한 쌍 확률을 쓴다. 112개 C 정정을 실제 결과로 재생하는 동안 쌍 분포를 고정했다. [176 사전 등록](../research-history/autoresearch-program.md#실행-176--관측이-없는-행에서만-쌍-통계-사용)
+
+| 보류 자료 | 세 관측 사용 방식 Brier | 쌍 대조 Brier | 과거 미관측 A·B의 보류 건수 |
+|---|---:|---:|---:|
+| 새 Git · 1단계 | 0.00010749 | 0.00010534 | 0 |
+| 새 Git · 8단계 | 0.00098774 | 0.00072282 | 0 |
+| 새 ZIP | 0.15655 | 0.17036 | 0 |
+| 새 TAR | 0.14721 | 0.15862 | 0 |
+
+네 범위 모두 보류 입력에서 쌍 보완 경로를 사용한 건수가 0이었다. 전체 성능 기준은 만족했으며 보완 효과는 증거 부족으로 미판정이다. ZIP·TAR에서 세 관측의 Brier 이득 0.01140~0.01380은 새 시드에서 재현됐다. 112개 단건 정정에서 변경 행은 모두 올바른 방향으로 움직였고 다른 336개 비교와 원래 확률의 복원은 정확했다. [새 증거와 판정](../research/results/rtm-autoresearch-176.json)
+
+```bash
+python research/runtime/zero_support_pair_backoff.py --verify research/results/rtm-autoresearch-176.json
+```

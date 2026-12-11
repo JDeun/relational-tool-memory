@@ -66,9 +66,11 @@ def replay(git_evidence, original):
     git_result = lesson(git_evidence, include_trace=True)
     archive_result = evaluate(run="176", include_trace=True)
     scopes = [assess(group, False) for group in git_result["groups"]] + [assess(group, True) for group in archive_result["groups"]]
+    exercised = any(group["unsupportedHeld"] for group in scopes)
+    keep = exercised and all(group["keep"] for group in scopes)
     return {"archiveDigest": sha256(canonical(archive_result)).hexdigest(),
             "archivePhysicalCalls": archive_result["physicalCalls"], "gitPhysicalCalls": git_result["physicalCalls"],
-            "groups": scopes, "keep": any(group["unsupportedHeld"] for group in scopes) and all(group["keep"] for group in scopes)}
+            "groups": scopes, "fallbackExercised": exercised, "keep": keep}
 
 
 if __name__ == "__main__":
