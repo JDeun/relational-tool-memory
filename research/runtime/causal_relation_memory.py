@@ -51,11 +51,11 @@ class CausalRelationMemory:
     def surviving(self):
         return tuple(rule for rule in self.competitors if compatible(rule, self.probes.items()))
 
-    def confirm(self, observe, allowed, limit):
+    def confirm(self, observe, allowed, limit, *, prior=None):
         checks = []
         for _ in range(limit):
             candidates = [rule for rule in self.proposals if compatible(rule, self.probes.items())]
-            chosen = choose_probe(candidates, self.observed, allowed)
+            chosen = choose_probe(candidates, self.observed, allowed, prior=prior)
             if chosen is None:
                 break
             base, field, bits = chosen
