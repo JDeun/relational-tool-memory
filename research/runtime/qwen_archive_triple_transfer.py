@@ -32,12 +32,12 @@ def brier(values, counts):
     return fsum(counts[2 * i] * p**2 + counts[2 * i + 1] * (1 - p)**2 for i, p in enumerate(values)) / HELD
 
 
-def score(record, reference, archive, inputs):
+def score(record, reference, archive, inputs, calibration_points=CALIBRATION):
     reports = record["odds"]
     assert reports.keys() == inputs.keys()
     groups = []
     for index, (question, calibration) in enumerate(zip(QUESTIONS, reference["calibration"], strict=True)):
-        _, anchors, slopes = fit_coefficients(calibration, CALIBRATION)
+        _, anchors, slopes = fit_coefficients(calibration, calibration_points)
         for group in archive["groups"]:
             tool = group["tool"]
             forecasts, observed = {}, {}

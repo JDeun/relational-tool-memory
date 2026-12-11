@@ -140,3 +140,4 @@ run	commit	task	brier	candidate_limit	status	description
 167	869103c	gb10_frozen_memory_bf16_vs_nf4		180	discard	BF16 memory readout passes every gate; NF4 saves 47.39 percent peak CUDA allocation but adds 0.01209 to 0.02187 Brier; both restore exactly
 168	df96d0f	independent_archive_triple_distribution		30	keep	Across 1024 independently sampled held-out ZIP and TAR archives the triple table beats the maximum entropy pair control by 0.01589 to 0.01932 binary Brier and restores all counts exactly
 169	2154c2f	frozen_bf16_archive_triple_transfer		180	discard	Same-precision frozen GB10 readout leads the pair control by 0.01779 to 0.02069 Brier and restores exactly; small revision direction fails
+170	26b233d	archive_fp32_correction_control		180	keep	FP32 follows all 14 small revision directions with exact restoration and improves on the pair control by 0.01555 to 0.01952 binary Brier
