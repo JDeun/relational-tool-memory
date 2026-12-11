@@ -12,6 +12,7 @@ import torch
 
 from archive_triple_forecast import canonical
 from causal_relation_memory import CausalRelationMemory
+from causal_tool_validation import TOOLS as REAL_TOOLS, worlds as validation_worlds
 from learned_relation_proposals import LIMIT, TOOLS, observe, restored, table
 from qwen35_checkpoint import MODEL, REVISION
 from qwen_joint_pair import parent_record
@@ -54,21 +55,26 @@ def exercise(memory, observer, replacement, blocked):
     }
 
 
-def corpus(propose):
-    audits, cases = {}, []
-    unknown = 0
+def checksum_worlds():
     for tool, op, permutation in product(TOOLS, (*OPS, "parity3"), range(4)):
         name = f"{tool}/{op}/{permutation}"
         observed, truths, blocked = table(7, 2 + permutation % 3, op, Random(f"rtm/183/held/{name}"),
                                           lambda rule, bits: observe(tool, rule, bits))
+        yield name, tool, op, observed, truths, blocked, lambda rule, bits, tool=tool: observe(tool, rule, bits)
+
+
+def corpus(propose, worlds):
+    audits, cases = {}, []
+    unknown = 0
+    for name, tool, op, observed, truths, blocked, reader in worlds:
         memory = CausalRelationMemory(observed, propose)
         first, changed = truths[0], truths[-1]
 
         def original(bits):
-            return observe(tool, first, bits)
+            return reader(first, bits)
 
         def replacement(bits):
-            return observe(tool, changed, bits)
+            return reader(changed, bits)
 
         if op == "parity3":
             checks = memory.confirm(original, range(7), LIMIT)
@@ -121,7 +127,7 @@ def mean_brier(probabilities, outcomes):
     return sum((p - y) ** 2 for p, y in zip(probabilities, outcomes, strict=True)) / len(outcomes)
 
 
-def score(record, cases, audits, unknown):
+def score(record, cases, audits, unknown, tools, expected_episodes, expected_unknown, calibration):
     structural = [trace for trace in audits.values() if "expected" in trace]
     confirmations = sum(trace["selected"][phase] == expected for trace in structural
                         for phase, expected in zip(PHASES[:3], trace["expected"], strict=True))
@@ -131,13 +137,13 @@ def score(record, cases, audits, unknown):
                  "restoredRows": sum(trace["reread"] and trace["restoredRow"] and trace["replayed"] for trace in structural),
                  "maxChecks": max(trace["budget"] for trace in structural)}
     groups = []
-    for question, report in zip(QUESTIONS, record["reports"], strict=True):
-        _, anchors, slopes = fit_coefficients({"oddsByLeft": report["calibration"]}, CALIBRATION)
+    for question, report, frozen in zip(QUESTIONS, record["reports"], calibration, strict=True):
+        _, anchors, slopes = fit_coefficients({"oddsByLeft": frozen["calibration"]}, CALIBRATION)
         prediction = {}
         for phase, entries in report["phases"].items():
             prediction[phase] = {(a, b, p): probability(odds, anchors[a][b], slopes[a][b])
                                  for a, b, p, odds in entries}
-        for tool in TOOLS:
+        for tool in tools:
             risks = {"model": [], "neutral": [], "direct": [], "changed": [], "stale": []}
             restore_error = 0.0
             for source, points, results in cases:
@@ -157,8 +163,9 @@ def score(record, cases, audits, unknown):
             groups.append({"tool": tool, "question": question, "brier": mean, "restoreError": restore_error,
                            "keep": mean["neutral"] - mean["model"] >= 0.10 and mean["stale"] - mean["changed"] >= 0.10
                            and mean["model"] - mean["direct"] <= 0.015 and restore_error <= 1e-6})
-    expected = {"confirmations": 72, "initialAbstentions": 24, "withdrawals": 48, "blocked": 24, "unknown": 8,
-                "restoredRows": 24}
+    expected = {"confirmations": 3 * expected_episodes, "initialAbstentions": expected_episodes,
+                "withdrawals": 2 * expected_episodes, "blocked": expected_episodes, "unknown": expected_unknown,
+                "restoredRows": expected_episodes}
     raw = [[tool, points, results] for tool, points, results in cases]
     return {"summary": summaries, "groups": groups, "evidenceDigest": sha256(canonical(raw)).hexdigest(),
             "audits": audits, "keep": all(summaries[key] == value for key, value in expected.items())
@@ -171,6 +178,7 @@ def main():
     control.add_argument("--checkpoint", type=Path)
     control.add_argument("--verify", type=Path)
     parser.add_argument("--parent-receipts", type=Path)
+    parser.add_argument("--real-tools", action="store_true")
     args = parser.parse_args()
     started = monotonic()
     signal.alarm(CAP)
@@ -182,10 +190,17 @@ def main():
     proposal_bytes = (RESULTS / "rtm-autoresearch-182.json").read_bytes()
     proposals = json.loads(proposal_bytes)
     assert proposals["run"] == "182" and proposals["scores"]["keep"]
-    cases, audits, unknown = corpus(restored(proposals["weights"]["learned"]).propose)
+    cohort = validation_worlds() if args.real_tools else checksum_worlds()
+    cases, audits, unknown = corpus(restored(proposals["weights"]["learned"]).propose, cohort)
     points = plan(cases)
-    identity = {"run": "183", "parentDigest": parent_digest, "weightsDigest": reference["sha256"],
+    identity = {"run": "185" if args.real_tools else "183", "parentDigest": parent_digest, "weightsDigest": reference["sha256"],
                 "proposalDigest": sha256(proposal_bytes).hexdigest()}
+    if args.real_tools:
+        calibration_bytes = (RESULTS / "rtm-autoresearch-183.json").read_bytes()
+        baseline = json.loads(calibration_bytes)
+        assert baseline["run"] == "183" and baseline["scores"]["keep"]
+        assert baseline["weightsDigest"] == identity["weightsDigest"] and baseline["proposalDigest"] == identity["proposalDigest"]
+        identity["calibration183Digest"] = sha256(calibration_bytes).hexdigest()
     if args.verify:
         record = json.loads(args.verify.read_bytes())
     else:
@@ -200,7 +215,10 @@ def main():
     for report in record["reports"]:
         assert report["phases"].keys() == points.keys()
         assert all([tuple(row[:3]) for row in report["phases"][phase]] == targets for phase, targets in points.items())
-    scores = score(record, cases, audits, unknown)
+    if args.real_tools:
+        scores = score(record, cases, audits, unknown, REAL_TOOLS, 12, 0, baseline["reports"])
+    else:
+        scores = score(record, cases, audits, unknown, TOOLS, 24, 8, record["reports"])
     if args.verify:
         assert json.loads(canonical(scores)) == record["scores"]
     else:
