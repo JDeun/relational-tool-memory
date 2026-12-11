@@ -2397,3 +2397,18 @@ python research/runtime/causal_alias_transfer.py --verify research/results/rtm-a
 196에서는 직전 실험과 같은 가중치로 실제 TCP의 HTTP 조건부 요청, 별도 프로세스의 MCP stdio 도구 탐색·호출, Flask WSGI 라우팅을 시험했다. 처음 로그에 없던 ETag 불일치, 등록된 도구의 허용값 위반, 숫자 경로 변환 실패를 각각 실제 입력에서 찾아 기록했다. 도구마다 올바른 확인 4/4건, 잘못 확정 0건, 근거 철회 후 보류와 실제 재검사 뒤 원래 확률 복원이 4/4건이었다. MCP Python SDK 2.3.0이 협상한 프로토콜은 `2026-07-28`이다. [196 사전 등록](../research-history/autoresearch-program.md#실행-196--http-apimcpflask-실행-경계에서의-전이) · [원본 측정값](../research/results/rtm-autoresearch-196.json)
 
 도구별 512개 보류 요청에서 동일 정보 텍스트 Qwen의 Brier는 0.24373이고 RTM은 0.01725, 같은 관계의 직접 계산은 0.01563이었다. 예측용 요청 토큰은 33개와 19개였다. 세 사례는 서로 다른 전송·실행 경계에서 동작하는 이항 AND 규칙이다. 동일한 확률 행으로 변환되므로 세 도구의 Brier가 같으며, 이 결과는 임의의 도구 규칙이나 외부 공급자의 서비스 정책에 대한 전이로 확대하지 않는다. [실제 HTTP·MCP·Flask 시험 구현](../research/evaluations/tool_transports.py)
+
+## RTM 제품 API에서 실제 도구 근거 정정
+
+197은 Starlette의 ASGI 테스트 클라이언트로 출시된 1.0 API를 호출했다. 196의 실제 TCP HTTP API, MCP stdio 하위 프로세스, Flask WSGI 도구를 각각 연결했다. SQLite에 원 관측과 계측을 기록하고 한 번의 실제 개입으로 각 관계를 올바르게 확정했다. 잘못된 개입 값을 보내면 기존 예측이 바뀌었고, 동일한 개입을 실제로 재실행해 값을 정정하면 각 도구의 예측이 정확히 복원됐다. 세 범위 원장 총 15개 이벤트를 다시 재생한 감사도 통과했다. 가중치와 제품 API는 1.0 그대로다. [197 사전 등록](../research-history/autoresearch-program.md#실행-197--제품-메모리-api에서의-통합-도구-수명-주기) · [제품 테스트 결과](../research/results/rtm-autoresearch-197.json)
+
+### 실행 195–197 재현
+
+RTM 모델과 기본 의존성을 준비한 연구 환경에 다음 평가용 패키지를 추가한다. ARC의 공개 파일 경로는 195의 사전 등록에서 확인할 수 있다. Python 명령은 저장소 루트에서 실행한다. `rtm_checkpoint`에는 검증한 모델 디렉터리를, `rtm_arc`에는 ARC-Challenge 테스트 Parquet 파일을 지정한다. [RTM 실행 환경](rtm-service.md#모델과-시작) · [ARC 데이터 고정 기록](../research-history/autoresearch-program.md#실행-195--일반-질의-격리와-미학습-도구-전이)
+
+```bash
+python -m pip install pyarrow==23.0.1 mcp==2.3.0 Flask==3.1.3 werkzeug==3.1.9
+PYTHONPATH="$PWD" python research/evaluations/rtm_generalization.py --arc "$rtm_arc" --checkpoint "$rtm_checkpoint"
+PYTHONPATH="$PWD" python research/evaluations/rtm_protocol_transfer.py --checkpoint "$rtm_checkpoint"
+PYTHONPATH="$PWD" python research/evaluations/rtm_product_tool_replay.py --checkpoint "$rtm_checkpoint"
+```
