@@ -47,9 +47,9 @@ def historical_steps(commit):
     return len(re.findall(r"^      - (?:name|uses|run):", block, re.MULTILINE))
 
 
-def snapshot(source):
+def snapshot(source, *, size=120, cutoff=CUTOFF):
     runs = [json.loads(line) for line in source.read_text().splitlines()]
-    assert len(runs) == 120 and len({row["id"] for row in runs}) == 120
+    assert (size is None or len(runs) == size) and len({row["id"] for row in runs}) == len(runs)
     capture = []
     saved_steps = {}
     for row in runs:
@@ -60,11 +60,11 @@ def snapshot(source):
                         "event": row["event"], "main": row["head_branch"] == "main", "steps": saved_steps[commit],
                         "jobs": [{"id": job["id"], "status": job["status"], "outcome": job["conclusion"],
                                   "start": job["started_at"], "end": job["completed_at"]} for job in row["jobs"]]})
-    return {"repository": "JDeun/relational-tool-memory", "workflow": FILE, "cutoff": CUTOFF, "runs": capture}
+    return {"repository": "JDeun/relational-tool-memory", "workflow": FILE, "cutoff": cutoff, "runs": capture}
 
 
-def cohort(metadata):
-    assert metadata["workflow"] == FILE and metadata["cutoff"] == CUTOFF
+def cohort(metadata, cutoff=CUTOFF):
+    assert metadata["workflow"] == FILE and metadata["cutoff"] == cutoff
     dropped = Counter()
     available = [(job["id"], job["start"], job["end"]) for row in metadata["runs"] for job in row["jobs"] if job["start"]]
     cases = []
@@ -76,7 +76,7 @@ def cohort(metadata):
             dropped["missingOrRepeatedJob"] += 1
             continue
         job = row["jobs"][0]
-        if not job["start"] or not job["end"] or not (START <= job["start"] < job["end"] <= CUTOFF):
+        if not job["start"] or not job["end"] or not (START <= job["start"] < job["end"] <= cutoff):
             dropped["outsideTimeWindowOrMissingTime"] += 1
             continue
         if job["status"] != "completed" or job["outcome"] in (None, "cancelled", "skipped"):
