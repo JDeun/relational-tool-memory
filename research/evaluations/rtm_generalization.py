@@ -11,6 +11,7 @@ import platform
 from random import Random
 import signal
 from statistics import mean
+import sys
 from time import monotonic
 
 from pyarrow.parquet import read_table
@@ -232,7 +233,7 @@ def arc_suite(runtime, path):
         isolated = logits(runtime.model, batch)
         max_error = max(max_error, (isolated - base).abs().max().item())
         addresses = [addressed(i % 2, (0.125, 0.875)[(i // 2) % 2]) for i in range(len(subset))]
-        _, memory = model_input(addresses, QUESTIONS[0], "addressed", torch.device("cpu"))
+        _, memory = model_input(addresses, QUESTIONS[0].replace("{a}", "0"), "addressed", torch.device("cpu"))
         forced = bridge_logits(runtime, batch, memory)
         for row, label, clean, actual, intervention in zip(subset, labels, base[:, columns], isolated[:, columns],
                                                           forced[:, columns], strict=True):
@@ -256,7 +257,9 @@ def main():
     started = monotonic()
     with torch.inference_mode():
         runtime = QwenRuntime(args.checkpoint)
-        tools, arc = tool_suite(runtime), arc_suite(runtime, args.arc)
+        tools = tool_suite(runtime)
+        print("Native tool evaluation finished. Running the ARC comparison.", file=sys.stderr)
+        arc = arc_suite(runtime, args.arc)
     print(json.dumps({"run": 195, "model": runtime.identity, "weightsDigest": result(183)["weightsDigest"],
                       "arcDatasetSha256": ARC_DIGEST, "platform": platform.platform(), "torch": torch.__version__,
                       "seconds": monotonic() - started, "tools": tools, "arc": arc}, indent=2, allow_nan=False))
