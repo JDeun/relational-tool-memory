@@ -148,3 +148,4 @@ run	commit	task	brier	candidate_limit	status	description
 175	e6c9a5e	public_git_patch_triple_transfer		180	discard	Mac and GB10 observed identical outcomes across 1176 checks; triple Brier exceeds pair Brier by 0.000008 and 0.03680; integer counts and predictions restore exactly
 176	13ab789	zero_support_pair_backoff		180	incomplete	No held-out query exercised the fallback; fresh ZIP and TAR preserve 0.01140 to 0.01380 triple Brier gain and all 112 corrections restore exactly
 177	e655fb7	masked_cold_start_pair_backoff		180	discard	Pair backoff helps both Git scopes but raises binary Brier by 0.13323 to 0.14526 against uniform on fresh ZIP and TAR; Mac and GB10 evidence agree exactly
+178	378366f	guarded_archive_cold_start_fp32		180	keep	All 48 unsupported phases skip model output; all 48 supported phases read; restoration and unaffected rows are exact and supported Brier stays within 0.00379 of direct

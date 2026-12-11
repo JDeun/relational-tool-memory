@@ -2297,3 +2297,13 @@ python research/runtime/zero_support_pair_backoff.py --verify research/results/r
 ```bash
 python research/runtime/masked_cold_start_backoff.py --verify research/results/rtm-autoresearch-177.json
 ```
+
+## 관측이 생기고 사라질 때의 판독 경계
+
+178은 새 ZIP·TAR에서 A·B 값쌍을 하나씩 가린 뒤, 같은 아카이브에서 A·B 등록, C 등록, 오기록, 실제 재검사와 복원, C 철회를 차례로 처리했다. 각 단계에서 증분 결합표가 전체 집계와 일치했다. GB10 FP32는 이미 고정한 157의 보정을 사용했다. [178 사전 등록](../research-history/autoresearch-program.md#실행-178--관측이-생기고-사라질-때의-판독-경계)
+
+8개 아카이브 일화와 두 문구에서, 지원이 없는 48개 판독 단계에는 로짓이 없었고 지원이 있는 48개 단계는 예측을 냈다. 관측을 반대로 기록하면 16개 비교에서 모두 올바른 방향으로 움직였고, 실제 관측 복원 뒤와 다른 지원 행의 확률 차이는 0이었다. 보류 입력의 지원 범위는 63.09~89.06%였으며, 같은 지원 사례에서 직접 통계와의 Brier 차이는 −0.00008~0.00378이었다. 보류 사례를 포함한 전체 검사 4,616회와 GB10 로드 포함 34.49초를 기록했다. `keep`은 관측 유무에 따른 읽기 경계와 지원 데이터의 품질에 적용한다. [상태별 로짓과 보류 비교](../research/results/rtm-autoresearch-178.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_guarded_archive_cold_start.py --verify research/results/rtm-autoresearch-178.json
+```
