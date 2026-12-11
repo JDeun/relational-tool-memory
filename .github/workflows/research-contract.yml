@@ -353,6 +353,9 @@ jobs:
       - name: Replay masked cold-start forecasts against neutral and pooled controls
         timeout-minutes: 1
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/masked_cold_start_backoff.py --verify research/results/rtm-autoresearch-177.json
+      - name: Replay cold-start abstention, first support, correction and withdrawal on GB10
+        timeout-minutes: 1
+        run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_guarded_archive_cold_start.py --verify research/results/rtm-autoresearch-178.json
       - name: Refit Track B memory ablations on fresh observed evaluation cohorts
         run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --memory-ablation --verify research/results/rtm-autoresearch-092.json
       - name: Refit the composed hidden-state memory pilot and verify correction
