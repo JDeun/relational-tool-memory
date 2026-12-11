@@ -2391,3 +2391,9 @@ python research/runtime/causal_alias_transfer.py --verify research/results/rtm-a
 195에서 학습 가중치와 문구를 고정하고 Base64의 엄격 검증, INI 중복 옵션, UTF-8의 독립 손상 조건을 새 평가에 사용했다. 가린 조건을 계측하고 실제 라이브러리를 개입시켜 세 도구에서 모두 4/4회 관계를 확인했다. 모든 확정에서 근거를 철회하면 보류했고, 다시 확인한 후 예측값이 정확히 복원됐다. 세 곳의 독립 손상으로 결과가 달라지는 문법 밖 UTF-8 대조는 4/4회 보류했다. 도구마다 512건의 보류 입력에서 RTM의 Brier는 Base64와 INI 각각 0.01725, UTF-8 0.01633이었다. 같은 과거 비율을 텍스트로 받은 동결 Qwen은 각각 0.24373, 0.24373, 0.26218이었다. 직접 수치 판독은 모두 0.01563이었다. 두 방식의 요청은 19토큰과 33토큰이었다. 이 실험의 입력은 고정한 이진 문법과 합성 필드 배치에서 실제 도구를 실행해 만든 것이다. [195 사전 등록](../research-history/autoresearch-program.md#실행-195--일반-질의-격리와-미학습-도구-전이) · [실제 평가 기록](../research/results/rtm-autoresearch-195.json)
 
 영어 과학 문제 ARC-Challenge 보류 64개에서 48개를 맞혔다. 중간에 실제 RTM 판독을 실행한 뒤에도 일반 질문의 전체 어휘 로짓 차이는 최대 0이었다. 관련 없는 관계를 강제 삽입했을 때 정확도는 그대로였고 평균 로그 손실은 0.65945에서 0.66126으로 높아져 범용 품질 개선 기준에 미달했다. 이 결과는 공유 백본의 일반 질의 격리를 확인한 것으로, 자유형 응답, 다국어, 관련 기억을 검색해 일반 대화에 쓰는 경로의 성능은 평가하지 않았다. 최초 검사는 ARC 진단의 프롬프트 포맷 오류로 중단했고 원래 평가 조건으로 다시 실행했다. [ARC 원본](https://huggingface.co/datasets/allenai/ai2_arc/tree/16644173ab25fa007c815e3204a8b59a4034ba1b/ARC-Challenge) · [문항별 결과](../research/results/rtm-autoresearch-195.json)
+
+## HTTP API·MCP·Flask 실연동에서의 관계 전이
+
+196에서는 직전 실험과 같은 가중치로 실제 TCP의 HTTP 조건부 요청, 별도 프로세스의 MCP stdio 도구 탐색·호출, Flask WSGI 라우팅을 시험했다. 처음 로그에 없던 ETag 불일치, 등록된 도구의 허용값 위반, 숫자 경로 변환 실패를 각각 실제 입력에서 찾아 기록했다. 도구마다 올바른 확인 4/4건, 잘못 확정 0건, 근거 철회 후 보류와 실제 재검사 뒤 원래 확률 복원이 4/4건이었다. MCP Python SDK 2.3.0이 협상한 프로토콜은 `2026-07-28`이다. [196 사전 등록](../research-history/autoresearch-program.md#실행-196--http-apimcpflask-실행-경계에서의-전이) · [원본 측정값](../research/results/rtm-autoresearch-196.json)
+
+도구별 512개 보류 요청에서 동일 정보 텍스트 Qwen의 Brier는 0.24373이고 RTM은 0.01725, 같은 관계의 직접 계산은 0.01563이었다. 예측용 요청 토큰은 33개와 19개였다. 세 사례는 서로 다른 전송·실행 경계에서 동작하는 이항 AND 규칙이다. 동일한 확률 행으로 변환되므로 세 도구의 Brier가 같으며, 이 결과는 임의의 도구 규칙이나 외부 공급자의 서비스 정책에 대한 전이로 확대하지 않는다. [실제 HTTP·MCP·Flask 시험 구현](../research/evaluations/tool_transports.py)
