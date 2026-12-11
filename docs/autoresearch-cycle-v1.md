@@ -2412,3 +2412,13 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_generalization.py --arc "$rtm_
 PYTHONPATH="$PWD" python research/evaluations/rtm_protocol_transfer.py --checkpoint "$rtm_checkpoint"
 PYTHONPATH="$PWD" python research/evaluations/rtm_product_tool_replay.py --checkpoint "$rtm_checkpoint"
 ```
+
+## 한국어·영어 자유형 생성 격리와 혼합 부하에서의 정정
+
+198은 Mac ARM64 CPU의 실제 루프백 HTTP에서 기존 1.0과 동결 Qwen을 실행했다. 한국어와 영어 요청 각 8건에서 도구 판독과 정정 중심의 혼합 부하 전후 최대 16개의 생성 토큰이 16/16건 모두 일치했다. 일반 생성은 RTM과 같은 모델 접근 슬롯을 사용했다. 확인한 것은 단문 생성 결과의 회귀 여부이며, 내용의 정확도와 다양한 언어의 장문 대화 품질은 채점하지 않았다. [198 사전 등록](../research-history/autoresearch-program.md#실행-198--한국어영어-생성-격리와-혼합-부하에서의-정정) · [생성 토큰과 검증 결과](../research/results/rtm-autoresearch-198.json)
+
+한 RTM 판독이 진행 중일 때 추가 판독 8건에 모두 `503`과 `Retry-After: 1`이 돌아왔고, 생존 검사 16건은 모두 성공했다. 시험에서 관측한 최대 응답 시간은 각각 32.02ms와 10.47ms였다. 같은 정정의 동시 제출 8건은 새 기록 1건과 재시도 응답 7건으로 처리됐다. 다른 이벤트의 오래된 리비전 요청은 409로 거절됐다. 진행 중이던 판독은 기존 리비전 3의 결과를 반환했고, 리비전 4에서 관계가 바뀌었으며 실제 JSON 검사를 다시 한 리비전 5에서 이전 확률이 정확히 돌아왔다. 원장 재생도 최종 상태와 같았다. 이 수치는 순전파를 한 번 멈춘 상태에서 의도적으로 요청을 겹친 로컬 시험에서 측정했다. [로컬 평가 코드](../research/evaluations/rtm_local_stress.py)
+
+```bash
+PYTHONPATH="$PWD:$PWD/tests" python research/evaluations/rtm_local_stress.py --checkpoint "$rtm_checkpoint"
+```
