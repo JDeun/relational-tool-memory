@@ -127,3 +127,4 @@ run	commit	task	brier	candidate_limit	status	description
 154	49242d9	gb10_joint_pair_prefix_continuation		360	keep	Frozen-prefix branches preserve all full-forward decisions and exact repair; 144 cached request pairs yield 56.28 percent median paired latency saving
 155	8226348	gb10_joint_pair_revision_cache_budget		600	discard	All 16 changing-question sessions preserve cache parity and exact repair; median broad-support latency saving is -0.24 percent against the faster text control
 156	432b657	observed_triple_identifiability		30	keep	Three-way counts recover sixteen physical conditional rows and exact repair; equal pair marginals impose a 0.125 minimax excess Brier bound over the two worlds
+157	933044a	gb10_joint_triple_frozen_readout		180	keep	Frozen Qwen reduces Brier by at least 0.12309 against identical pair margins; direct triple gap stays below 0.00191 and repairs restore all forecasts

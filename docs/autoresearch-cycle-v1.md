@@ -2033,3 +2033,13 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_jo
 ```bash
 python research/runtime/observed_triple_witness.py --verify research/results/rtm-autoresearch-156.json
 ```
+
+## 동결 모델의 세 관측 관계 판독
+
+157은 156의 압축·CSV 디코더 호출 224회와 리비전을 재생했다. 145의 주소 지정 어댑터 가중치를 동결한 채, 두 단서가 가리키는 다섯 건수 좌표를 기존 주소 형식에 전달했다. 쌍 대조도 같은 동결 가중치와 단서 및 행 질량을 사용했다. 새 문구마다 0.125, 0.375, 0.5, 0.625, 0.875의 합성 기준으로 양의 기울기를 맞춘 뒤 0.25와 0.75의 실제 관계를 읽었다. 두 도구에서 같은 입력을 만든 경우 로짓을 공유했다. [157 사전 등록](../research-history/autoresearch-program.md#실행-157--동결-모델의-세-관측-관계-판독)
+
+GB10 FP32에서 모델 로드 후 33.59초가 걸렸으며 문구별 고유 입력은 28개였다. 쌍 어댑터의 추가 Brier는 최적 쌍 전용 기준과 같은 0.125였다. 네 조건에서 후보의 직접 세 관측 통계 대비 추가 Brier는 0.001902~0.001905, 쌍 어댑터 대비 감소량은 0.123095~0.123098이었다. 오기록은 후보 확률을 직접 통계와 같은 방향으로 최소 0.56145 바꿨고 정정 뒤 확률 차이는 0이었다. 판정은 `keep`이다. 이 결과는 두 보류 문구에서 같은 조건부 행을 읽는 능력의 검증이다. [예측 및 채점](../research/results/rtm-autoresearch-157.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_triple_readout.py --verify research/results/rtm-autoresearch-157.json
+```
