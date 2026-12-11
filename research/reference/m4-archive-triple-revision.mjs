@@ -3,11 +3,13 @@ import {readFileSync} from "node:fs";
 import {roles, tripleMemory} from "./m4-joint-triple-state.mjs";
 
 const cases = JSON.parse(readFileSync(0, "utf8"));
+const includeTrace = process.argv.includes("--trace");
 const reports = cases.map(({tool, observations, corrections}) => {
   assert.equal(observations.length, 256);
   assert.deepEqual(corrections.map(([index]) => index), Array.from({length: 16}, (_, index) => 16 * index));
   const scope = {tool, version: "168", environment: "public"};
   const memory = tripleMemory(scope);
+  const trace = [];
   const rows = observations.map((values, group) => values.map((value, slot) => {
     const entity = `${group}/${roles[slot]}`;
     const row = {kind: "observation", entity, revision: `${entity}/1`, group, value: [value],
@@ -30,7 +32,8 @@ const reports = cases.map(({tool, observations, corrections}) => {
     const next = {...previous, value: [result], revision: `${previous.entity}/${version}`};
     assert.equal(memory.replace(previous, next), 1);
     rows[index][2] = next;
-    verify();
+    const counts = verify();
+    if (includeTrace) trace.push({index, counts});
   }
   const baseline = verify();
   for (const [index, result] of corrections) edit(index, 1 - result, 2);
@@ -38,6 +41,6 @@ const reports = cases.map(({tool, observations, corrections}) => {
   for (const [index, result] of corrections) edit(index, result, 3);
   const restored = verify();
   assert.deepEqual(restored, baseline);
-  return {tool, baseline, dirty, restored, checkedEdits: corrections.length * 2};
+  return {tool, baseline, dirty, restored, checkedEdits: corrections.length * 2, ...(includeTrace ? {trace} : {})};
 });
 process.stdout.write(JSON.stringify(reports));
