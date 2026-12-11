@@ -1,0 +1,171 @@
+import argparse
+from collections import defaultdict
+from hashlib import sha256
+from itertools import product
+import json
+from pathlib import Path
+import signal
+from statistics import median
+import sys
+from time import monotonic
+
+import torch
+
+from archive_triple_forecast import canonical
+from operational_ci_forecast import CAP, MIN_SUPPORT, MODEL_ARTIFACTS, as_time, average_duration, mean_absolute, supported
+from phase_relation_forecast import ANCHORS, capture, encode_time, ordered, score, time_cases
+from qwen_causal_relation_memory import measure
+from qwen_joint_pair import parent_record
+from qwen_joint_pair_receipts import load_weights
+from qwen_joint_triple_readout import CONTEXTS
+from qwen_joint_triple_transfer import RESULTS
+from two_mode_factorized import verify_or_print
+
+
+PROBES = ("Verify revision-fenced restore and recover completed execution receipts",
+          "Verify captured options during interleaved physical restores",
+          "Run the equal-work M4 A and B pilot and replay its correction")
+
+
+def snapshot(source):
+    result = capture(source)
+    result["elapsed"], result["cleanup"] = {}, {}
+    for line in source.read_text().splitlines():
+        row = json.loads(line)
+        plan = result["plans"][row["head_sha"]]
+        for job in row["jobs"]:
+            key = str(job["id"])
+            result["elapsed"][key] = {}
+            ends = []
+            for step in job["steps"]:
+                finish = step["completed_at"]
+                if not finish or step["conclusion"] != "success" or step["name"] not in plan:
+                    continue
+                ends.append(finish)
+                if step["name"] in PROBES:
+                    elapsed = as_time(finish) - as_time(job["started_at"])
+                    if 0 < elapsed <= 300:
+                        result["elapsed"][key][step["name"]] = (finish, elapsed)
+            if ends and job["completed_at"]:
+                result["cleanup"][key] = max(0, as_time(job["completed_at"]) - as_time(max(ends)))
+    return result
+
+
+def series(source):
+    rows, excluded = time_cases(source)
+    for row in rows:
+        key = str(row["job"])
+        row.update(observed=source["elapsed"][key], cleanup=source["cleanup"].get(key, 0))
+    return rows, excluded
+
+
+def before(rows, current, probe):
+    return [row for row in rows if row["end"] <= current["observed"][probe][0] and row["job"] != current["job"]]
+
+
+def remaining(history, row, probe, amount):
+    suffix = row["plan"][row["plan"].index(probe) + 1:]
+    by_name = defaultdict(list)
+    for prior in history:
+        for label, seconds in prior["actualPhases"].items():
+            by_name[label].append(seconds)
+    elapsed = row["observed"][probe][1]
+    supported_probe = by_name[probe]
+    if len(supported_probe) < MIN_SUPPORT or median(supported_probe) <= 0:
+        return average_duration(history), 0
+    relative = row["actualPhases"][probe] / median(supported_probe)
+    scale = 1 + amount * (max(0.5, min(2, relative)) - 1)
+    known = [median(by_name[label]) for label in suffix if len(by_name[label]) >= MIN_SUPPORT]
+    unknown_count = len(suffix) - len(known)
+    fallback = median(known) if known else 0
+    return elapsed + sum(seconds * (scale if seconds >= 3 else 1) for seconds in known) + unknown_count * fallback + median(
+        item["cleanup"] for item in history), len(known)
+
+
+def forecasts(development, held):
+    past, _ = series(development)
+    cases, excluded = series(held)
+    split = 3 * len(cases) // 5
+    train, test = past + cases[:split], cases[split:]
+    train.sort(key=lambda row: (row["start"], row["job"]))
+    common = [row for row in train[len(train) // 2:] if set(PROBES) <= row["observed"].keys()]
+    assert len(common) >= 24
+    target = [row["seconds"] for row in common]
+
+    def estimated_error(probe, amount):
+        return mean_absolute([remaining(before(train, row, probe), row, probe, amount)[0] for row in common], target)
+
+    probe, amount = min(product(PROBES, (0, 0.5, 1)), key=lambda option: estimated_error(*option))
+
+    def by_field(history, sample, index):
+        match = supported(history, sample, (index,))
+        return average_duration(match if len(match) >= MIN_SUPPORT else history)
+
+    single = min(range(5), key=lambda index: mean_absolute([by_field(before(train, row, probe), row, index) for row in common], target))
+    ledger = []
+    for row in test:
+        if probe not in row["observed"]:
+            continue
+        history = before(train, row, probe)
+        value, n = remaining(history, row, probe, amount)
+        limit = min(900, max(300, value))
+        instant, prefix = row["observed"][probe]
+        second = int(row["actualPhases"][probe] <= median(item["actualPhases"][probe] for item in history if probe in item["actualPhases"]))
+        ledger.append({"run": row["run"], "job": row["job"], "seconds": row["seconds"], "forecastAt": instant,
+                       "supportedPhases": n, "prefix": prefix, "point": (row["x"][0], second, encode_time(limit)),
+                       "phaseDirect": limit, "linear": remaining(history, row, probe, 0)[0],
+                       "mean": average_duration(history), "recent": average_duration(ordered(history)[-12:]),
+                       "single": by_field(history, row, single)})
+    return ledger, {"probe": probe, "speedWeight": amount, "development": len(train), "candidateComparisonRows": len(common),
+                    "held": len(ledger), "unavailable": len(test) - len(ledger), "excluded": excluded}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--snapshot", type=Path)
+    modes.add_argument("--checkpoint", type=Path)
+    modes.add_argument("--verify", type=Path)
+    args = parser.parse_args()
+    if args.snapshot:
+        print(canonical(snapshot(args.snapshot)).decode())
+        return
+    started = monotonic()
+    signal.alarm(CAP)
+    torch.set_num_threads(1)
+    train = (RESULTS / "rtm-autoresearch-193-development.json").read_bytes()
+    held = (RESULTS / "rtm-autoresearch-193-cohort.json").read_bytes()
+    old_bytes = (RESULTS / "rtm-autoresearch-183.json").read_bytes()
+    old = json.loads(old_bytes)
+    parent, _, digest = parent_record(sha256(sys.stdin.buffer.read()).hexdigest())
+    artifact = parent["stages"][1]["data"]["weights"]
+    assert old["weightsDigest"] == artifact["sha256"] and old["scores"]["keep"]
+    training, test = json.loads(train), json.loads(held)
+    assert {row["run"] for row in training["runs"]}.isdisjoint(row["run"] for row in test["runs"])
+    identity = {"run": "193", "developmentDigest": sha256(train).hexdigest(), "holdoutDigest": sha256(held).hexdigest(),
+                "parentDigest": digest, "weightsDigest": artifact["sha256"], "oldCalibration": sha256(old_bytes).hexdigest()}
+    ledger, metadata = forecasts(training, test)
+    points = {"anchors": [(a, b, encode_time(seconds)) for a, b in CONTEXTS for seconds in ANCHORS],
+              "held": sorted({row["point"] for row in ledger})}
+    if args.verify:
+        record = json.loads(args.verify.read_bytes())
+    else:
+        record = {**identity, **measure(args.checkpoint, load_weights(MODEL_ARTIFACTS, artifact), points),
+                  "wallSeconds": monotonic() - started}
+    assert all(record[key] == value for key, value in identity.items())
+    assert 0 < record["seconds"] <= record["wallSeconds"] <= CAP
+    assert all(record[key] == old[key] for key in ("model", "revision", "files", "precision"))
+    for report in record["reports"]:
+        assert all([tuple(row[:3]) for row in report["phases"][phase]] == planned for phase, planned in points.items())
+    scores = score(record, ledger, metadata, old["reports"])
+    scores["probeElapsedSeconds"] = {"median": median(row["prefix"] for row in ledger), "max": max(row["prefix"] for row in ledger)}
+    output = {**record, "scores": scores}
+    if args.verify:
+        verify_or_print(json.loads(canonical(output)), args.verify)
+    else:
+        print(canonical(output).decode())
+    signal.alarm(0)
+
+
+if __name__ == "__main__":
+    main()
