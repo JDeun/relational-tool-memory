@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {pathToFileURL} from "node:url";
 import {replay} from "./evidence-contract-v0.2.mjs";
 import {conditional, roles, tripleMemory} from "./m4-joint-triple-state.mjs";
 
@@ -22,8 +23,8 @@ function direct(active) {
   return observations;
 }
 
-function ledger(tool) {
-  const scope = {tool, version: "156", environment: "public"};
+function ledger(tool, version = "156") {
+  const scope = {tool, version, environment: "public"};
   const memory = tripleMemory(scope);
   const events = [];
   let state = replay([], 0), visited = 0, maxProbabilityError = 0, checked = 0;
@@ -86,19 +87,14 @@ function ledger(tool) {
   };
 }
 
-function evaluate({tool, world, observations, dirty: wrong, rereads}) {
-  assert.equal(observations.length, 16);
-  const editedIndexes = [1, 2, 5, 6, 9, 10, 13, 14];
-  assert.deepEqual(wrong.map(([index]) => index), editedIndexes);
-  assert.deepEqual(rereads.map(([index]) => index), editedIndexes);
-  const state = ledger(tool);
+export function replayTriples({tool, world, observations, dirty: wrong, rereads}, version) {
+  const targets = wrong.map(([index]) => index);
+  assert.equal(new Set(targets).size, targets.length);
+  assert.deepEqual(rereads.map(([index]) => index), targets);
+  const state = ledger(tool, version);
   const entries = observations.map((observed, index) =>
     roles.map((role, i) => state.add(`obs${index}`, role, observed[i])));
   const baseline = state.read();
-  const desired = contexts.map(([a, b]) => (a ^ b ^ world) === 1 ? 0.75 : 0.25);
-  const pair = outcomes.flatMap(a => outcomes.map(b => a < 2 && b < 2 ? 4 : 0));
-  assert.deepEqual(baseline.pairs, [pair, pair, pair]);
-  near(baseline.forecast, desired);
   const edited = [];
   for (const [index, value] of wrong) {
     const row = entries[index][2];
@@ -107,7 +103,6 @@ function evaluate({tool, world, observations, dirty: wrong, rereads}) {
   }
   const dirty = state.read();
   assert.deepEqual(dirty.pairs, baseline.pairs);
-  near(dirty.forecast, desired.map(value => 1 - value));
   for (let i = 0; i < rereads.length; i++) {
     const [index, value] = rereads[i];
     assert.equal(value, entries[index][2].value[0]);
@@ -115,9 +110,22 @@ function evaluate({tool, world, observations, dirty: wrong, rereads}) {
   }
   const restored = state.read();
   assert.deepEqual(restored, baseline);
+  return {tool, world, baseline, dirty, restored, ...state.audit()};
+}
+
+function evaluate(observed) {
+  assert.equal(observed.observations.length, 16);
+  assert.deepEqual(observed.dirty.map(([index]) => index), [1, 2, 5, 6, 9, 10, 13, 14]);
+  const result = replayTriples(observed, "156");
+  const {world, baseline, dirty} = result;
+  const desired = contexts.map(([a, b]) => (a ^ b ^ world) === 1 ? 0.75 : 0.25);
+  const pair = outcomes.flatMap(a => outcomes.map(b => a < 2 && b < 2 ? 4 : 0));
+  assert.deepEqual(baseline.pairs, [pair, pair, pair]);
+  near(baseline.forecast, desired);
+  near(dirty.forecast, desired.map(value => 1 - value));
   const maxExcessBrier = Math.max(...desired.map((probability, index) =>
     2 * (baseline.forecast[index] - probability) ** 2));
-  return {tool, world, baseline, dirty, restored, maxExcessBrier, ...state.audit()};
+  return {...result, maxExcessBrier};
 }
 
 function revisionContract() {
@@ -139,17 +147,19 @@ function revisionContract() {
   return audit;
 }
 
-const {evidenceDigest, calls, cases} = JSON.parse(readFileSync(0, "utf8"));
-assert.equal(cases.length, 4);
-assert.equal(calls, 224);
-const rows = cases.map(evaluate);
-for (const tool of ["compression", "csv"]) {
-  const [first, other] = rows.filter(row => row.tool === tool);
-  assert.deepEqual(first.baseline.pairs, other.baseline.pairs);
-  assert.deepEqual(first.dirty.forecast, other.baseline.forecast);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const {evidenceDigest, calls, cases} = JSON.parse(readFileSync(0, "utf8"));
+  assert.equal(cases.length, 4);
+  assert.equal(calls, 224);
+  const rows = cases.map(evaluate);
+  for (const tool of ["compression", "csv"]) {
+    const [first, other] = rows.filter(row => row.tool === tool);
+    assert.deepEqual(first.baseline.pairs, other.baseline.pairs);
+    assert.deepEqual(first.dirty.forecast, other.baseline.forecast);
+  }
+  const bound = 2 * ((0.75 - 0.25) / 2) ** 2;
+  assert(rows.every(row => row.baseline.forecast.every(value => Math.abs(2 * (0.5 - value) ** 2 - bound) <= 1e-12)));
+  process.stdout.write(JSON.stringify({run: "156", evidenceDigest, calls, conditionalRows: 16,
+    pairOnlyMinimaxBrierExcess: bound, tripleMaxExcessBrier: Math.max(...rows.map(row => row.maxExcessBrier)),
+    revisionContract: revisionContract(), rows, keep: true}));
 }
-const bound = 2 * ((0.75 - 0.25) / 2) ** 2;
-assert(rows.every(row => row.baseline.forecast.every(value => Math.abs(2 * (0.5 - value) ** 2 - bound) <= 1e-12)));
-process.stdout.write(JSON.stringify({run: "156", evidenceDigest, calls, conditionalRows: 16,
-  pairOnlyMinimaxBrierExcess: bound, tripleMaxExcessBrier: Math.max(...rows.map(row => row.maxExcessBrier)),
-  revisionContract: revisionContract(), rows, keep: true}));
