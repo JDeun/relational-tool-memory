@@ -17,7 +17,7 @@ from qwen_joint_triple_transfer import RESULTS
 from two_mode_factorized import verify_or_print
 
 
-def measure(checkpoint, weights, inputs):
+def measure(checkpoint, weights, inputs, *, merged_residual_dtype=None):
     device = torch.device("cuda:0")
     assert torch.cuda.get_device_capability(device) == (12, 1)
     torch.cuda.reset_peak_memory_stats(device)
@@ -32,7 +32,7 @@ def measure(checkpoint, weights, inputs):
         return results
 
     started = monotonic()
-    result = frozen_readout(checkpoint, weights, device, CAP, evaluate)
+    result = frozen_readout(checkpoint, weights, device, CAP, evaluate, merged_residual_dtype=merged_residual_dtype)
     odds = result.pop("reports")
     inference = result.pop("seconds")
     return {**result, "odds": odds, "inferenceSeconds": inference, "seconds": monotonic() - started,

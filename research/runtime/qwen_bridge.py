@@ -45,13 +45,16 @@ class QwenBridge(nn.Module):
         self.projection.mul_(limit / max(limit, norm))
         assert self.projection.double().norm().item() <= PROJECTION_CAP
 
-    def logits(self, model, input_ids, memory, *, attention_mask=None, position_ids=None):
+    def logits(self, model, input_ids, memory, *, attention_mask=None, position_ids=None, merged_residual_dtype=None):
         assert memory.shape == (input_ids.shape[0], 64)
 
         def inject(_layer, _args, hidden):
             final = hidden[:, -1]
             state = final.to(dtype=self.projection.dtype)
-            adjusted = (state + self(state, memory.to(dtype=state.dtype))).to(dtype=final.dtype)
+            adjusted = state + self(state, memory.to(dtype=state.dtype))
+            if merged_residual_dtype is not None:
+                adjusted = adjusted.to(dtype=merged_residual_dtype)
+            adjusted = adjusted.to(dtype=final.dtype)
             return torch.cat((hidden[:, :-1], adjusted.unsqueeze(1)), dim=1)
 
         with model.get_submodule(self.layer_path).register_forward_hook(inject):
