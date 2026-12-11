@@ -1,9 +1,10 @@
 import argparse
 from fractions import Fraction
+from functools import partial
 from hashlib import sha256
 from io import BytesIO
 import json
-from math import fsum, isfinite
+from math import fsum, isfinite, lcm
 from pathlib import Path
 import platform
 import signal
@@ -27,20 +28,27 @@ from two_mode_factorized import verify_or_print
 
 CAP = {"cuda": 540, "cpu": 1200}
 TRAIN_TOKEN_CAP = 20000
+FIXED_DENOMINATOR = lcm(16, 7, 9, 11, 13)
 ARMS = ("addressed", "textFrozen", "textLoRA")
 TEXT = ARMS[1:]
 
 
-def prompt(question, p):
+def prompt(question, p, *, fixed=False):
     ratio = Fraction(p).limit_denominator(40)
     assert abs(float(ratio) - p) <= 1e-12
-    return f"Selected failure rate: {ratio.numerator}/{ratio.denominator}. {question}"
+    if fixed:
+        scaled = ratio * FIXED_DENOMINATOR
+        assert scaled.denominator == 1
+        rate = f"{scaled.numerator:06d}/{FIXED_DENOMINATOR}"
+    else:
+        rate = f"{ratio.numerator}/{ratio.denominator}"
+    return f"Selected failure rate: {rate}. {question}"
 
 
-def render_training(features):
+def render_training(features, *, fixed=False):
     cue, n, diagonal = map(int, features)
     probability = (diagonal if cue else n - diagonal) / n
-    return prompt(TRAIN_QUESTIONS[0].format(cue=cue), probability)
+    return prompt(TRAIN_QUESTIONS[0].format(cue=cue), probability, fixed=fixed)
 
 
 def point_sets(evidence):
@@ -77,13 +85,14 @@ def measure(checkpoint, weights, device, evidence, support, identity, fit_receip
     targets = torch.stack((1 - expected, expected), dim=1)
     assert len(training) == 336 and len(training) // BATCH == 56
     run = identity["run"]
+    fixed = run == "161"
 
     def progress(steps):
         print(f"{run}: {steps}/56 LoRA updates at {monotonic() - started:.1f}s", file=sys.stderr, flush=True)
 
     print(f"{run}: fitting matched text LoRA on {device.type}", file=sys.stderr, flush=True)
     merged, fit = train_lora(model, projection, tokenizer, ids, features, targets,
-                             render=render_training, token_cap=TRAIN_TOKEN_CAP, progress=progress)
+                             render=partial(render_training, fixed=fixed), token_cap=TRAIN_TOKEN_CAP, progress=progress)
     training_done = monotonic()
     receipt = {}
     if fit_receipt:
@@ -103,7 +112,7 @@ def measure(checkpoint, weights, device, evidence, support, identity, fit_receip
             if arm == "addressed":
                 prompts, memory = model_input([addressed(b, p) for b, p in batch_pairs], question, arm, device)
             else:
-                prompts = [prompt(question.format(cue=b), p) for b, p in batch_pairs]
+                prompts = [prompt(question.format(cue=b), p, fixed=fixed) for b, p in batch_pairs]
             batch = encode(tokenizer, prompts).to(device)
             if arm == "addressed":
                 raw = bridge.logits(model, batch.input_ids, memory, attention_mask=batch.attention_mask,
@@ -208,7 +217,7 @@ def main():
     action.add_argument("--verify", type=Path)
     parser.add_argument("--parent-receipts", type=Path)
     parser.add_argument("--cpu-control", action="store_true")
-    parser.add_argument("--run", choices=("159", "160"), default="159")
+    parser.add_argument("--run", choices=("159", "160", "161"), default="159")
     parser.add_argument("--fit-receipt", type=Path)
     args = parser.parse_args()
     evidence = observe()
@@ -227,6 +236,11 @@ def main():
     identity = {"run": args.run, "calibrationFixtureDigest": digest, "parentDigest": parent_digest,
                 "weightsDigest": saved_weights["sha256"], "calibrationArtifactDigest": sha256(calibration).hexdigest(),
                 "physicalCalls": evidence["calls"], "evidenceDigest": evidence["evidenceDigest"]}
+    if args.run == "161":
+        control = (RESULTS / "rtm-autoresearch-160.json").read_bytes()
+        reduced = json.loads(control)
+        assert reduced["run"] == "160" and all(reduced[key] == value for key, value in identity.items() if key != "run")
+        identity.update(textDenominator=FIXED_DENOMINATOR, reducedFractionArtifactDigest=sha256(control).hexdigest())
     if args.verify:
         record = json.loads(args.verify.read_text())
         assert all(record[key] == value for key, value in identity.items())
@@ -240,17 +254,26 @@ def main():
     else:
         if not args.parent_receipts:
             parser.error("--checkpoint requires --parent-receipts")
-        if args.run == "160" and (not args.cpu_control or not args.fit_receipt):
-            parser.error("run 160 requires --cpu-control and --fit-receipt")
+        if args.run in ("160", "161") and (not args.cpu_control or not args.fit_receipt):
+            parser.error(f"run {args.run} requires --cpu-control and --fit-receipt")
         assert read_receipts(args.parent_receipts, binding) == parent["stages"], "changed parent receipts"
         weights = load_weights(args.parent_receipts, saved_weights)
         device = torch.device("cpu" if args.cpu_control else "cuda:0")
         if device.type == "cuda":
             torch.cuda.init()
         record = {**identity, **measure(args.checkpoint, weights, device, evidence, support, identity, args.fit_receipt)}
-    if args.run == "160":
+    if args.run in ("160", "161"):
         assert record["device"] == "cpu" and len(bytes.fromhex(record["fitReceiptSha256"])) == 32
-    verify_or_print({**record, "scores": score(record, evidence, archived)}, args.verify)
+    scores = score(record, evidence, archived)
+    if args.run == "161":
+        changes = []
+        for old, current in zip(reduced["scores"]["groups"], scores["groups"], strict=True):
+            assert (old["tool"], old["wording"]) == (current["tool"], current["wording"])
+            changes.append({"tool": current["tool"], "wording": current["wording"],
+                            "BrierGainByTextArm": {arm: old["excessBrier"][arm] - current["excessBrier"][arm]
+                                                   for arm in TEXT}})
+        scores["formatChanges"] = changes
+    verify_or_print({**record, "scores": scores}, args.verify)
 
 
 if __name__ == "__main__":
