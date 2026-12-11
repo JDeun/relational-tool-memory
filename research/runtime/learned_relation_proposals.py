@@ -33,12 +33,15 @@ class ProposalHead(nn.Module):
         return (self.score(evidence) + self.score(swapped)) / 2
 
     @torch.inference_mode()
-    def propose(self, observed):
+    def rank(self, observed):
         pairs, counts = features(observed)
         scores = self(counts).softmax(dim=-1)[:, 1:]
         ranked = [(float(scores[index, op_index]), op, pair)
                   for index, pair in enumerate(pairs) for op_index, op in enumerate(OPS)]
-        return sorted((op, indices) for _, op, indices in sorted(ranked, reverse=True)[:6])
+        return [(op, indices) for _, op, indices in sorted(ranked, reverse=True)]
+
+    def propose(self, observed):
+        return sorted(self.rank(observed)[:6])
 
 
 def features(observed):
