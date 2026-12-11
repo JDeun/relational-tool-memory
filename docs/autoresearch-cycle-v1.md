@@ -2136,3 +2136,18 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_gb
 ```bash
 python research/runtime/qwen_gb10_nf4_monotone.py --verify research/results/rtm-autoresearch-166.json
 ```
+
+## 양자화 백본에서 동결 관계 기억 읽기
+
+167은 145의 FP32 내부 어댑터를 고정한 채 두 Qwen 백본을 GB10에서 각각 실행했다. 두 방식은 158의 물리 디코더 관측 544회와 정정 원장을 재사용했다. 157의 다섯 기준으로 각 백본을 독립 보정하고 같은 보류 조건으로 평가했다. 같은 보류 입력의 순전파를 두 번 실행해 재현성도 확인했다. [167 사전 등록](../research-history/autoresearch-program.md#실행-167--양자화-백본에서-동결-관계-기억-읽기)
+
+| GB10 백본 | 직접 통계 대비 추가 Brier | 개별 행 최대 추가 Brier | 최대 CUDA 할당량 |
+|---|---:|---:|---:|
+| BF16 | 0.00243~0.00481 | 0.01373 | 1.72 GiB |
+| NF4 | 0.01689~0.02430 | 0.07602 | 0.90 GiB |
+
+BF16은 네 조건에서 쌍 전용 중점 대조보다 Brier가 0.07955 이상 낮았고, 등록한 모든 기준을 통과했다. NF4는 최대 할당량을 47.39% 줄였으며 모든 조건에서 BF16보다 Brier가 0.01209~0.02187 높아 한도 0.005를 넘었다. 개별 행 한도 0.03도 넘었다. 양쪽의 정정 오차와 독립 반복 로그 오즈 차이는 0이었다. `discard`는 NF4 교체 가설에 해당하며 BF16 내부 판독은 통과했다. [두 실행의 로짓과 점수](../research/results/rtm-autoresearch-167.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_gb10_addressed_precision.py --verify research/results/rtm-autoresearch-167.json
+```
