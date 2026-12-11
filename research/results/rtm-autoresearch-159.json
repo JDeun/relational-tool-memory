@@ -1,0 +1,26 @@
+{
+  "calibrationFixtureDigest": "f48464dd7fceb3c29cf7c57cefd5bfd24a53480b9be0c1df89b38af4c7fdd9d7",
+  "parentDigest": "6d670bc4f52d65493463d148e36a3242c2eb404a0a6a44fd8a2a87a3be703d0d",
+  "weightsDigest": "32f3a2ef079f77e1f87cd360324846ae2e817cfd9d74ff7b8878b4dcf58e0c77",
+  "calibrationArtifactDigest": "370e92e4a0ec342762a33057822c810364cc108ff74e422f9a0e0e600968a7b1",
+  "physicalCalls": 544,
+  "evidenceDigest": "7c97ea35a0532fd2815ec79fc6ecb94eef6b97e021ee00ca0e295e90d8c60ad6",
+  "run": "159",
+  "source": "98918731f65f3081cf4f517ad0a9a46f14cfa050",
+  "device": "cuda",
+  "preflight": {
+    "gpu": "NVIDIA GB10",
+    "driver": "580.178.04",
+    "gpuUtilizationPercent": 95,
+    "availableMemoryKiB": 5324116,
+    "usedSwapKiB": 4846428
+  },
+  "status": "incomplete",
+  "interruptedStage": "textLoRAFit",
+  "exitStatus": 142,
+  "postLoadCapSeconds": 540,
+  "fitCompleted": false,
+  "completedWordings": 0,
+  "logSha256": "42f52dc7e8c77c08839f754fc5897d8e80c2ba1f936ac139fb247febbc49e42a",
+  "scores": null
+}
