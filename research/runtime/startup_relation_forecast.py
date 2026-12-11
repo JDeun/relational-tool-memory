@@ -12,11 +12,12 @@ import torch
 
 from archive_triple_forecast import canonical
 from operational_ci_forecast import CAP, CUTOFF, MIN_SUPPORT, MODEL_ARTIFACTS, as_time, average_duration, cohort, mean_absolute, snapshot, supported
-from phase_relation_forecast import ANCHORS, encode_time, ordered, score
+from phase_relation_forecast import ANCHORS, encode_time, interpolate, ordered, score
 from qwen_causal_relation_memory import measure
 from qwen_joint_pair import parent_record
+from qwen_joint_pair_cue import frozen_readout
 from qwen_joint_pair_receipts import load_weights
-from qwen_joint_triple_readout import CONTEXTS
+from qwen_joint_triple_readout import CONTEXTS, QUESTIONS, addressed
 from qwen_joint_triple_transfer import RESULTS
 from two_mode_factorized import verify_or_print
 
@@ -178,6 +179,56 @@ def check_receipt(result, receipt, parent_digest):
     result["prospective"] = {"predictionsIssued": len(by_job), "completedAndChecked": checked, "maxReplayDelta": maximum}
 
 
+def pending_points(development, operations):
+    rows, _ = time_series(development)
+    probe, columns, _, _ = choose(rows)
+    result = []
+    for run in operations["runs"]:
+        if len(run["jobs"]) != 1 or run["steps"] is None:
+            continue
+        job = run["jobs"][0]
+        reading = operations["probes"][str(job["id"])].get(probe)
+        if job["status"] != "in_progress" or reading is None:
+            continue
+        history = available(rows, probe, reading[0])
+        if len(history) < MIN_SUPPORT:
+            continue
+        sample = {"steps": run["steps"], "readings": {probe: reading}}
+        elapsed = reading[1]
+        fast = int(elapsed <= median(row["readings"][probe][1] for row in history))
+        point = (int(run["event"] == "pull_request"), fast, encode_time(predict(history, sample, probe, columns)))
+        result.append({"run": run["run"], "job": job["id"], "forecastAt": reading[0], "point": point})
+    return probe, columns, result
+
+
+def predict_pending(checkpoint, weights, development, operations):
+    probe, columns, records = pending_points(development, operations)
+    if not records:
+        return {"probe": probe, "relation": columns, "forecasts": []}
+    source = json.loads((RESULTS / "rtm-autoresearch-191.json").read_bytes())
+    unique = sorted({row["point"] for row in records})
+
+    def evaluate(read, _started):
+        predictions = []
+        for question, reference in zip(QUESTIONS, source["reports"], strict=True):
+            decoded = {}
+            for a in (0, 1):
+                group = [(b, p) for left, b, p in unique if left == a]
+                if not group:
+                    continue
+                odds = read([addressed(b, p) for b, p in group], question.replace("{a}", str(a)))
+                for (b, p), value in zip(group, odds, strict=True):
+                    anchors = [saved for left, right, _, saved in reference["phases"]["anchors"] if (left, right) == (a, b)]
+                    decoded[a, b, p] = interpolate(ANCHORS, anchors, value)
+            predictions.append([decoded[row["point"]] for row in records])
+        return predictions
+
+    measured = frozen_readout(checkpoint, weights, torch.device("cpu"), CAP, evaluate)
+    for row, values in zip(records, zip(*measured["reports"], strict=True), strict=True):
+        row["estimatedSeconds"] = values
+    return {"probe": probe, "relation": columns, "forecasts": records, "modelSeconds": measured["seconds"]}
+
+
 def main():
     parser = argparse.ArgumentParser()
     modes = parser.add_mutually_exclusive_group(required=True)
@@ -185,6 +236,7 @@ def main():
     modes.add_argument("--checkpoint", type=Path)
     modes.add_argument("--verify", type=Path)
     parser.add_argument("--hold", action="store_true")
+    parser.add_argument("--live", type=Path)
     args = parser.parse_args()
     if args.snapshot:
         print(canonical(capture(args.snapshot, args.hold)).decode())
@@ -193,6 +245,15 @@ def main():
     signal.alarm(CAP)
     torch.set_num_threads(1)
     train = (RESULTS / "rtm-autoresearch-192-development.json").read_bytes()
+    parent, _, digest = parent_record(sha256(sys.stdin.buffer.read()).hexdigest())
+    artifact = parent["stages"][1]["data"]["weights"]
+    if args.live:
+        if args.checkpoint is None:
+            parser.error("--live requires --checkpoint")
+        model = predict_pending(args.checkpoint, load_weights(MODEL_ARTIFACTS, artifact), json.loads(train), capture([args.live]))
+        print(canonical(model).decode())
+        signal.alarm(0)
+        return
     test = (RESULTS / "rtm-autoresearch-192-holdout.json").read_bytes()
     receipt = (RESULTS / "rtm-autoresearch-192-prospective.json").read_bytes()
     old_bytes = (RESULTS / "rtm-autoresearch-183.json").read_bytes()
@@ -203,8 +264,6 @@ def main():
                      for row in json.loads((RESULTS / f"rtm-autoresearch-{run}-inputs.json").read_bytes())["runs"]}
     assert len(trained_ids) == 360 and trained_ids == benchmark_ids
     assert trained_ids.isdisjoint(row["run"] for row in held["runs"])
-    parent, _, digest = parent_record(sha256(sys.stdin.buffer.read()).hexdigest())
-    artifact = parent["stages"][1]["data"]["weights"]
     assert old["weightsDigest"] == artifact["sha256"] and old["scores"]["keep"]
     identity = {"run": "192", "developmentDigest": sha256(train).hexdigest(), "holdoutDigest": sha256(test).hexdigest(),
                 "parentDigest": digest, "weightsDigest": artifact["sha256"], "oldCalibration": sha256(old_bytes).hexdigest(),
