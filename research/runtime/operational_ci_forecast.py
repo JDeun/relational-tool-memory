@@ -130,11 +130,16 @@ def forecasts(metadata, head, duration=False):
         for row in evaluation:
             history = prior_rows(development, row)
             match = supported(history, row, columns)
-            values.append(estimate(match if len(match) >= MIN_SUPPORT else history))
+            supported_row = len(match) >= MIN_SUPPORT
+            estimate_at_start = estimate(match if supported_row else history)
+            if duration and supported_row and len(columns) == 2:
+                estimate_at_start = min(900, max(300, estimate_at_start))
+            values.append(estimate_at_start)
         return metric(values, [row[target] for row in evaluation])
 
     single = min(range(len(FEATURES)), key=lambda field: development_error((field,)))
-    training = [(row["x"], row["y"]) for row in prior_rows(development, held[0]) if None not in row["x"]]
+    shortlist_at = evaluation[0] if duration else held[0]
+    training = [(row["x"], row["y"]) for row in prior_rows(development, shortlist_at) if None not in row["x"]]
     assert training
     ranked = head.rank(training)
     op, pair = min(ranked[:6], key=lambda rule: development_error(rule[1])) if duration else ranked[0]
@@ -163,7 +168,7 @@ def forecasts(metadata, head, duration=False):
     return result, {"included": len(cases), "development": split, "outcomes": dict(outcome), "excluded": dropped,
                     "secondsRange": [min(row["seconds"] for row in cases), max(row["seconds"] for row in cases)],
                     "missingWorkflow": sum(row["x"][-1] is None for row in cases), "learnedFeatures": [FEATURES[i] for i in pair],
-                    "candidateOperation": op, "singleFeature": FEATURES[single], "trainingBefore": held[0]["start"],
+                    "candidateOperation": op, "singleFeature": FEATURES[single], "trainingBefore": shortlist_at["start"],
                     "developmentRowsEligibleForCandidateSelection": len(training)}
 
 
@@ -235,6 +240,7 @@ def main():
     else:
         record = {**identity, **measure(args.checkpoint, load_weights(MODEL_ARTIFACTS, weights), points),
                   "wallSeconds": monotonic() - started}
+    assert all(record[key] == reference[key] for key in ("model", "revision", "files", "precision"))
     assert all(record[key] == value for key, value in identity.items()) and 0 < record["seconds"] <= record["wallSeconds"] <= CAP
     assert all([tuple(row[:3]) for row in report["phases"]["held"]] == points["held"] for report in record["reports"])
     scores = score(record, held, metadata, reference["reports"], args.duration)
