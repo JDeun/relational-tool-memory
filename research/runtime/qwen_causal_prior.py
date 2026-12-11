@@ -90,14 +90,13 @@ def prompts(native):
 
 
 @torch.inference_mode()
-def measure(checkpoint, native):
+def yes_no_odds(checkpoint, prompts):
     model, tokenizer = load_checkpoint(checkpoint)
     tokenizer.padding_side = "left"
     numbers = [tokenizer(word, add_special_tokens=False).input_ids for word in (" no", " yes")]
     assert all(len(ids) == 1 for ids in numbers) and numbers[0] != numbers[1]
     ids = [row[0] for row in numbers]
-    requests = list(prompts(native))
-    unique = list(dict.fromkeys(prompt for _, prompt in requests))
+    unique = list(dict.fromkeys(prompts))
     scores = {}
     for offset in range(0, len(unique), 16):
         chunk = unique[offset:offset + 16]
@@ -105,6 +104,12 @@ def measure(checkpoint, native):
         values = logits(model, batch)[:, ids].diff(dim=1).flatten().double().tolist()
         scores.update(zip(chunk, values, strict=True))
         print(f"language prior {offset + len(chunk)}/{len(unique)}", flush=True, file=sys.stderr)
+    return scores
+
+
+def measure(checkpoint, native):
+    requests = list(prompts(native))
+    scores = yes_no_odds(checkpoint, (prompt for _, prompt in requests))
     result = {}
     for (name, index, wording), prompt in requests:
         result.setdefault(name, [[None] * (1 if native else 2) for _ in range(4)])[index][wording] = scores[prompt]

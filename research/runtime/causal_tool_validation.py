@@ -10,15 +10,24 @@ from learned_relation_proposals import table
 TOOLS = ("json-decoder", "csv-reader", "sqlite-foreign-keys")
 
 
-def validate(tool, strict, damaged):
+def specimen(tool, damaged):
+    if tool == "json-decoder":
+        return '"left\nright"' if damaged else '"leftright"'
+    if tool == "csv-reader":
+        return '"left' if damaged else '"left"'
+    assert tool == "sqlite-foreign-keys"
+    return 1, 2 if damaged else 1
+
+
+def reject(tool, strict, artifact):
     if tool == "json-decoder":
         try:
-            json.loads('"left\nright"' if damaged else '"leftright"', strict=bool(strict))
+            json.loads(artifact, strict=bool(strict))
         except json.JSONDecodeError:
             return 1
     elif tool == "csv-reader":
         try:
-            next(csv.reader(['"left' if damaged else '"left"'], strict=bool(strict)))
+            next(csv.reader([artifact], strict=bool(strict)))
         except csv.Error:
             return 1
     else:
@@ -28,13 +37,18 @@ def validate(tool, strict, damaged):
             connection.execute("PRAGMA foreign_keys = ON" if strict else "PRAGMA foreign_keys = OFF")
             connection.execute("CREATE TABLE parent (key INTEGER PRIMARY KEY)")
             connection.execute("CREATE TABLE child (key INTEGER REFERENCES parent(key))")
-            connection.execute("INSERT INTO parent VALUES (1)")
-            connection.execute("INSERT INTO child VALUES (?)", (2 if damaged else 1,))
+            parent, child = artifact
+            connection.execute("INSERT INTO parent VALUES (?)", (parent,))
+            connection.execute("INSERT INTO child VALUES (?)", (child,))
         except sqlite3.IntegrityError:
             return 1
         finally:
             connection.close()
     return 0
+
+
+def validate(tool, strict, damaged):
+    return reject(tool, strict, specimen(tool, damaged))
 
 
 def configured_world(tool, seed, aliases):
