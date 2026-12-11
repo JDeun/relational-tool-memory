@@ -4,10 +4,13 @@ import {roles, tripleMemory} from "./m4-joint-triple-state.mjs";
 
 const cases = JSON.parse(readFileSync(0, "utf8"));
 const includeTrace = process.argv.includes("--trace");
+const patchHistory = process.argv.includes("--patch-history");
+const expected = patchHistory ? {history: 96, repairs: 12, stride: 8, version: "175"}
+  : {history: 256, repairs: 16, stride: 16, version: "168"};
 const reports = cases.map(({tool, observations, corrections}) => {
-  assert.equal(observations.length, 256);
-  assert.deepEqual(corrections.map(([index]) => index), Array.from({length: 16}, (_, index) => 16 * index));
-  const scope = {tool, version: "168", environment: "public"};
+  assert.equal(observations.length, expected.history);
+  assert.deepEqual(corrections.map(([index]) => index), Array.from({length: expected.repairs}, (_, i) => expected.stride * i));
+  const scope = {tool, version: expected.version, environment: "public"};
   const memory = tripleMemory(scope);
   const trace = [];
   const rows = observations.map((values, group) => values.map((value, slot) => {
