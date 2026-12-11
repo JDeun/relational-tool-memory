@@ -2071,3 +2071,13 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_jo
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_triple_text_control.py --run 160 --verify research/results/rtm-autoresearch-160.json
 ```
+
+## 분모가 고정된 정확한 텍스트 비율 대조
+
+161은 160의 학습 예제, 초기값, 56회 업데이트, 두 질문과 CPU FP32 실행을 유지했다. 두 텍스트 방식은 같은 비율을 분모 144144와 여섯 자리 분자로 반올림 없이 받았다. 이 분모는 훈련·보정과 보류 관측의 모든 행 크기로 나누어떨어진다. LoRA의 실제 학습 입력이 12,768개 토큰으로 늘었고 예제와 업데이트 수는 같았다. 내부 어댑터의 가중치와 보정은 고정했다. [161 사전 등록](../research-history/autoresearch-program.md#실행-161--분모가-고정된-정확한-텍스트-비율-대조)
+
+모델 로드 이후 423.42초가 걸렸고 학습 단계는 369.20초였다. 160의 기약분수 대비 동결 텍스트는 Brier가 0.1501~0.1875, 훈련한 텍스트 LoRA는 0.0641~0.0872 낮아졌다. 네 조건에서 내부 어댑터는 더 좋은 대조인 LoRA보다 Brier가 0.034269~0.038328 낮았다. 직접 세 관측 통계 대비 추가 Brier는 0.001749~0.001775였다. 문구별 요청은 38→19개와 41→22개 토큰이었고, 정정하면 세 방식 모두 원래 확률을 정확히 복원했다. 판정은 `keep`이다. 이 비교는 분수 표현에 민감했다. 내부 어댑터는 처음에 기억 없는 로그 오즈를 뺀 목표로 학습했고 텍스트 LoRA는 두 답 로짓에 소프트 교차 엔트로피를 적용했으므로 학습 목적식 차이도 남아 있다. [예측·학습 영수증 식별자·채점](../research/results/rtm-autoresearch-161.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_triple_text_control.py --run 161 --verify research/results/rtm-autoresearch-161.json
+```
