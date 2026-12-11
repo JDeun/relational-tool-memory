@@ -20,6 +20,7 @@ from qwen_joint_pair_dispatch import probability
 from qwen_joint_pair_receipts import load_weights
 from qwen_joint_triple_readout import CALIBRATION, QUESTIONS, fit_coefficients
 from qwen_joint_triple_transfer import RESULTS
+from two_mode_factorized import verify_or_print
 
 
 START = "2026-12-07T00:00:00Z"
@@ -245,7 +246,7 @@ def main():
     assert all([tuple(row[:3]) for row in report["phases"]["held"]] == points["held"] for report in record["reports"])
     scores = score(record, held, metadata, reference["reports"], args.duration)
     if args.verify:
-        assert json.loads(canonical(scores)) == record["scores"]
+        verify_or_print(json.loads(canonical({**record, "scores": scores})), args.verify)
     else:
         print(canonical({**record, "scores": scores}).decode())
     signal.alarm(0)
