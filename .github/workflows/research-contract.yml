@@ -344,6 +344,9 @@ jobs:
       - name: Replay each archive revision and check unaffected FP32 predictions
         timeout-minutes: 1
         run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_archive_revision_stream.py --verify research/results/rtm-autoresearch-174.json
+      - name: Replay recorded Git patch outcomes and verify the cross-platform evidence digest
+        timeout-minutes: 1
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/git_patch_triple_forecast.py --verify research/results/rtm-autoresearch-175.json
       - name: Refit Track B memory ablations on fresh observed evaluation cohorts
         run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --memory-ablation --verify research/results/rtm-autoresearch-092.json
       - name: Refit the composed hidden-state memory pilot and verify correction

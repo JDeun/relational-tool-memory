@@ -2248,3 +2248,18 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_ar
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_archive_revision_stream.py --verify research/results/rtm-autoresearch-174.json
 ```
+
+## 실제 Git 변경 이력에서의 세 관측 대조
+
+175는 공개 스냅샷의 실제 패치 192개를 시각순으로 나눠 세 가지 Git 적용 검사를 실행했다. 동일한 패치를 부모보다 1단계 및 8단계 이전 트리의 임시 인덱스에서 검사했다. Apple Git 2.50.1과 GB10 Linux Git 2.43.0에서 패치와 트리의 선택, 1,176회 검사 결과, 다시 검사한 값과 점수가 정확히 일치했다. [175 사전 등록](../research-history/autoresearch-program.md#실행-175--실제-git-변경-이력에서의-세-관측-대조)
+
+| 이전 트리 | 보류 엄격 검사 실패 | 세 관측 Brier | 쌍 전용 Brier |
+|---|---:|---:|---:|
+| 1단계 | 30/96 | 0.000126 | 0.000118 |
+| 8단계 | 94/96 | 0.041689 | 0.004889 |
+
+1단계 범위에서는 세 검사 결과가 항상 함께 변했다. 8단계 범위의 과거 96건은 모두 세 검사에서 실패했고, 보류 자료에 과거에 없던 A·B 조건이 두 개 나왔다. 이때 쌍 전용 대조의 보류 Brier가 0.03680 낮았다. 두 범위 모두 세 관측 개선 기준에 미달해 `discard`다. 증분 결합은 48개 변경·복원 단계에서 전체 집계와 일치했고, 실제 재검사 후 결합표와 예측이 정확히 돌아왔다. 이 자료에서는 등록한 정보 이득을 확인하지 못해 새로운 모델 판독을 진행할 근거가 없었다. [패치와 트리 식별자, 관측 및 점수](../research/results/rtm-autoresearch-175.json)
+
+```bash
+python research/runtime/git_patch_triple_forecast.py --verify research/results/rtm-autoresearch-175.json
+```
