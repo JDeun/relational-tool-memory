@@ -140,6 +140,8 @@ def forecasts(training, test):
 def scored(record, ledger, metadata, old):
     result = score(record, ledger, metadata, old)
     prefix_only = mean_absolute([row["prefixOnly"] for row in ledger], [row["seconds"] for row in ledger])
+    result["probeElapsedSeconds"] = {"median": median(row["prefix"] for row in ledger),
+                                     "max": max(row["prefix"] for row in ledger)}
     for report in result["reports"]:
         report["gainVsPrefixOnly"] = prefix_only - report["mae"]
     result["controls"]["prefixOnly"] = prefix_only
@@ -149,7 +151,9 @@ def scored(record, ledger, metadata, old):
         if indices:
             y = [ledger[i]["seconds"] for i in indices]
             strata[group] = {"n": len(indices), "meanAbsErrors": [mean_absolute([r["values"][i] for i in indices], y)
-                                                                for r in result["reports"]]}
+                                                                for r in result["reports"]],
+                             "controls": {key: mean_absolute([ledger[i][key] for i in indices], y)
+                                          for key in ("phaseDirect", "mean", "recent", "single", "prefixOnly")}}
     result["strata"] = strata
     return result
 
@@ -173,7 +177,11 @@ def main():
     old_bytes = (RESULTS / "rtm-autoresearch-183.json").read_bytes()
     old = json.loads(old_bytes)
     training, held = json.loads(train), json.loads(test)
-    assert {row["run"] for row in training["runs"]}.isdisjoint(row["run"] for row in held["runs"])
+    trained_ids = {row["run"] for row in training["runs"]}
+    benchmark_ids = {row["run"] for run in (188, 190, 191)
+                     for row in json.loads((RESULTS / f"rtm-autoresearch-{run}-inputs.json").read_bytes())["runs"]}
+    assert len(trained_ids) == 360 and trained_ids == benchmark_ids
+    assert trained_ids.isdisjoint(row["run"] for row in held["runs"])
     parent, _, digest = parent_record(sha256(sys.stdin.buffer.read()).hexdigest())
     artifact = parent["stages"][1]["data"]["weights"]
     assert old["weightsDigest"] == artifact["sha256"] and old["scores"]["keep"]
