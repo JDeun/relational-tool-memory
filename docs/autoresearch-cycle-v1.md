@@ -2196,3 +2196,18 @@ FP32는 네 조건에서 쌍 대조보다 Brier가 0.01555~0.01952 낮았고 직
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_archive_fp32_correction.py --verify research/results/rtm-autoresearch-170.json
 ```
+
+## BF16 백본에서 두 답변 출력만 FP32로 계산
+
+171은 GB10 BF16 순전파의 같은 최종 상태에서 원래 로짓과 ` no`·` yes`의 FP32 내적을 함께 계산했다. FP32 내적에는 동일한 BF16 상태와 출력 가중치의 두 행을 FP32로 변환해 사용했다. 보정은 같은 다섯 합성 기준으로 만들었다. 원래 출력은 169의 보류 로짓을 정확히 재현했다. [171 사전 등록](../research-history/autoresearch-program.md#실행-171--bf16-백본에서-두-답변-출력만-fp32로-계산)
+
+| 출력 계산 | 올바른 방향 | 무반응 | 역방향 |
+|---|---:|---:|---:|
+| 원래 BF16 | 9 | 4 | 1 |
+| 두 답의 FP32 내적 | 11 | 0 | 3 |
+
+두 답의 FP32 내적은 쌍 대조보다 Brier가 0.01694~0.02092 낮았고 복원 오차는 0이었다. CUDA 최대 할당량은 1.72 GiB로 전체 FP32의 53.11%였다. 세 역방향 반응으로 정정 기준을 통과하지 못해 판정은 `discard`다. 최종 출력 이전의 BF16 계산에서 생긴 영향도 확인할 근거가 생겼다. [실행 로짓과 점수](../research/results/rtm-autoresearch-171.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_archive_fp32_head.py --verify research/results/rtm-autoresearch-171.json
+```

@@ -1,4 +1,5 @@
 import argparse
+from contextlib import nullcontext
 from hashlib import sha256
 import json
 from math import isfinite
@@ -8,6 +9,7 @@ import sys
 from time import monotonic
 
 import torch
+from torch.nn.functional import linear
 
 from qwen35_checkpoint import AFTER_LAYER, FILES, MODEL, REVISION
 from qwen_bridge import QwenBridge
@@ -26,15 +28,28 @@ LAYER_PATH = f"model.language_model.layers.{AFTER_LAYER}"
 
 
 @torch.no_grad()
-def read_cohorts(checkpoint, precision, weights, cohorts):
+def read_cohorts(checkpoint, precision, weights, cohorts, *, fp32_answer_head=False):
     torch.set_float32_matmul_precision("highest")
     torch.backends.cudnn.allow_tf32 = False
     model, tokenizer, columns, _, hardware = load_backbone(checkpoint, nf4=precision == "nf4")
     bridge = QwenBridge(LAYER_PATH).to(DEVICE).requires_grad_(False)
     bridge.load_state_dict(weights, strict=True)
     assert bridge.projection.dtype == torch.float32
+    projected = []
+    capture = nullcontext()
+    if fp32_answer_head:
+        head = model.get_output_embeddings()
+        assert precision == "bf16" and head.weight.dtype == torch.bfloat16 and head.bias is None
+        answer_weights = head.weight[columns].float()
+
+        def capture_answers(_module, args):
+            assert args[0].dtype == torch.bfloat16 and args[0].shape[1] == 1
+            projected.append(linear(args[0][:, -1].float(), answer_weights))
+
+        capture = head.register_forward_pre_hook(capture_answers)
+
     def read(selected, question):
-        odds = []
+        odds, projected_odds = [], []
         for index in range(0, len(selected), INFERENCE_BATCH):
             rows = [addressed(b, p) for b, p in selected[index:index + INFERENCE_BATCH]]
             prompts, memory = model_input(rows, question, "addressed", DEVICE)
@@ -42,16 +57,26 @@ def read_cohorts(checkpoint, precision, weights, cohorts):
             forecast = bridge.logits(model, batch.input_ids, memory, attention_mask=batch.attention_mask,
                                      position_ids=batch.position_ids)
             odds.extend(forecast[:, columns].double().diff(dim=1).flatten().tolist())
-        assert all(isfinite(value) for value in odds)
-        return odds
+            if fp32_answer_head:
+                assert len(projected) == 1
+                projected_odds.extend(projected.pop().double().diff(dim=1).flatten().tolist())
+        assert all(isfinite(value) for value in (*odds, *projected_odds))
+        return odds, projected_odds
 
-    def read_wordings(points_by_left):
-        return [{"oddsByLeft": [read(selected, wording.replace("{a}", str(a)))
-                                for a, selected in enumerate(points_by_left)]} for wording in QUESTIONS]
+    with capture:
+        by_cohort = {
+            name: [[read(selected, wording.replace("{a}", str(a))) for a, selected in enumerate(points)]
+                   for wording in QUESTIONS] for name, points in cohorts.items()
+        }
+    stock = {name: [{"oddsByLeft": [row[0] for row in by_left]} for by_left in wordings]
+             for name, wordings in by_cohort.items()}
+    extra = {}
+    if fp32_answer_head:
+        extra["fp32AnswerOdds"] = {name: [{"oddsByLeft": [row[1] for row in by_left]} for by_left in wordings]
+                                  for name, wordings in by_cohort.items()}
 
-    reports = {name: read_wordings(points) for name, points in cohorts.items()}
     torch.cuda.synchronize(DEVICE)
-    return {**hardware, "precision": precision, **reports,
+    return {**hardware, "precision": precision, **stock, **extra,
             "bridgeDtype": str(bridge.projection.dtype), "peakAllocatedBytes": torch.cuda.max_memory_allocated(DEVICE),
             "peakReservedBytes": torch.cuda.max_memory_reserved(DEVICE)}
 

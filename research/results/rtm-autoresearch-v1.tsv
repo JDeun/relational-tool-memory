@@ -141,3 +141,4 @@ run	commit	task	brier	candidate_limit	status	description
 168	df96d0f	independent_archive_triple_distribution		30	keep	Across 1024 independently sampled held-out ZIP and TAR archives the triple table beats the maximum entropy pair control by 0.01589 to 0.01932 binary Brier and restores all counts exactly
 169	2154c2f	frozen_bf16_archive_triple_transfer		180	discard	Same-precision frozen GB10 readout leads the pair control by 0.01779 to 0.02069 Brier and restores exactly; small revision direction fails
 170	26b233d	archive_fp32_correction_control		180	keep	FP32 follows all 14 small revision directions with exact restoration and improves on the pair control by 0.01555 to 0.01952 binary Brier
+171	95614f7	archive_fp32_answer_projection		180	discard	FP32 answer projection on the same BF16 hidden states removes four ties but leaves three reversed corrections; Brier and exact restoration gates pass
