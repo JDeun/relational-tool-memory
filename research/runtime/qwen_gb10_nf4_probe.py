@@ -24,7 +24,7 @@ DEVICE = torch.device("cuda:0")
 LAYER = f"model.language_model.layers.{AFTER_LAYER}.self_attn.o_proj"
 
 
-def run(checkpoint, rows):
+def load_backbone(checkpoint, *, nf4):
     import accelerate
     import bitsandbytes as bnb
     import transformers
@@ -45,27 +45,46 @@ def run(checkpoint, rows):
     answer = [tokenizer(word, add_special_tokens=False).input_ids for word in (" no", " yes")]
     assert all(len(ids) == 1 for ids in answer) and answer[0] != answer[1]
     answer_ids = [ids[0] for ids in answer]
-    quantization = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                                      bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16)
+    options = {}
+    if nf4:
+        options["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=torch.bfloat16,
+        )
     model, loading = Qwen3_5ForConditionalGeneration.from_pretrained(
         checkpoint, local_files_only=True, trust_remote_code=False, use_safetensors=True,
         dtype=torch.bfloat16, attn_implementation="eager", output_loading_info=True,
-        device_map={"": 0}, quantization_config=quantization,
+        device_map={"": 0}, **options,
     )
     assert not any(loading[key] for key in ("missing_keys", "mismatched_keys", "error_msgs")), loading
     assert all(key.startswith("mtp.") for key in loading["unexpected_keys"]), loading
     model.eval().requires_grad_(False)
     assert all(parameter.device == DEVICE for parameter in model.parameters())
     projection = model.get_submodule(LAYER)
-    assert isinstance(projection, bnb.nn.Linear4bit)
-    weight = projection.weight
-    assert weight.quant_state.quant_type == "nf4" and weight.quant_state.state2 is not None
-    assert weight.dtype == torch.uint8 and projection.compute_dtype == torch.bfloat16
+    count = sum(isinstance(module, bnb.nn.Linear4bit) for module in model.modules())
+    if nf4:
+        assert isinstance(projection, bnb.nn.Linear4bit) and count > 0
+        quant = projection.weight.quant_state
+        assert quant.quant_type == "nf4" and quant.state2 is not None
+        assert projection.weight.dtype == torch.uint8 and projection.compute_dtype == torch.bfloat16
+    else:
+        assert isinstance(projection, nn.Linear) and count == 0 and projection.weight.dtype == torch.bfloat16
+    hardware = {"system": platform.system(), "architecture": platform.machine(),
+                "gpu": torch.cuda.get_device_name(DEVICE), "computeCapability": list(torch.cuda.get_device_capability(DEVICE)),
+                "pytorch": torch.__version__, "cuda": torch.version.cuda, "packages": versions,
+                "quantizedLinearCount": count, "quantType": "nf4" if nf4 else None, "doubleQuant": nf4,
+                "storageDtype": str(projection.weight.dtype), "computeDtype": "torch.bfloat16"}
+    return model, tokenizer, answer_ids, projection, hardware
+
+
+def training_batch(tokenizer, rows):
     prompts = [render_training(row[:3], fixed=True) for row in rows]
     batch = encode(tokenizer, prompts).to(DEVICE)
     expected = teacher(rows).to(device=DEVICE, dtype=torch.float32)
-    targets = torch.stack((1 - expected, expected), dim=1)
+    return batch, torch.stack((1 - expected, expected), dim=1)
 
+
+def lora_for(projection):
     with torch.random.fork_rng(devices=[]):
         torch.random.default_generator.manual_seed(12601)
         down = nn.Linear(projection.in_features, RANK, bias=False)
@@ -76,11 +95,19 @@ def run(checkpoint, rows):
     parameters = (down.weight, up.weight)
     optimizer = torch.optim.Adam(parameters, lr=0.002)
 
-    def read():
-        return logits(model, batch)[:, answer_ids].float()
-
     def apply(_layer, args, output):
         return output + up(down(args[0].float())).to(output.dtype)
+
+    return apply, parameters, optimizer
+
+
+def run(checkpoint, rows):
+    model, tokenizer, answer_ids, projection, hardware = load_backbone(checkpoint, nf4=True)
+    batch, targets = training_batch(tokenizer, rows)
+    apply, parameters, optimizer = lora_for(projection)
+
+    def read():
+        return logits(model, batch)[:, answer_ids].float()
 
     with torch.no_grad():
         base = read()
@@ -98,12 +125,7 @@ def run(checkpoint, rows):
             optimizer.step()
         with torch.no_grad():
             changed = (read() - base).abs().max().item()
-    return {"system": platform.system(), "architecture": platform.machine(),
-            "gpu": torch.cuda.get_device_name(DEVICE), "computeCapability": list(torch.cuda.get_device_capability(DEVICE)),
-            "pytorch": torch.__version__, "cuda": torch.version.cuda, "packages": versions,
-            "quantizedLinearCount": sum(isinstance(module, bnb.nn.Linear4bit) for module in model.modules()),
-            "quantType": weight.quant_state.quant_type, "doubleQuant": weight.quant_state.state2 is not None,
-            "storageDtype": str(weight.dtype), "computeDtype": str(projection.compute_dtype),
+    return {**hardware,
             "baseFrozen": all(not p.requires_grad and p.grad is None for p in model.parameters()),
             "rank": RANK, "trainableParameters": sum(p.numel() for p in parameters),
             "inputTokens": batch.attention_mask.sum().item(), "paddedTokens": batch.input_ids.numel(),
