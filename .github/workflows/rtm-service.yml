@@ -1,0 +1,38 @@
+name: RTM release contract
+on:
+  push:
+    paths:
+      - 'rtm_service/**'
+      - 'deploy/rtm/**'
+      - 'tests/test_rtm_service.py'
+      - 'research/runtime/**'
+      - '.dockerignore'
+      - '.github/workflows/rtm-service.yml'
+  pull_request:
+    paths:
+      - 'rtm_service/**'
+      - 'deploy/rtm/**'
+      - 'tests/test_rtm_service.py'
+      - 'research/runtime/**'
+      - '.dockerignore'
+      - '.github/workflows/rtm-service.yml'
+permissions:
+  contents: read
+jobs:
+  linux-container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the service image
+        run: docker build --tag rtm:contract -f deploy/rtm/Dockerfile .
+      - name: Verify the product command and non-root identity
+        run: |
+          test "$(docker run --rm rtm:contract --version)" = 1.0.0
+          test "$(docker run --rm --entrypoint id rtm:contract -u)" = 10001
+      - name: Replay the service contract inside the deployment image
+        run: |
+          docker run --rm --entrypoint python \
+            -v "$PWD/tests:/tests:ro" \
+            -v "$PWD/research/results/rtm-autoresearch-194-holdout.json:/app/research/results/rtm-autoresearch-194-holdout.json:ro" \
+            rtm:contract -m unittest discover -s /tests -p test_rtm_service.py -v

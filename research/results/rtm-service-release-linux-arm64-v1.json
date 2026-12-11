@@ -1,0 +1,25 @@
+{
+  "model": "Qwen3.5-0.8B-Base FP32",
+  "actualTool": "json-decoder",
+  "operationalParitySeconds": 0.028654707691089243,
+  "operationalCases": 26,
+  "operationalMaeSeconds": 50.61324242057932,
+  "forecastP95Seconds": 3.4966928344219923,
+  "instrumentSelected": "inspect-bytes",
+  "processRestartExact": true,
+  "backupRestoredExact": true,
+  "auditedEvents": 3,
+  "startupSeconds": 84.23054137267172,
+  "restartSeconds": 67.94935278221965,
+  "restoreSeconds": 113.74085167609155,
+  "restartFirstForecastSeconds": 14.425035173073411,
+  "restoreFirstForecastSeconds": 3.8693057112395763,
+  "healthRequests": 100,
+  "healthP95Ms": 10.691625997424126,
+  "runtime_version": "1.0.0",
+  "platform": {
+    "system": "Linux",
+    "machine": "arm64",
+    "environment": "Docker Desktop on macOS with a bind-mounted model"
+  }
+}
