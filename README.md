@@ -7,6 +7,7 @@ RTM은 과거 도구 호출의 경험과 관계 패턴을 저장하고, 관측�
 ## 현재 상태
 
 - **설계 v1.0 동결.** 질의 독립 관계 상태를 보존하는 Track B가 주 설계이고, Track A가 동일 정보·예산의 대조군입니다. [최종 설계](docs/pre-gb10-design-v1.0.md) · [설계 동결 태그](https://github.com/JDeun/relational-tool-memory/tree/pre-gb10-design-v1.0)
+- **관측 결합 아키텍처.** 두세 관측의 결합을 정정하는 원장, 조건부 행, 동결 Qwen 어댑터와 캐시 경로를 설계도 및 GB10 근거와 함께 정리했습니다. [검증된 구조와 적용 범위](docs/observed-relation-design.md)
 - **로컬 검증 완료.** Node 참조의 수학·재생 계약과 PyTorch CPU의 예측·기억 상태·기울기 일치를 확인했습니다. [설계 검증 장부](docs/pre-gb10-verification-v1.0.md) · [CPU 대조 결과](research/results/rtm-pytorch-cpu-v1.json)
 - **M4 평가 v1.1.** 결측을 오답으로 세는 v1에서는 수용률 25%와 오류율 10%를 동시에 달성할 수 없음을 계산했습니다. 첫 확인 실험에서는 완전 정답을 평가자에게만 공개합니다. [계산 근거와 평가 계약](docs/m4-evaluation-v1.1.md)
 - **M4 전체 규모 평가 인계.** 공개 리허설에서 16,384개 reset의 입력·예측·정답을 분리해 채점했습니다. 분석 기준은 모든 질의를 수용했을 때 표본 오류율 8.50%를 기록했고, 두 비교에 적용하는 위험 기준을 통과하지 못했습니다. [실험 122](docs/autoresearch-cycle-v1.md#m4-최종-규모의-평가-인계-리허설)
