@@ -150,3 +150,5 @@ run	commit	task	brier	candidate_limit	status	description
 177	e655fb7	masked_cold_start_pair_backoff		180	discard	Pair backoff helps both Git scopes but raises binary Brier by 0.13323 to 0.14526 against uniform on fresh ZIP and TAR; Mac and GB10 evidence agree exactly
 178	378366f	guarded_archive_cold_start_fp32		180	keep	All 48 unsupported phases skip model output; all 48 supported phases read; restoration and unaffected rows are exact and supported Brier stays within 0.00379 of direct
 179	c0b1ab0	bounded_relation_and_causal_probe_pilot		120	discard	Frozen Qwen chooses the correct relation and identifies the hidden cause in 8 of 24 cases; exact table rule identifies all 24
+180	472d789	structured_causal_hypothesis_generation		600	discard	Gemma emits no observation-consistent formula across the twelve identifiable tables; the finite grammar control resolves all 36 identifiable worlds within two checks
+181	d65a1a3	causal_alias_transfer		600	discard	Alias closure improves Gemma from 0 to 8 of 48 versus threshold 44; finite grammar resolves all 48 with 52 required abstentions and exact correction

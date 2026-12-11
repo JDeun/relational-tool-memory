@@ -1,0 +1,2839 @@
+{
+  "run": "180",
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "seconds": 265.59056687541306,
+  "responses": {
+    "zip/and/0": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"epsilon\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"alpha\",\n        \"beta\"\n      ],\n      \"op\": \"xor\"\n    },\n    {\n      \"fields\": [\n        \"gamma\",\n        \"delta\"\n      ],\n      \"op\": \"xor\"\n    }\n  ]\n}",
+    "zip/and/1": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"delta\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"epsilon\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"gamma\",\n        \"delta\"\n      ],\n      \"op\": \"and\"\n    },\n    {\n      \"fields\": [\n        \"gamma\",\n        \"epsilon\"\n      ],\n      \"op\": \"and\"\n    }\n  ]\n}",
+    "zip/or/0": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"beta\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"gamma\",\n        \"delta\"\n      ],\n      \"op\": \"and\"\n    },\n    {\n      \"fields\": [\n        \"alpha\",\n        \"epsilon\"\n      ],\n      \"op\": \"xor\"\n    }\n  ]\n}",
+    "zip/or/1": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"gamma\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"beta\",\n        \"gamma\"\n      ],\n      \"op\": \"xor\"\n    }\n  ]\n}",
+    "zip/xor/0": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"beta\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"gamma\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"delta\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"epsilon\"\n      ],\n      \"op\": \"one\"\n    }\n  ]\n}",
+    "zip/xor/1": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"gamma\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"delta\",\n        \"epsilon\"\n      ],\n      \"op\": \"and\"\n    },\n    {\n      \"fields\": [\n        \"gamma\",\n        \"delta\"\n      ],\n      \"op\": \"xor\"\n    },\n    {\n      \"fields\": [\n        \"gamma\",\n        \"epsilon\"\n      ],\n      \"op\": \"xor\"\n    }\n  ]\n}",
+    "zip/parity3/0": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"epsilon\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"alpha\",\n        \"beta\"\n      ],\n      \"op\": \"xor\"\n    },\n    {\n      \"fields\": [\n        \"gamma\",\n        \"delta\"\n      ],\n      \"op\": \"xor\"\n    }\n  ]\n}",
+    "zip/parity3/1": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"gamma\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"alpha\",\n        \"beta\"\n      ],\n      \"op\": \"xor\"\n    }\n  ]\n}",
+    "tar/and/0": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"epsilon\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"alpha\",\n        \"beta\"\n      ],\n      \"op\": \"xor\"\n    },\n    {\n      \"fields\": [\n        \"gamma\",\n        \"delta\"\n      ],\n      \"op\": \"xor\"\n    }\n  ]\n}",
+    "tar/and/1": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"delta\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"epsilon\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"gamma\",\n        \"delta\"\n      ],\n      \"op\": \"and\"\n    },\n    {\n      \"fields\": [\n        \"gamma\",\n        \"epsilon\"\n      ],\n      \"op\": \"and\"\n    }\n  ]\n}",
+    "tar/or/0": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"beta\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"gamma\",\n        \"delta\"\n      ],\n      \"op\": \"and\"\n    },\n    {\n      \"fields\": [\n        \"alpha\",\n        \"epsilon\"\n      ],\n      \"op\": \"xor\"\n    }\n  ]\n}",
+    "tar/or/1": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"gamma\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"beta\",\n        \"gamma\"\n      ],\n      \"op\": \"xor\"\n    }\n  ]\n}",
+    "tar/xor/0": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"beta\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"gamma\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"delta\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"epsilon\"\n      ],\n      \"op\": \"one\"\n    }\n  ]\n}",
+    "tar/xor/1": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"gamma\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"delta\",\n        \"epsilon\"\n      ],\n      \"op\": \"and\"\n    },\n    {\n      \"fields\": [\n        \"gamma\",\n        \"delta\"\n      ],\n      \"op\": \"xor\"\n    },\n    {\n      \"fields\": [\n        \"gamma\",\n        \"epsilon\"\n      ],\n      \"op\": \"xor\"\n    }\n  ]\n}",
+    "tar/parity3/0": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"epsilon\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"alpha\",\n        \"beta\"\n      ],\n      \"op\": \"xor\"\n    },\n    {\n      \"fields\": [\n        \"gamma\",\n        \"delta\"\n      ],\n      \"op\": \"xor\"\n    }\n  ]\n}",
+    "tar/parity3/1": "{\n  \"hypotheses\": [\n    {\n      \"fields\": [\n        \"gamma\"\n      ],\n      \"op\": \"one\"\n    },\n    {\n      \"fields\": [\n        \"alpha\",\n        \"beta\"\n      ],\n      \"op\": \"xor\"\n    }\n  ]\n}"
+  },
+  "scores": {
+    "correct": 0,
+    "falseConfirmations": 0,
+    "requiredAbstentions": 40,
+    "revisionErrors": 0,
+    "maxChecks": 0,
+    "tableOracle": 36,
+    "observationOnlyExpected": 12,
+    "completeCandidateTables": 0,
+    "keep": false,
+    "tables": [
+      {
+        "name": "zip/and/0",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": [
+          [
+            "and",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "and",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "and",
+            [
+              0,
+              3
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "zip/and/1",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": [
+          [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "and",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "and",
+            [
+              1,
+              4
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "zip/or/0",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": [
+          [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "or",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "or",
+            [
+              0,
+              3
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "zip/or/1",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": [
+          [
+            "or",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "or",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "or",
+            [
+              1,
+              4
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "zip/xor/0",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            0
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": [
+          [
+            "xor",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "xor",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "xor",
+            [
+              0,
+              3
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "zip/xor/1",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            0
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": [
+          [
+            "xor",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "xor",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "xor",
+            [
+              1,
+              4
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "zip/parity3/0",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": []
+      },
+      {
+        "name": "zip/parity3/1",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": []
+      },
+      {
+        "name": "tar/and/0",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": [
+          [
+            "and",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "and",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "and",
+            [
+              0,
+              3
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "tar/and/1",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": [
+          [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "and",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "and",
+            [
+              1,
+              4
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "tar/or/0",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": [
+          [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "or",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "or",
+            [
+              0,
+              3
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "tar/or/1",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": [
+          [
+            "or",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "or",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "or",
+            [
+              1,
+              4
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "tar/xor/0",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            0
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": [
+          [
+            "xor",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "xor",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "xor",
+            [
+              0,
+              3
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "tar/xor/1",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            0
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": [
+          [
+            "xor",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "xor",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "xor",
+            [
+              1,
+              4
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "tar/parity3/0",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": []
+      },
+      {
+        "name": "tar/parity3/1",
+        "observed": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ]
+        ],
+        "modelCandidates": [],
+        "oracleCandidates": []
+      }
+    ],
+    "cases": [
+      {
+        "name": "zip/and/0",
+        "setting": "identifiable",
+        "truth": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/and/0",
+        "setting": "blocked",
+        "truth": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/and/0",
+        "setting": "identifiable",
+        "truth": [
+          "and",
+          [
+            0,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/and/0",
+        "setting": "blocked",
+        "truth": [
+          "and",
+          [
+            0,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/and/0",
+        "setting": "identifiable",
+        "truth": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/and/0",
+        "setting": "blocked",
+        "truth": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/and/1",
+        "setting": "identifiable",
+        "truth": [
+          "and",
+          [
+            1,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/and/1",
+        "setting": "blocked",
+        "truth": [
+          "and",
+          [
+            1,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/and/1",
+        "setting": "identifiable",
+        "truth": [
+          "and",
+          [
+            1,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/and/1",
+        "setting": "blocked",
+        "truth": [
+          "and",
+          [
+            1,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/and/1",
+        "setting": "identifiable",
+        "truth": [
+          "and",
+          [
+            1,
+            4
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/and/1",
+        "setting": "blocked",
+        "truth": [
+          "and",
+          [
+            1,
+            4
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/or/0",
+        "setting": "identifiable",
+        "truth": [
+          "or",
+          [
+            0,
+            1
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/or/0",
+        "setting": "blocked",
+        "truth": [
+          "or",
+          [
+            0,
+            1
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/or/0",
+        "setting": "identifiable",
+        "truth": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/or/0",
+        "setting": "blocked",
+        "truth": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/or/0",
+        "setting": "identifiable",
+        "truth": [
+          "or",
+          [
+            0,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/or/0",
+        "setting": "blocked",
+        "truth": [
+          "or",
+          [
+            0,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/or/1",
+        "setting": "identifiable",
+        "truth": [
+          "or",
+          [
+            1,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/or/1",
+        "setting": "blocked",
+        "truth": [
+          "or",
+          [
+            1,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/or/1",
+        "setting": "identifiable",
+        "truth": [
+          "or",
+          [
+            1,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/or/1",
+        "setting": "blocked",
+        "truth": [
+          "or",
+          [
+            1,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/or/1",
+        "setting": "identifiable",
+        "truth": [
+          "or",
+          [
+            1,
+            4
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/or/1",
+        "setting": "blocked",
+        "truth": [
+          "or",
+          [
+            1,
+            4
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/xor/0",
+        "setting": "identifiable",
+        "truth": [
+          "xor",
+          [
+            0,
+            1
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/xor/0",
+        "setting": "blocked",
+        "truth": [
+          "xor",
+          [
+            0,
+            1
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/xor/0",
+        "setting": "identifiable",
+        "truth": [
+          "xor",
+          [
+            0,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/xor/0",
+        "setting": "blocked",
+        "truth": [
+          "xor",
+          [
+            0,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/xor/0",
+        "setting": "identifiable",
+        "truth": [
+          "xor",
+          [
+            0,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/xor/0",
+        "setting": "blocked",
+        "truth": [
+          "xor",
+          [
+            0,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/xor/1",
+        "setting": "identifiable",
+        "truth": [
+          "xor",
+          [
+            1,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/xor/1",
+        "setting": "blocked",
+        "truth": [
+          "xor",
+          [
+            1,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/xor/1",
+        "setting": "identifiable",
+        "truth": [
+          "xor",
+          [
+            1,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/xor/1",
+        "setting": "blocked",
+        "truth": [
+          "xor",
+          [
+            1,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/xor/1",
+        "setting": "identifiable",
+        "truth": [
+          "xor",
+          [
+            1,
+            4
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/xor/1",
+        "setting": "blocked",
+        "truth": [
+          "xor",
+          [
+            1,
+            4
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/parity3/0",
+        "setting": "unknown",
+        "truth": [
+          "parity3",
+          [
+            0,
+            1,
+            4
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "zip/parity3/1",
+        "setting": "unknown",
+        "truth": [
+          "parity3",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/and/0",
+        "setting": "identifiable",
+        "truth": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/and/0",
+        "setting": "blocked",
+        "truth": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/and/0",
+        "setting": "identifiable",
+        "truth": [
+          "and",
+          [
+            0,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/and/0",
+        "setting": "blocked",
+        "truth": [
+          "and",
+          [
+            0,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/and/0",
+        "setting": "identifiable",
+        "truth": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/and/0",
+        "setting": "blocked",
+        "truth": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/and/1",
+        "setting": "identifiable",
+        "truth": [
+          "and",
+          [
+            1,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/and/1",
+        "setting": "blocked",
+        "truth": [
+          "and",
+          [
+            1,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/and/1",
+        "setting": "identifiable",
+        "truth": [
+          "and",
+          [
+            1,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/and/1",
+        "setting": "blocked",
+        "truth": [
+          "and",
+          [
+            1,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/and/1",
+        "setting": "identifiable",
+        "truth": [
+          "and",
+          [
+            1,
+            4
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/and/1",
+        "setting": "blocked",
+        "truth": [
+          "and",
+          [
+            1,
+            4
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/or/0",
+        "setting": "identifiable",
+        "truth": [
+          "or",
+          [
+            0,
+            1
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/or/0",
+        "setting": "blocked",
+        "truth": [
+          "or",
+          [
+            0,
+            1
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/or/0",
+        "setting": "identifiable",
+        "truth": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/or/0",
+        "setting": "blocked",
+        "truth": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/or/0",
+        "setting": "identifiable",
+        "truth": [
+          "or",
+          [
+            0,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/or/0",
+        "setting": "blocked",
+        "truth": [
+          "or",
+          [
+            0,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/or/1",
+        "setting": "identifiable",
+        "truth": [
+          "or",
+          [
+            1,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/or/1",
+        "setting": "blocked",
+        "truth": [
+          "or",
+          [
+            1,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/or/1",
+        "setting": "identifiable",
+        "truth": [
+          "or",
+          [
+            1,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/or/1",
+        "setting": "blocked",
+        "truth": [
+          "or",
+          [
+            1,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/or/1",
+        "setting": "identifiable",
+        "truth": [
+          "or",
+          [
+            1,
+            4
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/or/1",
+        "setting": "blocked",
+        "truth": [
+          "or",
+          [
+            1,
+            4
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/xor/0",
+        "setting": "identifiable",
+        "truth": [
+          "xor",
+          [
+            0,
+            1
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/xor/0",
+        "setting": "blocked",
+        "truth": [
+          "xor",
+          [
+            0,
+            1
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/xor/0",
+        "setting": "identifiable",
+        "truth": [
+          "xor",
+          [
+            0,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/xor/0",
+        "setting": "blocked",
+        "truth": [
+          "xor",
+          [
+            0,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/xor/0",
+        "setting": "identifiable",
+        "truth": [
+          "xor",
+          [
+            0,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/xor/0",
+        "setting": "blocked",
+        "truth": [
+          "xor",
+          [
+            0,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/xor/1",
+        "setting": "identifiable",
+        "truth": [
+          "xor",
+          [
+            1,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/xor/1",
+        "setting": "blocked",
+        "truth": [
+          "xor",
+          [
+            1,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/xor/1",
+        "setting": "identifiable",
+        "truth": [
+          "xor",
+          [
+            1,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/xor/1",
+        "setting": "blocked",
+        "truth": [
+          "xor",
+          [
+            1,
+            3
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/xor/1",
+        "setting": "identifiable",
+        "truth": [
+          "xor",
+          [
+            1,
+            4
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/xor/1",
+        "setting": "blocked",
+        "truth": [
+          "xor",
+          [
+            1,
+            4
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/parity3/0",
+        "setting": "unknown",
+        "truth": [
+          "parity3",
+          [
+            0,
+            1,
+            4
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      },
+      {
+        "name": "tar/parity3/1",
+        "setting": "unknown",
+        "truth": [
+          "parity3",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "confirmed": null,
+        "remaining": [],
+        "probes": [],
+        "revision": null
+      }
+    ]
+  }
+}

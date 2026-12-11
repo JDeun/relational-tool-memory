@@ -4,6 +4,8 @@ RTM은 과거 도구 호출의 경험과 관계 패턴을 저장하고, 관측�
 
 **연구 결과:** 지원이 있는 관측 결합을 동결 Qwen3.5의 내부에 전달하고, 원본을 고치면 상태와 예측을 정확히 복원하는 시제품을 검증했습니다. GB10 FP32에서 동일 정보 텍스트 대비 예측·요청 토큰 기준, 단건 정정, 미관측 행의 판독 보류 기준을 통과했습니다. [검증된 최종 설계와 구조도](docs/observed-relation-design.md) · [실험 기록](docs/autoresearch-cycle-v1.md)
 
+후속 연구에서는 경쟁 원인을 실제 검사로 구분하는 유한 문법 검증을 통과했습니다. 동결 모델이 관찰에서 관계 후보를 충분히 발견한다는 가설은 사전 등록 기준에 미달했습니다. [경쟁 가설 후속 연구](docs/autoresearch-cycle-v1.md#관찰상-동등한-가설의-복원과-전이)
+
 ## 현재 상태
 
 - **GB10 전 초기 설계.** 질의 독립 Track B와 동일 정보·예산의 Track A를 최초 실험 기준선으로 동결했습니다. [초기 설계와 구조도](docs/pre-gb10-design-v1.0.md) · [설계 동결 태그](https://github.com/JDeun/relational-tool-memory/tree/pre-gb10-design-v1.0)

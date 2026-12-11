@@ -17,7 +17,7 @@ PAIRS = tuple(combinations(range(3), 2))
 LETTERS = "ABC"
 
 
-def inspect(tool, bits, hidden):
+def digest_probe(tool, bits, select_field):
     data = canonical({"fields": bits, "digest": sha256(b"0").hexdigest()})
     stream = BytesIO()
     if tool == "zip":
@@ -33,7 +33,12 @@ def inspect(tool, bits, hidden):
         stream.seek(0)
         with tarfile.open(fileobj=stream, mode="r:") as input_file:
             record = json.loads(input_file.extractfile("entry.json").read())
-    return int(sha256(str(record["fields"][hidden]).encode()).hexdigest() != record["digest"])
+    value = int(select_field(record["fields"]))
+    return int(sha256(str(value).encode()).hexdigest() != record["digest"])
+
+
+def inspect(tool, bits, hidden):
+    return digest_probe(tool, bits, lambda values: values[hidden])
 
 
 def observations(tool, noise, hidden):
