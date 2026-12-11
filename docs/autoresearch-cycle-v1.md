@@ -2238,3 +2238,13 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_ar
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_archive_matched_dora.py --verify research/results/rtm-autoresearch-173.json
 ```
+
+## 단건 정정 스트림에서의 FP32 판독
+
+174는 ZIP·TAR에서 각각 16개 오기록과 16개 복원을 순서대로 재생했다. 원래 입력의 실제 아카이브 검사를 다시 수행했고, 원장의 각 전이마다 결합 건수를 전체 재집계와 비교했다. GB10 FP32 모델은 157에서 고정한 보정으로 최초와 각 전이 상태를 독립 순전파했다. [174 사전 등록](../research-history/autoresearch-program.md#실행-174--단건-정정-스트림에서의-fp32-판독)
+
+64개 전이의 두 문구에서 얻은 변경 행 128개가 모두 기대 방향으로 움직였다. 최소 모델 확률 변화는 0.00603이었고 변경되지 않은 행 384개의 최대 차이 및 최종 복원 차이는 0이었다. 과거 아카이브 검사 1,568회, 체크포인트 로드 포함 30.85초, 최대 CUDA 할당량 3.23 GiB를 기록했다. `keep`이며 같은 아카이브를 평가한 두 문구를 독립 표본으로 세지 않았다. [전체 전이와 로짓](../research/results/rtm-autoresearch-174.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_archive_revision_stream.py --verify research/results/rtm-autoresearch-174.json
+```
