@@ -1,0 +1,61 @@
+{
+  "run": "164",
+  "model": "Qwen/Qwen3.5-0.8B-Base",
+  "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "files": {
+    "config.json": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+    "tokenizer.json": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+    "tokenizer_config.json": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de",
+    "model.safetensors.index.json": "ce9a885efdf27d3664fdef5d512ad365216f1074051ef840c7cd8e5431495d0a",
+    "model.safetensors-00001-of-00001.safetensors": "c2b1e5a17d9c1e27685d92ed9b382911ebb99955ecd89052d1721241adfbab6c"
+  },
+  "trainingFixtureDigest": "f48464dd7fceb3c29cf7c57cefd5bfd24a53480b9be0c1df89b38af4c7fdd9d7",
+  "parentDigest": "6d670bc4f52d65493463d148e36a3242c2eb404a0a6a44fd8a2a87a3be703d0d",
+  "layer": "model.language_model.layers.11.self_attn.o_proj",
+  "batch": 6,
+  "textDenominator": 144144,
+  "system": "Linux",
+  "architecture": "aarch64",
+  "gpu": "NVIDIA GB10",
+  "computeCapability": [
+    12,
+    1
+  ],
+  "pytorch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "packages": {
+    "transformers": "5.14.0",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.13.0"
+  },
+  "quantizedLinearCount": 236,
+  "quantType": "nf4",
+  "doubleQuant": true,
+  "storageDtype": "torch.uint8",
+  "computeDtype": "torch.bfloat16",
+  "baseFrozen": true,
+  "rank": 21,
+  "trainableParameters": 64512,
+  "inputTokens": 228,
+  "paddedTokens": 228,
+  "initialMaxLogitDifference": 0.0,
+  "finalMaxLogitDifference": 2.6875,
+  "losses": [
+    1.0410237312316895,
+    0.8173841834068298
+  ],
+  "gradientNorms": [
+    [
+      0.0,
+      1.21683931350708
+    ],
+    [
+      3.3499808311462402,
+      0.8807340264320374
+    ]
+  ],
+  "peakAllocatedBytes": 1789017600,
+  "peakReservedBytes": 1826619392,
+  "seconds": 35.891039591282606,
+  "source": "15f3829a3514f7c58b3b3de8f9e327a62f1cde23"
+}

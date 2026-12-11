@@ -311,6 +311,9 @@ jobs:
       - name: Replay the fixed-denominator DoRA control and rescore same-information forecasts
         timeout-minutes: 1
         run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_joint_triple_text_control.py --run 163 --verify research/results/rtm-autoresearch-163.json
+      - name: Verify the GB10 NF4 backward probe record
+        timeout-minutes: 1
+        run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_gb10_nf4_probe.py --verify research/results/rtm-autoresearch-164.json
       - name: Refit Track B memory ablations on fresh observed evaluation cohorts
         run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --memory-ablation --verify research/results/rtm-autoresearch-092.json
       - name: Refit the composed hidden-state memory pilot and verify correction

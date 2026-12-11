@@ -2101,3 +2101,13 @@ DoRA는 네 조건 모두에서 LoRA보다 Brier가 0.000495~0.002986 낮았다.
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_triple_text_control.py --run 163 --verify research/results/rtm-autoresearch-163.json
 ```
+
+## GB10에서 NF4 백본의 LoRA 학습 확인
+
+164는 NVIDIA GB10 Linux arm64의 PyTorch 2.15.0과 CUDA 13.2에서 실행했다. 검증한 Qwen3.5-0.8B-Base 체크포인트의 선형 모듈 236개를 NF4 이중 양자화로 로드했다. 161과 같은 고정 분모의 첫 여섯 예제를 사용했고, 11번 층 출력 투영의 rank 21 LoRA 파라미터 64,512개에 두 번의 Adam 업데이트를 적용했다. 백본에는 기울기가 없었고, LoRA의 초기 로짓 차이는 0이었다. 두 번째 업데이트까지 두 LoRA 행렬에 유한한 비영 기울기가 들어갔다. [164 사전 등록](../research-history/autoresearch-program.md#실행-164--gb10에서-nf4-백본의-lora-학습-확인)
+
+체크포인트 검증과 로드를 포함해 35.89초가 걸렸다. 최대 CUDA 할당량은 1.67 GiB, 최대 예약량은 1.70 GiB였다. 두 업데이트의 학습 손실은 1.0410과 0.8174였다. 두 번의 업데이트를 통과해 이 GB10에서 해당 조합의 실행 자격을 얻었다. 보류 예측 품질과 동일 장치에서의 BF16 대비 비용은 전체 학습 대조에서 확인할 항목이다. [실행 기록](../research/results/rtm-autoresearch-164.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_gb10_nf4_probe.py --verify research/results/rtm-autoresearch-164.json
+```
