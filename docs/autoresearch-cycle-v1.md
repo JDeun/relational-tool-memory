@@ -2043,3 +2043,13 @@ GB10 FP32에서 모델 로드 후 33.59초가 걸렸으며 문구별 고유 입�
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_triple_readout.py --verify research/results/rtm-autoresearch-157.json
 ```
+
+## 새 디코더와 불균형한 결합에 대한 동결 전이
+
+158은 32비트 정수 디코더와 JSON 디코더 각각에서 네 조건부 행의 관측 수가 9, 7, 13, 11인 두 세계를 구성했다. 실제 정상 호출 480회와 재독출 64회에 대해 증분 원장의 608개 게시를 전수 재생한 건수와 비교해 모두 일치했다. 두 세계의 쌍 빈도는 같았고, 각 세계의 16개 오기록을 반영하자 반대 세계의 조건부 행으로 이동했다. 판독에는 157의 두 문구, 기존 가중치, 두 단서별 원점과 기울기를 그대로 사용했다. 같은 주소에서 표현이 같은 입력은 로짓을 공유했다. [158 사전 등록](../research-history/autoresearch-program.md#실행-158--새-디코더와-불균형한-결합에-대한-동결-전이)
+
+GB10은 평가 전에 CUDA 메모리 할당에 실패했다. 사전 지정한 Mac arm64 CPU FP32 대조는 모델 로드 이후 18.08초에 끝났다. 두 도구와 두 문구의 네 조건에서 최선의 쌍 전용 기준 대비 Brier 개선은 0.082585~0.082611이었다. 직접 세 관측 통계 대비 추가 Brier는 0.001749~0.001775였고 개별 행의 최대 추가 Brier는 0.002582 미만이었다. 후보 확률은 오기록 시 기대 방향으로 최소 0.36821 이동했고 정정 뒤 차이는 0이었다. CPU 평가의 판정은 `keep`이다. 디코더는 실제로 실행했으며 조건부 빈도는 사전 구성한 결합표를 따른다. [예측·채점과 CUDA 실패 이력](../research/results/rtm-autoresearch-158.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_joint_triple_transfer.py --verify research/results/rtm-autoresearch-158.json
+```
