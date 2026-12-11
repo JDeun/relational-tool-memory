@@ -36,26 +36,43 @@ def text_inputs(vectors, render=compact_prompt):
 
 
 def train_lora(model, layer, tokenizer, answer_ids, vectors, labels, *, render=compact_prompt,
-               token_cap=TRAIN_TOKEN_CAP, progress=None):
+               token_cap=TRAIN_TOKEN_CAP, progress=None, use_dora=False):
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(12601)
         down = nn.Linear(layer.in_features, RANK, bias=False)
         up = nn.Linear(RANK, layer.out_features, bias=False)
         nn.init.zeros_(up.weight)
-    device = layer.weight.device
+    original = layer.weight
+    device = original.device
     down.to(device)
     up.to(device)
     parameters = [down.weight, up.weight]
+    magnitude = None
+    if use_dora:
+        assert layer.bias is None and not original.requires_grad
+        magnitude = nn.Parameter(original.detach().norm(dim=1))
+        assert torch.all(magnitude > 0)
+        parameters.append(magnitude)
     count = sum(p.numel() for p in parameters)
-    assert count == 64512
+    assert count == 64512 + (layer.out_features if use_dora else 0)
     optimizer = torch.optim.Adam(parameters, lr=0.002)
     prompts = text_inputs(vectors, render)
     batches = [encode(tokenizer, prompts[i:i + 6]).to(device) for i in range(0, len(prompts), 6)]
     padded_tokens = sum(batch.input_ids.numel() for batch in batches)
     assert padded_tokens <= token_cap
 
+    def magnitude_scale(delta):
+        with torch.no_grad():
+            row_norm = (original + delta).norm(dim=1)
+        return magnitude / row_norm
+
     def apply(_layer, args, output):
-        return output + up(down(args[0]))
+        adapted = output + up(down(args[0]))
+        if magnitude is not None:
+            with torch.no_grad():
+                delta = up.weight @ down.weight
+            adapted = adapted * magnitude_scale(delta)
+        return adapted
 
     started = monotonic()
     losses = []
@@ -73,9 +90,11 @@ def train_lora(model, layer, tokenizer, answer_ids, vectors, labels, *, render=c
         with torch.no_grad():
             hooked = logits(model, batches[0])[:, answer_ids].double().diff(dim=1)
             delta = up.weight @ down.weight
+            weight = original + delta
+            if magnitude is not None:
+                weight = weight * magnitude_scale(delta)[:, None]
 
-    original = layer.weight
-    merged = nn.Parameter(original + delta, requires_grad=False)
+    merged = nn.Parameter(weight, requires_grad=False)
     layer.weight = merged
     try:
         with torch.no_grad():
@@ -83,10 +102,13 @@ def train_lora(model, layer, tokenizer, answer_ids, vectors, labels, *, render=c
     finally:
         layer.weight = original
     assert merge_error <= 2e-4
-    return merged, {"parameters": count, "rank": RANK, "trainLoss": losses, "optimizerSeconds": seconds,
-                    "inputTokens": sum(batch.attention_mask.sum().item() for batch in batches),
-                    "paddedTokens": padded_tokens, "deltaFrobenius": delta.double().norm().item(),
-                    "mergedMaxLogOddsError": merge_error}
+    fit = {"parameters": count, "rank": RANK, "trainLoss": losses, "optimizerSeconds": seconds,
+           "inputTokens": sum(batch.attention_mask.sum().item() for batch in batches),
+           "paddedTokens": padded_tokens, "deltaFrobenius": delta.double().norm().item(),
+           "mergedMaxLogOddsError": merge_error}
+    if magnitude is not None:
+        fit["magnitudeParameters"] = magnitude.numel()
+    return merged, fit
 
 
 def merged_readouts(model, tokenizer, answer_ids, vectors, cal_vectors, cal_indexes, labels):
