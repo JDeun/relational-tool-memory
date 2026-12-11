@@ -1,0 +1,161 @@
+from contextlib import contextmanager
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import sqlite3
+
+
+SCHEMA = 1
+APPLICATION_ID = 0x52544d31
+
+
+class ServiceError(Exception):
+    def __init__(self, status, code, message):
+        super().__init__(message)
+        self.status, self.code, self.message = status, code, message
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=True, separators=(",", ":"), allow_nan=False)
+
+
+class Ledger:
+    def __init__(self, path):
+        self.path = Path(path).resolve()
+        self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        fd = os.open(self.path, os.O_CREAT | os.O_RDWR, 0o600)
+        os.close(fd)
+        with self.connect() as db:
+            db.execute("PRAGMA journal_mode=WAL")
+        with self.connect(write=True) as db:
+            version = db.execute("PRAGMA user_version").fetchone()[0]
+            app = db.execute("PRAGMA application_id").fetchone()[0]
+            existing = db.execute("SELECT 1 FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' LIMIT 1").fetchone()
+            if (app, version) != (APPLICATION_ID, SCHEMA) and ((app, version) != (0, 0) or existing):
+                raise RuntimeError("Database is not an empty file or a supported RTM ledger.")
+            db.execute("""CREATE TABLE IF NOT EXISTS memories (
+                name TEXT PRIMARY KEY, original TEXT NOT NULL, revision INTEGER NOT NULL, state TEXT NOT NULL)""")
+            db.execute("""CREATE TABLE IF NOT EXISTS events (
+                name TEXT NOT NULL REFERENCES memories(name), revision INTEGER NOT NULL, event_id TEXT NOT NULL,
+                digest TEXT NOT NULL, payload TEXT NOT NULL, recorded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (name, revision), UNIQUE (name, event_id))""")
+            if version == 0:
+                db.execute("PRAGMA user_version=1")
+                db.execute(f"PRAGMA application_id={APPLICATION_ID}")
+
+    @contextmanager
+    def connect(self, *, write=False):
+        db = sqlite3.connect(self.path, timeout=5, isolation_level=None)
+        try:
+            db.execute("PRAGMA foreign_keys=ON")
+            db.execute("PRAGMA synchronous=FULL")
+            if write:
+                db.execute("BEGIN IMMEDIATE")
+            yield db
+            if write:
+                db.commit()
+        except sqlite3.OperationalError as exc:
+            if (exc.sqlite_errorcode & 255) in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                raise ServiceError(503, "busy", "Storage is busy. Retry shortly.") from exc
+            raise
+        finally:
+            db.close()
+
+    def create(self, name, fields, probe_fields):
+        manifest = canonical({"fields": fields, "probe_fields": probe_fields})
+        state = canonical({"fields": fields, "probe_fields": probe_fields, "observations": {}, "probes": {}})
+        with self.connect(write=True) as db:
+            row = db.execute("SELECT original, revision FROM memories WHERE name=?", (name,)).fetchone()
+            if row:
+                if row[0] != manifest:
+                    raise ServiceError(409, "schema_conflict", "Memory already has a different initial schema.")
+                return row[1], False
+            db.execute("INSERT INTO memories VALUES (?, ?, 0, ?)", (name, manifest, state))
+        return 0, True
+
+    @staticmethod
+    def read(db, name):
+        row = db.execute("SELECT revision, state FROM memories WHERE name=?", (name,)).fetchone()
+        if row is None:
+            raise ServiceError(404, "unknown_memory", "Memory does not exist.")
+        return row[0], json.loads(row[1])
+
+    def get(self, name):
+        with self.connect() as db:
+            return self.read(db, name)
+
+    def append(self, name, event, apply):
+        event_id, expected = event["event_id"], event["expected_revision"]
+        payload = canonical(event)
+        digest = sha256(payload.encode()).hexdigest()
+        with self.connect(write=True) as db:
+            duplicate = db.execute("SELECT revision, digest FROM events WHERE name=? AND event_id=?",
+                                   (name, event_id)).fetchone()
+            if duplicate:
+                if digest != duplicate[1]:
+                    raise ServiceError(409, "event_conflict", "Event ID already binds a different request.")
+                return duplicate[0], False
+            revision, state = self.read(db, name)
+            if revision != expected:
+                raise ServiceError(409, "stale_revision", f"Current memory revision is {revision}.")
+            apply(state, event, revision)
+            revision += 1
+            db.execute("INSERT INTO events(name, revision, event_id, digest, payload) VALUES (?, ?, ?, ?, ?)",
+                       (name, revision, event_id, digest, payload))
+            db.execute("UPDATE memories SET revision=?, state=? WHERE name=?", (revision, canonical(state), name))
+        return revision, True
+
+    def history(self, name, after, limit):
+        with self.connect() as db:
+            if db.execute("SELECT 1 FROM memories WHERE name=?", (name,)).fetchone() is None:
+                raise ServiceError(404, "unknown_memory", "Memory does not exist.")
+            rows = db.execute("""SELECT revision, recorded_at, payload FROM events
+                               WHERE name=? AND revision>? ORDER BY revision LIMIT ?""", (name, after, limit)).fetchall()
+        return [{"revision": revision, "recorded_at": timestamp, "event": json.loads(payload)}
+                for revision, timestamp, payload in rows]
+
+    def ready(self):
+        with self.connect() as db:
+            return (db.execute("PRAGMA application_id").fetchone()[0], db.execute("PRAGMA user_version").fetchone()[0]) == (
+                APPLICATION_ID, SCHEMA)
+
+    def audit(self, apply):
+        with self.connect() as db:
+            db.execute("BEGIN")
+            if db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
+                raise RuntimeError("Ledger integrity check failed.")
+            details = {}
+            for name, original, revision, materialized in db.execute("SELECT name, original, revision, state FROM memories"):
+                state = {**json.loads(original), "observations": {}, "probes": {}}
+                count = 0
+                for stored_revision, digest, payload in db.execute(
+                    "SELECT revision, digest, payload FROM events WHERE name=? ORDER BY revision", (name,)
+                ):
+                    event = json.loads(payload)
+                    if stored_revision != count+1 or event["expected_revision"] != count or sha256(payload.encode()).hexdigest() != digest:
+                        raise RuntimeError("Event integrity or ordering check failed.")
+                    apply(state, event, count)
+                    state = json.loads(canonical(state))
+                    count += 1
+                if count != revision or canonical(state) != materialized:
+                    raise RuntimeError("Materialized memory does not match the event journal.")
+                details[name] = count
+        return details
+
+    def backup(self, destination):
+        destination = Path(destination).resolve()
+        fd = os.open(destination, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        os.close(fd)
+        try:
+            with self.connect() as db:
+                copy = sqlite3.connect(destination)
+                try:
+                    db.backup(copy)
+                    if copy.execute("PRAGMA integrity_check").fetchone() != ("ok",):
+                        raise RuntimeError("Backup integrity check failed")
+                finally:
+                    copy.close()
+        except BaseException:
+            destination.unlink(missing_ok=True)
+            raise
