@@ -127,7 +127,7 @@ def forecasts(training, test):
         direct = min(900, max(300, predict(history, row, probe, columns)))
         fast = int(elapsed <= median(item["readings"][probe][1] for item in history))
         ledger.append({"run": row["run"], "event": row["event"], "job": row["job"], "actual": row["outcome"],
-                       "forecastAt": instant, "prefix": elapsed, "stepSeconds": duration,
+                       "forecastAt": instant, "completedAt": row["end"], "prefix": elapsed, "stepSeconds": duration,
                        "steps": row["steps"], "seconds": row["seconds"], "historySize": len(history),
                        "point": (row["x"][0], fast, encode_time(direct)), "phaseDirect": direct,
                        "linear": predict(history, row, probe, ("plan",)), "prefixOnly": predict(history, row, probe, ("prefix",)),
@@ -158,6 +158,26 @@ def scored(record, ledger, metadata, old):
     return result
 
 
+def check_receipt(result, receipt, parent_digest):
+    assert receipt["parentDigest"] == parent_digest and receipt["probe"] == result["probe"]
+    assert set(receipt["relation"]) == set(result["relation"])
+    by_job = {row["job"]: row for row in receipt["forecasts"]}
+    checked = 0
+    maximum = 0.0
+    for i, view in enumerate(result["ledger"]):
+        if view["event"] != "workflow_dispatch":
+            continue
+        saved = by_job[view["job"]]
+        assert saved["run"] == view["run"] and saved["forecastAt"] == view["forecastAt"]
+        assert tuple(saved["address"]) == view["point"]
+        assert view["forecastAt"] <= receipt["capturedAt"] <= receipt["readAt"] < view["completedAt"]
+        for evaluated, frozen in zip(result["reports"], saved["qwen"], strict=True):
+            maximum = max(maximum, abs(evaluated["values"][i] - frozen))
+        checked += 1
+    assert maximum <= 0.05
+    result["prospective"] = {"predictionsIssued": len(by_job), "completedAndChecked": checked, "maxReplayDelta": maximum}
+
+
 def main():
     parser = argparse.ArgumentParser()
     modes = parser.add_mutually_exclusive_group(required=True)
@@ -174,6 +194,7 @@ def main():
     torch.set_num_threads(1)
     train = (RESULTS / "rtm-autoresearch-192-development.json").read_bytes()
     test = (RESULTS / "rtm-autoresearch-192-holdout.json").read_bytes()
+    receipt = (RESULTS / "rtm-autoresearch-192-prospective.json").read_bytes()
     old_bytes = (RESULTS / "rtm-autoresearch-183.json").read_bytes()
     old = json.loads(old_bytes)
     training, held = json.loads(train), json.loads(test)
@@ -186,7 +207,8 @@ def main():
     artifact = parent["stages"][1]["data"]["weights"]
     assert old["weightsDigest"] == artifact["sha256"] and old["scores"]["keep"]
     identity = {"run": "192", "developmentDigest": sha256(train).hexdigest(), "holdoutDigest": sha256(test).hexdigest(),
-                "parentDigest": digest, "weightsDigest": artifact["sha256"], "oldCalibration": sha256(old_bytes).hexdigest()}
+                "parentDigest": digest, "weightsDigest": artifact["sha256"], "oldCalibration": sha256(old_bytes).hexdigest(),
+                "prospectiveDigest": sha256(receipt).hexdigest()}
     ledger, metadata = forecasts(training, held)
     points = {"anchors": [(a, b, encode_time(seconds)) for a, b in CONTEXTS for seconds in ANCHORS],
               "held": sorted({row["point"] for row in ledger})}
@@ -199,7 +221,9 @@ def main():
     assert all(record[key] == old[key] for key in ("model", "revision", "files", "precision"))
     for report in record["reports"]:
         assert all([tuple(row[:3]) for row in report["phases"][phase]] == planned for phase, planned in points.items())
-    output = {**record, "scores": scored(record, ledger, metadata, old["reports"])}
+    scores = scored(record, ledger, metadata, old["reports"])
+    check_receipt(scores, json.loads(receipt), digest)
+    output = {**record, "scores": scores}
     if args.verify:
         verify_or_print(json.loads(canonical(output)), args.verify)
     else:
