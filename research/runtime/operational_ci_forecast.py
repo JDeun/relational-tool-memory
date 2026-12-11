@@ -96,6 +96,14 @@ def rate(history):
     return (1 + sum(row["y"] for row in history)) / (2 + len(history))
 
 
+def average_duration(history):
+    return sum(row["seconds"] for row in history) / len(history)
+
+
+def mean_absolute(predictions, outcomes):
+    return sum(abs(p - y) for p, y in zip(predictions, outcomes, strict=True)) / len(outcomes)
+
+
 def prior_rows(cases, current):
     return [row for row in cases if row["end"] <= current["start"] and row["job"] != current["job"]]
 
@@ -107,37 +115,50 @@ def supported(history, sample, columns):
     return [row for row in history if tuple(row["x"][index] for index in columns) == match]
 
 
-def forecasts(metadata, head):
+def forecasts(metadata, head, duration=False):
     cases, dropped = cohort(metadata)
     split = 3 * len(cases) // 5
     development, held = cases[:split], cases[split:]
     assert development and held
     evaluation = development[len(development) // 2:]
-    rules = []
-    for field in range(len(FEATURES)):
+    estimate = average_duration if duration else rate
+    metric = mean_absolute if duration else mean_brier
+    target = "seconds" if duration else "y"
+
+    def development_error(columns):
         values = []
         for row in evaluation:
             history = prior_rows(development, row)
-            match = supported(history, row, (field,))
-            values.append(rate(match if len(match) >= MIN_SUPPORT else history))
-        rules.append((mean_brier(values, [row["y"] for row in evaluation]), field))
-    _, single = min(rules)
+            match = supported(history, row, columns)
+            values.append(estimate(match if len(match) >= MIN_SUPPORT else history))
+        return metric(values, [row[target] for row in evaluation])
+
+    single = min(range(len(FEATURES)), key=lambda field: development_error((field,)))
     training = [(row["x"], row["y"]) for row in prior_rows(development, held[0]) if None not in row["x"]]
     assert training
-    op, pair = head.rank(training)[0]
+    ranked = head.rank(training)
+    op, pair = min(ranked[:6], key=lambda rule: development_error(rule[1])) if duration else ranked[0]
     result = []
     for row in held:
         history = prior_rows(cases, row)
-        marginal = rate(history)
+        marginal = estimate(history)
         best_single = supported(history, row, (single,))
         raw = supported(history, row, pair)
         point = None
         if len(raw) >= MIN_SUPPORT:
             left, right = (row["x"][index] for index in pair)
-            point = (left, right, 0.125 + 0.75 * rate(raw))
+            value = estimate(raw)
+            if duration:
+                value = (min(900, max(300, value)) - 300) / 600
+            point = (left, right, 0.125 + 0.75 * value)
+        direct = marginal
+        if point is not None:
+            direct = decode_duration(point[2]) if duration else point[2]
         result.append({**row, "availableHistory": len(history), "pairedSupport": len(raw), "point": point,
-                       "marginal": marginal, "single": rate(best_single) if len(best_single) >= MIN_SUPPORT else marginal,
-                       "direct": point[2] if point is not None else marginal})
+                       "marginal": marginal, "single": estimate(best_single) if len(best_single) >= MIN_SUPPORT else marginal,
+                       "direct": direct})
+        if duration:
+            result[-1]["recent"] = average_duration(sorted(history, key=lambda item: (item["end"], item["job"]))[-12:])
     outcome = Counter(row["outcome"] for row in cases)
     return result, {"included": len(cases), "development": split, "outcomes": dict(outcome), "excluded": dropped,
                     "secondsRange": [min(row["seconds"] for row in cases), max(row["seconds"] for row in cases)],
@@ -146,25 +167,36 @@ def forecasts(metadata, head):
                     "developmentRowsEligibleForCandidateSelection": len(training)}
 
 
-def score(record, held, metadata, calibration):
-    target = [row["y"] for row in held]
-    comparisons = {key: mean_brier([row[key] for row in held], target) for key in ("marginal", "single", "direct")}
+def decode_duration(probability):
+    return 300 + 800 * (min(0.875, max(0.125, probability)) - 0.125)
+
+
+def score(record, held, metadata, calibration, duration=False):
+    target = [row["seconds" if duration else "y"] for row in held]
+    metric = mean_absolute if duration else mean_brier
+    name = "maeSeconds" if duration else "brier"
+    keys = ("marginal", "single", "direct", "recent") if duration else ("marginal", "single", "direct")
+    comparisons = {key: metric([row[key] for row in held], target) for key in keys}
     direct = comparisons["direct"]
-    best_simple = min(comparisons["marginal"], comparisons["single"])
+    best_simple = min(value for key, value in comparisons.items() if key != "direct")
     support = [index for index, row in enumerate(held) if row["point"] is not None]
     evaluations = []
     for question, model, frozen in zip(QUESTIONS, record["reports"], calibration, strict=True):
         _, anchors, slopes = fit_coefficients({"oddsByLeft": frozen["calibration"]}, CALIBRATION)
         lookup = {(a, b, p): probability(odds, anchors[a][b], slopes[a][b]) for a, b, p, odds in model["phases"]["held"]}
+        if duration:
+            lookup = {point: decode_duration(p) for point, p in lookup.items()}
         estimates = [lookup[row["point"]] if row["point"] is not None else row["marginal"] for row in held]
-        quality = mean_brier(estimates, target)
-        selected = mean_brier([estimates[i] for i in support], [target[i] for i in support]) if support else None
-        evaluations.append({"question": question, "brier": quality, "supportedBrier": selected,
+        quality = metric(estimates, target)
+        selected = metric([estimates[i] for i in support], [target[i] for i in support]) if support else None
+        evaluations.append({"question": question, name: quality, "supportedMaeSeconds" if duration else "supportedBrier": selected,
                             "gainVsSimple": best_simple - quality, "gapVsDirect": quality - direct,
                             "predictions": estimates})
-    adequate = len(held) >= 24 and sum(target) >= 6 and len(target) - sum(target) >= 6
-    keep = adequate and all(row["gainVsSimple"] >= 0.01 and row["gapVsDirect"] <= 0.005 for row in evaluations)
-    return {**metadata, "held": len(held), "overTarget": sum(target), "atOrBelowTarget": len(target) - sum(target),
+    late = sum(row["y"] for row in held)
+    adequate = len(held) >= 24 and (duration or (late >= 6 and len(held) - late >= 6))
+    gain, gap = (10, 5) if duration else (0.01, 0.005)
+    keep = adequate and all(row["gainVsSimple"] >= gain and row["gapVsDirect"] <= gap for row in evaluations)
+    return {**metadata, "held": len(held), "overTarget": late, "atOrBelowTarget": len(target) - late,
             "supported": len(support), "abstainedWithFallback": len(held) - len(support), "baselines": comparisons,
             "evaluations": evaluations, "adequate": adequate, "keep": keep, "forecasts": held}
 
@@ -175,6 +207,7 @@ def main():
     modes.add_argument("--snapshot", type=Path)
     modes.add_argument("--checkpoint", type=Path)
     modes.add_argument("--verify", type=Path)
+    parser.add_argument("--duration", action="store_true")
     args = parser.parse_args()
     if args.snapshot:
         print(canonical(snapshot(args.snapshot)).decode())
@@ -182,16 +215,20 @@ def main():
     started = monotonic()
     signal.alarm(CAP)
     torch.set_num_threads(1)
-    source = (RESULTS / "rtm-autoresearch-188-inputs.json").read_bytes()
+    run = "190" if args.duration else "188"
+    source = (RESULTS / f"rtm-autoresearch-{run}-inputs.json").read_bytes()
+    if args.duration:
+        primary = json.loads((RESULTS / "rtm-autoresearch-188-inputs.json").read_bytes())
+        assert {row["run"] for row in primary["runs"]}.isdisjoint(row["run"] for row in json.loads(source)["runs"])
     proposal = (RESULTS / "rtm-autoresearch-182.json").read_bytes()
     frozen = (RESULTS / "rtm-autoresearch-183.json").read_bytes()
     parent, _, parent_digest = parent_record(sha256(sys.stdin.buffer.read()).hexdigest())
     weights = parent["stages"][1]["data"]["weights"]
     reference = json.loads(frozen)
     assert reference["scores"]["keep"] and reference["weightsDigest"] == weights["sha256"]
-    identity = {"run": "188", "snapshotDigest": sha256(source).hexdigest(), "proposalDigest": sha256(proposal).hexdigest(),
+    identity = {"run": run, "snapshotDigest": sha256(source).hexdigest(), "proposalDigest": sha256(proposal).hexdigest(),
                 "calibrationDigest": sha256(frozen).hexdigest(), "parentDigest": parent_digest, "weightsDigest": weights["sha256"]}
-    held, metadata = forecasts(json.loads(source), restored(json.loads(proposal)["weights"]["learned"]))
+    held, metadata = forecasts(json.loads(source), restored(json.loads(proposal)["weights"]["learned"]), args.duration)
     points = {"held": sorted({row["point"] for row in held if row["point"] is not None})}
     if args.verify:
         record = json.loads(args.verify.read_bytes())
@@ -200,7 +237,7 @@ def main():
                   "wallSeconds": monotonic() - started}
     assert all(record[key] == value for key, value in identity.items()) and 0 < record["seconds"] <= record["wallSeconds"] <= CAP
     assert all([tuple(row[:3]) for row in report["phases"]["held"]] == points["held"] for report in record["reports"])
-    scores = score(record, held, metadata, reference["reports"])
+    scores = score(record, held, metadata, reference["reports"], args.duration)
     if args.verify:
         assert json.loads(canonical(scores)) == record["scores"]
     else:
