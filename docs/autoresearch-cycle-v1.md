@@ -2221,3 +2221,20 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_ar
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_archive_bf16_merge_rounding.py --verify research/results/rtm-autoresearch-172.json
 ```
+
+## 독립 아카이브에서 동일 정보 FP32 DoRA와 비교
+
+173은 한 GB10 FP32에서 내부 어댑터와 동결 텍스트 및 rank 21 텍스트 DoRA를 비교했다. 세 방식은 과거 비율을 소수점 이하 6자리로 반올림한 같은 값과 같은 질문을 받았다. DoRA는 아카이브와 별도의 기존 쌍 예제 336개로 56회 학습했고, 세 방식은 같은 다섯 기준에서 보정했다. [173 사전 등록](../research-history/autoresearch-program.md#실행-173--독립-아카이브에서-동일-정보-fp32-dora와-비교)
+
+| 아카이브·문구 | 내부 Brier | 동결 텍스트 Brier | DoRA Brier | 내부·텍스트 요청 토큰 |
+|---|---:|---:|---:|---:|
+| ZIP · 첫째 | 0.13643 | 0.24957 | 0.23386 | 19 · 33 |
+| TAR · 첫째 | 0.14766 | 0.24475 | 0.21419 | 19 · 33 |
+| ZIP · 둘째 | 0.13644 | 0.19114 | 0.20221 | 22 · 36 |
+| TAR · 둘째 | 0.14780 | 0.17102 | 0.15748 | 22 · 36 |
+
+내부 어댑터는 각 조건에서 더 좋은 텍스트 대조보다 Brier가 0.00969~0.09742 낮았고 요청 토큰은 38.89~42.42% 적었다. 변경된 14건에서 확률은 올바른 방향으로 최소 0.01271 움직였다. 복원 오차와 변경되지 않은 행의 확률 차이는 0이었다. DoRA는 네 조건 중 세 조건에서 동결 텍스트보다 Brier가 낮았다. GB10의 로드·학습·평가는 총 31.37초였으며 DoRA 학습에는 패딩 포함 11,088토큰을 사용했다. `keep`의 범위는 168의 아카이브 두 형식과 두 문구다. [실행 로짓과 학습 영수증 해시](../research/results/rtm-autoresearch-173.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_archive_matched_dora.py --verify research/results/rtm-autoresearch-173.json
+```
