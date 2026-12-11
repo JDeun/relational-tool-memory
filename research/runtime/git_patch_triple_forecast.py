@@ -28,10 +28,11 @@ def git(root, env, *arguments, data=None, accepted=(0,)):
     return result
 
 
-def manifest(root, env):
+def manifest(root, env, *, offset=0):
     history = git(root, env, "log", "--no-merges", "--format=%ct %H %P", SNAPSHOT).stdout.decode().splitlines()
     candidates = sorted((int(time), oid, parents[0]) for time, oid, *parents in (row.split() for row in history) if parents)
     selected = []
+    skipped = 0
     for timestamp, oid, parent in candidates:
         older = git(root, env, "rev-parse", "--verify", f"{parent}~{max(LAGS)}", accepted=(0, 128))
         if older.returncode:
@@ -39,6 +40,9 @@ def manifest(root, env):
         data = git(root, env, "diff", "--no-ext-diff", "--no-textconv", "--no-color", "--no-renames", "--diff-filter=M",
                    "--src-prefix=a/", "--dst-prefix=b/", "--unified=3", parent, oid, "--", *PATHS).stdout
         if not 0 < len(data) <= 262_144:
+            continue
+        if skipped < offset:
+            skipped += 1
             continue
         bases = [git(root, env, "rev-parse", "--verify", f"{parent}~{LAGS[0]}").stdout.decode().strip(),
                  older.stdout.decode().strip()]
@@ -50,10 +54,10 @@ def manifest(root, env):
     return selected
 
 
-def observe(root):
+def observe(root, *, offset=0):
     env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_OPTIONAL_LOCKS="0", LC_ALL="C")
-    selected = manifest(root, env)
+    selected = manifest(root, env, offset=offset)
     rows = []
     with TemporaryDirectory(prefix="rtm-patch-check-") as scratch:
         index = Path(scratch) / "index"
@@ -81,7 +85,7 @@ def observe(root):
     return {"git": version, "patches": [entry for entry, _ in selected], "rows": rows, "repairs": repairs}
 
 
-def lesson(report):
+def lesson(report, *, include_trace=False):
     patches, rows, repairs = (report[key] for key in ("patches", "rows", "repairs"))
     assert report["snapshot"] == SNAPSHOT and len(patches) == HISTORY + HELD
     order = [(entry["timestamp"], entry["patchCommit"]) for entry in patches]
@@ -102,7 +106,8 @@ def lesson(report):
         cases.append({"tool": f"git-lag-{lag}", "observations": history, "corrections": corrected})
         tests.append(held)
     script = Path(__file__).resolve().parents[1] / "reference" / "m4-archive-triple-revision.mjs"
-    audits = json.loads(subprocess.check_output([os.environ.get("RTM_NODE", "node"), str(script), "--patch-history"],
+    options = ["--patch-history", "--trace"] if include_trace else ["--patch-history"]
+    audits = json.loads(subprocess.check_output([os.environ.get("RTM_NODE", "node"), str(script), *options],
                                                input=canonical(cases), timeout=10))
     groups = []
     for lag, case, audit, held in zip(LAGS, cases, audits, tests, strict=True):

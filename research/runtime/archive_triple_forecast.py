@@ -22,8 +22,8 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
 
 
-def archive(tool, split, index):
-    seed = sha256(f"rtm/168/{tool}/{split}/{index}".encode()).digest()
+def archive(tool, split, index, *, run="168"):
+    seed = sha256(f"rtm/{run}/{tool}/{split}/{index}".encode()).digest()
     version = 2 if seed[0] < 102 else 1
     identifier = seed[5:13].hex()
     amount = seed[4]
@@ -73,10 +73,10 @@ def inspect(tool, data, role):
     return int(payload["id"] != manifest["id"] or sha256(raw).hexdigest() != manifest["sha256"])
 
 
-def collect(tool, split, size, digest):
+def collect(tool, split, size, digest, *, run="168"):
     observed, calls = [], 0
     for index in range(size):
-        data = archive(tool, split, index)
+        data = archive(tool, split, index, run=run)
         outcomes = tuple(inspect(tool, data, role) for role in range(3))
         observed.append(outcomes)
         digest.update(sha256(data).digest() + bytes(outcomes))
@@ -108,14 +108,14 @@ def conditional(values):
     return [values[i + 1] / (values[i] + values[i + 1]) for i in range(0, len(values), 2)]
 
 
-def evaluate():
+def evaluate(*, run="168", include_trace=False):
     started = monotonic()
     digest = sha256()
     cases, heldouts, calls = [], [], 0
     for tool in TOOLS:
-        history, history_calls = collect(tool, "history", HISTORY, digest)
-        held, held_calls = collect(tool, "held", HELD, digest)
-        corrected = [(i, inspect(tool, archive(tool, "history", i), 2)) for i in range(0, HISTORY, 16)]
+        history, history_calls = collect(tool, "history", HISTORY, digest, run=run)
+        held, held_calls = collect(tool, "held", HELD, digest, run=run)
+        corrected = [(i, inspect(tool, archive(tool, "history", i, run=run), 2)) for i in range(0, HISTORY, 16)]
         assert all(history[i][2] == outcome for i, outcome in corrected)
         digest.update(bytes(outcome for _, outcome in corrected))
         cases.append({"tool": tool, "observations": history, "corrections": corrected})
@@ -123,7 +123,8 @@ def evaluate():
         calls += history_calls + held_calls + len(corrected)
     assert calls == 4640
     verifier = Path(__file__).resolve().parents[1] / "reference" / "m4-archive-triple-revision.mjs"
-    audits = json.loads(subprocess.check_output([os.environ.get("RTM_NODE", "node"), str(verifier)],
+    options = ["--trace"] if include_trace else []
+    audits = json.loads(subprocess.check_output([os.environ.get("RTM_NODE", "node"), str(verifier), *options],
                                                input=canonical(cases), timeout=10))
     groups = []
     for case, held, audit in zip(cases, heldouts, audits, strict=True):
@@ -140,7 +141,7 @@ def evaluate():
                        "forecasts": forecasts, "brier": brier, "tripleImprovement": improvement,
                        "pairIterations": iterations, "pairMarginError": margin_error, "keep": improvement >= 0.005})
     assert monotonic() - started <= 30
-    return {"run": "168", "historyPerTool": HISTORY, "heldPerTool": HELD, "physicalCalls": calls,
+    return {"run": run, "historyPerTool": HISTORY, "heldPerTool": HELD, "physicalCalls": calls,
             "evidenceDigest": digest.hexdigest(), "groups": groups, "keep": all(group["keep"] for group in groups)}
 
 
