@@ -11,9 +11,6 @@ import tarfile
 from time import monotonic
 import zipfile
 
-from two_mode_factorized import verify_or_print
-
-
 TOOLS = ("zip", "tar")
 CELLS = tuple(product((0, 1), repeat=3))
 CONTEXTS = tuple(product((0, 1), repeat=2))
@@ -150,4 +147,9 @@ def evaluate():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--verify", type=Path)
-    verify_or_print(evaluate(), parser.parse_args().verify)
+    args = parser.parse_args()
+    report = evaluate()
+    if args.verify:
+        assert report == json.loads(args.verify.read_bytes())
+    else:
+        print(json.dumps(report, indent=2))
