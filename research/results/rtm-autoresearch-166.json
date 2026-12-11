@@ -1,0 +1,92 @@
+{
+  "run": "166",
+  "source165Sha256": "f21f93f479fd16a554ae7db4e01922020903f12bd63e8dde41f482615ed787fb",
+  "groups": [
+    {
+      "wording": "Decoder one returned {a} and decoder two returned {cue}. Will decoder three fail? Answer:",
+      "tool": "uint32",
+      "bf16": {
+        "excessBrier": 0.03163295049326506,
+        "restoreError": 0.0,
+        "oracleFloor": 0.0,
+        "ties": 0,
+        "inversions": 0
+      },
+      "nf4": {
+        "excessBrier": 0.09185426932008965,
+        "restoreError": 0.0,
+        "oracleFloor": 0.0,
+        "ties": 0,
+        "inversions": 0
+      },
+      "nf4BrierDifference": 0.06022131882682459,
+      "qualityPass": false,
+      "nf4OracleFloorExceedsGate": false
+    },
+    {
+      "wording": "Decoder one returned {a} and decoder two returned {cue}. Will decoder three fail? Answer:",
+      "tool": "json",
+      "bf16": {
+        "excessBrier": 0.03163295049326506,
+        "restoreError": 0.0,
+        "oracleFloor": 0.0,
+        "ties": 0,
+        "inversions": 0
+      },
+      "nf4": {
+        "excessBrier": 0.09185426932008965,
+        "restoreError": 0.0,
+        "oracleFloor": 0.0,
+        "ties": 0,
+        "inversions": 0
+      },
+      "nf4BrierDifference": 0.06022131882682459,
+      "qualityPass": false,
+      "nf4OracleFloorExceedsGate": false
+    },
+    {
+      "wording": "Given bits {a} and {cue} from the first two runs, does the last decoder return one? Answer:",
+      "tool": "uint32",
+      "bf16": {
+        "excessBrier": 0.04429571079961705,
+        "restoreError": 0.0,
+        "oracleFloor": 0.0,
+        "ties": 0,
+        "inversions": 0
+      },
+      "nf4": {
+        "excessBrier": 0.07571114866036742,
+        "restoreError": 0.0,
+        "oracleFloor": 0.015384615384615392,
+        "ties": 1,
+        "inversions": 0
+      },
+      "nf4BrierDifference": 0.03141543786075037,
+      "qualityPass": false,
+      "nf4OracleFloorExceedsGate": false
+    },
+    {
+      "wording": "Given bits {a} and {cue} from the first two runs, does the last decoder return one? Answer:",
+      "tool": "json",
+      "bf16": {
+        "excessBrier": 0.04429571079961705,
+        "restoreError": 0.0,
+        "oracleFloor": 0.0,
+        "ties": 0,
+        "inversions": 0
+      },
+      "nf4": {
+        "excessBrier": 0.07571114866036742,
+        "restoreError": 0.0,
+        "oracleFloor": 0.015384615384615392,
+        "ties": 1,
+        "inversions": 0
+      },
+      "nf4BrierDifference": 0.03141543786075037,
+      "qualityPass": false,
+      "nf4OracleFloorExceedsGate": false
+    }
+  ],
+  "peakAllocationSaving": 0.32659404824939675,
+  "keep": false
+}
