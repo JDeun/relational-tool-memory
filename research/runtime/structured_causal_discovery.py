@@ -95,15 +95,15 @@ def choose_probe(candidates, observed, allowed):
     return best
 
 
-def trial(tool, truth, candidates, observed, allowed):
+def trial(tool, truth, candidates, observed, allowed, *, observer=read, limit=2):
     survivors = candidates.copy()
     evidence = []
-    for _ in range(2):
+    for _ in range(limit):
         test = choose_probe(survivors, observed, allowed)
         if test is None:
             break
         base, flip, bits = test
-        value = read(tool, truth, bits)
+        value = observer(tool, truth, bits)
         evidence.append({"base": base, "field": flip, "input": bits, "failure": value})
         survivors = [rule for rule in survivors if predict(rule, bits) == value]
         if len(survivors) <= 1:
@@ -114,7 +114,7 @@ def trial(tool, truth, candidates, observed, allowed):
         inputs, wrong = evidence[-1]["input"], 1 - evidence[-1]["failure"]
         earlier = [(row["input"], row["failure"]) for row in evidence[:-1]]
         corrupted = [rule for rule in candidates if compatible(rule, [*earlier, (inputs, wrong)])]
-        reread = read(tool, truth, inputs)
+        reread = observer(tool, truth, inputs)
         restored = [rule for rule in candidates if compatible(rule, [*earlier, (inputs, reread)])]
         revision = {"misrecorded": wrong, "reread": reread, "misrecordedSurvivors": corrupted,
                     "restoredSurvivors": restored, "exact": restored == survivors and reread == evidence[-1]["failure"]}
@@ -166,6 +166,17 @@ def api(path, data=None):
         return json.load(response)
 
 
+def check_model():
+    assert next(item["digest"] for item in api("tags")["models"] if item["name"] == MODEL) == DIGEST
+
+
+def request_proposals(observed):
+    reply = api("chat", {"model": MODEL, "messages": [{"role": "user", "content": prompt(observed)}],
+                         "stream": False, "think": False, "format": SCHEMA,
+                         "options": {"temperature": 0, "seed": 180, "num_ctx": 2048, "num_predict": 256}})
+    return reply["message"]["content"]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--verify", type=Path)
@@ -177,13 +188,8 @@ def main():
         return
     started = monotonic()
     signal.alarm(CAP)
-    assert next(item["digest"] for item in api("tags")["models"] if item["name"] == MODEL) == DIGEST
-    responses = {}
-    for name, _, _, observed, _ in space():
-        reply = api("chat", {"model": MODEL, "messages": [{"role": "user", "content": prompt(observed)}],
-                             "stream": False, "think": False, "format": SCHEMA,
-                             "options": {"temperature": 0, "seed": 180, "num_ctx": 2048, "num_predict": 256}})
-        responses[name] = reply["message"]["content"]
+    check_model()
+    responses = {name: request_proposals(observed) for name, _, _, observed, _ in space()}
     scores = evaluate(responses)
     seconds = monotonic() - started
     signal.alarm(0)
