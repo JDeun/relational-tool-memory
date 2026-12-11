@@ -2111,3 +2111,18 @@ node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_jo
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_gb10_nf4_probe.py --verify research/results/rtm-autoresearch-164.json
 ```
+
+## GB10의 BF16 LoRA와 NF4 LoRA 비교
+
+165는 같은 GB10에서 Qwen 체크포인트, 고정 분모 입력, rank 21 LoRA, 336개 예제와 업데이트 56회를 맞췄다. BF16과 NF4는 각각 독립 프로세스에서 같은 BF16 연산과 FP32 어댑터를 사용했고, 학습 입력은 각각 12,768토큰이었다. 학습한 두 방식을 같은 다섯 기준으로 보정한 후 두 디코더와 두 문구의 보류 조건을 평가했다. [165 사전 등록](../research-history/autoresearch-program.md#실행-165--gb10의-bf16-lora와-nf4-lora-비교)
+
+| GB10 텍스트 대조 | 최대 CUDA 할당량 | 로드 포함 시간 | 직접 통계 대비 추가 Brier |
+|---|---:|---:|---:|
+| BF16 LoRA | 2.47 GiB | 36.60초 | 0.04111~0.04538 |
+| NF4 LoRA | 1.67 GiB | 45.27초 | 0.13819~0.13869 |
+
+NF4는 최대 할당량을 32.66% 줄여 메모리 기준 15%를 통과했다. Brier는 BF16보다 0.09331~0.09708 높아 네 조건 모두 품질 허용치 0.005를 넘었다. 두 방식의 정정 오차는 0이었다. 판정은 `discard`이며 고정 분모 텍스트 대조에서 NF4를 BF16 대신 사용하는 가설에 적용된다. 이전 FP32 내부 어댑터 수치와 CPU 텍스트 대조는 참고용으로 함께 기록했다. [두 실행의 로짓과 채점](../research/results/rtm-autoresearch-165.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_gb10_nf4_control.py --verify research/results/rtm-autoresearch-165.json
+```
