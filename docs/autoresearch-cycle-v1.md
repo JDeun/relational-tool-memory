@@ -2094,7 +2094,7 @@ python research/runtime/qwen_joint_triple_monotone.py --verify research/results/
 
 ## 고정 분모의 DoRA 텍스트 대조
 
-163은 Mac arm64 CPU FP32에서 161의 Qwen3.5-0.8B-Base, 고정 분모 144144, 두 질문, rank 21, 훈련 예제 336개와 Adam 업데이트 56회를 유지했다. 동일한 11번 층 출력 투영에 DoRA의 행별 크기 파라미터 1,024개를 추가해 총 65,536개를 학습했다. 기존 LoRA와 내부 어댑터는 보관된 실행과 같은 비교 조건을 사용했다. [163 사전 등록](../research-history/autoresearch-program.md#실행-163--고정-분모의-dora-텍스트-대조)
+163은 Mac arm64 CPU FP32에서 161의 Qwen3.5-0.8B-Base, 고정 분모 144144, 두 질문, rank 21, 훈련 예제 336개와 Adam 업데이트 56회를 유지했다. 동일한 11번 층 출력 투영에 DoRA의 행별 크기 파라미터 1,024개를 추가해 총 65,536개를 학습했다. 기존 LoRA와 내부 어댑터는 보관된 실행과 같은 비교 조건을 사용했다. [163 사전 등록](../research-history/autoresearch-program.md#실행-163--같은-고정-분모를-받는-dora-대조)
 
 DoRA는 네 조건 모두에서 LoRA보다 Brier가 0.000495~0.002986 낮았다. 내부 어댑터는 DoRA보다 0.033775~0.035342 낮았고, 정정 후 확률은 정확히 돌아왔다. 문구별 요청 토큰은 38→19개와 41→22개였다. 모델 로드 뒤 426.22초 중 학습 372.00초, 평가는 54.22초였다. 병합 전후 DoRA 로그 오즈의 최대 차이는 0.0000267이었다. `keep`의 범위는 두 물리 디코더와 두 문구의 보류 조건이다. [점수와 학습 영수증 해시](../research/results/rtm-autoresearch-163.json)
 
