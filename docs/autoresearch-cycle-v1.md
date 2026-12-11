@@ -2181,3 +2181,18 @@ python research/runtime/archive_triple_forecast.py --verify research/results/rtm
 ```bash
 node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_archive_triple_transfer.py --verify research/results/rtm-autoresearch-169.json
 ```
+
+## 작은 정정에서의 FP32 백본 대조
+
+170은 169의 아카이브, 정상·오기록·복원 벡터와 같은 FP32 어댑터를 유지했다. GB10 FP32의 157 보정을 그대로 사용하고 TF32를 껐다. 로짓의 변경 방향은 보정 전에 별도로 비교했다. [170 사전 등록](../research-history/autoresearch-program.md#실행-170--작은-정정에서의-fp32-백본-대조)
+
+| 백본 | 올바른 방향 | 무반응 | 역방향 | 최대 CUDA 할당량 |
+|---|---:|---:|---:|---:|
+| BF16 · 169 | 9 | 4 | 1 | 1.64 GiB |
+| FP32 · 170 | 14 | 0 | 0 | 3.23 GiB |
+
+FP32는 네 조건에서 쌍 대조보다 Brier가 0.01555~0.01952 낮았고 직접 세 관측 통계와의 차이는 −0.00020~0.00034였다. 변경된 행의 최소 정방향 확률 변화는 0.01271이었고, 변경되지 않은 행 및 원래 관측 복원 뒤의 확률 차이는 정확히 0이었다. `keep`의 범위는 168의 아카이브 두 형식과 두 문구다. FP32의 로드 포함 측정 시간은 9.52초였다. [관련 로짓과 점수](../research/results/rtm-autoresearch-170.json)
+
+```bash
+node research/reference/m4-pair-lm-fixture.mjs | python research/runtime/qwen_archive_fp32_correction.py --verify research/results/rtm-autoresearch-170.json
+```
