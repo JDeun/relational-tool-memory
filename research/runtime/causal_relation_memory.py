@@ -10,6 +10,8 @@ class RelationRow:
     counts: tuple
 
     def point(self, inputs):
+        if any(index >= len(inputs) or inputs[index] not in (0, 1) for index in self.rule[1]):
+            return None
         first, second = (inputs[index] for index in self.rule[1])
         positive, total = self.counts[2 * first + second]
         if total == 0:
@@ -21,15 +23,20 @@ class CausalRelationMemory:
     """A learned proposal, a revision ledger for tool evidence, and a guarded relation row."""
 
     def __init__(self, observed, propose):
-        self.observed = tuple(observed)
-        self.competitors = tuple(consistent_hypotheses(self.observed))
-        proposed = set(propose(self.observed))
+        self.observed = tuple((tuple(bits), outcome) for bits, outcome in observed)
+        self.width = len(self.observed[0][0]) if self.observed else 0
+        if any(len(bits) != self.width or any(bit not in (0, 1) for bit in bits) or outcome not in (0, 1)
+               for bits, outcome in self.observed):
+            raise ValueError("invalid observation")
+        proposed = set(propose(self.observed)) if self.observed else set()
+        self.competitors = tuple(consistent_hypotheses(self.observed)) if self.observed else ()
         self.proposals = tuple(rule for rule in self.competitors if rule in proposed)
         self.probes = {}
         self.journal = []
 
     def apply(self, bits, before, after):
-        if len(bits) != len(self.observed[0][0]) or any(bit not in (0, 1) for bit in bits):
+        bits = tuple(bits)
+        if not self.observed or len(bits) != self.width or any(bit not in (0, 1) for bit in bits):
             raise ValueError("invalid probe input")
         if before != self.probes.get(bits) or after not in (0, 1, None) or before == after:
             raise ValueError("invalid probe revision")
@@ -40,6 +47,9 @@ class CausalRelationMemory:
         self.journal.append((bits, before, after))
 
     def record(self, bits, outcome):
+        if outcome not in (0, 1):
+            raise ValueError("invalid probe outcome")
+        bits = tuple(bits)
         before = self.probes.get(bits)
         if before != outcome:
             self.apply(bits, before, outcome)

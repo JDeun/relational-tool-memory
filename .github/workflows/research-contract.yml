@@ -5,12 +5,14 @@ on:
       - 'research/reference/**'
       - 'research/runtime/**'
       - 'research/autoresearch/**'
+      - 'research/models/addressed.pt'
       - '.github/workflows/research-contract.yml'
   pull_request:
     paths:
       - 'research/reference/**'
       - 'research/runtime/**'
       - 'research/autoresearch/**'
+      - 'research/models/addressed.pt'
       - '.github/workflows/research-contract.yml'
   workflow_dispatch:
 permissions:
@@ -365,6 +367,21 @@ jobs:
       - name: Replay observationally equivalent hypotheses in CSV and XML
         timeout-minutes: 1
         run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/causal_alias_transfer.py --verify research/results/rtm-autoresearch-181.json
+      - name: Replay learned relation proposals on held-out schemas
+        timeout-minutes: 1
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/learned_relation_proposals.py --verify research/results/rtm-autoresearch-182.json
+      - name: Replay causal evidence and guarded Qwen relation revisions
+        timeout-minutes: 1
+        run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_causal_relation_memory.py --verify research/results/rtm-autoresearch-183.json
+      - name: Replay the two-sided language-prior ablation
+        timeout-minutes: 1
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_causal_prior.py --verify research/results/rtm-autoresearch-184.json
+      - name: Replay native parser and integrity constraint interventions
+        timeout-minutes: 1
+        run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_causal_relation_memory.py --real-tools --verify research/results/rtm-autoresearch-185.json
+      - name: Replay affirmative frozen language priors on native validators
+        timeout-minutes: 1
+        run: PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_causal_prior.py --native --verify research/results/rtm-autoresearch-186.json
       - name: Refit Track B memory ablations on fresh observed evaluation cohorts
         run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --memory-ablation --verify research/results/rtm-autoresearch-092.json
       - name: Refit the composed hidden-state memory pilot and verify correction

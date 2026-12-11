@@ -155,3 +155,5 @@ run	commit	task	brier	candidate_limit	status	description
 182	df45481	learned_relational_candidate_proposals		180	keep	The trained neural proposal head covers 72 of 72 held tables and resolves 216 of 216 worlds with 240 abstentions; random initialization resolves 57
 183	c9bf344	verified_relation_revision_in_qwen		420	keep	All 72 relation publications are correct and all 24 restored forecasts are exact; held binary Brier is 0.01680 to 0.01684 versus 0.25 neutral
 184	2cc6acb	qwen_two_sided_probe_prior		420	discard	The two-sided Qwen prior confirms 16 of 32 aligned worlds versus 8 without a prior; it misses the 24-case gate and makes zero false confirmations
+185	f5ba195	autonomous_relations_native_validation_transfer		420	keep	All 36 relation states match native JSON CSV and SQLite behavior; all 12 repairs restore exactly and held binary Brier is 0.01703 to 0.01725
+186	4938324	affirmative_qwen_prior_native_transfer		420	keep	A single affirmative language prior resolves 28 of 36 aligned worlds versus 9 mechanically; misleading descriptions yield 4 correct and 32 abstentions with no false confirmation

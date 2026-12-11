@@ -27,6 +27,7 @@ from structured_causal_discovery import OPS
 CAP = 420
 PHASES = ("first", "changed", "restored", "repaired")
 QUERIES = tuple(product((0, 1), repeat=7))
+MODEL_ARTIFACTS = RESULTS.parent / "models"
 
 
 def exercise(memory, observer, replacement, blocked):
@@ -190,8 +191,10 @@ def main():
     proposal_bytes = (RESULTS / "rtm-autoresearch-182.json").read_bytes()
     proposals = json.loads(proposal_bytes)
     assert proposals["run"] == "182" and proposals["scores"]["keep"]
+    proposer = restored(proposals["weights"]["learned"]).propose
+    assert CausalRelationMemory((), proposer).read() is None
     cohort = validation_worlds() if args.real_tools else checksum_worlds()
-    cases, audits, unknown = corpus(restored(proposals["weights"]["learned"]).propose, cohort)
+    cases, audits, unknown = corpus(proposer, cohort)
     points = plan(cases)
     identity = {"run": "185" if args.real_tools else "183", "parentDigest": parent_digest, "weightsDigest": reference["sha256"],
                 "proposalDigest": sha256(proposal_bytes).hexdigest()}
@@ -201,13 +204,13 @@ def main():
         assert baseline["run"] == "183" and baseline["scores"]["keep"]
         assert baseline["weightsDigest"] == identity["weightsDigest"] and baseline["proposalDigest"] == identity["proposalDigest"]
         identity["calibration183Digest"] = sha256(calibration_bytes).hexdigest()
+    directory = args.parent_receipts if args.parent_receipts else MODEL_ARTIFACTS
+    if args.parent_receipts:
+        assert read_receipts(directory, binding) == parent["stages"]
+    weights = load_weights(directory, reference)
     if args.verify:
         record = json.loads(args.verify.read_bytes())
     else:
-        if not args.parent_receipts:
-            parser.error("--checkpoint requires --parent-receipts")
-        assert read_receipts(args.parent_receipts, binding) == parent["stages"]
-        weights = load_weights(args.parent_receipts, reference)
         record = {**identity, **measure(args.checkpoint, weights, points), "wallSeconds": monotonic() - started}
     assert all(record[key] == value for key, value in identity.items())
     assert (record["model"], record["revision"], record["precision"]) == (MODEL, REVISION, "float32")
