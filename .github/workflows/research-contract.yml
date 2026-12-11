@@ -314,6 +314,9 @@ jobs:
       - name: Verify the GB10 NF4 backward probe record
         timeout-minutes: 1
         run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_gb10_nf4_probe.py --verify research/results/rtm-autoresearch-164.json
+      - name: Replay the matched BF16 and NF4 text controls on the held-out conditions
+        timeout-minutes: 1
+        run: node research/reference/m4-pair-lm-fixture.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/qwen_gb10_nf4_control.py --verify research/results/rtm-autoresearch-165.json
       - name: Refit Track B memory ablations on fresh observed evaluation cohorts
         run: node research/reference/m4-pilot-cohort.mjs | node research/runtime/m4-full-observed.mjs cpu --memory-ablation --verify research/results/rtm-autoresearch-092.json
       - name: Refit the composed hidden-state memory pilot and verify correction
