@@ -149,7 +149,8 @@ def declaration(name, source, capability, *, hypothesis=False):
     return scope, rows, payloads
 
 
-def observe(read, write, name, transport, rows, payloads, *, independent=True, hypothesis=False, raw_binding=False):
+def observe(read, write, name, transport, rows, payloads, *, independent=True, hypothesis=False, raw_binding=False,
+            paired=None):
     schema, execute, measure, _ = transport
     measurements = {}
     revision = 0
@@ -214,7 +215,14 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True, h
         used.add(point)
     assert interventions
     held = sorted(set(range(len(rows))) - used)
-    saved = {i: forecast(i) for i in held}
+    controls = {i: forecast(i, "forecast") for i in held} if independent else {}
+    if paired is not None and independent:
+        saved = {}
+        for i in held:
+            values = {key: channel[i] for key, channel in measurements.items()}
+            saved[i] = paired.score(name, i, query(i, values), controls[i], lambda: forecast(i))
+    else:
+        saved = {i: forecast(i) for i in held}
     if not independent:
         assert all(row["status"] == "abstained" for row in saved.values())
         return {"duplicateSourceAbstentions": len(held), "revision": revision}, {}
@@ -234,8 +242,10 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True, h
             assert fetch("POST", candidate, message) == (200, {"status": "abstained", "revision": revision})
             aliases += 1
     assert all(forecast(i, missing=True)["status"] == "abstained" for i in held)
-    controls = {i: forecast(i, "forecast") for i in held}
     actual = {i: execute(payloads[i]) for i in held}
+    if paired is not None:
+        for i, outcome in actual.items():
+            paired.observe(name, i, outcome)
     assert set(actual.values()) == {0, 1}
     victim = interventions[-1]
     before = saved[held[0]]
@@ -326,7 +336,7 @@ def sustained(client, database, cases, tools, forecasts, candidate, duration):
     return {"seconds": duration, "scopes": by_scope, "corrections": cycle, "mismatches": 0, "finalRevision": revision}
 
 
-def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, raw_binding=False):
+def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, raw_binding=False, capture_release=None):
     with TemporaryDirectory(prefix="rtm-relation-341-") as tmp:
         root = Path(tmp)
         policy = root / "policy.sqlite3"
@@ -348,6 +358,11 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
             database, backup = root / "ledger.sqlite3", root / "restore.sqlite3"
             common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest))
             candidate = "hypothesis-forecast" if hypothesis else "relation-forecast"
+            paired = None
+            if capture_release is not None:
+                from rtm_hypothesis_shadow_capture import PairedFixture
+
+                paired = PairedFixture(root, ["openapi", "mcp"], capture_release)
 
             def inspect(client, forecasts):
                 for name, cases in forecasts.items():
@@ -375,7 +390,7 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
                 for name, (_, rows, payloads) in cases.items():
                     results[name], forecasts[name] = observe(read, write, name, tools[name], rows, payloads,
                                                             independent=name != "same-source", hypothesis=hypothesis,
-                                                            raw_binding=raw_binding)
+                                                            raw_binding=raw_binding, paired=paired)
                 inspect(write, forecasts)
                 traffic = concurrent_reads(write, forecasts) if parallel else None
                 if soak:
@@ -393,10 +408,11 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
                 command = [sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(source)]
                 audits[label] = json.loads(run(command, check=True, capture_output=True, timeout=60).stdout)
                 assert audits[label] == {name: result["revision"] for name, result in results.items()}
-        return {"run": 352 if raw_binding else 351 if soak else 350 if parallel else 349 if hypothesis else 341,
+        return {"run": 353 if paired else 352 if raw_binding else 351 if soak else 350 if parallel else 349 if hypothesis else 341,
                 "scopes": results, "audit": audits,
                 "killRecoveryExact": True, "backupRecoveryExact": True,
-                "traffic": traffic, "seconds": monotonic() - started, "approvedCustomerCases": 0}
+                "traffic": traffic, "fieldFixture": paired.report() if paired else None,
+                "seconds": monotonic() - started, "approvedCustomerCases": 0}
 
 
 if __name__ == "__main__":
@@ -410,7 +426,8 @@ if __name__ == "__main__":
         parser.add_argument("--parallel", action="store_true")
         parser.add_argument("--soak", default=0, type=int)
         parser.add_argument("--raw-binding", action="store_true")
+        parser.add_argument("--capture-release")
         args = parser.parse_args()
         print(json.dumps(release(args.checkpoint, args.weights, hypothesis=args.hypothesis, parallel=args.parallel,
-                                 soak=args.soak, raw_binding=args.raw_binding),
+                                 soak=args.soak, raw_binding=args.raw_binding, capture_release=args.capture_release),
                          indent=2))
