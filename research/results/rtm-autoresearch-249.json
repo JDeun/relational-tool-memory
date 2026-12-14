@@ -1,0 +1,380 @@
+{
+  "run": 249,
+  "seconds": 57.74947658367455,
+  "decision": "discard",
+  "coverage": {
+    "hypotheses": 0.6346938775510204,
+    "coverage": 0.6816326530612244
+  },
+  "scopesWithInterventions": 24,
+  "withheld": 490,
+  "brier": {
+    "hypotheses": 0.0948309262440275,
+    "coverage": 0.08336412973762737
+  },
+  "exactRevisionRecovery": true,
+  "trials": [
+    {
+      "scope": 0,
+      "withheld": 20,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.0790154744624975,
+          "covered": 14
+        },
+        "categorical": {
+          "brier": 0.2255869853327193,
+          "covered": 2
+        }
+      }
+    },
+    {
+      "scope": 1,
+      "withheld": 22,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.07181382832974822,
+          "covered": 16
+        },
+        "categorical": {
+          "brier": 0.07181382832974822,
+          "covered": 16
+        }
+      }
+    },
+    {
+      "scope": 2,
+      "withheld": 21,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.1918737746017126,
+          "covered": 5
+        },
+        "categorical": {
+          "brier": 0.22674950984068504,
+          "covered": 2
+        }
+      }
+    },
+    {
+      "scope": 3,
+      "withheld": 21,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.06332877253592671,
+          "covered": 16
+        },
+        "categorical": {
+          "brier": 0.04021174361452246,
+          "covered": 18
+        }
+      }
+    },
+    {
+      "scope": 4,
+      "withheld": 19,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.0444167185913203,
+          "covered": 16
+        },
+        "categorical": {
+          "brier": 0.0444167185913203,
+          "covered": 16
+        }
+      }
+    },
+    {
+      "scope": 5,
+      "withheld": 20,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.10300808623035948,
+          "covered": 12
+        },
+        "categorical": {
+          "brier": 0.05436890262887304,
+          "covered": 16
+        }
+      }
+    },
+    {
+      "scope": 6,
+      "withheld": 20,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.030282867994473568,
+          "covered": 18
+        },
+        "categorical": {
+          "brier": 0.030282867994473568,
+          "covered": 18
+        }
+      }
+    },
+    {
+      "scope": 7,
+      "withheld": 21,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.052148398249304936,
+          "covered": 17
+        },
+        "categorical": {
+          "brier": 0.028808933931382827,
+          "covered": 19
+        }
+      }
+    },
+    {
+      "scope": 8,
+      "withheld": 19,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.1986041796478301,
+          "covered": 4
+        },
+        "categorical": {
+          "brier": 0.22430208982391503,
+          "covered": 2
+        }
+      }
+    },
+    {
+      "scope": 9,
+      "withheld": 22,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.07181382832974822,
+          "covered": 16
+        },
+        "categorical": {
+          "brier": 0.07181382832974822,
+          "covered": 16
+        }
+      }
+    },
+    {
+      "scope": 10,
+      "withheld": 20,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.20117397066543857,
+          "covered": 4
+        },
+        "categorical": {
+          "brier": 0.2255869853327193,
+          "covered": 2
+        }
+      }
+    },
+    {
+      "scope": 11,
+      "withheld": 20,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.09075486746345036,
+          "covered": 13
+        },
+        "categorical": {
+          "brier": 0.04197554956215769,
+          "covered": 17
+        }
+      }
+    },
+    {
+      "scope": 12,
+      "withheld": 20,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.04248937532811393,
+          "covered": 17
+        },
+        "categorical": {
+          "brier": 0.04248937532811393,
+          "covered": 17
+        }
+      }
+    },
+    {
+      "scope": 13,
+      "withheld": 21,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.04034520485243317,
+          "covered": 18
+        },
+        "categorical": {
+          "brier": 0.06368466917035527,
+          "covered": 16
+        }
+      }
+    },
+    {
+      "scope": 14,
+      "withheld": 21,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.02912034348650782,
+          "covered": 19
+        },
+        "categorical": {
+          "brier": 0.02912034348650782,
+          "covered": 19
+        }
+      }
+    },
+    {
+      "scope": 15,
+      "withheld": 21,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.052148398249304936,
+          "covered": 17
+        },
+        "categorical": {
+          "brier": 0.028808933931382827,
+          "covered": 19
+        }
+      }
+    },
+    {
+      "scope": 16,
+      "withheld": 21,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.22674950984068504,
+          "covered": 2
+        },
+        "categorical": {
+          "brier": 0.22674950984068504,
+          "covered": 2
+        }
+      }
+    },
+    {
+      "scope": 17,
+      "withheld": 20,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.10300808623035948,
+          "covered": 12
+        },
+        "categorical": {
+          "brier": 0.07850164869654126,
+          "covered": 14
+        }
+      }
+    },
+    {
+      "scope": 18,
+      "withheld": 21,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.06399607872548027,
+          "covered": 16
+        },
+        "categorical": {
+          "brier": 0.08724656888479523,
+          "covered": 14
+        }
+      }
+    },
+    {
+      "scope": 19,
+      "withheld": 19,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.09527166971616786,
+          "covered": 12
+        },
+        "categorical": {
+          "brier": 0.04392501929375452,
+          "covered": 16
+        }
+      }
+    },
+    {
+      "scope": 20,
+      "withheld": 20,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.04248937532811393,
+          "covered": 17
+        },
+        "categorical": {
+          "brier": 0.04248937532811393,
+          "covered": 17
+        }
+      }
+    },
+    {
+      "scope": 21,
+      "withheld": 20,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.1277013694972527,
+          "covered": 10
+        },
+        "categorical": {
+          "brier": 0.02986246509505483,
+          "covered": 18
+        }
+      }
+    },
+    {
+      "scope": 22,
+      "withheld": 21,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.02912034348650782,
+          "covered": 19
+        },
+        "categorical": {
+          "brier": 0.02912034348650782,
+          "covered": 19
+        }
+      }
+    },
+    {
+      "scope": 23,
+      "withheld": 20,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.23779349266635963,
+          "covered": 1
+        },
+        "categorical": {
+          "brier": 0.017749380627951967,
+          "covered": 19
+        }
+      }
+    }
+  ],
+  "source": "5fcdbad6936fddf32a65aa01e94ef972d0821694",
+  "device": "darwin-arm64"
+}
