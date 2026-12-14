@@ -24,13 +24,13 @@ def main():
     args = parser.parse_args()
     signal.alarm(420)
     started = monotonic()
-    model = PersistentRTM.load(args.checkpoint, args.weights, scope="evaluation-213")
+    model = PersistentRTM.load(args.checkpoint, args.weights, scope="evaluation-215")
     original = RelationMemory().eval().requires_grad_(False)
     original.load_state_dict(load_file(args.baseline), strict=True)
     forecasts = {name: [] for name in ("beforeProbes", "original", "augmented", "originalMemory", "augmentedMemory")}
     expected = []
     for index in range(12):
-        world = World("probe-sparse-holdout", index)
+        world = World("probe-sparse-confirmation", index)
         study, queries, without, last, hypothesis = run_probes(model, world)
         records = model.memory.observations
         original.replace_observations(records)
@@ -53,11 +53,11 @@ def main():
         expected.extend(world.result(row, f"target-{i}", target=True) for i, row in enumerate(queries))
         for record in records:
             model.retract(record.identity)
-        print(f"213: completed world {index + 1}/12", file=sys.stderr, flush=True)
+        print(f"215: completed world {index + 1}/12", file=sys.stderr, flush=True)
     arms = {name: score(values, expected) for name, values in forecasts.items()}
     delta = arms["original"]["brier"] - arms["augmented"]["brier"]
     passed = delta >= 0.03 and arms["beforeProbes"]["brier"] - arms["augmented"]["brier"] >= 0.05
-    print(json.dumps({"run": 213, "seconds": monotonic() - started, "weightsSha256": model.weights_digest,
+    print(json.dumps({"run": 215, "seconds": monotonic() - started, "weightsSha256": model.weights_digest,
                       "worlds": 12, "confirmed": 12, "physicalSourceInterventions": 24, "targetQueries": 24,
                       "exactCorrectionAudits": 2, "arms": arms, "matchedQwenGain": delta,
                       "decision": "keep" if passed else "discard"}, indent=2))

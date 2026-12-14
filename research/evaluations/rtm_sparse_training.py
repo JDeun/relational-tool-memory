@@ -35,26 +35,36 @@ def training_examples(worlds):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--baseline", required=True, type=Path)
-    parser.add_argument("--output", required=True, type=Path)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--output", type=Path)
+    action.add_argument("--audit", type=Path)
     args = parser.parse_args()
     signal.alarm(300)
     started = monotonic()
     torch.set_num_threads(2)
     original = RelationMemory().eval()
     original.load_state_dict(load_file(args.baseline), strict=True)
-    examples, support = training_examples([World("training", i) for i in range(384)])
-    candidate, log = fit(examples, relational=True, support_mass=support)
+    if args.audit:
+        candidate = RelationMemory().eval()
+        candidate.load_state_dict(load_file(args.audit), strict=True)
+        log, run, split = None, 214, "audit"
+    else:
+        examples, support = training_examples([World("training", i) for i in range(384)])
+        candidate, log = fit(examples, relational=True, support_mass=support)
+        save_file(candidate.state_dict(), args.output)
+        run, split = 212, "shift"
     models = {"original": original, "supportAugmented": candidate}
-    sparse = evaluate(models, "sparse-shift", 96, target=True, select_support=sparse_support)
-    dense = evaluate(models, "dense-shift", 96, target=True)
+    sparse = evaluate(models, f"sparse-{split}", 96, target=True, select_support=sparse_support)
+    dense = evaluate(models, f"dense-{split}", 96, target=True)
     gain = sparse["arms"]["original"]["brier"] - sparse["arms"]["supportAugmented"]["brier"]
     regress = dense["arms"]["supportAugmented"]["brier"] - dense["arms"]["original"]["brier"]
-    save_file(candidate.state_dict(), args.output)
-    with args.output.open("rb") as weights:
+    with (args.audit or args.output).open("rb") as weights:
         digest = file_digest(weights, "sha256").hexdigest()
-    print(json.dumps({"run": 212, "seed": SEED, "seconds": monotonic() - started, "training": log,
+    sparse_brier = sparse["arms"]["supportAugmented"]["brier"]
+    improvement = gain >= 0.03 if run == 212 else sparse_brier <= 0.005 and gain >= sparse["arms"]["original"]["brier"] / 2
+    print(json.dumps({"run": run, "seed": SEED, "seconds": monotonic() - started, "training": log,
                       "sparse": sparse, "dense": dense, "sparseGain": gain, "denseRegression": regress,
-                      "artifactSha256": digest, "decision": "keep" if gain >= 0.03 and regress < 0.02 else "discard"}, indent=2))
+                      "artifactSha256": digest, "decision": "keep" if improvement and regress < 0.02 else "discard"}, indent=2))
 
 
 if __name__ == "__main__":
