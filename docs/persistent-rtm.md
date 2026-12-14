@@ -61,6 +61,24 @@ rtm.restore(snapshot)
 
 지원 기능의 순서는 인용부호 안의 원시 제어 문자, 중복 키 또는 항목, 인코딩 표기의 허용 집합 외 문자, 선택된 문자 인코딩으로 해석할 수 없는 바이트입니다. 두 실행 전 조건의 정의는 같은 환경 범위에 속하는 도구끼리 일치해야 합니다. 각 기록이 서로 독립적인지 판단하는 인증과 저장소 권한은 기존 1.0 서비스의 검증을 참고할 수 있습니다. [현재 HTTP 서비스의 범위](rtm-service.md)
 
+## 자연어로 기능 선택
+
+위의 네 기능을 영어·한국어 설명으로 받는 경우, 로컬 Ollama의 `Gemma 4 12B IT QAT Q4_0`을 기능 분류에 사용할 수 있습니다. 공개 설명의 분류 결과는 도구 실행 전 질의에만 사용합니다. 기억에는 실행해서 얻은 관측을 기록합니다. 검증 환경의 모델 이름과 해시는 실험 기록에 남겼습니다. [기능 분류와 전이 217](../research/results/rtm-autoresearch-217.json)
+
+```python
+from rtm_model.function_language import classify_function
+
+description = "같은 객체에서 이미 나온 키가 반복되면 거부합니다."
+kind = classify_function(description)
+if kind is None:
+    failure_probability = None
+else:
+    query = tuple(int(i == kind) for i in range(4)) + (0, 0, 1)
+    failure_probability = rtm.predict([query])[0]
+```
+
+분류기는 실행 조건과 입력 측정값을 채워 주지 않습니다. 이 값은 호출자가 실행 전에 확인해야 합니다. 모호한 설명을 모두 식별한다는 보장은 없으며, 미등록 기능이나 자유 형식 도구에서의 동작은 후속 평가가 필요합니다. 209와 216에서 Qwen 단독 방식은 채택 기준에 미달했습니다. [자연어 대조 및 채택](autoresearch-cycle-v1.md#학습형-내부-쓰기와-미경험-도구)
+
 ## 재현
 
 ```sh
@@ -69,11 +87,13 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_persistent_capacity.py
 PYTHONPATH="$PWD" python research/evaluations/rtm_persistent_qwen.py --checkpoint ./checkpoints/qwen35 --weights /tmp/persistent.safetensors
 PYTHONPATH="$PWD" python research/evaluations/rtm_persistent_probes.py --checkpoint ./checkpoints/qwen35 --weights /tmp/persistent.safetensors
 PYTHONPATH="$PWD" python research/evaluations/rtm_function_language.py --checkpoint ./checkpoints/qwen35 --weights /tmp/persistent.safetensors
+PYTHONPATH="$PWD" python research/evaluations/rtm_trained_function_language.py --checkpoint ./checkpoints/qwen35 --weights /tmp/persistent.safetensors
 PYTHONPATH="$PWD" python research/evaluations/rtm_sparse_training.py --baseline /tmp/persistent.safetensors --output /tmp/persistent-sparse.safetensors
 PYTHONPATH="$PWD" python research/evaluations/rtm_sparse_training.py --baseline /tmp/persistent.safetensors --audit /tmp/persistent-sparse.safetensors
 PYTHONPATH="$PWD" python research/evaluations/rtm_sparse_probes.py --checkpoint ./checkpoints/qwen35 --baseline /tmp/persistent.safetensors --weights /tmp/persistent-sparse.safetensors
+PYTHONPATH="$PWD" python research/evaluations/rtm_instruction_function_language.py --checkpoint ./checkpoints/qwen35 --weights /tmp/persistent-sparse.safetensors
 ```
 
-[기본 가중치](../research/models/rtm-persistent-functional.safetensors)는 열 건의 지원 관측을 학습에 사용합니다. [관측량을 증강한 가중치](../research/models/rtm-persistent-sparse.safetensors)는 각 조건당 하나의 개입만 얻는 경우도 학습했습니다. 같은 PyTorch 구조와 Qwen 어댑터를 사용하며 가중치를 바꿀 경우 관측 스냅샷에서 상태를 새 버전으로 재생하는 절차가 필요합니다. [실험 207–215와 채택 판정](autoresearch-cycle-v1.md#학습형-내부-쓰기와-미경험-도구)
+[기본 가중치](../research/models/rtm-persistent-functional.safetensors)는 열 건의 지원 관측을 학습에 사용합니다. [관측량을 증강한 가중치](../research/models/rtm-persistent-sparse.safetensors)는 각 조건당 하나의 개입만 얻는 경우도 학습했습니다. 같은 PyTorch 구조와 Qwen 어댑터를 사용하며 가중치를 바꿀 경우 관측 스냅샷에서 상태를 새 버전으로 재생하는 절차가 필요합니다. [실험 207–217과 채택 판정](autoresearch-cycle-v1.md#학습형-내부-쓰기와-미경험-도구)
 
 자연어 설명에서 기능을 매핑하는 후보는 별도 통과 기준을 적용합니다. 외부 고객 트래픽이나 임의 API·MCP 스키마, 새로운 기능을 직접 발명하는 경우, 결과 유형을 여러 종류로 늘리는 경우에는 후속 검증이 필요합니다. [원래 설계와 증거의 추적](README.md#원래-구상과-현재-검증-범위) · [등록한 판정 기준](../research-history/autoresearch-program.md)

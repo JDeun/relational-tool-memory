@@ -1,0 +1,52 @@
+{
+  "run": 217,
+  "seconds": 174.26847304031253,
+  "classifier": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "classifierSha256": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "correctAccepted": 16,
+  "incorrectAccepted": 0,
+  "known": 16,
+  "negative": 8,
+  "predictions": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "transfer": {
+    "reference": {
+      "brier": 0.005738091908949148,
+      "coverage": 1,
+      "correct": 16
+    },
+    "inferred": {
+      "brier": 0.005738079689286938,
+      "coverage": 1,
+      "correct": 16
+    },
+    "extraBrier": -1.2219662209184134E-8
+  },
+  "decision": "keep",
+  "source": "718e2e5102618cf7261c8985441c2c5e573a53b4",
+  "device": "darwin-arm64-local-ollama-and-qwen-cpu"
+}
