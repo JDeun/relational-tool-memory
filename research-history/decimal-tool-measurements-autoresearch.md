@@ -103,3 +103,7 @@ weights=research/models/rtm-persistent-sparse.safetensors
 python research/evaluations/rtm_temporal_decimal_instrument.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_temporal_decimal_followup.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 ```
+
+## 실행 324 · GB10 ARM64 배포 이미지에서 백업 인수
+
+320에서 확인한 런타임 커밋의 공식 Dockerfile로 GB10 ARM64 이미지에 배포한다. 이미지에 확인한 커밋을 표시하고 UID 10001, 읽기 전용 파일시스템, 권한 제거와 읽기 전용 모델 마운트를 검사한다. 실제 OpenAPI와 MCP에서 320의 비교를 다시 실행해 단위 지정 8/8, 비교군 보류 8/8, 오분류 0건을 요구한다. 원본 인스턴스를 강제 종료한 뒤 새 영속 볼륨으로 복사한 SQLite 백업을 시작한다. 양쪽 시작 각각 90초 이내, 16개 응답 일치, 계측 철회 뒤 보류, 네 원장 감사를 기준으로 둔다. 고객 환경에서의 성능 표본은 포함하지 않는다.
