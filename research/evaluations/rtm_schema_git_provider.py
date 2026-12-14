@@ -19,6 +19,8 @@ from rtm_unlogged_conditions import brier
 
 TARGET = "refs/heads/policy-target"
 CHANNELS = {"block-general": "receive.denyDeletes", "block-live": "receive.denyDeleteCurrent"}
+NUISANCE = "block-rewrites"
+MORE_PROFILES = (*HELD_PROFILES, "équipe-ouest", "단지-동", "zona-centro", "区画-北")
 
 
 def git(directory, *arguments, check=True):
@@ -31,7 +33,7 @@ def git(directory, *arguments, check=True):
 
 
 class GitPolicy:
-    def __init__(self, folder, *, predict_denial):
+    def __init__(self, folder, *, predict_denial, nuisance=None):
         folder.mkdir()
         self.predict_denial = predict_denial
         self.sender = folder / "sender"
@@ -44,11 +46,17 @@ class GitPolicy:
         self._lock = RLock()
         self.generation = 0
         self.profile = HELD_PROFILES[0]
-        for index, profile in enumerate(HELD_PROFILES):
+        self.profiles = MORE_PROFILES if nuisance == "crossed" else HELD_PROFILES
+        self.channels = {**CHANNELS, NUISANCE: "receive.denyNonFastForwards"} if nuisance else CHANNELS
+        for index, profile in enumerate(self.profiles):
             receiver = folder / f"receiver-{index}"
             git(folder, "clone", "-q", "--no-hardlinks", str(self.sender), str(receiver))
-            for channel, denied in zip(CHANNELS, (index // 2, index % 2), strict=True):
-                git(receiver, "config", "--local", CHANNELS[channel], str(bool(denied)).lower())
+            first = (index % 4) // 2
+            values = (first, index % 2)
+            if nuisance:
+                values = (*values, index // 4 if nuisance == "crossed" else first)
+            for channel, denied in zip(self.channels, values, strict=True):
+                git(receiver, "config", "--local", self.channels[channel], str(bool(denied)).lower())
             git(receiver, "config", "--local", "receive.denyCurrentBranch", "ignore")
             self.receivers[profile] = receiver
 
@@ -60,16 +68,16 @@ class GitPolicy:
     def settings(self, _kind, name):
         return {profile: self.read_setting(receiver, name) for profile, receiver in self.receivers.items()}
 
-    @staticmethod
-    def read_setting(receiver, name):
-        value = git(receiver, "config", "--local", "--type=bool", "--get", CHANNELS[name]).stdout.strip()
+    def read_setting(self, receiver, name):
+        value = git(receiver, "config", "--local", "--type=bool", "--get", self.channels[name]).stdout.strip()
         assert value in ("false", "true"), value
         return int(value == "true")
 
     def _version(self):
         receiver = self.receivers[self.profile]
-        values = {name: self.read_setting(receiver, name) for name in CHANNELS}
-        return {"policy_version": f"git-policy-{self.generation}-{values['block-general']}-{values['block-live']}",
+        values = {name: self.read_setting(receiver, name) for name in self.channels}
+        bits = "-".join(map(str, values.values()))
+        return {"policy_version": f"git-policy-{self.generation}-{bits}",
                 "measurements": values}
 
     def snapshot(self, _query):
@@ -104,7 +112,7 @@ class GitPolicy:
                     "outcome": self.execute(request["payload"])}
 
     def transport(self):
-        return ToolSchema(Batch.model_json_schema()), self.execute, self.settings, tuple(CHANNELS), ()
+        return ToolSchema(Batch.model_json_schema()), self.execute, self.settings, tuple(self.channels), ()
 
 
 def evaluate(arm, tool):
@@ -155,13 +163,15 @@ def evaluate(arm, tool):
             "restoredStateDriftRejected": stale, "finalRevision": arm.revision}
 
 
-def release(checkpoint, weights):
+def release(checkpoint, weights, *, nuisance=False):
     with TemporaryDirectory(prefix="rtm-git-provider-372-") as directory:
         root = Path(directory)
-        definitions = (("git-deletion", 0, False, True), ("git-denial", 1, True, True),
-                       ("git-single-source", 0, False, False))
-        providers = {name: GitPolicy(root / name, predict_denial=denial) for name, _, denial, _ in definitions}
-        cases = {name: declaration(name, providers[name].transport(), kind, HELD_PROFILES, controlled=True)
+        controls = ("git-aliased", 0, False, True) if nuisance else ("git-single-source", 0, False, False)
+        definitions = (("git-deletion", 0, False, True), ("git-denial", 1, True, True), controls)
+        providers = {name: GitPolicy(root / name, predict_denial=denial,
+                                      nuisance=("aliased" if name == "git-aliased" else "crossed") if nuisance else None)
+                     for name, _, denial, _ in definitions}
+        cases = {name: declaration(name, providers[name].transport(), kind, providers[name].profiles, controlled=True)
                  for name, kind, _, _ in definitions}
         manifest = root / "scopes.json"
         manifest.write_text(json.dumps({"scopes": [case[0] for case in cases.values()]}))
@@ -179,11 +189,15 @@ def release(checkpoint, weights):
                 provider = providers[name]
                 arm = ScopeTrial(reads, writes, provider.transport(), cases[name], independent=independent,
                                  prepare=provider.select)
-                arm.run_plan(permit_unmeasured=True)
+                seeds = (*range(0, len(arm.rows), 12), 6, 42) if nuisance else None
+                arm.run_plan(permit_unmeasured=True, seeds=seeds)
                 reports[name] = evaluate(arm, provider)
-        gates = {name: (len(row["roleWitnesses"]) == 2 and row["standaloneLearned"]["covered"] >= 12 and row["learnedErrors"] == 0)
-                 for name, row in reports.items() if name != "git-single-source"}
-        gates["singleSourceAbstained"] = reports["git-single-source"]["standaloneLearned"]["covered"] == 0
+                reports[name]["measuredChannels"] = sorted(arm.measured)
+        gates = {name: (set(row["roleWitnesses"]) == set(CHANNELS) and row["learnedErrors"] == 0
+                        and row["standaloneLearned"]["covered"] >= (24 if nuisance else 12)
+                        and (not nuisance or set(row["measuredChannels"]) == {*CHANNELS, NUISANCE}))
+                 for name, row in reports.items() if name != controls[0]}
+        gates["aliasedAbstained" if nuisance else "singleSourceAbstained"] = reports[controls[0]]["standaloneLearned"]["covered"] == 0
         return {"git": git(root, "--version").stdout.strip(), "scopes": reports, "gates": gates,
                 "acceptedLimitedGeneralization": all(gates.values()), "approvedCustomerCases": 0}
 
@@ -192,6 +206,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--weights", required=True, type=Path)
+    parser.add_argument("--nuisance", action="store_true", help="Use the R373 crossed and aliased third Git policy")
     args = parser.parse_args()
     started = monotonic()
-    print(json.dumps({"run": 372, **release(args.checkpoint, args.weights), "seconds": monotonic() - started}, indent=2))
+    print(json.dumps({"run": 373 if args.nuisance else 372, **release(args.checkpoint, args.weights, nuisance=args.nuisance),
+                      "seconds": monotonic() - started}, indent=2))
