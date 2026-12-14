@@ -29,3 +29,13 @@ GB10의 기존 가상환경에서 PyTorch `2.15.0+cu132`, CUDA `13.2`로 GPU 텐
 ## R433 플랫폼 간 확률 허용 오차 사전 등록
 
 같은 GB10 환경과 같은 Mac 보고서를 처음부터 재생한다. 플랫폼 간 확률에는 절대 오차 `0.00001`을 적용하고, 등록 해시, 요청 내용, 실제 결과와 분류는 정확한 일치를 요구한다. 동일 플랫폼에서 같은 시도 ID의 재호출은 기존과 같이 전체 결과가 정확히 같은지 검사한다. 정책 전환 요건을 포함한 나머지 기준은 R432와 같다. 오차 상한은 이번 재생의 판정 기준이며, 다른 모델이나 장비의 수치 보장은 별도 검증이 필요하다.
+
+### R433 결과
+
+GB10에서 16개 전체 초안의 스키마와 요청, 실제 결과, 분류가 일치했다. 플랫폼 간 확률의 최대 절대 차이는 `0.00000127318`이었다. 같은 ID를 다시 실행해도 각 공급자는 첫 결과만 반환했고 동작 횟수는 늘지 않았다. 실행 직전 정책 변경 두 건을 차단했다. 새 정책에 대한 근거가 없을 때는 두 예측 모두 보류했고, 각 공급자에 대한 실제 개입 세 건 뒤에는 두 허용 결과를 맞혔다. 승인 고객 표본은 0건이다. 실행 코드 `bf3435ed85ef92812c11f596625b1eb182743067`의 결과 SHA-256은 `30cd1c73355b42ccbc5f3de1f635b09488de7ce65b7e3d2e85b9c2049b57fc2b`이다. [실행 433](../research/results/rtm-autoresearch-433.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_workflow_payload_release.py --checkpoint "$rtm_checkpoint" \
+  --weights research/models/rtm-persistent-sparse.safetensors --replay research/results/rtm-autoresearch-431.json
+```
