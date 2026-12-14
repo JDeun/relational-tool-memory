@@ -41,14 +41,16 @@ def plan_at(commit):
             for step in steps]
 
 
-def capture(*, begin=BEGIN, end=END, excluded_runs=()):
+def capture(*, begin=BEGIN, end=END, excluded_runs=(), paginate=False):
     existing = {row["run"] for part in PARENTS for row in result(part)["runs"]}
     existing.update(excluded_runs)
     route = f"repos/{REPO}/actions/workflows/research-contract.yml/runs"
     lower = (datetime.fromisoformat(begin) - timedelta(hours=1)).isoformat().replace("+00:00", "Z")
-    listing = api(route, "-X", "GET", "-f", "per_page=100", "-f", f"created={lower}..{end}")
-    assert listing["total_count"] <= 100, "Time window exceeds the frozen collection budget."
-    fresh = [run for run in listing["workflow_runs"] if run["id"] not in existing and run["run_attempt"] == 1]
+    arguments = ("-X", "GET", "-f", "per_page=100", "-f", f"created={lower}..{end}")
+    pages = api(route, *arguments, "--paginate", "--slurp") if paginate else [api(route, *arguments)]
+    runs = [run for page in pages for run in page["workflow_runs"]]
+    assert len({run["id"] for run in runs}) == len(runs) == pages[0]["total_count"], "Incomplete workflow listing."
+    fresh = [run for run in runs if run["id"] not in existing and run["run_attempt"] == 1]
     probe = result(194)["scores"]["probe"]
 
     def projects(row):
