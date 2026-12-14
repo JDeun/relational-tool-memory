@@ -210,3 +210,5 @@ python research/evaluations/rtm_field_attestation.py --traces "$paired_field_tra
   --policy "$field_policy" --capture "$capture_manifest" --approval "$approval" \
   --receipts "$two_role_receipts" --trust "$trusted_deployment"
 ```
+
+통제 환경에서 실제 Qwen과 SQLite로 낸 비교 36건을 독립 요청 목록과 대조한 뒤, 동일한 자료와 정책으로 두 역할의 서명을 검증했습니다. 전달하지 않은 요청 한 건은 수집 대조에서 검출했고 서명 뒤 변경한 정책은 거부했습니다. 승인된 고객 자료는 이 시험에 포함되지 않았습니다. [통합 평가 280](../research/results/rtm-autoresearch-280.json) · [실행 절차](../research-history/field-workflow-autoresearch.md)
