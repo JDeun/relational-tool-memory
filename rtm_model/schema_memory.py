@@ -282,14 +282,16 @@ class SchemaRTM(nn.Module):
                 rows = self._relation_rows(read_sources)
                 if rows is None:
                     return None
-                self._hypothesis_view = rows, self.hypothesis_slots.restore(rows)
-            rows, belief = self._hypothesis_view
+                self._hypothesis_view = rows, self.hypothesis_slots.restore(rows), {}
+            rows, belief, decoded = self._hypothesis_view
             if belief is None or not supported_relation(rows, descriptor):
                 return None
             probability, observed = self.hypothesis_slots.read(belief, descriptor)
             if not any(record.point == index for _, record in self._discovery.evidence):
                 observed = None
-            calibrated = self.reader.decode_hypothesis_forecast(descriptor, probability)
+            if descriptor not in decoded:
+                decoded[descriptor] = self.reader.decode_hypothesis_forecast(descriptor, probability)
+            calibrated = decoded[descriptor]
             if observed is not None and int(calibrated >= .5) != observed:
                 return None
             return {"status": "tentative" if observed is None else "certified", "probability": calibrated}
