@@ -3,16 +3,20 @@ on:
   push:
     paths:
       - 'rtm_service/**'
+      - 'rtm_model/**'
       - 'deploy/rtm/**'
       - 'tests/test_rtm_service.py'
+      - 'tests/test_schema_journal.py'
       - 'research/runtime/**'
       - '.dockerignore'
       - '.github/workflows/rtm-service.yml'
   pull_request:
     paths:
       - 'rtm_service/**'
+      - 'rtm_model/**'
       - 'deploy/rtm/**'
       - 'tests/test_rtm_service.py'
+      - 'tests/test_schema_journal.py'
       - 'research/runtime/**'
       - '.dockerignore'
       - '.github/workflows/rtm-service.yml'
@@ -36,3 +40,7 @@ jobs:
             -v "$PWD/tests:/tests:ro" \
             -v "$PWD/research/results/rtm-autoresearch-194-holdout.json:/app/research/results/rtm-autoresearch-194-holdout.json:ro" \
             rtm:contract -m unittest discover -s /tests -p test_rtm_service.py -v
+      - name: Verify scoped schema transactions and crash replay contracts
+        run: |
+          docker run --rm --entrypoint python -v "$PWD/tests:/tests:ro" \
+            rtm:contract -m unittest discover -s /tests -p test_schema_journal.py -v
