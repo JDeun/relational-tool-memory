@@ -7,6 +7,7 @@ from torch import nn
 
 from rtm_model.discovery import Discovery, Evidence, compare, measurements
 from rtm_model.schema_memory import SchemaRTM
+from rtm_model.schema_relation import RelationProjection
 from rtm_model.tool_schema import PRESENCE_DOMAIN, ToolSchema
 
 
@@ -243,3 +244,13 @@ class SchemaDiscoveryContract(unittest.TestCase):
                      {"floor": 1, "ceiling": 0}, {})
         self.assertEqual([rule.holds(schema.measure(payload, context={})) for payload in arguments],
                          [True, False, False, False, False])
+
+    def test_optional_value_placeholder_cannot_be_a_learned_relation_input(self):
+        projection = RelationProjection.load({"capability": ["value", "request", "kind"],
+            "input": ["optional_integer", "request", "quantity"],
+            "contexts": [["value", "request", "override"], ["instrument", "policy"]]})
+        points = [{("value", "request", "kind"): 0, ("value", "request", "override"): 0,
+                   ("optional_integer", "request", "quantity"): 0,
+                   ("symbol", PRESENCE_DOMAIN, "request", "quantity"): 0}]
+        with self.assertRaisesRegex(ValueError, "always-measured"):
+            projection.validate(points, [("instrument", "policy")])
