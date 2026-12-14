@@ -2432,3 +2432,27 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_product_tool_replay.py --check
 ```bash
 PYTHONPATH="$PWD:$PWD/tests" python research/evaluations/rtm_local_stress.py --checkpoint "$rtm_checkpoint"
 ```
+
+## 독립 실행 기록을 이용한 오류와 재전송 검증
+
+199는 Base64·INI·UTF-8을 실제로 실행하고 보고 값만 바꿔 관측 오류와 동일 결과의 재전송을 시험했다. 하나의 실행 그룹은 한 표를 주고, 상충하는 그룹의 보고는 제외했다. 200에서는 새 시드로 역할과 오류를 생성한 뒤 다섯 실행 중 4표가 일치할 때만 그 관측을 후보 모듈에 넘겼다. 두 실험에서 각 일화의 보류 질의 128건은 새로운 페이로드의 실제 도구 결과로 평가했다. [199 사전 등록](../research-history/autoresearch-program.md#실행-199--재전송과-잘못-기록된-도구-관측의-교차-확인) · [200 사전 등록](../research-history/autoresearch-program.md#실행-200--4표-동의-기준의-새-보류-검증)
+
+| 평가와 방식 | 독립 기록 오류 확인 | 잘못된 보고 재전송 확인 | 오류 두 조건의 Brier |
+| --- | ---: | ---: | ---: |
+| 199 기존 RTM | 0/24 | 0/24 | 0.25000 |
+| 199 전달 횟수로 다수결 | 14/24 | 0/24 | 0.18202 |
+| 199 실행 그룹별 다수결 | 14/24 | 24/24 | 0.06549 |
+| 200 새 보류에서 실행 그룹별 다수결 | 15/24 | 24/24 | 0.06066 |
+| 200 새 보류에서 4표 동의 | 22/24 | 24/24 | 0.02666 |
+| 200 동일 4표 근거의 전수 가설 확인과 직접 확률 | 22/24 | 24/24 | 0.02539 |
+
+199의 실행 그룹별 다수결과 200의 4표 기준은 각각 고정된 채택 기준을 통과했다. 200에서 다수결 대비 Brier 개선은 0.03400이었다. 정상 기록은 24건을 모두 확인했고, 하나의 출처 그룹에 의존한 24건과 삼항 UTF-8의 문법 밖 8건은 모두 보류했다. 오확정은 0건이었다. 확정한 관계에서 실제 개입을 철회했다가 다시 실행하면 이전 조건부 행과 검사 결과가 돌아왔다. 같은 관측을 받은 직접 통계도 같은 관계를 확인했으며 Brier는 0.00127 낮았다. 이 평가는 출처가 주어진 로컬 도구 기록에 모사한 오류에 대한 실험이다. 실행 횟수와 그룹의 독립성을 실제 환경에서 판별하는 방법은 별도로 검증해야 한다. [199 전체 결과](../research/results/rtm-autoresearch-199.json) · [200 전체 결과](../research/results/rtm-autoresearch-200.json)
+
+연구 재현은 기존 FP32 체크포인트와 RTM 평가용 Python 환경을 사용한다. 199와 200의 롤백 단위는 평가 데이터 및 기존 서비스와 분리된 실행 그룹 집계 후보 파일이다.
+
+```sh
+PYTHONPATH="$PWD" python research/evaluations/rtm_evidence_replay.py --checkpoint "$rtm_checkpoint"
+PYTHONPATH="$PWD" python research/evaluations/rtm_evidence_replay.py --checkpoint "$rtm_checkpoint" --candidate
+PYTHONPATH="$PWD" python research/evaluations/rtm_evidence_replay.py --checkpoint "$rtm_checkpoint" --run 200 --candidate
+PYTHONPATH="$PWD" python research/evaluations/rtm_evidence_replay.py --checkpoint "$rtm_checkpoint" --run 200 --candidate --require-four
+```
