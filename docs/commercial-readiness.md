@@ -65,6 +65,8 @@ python -m rtm_service serve \
 
 Mac에서 고정 Gemma 모델로 공개 Belebele 문항 96개를 평가했습니다. 영어·스페인어 각 23/24, 일본어 21/24, 한국어 22/24였고 모델을 준비한 뒤 HTTP p95는 5.15초였습니다. 실제 SQLite 예측을 연결한 요청은 네 언어 합계 8/8건에서 수락·거부를 정확히 답했습니다. 대화 모델을 같은 프로세스의 실행 중에 연결 해제해도 도구 예측과 원장은 유지됐습니다. [공개 시험과 장애 격리 결과](../research/results/rtm-autoresearch-256.json)
 
+첫 자유형 사실 정정 시험에서 두 턴을 모두 통과한 대화는 10/12개였습니다. 한국어는 1/3개를 통과해 언어별 기준인 2/3개에 미달했습니다. Gemma 가중치는 운영자가 별도로 설치하며 사용에는 Gemma 이용약관이 적용됩니다. [정정 평가 257](../research/results/rtm-autoresearch-257.json) · [Gemma 이용약관](https://gemma.ai/resources/terms/)
+
 ## 복구와 운영 기준
 
 SQLite 트랜잭션이 증거와 표시 리비전을 함께 커밋합니다. WAL 결함 수정이 적용된 것으로 확인되는 SQLite에서는 WAL을 사용하며, 다른 버전은 롤백 저널과 전체 동기화 모드를 사용합니다. 기존 선언·승인 입력·모델 가중치의 결합이 바뀌면 같은 저널로 시작할 수 없습니다. 선언 변경은 별도 데이터 경로에서 시험하고, 롤백할 때 기존 선언과 저널을 함께 사용합니다. [SQLite WAL 결함과 수정 버전](https://sqlite.org/wal.html#the_wal_reset_bug)

@@ -2565,3 +2565,4 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 | --- | --- | --- |
 | [255](../research/results/rtm-autoresearch-255.json) | 실제 공개 문항 네 언어에서 89/96을 맞혔다. 첫 호출은 모델 준비 중 만료됐고, 대화 장애 검증 안에서 서비스 재시작이 시험 준비 제한을 넘겼다. | 종단 간 시험 미완료 |
 | [256](../research/results/rtm-autoresearch-256.json) | 대화 모델 준비 50.41초, 준비 후 공개 QA 89/96 및 p95 5.15초였다. 제품과 직접 호출은 16/16개에서 선택 답이 같았다. 실제 SQLite 근거를 연결한 네 언어 응답 8/8개가 맞았고, 실행 중 대화 모델이 차단돼도 RTM 예측과 원장은 유지됐다. | 단일 호스트 선택형 대화 경로 채택 |
+| [257](../research/results/rtm-autoresearch-257.json) | 두 턴의 사실 보존과 정정을 12건에 평가했다. 영어·스페인어·일본어는 각각 3/3, 한국어는 1/3이었다. 한국어 첫 답에서 장소값 하나가 누락됐고, 다른 답에서는 두 번째 턴에서 이전 담당팀이 남았다. | 언어별 기준 미달 |

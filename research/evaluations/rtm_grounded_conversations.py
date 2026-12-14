@@ -88,7 +88,7 @@ def direct(messages):
                                     "num_predict": REPLY_TOKENS}})["message"]["content"]
 
 
-def public_trial(client, dataset, *, exact_parity):
+def public_trial(client, dataset, *, exact_parity, direct_messages=None):
     rows, correct, agreement, durations = [], Counter(), [], []
     for language, examples in dataset.items():
         for i, (identity, entry) in enumerate(examples):
@@ -102,7 +102,7 @@ def public_trial(client, dataset, *, exact_parity):
             durations.append(elapsed)
             correct[language] += choice == target
             if i < 4:
-                raw = direct(message)
+                raw = direct(message if direct_messages is None else direct_messages(message))
                 agreement.append(success and (choice == target) == (selected(raw) == target)
                                  and (choice is None) == (selected(raw) is None)
                                  and (not exact_parity or choice == selected(raw)))
@@ -152,7 +152,7 @@ def linked_tool_trial(reader, writer, schema, database):
 
 
 @contextmanager
-def backend_relay():
+def backend_relay(*, transform=None):
     offline = Event()
 
     class Handler(BaseHTTPRequestHandler):
@@ -161,6 +161,8 @@ def backend_relay():
                 self.send_error(503)
                 return
             body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            if transform is not None and self.path == "/api/chat" and body:
+                body = json.dumps(transform(json.loads(body))).encode()
             try:
                 with closing(HTTPConnection("127.0.0.1", 11434, timeout=125)) as provider:
                     provider.request(self.command, self.path, body or None, {"Content-Type": "application/json"})

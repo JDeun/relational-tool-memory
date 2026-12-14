@@ -1,0 +1,252 @@
+{
+  "run": 257,
+  "decision": "discard",
+  "seconds": 225.324537249282,
+  "preparation": {
+    "already_resident": false,
+    "seconds": 28.52663099952042
+  },
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "correct": {
+    "en": 3,
+    "es": 3,
+    "ja": 3,
+    "ko": 1
+  },
+  "results": {
+    "en": [
+      {
+        "case": "RTM-EA21",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      {
+        "case": "RTM-ES32",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      {
+        "case": "RTM-ET43",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      }
+    ],
+    "es": [
+      {
+        "case": "RTM-SA25",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      {
+        "case": "RTM-SS36",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      {
+        "case": "RTM-ST47",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      }
+    ],
+    "ja": [
+      {
+        "case": "RTM-JA29",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      {
+        "case": "RTM-JS39",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      {
+        "case": "RTM-JT49",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      }
+    ],
+    "ko": [
+      {
+        "case": "RTM-KA21",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [
+            "별빛 회의실"
+          ],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": false
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": false
+      },
+      {
+        "case": "RTM-KS31",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      {
+        "case": "RTM-KT41",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": true,
+          "sentence": true,
+          "passed": false
+        },
+        "passed": false
+      }
+    ]
+  },
+  "source_commit": "552d94fc45aac8b7526b52db9272a437c93b1f63",
+  "first_attempt": {
+    "status": "startup_timeout",
+    "seconds_limit": 40,
+    "evaluated_cases": 0,
+    "notes": "The Qwen service reached its startup timeout while the earlier Gemma process was still resident. Retried the same source after the previous residency expired."
+  }
+}
