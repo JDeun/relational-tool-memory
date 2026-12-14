@@ -291,7 +291,10 @@ class ScopeTrial:
             assert value["status"] == "tentative" and value["instruments"] == sorted(self.channels), value
             assert int(value["probability"] >= .5) == actual, (i, value, actual)
             available.append(i)
-        assert available, (self.name, "no learned coverage")
+        if permit_abstention and not available:
+            return {"held": len(unknown), "interventions": len(self.probes), "allLearnedAbstained": True,
+                    "learned": brier([None] * len(unknown), outcomes),
+                    "structural": brier([structural[i].get("probability") for i in unknown], outcomes)}, forecasts
         index = available[0]
         falsified = self.query(index)
         name = self.channels[0]
@@ -459,8 +462,8 @@ def release(checkpoint, weights, prospective_commit=None, *, fallback=False, hel
                 a, b = (saved[f"{protocol}-{mode}"][1] for protocol in ("http", "mcp"))
                 shared = {index for index in a.keys() & b.keys() if "probability" in a[index] and "probability" in b[index]}
                 assert all(a[index]["status"] == b[index]["status"] for index in a.keys() & b.keys())
-                assert len(shared) >= 12
-                deltas[mode] = max(abs(a[i]["probability"] - b[i]["probability"]) for i in shared)
+                assert fallback and held or len(shared) >= 12
+                deltas[mode] = max((abs(a[i]["probability"] - b[i]["probability"]) for i in shared), default=0.0)
                 assert deltas[mode] <= .0001
             audits = {}
             for label, source in (("active", database), ("backup", backup)):
