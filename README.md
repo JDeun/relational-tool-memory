@@ -14,6 +14,7 @@ RTM은 도구 경험에서 관계를 학습하는 LLM 어댑터입니다. 개별
 | 도구 관계의 발견과 정정 | 최초 원장에 없던 조건을 32/36건에서 계측했습니다. 새 라이브러리·HTTP·MCP·Flask 평가에서는 24개 일화의 관계를 모두 확인했습니다. [발견 실험](research/results/rtm-autoresearch-189.json) · [도구 전이 결과](docs/README.md#연구-성과) |
 | 베이스 모델과의 비교 | 독립 ZIP·TAR 평가에서 같은 정보를 준 Qwen 및 DoRA 텍스트 비교 중 가장 좋은 방식보다 Brier가 0.00969~0.09742 낮았고, 입력 토큰은 38.89~42.42% 적었습니다. [동일 정보 비교](research/results/rtm-autoresearch-173.json) |
 | 실제 운영 기록과 배포 | 작업 도중 고정된 계산 단계를 계측한 뒤, 보류 CI 작업 26건의 평균절대오차가 단순 대조 99.96초에서 50.61~50.62초로 줄었습니다. 같은 관계를 직접 계산한 오차는 50.62초였습니다. Mac과 Linux ARM64에서 어댑터를 로드해 재시작·백업 복구를 확인했습니다. [운영 예측](research/results/rtm-autoresearch-194.json) · [서비스 검증](docs/rtm-service.md#릴리스-검증) |
+| 새 조건과 도구 스키마 | 처음 로그에 없던 수치 조건을 24/24 환경에서 찾았습니다. HTTP와 MCP의 신규 스키마에서 실제 요청을 실행하고, 승인된 측정 범위 안에서 예측을 검증했습니다. [발견과 스키마 경로](docs/schema-discovery.md) |
 
 ## 문서 읽는 순서
 
@@ -21,6 +22,7 @@ RTM은 도구 경험에서 관계를 학습하는 LLM 어댑터입니다. 개별
 | --- | --- |
 | 성과, 실패와 완료 범위 | [연구 성과와 문서 목록](docs/README.md) |
 | 학습 가능한 내부 쓰기와 기능 전이 | [모델 구조, 수식, 가중치 사용과 재현](docs/persistent-rtm.md) |
+| 관측에 없던 조건, API·MCP와 동시 요청 | [스키마 기반 가설 발견과 HTTP 예측](docs/schema-discovery.md) |
 | 관계 발견, 개입과 Qwen 내부 결합 | [자율 관계 기억 구조도](docs/autonomous-relation-memory.md#구조) · [관계 어댑터와 수학적 계약](docs/observed-relation-design.md) |
 | API, 컨테이너와 복구 | [RTM 서비스 1.0 운영 문서](docs/rtm-service.md) |
 | 최초 개념·설계·검증에서 현재까지 | [설계와 연구 기록의 읽는 순서](docs/README.md#설계와-연구-기록) |

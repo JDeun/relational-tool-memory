@@ -97,3 +97,5 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_instruction_function_language.
 [기본 가중치](../research/models/rtm-persistent-functional.safetensors)는 열 건의 지원 관측을 학습에 사용합니다. [관측량을 증강한 가중치](../research/models/rtm-persistent-sparse.safetensors)는 각 조건당 하나의 개입만 얻는 경우도 학습했습니다. 같은 PyTorch 구조와 Qwen 어댑터를 사용하며 가중치를 바꿀 경우 관측 스냅샷에서 상태를 새 버전으로 재생하는 절차가 필요합니다. [실험 207–217과 채택 판정](autoresearch-cycle-v1.md#학습형-내부-쓰기와-미경험-도구)
 
 자연어 설명에서 기능을 매핑하는 후보는 별도 통과 기준을 적용합니다. 외부 고객 트래픽이나 임의 API·MCP 스키마, 새로운 기능을 직접 발명하는 경우, 결과 유형을 여러 종류로 늘리는 경우에는 후속 검증이 필요합니다. [원래 설계와 증거의 추적](README.md#원래-구상과-현재-검증-범위) · [등록한 판정 기준](../research-history/autoresearch-program.md)
+
+[조건·스키마 구조 탐색](schema-discovery.md)은 승인된 수치 채널에서 새 비교를 생성해 같은 학습형 Qwen 어댑터로 읽는 후속 경로입니다.

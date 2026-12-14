@@ -57,3 +57,5 @@ class SchemaDiscoveryContract(unittest.TestCase):
             schema.measure(0, context={})
         with self.assertRaises(ValueError):
             ToolSchema({"$ref": "https://invalid.example/unsupported.json"})
+        literal = ToolSchema({"type": "object", "properties": {"$ref": {"type": "string"}}})
+        self.assertEqual(literal.measure({"$ref": "abc"}, context={}), {("length", "request", "$ref"): 3})

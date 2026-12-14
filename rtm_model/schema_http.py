@@ -2,6 +2,7 @@
 
 from collections import Counter
 from contextlib import asynccontextmanager
+import re
 from threading import Lock
 
 from jsonschema import ValidationError
@@ -16,6 +17,8 @@ from rtm_service.memory import identifier, shape, require
 
 
 def schema_app(cases, token, *, prewarm=True):
+    if not isinstance(token, bytes) or not re.fullmatch(rb"[A-Za-z0-9._~-]{32,256}", token):
+        raise ValueError("Expected a 32 to 256 character service token.")
     cases = dict(cases)
     for name, (schema, memory) in cases.items():
         identifier(name)

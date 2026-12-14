@@ -11,17 +11,25 @@ from referencing import Registry
 from .discovery import measurements
 
 
-def local_references(value):
-    if isinstance(value, dict):
-        for key, child in value.items():
-            if key in ("$ref", "$dynamicRef") and not (isinstance(child, str) and child.startswith("#")):
-                raise ValueError("Only document-local schema references are supported.")
-            if key == "$id" and not (isinstance(child, str) and child.startswith("#")):
-                raise ValueError("Schemas with a separate URI base are unsupported.")
-            local_references(child)
-    elif isinstance(value, list):
-        for child in value:
-            local_references(child)
+def local_references(schema):
+    if not isinstance(schema, dict):
+        return
+    for keyword in ("$ref", "$dynamicRef", "$id"):
+        if keyword in schema and not (isinstance(schema[keyword], str) and schema[keyword].startswith("#")):
+            raise ValueError("Only document-local schema references and identifiers are supported.")
+    for keyword in ("items", "contains", "additionalProperties", "unevaluatedProperties", "unevaluatedItems",
+                    "propertyNames", "not", "if", "then", "else"):
+        local_references(schema.get(keyword))
+    for keyword in ("prefixItems", "allOf", "anyOf", "oneOf"):
+        children = schema.get(keyword)
+        if isinstance(children, list):
+            for child in children:
+                local_references(child)
+    for keyword in ("$defs", "properties", "patternProperties", "dependentSchemas"):
+        children = schema.get(keyword)
+        if isinstance(children, dict):
+            for child in children.values():
+                local_references(child)
 
 
 def pointer(document, ref):
@@ -53,6 +61,8 @@ class ToolSchema:
         if not isinstance(schema, dict):
             return cls(schema)
         components = document.get("components", {}).get("schemas", {})
+        for component in components.values():
+            local_references(component)
         return cls({**schema, "components": {"schemas": components}}) if components else cls(schema)
 
     @classmethod

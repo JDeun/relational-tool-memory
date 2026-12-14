@@ -2506,3 +2506,17 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 215의 모델 단독 Brier는 0.00000949였다. 내부 주입은 동결 Qwen의 예측 경로와의 결합을 확인하며, 이진 전용 점수에서는 신경 기억 단독이 더 정확했다. 실제 환경에 보이는 도구 정책을 추론하기 위한 제한된 시험이며, 새로운 가설 문법을 임의로 발명하는 기능은 여기서 측정하지 않았다.
 
 211의 짝지은 환경별 점수로 사후 확인했을 때, 관계 쓰기의 Brier는 96개 환경 모두에서 개별 쓰기보다 낮았다. 개선 폭 평균은 0.04939였고 환경을 단위로 5,000회 복원 추출한 95% 구간은 0.04633–0.05257이었다. 구간은 이 실험 분포 내에서의 재표집 결과다. [환경별 원시 점수](../research/results/rtm-autoresearch-211.json)
+
+## 새 원시 조건과 스키마 기반 발견
+
+| 실행 | 결과 | 판정 |
+| --- | --- | --- |
+| [218](../research/results/rtm-autoresearch-218.json) | SQLite 24/24 환경, 환경당 개입 한 번. 미접촉 실제 입력 1,056건에서 Brier 0.25 → 0.0. 정책 채널을 볼 수 없던 대조는 보류했다. | 채택 |
+| [219](../research/results/rtm-autoresearch-219.json) | OpenAPI·MCP에서 각 개입 한 번, 미접촉 요청 각 44건의 Brier 0. 실제 연결 종료와 잘못된 요청을 결과 증거에서 제외했다. | 채택 |
+| [220](../research/results/rtm-autoresearch-220.json) | 실제 Qwen에서 30건 예측, 프로토콜별 Brier 0.00550 및 0.00531. 생존 및 동시 읽기 시험을 같은 프로세스에서 수행했다. | 채택 |
+| [221](../research/results/rtm-autoresearch-221.json) | 인증된 로컬 HTTP 요청 320건의 p95 4.52ms, 리비전 혼입 0, 디스크 재생 일치. 첫 요청은 4.03초였다. | 채택 |
+| [222](../research/results/rtm-autoresearch-222.json) | 새 결합 후보 24/24 환경에서 검증, 미접촉 입력 1,287건의 Brier 0.25 → 0.0. 승인 문법 밖의 다변수 원인은 보류했다. | 채택 |
+| [223](../research/results/rtm-autoresearch-223.json) | 새 실제 공개 CI 6건에서 RTM 20.96초, 직접 계산 20.96초, 최근 평균 54.50초. | 표본 기준 12건 미달 |
+| [224](../research/results/rtm-autoresearch-224.json) | 두 범위가 Qwen 순전파 한 번을 공유했다. HTTP 준비 4.12초, 준비 직후 첫 응답 5.52ms와 1.36ms. | 채택 |
+
+[설계와 재현](schema-discovery.md)과 [223 운영 기록의 출처](../research/results/rtm-autoresearch-223-evidence.json)를 남겼다. 218–222와 224는 승인된 실험 환경의 결과다. 223은 실험 194 이후의 공개 GitHub 작업 기록을 독립 시간 구간으로 재생했으며, 외부 고객 트래픽은 확보하지 못했다.
