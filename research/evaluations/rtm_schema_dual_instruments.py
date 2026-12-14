@@ -201,12 +201,15 @@ class ScopeTrial:
         self.probes = []
         self.actuals = {}
 
-    def execute_point(self, index):
-        row = self.rows[index]
+    def activate_point(self, index):
         if self.prepare is not None:
-            self.prepare(self.kind, row["profile"])
+            profile = self.rows[index]["profile"]
+            self.prepare(self.kind, profile)
             for channel, values in self.measured.items():
-                assert self.read_instrument(self.kind, channel)[row["profile"]] == values[index]
+                assert self.read_instrument(self.kind, channel)[profile] == values[index]
+
+    def execute_point(self, index):
+        self.activate_point(index)
         outcome = self.execute(self.payloads[index])
         self.actuals[index] = outcome
         return outcome
@@ -335,7 +338,10 @@ class ScopeTrial:
         index = available[0]
         falsified = self.query(index)
         name = self.channels[0]
-        falsified["measurements"][name] ^= 1
+        if self.prepare is None:
+            falsified["measurements"][name] ^= 1
+        else:
+            falsified["measurements"][name] = 2
         assert self.request("POST", "hypothesis-forecast", falsified)[1]["status"] == "abstained"
         alias = self.query(index)
         raw = (alias["payload"]["batch"] if self.nesting else alias["payload"]).copy()
@@ -386,6 +392,7 @@ class ProspectiveTrial:
         outcomes = []
         difference = 0.0
         for index in indices:
+            arm.activate_point(index)
             event_id = sha256(f"{arm.name}/{index}".encode()).hexdigest()
             attempt = {"event": event_id, "forecast": arm.query(index)}
             self.register.append({"scope": arm.name, "event": event_id,
