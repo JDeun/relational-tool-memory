@@ -1,0 +1,22 @@
+{
+  "run": 368,
+  "held": false,
+  "learnedFills": 20,
+  "preservedBaselineResponses": 91,
+  "roleIsolation": true,
+  "rollbackWithSameLedger": true,
+  "coverageGatePassed": true,
+  "approvedCustomerCases": 0,
+  "load": {
+    "requests": 60197,
+    "p95Ms": 9.864477906376123,
+    "p99Ms": 37.517692893743515,
+    "withdrawRestoreCycles": 100,
+    "tentativeResponses": 59802,
+    "abstentions": 395,
+    "revisionRacesAbstained": 256,
+    "timedFreshReceiptAndForecast": true,
+    "crossScopeErrors": 0,
+    "httpErrors": 0
+  }
+}

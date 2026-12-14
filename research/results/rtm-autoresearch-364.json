@@ -1,0 +1,42 @@
+{
+  "run": 364,
+  "decision": "do-not-promote",
+  "approvedCustomerCases": 0,
+  "separateHoldout": {
+    "commit": "34d587370b340b263fd721daa89e3261c239b221",
+    "results": {
+      "run": 364,
+      "held": true,
+      "learnedFills": 0,
+      "preservedBaselineResponses": 102,
+      "roleIsolation": true,
+      "rollbackWithSameLedger": true,
+      "coverageGatePassed": false,
+      "approvedCustomerCases": 0,
+      "load": null
+    }
+  },
+  "mixedLoadControl": {
+    "commit": "b8e32be734a87bb96d16a97c0d9c37384fbbf508",
+    "results": {
+      "run": 364,
+      "held": false,
+      "learnedFills": 20,
+      "preservedBaselineResponses": 91,
+      "roleIsolation": true,
+      "rollbackWithSameLedger": true,
+      "coverageGatePassed": true,
+      "approvedCustomerCases": 0,
+      "load": {
+        "requests": 110219,
+        "p95Ms": 7.073224987834692,
+        "p99Ms": 16.43295679241419,
+        "withdrawRestoreCycles": 87,
+        "tentativeResponses": 106244,
+        "abstentions": 3975,
+        "crossScopeErrors": 0,
+        "httpErrors": 0
+      }
+    }
+  }
+}

@@ -208,6 +208,76 @@ class LearnedInstrumentSelection(TestCase):
         self.assertEqual(restored.forecast_measurement(unseen, {"one": 1, "two": 0})[1], .1)
 
 
+class HypothesisForecastPilot(IsolatedAsyncioTestCase):
+    async def test_only_explicit_scope_uses_tentative_readout_with_viewer_token(self):
+        root = Path(self.enterContext(TemporaryDirectory()))
+        viewer, executor = b"v" * 32, b"e" * 32
+        schema = ToolSchema({"type": "object"})
+        raw = [{"kind": 0, "bad": 1, "override": 0}]
+        points = [schema.measure(payload, context={}) for payload in raw]
+        projection = RelationProjection.load({"capability": ["value", "request", "kind"],
+                                              "input": ["value", "request", "bad"],
+                                              "contexts": [["instrument", "*"], ["value", "request", "override"]]})
+        cases = {name: (schema, SchemaRTM(FakeReader(), schema.digest, points, scope=name,
+                                          instrumentation={"purpose": "check", "channels": {"one": "first", "two": "second"}},
+                                          relation_projection=projection,
+                                          hypothesis_prior={"one-context": .25, "conjunction": .50, "exclusive": .25},
+                                          request_identities=[request_identity(raw[0], {})]))
+                 for name in ("pilot", "other-pilot", "ordinary")}
+        journal = SchemaJournal(Ledger(root / "ledger.sqlite"), cases)
+        options = {"prewarm": False, "journal": journal, "executor_token": executor}
+        with self.assertRaisesRegex(ValueError, "approved hypothesis prior"):
+            schema_app(cases, viewer, hypothesis_fallback_scopes=("missing",), **options)
+        scopes = ("pilot", "other-pilot")
+        app = schema_app(cases, viewer, hypothesis_fallback_scopes=scopes, **options)
+        query = {"payload": raw[0], "context": {}, "schema_sha256": schema.digest}
+        headers = {"Authorization": "Bearer " + viewer.decode()}
+        writer = {"Authorization": "Bearer " + executor.decode()}
+        prefix = "/v2/schema-memories"
+        forecast = f"{prefix}/pilot/forecast"
+        issue = f"{prefix}/pilot/instrument-receipt"
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://local", headers=headers) as client:
+            self.assertEqual((await client.post(issue, json=query)).status_code, 401)
+            self.assertEqual((await client.post(f"{prefix}/pilot/hypothesis-forecast", json=query)).status_code, 401)
+            self.assertEqual((await client.post(f"{prefix}/ordinary/instrument-receipt", json=query, headers=writer)).status_code, 404)
+            with (patch.object(SchemaRTM, "forecast_measurement", return_value=(0, None)),
+                  patch.object(SchemaRTM, "hypothesis_forecast", return_value={"status": "tentative", "probability": .8}) as read,
+                  patch("rtm_model.schema_journal.time_ns", return_value=10_000_000_000) as clock):
+                issued = await client.post(issue, json=query, headers=writer)
+                self.assertEqual(issued.status_code, 200)
+                receipt = issued.json()
+                bound = {**query, "instrument_receipt": receipt}
+                predicted = await client.post(forecast, json=bound)
+                self.assertEqual(predicted.json(), {"status": "tentative", "revision": 0, "probability": .8})
+                negative = [(forecast, query), (forecast, {**bound, "measurements": {"one": 0}}),
+                            (forecast, {**bound, "context": {"batch": 1}}),
+                            (forecast, {**bound, "instrument_receipt": {**receipt, "sha256": "0" * 64}}),
+                            (f"{prefix}/other-pilot/forecast", bound), (f"{prefix}/ordinary/forecast", query)]
+                for endpoint, payload in negative:
+                    self.assertEqual((await client.post(endpoint, json=payload)).json(),
+                                     {"status": "abstained", "revision": 0})
+                self.assertEqual(read.call_count, 1)
+                restarted = SchemaJournal(Ledger(root / "ledger.sqlite"), cases)
+                restarted_app = schema_app(cases, viewer, **{**options, "journal": restarted}, hypothesis_fallback_scopes=scopes)
+                async with httpx.AsyncClient(transport=httpx.ASGITransport(app=restarted_app),
+                                             base_url="http://restart", headers=headers) as after:
+                    self.assertEqual((await after.post(forecast, json=bound)).json(),
+                                     {"status": "abstained", "revision": 0})
+                clock.return_value = receipt["expires_at_ms"] * 1_000_000
+                self.assertEqual((await client.post(forecast, json=bound)).json(),
+                                 {"status": "abstained", "revision": 0})
+                clock.return_value = 11_000_000_000
+                result = journal.append("pilot", {"event_id": "observed", "expected_revision": 0,
+                                                   "type": "observe", "source": "test", "schema_sha256": schema.digest,
+                                                   "point": 0, "rejected": 0})
+                self.assertEqual(result, (1, True))
+                self.assertEqual((await client.post(forecast, json=bound)).json(),
+                                 {"status": "abstained", "revision": 1})
+                self.assertEqual(read.call_count, 1)
+            self.assertEqual((await client.post(forecast, json=query)).json(),
+                             {"status": "predicted", "revision": 1, "probability": 0.1})
+
+
 class DecimalInstrumentRecovery(TestCase):
     def test_only_unit_matched_instrument_can_resolve_contradictory_decimal_rows(self):
         measure = ("decimal", "meter", "2", "request", "used")
