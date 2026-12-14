@@ -1,0 +1,199 @@
+{
+  "run": 418,
+  "accepted": true,
+  "scopes": [
+    {
+      "workload": "retain-evidence",
+      "extraEvents": 16,
+      "revision": 23,
+      "growthSeconds": 0.2733073588460684,
+      "revisionsOnlyMedianSeconds": 0.20777451805770397,
+      "anchoredMedianSeconds": 0.2077169232070446,
+      "pairedMedianDeltaSeconds": -0.00032901298254728317,
+      "medianBudgetSeconds": 0.075,
+      "repeats": [
+        {
+          "revisionsOnlySeconds": 0.2091168058104813,
+          "anchoredSeconds": 0.2077169232070446
+        },
+        {
+          "revisionsOnlySeconds": 0.20783897209912539,
+          "anchoredSeconds": 0.2075099591165781
+        },
+        {
+          "revisionsOnlySeconds": 0.20749592315405607,
+          "anchoredSeconds": 0.20837582694366574
+        },
+        {
+          "revisionsOnlySeconds": 0.20746045000851154,
+          "anchoredSeconds": 0.2082035532221198
+        },
+        {
+          "revisionsOnlySeconds": 0.20777451805770397,
+          "anchoredSeconds": 0.20721271261572838
+        }
+      ]
+    },
+    {
+      "workload": "retain-evidence",
+      "extraEvents": 64,
+      "revision": 71,
+      "growthSeconds": 0.7705945102497935,
+      "revisionsOnlyMedianSeconds": 0.5187884853221476,
+      "anchoredMedianSeconds": 0.5194014199078083,
+      "pairedMedianDeltaSeconds": -0.0002204403281211853,
+      "medianBudgetSeconds": 0.075,
+      "repeats": [
+        {
+          "revisionsOnlySeconds": 0.5213621552102268,
+          "anchoredSeconds": 0.5197963793762028
+        },
+        {
+          "revisionsOnlySeconds": 0.518772603943944,
+          "anchoredSeconds": 0.5194014199078083
+        },
+        {
+          "revisionsOnlySeconds": 0.5187884853221476,
+          "anchoredSeconds": 0.5185680449940264
+        },
+        {
+          "revisionsOnlySeconds": 0.5187140200287104,
+          "anchoredSeconds": 0.5201758611947298
+        },
+        {
+          "revisionsOnlySeconds": 0.5192141043953598,
+          "anchoredSeconds": 0.5182061269879341
+        }
+      ]
+    },
+    {
+      "workload": "retain-evidence",
+      "extraEvents": 256,
+      "revision": 263,
+      "growthSeconds": 3.159569723997265,
+      "revisionsOnlyMedianSeconds": 1.8266389849595726,
+      "anchoredMedianSeconds": 1.8201964241452515,
+      "pairedMedianDeltaSeconds": -0.007981495000422001,
+      "medianBudgetSeconds": 0.18266389849595727,
+      "repeats": [
+        {
+          "revisionsOnlySeconds": 1.8266389849595726,
+          "anchoredSeconds": 1.8174462169408798
+        },
+        {
+          "revisionsOnlySeconds": 1.8193574608303607,
+          "anchoredSeconds": 1.8201964241452515
+        },
+        {
+          "revisionsOnlySeconds": 1.8208990558050573,
+          "anchoredSeconds": 1.8189394497312605
+        },
+        {
+          "revisionsOnlySeconds": 1.913987051229924,
+          "anchoredSeconds": 1.8202618891373277
+        },
+        {
+          "revisionsOnlySeconds": 1.8312957980670035,
+          "anchoredSeconds": 1.8233143030665815
+        }
+      ]
+    },
+    {
+      "workload": "rotate-evidence",
+      "extraEvents": 16,
+      "revision": 23,
+      "growthSeconds": 0.27828552993014455,
+      "revisionsOnlyMedianSeconds": 0.20719822589308023,
+      "anchoredMedianSeconds": 0.20722019206732512,
+      "pairedMedianDeltaSeconds": 3.744009882211685e-05,
+      "medianBudgetSeconds": 0.075,
+      "repeats": [
+        {
+          "revisionsOnlySeconds": 0.20875947317108512,
+          "anchoredSeconds": 0.20750807411968708
+        },
+        {
+          "revisionsOnlySeconds": 0.2075993400067091,
+          "anchoredSeconds": 0.20718672266229987
+        },
+        {
+          "revisionsOnlySeconds": 0.20719822589308023,
+          "anchoredSeconds": 0.2073643389157951
+        },
+        {
+          "revisionsOnlySeconds": 0.207182751968503,
+          "anchoredSeconds": 0.20722019206732512
+        },
+        {
+          "revisionsOnlySeconds": 0.20701658818870783,
+          "anchoredSeconds": 0.20711377309635282
+        }
+      ]
+    },
+    {
+      "workload": "rotate-evidence",
+      "extraEvents": 64,
+      "revision": 71,
+      "growthSeconds": 0.7688118368387222,
+      "revisionsOnlyMedianSeconds": 0.5142009658738971,
+      "anchoredMedianSeconds": 0.5150004881434143,
+      "pairedMedianDeltaSeconds": 0.0004378343001008034,
+      "medianBudgetSeconds": 0.075,
+      "repeats": [
+        {
+          "revisionsOnlySeconds": 0.5155216879211366,
+          "anchoredSeconds": 0.5147818960249424
+        },
+        {
+          "revisionsOnlySeconds": 0.5134842139668763,
+          "anchoredSeconds": 0.5139220482669771
+        },
+        {
+          "revisionsOnlySeconds": 0.5153749119490385,
+          "anchoredSeconds": 0.5150004881434143
+        },
+        {
+          "revisionsOnlySeconds": 0.5139463939704001,
+          "anchoredSeconds": 0.516640221234411
+        },
+        {
+          "revisionsOnlySeconds": 0.5142009658738971,
+          "anchoredSeconds": 0.5154505879618227
+        }
+      ]
+    },
+    {
+      "workload": "rotate-evidence",
+      "extraEvents": 256,
+      "revision": 263,
+      "growthSeconds": 3.0552541282959282,
+      "revisionsOnlyMedianSeconds": 1.7427364722825587,
+      "anchoredMedianSeconds": 1.7454091147519648,
+      "pairedMedianDeltaSeconds": 0.00266891997307539,
+      "medianBudgetSeconds": 0.1742736472282559,
+      "repeats": [
+        {
+          "revisionsOnlySeconds": 1.7456098129041493,
+          "anchoredSeconds": 1.7444307878613472
+        },
+        {
+          "revisionsOnlySeconds": 1.742589794099331,
+          "anchoredSeconds": 1.7412536502815783
+        },
+        {
+          "revisionsOnlySeconds": 1.7427364722825587,
+          "anchoredSeconds": 1.7456268351525068
+        },
+        {
+          "revisionsOnlySeconds": 1.7451859950087965,
+          "anchoredSeconds": 1.7478549149818718
+        },
+        {
+          "revisionsOnlySeconds": 1.742188265081495,
+          "anchoredSeconds": 1.7454091147519648
+        }
+      ]
+    }
+  ],
+  "approvedCustomerCases": 0
+}

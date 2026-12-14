@@ -35,10 +35,6 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/r
   --weights research/models/rtm-persistent-sparse.safetensors
 ```
 
-## 실행 418 사전 등록 · 이력 해시의 감사 비용
-
-같은 GB10 시험 백업에서 시작해 실제 원장 API로 16, 64, 256개의 추가 사건을 기록한다. 한 경로에서는 기록을 유지하고 다른 경로에서는 관측과 철회를 번갈아 활성 근거의 수를 일정하게 둔다. 추가 관측의 내용은 원래 백업의 동일 관측을 재생하며 고객 자료를 사용하지 않는다. 각 시점의 같은 원장 파일에서 기존 감사와 이력 해시를 계산하는 감사를 교대 순서로 각각 다섯 번 실행한다. 두 결과의 리비전과 해시 계산의 반복 일치를 강제한다. 전체 감사 중앙값이 30초 이하이며 이력 계산을 추가한 짝별 차이의 중앙값이 기존 중앙값의 10% 또는 75ms 중 큰 값 이하일 때 채택한다. 모델 로드, 파일 전송, 사고 조치의 시간은 이 측정과 별도로 둔다.
-
 ## 실행 417 사전 등록 · 리비전이 같은 두 백업 구분
 
 GB10의 실제 OpenAPI·MCP 원장 백업 두 개에서 승인된 복구 원장과 유효한 분기 원장을 만든다. 분기 원장은 두 경로에서 동일한 이전 원장을 이어받지만 OpenAPI의 특정 사건에서 갈라진다. 그 뒤 같은 내용의 사건을 양쪽 원장에 넣어 리비전과 마지막 사건 해시를 일치시킨다. 기존 기동 검증이 두 경로를 모두 승인하는지 확인한다. 두 원장은 모두 독립 재생 감사에 통과해야 하며, 같은 요청에 대한 예측에서 차이가 확인되어야 한다.
@@ -54,6 +50,23 @@ GB10에서 실제 시험 백업으로 만든 두 원장은 재생 감사에 모�
 ```sh
 PYTHONPATH="$PWD:$PWD/research/runtime" \
   python research/evaluations/rtm_recovery_prefix_replay.py candidate \
+  --evidence "$source_evidence_path" --checkpoint "$rtm_checkpoint" \
+  --weights research/models/rtm-persistent-sparse.safetensors
+```
+
+## 실행 418 사전 등록 · 이력 해시의 감사 비용
+
+같은 GB10 시험 백업에서 시작해 실제 원장 API로 16, 64, 256개의 추가 사건을 기록한다. 한 경로에서는 기록을 유지하고 다른 경로에서는 관측과 철회를 번갈아 활성 근거의 수를 일정하게 둔다. 추가 관측의 내용은 원래 백업의 동일 관측을 재생하며 고객 자료를 사용하지 않는다. 각 시점의 같은 원장 파일에서 기존 감사와 이력 해시를 계산하는 감사를 교대 순서로 각각 다섯 번 실행한다. 두 결과의 리비전과 해시 계산의 반복 일치를 강제한다. 전체 감사 중앙값이 30초 이하이며 이력 계산을 추가한 짝별 차이의 중앙값이 기존 중앙값의 10% 또는 75ms 중 큰 값 이하일 때 채택한다. 모델 로드, 파일 전송, 사고 조치의 시간은 이 측정과 별도로 둔다.
+
+### 실행 418 결과
+
+GB10에서 두 기록 방식과 세 가지 추가 사건 규모를 대조했다. 여섯 조건에서 기존 감사와 리비전이 일치했고, 이력 해시는 반복 계산마다 같았다. 추가 사건 256개에서 이력 검사를 포함한 감사 중앙값은 근거 유지 1.820초, 관측·철회 반복 1.745초였다. 여섯 조건 중 이력 검사로 늘어난 짝별 차이 중앙값의 최댓값은 2.67ms였다. 측정값은 등록한 감사 시간 기준을 충족했다. [실행 418](../research/results/rtm-autoresearch-418.json)
+
+실행 코드는 `3658582024d91015064d830161b6c5345ae9854c`이며 결과 SHA-256은 `2fed96f74c76774d80eb55311f64011549914ca5b9931bee1173608cda234bfa`이다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/research/runtime" \
+  python research/evaluations/rtm_recovery_prefix_cost.py \
   --evidence "$source_evidence_path" --checkpoint "$rtm_checkpoint" \
   --weights research/models/rtm-persistent-sparse.safetensors
 ```
