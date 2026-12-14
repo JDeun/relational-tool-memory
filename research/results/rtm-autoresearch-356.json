@@ -1,0 +1,192 @@
+{
+  "run": 356,
+  "decision": "keep",
+  "transports": {
+    "openapi": [
+      {
+        "mode": "orthogonal",
+        "relabel": false,
+        "targetAxis": 0,
+        "selected": "sensor-1",
+        "expected": "sensor-1",
+        "interventions": 4,
+        "measurements": 2
+      },
+      {
+        "mode": "orthogonal",
+        "relabel": false,
+        "targetAxis": 1,
+        "selected": "sensor-2",
+        "expected": "sensor-2",
+        "interventions": 4,
+        "measurements": 2
+      },
+      {
+        "mode": "orthogonal",
+        "relabel": true,
+        "targetAxis": 0,
+        "selected": "sensor-2",
+        "expected": "sensor-2",
+        "interventions": 4,
+        "measurements": 2
+      },
+      {
+        "mode": "orthogonal",
+        "relabel": true,
+        "targetAxis": 1,
+        "selected": "sensor-1",
+        "expected": "sensor-1",
+        "interventions": 4,
+        "measurements": 2
+      },
+      {
+        "mode": "correlated",
+        "relabel": false,
+        "targetAxis": 0,
+        "selected": null,
+        "expected": null,
+        "interventions": 2,
+        "measurements": 2
+      },
+      {
+        "mode": "correlated",
+        "relabel": false,
+        "targetAxis": 1,
+        "selected": null,
+        "expected": null,
+        "interventions": 2,
+        "measurements": 2
+      },
+      {
+        "mode": "correlated",
+        "relabel": true,
+        "targetAxis": 0,
+        "selected": null,
+        "expected": null,
+        "interventions": 2,
+        "measurements": 2
+      },
+      {
+        "mode": "correlated",
+        "relabel": true,
+        "targetAxis": 1,
+        "selected": null,
+        "expected": null,
+        "interventions": 2,
+        "measurements": 2
+      },
+      {
+        "mode": "mixed",
+        "relabel": false,
+        "targetAxis": 0,
+        "selected": null,
+        "expected": null,
+        "interventions": 4,
+        "measurements": 2
+      },
+      {
+        "mode": "mixed",
+        "relabel": true,
+        "targetAxis": 0,
+        "selected": null,
+        "expected": null,
+        "interventions": 4,
+        "measurements": 2
+      }
+    ],
+    "mcp": [
+      {
+        "mode": "orthogonal",
+        "relabel": false,
+        "targetAxis": 0,
+        "selected": "sensor-1",
+        "expected": "sensor-1",
+        "interventions": 4,
+        "measurements": 2
+      },
+      {
+        "mode": "orthogonal",
+        "relabel": false,
+        "targetAxis": 1,
+        "selected": "sensor-2",
+        "expected": "sensor-2",
+        "interventions": 4,
+        "measurements": 2
+      },
+      {
+        "mode": "orthogonal",
+        "relabel": true,
+        "targetAxis": 0,
+        "selected": "sensor-2",
+        "expected": "sensor-2",
+        "interventions": 4,
+        "measurements": 2
+      },
+      {
+        "mode": "orthogonal",
+        "relabel": true,
+        "targetAxis": 1,
+        "selected": "sensor-1",
+        "expected": "sensor-1",
+        "interventions": 4,
+        "measurements": 2
+      },
+      {
+        "mode": "correlated",
+        "relabel": false,
+        "targetAxis": 0,
+        "selected": null,
+        "expected": null,
+        "interventions": 2,
+        "measurements": 2
+      },
+      {
+        "mode": "correlated",
+        "relabel": false,
+        "targetAxis": 1,
+        "selected": null,
+        "expected": null,
+        "interventions": 2,
+        "measurements": 2
+      },
+      {
+        "mode": "correlated",
+        "relabel": true,
+        "targetAxis": 0,
+        "selected": null,
+        "expected": null,
+        "interventions": 2,
+        "measurements": 2
+      },
+      {
+        "mode": "correlated",
+        "relabel": true,
+        "targetAxis": 1,
+        "selected": null,
+        "expected": null,
+        "interventions": 2,
+        "measurements": 2
+      },
+      {
+        "mode": "mixed",
+        "relabel": false,
+        "targetAxis": 0,
+        "selected": null,
+        "expected": null,
+        "interventions": 4,
+        "measurements": 2
+      },
+      {
+        "mode": "mixed",
+        "relabel": true,
+        "targetAxis": 0,
+        "selected": null,
+        "expected": null,
+        "interventions": 4,
+        "measurements": 2
+      }
+    ]
+  },
+  "actualInterventions": 64,
+  "approvedCustomerCases": 0
+}
