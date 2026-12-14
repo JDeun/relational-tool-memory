@@ -1,0 +1,48 @@
+{
+  "run": 413,
+  "accepted": true,
+  "scopes": {
+    "http": {
+      "beforeCorrect": 4,
+      "afterCorrect": 4,
+      "beforeOutcomes": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "afterOutcomes": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "beforeInterventions": 4,
+      "afterInterventions": 4,
+      "unregisteredAbstentions": 4,
+      "inFlightBlocked": true
+    },
+    "mcp": {
+      "beforeCorrect": 4,
+      "afterCorrect": 4,
+      "beforeOutcomes": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "afterOutcomes": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "beforeInterventions": 5,
+      "afterInterventions": 5,
+      "unregisteredAbstentions": 4,
+      "inFlightBlocked": true
+    }
+  },
+  "restoredForecasts": 8,
+  "approvedCustomerCases": 0
+}

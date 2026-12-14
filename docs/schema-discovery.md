@@ -86,6 +86,8 @@ application = schema_app({"preview": (schema, memory)}, bearer_token_bytes)
 
 필드를 생략하거나 `null`을 명시하면 해당 길이는 수치 비교에 참여하지 않습니다. 값이 있다면 인코딩할 수 있는 문자열이어야 하며 빈 문자열의 길이는 0입니다. NFC는 계측에 사용합니다. 실행기는 원문을 공급자 도구에 전달합니다. 스키마 해시는 선택한 경로와 런타임의 유니코드 데이터 버전을 포함하므로 같은 범위를 재현하는 노드는 동일한 데이터 버전을 사용합니다. [실제 도구 검증](../research-history/unicode-text-limit-autoresearch.md)
 
+GB10에서 네 길이 중 하나만 다른 원문 쌍 32개로 실제 제약을 검증했습니다. 별도 시험에서는 한도와 스키마를 유지한 채 OpenAPI와 MCP의 길이 단위를 변경했습니다. 버전이 바뀐 동안 이전 판단에 근거한 실행 두 건을 공급자 시험 어댑터가 막았으며, 새 근거로 학습한 예측은 강제 종료 뒤 동일하게 복원됐습니다. [분리 비교 412](../research/results/rtm-autoresearch-412.json) · [정책 전환 413](../research/results/rtm-autoresearch-413.json)
+
 GB10에서 OpenAPI·SQLite와 MCP·JSON Schema의 네 제약을 검증했습니다. RTM은 처음 관측에 없던 한계를 읽고 실제 개입으로 길이 가설을 좁혔습니다. 도구마다 미사용 요청 24건씩 총 96건을 맞혔으며, 강제 재기동 뒤 192개 예측을 재현했습니다. [GB10 조건 발견과 복원](../research/results/rtm-autoresearch-411.json)
 
 ### 선택 필드의 생략과 null

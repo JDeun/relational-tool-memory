@@ -27,3 +27,51 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
 ```
 
 실행 410은 체크포인트와 가중치 인자를 생략한다.
+
+## 실행 412 사전 등록
+
+각 도구가 사용하는 길이 하나만 상한 7을 가로질러 달라지는 원문 쌍을 만든다. 나머지 세 길이와 읽기 계측값은 두 입력에서 같고, 실행 411에서 승인하거나 채점한 원문을 제외한다. 각 표현에서 고정 순서로 여덟 쌍을 선택한다. 실제 공급자에게 두 입력을 보내 허용·거절 한 건씩을 확인한다. 별도 원장에서는 실행 411과 같은 승인 격자에서만 학습하고, 위 쌍의 각 결과를 나중에 실행해 비교한다. 각 도구에서 16건 모두 정확히 예측하고 기존 코드 포인트 전용 대조보다 평균 Brier가 낮아야 한다. 같은 배포 이미지에서 근거 충돌 철회 및 강제 종료 뒤 예측 128개와 여덟 원장을 확인한다.
+
+### 실행 412 결과
+
+네 표현에서 각각 여덟 쌍을 독립 공급자에 먼저 실행해 한 입력은 허용하고 다른 입력은 거절하는 것을 확인했다. 쌍마다 나머지 세 길이와 읽기 계측값은 정확히 같았다. 해당 쌍을 학습에 쓰지 않은 RTM은 실제 도구 결과 64건을 모두 맞혔다. 코드 포인트 전용 대조는 코드 포인트 제약의 16건을 맞혔고 나머지 48건을 보류했다. 범위를 균등 가중한 Brier는 0.18345 낮았다. 근거 충돌 철회 뒤 예측을 복원했고 강제 종료 후 응답 128개와 원장 여덟 개를 대조했다. 승인 고객 표본은 0건이다. [실행 412](../research/results/rtm-autoresearch-412.json)
+
+GB10에서 소스 `acf4cde8e6bcac262c8a6235bd9c91f28687a1e9`의 제품 경로를 Linux ARM64 이미지에 넣었다. 컨테이너는 UID 10001, 읽기 전용 루트, 외부 네트워크 및 Linux capability 없이 실행했다. 원장 파일은 SQLite 3.51.3 WAL을 썼다. 이미지 식별자와 원본 출력의 SHA-256은 결과에 기록했으며 보존한 결과 파일의 SHA-256은 `d23ce9a0abcac6684c33986a1863d8b659c68918dbb8b1e980da84427b540f71`이다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_unicode_contrasts.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```
+
+## 실행 413 사전 등록
+
+상한 7과 도구 스키마를 유지한 상태에서 OpenAPI 제약을 원문 UTF-8에서 NFC UTF-8로, MCP 제약을 코드 포인트에서 UTF-16 유닛으로 바꾼다. 공급자 시험 어댑터가 정책 버전을 하나씩 전진시키고 그 버전에서 실제 OpenAPI·MCP를 호출한다. RTM은 새 버전 등록 전에는 판독을 전부 보류해야 하고, 예측한 뒤 정책이 바뀐 예전 시도는 공급자 어댑터가 실제 도구를 부르기 전에 차단해야 한다. 이전·이후의 미사용 원문 여덟 개씩을 맞히며, 두 전환 각각에서 동일한 입력 하나의 실제 결과와 예측이 반전되는지 확인한다. 새 근거로 학습한 확률은 서비스 강제 종료 뒤 다시 읽을 수 있어야 한다. 이 시험은 수치 한계가 같은 상태에서도 결과를 결정하는 길이의 종류가 바뀌는 경우를 다룬다.
+
+### 실행 413 결과
+
+GB10에서 OpenAPI와 MCP의 길이 정책을 각각 한 차례 바꿨다. OpenAPI는 동일한 분해 문자열을 거절하다 허용했고, MCP는 동일한 보조 평면 문자가 포함된 문자열을 허용하다 거절했다. RTM은 새 정책 버전을 원장에 등록하기 전 8건의 예측을 모두 보류했다. 전환 직전에 예측을 받은 두 시도는 시험 공급자 어댑터가 실제 호출 전에 차단했다. 새 버전에서 승인된 개입으로 다시 학습해 전환 전후 16건을 모두 맞혔다. 강제 종료 뒤 새 정책의 확률 8건이 일치했다. 시험 어댑터는 버전 확인과 실제 OpenAPI 또는 MCP 호출을 묶었으며, 현장 도입 시 각 공급자도 이 계약을 제공해야 한다. [실행 413](../research/results/rtm-autoresearch-413.json)
+
+실행한 코드는 `2478342adb4dc32dd70d1087b0f7583d6cf8810b`이며 결과 SHA-256은 `4b8adb6203c41e5e031ef1ea989c2d6319fd122f20cab9c9974488d133a08a66`이다. 승인 고객 표본은 0건이다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_unicode_policy_epoch.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```
+
+## 실행 414 사전 등록
+
+실행 411과 412의 보류 입력 160건을 동일 관측 대조로 재생한다. 단순 대조는 RTM이 실제로 확보한 초기 관측, 공급자 한도 계측값, 개입 결과를 그대로 받는다. 네 길이 모두에 대해 길이와 한도를 직접 비교하고 관측으로 반증된 규칙만 제거한다. 남은 규칙이 모두 같은 판정을 내리면 확률 0 또는 1을 반환하고, 규칙이 없거나 판정이 갈리면 보류한다. 정답을 공급자에 요청하기 전에 양쪽 예측을 확정한다. RTM의 추가 예측 효과는 잘못된 확정 예측이 없고, 각 도구에서 대조 이상의 정답 수를 얻으면서, 범위 균등 가중 Brier가 더 낮을 때 채택한다. 고정된 단순 관계에서 개입 후의 판독과 정보 획득을 구분하는 시험이다.
+
+### 실행 414 결과
+
+RTM과 동일 관측 대조가 모두 160건을 맞혔다. 대조는 각 도구에서 실제 제약에 해당하는 길이만 남겼다. Brier는 RTM 0.00534, 단순 대조 0으로 사전 등록한 학습형 추가 이득 기준에 미달했다. 따라서 이 과제를 학습형 판독의 우위 근거에서 제외한다. 계측과 개입 결과는 RTM 경로가 수집했고 대조는 이를 그대로 받았으므로, 같은 시험은 대조가 동일한 계측과 개입을 스스로 선택할 수 있는지 평가하지 않았다. [실행 414](../research/results/rtm-autoresearch-414.json)
+
+GB10에서 실행한 코드는 `bb01e1fdbadfad63bcd4c8ec3dfb21b5a28d26b4`이고, 결과 SHA-256은 `16cf2b13761a3dc58fee2d1308b8b56f452e74ead6405863101a70e5e4bd469e`이다. 승인 고객 표본은 0건이다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_unicode_matched_threshold.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```
