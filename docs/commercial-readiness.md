@@ -165,6 +165,8 @@ python -m rtm_service audit-schema \
 
 같은 리비전에서 갈라진 백업을 구별하려면 `audit-schema --with-prefixes`에서 내보낸 이력 해시를 신뢰 경로로 전달해 같은 시작 옵션에 사용합니다. GB10에서 두 원장의 리비전과 마지막 사건 해시를 같게 둔 실제 복구 시험을 수행했습니다. 새 기동 검사는 승인 시점 전 이력이 다른 원장을 HTTP 시작 전에 거부하고, 승인 이력을 보존한 정상 후속 원장을 다시 열었습니다. [복구 명령](rtm-service.md#백업과-복구) · [이력 분기 시험 417](../research/results/rtm-autoresearch-417.json)
 
+GB10과 Mac의 Linux ARM64 배포 이미지에서 분기 원장이 기동 전에 차단됐고, 정상 원장의 리비전과 복구 확률이 두 환경에서 일치했습니다. 추가 사건 256개가 있는 GB10 원장에서 이력 검사를 포함한 감사 중앙값은 약 1.75∼1.82초였습니다. [두 장비 재현](../research/results/rtm-autoresearch-417-cross-host.json) · [감사 시간 418](../research/results/rtm-autoresearch-418.json)
+
 ## 현재 증거
 
 | 검증 | 결과 |

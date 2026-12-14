@@ -47,9 +47,28 @@ GB10에서 실제 시험 백업으로 만든 두 원장은 재생 감사에 모�
 
 기존 시작 조건의 검증 코드는 `de73b241e2041988bfa32f6310fa2f67212e67ff`이며 새 시작 조건과 실제 CLI의 검증 코드는 `c7fd2125e783a1be25c3c969cc35cca8e156629b`이다. 이전 실행 304에서 수집한 두 GB10 백업과 원문 판정은 원본 증거 경로를 그대로 사용했다. 로컬 컨테이너에서 다른 체크포인트의 토크나이저를 사용한 첫 시도는 체크포인트 바인딩에서 차단됐다. 첫 원격 시도는 서비스 패키지 경로 누락으로 종료됐고 고정 런타임 경로를 지정해 다시 실행했다. 승인 고객 표본은 0건이다.
 
+Mac의 Linux ARM64 컨테이너에서 동일한 고정 체크포인트를 사용한 첫 재시도는 검증 프로그램과 제품 CLI가 모델을 동시에 올린 뒤 종료 코드 137로 끝났다. 검증 프로그램에서 모델을 내린 뒤 두 CLI 검사를 순서대로 실행하도록 바꿨다. 코드 `a291510b46c77e796e101518d643cb75291d3d18`로 GB10과 Mac을 반복하자 두 원본 출력이 바이트 단위로 일치했다. 두 환경 모두 분기 원장의 HTTP 시작을 막고 정상 리비전 10 및 같은 예측 확률을 복원했다. [두 장비 재현](../research/results/rtm-autoresearch-417-cross-host.json)
+
 ```sh
 PYTHONPATH="$PWD:$PWD/research/runtime" \
   python research/evaluations/rtm_recovery_prefix_replay.py candidate \
+  --evidence "$source_evidence_path" --checkpoint "$rtm_checkpoint" \
+  --weights research/models/rtm-persistent-sparse.safetensors
+```
+
+## 실행 418 사전 등록 · 이력 해시의 감사 비용
+
+같은 GB10 시험 백업에서 시작해 실제 원장 API로 16, 64, 256개의 추가 사건을 기록한다. 한 경로에서는 기록을 유지하고 다른 경로에서는 관측과 철회를 번갈아 활성 근거의 수를 일정하게 둔다. 추가 관측의 내용은 원래 백업의 동일 관측을 재생하며 고객 자료를 사용하지 않는다. 각 시점의 같은 원장 파일에서 기존 감사와 이력 해시를 계산하는 감사를 교대 순서로 각각 다섯 번 실행한다. 두 결과의 리비전과 해시 계산의 반복 일치를 강제한다. 전체 감사 중앙값이 30초 이하이며 이력 계산을 추가한 짝별 차이의 중앙값이 기존 중앙값의 10% 또는 75ms 중 큰 값 이하일 때 채택한다. 모델 로드, 파일 전송, 사고 조치의 시간은 이 측정과 별도로 둔다.
+
+### 실행 418 결과
+
+GB10에서 두 기록 방식과 세 가지 추가 사건 규모를 대조했다. 여섯 조건에서 기존 감사와 리비전이 일치했고, 이력 해시는 반복 계산마다 같았다. 추가 사건 256개에서 이력 검사를 포함한 감사 중앙값은 근거 유지 1.820초, 관측·철회 반복 1.745초였다. 여섯 조건 중 이력 검사로 늘어난 짝별 차이 중앙값의 최댓값은 2.67ms였다. 측정값은 등록한 감사 시간 기준을 충족했다. [실행 418](../research/results/rtm-autoresearch-418.json)
+
+실행 코드는 `3658582024d91015064d830161b6c5345ae9854c`이며 결과 SHA-256은 `2fed96f74c76774d80eb55311f64011549914ca5b9931bee1173608cda234bfa`이다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/research/runtime" \
+  python research/evaluations/rtm_recovery_prefix_cost.py \
   --evidence "$source_evidence_path" --checkpoint "$rtm_checkpoint" \
   --weights research/models/rtm-persistent-sparse.safetensors
 ```

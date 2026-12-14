@@ -1,0 +1,35 @@
+{
+  "run": 417,
+  "stage": "candidate",
+  "validAudits": {
+    "openapi": 9,
+    "mcp": 7
+  },
+  "sameFinalEventSha256": "ada92d8eb1c910d8836f1c24c9942c77ad114134a1021db6204212b1041c1bcc",
+  "legacyAdmittedBoth": true,
+  "originalForecast": null,
+  "divergentForecast": 0.929747272139683,
+  "checkpoint": {
+    "openapi": {
+      "revision": 9,
+      "prefix_sha256": "dd03fc1c8263e2286c6b2b47acc1ba5635a3d3954132e6abd071824a8c77bbbb"
+    },
+    "mcp": {
+      "revision": 7,
+      "prefix_sha256": "cfee327a16ef76ba6a5df381e9b39ebe52f93ce747081f30a95ff52f567e2389"
+    }
+  },
+  "legitimateContinuationRevision": 10,
+  "restoredForecast": 0.929747272139683,
+  "forkRejectedBeforeListener": true,
+  "approvedCustomerCases": 0,
+  "codeCommit": "a291510b46c77e796e101518d643cb75291d3d18",
+  "rawResultSha256": "b5db20db202599ac07a5b1186473992503dd2a607675c8e20fca60cecc82612d",
+  "identicalOutputHosts": [
+    "NVIDIA GB10 Linux ARM64",
+    "Mac Linux ARM64 container"
+  ],
+  "standbyImage": "sha256:7bfe922bd09d646dd6e80c8fbe98aefbfa69c6ba1154604db8a0e5d95df111ee",
+  "standbySqlite": "3.51.3",
+  "standbyUnicode": "15.0.0"
+}

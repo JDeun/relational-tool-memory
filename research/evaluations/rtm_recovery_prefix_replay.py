@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import closing
+import gc
 from hashlib import file_digest
 import json
 from pathlib import Path
@@ -85,10 +86,11 @@ def forbid_listener(root, base, divergent, checkpoint):
     assert "Uvicorn running" not in result.stderr
 
 
-def anchored_paths(root, accepted, divergent, cases, manifest, shared, witness, args):
-    base = ("--schema-manifest", manifest, "--checkpoint", args.checkpoint, "--memory-weights", args.weights)
-    command = (sys.executable, "-m", "rtm_service", "audit-schema", "--db", accepted, *base, "--with-prefixes")
-    export = json.loads(subprocess.check_output(command, timeout=180))
+def anchored_paths(root, accepted, divergent, cases, shared, witness):
+    reference = open_schema_journal(accepted, cases, None)
+    _, export = reference.audit(prefix_revisions={})
+    unmodified = root / "acknowledged.sqlite3"
+    reference.ledger.backup(unmodified)
     checkpoint = root / "anchored.json"
     checkpoint.write_text(json.dumps(export))
     promoted = open_schema_journal(accepted, cases, checkpoint)
@@ -98,7 +100,6 @@ def anchored_paths(root, accepted, divergent, cases, manifest, shared, witness, 
         assert "prefix" in str(exc) and SCOPE in str(exc), str(exc)
     else:
         raise AssertionError("A valid fork opened with a different approved prefix.")
-    forbid_listener(root, base, divergent, checkpoint)
     revision = export[SCOPE]["revision"]
     retraction = {key: value for key, value in shared.items() if key not in {"point", "rejected"}}
     assert promoted.append(SCOPE, {**retraction, "expected_revision": revision, "event_id": "recovery-retraction",
@@ -107,8 +108,8 @@ def anchored_paths(root, accepted, divergent, cases, manifest, shared, witness, 
     assert reopened.audit()[SCOPE] == revision+1
     restored_revision, probability = read_query(reopened, cases, witness)
     assert restored_revision == revision+1 and probability is not None
-    return {"checkpoint": export, "forkRejectedBeforeListener": True, "legitimateContinuationRevision": revision+1,
-            "restoredForecast": probability}
+    return unmodified, checkpoint, {"checkpoint": export, "legitimateContinuationRevision": revision+1,
+                                    "restoredForecast": probability}
 
 
 def main():
@@ -127,7 +128,15 @@ def main():
         root = Path(directory)
         accepted, fork, shared, result = legacy_paths(root, args.evidence, cases, witness)
         if args.stage == "candidate":
-            result.update(anchored_paths(root, accepted, fork, cases, manifest, shared, witness, args))
+            unmodified, checkpoint, verified = anchored_paths(root, accepted, fork, cases, shared, witness)
+            # Free the resident reader before invoking the two real CLI processes in sequence.
+            del cases
+            gc.collect()
+            base = ("--schema-manifest", manifest, "--checkpoint", args.checkpoint, "--memory-weights", args.weights)
+            command = (sys.executable, "-m", "rtm_service", "audit-schema", "--db", unmodified, *base, "--with-prefixes")
+            assert json.loads(subprocess.check_output(command, timeout=180)) == verified["checkpoint"]
+            forbid_listener(root, base, fork, checkpoint)
+            result.update(verified, forkRejectedBeforeListener=True)
     print(json.dumps({"run": 417, "stage": args.stage, **result, "approvedCustomerCases": 0}, indent=2))
 
 
