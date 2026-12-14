@@ -1,0 +1,83 @@
+{
+  "run": 272,
+  "decision": "keep",
+  "seconds": 315.6329270415008,
+  "image": "sha256:09329be27d0fd2a6ef5974e0df7f8569e7d67af8b1ddf16251f6e6f0a907f4fd",
+  "device": "linux/arm64",
+  "startup_seconds": 45.76855920813978,
+  "recovery_seconds": 57.88311341777444,
+  "audit_exact": true,
+  "stale_plan_rejected": true,
+  "mean_brier": 0.029779333775438985,
+  "scopes": [
+    {
+      "scope": "changed-0",
+      "epoch": 1,
+      "phase": "active",
+      "acquired": [
+        "quota"
+      ],
+      "wrong_context_rejected": 0,
+      "heldout": {
+        "brier": 0.05413524235451373,
+        "covered": 8,
+        "queries": 10
+      }
+    },
+    {
+      "scope": "changed-1",
+      "epoch": 1,
+      "phase": "active",
+      "acquired": [
+        "quota"
+      ],
+      "wrong_context_rejected": 1,
+      "heldout": {
+        "brier": 0.005350747409729364,
+        "covered": 9,
+        "queries": 9
+      }
+    },
+    {
+      "scope": "changed-2",
+      "epoch": 1,
+      "phase": "active",
+      "acquired": [
+        "quota"
+      ],
+      "wrong_context_rejected": 1,
+      "heldout": {
+        "brier": 0.005309217245938003,
+        "covered": 5,
+        "queries": 5
+      }
+    },
+    {
+      "scope": "changed-3",
+      "epoch": 1,
+      "phase": "active",
+      "acquired": [
+        "quota"
+      ],
+      "wrong_context_rejected": 0,
+      "heldout": {
+        "brier": 0.05432212809157485,
+        "covered": 8,
+        "queries": 10
+      }
+    }
+  ],
+  "traffic": {
+    "seconds": 120.1640992090106,
+    "requests": 5768,
+    "error_rate": 0.0,
+    "incorrect": 0,
+    "p95_ms": 7.1251653134822845,
+    "p99_ms": 9.570125490427017
+  },
+  "source_commit": "9a8e643ba2d0f31322d031c139174f11dc15d0c7",
+  "runtime_commit": "e5715a2b8d5a06a7b58450d5565194b65849a1ce",
+  "merged_runtime_commit": "94cab6d862ac15f49b15f4141f2ddf46de052666",
+  "base_image": "sha256:ca31ecb54cf4102f846be84409b57d2a07c5a40734b8084501f36d5cf1840f26",
+  "source": "Linux ARM64 with real Qwen and controlled SQLite instrumentation"
+}
