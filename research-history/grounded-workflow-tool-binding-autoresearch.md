@@ -55,3 +55,13 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
 ## 실행 428 사전 등록 · 일반 질의와 도구 실행의 격리
 
 업무 입력 경로를 켠 제품에서 동일한 고정 Gemma의 직접 답변과 일반 대화 HTTP를 비교한다. 이전 공개 보류 시험 256의 지문 24개를 제외한 고정 Belebele 자료에서 새 지문 8개를 언어 공통으로 고른다. 영어·스페인어·일본어·한국어의 32건에서 직접 비교와 선택지가 모두 일치하고, 총 24건 및 언어별 5건 이상 정답과 HTTP p95 15초 이하를 요구한다. 일반 대화 시험 중 두 공급자의 실행 수와 두 원장이 바뀌면 실패로 기록한다. 시험 모델의 루프백 중계만 중단한 뒤, 일반 대화는 503을 반환하고 두 정책 예측은 원래 확률과 리비전을 계속 제공해야 한다.
+
+### 실행 428 결과
+
+Mac 제품 HTTP에서 직접 Gemma와 공개 독해 선택지가 32건 모두 일치했다. 정답은 영어 8/8, 스페인어 6/8, 일본어 7/8, 한국어 8/8이었다. p95는 6.06초였다. 일반 대화가 공급자를 호출한 건수는 0이고 두 원장은 그대로였다. 대화 백엔드에 연결할 수 없는 동안 일반 질의는 503을 반환했으며 두 도구 예측의 확률과 리비전이 일치했다. 실행 코드 `1e19076dbe7b753e9ae533873974d2e112581124`의 결과 SHA-256은 `cba08e3e8129ced3e4e7ee2c9f720862fe9220942c4b7e46730d536a23e62057`이다. 첫 시도의 시험 환경 초기화 오류를 고쳐 다시 실행했다. [실행 428](../research/results/rtm-autoresearch-428.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_workflow_general_isolation.py --dataset "$belebele_directory" \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```

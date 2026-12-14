@@ -154,6 +154,8 @@ Mac에서 고정 Gemma 모델로 공개 Belebele 문항 96개를 평가했습니
 
 GB10에서 같은 초안 16건을 공급자에 재생했습니다. 기존 격자에서 보류한 MCP 경계 네 건은 승인된 입력점에 대한 실제 개입을 수행한 뒤 모두 맞혔습니다. 두 공급자의 정책이 예측 이후 바뀐 경우에는 이전 시도를 차단하고 재학습한 뒤 반전된 결과를 맞혔습니다. [조건부 호출과 새 원인 확인 427](../research/results/rtm-autoresearch-427.json)
 
+업무 입력 경로를 켠 상태에서 공개 다국어 독해 32건의 선택지는 직접 Gemma와 모두 일치했고, 정답은 29건이었습니다. 일반 대화 중 두 공급자의 호출과 원장 변경은 0건이었으며, 대화 백엔드 연결을 시험용으로 끊어도 두 도구의 예측이 유지됐습니다. [공개 다국어 독해와 격리 428](../research/results/rtm-autoresearch-428.json)
+
 재현에는 256의 고정 모델과 다이제스트, Qwen 체크포인트, 학습한 기억 가중치를 사용합니다. Belebele 원본의 `data/` 폴더에서 `eng_Latn.jsonl`, `spa_Latn.jsonl`, `jpn_Jpan.jsonl`, `kor_Hang.jsonl`을 받으면 평가기가 해시를 확인합니다. [고정 리비전의 Belebele 데이터](https://huggingface.co/datasets/facebook/belebele/tree/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data) · [고정 모델과 다이제스트](../research/results/rtm-autoresearch-256.json)
 
 ```sh
