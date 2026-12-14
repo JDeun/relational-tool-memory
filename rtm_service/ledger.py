@@ -176,6 +176,23 @@ class Ledger:
         return [{"revision": revision, "recorded_at": timestamp, "event": json.loads(payload)}
                 for revision, timestamp, payload in rows]
 
+    def receipt_sources(self, name, revision, identities):
+        if not identities:
+            return {}
+        placeholders = ",".join("?" for _ in identities)
+        with self.connect() as db:
+            rows = db.execute(f"""SELECT event_id, payload, digest FROM events
+                                   WHERE name=? AND revision<=? AND event_id IN ({placeholders})""",
+                              (name, revision, *identities)).fetchall()
+        sources = {}
+        for identity, payload, digest in rows:
+            if sha256(payload.encode()).hexdigest() != digest:
+                continue
+            event = json.loads(payload)
+            if event.get("event_id") == identity and event.get("type") in ("observe", "probe", "temporal_result"):
+                sources[identity] = event["source"]
+        return sources
+
     def ready(self):
         with self.connect() as db:
             return (db.execute("PRAGMA application_id").fetchone()[0], db.execute("PRAGMA user_version").fetchone()[0]) == (

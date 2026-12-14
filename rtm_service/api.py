@@ -43,7 +43,7 @@ class Access:
             scheme, _, value = credentials[0].partition(b" ") if len(credentials) == 1 else (b"", b"", b"")
             expected = self.token
             if self.executor_token is not None and (
-                scope["path"].endswith(("/probe", "/instrument-plan", "/temporal-plan", "/events"))
+                scope["path"].endswith(("/probe", "/instrument-plan", "/temporal-plan", "/events", "/hypothesis-forecast"))
                 or scope["path"] == "/v2/chat/warmup"
             ):
                 expected = self.executor_token

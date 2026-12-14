@@ -10,11 +10,14 @@ import torch
 from torch import nn
 
 from .discovery import Discovery, Evidence
+from .hypothesis_slots import HypothesisSlots
+from .memory import Observation
+from .schema_relation import supported_relation
 
 
 class SchemaRTM(nn.Module):
     def __init__(self, reader, schema_digest, points, *, compound=False, scope=None, instrumentation=None,
-                 temporal_probes=None, bounded_forecast=False):
+                 temporal_probes=None, bounded_forecast=False, relation_projection=None, hypothesis_prior=None):
         super().__init__()
         self.reader = reader
         self.scope = reader.scope if scope is None else scope
@@ -36,6 +39,19 @@ class SchemaRTM(nn.Module):
         self._catalog_digest = (sha256(json.dumps(self.instrumentation, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
                                 if self.instrumentation is not None else None)
         self._points = tuple(dict(point) for point in points)
+        self.relation_projection = relation_projection
+        self.hypothesis_prior = deepcopy(hypothesis_prior)
+        self.hypothesis_slots = HypothesisSlots(self.hypothesis_prior) if self.hypothesis_prior is not None else None
+        self._hypothesis_binding = None
+        if relation_projection is not None and self.hypothesis_slots is None:
+            raise ValueError("A relation projection requires a hypothesis prior.")
+        if self.hypothesis_slots is not None:
+            if relation_projection is None or len({point.get(relation_projection.capability) for point in self._points}) != 1:
+                raise ValueError("A hypothesis projection must bind exactly one scoped capability.")
+            binding = ["rtm/hypothesis-prior/1", self.hypothesis_prior]
+            self._hypothesis_binding = sha256(json.dumps(binding, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        if relation_projection is not None:
+            relation_projection.validate(self._points, self._instrument_fields.values())
         if temporal_probes is not None:
             temporal_probes = tuple(temporal_probes)
             if (not temporal_probes or
@@ -53,9 +69,11 @@ class SchemaRTM(nn.Module):
         self._discovery = Discovery(self._points, compound=self.compound, bounded_forecast=self.bounded_forecast)
         self._lock = RLock()
         self._decoder_scores = None
+        self._hypothesis_view = None
         self.register_buffer("agreements", torch.full((len(self._points),), -1, dtype=torch.int8), persistent=False)
 
     def _publish(self):
+        self._hypothesis_view = None
         self.agreements.copy_(self.agreements.new_tensor([value if value is not None else -1
                                                           for value in self._discovery.agreements()]))
 
@@ -175,6 +193,10 @@ class SchemaRTM(nn.Module):
                 state["temporal_probe_points"] = list(self.temporal_probes)
             if self.bounded_forecast:
                 state["bounded_forecast"] = True
+            if self.relation_projection is not None:
+                state["relation_projection_sha256"] = self.relation_projection.digest
+            if self._hypothesis_binding is not None:
+                state["hypothesis_prior_sha256"] = self._hypothesis_binding
             return state
 
     def restore(self, snapshot):
@@ -183,6 +205,8 @@ class SchemaRTM(nn.Module):
         if (any(snapshot[key] != binding[key] for key in fields)
                 or snapshot.get("bounded_forecast", False) is not self.bounded_forecast
                 or snapshot.get("temporal_probe_points") != binding.get("temporal_probe_points")
+                or snapshot.get("relation_projection_sha256") != binding.get("relation_projection_sha256")
+                or snapshot.get("hypothesis_prior_sha256") != self._hypothesis_binding
                 or snapshot.get("instrument_catalog_sha256") != self._catalog_digest):
             raise ValueError("Snapshot schema, evidence grid, scope and model weights must match.")
         channels = {name: self._validate_channel(name, values) for name, values in snapshot.get("measured", {}).items()}
@@ -197,7 +221,8 @@ class SchemaRTM(nn.Module):
     def replay(self, snapshot):
         memory = SchemaRTM(self.reader, self.schema_digest, self._points, compound=self.compound, scope=self.scope,
                            instrumentation=self.instrumentation, temporal_probes=self.temporal_probes,
-                           bounded_forecast=self.bounded_forecast)
+                           bounded_forecast=self.bounded_forecast, relation_projection=self.relation_projection,
+                           hypothesis_prior=self.hypothesis_prior)
         memory.restore(snapshot)
         return memory
 
@@ -221,3 +246,50 @@ class SchemaRTM(nn.Module):
                     return self._discovery.revision, self._decoder_scores[agreed]
             revision, (probability,) = self.forecast([index])
             return revision, probability
+
+    def _relation_rows(self, read_sources):
+        evidence = self._discovery.evidence
+        if len(evidence) > 256 or not any(record.kind == "intervention" for _, record in evidence):
+            return None
+        sources = read_sources(tuple(identity for identity, _ in evidence))
+        if len(sources) != len(evidence):
+            return None
+        rows = []
+        for identity, record in evidence:
+            point = self._points[record.point]
+            measured = {self._instrument_fields[name]: values[record.point] for name, values in self._measurements.items()}
+            descriptor = self.relation_projection.descriptor({**point, **measured})
+            if descriptor is None:
+                return None
+            rows.append(Observation(identity, sources[identity], descriptor, record.rejected, record.kind))
+        return rows
+
+    def _relation_point(self, point, instruments):
+        supplied = instruments or {}
+        key = (tuple(sorted(point.items())), tuple(sorted(supplied.items())))
+        index = self._point_indices.get(key)
+        if index is None or not self._discovery.survivors():
+            return None, None
+        measured = {self._instrument_fields[name]: value for name, value in supplied.items()}
+        return index, self.relation_projection.descriptor({**point, **measured})
+
+    def hypothesis_forecast(self, point, instruments, read_sources):
+        with self._lock:
+            index, descriptor = self._relation_point(point, instruments)
+            if descriptor is None:
+                return None
+            if self._hypothesis_view is None:
+                rows = self._relation_rows(read_sources)
+                if rows is None:
+                    return None
+                self._hypothesis_view = rows, self.hypothesis_slots.restore(rows)
+            rows, belief = self._hypothesis_view
+            if belief is None or not supported_relation(rows, descriptor):
+                return None
+            probability, observed = self.hypothesis_slots.read(belief, descriptor)
+            if not any(record.point == index for _, record in self._discovery.evidence):
+                observed = None
+            calibrated = self.reader.decode_hypothesis_forecast(descriptor, probability)
+            if observed is not None and int(calibrated >= .5) != observed:
+                return None
+            return {"status": "tentative" if observed is None else "certified", "probability": calibrated}
