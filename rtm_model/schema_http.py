@@ -12,11 +12,12 @@ from starlette.responses import JSONResponse, PlainTextResponse
 from starlette.routing import Route
 
 from rtm_service.api import Access, body, failure
+from rtm_service.chat import grounded_history, history
 from rtm_service.ledger import ServiceError
 from rtm_service.memory import identifier, shape, require
 
 
-def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None):
+def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None, chat_backend=None):
     if not isinstance(token, bytes) or not re.fullmatch(rb"[A-Za-z0-9._~-]{32,256}", token):
         raise ValueError("Expected a 32 to 256 character service token.")
     if journal is not None and (not isinstance(executor_token, bytes) or executor_token == token
@@ -29,16 +30,17 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None)
         if schema.digest != memory.schema_digest:
             raise ValueError("The registered schema does not match the memory.")
 
-    def scope(request):
-        name = identifier(request.path_params["scope"])
+    def named_scope(value):
+        name = identifier(value)
         if name not in cases:
             raise ServiceError(404, "unknown_scope", "No matching schema memory.")
         return name
 
-    async def forecast(request):
-        name = scope(request)
+    def scope(request):
+        return named_scope(request.path_params["scope"])
+
+    async def read_forecast(name, query):
         schema, memory = cases[name]
-        query = await body(request)
         require(isinstance(query, dict), "Expected a forecast object.")
         fields = ("payload", "context", "schema_sha256")
         shape(query, (*fields, "measurements") if "measurements" in query else fields)
@@ -64,7 +66,26 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None)
                 return {"status": "abstained", "revision": revision}
             return {"status": "predicted", "revision": revision, "probability": probability}
 
-        return JSONResponse(await run_in_threadpool(read))
+        return await run_in_threadpool(read)
+
+    async def forecast(request):
+        return JSONResponse(await read_forecast(scope(request), await body(request)))
+
+    async def chat(request):
+        query = await body(request)
+        require(isinstance(query, dict), "Expected a conversation object.")
+        shape(query, ("messages", "tool_context") if "tool_context" in query else ("messages",))
+        messages = history(query["messages"])
+        result = None
+        if "tool_context" in query:
+            linked = query["tool_context"]
+            shape(linked, ("scope", "forecast"))
+            result = await read_forecast(named_scope(linked["scope"]), linked["forecast"])
+            if result["status"] == "abstained":
+                return JSONResponse({"status": "abstained", "forecast": result, "content": None})
+            messages = grounded_history(messages, result)
+        answer = await chat_backend.complete(messages)
+        return JSONResponse({"status": "completed", "forecast": result, **answer})
 
     async def error(_, exception):
         return failure(exception)
@@ -110,5 +131,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None)
     if journal is not None:
         routes.extend((Route(prefix + "/probe", probe), Route(prefix + "/instrument-plan", instrument_plan),
                        Route(prefix + "/events", events, methods=["POST"])))
+    if chat_backend is not None:
+        routes.append(Route("/v2/chat", chat, methods=["POST"]))
     app = Starlette(routes=routes, exception_handlers={ServiceError: error}, lifespan=ready)
     return Access(app, token, counters, lock, executor_token=executor_token)

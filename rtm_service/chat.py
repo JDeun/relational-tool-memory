@@ -1,0 +1,103 @@
+"""Operator-pinned local conversational inference with bounded inputs."""
+
+import json
+import re
+
+import httpx
+from anyio import Semaphore, WouldBlock, fail_after
+
+from .ledger import ServiceError
+from .memory import require, shape
+
+
+CONTEXT_TOKENS = 4096
+REPLY_TOKENS = 96
+MAX_MESSAGES = 11
+MAX_MESSAGE_BYTES = 3000
+MAX_BACKEND_BYTES = 256 * 1024
+
+
+def history(value):
+    require(isinstance(value, list) and 1 <= len(value) <= MAX_MESSAGES and len(value) % 2 == 1,
+            "Expected an alternating user and assistant history ending with a user message.")
+    size = 0
+    for i, message in enumerate(value):
+        shape(message, ("role", "content"))
+        role = "assistant" if i % 2 else "user"
+        content = message["content"]
+        require(message["role"] == role and isinstance(content, str) and bool(content.strip()),
+                "Expected alternating user and assistant text.")
+        try:
+            size += len(content.encode("utf-8"))
+        except UnicodeError as exc:
+            raise ServiceError(422, "invalid_input", "Expected valid Unicode text.") from exc
+    require(size <= MAX_MESSAGE_BYTES, f"Conversation text exceeds {MAX_MESSAGE_BYTES} UTF-8 bytes.")
+    return value
+
+
+def grounded_history(messages, forecast):
+    probability = forecast["probability"]
+    context = (
+        "The service predicts the following for the selected tool request. "
+        "This is an estimate from its evidence, and the tool has not been executed. "
+        f"The probability of tool rejection is {probability:.6f}. "
+        "Above 0.5 rejection is more likely, below 0.5 acceptance is more likely, and 0.5 is a tie. "
+        "Use that result when answering about the selected tool. Do not invent an observed outcome."
+    )
+    return [{"role": "system", "content": context}, *messages]
+
+
+class LocalChat:
+    def __init__(self, model, digest, port=11434):
+        if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/-]{0,199}", model)
+                or not re.fullmatch(r"[a-f0-9]{64}", digest) or not 1 <= port <= 65535):
+            raise ValueError("Invalid chat model, SHA-256 digest or loopback port.")
+        self.model = model
+        self.digest = digest
+        self._url = f"http://127.0.0.1:{port}"
+        self._slot = Semaphore(1)
+
+    async def _request(self, client, method, path, **kwargs):
+        async with client.stream(method, path, **kwargs) as response:
+            response.raise_for_status()
+            payload = bytearray()
+            async for chunk in response.aiter_bytes(chunk_size=16 * 1024):
+                if len(payload) + len(chunk) > MAX_BACKEND_BYTES:
+                    raise ValueError("Response exceeds limit.")
+                payload.extend(chunk)
+            return json.loads(payload)
+
+    async def _verify_model(self, client):
+        tags = await self._request(client, "GET", "/api/tags")
+        if not any(tag["name"] == self.model and tag["digest"] == self.digest for tag in tags["models"]):
+            raise ServiceError(503, "chat_model_mismatch", "The configured conversation model is unavailable.")
+
+    async def complete(self, messages):
+        try:
+            self._slot.acquire_nowait()
+        except WouldBlock as exc:
+            raise ServiceError(503, "chat_busy", "Conversation inference is busy.") from exc
+        try:
+            with fail_after(45):
+                async with httpx.AsyncClient(base_url=self._url, trust_env=False, follow_redirects=False,
+                                             timeout=httpx.Timeout(45, connect=3)) as client:
+                    await self._verify_model(client)
+                    answer = await self._request(client, "POST", "/api/chat", json={
+                        "model": self.model, "messages": messages, "stream": False, "think": False,
+                        "keep_alive": "2m", "options": {"seed": 47, "temperature": 0, "num_ctx": CONTEXT_TOKENS,
+                                                        "num_predict": REPLY_TOKENS},
+                    })
+                    await self._verify_model(client)
+                message, reason = answer["message"], answer["done_reason"]
+                content, count = message["content"], answer["eval_count"]
+                if (answer["model"] != self.model or answer["done"] is not True or message["role"] != "assistant"
+                        or message.get("tool_calls") or reason not in ("stop", "length")
+                        or not isinstance(content, str) or not content.strip()
+                        or type(count) is not int or not 1 <= count <= REPLY_TOKENS):
+                    raise ValueError("Invalid response.")
+                content.encode("utf-8")
+            return {"model": self.model, "model_digest": self.digest, "content": content, "finish_reason": reason}
+        except (httpx.HTTPError, TimeoutError, ValueError, KeyError, TypeError, RecursionError) as exc:
+            raise ServiceError(503, "chat_unavailable", "Conversation inference did not return a valid response.") from exc
+        finally:
+            self._slot.release()
