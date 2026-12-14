@@ -91,9 +91,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
-    parser.add_argument("--run", type=int, choices=(329, 335), default=329)
+    parser.add_argument("--run", type=int, choices=(329, 335, 338), default=329)
     args = parser.parse_args()
-    if args.run == 335:
+    if args.run == 338:
+        from rtm_workflow_summary_rollback_holdout import TYPES as types, holdout as cohort
+    elif args.run == 335:
         from rtm_workflow_summary_release_holdout import TYPES as types, holdout as cohort
     else:
         types, cohort = SCHEMAS, holdout
