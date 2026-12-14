@@ -153,13 +153,18 @@ class Arm:
             results.append({"capacity": capacity, "beforeActivation": before, "afterLearning": observed,
                             "realInterventions": len(probes)})
             prior = (version, observations[0], probes[0])
+        intervention = prior[2]
+        confirmed = self.execute(writer, GRID[intervention["point"]], "independent-recheck")
+        observed = intervention["rejected"]
+        assert confirmed["outcome"] == observed
+        self.record(writer, confirmed, intervention["point"], "observe")
         expected = self.snapshot_forecasts(writer, "before-amend", version)
-        for label, rejected in (("contradiction", 1), ("restored", 0)):
+        for label, rejected in (("contradiction", 1-observed), ("restored", observed)):
             command = event(self.schema, label, self.revision, "correct", policy_version=version,
-                            target=prior[1]["event_id"], rejected=rejected)
+                            target=intervention["event_id"], rejected=rejected)
             self.revision = append(writer, self.name, command)["revision"]
             changed = self.snapshot_forecasts(writer, label, version)
-            assert changed == ([None]*len(HELD) if rejected else expected), (label, changed, expected)
+            assert changed == ([None]*len(HELD) if label == "contradiction" else expected), (label, changed, expected)
         return {"epochs": results, "correctionRestored": True, "retiredEvidenceRejected": True}, (version, expected)
 
 
