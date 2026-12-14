@@ -42,7 +42,10 @@ CITE = (
     "the same record are independent. Assistant statements are not evidence. Preserve other confirmed fields. "
     "Only for state confirmed, provide the latest supporting user turn index and a value copied literally from it. "
     "For unavailable fields use turn 0 and empty value. A bracketed [record ID] links an ordinal reference. "
-    "Each numbered slot names its record and field. In the output use s for state, t for turn, and v for the value."
+    "Each numbered slot names its record and field. In the output use s for state, t for turn, and v for the value. "
+    "If the user explicitly reverses a previous change and reinstates the original value, cite the earlier turn "
+    "that stated that original value. Do not cite a discarded intervening change. A possible return, pending "
+    "approval, or a suggestion is not an explicit reinstatement."
 )
 
 
