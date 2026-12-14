@@ -1,0 +1,1417 @@
+{
+  "run": 345,
+  "decision": "discard",
+  "groups": {
+    "openapi-balanced": {
+      "size": 24,
+      "brier": {
+        "learned": 0.14168201504925784,
+        "uniform": 0.21875,
+        "direct": 0.14296296413298068,
+        "qwen": 0.1419685430721283
+      },
+      "pairedQwenMinusDirect95": [
+        -0.008217555224001569,
+        0.006751892237907788
+      ],
+      "consensus": 3,
+      "consensusErrors": 0
+    },
+    "openapi-shifted": {
+      "size": 24,
+      "brier": {
+        "learned": 0.3268763107887427,
+        "uniform": 0.21875,
+        "direct": 0.32925924749286156,
+        "qwen": 0.3496404372788344
+      },
+      "pairedQwenMinusDirect95": [
+        0.011316502041374223,
+        0.028598159382615156
+      ],
+      "consensus": 3,
+      "consensusErrors": 0
+    },
+    "mcp-balanced": {
+      "size": 24,
+      "brier": {
+        "learned": 0.20502531834979068,
+        "uniform": 0.25,
+        "direct": 0.20666666587193872,
+        "qwen": 0.20992683046645108
+      },
+      "pairedQwenMinusDirect95": [
+        -0.005840497745998137,
+        0.012870648032449972
+      ],
+      "consensus": 0,
+      "consensusErrors": 0
+    },
+    "mcp-shifted": {
+      "size": 24,
+      "brier": {
+        "learned": 0.30876756239484077,
+        "uniform": 0.20833333333333334,
+        "direct": 0.310740736148976,
+        "qwen": 0.3294735113694178
+      },
+      "pairedQwenMinusDirect95": [
+        0.01011948639483335,
+        0.027230133309880594
+      ],
+      "consensus": 4,
+      "consensusErrors": 0
+    }
+  },
+  "missingInstrumentAbstentions": 96,
+  "toolCalls": 576,
+  "actualInterventions": 192,
+  "rows": [
+    {
+      "world": 0,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3093151149129146
+      },
+      "actual": 0
+    },
+    {
+      "world": 1,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": 1,
+      "estimate": {
+        "learned": 1.0,
+        "uniform": 1.0,
+        "direct": 1.0,
+        "qwen": 0.9301517341742126
+      },
+      "actual": 1
+    },
+    {
+      "world": 2,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "direct": 0.800000011920929,
+        "qwen": 0.8290019385527261
+      },
+      "actual": 1
+    },
+    {
+      "world": 3,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.309192972974858
+      },
+      "actual": 0
+    },
+    {
+      "world": 4,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": 1,
+      "estimate": {
+        "learned": 1.0,
+        "uniform": 1.0,
+        "direct": 1.0,
+        "qwen": 0.9297507096123201
+      },
+      "actual": 1
+    },
+    {
+      "world": 5,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "direct": 0.800000011920929,
+        "qwen": 0.8292710811241957
+      },
+      "actual": 1
+    },
+    {
+      "world": 6,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.693129434027542
+      },
+      "actual": 1
+    },
+    {
+      "world": 7,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6929830161163699
+      },
+      "actual": 0
+    },
+    {
+      "world": 8,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "direct": 0.800000011920929,
+        "qwen": 0.8292710811241957
+      },
+      "actual": 1
+    },
+    {
+      "world": 9,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6932583327426816
+      },
+      "actual": 1
+    },
+    {
+      "world": 10,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3093151149129146
+      },
+      "actual": 1
+    },
+    {
+      "world": 11,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17711394390374952
+      },
+      "actual": 0
+    },
+    {
+      "world": 12,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.309192972974858
+      },
+      "actual": 0
+    },
+    {
+      "world": 13,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6929830161163699
+      },
+      "actual": 0
+    },
+    {
+      "world": 14,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17711394390374952
+      },
+      "actual": 0
+    },
+    {
+      "world": 15,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6932583327426816
+      },
+      "actual": 1
+    },
+    {
+      "world": 16,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.309192972974858
+      },
+      "actual": 1
+    },
+    {
+      "world": 17,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "direct": 0.800000011920929,
+        "qwen": 0.8290019385527261
+      },
+      "actual": 1
+    },
+    {
+      "world": 18,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6932583327426816
+      },
+      "actual": 1
+    },
+    {
+      "world": 19,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3093151149129146
+      },
+      "actual": 1
+    },
+    {
+      "world": 20,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17711394390374952
+      },
+      "actual": 0
+    },
+    {
+      "world": 21,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.693129434027542
+      },
+      "actual": 1
+    },
+    {
+      "world": 22,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": 0,
+      "estimate": {
+        "learned": 0.0,
+        "uniform": 0.0,
+        "direct": 0.0,
+        "qwen": 0.07702683074967574
+      },
+      "actual": 0
+    },
+    {
+      "world": 23,
+      "protocol": "openapi",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17711394390374952
+      },
+      "actual": 0
+    },
+    {
+      "world": 24,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.693129434027542
+      },
+      "actual": 0
+    },
+    {
+      "world": 25,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3090357237573904
+      },
+      "actual": 1
+    },
+    {
+      "world": 26,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": 1,
+      "estimate": {
+        "learned": 1.0,
+        "uniform": 1.0,
+        "direct": 1.0,
+        "qwen": 0.9301517341742126
+      },
+      "actual": 1
+    },
+    {
+      "world": 27,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17638550381895876
+      },
+      "actual": 1
+    },
+    {
+      "world": 28,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": 0,
+      "estimate": {
+        "learned": 0.0,
+        "uniform": 0.0,
+        "direct": 0.0,
+        "qwen": 0.07750402942490933
+      },
+      "actual": 0
+    },
+    {
+      "world": 29,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17673931255097222
+      },
+      "actual": 1
+    },
+    {
+      "world": 30,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.693129434027542
+      },
+      "actual": 0
+    },
+    {
+      "world": 31,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.693129434027542
+      },
+      "actual": 0
+    },
+    {
+      "world": 32,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "direct": 0.800000011920929,
+        "qwen": 0.8292710811241957
+      },
+      "actual": 0
+    },
+    {
+      "world": 33,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6932020686322738
+      },
+      "actual": 0
+    },
+    {
+      "world": 34,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.693129434027542
+      },
+      "actual": 0
+    },
+    {
+      "world": 35,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": 1,
+      "estimate": {
+        "learned": 1.0,
+        "uniform": 1.0,
+        "direct": 1.0,
+        "qwen": 0.9297507096123201
+      },
+      "actual": 1
+    },
+    {
+      "world": 36,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17711394390374952
+      },
+      "actual": 1
+    },
+    {
+      "world": 37,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.309192972974858
+      },
+      "actual": 1
+    },
+    {
+      "world": 38,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6932583327426816
+      },
+      "actual": 0
+    },
+    {
+      "world": 39,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6932583327426816
+      },
+      "actual": 0
+    },
+    {
+      "world": 40,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6929830161163699
+      },
+      "actual": 0
+    },
+    {
+      "world": 41,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3093151149129146
+      },
+      "actual": 1
+    },
+    {
+      "world": 42,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6932583327426816
+      },
+      "actual": 1
+    },
+    {
+      "world": 43,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17673931255097222
+      },
+      "actual": 0
+    },
+    {
+      "world": 44,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3093151149129146
+      },
+      "actual": 0
+    },
+    {
+      "world": 45,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17711394390374952
+      },
+      "actual": 0
+    },
+    {
+      "world": 46,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3090357237573904
+      },
+      "actual": 0
+    },
+    {
+      "world": 47,
+      "protocol": "openapi",
+      "cohort": "shifted",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17711394390374952
+      },
+      "actual": 0
+    },
+    {
+      "world": 48,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.309192972974858
+      },
+      "actual": 0
+    },
+    {
+      "world": 49,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6932020686322738
+      },
+      "actual": 0
+    },
+    {
+      "world": 50,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "direct": 0.800000011920929,
+        "qwen": 0.8290019385527261
+      },
+      "actual": 1
+    },
+    {
+      "world": 51,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6932583327426816
+      },
+      "actual": 1
+    },
+    {
+      "world": 52,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3090357237573904
+      },
+      "actual": 1
+    },
+    {
+      "world": 53,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17705655124505337
+      },
+      "actual": 0
+    },
+    {
+      "world": 54,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3093151149129146
+      },
+      "actual": 0
+    },
+    {
+      "world": 55,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3093151149129146
+      },
+      "actual": 1
+    },
+    {
+      "world": 56,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "direct": 0.800000011920929,
+        "qwen": 0.8292710811241957
+      },
+      "actual": 1
+    },
+    {
+      "world": 57,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3093151149129146
+      },
+      "actual": 0
+    },
+    {
+      "world": 58,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "direct": 0.800000011920929,
+        "qwen": 0.8290019385527261
+      },
+      "actual": 0
+    },
+    {
+      "world": 59,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "direct": 0.800000011920929,
+        "qwen": 0.8290019385527261
+      },
+      "actual": 1
+    },
+    {
+      "world": 60,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6932583327426816
+      },
+      "actual": 1
+    },
+    {
+      "world": 61,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6929830161163699
+      },
+      "actual": 0
+    },
+    {
+      "world": 62,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17711394390374952
+      },
+      "actual": 0
+    },
+    {
+      "world": 63,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.693129434027542
+      },
+      "actual": 1
+    },
+    {
+      "world": 64,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6932020686322738
+      },
+      "actual": 0
+    },
+    {
+      "world": 65,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17638550381895876
+      },
+      "actual": 0
+    },
+    {
+      "world": 66,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.693129434027542
+      },
+      "actual": 1
+    },
+    {
+      "world": 67,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.309192972974858
+      },
+      "actual": 1
+    },
+    {
+      "world": 68,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "direct": 0.800000011920929,
+        "qwen": 0.8290019385527261
+      },
+      "actual": 1
+    },
+    {
+      "world": 69,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3090357237573904
+      },
+      "actual": 0
+    },
+    {
+      "world": 70,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3093622758895699
+      },
+      "actual": 1
+    },
+    {
+      "world": 71,
+      "protocol": "mcp",
+      "cohort": "balanced",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17711394390374952
+      },
+      "actual": 0
+    },
+    {
+      "world": 72,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": 0,
+      "estimate": {
+        "learned": 0.0,
+        "uniform": 0.0,
+        "direct": 0.0,
+        "qwen": 0.07750402942490933
+      },
+      "actual": 0
+    },
+    {
+      "world": 73,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17638550381895876
+      },
+      "actual": 1
+    },
+    {
+      "world": 74,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6929830161163699
+      },
+      "actual": 0
+    },
+    {
+      "world": 75,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.309192972974858
+      },
+      "actual": 1
+    },
+    {
+      "world": 76,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": 1,
+      "estimate": {
+        "learned": 1.0,
+        "uniform": 1.0,
+        "direct": 1.0,
+        "qwen": 0.9305144477888365
+      },
+      "actual": 1
+    },
+    {
+      "world": 77,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3093622758895699
+      },
+      "actual": 1
+    },
+    {
+      "world": 78,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3090357237573904
+      },
+      "actual": 1
+    },
+    {
+      "world": 79,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3093151149129146
+      },
+      "actual": 1
+    },
+    {
+      "world": 80,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": 0,
+      "estimate": {
+        "learned": 0.0,
+        "uniform": 0.0,
+        "direct": 0.0,
+        "qwen": 0.07750402942490933
+      },
+      "actual": 0
+    },
+    {
+      "world": 81,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.309192972974858
+      },
+      "actual": 1
+    },
+    {
+      "world": 82,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17673931255097222
+      },
+      "actual": 1
+    },
+    {
+      "world": 83,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6929830161163699
+      },
+      "actual": 0
+    },
+    {
+      "world": 84,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6929830161163699
+      },
+      "actual": 0
+    },
+    {
+      "world": 85,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": 0,
+      "estimate": {
+        "learned": 0.0,
+        "uniform": 0.0,
+        "direct": 0.0,
+        "qwen": 0.07702683074967574
+      },
+      "actual": 0
+    },
+    {
+      "world": 86,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.6932020686322738
+      },
+      "actual": 0
+    },
+    {
+      "world": 87,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "direct": 0.6666666269302368,
+        "qwen": 0.693129434027542
+      },
+      "actual": 0
+    },
+    {
+      "world": 88,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17705655124505337
+      },
+      "actual": 1
+    },
+    {
+      "world": 89,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "conjunction",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "direct": 0.800000011920929,
+        "qwen": 0.8290019385527261
+      },
+      "actual": 0
+    },
+    {
+      "world": 90,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.3093622758895699
+      },
+      "actual": 0
+    },
+    {
+      "world": 91,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "direct": 0.19999998807907104,
+        "qwen": 0.17638550381895876
+      },
+      "actual": 0
+    },
+    {
+      "world": 92,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.309192972974858
+      },
+      "actual": 0
+    },
+    {
+      "world": 93,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "direct": 0.800000011920929,
+        "qwen": 0.8286795220810945
+      },
+      "actual": 1
+    },
+    {
+      "world": 94,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "one-context",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "direct": 0.3333333134651184,
+        "qwen": 0.309192972974858
+      },
+      "actual": 0
+    },
+    {
+      "world": 95,
+      "protocol": "mcp",
+      "cohort": "shifted",
+      "family": "exclusive",
+      "consensus": null,
+      "estimate": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "direct": 0.800000011920929,
+        "qwen": 0.8293496218857063
+      },
+      "actual": 1
+    }
+  ],
+  "approvedCustomerCases": 0,
+  "seconds": 13.08596564270556
+}

@@ -1,0 +1,1532 @@
+{
+  "run": 346,
+  "decision": "discard",
+  "groups": {
+    "openapi-balanced": {
+      "prior": [
+        0.3299122680049038,
+        0.33361214038077047,
+        0.33647559161432566
+      ],
+      "likelihoodFullRank": true,
+      "brier": {
+        "adapted": 0.13264312454251292,
+        "fixed": 0.1325903247741831,
+        "uniform": 0.20833333333333334,
+        "fixedQwen": 0.13101502315090457,
+        "fixedCalibrated": 0.13253735157640767,
+        "adaptedQwen": 0.131040030564562,
+        "adaptedCalibrated": 0.13260760481013684
+      },
+      "consensus": 4,
+      "consensusWrong": 0
+    },
+    "openapi-shifted": {
+      "prior": [
+        0.30562949013857893,
+        0.4016365202441629,
+        0.29273398961725816
+      ],
+      "likelihoodFullRank": true,
+      "brier": {
+        "adapted": 0.3109104158608315,
+        "fixed": 0.3539274851452241,
+        "uniform": 0.21875,
+        "fixedQwen": 0.3751833726357446,
+        "fixedCalibrated": 0.35428829597662903,
+        "adaptedQwen": 0.33168258931351813,
+        "adaptedCalibrated": 0.3110658672475449
+      },
+      "consensus": 3,
+      "consensusWrong": 0
+    },
+    "mcp-balanced": {
+      "prior": [
+        0.3154318553469304,
+        0.33186610264919686,
+        0.35270204200387273
+      ],
+      "likelihoodFullRank": true,
+      "brier": {
+        "adapted": 0.177880655494216,
+        "fixed": 0.17782487968081404,
+        "uniform": 0.22916666666666666,
+        "fixedQwen": 0.17848530352620195,
+        "fixedCalibrated": 0.17782617882884386,
+        "adaptedQwen": 0.1784332374802083,
+        "adaptedCalibrated": 0.17788143619139232
+      },
+      "consensus": 2,
+      "consensusWrong": 0
+    },
+    "mcp-shifted": {
+      "prior": [
+        0.2953849615695535,
+        0.5167554867327377,
+        0.18785955169770865
+      ],
+      "likelihoodFullRank": true,
+      "brier": {
+        "adapted": 0.20409851864472373,
+        "fixed": 0.2815671237258641,
+        "uniform": 0.1875,
+        "fixedQwen": 0.29860135887691075,
+        "fixedCalibrated": 0.281837146724155,
+        "adaptedQwen": 0.2107655932609239,
+        "adaptedCalibrated": 0.20415036747831136
+      },
+      "consensus": 6,
+      "consensusWrong": 0
+    }
+  },
+  "counts": {
+    "adaptationWorlds": 192,
+    "holdoutWorlds": 96,
+    "executions": 1248,
+    "instrumentReads": 288
+  },
+  "rows": [
+    {
+      "world": 48,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.6641837954521179,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.6929830161163699,
+        "fixedCalibrated": 0.6596192663298929,
+        "adaptedQwen": 0.6983579617081648,
+        "adaptedCalibrated": 0.6646982275614387
+      },
+      "actual": 1
+    },
+    {
+      "world": 49,
+      "cohort": "openapi-balanced",
+      "consensus": 0,
+      "scores": {
+        "adapted": 0.0,
+        "fixed": 0.0,
+        "uniform": 0.0,
+        "fixedQwen": 0.07702683074967574,
+        "fixedCalibrated": 0.0,
+        "adaptedQwen": 0.07702683074967574,
+        "adaptedCalibrated": 0.0
+      },
+      "actual": 0
+    },
+    {
+      "world": 50,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.19863606989383698,
+        "fixed": 0.19314229488372803,
+        "uniform": 0.5,
+        "fixedQwen": 0.17638550381895876,
+        "fixedCalibrated": 0.19262597311362006,
+        "adaptedQwen": 0.18037945049724036,
+        "adaptedCalibrated": 0.1985195250155512
+      },
+      "actual": 0
+    },
+    {
+      "world": 51,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.3358162045478821,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3090357237573904,
+        "fixedCalibrated": 0.3403415973476216,
+        "adaptedQwen": 0.30376086949990666,
+        "adaptedCalibrated": 0.3352552981641993
+      },
+      "actual": 0
+    },
+    {
+      "world": 52,
+      "cohort": "openapi-balanced",
+      "consensus": 0,
+      "scores": {
+        "adapted": 0.0,
+        "fixed": 0.0,
+        "uniform": 0.0,
+        "fixedQwen": 0.07661483013971415,
+        "fixedCalibrated": 0.0,
+        "adaptedQwen": 0.07661483013971415,
+        "adaptedCalibrated": 0.0
+      },
+      "actual": 0
+    },
+    {
+      "world": 53,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.19863606989383698,
+        "fixed": 0.19314229488372803,
+        "uniform": 0.5,
+        "fixedQwen": 0.17711394390374952,
+        "fixedCalibrated": 0.19264453292947473,
+        "adaptedQwen": 0.18109419239862215,
+        "adaptedCalibrated": 0.19853464875809135
+      },
+      "actual": 0
+    },
+    {
+      "world": 54,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.6641837954521179,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.6932583327426816,
+        "fixedCalibrated": 0.6596349034213315,
+        "adaptedQwen": 0.6986546588535649,
+        "adaptedCalibrated": 0.6647182171308009
+      },
+      "actual": 1
+    },
+    {
+      "world": 55,
+      "cohort": "openapi-balanced",
+      "consensus": 1,
+      "scores": {
+        "adapted": 1.0,
+        "fixed": 1.0,
+        "uniform": 1.0,
+        "fixedQwen": 0.9297507096123201,
+        "fixedCalibrated": 1.0,
+        "adaptedQwen": 0.9297507096123201,
+        "adaptedCalibrated": 1.0
+      },
+      "actual": 1
+    },
+    {
+      "world": 56,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.8013639450073242,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8293496218857063,
+        "fixedCalibrated": 0.8073945245211182,
+        "adaptedQwen": 0.8252541697906728,
+        "adaptedCalibrated": 0.8014962738143583
+      },
+      "actual": 1
+    },
+    {
+      "world": 57,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.6641837954521179,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.693129434027542,
+        "fixedCalibrated": 0.6596458947185504,
+        "adaptedQwen": 0.6985023128442871,
+        "adaptedCalibrated": 0.6647146333252554
+      },
+      "actual": 1
+    },
+    {
+      "world": 58,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.6641837954521179,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.6932020686322738,
+        "fixedCalibrated": 0.6596282147263495,
+        "adaptedQwen": 0.6985847417400903,
+        "adaptedCalibrated": 0.6646995936419405
+      },
+      "actual": 0
+    },
+    {
+      "world": 59,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.8013639450073242,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8293496218857063,
+        "fixedCalibrated": 0.8073945245211182,
+        "adaptedQwen": 0.8252541697906728,
+        "adaptedCalibrated": 0.8014962738143583
+      },
+      "actual": 1
+    },
+    {
+      "world": 60,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.6641837954521179,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.6932020686322738,
+        "fixedCalibrated": 0.6596282147263495,
+        "adaptedQwen": 0.6985847417400903,
+        "adaptedCalibrated": 0.6646995936419405
+      },
+      "actual": 1
+    },
+    {
+      "world": 61,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.3358162045478821,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.309192972974858,
+        "fixedCalibrated": 0.3403378738151054,
+        "adaptedQwen": 0.3039298155265733,
+        "adaptedCalibrated": 0.33525589298171943
+      },
+      "actual": 1
+    },
+    {
+      "world": 62,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.8013639450073242,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8293496218857063,
+        "fixedCalibrated": 0.8073945245211182,
+        "adaptedQwen": 0.8252541697906728,
+        "adaptedCalibrated": 0.8014962738143583
+      },
+      "actual": 1
+    },
+    {
+      "world": 63,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.6641837954521179,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.693129434027542,
+        "fixedCalibrated": 0.6596458947185504,
+        "adaptedQwen": 0.6985023128442871,
+        "adaptedCalibrated": 0.6647146333252554
+      },
+      "actual": 1
+    },
+    {
+      "world": 64,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.8013639450073242,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8293496218857063,
+        "fixedCalibrated": 0.8073945245211182,
+        "adaptedQwen": 0.8252541697906728,
+        "adaptedCalibrated": 0.8014962738143583
+      },
+      "actual": 0
+    },
+    {
+      "world": 65,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.19863606989383698,
+        "fixed": 0.19314229488372803,
+        "uniform": 0.5,
+        "fixedQwen": 0.17673931255097222,
+        "fixedCalibrated": 0.1926375935255274,
+        "adaptedQwen": 0.1807273045518803,
+        "adaptedCalibrated": 0.19852960118725865
+      },
+      "actual": 0
+    },
+    {
+      "world": 66,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.3358162045478821,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3090357237573904,
+        "fixedCalibrated": 0.3403415973476216,
+        "adaptedQwen": 0.30376086949990666,
+        "adaptedCalibrated": 0.3352552981641993
+      },
+      "actual": 0
+    },
+    {
+      "world": 67,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.3358162045478821,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3090357237573904,
+        "fixedCalibrated": 0.3403415973476216,
+        "adaptedQwen": 0.30376086949990666,
+        "adaptedCalibrated": 0.3352552981641993
+      },
+      "actual": 1
+    },
+    {
+      "world": 68,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.19863606989383698,
+        "fixed": 0.19314229488372803,
+        "uniform": 0.5,
+        "fixedQwen": 0.17673931255097222,
+        "fixedCalibrated": 0.1926375935255274,
+        "adaptedQwen": 0.1807273045518803,
+        "adaptedCalibrated": 0.19852960118725865
+      },
+      "actual": 0
+    },
+    {
+      "world": 69,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.6641837954521179,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.6929830161163699,
+        "fixedCalibrated": 0.6596192663298929,
+        "adaptedQwen": 0.6983579617081648,
+        "adaptedCalibrated": 0.6646982275614387
+      },
+      "actual": 1
+    },
+    {
+      "world": 70,
+      "cohort": "openapi-balanced",
+      "consensus": 1,
+      "scores": {
+        "adapted": 1.0,
+        "fixed": 1.0,
+        "uniform": 1.0,
+        "fixedQwen": 0.9301517341742126,
+        "fixedCalibrated": 1.0,
+        "adaptedQwen": 0.9301517341742126,
+        "adaptedCalibrated": 1.0
+      },
+      "actual": 1
+    },
+    {
+      "world": 71,
+      "cohort": "openapi-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.19863606989383698,
+        "fixed": 0.19314229488372803,
+        "uniform": 0.5,
+        "fixedQwen": 0.17705655124505337,
+        "fixedCalibrated": 0.19262906424711443,
+        "adaptedQwen": 0.18103141179137058,
+        "adaptedCalibrated": 0.19850859667442594
+      },
+      "actual": 0
+    },
+    {
+      "world": 120,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.396523118019104,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.309192972974858,
+        "fixedCalibrated": 0.3403378738151054,
+        "adaptedQwen": 0.3719986678532026,
+        "adaptedCalibrated": 0.39639107472263685
+      },
+      "actual": 1
+    },
+    {
+      "world": 121,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.7445991039276123,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8293496218857063,
+        "fixedCalibrated": 0.8073945245211182,
+        "adaptedQwen": 0.7785021799968065,
+        "adaptedCalibrated": 0.7449057276195478
+      },
+      "actual": 0
+    },
+    {
+      "world": 122,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.25540095567703247,
+        "fixed": 0.19314229488372803,
+        "uniform": 0.5,
+        "fixedQwen": 0.17711394390374952,
+        "fixedCalibrated": 0.19264453292947473,
+        "adaptedQwen": 0.22649026892006402,
+        "adaptedCalibrated": 0.2550959326487999
+      },
+      "actual": 1
+    },
+    {
+      "world": 123,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.7445991039276123,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8286795220810945,
+        "fixedCalibrated": 0.8073809706712326,
+        "adaptedQwen": 0.7780057622746096,
+        "adaptedCalibrated": 0.7449244233334483
+      },
+      "actual": 0
+    },
+    {
+      "world": 124,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.25540095567703247,
+        "fixed": 0.19314229488372803,
+        "uniform": 0.5,
+        "fixedQwen": 0.17705655124505337,
+        "fixedCalibrated": 0.19262906424711443,
+        "adaptedQwen": 0.22642842982474287,
+        "adaptedCalibrated": 0.2550838047848503
+      },
+      "actual": 1
+    },
+    {
+      "world": 125,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.7445991039276123,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8286795220810945,
+        "fixedCalibrated": 0.8073809706712326,
+        "adaptedQwen": 0.7780057622746096,
+        "adaptedCalibrated": 0.7449244233334483
+      },
+      "actual": 0
+    },
+    {
+      "world": 126,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.396523118019104,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3093622758895699,
+        "fixedCalibrated": 0.3403535008604391,
+        "adaptedQwen": 0.3720710694940878,
+        "adaptedCalibrated": 0.3963865389717769
+      },
+      "actual": 1
+    },
+    {
+      "world": 127,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.603476881980896,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.6932583327426816,
+        "fixedCalibrated": 0.6596349034213315,
+        "adaptedQwen": 0.6291404623249108,
+        "adaptedCalibrated": 0.6035919192370083
+      },
+      "actual": 0
+    },
+    {
+      "world": 128,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.396523118019104,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.309192972974858,
+        "fixedCalibrated": 0.3403378738151054,
+        "adaptedQwen": 0.3719986678532026,
+        "adaptedCalibrated": 0.39639107472263685
+      },
+      "actual": 1
+    },
+    {
+      "world": 129,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.603476881980896,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.693129434027542,
+        "fixedCalibrated": 0.6596458947185504,
+        "adaptedQwen": 0.6290713523243339,
+        "adaptedCalibrated": 0.6035963162817981
+      },
+      "actual": 0
+    },
+    {
+      "world": 130,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.7445991039276123,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8293496218857063,
+        "fixedCalibrated": 0.8073945245211182,
+        "adaptedQwen": 0.7785021799968065,
+        "adaptedCalibrated": 0.7449057276195478
+      },
+      "actual": 0
+    },
+    {
+      "world": 131,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.396523118019104,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3093622758895699,
+        "fixedCalibrated": 0.3403535008604391,
+        "adaptedQwen": 0.3720710694940878,
+        "adaptedCalibrated": 0.3963865389717769
+      },
+      "actual": 1
+    },
+    {
+      "world": 132,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.7445991039276123,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8286795220810945,
+        "fixedCalibrated": 0.8073809706712326,
+        "adaptedQwen": 0.7780057622746096,
+        "adaptedCalibrated": 0.7449244233334483
+      },
+      "actual": 0
+    },
+    {
+      "world": 133,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.396523118019104,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3093151149129146,
+        "fixedCalibrated": 0.3403577629718508,
+        "adaptedQwen": 0.3720352728318159,
+        "adaptedCalibrated": 0.39636949327200016
+      },
+      "actual": 1
+    },
+    {
+      "world": 134,
+      "cohort": "openapi-shifted",
+      "consensus": 1,
+      "scores": {
+        "adapted": 1.0,
+        "fixed": 1.0,
+        "uniform": 1.0,
+        "fixedQwen": 0.9305144477888365,
+        "fixedCalibrated": 1.0,
+        "adaptedQwen": 0.9305144477888365,
+        "adaptedCalibrated": 1.0
+      },
+      "actual": 1
+    },
+    {
+      "world": 135,
+      "cohort": "openapi-shifted",
+      "consensus": 0,
+      "scores": {
+        "adapted": 0.0,
+        "fixed": 0.0,
+        "uniform": 0.0,
+        "fixedQwen": 0.07742586350804459,
+        "fixedCalibrated": 0.0,
+        "adaptedQwen": 0.07742586350804459,
+        "adaptedCalibrated": 0.0
+      },
+      "actual": 0
+    },
+    {
+      "world": 136,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.603476881980896,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.6932020686322738,
+        "fixedCalibrated": 0.6596282147263495,
+        "adaptedQwen": 0.6290931393160462,
+        "adaptedCalibrated": 0.6035682834315044
+      },
+      "actual": 0
+    },
+    {
+      "world": 137,
+      "cohort": "openapi-shifted",
+      "consensus": 1,
+      "scores": {
+        "adapted": 1.0,
+        "fixed": 1.0,
+        "uniform": 1.0,
+        "fixedQwen": 0.9305658562196615,
+        "fixedCalibrated": 1.0,
+        "adaptedQwen": 0.9305658562196615,
+        "adaptedCalibrated": 1.0
+      },
+      "actual": 1
+    },
+    {
+      "world": 138,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.603476881980896,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.693129434027542,
+        "fixedCalibrated": 0.6596458947185504,
+        "adaptedQwen": 0.6290713523243339,
+        "adaptedCalibrated": 0.6035963162817981
+      },
+      "actual": 1
+    },
+    {
+      "world": 139,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.7445991039276123,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8293496218857063,
+        "fixedCalibrated": 0.8073945245211182,
+        "adaptedQwen": 0.7785021799968065,
+        "adaptedCalibrated": 0.7449057276195478
+      },
+      "actual": 1
+    },
+    {
+      "world": 140,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.603476881980896,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.693129434027542,
+        "fixedCalibrated": 0.6596458947185504,
+        "adaptedQwen": 0.6290713523243339,
+        "adaptedCalibrated": 0.6035963162817981
+      },
+      "actual": 1
+    },
+    {
+      "world": 141,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.7445991039276123,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8286795220810945,
+        "fixedCalibrated": 0.8073809706712326,
+        "adaptedQwen": 0.7780057622746096,
+        "adaptedCalibrated": 0.7449244233334483
+      },
+      "actual": 1
+    },
+    {
+      "world": 142,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.396523118019104,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3093151149129146,
+        "fixedCalibrated": 0.3403577629718508,
+        "adaptedQwen": 0.3720352728318159,
+        "adaptedCalibrated": 0.39636949327200016
+      },
+      "actual": 0
+    },
+    {
+      "world": 143,
+      "cohort": "openapi-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.7445991039276123,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8293496218857063,
+        "fixedCalibrated": 0.8073945245211182,
+        "adaptedQwen": 0.7785021799968065,
+        "adaptedCalibrated": 0.7449057276195478
+      },
+      "actual": 1
+    },
+    {
+      "world": 192,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.34471362829208374,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3090357237573904,
+        "fixedCalibrated": 0.3403415973476216,
+        "adaptedQwen": 0.313298870156625,
+        "adaptedCalibrated": 0.3444523532075532
+      },
+      "actual": 0
+    },
+    {
+      "world": 193,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.34471362829208374,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.309192972974858,
+        "fixedCalibrated": 0.3403378738151054,
+        "adaptedQwen": 0.31344778784805055,
+        "adaptedCalibrated": 0.34444622281428217
+      },
+      "actual": 1
+    },
+    {
+      "world": 194,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.8095650672912598,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8286795220810945,
+        "fixedCalibrated": 0.8073809706712326,
+        "adaptedQwen": 0.8306660728377138,
+        "adaptedCalibrated": 0.8102506659952726
+      },
+      "actual": 1
+    },
+    {
+      "world": 195,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.34471362829208374,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3093622758895699,
+        "fixedCalibrated": 0.3403535008604391,
+        "adaptedQwen": 0.31360457672921516,
+        "adaptedCalibrated": 0.34445668734779317
+      },
+      "actual": 0
+    },
+    {
+      "world": 196,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.34471362829208374,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3093622758895699,
+        "fixedCalibrated": 0.3403535008604391,
+        "adaptedQwen": 0.31360457672921516,
+        "adaptedCalibrated": 0.34445668734779317
+      },
+      "actual": 1
+    },
+    {
+      "world": 197,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.8095650672912598,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8286795220810945,
+        "fixedCalibrated": 0.8073809706712326,
+        "adaptedQwen": 0.8306660728377138,
+        "adaptedCalibrated": 0.8102506659952726
+      },
+      "actual": 1
+    },
+    {
+      "world": 198,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.34471362829208374,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3090357237573904,
+        "fixedCalibrated": 0.3403415973476216,
+        "adaptedQwen": 0.313298870156625,
+        "adaptedCalibrated": 0.3444523532075532
+      },
+      "actual": 0
+    },
+    {
+      "world": 199,
+      "cohort": "mcp-balanced",
+      "consensus": 0,
+      "scores": {
+        "adapted": 0.0,
+        "fixed": 0.0,
+        "uniform": 0.0,
+        "fixedQwen": 0.07750402942490933,
+        "fixedCalibrated": 0.0,
+        "adaptedQwen": 0.07750402942490933,
+        "adaptedCalibrated": 0.0
+      },
+      "actual": 0
+    },
+    {
+      "world": 200,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.19043494760990143,
+        "fixed": 0.19314229488372803,
+        "uniform": 0.5,
+        "fixedQwen": 0.17705655124505337,
+        "fixedCalibrated": 0.19262906424711443,
+        "adaptedQwen": 0.17514173779111444,
+        "adaptedCalibrated": 0.18979671134730836
+      },
+      "actual": 0
+    },
+    {
+      "world": 201,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.6552863121032715,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.6929830161163699,
+        "fixedCalibrated": 0.6596192663298929,
+        "adaptedQwen": 0.6886478318530356,
+        "adaptedCalibrated": 0.6555228094580885
+      },
+      "actual": 1
+    },
+    {
+      "world": 202,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.6552863121032715,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.693129434027542,
+        "fixedCalibrated": 0.6596458947185504,
+        "adaptedQwen": 0.6887535678377538,
+        "adaptedCalibrated": 0.6555177312794591
+      },
+      "actual": 0
+    },
+    {
+      "world": 203,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.8095650672912598,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8292710811241957,
+        "fixedCalibrated": 0.8073695364434841,
+        "adaptedQwen": 0.8312705538515306,
+        "adaptedCalibrated": 0.8102506679545105
+      },
+      "actual": 1
+    },
+    {
+      "world": 204,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.34471362829208374,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.309192972974858,
+        "fixedCalibrated": 0.3403378738151054,
+        "adaptedQwen": 0.31344778784805055,
+        "adaptedCalibrated": 0.34444622281428217
+      },
+      "actual": 0
+    },
+    {
+      "world": 205,
+      "cohort": "mcp-balanced",
+      "consensus": 1,
+      "scores": {
+        "adapted": 1.0,
+        "fixed": 1.0,
+        "uniform": 1.0,
+        "fixedQwen": 0.9301517341742126,
+        "fixedCalibrated": 1.0,
+        "adaptedQwen": 0.9301517341742126,
+        "adaptedCalibrated": 1.0
+      },
+      "actual": 1
+    },
+    {
+      "world": 206,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.8095650672912598,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8292710811241957,
+        "fixedCalibrated": 0.8073695364434841,
+        "adaptedQwen": 0.8312705538515306,
+        "adaptedCalibrated": 0.8102506679545105
+      },
+      "actual": 1
+    },
+    {
+      "world": 207,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.6552863121032715,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.693129434027542,
+        "fixedCalibrated": 0.6596458947185504,
+        "adaptedQwen": 0.6887535678377538,
+        "adaptedCalibrated": 0.6555177312794591
+      },
+      "actual": 1
+    },
+    {
+      "world": 208,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.8095650672912598,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8290019385527261,
+        "fixedCalibrated": 0.8073787636146653,
+        "adaptedQwen": 0.830989666332084,
+        "adaptedCalibrated": 0.810247559350544
+      },
+      "actual": 0
+    },
+    {
+      "world": 209,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.8095650672912598,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8293496218857063,
+        "fixedCalibrated": 0.8073945245211182,
+        "adaptedQwen": 0.8313396371400804,
+        "adaptedCalibrated": 0.8102605350635951
+      },
+      "actual": 1
+    },
+    {
+      "world": 210,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.6552863121032715,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.6929830161163699,
+        "fixedCalibrated": 0.6596192663298929,
+        "adaptedQwen": 0.6886478318530356,
+        "adaptedCalibrated": 0.6555228094580885
+      },
+      "actual": 1
+    },
+    {
+      "world": 211,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.34471362829208374,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.309192972974858,
+        "fixedCalibrated": 0.3403378738151054,
+        "adaptedQwen": 0.31344778784805055,
+        "adaptedCalibrated": 0.34444622281428217
+      },
+      "actual": 1
+    },
+    {
+      "world": 212,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.8095650672912598,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8293496218857063,
+        "fixedCalibrated": 0.8073945245211182,
+        "adaptedQwen": 0.8313396371400804,
+        "adaptedCalibrated": 0.8102605350635951
+      },
+      "actual": 1
+    },
+    {
+      "world": 213,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.34471362829208374,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3090357237573904,
+        "fixedCalibrated": 0.3403415973476216,
+        "adaptedQwen": 0.313298870156625,
+        "adaptedCalibrated": 0.3444523532075532
+      },
+      "actual": 0
+    },
+    {
+      "world": 214,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.19043494760990143,
+        "fixed": 0.19314229488372803,
+        "uniform": 0.5,
+        "fixedQwen": 0.17705655124505337,
+        "fixedCalibrated": 0.19262906424711443,
+        "adaptedQwen": 0.17514173779111444,
+        "adaptedCalibrated": 0.18979671134730836
+      },
+      "actual": 1
+    },
+    {
+      "world": 215,
+      "cohort": "mcp-balanced",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.8095650672912598,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8286795220810945,
+        "fixedCalibrated": 0.8073809706712326,
+        "adaptedQwen": 0.8306660728377138,
+        "adaptedCalibrated": 0.8102506659952726
+      },
+      "actual": 1
+    },
+    {
+      "world": 264,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.592526376247406,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8290019385527261,
+        "fixedCalibrated": 0.8073787636146653,
+        "adaptedQwen": 0.6158935354076247,
+        "adaptedCalibrated": 0.5926868983362977
+      },
+      "actual": 0
+    },
+    {
+      "world": 265,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.466585636138916,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.309192972974858,
+        "fixedCalibrated": 0.3403378738151054,
+        "adaptedQwen": 0.45770995907140943,
+        "adaptedCalibrated": 0.46646105147470573
+      },
+      "actual": 1
+    },
+    {
+      "world": 266,
+      "cohort": "mcp-shifted",
+      "consensus": 0,
+      "scores": {
+        "adapted": 0.0,
+        "fixed": 0.0,
+        "uniform": 0.0,
+        "fixedQwen": 0.07750402942490933,
+        "fixedCalibrated": 0.0,
+        "adaptedQwen": 0.07750402942490933,
+        "adaptedCalibrated": 0.0
+      },
+      "actual": 0
+    },
+    {
+      "world": 267,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.407473623752594,
+        "fixed": 0.19314229488372803,
+        "uniform": 0.5,
+        "fixedQwen": 0.17705655124505337,
+        "fixedCalibrated": 0.19262906424711443,
+        "adaptedQwen": 0.3850320752685157,
+        "adaptedCalibrated": 0.40729415989887985
+      },
+      "actual": 1
+    },
+    {
+      "world": 268,
+      "cohort": "mcp-shifted",
+      "consensus": 0,
+      "scores": {
+        "adapted": 0.0,
+        "fixed": 0.0,
+        "uniform": 0.0,
+        "fixedQwen": 0.07742586350804459,
+        "fixedCalibrated": 0.0,
+        "adaptedQwen": 0.07742586350804459,
+        "adaptedCalibrated": 0.0
+      },
+      "actual": 0
+    },
+    {
+      "world": 269,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.466585636138916,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.309192972974858,
+        "fixedCalibrated": 0.3403378738151054,
+        "adaptedQwen": 0.45770995907140943,
+        "adaptedCalibrated": 0.46646105147470573
+      },
+      "actual": 1
+    },
+    {
+      "world": 270,
+      "cohort": "mcp-shifted",
+      "consensus": 1,
+      "scores": {
+        "adapted": 1.0,
+        "fixed": 1.0,
+        "uniform": 1.0,
+        "fixedQwen": 0.9297507096123201,
+        "fixedCalibrated": 1.0,
+        "adaptedQwen": 0.9297507096123201,
+        "adaptedCalibrated": 1.0
+      },
+      "actual": 1
+    },
+    {
+      "world": 271,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.407473623752594,
+        "fixed": 0.19314229488372803,
+        "uniform": 0.5,
+        "fixedQwen": 0.17711394390374952,
+        "fixedCalibrated": 0.19264453292947473,
+        "adaptedQwen": 0.38505154034739,
+        "adaptedCalibrated": 0.40729700243152367
+      },
+      "actual": 1
+    },
+    {
+      "world": 272,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.592526376247406,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8286795220810945,
+        "fixedCalibrated": 0.8073809706712326,
+        "adaptedQwen": 0.6158417197029508,
+        "adaptedCalibrated": 0.5926934665522579
+      },
+      "actual": 0
+    },
+    {
+      "world": 273,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.466585636138916,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3093622758895699,
+        "fixedCalibrated": 0.3403535008604391,
+        "adaptedQwen": 0.457718779298139,
+        "adaptedCalibrated": 0.46644912515075587
+      },
+      "actual": 1
+    },
+    {
+      "world": 274,
+      "cohort": "mcp-shifted",
+      "consensus": 1,
+      "scores": {
+        "adapted": 1.0,
+        "fixed": 1.0,
+        "uniform": 1.0,
+        "fixedQwen": 0.9301517341742126,
+        "fixedCalibrated": 1.0,
+        "adaptedQwen": 0.9301517341742126,
+        "adaptedCalibrated": 1.0
+      },
+      "actual": 1
+    },
+    {
+      "world": 275,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.466585636138916,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3093151149129146,
+        "fixedCalibrated": 0.3403577629718508,
+        "adaptedQwen": 0.4576913588317029,
+        "adaptedCalibrated": 0.4664552026654129
+      },
+      "actual": 1
+    },
+    {
+      "world": 276,
+      "cohort": "mcp-shifted",
+      "consensus": 0,
+      "scores": {
+        "adapted": 0.0,
+        "fixed": 0.0,
+        "uniform": 0.0,
+        "fixedQwen": 0.07742586350804459,
+        "fixedCalibrated": 0.0,
+        "adaptedQwen": 0.07742586350804459,
+        "adaptedCalibrated": 0.0
+      },
+      "actual": 0
+    },
+    {
+      "world": 277,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.592526376247406,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8290019385527261,
+        "fixedCalibrated": 0.8073787636146653,
+        "adaptedQwen": 0.6158935354076247,
+        "adaptedCalibrated": 0.5926868983362977
+      },
+      "actual": 0
+    },
+    {
+      "world": 278,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.466585636138916,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3093622758895699,
+        "fixedCalibrated": 0.3403535008604391,
+        "adaptedQwen": 0.457718779298139,
+        "adaptedCalibrated": 0.46644912515075587
+      },
+      "actual": 1
+    },
+    {
+      "world": 279,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.466585636138916,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.309192972974858,
+        "fixedCalibrated": 0.3403378738151054,
+        "adaptedQwen": 0.45770995907140943,
+        "adaptedCalibrated": 0.46646105147470573
+      },
+      "actual": 1
+    },
+    {
+      "world": 280,
+      "cohort": "mcp-shifted",
+      "consensus": 0,
+      "scores": {
+        "adapted": 0.0,
+        "fixed": 0.0,
+        "uniform": 0.0,
+        "fixedQwen": 0.07702683074967574,
+        "fixedCalibrated": 0.0,
+        "adaptedQwen": 0.07702683074967574,
+        "adaptedCalibrated": 0.0
+      },
+      "actual": 0
+    },
+    {
+      "world": 281,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.533414363861084,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.693129434027542,
+        "fixedCalibrated": 0.6596458947185504,
+        "adaptedQwen": 0.5424311742471923,
+        "adaptedCalibrated": 0.5335003892798917
+      },
+      "actual": 0
+    },
+    {
+      "world": 282,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.533414363861084,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.6932583327426816,
+        "fixedCalibrated": 0.6596349034213315,
+        "adaptedQwen": 0.5424260000824359,
+        "adaptedCalibrated": 0.5334716125290639
+      },
+      "actual": 1
+    },
+    {
+      "world": 283,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.407473623752594,
+        "fixed": 0.19314229488372803,
+        "uniform": 0.5,
+        "fixedQwen": 0.17711394390374952,
+        "fixedCalibrated": 0.19264453292947473,
+        "adaptedQwen": 0.38505154034739,
+        "adaptedCalibrated": 0.40729700243152367
+      },
+      "actual": 0
+    },
+    {
+      "world": 284,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.466585636138916,
+        "fixed": 0.34075045585632324,
+        "uniform": 0.5,
+        "fixedQwen": 0.3093622758895699,
+        "fixedCalibrated": 0.3403535008604391,
+        "adaptedQwen": 0.457718779298139,
+        "adaptedCalibrated": 0.46644912515075587
+      },
+      "actual": 0
+    },
+    {
+      "world": 285,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.592526376247406,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8286795220810945,
+        "fixedCalibrated": 0.8073809706712326,
+        "adaptedQwen": 0.6158417197029508,
+        "adaptedCalibrated": 0.5926934665522579
+      },
+      "actual": 1
+    },
+    {
+      "world": 286,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.533414363861084,
+        "fixed": 0.6592495441436768,
+        "uniform": 0.5,
+        "fixedQwen": 0.693129434027542,
+        "fixedCalibrated": 0.6596458947185504,
+        "adaptedQwen": 0.5424311742471923,
+        "adaptedCalibrated": 0.5335003892798917
+      },
+      "actual": 1
+    },
+    {
+      "world": 287,
+      "cohort": "mcp-shifted",
+      "consensus": null,
+      "scores": {
+        "adapted": 0.592526376247406,
+        "fixed": 0.806857705116272,
+        "uniform": 0.5,
+        "fixedQwen": 0.8286795220810945,
+        "fixedCalibrated": 0.8073809706712326,
+        "adaptedQwen": 0.6158417197029508,
+        "adaptedCalibrated": 0.5926934665522579
+      },
+      "actual": 1
+    }
+  ],
+  "approvedCustomerCases": 0,
+  "seconds": 26.971558783669025
+}

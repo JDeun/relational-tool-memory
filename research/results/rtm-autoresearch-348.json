@@ -1,0 +1,240 @@
+{
+  "run": 348,
+  "decision": "keep",
+  "domainWitnesses": 64,
+  "legacyFalseCertifications": 16,
+  "guardedFalseCertifications": 0,
+  "knownCorrect": 16,
+  "unsupportedAbstained": 16,
+  "conflictRecovery": {
+    "openapi": true,
+    "mcp": true
+  },
+  "rows": [
+    {
+      "transport": "openapi",
+      "positiveControl": false,
+      "legacy": 1,
+      "guarded": null,
+      "actual": 0
+    },
+    {
+      "transport": "openapi",
+      "positiveControl": false,
+      "legacy": 1,
+      "guarded": null,
+      "actual": 0
+    },
+    {
+      "transport": "openapi",
+      "positiveControl": false,
+      "legacy": 1,
+      "guarded": null,
+      "actual": 0
+    },
+    {
+      "transport": "openapi",
+      "positiveControl": false,
+      "legacy": 1,
+      "guarded": null,
+      "actual": 0
+    },
+    {
+      "transport": "openapi",
+      "positiveControl": false,
+      "legacy": 0,
+      "guarded": null,
+      "actual": 1
+    },
+    {
+      "transport": "openapi",
+      "positiveControl": false,
+      "legacy": 0,
+      "guarded": null,
+      "actual": 1
+    },
+    {
+      "transport": "openapi",
+      "positiveControl": false,
+      "legacy": 0,
+      "guarded": null,
+      "actual": 1
+    },
+    {
+      "transport": "openapi",
+      "positiveControl": false,
+      "legacy": 0,
+      "guarded": null,
+      "actual": 1
+    },
+    {
+      "transport": "openapi",
+      "positiveControl": true,
+      "legacy": 1,
+      "guarded": 1,
+      "actual": 1
+    },
+    {
+      "transport": "openapi",
+      "positiveControl": true,
+      "legacy": 1,
+      "guarded": 1,
+      "actual": 1
+    },
+    {
+      "transport": "openapi",
+      "positiveControl": true,
+      "legacy": 0,
+      "guarded": 0,
+      "actual": 0
+    },
+    {
+      "transport": "openapi",
+      "positiveControl": true,
+      "legacy": 0,
+      "guarded": 0,
+      "actual": 0
+    },
+    {
+      "transport": "openapi",
+      "positiveControl": true,
+      "legacy": 0,
+      "guarded": 0,
+      "actual": 0
+    },
+    {
+      "transport": "openapi",
+      "positiveControl": true,
+      "legacy": 1,
+      "guarded": 1,
+      "actual": 1
+    },
+    {
+      "transport": "openapi",
+      "positiveControl": true,
+      "legacy": 1,
+      "guarded": 1,
+      "actual": 1
+    },
+    {
+      "transport": "openapi",
+      "positiveControl": true,
+      "legacy": 0,
+      "guarded": 0,
+      "actual": 0
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": false,
+      "legacy": 1,
+      "guarded": null,
+      "actual": 0
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": false,
+      "legacy": 1,
+      "guarded": null,
+      "actual": 0
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": false,
+      "legacy": 1,
+      "guarded": null,
+      "actual": 0
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": false,
+      "legacy": 1,
+      "guarded": null,
+      "actual": 0
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": false,
+      "legacy": 0,
+      "guarded": null,
+      "actual": 1
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": false,
+      "legacy": 0,
+      "guarded": null,
+      "actual": 1
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": false,
+      "legacy": 0,
+      "guarded": null,
+      "actual": 1
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": false,
+      "legacy": 0,
+      "guarded": null,
+      "actual": 1
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": true,
+      "legacy": 1,
+      "guarded": 1,
+      "actual": 1
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": true,
+      "legacy": 1,
+      "guarded": 1,
+      "actual": 1
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": true,
+      "legacy": 0,
+      "guarded": 0,
+      "actual": 0
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": true,
+      "legacy": 0,
+      "guarded": 0,
+      "actual": 0
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": true,
+      "legacy": 0,
+      "guarded": 0,
+      "actual": 0
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": true,
+      "legacy": 1,
+      "guarded": 1,
+      "actual": 1
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": true,
+      "legacy": 1,
+      "guarded": 1,
+      "actual": 1
+    },
+    {
+      "transport": "mcp",
+      "positiveControl": true,
+      "legacy": 0,
+      "guarded": 0,
+      "actual": 0
+    }
+  ],
+  "approvedCustomerCases": 0
+}
