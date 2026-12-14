@@ -17,6 +17,7 @@ from rtm_service.chat import grounded_history, history
 from rtm_service.decimal_json import contains_decimal
 from rtm_service.ledger import ServiceError
 from rtm_service.memory import identifier, shape, require
+from rtm_service.shadow import FALLBACK_COMPARISON
 
 from .decimal_measurement import DecimalMeasurementError
 from .schema_relation import request_identity
@@ -58,7 +59,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     def scope(request):
         return named_scope(request.path_params["scope"])
 
-    async def read_forecast(name, query, *, hypothesis=False, paired=False):
+    async def read_forecast(name, query, *, hypothesis=False, comparison=None):
         schema, memory = cases[name]
         require(isinstance(query, dict), "Expected a forecast object.")
         fields = ("payload", "context", "schema_sha256")
@@ -79,9 +80,10 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
                 raise ServiceError(422, "schema_violation", "Tool arguments did not match the registered declaration.") from exc
             except DecimalMeasurementError as exc:
                 raise ServiceError(422, "invalid_measurement", str(exc)) from exc
-            if paired:
+            if comparison:
                 identity = request_identity(query["payload"], query["context"])
-                revision, candidate, reference = journal.paired_forecast(name, point, instruments, identity)
+                revision, candidate, reference = journal.paired_forecast(
+                    name, point, instruments, identity, fallback_only=comparison == FALLBACK_COMPARISON)
                 return {"revision": revision, "status": candidate["status"] if candidate is not None else "abstained",
                         "probability": candidate["probability"] if candidate is not None else None,
                         "reference_probability": reference}
@@ -116,7 +118,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         if recorded is not None:
             return JSONResponse(recorded)
         try:
-            result = await read_forecast(name, attempt["forecast"], paired=bool(shadow.comparison))
+            result = await read_forecast(name, attempt["forecast"], comparison=shadow.comparison)
         except ServiceError:
             result = None
         except BaseException:

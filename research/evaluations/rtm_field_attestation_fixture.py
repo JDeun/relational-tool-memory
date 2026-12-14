@@ -10,7 +10,7 @@ import subprocess
 
 from rtm_field_attestation import COHORT_SCHEMA, SCHEMA, admit
 from rtm_field_cohort import SCHEMA as REGISTER_SCHEMA
-from rtm_field_readiness import COMPARISON, PAIRED_STAMP, STAMP
+from rtm_field_readiness import COMPARISON, FALLBACK_COMPARISON, PAIRED_STAMP, STAMP, sample_from
 from rtm_field_readiness_fixture import POLICY, fixture
 from rtm_field_trace_join import pseudonym
 
@@ -100,6 +100,16 @@ def paired_review(now):
         except ValueError:
             continue
         raise AssertionError(f"Unexpectedly accepted {name}.")
+    sample = pairs[0]
+    reference = {**sample, "reference_probability": sample["rtm_probability"],
+                 "pair": {**sample["pair"], "candidate_status": "structural", "reference_status": "predicted"}}
+    sample_from(reference, comparison=FALLBACK_COMPARISON)
+    try:
+        sample_from({**reference, "rtm_probability": 0.5}, comparison=FALLBACK_COMPARISON)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Fallback accepted an overwritten structural forecast.")
     return {"labeled": valid["cases"], "signedCohortVerified": valid["cohortVerified"], "rejected": list(negative)}
 
 
