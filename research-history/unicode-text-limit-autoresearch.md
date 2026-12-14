@@ -59,3 +59,7 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
   python research/evaluations/rtm_unicode_policy_epoch.py \
   --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
 ```
+
+## 실행 414 사전 등록
+
+실행 411과 412의 보류 입력 160건을 동일 관측 대조로 재생한다. 단순 대조는 RTM이 실제로 확보한 초기 관측, 공급자 한도 계측값, 개입 결과를 그대로 받는다. 네 길이 모두에 대해 길이와 한도를 직접 비교하고 관측으로 반증된 규칙만 제거한다. 남은 규칙이 모두 같은 판정을 내리면 확률 0 또는 1을 반환하고, 규칙이 없거나 판정이 갈리면 보류한다. 정답을 공급자에 요청하기 전에 양쪽 예측을 확정한다. RTM의 추가 예측 효과는 잘못된 확정 예측이 없고, 각 도구에서 대조 이상의 정답 수를 얻으면서, 범위 균등 가중 Brier가 더 낮을 때 채택한다. 고정된 단순 관계에서 개입 후의 판독과 정보 획득을 구분하는 시험이다.
