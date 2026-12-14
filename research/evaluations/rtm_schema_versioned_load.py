@@ -11,7 +11,7 @@ from rtm_field_readiness import quantiles
 from rtm_schema_dual_instruments import HELD_PROFILES
 
 
-def exercise_versioned_load(arms, providers, capture, *, select_profile, count, duration):
+def exercise_versioned_load(arms, providers, capture, *, select_profile, count, duration, window_seconds=None):
     selected = {name: next(index for index in sorted(set(range(len(arm.rows))) - arm.touched)
                            if arm.predict(index, route="forecast")["status"] == "abstained"
                            and arm.predict(index)["status"] == "tentative")
@@ -19,13 +19,15 @@ def exercise_versioned_load(arms, providers, capture, *, select_profile, count, 
     for name, index in selected.items():
         arms[name].activate_point(index)
     barrier = Barrier(7, timeout=15)
-    until = monotonic() + duration
+    origin = monotonic()
+    until = origin + duration
 
     def worker(name, worker_id):
         arm = arms[name]
         path, (_, read, execute, _) = providers[name]
         query = {key: value for key, value in arm.query(selected[name]).items() if key != "measurements"}
         stages, outcomes, ordinal, errors = defaultdict(list), Counter(), 0, 0
+        windows = defaultdict(list)
         basis = None
 
         def measure(stage, fn, *args, **kwargs):
@@ -47,13 +49,17 @@ def exercise_versioned_load(arms, providers, capture, *, select_profile, count, 
             return measure("providerExecution", execute, request, version, attempt)
 
         barrier.wait()
-        while monotonic() < until:
+        while (arrived := monotonic()) < until:
             attempt = sha256(f"load/{name}/{worker_id}/{ordinal}".encode()).hexdigest()
             started = perf_counter()
             result = execute_versioned(query, attempt, snapshot=snapshot, forecast=forecast, execute=dispatch_and_execute)
             measure("outcome", capture.outcome, arm, result, verify_replay=False)
-            stages["endToEnd"].append((perf_counter() - started) * 1000)
+            elapsed = (perf_counter() - started) * 1000
+            stages["endToEnd"].append(elapsed)
             outcomes[result["status"]] += 1
+            if window_seconds is not None:
+                bucket = int((arrived - origin) // window_seconds)
+                windows[bucket].append((elapsed, result["status"]))
             if result["status"] == "completed":
                 # The independent provider used an actual JSON Schema or
                 # SQLite validation, which must agree with its atomic snapshot.
@@ -65,7 +71,7 @@ def exercise_versioned_load(arms, providers, capture, *, select_profile, count, 
             else:
                 errors += count(path, attempt) != 0
             ordinal += 1
-        return name, stages, outcomes, errors
+        return name, stages, outcomes, errors, windows
 
     def rotate():
         path, _ = providers["http"]
@@ -85,7 +91,7 @@ def exercise_versioned_load(arms, providers, capture, *, select_profile, count, 
         reports = [work_result.result() for work_result in work]
         changes = rotations.result()
     stages, totals = defaultdict(list), defaultdict(Counter)
-    for name, times, states, _ in reports:
+    for name, times, states, _, _ in reports:
         totals[name].update(states)
         for stage, samples in times.items():
             stages[stage].extend(samples)
@@ -95,5 +101,21 @@ def exercise_versioned_load(arms, providers, capture, *, select_profile, count, 
              "minimumConflicts": totals["http"]["policy_changed"] >= 12, "noOtherScopeConflicts": not totals["mcp"]["policy_changed"],
              "noIncorrectOutcome": errors == 0, "p95": timings["endToEnd"]["p95Ms"] <= 40,
              "p99": timings["endToEnd"]["p99Ms"] <= 80}
+    by_window = {}
+    if window_seconds is not None:
+        for index in range(int(duration // window_seconds)):
+            distribution, outcomes = [], defaultdict(Counter)
+            for name, _, _, _, windows in reports:
+                for elapsed, status in windows.get(index, ()):
+                    distribution.append(elapsed)
+                    outcomes[name][status] += 1
+            p95, p99 = quantiles(distribution) if distribution else (None, None)
+            accepted = (all(outcomes[name]["completed"] >= 1000 for name in arms)
+                        and outcomes["http"]["policy_changed"] >= 12 and not outcomes["mcp"]["policy_changed"]
+                        and p95 is not None and p95 <= 40 and p99 <= 80)
+            by_window[index + 1] = {"p95Ms": p95, "p99Ms": p99, "outcomes": {name: dict(s) for name, s in outcomes.items()},
+                                    "accepted": accepted}
+        gates["allWindows"] = all(window["accepted"] for window in by_window.values())
+    windows_report = {"windows": by_window, "windowSeconds": window_seconds} if window_seconds is not None else {}
     return {"durationSeconds": duration, "policyUpdates": changes, "outcomes": {name: dict(s) for name, s in totals.items()},
-            "latency": timings, "unexpectedResults": errors, "gates": gates, "accepted": all(gates.values())}
+            "latency": timings, "unexpectedResults": errors, "gates": gates, "accepted": all(gates.values()), **windows_report}

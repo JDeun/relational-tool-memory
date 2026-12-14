@@ -437,7 +437,7 @@ def exercise(arm, path, read, provider_execute, lookup, capture=None):
             "originalRevisionPreserved": arm.revision}
 
 
-def release(checkpoint, weights, capture_release=None, *, dispatch=False, load_duration=None):
+def release(checkpoint, weights, capture_release=None, *, dispatch=False, load_duration=None, window_seconds=None):
     with TemporaryDirectory(prefix="rtm-versioned-370-") as directory:
         root = Path(directory)
         http_db, mcp_db = root / "http.sqlite3", root / "mcp.sqlite3"
@@ -473,7 +473,7 @@ def release(checkpoint, weights, capture_release=None, *, dispatch=False, load_d
                 assert sum(r["completed"] for r in reports.values()) >= 24
                 if load_duration is not None:
                     load = exercise_versioned_load(arms, providers, capture, select_profile=select_profile, count=count,
-                                                   duration=load_duration)
+                                                   duration=load_duration, window_seconds=window_seconds)
                 if dispatch:
                     process.kill()
                     assert process.wait(timeout=20) < 0
@@ -499,15 +499,22 @@ if __name__ == "__main__":
         parser.add_argument("--versioned-shadow-release", help="Enable the R371 signed field capture with this release SHA")
         parser.add_argument("--dispatch-guard", action="store_true", help="Verify the R374 durable single-dispatch protocol")
         parser.add_argument("--load-seconds", type=float, help="Time the R375 versioned live pipeline under mixed load")
+        parser.add_argument("--load-window-seconds", type=int, help="Score separate fixed windows for R376")
         args = parser.parse_args()
         if args.dispatch_guard and not args.versioned_shadow_release:
             parser.error("The dispatch guard requires a signed capture release.")
         if args.load_seconds is not None and (not args.dispatch_guard or not 1 <= args.load_seconds <= 900):
             parser.error("The mixed load requires the dispatch guard and a duration from 1 to 900 seconds.")
+        if args.load_window_seconds is not None and (not args.load_seconds or args.load_window_seconds < 1
+                                                      or args.load_seconds % args.load_window_seconds != 0):
+            parser.error("The load duration must divide into complete windows.")
         started = monotonic()
         run = 374 if args.dispatch_guard else 371 if args.versioned_shadow_release else 370
         if args.load_seconds is not None:
             run = 375
+        if args.load_window_seconds is not None:
+            run = 376
         print(json.dumps({"run": run, **release(args.checkpoint, args.weights, args.versioned_shadow_release,
-                                                dispatch=args.dispatch_guard, load_duration=args.load_seconds),
+                                                dispatch=args.dispatch_guard, load_duration=args.load_seconds,
+                                                window_seconds=args.load_window_seconds),
                           "seconds": monotonic() - started}, indent=2))
