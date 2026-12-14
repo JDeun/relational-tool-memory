@@ -331,6 +331,7 @@ class ProspectiveTrial:
         self.root = root
         self.register, self.captured = [], []
         self.filled, self.preserved, self.comparison = 0, 0, comparison
+        self.bad_fills = 0
         self.scope_regressions = {}
         self.key = secrets.token_bytes(32)
         self.tokens = {role: secrets.token_hex(32) for role in ("prediction", "outcome")}
@@ -375,8 +376,8 @@ class ProspectiveTrial:
             assert actual == (200, expected), (actual, expected)
             outcomes.append(arm.execute(arm.payloads[index]))
             if self.comparison == FALLBACK_COMPARISON and reference["status"] == "abstained" and candidate["status"] != "abstained":
-                assert arm.kind <= 1 and arm.independent and int(expected["probability"] >= .5) == outcomes[-1]
                 self.filled += 1
+                self.bad_fills += (arm.kind > 1 or not arm.independent or int(expected["probability"] >= .5) != outcomes[-1])
                 difference += (expected["probability"] - outcomes[-1])**2 - .25
             outcome = {"event": event_id, "outcome": outcomes[-1], "outcome_at": stamp(datetime.now(timezone.utc))}
             if index == indices[0]:
@@ -406,11 +407,13 @@ class ProspectiveTrial:
         assert report["comparison"] == self.comparison
         gate = {}
         if self.comparison == FALLBACK_COMPARISON:
-            assert self.filled >= 12 and self.preserved == report["referenceResponses"]["predicted"]
-            assert report["pooledBrier"]["rtm"] < report["pooledBrier"]["reference"]
-            assert all(delta <= 0 for delta in self.scope_regressions.values())
+            checks = {"minimumFills": self.filled >= 12, "noWrongOrUnsupportedFills": self.bad_fills == 0,
+                      "sameStructure": self.preserved == report["referenceResponses"].get("predicted", 0),
+                      "pooledGain": report["pooledBrier"]["rtm"] < report["pooledBrier"]["reference"],
+                      "noScopeRegression": all(delta <= 0 for delta in self.scope_regressions.values())}
             gate = {"learnedFills": self.filled, "structuralPreserved": self.preserved,
-                    "scopeBrierDelta": self.scope_regressions}
+                    "wrongOrUnsupportedFills": self.bad_fills, "scopeBrierDelta": self.scope_regressions,
+                    "gates": checks, "accepted": all(checks.values())}
         return {"registered": joined["enrolled"], "matched": joined["matched"], "labeled": report["labeled"],
                 "learned": report["candidateResponses"], "structural": report["referenceResponses"],
                 "pooledBrier": report["pooledBrier"], "p95Ms": report["p95Ms"], "p99Ms": report["p99Ms"],
