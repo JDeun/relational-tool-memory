@@ -1,0 +1,152 @@
+{
+  "run": 283,
+  "decision": "keep",
+  "seconds": 923.7685623238795,
+  "image": "sha256:d6c114de3b2c00eda25c22426082446b117a2fed8bc331cadcc937486f0ccc98",
+  "release_commit": "9659f7576ca881390779b7ea1269592081cba28e",
+  "relation_ledgers_exact": true,
+  "approved_customer_cases": 0,
+  "startup_seconds": [
+    4.006621576845646,
+    3.894878120161593
+  ],
+  "recovery_seconds": 4.744999973103404,
+  "scheduled_fault_read_pause_seconds": 7,
+  "lock_isolated": true,
+  "control_answered_while_primary_down": true,
+  "cross_credentials_rejected": true,
+  "export_reproduced_after_kill": true,
+  "pseudonymous_sets_disjoint": true,
+  "ordinary": {
+    "primary": {
+      "requests": 21440,
+      "errors": 0,
+      "incorrect": 0,
+      "p95_ms": 3.1245280988514423,
+      "p99_ms": 3.4477300941944122
+    },
+    "control": {
+      "requests": 21604,
+      "errors": 0,
+      "incorrect": 0,
+      "p95_ms": 3.1243213452398777,
+      "p99_ms": 3.437872976064682
+    }
+  },
+  "capture": {
+    "primary": {
+      "sourceKind": "fixture",
+      "releaseCommit": "9659f7576ca881390779b7ea1269592081cba28e",
+      "cases": 888,
+      "scopes": 3,
+      "labeled": 886,
+      "windowSeconds": 895.969635,
+      "responses": {
+        "predicted": 888
+      },
+      "tracesSha256": "e557a465fd3108e5dc10fd8d40306b9acb408a7d671677282e2f111abd305769",
+      "p95Ms": 12.22,
+      "p99Ms": 14.745,
+      "rates": {
+        "labels": 0.9977477477477478,
+        "forecasts": 1.0,
+        "errors": 0.0
+      },
+      "pooledBrier": {
+        "rtm": 0.0053098500418874255,
+        "reference": 0.25
+      },
+      "scopeBalancedBrier": {
+        "rtm": 0.0053102738255325355,
+        "reference": 0.25
+      },
+      "worstScopeBrierRegression": -0.24450199001968392,
+      "gates": {
+        "count": true,
+        "scopes": true,
+        "window": true,
+        "labelRate": true,
+        "forecastRate": true,
+        "errorRate": true,
+        "p95": true,
+        "p99": true,
+        "scopeLabels": true,
+        "pooledBrier": true,
+        "scopeBalancedBrier": true,
+        "worstScope": true,
+        "windowsPresent": true,
+        "windowsLabeled": true,
+        "windowsSLA": true,
+        "windowsBrier": true
+      },
+      "passedMetricGates": true,
+      "eligiblePendingSourceVerification": false,
+      "fieldWindows": {
+        "expected": 5,
+        "observed": 5,
+        "labeled": 5,
+        "minimumObservedLabels": 170,
+        "worstBrierRegression": -0.2446844476443311
+      }
+    },
+    "control": {
+      "sourceKind": "fixture",
+      "releaseCommit": "9659f7576ca881390779b7ea1269592081cba28e",
+      "cases": 897,
+      "scopes": 3,
+      "labeled": 895,
+      "windowSeconds": 895.973005,
+      "responses": {
+        "predicted": 897
+      },
+      "tracesSha256": "d0bb7708c9e04313fb91400986d4b39397487fd85717b48eee338ec6d8c415e0",
+      "p95Ms": 11.488,
+      "p99Ms": 13.674999999999999,
+      "rates": {
+        "labels": 0.9977703455964325,
+        "forecasts": 1.0,
+        "errors": 0.0
+      },
+      "pooledBrier": {
+        "rtm": 0.005309217245938009,
+        "reference": 0.25
+      },
+      "scopeBalancedBrier": {
+        "rtm": 0.005308797749334055,
+        "reference": 0.25
+      },
+      "worstScopeBrierRegression": -0.24450514708882068,
+      "gates": {
+        "count": true,
+        "scopes": true,
+        "window": true,
+        "labelRate": true,
+        "forecastRate": true,
+        "errorRate": true,
+        "p95": true,
+        "p99": true,
+        "scopeLabels": true,
+        "pooledBrier": true,
+        "scopeBalancedBrier": true,
+        "worstScope": true,
+        "windowsPresent": true,
+        "windowsLabeled": true,
+        "windowsSLA": true,
+        "windowsBrier": true
+      },
+      "passedMetricGates": true,
+      "eligiblePendingSourceVerification": false,
+      "fieldWindows": {
+        "expected": 5,
+        "observed": 5,
+        "labeled": 5,
+        "minimumObservedLabels": 177,
+        "worstBrierRegression": -0.244688694645268
+      }
+    }
+  },
+  "source_commit": "f40a00a5815d20d274ab8b49e365047a751e02af",
+  "host": "NVIDIA GB10",
+  "scheduled_seconds": 900,
+  "operating_scope": "two independently configured instances on the same host"
+}
