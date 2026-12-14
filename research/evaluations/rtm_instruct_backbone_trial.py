@@ -118,13 +118,13 @@ def tool_cases(attached):
         study = SchemaRTM(attached, schema.digest, grid, compound=True)
         seen = {inputs.index((mode, limit + 1)) for mode in (blocked, modes[(world + 1) % 4])}
         for i in sorted(seen):
-            study.observe(f"initial-{i}", i, execute(approved[i], blocked, limit, True))
+            study.observe(f"initial-{i}", i, execute(approved[i], blocked, limit))
         latest = None
         for _ in range(4):
             plan = study.plan()
             if plan is None:
                 break
-            truth = execute(approved[plan.point], blocked, limit, True)
+            truth = execute(approved[plan.point], blocked, limit)
             latest = (f"probe-{plan.point}", truth)
             study.record(latest[0], plan, truth)
             seen.add(plan.point)
@@ -134,7 +134,7 @@ def tool_cases(attached):
         study.correct(latest[0], 1 - latest[1])
         study.correct(*latest)
         assert study.forecast(holdout)[1] == predictions
-        outcome = [execute(approved[i], blocked, limit, True) for i in holdout]
+        outcome = [execute(approved[i], blocked, limit) for i in holdout]
         records.extend(((0.5 if value is None else value) - truth)**2
                        for value, truth in zip(predictions, outcome, strict=True))
     return {"withheld": len(records), "brier": mean(records), "exactCorrection": True, "qualityGate": mean(records) <= 0.08}
