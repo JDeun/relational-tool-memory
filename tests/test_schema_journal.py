@@ -1027,8 +1027,11 @@ class GroundedChat(IsolatedAsyncioTestCase):
             headers = {"Authorization": "Bearer " + "e"*32}
             changed = await client.post(path, json={**request, "contract_sha256": "0"*64}, headers=headers)
             self.assertEqual((changed.status_code, changed.json()["error"]), (409, "workflow_contract_changed"))
-            for bad_text in (statement.replace("7 visitors on slate", "7 visitors"), statement.replace("7", "17"),
-                             statement.replace("7", "−7"), statement.replace("slate", "slate-plus")):
+            invalid_enums = ("slate-plus", "slate\u0301", "slate\u200b-plus", "slate٢", "slate＿plus", "slateñ",
+                             "slate－plus", "ñslate", "٢slate", "plus＿slate", "\u200bslate", "slate한")
+            malformed = [statement.replace("slate", invalid) for invalid in invalid_enums]
+            for bad_text in (*malformed, statement.replace("7 visitors on slate", "7 visitors"),
+                             statement.replace("7", "17"), statement.replace("7", "−7")):
                 request["messages"][0]["content"] = bad_text
                 response = await client.post(path, json=request, headers=headers)
                 self.assertEqual(response.json()["status"], "abstained")
@@ -1043,6 +1046,15 @@ class GroundedChat(IsolatedAsyncioTestCase):
                 "forecast": {"payload": payload, "context": {}, "schema_sha256": schema.digest}})
             self.assertEqual(service_contract.tool_routes["visit"]["payload"], template)
             backend.confirms_workflow_argument.assert_not_awaited()
+            for language, localized in (("ja", "SITE-1 は3人で、レーンはamberです。SITE-2は7人で、レーンはslateに確定。"),
+                                        ("ko", "SITE-1은 3명에 경로가 amber입니다. SITE-2는 7명, 경로는 slate로 확정.")):
+                request["messages"][0]["content"] = localized
+                response = await client.post(path, json={**request, "language": language}, headers=headers)
+                self.assertEqual(response.json()["forecast"]["payload"], payload)
+
+            request["messages"][0]["content"] = statement.replace("slate", "'slate'")
+            response = await client.post(path, json=request, headers=headers)
+            self.assertEqual(response.json()["forecast"]["payload"], payload)
             backend.confirms_workflow_payload.return_value = False
             response = await client.post(path, json=request, headers=headers)
             self.assertEqual(response.json()["status"], "abstained")
