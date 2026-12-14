@@ -1,0 +1,153 @@
+{
+  "run": 429,
+  "accepted": true,
+  "wrongFragmentsBound": 0,
+  "validIntegersPreserved": 8,
+  "approvedCustomerCases": 0,
+  "cases": [
+    {
+      "language": "en",
+      "source": "COPY-19 count is 7.",
+      "expected": "7",
+      "observed": "7"
+    },
+    {
+      "language": "es",
+      "source": "COPY-19 confirma 7 copias.",
+      "expected": "7",
+      "observed": "7"
+    },
+    {
+      "language": "ja",
+      "source": "COPY-19は7部です。",
+      "expected": "7",
+      "observed": "7"
+    },
+    {
+      "language": "ko",
+      "source": "COPY-19의 수량은7부입니다.",
+      "expected": "7",
+      "observed": "7"
+    },
+    {
+      "language": "en",
+      "source": "COPY-19 count=0.",
+      "expected": "0",
+      "observed": "0"
+    },
+    {
+      "language": "es",
+      "source": "COPY-19 confirma 16 copias.",
+      "expected": "16",
+      "observed": "16"
+    },
+    {
+      "language": "ja",
+      "source": "COPY-19は42部です。",
+      "expected": "42",
+      "observed": "42"
+    },
+    {
+      "language": "ko",
+      "source": "COPY-19의 수량은 12부입니다.",
+      "expected": "12",
+      "observed": "12"
+    },
+    {
+      "language": "en",
+      "source": "COPY-19 has −7.",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "language": "ja",
+      "source": "COPY-19は－7部です。",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "language": "ko",
+      "source": "COPY-19는 ＋7부입니다.",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "language": "en",
+      "source": "COPY-19 has ±7.",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "language": "ja",
+      "source": "COPY-19は７．5部です。",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "language": "en",
+      "source": "COPY-19 has ١٫5.",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "language": "es",
+      "source": "COPY-19 tiene 1 000 copias.",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "language": "es",
+      "source": "COPY-19 tiene 1 000 copias.",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "language": "en",
+      "source": "COPY-19 has 1 000 copies.",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "language": "ko",
+      "source": "COPY-19는 1 000부입니다.",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "language": "en",
+      "source": "COPY-19 has 1,000 copies.",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "language": "en",
+      "source": "COPY-19 has 7.5 copies.",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "language": "en",
+      "source": "COPY-19 has 7e3 copies.",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "language": "ja",
+      "source": "COPY-19は7％です。",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "language": "en",
+      "source": "COPY-19 has 7:30.",
+      "expected": null,
+      "observed": null
+    },
+    {
+      "language": "en",
+      "source": "COPY-19 has -7.",
+      "expected": null,
+      "observed": null
+    }
+  ]
+}

@@ -29,7 +29,7 @@ from rtm_service.chat import CONTEXT_TOKENS, LocalChat
 from rtm_service.shadow import (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON, FALLBACK_COMPARISON,
                                 HYPOTHESIS_COMPARISON, VERSIONED_COMPARISON, ShadowCapture, ShadowWriter, export, stamp)
 from rtm_service.versioned_execution import ToolProtocolError, execute_versioned, recover_versioned
-from rtm_service.workflow_summary import WorkflowContract
+from rtm_service.workflow_summary import WorkflowContract, owned_integer
 
 
 class FakeReader(nn.Module):
@@ -917,6 +917,13 @@ class CalibrationReader:
 
 
 class WorkflowEvidence(TestCase):
+    def test_formatted_quantities_cannot_supply_a_fragment_of_an_integer(self):
+        self.assertEqual(owned_integer("SITE-1の承認用写しは7部です。", "SITE-1"), "7")
+        self.assertEqual(owned_integer("SITE-1 count=0.", "SITE-1"), "0")
+        for literal in ("−7", "－7", "±7", "− 7", "1\u202f000", "1 000", "1  000", "７．5", "١٫5", "7％", "7e3"):
+            with self.subTest(literal=literal):
+                self.assertIsNone(owned_integer(f"SITE-1 count is {literal}.", "SITE-1"))
+
     def test_tool_integer_requires_latest_explicit_ownership_and_whole_literal(self):
         contract = WorkflowContract(json.dumps({
             "schema": "rtm/workflow-summary/1",
