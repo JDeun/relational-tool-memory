@@ -1,11 +1,12 @@
-from contextlib import nullcontext
+from concurrent.futures import Future
+from contextlib import closing, contextmanager, nullcontext
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import json
 import sqlite3
 from tempfile import TemporaryDirectory
-from threading import RLock
+from threading import Event, RLock
 from unittest import IsolatedAsyncioTestCase, TestCase
 from unittest.mock import AsyncMock, patch
 
@@ -23,9 +24,10 @@ from rtm_model.schema_memory import SchemaRTM
 from rtm_model.schema_relation import RelationProjection, request_identity, select_relation_instruments, supported_relation
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.__main__ import open_schema_journal
-from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode
+from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode, sqlite_connection
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
-from rtm_service.shadow import DISPATCH_COMPARISON, FALLBACK_COMPARISON, HYPOTHESIS_COMPARISON, VERSIONED_COMPARISON, ShadowCapture, export, stamp
+from rtm_service.shadow import (DISPATCH_COMPARISON, FALLBACK_COMPARISON, HYPOTHESIS_COMPARISON, VERSIONED_COMPARISON,
+                                ShadowCapture, ShadowWriter, export, stamp)
 from rtm_service.versioned_execution import ToolProtocolError, execute_versioned, recover_versioned
 from rtm_service.workflow_summary import WorkflowContract
 
@@ -461,6 +463,92 @@ class ProspectiveCapture(TestCase):
         self.request = {"event": "e" * 64, "reference_sha256": self.meta["reference_sha256"],
                         "reference_ppm": 375_000, "forecast": {"payload": "private forecast content"}}
         self.start = datetime(2026, 1, 12, tzinfo=timezone.utc)
+
+    def test_capture_chooses_the_same_safe_journal_mode_as_the_evidence_ledger(self):
+        with closing(sqlite3.connect(self.path)) as db:
+            current = db.execute("PRAGMA journal_mode").fetchone()[0].upper()
+        self.assertEqual(current, safe_journal_mode(sqlite3.sqlite_version_info))
+        if current == "WAL":
+            with patch("rtm_service.shadow.safe_journal_mode", return_value="DELETE"):
+                with self.assertRaisesRegex(RuntimeError, "requires an SQLite build"):
+                    ShadowCapture(self.path, self.meta, b"k"*32)
+
+    def test_service_lifetime_holds_wal_without_leaving_writes_uncommitted(self):
+        wal = self.path.with_name(self.path.name + "-wal")
+        with self.store.service_lifetime():
+            event, _ = self.store.reserve("approved", self.request)
+            with closing(sqlite3.connect(self.path)) as db:
+                self.assertEqual(db.execute("SELECT event FROM attempts").fetchall(), [(event,)])
+            self.assertEqual(wal.exists(), self.store.journal_mode == "WAL")
+        self.assertFalse(wal.exists())
+
+    def test_grouped_write_rolls_back_rejected_request_and_waits_for_commit(self):
+        path = self.folder / "batch.sqlite"
+        before_commit, commit = Event(), Event()
+        with sqlite_connection(path, write=True) as db:
+            db.execute("CREATE TABLE writes (value TEXT NOT NULL)")
+
+        @contextmanager
+        def transaction():
+            with sqlite_connection(path, write=True) as db:
+                yield db
+                before_commit.set()
+                if not commit.wait(5):
+                    raise RuntimeError("Test did not release the transaction.")
+
+        def reject(db):
+            db.execute("INSERT INTO writes VALUES ('discarded')")
+            raise ServiceError(409, "test_conflict", "A conflicting request.")
+
+        def accept(db):
+            db.execute("INSERT INTO writes VALUES ('committed')")
+            return True
+
+        writer = ShadowWriter(transaction)
+        self.addCleanup(writer.close)
+        self.addCleanup(commit.set)
+        rejected, accepted = Future(), Future()
+        with writer.ready:
+            writer.pending.extend(((reject, rejected), (accept, accepted)))
+            writer.ready.notify()
+        self.assertTrue(before_commit.wait(5))
+        self.assertFalse(accepted.done())
+        self.assertFalse(rejected.done())
+        with sqlite_connection(path, readonly=True) as db:
+            self.assertEqual(db.execute("SELECT value FROM writes").fetchall(), [])
+        commit.set()
+        self.assertTrue(accepted.result(5))
+        with self.assertRaisesRegex(ServiceError, "conflicting request"):
+            rejected.result(5)
+        with sqlite_connection(path, readonly=True) as db:
+            self.assertEqual(db.execute("SELECT value FROM writes").fetchall(), [("committed",)])
+
+    def test_grouped_write_reports_failed_commit_to_every_request(self):
+        path = self.folder / "failed-batch.sqlite"
+        with sqlite_connection(path, write=True) as db:
+            db.execute("CREATE TABLE writes (value TEXT NOT NULL)")
+
+        @contextmanager
+        def transaction():
+            with sqlite_connection(path, write=True) as db:
+                yield db
+                raise OSError("Commit failed.")
+
+        def write(db):
+            db.execute("INSERT INTO writes VALUES ('uncommitted')")
+            return True
+
+        writer = ShadowWriter(transaction)
+        self.addCleanup(writer.close)
+        replies = Future(), Future()
+        with writer.ready:
+            writer.pending.extend((write, reply) for reply in replies)
+            writer.ready.notify()
+        for reply in replies:
+            with self.assertRaisesRegex(OSError, "Commit failed"):
+                reply.result(5)
+        with sqlite_connection(path, readonly=True) as db:
+            self.assertEqual(db.execute("SELECT value FROM writes").fetchall(), [])
 
     def test_finalize_then_record_outcome_without_raw_input(self):
         with patch("rtm_service.shadow.now_utc", return_value=self.start):

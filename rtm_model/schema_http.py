@@ -1,7 +1,7 @@
 """Authenticated HTTP entry point for pre-registered read-only schema forecasts."""
 
 from collections import Counter
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, nullcontext
 import re
 from threading import Lock
 
@@ -261,7 +261,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
             else:
                 for _, memory in cases.values():
                     await run_in_threadpool(memory.prewarm)
-        yield
+        with shadow.service_lifetime() if shadow is not None else nullcontext():
+            yield
 
     prefix = "/v2/schema-memories/{scope}"
     routes = [Route("/healthz", health), Route("/readyz", ready_state), Route("/metrics", metrics),

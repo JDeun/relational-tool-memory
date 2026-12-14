@@ -13,7 +13,7 @@ import secrets
 import sqlite3
 import sys
 from tempfile import TemporaryDirectory, TemporaryFile
-from threading import Thread
+from threading import Lock, Thread
 from time import monotonic
 
 from anyio.from_thread import start_blocking_portal
@@ -25,6 +25,7 @@ from werkzeug.serving import make_server
 from werkzeug.wrappers import Request, Response
 
 from rtm_model.tool_schema import ToolSchema
+from rtm_service.ledger import safe_journal_mode
 from rtm_service.shadow import DISPATCH_COMPARISON, VERSIONED_COMPARISON, export, now_utc, stamp
 from rtm_service.versioned_execution import execute_versioned, recover_versioned, valid_attempt, valid_version
 from rtm_field_attestation import COHORT_SCHEMA, admit
@@ -35,6 +36,7 @@ from rtm_field_readiness_fixture import POLICY
 from rtm_schema_dual_instruments import (
     API, Batch, HELD_MCP_NAMES, HELD_OPEN_NAMES, HELD_PROFILES, OPENAPI, PATH, ScopeTrial, declaration, instrument, serve,
 )
+from rtm_schema_versioned_load import exercise_versioned_load
 from test_rtm_service import Client
 from tool_transports import QuietHandler
 
@@ -48,6 +50,31 @@ def initialize(path):
         db.execute("INSERT INTO active VALUES (0, ?, 1)", (HELD_PROFILES[0],))
         db.execute("CREATE TABLE executions(attempt TEXT PRIMARY KEY, request TEXT NOT NULL, receipt TEXT NOT NULL)")
         db.commit()
+
+
+def require_provider_wal_runtime(path):
+    if safe_journal_mode(sqlite3.sqlite_version_info) != "WAL":
+        raise RuntimeError("The provider WAL trial requires a patched SQLite runtime.")
+    with closing(sqlite3.connect(path)) as db:
+        if db.execute("PRAGMA synchronous").fetchone()[0] < 2:
+            raise RuntimeError("The provider WAL trial requires FULL or EXTRA synchronization.")
+
+
+@contextmanager
+def provider_journal(path, use_wal):
+    if not use_wal:
+        with closing(sqlite3.connect(path)) as db:
+            mode = db.execute("PRAGMA journal_mode").fetchone()[0]
+        yield mode
+        return
+    require_provider_wal_runtime(path)
+    with closing(sqlite3.connect(path)) as db:
+        mode = db.execute("PRAGMA journal_mode=WAL").fetchone()[0]
+        if mode != "wal":
+            raise RuntimeError("Could not enable the provider WAL journal.")
+        db.execute("SELECT 1 FROM active").fetchall()
+        require_provider_wal_runtime(path)
+        yield mode
 
 
 def select_profile(path, kind, profile):
@@ -142,7 +169,7 @@ def openapi_provider(path):
         code = {"policy_changed": 412, "attempt_conflict": 409}.get(result.get("status"), 200)
         return Response(json.dumps(result), status=code, content_type="application/json")
 
-    with make_server("127.0.0.1", 0, endpoint, request_handler=QuietHandler) as server:
+    with make_server("127.0.0.1", 0, endpoint, request_handler=QuietHandler, threaded=True) as server:
         worker = Thread(target=server.serve_forever, daemon=True)
         worker.start()
         client = Client(server.server_port, "")
@@ -193,9 +220,14 @@ def serve_mcp_provider(path):
 
 
 @contextmanager
-def mcp_provider(path):
-    params = StdioServerParameters(command=sys.executable, args=[__file__, "--stdio", str(path)],
-                                   env={"PYTHONPATH": os.environ["PYTHONPATH"], "PYTHONDONTWRITEBYTECODE": "1"})
+def mcp_provider(path, *, provider_wal=False):
+    arguments = [__file__, "--stdio", str(path)]
+    env = {"PYTHONPATH": os.environ["PYTHONPATH"], "PYTHONDONTWRITEBYTECODE": "1"}
+    if provider_wal:
+        arguments.append("--provider-wal")
+        if "LD_LIBRARY_PATH" in os.environ:
+            env["LD_LIBRARY_PATH"] = os.environ["LD_LIBRARY_PATH"]
+    params = StdioServerParameters(command=sys.executable, args=arguments, env=env)
     with TemporaryFile(mode="w+") as log, start_blocking_portal() as portal:
         client = MCPClient(stdio_client(params, errlog=log))
         with portal.wrap_async_context_manager(client):
@@ -228,6 +260,7 @@ def attempt_id(*parts):
 class VersionedCaptureTrial:
     def __init__(self, root, release_commit, scopes, *, dispatch=False):
         self.root, self.trials = root, 0
+        self._register_lock = Lock()
         self.dispatch_required = dispatch
         self.recoveries = {}
         self.key = secrets.token_bytes(32)
@@ -246,23 +279,25 @@ class VersionedCaptureTrial:
                                       "database": "shadow.sqlite3", "key_file": "capture-key",
                                       "prediction_token_file": "predictor", "outcome_token_file": "observer"}))
 
-    def forecast(self, arm, envelope):
+    def forecast(self, arm, envelope, *, verify_replay=True):
         event = envelope["attempt"]
-        with self.register.open("ab") as stream:
+        with self._register_lock, self.register.open("ab") as stream:
             stream.write(encoding(({"scope": arm.name, "event": event, "eligible_at": stamp(now_utc())},)))
             stream.flush()
             os.fsync(stream.fileno())
-        self.trials += 1
+            self.trials += 1
+            first = self.trials == 1
         query = {"event": event, "forecast": envelope["forecast"], "policy_version": envelope["policy_version"]}
         path = f"{API}/{arm.name}/shadow-forecast"
         client = Client(arm.writes.port, self.predictor)
-        if self.trials == 1:
+        if first:
             early = {"event": event, "status": "unverified", "outcome_at": stamp(now_utc())}
             observer = Client(arm.writes.port, self.observer)
             assert observer.request("POST", f"{API}/{arm.name}/shadow-outcome", early)[0] == 404
         status, receipt = client.request("POST", path, query)
         assert status == 200 and receipt["decision"]["attempt"] == event and not receipt["replayed"], (status, receipt)
-        assert client.request("POST", path, query) == (200, {**receipt, "replayed": True})
+        if verify_replay:
+            assert client.request("POST", path, query) == (200, {**receipt, "replayed": True})
         return receipt["decision"]
 
     def dispatch(self, arm, version, attempt):
@@ -284,7 +319,7 @@ class VersionedCaptureTrial:
         else:
             assert arm.writes.request("POST", path, args) == (201, {"granted": True})
 
-    def outcome(self, arm, result):
+    def outcome(self, arm, result, *, verify_replay=True):
         outcome = {key: value for key, value in result.items() if key in ("status", "policy_version", "outcome")}
         outcome.update(event=result["attempt"], outcome_at=stamp(now_utc()))
         client = Client(arm.writes.port, self.observer)
@@ -293,7 +328,8 @@ class VersionedCaptureTrial:
             assert client.request("POST", path, {**outcome, "policy_version": "incorrect-version"})[0] == 409
             assert client.request("POST", f"{API}/mcp/shadow-outcome", outcome)[0] == 404
         assert client.request("POST", path, outcome) == (201, {"replayed": False})
-        assert client.request("POST", path, outcome) == (200, {"replayed": True})
+        if verify_replay:
+            assert client.request("POST", path, outcome) == (200, {"replayed": True})
 
     def recover_after_restart(self, writes):
         for name, (lookup, path, attempt, version, expected) in self.recoveries.items():
@@ -432,13 +468,15 @@ def exercise(arm, path, read, provider_execute, lookup, capture=None):
             "originalRevisionPreserved": arm.revision}
 
 
-def release(checkpoint, weights, capture_release=None, *, dispatch=False):
+def release(checkpoint, weights, capture_release=None, *, dispatch=False, load_duration=None, window_seconds=None,
+            provider_wal=False):
     with TemporaryDirectory(prefix="rtm-versioned-370-") as directory:
         root = Path(directory)
         http_db, mcp_db = root / "http.sqlite3", root / "mcp.sqlite3"
         initialize(http_db)
         initialize(mcp_db)
-        with openapi_provider(http_db) as http, mcp_provider(mcp_db) as mcp:
+        with (provider_journal(http_db, provider_wal) as http_mode, provider_journal(mcp_db, provider_wal) as mcp_mode,
+              openapi_provider(http_db) as http, mcp_provider(mcp_db, provider_wal=provider_wal) as mcp):
             providers = {"http": (http_db, http), "mcp": (mcp_db, mcp)}
             cases = {name: declaration(name, provider[0], 0, HELD_PROFILES, controlled=True)
                      for name, (_, provider) in providers.items()}
@@ -456,14 +494,19 @@ def release(checkpoint, weights, capture_release=None, *, dispatch=False):
             if capture is not None:
                 common = (*common, "--shadow-config", str(capture.config))
             database = root / "ledger.sqlite3"
+            load = None
             with serve(root, common, database, *tokens, startup_timeout=150) as (process, reads, writes):
-                reports = {}
+                reports, arms = {}, {}
                 for name, (path, (tool, read, execute, lookup)) in providers.items():
                     arm = ScopeTrial(reads, writes, tool, cases[name], independent=True,
                                      prepare=lambda kind, profile: select_profile(path, kind, profile))
                     arm.run_plan()
                     reports[name] = exercise(arm, path, read, execute, lookup, capture)
+                    arms[name] = arm
                 assert sum(r["completed"] for r in reports.values()) >= 24
+                if load_duration is not None:
+                    load = exercise_versioned_load(arms, providers, capture, select_profile=select_profile, count=count,
+                                                   duration=load_duration, window_seconds=window_seconds)
                 if dispatch:
                     process.kill()
                     assert process.wait(timeout=20) < 0
@@ -474,23 +517,48 @@ def release(checkpoint, weights, capture_release=None, *, dispatch=False):
             if dispatch:
                 evidence["durability"] = {"singleGrantAcrossFourRequests": True, "recoveredAfterServiceKill": len(capture.recoveries),
                                            "providerOperationsRepeatedOnRecovery": 0}
+        if capture is not None:
+            with closing(sqlite3.connect(root / "shadow.sqlite3")) as db:
+                evidence["storage"] = {"sqlite": sqlite3.sqlite_version,
+                                       "shadowJournalMode": db.execute("PRAGMA journal_mode").fetchone()[0],
+                                       "providerJournalModes": {"http": http_mode, "mcp": mcp_mode}}
+            if load is not None:
+                evidence["load"] = load
             return {"scopes": reports, "approvedCustomerCases": 0, **evidence}
 
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--stdio"]:
-        serve_mcp_provider(Path(sys.argv[2]))
+        path = Path(sys.argv[2])
+        if sys.argv[3:] == ["--provider-wal"]:
+            require_provider_wal_runtime(path)
+        serve_mcp_provider(path)
     else:
         parser = argparse.ArgumentParser()
         parser.add_argument("--checkpoint", type=Path, required=True)
         parser.add_argument("--weights", type=Path, required=True)
         parser.add_argument("--versioned-shadow-release", help="Enable the R371 signed field capture with this release SHA")
         parser.add_argument("--dispatch-guard", action="store_true", help="Verify the R374 durable single-dispatch protocol")
+        parser.add_argument("--load-seconds", type=float, help="Time the R375 versioned live pipeline under mixed load")
+        parser.add_argument("--load-window-seconds", type=int, help="Score separate fixed windows for R376")
+        parser.add_argument("--provider-wal", action="store_true", help="Use patched, fully synchronous WAL on the two tools")
         args = parser.parse_args()
         if args.dispatch_guard and not args.versioned_shadow_release:
             parser.error("The dispatch guard requires a signed capture release.")
+        if args.load_seconds is not None and (not args.dispatch_guard or not 1 <= args.load_seconds <= 900):
+            parser.error("The mixed load requires the dispatch guard and a duration from 1 to 900 seconds.")
+        if args.load_window_seconds is not None and (not args.load_seconds or args.load_window_seconds < 1
+                                                      or args.load_seconds % args.load_window_seconds != 0):
+            parser.error("The load duration must divide into complete windows.")
+        if args.provider_wal and not args.load_seconds:
+            parser.error("Provider WAL is qualified with the mixed load.")
         started = monotonic()
         run = 374 if args.dispatch_guard else 371 if args.versioned_shadow_release else 370
+        if args.load_seconds is not None:
+            run = 375
+        if args.load_window_seconds is not None:
+            run = 376
         print(json.dumps({"run": run, **release(args.checkpoint, args.weights, args.versioned_shadow_release,
-                                                dispatch=args.dispatch_guard),
+                                                dispatch=args.dispatch_guard, load_duration=args.load_seconds,
+                                                window_seconds=args.load_window_seconds, provider_wal=args.provider_wal),
                           "seconds": monotonic() - started}, indent=2))
