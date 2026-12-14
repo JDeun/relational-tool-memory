@@ -14,8 +14,11 @@ from starlette.routing import Route
 
 from rtm_service.api import Access, body, failure
 from rtm_service.chat import grounded_history, history
+from rtm_service.decimal_json import contains_decimal
 from rtm_service.ledger import ServiceError
 from rtm_service.memory import identifier, shape, require
+
+from .decimal_measurement import DecimalMeasurementError
 
 
 def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None, chat_backend=None,
@@ -26,6 +29,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
                                 or not re.fullmatch(rb"[A-Za-z0-9._~-]{32,256}", executor_token)):
         raise ValueError("Durable evidence requires a separate executor token.")
     cases = dict(cases)
+    has_decimal_scope = any(schema.accepts_decimals for schema, _ in cases.values())
     counters, lock = Counter(), Lock()
     for name, (schema, memory) in cases.items():
         identifier(name)
@@ -68,6 +72,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
                 point = schema.measure(query["payload"], context=query["context"])
             except ValidationError as exc:
                 raise ServiceError(422, "schema_violation", "Tool arguments did not match the registered declaration.") from exc
+            except DecimalMeasurementError as exc:
+                raise ServiceError(422, "invalid_measurement", str(exc)) from exc
             if journal is None:
                 revision, probability = memory.forecast_measurement(point, instruments)
             else:
@@ -79,11 +85,14 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         return await run_in_threadpool(read)
 
     async def forecast(request):
-        return JSONResponse(await read_forecast(scope(request), await body(request)))
+        name = scope(request)
+        return JSONResponse(await read_forecast(name, await body(request, exact_decimals=cases[name][0].accepts_decimals)))
 
     async def shadow_forecast(request):
-        name, attempt = scope(request), await body(request)
-        event_id, recorded = await run_in_threadpool(shadow.reserve, name, attempt)
+        name = scope(request)
+        exact = cases[name][0].accepts_decimals
+        attempt = await body(request, exact_decimals=exact)
+        event_id, recorded = await run_in_threadpool(lambda: shadow.reserve(name, attempt, exact_decimals=exact))
         if recorded is not None:
             return JSONResponse(recorded)
         try:
@@ -104,7 +113,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         return JSONResponse({"replayed": not accepted}, status_code=201 if accepted else 200)
 
     async def chat(request):
-        query = await body(request)
+        query = await body(request, exact_decimals=has_decimal_scope)
         require(isinstance(query, dict), "Expected a conversation object.")
         shape(query, ("messages", "tool_context") if "tool_context" in query else ("messages",))
         messages = history(query["messages"])
@@ -112,7 +121,10 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         if "tool_context" in query:
             linked = query["tool_context"]
             shape(linked, ("scope", "forecast"))
-            result = await read_forecast(named_scope(linked["scope"]), linked["forecast"])
+            name = named_scope(linked["scope"])
+            if has_decimal_scope and not cases[name][0].accepts_decimals and contains_decimal(linked["forecast"]):
+                raise ServiceError(400, "invalid_json", "Invalid JSON request.")
+            result = await read_forecast(name, linked["forecast"])
             if result["status"] == "abstained":
                 return JSONResponse({"status": "abstained", "forecast": result, "content": None})
             messages = grounded_history(messages, result)

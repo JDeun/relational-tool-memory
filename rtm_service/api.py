@@ -1,4 +1,5 @@
 from collections import Counter
+from decimal import Decimal, InvalidOperation
 from hmac import compare_digest
 import json
 from threading import Lock
@@ -63,7 +64,7 @@ def unique_fields(pairs):
     return value
 
 
-async def body(request):
+async def body(request, *, exact_decimals=False):
     if request.headers.get("content-type", "").split(";", 1)[0].strip().lower() != "application/json":
         raise ServiceError(415, "invalid_media_type", "Expected application/json.")
     payload = bytearray()
@@ -83,8 +84,8 @@ async def body(request):
 
     try:
         return json.loads(payload.decode("utf-8"), object_pairs_hook=unique_fields, parse_constant=reject_constant,
-                          parse_float=reject_constant)
-    except (ValueError, UnicodeError, RecursionError) as exc:
+                          parse_float=Decimal if exact_decimals else reject_constant)
+    except (ValueError, InvalidOperation, UnicodeError, RecursionError) as exc:
         raise ServiceError(400, "invalid_json", "Invalid JSON request.") from exc
 
 

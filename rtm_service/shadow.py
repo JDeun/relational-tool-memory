@@ -12,6 +12,7 @@ import sqlite3
 import stat
 from tempfile import NamedTemporaryFile
 
+from .decimal_json import canonical_decimal_json
 from .ledger import ServiceError, canonical, sqlite_connection
 from .memory import identifier, require, shape
 
@@ -83,8 +84,9 @@ class ShadowCapture:
                 stored = db.execute("SELECT metadata, digest FROM binding").fetchone()
                 require(stored == (canonical(self.metadata), binding), "The existing capture has a different binding.")
 
-    def digest(self, purpose, *parts):
-        data = canonical((TRACE_SCHEMA, self.metadata["capture"], purpose, *parts)).encode("ascii")
+    def digest(self, purpose, *parts, exact_decimals=False):
+        encode = canonical_decimal_json if exact_decimals else canonical
+        data = encode((TRACE_SCHEMA, self.metadata["capture"], purpose, *parts)).encode("ascii")
         return hmac.digest(self.key, data, "sha256").hex()
 
     def event_key(self, scope, event):
@@ -105,14 +107,18 @@ class ShadowCapture:
         db.row_factory = sqlite3.Row
         return db.execute("SELECT * FROM attempts WHERE event=?", (event,)).fetchone()
 
-    def reserve(self, scope, request):
+    def reserve(self, scope, request, *, exact_decimals=False):
         shape(request, ("event", "reference_sha256", "reference_ppm", "forecast"))
         event = self.event_key(scope, request["event"])
         if request["reference_sha256"] != self.metadata["reference_sha256"]:
             raise ServiceError(409, "shadow_reference_changed", "The supplied comparator is not registered for this capture.")
         ppm = request["reference_ppm"]
         require(type(ppm) is int and 0 <= ppm <= 1_000_000, "Expected a comparator probability in parts per million.")
-        fingerprint = self.digest("forecast", scope, request)
+        purpose = "forecast-exact-decimal/1" if exact_decimals else "forecast"
+        try:
+            fingerprint = self.digest(purpose, scope, request, exact_decimals=exact_decimals)
+        except (ValueError, RecursionError) as exc:
+            raise ServiceError(422, "invalid_input", "Forecast input cannot be encoded for shadow replay.") from exc
         with sqlite_connection(self.path, write=True) as db:
             current = now_utc()
             row = self._row(db, event)

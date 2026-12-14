@@ -13,11 +13,17 @@ def categorical(field):
     return isinstance(field, tuple) and field[0] == "symbol"
 
 
+def decimal_domain(field):
+    return field[1:3] if isinstance(field, tuple) and field[0] == "decimal" else None
+
+
 def coordinate(field):
     if not isinstance(field, tuple):
         return field
     if categorical(field):
         return field[2:]
+    if decimal_domain(field) is not None:
+        return field[3:]
     if field[0] in ("length", "value"):
         return field[1:]
     return field
@@ -111,7 +117,7 @@ class Discovery:
                 self._add(Condition(left, "=", right), points)
         if relational:
             for left, right in combinations(fields, 2):
-                if not categorical(left) and not categorical(right):
+                if not categorical(left) and not categorical(right) and decimal_domain(left) == decimal_domain(right):
                     self._add(Condition(left, "<", right), points)
                     self._add(Condition(right, "<", left), points)
                     self._add(Condition(left, "=", right), points)

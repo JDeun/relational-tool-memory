@@ -1,5 +1,6 @@
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 import json
 import sqlite3
 from tempfile import TemporaryDirectory
@@ -31,6 +32,76 @@ class FakeReader(nn.Module):
 
     def prepare_instrument_ranking(self, ledger, purpose, descriptions):
         return sorted(range(len(descriptions)), key=lambda index: descriptions[index] != "limit")
+
+
+class ExactDecimalForecast(IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.read = b"r" * 32
+        self.executor = b"e" * 32
+        self.predictor = b"p" * 32
+        self.observer = b"o" * 32
+        self.reference = "b"*64
+        self.scope = "decimal"
+        self.schema = ToolSchema({"type": "number", "minimum": Decimal("0.01"), "multipleOf": Decimal("0.01")},
+                                 decimal_groups=[{"unit": "meter", "places": 2, "paths": [[]]}])
+        measured = [self.schema.measure(Decimal(value), context={}) for value in
+                    ("0.01", "0.03", "90071992547409.91")]
+        self.assertEqual([next(iter(point.values())) for point in measured], [1, 3, 2**53-1])
+        ordinary = ToolSchema({"type": "number"})
+        cases = {self.scope: (self.schema, SchemaRTM(FakeReader(), self.schema.digest, measured, scope=self.scope)),
+                 "ordinary": (ordinary, SchemaRTM(FakeReader(), ordinary.digest, [ordinary.measure(1, context={})],
+                                                  scope="ordinary"))}
+        ledger = Ledger(self.folder / "decimal.sqlite3")
+        journal = SchemaJournal(ledger, cases)
+        receipt = {"event_id": "first", "expected_revision": 0, "type": "observe", "point": 0,
+                   "rejected": 0, "source": "unit", "schema_sha256": self.schema.digest}
+        journal.append(self.scope, receipt)
+        journal.append(self.scope, {**receipt, "event_id": "largest", "expected_revision": 1, "point": 2, "rejected": 1})
+        shadow = ShadowCapture(self.folder / "shadow.sqlite3", {"capture": "a"*64, "reference_sha256": self.reference,
+                               "release_commit": "c"*40, "source_kind": "fixture", "timeout_ms": 30_000,
+                               "scopes": [self.scope]}, b"k" * 32)
+        self.app = schema_app(cases, self.read, prewarm=False, journal=journal, executor_token=self.executor,
+                              shadow=shadow, shadow_tokens=(self.predictor, self.observer))
+
+    def forecast_body(self, literal, context="{}"):
+        return f'{{"payload":{literal},"context":{context},"schema_sha256":"{self.schema.digest}"}}'
+
+    async def test_exact_wire_numbers_and_legacy_scope(self):
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app), base_url="http://rtm.test",
+                                     headers={"Authorization": "Bearer " + self.read.decode(),
+                                              "Content-Type": "application/json"}) as client:
+            path = "/v2/schema-memories/decimal/forecast"
+            for literal, probability in (("0.0100", .1), ("1e-2", .1), ("90071992547409.91", .9)):
+                response = await client.post(path, content=self.forecast_body(literal))
+                self.assertEqual(response.status_code, 200, response.text)
+                self.assertEqual(response.json(), {"status": "predicted", "revision": 2, "probability": probability})
+            for literal in ("0.010000000000000000001", "90071992547409.92", "1e1000000", "1e-1000000", "true"):
+                response = await client.post(path, content=self.forecast_body(literal))
+                self.assertEqual(response.status_code, 422)
+                self.assertEqual(response.json()["error"], "invalid_measurement")
+            response = await client.post(path, content=self.forecast_body("0"))
+            self.assertEqual(response.json()["error"], "schema_violation")
+            response = await client.post(path, content=self.forecast_body("0.01", context='{"size":0.5}'))
+            self.assertEqual(response.json()["error"], "invalid_measurement")
+            response = await client.post("/v2/schema-memories/ordinary/forecast", content=self.forecast_body("0.01"))
+            self.assertEqual(response.status_code, 400)
+            self.assertEqual(response.json()["error"], "invalid_json")
+
+    async def test_shadow_replay_normalizes_exponents_and_detects_new_value(self):
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app), base_url="http://rtm.test",
+                                     headers={"Authorization": "Bearer " + self.predictor.decode(),
+                                              "Content-Type": "application/json"}) as client:
+            path = "/v2/schema-memories/decimal/shadow-forecast"
+            prefix = f'{{"event":"{"f"*64}","reference_sha256":"{self.reference}","reference_ppm":500000,"forecast":'
+            first = await client.post(path, content=prefix+self.forecast_body("0.01")+"}")
+            replayed = await client.post(path, content=prefix+self.forecast_body("1.000e-2")+"}")
+            conflicting = await client.post(path, content=prefix+self.forecast_body("0.03")+"}")
+            self.assertEqual(first.status_code, 200, first.text)
+            self.assertEqual(first.json(), {"status": "predicted", "revision": 2, "probability": .1,
+                                            "replayed": False})
+            self.assertEqual(replayed.json(), {**first.json(), "replayed": True})
+            self.assertEqual(conflicting.status_code, 409)
 
 
 class RecoveryRevisions(TestCase):
