@@ -121,11 +121,11 @@ class SchemaRTM(nn.Module):
         with self._lock:
             return bool(self._discovery.survivors())
 
-    def fresh_projection(self, evidence):
+    def fresh_projection(self, evidence, *, measurements=None):
         state = self.snapshot()
         state.update(revision=len(evidence), evidence=evidence)
         if self.instrumentation is not None:
-            state["measured"] = {}
+            state["measured"] = {} if measurements is None else measurements
         return self.replay(state)
 
     def record(self, identity, check, rejected):

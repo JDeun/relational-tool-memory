@@ -21,7 +21,8 @@ EVENTS = {"observe": ("point", "rejected"), "probe": ("point", "rejected", "plan
 def validate_event(event):
     require(isinstance(event, dict) and isinstance(event.get("type"), str) and event["type"] in EVENTS,
             "Unknown schema evidence event type.")
-    shape(event, ("event_id", "expected_revision", "type", "schema_sha256", "source", *EVENTS[event["type"]]))
+    optional = ("measurements",) if event["type"] == "temporal_result" and "measurements" in event else ()
+    shape(event, ("event_id", "expected_revision", "type", "schema_sha256", "source", *EVENTS[event["type"]], *optional))
     identifier(event["event_id"])
     text(event["source"])
     require(type(event["expected_revision"]) is int and 0 <= event["expected_revision"] < 2**63 - 1,
@@ -37,6 +38,12 @@ def validate_event(event):
     if event["type"] in ("measure", "temporal_result"):
         require(isinstance(event["plan_sha256"], str) and re.fullmatch("[a-f0-9]{64}", event["plan_sha256"]),
                 "Expected a SHA-256 plan identifier.")
+    if optional:
+        values = event["measurements"]
+        require(isinstance(values, dict) and len(values) <= 8, "Expected read-only measurements at probe time.")
+        for name, value in values.items():
+            identifier(name)
+            require(type(value) is int and abs(value) <= 2**53 - 1, "Expected an integer instrument measurement.")
     return event
 
 
@@ -130,7 +137,9 @@ class SchemaJournal:
     def measurement_plan(self, name):
         revision, memory, temporal = self._view(name)
         if temporal is not None and not temporal.active():
-            return {"revision": revision, "plan": None}
+            memory = temporal.measurement_projection()
+            if memory is None:
+                return {"revision": revision, "plan": None}
         candidates = memory.measurement_candidates()
         plan = None
         if candidates:
@@ -163,9 +172,13 @@ class SchemaJournal:
         memory = self.templates[name].replay(state)
         kind = event["type"]
         temporal = TemporalWorkflow(state["temporal"], memory) if "temporal" in state else None
+        working_measurement = temporal is not None and (
+            (kind == "measure" and temporal.state["phase"] == "measuring")
+            or (kind == "unmeasure" and temporal.state["phase"] in ("measuring", "refining")))
         if kind in ("temporal_result", "temporal_reset") and temporal is None:
             raise ServiceError(404, "temporal_unavailable", "This scope has no temporal workflow.")
-        if kind in ("probe", "measure", "unmeasure") and temporal is not None and not temporal.active():
+        if (kind in ("probe", "measure", "unmeasure") and temporal is not None
+                and not working_measurement and not temporal.active()):
             raise ServiceError(409, "temporal_step_required", "Resolve the current temporal step before updating this scope.")
         try:
             if kind == "observe":
@@ -179,6 +192,9 @@ class SchemaJournal:
                 plan = temporal_plan(temporal, revision)
                 if plan is None or plan["point"] != event["point"] or plan["plan_sha256"] != event["plan_sha256"]:
                     raise ServiceError(409, "stale_temporal_plan", "This result does not match the current temporal step.")
+                if event.get("measurements", {}) != plan.get("measurements", {}):
+                    raise ServiceError(409, "temporal_measurements_changed",
+                                       "The refinement was not executed under the registered measurements.")
                 temporal.result(event["event_id"], plan, event["rejected"])
             elif kind == "temporal_reset":
                 temporal.reset()
@@ -194,9 +210,15 @@ class SchemaJournal:
                 else:
                     temporal.amend(event["target"], event["rejected"])
             elif kind == "measure":
-                memory.measure(event["instrument"], event["values"])
+                if working_measurement:
+                    temporal.measure(event["instrument"], event["values"])
+                else:
+                    memory.measure(event["instrument"], event["values"])
             elif kind == "unmeasure":
-                memory.unmeasure(event["instrument"])
+                if working_measurement:
+                    temporal.unmeasure(event["instrument"])
+                else:
+                    memory.unmeasure(event["instrument"])
             elif temporal is None:
                 memory.retract(event["target"])
             else:
