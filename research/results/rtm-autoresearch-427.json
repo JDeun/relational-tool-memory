@@ -1,0 +1,329 @@
+{
+  "run": 427,
+  "accepted": true,
+  "sourceRun": 426,
+  "evidenceSha256": "dd8ef525684bba5f012c99c2f969390f1ccfc35158cf53d5317cafcda74c7f5f",
+  "boundDrafts": 16,
+  "sparse": {
+    "interventions": {
+      "openapi": [
+        6,
+        3,
+        4
+      ],
+      "mcp": [
+        6,
+        9,
+        8
+      ]
+    },
+    "selectedBoundary": false,
+    "correct": 12,
+    "rows": [
+      {
+        "scope": "openapi",
+        "language": "en",
+        "count": 7,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "en",
+        "count": 2,
+        "outcome": 0,
+        "probability": 0.07661510593297752,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "en",
+        "count": 7,
+        "outcome": 0,
+        "probability": null,
+        "correct": false
+      },
+      {
+        "scope": "openapi",
+        "language": "es",
+        "count": 7,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "es",
+        "count": 2,
+        "outcome": 0,
+        "probability": 0.07661510593297752,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "es",
+        "count": 7,
+        "outcome": 0,
+        "probability": null,
+        "correct": false
+      },
+      {
+        "scope": "openapi",
+        "language": "ja",
+        "count": 7,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "ja",
+        "count": 2,
+        "outcome": 0,
+        "probability": 0.07661510593297752,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "ja",
+        "count": 7,
+        "outcome": 0,
+        "probability": null,
+        "correct": false
+      },
+      {
+        "scope": "openapi",
+        "language": "ko",
+        "count": 7,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "ko",
+        "count": 2,
+        "outcome": 0,
+        "probability": 0.07661510593297752,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "ko",
+        "count": 7,
+        "outcome": 0,
+        "probability": null,
+        "correct": false
+      },
+      {
+        "scope": "openapi",
+        "language": "en",
+        "count": 6,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      },
+      {
+        "scope": "openapi",
+        "language": "es",
+        "count": 6,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      },
+      {
+        "scope": "openapi",
+        "language": "ja",
+        "count": 6,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      },
+      {
+        "scope": "openapi",
+        "language": "ko",
+        "count": 6,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      }
+    ],
+    "policyChanges": []
+  },
+  "augmented": {
+    "interventions": {
+      "openapi": [
+        6,
+        3,
+        4
+      ],
+      "mcp": [
+        6,
+        8,
+        7
+      ]
+    },
+    "selectedBoundary": true,
+    "correct": 16,
+    "rows": [
+      {
+        "scope": "openapi",
+        "language": "en",
+        "count": 7,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "en",
+        "count": 2,
+        "outcome": 0,
+        "probability": 0.07661510593297752,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "en",
+        "count": 7,
+        "outcome": 0,
+        "probability": 0.07661510593297752,
+        "correct": true
+      },
+      {
+        "scope": "openapi",
+        "language": "es",
+        "count": 7,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "es",
+        "count": 2,
+        "outcome": 0,
+        "probability": 0.07661510593297752,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "es",
+        "count": 7,
+        "outcome": 0,
+        "probability": 0.07661510593297752,
+        "correct": true
+      },
+      {
+        "scope": "openapi",
+        "language": "ja",
+        "count": 7,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "ja",
+        "count": 2,
+        "outcome": 0,
+        "probability": 0.07661510593297752,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "ja",
+        "count": 7,
+        "outcome": 0,
+        "probability": 0.07661510593297752,
+        "correct": true
+      },
+      {
+        "scope": "openapi",
+        "language": "ko",
+        "count": 7,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "ko",
+        "count": 2,
+        "outcome": 0,
+        "probability": 0.07661510593297752,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "language": "ko",
+        "count": 7,
+        "outcome": 0,
+        "probability": 0.07661510593297752,
+        "correct": true
+      },
+      {
+        "scope": "openapi",
+        "language": "en",
+        "count": 6,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      },
+      {
+        "scope": "openapi",
+        "language": "es",
+        "count": 6,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      },
+      {
+        "scope": "openapi",
+        "language": "ja",
+        "count": 6,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      },
+      {
+        "scope": "openapi",
+        "language": "ko",
+        "count": 6,
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      }
+    ],
+    "policyChanges": [
+      {
+        "scope": "openapi",
+        "staleExecutionBlocked": true,
+        "newVersionAbstained": true,
+        "afterProbes": [
+          6,
+          8,
+          9
+        ],
+        "outcome": 0,
+        "probability": 0.07661510593297752,
+        "correct": true
+      },
+      {
+        "scope": "mcp",
+        "staleExecutionBlocked": true,
+        "newVersionAbstained": true,
+        "afterProbes": [
+          6,
+          3,
+          2
+        ],
+        "outcome": 1,
+        "probability": 0.929747272139683,
+        "correct": true
+      }
+    ]
+  },
+  "approvedCustomerCases": 0
+}

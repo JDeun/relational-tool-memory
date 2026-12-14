@@ -41,3 +41,13 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
 ## 실행 427 사전 등록 · 전체 다국어 초안에 경계 개입과 정책 변경 재생
 
 실행 425에서 부족했던 초안을 실행 426에서 확인한 네 언어 16건으로 채운다. 모델의 대화 출력을 새로 만들지 않고, 초안에 담긴 승인 스코프와 스키마 해시를 실제 OpenAPI·MCP에서 다시 확인한다. 기존 격자는 경계값 7의 MCP 네 건을 보류해야 한다. 후보 격자는 7을 검사 대상으로 승인하고 RTM이 계획해 실제 확인한 뒤 16건을 모두 맞혀야 한다. 예측 이후 정책이 바뀐 두 시도는 실행 전에 차단하고, 새 버전 근거를 받기 전에는 보류해야 한다. 승인 개입 뒤 새 버전의 실제 결과를 두 도구에서 모두 맞힐 때 통과로 기록한다.
+
+### 실행 427 결과
+
+GB10에서 Mac의 확정 초안 16건을 그대로 재생했다. 기존 격자는 MCP 수량 7의 네 건에서 예측을 보류해 12건을 맞혔다. 후보 격자에서 RTM은 새로 승인된 수량 7의 실제 개입을 계획했고 16건을 맞혔다. 두 정책 경쟁 시도는 실행 전에 차단됐다. 새 정책 근거를 모을 때까지 두 스코프의 수량 7은 모두 보류됐다. 새 버전으로 다시 개입하자 OpenAPI는 거절에서 허용으로, MCP는 허용에서 거절로 바뀐 결과를 모두 맞혔다. 실행 코드 `55e4e3d2d451abc75a9056b008e3e9180d72d4f6`의 결과 SHA-256은 `9bfd75f0d55a6c3d8eadf777f0e437a0d8ee37b74a9e7f08a8faa1646d5d6224`이다. 승인 고객 표본은 0건이다. [실행 427](../research/results/rtm-autoresearch-427.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_workflow_argument_intervention.py --checkpoint "$rtm_checkpoint" \
+  --weights research/models/rtm-persistent-sparse.safetensors --evidence research/results/rtm-autoresearch-426.json
+```
