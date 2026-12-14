@@ -10,6 +10,15 @@
 
 279의 재사용 준비 함수가 수집 대상 밖의 빈 스코프까지 조회하는데 시험 선언에 그 스코프가 빠졌다. 해당 스코프만 서비스 선언에 복원해 완결성·서명·출처 기준을 그대로 재실행한다. 세 수집 범위와 시험 자료, 릴리스는 유지한다.
 
+[결과 280](../research/results/rtm-autoresearch-280.json)은 독립 등록, 수집, 실제 도구 결과, 검토 파일이 같은 36건과 동일한 자료 해시로 연결됐음을 기록했다. 두 임시 검토 키의 서명과 현장 지표를 검증했다. 호출하지 않은 등록 한 건은 대조에서 잡혔고, 서명 뒤 바꾼 정책 파일은 거절됐다. 고객 적격 표본은 0건이다. [초기화 실패 279](../research/results/rtm-autoresearch-279.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_field_workflow.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors \
+  --release "$rtm_release_commit"
+```
+
 ## 실행 281 · NVIDIA GB10 호스트에 배포해 독립 재실행
 
 이전에 인증한 GB10 Linux ARM64 환경에서 278의 런타임과 실행기를 배포 Dockerfile로 다시 빌드한다. 설치된 CUDA PyTorch의 장치와 실제 행렬 연산을 확인하고, CPU 제품 이미지에서 278의 혼합 요청·세 구간·강제 종료·수집 격리·관계 원장 재생을 기준 변경 없이 반복한다. SSH는 기존 설정을 사용하고 시험 컨테이너는 장비의 로컬 인터페이스만 사용한다. 승인된 고객 자료가 없는 상태에서 실제 장비 검증 범위만 기록한다.
