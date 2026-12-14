@@ -212,11 +212,13 @@ class ScopeTrial:
         return outcome
 
     def same_request_witnesses(self):
+        if not self.independent:
+            return []
         interventions = {receipt["point"] for receipt in self.probes}
         active = self.touched & self.actuals.keys()
         roles = set()
         for first, second in product(active, repeat=2):
-            if (first not in interventions or self.payloads[first] != self.payloads[second]
+            if (first not in interventions or second in interventions or self.payloads[first] != self.payloads[second]
                     or self.actuals[first] == self.actuals[second]):
                 continue
             changed = [name for name, values in self.measured.items() if values[first] != values[second]]
@@ -531,8 +533,9 @@ def release(checkpoint, weights, prospective_commit=None, *, fallback=False, hel
     if controlled:
         pairs = {name: arm.same_request_witnesses() for name, arm in arms.items()}
         diagnostic["actualSameRequestInterventionRoles"] = pairs
-        diagnostic["bothRolesInHeldPolicies"] = all(len(pairs[f"{protocol}-{mode}"]) == 2
-                                                    for protocol in ("http", "mcp") for mode in MODES[:2])
+        witnesses = all(len(pairs[f"{protocol}-{mode}"]) == 2 for protocol in ("http", "mcp") for mode in MODES[:2])
+        diagnostic["bothRolesInHeldPolicies"] = witnesses
+        diagnostic["acceptedInterventionTrial"] = bool(prospective and witnesses and shadow_report["prospective"]["accepted"])
     return {"scopes": {name: report for name, (report, _) in saved.items()}, "protocolDelta": deltas,
             "audit": audits, "killRecoveryExact": True, "backupRecoveryExact": True, "approvedCustomerCases": 0,
             **shadow_report, **diagnostic}
