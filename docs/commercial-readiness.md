@@ -75,6 +75,10 @@ Mac에서 고정 Gemma 모델로 공개 Belebele 문항 96개를 평가했습니
 
 같은 모델을 사용한 7메시지 정정 시험에서는 일반 답변 15/16건, 검증 답변 13/16건이 통과했습니다. 검증 답변은 일본어 두 건과 한국어 한 건을 보류했습니다. 전달한 검증 답변에서 이전 값, 다른 업무의 값, 미확인 값의 노출은 0건이었지만 전체와 언어별 기준에 미달했습니다. [새 다국어 대화 시험 285](../research/results/rtm-autoresearch-285.json)
 
+사용자가 확정한 값을 기준으로 지시를 수정한 후보는 새 네 언어 사례에서 기존 검증 답변 6/12건을 12/12건으로 개선했습니다. 후보 코드를 직접 실행했을 때도 새 12건과 이전 정정 네 사례는 맞았지만, 새 대화의 p95는 26.17초로 사전 기준 25초를 넘었습니다. 이 릴리스에서는 기존 지시를 사용합니다. [독립 비교 287](../research/results/rtm-autoresearch-287.json) · [제품 후보 재시험 288](../research/results/rtm-autoresearch-288.json)
+
+두 업무의 최신 정보를 한꺼번에 확인하는 시험에서는 기존 지시와 두 후보 모두 0/4건이었습니다. 검증을 통과한 답변이 수정되지 않은 장소와 시간을 빠뜨렸습니다. 한 답변의 여러 업무에 대해 필드가 빠짐없이 포함되는지 확인하는 기능은 추가 검증이 필요합니다. [복수 업무 시험 289](../research/results/rtm-autoresearch-289.json)
+
 재현에는 256의 고정 모델과 다이제스트, Qwen 체크포인트, 학습한 기억 가중치를 사용합니다. Belebele 원본의 `data/` 폴더에서 `eng_Latn.jsonl`, `spa_Latn.jsonl`, `jpn_Jpan.jsonl`, `kor_Hang.jsonl`을 받으면 평가기가 해시를 확인합니다. [고정 리비전의 Belebele 데이터](https://huggingface.co/datasets/facebook/belebele/tree/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data) · [고정 모델과 다이제스트](../research/results/rtm-autoresearch-256.json)
 
 ```sh
