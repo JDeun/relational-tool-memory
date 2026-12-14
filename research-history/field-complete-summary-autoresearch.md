@@ -179,3 +179,7 @@ weights=research/models/rtm-persistent-sparse.safetensors
 python research/evaluations/rtm_workflow_summary_http.py --run 329 --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_workflow_summary_http.py --run 335 --checkpoint "$rtm_checkpoint" --weights "$weights"
 ```
+
+## 실행 337 · 명시적으로 이전 값을 복원할 때 보류가 발생한 위치
+
+335에서 보류한 한국어 대화의 두 모델 출력을 연구 환경에서 따로 확인한다. 현재 경로를 다시 실행하고, 필드 선택을 유지한 채 인용 단계에 ‘명시적으로 원래 값을 복원했다면 원래 확인한 발언을 인용한다’는 지시를 더한 후보를 비교한다. 언제든 취소될 수 있는 제안뿐인 복원 사례는 보류해야 하며, 기존 한국어에서 단순 정정을 잘 처리한 사례는 유지해야 한다. 이 시험은 오류 분석용이며 제품 출력이나 공개 API의 디버그 정보를 바꾸지 않는다.
