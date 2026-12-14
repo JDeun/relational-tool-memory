@@ -24,7 +24,7 @@ from .schema_relation import request_identity
 
 
 def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None, chat_backend=None,
-               workflow_contract=None, shadow=None, shadow_tokens=()):
+               workflow_contract=None, shadow=None, shadow_tokens=(), hypothesis_fallback_scopes=()):
     if not isinstance(token, bytes) or not re.fullmatch(rb"[A-Za-z0-9._~-]{32,256}", token):
         raise ValueError("Expected a 32 to 256 character service token.")
     if journal is not None and (not isinstance(executor_token, bytes) or executor_token == token
@@ -33,6 +33,10 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     if workflow_contract is not None and chat_backend is None:
         raise ValueError("A workflow contract requires the local chat backend.")
     cases = dict(cases)
+    fallback_scopes = frozenset(hypothesis_fallback_scopes)
+    if fallback_scopes and (journal is None or not fallback_scopes <= cases.keys()
+                            or any(cases[name][1].hypothesis_slots is None for name in fallback_scopes)):
+        raise ValueError("Hypothesis fallback requires registered journal scopes with an approved hypothesis prior.")
     has_decimal_scope = any(schema.accepts_decimals for schema, _ in cases.values())
     counters, lock = Counter(), Lock()
     for name, (schema, memory) in cases.items():
@@ -103,7 +107,14 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
 
     async def forecast(request):
         name = scope(request)
-        return JSONResponse(await read_forecast(name, await body(request, exact_decimals=cases[name][0].accepts_decimals)))
+        query = await body(request, exact_decimals=cases[name][0].accepts_decimals)
+        if name not in fallback_scopes:
+            return JSONResponse(await read_forecast(name, query))
+        result = await read_forecast(name, query, comparison=FALLBACK_COMPARISON)
+        if result["status"] == "abstained":
+            return JSONResponse({"status": "abstained", "revision": result["revision"]})
+        status = "predicted" if result["status"] == "structural" else result["status"]
+        return JSONResponse({"status": status, "revision": result["revision"], "probability": result["probability"]})
 
     async def hypothesis_forecast(request):
         name = scope(request)
