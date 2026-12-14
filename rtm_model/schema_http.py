@@ -55,7 +55,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     def scope(request):
         return named_scope(request.path_params["scope"])
 
-    async def read_forecast(name, query):
+    async def read_forecast(name, query, *, learned=False):
         schema, memory = cases[name]
         require(isinstance(query, dict), "Expected a forecast object.")
         fields = ("payload", "context", "schema_sha256")
@@ -76,7 +76,9 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
                 raise ServiceError(422, "schema_violation", "Tool arguments did not match the registered declaration.") from exc
             except DecimalMeasurementError as exc:
                 raise ServiceError(422, "invalid_measurement", str(exc)) from exc
-            if journal is None:
+            if learned:
+                revision, probability = journal.learned_forecast(name, point, instruments)
+            elif journal is None:
                 revision, probability = memory.forecast_measurement(point, instruments)
             else:
                 revision, probability = journal.forecast(name, point, instruments)
@@ -89,6 +91,11 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     async def forecast(request):
         name = scope(request)
         return JSONResponse(await read_forecast(name, await body(request, exact_decimals=cases[name][0].accepts_decimals)))
+
+    async def relation_forecast(request):
+        name = scope(request)
+        query = await body(request, exact_decimals=cases[name][0].accepts_decimals)
+        return JSONResponse(await read_forecast(name, query, learned=True))
 
     async def shadow_forecast(request):
         name = scope(request)
@@ -201,6 +208,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     if journal is not None:
         routes.extend((Route(prefix + "/probe", probe), Route(prefix + "/instrument-plan", instrument_plan),
                        Route(prefix + "/temporal-plan", temporal_plan),
+                       Route(prefix + "/relation-forecast", relation_forecast, methods=["POST"]),
                        Route(prefix + "/events", events, methods=["POST"])))
     if chat_backend is not None:
         routes.extend((Route("/v2/chat", chat, methods=["POST"]), Route("/v2/chat/ready", chat_ready),

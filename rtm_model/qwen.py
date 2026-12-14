@@ -1,10 +1,10 @@
 from dataclasses import asdict
-from hashlib import file_digest, sha256
+from hashlib import sha256
 from pathlib import Path
 import platform
 from threading import RLock
 
-from safetensors.torch import load_file
+from safetensors.torch import load
 import torch
 from torch import nn
 import transformers
@@ -62,11 +62,13 @@ class PersistentRTM(nn.Module):
 
     @classmethod
     def load(cls, checkpoint, memory_weights, *, scope, threads=4, warmup=True):
-        memory_weights = Path(memory_weights)
-        memory = RelationMemory().eval().requires_grad_(False)
-        memory.load_state_dict(load_file(memory_weights), strict=True)
-        with memory_weights.open("rb") as file:
-            weights_digest = file_digest(file, "sha256").hexdigest()
+        weights = Path(memory_weights).read_bytes()
+        tensors = load(weights)
+        writer = tensors.get("write.0.weight")
+        directional = writer is not None and writer.ndim == 2 and writer.shape[1] == 3 * FEATURES + 2
+        memory = RelationMemory(directional=directional).eval().requires_grad_(False)
+        memory.load_state_dict(tensors, strict=True)
+        weights_digest = sha256(weights).hexdigest()
         return cls(QwenRuntime(Path(checkpoint), threads, warmup=warmup), memory, weights_digest, scope).eval()
 
     def observe(self, observation):
@@ -135,8 +137,11 @@ class PersistentRTM(nn.Module):
         return ((odds - self.centers[a, b]) * self.slopes[a, b]).sigmoid()
 
     def predict(self, descriptors):
+        return self.predict_from(self.memory, descriptors)
+
+    def predict_from(self, memory, descriptors):
         with self._lock, self._inference():
-            queries, values, supported = self.memory.scores(descriptors)
+            queries, values, supported = memory.scores(descriptors)
             if not supported.any():
                 return [None] * len(queries)
             prediction = iter(self.read_qwen(queries[supported], values[supported]).tolist())

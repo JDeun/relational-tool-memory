@@ -1,0 +1,294 @@
+"""Run revision-bound learned reads against real OpenAPI and MCP tools."""
+
+import argparse
+from contextlib import closing, contextmanager
+from functools import partial
+from itertools import product
+import json
+import os
+from pathlib import Path
+import secrets
+import signal
+import sqlite3
+from statistics import mean
+from subprocess import run
+import sys
+from tempfile import TemporaryDirectory, TemporaryFile
+from threading import Thread
+from time import monotonic
+
+from anyio.from_thread import start_blocking_portal
+from mcp import Client as MCPClient, StdioServerParameters
+from mcp.client.stdio import stdio_client
+from mcp.server.mcpserver import MCPServer
+from pydantic import BaseModel
+from werkzeug.serving import make_server
+from werkzeug.wrappers import Request, Response
+
+from rtm_model.tool_schema import ToolSchema
+from rtm_schema_release import API, append, event, serve
+from test_rtm_service import Client
+from tool_transports import QuietHandler
+
+
+class Batch(BaseModel):
+    profile: str
+    kind: int
+    bad: int
+    override: int
+    batch: int
+
+
+TOOL = "/preview"
+OPENAPI = {"openapi": "3.1.2", "info": {"title": "Hidden-policy preview", "version": "1"},
+           "paths": {TOOL: {"post": {"requestBody": {"content": {"application/json": {
+               "schema": Batch.model_json_schema()}}}, "responses": {"200": {"description": "Preview result"}}}}}}
+
+
+def read_channel(database, name):
+    column = {"policy": "strict", "layout": "theme"}[name]
+    with closing(sqlite3.connect(database)) as db:
+        return dict(db.execute(f"SELECT name, {column} FROM profile"))
+
+
+def evaluate(database, row):
+    with closing(sqlite3.connect(database)) as db:
+        rejected, = db.execute("SELECT strict AND ? AND NOT ? FROM profile WHERE name=?",
+                               (row["bad"], row["override"], row["profile"])).fetchone()
+    return {"rejected": rejected}
+
+
+@contextmanager
+def http_tool(database):
+    schema = ToolSchema.from_openapi(OPENAPI, TOOL, "post")
+
+    @Request.application
+    def app(request):
+        if request.method == "GET" and request.path == "/openapi.json":
+            return Response(json.dumps(OPENAPI), content_type="application/json")
+        if request.method == "GET" and request.path == "/channel":
+            value = read_channel(database, request.args["name"])
+        elif request.method == "POST" and request.path == TOOL and schema.validator.is_valid(request.get_json()):
+            value = evaluate(database, request.get_json())
+        else:
+            return Response(status=404)
+        return Response(json.dumps(value), content_type="application/json")
+
+    with make_server("127.0.0.1", 0, app, request_handler=QuietHandler) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        client = Client(server.server_port, "")
+
+        def fetch(method, path, body=None):
+            status, data = client.request(method, path, body, auth=False)
+            assert status == 200, (status, data)
+            return data
+
+        try:
+            published = fetch("GET", "/openapi.json")
+            yield (ToolSchema.from_openapi(published, TOOL, "post"),
+                   lambda row: fetch("POST", TOOL, row)["rejected"],
+                   lambda name: fetch("GET", f"/channel?name={name}"), ())
+        finally:
+            server.shutdown()
+            worker.join()
+
+
+def serve_mcp(database):
+    app = MCPServer("Read-only validation preview")
+
+    @app.tool()
+    def preview(batch: Batch) -> dict[str, int]:
+        return evaluate(database, batch.model_dump())
+
+    @app.tool()
+    def read_setting(name: str) -> dict[str, int]:
+        return read_channel(database, name)
+
+    app.run(transport="stdio")
+
+
+@contextmanager
+def mcp_tool(database):
+    params = StdioServerParameters(command=sys.executable, args=[__file__, "--stdio", str(database)],
+                                   env={"PYTHONPATH": os.environ["PYTHONPATH"], "PYTHONDONTWRITEBYTECODE": "1"})
+    with TemporaryFile(mode="w+") as log, start_blocking_portal() as portal:
+        client = MCPClient(stdio_client(params, errlog=log))
+        with portal.wrap_async_context_manager(client):
+            tools = {tool.name: tool for tool in portal.call(client.list_tools).tools}
+
+            def fetch(name, arguments):
+                reply = portal.call(partial(client.call_tool, name, arguments=arguments))
+                assert not reply.is_error, reply
+                return reply.structured_content
+
+            yield (ToolSchema.from_mcp(tools["preview"]), lambda row: fetch("preview", row)["rejected"],
+                   lambda name: fetch("read_setting", {"name": name}), ("batch",))
+
+
+def declaration(name, source, capability):
+    schema, _, _, path = source
+    rows = [dict(profile=p, bad=b, override=o, batch=z, kind=capability)
+            for p, b, o, z in product(("idle", "work"), range(2), range(2), range(4))]
+    payloads = rows if not path else [{"batch": row} for row in rows]
+    request = ["value", "request", *path]
+    scope = {"name": name, "schema": schema.document, "compound": True,
+             "instrumentation": {"purpose": "Predict whether live strict validation rejects an input batch.",
+                                 "channels": {"policy": "Read the live strict validation policy for each profile.",
+                                              "layout": "Read the unrelated display theme number for each profile."}},
+             "points": [{"payload": row, "context": {}} for row in payloads],
+             "relation_projection": {"capability": [*request, "kind"], "input": [*request, "bad"],
+                                     "contexts": [["instrument", "policy"], [*request, "override"]]}}
+    return scope, rows, payloads
+
+
+def observe(read, write, name, transport, rows, payloads, *, independent=True):
+    schema, execute, measure, _ = transport
+    measurements = {}
+    revision = 0
+    used = set()
+    interventions = []
+    evidence_sources = []
+
+    def fetch(method, action, body=None, client=write):
+        return client.request(method, f"{API}/{name}/{action}", body)
+
+    def query(point, values):
+        return {"payload": payloads[point], "context": {}, "schema_sha256": schema.digest,
+                "measurements": values}
+
+    def forecast(point, action="relation-forecast", *, missing=False):
+        values = {} if missing else {key: channel[point] for key, channel in measurements.items()}
+        status, reply = fetch("POST", action, query(point, values), read if action == "forecast" else write)
+        assert status == 200, (status, reply)
+        return reply
+
+    def append_event(identity, kind, *, source="intervention-worker", **data):
+        nonlocal revision
+        base = event(schema, identity, revision, kind, **data)
+        receipt = {**base, "source": source if independent else "one-provider"}
+        revision = append(write, name, receipt)["revision"]
+        return receipt
+
+    def plan(kind):
+        status, answer = fetch("GET", kind)
+        assert status == 200 and answer["revision"] == revision, (status, answer, revision)
+        return answer["plan"]
+
+    assert fetch("POST", "relation-forecast", query(0, {}), read)[0] == 401
+    assert forecast(0) == {"status": "abstained", "revision": 0}
+    for point, row in enumerate(rows):
+        if row["bad"] and not row["override"] and not row["batch"]:
+            receipt = append_event(f"seed-{point}", "observe", source=f"bootstrap-{row['profile']}",
+                                   point=point, rejected=execute(payloads[point]))
+            evidence_sources.append(receipt["source"])
+            used.add(point)
+    assert forecast(0) == {"status": "abstained", "revision": revision}
+    while current := plan("instrument-plan"):
+        channel = current["instrument"]
+        readings = measure(channel)
+        values = [readings[row["profile"]] for row in rows]
+        append_event(f"read-{channel}", "measure", source="settings-reader",
+                     instrument=channel, values=values, plan_sha256=current["plan_sha256"])
+        measurements[channel] = values
+    assert "policy" in measurements
+    assert forecast(0) == {"status": "abstained", "revision": revision}
+    while current := plan("probe"):
+        point = current["point"]
+        assert point not in used and all(values[point] == values[current["anchor"]] for values in measurements.values())
+        actual = execute(payloads[point])
+        assert fetch("POST", "events", event(schema, "bad-ticket", revision, "probe", point=point, rejected=actual,
+                                              plan_sha256="bad-ticket"))[0] == 409
+        receipt = append_event(f"probe-{len(interventions)}", "probe", point=point, rejected=actual,
+                               plan_sha256=current["plan_sha256"])
+        interventions.append(receipt)
+        evidence_sources.append(receipt["source"])
+        used.add(point)
+    assert interventions
+    held = sorted(set(range(len(rows))) - used)
+    saved = {i: forecast(i) for i in held}
+    if not independent:
+        assert all(row["status"] == "abstained" for row in saved.values())
+        return {"duplicateSourceAbstentions": len(held), "revision": revision}, {}
+    assert all(row["status"] == "predicted" for row in saved.values()), (name, used, saved)
+    assert all(forecast(i, missing=True)["status"] == "abstained" for i in held)
+    controls = {i: forecast(i, "forecast") for i in held}
+    actual = {i: execute(payloads[i]) for i in held}
+    assert set(actual.values()) == {0, 1}
+    victim = interventions[-1]
+    before = saved[held[0]]
+    append_event("wrong-revision", "correct", source="reviewer", target=victim["event_id"], rejected=1 - victim["rejected"])
+    changed = {i: forecast(i) for i in held}
+    assert changed[held[0]].get("probability") != before["probability"] or any(
+        row.get("probability") != saved[i]["probability"] for i, row in changed.items())
+    fresh = execute(payloads[victim["point"]])
+    assert fresh == victim["rejected"]
+    append_event("confirmed-correction", "correct", source="reviewer", target=victim["event_id"], rejected=fresh)
+    expected = {i: {**row, "revision": revision} for i, row in saved.items()}
+    assert {i: forecast(i) for i in held} == expected
+    result = {"revision": revision, "readChannels": list(measurements), "interventions": len(interventions),
+              "sources": len(set(evidence_sources)), "held": len(held), "positives": sum(actual.values()),
+              "changed": sum(changed[i].get("probability") != saved[i]["probability"] for i in held),
+              "learnedBrier": mean((saved[i]["probability"] - actual[i]) ** 2 for i in held),
+              "structuralBrier": mean((controls[i]["probability"] - actual[i]) ** 2 for i in held),
+              "learnedWrong": sum(int(saved[i]["probability"] >= .5) != actual[i] for i in held)}
+    bodies = {i: query(i, {key: channel[i] for key, channel in measurements.items()}) for i in held}
+    return result, {i: (bodies[i], row) for i, row in expected.items()}
+
+
+def release(checkpoint, weights):
+    with TemporaryDirectory(prefix="rtm-relation-341-") as tmp:
+        root = Path(tmp)
+        policy = root / "policy.sqlite3"
+        with closing(sqlite3.connect(policy)) as db, db:
+            db.execute("CREATE TABLE profile(name TEXT PRIMARY KEY, strict INTEGER, theme INTEGER)")
+            db.executemany("INSERT INTO profile VALUES (?, ?, ?)", [("idle", 0, 7), ("work", 1, 7)])
+        started = monotonic()
+        with http_tool(policy) as http, mcp_tool(policy) as mcp:
+            tools = {"openapi": http, "mcp": mcp, "same-source": http}
+            cases = {name: declaration(name, source, capability)
+                     for (name, source), capability in zip(tools.items(), (0, 1, 0), strict=True)}
+            manifest = root / "scopes.json"
+            manifest.write_text(json.dumps({"scopes": [case[0] for case in cases.values()]}))
+            viewer, executor = secrets.token_hex(32), secrets.token_hex(32)
+            for name, key in (("viewer", viewer), ("executor", executor)):
+                target = root / name
+                target.write_text(key)
+                target.chmod(0o600)
+            database, backup = root / "ledger.sqlite3", root / "restore.sqlite3"
+            common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest))
+            def inspect(client, forecasts):
+                for name, cases in forecasts.items():
+                    for query, expected in cases.values():
+                        assert client.request("POST", f"{API}/{name}/relation-forecast", query) == (200, expected)
+
+            with serve(root, common, database, viewer, executor, startup_timeout=120) as (process, read, write):
+                results, forecasts = {}, {}
+                for name, (_, rows, payloads) in cases.items():
+                    results[name], forecasts[name] = observe(read, write, name, tools[name], rows, payloads,
+                                                            independent=name != "same-source")
+                inspect(write, forecasts)
+                command = [sys.executable, "-m", "rtm_service", "backup", "--db", str(database), "--output", str(backup)]
+                run(command, check=True, capture_output=True, timeout=30)
+                process.kill()
+                assert process.wait(timeout=15) == -signal.SIGKILL
+            audits = {}
+            for label, source in (("active", database), ("backup", backup)):
+                with serve(root, common, source, viewer, executor, startup_timeout=120) as (_, _, write):
+                    inspect(write, forecasts)
+                command = [sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(source)]
+                audits[label] = json.loads(run(command, check=True, capture_output=True, timeout=60).stdout)
+                assert audits[label] == {name: result["revision"] for name, result in results.items()}
+        return {"run": 341, "scopes": results, "audit": audits, "killRecoveryExact": True, "backupRecoveryExact": True,
+                "seconds": monotonic() - started, "approvedCustomerCases": 0}
+
+
+if __name__ == "__main__":
+    if "--stdio" in sys.argv:
+        serve_mcp(Path(sys.argv[2]))
+    else:
+        parser = argparse.ArgumentParser()
+        parser.add_argument("--checkpoint", type=Path, required=True)
+        parser.add_argument("--weights", type=Path, required=True)
+        args = parser.parse_args()
+        print(json.dumps(release(args.checkpoint, args.weights), indent=2))

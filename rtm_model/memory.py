@@ -47,12 +47,14 @@ class State(NamedTuple):
 class RelationMemory(nn.Module):
     """Write two complementary memories before any query is known."""
 
-    def __init__(self, *, relational=True):
+    def __init__(self, *, relational=True, directional=False):
         super().__init__()
         self.relational = relational
+        self.directional = directional
         self.key = nn.Linear(FEATURES, 16)
         self.experience = nn.Sequential(nn.Linear(FEATURES + 1, WIDTH), nn.GELU(), nn.Linear(WIDTH, WIDTH))
-        self.write = nn.Sequential(nn.Linear(2 * FEATURES + 2, WIDTH * 2), nn.GELU(), nn.Linear(WIDTH * 2, SLOTS + WIDTH))
+        pair_width = (3 if directional else 2) * FEATURES + 2
+        self.write = nn.Sequential(nn.Linear(pair_width, WIDTH * 2), nn.GELU(), nn.Linear(WIDTH * 2, SLOTS + WIDTH))
         self.select = nn.Linear(FEATURES, SLOTS)
         self.read = nn.Sequential(nn.Linear(FEATURES + 2 * WIDTH, WIDTH * 2), nn.GELU(),
                                   nn.Linear(WIDTH * 2, WIDTH), nn.GELU(), nn.Linear(WIDTH, 1))
@@ -80,7 +82,8 @@ class RelationMemory(nn.Module):
         values = self.experience(torch.cat((descriptors, outcomes.unsqueeze(-1)), dim=-1))
         i, j = torch.triu_indices(descriptors.shape[1], descriptors.shape[1], 1, device=descriptors.device)
         first, second = descriptors[:, i], descriptors[:, j]
-        delta = (first - second).abs()
+        change = first - second
+        delta = change.abs()
         between_groups = groups[:, i] != groups[:, j]
         eligible = ((delta[..., :CAPABILITIES].sum(-1) == 0) & between_groups
                     & (first[..., -1] == 1) & (second[..., -1] == 1)
@@ -89,8 +92,11 @@ class RelationMemory(nn.Module):
         contrasts = ((delta[..., CAPABILITIES:CAPABILITIES+2] * pair_mass.unsqueeze(-1)).sum(dim=1) > 0)
         if self.relational:
             total = outcomes[:, i] + outcomes[:, j]
-            difference = (outcomes[:, i] - outcomes[:, j]).abs()
-            pair = torch.cat((first + second, delta, total.unsqueeze(-1), difference.unsqueeze(-1)), dim=-1)
+            difference = (outcomes[:, i] - outcomes[:, j]).unsqueeze(-1)
+            parts = (first + second, delta, total.unsqueeze(-1), difference.abs())
+            if self.directional:
+                parts += (change * difference,)
+            pair = torch.cat(parts, dim=-1)
             addresses, content = self.write(pair).split((SLOTS, WIDTH), dim=-1)
             amounts = addresses.softmax(dim=-1) * pair_mass.unsqueeze(-1)
             relations = amounts.transpose(1, 2) @ content / (amounts.sum(dim=1).unsqueeze(-1) + 0.05)

@@ -10,11 +10,13 @@ import torch
 from torch import nn
 
 from .discovery import Discovery, Evidence
+from .memory import Observation
+from .schema_relation import supported_relation
 
 
 class SchemaRTM(nn.Module):
     def __init__(self, reader, schema_digest, points, *, compound=False, scope=None, instrumentation=None,
-                 temporal_probes=None, bounded_forecast=False):
+                 temporal_probes=None, bounded_forecast=False, relation_projection=None):
         super().__init__()
         self.reader = reader
         self.scope = reader.scope if scope is None else scope
@@ -36,6 +38,11 @@ class SchemaRTM(nn.Module):
         self._catalog_digest = (sha256(json.dumps(self.instrumentation, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
                                 if self.instrumentation is not None else None)
         self._points = tuple(dict(point) for point in points)
+        self.relation_projection = relation_projection
+        if relation_projection is not None:
+            relation_projection.validate(self._points, self._instrument_fields.values())
+            if not reader.memory.directional:
+                raise ValueError("Learned relation forecasts require directional weights.")
         if temporal_probes is not None:
             temporal_probes = tuple(temporal_probes)
             if (not temporal_probes or
@@ -53,9 +60,11 @@ class SchemaRTM(nn.Module):
         self._discovery = Discovery(self._points, compound=self.compound, bounded_forecast=self.bounded_forecast)
         self._lock = RLock()
         self._decoder_scores = None
+        self._relation_memory = None
         self.register_buffer("agreements", torch.full((len(self._points),), -1, dtype=torch.int8), persistent=False)
 
     def _publish(self):
+        self._relation_memory = None
         self.agreements.copy_(self.agreements.new_tensor([value if value is not None else -1
                                                           for value in self._discovery.agreements()]))
 
@@ -175,6 +184,8 @@ class SchemaRTM(nn.Module):
                 state["temporal_probe_points"] = list(self.temporal_probes)
             if self.bounded_forecast:
                 state["bounded_forecast"] = True
+            if self.relation_projection is not None:
+                state["relation_projection_sha256"] = self.relation_projection.digest
             return state
 
     def restore(self, snapshot):
@@ -183,6 +194,7 @@ class SchemaRTM(nn.Module):
         if (any(snapshot[key] != binding[key] for key in fields)
                 or snapshot.get("bounded_forecast", False) is not self.bounded_forecast
                 or snapshot.get("temporal_probe_points") != binding.get("temporal_probe_points")
+                or snapshot.get("relation_projection_sha256") != binding.get("relation_projection_sha256")
                 or snapshot.get("instrument_catalog_sha256") != self._catalog_digest):
             raise ValueError("Snapshot schema, evidence grid, scope and model weights must match.")
         channels = {name: self._validate_channel(name, values) for name, values in snapshot.get("measured", {}).items()}
@@ -197,7 +209,7 @@ class SchemaRTM(nn.Module):
     def replay(self, snapshot):
         memory = SchemaRTM(self.reader, self.schema_digest, self._points, compound=self.compound, scope=self.scope,
                            instrumentation=self.instrumentation, temporal_probes=self.temporal_probes,
-                           bounded_forecast=self.bounded_forecast)
+                           bounded_forecast=self.bounded_forecast, relation_projection=self.relation_projection)
         memory.restore(snapshot)
         return memory
 
@@ -221,3 +233,39 @@ class SchemaRTM(nn.Module):
                     return self._discovery.revision, self._decoder_scores[agreed]
             revision, (probability,) = self.forecast([index])
             return revision, probability
+
+    def _fit_relation_memory(self, read_sources):
+        evidence = self._discovery.evidence
+        if len(evidence) > 256 or not any(record.kind == "intervention" for _, record in evidence):
+            return None
+        sources = read_sources(tuple(identity for identity, _ in evidence))
+        if len(sources) != len(evidence):
+            return None
+        rows = []
+        for identity, record in evidence:
+            point = self._points[record.point]
+            measured = {self._instrument_fields[name]: values[record.point] for name, values in self._measurements.items()}
+            descriptor = self.relation_projection.descriptor({**point, **measured})
+            if descriptor is None:
+                return None
+            rows.append(Observation(identity, sources[identity], descriptor, record.rejected, record.kind))
+        memory = deepcopy(self.reader.memory)
+        memory.replace_observations(rows)
+        return memory
+
+    def learned_forecast(self, point, instruments, read_sources):
+        with self._lock:
+            supplied = instruments or {}
+            key = (tuple(sorted(point.items())), tuple(sorted(supplied.items())))
+            if key not in self._point_indices or not self._discovery.survivors():
+                return None
+            measured = {self._instrument_fields[name]: value for name, value in supplied.items()}
+            descriptor = self.relation_projection.descriptor({**point, **measured})
+            if descriptor is None:
+                return None
+            if self._relation_memory is None:
+                self._relation_memory = self._fit_relation_memory(read_sources)
+            memory = self._relation_memory
+            if memory is None or not supported_relation(memory.observations, descriptor):
+                return None
+            return self.reader.predict_from(memory, (descriptor,))[0]

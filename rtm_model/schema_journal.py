@@ -118,6 +118,16 @@ class SchemaJournal:
         _, probability = memory.forecast_measurement(point, instruments)
         return revision, probability
 
+    def learned_forecast(self, name, point, instruments=None):
+        revision, memory, temporal = self._view(name)
+        if memory.relation_projection is None:
+            raise ServiceError(404, "relation_projection_unavailable", "This scope has no approved relation projection.")
+        if temporal is not None and not temporal.active():
+            return revision, None
+        probability = memory.learned_forecast(
+            point, instruments, lambda ids: self.ledger.receipt_sources(name, revision, ids))
+        return revision, probability
+
     def plan(self, name):
         revision, memory, temporal = self._view(name)
         if temporal is not None and not temporal.active():

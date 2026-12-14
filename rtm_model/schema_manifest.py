@@ -9,6 +9,7 @@ from rtm_service.memory import identifier, require, shape, text
 from .discovery import decimal_domain
 from .qwen import PersistentRTM
 from .schema_memory import SchemaRTM
+from .schema_relation import RelationProjection
 from .tool_schema import ToolSchema
 
 
@@ -48,7 +49,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         require(isinstance(entry, dict), "Expected a scope declaration.")
         fields = ("name", "schema", "points", "compound")
         optional = tuple(key for key in ("instrumentation", "categorical", "temporal_probe_points", "bounded_forecast",
-                                         "decimal_measurements")
+                                         "decimal_measurements", "relation_projection")
                          if key in entry)
         shape(entry, (*fields, *optional))
         name = identifier(entry["name"])
@@ -75,8 +76,10 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         temporal = entry.get("temporal_probe_points")
         if "temporal_probe_points" in entry:
             require(isinstance(temporal, list), "Expected a temporal refinement point list.")
-        prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded
+        projection = RelationProjection.load(entry["relation_projection"]) if "relation_projection" in entry else None
+        prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded, projection
     reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False)
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,
-                                   instrumentation=instruments, temporal_probes=temporal, bounded_forecast=bounded))
-            for name, (schema, points, compound, instruments, temporal, bounded) in prepared.items()}
+                                   instrumentation=instruments, temporal_probes=temporal, bounded_forecast=bounded,
+                                   relation_projection=projection))
+            for name, (schema, points, compound, instruments, temporal, bounded, projection) in prepared.items()}
