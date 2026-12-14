@@ -4,19 +4,14 @@ from dataclasses import dataclass
 from hashlib import sha256
 from itertools import combinations
 
-from rtm_service.decimal_json import canonical_decimal_json
 from rtm_service.ledger import canonical
+from rtm_service.versioned_execution import request_identity
 
 from .discovery import GuardedTruthTable, required_presence
 from .memory import CAPABILITIES
 
 
 AUTOMATIC_INSTRUMENT = ("instrument", "*")
-
-
-def request_identity(payload, context):
-    request = canonical_decimal_json(["rtm/hypothesis-request/1", payload, context])
-    return sha256(request.encode()).hexdigest()
 
 
 @dataclass(frozen=True)

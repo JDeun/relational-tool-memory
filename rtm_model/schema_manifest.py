@@ -51,7 +51,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         optional = tuple(key for key in ("instrumentation", "categorical", "temporal_probe_points", "bounded_forecast",
                                          "decimal_measurements", "presence_paths", "optional_integer_paths", "text_length_paths",
                                          "relation_projection", "hypothesis_prior", "bind_policy_version",
-                                         "require_versioned_measurements")
+                                         "require_versioned_measurements", "require_execution_receipts")
                          if key in entry)
         shape(entry, (*fields, *optional))
         name = identifier(entry["name"])
@@ -66,6 +66,9 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         versioned_measurements = entry.get("require_versioned_measurements", False)
         require(type(versioned_measurements) is bool and (not versioned_measurements or (bind_version and "instrumentation" in entry)),
                 "Versioned measurements require a policy-bound scope with registered instruments.")
+        execution_receipts = entry.get("require_execution_receipts", False)
+        require(type(execution_receipts) is bool and (not execution_receipts or bind_version),
+                "Execution receipts require a policy-bound scope.")
         decimal_groups = entry.get("decimal_measurements")
         require("decimal_measurements" not in entry or isinstance(decimal_groups, list),
                 "Expected declared decimal measurement groups.")
@@ -99,12 +102,15 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         require(("relation_projection" in entry) == ("hypothesis_prior" in entry)
                 and ("hypothesis_prior" not in entry or isinstance(prior, dict)),
                 "Learned hypotheses require an approved relation projection and prior.")
-        identities = tuple(request_identity(point["payload"], point["context"]) for point in entry["points"]) if prior else None
-        prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded, projection, prior, identities, bind_version
+        identities = (tuple(request_identity(point["payload"], point["context"]) for point in entry["points"])
+                      if prior is not None or execution_receipts else None)
+        prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded, projection, prior, identities, {
+            "bind_policy_version": bind_version, "require_versioned_measurements": versioned_measurements,
+            "require_execution_receipts": execution_receipts}
     reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False)
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,
                                    instrumentation=instruments, temporal_probes=temporal, bounded_forecast=bounded,
                                    relation_projection=projection, hypothesis_prior=prior, request_identities=identities,
-                                   bind_policy_version=bind_version, require_versioned_measurements=versioned_measurements))
-            for name, (schema, points, compound, instruments, temporal, bounded, projection, prior, identities, bind_version)
+                                   **binding))
+            for name, (schema, points, compound, instruments, temporal, bounded, projection, prior, identities, binding)
             in prepared.items()}

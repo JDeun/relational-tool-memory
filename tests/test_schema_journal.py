@@ -19,7 +19,7 @@ from rtm_model.memory import Observation
 from rtm_model.qwen import HYPOTHESIS_KNOTS, PersistentRTM
 from rtm_model.schema_http import schema_app
 from rtm_model.schema_journal import SchemaJournal
-from rtm_model.schema_manifest import instrument_catalog
+from rtm_model.schema_manifest import instrument_catalog, load_cases
 from rtm_model.schema_memory import SchemaRTM
 from rtm_model.schema_relation import RelationProjection, request_identity, select_relation_instruments, supported_relation
 from rtm_model.tool_schema import ToolSchema
@@ -108,6 +108,18 @@ class VersionedToolExecution(TestCase):
         self.assertEqual(recover_versioned(self.attempt, "policy-7", lookup=lambda attempt: completed), completed)
         with self.assertRaisesRegex(ToolProtocolError, "did not confirm execution"):
             recover_versioned(self.attempt, "policy-9", lookup=lambda attempt: completed)
+
+    def test_receipt_uses_actual_request_and_scope_on_execution_and_recovery(self):
+        receipt = {"attempt": self.attempt, "policy_version": "policy-7", "status": "completed", "outcome": 1,
+                   "scope": "quota", "request_sha256": request_identity(self.query["payload"], self.query["context"])}
+        output = execute_versioned(self.query, self.attempt, snapshot=self.snapshot, forecast=self.forecast,
+                                   execute=lambda *_: receipt, evidence_scope="quota")
+        self.assertEqual(output["request_sha256"], receipt["request_sha256"])
+        self.assertEqual(recover_versioned(self.attempt, "policy-7", lookup=lambda _: receipt, query=self.query,
+                                           evidence_scope="quota"), receipt)
+        for unbound in ({**receipt, "scope": "different"}, {**receipt, "request_sha256": "0"*64}):
+            with self.assertRaisesRegex(ToolProtocolError, "did not confirm execution of this request"):
+                recover_versioned(self.attempt, "policy-7", lookup=lambda _: unbound, query=self.query, evidence_scope="quota")
 
     def test_measurement_collection_checks_each_point_and_discards_partial_versions(self):
         plan = {"instrument": "limit", "point_count": 3, "plan_sha256": "b"*64, "sample_format": "versioned"}
@@ -1343,6 +1355,45 @@ class DurableSchemas(TestCase):
     def event(self, identity, revision, kind="observe", **fields):
         return {"event_id": identity, "expected_revision": revision, "schema_sha256": self.schema.digest,
                 "type": kind, "source": "unit", **fields}
+
+    def test_mixed_scope_controls_are_persisted_independently_of_manifest_order(self):
+        point = {"payload": 0, "context": {}}
+        scope = {"schema": {"type": "integer"}, "compound": False, "points": [point], "bind_policy_version": True,
+                 "instrumentation": {"purpose": "read limit", "channels": {"a": "limit", "b": "display"}}}
+        guarded = {**scope, "name": "guarded", "require_versioned_measurements": True, "require_execution_receipts": True}
+        legacy = {**scope, "name": "legacy"}
+        manifest = self.path.with_suffix(".json")
+        with patch("rtm_model.schema_manifest.PersistentRTM.load", return_value=FakeReader()):
+            for scopes in ((guarded, legacy), (legacy, guarded)):
+                manifest.write_text(json.dumps({"scopes": scopes}))
+                cases = load_cases(manifest, None, None)
+                journal = SchemaJournal(Ledger(self.path), cases)
+                self.assertEqual(journal.templates["guarded"].execution_request_identity(0), request_identity(0, {}))
+                self.assertTrue(journal.ledger.initial("guarded")["require_versioned_measurements"])
+                self.assertNotIn("require_versioned_measurements", journal.ledger.initial("legacy"))
+                self.assertNotIn("execution_grid_sha256", journal.ledger.initial("legacy"))
+                self.assertEqual(journal.audit(), {"guarded": 0, "legacy": 0})
+            manifest.write_text(json.dumps({"scopes": [{**guarded, "points": [point, point]}]}))
+            with self.assertRaisesRegex(ValueError, "distinct raw identities"):
+                load_cases(manifest, None, None)
+
+    def test_approved_execution_receipt_cannot_move_to_another_point_or_event(self):
+        cases = {"one": (self.schema, SchemaRTM(FakeReader(), self.schema.digest, self.grid, scope="one",
+                 bind_policy_version=True, require_execution_receipts=True,
+                 request_identities=[request_identity(point, {}) for point in range(len(self.grid))]))}
+        journal = SchemaJournal(Ledger(self.path), cases)
+        journal.append("one", self.event("epoch", 0, "policy_epoch", policy_version="first"))
+        attempt = "a"*64
+        receipt = {"scope": "one", "attempt": attempt, "status": "completed", "outcome": 0,
+                   "policy_version": "first", "request_sha256": request_identity(0, {})}
+        entry = self.event(attempt, 1, point=0, rejected=0, policy_version="first", receipt=receipt)
+        for changes in ({"point": 1}, {"event_id": "another"}, {"receipt": {**receipt, "policy_version": "older"}}):
+            with self.assertRaises(ServiceError) as raised:
+                journal.append("one", {**entry, **changes})
+            self.assertEqual(raised.exception.code, "execution_receipt_conflict")
+        self.assertEqual(journal.append("one", entry), (2, True))
+        self.assertEqual(journal.append("one", entry), (2, False))
+        self.assertEqual(journal.audit(), {"one": 2})
 
     def test_cross_instance_reads_observe_commits_and_replay_after_restart(self):
         left, right = self.journal(), self.journal()
