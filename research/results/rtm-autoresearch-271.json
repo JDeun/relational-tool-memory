@@ -1,0 +1,67 @@
+{
+  "run": 271,
+  "decision": "keep",
+  "mean_brier": 0.029779422547021494,
+  "wrong_scope_rejected": true,
+  "old_process_rejected": true,
+  "scopes": [
+    {
+      "scope": "changed-0",
+      "epoch": 1,
+      "phase": "active",
+      "acquired": [
+        "quota"
+      ],
+      "wrong_context_rejected": 0,
+      "heldout": {
+        "brier": 0.054135345462529294,
+        "covered": 8,
+        "queries": 10
+      }
+    },
+    {
+      "scope": "changed-1",
+      "epoch": 1,
+      "phase": "active",
+      "acquired": [
+        "quota"
+      ],
+      "wrong_context_rejected": 1,
+      "heldout": {
+        "brier": 0.005350837401984532,
+        "covered": 9,
+        "queries": 9
+      }
+    },
+    {
+      "scope": "changed-2",
+      "epoch": 1,
+      "phase": "active",
+      "acquired": [
+        "quota"
+      ],
+      "wrong_context_rejected": 1,
+      "heldout": {
+        "brier": 0.005309316127967867,
+        "covered": 5,
+        "queries": 5
+      }
+    },
+    {
+      "scope": "changed-3",
+      "epoch": 1,
+      "phase": "active",
+      "acquired": [
+        "quota"
+      ],
+      "wrong_context_rejected": 0,
+      "heldout": {
+        "brier": 0.05432219119560429,
+        "covered": 8,
+        "queries": 10
+      }
+    }
+  ],
+  "source_commit": "e5715a2b8d5a06a7b58450d5565194b65849a1ce",
+  "source": "native Qwen service with real bound SQLite outcomes and freshly read instrumentation"
+}

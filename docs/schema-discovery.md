@@ -89,6 +89,8 @@ application = schema_app({"preview": (schema, memory)}, bearer_token_bytes)
 
 새 OpenAPI HTTP 도구와 MCP stdio 도구에서 서로 다른 한계의 변경을 두 번씩 적용했습니다. 네 변경 구간이 같은 스코프에서 각각의 새 시점으로 전환됐고 미사용 요청 28개의 범위 평균 Brier는 0.32577에서 0.04107로 줄었습니다. 도구 전송이 끊긴 두 경우는 계획을 유지했고, 전송이 다시 연결된 뒤에만 근거를 추가했습니다. [실제 도구 연동 268](../research/results/rtm-autoresearch-268.json)
 
+지속된 변화가 기존 입력만으로 설명되지 않으면 서비스가 새 시점의 후보에 한해 등록된 읽기 도구를 고릅니다. 실행기는 `instrument-plan`에 따라 실제 값을 읽고 `measure`로 반환합니다. 계측을 사용한 후속 개입에는 그 입력에서 실제로 읽은 `measurements`를 함께 보냅니다. 이전 시점의 값은 새 후보에 승계되지 않습니다. SQLite의 숨은 한계가 바뀐 네 범위에서 현재 입력만으로는 모두 예측을 보류했습니다. Qwen이 실제 한계를 읽는 도구를 네 번 모두 먼저 골랐고, 현재 계측을 반영한 예측은 미사용 요청 34개에서 범위 평균 Brier 0.02978이었습니다. [시점별 숨은 변수의 제품 검증 271](../research/results/rtm-autoresearch-271.json)
+
 ## 운영 검증 범위
 
 인증된 로컬 HTTP 요청 320건에 네 읽기 작업자와 정정을 섞었습니다. 리비전 혼입은 0건, 캐시가 찬 요청의 p95는 4.52ms였고 디스크에서 복원한 응답은 같았습니다. 다른 실험에서 준비 중 Qwen 순전파를 한 번 실행해 두 범위에서 계산을 공유했습니다. 서버 준비에 약 4.12초가 걸렸으며, 준비 직후 범위별 첫 응답은 5.52ms와 1.36ms였습니다. [HTTP 운영 모형 221](../research/results/rtm-autoresearch-221.json) · [초기 계산 공유 224](../research/results/rtm-autoresearch-224.json)
@@ -114,5 +116,6 @@ python research/evaluations/rtm_temporal_confirmation.py
 python research/evaluations/rtm_temporal_product.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_temporal_service_activation.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_temporal_tool_transports.py --checkpoint "$rtm_checkpoint" --weights "$weights"
+python research/evaluations/rtm_temporal_hidden_variable.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_operations_fresh_replay.py --checkpoint "$rtm_checkpoint" --evidence research/results/rtm-autoresearch-223-evidence.json
 ```

@@ -2591,3 +2591,7 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 [실행 266](../research/results/rtm-autoresearch-266.json)에서는 서버가 같은 스코프 안에서 실제 재확인, 추가 개입, Qwen 판독을 연결했다. 지속 변화 4/4개가 새 시점으로 전환했고 예측을 먼저 고정한 미사용 요청 31개에서 평균 Brier가 0.17105에서 0.03714로 낮아졌다. 단기·안정 8개는 기존 시점을 유지했고 혼합 재확인 한 건은 보류했다. 재확인 대기 중 프로세스를 강제 종료한 뒤 같은 단계를 복원했고, 정정으로 무효화된 예측을 원근거 복원 후 다시 재현했다.
 
 [실행 268](../research/results/rtm-autoresearch-268.json)은 실제 OpenAPI HTTP와 MCP stdio 도구에서 각각 두 차례 조건을 바꿨다. 네 변경 구간의 미사용 요청 28개에서 직전 Qwen 예측보다 평균 Brier가 0.28470 낮아졌다. 전송 두 건이 중단된 동안 계획과 리비전이 유지됐고, 복구 후 실제 결과를 기록했다. 이전 시점에서 발급한 두 계획을 최신 리비전으로 다시 보내도 거절했다.
+
+[실행 267](../research/results/rtm-autoresearch-267.json)은 Linux에서 32,549건의 10분 부하를 통과했지만 저장소 잠금 이후의 시험 경로 오류로 복구 검증까지 가지 못했다. 같은 이미지와 기준으로 시험기를 수정해 반복한 [실행 270](../research/results/rtm-autoresearch-270.json)에서는 동일한 32,549건, p95 7.77ms, p99 12.35ms, 오류와 리비전 혼입 0건으로 다시 통과했다. 쓰기 잠금 해제 뒤 같은 근거를 한 번만 반영했고, 강제 종료 뒤 43.32초에 승인 시점을 복원했다. 사건 재생 감사도 통과했다.
+
+[실행 271](../research/results/rtm-autoresearch-271.json)은 기존 입력만으로 설명할 수 없는 네 SQLite 시점에서 새 관계를 찾아냈다. 동결 Qwen이 대조용 표시값 대신 실제 한계 읽기 도구를 각 범위에서 처음 선택했고, 미사용 실제 요청 34개의 범위 평균 Brier는 0.02978이었다. 다른 범위와 재기동 전 계획을 거절했고, 필요한 계측값이 빠진 추가 개입 기록 두 건도 거절했다. [사전 등록](../research-history/temporal-instrument-autoresearch.md)
