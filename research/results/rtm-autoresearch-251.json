@@ -1,0 +1,121 @@
+{
+  "run": 251,
+  "seconds": 103.66612824983895,
+  "decision": "discard",
+  "checkpoint": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "chatDevice": "cpu",
+  "fixtureSha256": "bca6bfc317a2b638475bf504461df8ed56a3bbcca251948d5c54b1c58a2b18ff",
+  "neutralReadout": {
+    "probabilities": [
+      0.999492313521655,
+      0.999996603638725
+    ],
+    "brier": 0.4994924424002028,
+    "isolatedLogits": true,
+    "qualityGate": false
+  },
+  "multilingual": {
+    "correct": 6,
+    "total": 16,
+    "byLanguage": {
+      "ko": 2,
+      "en": 1,
+      "es": 2,
+      "ja": 1
+    },
+    "results": {
+      "ko": [
+        {
+          "expected": 214,
+          "decoded": "214",
+          "correct": true
+        },
+        {
+          "expected": 589,
+          "decoded": "수장고의 환경 기록은 589번에 보관하므로,",
+          "correct": true
+        },
+        {
+          "expected": 150,
+          "decoded": "먼저 부품을 138 개 가지고 있습니다. 오전에 2",
+          "correct": false
+        },
+        {
+          "expected": 673,
+          "decoded": "화물은 실온에 있고 깨지기 쉬운 유리다.\n실온에",
+          "correct": false
+        }
+      ],
+      "en": [
+        {
+          "expected": 241,
+          "decoded": "To determine the correct form number, we must analyze the specific nature of the damage",
+          "correct": false
+        },
+        {
+          "expected": 287,
+          "decoded": "287",
+          "correct": true
+        },
+        {
+          "expected": 160,
+          "decoded": "To find the number of screws remaining, we need to subtract the total amount used",
+          "correct": false
+        },
+        {
+          "expected": 726,
+          "decoded": "To find the three-digit queue number, we need to combine the two given queue",
+          "correct": false
+        }
+      ],
+      "es": [
+        {
+          "expected": 374,
+          "decoded": "374",
+          "correct": true
+        },
+        {
+          "expected": 647,
+          "decoded": "647",
+          "correct": true
+        },
+        {
+          "expected": 160,
+          "decoded": "172 - 16 - 28 = 128",
+          "correct": false
+        },
+        {
+          "expected": 267,
+          "decoded": "843",
+          "correct": false
+        }
+      ],
+      "ja": [
+        {
+          "expected": 564,
+          "decoded": "564",
+          "correct": true
+        },
+        {
+          "expected": 275,
+          "decoded": "資料番号を 3 桁の数字で答えるなら、**2",
+          "correct": false
+        },
+        {
+          "expected": 150,
+          "decoded": "残った部品の数は、最初から 125 個とすると",
+          "correct": false
+        },
+        {
+          "expected": 493,
+          "decoded": "受付番号を 3 桁の数字で答えると、**49",
+          "correct": false
+        }
+      ]
+    },
+    "qualityGate": false
+  },
+  "source": "436aa95",
+  "device": "darwin-arm64"
+}

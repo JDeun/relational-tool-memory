@@ -2,10 +2,13 @@
 
 import argparse
 from hashlib import sha256
+from itertools import product
 import json
 from pathlib import Path
+from random import Random
 import re
 import signal
+from statistics import mean
 import sys
 from threading import BoundedSemaphore
 from time import monotonic
@@ -16,6 +19,8 @@ from transformers import AutoTokenizer, Qwen3_5ForConditionalGeneration
 
 from rtm_model.memory import RelationMemory
 from rtm_model.qwen import PersistentRTM, valid_calibration
+from rtm_model.schema_memory import SchemaRTM
+from rtm_model.tool_schema import ToolSchema
 from rtm_service import ROOT
 from rtm_service.model import QwenRuntime, result
 from qwen35_checkpoint import AFTER_LAYER
@@ -25,6 +30,7 @@ from qwen_joint_triple_readout import CALIBRATION, fit_coefficients
 from qwen_physical_lora import encode
 from rtm_instruct_backbone_contract import CANDIDATE, CANDIDATE_REVISION, sha256 as hash_file
 from rtm_multilingual_isolation import QUESTIONS
+from rtm_schema_categorical import DECLARATION, execute
 
 
 WEIGHTS = "model.safetensors-00001-of-00001.safetensors"
@@ -57,18 +63,81 @@ class InstructRuntime(QwenRuntime):
         self.schema_calibration_identity = {"checkpoint": CANDIDATE, "revision": CANDIDATE_REVISION, "calibration": 183}
 
 
-def readout(runtime, weights):
+def attach(runtime, weights):
     memory = RelationMemory().eval().requires_grad_(False)
     memory.load_state_dict(load_file(weights), strict=True)
-    attached = PersistentRTM(runtime, memory, hash_file(weights), "instruct-diagnostic").eval()
-    batch = encode(runtime.tokenizer, ["The catalogue entry is", "조회 결과는 다음과 같다"])
+    return PersistentRTM(runtime, memory, hash_file(weights), "instruct-diagnostic").eval()
+
+
+def readout(attached):
+    runtime_model = attached.backbone
+    batch = encode(attached.tokenizer, ["The catalogue entry is", "조회 결과는 다음과 같다"])
     with torch.inference_mode():
-        baseline = runtime.model(**batch, use_cache=False, logits_to_keep=1).logits
+        baseline = runtime_model(**batch, use_cache=False, logits_to_keep=1).logits
     low, high = attached.decode_schema_outcomes()
     compared = attached(**batch, use_cache=False, logits_to_keep=1).logits
     error = (low**2 + (1 - high)**2) / 2
     return {"probabilities": [low, high], "brier": error, "isolatedLogits": torch.equal(baseline, compared),
             "qualityGate": valid_calibration((low, high)) and error <= 0.08}
+
+
+def neutral_read(attached, points):
+    queries = attached.memory.key.weight.new_zeros((len(points), attached.memory.key.in_features))
+    with torch.inference_mode():
+        return attached.read_qwen(queries, queries.new_tensor(points))
+
+
+def recalibrate(attached):
+    train = (0.1, 0.25, 0.4, 0.6, 0.75, 0.9)
+    withheld = (0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95)
+    attached.centers[0, 0] = 0
+    attached.slopes[0, 0] = 1
+    odds = neutral_read(attached, train).logit()
+    target = torch.tensor(train, dtype=torch.float64).logit()
+    design = torch.stack((odds, torch.ones_like(odds)), dim=1)
+    slope, bias = torch.linalg.lstsq(design, target).solution.tolist()
+    assert slope > 0 and torch.isfinite(odds).all()
+    attached.centers[0, 0] = -bias / slope
+    attached.slopes[0, 0] = slope
+    actual = neutral_read(attached, withheld).tolist()
+    mae = mean(abs(p - q) for p, q in zip(actual, withheld, strict=True))
+    return {"center": -bias / slope, "slope": slope, "withheld": list(zip(withheld, actual, strict=True)),
+            "mae": mae, "qualityGate": mae <= 0.12, **{"endpoints": readout(attached)}}
+
+
+def tool_cases(attached):
+    modes = ("diff", "link", "pack", "push")
+    schema = ToolSchema({**DECLARATION, "$defs": {"operation": {"enum": list(modes)}}}, categorical=True)
+    records = []
+    for world in range(8):
+        limit, blocked = 1 + world // 4, modes[world % 4]
+        inputs = list(product(modes, range(6)))
+        Random(f"rtm/252/instruct/{world}").shuffle(inputs)
+        approved = [{"job": {"operation": key, "units": size}} for key, size in inputs]
+        grid = [schema.measure(payload, context={}) for payload in approved]
+        study = SchemaRTM(attached, schema.digest, grid, compound=True)
+        seen = {inputs.index((mode, limit + 1)) for mode in (blocked, modes[(world + 1) % 4])}
+        for i in sorted(seen):
+            study.observe(f"initial-{i}", i, execute(approved[i], blocked, limit, True))
+        latest = None
+        for _ in range(4):
+            plan = study.plan()
+            if plan is None:
+                break
+            truth = execute(approved[plan.point], blocked, limit, True)
+            latest = (f"probe-{plan.point}", truth)
+            study.record(latest[0], plan, truth)
+            seen.add(plan.point)
+        assert latest is not None
+        holdout = sorted(set(range(len(grid))) - seen)
+        _, predictions = study.forecast(holdout)
+        study.correct(latest[0], 1 - latest[1])
+        study.correct(*latest)
+        assert study.forecast(holdout)[1] == predictions
+        outcome = [execute(approved[i], blocked, limit, True) for i in holdout]
+        records.extend(((0.5 if value is None else value) - truth)**2
+                       for value, truth in zip(predictions, outcome, strict=True))
+    return {"withheld": len(records), "brier": mean(records), "exactCorrection": True, "qualityGate": mean(records) <= 0.08}
 
 
 def chat(runtime, device):
@@ -97,18 +166,25 @@ def main():
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--chat-device", choices=("cpu", "mps"), default="cpu")
+    parser.add_argument("--recalibrate", action="store_true")
     args = parser.parse_args()
     signal.alarm(420)
     began = monotonic()
     runtime = InstructRuntime(args.checkpoint)
-    relation = readout(runtime, args.weights)
-    print(json.dumps(relation), file=sys.stderr, flush=True)
+    attached = attach(runtime, args.weights)
+    relation = recalibrate(attached) if args.recalibrate else readout(attached)
+    trials = tool_cases(attached) if args.recalibrate else {}
+    neutral = relation["endpoints"] if args.recalibrate else relation
+    print(json.dumps({"neutral": relation, "tools": trials}), file=sys.stderr, flush=True)
     language = chat(runtime, args.chat_device)
-    passed = relation["qualityGate"] and language["qualityGate"] and relation["isolatedLogits"]
-    print(json.dumps({"run": 251, "seconds": monotonic() - began, "decision": "keep" if passed else "discard",
+    passed = relation["qualityGate"] and neutral["qualityGate"] and neutral["isolatedLogits"] and language["qualityGate"]
+    if args.recalibrate:
+        passed = passed and trials["qualityGate"]
+    print(json.dumps({"run": 252 if args.recalibrate else 251, "seconds": monotonic() - began,
+                      "decision": "keep" if passed else "discard",
                       "checkpoint": CANDIDATE, "revision": CANDIDATE_REVISION, "chatDevice": args.chat_device,
                       "fixtureSha256": sha256(json.dumps(QUESTIONS, ensure_ascii=False).encode()).hexdigest(),
-                      "neutralReadout": relation, "multilingual": language}, ensure_ascii=False, indent=2))
+                      "neutralReadout": relation, "actualTool": trials, "multilingual": language}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
