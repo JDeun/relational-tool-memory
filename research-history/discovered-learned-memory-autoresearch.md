@@ -48,6 +48,8 @@
 
 334와 다른 새 24개 환경에서 확정한 가중치를 재학습 없이 사용한다. 원문 실행은 OpenAPI HTTP와 MCP stdio를 통해 실제 XML·SQLite·Base32·UTF-16LE 도구에 요청하며 양쪽에서 출처와 대상 도구를 모두 실행한다. 시험 도구가 환경 설정을 내부에서 적용하며 모델에는 제출한 원문, 승인된 두 계측값, 실제 결과만 전달한다. 전송별 100회 이상 실제 호출과 대상 보류 평가를 요구한다. 이전 학습 후보보다 전체 Brier가 0.01 이상 개선되고, 정책 집단마다 더 강한 직접 계산보다 0.02를 초과해 열화하지 않는 것이 기준이다. 고객 자료는 포함하지 않는다.
 
+[실행 336](../research/results/rtm-autoresearch-336.json)에서 OpenAPI 228회, MCP 224회 호출로 실제 원문 결과를 받아 보류 요청 96건을 확인했다. 방향성 후보의 Brier는 0.18826, 이전 재학습 모델은 0.19811, 공유 가능성을 반영한 직접 계산은 0.16076이었다. 후보는 정책이 다른 집단에서 이전 재학습 모델을 개선했으나 공유 집단에서는 열화했다. 전체 개선 폭 0.00985와 집단별 직접 계산 대조가 채택 기준에 미달했다. 방향 정보의 수학적 보존과 동학습 대조의 개선은 기록하고 제품 승격은 보류한다. 실행 커밋은 `3e7a50c0047375ab70bc2aeceff7fd2628c4dfd2`, 결과 SHA-256은 `ada79fb2ea2a130e9d035f7c877ab8e5e8645c9a1c3b9c7326ab715a065d6b0e`다.
+
 ```sh
 export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime"
 weights=research/models/rtm-persistent-sparse.safetensors
@@ -57,4 +59,6 @@ python research/evaluations/rtm_train_discovered_memory.py --checkpoint "$rtm_ch
 python research/evaluations/rtm_gated_discovered_memory.py --checkpoint "$rtm_checkpoint" --weights "$weights" --candidate research/models/rtm-discovered-331.safetensors
 python research/evaluations/rtm_discovered_active_ties.py --checkpoint "$rtm_checkpoint" --candidate research/models/rtm-discovered-331.safetensors
 python research/evaluations/rtm_directional_relation_write.py --checkpoint "$rtm_checkpoint" --weights "$weights" --candidate /tmp/rtm-directional-334.safetensors
+python research/evaluations/rtm_directional_transport_holdout.py --checkpoint "$rtm_checkpoint" --weights "$weights" \
+  --previous research/models/rtm-discovered-331.safetensors --candidate research/models/rtm-directional-334.safetensors
 ```
