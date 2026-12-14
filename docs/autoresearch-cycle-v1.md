@@ -2621,3 +2621,4 @@ GB10에서 버전 조회, 독립 전향 등록, RTM 예측, 실행권, 도구의
 | [381](../research/results/rtm-autoresearch-381.json) | 수집 요청의 영속 그룹 커밋 | 48.60ms | 59.77ms | p95 미달 |
 | [382](../research/results/rtm-autoresearch-382.json) | 두 실제 공급자의 전체 동기화 WAL | 41.00ms | 44.27ms | p95 미달 |
 | [383](../research/results/rtm-autoresearch-383.json) | 독립 목록 동기화 묶음 | 41.37ms | 44.79ms | p95 미달, 변경 기각 |
+| [385](../research/results/rtm-autoresearch-385.json) | 수집기의 전용 SQLite 연결 재사용 | 35.27ms | 38.44ms | 단기 기준 충족 |
