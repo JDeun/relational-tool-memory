@@ -1,0 +1,8 @@
+{
+  "run": 279,
+  "decision": "incomplete",
+  "source_commit": "cb9c1befc1e75f37de680af2cf35e0876a9e62bd",
+  "release_commit": "772606d9d2147ae737211c314359c45f0eae9ba5",
+  "capture_started": false,
+  "failure": "Reused initialization tried to read the empty out-of-capture control scope, which was missing from the test manifest."
+}

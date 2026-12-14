@@ -19,7 +19,7 @@ from rtm_field_readiness_fixture import POLICY
 from rtm_model.tool_schema import ToolSchema
 from rtm_schema_release import API, serve
 from rtm_service.shadow import now_utc, stamp
-from rtm_shadow_capture import MARKER, MODEL_LIMIT, REFERENCE, SCHEMA, SCOPES, initialize, put_label, request
+from rtm_shadow_capture import MARKER, MODEL_LIMIT, OUTSIDE, REFERENCE, SCHEMA, SCOPES, initialize, put_label, request
 from test_rtm_service import Client
 
 
@@ -64,7 +64,8 @@ def collect(directory, checkpoint, weights, release):
     points = [{"payload": {"units": index, "annotation": "a" * len(MARKER)}, "context": {}}
               for index in range(MODEL_LIMIT + 1)]
     manifest = write_json(directory / "manifest.json", {"scopes": [
-        {"name": scope, "schema": schema.document, "compound": False, "points": points} for scope in SCOPES]})
+        {"name": scope, "schema": schema.document, "compound": False, "points": points}
+        for scope in (*SCOPES, OUTSIDE)]})
     binding = {"capture": secrets.token_hex(32), "release_commit": release, "source_kind": "fixture",
                "reference_sha256": REFERENCE}
     options = write_json(directory / "shadow.json", {"capture": {**binding, "scopes": list(SCOPES), "timeout_ms": 3000},
@@ -150,7 +151,7 @@ def main():
         trace, capture, complete = collect(directory, args.checkpoint, args.weights, args.release)
         report = signed_review(directory, trace, capture)
         assert complete["tracesSha256"] == report["tracesSha256"] and complete["matched"] == report["cases"] == 36
-    print(json.dumps({"run": 279, "decision": "keep", "seconds": monotonic() - started,
+    print(json.dumps({"run": 280, "decision": "keep", "seconds": monotonic() - started,
                       "cohort": complete, "review": report, "omittedDispatchDetected": True,
                       "modifiedPolicyRejected": True, "approvedCustomerCases": 0}, indent=2))
 
