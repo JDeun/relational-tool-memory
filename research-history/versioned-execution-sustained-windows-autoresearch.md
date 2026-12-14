@@ -8,10 +8,11 @@
 
 ## 검증 대상과 재현
 
-단기 실행 385에서 기준을 충족한 제품 코드 `10e85fa0e158815c795d4cd92ba4c4acde43299b`로 15분 시험을 시작한다. GB10 Linux ARM64에서 Qwen 체크포인트와 저장소의 학습 가중치를 사용한다. 수정 SQLite 3.51.3의 공유 라이브러리를 실험 프로세스에 한해 불러온다. 두 실제 도구의 저널은 전체 동기화 WAL이며, 독립 등록 목록은 건별 동기화를 사용한다. [단기 실행 385 결과](../research/results/rtm-autoresearch-385.json) · [SQLite 릴리스 소스와 해시](https://sqlite.org/releaselog/3_51_3.html)
+단기 실행 385에서 기준을 충족한 제품 코드 `10e85fa0e158815c795d4cd92ba4c4acde43299b`를 사용한다. GB10 Linux ARM64에서 Qwen 체크포인트와 저장소의 학습 가중치를 사용한다. 수정 SQLite 3.51.3의 공유 라이브러리를 실험 프로세스에 한해 불러온다. 두 실제 도구의 저널은 전체 동기화 WAL이며, 독립 등록 목록은 건별 동기화를 사용한다. 로컬 시험의 Python 환경에는 PyTorch, MCP SDK, Werkzeug와 제품 의존성이 있고, 서명 확인에는 Node.js 22를 사용한다. 저장소 루트에서 실행한다. [단기 실행 385 결과](../research/results/rtm-autoresearch-385.json) · [SQLite 릴리스 소스와 해시](https://sqlite.org/releaselog/3_51_3.html)
 
 ```bash
 LD_LIBRARY_PATH="$patched_sqlite" \
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime${PYTHONPATH:+:$PYTHONPATH}" \
 python research/evaluations/rtm_schema_versioned_execution.py \
   --checkpoint "$rtm_checkpoint" \
   --weights research/models/rtm-persistent-sparse.safetensors \
