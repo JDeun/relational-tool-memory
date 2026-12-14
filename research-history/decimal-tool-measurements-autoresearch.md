@@ -27,6 +27,17 @@ python research/evaluations/rtm_decimal_wire_trial.py --checkpoint "$rtm_checkpo
 
 308의 실제 OpenAPI·MCP 도구와 같은 승인 입력, 홀드아웃을 영속 API에 연결한다. 두 도구에서 각각 한 번 이상 실제 개입하고 새 조합 12건을 전부 맞혀야 한다. 기존 정수 스코프, 정확한 큰 값과 과도한 정밀도 대조, 선언이 다른 원장 재기동의 거부, 증거 철회 뒤 상태 복원, 섀도의 재전송과 이벤트 충돌을 확인한다. 두 도구에서 유효 예측 오류 0건, 두 범위의 복원 응답과 원장 감사 일치, 기존 서비스 회귀 및 제품 컨테이너 검사를 적용 기준으로 둔다. 고객 자료는 수집하지 않는다.
 
+[최초 제품 결과 310](../research/results/rtm-autoresearch-310.json)는 두 도구에서 각각 두 번 개입하고 각 홀드아웃 12건을 맞혔다. 정정, 백업 복원, 섀도 재전송도 통과했다. 이어진 내부 참조 대조에서 발견한 오류는 실행 312로 수정했다.
+
 ## 실행 312 · 내부 참조에서도 같은 십진 검증 사용
 
 310 후보의 실제 두 도구 검증은 통과했다. 추가 대조에서 Draft 2020-12를 `$ref`가 가리키는 하위 스키마에 명시하면 참조 검증기가 기본 구현으로 전환됐다. 이 경우 정상적인 큰 값과 작은 배수 제약의 검사가 `DivisionImpossible`로 실패했다. 검증용 문서에서 동일한 표준 버전 선언을 정규화하고, 원본 선언과 해시는 보존한다. 소수 모드에서 다른 표준 버전을 묵시적으로 적용하지 않는다. 참조 안의 문제 입력과 52,704개 수치 배수 판정을 Python의 정확한 유리수 대조로 확인하고, 310의 실제 도구·영속·섀도 검증을 수정한 커밋으로 다시 수행한다.
+
+[수정 검증 312](../research/results/rtm-autoresearch-312.json)에서 수치 배수 52,704건과 JSON 숫자 왕복 366건이 일치했고, 내부 참조로 검증한 가장 큰 시험 계측값은 `9007199254740991`이었다. 실제 제품의 새 조합은 두 도구에서 다시 24건 전부 맞췄다. 증거 철회와 백업 복원 뒤 24개 응답, 정밀도 대조, 새 선언을 사용한 기존 원장의 기동 거부, 섀도의 숫자 표기 동등성과 충돌 감지를 재검증했다. 승인된 고객 사례는 0건이다.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime"
+weights=research/models/rtm-persistent-sparse.safetensors
+python research/evaluations/rtm_decimal_schema_guard.py
+python research/evaluations/rtm_exact_decimal_release.py --checkpoint "$rtm_checkpoint" --weights "$weights"
+```
