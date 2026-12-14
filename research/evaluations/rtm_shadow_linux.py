@@ -3,17 +3,18 @@
 import argparse
 from base64 import b64encode
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing
-from datetime import timedelta
+from contextlib import closing, contextmanager
+from datetime import datetime, timedelta
 from http.client import HTTPConnection, HTTPException
 import json
 from math import ceil
 from pathlib import Path
 import secrets
+import select
 import signal
 import subprocess
-import sys
 from tempfile import TemporaryDirectory
+from threading import Lock
 from time import monotonic, perf_counter, sleep
 
 from rtm_field_readiness import evaluate, policy_from
@@ -21,8 +22,8 @@ from rtm_field_readiness_fixture import POLICY
 from rtm_model.tool_schema import ToolSchema
 from rtm_schema_container_soak import DATABASE, LOCK, VOLUME, container, docker, resident_kib, staged_model, volume_for
 from rtm_schema_release import API, append, event
-from rtm_service.shadow import now_utc, stamp
-from rtm_shadow_capture import MARKER, REFERENCE, SCHEMA, evaluate_tool, forecast, put_label, request
+from rtm_service.shadow import stamp
+from rtm_shadow_capture import REFERENCE, SCHEMA, evaluate_tool, forecast, request
 from test_rtm_service import Client
 
 
@@ -41,6 +42,46 @@ for name, data in items.items():
         target.write(base64.b64decode(data))
     os.chown(path, 10001, 10001)
 """
+OUTCOME_TOOL = """
+from datetime import datetime, timezone
+import json, sqlite3, sys
+with sqlite3.connect(':memory:') as tool:
+    tool.execute('CREATE TABLE requests(cap INTEGER, body BLOB CHECK(length(body) <= cap))')
+    for line in sys.stdin:
+        sample = json.loads(line)
+        if sample is None:
+            print(json.dumps(datetime.now(timezone.utc).isoformat()), flush=True)
+            continue
+        cap, point = sample
+        try:
+            tool.execute('INSERT INTO requests VALUES (?, ?)', (cap, bytes(point)))
+        except sqlite3.IntegrityError:
+            rejected = 1
+        else:
+            rejected = 0
+        print(json.dumps([datetime.now(timezone.utc).isoformat(), rejected]), flush=True)
+"""
+
+
+@contextmanager
+def outcome_tool(image):
+    command = ("docker", "run", "--rm", "-i", "--network", "none", "--read-only", "--cap-drop", "ALL",
+               "--entrypoint", "python", image, "-c", OUTCOME_TOOL)
+    with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as process:
+        mutex = Lock()
+
+        def observe(sample):
+            with mutex:
+                process.stdin.write(json.dumps(sample) + "\n")
+                process.stdin.flush()
+                assert select.select([process.stdout], [], [], 12)[0], "SQLite outcome tool timed out"
+                return json.loads(process.stdout.readline())
+
+        try:
+            yield observe
+        finally:
+            process.stdin.close()
+            assert process.wait(timeout=15) == 0
 
 
 def seed_shadow(image, volume, release, predictor, observer):
@@ -92,7 +133,15 @@ def read_traffic(reader, expected, start, index):
     return rows
 
 
-def write_forecast(predictor, observer, schema, scope, sequence, *, lose_label=False):
+def put_label(observer, observe, scope, attempt):
+    point = attempt["forecast"]["payload"]["units"]
+    outcome_at, outcome = observe([SCOPES[scope], point])
+    record = {"event": attempt["event"], "outcome_at": stamp(datetime.fromisoformat(outcome_at)), "outcome": outcome}
+    status, body = observer.request("POST", f"{API}/{scope}/shadow-outcome", record)
+    assert status == 201, (status, body)
+
+
+def write_forecast(predictor, observer, observe, schema, scope, sequence, *, lose_label=False):
     value = request(schema, sequence, POINTS[sequence % len(POINTS)], 500_000)
     path = f"{API}/{scope}/shadow-forecast"
     status, result = predictor.request("POST", path, value)
@@ -101,20 +150,21 @@ def write_forecast(predictor, observer, schema, scope, sequence, *, lose_label=F
         status, result = predictor.request("POST", path, value)
     assert status == 200 and result["status"] == "predicted"
     if not lose_label:
-        put_label(observer, scope, value, SCOPES[scope], receipt_delay=.05)
+        put_label(observer, observe, scope, value)
     return scope, value, result
 
 
-def poll_capture(predictor, observer, schema, start):
+def poll_capture(predictor, observer, observe, schema, start):
     last = None
     names = tuple(SCOPES)
     for step in range(176):
         sleep(max(0, start+step+.25-monotonic()))
-        last = write_forecast(predictor, observer, schema, names[step % len(names)], step, lose_label=step == 91)
+        last = write_forecast(predictor, observer, observe, schema, names[step % len(names)], step,
+                              lose_label=step == 91)
     return last
 
 
-def lock_challenge(name, reader, predictor, observer, schema, expected, start):
+def lock_challenge(name, reader, predictor, observer, observe, schema, expected, start):
     sleep(max(0, start+80-monotonic()))
     lock = subprocess.Popen(("docker", "exec", name, "python", "-c", LOCK, SHADOW), stdout=subprocess.PIPE, text=True)
     try:
@@ -129,7 +179,7 @@ def lock_challenge(name, reader, predictor, observer, schema, expected, start):
         code, restored = predictor.request("POST", path, value)
         assert code == 200 and restored["status"] == "predicted"
         assert predictor.request("POST", path, value) == (200, {**restored, "replayed": True})
-        put_label(observer, "parcel-one", value, SCOPES["parcel-one"], receipt_delay=.05)
+        put_label(observer, observe, "parcel-one", value)
     finally:
         if lock.poll() is None:
             lock.kill()
@@ -138,14 +188,14 @@ def lock_challenge(name, reader, predictor, observer, schema, expected, start):
             lock.stdout.close()
 
 
-def exercise(name, reader, writer, predictor, observer, schema):
+def exercise(name, reader, writer, predictor, observer, observe, schema):
     expected = initialize(reader, writer, schema)
+    origin = datetime.fromisoformat(observe(None)) + timedelta(seconds=2)
     start = monotonic()+2
-    origin = now_utc()+timedelta(seconds=2)
     before = resident_kib(name)
     with ThreadPoolExecutor(max_workers=10) as pool:
-        extra = pool.submit(lock_challenge, name, reader, predictor, observer, schema, expected, start)
-        capture = pool.submit(poll_capture, predictor, observer, schema, start)
+        extra = pool.submit(lock_challenge, name, reader, predictor, observer, observe, schema, expected, start)
+        capture = pool.submit(poll_capture, predictor, observer, observe, schema, start)
         readers = [pool.submit(read_traffic, reader, expected, start, i) for i in range(8)]
         extra.result(timeout=DURATION+20)
         last = capture.result(timeout=DURATION+20)
@@ -174,7 +224,7 @@ def main():
     parser.add_argument("--image", required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--release", required=True)
-    parser.add_argument("--run", type=int, choices=(274, 276), default=274)
+    parser.add_argument("--run", type=int, choices=(278,), default=278)
     args = parser.parse_args()
     signal.alarm(660)
     start = monotonic()
@@ -193,7 +243,8 @@ def main():
         with container(args.image, database, args.checkpoint, viewer, executor, checkpoint_volume=model, ready_limit=120,
                        extra_options=extra) as (name, read, write, startup):
             predictor, observer = Client(read.port, predict_key, timeout=12), Client(read.port, outcome_key, timeout=12)
-            last, metrics, policy = exercise(name, read, write, predictor, observer, schema)
+            with outcome_tool(args.image) as observe:
+                last, metrics, policy = exercise(name, read, write, predictor, observer, observe, schema)
             before = directory / "precrash.jsonl"
             metadata_before = take_export(name, before)
             docker("kill", "--signal", "KILL", name)
