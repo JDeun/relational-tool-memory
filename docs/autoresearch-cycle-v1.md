@@ -2550,3 +2550,6 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 | [244](../research/results/rtm-autoresearch-244.json) | 캐시를 이용한 다국어 재시험도 420초 상한에 도달했다. 완료된 한국어는 3/4, 영어는 1/4였다. | 영어 품질 기준 미달, 전체 격리 판정 미완료 |
 | [245](../research/results/rtm-autoresearch-245.json) | SQLite 12개 범위에서 같은 길이의 문자열 열거 조건을 대상으로 48회 개입했다. 보류 216건 중 163건을 예측했고 Brier 0.25 → 0.06576이었다. | 채택 |
 | [246](../research/results/rtm-autoresearch-246.json) | 지시 학습 Gemma의 독립 대화 후보는 같은 16문항에서 13개를 맞혔다. 한국어·영어·스페인어는 3/4, 일본어는 4/4였다. | 제한된 모델 비교 통과 |
+| [247](../research/results/rtm-autoresearch-247.json) | 최악 조건에서 보류 요청을 줄이도록 선택한 후보는 보류 391건에서 응답률이 62.40%에서 56.01%로 떨어졌다. | 탈락 |
+| [248](../research/results/rtm-autoresearch-248.json) | 각 결과의 가설 비율을 가중한 후보는 보류 496건에서 응답률 57.06% → 70.16%, Brier 0.11306 → 0.08161이었다. | 독립 실험 채택 |
+| [249](../research/results/rtm-autoresearch-249.json) | 실제 서비스의 새 보류 490건에서 응답률 63.47% → 68.16%, Brier 0.09483 → 0.08336이었다. 정정, 재기동 및 정책 결합을 확인했다. | 제품 채택 기준 8%p 미달. 기존 개입 정책 유지 |

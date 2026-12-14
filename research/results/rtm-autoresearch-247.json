@@ -1,0 +1,354 @@
+{
+  "run": 247,
+  "seconds": 0.17939358204603195,
+  "decision": "discard",
+  "withheld": 391,
+  "current": {
+    "coverage": 0.6240409207161125,
+    "brier": 0.10023017902813298
+  },
+  "candidate": {
+    "coverage": 0.5601023017902813,
+    "brier": 0.11557544757033247
+  },
+  "trials": [
+    {
+      "connective": "and",
+      "withheld": 16,
+      "scores": {
+        "Discovery": {
+          "covered": 12,
+          "squaredError": 1.12
+        },
+        "CoverageDiscovery": {
+          "covered": 4,
+          "squaredError": 3.04
+        }
+      }
+    },
+    {
+      "connective": "or",
+      "withheld": 17,
+      "scores": {
+        "Discovery": {
+          "covered": 14,
+          "squaredError": 0.8899999999999999
+        },
+        "CoverageDiscovery": {
+          "covered": 14,
+          "squaredError": 0.8899999999999999
+        }
+      }
+    },
+    {
+      "connective": "and",
+      "withheld": 16,
+      "scores": {
+        "Discovery": {
+          "covered": 11,
+          "squaredError": 1.36
+        },
+        "CoverageDiscovery": {
+          "covered": 4,
+          "squaredError": 3.04
+        }
+      }
+    },
+    {
+      "connective": "or",
+      "withheld": 18,
+      "scores": {
+        "Discovery": {
+          "covered": 15,
+          "squaredError": 0.8999999999999999
+        },
+        "CoverageDiscovery": {
+          "covered": 15,
+          "squaredError": 0.8999999999999999
+        }
+      }
+    },
+    {
+      "connective": "and",
+      "withheld": 16,
+      "scores": {
+        "Discovery": {
+          "covered": 14,
+          "squaredError": 0.64
+        },
+        "CoverageDiscovery": {
+          "covered": 4,
+          "squaredError": 3.04
+        }
+      }
+    },
+    {
+      "connective": "or",
+      "withheld": 16,
+      "scores": {
+        "Discovery": {
+          "covered": 1,
+          "squaredError": 3.76
+        },
+        "CoverageDiscovery": {
+          "covered": 15,
+          "squaredError": 0.39999999999999997
+        }
+      }
+    },
+    {
+      "connective": "and",
+      "withheld": 17,
+      "scores": {
+        "Discovery": {
+          "covered": 2,
+          "squaredError": 3.77
+        },
+        "CoverageDiscovery": {
+          "covered": 4,
+          "squaredError": 3.29
+        }
+      }
+    },
+    {
+      "connective": "or",
+      "withheld": 15,
+      "scores": {
+        "Discovery": {
+          "covered": 10,
+          "squaredError": 1.3499999999999999
+        },
+        "CoverageDiscovery": {
+          "covered": 12,
+          "squaredError": 0.87
+        }
+      }
+    },
+    {
+      "connective": "and",
+      "withheld": 16,
+      "scores": {
+        "Discovery": {
+          "covered": 11,
+          "squaredError": 1.36
+        },
+        "CoverageDiscovery": {
+          "covered": 4,
+          "squaredError": 3.04
+        }
+      }
+    },
+    {
+      "connective": "or",
+      "withheld": 18,
+      "scores": {
+        "Discovery": {
+          "covered": 15,
+          "squaredError": 0.8999999999999999
+        },
+        "CoverageDiscovery": {
+          "covered": 15,
+          "squaredError": 0.8999999999999999
+        }
+      }
+    },
+    {
+      "connective": "and",
+      "withheld": 16,
+      "scores": {
+        "Discovery": {
+          "covered": 15,
+          "squaredError": 0.4
+        },
+        "CoverageDiscovery": {
+          "covered": 4,
+          "squaredError": 3.04
+        }
+      }
+    },
+    {
+      "connective": "or",
+      "withheld": 16,
+      "scores": {
+        "Discovery": {
+          "covered": 6,
+          "squaredError": 2.56
+        },
+        "CoverageDiscovery": {
+          "covered": 15,
+          "squaredError": 0.39999999999999997
+        }
+      }
+    },
+    {
+      "connective": "and",
+      "withheld": 17,
+      "scores": {
+        "Discovery": {
+          "covered": 2,
+          "squaredError": 3.77
+        },
+        "CoverageDiscovery": {
+          "covered": 4,
+          "squaredError": 3.29
+        }
+      }
+    },
+    {
+      "connective": "or",
+      "withheld": 16,
+      "scores": {
+        "Discovery": {
+          "covered": 6,
+          "squaredError": 2.56
+        },
+        "CoverageDiscovery": {
+          "covered": 13,
+          "squaredError": 0.8799999999999999
+        }
+      }
+    },
+    {
+      "connective": "and",
+      "withheld": 16,
+      "scores": {
+        "Discovery": {
+          "covered": 11,
+          "squaredError": 1.36
+        },
+        "CoverageDiscovery": {
+          "covered": 4,
+          "squaredError": 3.04
+        }
+      }
+    },
+    {
+      "connective": "or",
+      "withheld": 17,
+      "scores": {
+        "Discovery": {
+          "covered": 12,
+          "squaredError": 1.3699999999999999
+        },
+        "CoverageDiscovery": {
+          "covered": 15,
+          "squaredError": 0.6499999999999999
+        }
+      }
+    },
+    {
+      "connective": "and",
+      "withheld": 16,
+      "scores": {
+        "Discovery": {
+          "covered": 14,
+          "squaredError": 0.64
+        },
+        "CoverageDiscovery": {
+          "covered": 4,
+          "squaredError": 3.04
+        }
+      }
+    },
+    {
+      "connective": "or",
+      "withheld": 16,
+      "scores": {
+        "Discovery": {
+          "covered": 1,
+          "squaredError": 3.76
+        },
+        "CoverageDiscovery": {
+          "covered": 15,
+          "squaredError": 0.39999999999999997
+        }
+      }
+    },
+    {
+      "connective": "and",
+      "withheld": 16,
+      "scores": {
+        "Discovery": {
+          "covered": 10,
+          "squaredError": 1.6
+        },
+        "CoverageDiscovery": {
+          "covered": 4,
+          "squaredError": 3.04
+        }
+      }
+    },
+    {
+      "connective": "or",
+      "withheld": 15,
+      "scores": {
+        "Discovery": {
+          "covered": 10,
+          "squaredError": 1.3499999999999999
+        },
+        "CoverageDiscovery": {
+          "covered": 12,
+          "squaredError": 0.87
+        }
+      }
+    },
+    {
+      "connective": "and",
+      "withheld": 15,
+      "scores": {
+        "Discovery": {
+          "covered": 13,
+          "squaredError": 0.63
+        },
+        "CoverageDiscovery": {
+          "covered": 4,
+          "squaredError": 2.79
+        }
+      }
+    },
+    {
+      "connective": "or",
+      "withheld": 17,
+      "scores": {
+        "Discovery": {
+          "covered": 12,
+          "squaredError": 1.3699999999999999
+        },
+        "CoverageDiscovery": {
+          "covered": 15,
+          "squaredError": 0.6499999999999999
+        }
+      }
+    },
+    {
+      "connective": "and",
+      "withheld": 16,
+      "scores": {
+        "Discovery": {
+          "covered": 14,
+          "squaredError": 0.64
+        },
+        "CoverageDiscovery": {
+          "covered": 4,
+          "squaredError": 3.04
+        }
+      }
+    },
+    {
+      "connective": "or",
+      "withheld": 17,
+      "scores": {
+        "Discovery": {
+          "covered": 13,
+          "squaredError": 1.13
+        },
+        "CoverageDiscovery": {
+          "covered": 15,
+          "squaredError": 0.65
+        }
+      }
+    }
+  ],
+  "source": "69d41db",
+  "device": "darwin-arm64"
+}
