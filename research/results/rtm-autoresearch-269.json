@@ -1,0 +1,121 @@
+{
+  "run": 269,
+  "decision": "keep",
+  "customer_evidence": false,
+  "normal": {
+    "sourceKind": "fixture",
+    "releaseCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "cases": 144,
+    "scopes": 2,
+    "labeled": 144,
+    "windowSeconds": 8610.0,
+    "responses": {
+      "predicted": 144
+    },
+    "tracesSha256": "804a6512a0463d256608689d801bc13e9023280875cc0744b2c450acc7bb9621",
+    "p95Ms": 18,
+    "p99Ms": 18,
+    "rates": {
+      "labels": 1.0,
+      "forecasts": 1.0,
+      "errors": 0.0
+    },
+    "pooledBrier": {
+      "rtm": 0.010000000000000005,
+      "reference": 0.25
+    },
+    "scopeBalancedBrier": {
+      "rtm": 0.010000000000000005,
+      "reference": 0.25
+    },
+    "worstScopeBrierRegression": -0.24,
+    "gates": {
+      "count": true,
+      "scopes": true,
+      "window": true,
+      "labelRate": true,
+      "forecastRate": true,
+      "errorRate": true,
+      "p95": true,
+      "p99": true,
+      "scopeLabels": true,
+      "pooledBrier": true,
+      "scopeBalancedBrier": true,
+      "worstScope": true,
+      "windowsPresent": true,
+      "windowsLabeled": true,
+      "windowsSLA": true,
+      "windowsBrier": true
+    },
+    "passedMetricGates": true,
+    "eligiblePendingSourceVerification": false,
+    "fieldWindows": {
+      "expected": 3,
+      "observed": 3,
+      "labeled": 3,
+      "minimumObservedLabels": 48,
+      "worstBrierRegression": -0.24
+    }
+  },
+  "adverse": {
+    "missing_middle": {
+      "previous_passed": true,
+      "failed_window_gate": "windowsPresent",
+      "field_windows": {
+        "expected": 3,
+        "observed": 2,
+        "labeled": 2,
+        "minimumObservedLabels": 48,
+        "worstBrierRegression": -0.24
+      }
+    },
+    "small_window": {
+      "previous_passed": true,
+      "failed_window_gate": "windowsLabeled",
+      "field_windows": {
+        "expected": 3,
+        "observed": 3,
+        "labeled": 3,
+        "minimumObservedLabels": 8,
+        "worstBrierRegression": -0.24
+      }
+    },
+    "local_latency": {
+      "previous_passed": true,
+      "failed_window_gate": "windowsSLA",
+      "field_windows": {
+        "expected": 3,
+        "observed": 3,
+        "labeled": 3,
+        "minimumObservedLabels": 48,
+        "worstBrierRegression": -0.24
+      }
+    },
+    "local_errors": {
+      "previous_passed": true,
+      "failed_window_gate": "windowsSLA",
+      "field_windows": {
+        "expected": 3,
+        "observed": 3,
+        "labeled": 3,
+        "minimumObservedLabels": 48,
+        "worstBrierRegression": -0.22499999999999998
+      }
+    },
+    "local_brier_regression": {
+      "previous_passed": true,
+      "failed_window_gate": "windowsBrier",
+      "field_windows": {
+        "expected": 3,
+        "observed": 3,
+        "labeled": 3,
+        "minimumObservedLabels": 48,
+        "worstBrierRegression": 0.10999999999999982
+      }
+    }
+  },
+  "outside_rejected": true,
+  "legacy_metrics_preserved": true,
+  "source_commit": "a3838423cc6ef4bbe004c60d446d7b03a6fdf38a",
+  "independent_replay_commit": "0278b54120cf32dfe444255ac167da7646f2955b"
+}
