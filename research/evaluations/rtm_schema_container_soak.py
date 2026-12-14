@@ -274,11 +274,14 @@ def main():
     parser.add_argument("--paced", action="store_true")
     parser.add_argument("--extended", action="store_true")
     parser.add_argument("--staged", action="store_true")
+    parser.add_argument("--single-warmup", action="store_true")
     args = parser.parse_args()
     if args.extended and not args.paced:
         parser.error("--extended requires --paced")
     if args.staged and not args.extended:
         parser.error("--staged requires --extended")
+    if args.single_warmup and not args.staged:
+        parser.error("--single-warmup requires --staged")
     signal.alarm(540 if args.extended else 420)
     started = monotonic()
     duration = 300 if args.extended else 65
@@ -294,7 +297,7 @@ def main():
               and traffic["p95Ms"] <= 200 and traffic["p99Ms"] <= 500 and validation["recoverySeconds"] <= 90)
     if args.extended:
         passed = passed and validation["residentKiB"]["growth"] <= 128 * 1024
-    run_id = 232 if args.staged else 230 if args.extended else 229 if args.paced else 227
+    run_id = 234 if args.single_warmup else 232 if args.staged else 230 if args.extended else 229 if args.paced else 227
     print(json.dumps({"run": run_id, "seconds": monotonic() - started,
                       "trafficSource": "controlled loopback traffic to Linux ARM64",
                       "decision": "keep" if passed else "discard", **validation}, indent=2))

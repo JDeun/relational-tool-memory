@@ -30,6 +30,6 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
             require(isinstance(point["context"], dict), "Expected a context object.")
             points.append(schema.measure(point["payload"], context=point["context"]))
         prepared[name] = schema, points, entry["compound"]
-    reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads)
+    reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False)
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name))
             for name, (schema, points, compound) in prepared.items()}

@@ -37,7 +37,7 @@ def proposal():
 class QwenRuntime:
     identity = {"checkpoint": MODEL, "revision": REVISION, "device": "cpu"}
 
-    def __init__(self, checkpoint, threads=4):
+    def __init__(self, checkpoint, threads=4, *, warmup=True):
         if not __debug__:
             raise RuntimeError("Artifact verification requires Python without -O.")
         torch.set_num_threads(threads)
@@ -62,7 +62,8 @@ class QwenRuntime:
         groups = duration["reports"][0]["phases"]["anchors"]
         self.anchors = {(a, b): [value for x, y, _, value in groups if (x, y) == (a, b)] for a, b in CONTEXTS}
         self.slot = BoundedSemaphore(1)
-        self.forecast((0, 0, 0.5))
+        if warmup:
+            self.forecast((0, 0, 0.5))
 
     @contextmanager
     def inference(self):
