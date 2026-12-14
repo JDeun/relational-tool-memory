@@ -1,0 +1,33 @@
+{
+  "run": 439,
+  "accepted": true,
+  "results": [
+    {
+      "provider": "openapi",
+      "raceReads": 19,
+      "partialVectorReturned": false,
+      "invalidBatchesRejected": 4,
+      "legacyVectorRejected": true,
+      "mixedVectorRejected": true,
+      "freshReadingsStored": 36,
+      "freshProbes": 7,
+      "idempotentReplay": true
+    },
+    {
+      "provider": "mcp",
+      "raceReads": 19,
+      "partialVectorReturned": false,
+      "invalidBatchesRejected": 4,
+      "legacyVectorRejected": true,
+      "mixedVectorRejected": true,
+      "freshReadingsStored": 36,
+      "freshProbes": 7,
+      "idempotentReplay": true
+    }
+  ],
+  "audit": {
+    "mcp": 14,
+    "openapi": 14
+  },
+  "approvedCustomerCases": 0
+}

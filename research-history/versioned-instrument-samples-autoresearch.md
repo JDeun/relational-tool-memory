@@ -13,3 +13,15 @@
 ## R439 명시적인 지점별 정책 근거
 
 운영자가 `require_versioned_measurements`를 활성화한 스코프에서 새 형식을 요구한다. 같은 중간 정책 변경을 다시 일으켜 수집기가 이전 읽기를 반환하지 않는지 확인한다. HTTP에서 이전 벡터 형식, 혼합 버전, 뒤바뀐 지점 및 짧은 벡터를 각각 거부하고 원장을 보존해야 한다. 새 정책에서 재수집한 36개 읽기를 한 번만 기록하고, 공급자 개입과 원시 증거 감사를 성공해야 한다. 변경을 쓰지 않는 스코프의 기존 이벤트 형식은 계속 지원한다. 공급자 버전은 실행기가 신뢰하는 공급자 응답에서 읽는다.
+
+### R439 결과
+
+Mac과 GB10의 실제 OpenAPI·MCP에서 수집기는 19번째 읽기에서 정책 변경을 확인하고 부분 벡터를 돌려주지 않았다. 서버도 각 공급자에서 이전 벡터 형식, 혼합 정책, 뒤바뀐 지점과 불완전한 배열을 거부했고 원장은 이 과정에서 갱신되지 않았다. 새 버전에서 공급자당 같은 정책의 읽기 36개를 등록했다. 재전송은 같은 리비전을 돌려줬고, 실제 개입 일곱 번을 더 수행했다. 독립 원장 감사에서 두 스코프의 최종 리비전이 각각 14였다. 새 제품에서 기존 형식의 R438을 다시 실행한 보고서는 기존 실행과 바이트 단위로 같았다. 승인 고객 표본은 0건이다.
+
+Mac은 `04fd1ea7ed4816ab577e11db636f0e14b7244f1b`, GB10은 문서만 더한 `2c8fb5f380d87b5c09483ab4907ec2bac791638f`에서 실행했다. 두 장비의 결과가 바이트 단위로 일치했고 SHA-256은 `d727726e7835d6a86ed06cdd47a425b4d14e8dd29214c0830b49a6b048dd515c`이다. 로컬 서비스·스키마·원장 시험은 83건이 통과했다. [실행 439](../research/results/rtm-autoresearch-439.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_instrument_version_race.py --checkpoint "$rtm_checkpoint" \
+  --weights research/models/rtm-persistent-sparse.safetensors --guarded
+```
