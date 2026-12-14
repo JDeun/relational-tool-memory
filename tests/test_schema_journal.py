@@ -25,7 +25,7 @@ from rtm_model.tool_schema import ToolSchema
 from rtm_service.__main__ import open_schema_journal
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
-from rtm_service.shadow import HYPOTHESIS_COMPARISON, ShadowCapture, export, stamp
+from rtm_service.shadow import FALLBACK_COMPARISON, HYPOTHESIS_COMPARISON, ShadowCapture, export, stamp
 from rtm_service.workflow_summary import WorkflowContract
 
 
@@ -444,6 +444,17 @@ class ProspectiveCapture(TestCase):
         self.assertEqual({row["pair"]["candidate_status"] for row in rows}, {"tentative", "error"})
         self.assertTrue(all(row["reference_probability"] is None for row in rows))
 
+    def test_fallback_stores_only_an_unchanged_available_reference(self):
+        path = self.folder / "fallback.sqlite"
+        capture = ShadowCapture(path, {**self.meta, "comparison": FALLBACK_COMPARISON}, b"k" * 32)
+        attempt = {"event": self.request["event"], "forecast": self.request["forecast"]}
+        with patch("rtm_service.shadow.now_utc", return_value=self.start):
+            first, _ = capture.reserve("approved", attempt)
+            second, _ = capture.reserve("approved", {**attempt, "event": "f" * 64})
+            result = {"status": "structural", "revision": 5, "probability": .7, "reference_probability": .7}
+            self.assertEqual(capture.finish(first, result)["pair"]["candidate_status"], "structural")
+            self.assertEqual(capture.finish(second, {**result, "status": "tentative"})["status"], "error")
+
 
 class CalibrationReader:
     prepare_schema_outcomes = PersistentRTM.prepare_schema_outcomes
@@ -700,6 +711,10 @@ class DurableSchemas(TestCase):
             provenance.assert_called_once_with("one", 1, ("observed",))
         self.assertEqual(result, (1, {"status": "certified", "probability": 0.1}, 0.1))
         self.assertEqual(reader.forecast("one", self.grid[0]), (2, 0.9))
+        with patch.object(SchemaRTM, "hypothesis_forecast") as unused_candidate:
+            fallback = reader.paired_forecast("one", self.grid[0], {}, "raw", fallback_only=True)
+            unused_candidate.assert_not_called()
+        self.assertEqual(fallback, (2, {"status": "structural", "probability": 0.9}, 0.9))
 
     def test_plan_binds_scope_and_database_revision(self):
         journal = self.journal()

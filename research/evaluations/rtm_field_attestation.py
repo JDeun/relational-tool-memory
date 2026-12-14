@@ -10,7 +10,7 @@ from pathlib import Path
 import subprocess
 
 from rtm_field_cohort import reconcile
-from rtm_field_readiness import CAPTURE_FIELDS, COMPARISON, SHA1, SHA256, decode, evaluate, exact, policy_from, require, time_utc
+from rtm_field_readiness import CAPTURE_FIELDS, COMPARISONS, SHA1, SHA256, decode, evaluate, exact, policy_from, require, time_utc
 
 
 SCHEMA = "rtm/field-approval/1"
@@ -36,7 +36,7 @@ def admit(traces, policy_bytes, capture_bytes, statement, receipts, deployment, 
     capture = decode(capture_bytes)
     comparison = ("comparison",) if isinstance(capture, dict) and "comparison" in capture else ()
     exact(capture, (*CAPTURE_FIELDS, *comparison))
-    require(not comparison or capture["comparison"] == COMPARISON, "Unknown capture comparison.")
+    require(not comparison or capture["comparison"] in COMPARISONS, "Unknown capture comparison.")
     require(isinstance(capture["release_commit"], str) and SHA1.fullmatch(capture["release_commit"]),
             "Expected a full registered release commit.")
     for key in ("capture", "reference_sha256", "tracesSha256"):

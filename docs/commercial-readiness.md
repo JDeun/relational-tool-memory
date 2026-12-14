@@ -233,6 +233,8 @@ python -m rtm_service export-shadow --db "$shadow_database" \
 
 내보낸 `rtm/paired-field-traces/2`의 머리글에는 `comparison`이 있고, 각 행의 `pair`에는 `revision`, `candidate_status`, `reference_status`가 있습니다. 후보의 `tentative`와 `certified`를 따로 집계합니다. 두 판독 중 보류하거나 오류가 난 쪽의 확률은 `null`이며, 결과를 확인한 사례의 Brier 점수에는 0.5를 적용합니다. 이 비교를 승인하려면 수집 대상 목록 머리글과 신뢰 설정의 `deployment`에 같은 `comparison`을 넣고, `rtm/field-approval/2`로 대상 목록까지 함께 서명합니다. [비교 평가 사전 등록](../research-history/prospective-hypothesis-shadow-autoresearch.md)
 
+`structural-with-hypothesis-on-abstention/1` 비교에서는 구조 판독이 확률을 제공하면 같은 확률을 후보에도 기록하고 `candidate_status`를 `structural`로 표시합니다. 구조 판독이 보류한 경우에만 근거가 있는 학습형 후보를 사용합니다. 이 비교 역시 새 캡처로 등록하고 같은 서명 절차를 거칩니다. [보류 보완 사전 등록](../research-history/structural-hypothesis-fallback-autoresearch.md)
+
 ### 채점 형식
 
 이진 도구 예측을 실제 고객 범위에서 평가할 때는 사전에 고정한 운영 정책과 가명 처리한 JSONL을 로컬에서 사용합니다. 첫 줄에 `schema: "rtm/paired-field-traces/1"`, `source_kind`, 정식 40자리 `release_commit`을 기록합니다. 출처는 `fixture`, `public-replay`, `customer-shadow`, `customer-production` 중 하나입니다. 이후 한 줄마다 하나의 실제 시도를 기록합니다.

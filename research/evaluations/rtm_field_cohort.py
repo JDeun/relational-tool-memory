@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from rtm_field_readiness import (CAPTURE_FIELDS, COMPARISON, PAIRED_STAMP, SHA256, STAMP, decode, exact,
+from rtm_field_readiness import (CAPTURE_FIELDS, COMPARISONS, PAIRED_STAMP, SHA256, STAMP, decode, exact,
                                  header_from, require, sample_from, time_utc)
 from rtm_field_trace_join import MAX_LINE_BYTES, identity, pseudonym, row
 
@@ -25,7 +25,7 @@ def reconcile(cohort, traces, capture_bytes, key):
     capture = decode(capture_bytes)
     comparison = ("comparison",) if isinstance(capture, dict) and "comparison" in capture else ()
     exact(capture, (*CAPTURE_FIELDS, *comparison))
-    require(not comparison or capture["comparison"] == COMPARISON, "Unknown capture comparison.")
+    require(not comparison or capture["comparison"] in COMPARISONS, "Unknown capture comparison.")
     for field in ("capture", "reference_sha256", "tracesSha256"):
         require(isinstance(capture[field], str) and SHA256.fullmatch(capture[field]), "Invalid capture digest.")
     require(type(capture["cases"]) is int and type(capture["labeled"]) is int, "Invalid capture counts.")
@@ -61,7 +61,7 @@ def reconcile(cohort, traces, capture_bytes, key):
     seen = set()
     labeled = unregistered = late = 0
     for sample in trace_rows:
-        started = sample_from(sample, paired=bool(comparison))
+        started = sample_from(sample, comparison=capture.get("comparison"))
         event = sample["event"]
         require(event not in seen, "Duplicate captured event.")
         seen.add(event)

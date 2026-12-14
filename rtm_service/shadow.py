@@ -21,6 +21,8 @@ APP_ID = 0x52545331
 TRACE_SCHEMA = "rtm/paired-field-traces/1"
 PAIRED_TRACE_SCHEMA = "rtm/paired-field-traces/2"
 HYPOTHESIS_COMPARISON = "hypothesis-vs-structural/1"
+FALLBACK_COMPARISON = "structural-with-hypothesis-on-abstention/1"
+COMPARISONS = (HYPOTHESIS_COMPARISON, FALLBACK_COMPARISON)
 SHA256 = re.compile(r"[0-9a-f]{64}")
 SHA1 = re.compile(r"[0-9a-f]{40}")
 SOURCES = ("fixture", "public-replay", "customer-shadow")
@@ -53,7 +55,7 @@ class ShadowCapture:
         public = (*PUBLIC, "comparison") if isinstance(metadata, dict) and "comparison" in metadata else PUBLIC
         shape(metadata, (*public, "scopes", "timeout_ms"))
         self.comparison = metadata.get("comparison")
-        require("comparison" not in metadata or self.comparison == HYPOTHESIS_COMPARISON, "Unknown shadow comparison.")
+        require("comparison" not in metadata or self.comparison in COMPARISONS, "Unknown shadow comparison.")
         require(hex_value(metadata["capture"]) and hex_value(metadata["reference_sha256"])
                 and hex_value(metadata["release_commit"], SHA1), "Invalid capture, reference, or release digest.")
         require(metadata["source_kind"] in SOURCES, "Invalid shadow traffic source.")
@@ -154,8 +156,13 @@ class ShadowCapture:
         reference = result.get("reference_probability") if self.comparison and result is not None else None
         if result is not None:
             predicted = ("tentative", "certified") if self.comparison else ("predicted",)
+            if self.comparison == FALLBACK_COMPARISON:
+                predicted = (*predicted, "structural")
             valid = ((status in predicted and valid_probability(probability)) or (status == "abstained" and probability is None))
             valid = valid and (reference is None or valid_probability(reference))
+            if self.comparison == FALLBACK_COMPARISON:
+                valid = valid and ((reference is None and status != "structural")
+                                   or (status == "structural" and probability == reference))
             if not valid or type(revision) is not int or not 0 <= revision < 2**63:
                 status, probability, revision = "error", None, None
             elif status in predicted:
@@ -235,7 +242,7 @@ def export(path, output):
         version = require_capture(db)
         metadata = json.loads(db.execute("SELECT metadata FROM binding").fetchone()[0])
         paired = version == 2
-        if paired != ("comparison" in metadata) or (paired and metadata["comparison"] != HYPOTHESIS_COMPARISON):
+        if paired != ("comparison" in metadata) or (paired and metadata["comparison"] not in COMPARISONS):
             raise RuntimeError("Expected a consistent comparison binding.")
         current = stamp(now_utc())
         counts = db.execute("""SELECT count(*), count(outcome), count(CASE WHEN status='pending' AND deadline>? THEN 1 END)
