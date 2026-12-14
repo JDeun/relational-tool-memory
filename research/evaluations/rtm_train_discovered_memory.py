@@ -61,9 +61,9 @@ def training(device):
     return labels, support
 
 
-def fit(device, *, relational, labels, support):
+def fit(device, *, relational, labels, support, architecture=RelationMemory):
     torch.manual_seed(SEED)
-    theory = RelationMemory(relational=relational).to(device)
+    theory = architecture(relational=relational).to(device)
     optimizer = torch.optim.AdamW(theory.parameters(), lr=.003)
     sampler = torch.Generator().manual_seed(SEED)
     query = torch.tensor(QUERIES, dtype=torch.float32, device=device).expand(BATCH, -1, -1)
