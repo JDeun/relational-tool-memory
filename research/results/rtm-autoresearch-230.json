@@ -1,0 +1,11 @@
+{
+  "run": 230,
+  "source": "23d05c72394a547f1af4951efcb996986a40bd40",
+  "device": "linux-arm64",
+  "decision": "discard",
+  "trafficDriverSeconds": 300,
+  "phase": "recovery after kill following the sustained load and lock retry",
+  "reason": "application did not reach readiness within the registered 90-second recovery window",
+  "trafficStatisticsArchived": false,
+  "containerImage": "sha256:a61dea3f1237bfb01f62637dfab6a1d09fbfa079937b896ff12934b9f8cffdcd"
+}
