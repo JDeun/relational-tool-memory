@@ -1,0 +1,107 @@
+{
+  "run": 379,
+  "scopes": {
+    "http": {
+      "completed": 37,
+      "accurateLearnedFills": 10,
+      "conflictsBeforeExecution": 6,
+      "restoredPolicyConflicts": 3,
+      "ambiguousReplyReplayedExactlyOnce": true,
+      "readerDenied": true,
+      "unapprovedScopeDenied": true,
+      "originalRevisionPreserved": 13
+    },
+    "mcp": {
+      "completed": 37,
+      "accurateLearnedFills": 10,
+      "conflictsBeforeExecution": 6,
+      "restoredPolicyConflicts": 3,
+      "ambiguousReplyReplayedExactlyOnce": true,
+      "readerDenied": true,
+      "unapprovedScopeDenied": true,
+      "originalRevisionPreserved": 13
+    }
+  },
+  "approvedCustomerCases": 0,
+  "capture": {
+    "executionResponses": {
+      "completed": 2918,
+      "policy_changed": 2202
+    },
+    "registered": 5120,
+    "labeled": 2918,
+    "rates": {
+      "labels": 0.569921875,
+      "forecasts": 1.0,
+      "errors": 0.0
+    },
+    "pooledBrier": {
+      "rtm": 0.000422437854697652,
+      "reference": 0.23243066265798334
+    },
+    "signedVerified": true,
+    "cohortVerified": true,
+    "fieldEligible": false
+  },
+  "durability": {
+    "singleGrantAcrossFourRequests": true,
+    "recoveredAfterServiceKill": 2,
+    "providerOperationsRepeatedOnRecovery": 0
+  },
+  "storage": {
+    "sqlite": "3.51.3",
+    "shadowJournalMode": "wal"
+  },
+  "load": {
+    "durationSeconds": 120.0,
+    "policyUpdates": 947,
+    "outcomes": {
+      "http": {
+        "completed": 326,
+        "policy_changed": 2190
+      },
+      "mcp": {
+        "completed": 2516
+      }
+    },
+    "latency": {
+      "snapshot": {
+        "p95Ms": 2.6253280229866505,
+        "p99Ms": 3.083517774939537
+      },
+      "admissionAndForecast": {
+        "p95Ms": 80.35703236237168,
+        "p99Ms": 86.89756877720356
+      },
+      "dispatchGrant": {
+        "p95Ms": 41.35115910321474,
+        "p99Ms": 46.83877062052488
+      },
+      "providerExecution": {
+        "p95Ms": 7.87249393761158,
+        "p99Ms": 9.357044007629156
+      },
+      "outcome": {
+        "p95Ms": 38.41410903260112,
+        "p99Ms": 42.646688874810934
+      },
+      "endToEnd": {
+        "p95Ms": 158.33758702501655,
+        "p99Ms": 169.13276817649603
+      }
+    },
+    "unexpectedResults": 0,
+    "gates": {
+      "minimumExecutionsPerScope": false,
+      "minimumConflicts": true,
+      "noOtherScopeConflicts": true,
+      "noIncorrectOutcome": true,
+      "p95": false,
+      "p99": false
+    },
+    "accepted": false
+  },
+  "seconds": 145.67573537724093,
+  "harnessRun": 375,
+  "codeCommit": "322716f4c369f5f081ca9c861cc09511b085fee6"
+}

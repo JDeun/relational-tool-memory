@@ -1,0 +1,101 @@
+{
+  "run": 375,
+  "scopes": {
+    "http": {
+      "completed": 37,
+      "accurateLearnedFills": 10,
+      "conflictsBeforeExecution": 6,
+      "restoredPolicyConflicts": 3,
+      "ambiguousReplyReplayedExactlyOnce": true,
+      "readerDenied": true,
+      "unapprovedScopeDenied": true,
+      "originalRevisionPreserved": 13
+    },
+    "mcp": {
+      "completed": 37,
+      "accurateLearnedFills": 10,
+      "conflictsBeforeExecution": 6,
+      "restoredPolicyConflicts": 3,
+      "ambiguousReplyReplayedExactlyOnce": true,
+      "readerDenied": true,
+      "unapprovedScopeDenied": true,
+      "originalRevisionPreserved": 13
+    }
+  },
+  "approvedCustomerCases": 0,
+  "capture": {
+    "executionResponses": {
+      "completed": 4210,
+      "policy_changed": 1250
+    },
+    "registered": 5460,
+    "labeled": 4210,
+    "rates": {
+      "labels": 0.7710622710622711,
+      "forecasts": 1.0,
+      "errors": 0.0
+    },
+    "pooledBrier": {
+      "rtm": 0.0011642150122620149,
+      "reference": 0.20157989196477308
+    },
+    "signedVerified": true,
+    "cohortVerified": true,
+    "fieldEligible": false
+  },
+  "durability": {
+    "singleGrantAcrossFourRequests": true,
+    "recoveredAfterServiceKill": 2,
+    "providerOperationsRepeatedOnRecovery": 0
+  },
+  "load": {
+    "durationSeconds": 120.0,
+    "policyUpdates": 962,
+    "outcomes": {
+      "http": {
+        "policy_changed": 1238,
+        "completed": 1538
+      },
+      "mcp": {
+        "completed": 2596
+      }
+    },
+    "latency": {
+      "snapshot": {
+        "p95Ms": 2.7479869313538074,
+        "p99Ms": 3.8893288001418114
+      },
+      "admissionAndForecast": {
+        "p95Ms": 243.0445123463869,
+        "p99Ms": 747.1586191095412
+      },
+      "dispatchGrant": {
+        "p95Ms": 110.7823639176786,
+        "p99Ms": 434.9882248789072
+      },
+      "providerExecution": {
+        "p95Ms": 8.795368950814009,
+        "p99Ms": 10.519500356167555
+      },
+      "outcome": {
+        "p95Ms": 122.1631532534957,
+        "p99Ms": 535.6124266982079
+      },
+      "endToEnd": {
+        "p95Ms": 486.2391543574631,
+        "p99Ms": 1049.2984862066805
+      }
+    },
+    "unexpectedResults": 0,
+    "gates": {
+      "minimumExecutionsPerScope": true,
+      "minimumConflicts": true,
+      "noOtherScopeConflicts": true,
+      "noIncorrectOutcome": true,
+      "p95": false,
+      "p99": false
+    },
+    "accepted": false
+  },
+  "seconds": 146.0310404310003
+}

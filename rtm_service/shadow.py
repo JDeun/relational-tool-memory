@@ -1,5 +1,6 @@
 """Prospective, pseudonymous capture of paired schema forecasts and later outcomes."""
 
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import hmac
@@ -11,9 +12,10 @@ import re
 import sqlite3
 import stat
 from tempfile import NamedTemporaryFile
+from threading import Lock
 
 from .decimal_json import canonical_decimal_json
-from .ledger import ServiceError, canonical, sqlite_connection
+from .ledger import ServiceError, canonical, safe_journal_mode, sqlite_connection
 from .memory import identifier, require, shape
 from .versioned_execution import valid_version
 
@@ -55,6 +57,14 @@ def hex_value(value, pattern=SHA256):
     return isinstance(value, str) and pattern.fullmatch(value) is not None
 
 
+def capture_journal(db):
+    current = db.execute("PRAGMA journal_mode").fetchone()[0].upper()
+    allowed = safe_journal_mode(sqlite3.sqlite_version_info)
+    if current == "WAL" and allowed != "WAL":
+        raise RuntimeError("This WAL capture requires an SQLite build with the WAL reset fix.")
+    return current, allowed
+
+
 class ShadowCapture:
     def __init__(self, path, metadata, key):
         public = (*PUBLIC, "comparison") if isinstance(metadata, dict) and "comparison" in metadata else PUBLIC
@@ -75,13 +85,16 @@ class ShadowCapture:
         require(len(scopes) == len(self.scopes), "Repeated capture scope.")
         require(isinstance(key, bytes) and len(key) == 32, "Expected a 32-byte capture key.")
         self.path = Path(path).resolve()
+        self._writer = Lock()
         self.metadata = {field: metadata[field] for field in public}
         self.key, self.timeout = key, timedelta(milliseconds=timeout)
         binding = self.digest("settings", {**metadata, "scopes": sorted(self.scopes)})
         with os.fdopen(os.open(self.path, os.O_CREAT | os.O_RDWR, 0o600), "rb") as handle:
             mode = os.fstat(handle.fileno()).st_mode
             require(stat.S_ISREG(mode) and not stat.S_IMODE(mode) & 0o077, "Expected a private capture database file.")
-        with sqlite_connection(self.path, write=True) as db:
+        with sqlite_connection(self.path, readonly=True) as db:
+            capture_journal(db)
+        with self._write() as db:
             database_id = identity(db)
             if database_id == (0, 0) and not db.execute(
                     "SELECT 1 FROM sqlite_master WHERE substr(name,1,7)!='sqlite_' LIMIT 1").fetchone():
@@ -109,6 +122,28 @@ class ShadowCapture:
                 stored = db.execute("SELECT metadata, digest FROM binding").fetchone()
                 require(database_id[1] == storage_version
                         and stored == (canonical(self.metadata), binding), "The existing capture has a different binding.")
+        with self._writer, sqlite_connection(self.path) as db:
+            current, selected = capture_journal(db)
+            if current != selected:
+                actual = db.execute(f"PRAGMA journal_mode={selected}").fetchone()[0].upper()
+                if actual != selected:
+                    raise RuntimeError("SQLite could not enable the selected durable capture mode.")
+        self.journal_mode = selected
+
+    @contextmanager
+    def service_lifetime(self):
+        if self.journal_mode != "WAL":
+            yield
+            return
+        # Keep WAL present without holding a read transaction or weakening commits.
+        with sqlite_connection(self.path) as db:
+            db.execute("SELECT 1 FROM binding").fetchall()
+            yield
+
+    @contextmanager
+    def _write(self):
+        with self._writer, sqlite_connection(self.path, write=True) as db:
+            yield db
 
     def digest(self, purpose, *parts, exact_decimals=False):
         encode = canonical_decimal_json if exact_decimals else canonical
@@ -152,7 +187,7 @@ class ShadowCapture:
             fingerprint = self.digest(purpose, scope, request, exact_decimals=exact_decimals)
         except (ValueError, RecursionError) as exc:
             raise ServiceError(422, "invalid_input", "Forecast input cannot be encoded for shadow replay.") from exc
-        with sqlite_connection(self.path, write=True) as db:
+        with self._write() as db:
             current = now_utc()
             row = self._row(db, event)
             if row is not None:
@@ -189,7 +224,7 @@ class ShadowCapture:
                 status, probability, revision = "error", None, None
             elif status in predicted:
                 status = "predicted"
-        with sqlite_connection(self.path, write=True) as db:
+        with self._write() as db:
             current = now_utc()
             instant = stamp(current)
             row = self._expired(db, event, self._row(db, event), instant)
@@ -213,7 +248,7 @@ class ShadowCapture:
         event = self.event_key(scope, body["event"])
         label, seen = body["outcome"], time_from(body["outcome_at"])
         require(type(label) is int and label in (0, 1), "Expected an observed binary outcome.")
-        with sqlite_connection(self.path, write=True) as db:
+        with self._write() as db:
             row = self._row(db, event)
             if row is None:
                 raise ServiceError(404, "shadow_attempt_missing", "This event has no recorded forecast attempt.")
@@ -235,7 +270,7 @@ class ShadowCapture:
         event = self.event_key(scope, body["event"])
         require(valid_version(body["policy_version"]), "Expected an opaque tool policy version.")
         version = self.digest("tool-policy/1", event, body["policy_version"])
-        with sqlite_connection(self.path, write=True) as db:
+        with self._write() as db:
             row = self._row(db, event)
             if row is None:
                 raise ServiceError(404, "shadow_attempt_missing", "This event has no recorded forecast attempt.")
@@ -266,7 +301,7 @@ class ShadowCapture:
         require(status != "completed" or type(label) is int and label in (0, 1), "Expected an observed binary outcome.")
         require(status == "unverified" or valid_version(version), "Expected an opaque tool policy version.")
         reported = self.digest("tool-policy/1", event, version) if version is not None else None
-        with sqlite_connection(self.path, write=True) as db:
+        with self._write() as db:
             row = self._row(db, event)
             if row is None:
                 raise ServiceError(404, "shadow_attempt_missing", "This event has no recorded forecast attempt.")
@@ -323,6 +358,7 @@ def require_capture(db):
 def export(path, output):
     """Write a stable paired trace without exposing secrets or raw tool inputs."""
     with sqlite_connection(path, readonly=True) as db:
+        capture_journal(db)
         db.row_factory = sqlite3.Row
         db.execute("BEGIN")
         version = require_capture(db)

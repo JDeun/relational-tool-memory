@@ -484,6 +484,10 @@ def release(checkpoint, weights, capture_release=None, *, dispatch=False, load_d
             if dispatch:
                 evidence["durability"] = {"singleGrantAcrossFourRequests": True, "recoveredAfterServiceKill": len(capture.recoveries),
                                            "providerOperationsRepeatedOnRecovery": 0}
+        if capture is not None:
+            with closing(sqlite3.connect(root / "shadow.sqlite3")) as db:
+                evidence["storage"] = {"sqlite": sqlite3.sqlite_version,
+                                       "shadowJournalMode": db.execute("PRAGMA journal_mode").fetchone()[0]}
             if load is not None:
                 evidence["load"] = load
             return {"scopes": reports, "approvedCustomerCases": 0, **evidence}
