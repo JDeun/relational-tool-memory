@@ -119,6 +119,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--image", required=True)
+    parser.add_argument("--run", type=int, choices=(267, 270), default=267)
     args = parser.parse_args()
     signal.alarm(1000)
     start = monotonic()
@@ -146,8 +147,7 @@ def main():
                 proof = current.proof
                 receipt = event(schema, "lock-confirmation", current.revision, "correct", target=proof["event_id"],
                                 rejected=proof["rejected"])
-                accepted = hold_lock(name, writer, f"{API}/{current.name}/events", receipt)
-                current.revision = accepted["revision"]
+                current.revision = hold_lock(name, writer, current.name, receipt)
                 saved = {world.name: (world.status(writer), read_forecasts(reader, world.name, schema, world.held))
                          for world in worlds}
                 docker("kill", "--signal", "KILL", name)
@@ -169,7 +169,7 @@ def main():
               and measurements["error_rate"] <= .005 and measurements["p95_ms"] <= 200
               and measurements["p99_ms"] <= 500 and measurements["revision_mismatches"] == 0
               and after - before <= 128 * 1024 and recovery <= 90 and exact and audit_exact)
-    print(json.dumps({"run": 267, "decision": "keep" if passed else "discard", "seconds": monotonic()-start,
+    print(json.dumps({"run": args.run, "decision": "keep" if passed else "discard", "seconds": monotonic()-start,
                       "image": image["Id"], "device": "linux/arm64", "read_only_nonroot": True, "checkpoint_bytes": size,
                       "staging_seconds": staging, "startup_seconds": startup, "recovery_seconds": recovery,
                       "rss_before_kib": before, "rss_after_kib": after, "traffic": measurements,

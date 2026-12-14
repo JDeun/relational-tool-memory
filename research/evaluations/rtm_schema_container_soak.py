@@ -135,13 +135,13 @@ def container(image, volume, checkpoint, viewer, executor, *, checkpoint_volume=
         docker("rm", "-f", name)
 
 
-def hold_lock(name, writer, path, receipt):
+def hold_lock(name, writer, scope, receipt):
     process = Popen(("docker", "exec", name, "python", "-c", LOCK, DATABASE), stdout=-1, text=True)
     try:
         assert process.stdout.readline().strip() == "locked"
         request = HTTPConnection("127.0.0.1", writer.port, timeout=12)
         try:
-            request.request("POST", path, json.dumps(receipt),
+            request.request("POST", f"{API}/{scope}/events", json.dumps(receipt),
                             {"Authorization": f"Bearer {writer.token}", "Content-Type": "application/json"})
             response = request.getresponse()
             assert response.status == 503 and response.getheader("Retry-After") == "1"
@@ -154,8 +154,8 @@ def hold_lock(name, writer, path, receipt):
             process.kill()
             process.wait(timeout=5)
         process.stdout.close()
-    committed = append(writer, NAMES[0], receipt)
-    assert append(writer, NAMES[0], receipt, expected=200) == {"revision": committed["revision"], "replayed": True}
+    committed = append(writer, scope, receipt)
+    assert append(writer, scope, receipt, expected=200) == {"revision": committed["revision"], "replayed": True}
     return committed["revision"]
 
 
@@ -257,7 +257,7 @@ def exercise(image, checkpoint, *, paced, duration, checkpoint_volume=None, dura
                                   "residentKiB": residence}), file=sys.stderr, flush=True)
                 receipt = event(cases[NAMES[0]][0], "lock-retry", revision, "correct",
                                 target=latest["event_id"], rejected=latest["rejected"])
-                accepted = hold_lock(instance, write, f"{API}/{NAMES[0]}/events", receipt)
+                accepted = hold_lock(instance, write, NAMES[0], receipt)
                 saved = responses(read, cases, trained)
                 assert saved[NAMES[0]][trained[NAMES[0]][1][0]]["revision"] == accepted
                 assert read.request("GET", "/metrics")[0] == 200
