@@ -43,3 +43,13 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
 ## R435 대화 포화와 백엔드 장애 격리 사전 등록
 
 실제 Gemma에 연결한 로컬 중계기에서 대화 요청 하나를 잠시 대기시킨다. 네 언어를 한 번씩 사용하며, 대기 중 들어오는 추가 요청 세 건은 각각 `chat_busy`를 반환해야 한다. 동시에 기존에 확인한 중첩 요청으로 두 공급자의 조건부 도구 동작을 실행한다. 8건의 지연 p95는 0.5초 이내여야 하고, 예측과 실제 결과가 모두 일치해야 한다. 중계기가 강제로 실패할 때는 새 초안 네 건을 내지 않고, 별도 승인한 두 도구 동작은 계속 수행해야 한다. 중계기를 복구한 뒤 같은 대화 초안을 재생한다. 원장 리비전, 공급자 횟수와 정상 결과를 비교해 실패한 대화가 동작이나 근거 기록을 남기지 않았는지 판정한다. 이 시험은 단일 노드의 통제 상황이다.
+
+### R435 결과
+
+포화 요청 12건은 `chat_busy`, 장애 중 요청 4건은 `chat_unavailable`을 반환했다. 포화 중 별도로 실행한 도구 동작 8건은 모두 예측대로 완료됐고 p95는 220ms였다. 장애 동안에도 두 공급자 동작이 예측과 일치했다. 중계기 복구 뒤 네 언어의 초안을 다시 받았으며, 관계 원장과 대화에서 비롯된 공급자 호출 수는 변하지 않았다. 승인 고객 표본은 0건이다. 실행 코드 `b8c0f7f2fb43542fdfca6148327c929e0dd142ec`의 결과 SHA-256은 `40772f887a51bcd713c5e0ce25a3210d7dd54b5b4c0496eed7bc02daa3e8231d`이다. [실행 435](../research/results/rtm-autoresearch-435.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_workflow_payload_release.py --checkpoint "$rtm_checkpoint" \
+  --weights research/models/rtm-persistent-sparse.safetensors --isolation
+```
