@@ -18,7 +18,8 @@ CLOCK = re.compile(r"[0-9]{2}:[0-9]{2}")
 CLAUSE_BREAK = re.compile(r"[.!?。！？;；\n]")
 ASCII_DIGITS = re.compile(r"[0-9]+")
 DECIMAL_MARKS = ".．٫"
-NUMBER_SEPARATORS = DECIMAL_MARKS + ",，٬ \u00a0\u2009\u202f"
+NUMBER_SEPARATORS = DECIMAL_MARKS + ",，٬"
+NUMBER_SPACES = " \u00a0\u2009\u202f"
 MAX_RECORDS = 6
 MAX_FIELDS = 5
 MAX_SELECTED_FIELDS = 6
@@ -117,13 +118,18 @@ def valid_value(value, kind):
 
 
 def continues_number(text, index, direction):
+    adjacent = index
+    while 0 <= index < len(text) and text[index] in NUMBER_SPACES:
+        index += direction
     if not 0 <= index < len(text):
         return False
     neighbor = text[index]
-    if (neighbor.isnumeric() or (neighbor.isascii() and neighbor.isalpha())
-            or neighbor in "_%％٪‰‱:/"):
+    if neighbor.isnumeric():
         return True
-    if category(neighbor) in ("Pd", "Sm", "Sc", "Cf") and not (direction == -1 and neighbor in "=＝"):
+    if index == adjacent and ((neighbor.isascii() and neighbor.isalpha()) or neighbor in "_%％٪‰‱:/"):
+        return True
+    if ((index == adjacent or direction == -1) and category(neighbor) in ("Pd", "Sm", "Sc", "Cf", "Mn", "Mc", "Me")
+            and not (direction == -1 and neighbor in "=＝")):
         return True
     if direction == -1 and neighbor in DECIMAL_MARKS:
         return True

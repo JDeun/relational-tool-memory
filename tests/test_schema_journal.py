@@ -920,7 +920,7 @@ class WorkflowEvidence(TestCase):
     def test_formatted_quantities_cannot_supply_a_fragment_of_an_integer(self):
         self.assertEqual(owned_integer("SITE-1の承認用写しは7部です。", "SITE-1"), "7")
         self.assertEqual(owned_integer("SITE-1 count=0.", "SITE-1"), "0")
-        for literal in ("−7", "－7", "±7", "1\u202f000", "1 000", "７．5", "١٫5", "7％", "7e3"):
+        for literal in ("−7", "－7", "±7", "− 7", "1\u202f000", "1 000", "1  000", "７．5", "١٫5", "7％", "7e3"):
             with self.subTest(literal=literal):
                 self.assertIsNone(owned_integer(f"SITE-1 count is {literal}.", "SITE-1"))
 
