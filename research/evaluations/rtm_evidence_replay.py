@@ -22,6 +22,7 @@ CONDITIONS = ("clean", "independent", "replay", "shared")
 
 
 def episodes(run_id):
+    error_rate = 0.18 if run_id == 202 else 0.12
     for (tool, (op, _, _)), seed in product(TOOLS.items(), range(8)):
         rng = Random(f"rtm/{run_id}/layout/{tool}/{seed}")
         observed, truths, (anchor, *_) = table(7, 3, op, rng, lambda *_: 0)
@@ -44,7 +45,7 @@ def episodes(run_id):
                     group = 0 if condition == "shared" else run
                     outcome = read(bits, f"observed-{i}-{run}")
                     replayed = condition == "replay" and bits == replay_at and run == 0
-                    wrong = replayed or (condition == "independent" and noise_rng.random() < 0.12)
+                    wrong = replayed or (condition == "independent" and noise_rng.random() < error_rate)
                     observation = (bits, group, outcome ^ wrong)
                     observations.extend([observation] * (8 if replayed else 1))
             yield tool, condition, seed, actual, allowed, observations, labels, read
@@ -55,9 +56,13 @@ def episodes(run_id):
         def read(bits, _marker):
             return invalid_utf8(b" ".join(b"\xff" if bits[i] else b"ok" for i in fields))
 
-        observations = [(bits, run, read(bits, "observe")) for bits in BITS for run in range(5)]
         labels = [(bits, read(bits, "held")) for bits in BITS]
-        yield "utf8", "outside", seed, None, list(range(7)), observations, labels, read
+        conditions = ("outside", "outsideNoisy") if run_id == 202 else ("outside",)
+        for condition in conditions:
+            noise = Random(f"rtm/{run_id}/{condition}/{seed}")
+            observations = [(bits, run, read(bits, "observe") ^ (condition == "outsideNoisy" and noise.random() < error_rate))
+                            for bits in BITS for run in range(5)]
+            yield "utf8", condition, seed, None, list(range(7)), observations, labels, read
 
 
 def per_delivery(observations):
