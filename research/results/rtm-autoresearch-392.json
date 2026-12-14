@@ -1,0 +1,77 @@
+{
+  "run": 392,
+  "accepted": true,
+  "results": {
+    "openapi": {
+      "scopes": {
+        "openapi-presence": {
+          "heldOut": 18,
+          "covered": 18,
+          "incorrect": 0,
+          "brier": 0.005246922000250963
+        },
+        "openapi-control": {
+          "heldOut": 18,
+          "covered": 0,
+          "incorrect": 0,
+          "brier": 0.25
+        }
+      },
+      "instruments": {
+        "openapi-presence": [
+          "capacity"
+        ],
+        "openapi-control": [
+          "capacity"
+        ]
+      },
+      "initialObservations": 14,
+      "interventions": 2,
+      "withdrawalRestored": true,
+      "revisions": {
+        "openapi-presence": 19,
+        "openapi-control": 17
+      }
+    },
+    "mcp": {
+      "scopes": {
+        "mcp-presence": {
+          "heldOut": 18,
+          "covered": 18,
+          "incorrect": 0,
+          "brier": 0.005143096590772562
+        },
+        "mcp-control": {
+          "heldOut": 18,
+          "covered": 0,
+          "incorrect": 0,
+          "brier": 0.25
+        }
+      },
+      "instruments": {
+        "mcp-presence": [
+          "capacity"
+        ],
+        "mcp-control": [
+          "capacity"
+        ]
+      },
+      "initialObservations": 14,
+      "interventions": 1,
+      "withdrawalRestored": true,
+      "revisions": {
+        "mcp-presence": 18,
+        "mcp-control": 16
+      }
+    }
+  },
+  "restartReplayed": 72,
+  "ledgerAudit": {
+    "mcp-control": 16,
+    "mcp-presence": 18,
+    "openapi-control": 17,
+    "openapi-presence": 19
+  },
+  "approvedCustomerCases": 0,
+  "codeCommit": "80eee174ca2ca94709c094da96b6686e3de4540e"
+}
