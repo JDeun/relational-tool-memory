@@ -380,7 +380,8 @@ class VersionedCaptureTrial:
         return {"executionResponses": states, "registered": verified["enrolled"], "labeled": metrics["labeled"],
                 "rates": metrics["rates"], "pooledBrier": metrics["pooledBrier"], "signedVerified": True,
                 "cohortVerified": True, "fieldEligible": verified["passedAttestedFieldGate"],
-                **({"metricGates": metrics["gates"]} if self.external_reference is not None else {})}
+                **({"metricGates": metrics["gates"], "windowSeconds": metrics["windowSeconds"],
+                    "p95Ms": metrics["p95Ms"], "p99Ms": metrics["p99Ms"]} if self.external_reference is not None else {})}
 
 
 def exercise(arm, path, read, provider_execute, lookup, capture=None):
