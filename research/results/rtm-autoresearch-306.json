@@ -1,0 +1,26 @@
+{
+  "run": 306,
+  "decision": "keep",
+  "minimums": {
+    "openapi": 8,
+    "mcp": 7
+  },
+  "refused": [
+    "older-backup",
+    "missing-ledger",
+    "missing-scope",
+    "corrupted-event"
+  ],
+  "initial_matching_forecasts": 24,
+  "restart_audited": {
+    "mcp": 7,
+    "openapi": 9
+  },
+  "maximum_probability_difference": 0,
+  "seconds": 31.764543579891324,
+  "approved_customer_cases": 0,
+  "source_commit": "fccff57bf38aaaa467c877d71b99286450b7a91c",
+  "platform": "NVIDIA GB10 Linux ARM64, Qwen CPU",
+  "local_regression_tests_passed": 35,
+  "raw_stdout_sha256": "151b7e214b4b285c6f7460e18a1ffcc3a74ac694b6a07d3b3251623d25a242d1"
+}
