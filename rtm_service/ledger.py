@@ -1,4 +1,4 @@
-from contextlib import contextmanager
+from contextlib import closing, contextmanager, nullcontext
 from hashlib import sha256
 import json
 import os
@@ -27,23 +27,37 @@ def safe_journal_mode(version):
 
 
 @contextmanager
-def sqlite_connection(path, *, write=False, readonly=False):
-    target = Path(path).resolve().as_uri() + "?mode=ro" if readonly else path
-    db = sqlite3.connect(target, uri=readonly, timeout=5, isolation_level=None)
+def sqlite_errors():
     try:
-        db.execute("PRAGMA foreign_keys=ON")
-        db.execute("PRAGMA synchronous=EXTRA")
-        if write:
-            db.execute("BEGIN IMMEDIATE")
-        yield db
-        if write:
-            db.commit()
+        yield
     except sqlite3.OperationalError as exc:
         if (exc.sqlite_errorcode & 255) in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
             raise ServiceError(503, "busy", "Storage is busy. Retry shortly.") from exc
         raise
-    finally:
-        db.close()
+
+
+@contextmanager
+def sqlite_transaction(db):
+    with sqlite_errors():
+        db.execute("BEGIN IMMEDIATE")
+        try:
+            yield db
+            db.commit()
+        except BaseException:
+            if db.in_transaction:
+                db.rollback()
+            raise
+
+
+@contextmanager
+def sqlite_connection(path, *, write=False, readonly=False, shared=False):
+    target = Path(path).resolve().as_uri() + "?mode=ro" if readonly else path
+    with sqlite_errors(), closing(sqlite3.connect(target, uri=readonly, timeout=5, isolation_level=None,
+                                                 check_same_thread=not shared)) as db:
+        db.execute("PRAGMA foreign_keys=ON")
+        db.execute("PRAGMA synchronous=EXTRA")
+        with sqlite_transaction(db) if write else nullcontext(db):
+            yield db
 
 
 class Ledger:
