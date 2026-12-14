@@ -68,15 +68,12 @@ def learn(arm, frozen, history, events):
     return None, None
 
 
-def score_for(arm, frozen, history, events, labels):
+def predictions_for(arm, frozen, history, events, withheld):
     model, start = learn(arm, frozen, history, events)
-    predictions = [None if model is None else model.forecast(point) for point, _ in labels]
-    truth = [observed for _, observed in labels]
+    predictions = [None if model is None else model.forecast(point) for point in withheld]
     checkpoints = [learn(arm, frozen, history, events[:i])[1] for i in range(1, len(events) + 1)]
-    return {"brier": mean(((.5 if p is None else p) - y)**2 for p, y in zip(predictions, truth, strict=True)),
-            "covered": sum(p is not None for p in predictions),
-            "first_proposal_at": next((i for i, epoch in enumerate(checkpoints, 1) if epoch is not None), None),
-            "adopted_suffix": start}
+    return predictions, {"first_proposal_at": next((i for i, epoch in enumerate(checkpoints, 1) if epoch is not None), None),
+                         "adopted_suffix": start}
 
 
 def trial(number):
@@ -113,10 +110,14 @@ def trial(number):
             rerun = result != frozen[point] and rechecks < 4
             events.append(Execution(point, result, execute(db, point) if rerun else None))
             rechecks += int(rerun)
-        labels = [(point, execute(db, point)) for point in withheld]
+        candidates = {arm: predictions_for(arm, frozen, history, events, withheld) for arm in ARMS}
+        labels = [execute(db, point) for point in withheld]
         historical_replay = rebuild(history).agreements() == frozen
+    scored = {arm: {"brier": mean(((.5 if p is None else p) - y)**2 for p, y in zip(predictions, labels, strict=True)),
+                    "covered": sum(p is not None for p in predictions), **metadata}
+              for arm, (predictions, metadata) in candidates.items()}
     return {"kind": kind, "held_out": len(labels), "rechecks": rechecks, "historical_replay": historical_replay,
-            "arms": {arm: score_for(arm, frozen, history, events, labels) for arm in ARMS}}
+            "arms": scored}
 
 
 def main():

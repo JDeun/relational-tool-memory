@@ -22,6 +22,15 @@ WORLDS = ((12, 21, "shift"), (26, 17, "shift"), (14, 20, "shift"), (21, 15, "shi
           (19, 26, "transient"), (16, 22, "point-exception"))
 
 
+def open_tool(state):
+    db = sqlite3.connect(":memory:")
+    db.create_function("active_weight", 0, lambda: 2 * state["cap"] + 1)
+    db.create_function("exception", 0, lambda: state["forbidden"])
+    db.execute("CREATE TABLE requests(body BLOB CHECK(2 * length(body) + 1 <= active_weight() "
+               "AND length(body) != exception()))")
+    return db
+
+
 def capture(number, old, new, kind):
     seed = (0, old, old + 1, len(GRID) - 1)
     candidates = [i for i in range(len(GRID)) if i not in seed]
@@ -30,24 +39,20 @@ def capture(number, old, new, kind):
     Random(f"rtm/262/{number}").shuffle(order)
     transient = next(i for i in order if (i <= old) != (i <= new))
     exception = next(i for i in order if 1 < i < old - 2)
-    cap, forbidden = old, -1
+    state = {"cap": old, "forbidden": -1}
     timeline, checks = [], 0
-    with closing(sqlite3.connect(":memory:")) as db:
-        db.create_function("active_weight", 0, lambda: 2 * cap + 1)
-        db.create_function("exception", 0, lambda: forbidden)
-        db.execute("CREATE TABLE requests(body BLOB CHECK(2 * length(body) + 1 <= active_weight() "
-                   "AND length(body) != exception()))")
+    with closing(open_tool(state)) as db:
         historical = [(i, execute(db, i)) for i in seed]
         frozen = rebuild(historical).agreements()
         if kind == "shift":
-            cap = new
+            state["cap"] = new
         if kind == "point-exception":
-            forbidden = exception
+            state["forbidden"] = exception
         for point in order:
             if kind == "transient" and point == transient:
-                cap = new
+                state["cap"] = new
                 actual = execute(db, point)
-                cap = old
+                state["cap"] = old
             else:
                 actual = execute(db, point)
             rechecked = None
@@ -59,10 +64,8 @@ def capture(number, old, new, kind):
         selected = "successor" if after is not None else "past" if model is not None else None
         successor = [] if after is None else [(item.point, item.result if item.recheck is None else item.recheck)
                                               for item in timeline[after:]]
-        # Score held-out outcomes only after fixing the candidate and historical evidence.
-        labels = [execute(db, point) for point in holdout]
     return {"historical": historical, "successor": successor, "selected": selected, "holdout": holdout,
-            "labels": labels, "rechecks": checks, "kind": kind}
+            "tool_state": state, "rechecks": checks, "kind": kind}
 
 
 def forecasts(client, scope, schema, points):
@@ -94,7 +97,8 @@ def evaluate(reader, writer, schema, scenarios):
         prior = forecasts(reader, past, schema, held)
         record(writer, successor, schema, scenario["successor"])
         current = forecasts(reader, successor, schema, held)
-        outcomes = scenario["labels"]
+        with closing(open_tool(scenario["tool_state"])) as tool:
+            outcomes = [execute(tool, point) for point in held]
         decision = scenario["selected"]
         choice = current if decision == "successor" else prior if decision == "past" else [dict() for _ in held]
         exact = None
