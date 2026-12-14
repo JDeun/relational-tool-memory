@@ -1,5 +1,7 @@
 """Prospective, pseudonymous capture of paired schema forecasts and later outcomes."""
 
+from collections import deque
+from concurrent.futures import Future
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
@@ -12,7 +14,7 @@ import re
 import sqlite3
 import stat
 from tempfile import NamedTemporaryFile
-from threading import Lock
+from threading import Condition, Lock, Thread
 
 from .decimal_json import canonical_decimal_json
 from .ledger import ServiceError, canonical, safe_journal_mode, sqlite_connection
@@ -65,6 +67,60 @@ def capture_journal(db):
     return current, allowed
 
 
+class ShadowWriter:
+    def __init__(self, transaction):
+        self.transaction = transaction
+        self.pending = deque()
+        self.ready = Condition()
+        self.closed = False
+        self.worker = Thread(target=self.run, name="rtm-shadow-writer", daemon=True)
+        self.worker.start()
+
+    def write(self, operation):
+        reply = Future()
+        with self.ready:
+            if self.closed:
+                raise ServiceError(503, "busy", "Capture storage is shutting down.")
+            self.pending.append((operation, reply))
+            self.ready.notify()
+        return reply.result()
+
+    def close(self):
+        with self.ready:
+            self.closed = True
+            self.ready.notify()
+        self.worker.join()
+
+    def run(self):
+        limit = 8
+        while True:
+            with self.ready:
+                self.ready.wait_for(lambda: self.pending or self.closed)
+                if not self.pending:
+                    return
+                self.ready.wait_for(lambda: len(self.pending) >= limit or self.closed, timeout=.001)
+                batch = [self.pending.popleft() for _ in range(min(limit, len(self.pending)))]
+            results = []
+            try:
+                with self.transaction() as db:
+                    for operation, _ in batch:
+                        db.execute("SAVEPOINT capture_request")
+                        try:
+                            results.append((operation(db), None))
+                        except ServiceError as exc:
+                            db.execute("ROLLBACK TO capture_request")
+                            results.append((None, exc))
+                        db.execute("RELEASE capture_request")
+            except Exception as exc:
+                results = [(None, exc)] * len(batch)
+            # The transaction has committed before any caller can act on a grant.
+            for (_, reply), (value, error) in zip(batch, results, strict=True):
+                if error is None:
+                    reply.set_result(value)
+                else:
+                    reply.set_exception(error)
+
+
 class ShadowCapture:
     def __init__(self, path, metadata, key):
         public = (*PUBLIC, "comparison") if isinstance(metadata, dict) and "comparison" in metadata else PUBLIC
@@ -86,6 +142,7 @@ class ShadowCapture:
         require(isinstance(key, bytes) and len(key) == 32, "Expected a 32-byte capture key.")
         self.path = Path(path).resolve()
         self._writer = Lock()
+        self._batch = None
         self.metadata = {field: metadata[field] for field in public}
         self.key, self.timeout = key, timedelta(milliseconds=timeout)
         binding = self.digest("settings", {**metadata, "scopes": sorted(self.scopes)})
@@ -138,12 +195,25 @@ class ShadowCapture:
         # Keep WAL present without holding a read transaction or weakening commits.
         with sqlite_connection(self.path) as db:
             db.execute("SELECT 1 FROM binding").fetchall()
-            yield
+            writer = ShadowWriter(self._write)
+            self._batch = writer
+            try:
+                yield
+            finally:
+                self._batch = None
+                writer.close()
 
     @contextmanager
     def _write(self):
         with self._writer, sqlite_connection(self.path, write=True) as db:
             yield db
+
+    def _commit(self, operation):
+        writer = self._batch
+        if writer is not None:
+            return writer.write(operation)
+        with self._write() as db:
+            return operation(db)
 
     def digest(self, purpose, *parts, exact_decimals=False):
         encode = canonical_decimal_json if exact_decimals else canonical
@@ -187,7 +257,8 @@ class ShadowCapture:
             fingerprint = self.digest(purpose, scope, request, exact_decimals=exact_decimals)
         except (ValueError, RecursionError) as exc:
             raise ServiceError(422, "invalid_input", "Forecast input cannot be encoded for shadow replay.") from exc
-        with self._write() as db:
+
+        def write(db):
             current = now_utc()
             row = self._row(db, event)
             if row is not None:
@@ -203,7 +274,9 @@ class ShadowCapture:
             if self.versioned:
                 db.execute("UPDATE attempts SET expected_policy=? WHERE event=?",
                            (self.digest("tool-policy/1", event, version), event))
-        return event, None
+            return event, None
+
+        return self._commit(write)
 
     def finish(self, event, result):
         status = result["status"] if result is not None else "error"
@@ -224,22 +297,25 @@ class ShadowCapture:
                 status, probability, revision = "error", None, None
             elif status in predicted:
                 status = "predicted"
-        with self._write() as db:
+
+        def write(db):
             current = now_utc()
             instant = stamp(current)
             row = self._expired(db, event, self._row(db, event), instant)
             if row["status"] != "pending":
                 return receipt(row, replayed=True)
             elapsed = (current - datetime.fromisoformat(row["started_at"])).total_seconds() * 1000
-            if elapsed < 0:
-                status, probability, revision = "error", None, None
-            basis = row["started_at"] if status == "error" else instant
+            saved_status, saved_probability, saved_revision = (
+                (status, probability, revision) if elapsed >= 0 else ("error", None, None))
+            basis = row["started_at"] if saved_status == "error" else instant
             db.execute("""UPDATE attempts SET status=?, prediction_at=?, elapsed_ms=?, probability=?, revision=?
-                          WHERE event=?""", (status, basis, max(0, elapsed), probability, revision, event))
-            if self.comparison and status != "error":
+                          WHERE event=?""", (saved_status, basis, max(0, elapsed), saved_probability, saved_revision, event))
+            if self.comparison and saved_status != "error":
                 db.execute("UPDATE attempts SET candidate_status=?, reference_probability=? WHERE event=?",
                            (candidate_status, reference, event))
             return receipt(self._row(db, event), replayed=False)
+
+        return self._commit(write)
 
     def outcome(self, scope, body):
         if self.versioned:
@@ -248,7 +324,8 @@ class ShadowCapture:
         event = self.event_key(scope, body["event"])
         label, seen = body["outcome"], time_from(body["outcome_at"])
         require(type(label) is int and label in (0, 1), "Expected an observed binary outcome.")
-        with self._write() as db:
+
+        def write(db):
             row = self._row(db, event)
             if row is None:
                 raise ServiceError(404, "shadow_attempt_missing", "This event has no recorded forecast attempt.")
@@ -261,7 +338,9 @@ class ShadowCapture:
             if row["status"] == "pending" or not row["prediction_at"] < seen <= current:
                 raise ServiceError(409, "shadow_outcome_order", "An observed result must follow the committed prediction.")
             db.execute("UPDATE attempts SET outcome=?, outcome_at=? WHERE event=?", (label, seen, event))
-        return True
+            return True
+
+        return self._commit(write)
 
     def grant_dispatch(self, scope, body):
         if not self.dispatch_required:
@@ -270,7 +349,8 @@ class ShadowCapture:
         event = self.event_key(scope, body["event"])
         require(valid_version(body["policy_version"]), "Expected an opaque tool policy version.")
         version = self.digest("tool-policy/1", event, body["policy_version"])
-        with self._write() as db:
+
+        def write(db):
             row = self._row(db, event)
             if row is None:
                 raise ServiceError(404, "shadow_attempt_missing", "This event has no recorded forecast attempt.")
@@ -284,6 +364,8 @@ class ShadowCapture:
                 raise ServiceError(409, "shadow_dispatch_order", "An execution grant requires a committed forecast decision.")
             db.execute("UPDATE attempts SET dispatch_at=? WHERE event=?", (current, event))
             return True
+
+        return self._commit(write)
 
     def _versioned_outcome(self, scope, body):
         require(isinstance(body, dict), "Expected a tool execution report.")
@@ -301,7 +383,8 @@ class ShadowCapture:
         require(status != "completed" or type(label) is int and label in (0, 1), "Expected an observed binary outcome.")
         require(status == "unverified" or valid_version(version), "Expected an opaque tool policy version.")
         reported = self.digest("tool-policy/1", event, version) if version is not None else None
-        with self._write() as db:
+
+        def write(db):
             row = self._row(db, event)
             if row is None:
                 raise ServiceError(404, "shadow_attempt_missing", "This event has no recorded forecast attempt.")
@@ -323,7 +406,9 @@ class ShadowCapture:
             db.execute("""UPDATE attempts SET execution_status=?, reported_policy=?, execution_at=?, outcome=?, outcome_at=?
                           WHERE event=?""",
                        (status, reported, seen, label, seen if status == "completed" else None, event))
-        return True
+            return True
+
+        return self._commit(write)
 
 
 def valid_probability(value):
