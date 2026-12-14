@@ -9,6 +9,25 @@ COMPARISONS = {"<": lt, "=": eq}
 CONNECTIVES = {"and": and_, "or": or_, "xor": xor}
 
 
+def categorical(field):
+    return isinstance(field, tuple) and field[0] == "symbol"
+
+
+def coordinate(field):
+    if not isinstance(field, tuple):
+        return field
+    if categorical(field):
+        return field[2:]
+    if field[0] in ("length", "value"):
+        return field[1:]
+    return field
+
+
+def single_change(fields, row, other, read_only):
+    changed = {field for field, left, right in zip(fields, row, other, strict=True) if left != right}
+    return not changed & read_only and len({coordinate(field) for field in changed}) == 1
+
+
 def measurements(value, path=()):
     """Extract named pre-execution measurements without interpreting field names."""
     if isinstance(value, dict):
@@ -75,22 +94,24 @@ class Discovery:
         self._rows = tuple(tuple(point[field] for field in fields) for point in points)
         read_only = set(read_only)
         self._near = tuple(tuple(j for j, other in enumerate(self._rows)
-                                 if sum(left != right for left, right in zip(row, other, strict=True)) == 1
-                                 and all(left == right or field not in read_only
-                                         for field, left, right in zip(fields, row, other, strict=True)))
+                                 if single_change(fields, row, other, read_only))
                            for row in self._rows)
         self._grid_mask = (1 << len(points)) - 1
         self._hypotheses = {0: [None], self._grid_mask: [None]}
         constants = {key: sorted({point[key] for point in points}) for key in fields}
         for left in fields:
             for right in constants[left]:
-                self._add(Condition(left, "<", right), points)
+                if not categorical(left):
+                    self._add(Condition(left, "<", right), points)
                 self._add(Condition(left, "=", right), points)
         if relational:
             for left, right in combinations(fields, 2):
-                self._add(Condition(left, "<", right), points)
-                self._add(Condition(right, "<", left), points)
-                self._add(Condition(left, "=", right), points)
+                if not categorical(left) and not categorical(right):
+                    self._add(Condition(left, "<", right), points)
+                    self._add(Condition(right, "<", left), points)
+                    self._add(Condition(left, "=", right), points)
+                elif categorical(left) and categorical(right) and left[1] == right[1]:
+                    self._add(Condition(left, "=", right), points)
         if compound:
             self._compose()
         self._events = {}

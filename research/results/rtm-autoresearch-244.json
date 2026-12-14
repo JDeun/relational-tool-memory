@@ -1,0 +1,10 @@
+{
+  "run": 244,
+  "source": "cfb1a7f",
+  "device": "darwin-arm64",
+  "decision": "discard",
+  "status": "incomplete",
+  "reason": "The cached evaluation reached the preregistered 420-second budget (SIGALRM); the English quality floor had already failed.",
+  "completedLanguageScores": {"ko": {"correct": 3, "total": 4}, "en": {"correct": 1, "total": 4}},
+  "completeIsolationVerdict": false
+}

@@ -27,11 +27,14 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
     for entry in scopes:
         require(isinstance(entry, dict), "Expected a scope declaration.")
         fields = ("name", "schema", "points", "compound")
-        shape(entry, (*fields, "instrumentation") if "instrumentation" in entry else fields)
+        optional = tuple(key for key in ("instrumentation", "categorical") if key in entry)
+        shape(entry, (*fields, *optional))
         name = identifier(entry["name"])
         require(name not in prepared, "Scope names must be unique.")
         require(type(entry["compound"]) is bool, "Expected a Boolean compound setting.")
-        schema = ToolSchema(entry["schema"])
+        categorical = entry.get("categorical", False)
+        require(type(categorical) is bool, "Expected a Boolean categorical setting.")
+        schema = ToolSchema(entry["schema"], categorical=categorical)
         require(isinstance(entry["points"], list) and 1 <= len(entry["points"]) <= 128,
                 "Expected between one and 128 approved points per scope.")
         points = []

@@ -1,0 +1,196 @@
+{
+  "run": 245,
+  "seconds": 18.738265624269843,
+  "decision": "keep",
+  "scopesWithInterventions": 12,
+  "withheld": 216,
+  "brier": {
+    "length": 0.25,
+    "categorical": 0.06575918243674217
+  },
+  "exactRevisionRecovery": true,
+  "trials": [
+    {
+      "scope": 0,
+      "withheld": 18,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.25,
+          "covered": 0
+        },
+        "categorical": {
+          "brier": 0.060120997032261106,
+          "covered": 14
+        }
+      }
+    },
+    {
+      "scope": 1,
+      "withheld": 18,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.25,
+          "covered": 0
+        },
+        "categorical": {
+          "brier": 0.060120997032261106,
+          "covered": 14
+        }
+      }
+    },
+    {
+      "scope": 2,
+      "withheld": 18,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.25,
+          "covered": 0
+        },
+        "categorical": {
+          "brier": 0.060120997032261106,
+          "covered": 14
+        }
+      }
+    },
+    {
+      "scope": 3,
+      "withheld": 18,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.25,
+          "covered": 0
+        },
+        "categorical": {
+          "brier": 0.2228744281474659,
+          "covered": 2
+        }
+      }
+    },
+    {
+      "scope": 4,
+      "withheld": 18,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.25,
+          "covered": 0
+        },
+        "categorical": {
+          "brier": 0.07363188136600735,
+          "covered": 13
+        }
+      }
+    },
+    {
+      "scope": 5,
+      "withheld": 18,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.25,
+          "covered": 0
+        },
+        "categorical": {
+          "brier": 0.07363188136600735,
+          "covered": 13
+        }
+      }
+    },
+    {
+      "scope": 6,
+      "withheld": 18,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.25,
+          "covered": 0
+        },
+        "categorical": {
+          "brier": 0.07363188136600735,
+          "covered": 13
+        }
+      }
+    },
+    {
+      "scope": 7,
+      "withheld": 18,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.25,
+          "covered": 0
+        },
+        "categorical": {
+          "brier": 0.03299542517972698,
+          "covered": 16
+        }
+      }
+    },
+    {
+      "scope": 8,
+      "withheld": 18,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.25,
+          "covered": 0
+        },
+        "categorical": {
+          "brier": 0.03299542517972698,
+          "covered": 16
+        }
+      }
+    },
+    {
+      "scope": 9,
+      "withheld": 18,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.25,
+          "covered": 0
+        },
+        "categorical": {
+          "brier": 0.03299542517972698,
+          "covered": 16
+        }
+      }
+    },
+    {
+      "scope": 10,
+      "withheld": 18,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.25,
+          "covered": 0
+        },
+        "categorical": {
+          "brier": 0.03299542517972698,
+          "covered": 16
+        }
+      }
+    },
+    {
+      "scope": 11,
+      "withheld": 18,
+      "interventions": 4,
+      "arms": {
+        "length": {
+          "brier": 0.25,
+          "covered": 0
+        },
+        "categorical": {
+          "brier": 0.03299542517972698,
+          "covered": 16
+        }
+      }
+    }
+  ],
+  "source": "fac264b",
+  "device": "darwin-arm64"
+}
