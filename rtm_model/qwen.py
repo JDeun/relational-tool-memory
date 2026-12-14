@@ -11,7 +11,7 @@ from rtm_service.model import QwenRuntime
 from qwen_joint_triple_readout import QUESTIONS
 from qwen_physical_lora import encode
 
-from .memory import CAPABILITIES, Observation, RelationMemory
+from .memory import CAPABILITIES, FEATURES, Observation, RelationMemory
 from .probes import validate_receipt
 
 
@@ -29,6 +29,7 @@ class PersistentRTM(nn.Module):
         self._inference = runtime.inference
         self._lock = RLock()
         self._probe_epoch = object()
+        self._schema_scores = None
         self.weights_digest = weights_digest
         self.scope = scope
         self.register_buffer("answer_ids", torch.tensor(runtime.columns, dtype=torch.long))
@@ -116,3 +117,12 @@ class PersistentRTM(nn.Module):
                 return [None] * len(queries)
             prediction = iter(self.read_qwen(queries[supported], values[supported]).tolist())
             return [next(prediction) if ready else None for ready in supported.tolist()]
+
+    def decode_schema_outcomes(self):
+        with self._lock:
+            if self._schema_scores is None:
+                with self._inference():
+                    # Both binary outcomes use the fixed neutral-context calibration.
+                    queries = self.memory.key.weight.new_zeros((2, FEATURES))
+                    self._schema_scores = tuple(self.read_qwen(queries, queries.new_tensor((0.0, 1.0))).tolist())
+            return self._schema_scores

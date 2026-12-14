@@ -1,0 +1,20 @@
+{
+  "run": 224,
+  "seconds": 19.59272845648229,
+  "decision": "keep",
+  "httpStartupMs": 4124.553665518761,
+  "decodedAtReady": 1,
+  "totalBackboneForwards": 1,
+  "scopes": {
+    "bundle": {
+      "firstRequestMs": 5.516542121767998,
+      "predictedCorrectly": true
+    },
+    "parcel": {
+      "firstRequestMs": 1.363040879368782,
+      "predictedCorrectly": true
+    }
+  },
+  "source": "e92ce2d8c592ddb02cb64db52c45c1ad92e92a6b",
+  "device": "darwin-arm64-cpu"
+}

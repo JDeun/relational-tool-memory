@@ -1,0 +1,25 @@
+{
+  "run": 221,
+  "seconds": 21.57590733282268,
+  "trafficSource": "local HTTP with four concurrent request threads, no customer data",
+  "coldRequestMs": 4034.0734999626875,
+  "holdout": {
+    "brier": 0.005496161861042862,
+    "covered": 15,
+    "queries": 15
+  },
+  "traffic": {
+    "warmP50Ms": 2.435687929391861,
+    "warmP95Ms": 4.521749913692474,
+    "warmRequestsPerSecond": 1424.4758018895939,
+    "requests": 320,
+    "mixedRevisions": 9,
+    "revisionMismatches": 0,
+    "readers": 4
+  },
+  "invalidAndUnauthorizedRejected": true,
+  "diskSnapshotReplayExact": true,
+  "decision": "keep",
+  "source": "0470bb2b8e5016e442b5fafc77131c45cac3033e",
+  "device": "darwin-arm64-cpu"
+}

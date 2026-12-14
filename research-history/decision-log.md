@@ -110,3 +110,9 @@ Pilot 009/010의 Node 22 CI를 각각 21/22 verification steps success로 확인
 | D-051 | 제공된 네 공개 기능의 미경험 구현에서 관계 쌍을 학습하는 구조를 채택한다. 같은 용량 대조와 정책을 미리 아는 계산을 함께 남긴다. | [능동 쓰기 용량 대조 211](../research/results/rtm-autoresearch-211.json) |
 | D-052 | 적은 실제 개입에 대응하도록 학습 입력의 관측량을 증강한다. 최초 기준에 미달한 212와 독립 보류 214, 실제 개입과 Qwen 결합 215의 판정을 모두 보존한다. | [실험 경과](../docs/autoresearch-cycle-v1.md#학습형-내부-쓰기와-미경험-도구) |
 | D-053 | 로컬 Gemma의 기능 기술자 도출을 네 가지 지원 기능의 선택 경로로 사용한다. Qwen에서 직접 답하거나 작은 읽기만 학습시킨 후보는 채택하지 않는다. | [Qwen 질의 209](../research/results/rtm-autoresearch-209.json) · [학습 판독 216](../research/results/rtm-autoresearch-216.json) · [로컬 연결 217](../research/results/rtm-autoresearch-217.json) |
+
+| ID | 결정 | 근거 |
+| --- | --- | --- |
+| D-054 | 승인된 입력·계측에서 수치 비교를 유도하고 실제 개입을 통해 후보를 줄인다. 두 단일 비교의 결합으로 조건부 정책을 지원한다. | [발견 218](../research/results/rtm-autoresearch-218.json) · [결합 222](../research/results/rtm-autoresearch-222.json) |
+| D-055 | 새 스키마의 합의 텐서를 기존 학습 Qwen으로 읽고, 인증된 HTTP 진입점은 모델의 두 이진 판독을 준비 중 함께 계산한다. | [스키마 구조](../docs/schema-discovery.md) · [운영 모형 221](../research/results/rtm-autoresearch-221.json) · [초기 계산 224](../research/results/rtm-autoresearch-224.json) |
+| D-056 | 현재 공개 운영 구간의 1.0 시간 예측은 표본 기준 미달로 판정한다. 외부 고객 부하에는 검증 범위를 확대하지 않는다. | [새 CI 재생 223](../research/results/rtm-autoresearch-223.json) |
