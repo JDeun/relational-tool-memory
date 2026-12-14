@@ -8,7 +8,7 @@ from pathlib import Path
 import secrets
 import signal
 from statistics import median
-from subprocess import Popen, run
+from subprocess import Popen, run, STDOUT
 import sys
 from time import monotonic, perf_counter, sleep
 
@@ -67,6 +67,10 @@ print(size)
 def docker(*arguments, **kwargs):
     return run(("docker", *arguments), check=True, capture_output=True, text=True, timeout=90, **kwargs).stdout.strip()
 
+def assert_calibration(name, source):
+    logs = run(("docker", "logs", name), check=True, stdout=-1, stderr=STDOUT, text=True, timeout=15).stdout
+    assert [line.split(": ")[-1] for line in logs.splitlines() if "Schema decoder calibration:" in line] == [source]
+
 
 @contextmanager
 def volume_for(image, manifest, viewer, executor):
@@ -95,7 +99,7 @@ def staged_model(image, checkpoint):
 
 
 @contextmanager
-def container(image, volume, checkpoint, viewer, executor, *, checkpoint_volume=None):
+def container(image, volume, checkpoint, viewer, executor, *, checkpoint_volume=None, ready_limit=90):
     port, name = new_port(), "rtm-soak-" + secrets.token_hex(5)
     started = monotonic()
     mount = (f"type=bind,src={checkpoint.resolve()},dst=/opt/model,readonly" if checkpoint_volume is None
@@ -107,7 +111,7 @@ def container(image, volume, checkpoint, viewer, executor, *, checkpoint_volume=
            "-v", f"{volume}:{VOLUME}", image, "serve", *OPTIONS)
     try:
         client, writer = Client(port, viewer, timeout=10), Client(port, executor, timeout=10)
-        deadline = started + 90
+        deadline = started + ready_limit
         while monotonic() < deadline:
             try:
                 if client.request("GET", "/readyz", auth=False) == (200, {"ready": True}):
@@ -116,7 +120,7 @@ def container(image, volume, checkpoint, viewer, executor, *, checkpoint_volume=
                 pass
             sleep(0.1)
         else:
-            raise RuntimeError(docker("logs", "--tail", "35", name))
+            raise RuntimeError(f"Container was not ready within {ready_limit}s.")
         startup = monotonic() - started
         configuration = json.loads(docker("inspect", name))[0]
         assert configuration["HostConfig"]["ReadonlyRootfs"] and "ALL" in configuration["HostConfig"]["CapDrop"]
@@ -235,12 +239,15 @@ def resident_kib(container_name):
                 if line.startswith("VmRSS:"))
 
 
-def exercise(image, checkpoint, *, paced, duration, checkpoint_volume=None):
+def exercise(image, checkpoint, *, paced, duration, checkpoint_volume=None, durable_cache=False):
     with http_endpoint() as http, mcp_endpoint() as mcp:
         cases, configuration = deployment_fixture(http, mcp)
         viewer, executor = secrets.token_hex(32), secrets.token_hex(32)
         with volume_for(image, configuration, viewer, executor) as volume:
-            with container(image, volume, checkpoint, viewer, executor, checkpoint_volume=checkpoint_volume) as (instance, read, write, startup):
+            with container(image, volume, checkpoint, viewer, executor, checkpoint_volume=checkpoint_volume,
+                           ready_limit=120 if durable_cache else 90) as (instance, read, write, startup):
+                if durable_cache:
+                    assert_calibration(instance, "computed")
                 trained = {name: train(read, write, name, *parameters) for name, parameters in cases.items()}
                 initial_rss = resident_kib(instance)
                 traffic, revision, latest = soak(read, write, cases, trained, paced=paced, duration=duration)
@@ -256,7 +263,9 @@ def exercise(image, checkpoint, *, paced, duration, checkpoint_volume=None):
                 assert read.request("GET", "/metrics")[0] == 200
                 docker("kill", "--signal", "KILL", instance)
                 assert docker("inspect", instance, "--format", "{{.State.ExitCode}}") == "137"
-            with container(image, volume, checkpoint, viewer, executor, checkpoint_volume=checkpoint_volume) as (_name, read, write, recovery):
+            with container(image, volume, checkpoint, viewer, executor, checkpoint_volume=checkpoint_volume) as (instance, read, write, recovery):
+                if durable_cache:
+                    assert_calibration(instance, "restored")
                 assert responses(read, cases, trained) == saved
                 assert append(write, NAMES[0], receipt, expected=200) == {"revision": accepted, "replayed": True}
     metadata = json.loads(docker("image", "inspect", image))[0]
@@ -275,6 +284,7 @@ def main():
     parser.add_argument("--extended", action="store_true")
     parser.add_argument("--staged", action="store_true")
     parser.add_argument("--single-warmup", action="store_true")
+    parser.add_argument("--durable-cache", action="store_true")
     args = parser.parse_args()
     if args.extended and not args.paced:
         parser.error("--extended requires --paced")
@@ -282,13 +292,18 @@ def main():
         parser.error("--staged requires --extended")
     if args.single_warmup and not args.staged:
         parser.error("--single-warmup requires --staged")
-    signal.alarm(540 if args.extended else 420)
+    if args.durable_cache and (not args.staged or args.single_warmup):
+        parser.error("--durable-cache requires --staged and cannot be combined with --single-warmup")
+    signal.alarm(600 if args.durable_cache else 540 if args.extended else 420)
     started = monotonic()
     duration = 300 if args.extended else 65
     if args.staged:
         with staged_model(args.image, args.checkpoint) as (volume, size, staging):
-            validation = exercise(args.image, args.checkpoint, paced=args.paced, duration=duration, checkpoint_volume=volume)
+            validation = exercise(args.image, args.checkpoint, paced=args.paced, duration=duration, checkpoint_volume=volume,
+                                  durable_cache=args.durable_cache)
             validation.update(checkpointBytes=size, stagingSeconds=staging)
+            if args.durable_cache:
+                validation.update(initialCalibration="computed", restartCalibration="restored")
     else:
         validation = exercise(args.image, args.checkpoint, paced=args.paced, duration=duration)
     traffic = validation["traffic"]
@@ -297,7 +312,8 @@ def main():
               and traffic["p95Ms"] <= 200 and traffic["p99Ms"] <= 500 and validation["recoverySeconds"] <= 90)
     if args.extended:
         passed = passed and validation["residentKiB"]["growth"] <= 128 * 1024
-    run_id = 234 if args.single_warmup else 232 if args.staged else 230 if args.extended else 229 if args.paced else 227
+    run_id = (236 if args.durable_cache else 234 if args.single_warmup else 232 if args.staged else
+              230 if args.extended else 229 if args.paced else 227)
     print(json.dumps({"run": run_id, "seconds": monotonic() - started,
                       "trafficSource": "controlled loopback traffic to Linux ARM64",
                       "decision": "keep" if passed else "discard", **validation}, indent=2))

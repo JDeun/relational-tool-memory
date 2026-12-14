@@ -1,6 +1,7 @@
 """SQLite-backed evidence transactions for named schema scopes."""
 
 from hashlib import sha256
+import logging
 from threading import RLock
 
 from rtm_service.ledger import ServiceError, canonical
@@ -51,6 +52,14 @@ class SchemaJournal:
             self.ledger.create_snapshots(snapshots)
         elif any(self.ledger.initial(name) != snapshot for name, snapshot in snapshots.items()):
             raise ValueError("The audited case does not match its initial binding.")
+
+    def prewarm(self):
+        readers = {id(memory.reader): memory.reader for memory in self.templates.values()}
+        for reader in readers.values():
+            source = reader.prepare_schema_outcomes(self.ledger)
+            logging.getLogger("uvicorn.error").info("Schema decoder calibration: %s", source)
+        for memory in self.templates.values():
+            memory.prewarm()
 
     def model_at(self, name):
         revision, state = self.ledger.get(name)

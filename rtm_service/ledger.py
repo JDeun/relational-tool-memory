@@ -46,6 +46,8 @@ class Ledger:
                 name TEXT NOT NULL REFERENCES memories(name), revision INTEGER NOT NULL, event_id TEXT NOT NULL,
                 digest TEXT NOT NULL, payload TEXT NOT NULL, recorded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY (name, revision), UNIQUE (name, event_id))""")
+            db.execute("""CREATE TABLE IF NOT EXISTS schema_calibrations (
+                cache_key TEXT PRIMARY KEY, payload TEXT NOT NULL, digest TEXT NOT NULL)""")
             if version == 0:
                 db.execute("PRAGMA user_version=1")
                 db.execute(f"PRAGMA application_id={APPLICATION_ID}")
@@ -88,6 +90,27 @@ class Ledger:
         with self.connect(write=True) as db:
             for name, snapshot in snapshots.items():
                 self._create(db, name, snapshot, snapshot)
+
+    def read_calibration(self, key):
+        with self.connect() as db:
+            row = db.execute("SELECT payload, digest FROM schema_calibrations WHERE cache_key=?", (key,)).fetchone()
+        if row is None:
+            return None
+        payload, digest = row
+        if not isinstance(payload, str) or sha256(canonical([key, payload]).encode()).hexdigest() != digest:
+            return None
+        try:
+            return json.loads(payload)
+        except ValueError:
+            return None
+
+    def save_calibration(self, key, scores):
+        payload = canonical(scores)
+        digest = sha256(canonical([key, payload]).encode()).hexdigest()
+        with self.connect(write=True) as db:
+            db.execute("""INSERT INTO schema_calibrations VALUES (?, ?, ?)
+                       ON CONFLICT(cache_key) DO UPDATE SET payload=excluded.payload, digest=excluded.digest""",
+                       (key, payload, digest))
 
     @staticmethod
     def _create(db, name, original, initial):

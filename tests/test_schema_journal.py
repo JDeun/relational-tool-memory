@@ -1,10 +1,12 @@
 from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
+from threading import RLock
 from unittest import TestCase
 
 from torch import nn
 
+from rtm_model.qwen import PersistentRTM
 from rtm_model.schema_journal import SchemaJournal
 from rtm_model.schema_memory import SchemaRTM
 from rtm_model.tool_schema import ToolSchema
@@ -16,6 +18,21 @@ class FakeReader(nn.Module):
     weights_digest = "fixture"
 
     def decode_schema_outcomes(self):
+        return 0.1, 0.9
+
+
+class CalibrationReader:
+    prepare_schema_outcomes = PersistentRTM.prepare_schema_outcomes
+
+    def __init__(self, identity):
+        self._schema_calibration_identity = identity
+        self._schema_scores = None
+        self._lock = RLock()
+        self.weights_digest = "fixture"
+        self.calls = 0
+
+    def decode_schema_outcomes(self):
+        self.calls += 1
         return 0.1, 0.9
 
 
@@ -93,3 +110,24 @@ class DurableSchemas(TestCase):
         with self.assertRaises(ServiceError) as absent:
             journal.ledger.initial("new")
         self.assertEqual(absent.exception.code, "unknown_memory")
+
+    def test_calibration_reuses_only_intact_values_for_an_exact_model_binding(self):
+        ledger = Ledger(self.path)
+        first = CalibrationReader("model-a")
+        self.assertEqual(first.prepare_schema_outcomes(ledger), "computed")
+        self.assertEqual(first.calls, 1)
+        restart = CalibrationReader("model-a")
+        self.assertEqual(restart.prepare_schema_outcomes(Ledger(self.path)), "restored")
+        self.assertEqual(restart._schema_scores, (0.1, 0.9))
+        self.assertEqual(restart.calls, 0)
+        changed = CalibrationReader("model-b")
+        self.assertEqual(changed.prepare_schema_outcomes(ledger), "computed")
+        self.assertEqual(changed.calls, 1)
+        with ledger.connect(write=True) as db:
+            db.execute("UPDATE schema_calibrations SET payload='[0.2,0.8]'")
+        self.assertEqual(CalibrationReader("model-a").prepare_schema_outcomes(ledger), "computed")
+        with ledger.connect() as db:
+            keys = db.execute("SELECT cache_key FROM schema_calibrations").fetchall()
+        for (key,) in keys:
+            ledger.save_calibration(key, [0.8, 0.2])
+        self.assertEqual(CalibrationReader("model-a").prepare_schema_outcomes(ledger), "computed")

@@ -87,8 +87,11 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None)
     @asynccontextmanager
     async def ready(_app):
         if prewarm:
-            for _, memory in cases.values():
-                await run_in_threadpool(memory.prewarm)
+            if journal is not None:
+                await run_in_threadpool(journal.prewarm)
+            else:
+                for _, memory in cases.values():
+                    await run_in_threadpool(memory.prewarm)
         yield
 
     prefix = "/v2/schema-memories/{scope}"

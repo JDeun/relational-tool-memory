@@ -1,18 +1,27 @@
 from dataclasses import asdict
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 from pathlib import Path
+import platform
 from threading import RLock
 
 from safetensors.torch import load_file
 import torch
 from torch import nn
+import transformers
 
+from rtm_service.ledger import canonical
 from rtm_service.model import QwenRuntime
 from qwen_joint_triple_readout import QUESTIONS
 from qwen_physical_lora import encode
 
 from .memory import CAPABILITIES, FEATURES, Observation, RelationMemory
 from .probes import validate_receipt
+
+
+def valid_calibration(scores):
+    return (isinstance(scores, (tuple, list)) and len(scores) == 2
+            and all(type(value) in (float, int) for value in scores)
+            and 0 <= scores[0] < 0.5 < scores[1] <= 1)
 
 
 class PersistentRTM(nn.Module):
@@ -30,6 +39,7 @@ class PersistentRTM(nn.Module):
         self._lock = RLock()
         self._probe_epoch = object()
         self._schema_scores = None
+        self._schema_calibration_identity = runtime.schema_calibration_identity
         self.weights_digest = weights_digest
         self.scope = scope
         self.register_buffer("answer_ids", torch.tensor(runtime.columns, dtype=torch.long))
@@ -126,3 +136,21 @@ class PersistentRTM(nn.Module):
                     queries = self.memory.key.weight.new_zeros((2, FEATURES))
                     self._schema_scores = tuple(self.read_qwen(queries, queries.new_tensor((0.0, 1.0))).tolist())
             return self._schema_scores
+
+    def prepare_schema_outcomes(self, ledger):
+        identity = {"model": self._schema_calibration_identity, "weights": self.weights_digest,
+                    "readout": sha256(Path(__file__).read_bytes()).hexdigest(),
+                    "platform": [platform.system(), platform.machine(), platform.python_version()],
+                    "torch": [torch.__version__, torch.get_num_threads(), torch.backends.cpu.get_cpu_capability()],
+                    "transformers": transformers.__version__, "prompt": QUESTIONS[0]}
+        key = sha256(canonical(["rtm/neutral-schema-calibration/1", identity]).encode()).hexdigest()
+        with self._lock:
+            scores = ledger.read_calibration(key)
+            if valid_calibration(scores):
+                self._schema_scores = tuple(scores)
+                return "restored"
+            scores = self.decode_schema_outcomes()
+            if not valid_calibration(scores):
+                raise RuntimeError("Schema neutral calibration did not separate the two outcomes.")
+            ledger.save_calibration(key, scores)
+            return "computed"
