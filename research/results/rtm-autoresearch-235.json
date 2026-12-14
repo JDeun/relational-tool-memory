@@ -1,0 +1,17 @@
+{
+  "run": 235,
+  "seconds": 164.59005591645837,
+  "decision": "keep",
+  "containerImage": "sha256:7c9a5916fe9efeebaa80f5179b917bd61269141ccf82e58a214dc4e0d5cec98e",
+  "baselineRecoverySeconds": 85.93938629329205,
+  "stagingSeconds": 50.65738633275032,
+  "checkpointBytes": 1759820315,
+  "startupSeconds": 58.760290164500475,
+  "recoverySeconds": 42.97378020733595,
+  "readOnlyCheckpoint": true,
+  "realProbeAndKillRecoveryExact": true,
+  "initialCalibration": "computed",
+  "restartCalibration": "restored",
+  "source": "c0cbc64a0df6b446779a5a092007f7711a90312f",
+  "device": "linux-arm64"
+}
