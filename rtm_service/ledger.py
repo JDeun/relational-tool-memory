@@ -212,32 +212,40 @@ class Ledger:
             return (db.execute("PRAGMA application_id").fetchone()[0], db.execute("PRAGMA user_version").fetchone()[0]) == (
                 APPLICATION_ID, SCHEMA)
 
-    def audit(self, apply, *, initialize=None):
+    def audit(self, apply, *, initialize=None, prefix_revisions=None):
         with self.connect() as db:
             db.execute("BEGIN")
             if db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
                 raise RuntimeError("Ledger integrity check failed.")
-            details = {}
+            details, fingerprints = {}, {}
             for name, original, revision, materialized in db.execute("SELECT name, original, revision, state FROM memories"):
+                target = None if prefix_revisions is None else prefix_revisions.get(name, revision)
+                prefix = (None if target is None or target > revision else
+                          sha256(canonical(["rtm/evidence-prefix/1", name, original]).encode() + b"\n"))
                 state = json.loads(original)
                 if initialize is None:
                     state.update(observations={}, probes={})
                 else:
                     state = initialize(state)
                 count = 0
-                for stored_revision, digest, payload in db.execute(
-                    "SELECT revision, digest, payload FROM events WHERE name=? ORDER BY revision", (name,)
+                for stored_revision, identity, digest, payload in db.execute(
+                    "SELECT revision, event_id, digest, payload FROM events WHERE name=? ORDER BY revision", (name,)
                 ):
                     event = json.loads(payload)
-                    if stored_revision != count+1 or event["expected_revision"] != count or sha256(payload.encode()).hexdigest() != digest:
+                    if (stored_revision != count+1 or event["expected_revision"] != count or event["event_id"] != identity
+                            or sha256(payload.encode()).hexdigest() != digest):
                         raise RuntimeError("Event integrity or ordering check failed.")
+                    if prefix is not None and stored_revision <= target:
+                        prefix.update(bytes.fromhex(digest))
                     apply(state, event, count)
                     state = json.loads(canonical(state))
                     count += 1
                 if count != revision or canonical(state) != materialized:
                     raise RuntimeError("Materialized memory does not match the event journal.")
                 details[name] = count
-        return details
+                if prefix is not None:
+                    fingerprints[name] = {"revision": target, "prefix_sha256": prefix.hexdigest()}
+        return details if prefix_revisions is None else (details, fingerprints)
 
     def backup(self, destination):
         destination = Path(destination).resolve()

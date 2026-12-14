@@ -89,6 +89,14 @@ python -m rtm_service backup --db "$rtm_ledger" --output "$rtm_backup"
 python -m rtm_service audit --db "$rtm_backup"
 ```
 
+스키마 원장을 다른 인스턴스에서 복구할 때는 승인된 스코프별 리비전과 그 시점까지의 사건 이력을 함께 확인할 수 있습니다. 아래 명령은 지정한 백업을 감사하고 스코프마다 `revision`과 `prefix_sha256`을 출력합니다. 승인한 원장으로 생성한 파일을 백업 후보와 독립된 신뢰 경로로 복구 호스트에 전달하고, 시작 명령에 `--minimum-scope-revisions "$rtm_recovery_anchor"`를 지정합니다. 승인한 시점까지 사건 이력이 같은 원장에서 이후 리비전이 추가된 경우에도 시작할 수 있습니다. 기존 정수 형식은 리비전 하한을 계속 검사합니다.
+
+```sh
+python -m rtm_service audit-schema --db "$rtm_backup" \
+  --schema-manifest "$rtm_manifest" --checkpoint "$rtm_checkpoint" \
+  --memory-weights "$rtm_weights" --with-prefixes > "$rtm_recovery_anchor"
+```
+
 감사는 이벤트 순서와 해시를 확인하고 원장을 재생해 현재 상태와 일치하는지 검증한다. 업그레이드 전에는 새 경로에 백업을 만들고 복구 및 모델 판독을 시험한다. 지원하지 않는 DB 스키마는 시작 시 거부한다.
 
 ## 릴리스 검증

@@ -55,20 +55,37 @@ def open_schema_journal(database, cases, minimum_revisions):
         minimum = json.loads(minimum_revisions.read_bytes(), object_pairs_hook=unique_fields)
     except (OSError, ValueError, RecursionError) as exc:
         raise ValueError("Could not read the minimum scope revisions file.") from exc
-    if (not isinstance(minimum, dict) or minimum.keys() != cases.keys()
-            or any(type(value) is not int or not 0 <= value < 2**63 for value in minimum.values())):
-        raise ValueError("Minimum revisions must specify an integer revision for each declared scope.")
+    if not isinstance(minimum, dict) or minimum.keys() != cases.keys():
+        raise ValueError("Minimum revisions must specify a revision for each declared scope.")
+    revisions, expected_prefixes = {}, {}
+    for name, value in minimum.items():
+        revision = value
+        if isinstance(value, dict) and value.keys() == {"revision", "prefix_sha256"}:
+            fingerprint = value["prefix_sha256"]
+            if not isinstance(fingerprint, str) or not re.fullmatch("[0-9a-f]{64}", fingerprint):
+                raise ValueError("Could not read the minimum scope revisions file.")
+            revision = value["revision"]
+            expected_prefixes[name] = value
+        if type(revision) is not int or not 0 <= revision < 2**63:
+            raise ValueError("Minimum revisions must specify an integer revision for each declared scope.")
+        revisions[name] = revision
 
     try:
         journal = SchemaJournal(Ledger(database), cases, create=False)
-        restored = journal.audit()
+        if expected_prefixes:
+            restored, prefixes = journal.audit(prefix_revisions={name: revisions[name] for name in expected_prefixes})
+        else:
+            restored, prefixes = journal.audit(), {}
     except (KeyError, OSError, RuntimeError, ValueError, sqlite3.Error, ServiceError) as exc:
         raise ValueError("Schema recovery ledger audit failed.") from exc
     if restored.keys() != minimum.keys():
         raise ValueError("The recovered scopes must match the schema declaration.")
-    stale = sorted(name for name, revision in minimum.items() if restored[name] < revision)
+    stale = sorted(name for name, revision in revisions.items() if restored[name] < revision)
     if stale:
         raise ValueError(f"Recovered scope revisions are below the configured minimum for {', '.join(stale)}.")
+    divergent = sorted(name for name, expected in expected_prefixes.items() if prefixes.get(name) != expected)
+    if divergent:
+        raise ValueError(f"Recovered evidence prefix differs for {', '.join(divergent)}.")
     return journal
 
 
@@ -105,6 +122,7 @@ def main():
     audit_schema.add_argument("--schema-manifest", type=Path, required=True)
     audit_schema.add_argument("--checkpoint", type=Path, required=True)
     audit_schema.add_argument("--memory-weights", type=Path, required=True)
+    audit_schema.add_argument("--with-prefixes", action="store_true")
     export_shadow = commands.add_parser("export-shadow")
     export_shadow.add_argument("--db", type=Path, required=True)
     export_shadow.add_argument("--output", type=Path, required=True)
@@ -138,7 +156,9 @@ def main():
         from rtm_model.schema_manifest import load_cases
 
         cases = load_cases(args.schema_manifest, args.checkpoint, args.memory_weights)
-        print(json.dumps(SchemaJournal(Ledger(args.db), cases, create=False).audit(), sort_keys=True))
+        journal = SchemaJournal(Ledger(args.db), cases, create=False)
+        result = journal.audit(prefix_revisions={})[1] if args.with_prefixes else journal.audit()
+        print(json.dumps(result, sort_keys=True))
         return
 
     token = service_token(args.token_file, parser)

@@ -504,6 +504,49 @@ class ExactDecimalForecast(IsolatedAsyncioTestCase):
 
 
 class RecoveryRevisions(TestCase):
+    def test_recovery_prefix_rejects_a_valid_fork_with_the_same_last_event(self):
+        folder = Path(self.enterContext(TemporaryDirectory()))
+        active, fork, minimum = (folder / name for name in ("active", "fork", "minimum.json"))
+        schema = ToolSchema({"type": "integer"})
+        scope = "tool"
+        cases = {scope: (schema, SchemaRTM(FakeReader(), schema.digest, [schema.measure(1, context={})], scope=scope))}
+        journal = open_schema_journal(active, cases, None)
+        journal.ledger.backup(fork)
+        alternate = open_schema_journal(fork, cases, None)
+        event = {"event_id": "first", "expected_revision": 0, "type": "observe", "point": 0,
+                 "rejected": 0, "source": "unit", "schema_sha256": schema.digest}
+        journal.append(scope, event)
+        alternate.append(scope, {**event, "rejected": 1})
+        shared = {**event, "event_id": "shared", "expected_revision": 1}
+        journal.append(scope, shared)
+        alternate.append(scope, shared)
+        self.assertEqual(journal.audit(), alternate.audit())
+
+        revisions, prefixes = journal.audit(prefix_revisions={})
+        self.assertEqual(revisions, {scope: 2})
+        self.assertEqual(prefixes[scope]["revision"], 2)
+        minimum.write_text(json.dumps(prefixes))
+        self.assertEqual(open_schema_journal(active, cases, minimum).audit(), revisions)
+        with self.assertRaisesRegex(ValueError, "evidence prefix differs for tool"):
+            open_schema_journal(fork, cases, minimum)
+        changed = ToolSchema({"type": "integer", "minimum": 0})
+        changed_case = {scope: (changed, SchemaRTM(FakeReader(), changed.digest,
+                                                   [changed.measure(1, context={})], scope=scope))}
+        with self.assertRaisesRegex(ValueError, "ledger audit failed"):
+            open_schema_journal(active, changed_case, minimum)
+
+        journal.append(scope, {**shared, "event_id": "next", "expected_revision": 2})
+        self.assertEqual(open_schema_journal(active, cases, minimum).audit(), {scope: 3})
+        minimum.write_text(json.dumps({scope: {**prefixes[scope], "prefix_sha256": "incorrect"}}))
+        with self.assertRaisesRegex(ValueError, "Could not read the minimum scope revisions file"):
+            open_schema_journal(active, cases, minimum)
+
+        with journal.ledger.connect(write=True) as database:
+            database.execute("UPDATE events SET event_id='not-in-payload' WHERE name='tool' AND revision=2")
+        minimum.write_text(json.dumps(prefixes))
+        with self.assertRaisesRegex(ValueError, "ledger audit failed"):
+            open_schema_journal(active, cases, minimum)
+
     def test_recovery_checks_all_minimum_revisions_before_reopening(self):
         folder = Path(self.enterContext(TemporaryDirectory()))
         active, earlier, minimum = (folder / name for name in ("active", "earlier", "minimum.json"))

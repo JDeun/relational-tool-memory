@@ -292,6 +292,6 @@ class SchemaJournal:
             raise ServiceError(422, "invalid_evidence", "The execution evidence cannot be applied.") from exc
         state.update(memory.snapshot())
 
-    def audit(self):
-        return self.ledger.audit(self._apply,
+    def audit(self, *, prefix_revisions=None):
+        return self.ledger.audit(self._apply, prefix_revisions=prefix_revisions,
                                  initialize=lambda state: initial_snapshot(self.templates[state["scope"]].replay(state)))

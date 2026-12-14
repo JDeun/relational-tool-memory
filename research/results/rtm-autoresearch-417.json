@@ -1,0 +1,50 @@
+{
+  "run": 417,
+  "accepted": true,
+  "host": "NVIDIA GB10 Linux ARM64",
+  "sourceEvidence": "rtm-autoresearch-304",
+  "baselineCommit": "de73b241e2041988bfa32f6310fa2f67212e67ff",
+  "candidateCommit": "c7fd2125e783a1be25c3c969cc35cca8e156629b",
+  "rawBaselineSha256": "16c63cf40aedfce5dcbe1eaa6414017f664644fe14f5615b264946aaf3fc8eea",
+  "rawCandidateSha256": "82cf781995abc3c5ec177d5da5ad4794e8ac0502fd969330ce7ba6afcf566430",
+  "baseline": {
+    "run": 417,
+    "stage": "baseline",
+    "validAudits": {
+      "openapi": 9,
+      "mcp": 7
+    },
+    "sameFinalEventSha256": "ada92d8eb1c910d8836f1c24c9942c77ad114134a1021db6204212b1041c1bcc",
+    "legacyAdmittedBoth": true,
+    "originalForecast": null,
+    "divergentForecast": 0.929747272139683,
+    "approvedCustomerCases": 0
+  },
+  "candidate": {
+    "run": 417,
+    "stage": "candidate",
+    "validAudits": {
+      "openapi": 9,
+      "mcp": 7
+    },
+    "sameFinalEventSha256": "ada92d8eb1c910d8836f1c24c9942c77ad114134a1021db6204212b1041c1bcc",
+    "legacyAdmittedBoth": true,
+    "originalForecast": null,
+    "divergentForecast": 0.929747272139683,
+    "checkpoint": {
+      "mcp": {
+        "prefix_sha256": "cfee327a16ef76ba6a5df381e9b39ebe52f93ce747081f30a95ff52f567e2389",
+        "revision": 7
+      },
+      "openapi": {
+        "prefix_sha256": "dd03fc1c8263e2286c6b2b47acc1ba5635a3d3954132e6abd071824a8c77bbbb",
+        "revision": 9
+      }
+    },
+    "forkRejectedBeforeListener": true,
+    "legitimateContinuationRevision": 10,
+    "restoredForecast": 0.929747272139683,
+    "approvedCustomerCases": 0
+  },
+  "approvedCustomerCases": 0
+}
