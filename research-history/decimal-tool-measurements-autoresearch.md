@@ -94,3 +94,12 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/r
 ## 실행 322 · 세 가지 새 한계에서 추가 개입과 안전한 보류 확인
 
 321에서 사용하지 않은 한계 세 쌍과 개입 일정으로 같은 비교를 반복한다. 도구가 관측과 계측만으로 설명되면 추가 개입 없이 활성화될 수 있다. 전체 시험에서 계측 후 개입을 한 번 이상 실행하고, 그 개입마다 계측 누락과 다른 값 제출의 거부를 확인한다. 승인 채널을 모두 읽은 비교군은 `unresolved`로 남아야 한다. 단위 지정 각 스코프가 새 시점에 도달하고 75% 이상을 정확히 예측하며 오분류 0건일 것, 보류 입력 합계가 16건 이상일 것, 모든 응답의 강제 재기동 후 복원과 원장 감사를 요구한다.
+
+[실행 322 결과](../research/results/rtm-autoresearch-322.json)에서 단위 지정 세 스코프는 모두 새 시점에서 활성화됐다. 새 입력 24건 중 22건을 맞혔고 2건을 보류했다. 비교군은 같은 두 계측을 읽고도 24건을 모두 보류했다. 새로운 원인을 근거로 두 범위에서 각각 한 번 실제 개입했다. 두 개입에서 각각 계측 누락과 값 불일치를 거절했다. 발급한 프로세스가 사라진 계측 계획을 거부했으며 두 번째 강제 종료 뒤 응답 48건과 여섯 원장을 확인했다. 실행 커밋은 `0cda43c118584769ef66ed9eaa446cd2135b3f03`이며 결과 SHA-256은 `8b74299c0609b1f305ca7e4a48afdfdc6d3f4b3c7bd81063d321d6b3fd5aa4f7`이다.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime"
+weights=research/models/rtm-persistent-sparse.safetensors
+python research/evaluations/rtm_temporal_decimal_instrument.py --checkpoint "$rtm_checkpoint" --weights "$weights"
+python research/evaluations/rtm_temporal_decimal_followup.py --checkpoint "$rtm_checkpoint" --weights "$weights"
+```
