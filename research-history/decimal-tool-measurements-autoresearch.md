@@ -60,3 +60,10 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/r
 정확한 소수 스코프가 활성화된 영속 서비스를 두 실제 도구에 연결한다. 실행 장치는 호출자가 볼 수 없는 소수 한계를 내부에서 넘기며 두 도구에서 각각 두 번 바꾼다. 모델은 짝수 정수 단위에 해당하는 소수 입력과 실제 개입 결과만 받는다. 변경 조사 중에는 홀수 단위의 새 입력을 보류하고, 새 시점에서 승인 범위 안의 질의 10건 중 최소 7건을 맞혀야 한다. 관측으로 구분할 수 없는 홀수 경계는 보류해야 한다. 근거가 모자라 한계를 확정할 수 없을 때 오류가 나면 실패로 기록한다.
 
 두 전송 단절에서 실행하지 못한 개입을 기록하지 않고 계획을 유지하는지, 이전 시점의 계획을 거부하는지 확인한다. 강제 종료 뒤 마지막 새 입력 20건과 두 범위 리비전을 다시 대조한다. 단계별 새 입력의 오분류 0건, 두 번씩의 시점 전환, 원장 감사 통과를 사전에 요구한다. 고객 데이터는 포함하지 않는다.
+
+[실행 317 결과](../research/results/rtm-autoresearch-317.json)에서 각 도구는 두 번씩 새 시점으로 전환했고, 시점별 새 소수 입력 10건 중 9건을 정확히 예측했다. 네 구간 모두 조사 중 요청과 불확실한 소수 경계 한 건을 보류했다. 전송 단절 뒤 기존 계획을 유지했고, 이전 시점의 계획은 거부했다. 강제 종료 뒤 전송별 마지막 10개 응답과 두 범위의 리비전 51이 일치했다. 숨은 한계는 시험 실행기가 도구 내부에서만 전달했다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/rtm_decimal_policy_shift.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```
