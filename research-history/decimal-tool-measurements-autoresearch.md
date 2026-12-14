@@ -107,3 +107,14 @@ python research/evaluations/rtm_temporal_decimal_followup.py --checkpoint "$rtm_
 ## 실행 324 · GB10 ARM64 배포 이미지에서 백업 인수
 
 320에서 확인한 런타임 커밋의 공식 Dockerfile로 GB10 ARM64 이미지에 배포한다. 이미지에 확인한 커밋을 표시하고 UID 10001, 읽기 전용 파일시스템, 권한 제거와 읽기 전용 모델 마운트를 검사한다. 실제 OpenAPI와 MCP에서 320의 비교를 다시 실행해 단위 지정 8/8, 비교군 보류 8/8, 오분류 0건을 요구한다. 원본 인스턴스를 강제 종료한 뒤 새 영속 볼륨으로 복사한 SQLite 백업을 시작한다. 양쪽 시작 각각 90초 이내, 16개 응답 일치, 계측 철회 뒤 보류, 네 원장 감사를 기준으로 둔다. 고객 환경에서의 성능 표본은 포함하지 않는다.
+
+[실행 324 결과](../research/results/rtm-autoresearch-324.json)에서 ARM64 비루트 컨테이너는 단위 지정 8/8과 비교군 보류 8/8을 재현했다. 첫 컨테이너는 3.79초, 강제 종료 뒤 별도 볼륨의 백업을 마운트한 새 컨테이너는 3.38초에 준비됐다. 이 복구 시간은 백업 복사 뒤 컨테이너 시작부터 잰 값이다. 응답 16건, 계측 철회에 따른 보류, 네 원장 감사를 확인했다. 실제 실행 커밋은 `4fb3b90793f0f13bab601c0375ee92ff325b64d1`, 결과 SHA-256은 `7b64cdf7249186fcff1513265ce0564f1747cb085dba6eff1ab2df0666532aaa`다.
+
+```sh
+release=fe3f3c60117ae43b910021aaa94e280cfe1d86aa
+# Build the image from the release commit in a checkout on ARM64.
+docker build --label "org.opencontainers.image.revision=$release" --tag rtm:typed-instruments -f deploy/rtm/Dockerfile .
+# Execute the harness from the evaluation commit with the same image.
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/rtm_typed_instrument_container.py \
+  --checkpoint "$rtm_checkpoint" --image rtm:typed-instruments --release-commit "$release"
+```
