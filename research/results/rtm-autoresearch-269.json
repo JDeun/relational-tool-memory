@@ -116,5 +116,6 @@
   },
   "outside_rejected": true,
   "legacy_metrics_preserved": true,
-  "source_commit": "a3838423cc6ef4bbe004c60d446d7b03a6fdf38a"
+  "source_commit": "a3838423cc6ef4bbe004c60d446d7b03a6fdf38a",
+  "independent_replay_commit": "0278b54120cf32dfe444255ac167da7646f2955b"
 }
