@@ -1,0 +1,12 @@
+{
+  "run": 255,
+  "source": "a17268ba1009dcb74ea7bbc825ee16cf97eb08e2",
+  "decision": "discard",
+  "public_completed_questions": 96,
+  "opt_in_model": "Gemma 4 12B IT",
+  "public_correct": {"en": 22, "es": 23, "ja": 22, "ko": 22},
+  "cold_chat_status": 503,
+  "terminal_condition": "The second schema service did not become ready within the fixture bound while the first run's conversation model was still resident.",
+  "mixed_tool_and_outage_full_result": null,
+  "note": "Public scores are reconstructed from per-language reports. The run did not emit a full release verdict or final latency statistics."
+}
