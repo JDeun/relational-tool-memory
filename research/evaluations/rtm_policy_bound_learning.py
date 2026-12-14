@@ -5,23 +5,30 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import secrets
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 
+from rtm_service.shadow import export
 from rtm_service.versioned_execution import execute_versioned
 from rtm_schema_optional_arguments import mcp, openapi, request_payload
 from rtm_schema_release import API, append, event, serve
+from rtm_schema_versioned_execution import VersionedCaptureTrial
 
 
 GRID = (0, 2, 3, 4, 6, 8, 9, 10, 12)
 HELD = (1, 5, 7, 11)
+REFERENCE = sha256(b"rtm/policy-change/neutral-comparator/1").hexdigest()
 
 
 class Arm:
-    def __init__(self, name, tool):
+    def __init__(self, name, tool, *, bound=False):
         self.name, self.tool = name, tool
         self.schema = tool[0]
         self.route = f"{API}/{name}"
         self.revision = 0
+        self.bound = bound
 
     def payload(self, amount):
         return request_payload(self.name, amount, 2, numeric=True)
@@ -29,9 +36,10 @@ class Arm:
     def manifest(self):
         return {"name": self.name, "schema": self.schema.document, "compound": False, "bounded_forecast": True,
                 "presence_paths": [self.tool[2]], "optional_integer_paths": [self.tool[2]],
+                **({"bind_policy_version": True} if self.bound else {}),
                 "points": [{"payload": self.payload(amount), "context": {}} for amount in GRID]}
 
-    def execute(self, writer, amount, identity):
+    def execute(self, writer, amount, identity, *, capture=None):
         hooks = self.tool[6]
         attempt = sha256(f"{self.name}/{identity}".encode()).hexdigest()
         query = {"payload": self.payload(amount), "context": {}, "schema_sha256": self.schema.digest}
@@ -40,25 +48,38 @@ class Arm:
             return {**hooks["snapshot"](), "measurements": {}}
 
         def forecast(body):
+            if capture is not None:
+                return capture.forecast(captured, body, reference_ppm=500_000)
             status, response = writer.request("POST", f"{self.route}/versioned-forecast", body)
             assert status == 200, (status, response)
             return response
 
-        result = execute_versioned(query, attempt, snapshot=snapshot, forecast=forecast,
-                                   execute=lambda body, version, key: hooks["execute"](body["payload"], version, key))
+        def dispatch(body, version, key):
+            if capture is not None:
+                capture.dispatch(captured, version, key)
+            return hooks["execute"](body["payload"], version, key)
+
+        captured = SimpleNamespace(name=self.name, writes=writer, reads=self.reader) if capture is not None else None
+        result = execute_versioned(query, attempt, snapshot=snapshot, forecast=forecast, execute=dispatch)
         assert result["status"] == "completed", result
+        if capture is not None:
+            capture.outcome(captured, result)
         return result
 
     def record(self, writer, result, point, kind, **details):
+        if self.bound:
+            details["policy_version"] = result["policy_version"]
         entry = event(self.schema, f"evidence-{self.revision}", self.revision, kind,
                       point=point, rejected=result["outcome"], **details)
         self.revision = append(writer, self.name, entry)["revision"]
+        return entry
 
     def learn(self, writer, epoch):
+        observations = []
         for point in (0, len(GRID)-1):
             observed = self.execute(writer, GRID[point], f"seed/{epoch}/{point}")
-            self.record(writer, observed, point, "observe")
-        probes = 0
+            observations.append(self.record(writer, observed, point, "observe"))
+        probes = []
         for index in range(len(GRID)):
             status, response = writer.request("GET", f"{self.route}/probe")
             assert status == 200 and response["revision"] == self.revision, response
@@ -67,13 +88,79 @@ class Arm:
                 break
             point = plan["point"]
             observed = self.execute(writer, GRID[point], f"probe/{epoch}/{index}")
-            self.record(writer, observed, point, "probe", plan_sha256=plan["plan_sha256"])
-            probes += 1
-        assert probes > 0
-        return probes
+            probes.append(self.record(writer, observed, point, "probe", plan_sha256=plan["plan_sha256"]))
+        assert probes
+        return observations, probes
 
-    def outcomes(self, writer, label):
-        return [self.execute(writer, amount, f"held/{label}/{amount}") for amount in HELD]
+    def outcomes(self, writer, label, *, capture=None):
+        return [self.execute(writer, amount, f"held/{label}/{amount}", capture=capture) for amount in HELD]
+
+    def activate(self, writer, version):
+        message = event(self.schema, f"policy-{self.revision}", self.revision, "policy_epoch", policy_version=version)
+        self.revision = append(writer, self.name, message)["revision"]
+        assert writer.request("POST", f"{self.route}/events", message) == (200, {"replayed": True, "revision": self.revision})
+
+    def query(self, amount):
+        return {"payload": self.payload(amount), "context": {}, "schema_sha256": self.schema.digest}
+
+    def snapshot_forecasts(self, writer, label, version):
+        forecasts = []
+        for amount in HELD:
+            body = {"attempt": sha256(f"{self.name}/snapshot/{label}/{amount}".encode()).hexdigest(),
+                    "policy_version": version, "forecast": self.query(amount)}
+            status, response = writer.request("POST", f"{self.route}/versioned-forecast", body)
+            assert status == 200 and response["revision"] == self.revision, (status, response)
+            forecasts.append(response.get("probability"))
+        return forecasts
+
+    def reject(self, writer, body, code):
+        status, response = writer.request("POST", f"{self.route}/events", body)
+        assert status == 409 and response["error"] == code, (status, response)
+
+    def evaluate_binding(self, reader, writer, capture):
+        self.reader = reader
+        prior = None
+        results = []
+        for epoch, capacity in enumerate((3, 8, 3)):
+            assert self.tool[3](capacity, False) == {"configured": True}
+            version = self.tool[6]["snapshot"]()["policy_version"]
+            before = None
+            if prior is not None:
+                past_version, old_observation, old_probe = prior
+                assert version != past_version
+                before = score(self.outcomes(writer, f"guarded-{epoch}", capture=capture))
+                assert before["predicted"] == 0, before
+            self.activate(writer, version)
+            assert self.snapshot_forecasts(writer, f"empty-{epoch}", version) == [None]*len(HELD)
+            if prior is not None:
+                stale = {**old_observation, "expected_revision": self.revision, "event_id": f"stale-{epoch}"}
+                self.reject(writer, stale, "evidence_policy_version_conflict")
+                self.reject(writer, event(self.schema, f"reuse-{epoch}", self.revision, "policy_epoch",
+                                          policy_version=past_version), "policy_version_reused")
+                probe = {**old_probe, "expected_revision": self.revision, "policy_version": version,
+                         "event_id": f"old-plan-{epoch}"}
+                self.reject(writer, probe, "stale_probe")
+                assert writer.request("POST", f"{self.route}/events", old_observation) == (
+                    200, {"replayed": True, "revision": old_observation["expected_revision"]+1})
+            observations, probes = self.learn(writer, epoch)
+            final = self.outcomes(writer, f"learned-{epoch}", capture=capture)
+            observed = score(final)
+            assert observed["predicted"] == len(HELD) and observed["wrong"] == 0, observed
+            if prior is not None:
+                assert self.snapshot_forecasts(writer, f"retired-{epoch}", past_version) == [None]*len(HELD)
+            plain = reader.request("POST", f"{self.route}/forecast", self.query(HELD[0]))
+            assert plain == (200, {"status": "abstained", "revision": self.revision}), plain
+            results.append({"capacity": capacity, "beforeActivation": before, "afterLearning": observed,
+                            "realInterventions": len(probes)})
+            prior = (version, observations[0], probes[0])
+        expected = self.snapshot_forecasts(writer, "before-amend", version)
+        for label, rejected in (("contradiction", 1), ("restored", 0)):
+            command = event(self.schema, label, self.revision, "correct", policy_version=version,
+                            target=prior[1]["event_id"], rejected=rejected)
+            self.revision = append(writer, self.name, command)["revision"]
+            changed = self.snapshot_forecasts(writer, label, version)
+            assert changed == ([None]*len(HELD) if rejected else expected), (label, changed, expected)
+        return {"epochs": results, "correctionRestored": True, "retiredEvidenceRejected": True}, (version, expected)
 
 
 def score(rows):
@@ -84,10 +171,10 @@ def score(rows):
             "versions": sorted({row["policy_version"] for row in rows})}
 
 
-def run(checkpoint, weights):
+def run(checkpoint, weights, release=None):
     with TemporaryDirectory(prefix="rtm-policy-bound-learning-") as temp, openapi(True) as http, mcp(True) as parcel:
         root = Path(temp)
-        arms = (Arm("openapi", http), Arm("mcp", parcel))
+        arms = (Arm("openapi", http, bound=release is not None), Arm("mcp", parcel, bound=release is not None))
         manifest = root / "scopes.json"
         manifest.write_text(json.dumps({"scopes": [arm.manifest() for arm in arms]}))
         reader, writer = secrets.token_hex(24), secrets.token_hex(24)
@@ -96,22 +183,57 @@ def run(checkpoint, weights):
         args = ("--checkpoint", checkpoint, "--memory-weights", weights, "--schema-manifest", manifest,
                 *(arg for arm in arms for arg in ("--versioned-execution-scope", arm.name)))
         results = {}
+        if release is not None:
+            return evaluate_bound(root, reader, writer, args, arms, release)
         with serve(root, args, root / "schema.sqlite", reader, writer, startup_timeout=180) as (_, _, client):
             for arm in arms:
                 assert arm.tool[3](3, False) == {"configured": True}
-                probes = arm.learn(client, "initial")
+                _, probes = arm.learn(client, "initial")
                 before = score(arm.outcomes(client, "before"))
                 assert before["predicted"] == len(HELD) and before["wrong"] == 0, before
                 assert arm.tool[3](8, False) == {"configured": True}
                 after = score(arm.outcomes(client, "after"))
                 assert before["versions"] != after["versions"] and after["wrong"] >= 2, (before, after)
-                results[arm.name] = {"initial": before, "afterPolicyChange": after, "initialProbes": probes}
+                results[arm.name] = {"initial": before, "afterPolicyChange": after, "initialProbes": len(probes)}
         return {"run": 398, "reproduced": True, "results": results, "approvedCustomerCases": 0}
+
+
+def evaluate_bound(root, reader, writer, args, arms, release):
+    database = root / "schema.sqlite"
+    capture = VersionedCaptureTrial(root, release, tuple(arm.name for arm in arms), external_reference=REFERENCE)
+    options = (*args, "--shadow-config", capture.config)
+    results, replay = {}, {}
+    with serve(root, options, database, reader, writer, startup_timeout=180) as (process, view, client):
+        for arm in arms:
+            results[arm.name], replay[arm.name] = arm.evaluate_binding(view, client, capture)
+        process.kill()
+        assert process.wait(timeout=20) < 0
+    with serve(root, options, database, reader, writer, startup_timeout=180) as (_, _, client):
+        for arm in arms:
+            version, expected = replay[arm.name]
+            assert arm.snapshot_forecasts(client, "after-restart", version) == expected
+    command = (sys.executable, "-m", "rtm_service", "audit-schema", "--db", database, *args)
+    audit = json.loads(subprocess.check_output(command, timeout=180))
+    assert audit == {arm.name: arm.revision for arm in arms}
+    path = root / "traces.jsonl"
+    recorded = export(root / "shadow.sqlite3", path)
+    with path.open() as stream:
+        header = json.loads(next(stream))
+        rows = [json.loads(line) for line in stream]
+    expected_count = len(arms) * len(HELD) * 5
+    assert recorded["cases"] == recorded["labeled"] == capture.trials == len(rows) == expected_count, recorded
+    assert sum(row["status"] == "abstained" for row in rows) == 2 * len(arms) * len(HELD)
+    assert all(row["reference_probability"] == .5 for row in rows)
+    return {"run": 399, "accepted": True, "results": results, "restartReplayed": len(arms)*len(HELD),
+            "ledgerAudit": audit, "capture": {"comparison": header["comparison"], "registered": len(rows),
+              "labeled": recorded["labeled"], "abstained": sum(row["status"] == "abstained" for row in rows)},
+            "approvedCustomerCases": 0}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
+    parser.add_argument("--bound-release")
     args = parser.parse_args()
-    print(json.dumps(run(args.checkpoint, args.weights), indent=2))
+    print(json.dumps(run(args.checkpoint, args.weights, args.bound_release), indent=2))

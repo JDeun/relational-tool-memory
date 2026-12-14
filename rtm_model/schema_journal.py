@@ -9,24 +9,29 @@ from threading import RLock
 
 from rtm_service.ledger import ServiceError, canonical
 from rtm_service.memory import identifier, require, shape, text
+from rtm_service.versioned_execution import valid_version
 
 from .schema_temporal import TemporalWorkflow, initial
 
 EVENTS = {"observe": ("point", "rejected"), "probe": ("point", "rejected", "plan_sha256"),
           "correct": ("target", "rejected"), "retract": ("target",),
           "measure": ("instrument", "values", "plan_sha256"), "unmeasure": ("instrument",),
-          "temporal_result": ("point", "rejected", "plan_sha256"), "temporal_reset": ()}
+          "temporal_result": ("point", "rejected", "plan_sha256"), "temporal_reset": (), "policy_epoch": ()}
 
 
 def validate_event(event):
     require(isinstance(event, dict) and isinstance(event.get("type"), str) and event["type"] in EVENTS,
             "Unknown schema evidence event type.")
-    optional = ("measurements",) if event["type"] == "temporal_result" and "measurements" in event else ()
+    measured = event["type"] == "temporal_result" and "measurements" in event
+    versioned = event["type"] == "policy_epoch" or "policy_version" in event
+    optional = (("measurements",) if measured else ()) + (("policy_version",) if versioned else ())
     shape(event, ("event_id", "expected_revision", "type", "schema_sha256", "source", *EVENTS[event["type"]], *optional))
     identifier(event["event_id"])
     text(event["source"])
     require(type(event["expected_revision"]) is int and 0 <= event["expected_revision"] < 2**63 - 1,
             "Invalid expected revision.")
+    if versioned:
+        require(valid_version(event["policy_version"]), "Expected an opaque tool policy version.")
     if "target" in event:
         identifier(event["target"])
     if "point" in event:
@@ -38,7 +43,7 @@ def validate_event(event):
     if event["type"] in ("measure", "temporal_result"):
         require(isinstance(event["plan_sha256"], str) and re.fullmatch("[a-f0-9]{64}", event["plan_sha256"]),
                 "Expected a SHA-256 plan identifier.")
-    if optional:
+    if measured:
         values = event["measurements"]
         require(isinstance(values, dict) and len(values) <= 8, "Expected read-only measurements at probe time.")
         for name, value in values.items():
@@ -67,6 +72,20 @@ def temporal_plan(workflow, revision):
     return {**plan, "plan_sha256": sha256(binding.encode()).hexdigest()}
 
 
+def initial_snapshot(memory):
+    snapshot = memory.snapshot()
+    if memory.temporal_probes is not None:
+        snapshot["temporal"] = initial()
+    if memory.bind_policy_version:
+        snapshot["policy_versions"] = []
+    return snapshot
+
+
+def may_forecast(temporal, policy, requested):
+    return (not policy or (requested is not None and requested == policy["policy_version"])) and (
+        temporal is None or temporal.active())
+
+
 class SchemaJournal:
     def __init__(self, ledger, cases, *, create=True):
         self.ledger = ledger
@@ -78,9 +97,7 @@ class SchemaJournal:
         for name, memory in self.templates.items():
             if memory.scope != name:
                 raise ValueError("Durable scope must match the registered memory name.")
-            snapshots[name] = memory.snapshot()
-            if memory.temporal_probes is not None:
-                snapshots[name]["temporal"] = initial()
+            snapshots[name] = initial_snapshot(memory)
         if create:
             self.ledger.create_snapshots(snapshots)
         elif any(self.ledger.initial(name) != snapshot for name, snapshot in snapshots.items()):
@@ -106,35 +123,37 @@ class SchemaJournal:
                 return cached
             memory = self.templates[name].replay(state)
             temporal = TemporalWorkflow(state["temporal"], memory) if "temporal" in state else None
-            view = (revision, memory, temporal)
+            versions = state["policy_versions"] if memory.bind_policy_version else None
+            policy = {} if versions is None else {"policy_version": versions[-1] if versions else None}
+            view = (revision, memory, temporal, policy)
             if cached is None or cached[0] < revision:
                 self._cache[name] = view
             return view
 
     def model_at(self, name):
-        revision, memory, _ = self._view(name)
+        revision, memory, _, _ = self._view(name)
         return revision, memory
 
-    def forecast(self, name, point, instruments=None):
-        revision, memory, temporal = self._view(name)
-        if temporal is not None and not temporal.active():
+    def forecast(self, name, point, instruments=None, *, policy_version=None):
+        revision, memory, temporal, policy = self._view(name)
+        if not may_forecast(temporal, policy, policy_version):
             return revision, None
         _, probability = memory.forecast_measurement(point, instruments)
         return revision, probability
 
-    def hypothesis_forecast(self, name, point, instruments, identity):
-        revision, memory, temporal = self._view(name)
+    def hypothesis_forecast(self, name, point, instruments, identity, *, policy_version=None):
+        revision, memory, temporal, policy = self._view(name)
         if memory.hypothesis_slots is None:
             raise ServiceError(404, "hypothesis_projection_unavailable", "This scope has no approved hypothesis prior.")
-        if temporal is not None and not temporal.active():
+        if not may_forecast(temporal, policy, policy_version):
             return revision, None
         result = memory.hypothesis_forecast(
             point, instruments, identity, lambda ids: self.ledger.receipt_sources(name, revision, ids))
         return revision, result
 
-    def paired_forecast(self, name, point, instruments, identity, *, fallback_only=False):
-        revision, memory, temporal = self._view(name)
-        if temporal is not None and not temporal.active():
+    def paired_forecast(self, name, point, instruments, identity, *, fallback_only=False, policy_version=None):
+        revision, memory, temporal, policy = self._view(name)
+        if not may_forecast(temporal, policy, policy_version):
             return revision, None, None
         _, reference = memory.forecast_measurement(point, instruments)
         if fallback_only and reference is not None:
@@ -144,27 +163,30 @@ class SchemaJournal:
         return revision, candidate, reference
 
     def plan(self, name):
-        revision, memory, temporal = self._view(name)
-        if temporal is not None and not temporal.active():
-            return {"revision": revision, "plan": None}
-        return {"revision": revision, "plan": planned(name, memory.snapshot(), revision, memory.plan())}
+        revision, memory, temporal, policy = self._view(name)
+        plan = None
+        if may_forecast(temporal, policy, policy.get("policy_version")):
+            plan = planned(name, memory.snapshot(), revision, memory.plan())
+        return {"revision": revision, "plan": plan, **policy}
 
     def temporal_plan(self, name):
-        revision, _, temporal = self._view(name)
+        revision, _, temporal, policy = self._view(name)
         if temporal is None:
             raise ServiceError(404, "temporal_unavailable", "This scope has no temporal workflow.")
         phase = temporal.state["phase"]
         if phase == "active" and not temporal.active():
             phase = "invalidated"
         return {"revision": revision, "epoch": temporal.state["epoch"], "phase": phase,
-                "plan": temporal_plan(temporal, revision)}
+                "plan": temporal_plan(temporal, revision), **policy}
 
     def measurement_plan(self, name):
-        revision, memory, temporal = self._view(name)
+        revision, memory, temporal, policy = self._view(name)
+        if policy and policy["policy_version"] is None:
+            return {"revision": revision, "plan": None, **policy}
         if temporal is not None and not temporal.active():
             memory = temporal.measurement_projection()
             if memory is None:
-                return {"revision": revision, "plan": None}
+                return {"revision": revision, "plan": None, **policy}
         candidates = memory.measurement_candidates()
         plan = None
         if candidates:
@@ -177,7 +199,7 @@ class SchemaJournal:
             decimal = memory.instrumentation.get("decimal_channels", {}).get(instrument)
             if decimal is not None:
                 plan["decimal"] = dict(decimal)
-        return {"revision": revision, "plan": plan}
+        return {"revision": revision, "plan": plan, **policy}
 
     def _measurement_ticket(self, state, revision, instrument):
         binding = canonical(["rtm/read-only-measurement/1", state["scope"], revision, state["schema_sha256"],
@@ -200,6 +222,21 @@ class SchemaJournal:
         memory = self.templates[name].replay(state)
         kind = event["type"]
         temporal = TemporalWorkflow(state["temporal"], memory) if "temporal" in state else None
+        versions = state["policy_versions"] if memory.bind_policy_version else None
+        requested = event.get("policy_version")
+        if versions is None:
+            if requested is not None:
+                raise ServiceError(409, "policy_binding_unavailable", "This scope does not bind evidence to a policy version.")
+        elif kind == "policy_epoch":
+            if requested in versions:
+                raise ServiceError(409, "policy_version_reused", "A recorded policy version cannot start another evidence epoch.")
+            versions.append(requested)
+            if temporal is not None:
+                state["temporal"] = initial(temporal.state["epoch"] + 1)
+            state.update(memory.fresh_projection([]).snapshot())
+            return
+        elif not versions or requested != versions[-1]:
+            raise ServiceError(409, "evidence_policy_version_conflict", "Evidence must match the active policy version.")
         working_measurement = temporal is not None and (
             (kind == "measure" and temporal.state["phase"] == "measuring")
             or (kind == "unmeasure" and temporal.state["phase"] in ("measuring", "refining")))
@@ -256,10 +293,5 @@ class SchemaJournal:
         state.update(memory.snapshot())
 
     def audit(self):
-        def initialize(state):
-            snapshot = self.templates[state["scope"]].replay(state).snapshot()
-            if "temporal_probe_points" in snapshot:
-                snapshot["temporal"] = initial()
-            return snapshot
-
-        return self.ledger.audit(self._apply, initialize=initialize)
+        return self.ledger.audit(self._apply,
+                                 initialize=lambda state: initial_snapshot(self.templates[state["scope"]].replay(state)))
