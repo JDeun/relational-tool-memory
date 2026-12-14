@@ -1,0 +1,11 @@
+{
+  "run": 49397826828,
+  "job": 152039120672,
+  "head": "661fb2828709eff00dc251da5978d6b7cb1e1351",
+  "inputSha256": "e4753ea57737a63ceb2a9df8a848bd05bd669cd1f1127a6ab6ec34e00c76af64",
+  "forecastTime": "2026-12-14T21:34:29Z",
+  "rtm": 563.9932510522054,
+  "direct": 564.0233644859813,
+  "recent": 595.5,
+  "supportedPhases": 86
+}
