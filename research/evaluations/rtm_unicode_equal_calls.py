@@ -17,6 +17,7 @@ from rtm_unicode_contrasts import POLICIES, contrasts, dimensions
 BUDGET = 4
 SEEDS = tuple(GRID.index(("a"*size, limit)) for size in (4, 7) for limit in (5, 9))
 WIDTHS = tuple(dimensions(text) for text, _ in GRID)
+INCLUSIVE_HYPOTHESES = tuple((i, False) for i in range(len(POLICIES)))
 
 
 class Provider:
@@ -87,16 +88,20 @@ def rtm_policy(reader, writer, scope, provider, held):
                     "interventions": choices}
 
 
-def vote(index, axes, readings):
-    return tuple(int(WIDTHS[index][axis] > readings[index]) for axis in axes)
+def exceeds(width, limit, exclude_equal):
+    return int(width > limit or (exclude_equal and width == limit))
 
 
-def consistent(readings, evidence):
-    return tuple(axis for axis in range(len(POLICIES))
-                 if all(vote(i, (axis,), readings)[0] == outcome for i, outcome in evidence.items()))
+def vote(index, rules, readings):
+    return tuple(exceeds(WIDTHS[index][axis], readings[index], exclusive) for axis, exclusive in rules)
 
 
-def best_point(readings, evidence, axes):
+def consistent(readings, evidence, hypotheses):
+    return tuple(rule for rule in hypotheses
+                 if all(vote(i, (rule,), readings)[0] == outcome for i, outcome in evidence.items()))
+
+
+def best_point(readings, evidence, rules):
     options = []
     eligible_settings = {readings[index] for index in evidence}
     for index, width in enumerate(WIDTHS):
@@ -104,42 +109,42 @@ def best_point(readings, evidence, axes):
             continue
         if not any(GRID[anchor][1] == GRID[index][1] and WIDTHS[anchor] != width for anchor in evidence):
             continue
-        ones = sum(vote(index, axes, readings))
-        if 0 < ones < len(axes):
-            options.append((max(ones, len(axes) - ones), index))
+        ones = sum(vote(index, rules, readings))
+        if 0 < ones < len(rules):
+            options.append((max(ones, len(rules) - ones), index))
     return min(options)[1] if options else None
 
 
-def direct_predictions(axes, held, limit):
+def direct_predictions(rules, held, limit):
     results = []
     for text in held:
         width = dimensions(text)
-        votes = {int(width[axis] > limit) for axis in axes}
+        votes = {exceeds(width[axis], limit, exclusive) for axis, exclusive in rules}
         results.append(votes.pop() if len(votes) == 1 else None)
     return results
 
 
-def control_policy(provider, held):
+def control_policy(provider, held, hypotheses=INCLUSIVE_HYPOTHESES):
     evidence = {point: provider.point(point) for point in SEEDS}
-    instrument, axes = None, ()
+    instrument, rules = None, ()
     channels = []
     for instrument in direct_ranking():
         readings = provider.channel(instrument)
         channels.append(instrument)
-        axes = consistent(readings, evidence)
-        if axes:
+        rules = consistent(readings, evidence, hypotheses)
+        if rules:
             break
     training_reads = provider.reads
     provider.at(7)
     limit = provider.read(instrument)
     trials, choices = [[None]*len(held)], []
     for _ in range(BUDGET):
-        point = best_point(readings, evidence, axes)
+        point = best_point(readings, evidence, rules)
         if point is not None:
             evidence[point] = provider.point(point)
             choices.append(point)
-            axes = consistent(readings, evidence)
-        trials.append(direct_predictions(axes, held, limit) if choices else trials[0])
+            rules = consistent(readings, evidence, hypotheses)
+        trials.append(direct_predictions(rules, held, limit) if choices else trials[0])
     return trials, {"instruments": channels, "trainingReads": training_reads,
                     "heldReads": provider.reads - training_reads, "configurationCalls": provider.configurations,
                     "interventions": choices}
@@ -156,6 +161,14 @@ def scores(predictions, outcomes):
     return results
 
 
+def report(predictions, cost, outcomes):
+    rows = scores(predictions, outcomes)
+    complete = next((step for step, row in enumerate(rows) if row["correct"] == len(outcomes)), None)
+    discovery_calls = None if complete is None else cost["trainingReads"] + complete
+    return {**cost, "byInterventionBudget": rows, "firstCompleteBudget": complete,
+            "trainingCallsAtComplete": discovery_calls}
+
+
 def evaluate(reader, writer, scope, tool, holdout):
     rtm, rtm_cost = rtm_policy(reader, writer, scope, Provider(tool), holdout)
     direct, direct_cost = control_policy(Provider(tool), holdout)
@@ -163,14 +176,8 @@ def evaluate(reader, writer, scope, tool, holdout):
     provider.at(7)
     outcomes = tuple(provider.invoke(text) for text in holdout)
 
-    def report(predictions, cost):
-        rows = scores(predictions, outcomes)
-        complete = next((step for step, row in enumerate(rows) if row["correct"] == len(outcomes)), None)
-        discovery_calls = None if complete is None else cost["trainingReads"] + complete
-        return {**cost, "byInterventionBudget": rows, "firstCompleteBudget": complete,
-                "trainingCallsAtComplete": discovery_calls}
-
-    return {"heldOut": len(outcomes), "rtm": report(rtm, rtm_cost), "direct": report(direct, direct_cost)}
+    return {"heldOut": len(outcomes), "rtm": report(rtm, rtm_cost, outcomes),
+            "direct": report(direct, direct_cost, outcomes)}
 
 
 def run(checkpoint, weights):

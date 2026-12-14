@@ -1,0 +1,357 @@
+{
+  "run": 415,
+  "accepted": false,
+  "trainingCallSavings": {
+    "utf8": -1,
+    "normalized": -1,
+    "utf16": -1,
+    "codepoint": -1
+  },
+  "scopes": {
+    "utf8": {
+      "heldOut": 40,
+      "rtm": {
+        "instruments": [
+          "limit"
+        ],
+        "trainingReads": 2,
+        "heldReads": 1,
+        "configurationCalls": 10,
+        "interventions": [
+          5,
+          13,
+          39
+        ],
+        "byInterventionBudget": [
+          {
+            "correct": 0,
+            "covered": 0,
+            "brier": 0.25
+          },
+          {
+            "correct": 24,
+            "covered": 24,
+            "brier": 0.10326495678581378
+          },
+          {
+            "correct": 29,
+            "covered": 29,
+            "brier": 0.07263188750729074
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.005239135094540082
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.005239135094540082
+          }
+        ],
+        "firstCompleteBudget": 3,
+        "trainingCallsAtComplete": 5
+      },
+      "direct": {
+        "instruments": [
+          "limit"
+        ],
+        "trainingReads": 2,
+        "heldReads": 1,
+        "configurationCalls": 9,
+        "interventions": [
+          13,
+          39
+        ],
+        "byInterventionBudget": [
+          {
+            "correct": 0,
+            "covered": 0,
+            "brier": 0.25
+          },
+          {
+            "correct": 29,
+            "covered": 29,
+            "brier": 0.06875
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.0
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.0
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.0
+          }
+        ],
+        "firstCompleteBudget": 2,
+        "trainingCallsAtComplete": 4
+      }
+    },
+    "normalized": {
+      "heldOut": 40,
+      "rtm": {
+        "instruments": [
+          "limit"
+        ],
+        "trainingReads": 2,
+        "heldReads": 1,
+        "configurationCalls": 10,
+        "interventions": [
+          5,
+          13,
+          39
+        ],
+        "byInterventionBudget": [
+          {
+            "correct": 0,
+            "covered": 0,
+            "brier": 0.25
+          },
+          {
+            "correct": 16,
+            "covered": 16,
+            "brier": 0.1520909818943895
+          },
+          {
+            "correct": 29,
+            "covered": 29,
+            "brier": 0.07244500177022963
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.005309217245938002
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.005309217245938002
+          }
+        ],
+        "firstCompleteBudget": 3,
+        "trainingCallsAtComplete": 5
+      },
+      "direct": {
+        "instruments": [
+          "limit"
+        ],
+        "trainingReads": 2,
+        "heldReads": 1,
+        "configurationCalls": 9,
+        "interventions": [
+          13,
+          39
+        ],
+        "byInterventionBudget": [
+          {
+            "correct": 0,
+            "covered": 0,
+            "brier": 0.25
+          },
+          {
+            "correct": 29,
+            "covered": 29,
+            "brier": 0.06875
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.0
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.0
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.0
+          }
+        ],
+        "firstCompleteBudget": 2,
+        "trainingCallsAtComplete": 4
+      }
+    },
+    "utf16": {
+      "heldOut": 40,
+      "rtm": {
+        "instruments": [
+          "limit"
+        ],
+        "trainingReads": 2,
+        "heldReads": 1,
+        "configurationCalls": 10,
+        "interventions": [
+          5,
+          13,
+          31
+        ],
+        "byInterventionBudget": [
+          {
+            "correct": 0,
+            "covered": 0,
+            "brier": 0.25
+          },
+          {
+            "correct": 16,
+            "covered": 16,
+            "brier": 0.1520909818943895
+          },
+          {
+            "correct": 31,
+            "covered": 31,
+            "brier": 0.060542184815810016
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.005402660114468564
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.005402660114468564
+          }
+        ],
+        "firstCompleteBudget": 3,
+        "trainingCallsAtComplete": 5
+      },
+      "direct": {
+        "instruments": [
+          "limit"
+        ],
+        "trainingReads": 2,
+        "heldReads": 1,
+        "configurationCalls": 9,
+        "interventions": [
+          13,
+          31
+        ],
+        "byInterventionBudget": [
+          {
+            "correct": 0,
+            "covered": 0,
+            "brier": 0.25
+          },
+          {
+            "correct": 31,
+            "covered": 31,
+            "brier": 0.05625
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.0
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.0
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.0
+          }
+        ],
+        "firstCompleteBudget": 2,
+        "trainingCallsAtComplete": 4
+      }
+    },
+    "codepoint": {
+      "heldOut": 40,
+      "rtm": {
+        "instruments": [
+          "limit"
+        ],
+        "trainingReads": 2,
+        "heldReads": 1,
+        "configurationCalls": 10,
+        "interventions": [
+          5,
+          13,
+          31
+        ],
+        "byInterventionBudget": [
+          {
+            "correct": 0,
+            "covered": 0,
+            "brier": 0.25
+          },
+          {
+            "correct": 24,
+            "covered": 24,
+            "brier": 0.10307807104875266
+          },
+          {
+            "correct": 31,
+            "covered": 31,
+            "brier": 0.06035529907874889
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.005426020831601204
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.005426020831601204
+          }
+        ],
+        "firstCompleteBudget": 3,
+        "trainingCallsAtComplete": 5
+      },
+      "direct": {
+        "instruments": [
+          "limit"
+        ],
+        "trainingReads": 2,
+        "heldReads": 1,
+        "configurationCalls": 9,
+        "interventions": [
+          13,
+          31
+        ],
+        "byInterventionBudget": [
+          {
+            "correct": 0,
+            "covered": 0,
+            "brier": 0.25
+          },
+          {
+            "correct": 31,
+            "covered": 31,
+            "brier": 0.05625
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.0
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.0
+          },
+          {
+            "correct": 40,
+            "covered": 40,
+            "brier": 0.0
+          }
+        ],
+        "firstCompleteBudget": 2,
+        "trainingCallsAtComplete": 4
+      }
+    }
+  },
+  "approvedCustomerCases": 0
+}
