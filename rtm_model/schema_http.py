@@ -17,7 +17,7 @@ from rtm_service.chat import grounded_history, history
 from rtm_service.decimal_json import contains_decimal
 from rtm_service.ledger import ServiceError
 from rtm_service.memory import identifier, shape, require
-from rtm_service.shadow import FALLBACK_COMPARISON
+from rtm_service.shadow import FALLBACK_COMPARISON, FALLBACK_COMPARISONS
 from rtm_service.versioned_execution import valid_attempt, valid_version
 
 from .decimal_measurement import DecimalMeasurementError
@@ -52,6 +52,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
             raise ValueError("Shadow capture requires approved schema scopes and distinct credentials.")
         if shadow.comparison and any(cases[name][1].hypothesis_slots is None for name in shadow.scopes):
             raise ValueError("Paired shadow capture requires a hypothesis prior in every capture scope.")
+        if shadow.versioned and not shadow.scopes <= versioned_scopes:
+            raise ValueError("A policy-version capture requires approved versioned execution scopes.")
     elif shadow_tokens:
         raise ValueError("Shadow credentials require capture storage.")
 
@@ -88,7 +90,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
             if comparison:
                 identity = request_identity(query["payload"], query["context"])
                 revision, candidate, reference = journal.paired_forecast(
-                    name, point, instruments, identity, fallback_only=comparison == FALLBACK_COMPARISON)
+                    name, point, instruments, identity, fallback_only=comparison in FALLBACK_COMPARISONS)
                 return {"revision": revision, "status": candidate["status"] if candidate is not None else "abstained",
                         "probability": candidate["probability"] if candidate is not None else None,
                         "reference_probability": reference}
@@ -115,6 +117,13 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         query = await body(request, exact_decimals=cases[name][0].accepts_decimals)
         return JSONResponse(await read_forecast(name, query, hypothesis=True))
 
+    def versioned_decision(attempt, policy_version, revision, status, probability):
+        decision = {"attempt": attempt, "policy_version": policy_version, "revision": revision,
+                    "status": "predicted" if status == "structural" else status}
+        if status != "abstained":
+            decision["probability"] = probability
+        return decision
+
     async def versioned_forecast(request):
         name = scope(request)
         if name not in versioned_scopes:
@@ -124,30 +133,28 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         require(valid_attempt(query["attempt"]) and valid_version(query["policy_version"]),
                 "Expected an attempt ID and an opaque tool policy version.")
         result = await read_forecast(name, query["forecast"], comparison=FALLBACK_COMPARISON)
-        status = "predicted" if result["status"] == "structural" else result["status"]
-        response = {"attempt": query["attempt"], "policy_version": query["policy_version"], "revision": result["revision"],
-                    "status": status}
-        if status != "abstained":
-            response["probability"] = result["probability"]
-        return JSONResponse(response)
+        return JSONResponse(versioned_decision(query["attempt"], query["policy_version"], result["revision"],
+                                                result["status"], result["probability"]))
 
     async def shadow_forecast(request):
         name = scope(request)
         exact = cases[name][0].accepts_decimals
         attempt = await body(request, exact_decimals=exact)
         event_id, recorded = await run_in_threadpool(lambda: shadow.reserve(name, attempt, exact_decimals=exact))
-        if recorded is not None:
-            return JSONResponse(recorded)
-        try:
-            result = await read_forecast(name, attempt["forecast"], comparison=shadow.comparison)
-        except ServiceError:
-            result = None
-        except BaseException:
+        if recorded is None:
+            try:
+                result = await read_forecast(name, attempt["forecast"], comparison=shadow.comparison)
+            except ServiceError:
+                result = None
+            except BaseException:
+                with CancelScope(shield=True):
+                    await run_in_threadpool(shadow.finish, event_id, None)
+                raise
             with CancelScope(shield=True):
-                await run_in_threadpool(shadow.finish, event_id, None)
-            raise
-        with CancelScope(shield=True):
-            recorded = await run_in_threadpool(shadow.finish, event_id, result)
+                recorded = await run_in_threadpool(shadow.finish, event_id, result)
+        if shadow.versioned and recorded["status"] != "error":
+            recorded["decision"] = versioned_decision(attempt["event"], attempt["policy_version"], recorded["revision"],
+                                                       recorded["pair"]["candidate_status"], recorded["probability"])
         return JSONResponse(recorded)
 
     async def shadow_outcome(request):

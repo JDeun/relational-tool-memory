@@ -25,7 +25,7 @@ from rtm_model.tool_schema import ToolSchema
 from rtm_service.__main__ import open_schema_journal
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
-from rtm_service.shadow import FALLBACK_COMPARISON, HYPOTHESIS_COMPARISON, ShadowCapture, export, stamp
+from rtm_service.shadow import FALLBACK_COMPARISON, HYPOTHESIS_COMPARISON, VERSIONED_COMPARISON, ShadowCapture, export, stamp
 from rtm_service.versioned_execution import ToolProtocolError, execute_versioned
 from rtm_service.workflow_summary import WorkflowContract
 
@@ -551,6 +551,53 @@ class ProspectiveCapture(TestCase):
             result = {"status": "structural", "revision": 5, "probability": .7, "reference_probability": .7}
             self.assertEqual(capture.finish(first, result)["pair"]["candidate_status"], "structural")
             self.assertEqual(capture.finish(second, {**result, "status": "tentative"})["status"], "error")
+
+    def test_versioned_execution_commits_only_the_expected_policy(self):
+        path = self.folder / "versioned.sqlite"
+        target = self.folder / "trace.jsonl"
+        meta = {**self.meta, "comparison": VERSIONED_COMPARISON, "scopes": ["approved", "other"]}
+        capture = ShadowCapture(path, meta, b"k" * 32)
+        version = "private-provider-state-1"
+        request = {"event": self.request["event"], "forecast": self.request["forecast"], "policy_version": version}
+        conflict = {**request, "event": "f" * 64}
+        unverified = {**request, "event": "d" * 64}
+        result = {"status": "tentative", "revision": 5, "probability": .7, "reference_probability": None}
+        with patch("rtm_service.shadow.now_utc", return_value=self.start):
+            for attempt in (request, conflict, unverified):
+                identifier, _ = capture.reserve("approved", attempt)
+                capture.finish(identifier, result)
+        report = {"event": request["event"], "outcome_at": stamp(self.start + timedelta(milliseconds=100)),
+                  "status": "completed", "outcome": 1, "policy_version": version}
+        capture = ShadowCapture(path, meta, b"k" * 32)
+        with patch("rtm_service.shadow.now_utc", return_value=self.start + timedelta(seconds=1)):
+            with self.assertRaisesRegex(ServiceError, "differs|disagrees"):
+                capture.outcome("approved", {**report, "policy_version": "other-policy"})
+            with self.assertRaisesRegex(ServiceError, "no recorded"):
+                capture.outcome("other", report)
+            with self.assertRaisesRegex(ServiceError, "must follow"):
+                capture.outcome("approved", {**report, "outcome_at": stamp(self.start)})
+            self.assertTrue(capture.outcome("approved", report))
+            self.assertFalse(capture.outcome("approved", report))
+            self.assertTrue(capture.reserve("approved", request)[1]["replayed"])
+            with self.assertRaisesRegex(ServiceError, "different forecast"):
+                capture.reserve("approved", {**request, "policy_version": "other-policy"})
+            changed = {"event": conflict["event"], "status": "policy_changed", "outcome_at": report["outcome_at"],
+                       "policy_version": "other-policy"}
+            self.assertTrue(capture.outcome("approved", changed))
+            with self.assertRaisesRegex(ServiceError, "differs"):
+                capture.outcome("approved", {**report, "event": conflict["event"]})
+            self.assertTrue(capture.outcome("approved", {"event": unverified["event"], "status": "unverified",
+                                                         "outcome_at": report["outcome_at"]}))
+            exported = export(path, target)
+        _, *rows = map(json.loads, target.read_bytes().splitlines())
+        entries = {row["execution"]["status"]: row for row in rows}
+        self.assertEqual((exported["cases"], exported["labeled"]), (3, 1))
+        self.assertEqual(len({row["execution"]["policy_version"] for row in rows}), 3)
+        completed = entries["completed"]["execution"]
+        self.assertEqual(completed["reported_version"], completed["policy_version"])
+        self.assertTrue(all(entries[status]["outcome"] is None for status in ("policy_changed", "unverified")))
+        self.assertNotIn(version.encode(), path.read_bytes())
+        self.assertNotIn(version.encode(), target.read_bytes())
 
 
 class CalibrationReader:

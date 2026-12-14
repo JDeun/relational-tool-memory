@@ -10,7 +10,8 @@ import subprocess
 
 from rtm_field_attestation import COHORT_SCHEMA, SCHEMA, admit
 from rtm_field_cohort import SCHEMA as REGISTER_SCHEMA
-from rtm_field_readiness import COMPARISON, FALLBACK_COMPARISON, PAIRED_STAMP, STAMP, sample_from
+from rtm_field_readiness import (COMPARISON, FALLBACK_COMPARISON, PAIRED_STAMP, STAMP, VERSIONED_COMPARISON,
+                                 evaluate, sample_from)
 from rtm_field_readiness_fixture import POLICY, fixture
 from rtm_field_trace_join import pseudonym
 
@@ -54,24 +55,36 @@ def signatures_for(capture, statements):
                       text=True, cwd=Path(__file__).resolve().parents[2], timeout=10))
 
 
-def paired_review(now):
+def paired_review(now, comparison=COMPARISON):
     key = b"t" * 32
     binding = {"capture": "e"*64, "release_commit": "a"*40, "source_kind": "fixture",
-               "reference_sha256": "c"*64, "comparison": COMPARISON}
+               "reference_sha256": "c"*64, "comparison": comparison}
     registered, pairs = [], []
-    for index, sample in enumerate(fixture()):
-        scope, event = f"scope-{index // 12}", digest(f"pair-{index}".encode())
+    cases = fixture()
+    if comparison == VERSIONED_COMPARISON:
+        cases += cases[:2]
+    for index, sample in enumerate(cases):
+        scope, event = f"scope-{index % 2}", digest(f"pair-{index}".encode())
         registered.append({"scope": scope, "event": event, "eligible_at": sample["prediction_at"]})
         pairs.append({**sample, "event": pseudonym(key, binding["capture"], "event", scope, event),
                       "scope": pseudonym(key, binding["capture"], "scope", scope), "reference_probability": None,
                       "pair": {"candidate_status": "tentative", "reference_status": "abstained", "revision": 7}})
+        if comparison == VERSIONED_COMPARISON:
+            version = digest(f"version-{index}".encode())
+            execution = {"status": "completed", "policy_version": version, "reported_version": version,
+                         "reported_at": sample["outcome_at"]}
+            if index >= 24:
+                execution["status"] = "policy_changed" if index == 24 else "unverified"
+                execution["reported_version"] = ("a" * 64) if index == 24 else None
+                pairs[-1].update(outcome=None, outcome_at=None)
+            pairs[-1]["execution"] = execution
     header = {"schema": PAIRED_STAMP, "source_kind": binding["source_kind"], "release_commit": binding["release_commit"],
-              "comparison": COMPARISON}
+              "comparison": comparison}
     traces = encoding((header, *pairs))
     register_header = {"schema": REGISTER_SCHEMA, **binding}
     roster = encoding((register_header, *registered))
     altered = encoding(({field: value for field, value in register_header.items() if field != "comparison"}, *registered))
-    capture = {**binding, "tracesSha256": digest(traces), "cases": len(pairs), "labeled": len(pairs)}
+    capture = {**binding, "tracesSha256": digest(traces), "cases": len(pairs), "labeled": 24}
     policy = dump(POLICY)
     trust = {field: value for field, value in binding.items() if field != "source_kind"}
     trust["policy_sha256"] = digest(policy)
@@ -89,7 +102,7 @@ def paired_review(now):
                      pseudonym_key=key if register is not None else None)
 
     valid = attempt(statement, "main", trust, roster)
-    assert valid["comparison"] == COMPARISON and valid["enrolled"] == 24
+    assert valid["comparison"] == comparison and valid["enrolled"] == len(pairs)
     assert valid["cohortVerified"] and valid["passedMetricGates"] and not valid["passedAttestedFieldGate"]
     negative = {"unsigned_register": (unsigned_cohort, "no_cohort", trust, None),
                 "missing_comparison_in_register": (wrong_register, "changed", trust, altered),
@@ -100,7 +113,7 @@ def paired_review(now):
         except ValueError:
             continue
         raise AssertionError(f"Unexpectedly accepted {name}.")
-    sample = pairs[0]
+    sample = {field: value for field, value in pairs[0].items() if field != "execution"}
     reference = {**sample, "reference_probability": sample["rtm_probability"],
                  "pair": {**sample["pair"], "candidate_status": "structural", "reference_status": "predicted"}}
     sample_from(reference, comparison=FALLBACK_COMPARISON)
@@ -110,7 +123,20 @@ def paired_review(now):
         pass
     else:
         raise AssertionError("Fallback accepted an overwritten structural forecast.")
-    return {"labeled": valid["cases"], "signedCohortVerified": valid["cohortVerified"], "rejected": list(negative)}
+    report = {"labeled": capture["labeled"], "signedCohortVerified": valid["cohortVerified"], "rejected": list(negative)}
+    if comparison == VERSIONED_COMPARISON:
+        evidence = evaluate(BytesIO(traces), POLICY)
+        assert evidence["executionResponses"] == {"completed": 24, "policy_changed": 1, "unverified": 1}
+        assert evidence["rates"]["errors"] == 1 / 26
+        altered = {**pairs[0], "execution": {**pairs[0]["execution"], "reported_version": "a"*64}}
+        try:
+            sample_from(altered, comparison=comparison)
+        except ValueError:
+            report["wrongExecutedVersionRejected"] = True
+        else:
+            raise AssertionError("A labeled policy-version mismatch was accepted.")
+        report["executions"] = evidence["executionResponses"]
+    return report
 
 
 def main():
@@ -166,7 +192,7 @@ def main():
     print(json.dumps({"run": 275, "decision": "keep", "verified_independent_receipts": valid["signedReviewVerified"],
                       "healthy_fixture_passed_metrics": valid["passedMetricGates"], "approved_customer_cases": 0,
                       "signed_bad_metrics_rejected": not poor["passedAttestedFieldGate"], "rejected_cases": list(failures),
-                      "pairedComparison": paired_review(now)},
+                      "pairedComparison": paired_review(now), "versionedComparison": paired_review(now, VERSIONED_COMPARISON)},
                      indent=2))
 
 

@@ -1,0 +1,48 @@
+{
+  "run": 371,
+  "scopes": {
+    "http": {
+      "completed": 37,
+      "accurateLearnedFills": 10,
+      "conflictsBeforeExecution": 6,
+      "restoredPolicyConflicts": 3,
+      "ambiguousReplyReplayedExactlyOnce": true,
+      "readerDenied": true,
+      "unapprovedScopeDenied": true,
+      "originalRevisionPreserved": 13
+    },
+    "mcp": {
+      "completed": 37,
+      "accurateLearnedFills": 10,
+      "conflictsBeforeExecution": 6,
+      "restoredPolicyConflicts": 3,
+      "ambiguousReplyReplayedExactlyOnce": true,
+      "readerDenied": true,
+      "unapprovedScopeDenied": true,
+      "originalRevisionPreserved": 13
+    }
+  },
+  "approvedCustomerCases": 0,
+  "capture": {
+    "executionResponses": {
+      "completed": 74,
+      "policy_changed": 12,
+      "unverified": 2
+    },
+    "registered": 88,
+    "labeled": 74,
+    "rates": {
+      "labels": 0.8409090909090909,
+      "forecasts": 0.9772727272727273,
+      "errors": 0.022727272727272728
+    },
+    "pooledBrier": {
+      "rtm": 0.004283421903539148,
+      "reference": 0.07185098946871021
+    },
+    "signedVerified": true,
+    "cohortVerified": true,
+    "fieldEligible": false
+  },
+  "seconds": 21.39497002866119
+}

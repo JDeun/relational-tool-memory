@@ -16,7 +16,9 @@ STAMP = "rtm/paired-field-traces/1"
 PAIRED_STAMP = "rtm/paired-field-traces/2"
 COMPARISON = "hypothesis-vs-structural/1"
 FALLBACK_COMPARISON = "structural-with-hypothesis-on-abstention/1"
-COMPARISONS = (COMPARISON, FALLBACK_COMPARISON)
+VERSIONED_COMPARISON = "policy-version-fallback/1"
+FALLBACK_COMPARISONS = (FALLBACK_COMPARISON, VERSIONED_COMPARISON)
+COMPARISONS = (COMPARISON, *FALLBACK_COMPARISONS)
 CAPTURE_FIELDS = ("capture", "release_commit", "source_kind", "reference_sha256", "tracesSha256", "cases", "labeled")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 SHA1 = re.compile(r"[0-9a-f]{40}\Z")
@@ -91,7 +93,11 @@ def header_from(header):
 def sample_from(sample, *, comparison=None):
     fields = ("event", "scope", "prediction_at", "outcome_at", "outcome", "status",
               "rtm_probability", "reference_probability", "elapsed_ms")
-    exact(sample, (*fields, "pair") if comparison else fields)
+    if comparison:
+        fields = (*fields, "pair")
+    if comparison == VERSIONED_COMPARISON:
+        fields = (*fields, "execution")
+    exact(sample, fields)
     for key in ("event", "scope"):
         require(isinstance(sample[key], str) and SHA256.fullmatch(sample[key]), f"Expected a pseudonymous {key} identifier.")
     require(number(sample["elapsed_ms"]), "Expected nonnegative response milliseconds.")
@@ -104,7 +110,7 @@ def sample_from(sample, *, comparison=None):
         pair = sample["pair"]
         exact(pair, ("candidate_status", "reference_status", "revision"))
         candidate_status = {"predicted": ("certified", "tentative"), "abstained": ("abstained",), "error": ("error",)}
-        if comparison == FALLBACK_COMPARISON:
+        if comparison in FALLBACK_COMPARISONS:
             candidate_status["predicted"] += ("structural",)
             require((reference is None and pair["candidate_status"] != "structural")
                     or (pair["candidate_status"] == "structural" and forecast == reference),
@@ -127,7 +133,30 @@ def sample_from(sample, *, comparison=None):
     else:
         require(type(outcome) is int and outcome in (0, 1), "Expected a binary outcome.")
         require(started < time_utc(sample["outcome_at"]), "A forecast must precede the measured outcome.")
+    if comparison == VERSIONED_COMPARISON:
+        execution = sample["execution"]
+        exact(execution, ("status", "policy_version", "reported_version", "reported_at"))
+        state, version, reported = execution["status"], execution["policy_version"], execution["reported_version"]
+        require(isinstance(version, str) and SHA256.fullmatch(version), "Invalid expected tool policy pseudonym.")
+        require(state in ("pending", "completed", "policy_changed", "unverified"), "Unknown execution evidence state.")
+        if state == "pending":
+            require(execution["reported_at"] is None, "A pending execution cannot have a reporting time.")
+        else:
+            require(started < time_utc(execution["reported_at"]), "Execution evidence must follow the forecast.")
+        if state == "completed":
+            require(reported == version and outcome is not None and sample["outcome_at"] == execution["reported_at"],
+                    "A completed outcome must match the prediction policy version.")
+        elif state == "policy_changed":
+            require(isinstance(reported, str) and SHA256.fullmatch(reported) and reported != version and outcome is None,
+                    "A policy conflict must have a different reported version and no outcome.")
+        else:
+            require(reported is None and outcome is None, "An unconfirmed execution cannot have a measured outcome.")
     return started
+
+
+def operational_status(sample):
+    execution = sample.get("execution")
+    return "error" if execution and execution["status"] in ("pending", "unverified") else sample["status"]
 
 
 @dataclass
@@ -163,7 +192,7 @@ class Window(Scope):
 
     def add(self, sample):
         super().add(sample)
-        self.responses[sample["status"]] += 1
+        self.responses[operational_status(sample)] += 1
         self.milliseconds.append(sample["elapsed_ms"])
 
     def meets_sla(self, policy):
@@ -199,7 +228,7 @@ def evaluate(handle, policy):
 
     header = header_from(read(handle.readline()))
     scopes, counts, seen, latencies = defaultdict(Scope), Counter(), set(), []
-    pair_counts, reference_counts = Counter(), Counter()
+    pair_counts, reference_counts, executions = Counter(), Counter(), Counter()
     comparison = header.get("comparison")
     window_gate = policy.get(WINDOW)
     windows = defaultdict(Window)
@@ -218,10 +247,12 @@ def evaluate(handle, policy):
         except ValueError as exc:
             raise ValueError(f"Trace line {line_number}: {exc}") from None
         seen.add(sample["event"])
-        counts[sample["status"]] += 1
+        counts[operational_status(sample)] += 1
         if comparison:
             pair_counts[sample["pair"]["candidate_status"]] += 1
             reference_counts[sample["pair"]["reference_status"]] += 1
+        if comparison == VERSIONED_COMPARISON:
+            executions[sample["execution"]["status"]] += 1
         scopes[sample["scope"]].add(sample)
         latencies.append(sample["elapsed_ms"])
         earliest = instant if earliest is None else min(instant, earliest)
@@ -253,6 +284,8 @@ def evaluate(handle, policy):
     if comparison:
         evidence.update(comparison=header["comparison"], candidateResponses=dict(pair_counts),
                         referenceResponses=dict(reference_counts))
+    if comparison == VERSIONED_COMPARISON:
+        evidence["executionResponses"] = dict(executions)
     if window_gate is not None:
         by_window, summary = window_evidence(windows, window_gate, policy)
         gates.update(by_window)
