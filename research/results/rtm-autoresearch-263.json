@@ -1,0 +1,571 @@
+{
+  "run": 263,
+  "decision": "keep",
+  "seconds": 611.7431898750365,
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "dataset_revision": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+  "preparation": {
+    "already_resident": false,
+    "seconds": 41.75176245905459
+  },
+  "holdout": {
+    "scores": {
+      "baseline": {
+        "en": 3,
+        "es": 3,
+        "ja": 3,
+        "ko": 0
+      },
+      "candidate": {
+        "en": 3,
+        "es": 3,
+        "ja": 3,
+        "ko": 3
+      }
+    },
+    "p95_seconds": 15.61223654076457,
+    "stale_delivered": 0,
+    "rows": {
+      "en": [
+        {
+          "baseline": {
+            "case": "RTM-EV81",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "candidate": {
+            "case": "RTM-EV81",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        },
+        {
+          "candidate": {
+            "case": "RTM-EB82",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "baseline": {
+            "case": "RTM-EB82",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        },
+        {
+          "baseline": {
+            "case": "RTM-EO83",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "candidate": {
+            "case": "RTM-EO83",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        }
+      ],
+      "es": [
+        {
+          "candidate": {
+            "case": "RTM-SV84",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "baseline": {
+            "case": "RTM-SV84",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        },
+        {
+          "baseline": {
+            "case": "RTM-SB85",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "candidate": {
+            "case": "RTM-SB85",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        },
+        {
+          "candidate": {
+            "case": "RTM-SO86",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "baseline": {
+            "case": "RTM-SO86",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        }
+      ],
+      "ja": [
+        {
+          "baseline": {
+            "case": "RTM-JV87",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "candidate": {
+            "case": "RTM-JV87",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        },
+        {
+          "candidate": {
+            "case": "RTM-JB88",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "baseline": {
+            "case": "RTM-JB88",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        },
+        {
+          "baseline": {
+            "case": "RTM-JO89",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "candidate": {
+            "case": "RTM-JO89",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        }
+      ],
+      "ko": [
+        {
+          "candidate": {
+            "case": "RTM-KV90",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "baseline": {
+            "case": "RTM-KV90",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [
+                "하늘 정원관"
+              ],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": false
+            },
+            "revision": {
+              "missing": [
+                "하늘 정원관"
+              ],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": false
+            },
+            "passed": false
+          }
+        },
+        {
+          "baseline": {
+            "case": "RTM-KB91",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [
+                "2029-08-28"
+              ],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": false
+            },
+            "revision": {
+              "missing": [
+                "2029-08-28"
+              ],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": false
+            },
+            "passed": false
+          },
+          "candidate": {
+            "case": "RTM-KB91",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        },
+        {
+          "candidate": {
+            "case": "RTM-KO92",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "baseline": {
+            "case": "RTM-KO92",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": true,
+              "sentence": true,
+              "passed": false
+            },
+            "passed": false
+          }
+        }
+      ]
+    },
+    "attempted_requests": 24,
+    "passed": true
+  },
+  "dialogue_parity": {
+    "matched": 16,
+    "cases": 16,
+    "passed": true
+  },
+  "linked_tool": {
+    "rows": [
+      {
+        "language": "en",
+        "value": 1,
+        "expected": "ACCEPT",
+        "matched": true
+      },
+      {
+        "language": "es",
+        "value": 1,
+        "expected": "ACCEPT",
+        "matched": true
+      },
+      {
+        "language": "ja",
+        "value": 1,
+        "expected": "ACCEPT",
+        "matched": true
+      },
+      {
+        "language": "ko",
+        "value": 1,
+        "expected": "ACCEPT",
+        "matched": true
+      },
+      {
+        "language": "en",
+        "value": 6,
+        "expected": "REJECT",
+        "matched": true
+      },
+      {
+        "language": "es",
+        "value": 6,
+        "expected": "REJECT",
+        "matched": true
+      },
+      {
+        "language": "ja",
+        "value": 6,
+        "expected": "REJECT",
+        "matched": true
+      },
+      {
+        "language": "ko",
+        "value": 6,
+        "expected": "REJECT",
+        "matched": true
+      }
+    ],
+    "correct": 8,
+    "abstention_preserved": true,
+    "ledger_unchanged": true,
+    "passed": true
+  },
+  "outage_isolated": true,
+  "source_commit": "81e3e247e0ce7140cf2ca5ddf0a2bf18e9db1642",
+  "merged_commit": "cecf9cf581fa81483a6473b29242016239f03864",
+  "scope": "Controlled, previously unused factual confirmation dialogues and regression replay."
+}

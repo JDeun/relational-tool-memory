@@ -69,6 +69,10 @@ Mac에서 고정 Gemma 모델로 공개 Belebele 문항 96개를 평가했습니
 
 후속 12건에서 사실 보존 지시를 넣어 정답이 9건에서 10건으로 늘었습니다. 한국어는 1/3에 그쳐 제품에는 적용하지 않았습니다. [새 문항 비교 258](../research/results/rtm-autoresearch-258.json)
 
+사용자가 제공한 사실로 안내 문장을 쓰거나 고칠 때는 같은 읽기 토큰으로 `POST /v2/chat/verified-summary`를 호출할 수 있습니다. 요청은 `messages`만 받습니다. 모델이 초안에 명시한 현재값과 폐기값이 실제 사용자 메시지에 있었는지 확인하고, 현재값은 답변에 남고 폐기값은 제거됐을 때 문장을 반환합니다. 이 검사를 통과하지 못하면 `status: "abstained"`와 `content: null`을 반환합니다. 검사 범위는 모델이 선택한 문자열입니다. 사용자의 의도에 맞는 사실을 빠짐없이 골랐는지는 별도의 대화 평가에서 채점합니다. [응답 검증 코드](../rtm_service/verified_summary.py)
+
+사전 등록한 새 확인 대화 12개에서 기본 대화는 9/12개, 새 경로는 12/12개를 두 턴 모두 통과했습니다. 한국어는 0/3에서 3/3으로 개선됐고, 정정 후 이전 값이 남은 답변은 0건이었습니다. 새 경로의 p95는 15.61초였습니다. 기본 대화의 공개 독해 답 16/16개가 기존 결과와 일치했고, 실제 SQLite 예측을 연결한 답 8/8건과 대화 백엔드 장애 격리를 확인했습니다. [새 문항과 회귀 평가 263](../research/results/rtm-autoresearch-263.json)
+
 재현에는 256의 고정 모델과 다이제스트, Qwen 체크포인트, 학습한 기억 가중치를 사용합니다. Belebele 원본의 `data/` 폴더에서 `eng_Latn.jsonl`, `spa_Latn.jsonl`, `jpn_Jpan.jsonl`, `kor_Hang.jsonl`을 받으면 평가기가 해시를 확인합니다. [고정 리비전의 Belebele 데이터](https://huggingface.co/datasets/facebook/belebele/tree/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data) · [고정 모델과 다이제스트](../research/results/rtm-autoresearch-256.json)
 
 ```sh
@@ -78,6 +82,9 @@ python research/evaluations/rtm_grounded_conversations.py --prepared \
   --weights research/models/rtm-persistent-sparse.safetensors
 python research/evaluations/rtm_conversation_revisions.py \
   --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+python research/evaluations/rtm_verified_summary_holdout.py \
+  --dataset "$belebele_directory" --checkpoint "$rtm_checkpoint" \
+  --weights research/models/rtm-persistent-sparse.safetensors
 ```
 
 ## 복구와 운영 기준
