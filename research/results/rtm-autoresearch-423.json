@@ -1,0 +1,23 @@
+{
+  "run": 423,
+  "reproduced": true,
+  "cases": [
+    {
+      "language": "en",
+      "wrongValueAccepted": true
+    },
+    {
+      "language": "es",
+      "wrongValueAccepted": true
+    },
+    {
+      "language": "ja",
+      "wrongValueAccepted": true
+    },
+    {
+      "language": "ko",
+      "wrongValueAccepted": true
+    }
+  ],
+  "approvedCustomerCases": 0
+}
