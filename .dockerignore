@@ -1,11 +1,14 @@
 **
 !rtm_service/
 !rtm_service/*.py
+!rtm_model/
+!rtm_model/*.py
 !research/
 !research/runtime/
 !research/runtime/*.py
 !research/models/
 !research/models/addressed.pt
+!research/models/rtm-persistent-sparse.safetensors
 !research/results/
 !research/results/rtm-autoresearch-145.json
 !research/results/rtm-autoresearch-182.json
@@ -20,3 +23,4 @@
 !deploy/rtm/
 !deploy/rtm/Dockerfile
 !deploy/rtm/requirements.lock
+!deploy/rtm/schema-requirements.lock

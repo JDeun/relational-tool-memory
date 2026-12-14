@@ -1,0 +1,150 @@
+{
+  "run": 225,
+  "fresh": {
+    "run": 225,
+    "seconds": 37.63562245853245,
+    "evidenceSha256": "5744657a8d7762f858375269e0fb8bdb223be349e070e78ce9eb1bec422a3858",
+    "captured": 11,
+    "heldout": 11,
+    "uniqueCommits": 8,
+    "maeSeconds": {
+      "rtm": 39.961746648589525,
+      "direct": 39.96304163126593,
+      "recent": 107.5
+    },
+    "excludedAtCollection": {
+      "unavailableProbe": 2,
+      "outsideTimeWindow": 2
+    },
+    "abstentions": [],
+    "forecasts": [
+      {
+        "run": 48766211342,
+        "job": 149918464253,
+        "head": "1258cd5a8596146e4e3c753fb01bd7ce775905f3",
+        "event": "push",
+        "rtm": 669.9220011577953,
+        "direct": 669.9392523364486,
+        "recent": 595.5,
+        "actual": 723
+      },
+      {
+        "run": 48769321413,
+        "job": 149929074488,
+        "head": "797f2a97c7c019dfdea957608e85a6ca700f6666",
+        "event": "push",
+        "rtm": 686.8782182139483,
+        "direct": 686.9018691588785,
+        "recent": 595.5,
+        "actual": 736
+      },
+      {
+        "run": 48769365121,
+        "job": 149929227700,
+        "head": "797f2a97c7c019dfdea957608e85a6ca700f6666",
+        "event": "pull_request",
+        "rtm": 717.491394817595,
+        "direct": 717.5280373831775,
+        "recent": 595.5,
+        "actual": 681
+      },
+      {
+        "run": 48771232890,
+        "job": 149935599441,
+        "head": "9d05ad34df5de1548bc22fc2c247c45cd39cf1d8",
+        "event": "push",
+        "rtm": 696.7822430760793,
+        "direct": 696.7897196261681,
+        "recent": 595.5,
+        "actual": 737
+      },
+      {
+        "run": 48777854643,
+        "job": 149958284135,
+        "head": "098e1dbc2745c7d546147b69563760f05564d42a",
+        "event": "push",
+        "rtm": 596.4923394498248,
+        "direct": 596.5,
+        "recent": 595.5,
+        "actual": 529
+      },
+      {
+        "run": 48777880901,
+        "job": 149958372846,
+        "head": "098e1dbc2745c7d546147b69563760f05564d42a",
+        "event": "pull_request",
+        "rtm": 709.6539876384143,
+        "direct": 709.6775700934579,
+        "recent": 595.5,
+        "actual": 767
+      },
+      {
+        "run": 48779968125,
+        "job": 149965525226,
+        "head": "ef7cfc804f6b7608c6b75490583479d6fc46a150",
+        "event": "push",
+        "rtm": 662.9624325888913,
+        "direct": 662.9766355140187,
+        "recent": 595.5,
+        "actual": 629
+      },
+      {
+        "run": 49208096310,
+        "job": 151381135749,
+        "head": "e92ce2d8c592ddb02cb64db52c45c1ad92e92a6b",
+        "event": "push",
+        "rtm": 661.2214740562445,
+        "direct": 661.2383177570093,
+        "recent": 595.5,
+        "actual": 650
+      },
+      {
+        "run": 49208482187,
+        "job": 151382366427,
+        "head": "31a0366cf34e4bcf7fa28545141e6ea7dfac3696",
+        "event": "push",
+        "rtm": 507.4543758743976,
+        "direct": 507.4719626168224,
+        "recent": 595.5,
+        "actual": 464
+      },
+      {
+        "run": 49208520865,
+        "job": 151382488524,
+        "head": "31a0366cf34e4bcf7fa28545141e6ea7dfac3696",
+        "event": "pull_request",
+        "rtm": 698.9229152593259,
+        "direct": 698.9392523364486,
+        "recent": 595.5,
+        "actual": 669
+      },
+      {
+        "run": 49209014653,
+        "job": 151384067841,
+        "head": "7cbe785fba95736fe578dffeafb9b3d6aa7dfe19",
+        "event": "push",
+        "rtm": 734.7292688255571,
+        "direct": 734.7523364485982,
+        "recent": 595.5,
+        "actual": 752
+      }
+    ],
+    "decision": "discard"
+  },
+  "priorJobs": 6,
+  "jobs": 17,
+  "uniqueCommits": 12,
+  "maeSeconds": {
+    "rtm": 33.254207067360284,
+    "direct": 33.25590984057174,
+    "recent": 88.79411764705883
+  },
+  "commitWeightedMaeSeconds": {
+    "rtm": 32.026645817248976,
+    "direct": 32.026869158878505,
+    "recent": 90.25
+  },
+  "decision": "keep",
+  "source": "b959bfa3aea7a30cd79ac1273b771f8fc982d7fe",
+  "device": "darwin-arm64-cpu"
+}

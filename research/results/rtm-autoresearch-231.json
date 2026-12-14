@@ -1,0 +1,12 @@
+{
+  "run": 231,
+  "source": "e6875b981e1e50aa4b621067ca46a46d23931715",
+  "device": "linux-arm64",
+  "decision": "discard",
+  "readOnlyCheckpoint": true,
+  "reachedFirstService": true,
+  "recoveryReadyWithin90Seconds": false,
+  "phase": "application startup after reloading the staged model",
+  "candidate": "local read-only checkpoint volume without changing model startup",
+  "containerImage": "sha256:a61dea3f1237bfb01f62637dfab6a1d09fbfa079937b896ff12934b9f8cffdcd"
+}

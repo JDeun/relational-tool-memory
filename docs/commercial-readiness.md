@@ -1,0 +1,94 @@
+# RTM 배포 후보와 운영 검증
+
+배포 후보는 승인된 입력 범위에서 도구 결과를 예측하는 단일 노드 서비스입니다. 학습형 관계 기억과 도구 결과 예측을 [원래 구상](concept-freeze-v0.3.md)에 맞춰 유지합니다. 새 스키마 경로는 실제 실행 결과를 영속 저널에 저장하고, 증거가 달라지면 검증된 관계와 모델 내부 판독 상태를 다시 구성합니다. [스키마 탐색 범위](schema-discovery.md)
+
+## 서비스 시작
+
+Linux 이미지는 [고정 Dockerfile](../deploy/rtm/Dockerfile)과 [스키마 의존성 해시](../deploy/rtm/schema-requirements.lock)로 빌드합니다. 실행 계정은 UID `10001`이며 모델은 읽기 전용으로 마운트할 수 있습니다. 기존 1.0 경로와 스키마 경로는 각각의 SQLite 파일을 사용합니다. 읽기 토큰과 증거 기록 토큰을 별도 파일에 두고, 읽기 토큰은 예측 클라이언트에, 실행기 토큰은 실제 도구 결과를 기록할 수 있는 실행기에 부여합니다.
+
+```sh
+python -m rtm_service serve \
+  --db "$rtm_schema_ledger" \
+  --checkpoint "$rtm_checkpoint" \
+  --token-file "$rtm_forecast_token_file" \
+  --schema-manifest "$rtm_schema_manifest" \
+  --memory-weights research/models/rtm-persistent-sparse.safetensors \
+  --executor-token-file "$rtm_executor_token_file"
+```
+
+선언 파일의 `scopes` 목록마다 `name`, `schema`, `points`, `compound`를 지정합니다. `schema`는 읽기 전용으로 등록한 도구의 JSON Schema이고, `points`는 호출자가 승인한 `payload`와 `context`의 목록입니다. `compound`를 켜면 두 수치 비교의 결합 가설을 허용합니다. `/readyz`는 모델의 초기 판독과 저널 준비가 끝났는지, 인증된 `/metrics`는 응답 상태별 수를 반환합니다. 직접 HTTPS를 제공할 때는 `--ssl-certfile`과 `--ssl-keyfile`을 함께 사용합니다. [스키마 계약](schema-discovery.md#openapi-mcp와-서비스) · [Uvicorn 설정](https://www.uvicorn.org/settings/)
+
+```json
+{
+  "scopes": [{
+    "name": "count-preview",
+    "schema": {"type": "integer", "minimum": 0},
+    "points": [
+      {"payload": 1, "context": {"limit": 2}},
+      {"payload": 3, "context": {"limit": 2}}
+    ],
+    "compound": false
+  }]
+}
+```
+
+| 작업 | HTTP 경로 |
+| --- | --- |
+| 읽기 토큰으로 결과 예측 | `POST /v2/schema-memories/{scope}/forecast` |
+| 실행기 토큰으로 다음 계획 받기 | `GET /v2/schema-memories/{scope}/probe` |
+| 실행기 토큰으로 증거 추가, 정정, 철회 | `POST /v2/schema-memories/{scope}/events` |
+
+증거 이벤트는 `event_id`, `expected_revision`, `schema_sha256`, `source`, `type`을 공통으로 사용합니다. `observe`에는 승인 목록의 `point` 인덱스와 실제 결과 `rejected`를, `probe`에는 계획의 `plan_sha256`도 함께 보냅니다. `correct`는 이전 이벤트 ID인 `target`과 정정 값을, `retract`는 `target`을 받습니다. 모든 거절 결과는 0 또는 1로 기록합니다. 성공 응답 뒤 동일한 이벤트를 재전송하면 같은 리비전의 접수 결과를 받습니다. 다른 증거가 먼저 기록되면 새 리비전에서 증거를 검토합니다. 저장소 점유에 따른 `503`과 `Retry-After`를 받으면 같은 이벤트 ID로 다시 시도할 수 있습니다. [저널과 검증](../rtm_model/schema_journal.py)
+
+## 복구와 운영 기준
+
+SQLite 트랜잭션이 증거와 표시 리비전을 함께 커밋합니다. WAL 결함 수정이 적용된 것으로 확인되는 SQLite에서는 WAL을 사용하며, 다른 버전은 롤백 저널과 전체 동기화 모드를 사용합니다. 기존 선언·승인 입력·모델 가중치의 결합이 바뀌면 같은 저널로 시작할 수 없습니다. 선언 변경은 별도 데이터 경로에서 시험하고, 롤백할 때 기존 선언과 저널을 함께 사용합니다. [SQLite WAL 결함과 수정 버전](https://sqlite.org/wal.html#the_wal_reset_bug)
+
+스키마 서비스는 최초 배치에서 동결 Qwen으로 중립 조건의 이진 판독값 두 개를 계산합니다. 이후에도 체크포인트의 해시를 검증하고 모델을 로드합니다. 내부 캐시의 무결성과 백본·어댑터·판독 코드·실행환경의 서명이 모두 일치하면 그 두 값을 재사용합니다. 증거와 가설 상태는 저널에서 재생하고, 판독 캐시에 문제가 있으면 Qwen 순전파로 다시 계산합니다. [판독 준비 코드](../rtm_model/qwen.py)
+
+```sh
+python -m rtm_service backup --db "$rtm_schema_ledger" --output "$rtm_backup"
+python -m rtm_service audit-schema \
+  --db "$rtm_backup" \
+  --checkpoint "$rtm_checkpoint" \
+  --schema-manifest "$rtm_schema_manifest" \
+  --memory-weights research/models/rtm-persistent-sparse.safetensors
+```
+
+복원은 감사에 통과한 백업을 새 SQLite 경로에 열어 수행합니다. 감사는 원시 증거를 처음부터 재생하여 최종 상태와 비교합니다. 이 경로의 읽기·쓰기 토큰은 하나의 조직 신뢰 경계에 속합니다. 독립 고객이나 조직을 개별적으로 격리해야 하는 배포에서는 스코프와 저널을 별도 서비스 인스턴스로 분리합니다.
+
+## 현재 증거
+
+| 검증 | 결과 |
+| --- | --- |
+| 실제 공개 CI 시간 예측 | 이전 6건에 신규 11건을 합쳐 **17개 작업과 고유 커밋 12개**로 표본 기준을 통과했습니다. 작업별 MAE는 RTM 33.25초, 직접 계산 33.26초, 최근 평균 88.79초였습니다. 커밋 균등 가중에서도 채택 기준을 통과했습니다. [225](../research/results/rtm-autoresearch-225.json) |
+| 후속 공개 CI 보류 구간 | 같은 공개 워크플로의 새 작업 9건과 고유 커밋 5개에서 RTM 38.88초, 직접 계산 38.90초, 최근 평균 84.61초였습니다. 누적 **26개 작업과 고유 커밋 17개**에서 각각 35.20초, 35.21초, 87.35초였습니다. 구간별·커밋 균등 가중 기준을 통과했습니다. [238 결과](../research/results/rtm-autoresearch-238.json) · [수집 기록](../research/results/rtm-autoresearch-238-evidence.json) |
+| 네이티브 서비스의 저장·복구 | 실제 CLI에서 로컬 요청 480건을 처리하며 같은 리비전의 쓰기 경쟁에서 한 건만 승인했습니다. 읽기 p95 8.47ms와 리비전 혼입 0건을 확인했고, 강제 종료·재시작·백업에서 승인된 상태를 복원했습니다. [226](../research/results/rtm-autoresearch-226.json) |
+| HTTPS와 잘못된 선언의 롤백 | 테스트 CA를 검증한 TLS 1.3 연결에서 예측과 쓰기를 확인했습니다. 인증 없는 접근과 권한이 다른 쓰기를 거절했고 큰 요청은 413으로 제한했습니다. 호환되지 않는 선언으로 기동을 거부한 뒤 기존 리비전과 확률을 복원했습니다. [228](../research/results/rtm-autoresearch-228.json) |
+| Linux ARM64의 부하와 잠금 후 복구 | 매 요청에서 새 연결을 열던 첫 시험은 도중에 연결이 끊겼습니다. 같은 이미지에서 요청률을 정하고 연결을 재사용한 재시험은 65초간 3,506건, p95 8.97ms, p99 15.88ms, 오류와 리비전 혼입 0건이었습니다. 잠금이 해제된 뒤 증거를 한 번만 커밋했고 강제 종료 후 승인된 상태를 85.94초에 복원했습니다. [실패 227](../research/results/rtm-autoresearch-227.json) · [재검증 229](../research/results/rtm-autoresearch-229.json) |
+| 재기동 시간 개선 실험 | 호스트에 마운트한 가중치로 5분 부하를 마친 경우, 가중치를 Linux 볼륨에 배치한 경우, 스키마 준비 순전파만 남긴 경우 모두 강제 종료 후 90초 안에 서비스를 복구하지 못했습니다. [230](../research/results/rtm-autoresearch-230.json) · [231](../research/results/rtm-autoresearch-231.json) · [233](../research/results/rtm-autoresearch-233.json) |
+| Linux ARM64의 중립 판독 재사용 | 체크포인트의 Linux 볼륨 적재에 50.66초, 최초 서비스 준비에 58.76초가 걸렸습니다. 승인된 증거를 기록하고 강제 종료한 뒤 42.97초 안에 두 범위의 예측과 리비전을 복원했습니다. [235](../research/results/rtm-autoresearch-235.json) |
+| 최종 Linux 후보의 5분 부하 | OpenAPI·MCP 시험 도구에 연결된 두 범위에서 요청 16,223건을 처리했습니다. 평균 54.06건/초, p95 13.84ms, p99 18.97ms였으며 오류와 리비전 혼입은 0건이었습니다. 앱 프로세스 RSS는 부하 직전 6.49GiB, 종료 직후 5.52GiB였습니다. 저장소 잠금이 풀린 뒤 증거를 한 번만 커밋했고 강제 종료 뒤 51.29초에 기존 리비전과 예측을 복원했습니다. [236](../research/results/rtm-autoresearch-236.json) |
+| 최종 후보의 HTTPS·캐시 손상 | TLS 1.3, 인증서 신뢰, 역할 분리 및 413 응답을 다시 확인했습니다. 호환되지 않는 선언을 되돌리는 데 21.93초가 걸렸습니다. 손상된 내부 판독값을 실제 Qwen으로 다시 계산해 15.18초에 기존 리비전과 예측을 정확히 복원했습니다. [237](../research/results/rtm-autoresearch-237.json) |
+| 연결 과부하 뒤 복구 | 네이티브 CLI에서 연결 63개가 열린 상태로 들어온 새 쓰기에 세 번 모두 503을 반환했습니다. 연결을 해제하자 두 범위의 예측과 리비전이 매번 18ms 이내에 돌아왔고 같은 쓰기를 재전송해 한 번만 커밋했습니다. [239](../research/results/rtm-autoresearch-239.json) |
+
+이 시험에 실제 고객 트래픽은 포함되지 않았습니다. 확인된 배포 범위는 승인된 입력과 연결 재사용을 전제로 한 Linux ARM64 단일 노드입니다. 표에 기록한 RSS는 프로세스의 두 시점 측정값입니다. 고객별 패턴에서의 예측 품질과 장기간의 운영 수준은 실제 현장 데이터가 필요합니다.
+
+## 재현
+
+[고정 체크포인트와 로컬 전송 시험 의존성](schema-discovery.md#재현)을 준비한 뒤 저장소 루트에서 실행합니다. Linux ARM64 시험은 Docker에서 전용 읽기 전용 모델 볼륨과 별도의 임시 증거 볼륨을 만듭니다.
+
+```sh
+docker build --tag rtm:commercial-validation -f deploy/rtm/Dockerfile .
+export PYTHONPATH="$PWD:$PWD/tests"
+python research/evaluations/rtm_schema_staged_checkpoint.py --durable-cache \
+  --image rtm:commercial-validation --checkpoint "$rtm_checkpoint"
+python research/evaluations/rtm_schema_container_soak.py --durable-cache --staged --paced --extended \
+  --image rtm:commercial-validation --checkpoint "$rtm_checkpoint"
+python research/evaluations/rtm_schema_release_tls.py --challenge-calibration \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+python research/evaluations/rtm_schema_overload.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+python research/evaluations/rtm_ci_readiness.py --followup \
+  --checkpoint "$rtm_checkpoint" --evidence research/results/rtm-autoresearch-238-evidence.json
+```

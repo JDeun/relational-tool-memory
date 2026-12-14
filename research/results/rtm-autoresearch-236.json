@@ -1,0 +1,38 @@
+{
+  "run": 236,
+  "seconds": 490.7087266240269,
+  "trafficSource": "controlled loopback traffic to Linux ARM64",
+  "decision": "keep",
+  "containerImage": "sha256:7c9a5916fe9efeebaa80f5179b917bd61269141ccf82e58a214dc4e0d5cec98e",
+  "startupSeconds": 66.5634310413152,
+  "recoverySeconds": 51.294403498992324,
+  "nonRootUser": 10001,
+  "readOnlyRoot": true,
+  "traffic": {
+    "requests": 16223,
+    "successful": 16223,
+    "elapsedSeconds": 300.1122186239809,
+    "errorRate": 0.0,
+    "p50Ms": 6.011834368109703,
+    "p95Ms": 13.83724994957447,
+    "p99Ms": 18.97050067782402,
+    "connectionErrors": 0,
+    "requestsPerSecond": 54.05644619996714,
+    "revisionMismatches": 0,
+    "observedRevisions": 74
+  },
+  "lockRetryExact": true,
+  "killRecoveryExact": true,
+  "lastAcknowledged": 79,
+  "residentKiB": {
+    "before": 6808104,
+    "after": 5785356,
+    "growth": -1022748
+  },
+  "checkpointBytes": 1759820315,
+  "stagingSeconds": 51.573432333767414,
+  "initialCalibration": "computed",
+  "restartCalibration": "restored",
+  "source": "c0cbc64a0df6b446779a5a092007f7711a90312f",
+  "device": "linux-arm64"
+}

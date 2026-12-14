@@ -1,0 +1,24 @@
+{
+  "run": 237,
+  "seconds": 55.389544416218996,
+  "decision": "keep",
+  "tlsProtocol": "TLSv1.3",
+  "certificateVerified": true,
+  "untrustedCertificateRejected": true,
+  "noAuthHttpStatus": 401,
+  "readTokenWriteHttpStatus": 401,
+  "oversizedHttpStatus": 413,
+  "incompatibleDeclarationRejected": true,
+  "originalRevisionAndForecastRestored": true,
+  "rollbackSeconds": 21.9311752486974,
+  "calibrationSources": [
+    "computed",
+    "restored",
+    "computed"
+  ],
+  "calibrationRebuiltExactly": true,
+  "damagedCacheRecoverySeconds": 15.184656292200089,
+  "source": "c0cbc64a0df6b446779a5a092007f7711a90312f",
+  "evaluationSource": "ccc85786f2de7a4284c288afb10f2ca25ed2756f",
+  "device": "darwin-arm64"
+}

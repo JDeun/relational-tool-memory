@@ -1,14 +1,16 @@
 from contextlib import contextmanager
 from hashlib import sha256
+from inspect import getfile
 import json
 from math import isfinite
+from pathlib import Path
 from threading import BoundedSemaphore
 
 import torch
 
 from learned_relation_proposals import restored
 from phase_relation_forecast import ANCHORS, interpolate
-from qwen35_checkpoint import AFTER_LAYER, MODEL, REVISION, load_checkpoint
+from qwen35_checkpoint import AFTER_LAYER, FILES, MODEL, REVISION, load_checkpoint
 from qwen_bridge import QwenBridge
 from qwen_joint_pair import model_input
 from qwen_joint_pair_dispatch import probability
@@ -37,7 +39,7 @@ def proposal():
 class QwenRuntime:
     identity = {"checkpoint": MODEL, "revision": REVISION, "device": "cpu"}
 
-    def __init__(self, checkpoint, threads=4):
+    def __init__(self, checkpoint, threads=4, *, warmup=True):
         if not __debug__:
             raise RuntimeError("Artifact verification requires Python without -O.")
         torch.set_num_threads(threads)
@@ -56,13 +58,21 @@ class QwenRuntime:
             raise RuntimeError("Calibration answer tokens are unavailable.")
         self.columns = [ids[0] for ids in tokens]
         _, self.centers, self.slopes = fit_coefficients({"oddsByLeft": reference["reports"][0]["calibration"]}, CALIBRATION)
+        self.schema_calibration_identity = {
+            "checkpoint": self.identity, "files": FILES, "layer": AFTER_LAYER,
+            "bridge": weights["sha256"], "columns": self.columns,
+            "centers": self.centers, "slopes": self.slopes,
+            "source": [sha256(Path(getfile(part)).read_bytes()).hexdigest()
+                       for part in (QwenRuntime, QwenBridge, load_checkpoint, encode)],
+        }
         duration = result(191)
         if duration["weightsDigest"] != reference["weightsDigest"]:
             raise RuntimeError("Duration calibration and adapter identity mismatch.")
         groups = duration["reports"][0]["phases"]["anchors"]
         self.anchors = {(a, b): [value for x, y, _, value in groups if (x, y) == (a, b)] for a, b in CONTEXTS}
         self.slot = BoundedSemaphore(1)
-        self.forecast((0, 0, 0.5))
+        if warmup:
+            self.forecast((0, 0, 0.5))
 
     @contextmanager
     def inference(self):

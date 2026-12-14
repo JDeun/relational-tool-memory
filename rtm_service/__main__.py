@@ -7,6 +7,13 @@ from . import VERSION
 from .ledger import Ledger
 
 
+def service_token(path, parser):
+    token = path.read_bytes().strip()
+    if not re.fullmatch(rb"[A-Za-z0-9._~-]{32,256}", token):
+        parser.error("token files must contain one 32 to 256 character service token")
+    return token
+
+
 def main():
     parser = argparse.ArgumentParser(prog="rtm-service")
     parser.add_argument("--version", action="version", version=VERSION)
@@ -20,11 +27,19 @@ def main():
     serve.add_argument("--threads", type=int, default=4)
     serve.add_argument("--ssl-certfile", type=Path)
     serve.add_argument("--ssl-keyfile", type=Path)
+    serve.add_argument("--schema-manifest", type=Path)
+    serve.add_argument("--memory-weights", type=Path)
+    serve.add_argument("--executor-token-file", type=Path)
     backup = commands.add_parser("backup")
     backup.add_argument("--db", type=Path, required=True)
     backup.add_argument("--output", type=Path, required=True)
     audit = commands.add_parser("audit")
     audit.add_argument("--db", type=Path, required=True)
+    audit_schema = commands.add_parser("audit-schema")
+    audit_schema.add_argument("--db", type=Path, required=True)
+    audit_schema.add_argument("--schema-manifest", type=Path, required=True)
+    audit_schema.add_argument("--checkpoint", type=Path, required=True)
+    audit_schema.add_argument("--memory-weights", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "backup":
         if not args.db.is_file():
@@ -39,25 +54,48 @@ def main():
 
         print(json.dumps(Ledger(args.db).audit(MemoryEngine(proposal(), None).apply), sort_keys=True))
         return
+    if args.command == "audit-schema":
+        if not args.db.is_file():
+            parser.error("audit-schema requires an existing ledger")
+        from rtm_model.schema_journal import SchemaJournal
+        from rtm_model.schema_manifest import load_cases
 
-    token = args.token_file.read_bytes().strip()
-    if not re.fullmatch(rb"[A-Za-z0-9._~-]{32,256}", token):
-        parser.error("token-file must contain one 32 to 256 character service token")
+        cases = load_cases(args.schema_manifest, args.checkpoint, args.memory_weights)
+        print(json.dumps(SchemaJournal(Ledger(args.db), cases, create=False).audit(), sort_keys=True))
+        return
+
+    token = service_token(args.token_file, parser)
     if not (1 <= args.port <= 65535 and 1 <= args.threads <= 32):
         parser.error("port or thread count is outside the supported range")
     if bool(args.ssl_certfile) != bool(args.ssl_keyfile):
         parser.error("configure both TLS certificate and key")
+    schema = (args.schema_manifest, args.memory_weights, args.executor_token_file)
+    if any(schema) and not all(schema):
+        parser.error("schema service requires --schema-manifest, --memory-weights and --executor-token-file")
 
     import uvicorn
 
-    from .api import create_app
-    from .memory import MemoryEngine
-    from .model import QwenRuntime, proposal
-    from .workflow import OperationalForecast
+    if args.schema_manifest:
+        from rtm_model.schema_http import schema_app
+        from rtm_model.schema_journal import SchemaJournal
+        from rtm_model.schema_manifest import load_cases
 
-    model = QwenRuntime(args.checkpoint, args.threads)
-    app = create_app(Ledger(args.db), MemoryEngine(proposal(), model), OperationalForecast(model), token)
-    uvicorn.run(app, host=args.host, port=args.port, workers=1, http="h11", ws="none", lifespan="off", proxy_headers=False,
+        executor = service_token(args.executor_token_file, parser)
+        if executor == token:
+            parser.error("the forecast and executor tokens must differ")
+        cases = load_cases(args.schema_manifest, args.checkpoint, args.memory_weights, threads=args.threads)
+        app = schema_app(cases, token, journal=SchemaJournal(Ledger(args.db), cases), executor_token=executor)
+    else:
+        from .api import create_app
+        from .memory import MemoryEngine
+        from .model import QwenRuntime, proposal
+        from .workflow import OperationalForecast
+
+        model = QwenRuntime(args.checkpoint, args.threads)
+        app = create_app(Ledger(args.db), MemoryEngine(proposal(), model), OperationalForecast(model), token)
+
+    lifespan = "on" if args.schema_manifest else "off"
+    uvicorn.run(app, host=args.host, port=args.port, workers=1, http="h11", ws="none", lifespan=lifespan, proxy_headers=False,
                 limit_concurrency=64, backlog=64, timeout_keep_alive=5, timeout_graceful_shutdown=30,
                 ssl_certfile=args.ssl_certfile, ssl_keyfile=args.ssl_keyfile, server_header=False)
 

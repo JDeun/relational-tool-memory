@@ -20,6 +20,12 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=True, separators=(",", ":"), allow_nan=False)
 
 
+def safe_journal_mode(version):
+    major, minor, patch = version
+    fixed_backport = major == 3 and ((minor == 44 and patch >= 6) or (minor == 50 and patch >= 7))
+    return "WAL" if version >= (3, 51, 3) or fixed_backport else "DELETE"
+
+
 class Ledger:
     def __init__(self, path):
         self.path = Path(path).resolve()
@@ -28,7 +34,10 @@ class Ledger:
         os.close(fd)
         with self.connect() as db:
             self.schema_version(db)
-            db.execute("PRAGMA journal_mode=WAL")
+            mode = safe_journal_mode(sqlite3.sqlite_version_info)
+            selected = db.execute(f"PRAGMA journal_mode={mode}").fetchone()[0]
+            if selected.upper() != mode:
+                raise RuntimeError("SQLite could not enable the selected durable journal mode.")
         with self.connect(write=True) as db:
             version = self.schema_version(db)
             db.execute("""CREATE TABLE IF NOT EXISTS memories (
@@ -37,6 +46,8 @@ class Ledger:
                 name TEXT NOT NULL REFERENCES memories(name), revision INTEGER NOT NULL, event_id TEXT NOT NULL,
                 digest TEXT NOT NULL, payload TEXT NOT NULL, recorded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY (name, revision), UNIQUE (name, event_id))""")
+            db.execute("""CREATE TABLE IF NOT EXISTS schema_calibrations (
+                cache_key TEXT PRIMARY KEY, payload TEXT NOT NULL, digest TEXT NOT NULL)""")
             if version == 0:
                 db.execute("PRAGMA user_version=1")
                 db.execute(f"PRAGMA application_id={APPLICATION_ID}")
@@ -57,7 +68,7 @@ class Ledger:
         db = sqlite3.connect(self.path, timeout=5, isolation_level=None)
         try:
             db.execute("PRAGMA foreign_keys=ON")
-            db.execute("PRAGMA synchronous=FULL")
+            db.execute("PRAGMA synchronous=EXTRA")
             if write:
                 db.execute("BEGIN IMMEDIATE")
             yield db
@@ -71,15 +82,45 @@ class Ledger:
             db.close()
 
     def create(self, name, fields, probe_fields):
-        manifest = canonical({"fields": fields, "probe_fields": probe_fields})
-        state = canonical({"fields": fields, "probe_fields": probe_fields, "observations": {}, "probes": {}})
+        manifest = {"fields": fields, "probe_fields": probe_fields}
         with self.connect(write=True) as db:
-            row = db.execute("SELECT original, revision FROM memories WHERE name=?", (name,)).fetchone()
-            if row:
-                if row[0] != manifest:
-                    raise ServiceError(409, "schema_conflict", "Memory already has a different initial schema.")
-                return row[1], False
-            db.execute("INSERT INTO memories VALUES (?, ?, 0, ?)", (name, manifest, state))
+            return self._create(db, name, manifest, {**manifest, "observations": {}, "probes": {}})
+
+    def create_snapshots(self, snapshots):
+        with self.connect(write=True) as db:
+            for name, snapshot in snapshots.items():
+                self._create(db, name, snapshot, snapshot)
+
+    def read_calibration(self, key):
+        with self.connect() as db:
+            row = db.execute("SELECT payload, digest FROM schema_calibrations WHERE cache_key=?", (key,)).fetchone()
+        if row is None:
+            return None
+        payload, digest = row
+        if not isinstance(payload, str) or sha256(canonical([key, payload]).encode()).hexdigest() != digest:
+            return None
+        try:
+            return json.loads(payload)
+        except ValueError:
+            return None
+
+    def save_calibration(self, key, scores):
+        payload = canonical(scores)
+        digest = sha256(canonical([key, payload]).encode()).hexdigest()
+        with self.connect(write=True) as db:
+            db.execute("""INSERT INTO schema_calibrations VALUES (?, ?, ?)
+                       ON CONFLICT(cache_key) DO UPDATE SET payload=excluded.payload, digest=excluded.digest""",
+                       (key, payload, digest))
+
+    @staticmethod
+    def _create(db, name, original, initial):
+        manifest, state = canonical(original), canonical(initial)
+        row = db.execute("SELECT original, revision FROM memories WHERE name=?", (name,)).fetchone()
+        if row:
+            if row[0] != manifest:
+                raise ServiceError(409, "schema_conflict", "Memory already has a different initial schema.")
+            return row[1], False
+        db.execute("INSERT INTO memories VALUES (?, ?, 0, ?)", (name, manifest, state))
         return 0, True
 
     @staticmethod
@@ -92,6 +133,13 @@ class Ledger:
     def get(self, name):
         with self.connect() as db:
             return self.read(db, name)
+
+    def initial(self, name):
+        with self.connect() as db:
+            row = db.execute("SELECT original FROM memories WHERE name=?", (name,)).fetchone()
+        if row is None:
+            raise ServiceError(404, "unknown_memory", "Memory does not exist.")
+        return json.loads(row[0])
 
     def append(self, name, event, apply):
         event_id, expected = event["event_id"], event["expected_revision"]
@@ -128,14 +176,18 @@ class Ledger:
             return (db.execute("PRAGMA application_id").fetchone()[0], db.execute("PRAGMA user_version").fetchone()[0]) == (
                 APPLICATION_ID, SCHEMA)
 
-    def audit(self, apply):
+    def audit(self, apply, *, initialize=None):
         with self.connect() as db:
             db.execute("BEGIN")
             if db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
                 raise RuntimeError("Ledger integrity check failed.")
             details = {}
             for name, original, revision, materialized in db.execute("SELECT name, original, revision, state FROM memories"):
-                state = {**json.loads(original), "observations": {}, "probes": {}}
+                state = json.loads(original)
+                if initialize is None:
+                    state.update(observations={}, probes={})
+                else:
+                    state = initialize(state)
                 count = 0
                 for stored_revision, digest, payload in db.execute(
                     "SELECT revision, digest, payload FROM events WHERE name=? ORDER BY revision", (name,)
