@@ -19,7 +19,7 @@ from time import monotonic, perf_counter, sleep
 from rtm_field_readiness import evaluate, policy_from
 from rtm_field_readiness_fixture import POLICY
 from rtm_model.tool_schema import ToolSchema
-from rtm_schema_container_soak import DATABASE, LOCK, VOLUME, container, docker, staged_model, volume_for
+from rtm_schema_container_soak import DATABASE, LOCK, VOLUME, container, docker, resident_kib, staged_model, volume_for
 from rtm_schema_release import API, append, event
 from rtm_service.shadow import now_utc, stamp
 from rtm_shadow_capture import MARKER, REFERENCE, SCHEMA, evaluate_tool, forecast, put_label, request
@@ -174,6 +174,7 @@ def main():
     parser.add_argument("--image", required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--release", required=True)
+    parser.add_argument("--run", type=int, choices=(274, 276), default=274)
     args = parser.parse_args()
     signal.alarm(660)
     start = monotonic()
@@ -217,7 +218,7 @@ def main():
               and recovery <= 90 and metrics["requests"] >= 8000 and metrics["seconds"] >= 180
               and metrics["error_rate"] <= .005 and metrics["incorrect"] == 0
               and metrics["p95_ms"] <= 200 and metrics["p99_ms"] <= 500)
-    print(json.dumps({"run": 274, "decision": "keep" if passed else "discard", "seconds": monotonic()-start,
+    print(json.dumps({"run": args.run, "decision": "keep" if passed else "discard", "seconds": monotonic()-start,
                       "image": image["Id"], "device": "linux/arm64", "startup_seconds": startup,
                       "recovery_seconds": recovery, "capture_export_exact": True, "lock_isolated": True,
                       "original_ledger_exact": exact, "production_forecasts": metrics, "field_metrics": evaluation},
