@@ -159,6 +159,7 @@ def main():
                   "--schema-manifest", str(manifest))
         first, second = scenarios[:2]
         with serve(directory, common, database, viewer, executor) as (_, read, write):
+            write.timeout = 50
             for case in scenarios:
                 case.trigger(read, write)
             plan = first.plan(write, "instrument-plan")["plan"]
@@ -168,6 +169,7 @@ def main():
             code, response = write.request("POST", f"{API}/{second.scope}/events", wrong)
             assert code == 409 and response["error"] == "stale_measurement"
         with serve(directory, common, database, viewer, executor) as (_, read, write):
+            write.timeout = 50
             stale = event(schema, "old-process", first.revision, "measure", **receipt)
             code, response = write.request("POST", f"{API}/{first.scope}/events", stale)
             assert code == 409 and response["error"] == "stale_measurement"
