@@ -189,12 +189,12 @@ def run(checkpoint, weights, release=None, *, expanded=False):
         reader, writer = secrets.token_hex(24), secrets.token_hex(24)
         (root / "viewer").write_text(reader)
         (root / "executor").write_text(writer)
-        args = ("--checkpoint", checkpoint, "--memory-weights", weights, "--schema-manifest", manifest,
-                *(arg for arm in arms for arg in ("--versioned-execution-scope", arm.name)))
+        args = ("--checkpoint", checkpoint, "--memory-weights", weights, "--schema-manifest", manifest)
+        versioned = tuple(arg for arm in arms for arg in ("--versioned-execution-scope", arm.name))
         results = {}
         if release is not None:
-            return evaluate_bound(root, reader, writer, args, arms, release, expanded=expanded)
-        with serve(root, args, root / "schema.sqlite", reader, writer, startup_timeout=180) as (_, _, client):
+            return evaluate_bound(root, reader, writer, args, versioned, arms, release, expanded=expanded)
+        with serve(root, (*args, *versioned), root / "schema.sqlite", reader, writer, startup_timeout=180) as (_, _, client):
             for arm in arms:
                 assert arm.tool[3](3, False) == {"configured": True}
                 _, probes = arm.learn(client, "initial")
@@ -207,10 +207,10 @@ def run(checkpoint, weights, release=None, *, expanded=False):
         return {"run": 398, "reproduced": True, "results": results, "approvedCustomerCases": 0}
 
 
-def evaluate_bound(root, reader, writer, args, arms, release, *, expanded):
+def evaluate_bound(root, reader, writer, args, versioned, arms, release, *, expanded):
     database = root / "schema.sqlite"
     capture = VersionedCaptureTrial(root, release, tuple(arm.name for arm in arms), external_reference=REFERENCE)
-    options = (*args, "--shadow-config", capture.config)
+    options = (*args, *versioned, "--shadow-config", capture.config)
     results, replay = {}, {}
     with serve(root, options, database, reader, writer, startup_timeout=180) as (process, view, client):
         for arm in arms:
