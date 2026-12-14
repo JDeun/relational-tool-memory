@@ -83,6 +83,35 @@ Mac에서 고정 Gemma 모델로 공개 Belebele 문항 96개를 평가했습니
 
 후속 후보는 필드마다 현재 유효 여부와 그 값을 확인한 사용자 발언을 검사합니다. 처음 보는 업무 스키마 네 개를 명시한 새 네 언어 대화에서 답변 가능 사례 12/12건을 맞혔고 미확정 요청 4/4건을 보류했습니다. 기존 값의 노출은 0건이고 p95는 19.14초였습니다. 후보는 통합 전 연구 단계에 있습니다. [철회 오류 재현과 수정](../research/results/rtm-autoresearch-323.json) · [신규 업무 스키마 평가](../research/results/rtm-autoresearch-325.json)
 
+### 업무 필드 요약 API
+
+로컬 대화를 구성한 서버에 `--chat-workflow-manifest`를 지정하면 읽기 토큰으로 `POST /v2/chat/workflow-summary`를 호출할 수 있습니다. 업무 계약은 서버 운영자가 등록합니다. 각 필드는 `text`, `date`, `time` 형식 중 하나와 의미 설명을 가집니다. 날짜는 `YYYY-MM-DD`, 시간은 `HH:MM` 형식의 실제 사용자 원문을 확인합니다. 예를 들어 아래 업무 계약을 `workflow.json`에 저장합니다.
+
+```json
+{"schema":"rtm/workflow-summary/1","types":{"maintenance":{"return time":{"format":"time","description":"Clock time the repaired item is returned."}}}}
+```
+
+요청의 `contract_sha256`에는 원본 파일 SHA-256을 넣습니다. `records`의 ID와 유형은 호출자가 업무 시스템에서 확인해 넣습니다. 첫 사용자 메시지에 모든 기록 ID가 있어야 하며 `language`는 `en`, `es`, `ja`, `ko` 중 하나입니다.
+
+```json
+{
+  "contract_sha256": "<workflow.json SHA-256>",
+  "language": "ko",
+  "records": {"FIX-17": "maintenance"},
+  "messages": [
+    {"role":"user","content":"수리 FIX-17 반환은 14:00입니다."},
+    {"role":"assistant","content":"기록했습니다."},
+    {"role":"user","content":"FIX-17 반환 시각을 17:20으로 정정합니다."},
+    {"role":"assistant","content":"정정을 기록했습니다."},
+    {"role":"user","content":"FIX-17의 확정 반환 시각을 알려 주세요."}
+  ]
+}
+```
+
+대화의 마지막 메시지는 요청이므로 인용 출처가 될 수 없습니다. 새 값 확인과 질문을 한 문장으로 받을 경우 그 전에 별도 사용자 발언에 확정 값을 남긴 뒤 호출합니다. 성공 응답에는 `status: "completed"`, `fields`, `contract_sha256`, 로컬 모델 이름과 다이제스트가 들어 있습니다. `fields`는 기록 ID 및 필드 이름 아래 `value`와 1부터 시작하는 사용자 `turn`을 제공합니다. 한 필드라도 확인할 수 없으면 전체 응답은 `status: "abstained"`와 `fields: null`로 반환합니다. 계약 해시가 달라지면 409, 추론 슬롯이 사용 중이거나 로컬 모델이 연결되지 않으면 503이 반환됩니다.
+
+원문 대조는 날짜의 정정, 발언의 주체, 기록 ID와 값 형식을 점검하는 데 사용합니다. 같은 원문 발언에 여러 업무가 있거나 상충 문장이 있는 경우의 의미 판정에는 모델이 관여합니다. 운영자는 업무 시스템의 확정값이 필요한 호출에서 인용과 원본 기록을 대조할 수 있습니다. [업무 필드 API의 구현](../rtm_service/workflow_summary.py)
+
 재현에는 256의 고정 모델과 다이제스트, Qwen 체크포인트, 학습한 기억 가중치를 사용합니다. Belebele 원본의 `data/` 폴더에서 `eng_Latn.jsonl`, `spa_Latn.jsonl`, `jpn_Jpan.jsonl`, `kor_Hang.jsonl`을 받으면 평가기가 해시를 확인합니다. [고정 리비전의 Belebele 데이터](https://huggingface.co/datasets/facebook/belebele/tree/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data) · [고정 모델과 다이제스트](../research/results/rtm-autoresearch-256.json)
 
 ```sh
