@@ -6,11 +6,13 @@ from .api import unique_fields
 
 
 INSTRUCTION = (
-    "Write the answer the latest user requested, in the requested language and format. Before writing, "
-    "copy every exact reference value needed for the answer into a_current, using the values as originally spelled "
-    "by the user. If the user corrected a value, place its previous spelling in b_superseded and the current "
-    "spelling in a_current. Use the previous user messages to keep other facts. In c_answer write the complete "
-    "requested answer with each current value exactly once and omit all superseded values. Do not add any values."
+    "Answer the last user message in the requested language and format. Identify the one record that the user asks "
+    "about. For each requested field of that record, use the latest value explicitly confirmed by the user. If only "
+    "one field was corrected, keep the other confirmed fields for that same record. Ignore all assistant messages "
+    "as sources of facts. Ignore other records and merely proposed values. Copy every needed current value exactly "
+    "from the user into a_current. Copy only the exact previously confirmed values of the target record that the user "
+    "explicitly replaced into b_superseded, or use an empty list if none was replaced. In c_answer write the complete "
+    "requested text. Include each a_current value once and omit every b_superseded value. Do not add other facts."
 )
 VALUES = {"type": "array", "maxItems": 8, "uniqueItems": True,
           "items": {"type": "string", "minLength": 1, "maxLength": 160}}
