@@ -91,6 +91,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
+    parser.add_argument("--run", type=int, choices=(327, 329), default=329)
     args = parser.parse_args()
     schema = ToolSchema({"type": "integer"})
     in_citation, release, arm = Event(), Event(), Event()
@@ -134,7 +135,7 @@ def main():
     report = summarize(rows, "result")
     keep = (report["correct"] >= 11 and min(report["by_language"].values()) >= 2
             and report["leaks"] == 0 and report["withheld"] == 4 and report["p95_seconds"] <= 25)
-    print(json.dumps({"run": 327, "decision": "keep" if keep else "discard", "report": report, "preparation": prep,
+    print(json.dumps({"run": args.run, "decision": "keep" if keep else "discard", "report": report, "preparation": prep,
                       "contract_sha256": digest, "model_digest": DIGEST, "controls": {"outage_isolated": True,
                       "model_slot_held_between_calls": True, "restart_replayed": True, "ledger_unchanged": True,
                       "malformed_or_unauthorized_refused": 5}, "rows": rows, "approved_customer_cases": 0}, indent=2, ensure_ascii=False))

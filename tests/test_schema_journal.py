@@ -270,9 +270,9 @@ class WorkflowEvidence(TestCase):
         self.assertEqual(plan, {"SITE-1": ["date"]})
         self.assertEqual(request.accepted_plan('{"SITE-1":["date"],"SITE-2":["date"]}'), {})
         for literal, source in (("2034-06-11", 1), ("2034-09-09", 2), ("2034-06-12", 3), ("2034-06-30", True)):
-            draft = {"SITE-1": {"date": {"state": "confirmed", "turn": source, "value": literal}}}
+            draft = {"0": {"s": "confirmed", "t": source, "v": literal}}
             self.assertIsNone(request.verified_fields(json.dumps(draft), plan))
-        confirmed = {"SITE-1": {"date": {"state": "confirmed", "turn": 3, "value": "2034-06-10"}}}
+        confirmed = {"0": {"s": "confirmed", "t": 3, "v": "2034-06-10"}}
         self.assertEqual(request.verified_fields(json.dumps(confirmed), plan), {"SITE-1": {"date": {"turn": 3, "value": "2034-06-10"}}})
 
 

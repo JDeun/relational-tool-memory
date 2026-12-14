@@ -41,7 +41,8 @@ CITE = (
     "the original record. A suggested replacement is unavailable until the user confirms it. Different fields of "
     "the same record are independent. Assistant statements are not evidence. Preserve other confirmed fields. "
     "Only for state confirmed, provide the latest supporting user turn index and a value copied literally from it. "
-    "For unavailable fields use turn 0 and empty value. A bracketed [record ID] links an ordinal reference."
+    "For unavailable fields use turn 0 and empty value. A bracketed [record ID] links an ordinal reference. "
+    "Each numbered slot names its record and field. In the output use s for state, t for turn, and v for the value."
 )
 
 
@@ -174,11 +175,16 @@ class WorkflowRequest:
         return plan
 
     def citation(self, plan):
-        item = object_schema({"state": {"type": "string", "enum": ["confirmed", "unavailable"]},
-                              "turn": {"type": "integer", "enum": [0, *self.turns]},
-                              "value": {"type": "string", "maxLength": 160}})
-        schema = object_schema({record: object_schema(dict.fromkeys(fields, item)) for record, fields in plan.items()})
-        return prompt(CITE, {"requested_fields": plan, "request": self.request_text, "user_history": self.turns}), schema
+        slots = self._slots(plan)
+        item = object_schema({"s": {"type": "string", "enum": ["confirmed", "unavailable"]},
+                              "t": {"type": "integer", "enum": [0, *self.turns]},
+                              "v": {"type": "string", "maxLength": 160}})
+        requested = {slot: {"record": record, "field": field} for slot, (record, field) in slots.items()}
+        return prompt(CITE, {"slots": requested, "request": self.request_text, "user_history": self.turns}), object_schema(dict.fromkeys(slots, item))
+
+    @staticmethod
+    def _slots(plan):
+        return {str(index): key for index, key in enumerate((record, field) for record, fields in plan.items() for field in fields)}
 
     def _cited_literal(self, record, turn, value):
         if type(turn) is not int or turn not in self.bindings or record not in self.bindings[turn]:
@@ -201,20 +207,16 @@ class WorkflowRequest:
 
     def verified_fields(self, raw, plan):
         data = document(raw)
-        if not isinstance(data, dict) or data.keys() != plan.keys():
+        slots = self._slots(plan)
+        if not isinstance(data, dict) or data.keys() != slots.keys():
             return None
-        result = {}
-        for record, fields in plan.items():
-            row = data[record]
-            if not isinstance(row, dict) or row.keys() != set(fields):
+        result = {record: {} for record in plan}
+        for slot, (record, field) in slots.items():
+            entry = data[slot]
+            if not isinstance(entry, dict) or entry.keys() != {"s", "t", "v"} or entry["s"] != "confirmed":
                 return None
-            result[record] = {}
-            for field in fields:
-                entry = row[field]
-                if not isinstance(entry, dict) or entry.keys() != {"state", "turn", "value"} or entry["state"] != "confirmed":
-                    return None
-                turn, value = entry["turn"], entry["value"]
-                if not valid_value(value, self.fields[record][field]["format"]) or not self._cited_literal(record, turn, value):
-                    return None
-                result[record][field] = {"value": value, "turn": turn}
+            turn, value = entry["t"], entry["v"]
+            if not valid_value(value, self.fields[record][field]["format"]) or not self._cited_literal(record, turn, value):
+                return None
+            result[record][field] = {"value": value, "turn": turn}
         return result
