@@ -1,0 +1,28 @@
+{
+  "run": 275,
+  "decision": "keep",
+  "verified_independent_receipts": true,
+  "healthy_fixture_passed_metrics": true,
+  "approved_customer_cases": 0,
+  "signed_bad_metrics_rejected": true,
+  "rejected_cases": [
+    "one_signature",
+    "swapped_roles",
+    "one_key",
+    "untrusted_key",
+    "expired",
+    "different_trace",
+    "different_policy",
+    "different_reference",
+    "different_release",
+    "relabel_source"
+  ],
+  "source_commit": "a5d5fba9da19e5b73b139bc0626860806071c1ab",
+  "origin_preregistered_commit": "6f22ba2ed542e81fb1698eadcd43bdd0f56c34dc",
+  "scope": "Synthetic roles and signed test inputs. No customer authority or traffic was used.",
+  "independent_cli_smoke": {
+    "signed_review": true,
+    "metrics": true,
+    "customer_gate": false
+  }
+}

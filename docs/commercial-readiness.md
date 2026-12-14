@@ -181,3 +181,20 @@ python research/evaluations/rtm_field_readiness.py \
 운영 기간 중 일시적인 열화를 따로 검출하려면 채점 정책에 `window_gate`를 추가합니다. UTC `start`, `window_seconds`, `windows`, `minimum_labels`, `maximum_brier_regression`을 평가 전에 고정합니다. 각 구간은 예측 시각부터 계산합니다. 실제 결과가 뒤늦게 도착해도 해당 예측의 구간에서 채점합니다. 모든 구간에서 최소 유효 결과 수와 지연·오류·보류·결과 확인율 기준을 지키고, 기준선 대비 Brier 열화가 구간별 한도를 넘지 않아야 합니다. 등록 기간 밖에 예측이 포함된 입력은 거부합니다.
 
 통제 자료 144건에서 정상 3개 구간을 통과했습니다. 전체 집계에서는 기준을 통과한 중간 공백, 한 구간의 표본 부족, 국소 지연·오류·예측 열화는 시간 구간 기준으로 각각 걸러냈습니다. [시간 구간 사전 등록](../research-history/field-window-autoresearch.md) · [평가 269](../research/results/rtm-autoresearch-269.json)
+
+### 독립 검토 기록을 붙인 현장 판정
+
+데이터 소유권자와 평가 검토자가 동일한 자료와 정책을 확인했다면 선택적으로 서명 영수증을 보관할 수 있습니다. 승인서의 `schema`는 `rtm/field-approval/1`이며, 수집 내보내기 메타데이터와 채점 정책 원본의 SHA-256을 `capture_sha256`과 `policy_sha256`에 기록합니다. `approved_at`과 `expires_at`의 UTC 시각을 함께 기록합니다. 각 검토자는 자신의 키로 해당 역할(`data-owner` 또는 `reviewer`)의 영수증을 발행합니다.
+
+```sh
+node research/evaluations/issue-field-receipt.mjs "$role" \
+  "$capture_manifest" "$field_policy" "$approval" "$reviewer_private_key" > "$role_receipt"
+```
+
+확인할 때는 두 영수증을 각각 `data_owner`와 `reviewer` 필드에 넣습니다. 신뢰 설정의 `deployment`에 승인한 `capture`, `release_commit`, `reference_sha256`, `policy_sha256`을 고정하고, 외부에서 배정한 `data_owner_key`와 `reviewer_key`의 공개키 경로를 지정합니다. 서명 키는 서로 달라야 합니다. 검증기는 서명을 검사하고 정확히 같은 입력으로 지표를 재계산합니다. 서명은 검토자가 승인한 입력을 확인하며, 데이터가 실제 고객에게서 왔는지는 해당 권한자가 확인합니다. [승인서 검증 275](../research/results/rtm-autoresearch-275.json) · [Ed25519](https://www.rfc-editor.org/rfc/rfc8032) · [Node.js 검증 API](https://nodejs.org/api/crypto.html#cryptoverifyalgorithm-data-key-signature)
+
+```sh
+python research/evaluations/rtm_field_attestation.py --traces "$paired_field_trace" \
+  --policy "$field_policy" --capture "$capture_manifest" --approval "$approval" \
+  --receipts "$two_role_receipts" --trust "$trusted_deployment"
+```
