@@ -162,8 +162,8 @@ def mcp_tool(mode):
         with portal.wrap_async_context_manager(client):
             tool = next(tool for tool in portal.call(client.list_tools).tools if tool.name == "preview")
 
-            def call(name, **kwargs):
-                answer = portal.call(partial(client.call_tool, name, arguments=kwargs))
+            def call(tool_name, **kwargs):
+                answer = portal.call(partial(client.call_tool, tool_name, arguments=kwargs))
                 assert not answer.is_error, answer
                 return answer.structured_content
 
