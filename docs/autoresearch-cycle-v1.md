@@ -2530,3 +2530,10 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 | [227](../research/results/rtm-autoresearch-227.json) | Linux에서 매번 새 TCP 연결을 열어 보내던 중 수정 요청의 연결이 끊겼고, 지속 부하 및 후속 복구의 한계는 측정하지 못했다. | 탈락 |
 | [228](../research/results/rtm-autoresearch-228.json) | TLS 1.3의 인증서와 호스트 검증, 권한·본문 상한, 호환되지 않는 선언의 기동 거부 및 승인 데이터 롤백을 확인했다. | 채택 |
 | [229](../research/results/rtm-autoresearch-229.json) | Linux ARM64의 읽기 전용 비루트 컨테이너에서 연결 재사용으로 65초간 3,506건을 처리했다. p99 15.88ms, 오류 0건, SQLite 잠금 해제 후 중복 없는 기록과 강제 종료 복구를 확인했다. | 채택 |
+| [230](../research/results/rtm-autoresearch-230.json) | 5분 부하 뒤 강제 종료 복구가 준비 상한 90초를 넘었다. | 탈락 |
+| [231](../research/results/rtm-autoresearch-231.json) | 고정 체크포인트를 읽기 전용 Linux 볼륨으로 옮겼지만 강제 종료 복구가 90초를 넘었다. | 탈락. 조건부 232는 실행하지 않음 |
+| [233](../research/results/rtm-autoresearch-233.json) | 스키마 판독 한 번만 실행하도록 줄였지만 재기동이 90초 안에 끝나지 않았다. | 탈락. 조건부 234는 실행하지 않음 |
+| [235](../research/results/rtm-autoresearch-235.json) | 중립 판독 두 개를 첫 기동에 계산하고 재기동에서 재사용했다. 각각 58.76초와 42.97초에 준비했고 승인된 리비전, 예측, 재전송 결과가 정확히 일치했다. | 채택 |
+| [236](../research/results/rtm-autoresearch-236.json) | 같은 Linux 이미지에서 300.11초간 16,223건, p95 13.84ms와 p99 18.97ms, 오류 0건과 리비전 혼입 0건이었다. RSS 순증가, SQLite 잠금 재시도와 51.29초 강제 종료 복구 기준을 통과했다. | 채택 |
+| [237](../research/results/rtm-autoresearch-237.json) | TLS 1.3에서 역할·인증서·본문 제한을 재검증했다. 손상된 판독 캐시를 다시 계산해 15.18초에 원래 확률, 리비전과 재전송 판정을 복원했다. | 채택 |
+| [239](../research/results/rtm-autoresearch-239.json) | 예측 연결 63개가 열린 상태로 세 차례 새 쓰기가 503을 받았다. 연결 해제 뒤 이전 예측은 매번 18ms 이내에 복구됐으며 재전송한 증거를 한 번만 반영했다. | 채택 |

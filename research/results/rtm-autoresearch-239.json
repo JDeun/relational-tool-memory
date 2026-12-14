@@ -1,0 +1,30 @@
+{
+  "run": 239,
+  "decision": "keep",
+  "seconds": 16.627451416105032,
+  "trials": [
+    {
+      "authorizedForecastConnections": 63,
+      "overloadWriteStatus": 503,
+      "recoverySeconds": 0.017999164760112762,
+      "replayedRevision": 7
+    },
+    {
+      "authorizedForecastConnections": 63,
+      "overloadWriteStatus": 503,
+      "recoverySeconds": 0.016967417672276497,
+      "replayedRevision": 8
+    },
+    {
+      "authorizedForecastConnections": 63,
+      "overloadWriteStatus": 503,
+      "recoverySeconds": 0.01782837323844433,
+      "replayedRevision": 9
+    }
+  ],
+  "uncommittedOnOverload": true,
+  "exactRetryAfterRecovery": true,
+  "source": "c0cbc64a0df6b446779a5a092007f7711a90312f",
+  "evaluationSource": "9815582fab894eec4d1acb37347f816c5e28d82f",
+  "device": "darwin-arm64"
+}
