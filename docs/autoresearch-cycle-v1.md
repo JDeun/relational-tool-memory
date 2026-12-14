@@ -2589,3 +2589,5 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 [실행 265](../research/results/rtm-autoresearch-265.json)의 새 24개 환경에서 변경이 반복 확인된 경우에만 모호한 가설을 가르는 실제 개입 20건을 실행했다. 지속 변경 8/8개에서 새 상태를 제안하며 평균 Brier를 0.13846에서 0.01971로 줄였다. 단기 장애와 안정 범위에서 새 상태를 채택하거나 추가 탐색을 한 사례는 0건이었다. Qwen 제품 경로의 262와 같은 방식으로 후속 통합을 검증할 수 있는 통제 SQLite 결과다. [사전 등록](../research-history/delayed-temporal-autoresearch.md)
 
 [실행 266](../research/results/rtm-autoresearch-266.json)에서는 서버가 같은 스코프 안에서 실제 재확인, 추가 개입, Qwen 판독을 연결했다. 지속 변화 4/4개가 새 시점으로 전환했고 예측을 먼저 고정한 미사용 요청 31개에서 평균 Brier가 0.17105에서 0.03714로 낮아졌다. 단기·안정 8개는 기존 시점을 유지했고 혼합 재확인 한 건은 보류했다. 재확인 대기 중 프로세스를 강제 종료한 뒤 같은 단계를 복원했고, 정정으로 무효화된 예측을 원근거 복원 후 다시 재현했다.
+
+[실행 268](../research/results/rtm-autoresearch-268.json)은 실제 OpenAPI HTTP와 MCP stdio 도구에서 각각 두 차례 조건을 바꿨다. 네 변경 구간의 미사용 요청 28개에서 직전 Qwen 예측보다 평균 Brier가 0.28470 낮아졌다. 전송 두 건이 중단된 동안 계획과 리비전이 유지됐고, 복구 후 실제 결과를 기록했다. 이전 시점에서 발급한 두 계획을 최신 리비전으로 다시 보내도 거절했다.

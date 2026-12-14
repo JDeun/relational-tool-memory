@@ -87,6 +87,8 @@ application = schema_app({"preview": (schema, memory)}, bearer_token_bytes)
 
 실제 Qwen에서 지속 변화가 있는 네 환경의 미사용 요청 31개를 채점했습니다. 범위 평균 Brier는 계속 과거 시점을 사용하는 0.17105에서 0.03714로 낮아졌고, 추가 개입은 총 12건이었습니다. 단기 장애와 안정 범위 8개는 같은 시점을 유지했고, 지연 재확인 결과가 갈린 범위는 보류했습니다. 조사 중 강제 종료, 확정 근거의 정정과 복원, 전체 사건 재생을 확인했습니다. [같은 스코프에서의 검증 266](../research/results/rtm-autoresearch-266.json)
 
+새 OpenAPI HTTP 도구와 MCP stdio 도구에서 서로 다른 한계의 변경을 두 번씩 적용했습니다. 네 변경 구간이 같은 스코프에서 각각의 새 시점으로 전환됐고 미사용 요청 28개의 범위 평균 Brier는 0.32577에서 0.04107로 줄었습니다. 도구 전송이 끊긴 두 경우는 계획을 유지했고, 전송이 다시 연결된 뒤에만 근거를 추가했습니다. [실제 도구 연동 268](../research/results/rtm-autoresearch-268.json)
+
 ## 운영 검증 범위
 
 인증된 로컬 HTTP 요청 320건에 네 읽기 작업자와 정정을 섞었습니다. 리비전 혼입은 0건, 캐시가 찬 요청의 p95는 4.52ms였고 디스크에서 복원한 응답은 같았습니다. 다른 실험에서 준비 중 Qwen 순전파를 한 번 실행해 두 범위에서 계산을 공유했습니다. 서버 준비에 약 4.12초가 걸렸으며, 준비 직후 범위별 첫 응답은 5.52ms와 1.36ms였습니다. [HTTP 운영 모형 221](../research/results/rtm-autoresearch-221.json) · [초기 계산 공유 224](../research/results/rtm-autoresearch-224.json)
@@ -111,5 +113,6 @@ python research/evaluations/rtm_schema_http_warmup.py --checkpoint "$rtm_checkpo
 python research/evaluations/rtm_temporal_confirmation.py
 python research/evaluations/rtm_temporal_product.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_temporal_service_activation.py --checkpoint "$rtm_checkpoint" --weights "$weights"
+python research/evaluations/rtm_temporal_tool_transports.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_operations_fresh_replay.py --checkpoint "$rtm_checkpoint" --evidence research/results/rtm-autoresearch-223-evidence.json
 ```
