@@ -118,14 +118,14 @@ class SchemaJournal:
         _, probability = memory.forecast_measurement(point, instruments)
         return revision, probability
 
-    def hypothesis_forecast(self, name, point, instruments=None):
+    def hypothesis_forecast(self, name, point, instruments, identity):
         revision, memory, temporal = self._view(name)
         if memory.hypothesis_slots is None:
             raise ServiceError(404, "hypothesis_projection_unavailable", "This scope has no approved hypothesis prior.")
         if temporal is not None and not temporal.active():
             return revision, None
         result = memory.hypothesis_forecast(
-            point, instruments, lambda ids: self.ledger.receipt_sources(name, revision, ids))
+            point, instruments, identity, lambda ids: self.ledger.receipt_sources(name, revision, ids))
         return revision, result
 
     def plan(self, name):

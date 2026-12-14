@@ -19,7 +19,7 @@ from rtm_model.schema_http import schema_app
 from rtm_model.schema_journal import SchemaJournal
 from rtm_model.schema_manifest import instrument_catalog
 from rtm_model.schema_memory import SchemaRTM
-from rtm_model.schema_relation import supported_relation
+from rtm_model.schema_relation import RelationProjection, request_identity, supported_relation
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.__main__ import open_schema_journal
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode
@@ -40,6 +40,30 @@ class FakeReader(nn.Module):
 
 
 class LearnedRelationProvenance(TestCase):
+    def test_raw_request_aliases_are_separate_approved_points(self):
+        schema = ToolSchema({"type": "object"})
+        left = {"profile": "work", "kind": 0, "bad": 1, "override": 0}
+        right = {**left, "profile": "walk"}
+        other = {**left, "profile": "read"}
+        points = [schema.measure(payload, context={}) for payload in (left, right)]
+        self.assertEqual(*points)
+        projection = RelationProjection.load({"capability": ["value", "request", "kind"],
+                                              "input": ["value", "request", "bad"],
+                                              "contexts": [["instrument", "policy"], ["value", "request", "override"]]})
+        options = {"instrumentation": {"purpose": "validate", "channels": {"policy": "limit", "theme": "theme"}},
+                   "relation_projection": projection,
+                   "hypothesis_prior": {"one-context": .25, "conjunction": .50, "exclusive": .25}}
+        approved = tuple(request_identity(payload, {}) for payload in (left, right))
+        memory = SchemaRTM(FakeReader(), schema.digest, points, request_identities=approved, **options)
+        state = {**memory.snapshot(), "measured": {"policy": [1, 1]}, "revision": 1}
+        restored = memory.replay(state)
+        for point, identity in enumerate(approved):
+            self.assertEqual(restored._relation_point(points[point], {"policy": 1}, identity)[0], point)
+        self.assertEqual(restored._relation_point(points[0], {"policy": 1}, request_identity(other, {})), (None, None))
+        rebound = SchemaRTM(FakeReader(), schema.digest, points, request_identities=approved[::-1], **options)
+        with self.assertRaises(ValueError):
+            rebound.restore(state)
+
     def test_restricted_hypotheses_cannot_certify_an_unobserved_cell(self):
         slots = HypothesisSlots({"one-context": .25, "conjunction": .50, "exclusive": .25})
         descriptors = [(1, 0, 0, 0, a, b, 1) for a in (0, 1) for b in (0, 1)]

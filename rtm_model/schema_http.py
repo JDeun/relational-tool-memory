@@ -19,6 +19,7 @@ from rtm_service.ledger import ServiceError
 from rtm_service.memory import identifier, shape, require
 
 from .decimal_measurement import DecimalMeasurementError
+from .schema_relation import request_identity
 
 
 def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None, chat_backend=None,
@@ -77,7 +78,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
             except DecimalMeasurementError as exc:
                 raise ServiceError(422, "invalid_measurement", str(exc)) from exc
             if hypothesis:
-                revision, result = journal.hypothesis_forecast(name, point, instruments)
+                identity = request_identity(query["payload"], query["context"])
+                revision, result = journal.hypothesis_forecast(name, point, instruments, identity)
                 return {"revision": revision, **(result or {"status": "abstained"})}
             if journal is None:
                 revision, probability = memory.forecast_measurement(point, instruments)

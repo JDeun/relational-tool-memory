@@ -9,7 +9,7 @@ from rtm_service.memory import identifier, require, shape, text
 from .discovery import decimal_domain
 from .qwen import PersistentRTM
 from .schema_memory import SchemaRTM
-from .schema_relation import RelationProjection
+from .schema_relation import RelationProjection, request_identity
 from .tool_schema import ToolSchema
 
 
@@ -81,9 +81,10 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         require(("relation_projection" in entry) == ("hypothesis_prior" in entry)
                 and ("hypothesis_prior" not in entry or isinstance(prior, dict)),
                 "Learned hypotheses require an approved relation projection and prior.")
-        prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded, projection, prior
+        identities = tuple(request_identity(point["payload"], point["context"]) for point in entry["points"]) if prior else None
+        prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded, projection, prior, identities
     reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False)
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,
                                    instrumentation=instruments, temporal_probes=temporal, bounded_forecast=bounded,
-                                   relation_projection=projection, hypothesis_prior=prior))
-            for name, (schema, points, compound, instruments, temporal, bounded, projection, prior) in prepared.items()}
+                                   relation_projection=projection, hypothesis_prior=prior, request_identities=identities))
+            for name, (schema, points, compound, instruments, temporal, bounded, projection, prior, identities) in prepared.items()}
