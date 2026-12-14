@@ -157,6 +157,7 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True, h
     used = set()
     interventions = []
     evidence_sources = []
+    first_read_ms = None
     candidate = "hypothesis-forecast" if hypothesis else "relation-forecast"
 
     def fetch(method, action, body=None, client=write):
@@ -167,9 +168,13 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True, h
                 "measurements": values}
 
     def forecast(point, action=candidate, *, missing=False):
+        nonlocal first_read_ms
         values = {} if missing else {key: channel[point] for key, channel in measurements.items()}
+        began = monotonic()
         status, reply = fetch("POST", action, query(point, values), read if action == "forecast" else write)
         assert status == 200, (status, reply)
+        if action == candidate and first_read_ms is None and "probability" in reply:
+            first_read_ms = (monotonic() - began) * 1000
         return reply
 
     def append_event(identity, kind, *, source="intervention-worker", **data):
@@ -270,6 +275,7 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True, h
     if hypothesis:
         result["certifiedObservedPoints"] = certified
         result["tentativeUnexecutedPoints"] = len(held)
+        result["firstHypothesisMs"] = first_read_ms
     if raw_binding:
         result["unapprovedAliasesAbstained"] = aliases
     bodies = {i: query(i, {key: channel[i] for key, channel in measurements.items()}) for i in held}
@@ -339,7 +345,8 @@ def sustained(client, database, cases, tools, forecasts, candidate, duration):
     return {"seconds": duration, "scopes": by_scope, "corrections": cycle, "mismatches": 0, "finalRevision": revision}
 
 
-def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, raw_binding=False, capture_release=None):
+def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, raw_binding=False,
+            capture_release=None, startup_calibration=False):
     with TemporaryDirectory(prefix="rtm-relation-341-") as tmp:
         root = Path(tmp)
         policy = root / "policy.sqlite3"
@@ -391,8 +398,11 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
                 return {"requests": len(latencies), "workers": 8, "mismatches": 0,
                         "p95Ms": latencies[ceil(.95 * len(latencies)) - 1]}
 
+            startup = {}
+            began = monotonic()
             with serve(root, common, database, viewer, executor, client_factory=client_factory,
                        startup_timeout=120) as (process, read, write):
+                startup["fresh"] = monotonic() - began
                 results, forecasts = {}, {}
                 for name, (_, rows, payloads) in cases.items():
                     results[name], forecasts[name] = observe(read, write, name, tools[name], rows, payloads,
@@ -410,17 +420,26 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
                 assert process.wait(timeout=15) == -signal.SIGKILL
             audits = {}
             for label, source in (("active", database), ("backup", backup)):
+                began = monotonic()
                 with serve(root, common, source, viewer, executor, client_factory=client_factory,
                            startup_timeout=120) as (_, _, write):
+                    startup[label] = monotonic() - began
                     inspect(write, forecasts)
                 command = [sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(source)]
                 audits[label] = json.loads(run(command, check=True, capture_output=True, timeout=60).stdout)
                 assert audits[label] == {name: result["revision"] for name, result in results.items()}
-        return {"run": 354 if raw_binding and soak == 900 else 353 if paired else 352 if raw_binding else 351 if soak
+            if startup_calibration:
+                runtime_log = (root / "server.log").read_text()
+                assert runtime_log.count("Hypothesis decoder calibration: computed") == 1
+                assert runtime_log.count("Hypothesis decoder calibration: restored") == 2
+                assert all(results[name]["firstHypothesisMs"] <= 10_000 for name in ("openapi", "mcp"))
+        return {"run": 355 if startup_calibration else 354 if raw_binding and soak == 900
+                else 353 if paired else 352 if raw_binding else 351 if soak
                 else 350 if parallel else 349 if hypothesis else 341,
                 "scopes": results, "audit": audits,
                 "killRecoveryExact": True, "backupRecoveryExact": True,
                 "traffic": traffic, "fieldFixture": paired.report() if paired else None,
+                "startupCalibration": startup if startup_calibration else None,
                 "seconds": monotonic() - started, "approvedCustomerCases": 0}
 
 
@@ -436,7 +455,9 @@ if __name__ == "__main__":
         parser.add_argument("--soak", default=0, type=int)
         parser.add_argument("--raw-binding", action="store_true")
         parser.add_argument("--capture-release")
+        parser.add_argument("--startup-calibration", action="store_true")
         args = parser.parse_args()
         print(json.dumps(release(args.checkpoint, args.weights, hypothesis=args.hypothesis, parallel=args.parallel,
-                                 soak=args.soak, raw_binding=args.raw_binding, capture_release=args.capture_release),
+                                 soak=args.soak, raw_binding=args.raw_binding, capture_release=args.capture_release,
+                                 startup_calibration=args.startup_calibration),
                          indent=2))
