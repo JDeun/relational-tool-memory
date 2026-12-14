@@ -79,6 +79,8 @@ Mac에서 고정 Gemma 모델로 공개 Belebele 문항 96개를 평가했습니
 
 두 업무의 최신 정보를 한꺼번에 확인하는 시험에서는 기존 지시와 두 후보 모두 0/4건이었습니다. 검증을 통과한 답변이 수정되지 않은 장소와 시간을 빠뜨렸습니다. 한 답변의 여러 업무에 대해 필드가 빠짐없이 포함되는지 확인하는 기능은 추가 검증이 필요합니다. [복수 업무 시험 289](../research/results/rtm-autoresearch-289.json)
 
+업무별 스키마에서 필드를 선택하는 연구 후보는 서로 다른 업무를 묻는 새 다국어 대화에서 반환할 수 있는 답 12/12건을 맞혔습니다. 공통 필드 목록의 비교군은 10/12건이었습니다. 두 방법 모두 스페인어 대화 한 건에서 철회한 날짜를 반환해 미확정 요청 보류 기준을 충족하지 못했습니다. [새 복수 업무 시험 319](../research/results/rtm-autoresearch-319.json)
+
 재현에는 256의 고정 모델과 다이제스트, Qwen 체크포인트, 학습한 기억 가중치를 사용합니다. Belebele 원본의 `data/` 폴더에서 `eng_Latn.jsonl`, `spa_Latn.jsonl`, `jpn_Jpan.jsonl`, `kor_Hang.jsonl`을 받으면 평가기가 해시를 확인합니다. [고정 리비전의 Belebele 데이터](https://huggingface.co/datasets/facebook/belebele/tree/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data) · [고정 모델과 다이제스트](../research/results/rtm-autoresearch-256.json)
 
 ```sh
