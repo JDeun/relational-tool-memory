@@ -1,0 +1,68 @@
+{
+  "run": 355,
+  "scopes": {
+    "openapi": {
+      "revision": 14,
+      "readChannels": [
+        "policy"
+      ],
+      "interventions": 9,
+      "sources": 3,
+      "held": 21,
+      "positives": 2,
+      "changed": 21,
+      "learnedBrier": 3.201881956650816e-12,
+      "structuralBrier": 0.005780879168585711,
+      "learnedWrong": 0,
+      "certifiedObservedPoints": 11,
+      "tentativeUnexecutedPoints": 21,
+      "firstHypothesisMs": 2140.7791674137115,
+      "unapprovedAliasesAbstained": 11
+    },
+    "mcp": {
+      "revision": 14,
+      "readChannels": [
+        "policy"
+      ],
+      "interventions": 9,
+      "sources": 3,
+      "held": 21,
+      "positives": 2,
+      "changed": 21,
+      "learnedBrier": 3.201881956650816e-12,
+      "structuralBrier": 0.005780879168585711,
+      "learnedWrong": 0,
+      "certifiedObservedPoints": 11,
+      "tentativeUnexecutedPoints": 21,
+      "firstHypothesisMs": 2297.9593742638826,
+      "unapprovedAliasesAbstained": 11
+    },
+    "same-source": {
+      "duplicateSourceAbstentions": 21,
+      "revision": 12
+    }
+  },
+  "audit": {
+    "active": {
+      "mcp": 14,
+      "openapi": 14,
+      "same-source": 12
+    },
+    "backup": {
+      "mcp": 14,
+      "openapi": 14,
+      "same-source": 12
+    }
+  },
+  "killRecoveryExact": true,
+  "backupRecoveryExact": true,
+  "traffic": null,
+  "fieldFixture": null,
+  "startupCalibration": {
+    "fresh": 74.90155966579914,
+    "active": 10.832851791754365,
+    "backup": 9.684844749048352
+  },
+  "seconds": 269.60705679282546,
+  "approvedCustomerCases": 0
+}
