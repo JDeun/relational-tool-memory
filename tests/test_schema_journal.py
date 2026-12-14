@@ -111,6 +111,32 @@ class VersionedToolExecution(TestCase):
 
 
 class VersionedForecastRoute(IsolatedAsyncioTestCase):
+    async def test_opted_in_structural_scope_binds_the_existing_forecast(self):
+        root = Path(self.enterContext(TemporaryDirectory()))
+        schema = ToolSchema({"type": "object"}, optional_integer_paths=[["quantity"]])
+        payload = {"quantity": 2}
+        point = schema.measure(payload, context={})
+        memory = SchemaRTM(FakeReader(), schema.digest, [point], scope="approved")
+        cases = {"approved": (schema, memory)}
+        journal = SchemaJournal(Ledger(root / "state.sqlite3"), cases)
+        app = schema_app(cases, b"v"*32, prewarm=False, journal=journal, executor_token=b"e"*32, versioned_scopes=("approved",))
+        route = "/v2/schema-memories/approved/versioned-forecast"
+        forecast = {"payload": payload, "context": {}, "schema_sha256": schema.digest}
+        request = {"attempt": "a"*64, "policy_version": "policy-7", "forecast": forecast}
+        writer = {"Authorization": "Bearer " + "e"*32}
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+            result = await client.post(route, headers=writer, json=request)
+            self.assertEqual(result.json(), {"attempt": "a"*64, "policy_version": "policy-7", "revision": 0,
+                                             "status": "abstained"})
+            with patch.object(journal, "paired_forecast", side_effect=AssertionError("Unexpected learned branch")):
+                event = {"event_id": "observed", "expected_revision": 0, "schema_sha256": schema.digest,
+                         "type": "observe", "source": "source", "point": 0, "rejected": 1}
+                self.assertEqual((await client.post("/v2/schema-memories/approved/events", headers=writer,
+                                                    json=event)).status_code, 201)
+                result = await client.post(route, headers=writer, json=request)
+                self.assertEqual(result.json(), {"attempt": "a"*64, "policy_version": "policy-7", "revision": 1,
+                                                 "status": "predicted", "probability": 0.9})
+
     async def test_executor_scope_controls_and_existing_reader_path(self):
         root = Path(self.enterContext(TemporaryDirectory()))
         schema = ToolSchema({"type": "object"})

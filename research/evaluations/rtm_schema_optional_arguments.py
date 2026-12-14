@@ -4,6 +4,7 @@ import argparse
 from contextlib import closing, contextmanager
 from copy import deepcopy
 from functools import partial
+from hashlib import sha256
 from itertools import product
 import json
 import os
@@ -13,7 +14,7 @@ import sqlite3
 import subprocess
 import sys
 from tempfile import TemporaryDirectory, TemporaryFile
-from threading import Thread
+from threading import RLock, Thread
 
 from anyio.from_thread import start_blocking_portal
 import httpx
@@ -26,6 +27,7 @@ from werkzeug.serving import make_server
 from werkzeug.wrappers import Request, Response
 
 from rtm_model.tool_schema import ToolSchema
+from rtm_service.versioned_execution import execute_versioned, recover_versioned, valid_attempt, valid_version
 from rtm_schema_release import API, append, event, serve
 from tool_transports import QuietHandler
 
@@ -61,17 +63,54 @@ def request_payload(transport, amount, argument, *, numeric=False):
 class IntakePolicy:
     def __init__(self, numeric=False):
         self.numeric = numeric
+        self.lock = RLock()
+        self.generation = 0
+        self.executions = {}
         self.configure(5 if numeric else 3, False)
 
     def configure(self, capacity, paused):
         levels = (2, 5, 9) if self.numeric else (1, 3, 5)
         if capacity not in levels or type(paused) is not bool:
             raise ValueError("Unregistered fixture policy")
-        self.capacity, self.paused = capacity, paused
+        with self.lock:
+            self.capacity, self.paused = capacity, paused
+            self.generation += 1
         return {"configured": True}
 
     def read_instrument(self, name):
-        return {"value": {"capacity": self.capacity, "display": len("compact")}[name]}
+        with self.lock:
+            return {"value": {"capacity": self.capacity, "display": len("compact")}[name]}
+
+    def snapshot(self):
+        with self.lock:
+            return {"policy_version": f"policy-{self.generation}",
+                    "measurements": {name: self.read_instrument(name)["value"] for name in CATALOG["channels"]}}
+
+    def conditional(self, payload, policy_version, attempt, execute):
+        if not valid_version(policy_version) or not valid_attempt(attempt):
+            raise ValueError("Invalid fixture execution binding")
+        binding = json.dumps(payload, sort_keys=True), policy_version
+        with self.lock:
+            if attempt in self.executions:
+                previous, receipt = self.executions[attempt]
+                if previous != binding:
+                    raise ValueError("Execution identifier was reused for a different request")
+                return receipt.copy()
+            current = f"policy-{self.generation}"
+            if current != policy_version:
+                return {"attempt": attempt, "policy_version": current, "status": "policy_changed"}
+            receipt = {"attempt": attempt, "policy_version": current, "status": "completed", "outcome": execute(payload)}
+            self.executions[attempt] = binding, receipt
+            return receipt.copy()
+
+    def receipt(self, attempt):
+        with self.lock:
+            execution = self.executions.get(attempt)
+            return {"receipt": execution[1].copy() if execution else None}
+
+    def operation_count(self):
+        with self.lock:
+            return {"completed": len(self.executions)}
 
     def ticket_rejected(self, payload):
         with closing(sqlite3.connect(":memory:")) as db:
@@ -117,6 +156,18 @@ def openapi(numeric=False):
             value = policy.configure(**request.get_json())
         elif request.path == "/measure" and request.method == "GET":
             value = policy.read_instrument(request.args["name"])
+        elif request.path == "/snapshot" and request.method == "GET":
+            value = policy.snapshot()
+        elif request.path == "/receipt" and request.method == "GET":
+            value = policy.receipt(request.args["attempt"])
+        elif request.path == "/operation-count" and request.method == "GET":
+            value = policy.operation_count()
+        elif request.path == "/conditional" and request.method == "POST":
+            body = request.get_json()
+            payload = body["payload"]
+            if not plain.validator.is_valid(payload):
+                return Response(status=400)
+            value = policy.conditional(payload["ticket"], body["policy_version"], body["attempt"], policy.ticket_rejected)
         elif request.path == PATH and request.method == "POST":
             payload = request.get_json()
             if not plain.validator.is_valid(payload):
@@ -142,7 +193,12 @@ def openapi(numeric=False):
                        ToolSchema.from_openapi(declaration, PATH, "post", presence_paths=[path] if numeric else None), path,
                        lambda cap, paused: call("POST", "/fixture-policy", json={"capacity": cap, "paused": paused}),
                        lambda channel: call("GET", "/measure", params={"name": channel})["value"],
-                       lambda payload: call("POST", PATH, json=payload)["rejected"])
+                       lambda payload: call("POST", PATH, json=payload)["rejected"],
+                       {"snapshot": lambda: call("GET", "/snapshot"),
+                        "execute": lambda payload, version, attempt: call("POST", "/conditional",
+                            json={"payload": payload, "policy_version": version, "attempt": attempt}),
+                        "lookup": lambda attempt: call("GET", "/receipt", params={"attempt": attempt})["receipt"],
+                        "count": lambda: call("GET", "/operation-count")["completed"]})
         finally:
             server.shutdown()
             worker.join()
@@ -179,6 +235,22 @@ def serve_mcp(numeric=False):
     def preview(parcel: parcel_schema) -> dict[str, int]:
         return {"rejected": policy.parcel_rejected(parcel.model_dump(exclude_unset=True))}
 
+    @server.tool()
+    def snapshot() -> dict[str, object]:
+        return policy.snapshot()
+
+    @server.tool()
+    def execute(parcel: parcel_schema, policy_version: str, attempt: str) -> dict[str, object]:
+        return policy.conditional(parcel.model_dump(exclude_unset=True), policy_version, attempt, policy.parcel_rejected)
+
+    @server.tool()
+    def receipt(attempt: str) -> dict[str, object]:
+        return policy.receipt(attempt)
+
+    @server.tool()
+    def operation_count() -> dict[str, int]:
+        return policy.operation_count()
+
     server.run(transport="stdio")
 
 
@@ -202,7 +274,12 @@ def mcp(numeric=False):
                    ToolSchema.from_mcp(tool, presence_paths=[path] if numeric else None), path,
                    lambda cap, paused: call("configure", {"capacity": cap, "paused": paused}),
                    lambda channel: call("measure", {"name": channel})["value"],
-                   lambda payload: call("preview", payload)["rejected"])
+                   lambda payload: call("preview", payload)["rejected"],
+                   {"snapshot": lambda: call("snapshot", {}),
+                    "execute": lambda payload, version, attempt: call("execute",
+                        {**payload, "policy_version": version, "attempt": attempt}),
+                    "lookup": lambda attempt: call("receipt", {"attempt": attempt})["receipt"],
+                    "count": lambda: call("operation_count", {})["completed"]})
 
 
 def answer(reader, name, schema, payload, measurements):
@@ -214,7 +291,7 @@ def answer(reader, name, schema, payload, measurements):
 
 
 def observe_tool(tool, payload, row, *, paused=False):
-    configure, _read, execute = tool[3:]
+    configure, _read, execute = tool[3:6]
     assert configure(row[1], paused) == {"configured": True}
     result = execute(payload)
     assert type(result) is int and result in (0, 1)
@@ -222,7 +299,7 @@ def observe_tool(tool, payload, row, *, paused=False):
 
 
 def measure(writer, name, schema, tool, grid, revision):
-    configure, read, _execute = tool[3:]
+    configure, read, _execute = tool[3:6]
     acquired = []
     while "capacity" not in acquired and len(acquired) < len(CATALOG["channels"]):
         status, result = writer.request("GET", f"{API}/{name}/instrument-plan")
@@ -240,7 +317,57 @@ def measure(writer, name, schema, tool, grid, revision):
     return revision, acquired
 
 
-def exercise(reader, writer, transport, tool, grid, held, *, numeric=False):
+def guarded_outcomes(reader, writer, name, control, schema, tool, held, payload_for, channels, revision):
+    hooks = tool[6]
+    path = f"{API}/{name}/versioned-forecast"
+
+    def request(row):
+        return {"payload": payload_for(row[0], row[2]), "context": {}, "schema_sha256": schema.digest}
+
+    def snapshot(_query):
+        state = hooks["snapshot"]()
+        return {**state, "measurements": {channel: state["measurements"][channel] for channel in channels}}
+
+    def run_attempt(row, identity, *, change=False, restore=False):
+        assert tool[3](row[1], False) == {"configured": True}
+        attempt = sha256(f"{name}/{identity}".encode()).hexdigest()
+
+        def forecast(envelope):
+            status, reply = writer.request("POST", path, envelope)
+            assert status == 200 and reply["revision"] == revision, (status, reply)
+            if change:
+                assert tool[3]({2: 5, 5: 9, 9: 2}[row[1]], False) == {"configured": True}
+                if restore:
+                    assert tool[3](row[1], False) == {"configured": True}
+            return reply
+
+        versioned = execute_versioned(request(row), attempt, snapshot=snapshot, forecast=forecast, execute=hooks["execute"])
+        return versioned
+
+    envelope = {"forecast": request(held[0]), "attempt": "a"*64, "policy_version": "policy-1"}
+    assert reader.request("POST", path, envelope)[0] == 401
+    assert writer.request("POST", f"{API}/{control}/versioned-forecast", envelope)[0] == 404
+    before = hooks["count"]()
+    completed = [run_attempt(row, f"held-{i}") for i, row in enumerate(held)]
+    assert all(row["status"] == "completed" for row in completed)
+    assert hooks["count"]() == before + len(completed)
+    correct = sum(row["forecast"]["status"] == "predicted" and int(row["forecast"]["probability"] >= .5) == row["outcome"]
+                  for row in completed)
+    assert correct >= 12 and not any(row["forecast"]["status"] == "predicted"
+                                    and int(row["forecast"]["probability"] >= .5) != row["outcome"] for row in completed)
+    conflicts = [run_attempt(row, f"conflict-{i}", change=True, restore=i % 2 == 1) for i, row in enumerate(held[:6])]
+    for conflict in conflicts:
+        assert conflict["status"] == "policy_changed" and "forecast" not in conflict and hooks["lookup"](conflict["attempt"]) is None
+    last = completed[-1]
+    recovered = recover_versioned(last["attempt"], last["policy_version"], lookup=hooks["lookup"])
+    assert recovered == {key: value for key, value in last.items() if key != "forecast"}
+    assert hooks["count"]() == before + len(completed)
+    return [row["outcome"] for row in completed], {"matched": correct, "preExecutionConflicts": len(conflicts),
+        "restoredPolicyConflicts": len(conflicts)//2, "readOnlyRecovery": True, "operations": hooks["count"]()-before,
+        "readersAndUnapprovedScopesRejected": True}
+
+
+def exercise(reader, writer, transport, tool, grid, held, *, numeric=False, guarded=False):
     schema, baseline = tool[:2]
     names = {f"{transport}-presence": schema, f"{transport}-control": baseline}
     candidate_name, control_name = names
@@ -289,7 +416,12 @@ def exercise(reader, writer, transport, tool, grid, held, *, numeric=False):
             predicted, receipt = answer(reader, name, declaration, payload, inputs)
             assert predicted["revision"] == revisions[name]
             forecasts[name].append((predicted.get("probability"), receipt))
-    actuals = [observe_tool(tool, payload_for(row[0], row[2]), row) for row in held]
+    policy_bound = None
+    if guarded:
+        actuals, policy_bound = guarded_outcomes(reader, writer, candidate_name, control_name, schema, tool, held,
+                                                payload_for, acquired[candidate_name], revisions[candidate_name])
+    else:
+        actuals = [observe_tool(tool, payload_for(row[0], row[2]), row) for row in held]
     metrics = {}
     for name, entries in forecasts.items():
         pairs = [(p, truth) for (p, _), truth in zip(entries, actuals, strict=True)]
@@ -326,10 +458,11 @@ def exercise(reader, writer, transport, tool, grid, held, *, numeric=False):
               for _, (route, query, value) in entries]
     return {"scopes": metrics, "instruments": acquired, "initialObservations": len(seeds), "interventions": interventions,
             "withdrawalRestored": True, "revisions": revisions,
-            **({"zeroAndOmitted": zero_and_omitted} if numeric else {})}, replay
+            **({"zeroAndOmitted": zero_and_omitted} if numeric else {}),
+            **({"policyBound": policy_bound} if guarded else {})}, replay
 
 
-def run(checkpoint, weights, *, numeric=False):
+def run(checkpoint, weights, *, numeric=False, guarded=False):
     if numeric:
         rows = [(n, c, 2) for n, c in product(range(13), (2, 5, 9))]
         rows.extend((0, c, state) for c, state in product((2, 5, 9), (0, 1)))
@@ -361,14 +494,15 @@ def run(checkpoint, weights, *, numeric=False):
             (root / role).write_text(token)
         common = ("--checkpoint", checkpoint, "--schema-manifest", manifest, "--memory-weights", weights)
         results, replay = {}, []
-        with serve(root, common, database, viewer, executor, startup_timeout=180) as (process, reader, writer):
+        versioned = tuple(part for name in tools for part in ("--versioned-execution-scope", f"{name}-presence")) if guarded else ()
+        with serve(root, common + versioned, database, viewer, executor, startup_timeout=180) as (process, reader, writer):
             writer.timeout = 120
             for name, tool in tools.items():
-                results[name], receipts = exercise(reader, writer, name, tool, grid, held, numeric=numeric)
+                results[name], receipts = exercise(reader, writer, name, tool, grid, held, numeric=numeric, guarded=guarded)
                 replay.extend(receipts)
             process.kill()
             assert process.wait(timeout=20) < 0
-        with serve(root, common, database, viewer, executor, startup_timeout=180) as (_, reader, _):
+        with serve(root, common + versioned, database, viewer, executor, startup_timeout=180) as (_, reader, _):
             for route, data, response in replay:
                 assert reader.request("POST", route, data) == (200, response)
         command = (sys.executable, "-m", "rtm_service", "audit-schema", "--db", database, *common)
@@ -378,7 +512,7 @@ def run(checkpoint, weights, *, numeric=False):
                  and result["scopes"][f"{name}-presence"]["incorrect"] == 0
                  and result["scopes"][f"{name}-presence"]["brier"] < result["scopes"][f"{name}-control"]["brier"]
                  for name, result in results.items())
-    return {"run": 393 if numeric else 392, "accepted": passed, "results": results,
+    return {"run": 394 if guarded else 393 if numeric else 392, "accepted": passed, "results": results,
             "restartReplayed": len(replay), "ledgerAudit": audit,
             "approvedCustomerCases": 0}
 
@@ -391,5 +525,8 @@ if __name__ == "__main__":
         parser.add_argument("--checkpoint", type=Path, required=True)
         parser.add_argument("--weights", type=Path, required=True)
         parser.add_argument("--optional-integer", action="store_true")
+        parser.add_argument("--guarded", action="store_true")
         args = parser.parse_args()
-        print(json.dumps(run(args.checkpoint, args.weights, numeric=args.optional_integer), indent=2))
+        if args.guarded and not args.optional_integer:
+            parser.error("--guarded requires --optional-integer")
+        print(json.dumps(run(args.checkpoint, args.weights, numeric=args.optional_integer, guarded=args.guarded), indent=2))
