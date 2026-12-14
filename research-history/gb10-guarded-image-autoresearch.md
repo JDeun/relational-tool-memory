@@ -19,3 +19,11 @@ python /fixture/research/evaluations/rtm_schema_versioned_execution.py \
   --versioned-shadow-release 10e85fa0e158815c795d4cd92ba4c4acde43299b \
   --dispatch-guard --load-seconds 120 --provider-wal
 ```
+
+## 실행 387 결과
+
+같은 이미지 다이제스트를 GB10에서 실행했다. 120초 동안 OpenAPI 10,447건과 MCP 11,732건이 올바르게 완료됐고, 정책 버전이 달라진 2,240건은 실행 전에 차단됐다. 결과 불일치는 0건이었다. 전체 p95 35.82ms 및 p99 39.35ms로 사전 기준에 도달했다. 등록 24,507건과 두 서명이 일치했고, 컨테이너 안의 RTM 프로세스를 강제 종료한 뒤 두 결과를 도구 재실행 없이 복구했다. [짧은 시험 결과](../research/results/rtm-autoresearch-387.json)
+
+## 실행 388 사전 등록
+
+같은 이미지와 격리, 전체 동기화 WAL, 독립 전향 등록과 실제 두 도구를 유지하고 900초간 반복한다. 명령에 `--load-seconds 900 --load-window-seconds 300`을 지정한다. 각 300초 구간마다 두 경로 각각 완료 1,000건 이상, 정책 충돌 최소 12건, p95 40ms 이하, p99 80ms 이하, 전체 불일치 0건 및 강제 종료 뒤 두 결과의 읽기 전용 복구를 요구한다. 전체 등록과 서명을 대조한다. [동일 기준의 네이티브 결과](../research-history/versioned-execution-sustained-windows-autoresearch.md)
