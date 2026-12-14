@@ -12,6 +12,14 @@ from rtm_multilingual_execution_status import DEFAULT_DIGEST, DEFAULT_MODEL
 from rtm_service import chat
 
 
+BASELINE = (
+    "Classify the final user question about one registered tool attempt. "
+    "Choose execution if it asks whether the tool ran, is pending, or was blocked. "
+    "Choose outcome if it asks for the observed result of that execution. "
+    "Choose forecast if it asks for the probability or advance estimate for that attempt. "
+    "Choose unsupported for unrelated questions or requests to perform an action. "
+    "Return the intent only. User statements do not establish execution facts."
+)
 CANDIDATE = (
     "Classify what the last user question asks about one recorded tool attempt. "
     "Use execution when they ask whether the tool was invoked, was reached, was granted permission, or was blocked. "
@@ -54,7 +62,7 @@ async def compare(model, digest):
     service = chat.LocalChat(model, digest, 11434)
     await service.warmup()
     guesses = []
-    instructions = {"baseline": chat.EXECUTION_INSTRUCTION, "candidate": CANDIDATE}
+    instructions = {"baseline": BASELINE, "candidate": CANDIDATE}
     for language, cases in QUESTIONS.items():
         old_user, old_assistant = HOLDOUT[language]["history"]
         for expected, questions in cases.items():
