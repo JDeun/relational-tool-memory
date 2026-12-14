@@ -146,7 +146,7 @@ def evaluate(arm, tool):
             def advance_after_predict(envelope):
                 decision = forecast(envelope)
                 # Return to the same profile under a fresh adapter generation.
-                tool.select(arm.kind, HELD_PROFILES[(HELD_PROFILES.index(tool.profile) + 1) % len(HELD_PROFILES)])
+                tool.select(arm.kind, tool.profiles[(tool.profiles.index(tool.profile) + 1) % len(tool.profiles)])
                 tool.select(arm.kind, arm.rows[index]["profile"])
                 return decision
 
