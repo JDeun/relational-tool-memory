@@ -408,7 +408,8 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
                 command = [sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(source)]
                 audits[label] = json.loads(run(command, check=True, capture_output=True, timeout=60).stdout)
                 assert audits[label] == {name: result["revision"] for name, result in results.items()}
-        return {"run": 353 if paired else 352 if raw_binding else 351 if soak else 350 if parallel else 349 if hypothesis else 341,
+        return {"run": 354 if raw_binding and soak == 900 else 353 if paired else 352 if raw_binding else 351 if soak
+                else 350 if parallel else 349 if hypothesis else 341,
                 "scopes": results, "audit": audits,
                 "killRecoveryExact": True, "backupRecoveryExact": True,
                 "traffic": traffic, "fieldFixture": paired.report() if paired else None,
