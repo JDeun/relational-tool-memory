@@ -99,7 +99,8 @@ def staged_model(image, checkpoint):
 
 
 @contextmanager
-def container(image, volume, checkpoint, viewer, executor, *, checkpoint_volume=None, ready_limit=90):
+def container(image, volume, checkpoint, viewer, executor, *, checkpoint_volume=None, ready_limit=90,
+              extra_options=()):
     port, name = new_port(), "rtm-soak-" + secrets.token_hex(5)
     started = monotonic()
     mount = (f"type=bind,src={checkpoint.resolve()},dst=/opt/model,readonly" if checkpoint_volume is None
@@ -108,7 +109,7 @@ def container(image, volume, checkpoint, viewer, executor, *, checkpoint_volume=
            "--security-opt", "no-new-privileges", "-p", f"127.0.0.1:{port}:8787",
            "--env", "HF_HOME=/tmp/hf", "--env", "XDG_CACHE_HOME=/tmp/rtm-cache",
            "--mount", mount,
-           "-v", f"{volume}:{VOLUME}", image, "serve", *OPTIONS)
+           "-v", f"{volume}:{VOLUME}", image, "serve", *OPTIONS, *extra_options)
     try:
         client, writer = Client(port, viewer, timeout=10), Client(port, executor, timeout=10)
         deadline = started + ready_limit
