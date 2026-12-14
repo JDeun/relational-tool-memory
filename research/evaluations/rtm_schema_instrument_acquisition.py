@@ -20,6 +20,7 @@ from werkzeug.serving import make_server
 from werkzeug.wrappers import Request, Response
 
 from rtm_model.tool_schema import ToolSchema
+from rtm_schema_container_soak import DATABASE, VOLUME, container, docker, staged_model, volume_for
 from rtm_schema_release import API, append, event, serve
 from rtm_schema_transports import QuietHandler
 from test_rtm_service import Client
@@ -188,11 +189,10 @@ def estimate(read, write, tool, scope, case, seen):
         "covered": sum("probability" in predictions[i] for i in withheld)}
 
 
-def evaluate(common, directory, cases, tool, viewer, executor):
-    db = directory / "scope.sqlite3"
+def evaluate(service, audit, cases, tool):
     guard = "guard"
     checked, trials = {}, []
-    with serve(directory, common, db, viewer, executor) as (process, read, write):
+    with service() as (read, write, kill):
         observed = {scope: seed(read, write, tool, scope, case) for scope, case in cases.items()}
         assert read.request("GET", f"{API}/{guard}/instrument-plan")[0] == 401
         stale = measurement(write, guard, 2)
@@ -204,9 +204,8 @@ def evaluate(common, directory, cases, tool, viewer, executor):
             if scope != guard:
                 checked[scope], trial = estimate(read, write, tool, scope, case, observed[scope])
                 trials.append(trial)
-        process.kill()
-        assert process.wait(timeout=15) == -signal.SIGKILL
-    with serve(directory, common, db, viewer, executor) as (_process, read, write):
+        kill()
+    with service() as (read, write, _kill):
         status, denied = write.request("POST", f"{API}/{guard}/events", stale_receipt)
         assert status == 409 and denied["error"] == "stale_measurement"
         previous_plan = measurement(write, guard, 2)
@@ -218,18 +217,70 @@ def evaluate(common, directory, cases, tool, viewer, executor):
         for scope, (receipt, name, values, predictions, _revision) in checked.items():
             assert [forecast(read, scope, row, {name: values[i]}) for i, row in enumerate(cases[scope]["rows"])] == predictions
             assert append(write, scope, receipt, expected=200) == {"revision": 3, "replayed": True}
-    audit = run([sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(db)],
-                check=True, capture_output=True, text=True, timeout=45)
-    assert json.loads(audit.stdout) == {guard: 3, **{scope: record[-1] for scope, record in checked.items()}}
+    assert audit() == {guard: 3, **{scope: record[-1] for scope, record in checked.items()}}
     return trials
+
+
+def native_trials(common, directory, cases, tool, viewer, executor):
+    db = directory / "scope.sqlite3"
+
+    @contextmanager
+    def service():
+        with serve(directory, common, db, viewer, executor) as (process, read, write):
+            def kill():
+                process.kill()
+                assert process.wait(timeout=15) == -signal.SIGKILL
+
+            yield read, write, kill
+
+    def audit():
+        command = [sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(db)]
+        return json.loads(run(command, check=True, capture_output=True, text=True, timeout=45).stdout)
+
+    return evaluate(service, audit, cases, tool)
+
+
+def linux_trials(image, checkpoint, manifest, cases, tool, viewer, executor):
+    ready = []
+    with staged_model(image, checkpoint) as (model, size, staging), volume_for(image, manifest, viewer, executor) as ledger:
+        @contextmanager
+        def service():
+            with container(image, ledger, checkpoint, viewer, executor, checkpoint_volume=model,
+                           ready_limit=90 if ready else 120) as (name, read, write, startup):
+                ready.append(startup)
+                read.timeout = write.timeout = 45
+
+                def kill():
+                    docker("kill", "--signal", "KILL", name)
+                    assert docker("inspect", name, "--format", "{{.State.ExitCode}}") == "137"
+
+                yield read, write, kill
+
+        def audit():
+            return json.loads(docker("run", "--rm", "--network", "none", "--read-only", "--tmpfs", "/tmp",
+                                     "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+                                     "--env", "HF_HOME=/tmp/hf", "-v", f"{ledger}:{VOLUME}",
+                                     "--mount", f"type=volume,src={model},dst=/opt/model,readonly", image,
+                                     "audit-schema", "--db", DATABASE, "--checkpoint", "/opt/model",
+                                     "--schema-manifest", VOLUME + "/manifest",
+                                     "--memory-weights", "/app/research/models/rtm-persistent-sparse.safetensors"))
+
+        trials = evaluate(service, audit, cases, tool)
+    metadata = json.loads(docker("image", "inspect", image))[0]
+    assert (metadata["Os"], metadata["Architecture"]) == ("linux", "arm64")
+    return trials, {"image": metadata["Id"], "startupSeconds": ready[0], "recoverySeconds": ready[1],
+                    "checkpointBytes": size, "stagingSeconds": staging}
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", type=Path, required=True)
-    parser.add_argument("--weights", type=Path, required=True)
+    parser.add_argument("--weights", type=Path)
+    parser.add_argument("--image", help="Run the same trial against this Linux ARM64 image.")
     args = parser.parse_args()
-    signal.alarm(360)
+    if bool(args.weights) == bool(args.image):
+        parser.error("Specify --weights for the native CLI or --image for the Linux container.")
+    signal.alarm(900 if args.image else 360)
     started = monotonic()
     cases = dict(fixture(number) for number in range(8))
     guard = fixture(7)[1]
@@ -247,20 +298,26 @@ def main():
                     db.executemany("INSERT INTO setting VALUES (?, ?)", case["limits"].items())
                     db.executemany("INSERT INTO display VALUES (?, ?)", zip(PROFILES, (17, 11, 19), strict=True))
         manifest = directory / "scopes.json"
-        manifest.write_text(json.dumps({"scopes": [case["declaration"] for case in cases.values()]}))
+        declarations = {"scopes": [case["declaration"] for case in cases.values()]}
+        manifest.write_text(json.dumps(declarations))
         viewer, executor = secrets.token_hex(32), secrets.token_hex(32)
         for role, token in (("viewer", viewer), ("executor", executor)):
             path = directory / role
             path.touch(mode=0o600)
             path.write_text(token)
-        common = ("--checkpoint", str(args.checkpoint), "--memory-weights", str(args.weights), "--schema-manifest", str(manifest))
-        trials = evaluate(common, directory, cases, tool, viewer, executor)
+        report = {}
+        if args.image:
+            trials, report = linux_trials(args.image, args.checkpoint, declarations, cases, tool, viewer, executor)
+        else:
+            common = ("--checkpoint", str(args.checkpoint), "--memory-weights", str(args.weights), "--schema-manifest", str(manifest))
+            trials = native_trials(common, directory, cases, tool, viewer, executor)
     heldout = sum(row["withheld"] for row in trials)
     brier = sum(row["brier"] * row["withheld"] for row in trials) / heldout
     relevant = sum(row["selectedRelevant"] for row in trials)
     probed = sum(row["interventions"] > 0 for row in trials)
     passed = relevant >= 7 and probed >= 7 and brier <= 0.08 and 0.25 - brier >= 0.12
-    print(json.dumps({"run": 240, "seconds": monotonic() - started, "decision": "keep" if passed else "discard",
+    print(json.dumps({"run": 241 if args.image else 240, "seconds": monotonic() - started,
+                      "decision": "keep" if passed else "discard", **report,
                       "relevantSelections": relevant, "fixedFirstSelections": sum(row["fixedFirstRelevant"] for row in trials),
                       "scopesWithRealInterventions": probed, "withheldCalls": heldout,
                       "brier": {"original": 0.25, "withMeasurement": brier}, "exactCorrectionAndRestart": True,
