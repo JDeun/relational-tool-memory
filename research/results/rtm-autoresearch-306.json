@@ -22,5 +22,30 @@
   "source_commit": "fccff57bf38aaaa467c877d71b99286450b7a91c",
   "platform": "NVIDIA GB10 Linux ARM64, Qwen CPU",
   "local_regression_tests_passed": 35,
-  "raw_stdout_sha256": "151b7e214b4b285c6f7460e18a1ffcc3a74ac694b6a07d3b3251623d25a242d1"
+  "raw_stdout_sha256": "151b7e214b4b285c6f7460e18a1ffcc3a74ac694b6a07d3b3251623d25a242d1",
+  "macos_replication": {
+    "platform": "Apple macOS ARM64, Qwen CPU",
+    "source_commit": "fccff57bf38aaaa467c877d71b99286450b7a91c",
+    "raw_stdout_sha256": "65d46ff68bb513187d2dfcc81452e36c4c2804fbacbaa9dbc6d0e213a1d365db",
+    "run": 306,
+    "decision": "keep",
+    "minimums": {
+      "openapi": 8,
+      "mcp": 7
+    },
+    "refused": [
+      "older-backup",
+      "missing-ledger",
+      "missing-scope",
+      "corrupted-event"
+    ],
+    "initial_matching_forecasts": 24,
+    "restart_audited": {
+      "mcp": 7,
+      "openapi": 9
+    },
+    "maximum_probability_difference": 1.2731774735597057e-06,
+    "seconds": 77.74241008237004,
+    "approved_customer_cases": 0
+  }
 }
