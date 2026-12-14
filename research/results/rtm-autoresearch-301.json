@@ -1,0 +1,24 @@
+{
+  "run": 301,
+  "decision": "keep",
+  "seconds": 137.08529660105705,
+  "load_seconds": 120,
+  "workers": 12,
+  "reads": 133414,
+  "contradictions": 215,
+  "withdrawals": 215,
+  "abstained_reads": 34132,
+  "reply_or_revision_mismatches": 0,
+  "p95_ms": 18.764783162623644,
+  "p99_ms": 31.69933333992958,
+  "force_restart_replayed": 24,
+  "ledger_audit": {
+    "mcp": 7,
+    "openapi": 437
+  },
+  "approved_customer_cases": 0,
+  "source_commit": "a4123c69216f8a88c1e1acba1d34bbdf69f8103a",
+  "runtime_commit": "90a2c1ea4d856bb0746f9ac14568dcb4fe07efa9",
+  "platform": "NVIDIA GB10 Linux ARM64, Qwen CPU",
+  "raw_stdout_sha256": "935b51acd9531ad44c4059528aac9c544af38c9f4b6a2d2d29054ab11345add0"
+}

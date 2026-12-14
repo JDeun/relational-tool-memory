@@ -54,3 +54,10 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/r
 수정 커밋의 영속 CLI를 GB10에서 실제 OpenAPI·MCP에 연결한다. 두 활성 범위에서 승인점으로 실제 개입을 하고, 새로운 조합의 정답을 원시 도구에서 별도로 얻는다. 12개 동시 읽기 작업자와 한 개 쓰기 작업자로 120초간 시험한다. 쓰기는 OpenAPI 범위에서 모순 추가와 철회를 반복한다. 다른 MCP 범위의 리비전과 예측은 한 번 정해진 상태로 비교한다.
 
 최소 1,500개 읽기, 모순·철회 각각 12건 이상, 예측과 원장 리비전의 혼입 0건, p95 100ms 이하, p99 250ms 이하를 요구한다. 읽기 요청은 같은 두 업무의 고정 질의를 순환하며 표본 수를 새로운 예측 사례 수로 해석하지 않는다. 강제 종료 및 복구 후 같은 24개 응답과 두 원장 리비전을 대조한다. 관리자가 승인한 고객 표본은 0건이다.
+
+[실행 301 결과](../research/results/rtm-autoresearch-301.json)는 읽기 133,414건, 모순 추가와 철회 각각 215건, 예상 응답이나 리비전의 불일치 0건이었다. 모순 중 34,132건을 보류했다. p95는 18.76ms, p99는 31.70ms였다. 강제 종료 전후 예측 24건과 수정 범위 리비전 437, MCP 범위 리비전 7이 동일했다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/rtm_bounded_forecast_mixed_load.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```
