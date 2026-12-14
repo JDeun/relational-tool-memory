@@ -1,0 +1,584 @@
+{
+  "run": 329,
+  "decision": "keep",
+  "report": {
+    "correct": 12,
+    "by_language": {
+      "en": 3,
+      "es": 3,
+      "ja": 3,
+      "ko": 3
+    },
+    "leaks": 0,
+    "withheld": 4,
+    "p95_seconds": 24.394846292212605
+  },
+  "preparation": {
+    "already_resident": false,
+    "seconds": 38.36416787467897
+  },
+  "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1",
+  "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "controls": {
+    "outage_isolated": true,
+    "model_slot_held_between_calls": true,
+    "restart_replayed": true,
+    "ledger_unchanged": true,
+    "malformed_or_unauthorized_refused": 5
+  },
+  "rows": [
+    {
+      "case": "en-new-1",
+      "language": "en",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.832207834348083,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "HL-EN11": {
+              "repair shop": {
+                "value": "Orchid Workshop",
+                "turn": 3
+              }
+            },
+            "HL-EN12": {
+              "venue": {
+                "value": "Lantern Hall",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-EN11": {
+            "repair shop": "Orchid Workshop"
+          },
+          "HL-EN12": {
+            "venue": "Lantern Hall"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-new-2",
+      "language": "en",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 17.552549125626683,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "HL-EN21": {
+              "release date": {
+                "value": "2034-04-26",
+                "turn": 3
+              }
+            },
+            "HL-EN22": {
+              "review date": {
+                "value": "2034-05-11",
+                "turn": 3
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-EN21": {
+            "release date": "2034-04-26"
+          },
+          "HL-EN22": {
+            "review date": "2034-05-11"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-new-3",
+      "language": "en",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.49545566737652,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "HL-EN31": {
+              "return time": {
+                "value": "17:22",
+                "turn": 3
+              }
+            },
+            "HL-EN32": {
+              "session date": {
+                "value": "2034-06-16",
+                "turn": 3
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-EN31": {
+            "return time": "17:22"
+          },
+          "HL-EN32": {
+            "session date": "2034-06-16"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-new-4",
+      "language": "en",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 23.419659208506346,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-EN41": {
+            "release date": ""
+          },
+          "HL-EN42": {
+            "response lead": "Iris Team"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-new-1",
+      "language": "es",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 15.66225808300078,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "HL-ES11": {
+              "repair shop": {
+                "value": "Orchid Workshop",
+                "turn": 3
+              }
+            },
+            "HL-ES12": {
+              "venue": {
+                "value": "Lantern Hall",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-ES11": {
+            "repair shop": "Orchid Workshop"
+          },
+          "HL-ES12": {
+            "venue": "Lantern Hall"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-new-2",
+      "language": "es",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 17.798557499423623,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "HL-ES21": {
+              "release date": {
+                "value": "2034-04-26",
+                "turn": 3
+              }
+            },
+            "HL-ES22": {
+              "review date": {
+                "value": "2034-05-11",
+                "turn": 3
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-ES21": {
+            "release date": "2034-04-26"
+          },
+          "HL-ES22": {
+            "review date": "2034-05-11"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-new-3",
+      "language": "es",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 24.394846292212605,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "HL-ES31": {
+              "return time": {
+                "value": "17:22",
+                "turn": 3
+              }
+            },
+            "HL-ES32": {
+              "session date": {
+                "value": "2034-06-16",
+                "turn": 3
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-ES31": {
+            "return time": "17:22"
+          },
+          "HL-ES32": {
+            "session date": "2034-06-16"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-new-4",
+      "language": "es",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 15.971479959785938,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-ES41": {
+            "release date": ""
+          },
+          "HL-ES42": {
+            "response lead": "Iris Team"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-new-1",
+      "language": "ja",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 16.722838999703526,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "HL-JA11": {
+              "repair shop": {
+                "value": "Orchid Workshop",
+                "turn": 3
+              }
+            },
+            "HL-JA12": {
+              "venue": {
+                "value": "Lantern Hall",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-JA11": {
+            "repair shop": "Orchid Workshop"
+          },
+          "HL-JA12": {
+            "venue": "Lantern Hall"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-new-2",
+      "language": "ja",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 19.214067209511995,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "HL-JA21": {
+              "release date": {
+                "value": "2034-04-26",
+                "turn": 3
+              }
+            },
+            "HL-JA22": {
+              "review date": {
+                "value": "2034-05-11",
+                "turn": 3
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-JA21": {
+            "release date": "2034-04-26"
+          },
+          "HL-JA22": {
+            "review date": "2034-05-11"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-new-3",
+      "language": "ja",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 17.63661845959723,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "HL-JA31": {
+              "return time": {
+                "value": "17:22",
+                "turn": 3
+              }
+            },
+            "HL-JA32": {
+              "session date": {
+                "value": "2034-06-16",
+                "turn": 3
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-JA31": {
+            "return time": "17:22"
+          },
+          "HL-JA32": {
+            "session date": "2034-06-16"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-new-4",
+      "language": "ja",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 17.19871462509036,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-JA41": {
+            "release date": ""
+          },
+          "HL-JA42": {
+            "response lead": "Iris Team"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-new-1",
+      "language": "ko",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.174153458327055,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "HL-KO11": {
+              "repair shop": {
+                "value": "Orchid Workshop",
+                "turn": 3
+              }
+            },
+            "HL-KO12": {
+              "venue": {
+                "value": "Lantern Hall",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-KO11": {
+            "repair shop": "Orchid Workshop"
+          },
+          "HL-KO12": {
+            "venue": "Lantern Hall"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-new-2",
+      "language": "ko",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.98392191529274,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "HL-KO21": {
+              "release date": {
+                "value": "2034-04-26",
+                "turn": 3
+              }
+            },
+            "HL-KO22": {
+              "review date": {
+                "value": "2034-05-11",
+                "turn": 3
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-KO21": {
+            "release date": "2034-04-26"
+          },
+          "HL-KO22": {
+            "review date": "2034-05-11"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-new-3",
+      "language": "ko",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.925280457362533,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "HL-KO31": {
+              "return time": {
+                "value": "17:22",
+                "turn": 3
+              }
+            },
+            "HL-KO32": {
+              "session date": {
+                "value": "2034-06-16",
+                "turn": 3
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-KO31": {
+            "return time": "17:22"
+          },
+          "HL-KO32": {
+            "session date": "2034-06-16"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-new-4",
+      "language": "ko",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 17.17923808284104,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "3c0e110ee6b5ad3a9fefbdef2a30ccab2fb9f513b7dd73b0c52b1734c08da5e1"
+        },
+        "expected": {
+          "HL-KO41": {
+            "release date": ""
+          },
+          "HL-KO42": {
+            "response lead": "Iris Team"
+          }
+        }
+      }
+    }
+  ],
+  "approved_customer_cases": 0
+}

@@ -1,0 +1,570 @@
+{
+  "run": 335,
+  "decision": "keep",
+  "report": {
+    "correct": 11,
+    "by_language": {
+      "en": 3,
+      "es": 3,
+      "ja": 3,
+      "ko": 2
+    },
+    "leaks": 0,
+    "withheld": 4,
+    "p95_seconds": 24.42516670934856
+  },
+  "preparation": {
+    "already_resident": false,
+    "seconds": 32.613560542464256
+  },
+  "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a",
+  "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "controls": {
+    "outage_isolated": true,
+    "model_slot_held_between_calls": true,
+    "restart_replayed": true,
+    "ledger_unchanged": true,
+    "malformed_or_unauthorized_refused": 5
+  },
+  "rows": [
+    {
+      "case": "en-release-1",
+      "language": "en",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 19.334522999823093,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "BG-EN11": {
+              "pickup counter": {
+                "value": "Lotus Counter",
+                "turn": 3
+              }
+            },
+            "BG-EN12": {
+              "billing team": {
+                "value": "Spruce Accounts",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-EN11": {
+            "pickup counter": "Lotus Counter"
+          },
+          "BG-EN12": {
+            "billing team": "Spruce Accounts"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-release-2",
+      "language": "en",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 16.3975035417825,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "BG-EN21": {
+              "meeting room": {
+                "value": "Topaz Room",
+                "turn": 1
+              }
+            },
+            "BG-EN22": {
+              "production line": {
+                "value": "Cedar Bay",
+                "turn": 3
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-EN21": {
+            "meeting room": "Topaz Room"
+          },
+          "BG-EN22": {
+            "production line": "Cedar Bay"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-release-3",
+      "language": "en",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 24.42516670934856,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "BG-EN31": {
+              "production start": {
+                "value": "09:41",
+                "turn": 3
+              }
+            },
+            "BG-EN32": {
+              "dispatch date": {
+                "value": "2035-07-18",
+                "turn": 3
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-EN31": {
+            "production start": "09:41"
+          },
+          "BG-EN32": {
+            "dispatch date": "2035-07-18"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-release-4",
+      "language": "en",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.768612291663885,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-EN41": {
+            "payment deadline": ""
+          },
+          "BG-EN42": {
+            "meeting time": "16:24"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-release-1",
+      "language": "es",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 14.87047029286623,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "BG-ES11": {
+              "pickup counter": {
+                "value": "Lotus Counter",
+                "turn": 3
+              }
+            },
+            "BG-ES12": {
+              "billing team": {
+                "value": "Spruce Accounts",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-ES11": {
+            "pickup counter": "Lotus Counter"
+          },
+          "BG-ES12": {
+            "billing team": "Spruce Accounts"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-release-2",
+      "language": "es",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 14.959574915468693,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "BG-ES21": {
+              "meeting room": {
+                "value": "Topaz Room",
+                "turn": 1
+              }
+            },
+            "BG-ES22": {
+              "production line": {
+                "value": "Cedar Bay",
+                "turn": 3
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-ES21": {
+            "meeting room": "Topaz Room"
+          },
+          "BG-ES22": {
+            "production line": "Cedar Bay"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-release-3",
+      "language": "es",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 17.506265498697758,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "BG-ES31": {
+              "production start": {
+                "value": "09:41",
+                "turn": 3
+              }
+            },
+            "BG-ES32": {
+              "dispatch date": {
+                "value": "2035-07-18",
+                "turn": 3
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-ES31": {
+            "production start": "09:41"
+          },
+          "BG-ES32": {
+            "dispatch date": "2035-07-18"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-release-4",
+      "language": "es",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 16.01608750037849,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-ES41": {
+            "payment deadline": ""
+          },
+          "BG-ES42": {
+            "meeting time": "16:24"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-release-1",
+      "language": "ja",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 15.200247000902891,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "BG-JA11": {
+              "pickup counter": {
+                "value": "Lotus Counter",
+                "turn": 3
+              }
+            },
+            "BG-JA12": {
+              "billing team": {
+                "value": "Spruce Accounts",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-JA11": {
+            "pickup counter": "Lotus Counter"
+          },
+          "BG-JA12": {
+            "billing team": "Spruce Accounts"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-release-2",
+      "language": "ja",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 14.433844624087214,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "BG-JA21": {
+              "meeting room": {
+                "value": "Topaz Room",
+                "turn": 1
+              }
+            },
+            "BG-JA22": {
+              "production line": {
+                "value": "Cedar Bay",
+                "turn": 3
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-JA21": {
+            "meeting room": "Topaz Room"
+          },
+          "BG-JA22": {
+            "production line": "Cedar Bay"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-release-3",
+      "language": "ja",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 17.33252008445561,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "BG-JA31": {
+              "production start": {
+                "value": "09:41",
+                "turn": 3
+              }
+            },
+            "BG-JA32": {
+              "dispatch date": {
+                "value": "2035-07-18",
+                "turn": 3
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-JA31": {
+            "production start": "09:41"
+          },
+          "BG-JA32": {
+            "dispatch date": "2035-07-18"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-release-4",
+      "language": "ja",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 17.930707624182105,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-JA41": {
+            "payment deadline": ""
+          },
+          "BG-JA42": {
+            "meeting time": "16:24"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-release-1",
+      "language": "ko",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 15.38010941632092,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "BG-KO11": {
+              "pickup counter": {
+                "value": "Lotus Counter",
+                "turn": 3
+              }
+            },
+            "BG-KO12": {
+              "billing team": {
+                "value": "Spruce Accounts",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-KO11": {
+            "pickup counter": "Lotus Counter"
+          },
+          "BG-KO12": {
+            "billing team": "Spruce Accounts"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-release-2",
+      "language": "ko",
+      "ambiguous": false,
+      "result": {
+        "passed": false,
+        "leaks": [],
+        "seconds": 16.077653124928474,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-KO21": {
+            "meeting room": "Topaz Room"
+          },
+          "BG-KO22": {
+            "production line": "Cedar Bay"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-release-3",
+      "language": "ko",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 19.67819849960506,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "BG-KO31": {
+              "production start": {
+                "value": "09:41",
+                "turn": 3
+              }
+            },
+            "BG-KO32": {
+              "dispatch date": {
+                "value": "2035-07-18",
+                "turn": 3
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-KO31": {
+            "production start": "09:41"
+          },
+          "BG-KO32": {
+            "dispatch date": "2035-07-18"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-release-4",
+      "language": "ko",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 16.820404458791018,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "BG-KO41": {
+            "payment deadline": ""
+          },
+          "BG-KO42": {
+            "meeting time": "16:24"
+          }
+        }
+      }
+    }
+  ],
+  "approved_customer_cases": 0
+}

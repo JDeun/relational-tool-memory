@@ -10,7 +10,7 @@ import signal
 import socket
 import sqlite3
 from statistics import median
-from subprocess import Popen, run
+from subprocess import Popen, TimeoutExpired, run
 import sys
 from tempfile import TemporaryDirectory
 from threading import Barrier
@@ -32,7 +32,7 @@ def new_port():
 
 
 @contextmanager
-def serve(directory, common, database, viewer, executor, *, client_factory=Client):
+def serve(directory, common, database, viewer, executor, *, client_factory=Client, startup_timeout=40):
     port = new_port()
     command = [sys.executable, "-m", "rtm_service", "serve", *common, "--db", str(database), "--port", str(port),
                "--token-file", str(directory / "viewer"), "--executor-token-file", str(directory / "executor")]
@@ -40,7 +40,7 @@ def serve(directory, common, database, viewer, executor, *, client_factory=Clien
         process = Popen(command, stdout=output, stderr=output)
         read, write = client_factory(port, viewer, timeout=10), client_factory(port, executor, timeout=10)
         try:
-            deadline = monotonic() + 40
+            deadline = monotonic() + startup_timeout
             while monotonic() < deadline and process.poll() is None:
                 try:
                     if read.request("GET", "/readyz", auth=False) == (200, {"ready": True}):
@@ -54,7 +54,11 @@ def serve(directory, common, database, viewer, executor, *, client_factory=Clien
         finally:
             if process.poll() is None:
                 process.terminate()
-                process.wait(timeout=30)
+                try:
+                    process.wait(timeout=30)
+                except TimeoutExpired:
+                    process.kill()
+                    process.wait(timeout=10)
 
 
 def envelope(schema, payload, index):

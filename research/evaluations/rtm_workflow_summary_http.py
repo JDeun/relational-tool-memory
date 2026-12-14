@@ -28,7 +28,7 @@ from structured_causal_discovery import DIGEST, MODEL
 ROUTE = "/v2/chat/workflow-summary"
 
 
-def exercise(read, write, schema, database, digest, in_citation, release, arm):
+def exercise(read, write, schema, database, digest, in_citation, release, arm, cohort):
     rows = []
     forecast_path = f"{API}/sqlite-cap/forecast"
     forecast_query = {"schema_sha256": schema.digest, "payload": 6, "context": {}}
@@ -39,7 +39,7 @@ def exercise(read, write, schema, database, digest, in_citation, release, arm):
     before = Ledger(database).get("sqlite-cap")
     forecast = read.request("POST", forecast_path, forecast_query)
     assert forecast[0] == 200 and forecast[1]["status"] == "predicted" and forecast[1]["probability"] > .5
-    for language, ambiguous, sample, plan, kinds in holdout():
+    for language, ambiguous, sample, plan, kinds in cohort():
         name, payload, required, forbidden = sample
         query = {**payload, "contract_sha256": digest, "language": language, "records": kinds}
         started = perf_counter()
@@ -65,7 +65,7 @@ def exercise(read, write, schema, database, digest, in_citation, release, arm):
             "passed": passed, "leaks": leaked, "seconds": seconds, "response": reply, "expected": expected}})
         print(name, passed, f"{seconds:.2f}s", file=sys.stderr, flush=True)
 
-    language, _, sample, _, kinds = next(holdout())
+    language, _, sample, _, kinds = next(cohort())
     request = {**sample[1], "contract_sha256": digest, "language": language, "records": kinds}
     assert read.request("POST", ROUTE, request, auth=False)[0] == 401
     assert write.request("POST", ROUTE, request)[0] == 401
@@ -91,8 +91,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
-    parser.add_argument("--run", type=int, choices=(327, 329), default=329)
+    parser.add_argument("--run", type=int, choices=(329, 335), default=329)
     args = parser.parse_args()
+    if args.run == 335:
+        from rtm_workflow_summary_release_holdout import TYPES as types, holdout as cohort
+    else:
+        types, cohort = SCHEMAS, holdout
     schema = ToolSchema({"type": "integer"})
     in_citation, release, arm = Event(), Event(), Event()
 
@@ -109,17 +113,17 @@ def main():
                                                    "points": [{"payload": n, "context": {}} for n in (1, 3, 4, 6)]}]}))
         contract = {"schema": "rtm/workflow-summary/1", "types": {
             kind: {field: {"format": mode, "description": meaning} for field, (mode, meaning) in fields.items()}
-            for kind, fields in SCHEMAS.items()}}
+            for kind, fields in types.items()}}
         raw = json.dumps(contract).encode()
         registered.write_bytes(raw)
         digest = sha256(raw).hexdigest()
         keys = create_tokens(directory)
         common = ("--checkpoint", args.checkpoint, "--schema-manifest", manifest, "--memory-weights", args.weights,
                   "--chat-model", MODEL, "--chat-digest", DIGEST, "--chat-port", str(port), "--chat-workflow-manifest", registered)
-        with serve(directory, common, database, *keys) as (_, read, write):
+        with serve(directory, common, database, *keys, startup_timeout=120) as (_, read, write):
             read.timeout = 50
             prep = prepare(read, write)
-            rows, request, forecast, forecast_query, before = exercise(read, write, schema, database, digest, in_citation, release, arm)
+            rows, request, forecast, forecast_query, before = exercise(read, write, schema, database, digest, in_citation, release, arm, cohort)
             offline.set()
             assert read.request("POST", ROUTE, request)[0] == 503
             assert read.request("GET", "/v2/chat/ready") == (503, {"ready": False})
@@ -127,7 +131,7 @@ def main():
             assert Ledger(database).get("sqlite-cap") == before
         offline.clear()
         arm.clear()
-        with serve(directory, common, database, *keys) as (_, read, _):
+        with serve(directory, common, database, *keys, startup_timeout=120) as (_, read, _):
             read.timeout = 50
             assert read.request("POST", f"{API}/sqlite-cap/forecast", forecast_query) == forecast
             assert read.request("POST", ROUTE, request) == (200, rows[0]["result"]["response"])
