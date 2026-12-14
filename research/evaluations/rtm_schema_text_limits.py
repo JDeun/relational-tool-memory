@@ -58,8 +58,8 @@ class Submission(BaseModel):
 
 
 class TextPolicy:
-    def __init__(self, mode):
-        self.mode = mode
+    def __init__(self, mode, *, inclusive=True):
+        self.mode, self.inclusive = mode, inclusive
         self.configure(7, False)
 
     def configure(self, limit, paused):
@@ -77,15 +77,17 @@ class TextPolicy:
         if text is None:
             return 0
         if self.mode == "utf16":
-            return int(not Draft202012Validator({"maximum": 2*self.limit}).is_valid(len(text.encode("utf-16-le"))))
+            bound = "maximum" if self.inclusive else "exclusiveMaximum"
+            return int(not Draft202012Validator({bound: 2*self.limit}).is_valid(len(text.encode("utf-16-le"))))
         if self.mode == "codepoint":
-            return int(not Draft202012Validator({"maxLength": self.limit}).is_valid(text))
+            maximum = self.limit - int(not self.inclusive)
+            return int(not Draft202012Validator({"maxLength": maximum}).is_valid(text))
         with closing(sqlite3.connect(":memory:")) as database:
             database.create_function("nfc", 1, partial(normalize, "NFC"), deterministic=True)
+            value = "nfc(value)" if self.mode == "normalized" else "value"
+            comparison = "<=" if self.inclusive else "<"
             definition = ("CREATE TABLE intake(value TEXT NOT NULL, limit_n INTEGER, "
-                          "CHECK(length(CAST(nfc(value) AS BLOB)) <= limit_n))" if self.mode == "normalized" else
-                          "CREATE TABLE intake(value TEXT NOT NULL, limit_n INTEGER, "
-                          "CHECK(length(CAST(value AS BLOB)) <= limit_n))")
+                          f"CHECK(length(CAST({value} AS BLOB)) {comparison} limit_n))")
             database.execute(definition)
             try:
                 database.execute("INSERT INTO intake VALUES (?, ?)", (text, self.limit))
@@ -95,8 +97,8 @@ class TextPolicy:
 
 
 @contextmanager
-def http_tool(mode):
-    policy = TextPolicy(mode)
+def http_tool(mode, *, inclusive=True):
+    policy = TextPolicy(mode, inclusive=inclusive)
     declared = ToolSchema.from_openapi(OPENAPI, PATH, "post")
 
     @Request.application
@@ -135,8 +137,8 @@ def http_tool(mode):
             worker.join()
 
 
-def mcp_service(mode):
-    policy, server = TextPolicy(mode), MCPServer("Document intake preview")
+def mcp_service(mode, *, inclusive=True):
+    policy, server = TextPolicy(mode, inclusive=inclusive), MCPServer("Document intake preview")
 
     @server.tool()
     def preview(submission: Submission) -> dict[str, int]:
@@ -154,8 +156,11 @@ def mcp_service(mode):
 
 
 @contextmanager
-def mcp_tool(mode):
-    params = StdioServerParameters(command=sys.executable, args=[str(Path(__file__).resolve()), "--stdio", mode],
+def mcp_tool(mode, *, inclusive=True):
+    args = [str(Path(__file__).resolve()), "--stdio", mode]
+    if not inclusive:
+        args.append("--exclusive")
+    params = StdioServerParameters(command=sys.executable, args=args,
                                    env={"PYTHONPATH": os.environ["PYTHONPATH"], "PYTHONDONTWRITEBYTECODE": "1"})
     with TemporaryFile(mode="w+") as log, start_blocking_portal() as portal:
         client = Client(stdio_client(params, errlog=log))
@@ -172,8 +177,8 @@ def mcp_tool(mode):
                    lambda name: call("measure", name=name)["value"])
 
 
-def open_tools(stack):
-    return {name: stack.enter_context(factory(name))
+def open_tools(stack, *, inclusive=True):
+    return {name: stack.enter_context(factory(name, inclusive=inclusive))
             for name, factory in zip(NAMES, (http_tool, http_tool, mcp_tool, mcp_tool), strict=True)}
 
 
@@ -343,7 +348,7 @@ def release(checkpoint, weights, *, holdouts=None):
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--stdio"]:
-        mcp_service(sys.argv[2])
+        mcp_service(sys.argv[2], inclusive=sys.argv[3:] != ["--exclusive"])
     else:
         parser = argparse.ArgumentParser()
         parser.add_argument("--checkpoint", type=Path)

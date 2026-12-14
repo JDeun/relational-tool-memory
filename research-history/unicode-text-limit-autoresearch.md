@@ -75,3 +75,35 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
   python research/evaluations/rtm_unicode_matched_threshold.py \
   --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
 ```
+
+## 실행 415 사전 등록
+
+각 정책에 같은 관측 네 건과 같은 읽기 도구 설명, 입력 격자, 최대 네 번의 실험 예산을 준다. 두 방식은 같은 실제 공급자에 독립적으로 요청한다. 정책값을 읽는 비용은 검증한 두 설정에서의 실제 읽기 호출을 각각 세며, 같은 설정의 격자 행에는 읽은 값을 공유한다. 결과 채점과 검증용 설정 호출은 별도로 기록한다. 문구 겹침으로 계측을 정렬하고 후보 네 개를 정확히 열거하는 대조는 남은 가설을 가장 균등하게 나누는 승인 입력을 실행한다. 두 방식 모두 승인 개입을 한 번 이상 수행한 뒤 예측을 제출한다. 숨은 상한 7에서 실행 414의 미사용 원문 160개를 채점한다. 전부 정확히 예측할 때까지 필요한 계측과 개입의 합계가 한 범위 이상에서 줄고, 모든 범위에서 같거나 줄며, 모든 확인 시점에서 잘못된 확정 예측이 없을 때 RTM의 호출 효율 우위를 채택한다. 이 대조는 네 개 길이 임계값이 후보라는 과제 정보를 사용한다.
+
+### 실행 415 결과
+
+GB10에서 두 방식은 모두 같은 한도 도구를 첫 계측으로 골랐고, 설정 5와 9에서 독립적으로 읽기 두 번씩 수행했다. 직접 규칙은 승인 개입 두 번으로 160건을 모두 맞혔다. RTM은 같은 예산에서 120건을 맞히고 40건을 보류했으며, 승인 개입을 한 번 더 수행해 160건을 모두 맞혔다. 잘못된 확정 예측은 0건이다. RTM이 각 도구에서 추가로 실행한 첫 요청은 읽은 한계 5와 길이가 똑같은 ASCII 문자열이었다. 직접 비교는 한계와 같은 길이가 허용된다고 가정한다. 호출 효율의 사전 기준은 미달했으며, 다음 시험은 이 경계 가정을 독립적으로 검증한다. [실행 415](../research/results/rtm-autoresearch-415.json)
+
+실행 코드는 `15a49a4ffbef1b3aa327f55e229981e02227b053`이고 결과 SHA-256은 `6cdf33459f39bf459d924513f9941a3734e12ba075b3336624d1f1e21a3d01f7`이다. 승인 고객 표본은 0건이다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_unicode_equal_calls.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```
+
+## 실행 416 사전 등록
+
+네 도구 각각에서 상한과 일치하는 길이를 허용하거나 거절하는 실제 공급자를 별도로 띄운다. 원문 요청 스키마와 계측 설명은 같고 공급자가 반환하는 한도는 5, 9, 7로 유지한다. 기존에 보류한 40건과 승인 입력에 없고 실제 단위의 길이가 정확히 7인 새 원문 12건을 각 정책에서 실행한다. RTM과 두 직접 비교는 서로의 관측을 공유하지 않는다. 하나는 실행 415처럼 경계 허용을 가정하고, 다른 하나는 네 길이 각각에서 경계 허용과 거절을 모두 가설로 열거한다. 네 건의 초기 관측과 계측 예산 및 최대 개입 네 번을 같게 둔다. 모든 범위에서 RTM이 잘못된 확정 예측 없이 52개 결과를 전부 맞히고, 양쪽 경계를 허용한 직접 대조와 모든 범위에서 같거나 적은 호출로 전부 맞혀야 효율과 일반성을 함께 확보했다고 판정한다. 경계 허용만 가정한 대조가 실패한 범위와 확정 오류 수도 보고한다.
+
+### 실행 416 결과
+
+스키마와 한도를 그대로 둔 채 경계 규칙을 바꾸자 동일한 208개 원문 중 78개의 실제 결과가 바뀌었다. RTM은 경계 허용·거절 여덟 범위의 416건을 모두 맞혔고 모든 중간 예산에서 잘못된 확정 예측이 없었다. 경계 허용만 가정한 대조는 경계 거절 범위의 208건에서 42건을 틀렸다. 양쪽 경계를 열거한 대조는 416건을 모두 맞혔고, RTM과 여덟 범위에서 같은 입력을 골랐다. 완전한 예측까지 일곱 범위에서 읽기 2회와 개입 3회가 필요했고, 경계 거절 코드 포인트 범위에서는 읽기 2회와 개입 2회가 필요했다. 일반성·동등 호출 수 기준을 통과했다. 경계 규칙까지 명시한 대조 대비 RTM의 호출 효율 우위는 관측되지 않았다. [실행 416](../research/results/rtm-autoresearch-416.json)
+
+실행 코드는 `f608d5ae29645c3d066fa96db2355cedce3b01aa`이고 결과 SHA-256은 `9a4140914f9b5921c0588cecafecb90b469d24b37fd3d76e806cfeee7cf8aef9`이다. 승인 고객 표본은 0건이다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_unicode_boundary_policies.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```
