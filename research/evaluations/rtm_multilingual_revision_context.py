@@ -1,6 +1,7 @@
 """Check free-form factual corrections across longer, matched multilingual histories."""
 
 import argparse
+from contextlib import contextmanager
 from http.client import HTTPException
 import json
 from math import ceil
@@ -125,12 +126,8 @@ def compare(reader):
             "passed": passes, "rows": rows}
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--checkpoint", type=Path, required=True)
-    parser.add_argument("--weights", type=Path, required=True)
-    args = parser.parse_args()
-    started = monotonic()
+@contextmanager
+def dialogue_service(checkpoint, weights, *, relay_port=None):
     check_model()
     schema = ToolSchema({"type": "integer"})
     with TemporaryDirectory(prefix="rtm-multilingual-holdout-") as temp:
@@ -141,12 +138,23 @@ def main():
         viewer, executor = (secrets.token_hex(24) for _ in range(2))
         for file, token in (("viewer", viewer), ("executor", executor)):
             (directory / file).write_text(token)
-        options = ("--checkpoint", args.checkpoint, "--schema-manifest", manifest, "--memory-weights", args.weights,
+        options = ("--checkpoint", checkpoint, "--schema-manifest", manifest, "--memory-weights", weights,
                    "--chat-model", MODEL, "--chat-digest", DIGEST)
+        if relay_port is not None:
+            options = (*options, "--chat-port", str(relay_port))
         with serve(directory, options, directory / "ledger.sqlite3", viewer, executor) as (_, reader, writer):
             reader.timeout = 55
-            prep = prepare(reader, writer)
-            result = compare(reader)
+            yield reader, prepare(reader, writer)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--weights", type=Path, required=True)
+    args = parser.parse_args()
+    started = monotonic()
+    with dialogue_service(args.checkpoint, args.weights) as (reader, prep):
+        result = compare(reader)
     print(json.dumps({"run": 285, "decision": "keep" if result["passed"] else "discard", "model": MODEL,
                       "digest": DIGEST, "seconds": monotonic()-started, "preparation": prep,
                       "approved_customer_cases": 0, **result}, indent=2, ensure_ascii=False))
