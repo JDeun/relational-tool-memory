@@ -33,3 +33,7 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
   --field-policy research/results/rtm-autoresearch-408-policy.json \
   --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
 ```
+
+## 실행 409 사전 등록
+
+실행 408의 통제된 실제 OpenAPI·MCP 비교를 GB10에서 새로 수집한 뒤 같은 결과로 두 가지 기록 손실을 모사한다. 실제 도구가 반환한 결과는 원본에서 보존하며 손실을 모사하는 복사본만 다시 채점한다. 각 도구에서 완료 순서 11번째와 61번째의 결과를 미확인으로 처리한 대조는 기존 및 새 기준을 모두 통과해야 한다. 새 하한·상한은 네 개 결과의 가능한 16개 조합과 일치하고 실제로 관측한 전체 개선을 포함해야 한다. 다른 대조는 각 도구에서 완료한 네 건 중 첫 건의 비교 예측만 유지한다. 기존 지표가 여전히 통과해도 새 공통 표본 기준이 이 대조를 거부해야 한다. 원본의 두 서명과 168건의 등록은 검증하고, 모사 자료는 서명된 고객 자료로 취급하지 않는다.
