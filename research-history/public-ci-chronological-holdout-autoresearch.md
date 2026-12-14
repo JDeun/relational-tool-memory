@@ -12,3 +12,7 @@
 PYTHONPATH="$PWD:$PWD/research/runtime" python research/evaluations/rtm_ci_independent_window.py \
   --checkpoint "$rtm_checkpoint" --evidence research/results/rtm-autoresearch-291-evidence.json
 ```
+
+## 실행 419 사전 등록 · 완료 전 공개 작업 예측
+
+사전 고정한 계산 단계가 성공했고 전체 작업은 계속 진행 중인 첫 시도에서, GitHub가 제공한 작업 시작 시각·실제로 끝난 계산 단계의 시각·커밋에 고정된 실행 계획만 수집한다. 동결 RTM, 같은 관계의 직접 계산, 최근 12개 기록 평균이 동일한 관측을 사용한다. 작업이 끝나기 전에 예측 파일의 SHA-256을 GitHub PR에 게시하고 서버가 찍은 PR 생성 시각을 실제 작업 종료 시각과 대조한다. 종료 뒤에만 실제 시간과 절대오차를 결합한다. 단일 전향 사례는 누수 차단 절차의 검증으로 보존하며 12건의 성능 판정에는 별도 독립 모집단을 요구한다.
