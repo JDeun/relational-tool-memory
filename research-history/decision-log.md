@@ -132,3 +132,4 @@ Pilot 009/010의 Node 22 CI를 각각 21/22 verification steps success로 확인
 | D-067 | 현재값·폐기값 명시와 문장 검사를 조합한 후보는 기존 오류를 모두 고쳤다. 새 표본과 실제 제품 시험으로 진행한다. | [정정 진단 260](../research/results/rtm-autoresearch-260.json) |
 | D-068 | 시점 변경은 서로 다른 두 입력의 실제 재확인과 최신 관측의 일관성으로 검증한다. 이전 범위의 원장을 보존하고 검증된 후속 범위로 읽는 실행기를 후보로 채택한다. | [시점 변경 261](../research/results/rtm-autoresearch-261.json) · [Qwen 연결 262](../research/results/rtm-autoresearch-262.json) |
 | D-069 | 단기 이상을 걸러낸 지연 재확인만으로는 새 시점의 예측 기준에 미달했다. 재확인 후 실제 개입을 추가해 관계 후보를 좁히는 방식을 독립 실험에서 채택한다. | [지연 재확인 264](../research/results/rtm-autoresearch-264.json) · [능동 재탐색 265](../research/results/rtm-autoresearch-265.json) |
+| D-070 | 인증된 사실 확인 응답에서 사용자에게서 확인된 문자열을 검증한 뒤 정정을 게시한다. 새 업무 문항에서 언어별 기준을 통과했으며 기존 대화 및 도구 예측은 회귀 시험으로 확인했다. | [정정 경로의 독립 제품 시험 263](../research/results/rtm-autoresearch-263.json) |
