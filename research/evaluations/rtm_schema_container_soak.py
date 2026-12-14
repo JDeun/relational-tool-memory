@@ -1,7 +1,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
-from http.client import HTTPConnection
+from contextlib import closing, contextmanager
+from http.client import HTTPConnection, HTTPException
 import json
 from math import ceil
 from pathlib import Path
@@ -9,6 +9,7 @@ import secrets
 import signal
 from statistics import median
 from subprocess import Popen, run
+import sys
 from time import monotonic, perf_counter, sleep
 
 from rtm_schema_model_load import GRID
@@ -87,6 +88,10 @@ def container(image, volume, checkpoint, viewer, executor):
         assert configuration["HostConfig"]["ReadonlyRootfs"] and "ALL" in configuration["HostConfig"]["CapDrop"]
         assert docker("exec", name, "id", "-u") == "10001"
         yield name, client, writer, startup
+    except BaseException:
+        diagnostics = run(("docker", "logs", "--tail", "25", name), capture_output=True, text=True, timeout=15)
+        print(diagnostics.stdout + diagnostics.stderr, file=sys.stderr, flush=True)
+        raise
     finally:
         docker("rm", "-f", name)
 
@@ -115,7 +120,7 @@ def hold_lock(name, writer, path, receipt):
     return committed["revision"]
 
 
-def soak(client, writer, cases, trained):
+def soak(client, writer, cases, trained, *, paced):
     name = NAMES[0]
     schema, payload, execute = cases[name]
     last, queries, seed = trained[name]
@@ -138,15 +143,35 @@ def soak(client, writer, cases, trained):
 
     def traffic(number):
         data, count = [], 0
-        while monotonic() < deadline:
-            current = NAMES[(count + number) % 2]
-            spec, make, _ = cases[current]
-            choices = trained[current][1]
-            query = choices[(count // 2 + number) % len(choices)]
-            moment = perf_counter()
-            status, result = client.request("POST", f"{API}/{current}/forecast", envelope(spec, make, query))
-            data.append((current, query, status, result, (perf_counter() - moment) * 1000))
-            count += 1
+        target = start + number / 48
+        headers = {"Authorization": f"Bearer {client.token}", "Content-Type": "application/json"}
+        with closing(HTTPConnection("127.0.0.1", client.port, timeout=10)) as connection:
+            while monotonic() < deadline:
+                if paced:
+                    sleep(max(0, target - monotonic()))
+                current = NAMES[(count + number) % 2]
+                spec, make, _ = cases[current]
+                choices = trained[current][1]
+                query = choices[(count // 2 + number) % len(choices)]
+                body = envelope(spec, make, query)
+                moment = perf_counter()
+                try:
+                    if paced:
+                        connection.request("POST", f"{API}/{current}/forecast", json.dumps(body), headers)
+                        response = connection.getresponse()
+                        status, raw = response.status, response.read()
+                        result = json.loads(raw) if status == 200 else None
+                    else:
+                        status, result = client.request("POST", f"{API}/{current}/forecast", body)
+                except (OSError, HTTPException):
+                    connection.close()
+                    status, result = 0, None
+                data.append((current, query, status, result, (perf_counter() - moment) * 1000))
+                count += 1
+                if paced:
+                    elapsed = monotonic() - start
+                    rate = 10 if elapsed >= 15 and elapsed % 15 < 3 else 6
+                    target = max(target + 1 / rate, monotonic())
         return data
 
     with ThreadPoolExecutor(9) as pool:
@@ -156,6 +181,7 @@ def soak(client, writer, cases, trained):
         records = [record for future in readers for record in future.result(timeout=85)]
     wall = monotonic() - start
     successful = [row for row in records if row[2] == 200]
+    assert successful, "The load driver received no successful response."
     for current, query, _, result, _ in successful:
         expected = indexed[result["revision"]][query] if current == name else trained[current][2][query]
         assert result == expected
@@ -163,18 +189,19 @@ def soak(client, writer, cases, trained):
     return {"requests": len(records), "successful": len(successful), "elapsedSeconds": wall,
             "errorRate": 1 - len(successful) / len(records), "p50Ms": median(latency),
             "p95Ms": latency[ceil(0.95 * len(latency)) - 1], "p99Ms": latency[ceil(0.99 * len(latency)) - 1],
+            "connectionErrors": sum(row[2] == 0 for row in records),
             "requestsPerSecond": len(records) / wall, "revisionMismatches": 0,
             "observedRevisions": len({(row[0], row[3]["revision"]) for row in successful})}, last_revision, receipt
 
 
-def exercise(image, checkpoint):
+def exercise(image, checkpoint, *, paced):
     with http_endpoint() as http, mcp_endpoint() as mcp:
         cases, configuration = deployment_fixture(http, mcp)
         viewer, executor = secrets.token_hex(32), secrets.token_hex(32)
         with volume_for(image, configuration, viewer, executor) as volume:
             with container(image, volume, checkpoint, viewer, executor) as (instance, read, write, startup):
                 trained = {name: train(read, write, name, *parameters) for name, parameters in cases.items()}
-                traffic, revision, latest = soak(read, write, cases, trained)
+                traffic, revision, latest = soak(read, write, cases, trained, paced=paced)
                 receipt = event(cases[NAMES[0]][0], "lock-retry", revision, "correct",
                                 target=latest["event_id"], rejected=latest["rejected"])
                 accepted = hold_lock(instance, write, f"{API}/{NAMES[0]}/events", receipt)
@@ -197,14 +224,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--image", required=True)
     parser.add_argument("--checkpoint", required=True, type=Path)
+    parser.add_argument("--paced", action="store_true")
     args = parser.parse_args()
     signal.alarm(420)
     started = monotonic()
-    validation = exercise(args.image, args.checkpoint)
+    validation = exercise(args.image, args.checkpoint, paced=args.paced)
     traffic = validation["traffic"]
     passed = (traffic["requests"] >= 2000 and traffic["elapsedSeconds"] >= 60 and traffic["errorRate"] <= 0.005
               and traffic["p95Ms"] <= 200 and traffic["p99Ms"] <= 500 and validation["recoverySeconds"] <= 90)
-    print(json.dumps({"run": 227, "seconds": monotonic() - started, "trafficSource": "controlled loopback traffic to Linux ARM64",
+    print(json.dumps({"run": 229 if args.paced else 227, "seconds": monotonic() - started,
+                      "trafficSource": "controlled loopback traffic to Linux ARM64",
                       "decision": "keep" if passed else "discard", **validation}, indent=2))
 
 
