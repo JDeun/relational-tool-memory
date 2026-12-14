@@ -94,6 +94,7 @@ def main():
     serve.add_argument("--chat-port", type=int, default=11434)
     serve.add_argument("--chat-workflow-manifest", type=Path)
     serve.add_argument("--shadow-config", type=Path)
+    serve.add_argument("--versioned-execution-scope", action="append", default=[])
     backup = commands.add_parser("backup")
     backup.add_argument("--db", type=Path, required=True)
     backup.add_argument("--output", type=Path, required=True)
@@ -150,6 +151,8 @@ def main():
         parser.error("schema service requires --schema-manifest, --memory-weights and --executor-token-file")
     if args.shadow_config and not all(schema):
         parser.error("shadow capture requires the durable schema service")
+    if args.versioned_execution_scope and not all(schema):
+        parser.error("versioned execution requires the durable schema service")
     if args.minimum_scope_revisions and not all(schema):
         parser.error("minimum scope revisions require the durable schema service")
     chat_backend = workflow_contract = None
@@ -190,7 +193,8 @@ def main():
             if journal is None:
                 journal = open_schema_journal(args.db, cases, None)
             app = schema_app(cases, token, journal=journal, executor_token=executor,
-                             chat_backend=chat_backend, workflow_contract=workflow_contract, shadow=shadow, shadow_tokens=roles)
+                             chat_backend=chat_backend, workflow_contract=workflow_contract, shadow=shadow, shadow_tokens=roles,
+                             versioned_scopes=args.versioned_execution_scope)
         except ValueError as exc:
             parser.error(str(exc))
     else:

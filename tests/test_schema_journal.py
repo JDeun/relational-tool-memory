@@ -26,6 +26,7 @@ from rtm_service.__main__ import open_schema_journal
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
 from rtm_service.shadow import FALLBACK_COMPARISON, HYPOTHESIS_COMPARISON, ShadowCapture, export, stamp
+from rtm_service.versioned_execution import ToolProtocolError, execute_versioned
 from rtm_service.workflow_summary import WorkflowContract
 
 
@@ -38,6 +39,102 @@ class FakeReader(nn.Module):
 
     def prepare_instrument_ranking(self, ledger, purpose, descriptions):
         return sorted(range(len(descriptions)), key=lambda index: descriptions[index] != "limit")
+
+
+class VersionedToolExecution(TestCase):
+    def setUp(self):
+        self.attempt = "a" * 64
+        self.query = {"payload": {"quantity": 2}, "context": {}, "schema_sha256": "b" * 64}
+
+    def snapshot(self, request):
+        request["payload"]["quantity"] = 99
+        return {"policy_version": "policy-7", "measurements": {"limit": 1}}
+
+    def forecast(self, envelope):
+        self.assertEqual(envelope["forecast"], {**self.query, "measurements": {"limit": 1}})
+        return {"attempt": envelope["attempt"], "policy_version": envelope["policy_version"], "revision": 8,
+                "status": "tentative", "probability": 0.9}
+
+    def test_publishes_forecast_only_with_confirmed_execution_in_the_same_version(self):
+        def execute(query, version, attempt):
+            self.assertEqual(query, self.query)
+            self.assertEqual((version, attempt), ("policy-7", self.attempt))
+            return {"status": "completed", "attempt": attempt, "policy_version": version, "outcome": 1}
+
+        output = execute_versioned(self.query, self.attempt, snapshot=self.snapshot, forecast=self.forecast, execute=execute)
+        self.assertEqual(output["forecast"]["probability"], 0.9)
+        self.assertEqual(output["outcome"], 1)
+        self.assertEqual(self.query["payload"]["quantity"], 2)
+
+    def test_definite_conflict_omits_prediction_and_execution_outcome(self):
+        def changed(query, version, attempt):
+            return {"status": "policy_changed", "attempt": attempt, "policy_version": "policy-9"}
+
+        output = execute_versioned(self.query, self.attempt, snapshot=self.snapshot, forecast=self.forecast, execute=changed)
+        self.assertEqual(output, {"status": "policy_changed", "attempt": self.attempt, "policy_version": "policy-9"})
+
+    def test_missing_or_mismatched_evidence_never_retries(self):
+        calls = []
+
+        def bad_execute(query, version, attempt):
+            calls.append(attempt)
+            return {"status": "completed", "attempt": attempt, "policy_version": "policy-9", "outcome": 1}
+
+        with self.assertRaisesRegex(ToolProtocolError, "did not confirm execution"):
+            execute_versioned(self.query, self.attempt, snapshot=self.snapshot, forecast=self.forecast, execute=bad_execute)
+        self.assertEqual(calls, [self.attempt])
+
+        def ambiguous(query, version, attempt):
+            calls.append(attempt)
+            raise TimeoutError("reply lost")
+
+        with self.assertRaisesRegex(TimeoutError, "reply lost"):
+            execute_versioned(self.query, self.attempt, snapshot=self.snapshot, forecast=self.forecast, execute=ambiguous)
+        self.assertEqual(calls, [self.attempt, self.attempt])
+
+        def wrong_forecast(envelope):
+            return {**self.forecast(envelope), "attempt": "d" * 64}
+
+        with self.assertRaisesRegex(ToolProtocolError, "not tied to this attempt"):
+            execute_versioned(self.query, self.attempt, snapshot=self.snapshot, forecast=wrong_forecast, execute=bad_execute)
+        self.assertEqual(len(calls), 2)
+
+
+class VersionedForecastRoute(IsolatedAsyncioTestCase):
+    async def test_executor_scope_controls_and_existing_reader_path(self):
+        root = Path(self.enterContext(TemporaryDirectory()))
+        schema = ToolSchema({"type": "object"})
+        payload = {"kind": 0, "bad": 1, "override": 0}
+        point = schema.measure(payload, context={})
+        projection = RelationProjection.load({"capability": ["value", "request", "kind"],
+                                              "input": ["value", "request", "bad"],
+                                              "contexts": [["instrument", "*"], ["value", "request", "override"]]})
+        cases = {name: (schema, SchemaRTM(FakeReader(), schema.digest, [point], scope=name,
+                                          instrumentation={"purpose": "check", "channels": {"one": "first", "two": "second"}},
+                                          relation_projection=projection,
+                                          hypothesis_prior={"one-context": .25, "conjunction": .50, "exclusive": .25},
+                                          request_identities=[request_identity(payload, {})]))
+                 for name in ("approved", "other")}
+        journal = SchemaJournal(Ledger(root / "state.sqlite3"), cases)
+        app = schema_app(cases, b"v"*32, prewarm=False, journal=journal, executor_token=b"e"*32, versioned_scopes=("approved",))
+        prefix = "/v2/schema-memories"
+        request = {"payload": payload, "context": {}, "schema_sha256": schema.digest}
+        envelope = {"attempt": "a"*64, "policy_version": "policy-7", "forecast": request}
+        writer = {"Authorization": "Bearer " + "e"*32}
+        viewer = {"Authorization": "Bearer " + "v"*32}
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+            route = f"{prefix}/approved/versioned-forecast"
+            self.assertEqual((await client.post(route, headers=viewer, json=envelope)).status_code, 401)
+            self.assertEqual((await client.post(f"{prefix}/other/versioned-forecast", headers=writer, json=envelope)).status_code, 404)
+            self.assertEqual((await client.post(route, headers=writer, json={**envelope, "policy_version": ""})).status_code, 422)
+            response = await client.post(f"{prefix}/approved/forecast", headers=viewer, json=request)
+            self.assertEqual(response.json(), {"status": "abstained", "revision": 0})
+            with patch.object(journal, "paired_forecast",
+                              return_value=(0, {"status": "tentative", "probability": 0.9}, None)) as paired:
+                predicted = await client.post(route, headers=writer, json=envelope)
+                paired.assert_called_once_with("approved", point, {}, request_identity(payload, {}), fallback_only=True)
+            self.assertEqual(predicted.json(), {"attempt": "a"*64, "policy_version": "policy-7", "revision": 0,
+                                               "status": "tentative", "probability": 0.9})
 
 
 class LearnedRelationProvenance(TestCase):
