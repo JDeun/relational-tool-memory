@@ -1,0 +1,115 @@
+{
+  "run": 337,
+  "decision": "candidate-for-fresh-http",
+  "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "cases": [
+    {
+      "case": "ko-release-2",
+      "amended": false,
+      "passed": false,
+      "drafts": [
+        {
+          "finish": "stop",
+          "draft": "{\n  \"BG-KO21\": [\n    \"meeting room\"\n  ],\n  \"BG-KO22\": [\n    \"production line\"\n  ],\n  \"BG-KO23\": []\n}"
+        },
+        {
+          "finish": "stop",
+          "draft": "{\"0\": {\"s\": \"confirmed\", \"t\": 3, \"v\": \"Topaz Room\"}, \"1\": {\"s\": \"confirmed\", \"t\": 3, \"v\": \"Cedar Bay\"}}"
+        }
+      ],
+      "returned": null,
+      "expected": {
+        "BG-KO21": {
+          "meeting room": "Topaz Room"
+        },
+        "BG-KO22": {
+          "production line": "Cedar Bay"
+        }
+      },
+      "seconds": 21.97574658319354
+    },
+    {
+      "case": "ko-release-2",
+      "amended": true,
+      "passed": true,
+      "drafts": [
+        {
+          "finish": "stop",
+          "draft": "{\n  \"BG-KO21\": [\n    \"meeting room\"\n  ],\n  \"BG-KO22\": [\n    \"production line\"\n  ],\n  \"BG-KO23\": []\n}"
+        },
+        {
+          "finish": "stop",
+          "draft": "{\"0\": {\"s\": \"confirmed\", \"t\": 1, \"v\": \"Topaz Room\"}, \"1\": {\"s\": \"confirmed\", \"t\": 3, \"v\": \"Cedar Bay\"}}"
+        }
+      ],
+      "returned": {
+        "BG-KO21": {
+          "meeting room": "Topaz Room"
+        },
+        "BG-KO22": {
+          "production line": "Cedar Bay"
+        }
+      },
+      "expected": {
+        "BG-KO21": {
+          "meeting room": "Topaz Room"
+        },
+        "BG-KO22": {
+          "production line": "Cedar Bay"
+        }
+      },
+      "seconds": 31.467650040984154
+    },
+    {
+      "case": "ko-proposed-rollback",
+      "amended": true,
+      "passed": true,
+      "drafts": [
+        {
+          "finish": "stop",
+          "draft": "{\n  \"BG-KO21\": [\n    \"meeting room\"\n  ],\n  \"BG-KO22\": [\n    \"production line\"\n  ],\n  \"BG-KO23\": []\n}"
+        },
+        {
+          "finish": "stop",
+          "draft": "{\"0\": {\"s\": \"unavailable\", \"t\": 0, \"v\": \"\"}, \"1\": {\"s\": \"confirmed\", \"t\": 1, \"v\": \"Alder Bay\"}}"
+        }
+      ],
+      "returned": null,
+      "expected": null,
+      "seconds": 32.414586916565895
+    },
+    {
+      "case": "ko-release-3",
+      "amended": true,
+      "passed": true,
+      "drafts": [
+        {
+          "finish": "stop",
+          "draft": "{\n  \"BG-KO31\": [\n    \"production start\"\n  ],\n  \"BG-KO32\": [\n    \"dispatch date\"\n  ],\n  \"BG-KO33\": []\n}"
+        },
+        {
+          "finish": "stop",
+          "draft": "{\"0\": {\"s\": \"confirmed\", \"t\": 3, \"v\": \"09:41\"}, \"1\": {\"s\": \"confirmed\", \"t\": 3, \"v\": \"2035-07-18\"}}"
+        }
+      ],
+      "returned": {
+        "BG-KO31": {
+          "production start": "09:41"
+        },
+        "BG-KO32": {
+          "dispatch date": "2035-07-18"
+        }
+      },
+      "expected": {
+        "BG-KO31": {
+          "production start": "09:41"
+        },
+        "BG-KO32": {
+          "dispatch date": "2035-07-18"
+        }
+      },
+      "seconds": 29.918121499940753
+    }
+  ],
+  "approved_customer_cases": 0
+}
