@@ -1,0 +1,3318 @@
+{
+  "run": 344,
+  "decision": "keep",
+  "reports": {
+    "one-context": {
+      "learned": 0.1161108731662921,
+      "uniform": 0.25,
+      "oracle": 0.11111111959649561,
+      "learnedQwen": 0.09482264711092099
+    },
+    "conjunction": {
+      "learned": 0.3495712745349697,
+      "uniform": 0.1796875,
+      "oracle": 0.3530555546946001,
+      "learnedQwen": 0.38040476668654155
+    },
+    "exclusive": {
+      "learned": 0.037303946072952954,
+      "uniform": 0.25,
+      "oracle": 0.03999999523162856,
+      "learnedQwen": 0.030264128836594746
+    },
+    "all": {
+      "learned": 0.16766203125807158,
+      "uniform": 0.2265625,
+      "oracle": 0.16805555650757475,
+      "learnedQwen": 0.1684971808780191
+    }
+  },
+  "logPrior": {
+    "one-context": 0.07145047187805176,
+    "conjunction": -0.5885013341903687,
+    "exclusive": 0.8412188291549683
+  },
+  "loss": [
+    0.6368290185928345,
+    0.5271404981613159,
+    0.5271141529083252,
+    0.5271141529083252
+  ],
+  "consensus": 18,
+  "inversions": 0,
+  "replay": {
+    "exactCorrectionReplay": true,
+    "unsupportedConflict": true,
+    "disallowedWeightExactlyZero": true
+  },
+  "rows": [
+    {
+      "family": "one-context",
+      "episode": 0,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.309192972974858
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 1,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 2,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093622758895699
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 3,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932020686322738
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 4,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.309192972974858
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 5,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.309192972974858
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 6,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932020686322738
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 7,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932020686322738
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 8,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093151149129146
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 9,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6929830161163699
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 10,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932583327426816
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 11,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 12,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.309192972974858
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 13,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 14,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932583327426816
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 15,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932583327426816
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 16,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093622758895699
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 17,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093151149129146
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 18,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932583327426816
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 19,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932020686322738
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 20,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3090357237573904
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 21,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932020686322738
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 22,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093622758895699
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 23,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 24,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3090357237573904
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 25,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093622758895699
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 26,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3090357237573904
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 27,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093151149129146
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 28,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093151149129146
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 29,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093151149129146
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 30,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093151149129146
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 31,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6929830161163699
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 32,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932583327426816
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 33,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.309192972974858
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 34,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3090357237573904
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 35,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932020686322738
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 36,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932583327426816
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 37,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.309192972974858
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 38,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 39,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932020686322738
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 40,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 41,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093151149129146
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 42,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.309192972974858
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 43,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 44,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093622758895699
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 45,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6929830161163699
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 46,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.309192972974858
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 47,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6929830161163699
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 48,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932583327426816
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 49,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093622758895699
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 50,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932020686322738
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 51,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6929830161163699
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 52,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.309192972974858
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 53,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932583327426816
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 54,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932583327426816
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 55,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 56,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 57,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 58,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3090357237573904
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 59,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932020686322738
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 60,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093622758895699
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 61,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093622758895699
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "one-context",
+      "episode": 62,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "one-context",
+      "episode": 63,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6929830161163699
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 0,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8286795220810945
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 1,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8286795220810945
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 2,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.309192972974858
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 3,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 1.0,
+        "uniform": 1.0,
+        "oracle": 1.0,
+        "learnedQwen": 0.9297507096123201
+      },
+      "consensus": 1,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 4,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.309192972974858
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 5,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3090357237573904
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 6,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093622758895699
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 7,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3090357237573904
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 8,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.0,
+        "uniform": 0.0,
+        "oracle": 0.0,
+        "learnedQwen": 0.07661483013971415
+      },
+      "consensus": 0,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 9,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6929830161163699
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 10,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 1.0,
+        "uniform": 1.0,
+        "oracle": 1.0,
+        "learnedQwen": 0.9297507096123201
+      },
+      "consensus": 1,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 11,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 1.0,
+        "uniform": 1.0,
+        "oracle": 1.0,
+        "learnedQwen": 0.9301517341742126
+      },
+      "consensus": 1,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 12,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.0,
+        "uniform": 0.0,
+        "oracle": 0.0,
+        "learnedQwen": 0.07661483013971415
+      },
+      "consensus": 0,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 13,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 14,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17711394390374952
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 15,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17711394390374952
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 16,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3090357237573904
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 17,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 18,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093151149129146
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 19,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3090357237573904
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 20,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 1.0,
+        "uniform": 1.0,
+        "oracle": 1.0,
+        "learnedQwen": 0.9301517341742126
+      },
+      "consensus": 1,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 21,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 1.0,
+        "uniform": 1.0,
+        "oracle": 1.0,
+        "learnedQwen": 0.9305144477888365
+      },
+      "consensus": 1,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 22,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6929830161163699
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 23,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.0,
+        "uniform": 0.0,
+        "oracle": 0.0,
+        "learnedQwen": 0.07702683074967574
+      },
+      "consensus": 0,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 24,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932020686322738
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 25,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.0,
+        "uniform": 0.0,
+        "oracle": 0.0,
+        "learnedQwen": 0.07661483013971415
+      },
+      "consensus": 0,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 26,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.0,
+        "uniform": 0.0,
+        "oracle": 0.0,
+        "learnedQwen": 0.07750402942490933
+      },
+      "consensus": 0,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 27,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 1.0,
+        "uniform": 1.0,
+        "oracle": 1.0,
+        "learnedQwen": 0.9305658562196615
+      },
+      "consensus": 1,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 28,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8292710811241957
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 29,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.309192972974858
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 30,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17673931255097222
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 31,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.309192972974858
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 32,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.0,
+        "uniform": 0.0,
+        "oracle": 0.0,
+        "learnedQwen": 0.07742586350804459
+      },
+      "consensus": 0,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 33,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3090357237573904
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 34,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093151149129146
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 35,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 1.0,
+        "uniform": 1.0,
+        "oracle": 1.0,
+        "learnedQwen": 0.9305144477888365
+      },
+      "consensus": 1,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 36,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093622758895699
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 37,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6929830161163699
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 38,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8286795220810945
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 39,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093622758895699
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 40,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 41,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932020686322738
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 42,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093151149129146
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 43,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17711394390374952
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 44,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932583327426816
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 45,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932020686322738
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 46,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 47,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932583327426816
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 48,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 1.0,
+        "uniform": 1.0,
+        "oracle": 1.0,
+        "learnedQwen": 0.9305144477888365
+      },
+      "consensus": 1,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 49,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.309192972974858
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 50,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.0,
+        "uniform": 0.0,
+        "oracle": 0.0,
+        "learnedQwen": 0.07702683074967574
+      },
+      "consensus": 0,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 51,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3090357237573904
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 52,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093151149129146
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 53,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 1.0,
+        "uniform": 1.0,
+        "oracle": 1.0,
+        "learnedQwen": 0.9301517341742126
+      },
+      "consensus": 1,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 54,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6932583327426816
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 55,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.0,
+        "uniform": 0.0,
+        "oracle": 0.0,
+        "learnedQwen": 0.07702683074967574
+      },
+      "consensus": 0,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 56,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8290019385527261
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 57,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 1.0,
+        "uniform": 1.0,
+        "oracle": 1.0,
+        "learnedQwen": 0.9305658562196615
+      },
+      "consensus": 1,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 58,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3093151149129146
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 59,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17673931255097222
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 60,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17711394390374952
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "conjunction",
+      "episode": 61,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.6929830161163699
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 62,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.6592495441436768,
+        "uniform": 0.5,
+        "oracle": 0.6666666269302368,
+        "learnedQwen": 0.693129434027542
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "conjunction",
+      "episode": 63,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.34075045585632324,
+        "uniform": 0.5,
+        "oracle": 0.3333333134651184,
+        "learnedQwen": 0.3090357237573904
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 0,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8293496218857063
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 1,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17705655124505337
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 2,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8293496218857063
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 3,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17673931255097222
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 4,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17705655124505337
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 5,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8292710811241957
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 6,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17638550381895876
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 7,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17638550381895876
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 8,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8290019385527261
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 9,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17711394390374952
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 10,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17673931255097222
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 11,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8290019385527261
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 12,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8293496218857063
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 13,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8290019385527261
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 14,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8290019385527261
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 15,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8293496218857063
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 16,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8290019385527261
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 17,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17638550381895876
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 18,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17673931255097222
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 19,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17705655124505337
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 20,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8286795220810945
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 21,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17711394390374952
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 22,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17638550381895876
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 23,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8286795220810945
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 24,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8290019385527261
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 25,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8293496218857063
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 26,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17711394390374952
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 27,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8286795220810945
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 28,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17638550381895876
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 29,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8290019385527261
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 30,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8293496218857063
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 31,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8286795220810945
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 32,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8292710811241957
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 33,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8292710811241957
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 34,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17705655124505337
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 35,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8292710811241957
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 36,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8292710811241957
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 37,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8293496218857063
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 38,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17638550381895876
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 39,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17711394390374952
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 40,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8290019385527261
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 41,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17638550381895876
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 42,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17673931255097222
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 43,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17705655124505337
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 44,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8292710811241957
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 45,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17705655124505337
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 46,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17638550381895876
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 47,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17705655124505337
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 48,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17705655124505337
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 49,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17638550381895876
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 50,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8293496218857063
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 51,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17638550381895876
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 52,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17711394390374952
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 53,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17705655124505337
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 54,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17711394390374952
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 55,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8293496218857063
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 56,
+      "context": [
+        0,
+        1
+      ],
+      "query": 3,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17711394390374952
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 57,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17705655124505337
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 58,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8290019385527261
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 59,
+      "context": [
+        0,
+        0
+      ],
+      "query": 1,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8286795220810945
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 60,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17673931255097222
+      },
+      "consensus": null,
+      "actual": 0
+    },
+    {
+      "family": "exclusive",
+      "episode": 61,
+      "context": [
+        1,
+        1
+      ],
+      "query": 7,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8292710811241957
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 62,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.806857705116272,
+        "uniform": 0.5,
+        "oracle": 0.800000011920929,
+        "learnedQwen": 0.8290019385527261
+      },
+      "consensus": null,
+      "actual": 1
+    },
+    {
+      "family": "exclusive",
+      "episode": 63,
+      "context": [
+        1,
+        0
+      ],
+      "query": 5,
+      "estimates": {
+        "learned": 0.19314229488372803,
+        "uniform": 0.5,
+        "oracle": 0.19999998807907104,
+        "learnedQwen": 0.17673931255097222
+      },
+      "consensus": null,
+      "actual": 0
+    }
+  ],
+  "toolCalls": 960,
+  "actualInterventions": 384,
+  "seconds": 5.004985249135643,
+  "approvedCustomerCases": 0
+}
