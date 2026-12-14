@@ -1,0 +1,118 @@
+from dataclasses import asdict
+from hashlib import file_digest
+from pathlib import Path
+from threading import RLock
+
+from safetensors.torch import load_file
+import torch
+from torch import nn
+
+from rtm_service.model import QwenRuntime
+from qwen_joint_triple_readout import QUESTIONS
+from qwen_physical_lora import encode
+
+from .memory import CAPABILITIES, Observation, RelationMemory
+from .probes import validate_receipt
+
+
+class PersistentRTM(nn.Module):
+    """A frozen Qwen backbone with an owned, revisable neural memory."""
+
+    def __init__(self, runtime, memory, weights_digest, scope):
+        super().__init__()
+        if not isinstance(scope, str) or not scope.strip():
+            raise ValueError("A non-empty environment scope is required.")
+        self.memory = memory
+        self.backbone = runtime.model
+        self.bridge = runtime.bridge
+        self.tokenizer = runtime.tokenizer
+        self._inference = runtime.inference
+        self._lock = RLock()
+        self._probe_epoch = object()
+        self.weights_digest = weights_digest
+        self.scope = scope
+        self.register_buffer("answer_ids", torch.tensor(runtime.columns, dtype=torch.long))
+        self.register_buffer("centers", torch.tensor(runtime.centers, dtype=torch.float64))
+        self.register_buffer("slopes", torch.tensor(runtime.slopes, dtype=torch.float64))
+
+    @classmethod
+    def load(cls, checkpoint, memory_weights, *, scope):
+        memory_weights = Path(memory_weights)
+        memory = RelationMemory().eval().requires_grad_(False)
+        memory.load_state_dict(load_file(memory_weights), strict=True)
+        with memory_weights.open("rb") as file:
+            weights_digest = file_digest(file, "sha256").hexdigest()
+        return cls(QwenRuntime(Path(checkpoint)), memory, weights_digest, scope).eval()
+
+    def observe(self, observation):
+        with self._lock:
+            if observation.kind != "observation":
+                raise ValueError("Use record_probe to store intervention outcomes.")
+            return self.memory.observe(observation)
+
+    def correct(self, observation):
+        with self._lock:
+            return self.memory.correct(observation)
+
+    def retract(self, identity):
+        with self._lock:
+            return self.memory.retract(identity)
+
+    def plan_probe(self, study):
+        with self._lock, self._inference():
+            surviving = study.survivors(self.memory.observations)
+            forecasts = self.memory.predict(study.descriptors)
+            return study.plan(self.memory.revision, surviving, forecasts, epoch=self._probe_epoch)
+
+    def record_probe(self, plan, receipt):
+        with self._lock:
+            validate_receipt(plan, self.memory.revision, receipt, epoch=self._probe_epoch)
+            if any(record.group == receipt.group or record.identity == receipt.identity for record in self.memory.observations):
+                raise ValueError("A probe requires a new independently identified execution.")
+            return self.memory.observe(receipt)
+
+    def probe_conclusion(self, study):
+        with self._lock:
+            return study.conclusion(self.memory.observations)
+
+    def snapshot(self):
+        with self._lock:
+            return {"schema": "rtm/persistent-memory/1", "weights_sha256": self.weights_digest, "scope": self.scope,
+                    "revision": self.memory.revision,
+                    "observations": [asdict(record) for record in self.memory.observations]}
+
+    def restore(self, snapshot):
+        if (snapshot["schema"] != "rtm/persistent-memory/1" or snapshot["weights_sha256"] != self.weights_digest
+                or snapshot["scope"] != self.scope):
+            raise ValueError("Snapshot, environment scope and memory weights must match.")
+        observations = [Observation(**{**row, "descriptor": tuple(row["descriptor"])}) for row in snapshot["observations"]]
+        with self._lock:
+            self.memory.restore(observations, snapshot["revision"])
+            self._probe_epoch = object()
+
+    def forward(self, input_ids, **kwargs):
+        with self._lock, self._inference():
+            return self.backbone(input_ids, **kwargs)
+
+    def read_qwen(self, queries, probabilities):
+        a, b = queries[:, CAPABILITIES:CAPABILITIES+2].long().unbind(dim=1)
+        prompts = [QUESTIONS[0].format(a=left, cue=right) for left, right in zip(a.tolist(), b.tolist(), strict=True)]
+        batch = encode(self.tokenizer, prompts).to(probabilities.device)
+        total = 16 / 16.25
+        vectors = probabilities.new_zeros((len(probabilities), 64))
+        vectors[:, 0], vectors[:, 1:5] = b, 0.5
+        vectors[:, 32] = (1 - probabilities) * (total / 2)
+        vectors[:, 33] = probabilities * (total / 2)
+        vectors[:, 57] = total
+        logits = self.bridge.logits(self.backbone, batch.input_ids, vectors, attention_mask=batch.attention_mask,
+                                   position_ids=batch.position_ids)
+        odds = (logits[:, self.answer_ids[1]] - logits[:, self.answer_ids[0]]).double()
+        return ((odds - self.centers[a, b]) * self.slopes[a, b]).sigmoid()
+
+    def predict(self, descriptors):
+        with self._lock, self._inference():
+            queries, values, supported = self.memory.scores(descriptors)
+            if not supported.any():
+                return [None] * len(queries)
+            prediction = iter(self.read_qwen(queries[supported], values[supported]).tolist())
+            return [next(prediction) if ready else None for ready in supported.tolist()]

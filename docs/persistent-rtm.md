@@ -1,0 +1,99 @@
+# 학습 가능한 지속 관계 기억
+
+[개념 기준선 v0.3](concept-freeze-v0.3.md)의 개별 경험·관계 기억, 증거에 따른 수정, 미경험 도구로의 기능 전이를 하나의 PyTorch 모델로 구현했습니다. [D-037](parallel-mathematical-pilot-v0.6.md#1-설계-대상과-백본-선택의-정정)의 내부 상태는 모델이 직접 씁니다. Qwen3.5-0.8B-Base 가중치는 동결하고, 실행을 거친 기록이 들어오면 모델의 경험 상태와 관계 슬롯이 바뀝니다.
+
+```mermaid
+flowchart LR
+  D[공개 기능과 실행 전 조건] --> P[예측 질의]
+  O[실제 성공과 거절] --> E[개별 경험 인코더]
+  O --> W[학습된 관계 쓰기]
+  E --> S[모델 내부 경험 상태]
+  W --> R[모델 내부 관계 슬롯]
+  P --> L[학습된 기억 읽기]
+  S --> L
+  R --> L
+  L --> Q[동결 Qwen 11번 층 뒤의 어댑터]
+  Q --> F[결과 확률 또는 보류]
+  F --> U[목표별 행동 선택]
+  L --> H[경쟁 가설과 허용된 개입]
+  H --> O
+  C[정정 또는 철회] --> W
+  C --> E
+```
+
+## 쓰기와 판독
+
+관측 한 건에는 고유 실행 ID, 출처 그룹, 7개 이진 특징, 실제 결과와 관측 유형이 들어갑니다. 특징은 네 기능 중 하나, 실행 전 조건 두 개, 입력 구성에서 알 수 있는 이상 여부입니다. 모델은 도구 이름과 목표별 보상을 입력으로 받지 않습니다. 스냅샷은 호출자가 지정한 환경과 가중치 해시를 보존합니다. 운영 환경이나 도구 정책 버전이 달라지면 호출자가 새 범위를 부여합니다.
+
+개별 경험의 키·값을 $k_i,v_i$라 둡니다. 관계 쓰기 네트워크가 서로 다른 출처에서 얻은 같은 기능의 관측 쌍에 대해 주소 $s_{ij}$와 내용 $c_{ij}$를 출력합니다. 두 관측에는 이상 입력이 있고 비교할 실행 조건 하나만 다릅니다. 출처 그룹의 관측 수가 $n_g$이면 한 관측의 기본 무게는 $m_i=1/n_g$입니다. 적격인 쌍의 슬롯별 기여는 $a_{ijs}=m_im_j\operatorname{softmax}(s_{ij})_s$입니다. 관계 슬롯은 아래와 같습니다.
+
+$$
+R_s=\frac{\sum_{i<j}a_{ijs}c_{ij}}{0.05+\sum_{i<j}a_{ijs}}.
+$$
+
+읽기는 질의 기반 경험 어텐션과 슬롯 어텐션을 함께 사용합니다. 정정·철회 시에는 활성 관측의 ID 순서를 고정해 모든 슬롯을 다시 씁니다. 이 과정은 쌍의 순서를 바꾸어도 쓰기 특징이 같고, 같은 기록 및 실행 설정을 재생하면 같은 상태를 복원합니다. 학습 가중치는 런타임 동안 동결됩니다. 유효한 최대 레코드는 환경당 256건이며 쓰기는 활성 기록 수의 제곱에 비례합니다. 최적화·가중치 배포를 반복하는 학습 경로와 런타임 쓰기를 따로 실행합니다. [실제 PyTorch 모듈](../rtm_model/memory.py)
+
+내부 판독은 기존 주소 지정 Qwen 어댑터를 재사용합니다. 학습된 기억이 읽어낸 결과 확률을 64개 좌표의 내부 표현으로 바꾸고 11번 층 뒤에 주입합니다. 지원이 없는 질의는 `None`을 반환합니다. 일반 언어 호출은 이 주입을 우회합니다. 일반 질의에 RTM을 항상 삽입할 때의 품질에 관한 주장은 이 실험에서 평가하지 않습니다. [Qwen 모델 경로](../rtm_model/qwen.py)
+
+## 관측, 개입과 정정
+
+`ProbeStudy`에 운영자가 승인한 입력과 경쟁 설명의 결과 예상치를 지정합니다. 모델은 실제 개입 기록과 일치하는 설명만 유지하고, 가능한 결과 중 최악의 잔여 후보 수가 가장 작은 개입을 고릅니다. 동률이면 학습한 메모리의 예측 불확실성을 참조합니다. 도구는 호출자가 실행하며, 현재 모델 세션과 리비전에서 계획한 실제 실행 기록을 `record_probe`에 넘깁니다. 스냅샷을 복원하면 새 개입 계획을 요청해야 합니다. 후보가 여럿이거나 하나도 맞지 않으면 결론은 보류됩니다. 결론은 제공한 조건과 가설 범위에 한정됩니다. 독립 출처 그룹과 실제 실행 여부는 증거 수집기가 보장해야 합니다. [개입 계약 구현](../rtm_model/probes.py) · [출처 검증 실험 201–206](autoresearch-cycle-v1.md#실행-출처-검증과-잡음-조건의-개입-비교)
+
+## 모델 사용
+
+저장소 루트에서 [서비스의 CPU 환경과 고정 체크포인트 준비](rtm-service.md#모델과-시작)를 완료한 뒤 실행합니다. 아래 예시는 첫 번째 기능의 기준 조건에서 거절이 한 번 관측됐을 때의 최소 사용법입니다. 보존할 증거는 `snapshot()`의 반환값이며, 다시 로드할 때 동일한 범위와 가중치를 사용합니다. 운영 코드에서는 실제 실행 영수증만 기록하고 호출자가 스냅샷을 지속 스토리지에 저장합니다.
+
+```python
+from rtm_model.memory import Observation
+from rtm_model.qwen import PersistentRTM
+
+rtm = PersistentRTM.load(
+    "./checkpoints/qwen35",
+    "research/models/rtm-persistent-functional.safetensors",
+    scope="validation-policy-v1",
+)
+feature = (1, 0, 0, 0, 0, 0, 1)
+rtm.observe(Observation("execution-1", "capture-1", feature, rejected=1))
+failure_probability = rtm.predict([feature])[0]
+snapshot = rtm.snapshot()
+rtm.restore(snapshot)
+```
+
+지원 기능의 순서는 인용부호 안의 원시 제어 문자, 중복 키 또는 항목, 인코딩 표기의 허용 집합 외 문자, 선택된 문자 인코딩으로 해석할 수 없는 바이트입니다. 두 실행 전 조건의 정의는 같은 환경 범위에 속하는 도구끼리 일치해야 합니다. 각 기록이 서로 독립적인지 판단하는 인증과 저장소 권한은 기존 1.0 서비스의 검증을 참고할 수 있습니다. [현재 HTTP 서비스의 범위](rtm-service.md)
+
+## 자연어로 기능 선택
+
+위의 네 기능을 영어·한국어 설명으로 받는 경우, 로컬 Ollama의 `Gemma 4 12B IT QAT Q4_0`을 기능 분류에 사용할 수 있습니다. 공개 설명의 분류 결과는 도구 실행 전 질의에만 사용합니다. 기억에는 실행해서 얻은 관측을 기록합니다. 검증 환경의 모델 이름과 해시는 실험 기록에 남겼습니다. [기능 분류와 전이 217](../research/results/rtm-autoresearch-217.json)
+
+```python
+from rtm_model.function_language import classify_function
+
+description = "같은 객체에서 이미 나온 키가 반복되면 거부합니다."
+kind = classify_function(description)
+if kind is None:
+    failure_probability = None
+else:
+    query = tuple(int(i == kind) for i in range(4)) + (0, 0, 1)
+    failure_probability = rtm.predict([query])[0]
+```
+
+분류기는 실행 조건과 입력 측정값을 채워 주지 않습니다. 이 값은 호출자가 실행 전에 확인해야 합니다. 모호한 설명을 모두 식별한다는 보장은 없으며, 미등록 기능이나 자유 형식 도구에서의 동작은 후속 평가가 필요합니다. 209와 216에서 Qwen 단독 방식은 채택 기준에 미달했습니다. [자연어 대조 및 채택](autoresearch-cycle-v1.md#학습형-내부-쓰기와-미경험-도구)
+
+## 재현
+
+```sh
+PYTHONPATH="$PWD" python research/evaluations/rtm_persistent_transfer.py --output /tmp/persistent.safetensors
+PYTHONPATH="$PWD" python research/evaluations/rtm_persistent_capacity.py
+PYTHONPATH="$PWD" python research/evaluations/rtm_persistent_qwen.py --checkpoint ./checkpoints/qwen35 --weights /tmp/persistent.safetensors
+PYTHONPATH="$PWD" python research/evaluations/rtm_persistent_probes.py --checkpoint ./checkpoints/qwen35 --weights /tmp/persistent.safetensors
+PYTHONPATH="$PWD" python research/evaluations/rtm_function_language.py --checkpoint ./checkpoints/qwen35 --weights /tmp/persistent.safetensors
+PYTHONPATH="$PWD" python research/evaluations/rtm_trained_function_language.py --checkpoint ./checkpoints/qwen35 --weights /tmp/persistent.safetensors
+PYTHONPATH="$PWD" python research/evaluations/rtm_sparse_training.py --baseline /tmp/persistent.safetensors --output /tmp/persistent-sparse.safetensors
+PYTHONPATH="$PWD" python research/evaluations/rtm_sparse_training.py --baseline /tmp/persistent.safetensors --audit /tmp/persistent-sparse.safetensors
+PYTHONPATH="$PWD" python research/evaluations/rtm_sparse_probes.py --checkpoint ./checkpoints/qwen35 --baseline /tmp/persistent.safetensors --weights /tmp/persistent-sparse.safetensors
+PYTHONPATH="$PWD" python research/evaluations/rtm_instruction_function_language.py --checkpoint ./checkpoints/qwen35 --weights /tmp/persistent-sparse.safetensors
+```
+
+[기본 가중치](../research/models/rtm-persistent-functional.safetensors)는 열 건의 지원 관측을 학습에 사용합니다. [관측량을 증강한 가중치](../research/models/rtm-persistent-sparse.safetensors)는 각 조건당 하나의 개입만 얻는 경우도 학습했습니다. 같은 PyTorch 구조와 Qwen 어댑터를 사용하며 가중치를 바꿀 경우 관측 스냅샷에서 상태를 새 버전으로 재생하는 절차가 필요합니다. [실험 207–217과 채택 판정](autoresearch-cycle-v1.md#학습형-내부-쓰기와-미경험-도구)
+
+자연어 설명에서 기능을 매핑하는 후보는 별도 통과 기준을 적용합니다. 외부 고객 트래픽이나 임의 API·MCP 스키마, 새로운 기능을 직접 발명하는 경우, 결과 유형을 여러 종류로 늘리는 경우에는 후속 검증이 필요합니다. [원래 설계와 증거의 추적](README.md#원래-구상과-현재-검증-범위) · [등록한 판정 기준](../research-history/autoresearch-program.md)

@@ -1,0 +1,44 @@
+{
+  "run": 208,
+  "seconds": 128.53335587494075,
+  "queries": 64,
+  "worlds": 8,
+  "weightsSha256": "5ebf629f01770849c12f5a9aab9cdab3cb9e06a580dbc18bd1d323061863b337",
+  "baseCheckpoint": "Qwen/Qwen3.5-0.8B-Base",
+  "layer": "model.language_model.layers.11",
+  "audit": {
+    "bypassLogitsEqual": true,
+    "emptyAndMissingCapabilityAbstention": true,
+    "qwenCorrectionMaximumChange": 0.8531288337818601,
+    "restorationError": 0.0,
+    "retractionReobserve": true,
+    "jsonSnapshotExact": true,
+    "goalsUseSameOutcomeEstimates": true,
+    "writerGradientFromFrozenQwen": 0.39307957887649536
+  },
+  "arms": {
+    "attached": {
+      "brier": 0.017176855896164724,
+      "coverage": 1,
+      "correct": 62
+    },
+    "memory": {
+      "brier": 0.012344511774317639,
+      "coverage": 1,
+      "correct": 62
+    },
+    "base": {
+      "brier": 0.26341287416563297,
+      "coverage": 1,
+      "correct": 36
+    },
+    "sameMemoryInPrompt": {
+      "brier": 0.2954745132566934,
+      "coverage": 1,
+      "correct": 36
+    }
+  },
+  "decision": "keep",
+  "source": "43a7a5252e2d967c1047f6657b8db1e6612b57cb",
+  "device": "darwin-arm64-cpu"
+}

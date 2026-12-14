@@ -101,3 +101,12 @@ Pilot 009/010의 Node 22 CI를 각각 21/22 verification steps success로 확인
 | D-047 | NLL로 학습하고, 최종 동결 비교에서는 독립 reset별 정수 Brier gain·coverage·risk를 동시에 적용한다. | [정수 판정 증명](../docs/pre-gb10-verification-v1.0.md#정수-채택-경계의-증명) |
 | D-048 | 최초 LLM 결합의 백본 리비전과 layer, 학습 어댑터와 장치 일치 기준을 고정한다. | [백본·결합](../docs/pre-gb10-design-v1.0.md#6-llm-내부-어댑터) · [GB10 실험 계약](../docs/pre-gb10-experiment-v1.0.md) |
 | D-049 | 합성 실험의 확인용 평가는 사전 봉인한 평가자 전용 완전 정답을 쓰고, 학습·탐색의 결측 과정과 정수 판정 수치를 계승한다. | [v1의 불가능성 및 v1.1 평가 계약](../docs/m4-evaluation-v1.1.md) |
+
+## 2026-12-14 · D-037의 실제 학습형 내부 쓰기
+
+| ID | 결정 | 근거 |
+| --- | --- | --- |
+| D-050 | 동결 Qwen3.5-0.8B와 같은 모델에 개별 경험과 질의 전 관계 슬롯을 유지하고 관측 정정 시 학습한 쓰기를 재실행한다. | [모델 설계](../docs/persistent-rtm.md) · [실제 Qwen 208](../research/results/rtm-autoresearch-208.json) |
+| D-051 | 제공된 네 공개 기능의 미경험 구현에서 관계 쌍을 학습하는 구조를 채택한다. 같은 용량 대조와 정책을 미리 아는 계산을 함께 남긴다. | [능동 쓰기 용량 대조 211](../research/results/rtm-autoresearch-211.json) |
+| D-052 | 적은 실제 개입에 대응하도록 학습 입력의 관측량을 증강한다. 최초 기준에 미달한 212와 독립 보류 214, 실제 개입과 Qwen 결합 215의 판정을 모두 보존한다. | [실험 경과](../docs/autoresearch-cycle-v1.md#학습형-내부-쓰기와-미경험-도구) |
+| D-053 | 로컬 Gemma의 기능 기술자 도출을 네 가지 지원 기능의 선택 경로로 사용한다. Qwen에서 직접 답하거나 작은 읽기만 학습시킨 후보는 채택하지 않는다. | [Qwen 질의 209](../research/results/rtm-autoresearch-209.json) · [학습 판독 216](../research/results/rtm-autoresearch-216.json) · [로컬 연결 217](../research/results/rtm-autoresearch-217.json) |

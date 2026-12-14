@@ -1,0 +1,25 @@
+{
+  "run": 210,
+  "seconds": 301.2188372910023,
+  "weightsSha256": "5ebf629f01770849c12f5a9aab9cdab3cb9e06a580dbc18bd1d323061863b337",
+  "confirmedWithinBudget": 8,
+  "worlds": 8,
+  "realSourceInterventions": 16,
+  "targetQueries": 16,
+  "securityScopeMismatchRejected": true,
+  "reuseAndStaleRejected": true,
+  "exactCorrection": true,
+  "before": {
+    "brier": 0.25,
+    "coverage": 0,
+    "correct": 0
+  },
+  "after": {
+    "brier": 0.287238614193627,
+    "coverage": 1,
+    "correct": 10
+  },
+  "decision": "discard",
+  "source": "80aa53897e1b86cf37cebd84f149a098da4421da",
+  "device": "darwin-arm64-cpu"
+}

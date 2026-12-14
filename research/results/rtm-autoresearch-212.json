@@ -1,0 +1,1236 @@
+{
+  "run": 212,
+  "seed": 20701,
+  "seconds": 6.726525001227856,
+  "training": {
+    "writerMaximumGradient": 0.16953514516353607,
+    "loss": [
+      0.67987418,
+      0.32960218,
+      0.28475749,
+      0.19343947,
+      0.14348228,
+      0.03831625,
+      0.01212527,
+      0.00578128,
+      0.00074965,
+      0.00027196
+    ],
+    "updates": 900,
+    "parameters": 11945
+  },
+  "sparse": {
+    "worlds": 96,
+    "queries": 3072,
+    "arms": {
+      "original": {
+        "brier": 0.025938974042415925,
+        "coverage": 1,
+        "correct": 2965
+      },
+      "supportAugmented": {
+        "brier": 0.000004392581201662937,
+        "coverage": 1,
+        "correct": 3072
+      },
+      "nearest": {
+        "brier": 0.26328305844907407,
+        "coverage": 1,
+        "correct": 1830
+      },
+      "knownMechanism": {
+        "brier": 0.0,
+        "coverage": 1,
+        "correct": 3072
+      }
+    },
+    "worldBrier": [
+      {
+        "original": 0.02884338274720685,
+        "supportAugmented": 1.9028128948877606E-8,
+        "nearest": 0.25,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06291332565472268,
+        "supportAugmented": 0.000003868291500047515,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0002701399366832647,
+        "supportAugmented": 3.628164685236027E-7,
+        "nearest": 0.1875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.001200357342911459,
+        "supportAugmented": 1.4766739958099563E-7,
+        "nearest": 0.30859375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.03095527314130667,
+        "supportAugmented": 3.14554432720766E-7,
+        "nearest": 0.26171875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06906821783728045,
+        "supportAugmented": 0.000019793299831586983,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0008237184344170733,
+        "supportAugmented": 0.0000027307704671299784,
+        "nearest": 0.30859375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06737394985610035,
+        "supportAugmented": 0.000013590213682018028,
+        "nearest": 0.4144965277777778,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.016509069791272497,
+        "supportAugmented": 0.000001277851179617436,
+        "nearest": 0.125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00020111038735167429,
+        "supportAugmented": 2.367059081455449E-13,
+        "nearest": 0.0625,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.006624864851180522,
+        "supportAugmented": 3.1520078609887173E-7,
+        "nearest": 0.25,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.03153018430753949,
+        "supportAugmented": 1.9806904058120707E-7,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0012637460968158941,
+        "supportAugmented": 6.417861046880779E-8,
+        "nearest": 0.25,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.030290510190457955,
+        "supportAugmented": 0.000001006731220927922,
+        "nearest": 0.25,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0139956346920444,
+        "supportAugmented": 0.0000025758628938086625,
+        "nearest": 0.1875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.02845025363217198,
+        "supportAugmented": 7.960760226318279E-7,
+        "nearest": 0.30859375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06434007396397522,
+        "supportAugmented": 0.000007093938720417541,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06554206078143143,
+        "supportAugmented": 0.000006620093208541511,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00042353175326934186,
+        "supportAugmented": 2.376290728584227E-8,
+        "nearest": 0.1228298611111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06766089042467012,
+        "supportAugmented": 0.000005281661743954271,
+        "nearest": 0.25,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00034810422237807376,
+        "supportAugmented": 0.00001734617876746979,
+        "nearest": 0.25,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.05470010036239488,
+        "supportAugmented": 1.748417408674878E-7,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06595428079199624,
+        "supportAugmented": 0.000013411162729112828,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06480957493038089,
+        "supportAugmented": 0.0000034362602493372023,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.027357628424288415,
+        "supportAugmented": 1.9344919017930523E-7,
+        "nearest": 0.26171875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.022505242252230124,
+        "supportAugmented": 0.000009058612538896958,
+        "nearest": 0.24609375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.005180023461900107,
+        "supportAugmented": 4.335851165875719E-7,
+        "nearest": 0.25,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06737394312860176,
+        "supportAugmented": 0.000013590190984833587,
+        "nearest": 0.4144965277777778,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.05584027800082696,
+        "supportAugmented": 0.000003300441067908848,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.055213750558308156,
+        "supportAugmented": 8.871042318470468E-7,
+        "nearest": 0.25,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00008469456947823068,
+        "supportAugmented": 2.1354022306479874E-8,
+        "nearest": 0.1875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.059537787212035176,
+        "supportAugmented": 2.6805313653743924E-7,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.000029284646769537215,
+        "supportAugmented": 1.49412537987726E-8,
+        "nearest": 0.1875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.042932126012714525,
+        "supportAugmented": 0.0000012201823736230009,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0542748749813041,
+        "supportAugmented": 0.000007888345282116956,
+        "nearest": 0.375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0009700329094239862,
+        "supportAugmented": 8.420144533546124E-8,
+        "nearest": 0.25,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.02456218560371925,
+        "supportAugmented": 1.887976713081603E-7,
+        "nearest": 0.37109375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00002928466268381501,
+        "supportAugmented": 1.4941253820400073E-8,
+        "nearest": 0.1875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0004495694105437564,
+        "supportAugmented": 5.752461913486559E-8,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00002283399627726496,
+        "supportAugmented": 5.713588814545469E-7,
+        "nearest": 0.375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06806591719694147,
+        "supportAugmented": 0.00003071497498782702,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.02193134966808626,
+        "supportAugmented": 7.686196036105948E-7,
+        "nearest": 0.1875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.019961241339636466,
+        "supportAugmented": 0.000005359170905333276,
+        "nearest": 0.1875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0006340268289196495,
+        "supportAugmented": 1.107277765774379E-8,
+        "nearest": 0.1228298611111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00008853375237802948,
+        "supportAugmented": 8.504952999262976E-9,
+        "nearest": 0.25,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.060029156368698294,
+        "supportAugmented": 0.000007771284072307958,
+        "nearest": 0.375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.030838336719702573,
+        "supportAugmented": 3.5443787961235445E-7,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.03113234249585239,
+        "supportAugmented": 1.177191952614948E-7,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.03218028368404209,
+        "supportAugmented": 9.434788694579074E-7,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.000027651471539229728,
+        "supportAugmented": 4.0337285855948457E-7,
+        "nearest": 0.1875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.061279853788215335,
+        "supportAugmented": 0.000002938213131445996,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.027357638731769083,
+        "supportAugmented": 1.934492365287539E-7,
+        "nearest": 0.26171875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00002486178816872046,
+        "supportAugmented": 2.043902074076609E-9,
+        "nearest": 0.125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.001852313190561758,
+        "supportAugmented": 4.5545319102339976E-7,
+        "nearest": 0.30859375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.03255276212027834,
+        "supportAugmented": 1.5398721182106857E-7,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00012115309901152398,
+        "supportAugmented": 1.0204350425726937E-7,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00017733119165739804,
+        "supportAugmented": 0.0000014821546077379147,
+        "nearest": 0.1875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.030488642013830593,
+        "supportAugmented": 0.00002016292765802338,
+        "nearest": 0.25,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.03097585856627227,
+        "supportAugmented": 5.028749434791457E-7,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.055399777085294984,
+        "supportAugmented": 0.000005303409106396619,
+        "nearest": 0.375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06012262204910385,
+        "supportAugmented": 0.000057210324494754874,
+        "nearest": 0.375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.027440824826937577,
+        "supportAugmented": 9.724278772983521E-7,
+        "nearest": 0.26171875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00002737546228126347,
+        "supportAugmented": 1.0177116303819222E-8,
+        "nearest": 0.1228298611111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0001871532243746301,
+        "supportAugmented": 1.0211714270190983E-7,
+        "nearest": 0.18359375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 2.510449788906914E-7,
+        "supportAugmented": 5.89459838155103E-9,
+        "nearest": 0.2530381944444444,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.05909968402257714,
+        "supportAugmented": 0.000002288793442107367,
+        "nearest": 0.3155381944444444,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0000694630959055544,
+        "supportAugmented": 7.038762922040709E-7,
+        "nearest": 0.1875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.03767247047615524,
+        "supportAugmented": 0.000005617722654867349,
+        "nearest": 0.24609375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0002610046642979396,
+        "supportAugmented": 1.0029324335076359E-9,
+        "nearest": 0.1228298611111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0002554088486768103,
+        "supportAugmented": 1.8544550922557648E-8,
+        "nearest": 0.375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0009755680116980834,
+        "supportAugmented": 2.44990581933305E-7,
+        "nearest": 0.24609375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0002720698376428194,
+        "supportAugmented": 1.7754235471627372E-14,
+        "nearest": 0.0625,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.03177734653513079,
+        "supportAugmented": 1.2251708512736025E-7,
+        "nearest": 0.25,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06476251123167823,
+        "supportAugmented": 0.000003918180199072636,
+        "nearest": 0.3155381944444444,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06815258145451938,
+        "supportAugmented": 0.000017136961245324776,
+        "nearest": 0.25,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00024720042297680814,
+        "supportAugmented": 1.7646889486053727E-8,
+        "nearest": 0.38671875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.048586465689441666,
+        "supportAugmented": 8.511861861324512E-8,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0006968077494454545,
+        "supportAugmented": 2.563503701371873E-8,
+        "nearest": 0.125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06894061230524469,
+        "supportAugmented": 0.000024836653563880675,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.05085643834537559,
+        "supportAugmented": 0.0000031726277596611625,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.005662132962411215,
+        "supportAugmented": 2.1221012717827027E-11,
+        "nearest": 0.1853298611111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00006063787119776237,
+        "supportAugmented": 2.7972066867594766E-8,
+        "nearest": 0.1875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06290561724675553,
+        "supportAugmented": 0.000009516609572398265,
+        "nearest": 0.375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00008837908810445848,
+        "supportAugmented": 8.411910497312609E-7,
+        "nearest": 0.19921875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0008402621362323893,
+        "supportAugmented": 8.819024435580789E-7,
+        "nearest": 0.25,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.021679519585872272,
+        "supportAugmented": 0.0000036863679224155394,
+        "nearest": 0.1875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 5.4371555754692035E-8,
+        "supportAugmented": 3.3257640813943573E-7,
+        "nearest": 0.125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0019050242771437677,
+        "supportAugmented": 2.1943772781918824E-11,
+        "nearest": 0.1875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.003005915583737774,
+        "supportAugmented": 4.784119673666626E-7,
+        "nearest": 0.30859375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.07528043239484242,
+        "supportAugmented": 0.00006750149131018969,
+        "nearest": 0.4144965277777778,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00001967118353561027,
+        "supportAugmented": 1.0816572256271432E-7,
+        "nearest": 0.19053819444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.03266062006038604,
+        "supportAugmented": 3.436863248938554E-7,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0009708241268991503,
+        "supportAugmented": 2.2708627046289562E-7,
+        "nearest": 0.25,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0008866846459131533,
+        "supportAugmented": 0.0000014650251310460989,
+        "nearest": 0.3125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.06704008527550111,
+        "supportAugmented": 0.0000036594096897590253,
+        "nearest": 0.3155381944444444,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0011568609014768361,
+        "supportAugmented": 1.3585658213483048E-7,
+        "nearest": 0.24609375,
+        "knownMechanism": 0.0
+      }
+    ]
+  },
+  "dense": {
+    "worlds": 96,
+    "queries": 3072,
+    "arms": {
+      "original": {
+        "brier": 0.008530921926948553,
+        "coverage": 1,
+        "correct": 3035
+      },
+      "supportAugmented": {
+        "brier": 0.000016762083298970884,
+        "coverage": 1,
+        "correct": 3072
+      },
+      "nearest": {
+        "brier": 0.2016635470920139,
+        "coverage": 1,
+        "correct": 2132
+      },
+      "knownMechanism": {
+        "brier": 0.0,
+        "coverage": 1,
+        "correct": 3072
+      }
+    },
+    "worldBrier": [
+      {
+        "original": 0.00398802770043555,
+        "supportAugmented": 8.402216804197115E-7,
+        "nearest": 0.17127821180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.005098822795708225,
+        "supportAugmented": 1.5493486812296327E-7,
+        "nearest": 0.24549696180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00000686609658250399,
+        "supportAugmented": 2.3752848998545845E-8,
+        "nearest": 0.15711805555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 5.3351564647578413E-8,
+        "supportAugmented": 2.3258590966882135E-9,
+        "nearest": 0.1845703125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.002502437707274511,
+        "supportAugmented": 0.000004163386404066062,
+        "nearest": 0.2144097222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.003154308955090136,
+        "supportAugmented": 1.464463104969336E-7,
+        "nearest": 0.23768446180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0027037298726016626,
+        "supportAugmented": 0.00006317278291780921,
+        "nearest": 0.2845594618055556,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.006753556985293353,
+        "supportAugmented": 1.8293631634088047E-7,
+        "nearest": 0.18272569444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.01661949117023266,
+        "supportAugmented": 0.000004840220404472859,
+        "nearest": 0.22205946180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0014593489619447143,
+        "supportAugmented": 0.0000018693245987530823,
+        "nearest": 0.20225694444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.013400069128803064,
+        "supportAugmented": 1.1478837067815091E-7,
+        "nearest": 0.2126736111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.009364038707827252,
+        "supportAugmented": 0.0003177665655850786,
+        "nearest": 0.21598307291666666,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.008713724569065653,
+        "supportAugmented": 7.401467280609442E-7,
+        "nearest": 0.2109375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 9.383110459789062E-7,
+        "supportAugmented": 9.120319285750211E-10,
+        "nearest": 0.24462890625,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 6.207871013208388E-7,
+        "supportAugmented": 2.5974726682255535E-9,
+        "nearest": 0.15538194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.015450830333078003,
+        "supportAugmented": 0.000027277674381355795,
+        "nearest": 0.2543402777777778,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0009851522371942326,
+        "supportAugmented": 7.319455429940078E-7,
+        "nearest": 0.2556423611111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.04076925397575129,
+        "supportAugmented": 0.00003818825217522631,
+        "nearest": 0.2750108506944444,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00495375899791009,
+        "supportAugmented": 0.00015492639491073703,
+        "nearest": 0.1657986111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.026678508525773033,
+        "supportAugmented": 0.000023075602026192663,
+        "nearest": 0.3042534722222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.006720509937891189,
+        "supportAugmented": 6.081800978472796E-7,
+        "nearest": 0.2109375,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 6.902312112318347E-8,
+        "supportAugmented": 9.511903578506366E-10,
+        "nearest": 0.11962890625,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 2.662360728961133E-7,
+        "supportAugmented": 4.916793689932635E-10,
+        "nearest": 0.21728515625,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00917290393708174,
+        "supportAugmented": 0.0003925702113828116,
+        "nearest": 0.23133680555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0283551361662515,
+        "supportAugmented": 0.00002112571599260761,
+        "nearest": 0.2873263888888889,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0019749574820366466,
+        "supportAugmented": 0.000052441670886291075,
+        "nearest": 0.21598307291666666,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0008112220177660395,
+        "supportAugmented": 0.000007841418357945117,
+        "nearest": 0.1953125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0006529282194067118,
+        "supportAugmented": 0.000002010978139992159,
+        "nearest": 0.20225694444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00009447067378302745,
+        "supportAugmented": 9.72981275963641E-7,
+        "nearest": 0.15174696180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0012706910271847367,
+        "supportAugmented": 0.0000245069256897953,
+        "nearest": 0.2878689236111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00037956885281779245,
+        "supportAugmented": 0.0000018942088376909146,
+        "nearest": 0.1816948784722222,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.011634710945501446,
+        "supportAugmented": 0.0000032214168688159976,
+        "nearest": 0.1796875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0001697049366223846,
+        "supportAugmented": 1.5495405306790693E-9,
+        "nearest": 0.1189236111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.006848619350075922,
+        "supportAugmented": 1.9744924031288776E-7,
+        "nearest": 0.1814236111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.037181316898966234,
+        "supportAugmented": 0.000007865773265280893,
+        "nearest": 0.2190212673611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.01393598244176484,
+        "supportAugmented": 0.00010990567270756767,
+        "nearest": 0.1657986111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0020593659036443382,
+        "supportAugmented": 7.546781251744101E-8,
+        "nearest": 0.1953125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.03805125233111816,
+        "supportAugmented": 0.000004302987339020981,
+        "nearest": 0.24159071180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00035036598286190183,
+        "supportAugmented": 0.0000014273139798286746,
+        "nearest": 0.17431640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00026717755839936863,
+        "supportAugmented": 1.614975380221713E-8,
+        "nearest": 0.17127821180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0000028148489640024317,
+        "supportAugmented": 0.000004429812641990557,
+        "nearest": 0.1501736111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.012220834478134966,
+        "supportAugmented": 1.1484692060732029E-7,
+        "nearest": 0.2265625,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.003771426269400846,
+        "supportAugmented": 1.6892130127885086E-7,
+        "nearest": 0.23828125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.02365596032470095,
+        "supportAugmented": 0.000014006022051271492,
+        "nearest": 0.21788194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.000034708488139979386,
+        "supportAugmented": 3.0892403875683143E-9,
+        "nearest": 0.12369791666666667,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 2.793081576772193E-7,
+        "supportAugmented": 1.1103430978531452E-8,
+        "nearest": 0.21571180555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00893002240834849,
+        "supportAugmented": 1.071123859433558E-7,
+        "nearest": 0.22205946180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.039426391825776945,
+        "supportAugmented": 0.00001987733897394464,
+        "nearest": 0.3289930555555556,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00798725872876812,
+        "supportAugmented": 1.74490705899555E-7,
+        "nearest": 0.23828125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.000029728814780226894,
+        "supportAugmented": 0.00000396009488582922,
+        "nearest": 0.11848958333333333,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.018145914893729156,
+        "supportAugmented": 0.000008866190504664044,
+        "nearest": 0.18663194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.004471374762787054,
+        "supportAugmented": 0.000005839253665946112,
+        "nearest": 0.1953125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.000004146684654587293,
+        "supportAugmented": 1.6211877924918186E-8,
+        "nearest": 0.1501736111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.000009996777821182116,
+        "supportAugmented": 1.9948890395634306E-8,
+        "nearest": 0.0862087673611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.029440094573314094,
+        "supportAugmented": 0.000012816985544818692,
+        "nearest": 0.21788194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0004578895189697268,
+        "supportAugmented": 9.868383381007505E-7,
+        "nearest": 0.2533094618055556,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 4.4202820318692205E-7,
+        "supportAugmented": 2.6247667123865424E-8,
+        "nearest": 0.1526150173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00002467571083692893,
+        "supportAugmented": 5.673707239528046E-7,
+        "nearest": 0.1189236111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.008859013013691394,
+        "supportAugmented": 0.00001532918382074572,
+        "nearest": 0.23681640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.000007538308233488223,
+        "supportAugmented": 2.3031351530899043E-9,
+        "nearest": 0.21571180555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0000013791337242654938,
+        "supportAugmented": 1.1594658012037159E-7,
+        "nearest": 0.21815321180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0000024298094356020287,
+        "supportAugmented": 7.81546490752229E-8,
+        "nearest": 0.1838650173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.010067201059739137,
+        "supportAugmented": 4.4915642004525953E-7,
+        "nearest": 0.23524305555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.03219894649744332,
+        "supportAugmented": 0.0000037121040405966384,
+        "nearest": 0.2854275173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.001713057576197108,
+        "supportAugmented": 1.3812397595180355E-7,
+        "nearest": 0.24549696180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.030598137953481628,
+        "supportAugmented": 0.00003140529761656496,
+        "nearest": 0.20556640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.004465209786103494,
+        "supportAugmented": 2.2579945767087184E-7,
+        "nearest": 0.1953125,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.004294374188752089,
+        "supportAugmented": 9.516592941151117E-8,
+        "nearest": 0.18299696180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0331087959756098,
+        "supportAugmented": 0.00003051875574222528,
+        "nearest": 0.2854275173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00000475974965313974,
+        "supportAugmented": 1.670219767833579E-9,
+        "nearest": 0.0876736111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0033848864974723933,
+        "supportAugmented": 7.631531422891427E-8,
+        "nearest": 0.24462890625,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0028127897652772582,
+        "supportAugmented": 3.717294688446082E-7,
+        "nearest": 0.1931423611111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.009478756701074518,
+        "supportAugmented": 0.000019537581864446273,
+        "nearest": 0.16883680555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.000006098448583093115,
+        "supportAugmented": 4.1102339988771365E-9,
+        "nearest": 0.11919487847222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0024061406813085055,
+        "supportAugmented": 0.000013531866541173806,
+        "nearest": 0.24159071180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00002536623971859059,
+        "supportAugmented": 1.4553586639273387E-8,
+        "nearest": 0.21815321180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.017742075612694048,
+        "supportAugmented": 0.000001690204124534821,
+        "nearest": 0.23681640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.01777086728728476,
+        "supportAugmented": 0.000014844870073000056,
+        "nearest": 0.17100694444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.03522064250897672,
+        "supportAugmented": 0.000008404247474239068,
+        "nearest": 0.20556640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.000007224189878021713,
+        "supportAugmented": 5.93746823151298E-7,
+        "nearest": 0.0901150173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00001116040617557881,
+        "supportAugmented": 1.9701649654881527E-7,
+        "nearest": 0.11919487847222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0000018205820172925365,
+        "supportAugmented": 2.14284408228011E-9,
+        "nearest": 0.15538194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.008168554447018148,
+        "supportAugmented": 0.0000029016341680909723,
+        "nearest": 0.22987196180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 7.032026863223714E-7,
+        "supportAugmented": 3.1721982512319136E-9,
+        "nearest": 0.24522569444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.004728817373842697,
+        "supportAugmented": 0.000004820676173555861,
+        "nearest": 0.1814236111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0031031128596522963,
+        "supportAugmented": 6.117444447787076E-9,
+        "nearest": 0.18212890625,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.006572987050112958,
+        "supportAugmented": 1.5659552431966912E-7,
+        "nearest": 0.1796875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.031693268899610216,
+        "supportAugmented": 0.000030382386785763748,
+        "nearest": 0.2769097222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0003919682287718253,
+        "supportAugmented": 0.0000015448854402615235,
+        "nearest": 0.17431640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00831468409001959,
+        "supportAugmented": 4.1374001272914374E-8,
+        "nearest": 0.1796875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.030501076174838097,
+        "supportAugmented": 0.000026917969877857154,
+        "nearest": 0.2191840277777778,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.00028120666103047373,
+        "supportAugmented": 0.000002054304170065397,
+        "nearest": 0.16737196180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 7.335861660189699E-7,
+        "supportAugmented": 2.2202036937659682E-10,
+        "nearest": 0.1171875,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0013276158623638625,
+        "supportAugmented": 7.819158299692677E-8,
+        "nearest": 0.1931423611111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.03760162258927461,
+        "supportAugmented": 0.00005718226268094383,
+        "nearest": 0.24159071180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "original": 0.0009447624510146988,
+        "supportAugmented": 5.2955297788762E-7,
+        "nearest": 0.2439236111111111,
+        "knownMechanism": 0.0
+      }
+    ]
+  },
+  "sparseGain": 0.025934581461214263,
+  "denseRegression": -0.008514159843649583,
+  "artifactSha256": "132e4b65b4514ebb487a29b5b7728c34c8da636e04c8388b0014cb55ba34e8bc",
+  "decision": "discard",
+  "source": "8c744dfea2a7b415fb4eccf813460da5c600e631",
+  "device": "darwin-arm64-cpu"
+}

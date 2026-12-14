@@ -1,0 +1,649 @@
+{
+  "run": 211,
+  "seed": 20701,
+  "seconds": 14.283267000690103,
+  "training": {
+    "pairedWriter": {
+      "writerMaximumGradient": 0.11717284470796585,
+      "loss": [
+        0.67992288,
+        0.32274297,
+        0.27098474,
+        0.22411506,
+        0.22326273,
+        0.13316794,
+        0.11747426,
+        0.08537927,
+        0.05923703,
+        0.03184662
+      ],
+      "updates": 900,
+      "parameters": 11945
+    },
+    "individualWriter": {
+      "writerMaximumGradient": 0.04999976232647896,
+      "loss": [
+        0.67874271,
+        0.31699324,
+        0.26234856,
+        0.21758394,
+        0.22035234,
+        0.18596713,
+        0.19807346,
+        0.19439669,
+        0.19867678,
+        0.1753788
+      ],
+      "updates": 900,
+      "parameters": 11945
+    }
+  },
+  "holdout": {
+    "worlds": 96,
+    "queries": 3072,
+    "arms": {
+      "pairedWriter": {
+        "brier": 0.01243514287241067,
+        "coverage": 1,
+        "correct": 3004
+      },
+      "individualWriter": {
+        "brier": 0.06182531362898768,
+        "coverage": 1,
+        "correct": 2722
+      },
+      "nearest": {
+        "brier": 0.20763086389612267,
+        "coverage": 1,
+        "correct": 2105
+      },
+      "knownMechanism": {
+        "brier": 0.0,
+        "coverage": 1,
+        "correct": 3072
+      }
+    },
+    "worldBrier": [
+      {
+        "pairedWriter": 0.0000063975076764847015,
+        "individualWriter": 0.061545460933334566,
+        "nearest": 0.1838650173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.004908417380993762,
+        "individualWriter": 0.08055250818474487,
+        "nearest": 0.1953125,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.022438224014500296,
+        "individualWriter": 0.05787524939622617,
+        "nearest": 0.2541775173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.001248609534759758,
+        "individualWriter": 0.08659173214882211,
+        "nearest": 0.16129557291666666,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.02689081536471535,
+        "individualWriter": 0.056953910367735304,
+        "nearest": 0.2647569444444444,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.01763656384510579,
+        "individualWriter": 0.06152407988766351,
+        "nearest": 0.2421875,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0000011117940856221107,
+        "individualWriter": 0.04873128606433509,
+        "nearest": 0.1796875,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.013855675248677939,
+        "individualWriter": 0.059339041986485215,
+        "nearest": 0.2421875,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0016638538644107468,
+        "individualWriter": 0.0747465565814359,
+        "nearest": 0.23828125,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.005682131007379046,
+        "individualWriter": 0.057439650119508544,
+        "nearest": 0.17274305555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0000037087513376199328,
+        "individualWriter": 0.06837298354582917,
+        "nearest": 0.15321180555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0038649207223526746,
+        "individualWriter": 0.07293011428291457,
+        "nearest": 0.22205946180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 4.247962011490833E-9,
+        "individualWriter": 0.0739930384475001,
+        "nearest": 0.0901150173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.023358702466553177,
+        "individualWriter": 0.06295587428185818,
+        "nearest": 0.2404513888888889,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0023474690640960054,
+        "individualWriter": 0.06393075253963075,
+        "nearest": 0.2400173611111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.030640312394652133,
+        "individualWriter": 0.07035864922693245,
+        "nearest": 0.2906358506944444,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.000015787994197967818,
+        "individualWriter": 0.049267260736353666,
+        "nearest": 0.1814236111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.013937372468458165,
+        "individualWriter": 0.07507273692547983,
+        "nearest": 0.2109375,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 1.487127681499271E-7,
+        "individualWriter": 0.0574723652398787,
+        "nearest": 0.18836805555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.000007989350244635431,
+        "individualWriter": 0.059368912871407914,
+        "nearest": 0.1831597222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.000002352704427688758,
+        "individualWriter": 0.05289668622504453,
+        "nearest": 0.1480034722222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.008473122904268817,
+        "individualWriter": 0.06054626946604061,
+        "nearest": 0.17127821180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 3.9716675634368925E-10,
+        "individualWriter": 0.03013893796501615,
+        "nearest": 0.058159722222222224,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0423273391306197,
+        "individualWriter": 0.07587444477872828,
+        "nearest": 0.26806640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.026953902746676667,
+        "individualWriter": 0.059049754624500496,
+        "nearest": 0.3040907118055556,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.04147405579954338,
+        "individualWriter": 0.05884461211940229,
+        "nearest": 0.2873263888888889,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.028843591960512047,
+        "individualWriter": 0.08204196730527095,
+        "nearest": 0.26806640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.017770866303697938,
+        "individualWriter": 0.07314503644103897,
+        "nearest": 0.17100694444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 5.87445586686635E-7,
+        "individualWriter": 0.0553711510924566,
+        "nearest": 0.1796875,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.009743375487306225,
+        "individualWriter": 0.0629031662877072,
+        "nearest": 0.1657986111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.029551553974958213,
+        "individualWriter": 0.06778578585340529,
+        "nearest": 0.2855902777777778,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0005341961332723735,
+        "individualWriter": 0.051425074239889616,
+        "nearest": 0.2862955729166667,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.004560723505903422,
+        "individualWriter": 0.058507598812266824,
+        "nearest": 0.1953125,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0002997135411684941,
+        "individualWriter": 0.06554289227128421,
+        "nearest": 0.18663194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.026367009686027492,
+        "individualWriter": 0.06611431719153837,
+        "nearest": 0.2855902777777778,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0009400205040072536,
+        "individualWriter": 0.07064900007199507,
+        "nearest": 0.1814236111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0000010199062851931125,
+        "individualWriter": 0.047986171832561327,
+        "nearest": 0.1796875,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.003659814350866344,
+        "individualWriter": 0.06073164913532016,
+        "nearest": 0.22205946180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.026750722342505185,
+        "individualWriter": 0.05951126195198298,
+        "nearest": 0.2647569444444444,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.03323527253590687,
+        "individualWriter": 0.06011906737974873,
+        "nearest": 0.2854275173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 2.6393454940645016E-8,
+        "individualWriter": 0.0472874296492417,
+        "nearest": 0.18272569444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.034189216920041614,
+        "individualWriter": 0.0587461931606676,
+        "nearest": 0.20556640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0034791578912823826,
+        "individualWriter": 0.06756731713212338,
+        "nearest": 0.24549696180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0000029656848757981762,
+        "individualWriter": 0.0715491992100164,
+        "nearest": 0.12369791666666667,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.029999866750293074,
+        "individualWriter": 0.057348671313292285,
+        "nearest": 0.2647569444444444,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0000017498315422377056,
+        "individualWriter": 0.06254868778780236,
+        "nearest": 0.15538194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0074972195701610254,
+        "individualWriter": 0.07440378994568851,
+        "nearest": 0.23524305555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 1.7574098390351737E-7,
+        "individualWriter": 0.05254879720951254,
+        "nearest": 0.21571180555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0006625700475171766,
+        "individualWriter": 0.052253311816744495,
+        "nearest": 0.17127821180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.03007286587139219,
+        "individualWriter": 0.05785294614231973,
+        "nearest": 0.2854275173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0005355973133530064,
+        "individualWriter": 0.05957801086023331,
+        "nearest": 0.1526150173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.006675679973250688,
+        "individualWriter": 0.06119110420102745,
+        "nearest": 0.17127821180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.03600498634340344,
+        "individualWriter": 0.05421227921947314,
+        "nearest": 0.20556640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.011458812882913422,
+        "individualWriter": 0.05956008556143736,
+        "nearest": 0.18663194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.015183067394475502,
+        "individualWriter": 0.06602071611145463,
+        "nearest": 0.23133680555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0023769979023920093,
+        "individualWriter": 0.058438638722369214,
+        "nearest": 0.18212890625,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.028552444112727424,
+        "individualWriter": 0.06300083267061703,
+        "nearest": 0.2717013888888889,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.006410833834178083,
+        "individualWriter": 0.06100353173532227,
+        "nearest": 0.15955946180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 4.697933963392585E-7,
+        "individualWriter": 0.05852017556984318,
+        "nearest": 0.11919487847222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 2.864006159712203E-7,
+        "individualWriter": 0.07643823644094311,
+        "nearest": 0.0901150173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.029999872475364713,
+        "individualWriter": 0.0573486716574838,
+        "nearest": 0.2647569444444444,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.032484317256474944,
+        "individualWriter": 0.06139334382542102,
+        "nearest": 0.24913194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.03167981538708519,
+        "individualWriter": 0.0690264107425336,
+        "nearest": 0.2936740451388889,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0008677507674839404,
+        "individualWriter": 0.05045469145831065,
+        "nearest": 0.2533094618055556,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.016512091505232397,
+        "individualWriter": 0.051730459371827235,
+        "nearest": 0.17431640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.03631314522966041,
+        "individualWriter": 0.06471749780368423,
+        "nearest": 0.3268229166666667,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.00000766258314494964,
+        "individualWriter": 0.05339207230910875,
+        "nearest": 0.1504448784722222,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.000002299513610981781,
+        "individualWriter": 0.06419768604924882,
+        "nearest": 0.15538194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.011515201431731402,
+        "individualWriter": 0.06527643502604308,
+        "nearest": 0.1657986111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.03347593088815069,
+        "individualWriter": 0.062629308400875,
+        "nearest": 0.3081597222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.026569073580065335,
+        "individualWriter": 0.05885044334638788,
+        "nearest": 0.24072265625,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.000002107128575807159,
+        "individualWriter": 0.057856224389303164,
+        "nearest": 0.12065972222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.000014427610293424154,
+        "individualWriter": 0.05048729008631716,
+        "nearest": 0.11919487847222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0006617079862467567,
+        "individualWriter": 0.04763584401701396,
+        "nearest": 0.17431640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0020283024977726842,
+        "individualWriter": 0.05649290989827051,
+        "nearest": 0.2421875,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.031107544140408932,
+        "individualWriter": 0.05724082737944988,
+        "nearest": 0.2177191840277778,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.023881535261914014,
+        "individualWriter": 0.06038828787191021,
+        "nearest": 0.2421875,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0003835424429174333,
+        "individualWriter": 0.06384481174623834,
+        "nearest": 0.1213650173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.000006601083500514847,
+        "individualWriter": 0.05896872155983273,
+        "nearest": 0.1526150173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.03360238256653994,
+        "individualWriter": 0.06627975295400984,
+        "nearest": 0.2884657118055556,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.009115499826506222,
+        "individualWriter": 0.0754885071564389,
+        "nearest": 0.23350694444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.03682964182048037,
+        "individualWriter": 0.07024159872529837,
+        "nearest": 0.2906358506944444,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.018445710061622017,
+        "individualWriter": 0.055724660016886224,
+        "nearest": 0.2647569444444444,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.007041241534133033,
+        "individualWriter": 0.06565451098829493,
+        "nearest": 0.2126736111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.023507245977359415,
+        "individualWriter": 0.06282654911523466,
+        "nearest": 0.2815212673611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 7.094991451801176E-8,
+        "individualWriter": 0.08874087188066673,
+        "nearest": 0.0886501736111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 7.031984760067097E-7,
+        "individualWriter": 0.04854420806922977,
+        "nearest": 0.24522569444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0012541052945816433,
+        "individualWriter": 0.06939888273016395,
+        "nearest": 0.23828125,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 2.7051641038109822E-9,
+        "individualWriter": 0.030237838771134774,
+        "nearest": 0.058159722222222224,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0025330927071262723,
+        "individualWriter": 0.07068618653950574,
+        "nearest": 0.2400173611111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.019428186561258127,
+        "individualWriter": 0.08274918788195643,
+        "nearest": 0.17100694444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.04186625284376081,
+        "individualWriter": 0.07551952623422807,
+        "nearest": 0.26806640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.02756651066018928,
+        "individualWriter": 0.06137126855114989,
+        "nearest": 0.24522569444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 8.095698873427191E-7,
+        "individualWriter": 0.05326369285390053,
+        "nearest": 0.1501736111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.011965246020119303,
+        "individualWriter": 0.06434671184319084,
+        "nearest": 0.2109375,
+        "knownMechanism": 0.0
+      },
+      {
+        "pairedWriter": 0.0000016369367870133254,
+        "individualWriter": 0.04394725385886276,
+        "nearest": 0.08794487847222222,
+        "knownMechanism": 0.0
+      }
+    ]
+  },
+  "gain": 0.04939017075657701,
+  "decision": "keep",
+  "source": "357b7edcf75df6823dcca582f01e859218630917",
+  "device": "darwin-arm64-cpu"
+}
