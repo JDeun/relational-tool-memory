@@ -6,17 +6,31 @@ import json
 from rtm_service.api import unique_fields
 from rtm_service.memory import identifier, require, shape, text
 
+from .discovery import decimal_domain
 from .qwen import PersistentRTM
 from .schema_memory import SchemaRTM
 from .tool_schema import ToolSchema
 
 
-def instrument_catalog(value):
-    shape(value, ("purpose", "channels"))
+def instrument_catalog(value, decimal_keys=()):
+    core = ("purpose", "channels")
+    shape(value, (*core, "decimal_channels") if isinstance(value, dict) and "decimal_channels" in value else core)
     purpose = text(value["purpose"])
     channels = value["channels"]
     require(isinstance(channels, dict) and 2 <= len(channels) <= 8, "Expected 2 to 8 registered read-only instruments.")
-    return {"purpose": purpose, "channels": {identifier(name): text(description) for name, description in channels.items()}}
+    catalog = {"purpose": purpose, "channels": {identifier(name): text(description) for name, description in channels.items()}}
+    if "decimal_channels" in value:
+        declared = value["decimal_channels"]
+        require(isinstance(declared, dict) and declared and declared.keys() <= channels.keys(),
+                "Decimal instruments must name registered read-only channels.")
+        domains = {decimal_domain(key) for key in decimal_keys}
+        for settings in declared.values():
+            shape(settings, ("unit", "places"))
+            unit, places = settings["unit"], settings["places"]
+            require(isinstance(unit, str) and type(places) is int and (unit, str(places)) in domains,
+                    "Decimal instruments must share a declared request unit and precision.")
+        catalog["decimal_channels"] = declared
+    return catalog
 
 
 def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
@@ -57,7 +71,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
             measurements = schema.measure(point["payload"], context=point["context"])
             require(schema.decimal_keys <= measurements.keys(), "Every approved point must measure the declared decimals.")
             points.append(measurements)
-        instruments = instrument_catalog(entry["instrumentation"]) if "instrumentation" in entry else None
+        instruments = instrument_catalog(entry["instrumentation"], schema.decimal_keys) if "instrumentation" in entry else None
         temporal = entry.get("temporal_probe_points")
         if "temporal_probe_points" in entry:
             require(isinstance(temporal, list), "Expected a temporal refinement point list.")

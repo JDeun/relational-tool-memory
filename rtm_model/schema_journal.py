@@ -149,6 +149,9 @@ class SchemaJournal:
             state = memory.snapshot()
             plan = {"instrument": instrument, "point_count": memory.point_count, "schema_sha256": state["schema_sha256"],
                     "plan_sha256": self._measurement_ticket(state, revision, instrument)}
+            decimal = memory.instrumentation.get("decimal_channels", {}).get(instrument)
+            if decimal is not None:
+                plan["decimal"] = dict(decimal)
         return {"revision": revision, "plan": plan}
 
     def _measurement_ticket(self, state, revision, instrument):
