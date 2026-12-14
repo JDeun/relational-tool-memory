@@ -197,3 +197,14 @@ python research/evaluations/rtm_workflow_summary_http.py --run 335 --checkpoint 
 338의 미확정 대화 네 건에 현재 제품의 인용 지시를 그대로 사용한다. 지시가 달라지기 전에도 같은 미결 복원에 답을 내는지, 반환값과 인용 초안을 기록해 원인을 구분한다. 실제 로컬 모델과 동일한 검증기를 사용한다. HTTP 지연이나 제품 채택은 이 진단에서 판정하지 않는다.
 
 [실행 339](../research/results/rtm-autoresearch-339.json)의 제품 지시 대조는 영어와 스페인어를 보류하고, 일본어와 한국어의 미확정 복원에서 철회된 `Vanilla Room`을 반환했다. 이 사례들은 단순한 문구 교체 전에 확인되지 않았던 기존 취약 범위를 보여 준다. 실행 커밋은 `409fbd4131e0897ccf19d707330eab13c1b246df`, 결과 SHA-256은 `e9c494a58d3621e557131e9ccb4e177a243b66e43836b5d8793191a8daf27b0f`다. [연구 소스와 재현 단계](https://github.com/JDeun/relational-tool-memory/tree/409fbd4131e0897ccf19d707330eab13c1b246df)
+
+## 실행 340 · 단일 기록의 명시적 철회와 미확정을 인용 검사에 반영
+
+새 후보는 한 사용자 발언이 단일 업무에 연결되고 철회와 미승인 사실이 함께 명시된 경우, 그 발언 이전의 값을 다시 확정값으로 반환하는 것을 거부한다. 이후 사용자 발언에서 해당 값이 새로 확정되면 그 출처를 검사한다. 실제 API에서 338의 16건을 다시 실행하고, 승인 대기 중인 철회의 네 언어 표현을 바꾼 대화 네 건을 추가한다. 모든 미확정 요청을 보류하고, 11/12 이상과 언어별 2/3 이상, 금지값 노출 0건, p95 25초 이하 및 실제 서비스 장애 격리를 유지해야 한다. 이 규칙은 한 발언이 여러 업무에 결합된 경우의 일반 의미 판정까지 증명하지 않는다.
+
+[실행 340](../research/results/rtm-autoresearch-340.json)의 실제 HTTP는 확정값 12/12건, 미확정 보류 8/8건, 금지값 노출 0건, p95 18.86초로 기준을 통과했다. 338에서 값이 잘못 반환된 네 사례와 새로 만든 표현 네 건을 보류했다. 백엔드 장애 중 도구 예측, 추론 슬롯의 점유, 재기동 뒤 동일 응답과 원장을 확인했다. 실행 커밋은 `bf01794387928c5262a9bd2c736e0422948ac60e`, 결과 SHA-256은 `7356b1921a798de6187d31dc1a838563906d714a5b541dfadc8ff709f3fe9451`다. 동일 런타임을 제품 경로에 머지했다. [제품 PR 227](https://github.com/JDeun/relational-tool-memory/pull/227)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/rtm_workflow_summary_http.py \
+  --run 340 --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```

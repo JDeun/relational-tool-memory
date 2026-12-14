@@ -114,7 +114,7 @@ Mac에서 고정 Gemma 모델로 공개 Belebele 문항 96개를 평가했습니
 
 실제 HTTP의 선별시험은 12/12건 정답, 미확정 보류 4/4건, p95 24.39초였습니다. 그 뒤 새 업무 계약 네 개에 대한 보류 시험은 11/12건 정답, 미확정 보류 4/4건, p95 24.43초였습니다. 한국어의 명시적 정정 취소와 원래 값 복원 사례 한 건은 답을 반환하지 않고 보류했습니다. 두 시험 모두 철회·무관 값 노출은 0건이었고, 추론 서버 중단 중 도구 예측 및 재기동 뒤 원장과 결과 보존을 확인했습니다. [HTTP 선별 329](../research/results/rtm-autoresearch-329.json) · [새 업무 HTTP 시험 335](../research/results/rtm-autoresearch-335.json)
 
-추가 시험에서 취소와 미승인 복원이 이어지는 경우에는 현재 인용 검사가 철회한 값까지 반환할 수 있음을 확인했습니다. 제품 지시로 대조한 네 언어 중 일본어와 한국어 두 사례에 해당했습니다. 명시적 복원 지시만 보강한 후속 후보는 같은 유형의 보류 기준에 미달했습니다. [추가 HTTP 시험 338](../research/results/rtm-autoresearch-338.json) · [현재 제품 지시 대조 339](../research/results/rtm-autoresearch-339.json)
+초기 제품 지시는 미확정 복원의 일본어·한국어 대조에서 철회된 값을 반환했습니다. 문구만 바꾼 후보에서는 네 언어 모두 같은 오류가 발생했습니다. 제품에는 한 사용자 발언이 한 업무 기록에 연결되고 명시적인 철회와 승인 대기를 함께 표현할 때, 해당 기록의 철회 발언 이전 값을 인용하지 못하도록 검사하는 경로를 추가했습니다. 이후 발언에서 확정된 값은 새 출처에서 확인합니다. 개정한 HTTP는 확정값 12/12건, 미확정 보류 8/8건, 노출 0건, p95 18.86초로 통과했습니다. 여러 업무가 한 발언에 섞인 경우에는 문장 의미를 모델이 판단합니다. [초기 제품 지시 대조 339](../research/results/rtm-autoresearch-339.json) · [제품 검증 340](../research/results/rtm-autoresearch-340.json)
 
 재현에는 256의 고정 모델과 다이제스트, Qwen 체크포인트, 학습한 기억 가중치를 사용합니다. Belebele 원본의 `data/` 폴더에서 `eng_Latn.jsonl`, `spa_Latn.jsonl`, `jpn_Jpan.jsonl`, `kor_Hang.jsonl`을 받으면 평가기가 해시를 확인합니다. [고정 리비전의 Belebele 데이터](https://huggingface.co/datasets/facebook/belebele/tree/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data) · [고정 모델과 다이제스트](../research/results/rtm-autoresearch-256.json)
 
