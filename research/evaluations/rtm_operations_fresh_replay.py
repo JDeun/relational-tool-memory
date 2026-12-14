@@ -1,6 +1,7 @@
 import argparse
 from base64 import b64decode
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -40,10 +41,12 @@ def plan_at(commit):
             for step in steps]
 
 
-def capture():
+def capture(*, begin=BEGIN, end=END, excluded_runs=()):
     existing = {row["run"] for part in PARENTS for row in result(part)["runs"]}
+    existing.update(excluded_runs)
     route = f"repos/{REPO}/actions/workflows/research-contract.yml/runs"
-    listing = api(route, "-X", "GET", "-f", "per_page=100", "-f", f"created=2026-12-11T13:00:00Z..{END}")
+    lower = (datetime.fromisoformat(begin) - timedelta(hours=1)).isoformat().replace("+00:00", "Z")
+    listing = api(route, "-X", "GET", "-f", "per_page=100", "-f", f"created={lower}..{end}")
     assert listing["total_count"] <= 100, "Time window exceeds the frozen collection budget."
     fresh = [run for run in listing["workflow_runs"] if run["id"] not in existing and run["run_attempt"] == 1]
     probe = result(194)["scores"]["probe"]
@@ -54,7 +57,7 @@ def capture():
         if len(found) != 1:
             return None, "missingJob"
         job = found[0]
-        if not (job["started_at"] and job["completed_at"] and BEGIN <= job["started_at"] < job["completed_at"] <= END):
+        if not (job["started_at"] and job["completed_at"] and begin <= job["started_at"] < job["completed_at"] <= end):
             return None, "outsideTimeWindow"
         if job["status"] != "completed" or job["conclusion"] not in ("success", "failure", "timed_out"):
             return None, "notCompletedNormally"
@@ -80,7 +83,7 @@ def capture():
     for _, reason in returned:
         if reason:
             excluded[reason] = excluded.get(reason, 0) + 1
-    return {"repository": REPO, "workflow": FILE, "begin": BEGIN, "end": END, "eligibleWindowRuns": len(fresh),
+    return {"repository": REPO, "workflow": FILE, "begin": begin, "end": end, "eligibleWindowRuns": len(fresh),
             "plansAtCommit": plans, "probeObserved": len(selected), "excluded": excluded, "cases": selected}
 
 
