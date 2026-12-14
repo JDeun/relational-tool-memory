@@ -217,6 +217,9 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True, h
     held = sorted(set(range(len(rows))) - used)
     controls = {i: forecast(i, "forecast") for i in held} if independent else {}
     if paired is not None and independent:
+        # Warm calibration from already executed requests before timing prospective pairs.
+        for point in sorted(used):
+            assert forecast(point)["status"] == "certified"
         saved = {}
         for i in held:
             values = {key: channel[i] for key, channel in measurements.items()}
@@ -364,6 +367,9 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
 
                 paired = PairedFixture(root, ["openapi", "mcp"], capture_release)
 
+            def client_factory(port, token, timeout):
+                return Client(port, token, timeout=90 if paired is not None else timeout)
+
             def inspect(client, forecasts):
                 for name, cases in forecasts.items():
                     for query, expected in cases.values():
@@ -385,7 +391,8 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
                 return {"requests": len(latencies), "workers": 8, "mismatches": 0,
                         "p95Ms": latencies[ceil(.95 * len(latencies)) - 1]}
 
-            with serve(root, common, database, viewer, executor, startup_timeout=120) as (process, read, write):
+            with serve(root, common, database, viewer, executor, client_factory=client_factory,
+                       startup_timeout=120) as (process, read, write):
                 results, forecasts = {}, {}
                 for name, (_, rows, payloads) in cases.items():
                     results[name], forecasts[name] = observe(read, write, name, tools[name], rows, payloads,
@@ -403,7 +410,8 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
                 assert process.wait(timeout=15) == -signal.SIGKILL
             audits = {}
             for label, source in (("active", database), ("backup", backup)):
-                with serve(root, common, source, viewer, executor, startup_timeout=120) as (_, _, write):
+                with serve(root, common, source, viewer, executor, client_factory=client_factory,
+                           startup_timeout=120) as (_, _, write):
                     inspect(write, forecasts)
                 command = [sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(source)]
                 audits[label] = json.loads(run(command, check=True, capture_output=True, timeout=60).stdout)

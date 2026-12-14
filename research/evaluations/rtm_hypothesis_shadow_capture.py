@@ -63,6 +63,7 @@ class PairedFixture:
                               "maximum_scope_brier_regression": .01, "maximum_p95_ms": 5000, "maximum_p99_ms": 12000})
         score = evaluate(BytesIO(trace), policy)
         assert not score["eligiblePendingSourceVerification"] and score["sourceKind"] == "fixture"
+        assert score["responses"] == {"predicted": 42}
         assert self.tentative == 42
         return {"registered": approved["enrolled"], "labeled": score["labeled"], "tentative": self.tentative,
                 "sourceKind": score["sourceKind"], "eligible": score["eligiblePendingSourceVerification"],
