@@ -63,3 +63,15 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
 ## 실행 414 사전 등록
 
 실행 411과 412의 보류 입력 160건을 동일 관측 대조로 재생한다. 단순 대조는 RTM이 실제로 확보한 초기 관측, 공급자 한도 계측값, 개입 결과를 그대로 받는다. 네 길이 모두에 대해 길이와 한도를 직접 비교하고 관측으로 반증된 규칙만 제거한다. 남은 규칙이 모두 같은 판정을 내리면 확률 0 또는 1을 반환하고, 규칙이 없거나 판정이 갈리면 보류한다. 정답을 공급자에 요청하기 전에 양쪽 예측을 확정한다. RTM의 추가 예측 효과는 잘못된 확정 예측이 없고, 각 도구에서 대조 이상의 정답 수를 얻으면서, 범위 균등 가중 Brier가 더 낮을 때 채택한다. 고정된 단순 관계에서 개입 후의 판독과 정보 획득을 구분하는 시험이다.
+
+### 실행 414 결과
+
+RTM과 동일 관측 대조가 모두 160건을 맞혔다. 대조는 각 도구에서 실제 제약에 해당하는 길이만 남겼다. Brier는 RTM 0.00534, 단순 대조 0으로 사전 등록한 학습형 추가 이득 기준에 미달했다. 따라서 이 과제를 학습형 판독의 우위 근거에서 제외한다. 계측과 개입 결과는 RTM 경로가 수집했고 대조는 이를 그대로 받았으므로, 같은 시험은 대조가 동일한 계측과 개입을 스스로 선택할 수 있는지 평가하지 않았다. [실행 414](../research/results/rtm-autoresearch-414.json)
+
+GB10에서 실행한 코드는 `bb01e1fdbadfad63bcd4c8ec3dfb21b5a28d26b4`이고, 결과 SHA-256은 `16cf2b13761a3dc58fee2d1308b8b56f452e74ead6405863101a70e5e4bd469e`이다. 승인 고객 표본은 0건이다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_unicode_matched_threshold.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```

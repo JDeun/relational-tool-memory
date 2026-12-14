@@ -1,0 +1,89 @@
+{
+  "run": 414,
+  "accepted": false,
+  "scopes": {
+    "utf8": {
+      "rtm": {
+        "heldOut": 40,
+        "covered": 40,
+        "correct": 40,
+        "brier": 0.005239135094540082,
+        "approvedProbes": 3,
+        "instruments": [
+          "limit"
+        ]
+      },
+      "matchedThreshold": {
+        "covered": 40,
+        "correct": 40,
+        "brier": 0.0,
+        "consistentUnits": [
+          "utf8"
+        ]
+      }
+    },
+    "normalized": {
+      "rtm": {
+        "heldOut": 40,
+        "covered": 40,
+        "correct": 40,
+        "brier": 0.005309217245938002,
+        "approvedProbes": 3,
+        "instruments": [
+          "limit"
+        ]
+      },
+      "matchedThreshold": {
+        "covered": 40,
+        "correct": 40,
+        "brier": 0.0,
+        "consistentUnits": [
+          "normalized"
+        ]
+      }
+    },
+    "utf16": {
+      "rtm": {
+        "heldOut": 40,
+        "covered": 40,
+        "correct": 40,
+        "brier": 0.005402660114468564,
+        "approvedProbes": 3,
+        "instruments": [
+          "limit"
+        ]
+      },
+      "matchedThreshold": {
+        "covered": 40,
+        "correct": 40,
+        "brier": 0.0,
+        "consistentUnits": [
+          "utf16"
+        ]
+      }
+    },
+    "codepoint": {
+      "rtm": {
+        "heldOut": 40,
+        "covered": 40,
+        "correct": 40,
+        "brier": 0.005426020831601204,
+        "approvedProbes": 3,
+        "instruments": [
+          "limit"
+        ]
+      },
+      "matchedThreshold": {
+        "covered": 40,
+        "correct": 40,
+        "brier": 0.0,
+        "consistentUnits": [
+          "codepoint"
+        ]
+      }
+    }
+  },
+  "balancedBrierGain": -0.005344258321636963,
+  "heldOut": 160,
+  "approvedCustomerCases": 0
+}
