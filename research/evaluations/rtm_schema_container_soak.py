@@ -44,6 +44,24 @@ with sqlite3.connect(sys.argv[1], isolation_level=None) as conn:
     time.sleep(6.5)
     conn.rollback()
 """
+COPY_CHECKPOINT = """
+import os, shutil
+from pathlib import Path
+names = (
+    'config.json', 'model.safetensors-00001-of-00001.safetensors', 'model.safetensors.index.json',
+    'tokenizer.json', 'tokenizer_config.json',
+)
+size = 0
+for name in names:
+    source, target = Path('/source') / name, Path('/staged') / name
+    with source.open('rb') as original, target.open('xb') as output:
+        shutil.copyfileobj(original, output, 1024 * 1024)
+        output.flush()
+        os.fsync(output.fileno())
+    target.chmod(0o444)
+    size += target.stat().st_size
+print(size)
+"""
 
 
 def docker(*arguments, **kwargs):
@@ -58,6 +76,20 @@ def volume_for(image, manifest, viewer, executor):
         docker("run", "--rm", "-i", "--user", "0:0", "--network", "none", "-v", f"{volume}:{VOLUME}",
                "--entrypoint", "python", image, "-c", SEED, input=data)
         yield volume
+    finally:
+        docker("volume", "rm", volume)
+
+
+@contextmanager
+def staged_model(image, checkpoint):
+    volume = docker("volume", "create", "rtm-soak-model-" + secrets.token_hex(5))
+    try:
+        began = monotonic()
+        size = int(docker("run", "--rm", "--network", "none", "--user", "0:0",
+                          "--mount", f"type=bind,src={checkpoint.resolve()},dst=/source,readonly",
+                          "--mount", f"type=volume,src={volume},dst=/staged", "--entrypoint", "python", image,
+                          "-c", COPY_CHECKPOINT))
+        yield volume, size, monotonic() - began
     finally:
         docker("volume", "rm", volume)
 
@@ -203,16 +235,19 @@ def resident_kib(container_name):
                 if line.startswith("VmRSS:"))
 
 
-def exercise(image, checkpoint, *, paced, duration):
+def exercise(image, checkpoint, *, paced, duration, checkpoint_volume=None):
     with http_endpoint() as http, mcp_endpoint() as mcp:
         cases, configuration = deployment_fixture(http, mcp)
         viewer, executor = secrets.token_hex(32), secrets.token_hex(32)
         with volume_for(image, configuration, viewer, executor) as volume:
-            with container(image, volume, checkpoint, viewer, executor) as (instance, read, write, startup):
+            with container(image, volume, checkpoint, viewer, executor, checkpoint_volume=checkpoint_volume) as (instance, read, write, startup):
                 trained = {name: train(read, write, name, *parameters) for name, parameters in cases.items()}
                 initial_rss = resident_kib(instance)
                 traffic, revision, latest = soak(read, write, cases, trained, paced=paced, duration=duration)
                 final_rss = resident_kib(instance)
+                residence = {"before": initial_rss, "after": final_rss, "growth": final_rss - initial_rss}
+                print(json.dumps({"phase": "traffic_complete", "startupSeconds": startup, "traffic": traffic,
+                                  "residentKiB": residence}), file=sys.stderr, flush=True)
                 receipt = event(cases[NAMES[0]][0], "lock-retry", revision, "correct",
                                 target=latest["event_id"], rejected=latest["rejected"])
                 accepted = hold_lock(instance, write, f"{API}/{NAMES[0]}/events", receipt)
@@ -221,7 +256,7 @@ def exercise(image, checkpoint, *, paced, duration):
                 assert read.request("GET", "/metrics")[0] == 200
                 docker("kill", "--signal", "KILL", instance)
                 assert docker("inspect", instance, "--format", "{{.State.ExitCode}}") == "137"
-            with container(image, volume, checkpoint, viewer, executor) as (_name, read, write, recovery):
+            with container(image, volume, checkpoint, viewer, executor, checkpoint_volume=checkpoint_volume) as (_name, read, write, recovery):
                 assert responses(read, cases, trained) == saved
                 assert append(write, NAMES[0], receipt, expected=200) == {"revision": accepted, "replayed": True}
     metadata = json.loads(docker("image", "inspect", image))[0]
@@ -229,7 +264,7 @@ def exercise(image, checkpoint, *, paced, duration):
     return {"containerImage": metadata["Id"], "startupSeconds": startup, "recoverySeconds": recovery,
             "nonRootUser": 10001, "readOnlyRoot": True, "traffic": traffic, "lockRetryExact": True,
             "killRecoveryExact": True, "lastAcknowledged": accepted,
-            "residentKiB": {"before": initial_rss, "after": final_rss, "growth": final_rss - initial_rss}}
+            "residentKiB": residence}
 
 
 def main():
@@ -238,20 +273,28 @@ def main():
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--paced", action="store_true")
     parser.add_argument("--extended", action="store_true")
+    parser.add_argument("--staged", action="store_true")
     args = parser.parse_args()
     if args.extended and not args.paced:
         parser.error("--extended requires --paced")
+    if args.staged and not args.extended:
+        parser.error("--staged requires --extended")
     signal.alarm(540 if args.extended else 420)
     started = monotonic()
     duration = 300 if args.extended else 65
-    validation = exercise(args.image, args.checkpoint, paced=args.paced, duration=duration)
+    if args.staged:
+        with staged_model(args.image, args.checkpoint) as (volume, size, staging):
+            validation = exercise(args.image, args.checkpoint, paced=args.paced, duration=duration, checkpoint_volume=volume)
+            validation.update(checkpointBytes=size, stagingSeconds=staging)
+    else:
+        validation = exercise(args.image, args.checkpoint, paced=args.paced, duration=duration)
     traffic = validation["traffic"]
     minimum_requests, minimum_time = (10000, 300) if args.extended else (2000, 60)
     passed = (traffic["requests"] >= minimum_requests and traffic["elapsedSeconds"] >= minimum_time and traffic["errorRate"] <= 0.005
               and traffic["p95Ms"] <= 200 and traffic["p99Ms"] <= 500 and validation["recoverySeconds"] <= 90)
     if args.extended:
         passed = passed and validation["residentKiB"]["growth"] <= 128 * 1024
-    run_id = 230 if args.extended else 229 if args.paced else 227
+    run_id = 232 if args.staged else 230 if args.extended else 229 if args.paced else 227
     print(json.dumps({"run": run_id, "seconds": monotonic() - started,
                       "trafficSource": "controlled loopback traffic to Linux ARM64",
                       "decision": "keep" if passed else "discard", **validation}, indent=2))

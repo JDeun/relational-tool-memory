@@ -1,50 +1,16 @@
 import argparse
-from contextlib import contextmanager
 import json
 from pathlib import Path
 import secrets
 import signal
 from time import monotonic
 
-from rtm_schema_container_soak import container, docker, volume_for
+from rtm_schema_container_soak import container, docker, staged_model, volume_for
 from rtm_schema_release import append, deployment_fixture, responses, train
 from rtm_schema_transports import http_endpoint, mcp_endpoint
 
 
 FILE = Path(__file__).resolve().parents[1] / "results" / "rtm-autoresearch-229.json"
-COPY = """
-import os, shutil
-from pathlib import Path
-names = (
-    'config.json', 'model.safetensors-00001-of-00001.safetensors', 'model.safetensors.index.json',
-    'tokenizer.json', 'tokenizer_config.json',
-)
-size = 0
-for name in names:
-    source, target = Path('/source') / name, Path('/staged') / name
-    with source.open('rb') as original, target.open('xb') as output:
-        shutil.copyfileobj(original, output, 1024 * 1024)
-        output.flush()
-        os.fsync(output.fileno())
-    target.chmod(0o444)
-    size += target.stat().st_size
-print(size)
-"""
-
-
-@contextmanager
-def staged_model(image, checkpoint):
-    volume = docker("volume", "create", "rtm-soak-model-" + secrets.token_hex(5))
-    try:
-        began = monotonic()
-        size = int(docker("run", "--rm", "--network", "none", "--user", "0:0",
-                          "--mount", f"type=bind,src={checkpoint.resolve()},dst=/source,readonly",
-                          "--mount", f"type=volume,src={volume},dst=/staged", "--entrypoint", "python", image, "-c", COPY))
-        yield volume, size, monotonic() - began
-    finally:
-        docker("volume", "rm", volume)
-
-
 def evaluate(image, checkpoint):
     with staged_model(image, checkpoint) as (model, size, staging), http_endpoint() as http, mcp_endpoint() as mcp:
         cases, manifest = deployment_fixture(http, mcp)
