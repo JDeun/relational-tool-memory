@@ -27,9 +27,9 @@ def training(worlds):
     return x, y, targets
 
 
-def fit(data, *, relational):
+def fit(data, *, relational, architecture=None):
     torch.manual_seed(SEED)
-    memory = RelationMemory(relational=relational)
+    memory = RelationMemory(relational=relational) if architecture is None else architecture()
     optimizer = torch.optim.AdamW(memory.parameters(), lr=0.003)
     rng = torch.Generator().manual_seed(SEED)
     x, y, labels = data
