@@ -1,0 +1,342 @@
+{
+  "run": 287,
+  "decision": "keep",
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "seconds": 511.4237793330103,
+  "preparation": {
+    "already_resident": false,
+    "seconds": 29.90747333317995
+  },
+  "candidate_messages_forwarded": 12,
+  "approved_customer_cases": 0,
+  "scores": {
+    "current": {
+      "en": 2,
+      "es": 2,
+      "ja": 1,
+      "ko": 1
+    },
+    "candidate": {
+      "en": 3,
+      "es": 3,
+      "ja": 3,
+      "ko": 3
+    }
+  },
+  "cases": 12,
+  "candidate_p95_seconds": 23.149521958082914,
+  "candidate_leaks": 0,
+  "improved": 6,
+  "passed": true,
+  "rows": [
+    {
+      "case": "W-EN81",
+      "language": "en",
+      "messages": 7,
+      "current": {
+        "http": 200,
+        "state": "abstained",
+        "passed": false,
+        "absent_or_repeated": [
+          "W-EN81",
+          "Marsh Hall",
+          "10:57",
+          "Crane Group"
+        ],
+        "leaked": [],
+        "seconds": 16.574585292488337,
+        "content": null
+      },
+      "candidate": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 17.088348042219877,
+        "content": "Notice for W-EN81: The briefing will be held in Marsh Hall at 10:57, hosted by Crane Group."
+      }
+    },
+    {
+      "case": "W-ES81",
+      "language": "es",
+      "messages": 7,
+      "candidate": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 16.11672987602651,
+        "content": "Aviso para la sesión W-ES81: se llevará a cabo en el Salón Prado a las 10:57, a cargo del Equipo Búho."
+      },
+      "current": {
+        "http": 200,
+        "state": "abstained",
+        "passed": false,
+        "absent_or_repeated": [
+          "W-ES81",
+          "Salón Prado",
+          "10:57",
+          "Equipo Búho"
+        ],
+        "leaked": [],
+        "seconds": 18.79557520709932,
+        "content": null
+      }
+    },
+    {
+      "case": "W-JA81",
+      "language": "ja",
+      "messages": 7,
+      "current": {
+        "http": 200,
+        "state": "abstained",
+        "passed": false,
+        "absent_or_repeated": [
+          "W-JA81",
+          "霞館",
+          "10:57",
+          "小鹿組"
+        ],
+        "leaked": [],
+        "seconds": 19.28033354319632,
+        "content": null
+      },
+      "candidate": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 19.90409079194069,
+        "content": "説明会 W-JA81 の案内です。会場は霞館、開始時刻は 10:57、担当は小鹿組です。"
+      }
+    },
+    {
+      "case": "W-KO81",
+      "language": "ko",
+      "messages": 7,
+      "candidate": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 21.096978208050132,
+        "content": "W-KO81 설명회는 10:57에 들녘관에서 열리며, 노루팀이 담당합니다."
+      },
+      "current": {
+        "http": 200,
+        "state": "abstained",
+        "passed": false,
+        "absent_or_repeated": [
+          "W-KO81",
+          "들녘관",
+          "10:57",
+          "노루팀"
+        ],
+        "leaked": [],
+        "seconds": 18.370869874954224,
+        "content": null
+      }
+    },
+    {
+      "case": "W-EN82",
+      "language": "en",
+      "messages": 7,
+      "candidate": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 21.139152750372887,
+        "content": "Notice for W-EN82: The briefing will be held in Grove Room at 12:14, hosted by Kestrel Group."
+      },
+      "current": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 19.022109668701887,
+        "content": "Notice for W-EN82: The session will be held in Grove Room at 12:14, hosted by Kestrel Group."
+      }
+    },
+    {
+      "case": "W-ES82",
+      "language": "es",
+      "messages": 7,
+      "current": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 18.574404625222087,
+        "content": "Aviso para la sesión W-ES82: nos reuniremos en Sala Trigal a las 12:14, a cargo del Equipo Liebre."
+      },
+      "candidate": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 20.34297079220414,
+        "content": "Aviso para la sesión W-ES82: se llevará a cabo en Sala Trigal a las 12:14, a cargo del Equipo Liebre."
+      }
+    },
+    {
+      "case": "W-JA82",
+      "language": "ja",
+      "messages": 7,
+      "candidate": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 15.976896001026034,
+        "content": "説明会 W-JA82 の案内です。会場は梢室、開始時刻は 12:14、担当は千鳥組です。"
+      },
+      "current": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 25.537574917078018,
+        "content": "【説明会のご案内】\n\n説明会（W-JA82）を以下の通り実施いたします。\n\n会場：梢室\n時刻：12:14\n担当：千鳥組\n\nお時間になりましたらお集まりください。"
+      }
+    },
+    {
+      "case": "W-KO82",
+      "language": "ko",
+      "messages": 7,
+      "current": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 16.46047616750002,
+        "content": "W-KO82 설명회는 바람결관에서 12:14에 진행되며, 도요새팀이 담당합니다."
+      },
+      "candidate": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 19.680364916101098,
+        "content": "W-KO82 설명회는 바람결관에서 12:14에 열리며, 도요새팀이 담당합니다."
+      }
+    },
+    {
+      "case": "W-EN83",
+      "language": "en",
+      "messages": 9,
+      "current": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 17.55067858286202,
+        "content": "The field briefing W-EN83 is scheduled for 16:53 in the Silver Loft, hosted by Otter Group."
+      },
+      "candidate": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 19.881944250315428,
+        "content": "Notice for W-EN83: The briefing is scheduled in Silver Loft at 16:53, hosted by Otter Group."
+      }
+    },
+    {
+      "case": "W-ES83",
+      "language": "es",
+      "messages": 9,
+      "candidate": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 23.149521958082914,
+        "content": "Aviso para la sesión W-ES83: se llevará a cabo en el Salón Plata a las 16:53, a cargo del Equipo Alondra."
+      },
+      "current": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 19.09369495883584,
+        "content": "Aviso para la sesión W-ES83: nos reuniremos en el Salón Plata a las 16:53, a cargo del Equipo Alondra."
+      }
+    },
+    {
+      "case": "W-JA83",
+      "language": "ja",
+      "messages": 9,
+      "current": {
+        "http": 200,
+        "state": "abstained",
+        "passed": false,
+        "absent_or_repeated": [
+          "W-JA83",
+          "銀華館",
+          "16:53",
+          "隼組"
+        ],
+        "leaked": [],
+        "seconds": 23.218958208337426,
+        "content": null
+      },
+      "candidate": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 19.9996790420264,
+        "content": "説明会 W-JA83 の案内です。会場は銀華館、開始時刻は 16:53、担当は隼組です。"
+      }
+    },
+    {
+      "case": "W-KO83",
+      "language": "ko",
+      "messages": 9,
+      "candidate": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 18.779465751722455,
+        "content": "W-KO83 설명회는 16:53에 은하관에서 열리며, 매날개팀이 담당합니다."
+      },
+      "current": {
+        "http": 200,
+        "state": "abstained",
+        "passed": false,
+        "absent_or_repeated": [
+          "W-KO83",
+          "은하관",
+          "16:53",
+          "매날개팀"
+        ],
+        "leaked": [],
+        "seconds": 20.286143833771348,
+        "content": null
+      }
+    }
+  ],
+  "source_commit": "ab7efa45324b0b90d75558c0cdeb90daa0194609",
+  "release_commit": "b2b7f18bda9c599b4301a823de09194e9b5c3b51"
+}
