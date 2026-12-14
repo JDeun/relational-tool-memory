@@ -263,6 +263,8 @@ GB10의 15분 통제 시험은 버전 조회, 전향 등록, RTM 예측, 실행�
 
 별도로 Mac의 Linux ARM64 배포 이미지에서 실제 Qwen 판독 3,509건을 확인했습니다. 예상 결과와 리비전 불일치는 0건이었고, 강제 종료 뒤 45.70초에 응답과 마지막 리비전을 복구했습니다. [배포 이미지 식별자](../research/results/rtm-autoresearch-384.json) · [실제 Qwen과 복구 결과](../research/results/rtm-autoresearch-386.json)
 
+같은 배포 이미지를 GB10에 옮겨 전체 실행 경로를 각각 120초와 900초 동안 시험했습니다. 900초 동안 실제 완료 167,578건과 정책 충돌로 인한 실행 전 차단 16,777건이 있었고 결과 불일치는 0건이었습니다. 세 5분 구간이 모두 기준을 충족했고 전체 p95는 35.68ms, p99는 39.11ms였습니다. 준비·복구 사례를 포함한 184,443건의 등록과 두 서명을 대조했습니다. 제품 프로세스를 강제 종료한 뒤 두 공급자 결과를 재실행 없이 복구했습니다. 승인 고객 표본은 0건입니다. [GB10 배포 이미지 시험과 재현](../research-history/gb10-guarded-image-autoresearch.md)
+
 ### 채점 형식
 
 이진 도구 예측을 실제 고객 범위에서 평가할 때는 사전에 고정한 운영 정책과 가명 처리한 JSONL을 로컬에서 사용합니다. 첫 줄에 `schema: "rtm/paired-field-traces/1"`, `source_kind`, 정식 40자리 `release_commit`을 기록합니다. 출처는 `fixture`, `public-replay`, `customer-shadow`, `customer-production` 중 하나입니다. 이후 한 줄마다 하나의 실제 시도를 기록합니다.
