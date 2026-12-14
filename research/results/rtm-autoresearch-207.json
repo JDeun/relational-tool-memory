@@ -1,0 +1,1118 @@
+{
+  "run": 207,
+  "seed": 20701,
+  "seconds": 8.143258417025208,
+  "training": {
+    "experience": {
+      "writerMaximumGradient": 0.0,
+      "loss": [
+        0.67894149,
+        0.31695494,
+        0.27209702,
+        0.23558669,
+        0.23210038,
+        0.19026141,
+        0.20941119,
+        0.20633048,
+        0.2141306,
+        0.18907253
+      ],
+      "updates": 900,
+      "parameters": 11945
+    },
+    "persistent": {
+      "writerMaximumGradient": 0.11717284470796585,
+      "loss": [
+        0.67992288,
+        0.32274297,
+        0.27098474,
+        0.22411506,
+        0.22326273,
+        0.13316794,
+        0.11747426,
+        0.08537927,
+        0.05923703,
+        0.03184662
+      ],
+      "updates": 900,
+      "parameters": 11945
+    }
+  },
+  "development": {
+    "worlds": 72,
+    "queries": 2304,
+    "arms": {
+      "experience": {
+        "brier": 0.06924748683671385,
+        "coverage": 1,
+        "correct": 2005
+      },
+      "persistent": {
+        "brier": 0.011448013458986758,
+        "coverage": 1,
+        "correct": 2259
+      },
+      "nearest": {
+        "brier": 0.20756323543595678,
+        "coverage": 1,
+        "correct": 1574
+      },
+      "knownMechanism": {
+        "brier": 0.0,
+        "coverage": 1,
+        "correct": 2304
+      }
+    },
+    "worldBrier": [
+      {
+        "experience": 0.0735839052928071,
+        "persistent": 0.036596909361788395,
+        "nearest": 0.2677951388888889,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07910100900420605,
+        "persistent": 0.005363828223610859,
+        "nearest": 0.2144097222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.048082909475031715,
+        "persistent": 4.4817105777654914E-8,
+        "nearest": 0.0901150173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04861279997710591,
+        "persistent": 0.0002782860444569307,
+        "nearest": 0.12065972222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08650930905574541,
+        "persistent": 0.007056286242193988,
+        "nearest": 0.17909071180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06599420945118709,
+        "persistent": 0.00273361427192068,
+        "nearest": 0.18299696180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07254241190851526,
+        "persistent": 0.003741636770589649,
+        "nearest": 0.1640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07928172245159171,
+        "persistent": 0.03822086416053344,
+        "nearest": 0.2190212673611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0800416699931598,
+        "persistent": 0.001155104114337792,
+        "nearest": 0.23350694444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.054554304050442884,
+        "persistent": 1.395665512526213E-7,
+        "nearest": 0.0901150173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04504858004703459,
+        "persistent": 0.03689964886796038,
+        "nearest": 0.3208550347222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08521491485469522,
+        "persistent": 0.005470539390649374,
+        "nearest": 0.1796875,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.056562259220974055,
+        "persistent": 0.0014006990014548252,
+        "nearest": 0.18272569444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0855456046182911,
+        "persistent": 0.01839067985752018,
+        "nearest": 0.24159071180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.11854554105341426,
+        "persistent": 0.04517464994194241,
+        "nearest": 0.3114691840277778,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.083697296052901,
+        "persistent": 0.03670173678540039,
+        "nearest": 0.3081597222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08855648453381296,
+        "persistent": 0.0012744426338731666,
+        "nearest": 0.17909071180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.12402385945370509,
+        "persistent": 0.03974056545168451,
+        "nearest": 0.3114691840277778,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.05344834153238315,
+        "persistent": 0.0017924991028617394,
+        "nearest": 0.18299696180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08390349408348015,
+        "persistent": 0.022234710984020474,
+        "nearest": 0.23681640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08117478398463071,
+        "persistent": 0.0004931203045855517,
+        "nearest": 0.2175564236111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0687676542690536,
+        "persistent": 0.0034656820276109546,
+        "nearest": 0.2400173611111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08083591053589775,
+        "persistent": 0.023410084584678206,
+        "nearest": 0.2543402777777778,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.09309570951578298,
+        "persistent": 0.00255064969745908,
+        "nearest": 0.23828125,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.051836290404819296,
+        "persistent": 6.452330661715735E-7,
+        "nearest": 0.1526150173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.05422909597390635,
+        "persistent": 0.0013168622034732335,
+        "nearest": 0.2109375,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07790006433055996,
+        "persistent": 0.031931059188299596,
+        "nearest": 0.3081597222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07021730592711631,
+        "persistent": 0.0000059794718779815626,
+        "nearest": 0.1519097222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07281479678789335,
+        "persistent": 0.035181019989482906,
+        "nearest": 0.24913194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06302684615867389,
+        "persistent": 0.030814132219415296,
+        "nearest": 0.2906358506944444,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.09195113460004153,
+        "persistent": 0.0035715641914785814,
+        "nearest": 0.2265625,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0574657542955047,
+        "persistent": 0.025541846622737344,
+        "nearest": 0.2873263888888889,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04398645246263387,
+        "persistent": 9.359975322875129E-7,
+        "nearest": 0.1501736111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08062153062284229,
+        "persistent": 0.0020929232760753,
+        "nearest": 0.1953125,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.081741396746685,
+        "persistent": 0.009477224397219559,
+        "nearest": 0.15348307291666666,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06430312897262895,
+        "persistent": 0.022077533277369023,
+        "nearest": 0.2815212673611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04740381792776183,
+        "persistent": 0.0006617086903706996,
+        "nearest": 0.17431640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07582883606214057,
+        "persistent": 0.03370226276621,
+        "nearest": 0.2572157118055556,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07468063627628144,
+        "persistent": 0.0006058114516595179,
+        "nearest": 0.2175564236111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08484154171334786,
+        "persistent": 0.03337732713372743,
+        "nearest": 0.2855902777777778,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.09373432768093211,
+        "persistent": 0.03761171916336587,
+        "nearest": 0.2052951388888889,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08325217627242146,
+        "persistent": 0.006628652682042226,
+        "nearest": 0.23524305555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04502750023850073,
+        "persistent": 0.000006397492593060062,
+        "nearest": 0.1838650173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08069212566973356,
+        "persistent": 0.0034164990400632296,
+        "nearest": 0.22379557291666666,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07589411716672084,
+        "persistent": 0.0059678961352805865,
+        "nearest": 0.18663194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0486541957470938,
+        "persistent": 0.0000021404281350389304,
+        "nearest": 0.08794487847222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08969575433857872,
+        "persistent": 0.009182755917589694,
+        "nearest": 0.22960069444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06923146634163259,
+        "persistent": 0.026886107156554942,
+        "nearest": 0.24913194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04512744835080879,
+        "persistent": 2.1106912129143737E-7,
+        "nearest": 0.18619791666666666,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06520282923999256,
+        "persistent": 0.029409689101041084,
+        "nearest": 0.3081597222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06275930976187799,
+        "persistent": 0.00345624469092353,
+        "nearest": 0.17127821180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0738514081192704,
+        "persistent": 0.0028127911974072124,
+        "nearest": 0.1931423611111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04909647986296958,
+        "persistent": 0.000016868675885780037,
+        "nearest": 0.15711805555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.061943354855382576,
+        "persistent": 0.026351136850934872,
+        "nearest": 0.24072265625,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04540409915618101,
+        "persistent": 0.0000034641946238674163,
+        "nearest": 0.08940972222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07162612071740174,
+        "persistent": 0.0034901939245363662,
+        "nearest": 0.1775173611111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.05375325346646578,
+        "persistent": 0.00000549142983873235,
+        "nearest": 0.1213650173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.059880405953822484,
+        "persistent": 7.0205763753160275E-9,
+        "nearest": 0.11962890625,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04564152974534057,
+        "persistent": 0.000006836899487491083,
+        "nearest": 0.18619791666666666,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0607227130247291,
+        "persistent": 0.005539861777866621,
+        "nearest": 0.1796875,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0771717225015345,
+        "persistent": 0.016424870940747675,
+        "nearest": 0.2421875,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04187738105362594,
+        "persistent": 0.0011680672728769672,
+        "nearest": 0.2109375,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08651134580534903,
+        "persistent": 0.013862648058089276,
+        "nearest": 0.2126736111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04428438474553754,
+        "persistent": 0.001390311163304497,
+        "nearest": 0.2439236111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.05229632799062305,
+        "persistent": 0.0000011777339402376936,
+        "nearest": 0.2136501736111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.05192086094213848,
+        "persistent": 4.740007460945896E-8,
+        "nearest": 0.1526150173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.10456114217856087,
+        "persistent": 0.041564904748888284,
+        "nearest": 0.3042534722222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.03153044798047118,
+        "persistent": 1.6841055403032023E-8,
+        "nearest": 0.05886501736111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.11266613653248776,
+        "persistent": 0.0022083399825287725,
+        "nearest": 0.17274305555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.05921891632732389,
+        "persistent": 0.020172997555047315,
+        "nearest": 0.2421875,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.058711993955299274,
+        "persistent": 0.002099757588695728,
+        "nearest": 0.2421875,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.054304462841902636,
+        "persistent": 0.00006360659914497335,
+        "nearest": 0.15711805555555555,
+        "knownMechanism": 0.0
+      }
+    ]
+  },
+  "holdout": {
+    "worlds": 96,
+    "queries": 3072,
+    "arms": {
+      "experience": {
+        "brier": 0.06778648555186648,
+        "coverage": 1,
+        "correct": 2684
+      },
+      "persistent": {
+        "brier": 0.01040373164230115,
+        "coverage": 1,
+        "correct": 3023
+      },
+      "nearest": {
+        "brier": 0.20426997432002314,
+        "coverage": 1,
+        "correct": 2114
+      },
+      "knownMechanism": {
+        "brier": 0.0,
+        "coverage": 1,
+        "correct": 3072
+      }
+    },
+    "worldBrier": [
+      {
+        "experience": 0.07617906790768256,
+        "persistent": 0.0033751802222914727,
+        "nearest": 0.23377821180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0838248881292153,
+        "persistent": 0.04103134953001157,
+        "nearest": 0.2052951388888889,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0765635808411376,
+        "persistent": 0.008202415722034735,
+        "nearest": 0.2282986111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08231242385570647,
+        "persistent": 0.005895369673986266,
+        "nearest": 0.20225694444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08149088917629137,
+        "persistent": 0.04693480740282347,
+        "nearest": 0.24159071180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08364941244847773,
+        "persistent": 0.025199196153802197,
+        "nearest": 0.2541775173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.05753966749783016,
+        "persistent": 0.00490490572748916,
+        "nearest": 0.1953125,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.048035591794085286,
+        "persistent": 3.740585878317208E-7,
+        "nearest": 0.15538194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06711961202359353,
+        "persistent": 0.027040342288764903,
+        "nearest": 0.2647569444444444,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06192838464008447,
+        "persistent": 0.0017412344111611714,
+        "nearest": 0.18299696180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07299470793886742,
+        "persistent": 0.004727735538597337,
+        "nearest": 0.18299696180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06227792662239025,
+        "persistent": 0.026195356232484913,
+        "nearest": 0.2873263888888889,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07143479580833037,
+        "persistent": 0.00540516298112784,
+        "nearest": 0.1814236111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07334522291639024,
+        "persistent": 0.0346317791970628,
+        "nearest": 0.24913194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.05000562139378558,
+        "persistent": 0.0002581200143730016,
+        "nearest": 0.17127821180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06520475410318428,
+        "persistent": 0.024283768133460223,
+        "nearest": 0.2815212673611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08094674941024904,
+        "persistent": 0.034665159105128324,
+        "nearest": 0.2647569444444444,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07760544473109399,
+        "persistent": 0.011279516215989677,
+        "nearest": 0.1640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0861885442448682,
+        "persistent": 0.010095455639023594,
+        "nearest": 0.2126736111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0616779746728854,
+        "persistent": 0.004996824988895725,
+        "nearest": 0.1775173611111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06656631632537563,
+        "persistent": 0.0028676511672199637,
+        "nearest": 0.1953125,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06942446669372228,
+        "persistent": 0.02391554371871628,
+        "nearest": 0.2404513888888889,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.049336843748956395,
+        "persistent": 0.00001967037675994931,
+        "nearest": 0.08550347222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06608671369748803,
+        "persistent": 0.004358566942522094,
+        "nearest": 0.20225694444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07041931757044358,
+        "persistent": 0.008452646051922454,
+        "nearest": 0.18663194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07692388997112005,
+        "persistent": 0.01720590514526289,
+        "nearest": 0.17431640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.09318161613872535,
+        "persistent": 0.018917033196003318,
+        "nearest": 0.17127821180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.09435333179916446,
+        "persistent": 0.010873372003374461,
+        "nearest": 0.2144097222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07479748073850205,
+        "persistent": 0.0056340725180770625,
+        "nearest": 0.17127821180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.045153042881405925,
+        "persistent": 9.984502684595558E-8,
+        "nearest": 0.21728515625,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08094674079971013,
+        "persistent": 0.03466515909684599,
+        "nearest": 0.2647569444444444,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07243268219180705,
+        "persistent": 0.02903539875485698,
+        "nearest": 0.2541775173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.03714450401864097,
+        "persistent": 0.000293877166532474,
+        "nearest": 0.2533094618055556,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08603677906737568,
+        "persistent": 0.0038262484381015615,
+        "nearest": 0.23377821180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08194880889961438,
+        "persistent": 0.018018747170444806,
+        "nearest": 0.1657986111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04361180118643957,
+        "persistent": 0.00006207545814781339,
+        "nearest": 0.15174696180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07764640910786384,
+        "persistent": 0.0036534816550054063,
+        "nearest": 0.17578125,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06532959895364507,
+        "persistent": 0.0069849531436519405,
+        "nearest": 0.20225694444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07716709819897717,
+        "persistent": 0.031522770375147065,
+        "nearest": 0.24376085069444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.033347865054119206,
+        "persistent": 7.185118646861774E-11,
+        "nearest": 0.056694878472222224,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04129161100087666,
+        "persistent": 1.8272350588876025E-7,
+        "nearest": 0.2151150173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.031694095384431555,
+        "persistent": 4.62103821343053E-7,
+        "nearest": 0.24853515625,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.044553004209715606,
+        "persistent": 0.0000010658795913326904,
+        "nearest": 0.1501736111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07506632469992712,
+        "persistent": 0.0004286943987351479,
+        "nearest": 0.18663194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08125424906353472,
+        "persistent": 0.024959950928563297,
+        "nearest": 0.21788194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.09270139345815988,
+        "persistent": 0.05222413159130829,
+        "nearest": 0.24159071180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.05482186852722217,
+        "persistent": 0.030517390174826135,
+        "nearest": 0.20556640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06305632688570706,
+        "persistent": 0.028845268017739498,
+        "nearest": 0.2815212673611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04190401023751919,
+        "persistent": 0.0005676541693120755,
+        "nearest": 0.2556423611111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06341545688709584,
+        "persistent": 0.003167342724845781,
+        "nearest": 0.17909071180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08212080102134968,
+        "persistent": 0.018656087817593908,
+        "nearest": 0.18663194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.05291514290837746,
+        "persistent": 0.000014242540217326646,
+        "nearest": 0.18907335069444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.09734750722578082,
+        "persistent": 0.03640222964280928,
+        "nearest": 0.2052951388888889,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.047407201119551275,
+        "persistent": 4.83068005601393E-7,
+        "nearest": 0.08550347222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07528417418505573,
+        "persistent": 0.03916942300587466,
+        "nearest": 0.18272569444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08876085800281781,
+        "persistent": 0.013778530855409206,
+        "nearest": 0.17274305555555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07479646842351267,
+        "persistent": 0.000839282379034533,
+        "nearest": 0.20225694444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.05504273628844936,
+        "persistent": 0.000987708851143368,
+        "nearest": 0.18299696180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.049558167064796696,
+        "persistent": 0.000007640683518196803,
+        "nearest": 0.2112087673611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07234377196068838,
+        "persistent": 0.005435152117428565,
+        "nearest": 0.18663194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0696840173310358,
+        "persistent": 0.0021451685639199206,
+        "nearest": 0.24549696180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08005949572105667,
+        "persistent": 0.0006067853183169441,
+        "nearest": 0.17127821180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.031969433426873924,
+        "persistent": 0.0001031188570932539,
+        "nearest": 0.2956814236111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.05508955908115821,
+        "persistent": 0.0005054619089976933,
+        "nearest": 0.1935763888888889,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.10139580471690009,
+        "persistent": 0.0006035954727246848,
+        "nearest": 0.2767469618055556,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06751196703778205,
+        "persistent": 0.0014496746935439828,
+        "nearest": 0.2253689236111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.09323994147620032,
+        "persistent": 0.04406988135656896,
+        "nearest": 0.2906358506944444,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06132569318347322,
+        "persistent": 0.000003523554465729336,
+        "nearest": 0.1501736111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.048504398290122236,
+        "persistent": 0.020618816154107666,
+        "nearest": 0.2854275173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06839038464810798,
+        "persistent": 0.003685164975933264,
+        "nearest": 0.15348307291666666,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08366182711641405,
+        "persistent": 0.0018143573914845689,
+        "nearest": 0.17909071180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.05753372027848844,
+        "persistent": 0.0000022667075423054078,
+        "nearest": 0.1189236111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06329949820941866,
+        "persistent": 0.0000026190498995018286,
+        "nearest": 0.1519097222222222,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06598463935835522,
+        "persistent": 0.0003970953443789822,
+        "nearest": 0.22379557291666666,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.05481863488710779,
+        "persistent": 0.0010771383819342707,
+        "nearest": 0.18272569444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.05410847243713443,
+        "persistent": 0.002275335122618196,
+        "nearest": 0.25390625,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08660305159963562,
+        "persistent": 0.009581511945773604,
+        "nearest": 0.1657986111111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06238204676403857,
+        "persistent": 0.002368247235570465,
+        "nearest": 0.24462890625,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04447627739642868,
+        "persistent": 2.6106257877814843E-7,
+        "nearest": 0.21788194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.03939001707389231,
+        "persistent": 0.00014923278385613236,
+        "nearest": 0.1550564236111111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08531349442636435,
+        "persistent": 0.009617644811203311,
+        "nearest": 0.22960069444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04688200949934377,
+        "persistent": 0.000475135681165195,
+        "nearest": 0.2862955729166667,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.12950487972317454,
+        "persistent": 0.0477854133673923,
+        "nearest": 0.2939453125,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.09807499152615529,
+        "persistent": 0.001856229770930137,
+        "nearest": 0.24549696180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06723101638894094,
+        "persistent": 0.00255168819194068,
+        "nearest": 0.1640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06665390989016719,
+        "persistent": 0.0063699544804108055,
+        "nearest": 0.1953125,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06947048351811608,
+        "persistent": 0.0025768291634658876,
+        "nearest": 0.20225694444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0477902100384986,
+        "persistent": 1.665814582668974E-7,
+        "nearest": 0.1526150173611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.04728903612344229,
+        "persistent": 0.000002356236679354689,
+        "nearest": 0.0862087673611111,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0651587727002816,
+        "persistent": 0.0031393096674938734,
+        "nearest": 0.1640625,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.0578499775498582,
+        "persistent": 0.0022698669374989844,
+        "nearest": 0.22205946180555555,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08023665368174453,
+        "persistent": 0.0028056955115187414,
+        "nearest": 0.22379557291666666,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.06696679581112644,
+        "persistent": 0.0008043233283860226,
+        "nearest": 0.22379557291666666,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.08033459751213515,
+        "persistent": 0.01989557582379748,
+        "nearest": 0.18663194444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07108143487633893,
+        "persistent": 0.005530879610470045,
+        "nearest": 0.20225694444444445,
+        "knownMechanism": 0.0
+      },
+      {
+        "experience": 0.07071973392605334,
+        "persistent": 0.004443663409940123,
+        "nearest": 0.1657986111111111,
+        "knownMechanism": 0.0
+      }
+    ]
+  },
+  "audit": {
+    "repeatedDeliveryIdempotent": true,
+    "correctionChangedLearnedState": true,
+    "exactCorrection": true,
+    "exactRetractionReread": true,
+    "exactRebuild": true,
+    "unseenCapabilityAbstained": true
+  },
+  "gain": 0.05738275390956533,
+  "decision": "keep",
+  "artifactSha256": "5ebf629f01770849c12f5a9aab9cdab3cb9e06a580dbc18bd1d323061863b337",
+  "source": "053cefb57d8bace1c93d5d14f89fb7d21fb71f80",
+  "device": "darwin-arm64-cpu"
+}
