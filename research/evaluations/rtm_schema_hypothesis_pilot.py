@@ -67,7 +67,7 @@ def measure_load(arms, samples, duration):
     milliseconds = sorted(ms for elapsed, _, _ in reports for ms in elapsed)
     p95, p99 = (milliseconds[ceil(len(milliseconds) * p) - 1] for p in (.95, .99))
     assert restored >= 20 and p95 <= 40 and p99 <= 80, (restored, p95, p99)
-    assert all(attempts > 0 and filled > 0 for attempts, filled, _ in reports)
+    assert all(attempts and filled > 0 for attempts, filled, _ in reports)
     assert all(abstained > 0 for _, _, abstained in reports[:3])
     assert all(abstained == 0 for _, _, abstained in reports[3:])
     return {"requests": len(milliseconds), "p95Ms": p95, "p99Ms": p99, "withdrawRestoreCycles": restored,
