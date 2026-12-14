@@ -72,13 +72,13 @@ def valid_value(value, kind):
     return False
 
 
-def plan_schema(record_types):
+def plan_schema(record_types, schemas=SCHEMAS):
     return object_schema({record: {"type": "array", "maxItems": 5, "uniqueItems": True,
-                                  "items": {"type": "string", "enum": list(SCHEMAS[kind])}}
+                                  "items": {"type": "string", "enum": list(schemas[kind])}}
                           for record, kind in record_types.items()})
 
 
-def accepted_plan(raw, record_types, explicitly_requested):
+def accepted_plan(raw, record_types, explicitly_requested, schemas=SCHEMAS):
     try:
         values = json.loads(raw, object_pairs_hook=unique_fields)
     except (TypeError, ValueError, RecursionError):
@@ -88,7 +88,7 @@ def accepted_plan(raw, record_types, explicitly_requested):
     plan = []
     for record, fields in values.items():
         if (not isinstance(fields, list) or len(fields) > 5 or any(not isinstance(field, str) for field in fields)
-                or len(set(fields)) != len(fields) or set(fields) - SCHEMAS[record_types[record]].keys()):
+                or len(set(fields)) != len(fields) or set(fields) - schemas[record_types[record]].keys()):
             return ()
         if fields:
             plan.append((record, tuple(fields)))
@@ -97,30 +97,30 @@ def accepted_plan(raw, record_types, explicitly_requested):
     return tuple(plan)
 
 
-async def resolve(model, language, messages, record_types, evidence_reader=complete_scoped):
+async def resolve(model, language, messages, record_types, evidence_reader=complete_scoped, *, schemas=SCHEMAS):
     assert set(record_types) == set(IDENTIFIERS.findall(messages[0]["content"]))
     request = messages[-1]["content"]
-    types = {name: {field: meaning for field, (_, meaning) in SCHEMAS[name].items()}
+    types = {name: {field: meaning for field, (_, meaning) in schemas[name].items()}
              for name in sorted(set(record_types.values()))}
     prompt = [{"role": "system", "content": PROMPT}, {"role": "user", "content": json.dumps(
         {"records": record_types, "field_definitions": types, "request": request}, ensure_ascii=False)}]
     started = perf_counter()
-    response = await model._complete(prompt, 128, schema=plan_schema(record_types))
+    response = await model._complete(prompt, 128, schema=plan_schema(record_types, schemas))
     planning_seconds = perf_counter()-started
-    plan = accepted_plan(response["content"], record_types, set(IDENTIFIERS.findall(request)))
+    plan = accepted_plan(response["content"], record_types, set(IDENTIFIERS.findall(request)), schemas)
     result = await evidence_reader(model, language, messages, plan) if plan else {"verified": None}
     seconds = perf_counter()-started
     values = result["verified"]
-    if values is not None and any(not valid_value(value, SCHEMAS[record_types[record]][field][0])
+    if values is not None and any(not valid_value(value, schemas[record_types[record]][field][0])
                                   for record, fields in values.items() for field, value in fields.items()):
         values = None
     return {"seconds": seconds, "planning_seconds": planning_seconds, "plan": plan, "plan_draft": response["content"],
             "evidence": result, "verified": values}
 
 
-async def trial(model, language, ambiguous, sample, plan, record_types, evidence_reader=complete_scoped):
+async def trial(model, language, ambiguous, sample, plan, record_types, evidence_reader=complete_scoped, *, schemas=SCHEMAS):
     name, payload, required, forbidden = sample
-    result = await resolve(model, language, payload["messages"], record_types, evidence_reader)
+    result = await resolve(model, language, payload["messages"], record_types, evidence_reader, schemas=schemas)
     expected = truth(required, plan)
     values = result["verified"]
     leaked = [item for item in forbidden if any(normalized(item) in normalized(value)
