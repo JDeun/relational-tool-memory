@@ -30,6 +30,9 @@ def main():
     serve.add_argument("--schema-manifest", type=Path)
     serve.add_argument("--memory-weights", type=Path)
     serve.add_argument("--executor-token-file", type=Path)
+    serve.add_argument("--chat-model")
+    serve.add_argument("--chat-digest")
+    serve.add_argument("--chat-port", type=int, default=11434)
     backup = commands.add_parser("backup")
     backup.add_argument("--db", type=Path, required=True)
     backup.add_argument("--output", type=Path, required=True)
@@ -72,6 +75,16 @@ def main():
     schema = (args.schema_manifest, args.memory_weights, args.executor_token_file)
     if any(schema) and not all(schema):
         parser.error("schema service requires --schema-manifest, --memory-weights and --executor-token-file")
+    chat_backend = None
+    if args.chat_model is not None or args.chat_digest is not None:
+        if not args.schema_manifest or not args.chat_model or not args.chat_digest:
+            parser.error("chat requires schema mode and both --chat-model and --chat-digest")
+        from .chat import LocalChat
+
+        try:
+            chat_backend = LocalChat(args.chat_model, args.chat_digest, args.chat_port)
+        except ValueError as exc:
+            parser.error(str(exc))
 
     import uvicorn
 
@@ -84,7 +97,8 @@ def main():
         if executor == token:
             parser.error("the forecast and executor tokens must differ")
         cases = load_cases(args.schema_manifest, args.checkpoint, args.memory_weights, threads=args.threads)
-        app = schema_app(cases, token, journal=SchemaJournal(Ledger(args.db), cases), executor_token=executor)
+        app = schema_app(cases, token, journal=SchemaJournal(Ledger(args.db), cases), executor_token=executor,
+                         chat_backend=chat_backend)
     else:
         from .api import create_app
         from .memory import MemoryEngine

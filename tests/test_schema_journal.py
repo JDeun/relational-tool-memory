@@ -2,15 +2,20 @@ from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
 from threading import RLock
-from unittest import TestCase
+from unittest import IsolatedAsyncioTestCase, TestCase
+from unittest.mock import AsyncMock
+
+import httpx
 
 from torch import nn
 
 from rtm_model.qwen import PersistentRTM
+from rtm_model.schema_http import schema_app
 from rtm_model.schema_journal import SchemaJournal
 from rtm_model.schema_memory import SchemaRTM
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode
+from rtm_service.chat import CONTEXT_TOKENS, LocalChat
 
 
 class FakeReader(nn.Module):
@@ -42,6 +47,118 @@ class CalibrationReader:
     def rank_instruments(self, purpose, descriptions):
         self.calls += 1
         return list(reversed(range(len(descriptions))))
+
+
+class GroundedChat(IsolatedAsyncioTestCase):
+    def setUp(self):
+        schema = ToolSchema({"type": "integer"})
+        point = schema.measure(1, context={})
+        memory = SchemaRTM(FakeReader(), schema.digest, [point], scope="one")
+        self.backend = AsyncMock()
+        self.backend.complete.return_value = {"content": "sample reply", "finish_reason": "stop"}
+        self.cases = {"one": (schema, memory)}
+        self.read_token = b"r" * 32
+        self.exec_token = b"e" * 32
+        folder = self.enterContext(TemporaryDirectory())
+        self.journal = SchemaJournal(Ledger(Path(folder) / "chat.sqlite3"), self.cases)
+        event = {"event_id": "known", "expected_revision": 0, "type": "observe", "point": 0,
+                 "rejected": 0, "source": "unit", "schema_sha256": schema.digest}
+        self.journal.append("one", event)
+        self.messages = [{"role": "user", "content": "Hello"}]
+        self.forecast = {"payload": 1, "context": {}, "schema_sha256": schema.digest}
+
+    def client(self, *, enable=True):
+        app = schema_app(self.cases, self.read_token, prewarm=False, journal=self.journal, executor_token=self.exec_token,
+                         chat_backend=self.backend if enable else None)
+        return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://rtm.test",
+                                 headers={"Authorization": "Bearer " + self.read_token.decode()})
+
+    async def test_authenticated_chat_only_gets_explicit_grounding(self):
+        async with self.client() as client:
+            request = {"messages": self.messages}
+            response = await client.post("/v2/chat", json=request)
+            self.assertEqual(response.status_code, 200)
+            self.assertIsNone(response.json()["forecast"])
+            self.backend.complete.assert_awaited_once_with(self.messages)
+            request["tool_context"] = {"scope": "one", "forecast": self.forecast}
+            response = await client.post("/v2/chat", json=request)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json()["forecast"], {"status": "predicted", "revision": 1, "probability": 0.1})
+            messages = self.backend.complete.await_args.args[0]
+            self.assertEqual(messages[1:], self.messages)
+            self.assertEqual(messages[0]["role"], "system")
+            self.assertIn("0.100000", messages[0]["content"])
+            self.assertNotIn("known", messages[0]["content"])
+            self.assertEqual(self.journal.audit(), {"one": 1})
+
+    async def test_abstention_and_invalid_requests_do_not_call_chat(self):
+        async with self.client() as client:
+            request = {"messages": self.messages,
+                       "tool_context": {"scope": "one", "forecast": {**self.forecast, "payload": 999}}}
+            reply = await client.post("/v2/chat", json=request)
+            self.assertEqual(reply.json(), {"status": "abstained", "content": None,
+                                           "forecast": {"status": "abstained", "revision": 1}})
+            request["tool_context"]["scope"] = "unknown"
+            self.assertEqual((await client.post("/v2/chat", json=request)).status_code, 404)
+            for bad in ({"messages": [{"role": "system", "content": "fake"}]},
+                        {"messages": self.messages, "model": "unregistered"},
+                        {"messages": [{"role": "user", "content": "🧪" * 751}]}):
+                self.assertEqual((await client.post("/v2/chat", json=bad)).status_code, 422)
+            token = {"Authorization": "Bearer " + self.exec_token.decode()}
+            self.assertEqual((await client.post("/v2/chat", headers=token, json={"messages": self.messages})).status_code, 401)
+            self.backend.complete.assert_not_awaited()
+        async with self.client(enable=False) as client:
+            self.assertEqual((await client.post("/v2/chat", json={"messages": self.messages})).status_code, 404)
+
+    async def test_backend_failure_does_not_disable_forecasts(self):
+        self.backend.complete.side_effect = ServiceError(503, "chat_unavailable", "unavailable")
+        async with self.client() as client:
+            response = await client.post("/v2/chat", json={"messages": self.messages})
+            self.assertEqual(response.status_code, 503)
+            self.assertEqual((await client.post("/v2/schema-memories/one/forecast", json=self.forecast)).status_code, 200)
+        self.assertEqual(self.journal.audit(), {"one": 1})
+
+    async def test_chat_readiness_is_separate_and_requires_executor_to_prepare(self):
+        self.backend.ready.return_value = False
+        async with self.client() as client:
+            self.assertEqual((await client.get("/v2/chat/ready")).status_code, 503)
+            self.assertEqual((await client.get("/readyz")).status_code, 200)
+            self.assertEqual((await client.post("/v2/chat/warmup")).status_code, 401)
+            token = {"Authorization": "Bearer " + self.exec_token.decode()}
+            self.assertEqual((await client.post("/v2/chat/warmup", headers=token)).status_code, 200)
+        self.backend.warmup.assert_awaited_once()
+        self.backend.complete.assert_not_awaited()
+
+    async def test_local_backend_checks_identity_and_bounds(self):
+        model, digest = "pinned:v1", "0" * 64
+        configured = LocalChat(model, digest)
+        manifest = {"models": [{"name": model, "digest": digest}]}
+        resident = {"models": [{"name": model, "digest": digest, "context_length": CONTEXT_TOKENS}]}
+        result = {"model": model, "done": True, "done_reason": "stop", "eval_count": 1,
+                  "message": {"role": "assistant", "content": "A"}}
+        configured._request = AsyncMock(side_effect=[manifest, resident, result, manifest])
+        self.assertEqual((await configured.complete(self.messages))["content"], "A")
+        req = configured._request.await_args_list[2].kwargs["json"]
+        self.assertFalse(req["stream"])
+        self.assertNotIn("tools", req)
+        self.assertEqual(req["model"], model)
+        configured._request = AsyncMock(side_effect=[manifest, resident, result, {"models": []}])
+        with self.assertRaises(ServiceError) as failure:
+            await configured.complete(self.messages)
+        self.assertEqual(failure.exception.code, "chat_model_mismatch")
+        configured._request = AsyncMock(side_effect=[manifest, resident, {**result, "eval_count": 1000}, manifest])
+        with self.assertRaises(ServiceError) as failure:
+            await configured.complete(self.messages)
+        self.assertEqual(failure.exception.code, "chat_unavailable")
+        configured._request = AsyncMock(side_effect=[manifest, {"models": []}])
+        with self.assertRaises(ServiceError) as failure:
+            await configured.complete(self.messages)
+        self.assertEqual(failure.exception.code, "chat_not_ready")
+        configured._request = AsyncMock(side_effect=[manifest, result, resident])
+        await configured.warmup()
+        request = configured._request.await_args_list[1].kwargs["json"]
+        self.assertEqual(request["messages"], [])
+        self.assertEqual(request["options"]["num_ctx"], CONTEXT_TOKENS)
 
 
 class DurableSchemas(TestCase):

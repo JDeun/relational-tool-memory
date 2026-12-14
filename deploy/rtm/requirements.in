@@ -1,4 +1,5 @@
 anyio==4.16.0
+httpx==0.29.0
 numpy==2.5.5
 starlette==1.10.0
 transformers==5.14.0
