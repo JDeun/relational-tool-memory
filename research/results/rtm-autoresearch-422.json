@@ -1,0 +1,19 @@
+{
+  "run": 422,
+  "accepted": true,
+  "inputSha256": "e4753ea57737a63ceb2a9df8a848bd05bd669cd1f1127a6ab6ec34e00c76af64",
+  "matchedHttpForecasts": 24,
+  "matchedAfterRestart": true,
+  "warmP95Milliseconds": 397.90457114577293,
+  "serviceReadySeconds": [
+    4.429758513346314,
+    4.351060405839235
+  ],
+  "controls": {
+    "missingToken": 401,
+    "completed": "abstained",
+    "invalidDuration": 422
+  },
+  "localReplayAfterOutcome": true,
+  "approvedCustomerCases": 0
+}

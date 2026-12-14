@@ -67,3 +67,16 @@ python research/evaluations/rtm_ci_rolling_correction.py \
 ## 실행 422 사전 등록 · 운영 HTTP 경로 재현
 
 실행 419에서 이미 해시를 고정한 입력을 GB10의 기본 제품 기동 명령과 인증된 운영 예측 API에 넣는다. 24회 요청의 확률 판독에 따른 소요 시간 값, 관측 시각, 지원 단계 수가 사전 등록한 응답과 정확히 같고 로컬 p95는 500ms 이하이어야 한다. 토큰 누락과 잘못된 계측 시간이 거부되고, 완료된 작업에 대해서는 보류하는지 확인한다. 시험 프로세스를 한 차례 강제 종료한 뒤 재기동에서 같은 응답을 요구한다. 전향 등록이 끝난 입력을 다시 사용하는 제품 경로 재생으로 집계한다.
+
+### 실행 422 결과
+
+GB10의 인증 HTTP 예측 24회와 프로세스 강제 종료 뒤 첫 응답에서 419의 원래 결과가 정확히 일치했다. 토큰을 빼면 401, 경과 시간보다 긴 계측값은 422였으며 완료 상태의 작업은 보류했다. 단일 순차 요청의 워밍업 후 p95는 397.90ms, 최초·재기동 준비 시간은 4.43초와 4.35초였다. 운영 HTTP 재생의 등록 기준을 충족했다. [실행 422](../research/results/rtm-autoresearch-422.json)
+
+GB10 실행 코드는 `1f29c26543c00eaf1ff2082aafc0ea11ad02d363`이고 결과 SHA-256은 `bf91d01d354f5b84b0e1b9e047c1d0c6ada5e6a35b247c2afadf65a2edb98cb0`이다. 이전 구간 291의 자료도 이를 수집한 공개 API에서 다시 받아 기존 파일과 바이트 단위로 대조했다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/research/runtime" \
+  python research/evaluations/rtm_ci_http_receipt.py --checkpoint "$rtm_checkpoint" \
+  --input research/results/rtm-autoresearch-419-input.json \
+  --prediction research/results/rtm-autoresearch-419-prediction.json
+```
