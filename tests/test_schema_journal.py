@@ -12,6 +12,7 @@ import httpx
 
 from torch import nn
 
+from rtm_model.hypothesis_slots import HypothesisSlots
 from rtm_model.memory import Observation
 from rtm_model.qwen import PersistentRTM
 from rtm_model.schema_http import schema_app
@@ -39,6 +40,18 @@ class FakeReader(nn.Module):
 
 
 class LearnedRelationProvenance(TestCase):
+    def test_restricted_hypotheses_cannot_certify_an_unobserved_cell(self):
+        slots = HypothesisSlots({"one-context": .25, "conjunction": .50, "exclusive": .25})
+        descriptors = [(1, 0, 0, 0, a, b, 1) for a in (0, 1) for b in (0, 1)]
+        records = [Observation(str(i), str(i), point, 0) for i, point in enumerate(descriptors)]
+        partial = slots.restore(records[:3])
+        self.assertEqual(slots.read(partial, descriptors[-1]), (1.0, None))
+        self.assertIsNone(slots.restore(records))
+        corrected = [*records[:3], Observation("3", "3", descriptors[-1], 1)]
+        repaired = slots.restore(corrected)
+        self.assertEqual(slots.read(repaired, descriptors[-1]), (1.0, 1))
+        self.assertIsNone(slots.restore([*corrected, records[-1]]))
+
     def test_lookup_fences_scope_revision_and_receipt_content(self):
         with TemporaryDirectory() as folder:
             ledger = Ledger(Path(folder) / "relation.sqlite3")
