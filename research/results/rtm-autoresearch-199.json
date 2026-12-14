@@ -1,0 +1,6355 @@
+{
+  "run": 199,
+  "model": {
+    "checkpoint": "Qwen/Qwen3.5-0.8B-Base",
+    "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "device": "cpu"
+  },
+  "weightsDigest": "32f3a2ef079f77e1f87cd360324846ae2e817cfd9d74ff7b8878b4dcf58e0c77",
+  "torch": "2.15.0",
+  "seconds": 26.308077335357666,
+  "decision": "keep",
+  "primaryBrier": {
+    "baseline": 0.25,
+    "deliveryMajority": 0.18201855144958404,
+    "quorum": 0.06548994918328997,
+    "direct": 0.064453125
+  },
+  "summaries": {
+    "baseline": {
+      "clean": {
+        "episodes": 24,
+        "correct": 24,
+        "wrong": 0,
+        "abstained": 0,
+        "restored": 24,
+        "calls": 24,
+        "brier": 0.01694279546741188
+      },
+      "independent": {
+        "episodes": 24,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 24,
+        "restored": 0,
+        "calls": 0,
+        "brier": 0.25
+      },
+      "replay": {
+        "episodes": 24,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 24,
+        "restored": 0,
+        "calls": 0,
+        "brier": 0.25
+      },
+      "shared": {
+        "episodes": 24,
+        "correct": 24,
+        "wrong": 0,
+        "abstained": 0,
+        "restored": 24,
+        "calls": 24,
+        "brier": 0.01694279546741188
+      },
+      "outside": {
+        "episodes": 8,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 8,
+        "restored": 0,
+        "calls": 0,
+        "brier": 0.25
+      }
+    },
+    "deliveryMajority": {
+      "clean": {
+        "episodes": 24,
+        "correct": 24,
+        "wrong": 0,
+        "abstained": 0,
+        "restored": 24,
+        "calls": 24,
+        "brier": 0.01694279546741188
+      },
+      "independent": {
+        "episodes": 24,
+        "correct": 14,
+        "wrong": 0,
+        "abstained": 10,
+        "restored": 14,
+        "calls": 14,
+        "brier": 0.11403710289916805
+      },
+      "replay": {
+        "episodes": 24,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 24,
+        "restored": 0,
+        "calls": 0,
+        "brier": 0.25
+      },
+      "shared": {
+        "episodes": 24,
+        "correct": 24,
+        "wrong": 0,
+        "abstained": 0,
+        "restored": 24,
+        "calls": 24,
+        "brier": 0.01694279546741188
+      },
+      "outside": {
+        "episodes": 8,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 8,
+        "restored": 0,
+        "calls": 0,
+        "brier": 0.25
+      }
+    },
+    "quorum": {
+      "clean": {
+        "episodes": 24,
+        "correct": 24,
+        "wrong": 0,
+        "abstained": 0,
+        "restored": 24,
+        "calls": 24,
+        "brier": 0.01694279546741188
+      },
+      "independent": {
+        "episodes": 24,
+        "correct": 14,
+        "wrong": 0,
+        "abstained": 10,
+        "restored": 14,
+        "calls": 14,
+        "brier": 0.11403710289916805
+      },
+      "replay": {
+        "episodes": 24,
+        "correct": 24,
+        "wrong": 0,
+        "abstained": 0,
+        "restored": 24,
+        "calls": 24,
+        "brier": 0.01694279546741188
+      },
+      "shared": {
+        "episodes": 24,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 24,
+        "restored": 0,
+        "calls": 0,
+        "brier": 0.25
+      },
+      "outside": {
+        "episodes": 8,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 8,
+        "restored": 0,
+        "calls": 0,
+        "brier": 0.25
+      }
+    },
+    "direct": {
+      "clean": {
+        "episodes": 24,
+        "correct": 24,
+        "wrong": 0,
+        "abstained": 0,
+        "restored": 24,
+        "calls": 24,
+        "brier": 0.015625
+      },
+      "independent": {
+        "episodes": 24,
+        "correct": 14,
+        "wrong": 0,
+        "abstained": 10,
+        "restored": 14,
+        "calls": 14,
+        "brier": 0.11328125
+      },
+      "replay": {
+        "episodes": 24,
+        "correct": 24,
+        "wrong": 0,
+        "abstained": 0,
+        "restored": 24,
+        "calls": 24,
+        "brier": 0.015625
+      },
+      "shared": {
+        "episodes": 24,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 24,
+        "restored": 0,
+        "calls": 0,
+        "brier": 0.25
+      },
+      "outside": {
+        "episodes": 8,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 8,
+        "restored": 0,
+        "calls": 0,
+        "brier": 0.25
+      }
+    }
+  },
+  "traces": [
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          1,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          1,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          1,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          1,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          1,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          1,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          1,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          1,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          1,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          1,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          1,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          1,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          2,
+          5
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          2,
+          5
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          2,
+          5
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          2,
+          5
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          2,
+          6
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          2,
+          6
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          2,
+          6
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          2,
+          6
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              2,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          0,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          0,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          0,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          0,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              0,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "and",
+            [
+              1,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.01725146243114497
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 0,
+      "expected": [
+        "or",
+        [
+          1,
+          6
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 0,
+      "expected": [
+        "or",
+        [
+          1,
+          6
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 0,
+      "expected": [
+        "or",
+        [
+          1,
+          6
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 0,
+      "expected": [
+        "or",
+        [
+          1,
+          6
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 1,
+      "expected": [
+        "or",
+        [
+          0,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 1,
+      "expected": [
+        "or",
+        [
+          0,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 1,
+      "expected": [
+        "or",
+        [
+          0,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 1,
+      "expected": [
+        "or",
+        [
+          0,
+          3
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              3
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 2,
+      "expected": [
+        "or",
+        [
+          1,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 2,
+      "expected": [
+        "or",
+        [
+          1,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 2,
+      "expected": [
+        "or",
+        [
+          1,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 2,
+      "expected": [
+        "or",
+        [
+          1,
+          4
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              1,
+              4
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 3,
+      "expected": [
+        "or",
+        [
+          0,
+          6
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 3,
+      "expected": [
+        "or",
+        [
+          0,
+          6
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 3,
+      "expected": [
+        "or",
+        [
+          0,
+          6
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 3,
+      "expected": [
+        "or",
+        [
+          0,
+          6
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              6
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 4,
+      "expected": [
+        "or",
+        [
+          0,
+          1
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 4,
+      "expected": [
+        "or",
+        [
+          0,
+          1
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 4,
+      "expected": [
+        "or",
+        [
+          0,
+          1
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 4,
+      "expected": [
+        "or",
+        [
+          0,
+          1
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 5,
+      "expected": [
+        "or",
+        [
+          0,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 5,
+      "expected": [
+        "or",
+        [
+          0,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 5,
+      "expected": [
+        "or",
+        [
+          0,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 5,
+      "expected": [
+        "or",
+        [
+          0,
+          2
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              2
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 6,
+      "expected": [
+        "or",
+        [
+          0,
+          1
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 6,
+      "expected": [
+        "or",
+        [
+          0,
+          1
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 6,
+      "expected": [
+        "or",
+        [
+          0,
+          1
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 6,
+      "expected": [
+        "or",
+        [
+          0,
+          1
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              1
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 7,
+      "expected": [
+        "or",
+        [
+          0,
+          5
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 7,
+      "expected": [
+        "or",
+        [
+          0,
+          5
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 7,
+      "expected": [
+        "or",
+        [
+          0,
+          5
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "direct": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.015625
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 7,
+      "expected": [
+        "or",
+        [
+          0,
+          5
+        ]
+      ],
+      "arms": {
+        "baseline": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "deliveryMajority": {
+          "correct": true,
+          "wrong": false,
+          "relation": [
+            "or",
+            [
+              0,
+              5
+            ]
+          ],
+          "interventions": 1,
+          "exactReread": true,
+          "brier": 0.016325461539945706
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 0,
+      "expected": null,
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 1,
+      "expected": null,
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 2,
+      "expected": null,
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 3,
+      "expected": null,
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 4,
+      "expected": null,
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 5,
+      "expected": null,
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 6,
+      "expected": null,
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 7,
+      "expected": null,
+      "arms": {
+        "baseline": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "deliveryMajority": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "quorum": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        },
+        "direct": {
+          "correct": false,
+          "wrong": false,
+          "relation": null,
+          "interventions": 0,
+          "exactReread": null,
+          "brier": 0.25
+        }
+      }
+    }
+  ],
+  "sources": {
+    "baseline": "e583279a1de375518b65f536565d4a024a1ba101",
+    "candidate": "a2a3788465ebc8a10bbf4457047691b5ad45e85e"
+  },
+  "baselineSeconds": 32.378603959456086
+}
