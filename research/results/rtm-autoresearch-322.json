@@ -1,0 +1,336 @@
+{
+  "run": 322,
+  "decision": "keep",
+  "seconds": 21.119687221944332,
+  "audits": {
+    "changed-4-control": 20,
+    "changed-4-typed": 20,
+    "changed-5-control": 20,
+    "changed-5-typed": 20,
+    "changed-6-control": 20,
+    "changed-6-typed": 19
+  },
+  "old_process_refused": true,
+  "rows": [
+    {
+      "scope": "changed-4-control",
+      "typed": false,
+      "epoch": 0,
+      "phase": "unresolved",
+      "channels": [
+        "quota",
+        "appearance"
+      ],
+      "queries": 9,
+      "correct": 0,
+      "wrong": 0,
+      "replicas": [
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        }
+      ],
+      "confirmed_interventions": 0,
+      "no_receipt_refused": 0,
+      "mismatched_reading_refused": 0
+    },
+    {
+      "scope": "changed-4-typed",
+      "typed": true,
+      "epoch": 1,
+      "phase": "active",
+      "channels": [
+        "quota"
+      ],
+      "queries": 9,
+      "correct": 9,
+      "wrong": 0,
+      "replicas": [
+        {
+          "status": "predicted",
+          "revision": 20,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 20,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 20,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 20,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 20,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 20,
+          "probability": 0.929747272139683
+        },
+        {
+          "status": "predicted",
+          "revision": 20,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 20,
+          "probability": 0.929747272139683
+        },
+        {
+          "status": "predicted",
+          "revision": 20,
+          "probability": 0.929747272139683
+        }
+      ],
+      "confirmed_interventions": 1,
+      "no_receipt_refused": 1,
+      "mismatched_reading_refused": 1
+    },
+    {
+      "scope": "changed-5-control",
+      "typed": false,
+      "epoch": 0,
+      "phase": "unresolved",
+      "channels": [
+        "quota",
+        "appearance"
+      ],
+      "queries": 5,
+      "correct": 0,
+      "wrong": 0,
+      "replicas": [
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        }
+      ],
+      "confirmed_interventions": 0,
+      "no_receipt_refused": 0,
+      "mismatched_reading_refused": 0
+    },
+    {
+      "scope": "changed-5-typed",
+      "typed": true,
+      "epoch": 1,
+      "phase": "active",
+      "channels": [
+        "quota"
+      ],
+      "queries": 5,
+      "correct": 5,
+      "wrong": 0,
+      "replicas": [
+        {
+          "status": "predicted",
+          "revision": 20,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 20,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 20,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 20,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 20,
+          "probability": 0.929747272139683
+        }
+      ],
+      "confirmed_interventions": 1,
+      "no_receipt_refused": 1,
+      "mismatched_reading_refused": 1
+    },
+    {
+      "scope": "changed-6-control",
+      "typed": false,
+      "epoch": 0,
+      "phase": "unresolved",
+      "channels": [
+        "quota",
+        "appearance"
+      ],
+      "queries": 10,
+      "correct": 0,
+      "wrong": 0,
+      "replicas": [
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        },
+        {
+          "status": "abstained",
+          "revision": 20
+        }
+      ],
+      "confirmed_interventions": 0,
+      "no_receipt_refused": 0,
+      "mismatched_reading_refused": 0
+    },
+    {
+      "scope": "changed-6-typed",
+      "typed": true,
+      "epoch": 1,
+      "phase": "active",
+      "channels": [
+        "quota"
+      ],
+      "queries": 10,
+      "correct": 8,
+      "wrong": 0,
+      "replicas": [
+        {
+          "status": "predicted",
+          "revision": 19,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 19,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 19,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 19,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 19,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "abstained",
+          "revision": 19
+        },
+        {
+          "status": "predicted",
+          "revision": 19,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 19,
+          "probability": 0.929747272139683
+        },
+        {
+          "status": "abstained",
+          "revision": 19
+        },
+        {
+          "status": "predicted",
+          "revision": 19,
+          "probability": 0.929747272139683
+        }
+      ],
+      "confirmed_interventions": 0,
+      "no_receipt_refused": 0,
+      "mismatched_reading_refused": 0
+    }
+  ],
+  "approved_customer_cases": 0
+}

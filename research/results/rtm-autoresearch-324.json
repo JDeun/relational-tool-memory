@@ -1,0 +1,199 @@
+{
+  "run": 324,
+  "decision": "keep",
+  "release_commit": "fe3f3c60117ae43b910021aaa94e280cfe1d86aa",
+  "image": "sha256:75db503b87f6c333b6e23b5bc33ff2479e13e5be8fa1795872ef3a1223677389",
+  "architecture": "arm64",
+  "user": "10001:10001",
+  "boot_seconds": 3.789817555807531,
+  "recovery_seconds": 3.3845753101632,
+  "seconds": 16.34096704190597,
+  "restored_responses": 16,
+  "audit": {
+    "mcp-control": 6,
+    "mcp-typed": 8,
+    "openapi-control": 6,
+    "openapi-typed": 8
+  },
+  "rows": [
+    {
+      "scope": "openapi-control",
+      "typed": false,
+      "measurements_acquired": [
+        "appearance",
+        "capacity"
+      ],
+      "interventions": [],
+      "old_plans_refused": 0,
+      "missing_readings_withheld": true,
+      "correct": 0,
+      "wrong": 0,
+      "withheld": 4,
+      "retained": [
+        {
+          "status": "abstained",
+          "revision": 6
+        },
+        {
+          "status": "abstained",
+          "revision": 6
+        },
+        {
+          "status": "abstained",
+          "revision": 6
+        },
+        {
+          "status": "abstained",
+          "revision": 6
+        }
+      ],
+      "actual_tool_outcomes": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "scope": "openapi-typed",
+      "typed": true,
+      "measurements_acquired": [
+        "appearance",
+        "capacity"
+      ],
+      "interventions": [
+        {
+          "request": [
+            12,
+            "east"
+          ],
+          "rejected": 0
+        }
+      ],
+      "old_plans_refused": 1,
+      "missing_readings_withheld": true,
+      "correct": 4,
+      "wrong": 0,
+      "withheld": 0,
+      "retained": [
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.929747272139683
+        },
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.929747272139683
+        }
+      ],
+      "actual_tool_outcomes": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "withdrawn_withheld": true
+    },
+    {
+      "scope": "mcp-control",
+      "typed": false,
+      "measurements_acquired": [
+        "appearance",
+        "capacity"
+      ],
+      "interventions": [],
+      "old_plans_refused": 0,
+      "missing_readings_withheld": true,
+      "correct": 0,
+      "wrong": 0,
+      "withheld": 4,
+      "retained": [
+        {
+          "status": "abstained",
+          "revision": 6
+        },
+        {
+          "status": "abstained",
+          "revision": 6
+        },
+        {
+          "status": "abstained",
+          "revision": 6
+        },
+        {
+          "status": "abstained",
+          "revision": 6
+        }
+      ],
+      "actual_tool_outcomes": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "scope": "mcp-typed",
+      "typed": true,
+      "measurements_acquired": [
+        "appearance",
+        "capacity"
+      ],
+      "interventions": [
+        {
+          "request": [
+            12,
+            "east"
+          ],
+          "rejected": 1
+        }
+      ],
+      "old_plans_refused": 1,
+      "missing_readings_withheld": true,
+      "correct": 4,
+      "wrong": 0,
+      "withheld": 0,
+      "retained": [
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.929747272139683
+        },
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.929747272139683
+        }
+      ],
+      "actual_tool_outcomes": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "withdrawn_withheld": true
+    }
+  ],
+  "approved_customer_cases": 0
+}

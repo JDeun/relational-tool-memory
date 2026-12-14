@@ -73,3 +73,48 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/r
 요청의 소수 양은 처음부터 보이지만 도구의 프로필별 한계는 실행 결과가 서로 어긋날 때까지 모델에 주지 않는다. 운영자가 승인한 실제 읽기 계측은 아직 보이지 않는 용량과 무관한 계측 두 종류를 제공한다. 타입을 지정한 스코프에서 계측값과 요청값을 동일한 단위의 정수로 제공하고, 기존 스코프의 단위 미지정 정수 계측을 비교군으로 둔다. 계측 선택은 현재 순위 모델, 단위에 따른 후보 구분은 제품 가설 생성기가 수행한다. 원장은 기존의 승인된 실제 관측과 개입 기록을 사용한다.
 
 실제 OpenAPI와 MCP의 적어도 두 개 스코프에서 각 계측을 승인한 출처에서 읽고, 모델이 계획한 개입을 실제 도구에 적용한다. 단위 미지정 비교군은 같은 정보를 받은 뒤에도 모순된 근거에서 예측을 보류해야 한다. 단위 지정 후보는 각 도구의 미사용 입력 4건 중 최소 3건을 예측하고 오분류는 0건이어야 한다. 계측이 없는 요청, 잘못된 단위 선언, 오래된 개입 계획, 계측 철회를 검사한다. 백업 복원 뒤 응답과 두 원장을 감사한다. 고객 자료는 포함하지 않는다.
+
+[실행 320 결과](../research/results/rtm-autoresearch-320.json)는 두 도구에서 모두 기준을 통과했다. 단위를 넣은 범위는 SQLite 계측으로 불필요한 표시 설정을 먼저 읽은 뒤 용량을 찾았다. 각 범위에서 도구를 한 번 호출해 같은 경계에서 OpenAPI는 허용하고 MCP는 거절한다는 점을 구분했다. 이후 새 요청 8/8건을 맞혔고 비교군은 8/8건을 보류했다. 계측값이 없거나 철회된 요청을 보류했고, 이전 계획과 단위가 틀린 선언을 거부했다. 백업을 복원해 16개 응답을 일치시키고 네 원장을 감사했다. 비교 한계는 시험 실행기에서만 도구로 전달했고, 양쪽 범위의 읽기 계측은 같은 SQLite 정책을 읽었다. 고객 표본은 0건이다.
+
+GB10에서 검증한 소스는 `fe3f3c60117ae43b910021aaa94e280cfe1d86aa`이며 결과 SHA-256은 `933fc03dd1fe640888cca8f09daccf2d4d6f321a3482fe9f445dcc60ece05720`이다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/rtm_typed_instrument_release.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```
+
+## 실행 321 · 소수 계측으로 정책이 바뀐 뒤 예측 복원
+
+321은 320의 단위 선언과 271의 시점 전환을 실제 SQLite 제약 도구 하나에 연결한다. 서비스는 크기가 0.007 단위씩 늘어나는 요청을 받고 도구는 요청과 별도의 함수에서 프로필별 한계를 조회한다. 각 사례에서 두 한계를 다르게 바꿔 기존 예측을 무효화한다. 같은 SQLite 읽기값을 단위 지정 조건과 단위 미지정 비교군에 제공한다. 두 조건의 초기 관측, 시간순 변경 알림, 승인 개입 격자, 보류 입력을 맞춘다.
+
+단위 지정 스코프 두 건은 실제 개입을 실행한 뒤 새 시점에서 정확한 예측을 부활시켜야 한다. 미사용 입력은 합계 16건 이상, 각 스코프의 정확한 예측률은 75% 이상, 오예측은 0건으로 고정한다. 두 비교군은 같은 계측을 받은 뒤에도 예측을 보류해야 한다. 계측 없는 개입과 틀린 값이 담긴 개입을 거절하고, 이전 프로세스의 계측 계획을 거부하며, 강제 종료 뒤 응답과 네 원장의 리비전을 감사한다. 고객 자료는 포함하지 않는다.
+
+[실행 321 결과](../research/results/rtm-autoresearch-321.json)의 기록상 판정은 `discard`다. 단위 지정 스코프 둘 다 새 시점으로 전환해 전체 19건 중 17건을 맞혔고 나머지 두 건을 보류했다. 한 스코프는 변경 확인 개입과 계측으로 이미 구분할 수 있어 계측 후 추가 개입을 만들지 않았다. 다른 스코프는 계측 후 개입을 한 번 수행했고 실제 측정값이 누락되거나 달라진 두 제출을 거부했다. 단위 미지정 비교군 두 스코프는 예측을 모두 보류했고 계측을 소진해 상태가 `unresolved`였다. 321 채점기는 각 후보가 계측 후 개입하고 비교군은 `measuring`에 머문다는 조건으로 작성돼 있었다. 이 두 조건을 포함해 최초 판정을 보존한다. 실행 커밋은 `0242850821937dc07527b7eff4359c1c619a1ea5`이며 결과 SHA-256은 `3f930648df3c99fd8eaedfc1eeeadfbe822c1e6cb5779a5b80dcbf20a8697d9e`다.
+
+## 실행 322 · 세 가지 새 한계에서 추가 개입과 안전한 보류 확인
+
+321에서 사용하지 않은 한계 세 쌍과 개입 일정으로 같은 비교를 반복한다. 도구가 관측과 계측만으로 설명되면 추가 개입 없이 활성화될 수 있다. 전체 시험에서 계측 후 개입을 한 번 이상 실행하고, 그 개입마다 계측 누락과 다른 값 제출의 거부를 확인한다. 승인 채널을 모두 읽은 비교군은 `unresolved`로 남아야 한다. 단위 지정 각 스코프가 새 시점에 도달하고 75% 이상을 정확히 예측하며 오분류 0건일 것, 보류 입력 합계가 16건 이상일 것, 모든 응답의 강제 재기동 후 복원과 원장 감사를 요구한다.
+
+[실행 322 결과](../research/results/rtm-autoresearch-322.json)에서 단위 지정 세 스코프는 모두 새 시점에서 활성화됐다. 새 입력 24건 중 22건을 맞혔고 2건을 보류했다. 비교군은 같은 두 계측을 읽고도 24건을 모두 보류했다. 새로운 원인을 근거로 두 범위에서 각각 한 번 실제 개입했다. 두 개입에서 각각 계측 누락과 값 불일치를 거절했다. 발급한 프로세스가 사라진 계측 계획을 거부했으며 두 번째 강제 종료 뒤 응답 48건과 여섯 원장을 확인했다. 실행 커밋은 `0cda43c118584769ef66ed9eaa446cd2135b3f03`이며 결과 SHA-256은 `8b74299c0609b1f305ca7e4a48afdfdc6d3f4b3c7bd81063d321d6b3fd5aa4f7`이다.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime"
+weights=research/models/rtm-persistent-sparse.safetensors
+python research/evaluations/rtm_temporal_decimal_instrument.py --checkpoint "$rtm_checkpoint" --weights "$weights"
+python research/evaluations/rtm_temporal_decimal_followup.py --checkpoint "$rtm_checkpoint" --weights "$weights"
+```
+
+## 실행 324 · GB10 ARM64 배포 이미지에서 백업 인수
+
+320에서 확인한 런타임 커밋의 공식 Dockerfile로 GB10 ARM64 이미지에 배포한다. 이미지에 확인한 커밋을 표시하고 UID 10001, 읽기 전용 파일시스템, 권한 제거와 읽기 전용 모델 마운트를 검사한다. 실제 OpenAPI와 MCP에서 320의 비교를 다시 실행해 단위 지정 8/8, 비교군 보류 8/8, 오분류 0건을 요구한다. 원본 인스턴스를 강제 종료한 뒤 새 영속 볼륨으로 복사한 SQLite 백업을 시작한다. 양쪽 시작 각각 90초 이내, 16개 응답 일치, 계측 철회 뒤 보류, 네 원장 감사를 기준으로 둔다. 고객 환경에서의 성능 표본은 포함하지 않는다.
+
+[실행 324 결과](../research/results/rtm-autoresearch-324.json)에서 ARM64 비루트 컨테이너는 단위 지정 8/8과 비교군 보류 8/8을 재현했다. 첫 컨테이너는 3.79초, 강제 종료 뒤 별도 볼륨의 백업을 마운트한 새 컨테이너는 3.38초에 준비됐다. 이 복구 시간은 백업 복사 뒤 컨테이너 시작부터 잰 값이다. 응답 16건, 계측 철회에 따른 보류, 네 원장 감사를 확인했다. 실제 실행 커밋은 `4fb3b90793f0f13bab601c0375ee92ff325b64d1`, 결과 SHA-256은 `7b64cdf7249186fcff1513265ce0564f1747cb085dba6eff1ab2df0666532aaa`다.
+
+```sh
+release=fe3f3c60117ae43b910021aaa94e280cfe1d86aa
+# Build the image from the release commit in a checkout on ARM64.
+docker build --label "org.opencontainers.image.revision=$release" --tag rtm:typed-instruments -f deploy/rtm/Dockerfile .
+# Execute the harness from the evaluation commit with the same image.
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/rtm_typed_instrument_container.py \
+  --checkpoint "$rtm_checkpoint" --image rtm:typed-instruments --release-commit "$release"
+```
