@@ -187,7 +187,12 @@ class LocalChat:
         return {"status": "completed", "fields": fields, "model": self.model, "model_digest": self.digest}
 
     async def confirms_workflow_argument(self, workflow, record, field, argument):
-        messages, schema = workflow.argument_confirmation(record, field, argument)
+        return await self._confirm_workflow(*workflow.argument_confirmation(record, field, argument))
+
+    async def confirms_workflow_payload(self, workflow, record, arguments):
+        return await self._confirm_workflow(*workflow.payload_confirmation(record, arguments))
+
+    async def _confirm_workflow(self, messages, schema):
         answer = await self._complete(messages, 24, schema=schema)
         if answer["finish_reason"] != "stop":
             return False

@@ -981,6 +981,86 @@ class WorkflowEvidence(TestCase):
 
 
 class GroundedChat(IsolatedAsyncioTestCase):
+    async def test_workflow_payload_is_pinned_complete_and_ready_for_forecast(self):
+        schema = ToolSchema({"type": "object", "required": ["values", "mode"], "properties": {
+            "values": {"type": "array", "minItems": 2, "maxItems": 2,
+                       "prefixItems": [{"type": "integer", "maximum": 9}, {"enum": ["amber", "slate"]}]},
+            "mode": {"const": "preview"},
+        }})
+        payload = {"values": [7, "slate"], "mode": "preview"}
+        memory = SchemaRTM(FakeReader(), schema.digest, [schema.measure(payload, context={})], scope="one",
+                           bind_policy_version=True)
+        cases = {"one": (schema, memory)}
+        root = Path(self.enterContext(TemporaryDirectory()))
+        journal = SchemaJournal(Ledger(root / "payload.sqlite3"), cases)
+        template = {"values": [None, None], "mode": "preview"}
+        bindings = {"count": {"type": "integer", "path": ["values", "0"]},
+                    "lane": {"type": "enum", "path": ["values", "1"], "values": ["amber", "slate"]}}
+        route = {"scope": "one", "schema_sha256": schema.digest, "payload": template, "bindings": bindings}
+
+        def contract(tuned):
+            return WorkflowContract(json.dumps({"schema": "rtm/workflow-summary/1", "types": {"visit": {
+                field: {"format": "text", "description": field} for field in bindings}},
+                "tool_routes": {"visit": tuned}}).encode())
+
+        for invalid_path in (["values", "0"], ["values", "01"], ["values"], ["mode"], ["missing"]):
+            with self.subTest(invalid_path=invalid_path), self.assertRaisesRegex(ServiceError, "distinct null placeholder"):
+                contract({**route, "bindings": {**bindings, "lane": {**bindings["lane"], "path": invalid_path}}})
+
+        backend = AsyncMock()
+        backend.confirms_workflow_payload.return_value = True
+        service_contract = contract(route)
+        options = {"journal": journal, "executor_token": b"e"*32, "chat_backend": backend,
+                   "prewarm": False, "versioned_scopes": {"one"}}
+        with self.assertRaisesRegex(ValueError, "pinned workflow tool schema hash"):
+            schema_app(cases, b"r"*32, workflow_contract=contract({**route, "schema_sha256": "0"*64}), **options)
+        app = schema_app(cases, b"r"*32, workflow_contract=service_contract, **options)
+        path = "/v2/chat/workflow-argument"
+        statement = "SITE-1 has 3 visitors on amber and SITE-2 has 7 visitors on slate."
+        request = {"messages": [{"role": "user", "content": statement}, {"role": "assistant", "content": "Recorded."},
+                                {"role": "user", "content": "Preview SITE-2 using its visitor count and lane."}],
+                   "records": {"SITE-1": "visit", "SITE-2": "visit"}, "language": "en",
+                   "contract_sha256": service_contract.digest}
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://rtm.test") as client:
+            refused = await client.post(path, json=request, headers={"Authorization": "Bearer " + "r"*32})
+            self.assertEqual(refused.status_code, 401)
+            headers = {"Authorization": "Bearer " + "e"*32}
+            changed = await client.post(path, json={**request, "contract_sha256": "0"*64}, headers=headers)
+            self.assertEqual((changed.status_code, changed.json()["error"]), (409, "workflow_contract_changed"))
+            invalid_enums = ("slate-plus", "slate\u0301", "slate\u200b-plus", "slate٢", "slate＿plus", "slateñ",
+                             "slate－plus", "ñslate", "٢slate", "plus＿slate", "\u200bslate", "slate한")
+            malformed = [statement.replace("slate", invalid) for invalid in invalid_enums]
+            for bad_text in (*malformed, statement.replace("7 visitors on slate", "7 visitors"),
+                             statement.replace("7", "17"), statement.replace("7", "−7")):
+                request["messages"][0]["content"] = bad_text
+                response = await client.post(path, json=request, headers=headers)
+                self.assertEqual(response.json()["status"], "abstained")
+                self.assertNotIn("forecast", response.json())
+            backend.confirms_workflow_payload.assert_not_awaited()
+
+            request["messages"][0]["content"] = statement
+            response = await client.post(path, json=request, headers=headers)
+            self.assertEqual(response.json(), {"status": "bound", "scope": "one", "record": "SITE-2",
+                "arguments": {"count": {"value": 7, "turn": 1}, "lane": {"value": "slate", "turn": 1}},
+                "contract_sha256": service_contract.digest,
+                "forecast": {"payload": payload, "context": {}, "schema_sha256": schema.digest}})
+            self.assertEqual(service_contract.tool_routes["visit"]["payload"], template)
+            backend.confirms_workflow_argument.assert_not_awaited()
+            for language, localized in (("ja", "SITE-1 は3人で、レーンはamberです。SITE-2は7人で、レーンはslateに確定。"),
+                                        ("ko", "SITE-1은 3명에 경로가 amber입니다. SITE-2는 7명, 경로는 slate로 확정.")):
+                request["messages"][0]["content"] = localized
+                response = await client.post(path, json={**request, "language": language}, headers=headers)
+                self.assertEqual(response.json()["forecast"]["payload"], payload)
+
+            request["messages"][0]["content"] = statement.replace("slate", "'slate'")
+            response = await client.post(path, json=request, headers=headers)
+            self.assertEqual(response.json()["forecast"]["payload"], payload)
+            backend.confirms_workflow_payload.return_value = False
+            response = await client.post(path, json=request, headers=headers)
+            self.assertEqual(response.json()["status"], "abstained")
+            self.assertNotIn("forecast", response.json())
+            self.assertEqual(journal.audit(), {"one": 0})
+
     async def test_workflow_argument_uses_the_registered_scope_and_executor_role(self):
         schema = ToolSchema({"type": "integer"})
         memory = SchemaRTM(FakeReader(), schema.digest, [schema.measure(1, context={})], scope="one",
