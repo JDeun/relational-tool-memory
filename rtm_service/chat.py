@@ -115,7 +115,7 @@ class LocalChat:
                 "model": self.model, "messages": [], "stream": False, "keep_alive": "2m",
                 "options": {"num_ctx": CONTEXT_TOKENS},
             })
-            if reply.get("model") != self.model or reply.get("done") is not True or not await self._is_loaded(client):
+            if reply["model"] != self.model or reply["done"] is not True or not await self._is_loaded(client):
                 raise ServiceError(503, "chat_not_ready", "The pinned conversation model is not resident.")
 
     async def complete(self, messages):

@@ -43,6 +43,26 @@ python -m rtm_service serve \
 
 읽기 계측은 스코프에서 선택적으로 허용합니다. 새 값을 실행 증거에 합치려면 발급한 계획을 제출해야 합니다. 도구 자격증명과 실제 실행은 운영자가 승인한 실행기가 관리합니다. [계측 선언과 요청 계약](schema-discovery.md#실행-중-읽기-계측-추가)
 
+## 선택형 대화 경로
+
+스키마 서비스에 `--chat-model`과 `--chat-digest`를 함께 지정하면 같은 호스트의 Ollama를 사용하는 `POST /v2/chat`을 엽니다. `--chat-port`는 기본값 11434인 루프백 포트를 바꿉니다. 운영자가 설치한 모델 이름과 전체 다이제스트를 확인합니다. 컨테이너에서 사용하려면 추론 서버가 RTM 서비스와 루프백을 공유하는 환경을 구성해야 합니다. 기존의 도구 예측은 이 설정과 별도로 동작합니다. [Ollama 대화 API](https://docs.ollama.com/api/chat) · [모델 다이제스트 확인](https://docs.ollama.com/api/tags)
+
+실행기 토큰으로 `POST /v2/chat/warmup`을 호출해 모델을 올리고, 읽기 토큰으로 `GET /v2/chat/ready`에서 준비 상태를 확인합니다. 모델이 아직 준비되지 않았거나 이미 내려갔으면 대화는 503을 반환합니다. `/readyz`는 도구 예측의 준비 상태를 반환합니다. [Ollama 모델 올리기](https://docs.ollama.com/faq#how-can-i-preload-a-model-into-ollama-to-get-faster-response-times)
+
+읽기 토큰으로 아래와 같이 보냅니다. `messages`는 사용자로 시작해 사용자로 끝나는 대화 기록입니다. 메시지는 최대 11개이며 전체 텍스트는 UTF-8 기준 3,000바이트로 제한합니다. 서비스는 대화 기록을 증거 원장에 저장하지 않습니다.
+
+```json
+{
+  "messages": [{"role": "user", "content": "이 요청에서 도구가 거부할 가능성이 얼마나 되나요?"}],
+  "tool_context": {
+    "scope": "count-preview",
+    "forecast": {"payload": 1, "context": {"limit": 2}, "schema_sha256": "<등록한 스키마 해시>"}
+  }
+}
+```
+
+`tool_context`를 넣으면 해당 예측의 확률을 대화 모델에 전달합니다. 릴리스 클라이언트가 도구 결과를 사용할 때는 응답의 별도 `forecast` 필드에 들어 있는 확률과 리비전을 읽습니다. 예측이 보류되면 답변 생성 전에 해당 상태를 반환합니다. 일반 대화 요청에는 `tool_context`를 생략합니다.
+
 ## 복구와 운영 기준
 
 SQLite 트랜잭션이 증거와 표시 리비전을 함께 커밋합니다. WAL 결함 수정이 적용된 것으로 확인되는 SQLite에서는 WAL을 사용하며, 다른 버전은 롤백 저널과 전체 동기화 모드를 사용합니다. 기존 선언·승인 입력·모델 가중치의 결합이 바뀌면 같은 저널로 시작할 수 없습니다. 선언 변경은 별도 데이터 경로에서 시험하고, 롤백할 때 기존 선언과 저널을 함께 사용합니다. [SQLite WAL 결함과 수정 버전](https://sqlite.org/wal.html#the_wal_reset_bug)
