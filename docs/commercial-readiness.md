@@ -154,6 +154,22 @@ Mac에서 고정 Gemma 모델로 공개 Belebele 문항 96개를 평가했습니
 
 부호나 소수점, 자릿수 구분자가 붙은 표현에서 정수의 일부를 잘라 초안으로 사용하지 않도록 확인합니다. 혼합 표기 16건을 보류하고 정상 정수 8건을 유지했습니다. 수정 뒤 다국어 HTTP 36건의 응답과 호출 여부도 모두 재현했습니다. [유니코드 경계 429](../research-history/workflow-numeric-boundary-autoresearch.md) · [제품 재검증](../research/results/rtm-autoresearch-426-unicode-replay.json)
 
+중첩된 요청을 받는 공급자에는 `scope`, `schema_sha256`, `payload`, `bindings`로 구성된 매핑을 등록할 수 있습니다. `schema_sha256`에는 해당 스코프의 등록 해시를 넣습니다. 스키마가 바뀌면 새 선언과 템플릿을 검토하고 해시를 갱신해야 서비스가 시작됩니다.
+
+```json
+{
+  "scope": "archive-preview",
+  "schema_sha256": "<registered sha256>",
+  "payload": {"review": {"quota": {"value": null}, "lane": {"value": null}}, "mode": "preview"},
+  "bindings": {
+    "approval copies": {"type": "integer", "path": ["review", "quota", "value"]},
+    "transfer lane": {"type": "enum", "path": ["review", "lane", "value"], "values": ["amber", "slate"]}
+  }
+}
+```
+
+각 경로는 서로 다른 `null` 자리표시자를 가리킵니다. 배열 위치는 `"0"`처럼 문자열로 지정합니다. 매핑 하나에 부호 없는 정수 필드 하나와 소문자 토큰 선택 필드 하나를 등록할 수 있습니다. 대상의 최신 명시 사용자 발언에는 등록된 입력값이 모두 있어야 합니다. 전체 초안이 공급자 선언에 적합하고 모델이 용도와 최신 값을 확인하면, `bound` 응답의 `arguments`에 필드별 값과 출처가, `forecast`에 완성된 요청이 들어갑니다. 실행기는 반환된 `scope`와 `forecast`를 조건부 실행에 전달합니다. [스키마 고정 요청 연구](../research-history/schema-pinned-workflow-payload-autoresearch.md)
+
 GB10에서 같은 초안 16건을 공급자에 재생했습니다. 기존 격자에서 보류한 MCP 경계 네 건은 승인된 입력점에 대한 실제 개입을 수행한 뒤 모두 맞혔습니다. 두 공급자의 정책이 예측 이후 바뀐 경우에는 이전 시도를 차단하고 재학습한 뒤 반전된 결과를 맞혔습니다. [조건부 호출과 새 원인 확인 427](../research/results/rtm-autoresearch-427.json)
 
 업무 입력 경로를 켠 상태에서 공개 다국어 독해 32건의 선택지는 직접 Gemma와 모두 일치했고, 정답은 29건이었습니다. 일반 대화 중 두 공급자의 호출과 원장 변경은 0건이었으며, 대화 백엔드 연결을 시험용으로 끊어도 두 도구의 예측이 유지됐습니다. [공개 다국어 독해와 격리 428](../research/results/rtm-autoresearch-428.json)

@@ -44,6 +44,10 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     if workflow_contract is not None and any(route["scope"] not in bound_scopes
                                              for route in workflow_contract.tool_routes.values()):
         raise ValueError("Workflow tool routes require approved policy-bound scopes.")
+    if workflow_contract is not None and any("schema_sha256" in route
+                                             and route["schema_sha256"] != cases[route["scope"]][0].digest
+                                             for route in workflow_contract.tool_routes.values()):
+        raise ValueError("A pinned workflow tool schema hash does not match its registered scope.")
     has_decimal_scope = any(schema.accepts_decimals for schema, _ in cases.values())
     counters, lock = Counter(), Lock()
     for name, (schema, memory) in cases.items():
@@ -233,10 +237,25 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         withheld = {"status": "abstained", "argument": None, "contract_sha256": workflow_contract.digest}
         if route is None:
             return JSONResponse(withheld)
+        name = route["scope"]
+        if "bindings" in route:
+            candidate = workflow.payload_candidate(record, route)
+            if candidate is None:
+                return JSONResponse(withheld)
+            payload, arguments = candidate
+            schema = cases[name][0]
+            try:
+                await run_in_threadpool(schema.measure, payload, context={})
+            except (ValidationError, DecimalMeasurementError):
+                return JSONResponse(withheld)
+            if not await chat_backend.confirms_workflow_payload(workflow, record, arguments):
+                return JSONResponse(withheld)
+            return JSONResponse({"status": "bound", "record": record, "scope": name, "arguments": arguments,
+                                 "forecast": {"payload": payload, "context": {}, "schema_sha256": schema.digest},
+                                 "contract_sha256": workflow_contract.digest})
         argument = workflow.integer_candidate(record)
         if argument is None or not await chat_backend.confirms_workflow_argument(workflow, record, route["field"], argument):
             return JSONResponse(withheld)
-        name = route["scope"]
         return JSONResponse({"status": "bound", "record": record, "scope": name, "field": route["field"],
                              "schema_sha256": cases[name][0].digest, "argument": argument,
                              "contract_sha256": workflow_contract.digest})
