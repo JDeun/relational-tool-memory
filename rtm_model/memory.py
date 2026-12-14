@@ -147,15 +147,17 @@ class RelationMemory(nn.Module):
         self.replace_observations(row for key, row in self._events.items() if key != identity)
         return self._revision
 
-    @torch.no_grad()
-    def predict(self, descriptors):
+    def scores(self, descriptors):
         descriptors = tuple(descriptors)
         for descriptor in descriptors:
             check_descriptor(descriptor)
-        if self._state_keys is None:
-            return [None] * len(descriptors)
         query = self.key.weight.new_tensor(descriptors).reshape(1, -1, FEATURES)
+        if self._state_keys is None:
+            return query[0], query.new_full((len(descriptors),), 0.5), query.new_zeros(len(descriptors), dtype=torch.bool)
         state = State(*(getattr(self, f"_state_{name}") for name in State._fields))
-        logits = self.read_state(state, query)[0]
-        supported = self.supported(state, query)[0].tolist()
-        return [p if ready else None for p, ready in zip(logits.sigmoid().tolist(), supported, strict=True)]
+        return query[0], self.read_state(state, query)[0].sigmoid(), self.supported(state, query)[0]
+
+    @torch.no_grad()
+    def predict(self, descriptors):
+        _, probabilities, supported = self.scores(descriptors)
+        return [p if ready else None for p, ready in zip(probabilities.tolist(), supported.tolist(), strict=True)]
