@@ -96,13 +96,13 @@ class DecimalScenario(Scenario):
                 "confirmed_interventions": intervention, "no_receipt_refused": no_receipt, "mismatched_reading_refused": mismatches}
 
 
-def main():
+def run_experiment(indices):
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
     args = parser.parse_args()
     started = monotonic()
-    cases = [DecimalScenario(index, typed) for index, typed in product((0, 1), (False, True))]
+    cases = [DecimalScenario(index, typed) for index, typed in product(indices, (False, True))]
     with TemporaryDirectory(prefix="rtm-decimal-epoch-") as root:
         args.directory = directory = Path(root)
         database = directory / "events.sqlite3"
@@ -131,13 +131,19 @@ def main():
                     assert case.held_predictions(source, reader, row["channels"]) == row["replicas"]
         audits = audit(database, args)
         assert audits == {case.scope: case.revision for case in cases}
+    return {"seconds": monotonic()-started, "audits": audits, "old_process_refused": True, "rows": rows,
+            "approved_customer_cases": 0}
+
+
+def main():
+    report = run_experiment((0, 1))
+    rows = report["rows"]
     typed = [row for row in rows if row["typed"]]
     passed = (sum(row["queries"] for row in typed) >= 16 and all(row["wrong"] == 0 and "quota" in row["channels"]
               and ((row["epoch"] == 1 and row["phase"] == "active" and row["confirmed_interventions"]
                     and row["correct"] / row["queries"] >= .75) if row["typed"]
                    else (row["epoch"] == 0 and row["phase"] == "measuring" and row["correct"] == 0)) for row in rows))
-    print(json.dumps({"run": 321, "decision": "keep" if passed else "discard", "seconds": monotonic()-started,
-                      "audits": audits, "old_process_refused": True, "rows": rows, "approved_customer_cases": 0}, indent=2))
+    print(json.dumps({"run": 321, "decision": "keep" if passed else "discard", **report}, indent=2))
 
 
 if __name__ == "__main__":
