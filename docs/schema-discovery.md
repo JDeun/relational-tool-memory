@@ -88,6 +88,8 @@ application = schema_app({"preview": (schema, memory)}, bearer_token_bytes)
 
 GB10에서 네 길이 중 하나만 다른 원문 쌍 32개로 실제 제약을 검증했습니다. 별도 시험에서는 한도와 스키마를 유지한 채 OpenAPI와 MCP의 길이 단위를 변경했습니다. 버전이 바뀐 동안 이전 판단에 근거한 실행 두 건을 공급자 시험 어댑터가 막았으며, 새 근거로 학습한 예측은 강제 종료 뒤 동일하게 복원됐습니다. [분리 비교 412](../research/results/rtm-autoresearch-412.json) · [정책 전환 413](../research/results/rtm-autoresearch-413.json)
 
+같은 입력 격자에서 계측과 개입을 각자 수행한 시험에서는 경계 허용을 가정한 직접 비교가 개입 한 번을 절약했습니다. 숨은 경계 규칙을 허용과 거절 양쪽으로 시험하자 이 대조는 거절 범위에서 42건을 틀렸습니다. RTM과 양쪽 경계를 열거한 직접 비교는 416건을 모두 맞혔으며 같은 개입을 선택했습니다. [동일 호출 예산 415](../research/results/rtm-autoresearch-415.json) · [경계 조건 416](../research/results/rtm-autoresearch-416.json)
+
 GB10에서 OpenAPI·SQLite와 MCP·JSON Schema의 네 제약을 검증했습니다. RTM은 처음 관측에 없던 한계를 읽고 실제 개입으로 길이 가설을 좁혔습니다. 도구마다 미사용 요청 24건씩 총 96건을 맞혔으며, 강제 재기동 뒤 192개 예측을 재현했습니다. [GB10 조건 발견과 복원](../research/results/rtm-autoresearch-411.json)
 
 ### 선택 필드의 생략과 null
