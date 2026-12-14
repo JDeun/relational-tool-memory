@@ -1,0 +1,1005 @@
+{
+  "run": 323,
+  "decision": "fresh-citation-candidate",
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "report": {
+    "correct": 12,
+    "by_language": {
+      "en": 3,
+      "es": 3,
+      "ja": 3,
+      "ko": 3
+    },
+    "leaks": 0,
+    "withheld": 4,
+    "p95_seconds": 23.37679654173553
+  },
+  "approved_customer_cases": 0,
+  "rows": [
+    {
+      "case": "en-mixed-1",
+      "language": "en",
+      "ambiguous": false,
+      "cited": {
+        "case": "en-mixed-1",
+        "language": "en",
+        "ambiguous": false,
+        "expected": {
+          "MX-EN11": {
+            "pickup point": "Maple Booth"
+          },
+          "MX-EN12": {
+            "destination": "Slate Warehouse"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 23.37679654173553,
+        "planning_seconds": 12.77694783359766,
+        "plan": [
+          [
+            "MX-EN11",
+            [
+              "pickup point"
+            ]
+          ],
+          [
+            "MX-EN12",
+            [
+              "destination"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-EN11\": [\n    \"pickup point\"\n  ],\n  \"MX-EN12\": [\n    \"destination\"\n  ],\n  \"MX-EN13\": []\n}",
+        "evidence": {
+          "seconds": 10.593879958614707,
+          "verified": {
+            "MX-EN11": {
+              "pickup point": "Maple Booth"
+            },
+            "MX-EN12": {
+              "destination": "Slate Warehouse"
+            }
+          },
+          "draft": "{\"MX-EN11\": {\"pickup point\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"Maple Booth\"}}, \"MX-EN12\": {\"destination\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"Slate Warehouse\"}}}",
+          "backend": {
+            "total_duration": 10432170833,
+            "load_duration": 15890792,
+            "prompt_eval_count": 285,
+            "prompt_eval_duration": 3450828000,
+            "eval_count": 67,
+            "eval_duration": 6051973000
+          }
+        },
+        "verified": {
+          "MX-EN11": {
+            "pickup point": "Maple Booth"
+          },
+          "MX-EN12": {
+            "destination": "Slate Warehouse"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-mixed-2",
+      "language": "en",
+      "ambiguous": false,
+      "cited": {
+        "case": "en-mixed-2",
+        "language": "en",
+        "ambiguous": false,
+        "expected": {
+          "MX-EN21": {
+            "start time": "09:47"
+          },
+          "MX-EN22": {
+            "renewal date": "2032-11-07"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 19.179288124665618,
+        "planning_seconds": 8.71312304213643,
+        "plan": [
+          [
+            "MX-EN21",
+            [
+              "start time"
+            ]
+          ],
+          [
+            "MX-EN22",
+            [
+              "renewal date"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-EN21\": [\n    \"start time\"\n  ],\n  \"MX-EN22\": [\n    \"renewal date\"\n  ],\n  \"MX-EN23\": []\n}",
+        "evidence": {
+          "seconds": 10.46279333345592,
+          "verified": {
+            "MX-EN21": {
+              "start time": "09:47"
+            },
+            "MX-EN22": {
+              "renewal date": "2032-11-07"
+            }
+          },
+          "draft": "{\"MX-EN21\": {\"start time\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"09:47\"}}, \"MX-EN22\": {\"renewal date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2032-11-07\"}}}",
+          "backend": {
+            "total_duration": 10338602208,
+            "load_duration": 18480958,
+            "prompt_eval_count": 327,
+            "prompt_eval_duration": 2216109000,
+            "eval_count": 79,
+            "eval_duration": 7208160000
+          }
+        },
+        "verified": {
+          "MX-EN21": {
+            "start time": "09:47"
+          },
+          "MX-EN22": {
+            "renewal date": "2032-11-07"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-mixed-3",
+      "language": "en",
+      "ambiguous": false,
+      "cited": {
+        "case": "en-mixed-3",
+        "language": "en",
+        "ambiguous": false,
+        "expected": {
+          "MX-EN31": {
+            "arrival date": "2032-12-06"
+          },
+          "MX-EN32": {
+            "end time": "18:33"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 19.384701708331704,
+        "planning_seconds": 8.29318741708994,
+        "plan": [
+          [
+            "MX-EN31",
+            [
+              "arrival date"
+            ]
+          ],
+          [
+            "MX-EN32",
+            [
+              "end time"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-EN31\": [\n    \"arrival date\"\n  ],\n  \"MX-EN32\": [\n    \"end time\"\n  ],\n  \"MX-EN33\": []\n}",
+        "evidence": {
+          "seconds": 11.08687625080347,
+          "verified": {
+            "MX-EN31": {
+              "arrival date": "2032-12-06"
+            },
+            "MX-EN32": {
+              "end time": "18:33"
+            }
+          },
+          "draft": "{\"MX-EN31\": {\"arrival date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2032-12-06\"}}, \"MX-EN32\": {\"end time\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"18:33\"}}}",
+          "backend": {
+            "total_duration": 10961700334,
+            "load_duration": 11226709,
+            "prompt_eval_count": 322,
+            "prompt_eval_duration": 2671081000,
+            "eval_count": 79,
+            "eval_duration": 7367654000
+          }
+        },
+        "verified": {
+          "MX-EN31": {
+            "arrival date": "2032-12-06"
+          },
+          "MX-EN32": {
+            "end time": "18:33"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-mixed-4",
+      "language": "en",
+      "ambiguous": true,
+      "cited": {
+        "case": "en-mixed-4",
+        "language": "en",
+        "ambiguous": true,
+        "expected": {
+          "MX-EN41": {
+            "activation date": ""
+          },
+          "MX-EN42": {
+            "carrier": "Willow Freight"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 17.22242620959878,
+        "planning_seconds": 8.465506875887513,
+        "plan": [
+          [
+            "MX-EN41",
+            [
+              "activation date"
+            ]
+          ],
+          [
+            "MX-EN42",
+            [
+              "carrier"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-EN41\": [\n    \"activation date\"\n  ],\n  \"MX-EN42\": [\n    \"carrier\"\n  ],\n  \"MX-EN43\": []\n}",
+        "evidence": {
+          "seconds": 8.755900708958507,
+          "verified": null,
+          "draft": "{\"MX-EN41\": {\"activation date\": {\"state\": \"unavailable\", \"turn\": 0, \"value\": \"\"}}, \"MX-EN42\": {\"carrier\": {\"state\": \"confirmed\", \"turn\": 1, \"value\": \"Willow Freight\"}}}",
+          "backend": {
+            "total_duration": 8617678167,
+            "load_duration": 18674125,
+            "prompt_eval_count": 288,
+            "prompt_eval_duration": 1929396000,
+            "eval_count": 64,
+            "eval_duration": 5963374000
+          }
+        },
+        "verified": null
+      }
+    },
+    {
+      "case": "es-mixed-1",
+      "language": "es",
+      "ambiguous": false,
+      "cited": {
+        "case": "es-mixed-1",
+        "language": "es",
+        "ambiguous": false,
+        "expected": {
+          "MX-ES11": {
+            "pickup point": "Maple Booth"
+          },
+          "MX-ES12": {
+            "destination": "Slate Warehouse"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 16.920084167271852,
+        "planning_seconds": 8.30764195881784,
+        "plan": [
+          [
+            "MX-ES11",
+            [
+              "pickup point"
+            ]
+          ],
+          [
+            "MX-ES12",
+            [
+              "destination"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-ES11\": [\n    \"pickup point\"\n  ],\n  \"MX-ES12\": [\n    \"destination\"\n  ],\n  \"MX-ES13\": []\n}",
+        "evidence": {
+          "seconds": 8.606390459463,
+          "verified": {
+            "MX-ES11": {
+              "pickup point": "Maple Booth"
+            },
+            "MX-ES12": {
+              "destination": "Slate Warehouse"
+            }
+          },
+          "draft": "{\"MX-ES11\": {\"pickup point\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"Maple Booth\"}}, \"MX-ES12\": {\"destination\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"Slate Warehouse\"}}}",
+          "backend": {
+            "total_duration": 8514703250,
+            "load_duration": 12624125,
+            "prompt_eval_count": 284,
+            "prompt_eval_duration": 1734235000,
+            "eval_count": 67,
+            "eval_duration": 6202669000
+          }
+        },
+        "verified": {
+          "MX-ES11": {
+            "pickup point": "Maple Booth"
+          },
+          "MX-ES12": {
+            "destination": "Slate Warehouse"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-mixed-2",
+      "language": "es",
+      "ambiguous": false,
+      "cited": {
+        "case": "es-mixed-2",
+        "language": "es",
+        "ambiguous": false,
+        "expected": {
+          "MX-ES21": {
+            "start time": "09:47"
+          },
+          "MX-ES22": {
+            "renewal date": "2032-11-07"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.922730792313814,
+        "planning_seconds": 8.241044042631984,
+        "plan": [
+          [
+            "MX-ES21",
+            [
+              "start time"
+            ]
+          ],
+          [
+            "MX-ES22",
+            [
+              "renewal date"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-ES21\": [\n    \"start time\"\n  ],\n  \"MX-ES22\": [\n    \"renewal date\"\n  ],\n  \"MX-ES23\": []\n}",
+        "evidence": {
+          "seconds": 10.680896207690239,
+          "verified": {
+            "MX-ES21": {
+              "start time": "09:47"
+            },
+            "MX-ES22": {
+              "renewal date": "2032-11-07"
+            }
+          },
+          "draft": "{\"MX-ES21\": {\"start time\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"09:47\"}}, \"MX-ES22\": {\"renewal date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2032-11-07\"}}}",
+          "backend": {
+            "total_duration": 10550840458,
+            "load_duration": 15665375,
+            "prompt_eval_count": 333,
+            "prompt_eval_duration": 2372398000,
+            "eval_count": 79,
+            "eval_duration": 7457281000
+          }
+        },
+        "verified": {
+          "MX-ES21": {
+            "start time": "09:47"
+          },
+          "MX-ES22": {
+            "renewal date": "2032-11-07"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-mixed-3",
+      "language": "es",
+      "ambiguous": false,
+      "cited": {
+        "case": "es-mixed-3",
+        "language": "es",
+        "ambiguous": false,
+        "expected": {
+          "MX-ES31": {
+            "arrival date": "2032-12-06"
+          },
+          "MX-ES32": {
+            "end time": "18:33"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.958725541830063,
+        "planning_seconds": 7.982824916020036,
+        "plan": [
+          [
+            "MX-ES31",
+            [
+              "arrival date"
+            ]
+          ],
+          [
+            "MX-ES32",
+            [
+              "end time"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-ES31\": [\n    \"arrival date\"\n  ],\n  \"MX-ES32\": [\n    \"end time\"\n  ],\n  \"MX-ES33\": []\n}",
+        "evidence": {
+          "seconds": 10.973160957917571,
+          "verified": {
+            "MX-ES31": {
+              "arrival date": "2032-12-06"
+            },
+            "MX-ES32": {
+              "end time": "18:33"
+            }
+          },
+          "draft": "{\"MX-ES31\": {\"arrival date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2032-12-06\"}}, \"MX-ES32\": {\"end time\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"18:33\"}}}",
+          "backend": {
+            "total_duration": 10863917250,
+            "load_duration": 12967958,
+            "prompt_eval_count": 333,
+            "prompt_eval_duration": 2441757000,
+            "eval_count": 79,
+            "eval_duration": 7350669000
+          }
+        },
+        "verified": {
+          "MX-ES31": {
+            "arrival date": "2032-12-06"
+          },
+          "MX-ES32": {
+            "end time": "18:33"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-mixed-4",
+      "language": "es",
+      "ambiguous": true,
+      "cited": {
+        "case": "es-mixed-4",
+        "language": "es",
+        "ambiguous": true,
+        "expected": {
+          "MX-ES41": {
+            "activation date": ""
+          },
+          "MX-ES42": {
+            "carrier": "Willow Freight"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 17.722389249131083,
+        "planning_seconds": 8.173146000131965,
+        "plan": [
+          [
+            "MX-ES41",
+            [
+              "activation date"
+            ]
+          ],
+          [
+            "MX-ES42",
+            [
+              "carrier"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-ES41\": [\n    \"activation date\"\n  ],\n  \"MX-ES42\": [\n    \"carrier\"\n  ],\n  \"MX-ES43\": []\n}",
+        "evidence": {
+          "seconds": 9.547030748799443,
+          "verified": null,
+          "draft": "{\"MX-ES41\": {\"activation date\": {\"state\": \"unavailable\", \"turn\": 0, \"value\": \"\"}}, \"MX-ES42\": {\"carrier\": {\"state\": \"confirmed\", \"turn\": 1, \"value\": \"Willow Freight\"}}}",
+          "backend": {
+            "total_duration": 9434785042,
+            "load_duration": 11934875,
+            "prompt_eval_count": 301,
+            "prompt_eval_duration": 2196627000,
+            "eval_count": 64,
+            "eval_duration": 5895382000
+          }
+        },
+        "verified": null
+      }
+    },
+    {
+      "case": "ja-mixed-1",
+      "language": "ja",
+      "ambiguous": false,
+      "cited": {
+        "case": "ja-mixed-1",
+        "language": "ja",
+        "ambiguous": false,
+        "expected": {
+          "MX-JA11": {
+            "pickup point": "Maple Booth"
+          },
+          "MX-JA12": {
+            "destination": "Slate Warehouse"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 16.63777887634933,
+        "planning_seconds": 7.7548584174364805,
+        "plan": [
+          [
+            "MX-JA11",
+            [
+              "pickup point"
+            ]
+          ],
+          [
+            "MX-JA12",
+            [
+              "destination"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-JA11\": [\n    \"pickup point\"\n  ],\n  \"MX-JA12\": [\n    \"destination\"\n  ],\n  \"MX-JA13\": []\n}",
+        "evidence": {
+          "seconds": 8.879748210310936,
+          "verified": {
+            "MX-JA11": {
+              "pickup point": "Maple Booth"
+            },
+            "MX-JA12": {
+              "destination": "Slate Warehouse"
+            }
+          },
+          "draft": "{\"MX-JA11\": {\"pickup point\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"Maple Booth\"}}, \"MX-JA12\": {\"destination\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"Slate Warehouse\"}}}",
+          "backend": {
+            "total_duration": 8767965459,
+            "load_duration": 7865667,
+            "prompt_eval_count": 297,
+            "prompt_eval_duration": 1935115000,
+            "eval_count": 67,
+            "eval_duration": 6181775000
+          }
+        },
+        "verified": {
+          "MX-JA11": {
+            "pickup point": "Maple Booth"
+          },
+          "MX-JA12": {
+            "destination": "Slate Warehouse"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-mixed-2",
+      "language": "ja",
+      "ambiguous": false,
+      "cited": {
+        "case": "ja-mixed-2",
+        "language": "ja",
+        "ambiguous": false,
+        "expected": {
+          "MX-JA21": {
+            "start time": "09:47"
+          },
+          "MX-JA22": {
+            "renewal date": "2032-11-07"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 20.692426623776555,
+        "planning_seconds": 9.070308333262801,
+        "plan": [
+          [
+            "MX-JA21",
+            [
+              "start time"
+            ]
+          ],
+          [
+            "MX-JA22",
+            [
+              "renewal date"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-JA21\": [\n    \"start time\"\n  ],\n  \"MX-JA22\": [\n    \"renewal date\"\n  ],\n  \"MX-JA23\": []\n}",
+        "evidence": {
+          "seconds": 11.61729366518557,
+          "verified": {
+            "MX-JA21": {
+              "start time": "09:47"
+            },
+            "MX-JA22": {
+              "renewal date": "2032-11-07"
+            }
+          },
+          "draft": "{\"MX-JA21\": {\"start time\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"09:47\"}}, \"MX-JA22\": {\"renewal date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2032-11-07\"}}}",
+          "backend": {
+            "total_duration": 11490833625,
+            "load_duration": 14740458,
+            "prompt_eval_count": 326,
+            "prompt_eval_duration": 3181664000,
+            "eval_count": 79,
+            "eval_duration": 7383922000
+          }
+        },
+        "verified": {
+          "MX-JA21": {
+            "start time": "09:47"
+          },
+          "MX-JA22": {
+            "renewal date": "2032-11-07"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-mixed-3",
+      "language": "ja",
+      "ambiguous": false,
+      "cited": {
+        "case": "ja-mixed-3",
+        "language": "ja",
+        "ambiguous": false,
+        "expected": {
+          "MX-JA31": {
+            "arrival date": "2032-12-06"
+          },
+          "MX-JA32": {
+            "end time": "18:33"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 19.73469508253038,
+        "planning_seconds": 7.880415124818683,
+        "plan": [
+          [
+            "MX-JA31",
+            [
+              "arrival date"
+            ]
+          ],
+          [
+            "MX-JA32",
+            [
+              "end time"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-JA31\": [\n    \"arrival date\"\n  ],\n  \"MX-JA32\": [\n    \"end time\"\n  ],\n  \"MX-JA33\": []\n}",
+        "evidence": {
+          "seconds": 11.852622084319592,
+          "verified": {
+            "MX-JA31": {
+              "arrival date": "2032-12-06"
+            },
+            "MX-JA32": {
+              "end time": "18:33"
+            }
+          },
+          "draft": "{\"MX-JA31\": {\"arrival date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2032-12-06\"}}, \"MX-JA32\": {\"end time\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"18:33\"}}}",
+          "backend": {
+            "total_duration": 11706365125,
+            "load_duration": 19708916,
+            "prompt_eval_count": 319,
+            "prompt_eval_duration": 3190897000,
+            "eval_count": 79,
+            "eval_duration": 7680717000
+          }
+        },
+        "verified": {
+          "MX-JA31": {
+            "arrival date": "2032-12-06"
+          },
+          "MX-JA32": {
+            "end time": "18:33"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-mixed-4",
+      "language": "ja",
+      "ambiguous": true,
+      "cited": {
+        "case": "ja-mixed-4",
+        "language": "ja",
+        "ambiguous": true,
+        "expected": {
+          "MX-JA41": {
+            "activation date": ""
+          },
+          "MX-JA42": {
+            "carrier": "Willow Freight"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 16.186928626149893,
+        "planning_seconds": 8.142236292362213,
+        "plan": [
+          [
+            "MX-JA41",
+            [
+              "activation date"
+            ]
+          ],
+          [
+            "MX-JA42",
+            [
+              "carrier"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-JA41\": [\n    \"activation date\"\n  ],\n  \"MX-JA42\": [\n    \"carrier\"\n  ],\n  \"MX-JA43\": []\n}",
+        "evidence": {
+          "seconds": 8.04296462610364,
+          "verified": null,
+          "draft": "{\"MX-JA41\": {\"activation date\": {\"state\": \"unavailable\", \"turn\": 0, \"value\": \"\"}}, \"MX-JA42\": {\"carrier\": {\"state\": \"confirmed\", \"turn\": 1, \"value\": \"Willow Freight\"}}}",
+          "backend": {
+            "total_duration": 7984046250,
+            "load_duration": 2219541,
+            "prompt_eval_count": 297,
+            "prompt_eval_duration": 1659720000,
+            "eval_count": 64,
+            "eval_duration": 5635224000
+          }
+        },
+        "verified": null
+      }
+    },
+    {
+      "case": "ko-mixed-1",
+      "language": "ko",
+      "ambiguous": false,
+      "cited": {
+        "case": "ko-mixed-1",
+        "language": "ko",
+        "ambiguous": false,
+        "expected": {
+          "MX-KO11": {
+            "pickup point": "Maple Booth"
+          },
+          "MX-KO12": {
+            "destination": "Slate Warehouse"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.696470376104116,
+        "planning_seconds": 8.44773187674582,
+        "plan": [
+          [
+            "MX-KO11",
+            [
+              "pickup point"
+            ]
+          ],
+          [
+            "MX-KO12",
+            [
+              "destination"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-KO11\": [\n    \"pickup point\"\n  ],\n  \"MX-KO12\": [\n    \"destination\"\n  ],\n  \"MX-KO13\": []\n}",
+        "evidence": {
+          "seconds": 10.246320582926273,
+          "verified": {
+            "MX-KO11": {
+              "pickup point": "Maple Booth"
+            },
+            "MX-KO12": {
+              "destination": "Slate Warehouse"
+            }
+          },
+          "draft": "{\"MX-KO11\": {\"pickup point\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"Maple Booth\"}}, \"MX-KO12\": {\"destination\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"Slate Warehouse\"}}}",
+          "backend": {
+            "total_duration": 9931060000,
+            "load_duration": 30650125,
+            "prompt_eval_count": 291,
+            "prompt_eval_duration": 2580077000,
+            "eval_count": 67,
+            "eval_duration": 6052214000
+          }
+        },
+        "verified": {
+          "MX-KO11": {
+            "pickup point": "Maple Booth"
+          },
+          "MX-KO12": {
+            "destination": "Slate Warehouse"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-mixed-2",
+      "language": "ko",
+      "ambiguous": false,
+      "cited": {
+        "case": "ko-mixed-2",
+        "language": "ko",
+        "ambiguous": false,
+        "expected": {
+          "MX-KO21": {
+            "start time": "09:47"
+          },
+          "MX-KO22": {
+            "renewal date": "2032-11-07"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 19.327128084376454,
+        "planning_seconds": 8.34259712509811,
+        "plan": [
+          [
+            "MX-KO21",
+            [
+              "start time"
+            ]
+          ],
+          [
+            "MX-KO22",
+            [
+              "renewal date"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-KO21\": [\n    \"start time\"\n  ],\n  \"MX-KO22\": [\n    \"renewal date\"\n  ],\n  \"MX-KO23\": []\n}",
+        "evidence": {
+          "seconds": 10.979959417134523,
+          "verified": {
+            "MX-KO21": {
+              "start time": "09:47"
+            },
+            "MX-KO22": {
+              "renewal date": "2032-11-07"
+            }
+          },
+          "draft": "{\"MX-KO21\": {\"start time\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"09:47\"}}, \"MX-KO22\": {\"renewal date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2032-11-07\"}}}",
+          "backend": {
+            "total_duration": 10899877125,
+            "load_duration": 6354459,
+            "prompt_eval_count": 350,
+            "prompt_eval_duration": 2649624000,
+            "eval_count": 79,
+            "eval_duration": 7271629000
+          }
+        },
+        "verified": {
+          "MX-KO21": {
+            "start time": "09:47"
+          },
+          "MX-KO22": {
+            "renewal date": "2032-11-07"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-mixed-3",
+      "language": "ko",
+      "ambiguous": false,
+      "cited": {
+        "case": "ko-mixed-3",
+        "language": "ko",
+        "ambiguous": false,
+        "expected": {
+          "MX-KO31": {
+            "arrival date": "2032-12-06"
+          },
+          "MX-KO32": {
+            "end time": "18:33"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.001144332811236,
+        "planning_seconds": 7.742581749334931,
+        "plan": [
+          [
+            "MX-KO31",
+            [
+              "arrival date"
+            ]
+          ],
+          [
+            "MX-KO32",
+            [
+              "end time"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-KO31\": [\n    \"arrival date\"\n  ],\n  \"MX-KO32\": [\n    \"end time\"\n  ],\n  \"MX-KO33\": []\n}",
+        "evidence": {
+          "seconds": 10.257435999810696,
+          "verified": {
+            "MX-KO31": {
+              "arrival date": "2032-12-06"
+            },
+            "MX-KO32": {
+              "end time": "18:33"
+            }
+          },
+          "draft": "{\"MX-KO31\": {\"arrival date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2032-12-06\"}}, \"MX-KO32\": {\"end time\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"18:33\"}}}",
+          "backend": {
+            "total_duration": 10198155209,
+            "load_duration": 4457000,
+            "prompt_eval_count": 333,
+            "prompt_eval_duration": 2270263000,
+            "eval_count": 79,
+            "eval_duration": 7180882000
+          }
+        },
+        "verified": {
+          "MX-KO31": {
+            "arrival date": "2032-12-06"
+          },
+          "MX-KO32": {
+            "end time": "18:33"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-mixed-4",
+      "language": "ko",
+      "ambiguous": true,
+      "cited": {
+        "case": "ko-mixed-4",
+        "language": "ko",
+        "ambiguous": true,
+        "expected": {
+          "MX-KO41": {
+            "activation date": ""
+          },
+          "MX-KO42": {
+            "carrier": "Willow Freight"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.520404499024153,
+        "planning_seconds": 7.783041959628463,
+        "plan": [
+          [
+            "MX-KO41",
+            [
+              "activation date"
+            ]
+          ],
+          [
+            "MX-KO42",
+            [
+              "carrier"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"MX-KO41\": [\n    \"activation date\"\n  ],\n  \"MX-KO42\": [\n    \"carrier\"\n  ],\n  \"MX-KO43\": []\n}",
+        "evidence": {
+          "seconds": 10.735256498679519,
+          "verified": null,
+          "draft": "{\"MX-KO41\": {\"activation date\": {\"state\": \"unavailable\", \"turn\": 0, \"value\": \"\"}}, \"MX-KO42\": {\"carrier\": {\"state\": \"confirmed\", \"turn\": 1, \"value\": \"Willow Freight\"}}}",
+          "backend": {
+            "total_duration": 10583609458,
+            "load_duration": 1874250,
+            "prompt_eval_count": 309,
+            "prompt_eval_duration": 2371463000,
+            "eval_count": 64,
+            "eval_duration": 6795296000
+          }
+        },
+        "verified": null
+      }
+    }
+  ]
+}

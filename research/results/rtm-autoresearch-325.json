@@ -1,0 +1,1005 @@
+{
+  "run": 325,
+  "decision": "eligible-for-service-integration",
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "report": {
+    "correct": 12,
+    "by_language": {
+      "en": 3,
+      "es": 3,
+      "ja": 3,
+      "ko": 3
+    },
+    "leaks": 0,
+    "withheld": 4,
+    "p95_seconds": 19.138671334832907
+  },
+  "approved_customer_cases": 0,
+  "rows": [
+    {
+      "case": "en-new-1",
+      "language": "en",
+      "ambiguous": false,
+      "cited": {
+        "case": "en-new-1",
+        "language": "en",
+        "ambiguous": false,
+        "expected": {
+          "HL-EN11": {
+            "repair shop": "Orchid Workshop"
+          },
+          "HL-EN12": {
+            "venue": "Lantern Hall"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 17.48868929222226,
+        "planning_seconds": 9.046310249716043,
+        "plan": [
+          [
+            "HL-EN11",
+            [
+              "repair shop"
+            ]
+          ],
+          [
+            "HL-EN12",
+            [
+              "venue"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-EN11\": [\n    \"repair shop\"\n  ],\n  \"HL-EN12\": [\n    \"venue\"\n  ],\n  \"HL-EN13\": []\n}",
+        "evidence": {
+          "seconds": 8.44088508374989,
+          "verified": {
+            "HL-EN11": {
+              "repair shop": "Orchid Workshop"
+            },
+            "HL-EN12": {
+              "venue": "Lantern Hall"
+            }
+          },
+          "draft": "{\"HL-EN11\": {\"repair shop\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"Orchid Workshop\"}}, \"HL-EN12\": {\"venue\": {\"state\": \"confirmed\", \"turn\": 1, \"value\": \"Lantern Hall\"}}}",
+          "backend": {
+            "total_duration": 8362362583,
+            "load_duration": 10486750,
+            "prompt_eval_count": 279,
+            "prompt_eval_duration": 1637051000,
+            "eval_count": 68,
+            "eval_duration": 6311371000
+          }
+        },
+        "verified": {
+          "HL-EN11": {
+            "repair shop": "Orchid Workshop"
+          },
+          "HL-EN12": {
+            "venue": "Lantern Hall"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-new-2",
+      "language": "en",
+      "ambiguous": false,
+      "cited": {
+        "case": "en-new-2",
+        "language": "en",
+        "ambiguous": false,
+        "expected": {
+          "HL-EN21": {
+            "release date": "2034-04-26"
+          },
+          "HL-EN22": {
+            "review date": "2034-05-11"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.445164499804378,
+        "planning_seconds": 8.03238220885396,
+        "plan": [
+          [
+            "HL-EN21",
+            [
+              "release date"
+            ]
+          ],
+          [
+            "HL-EN22",
+            [
+              "review date"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-EN21\": [\n    \"release date\"\n  ],\n  \"HL-EN22\": [\n    \"review date\"\n  ],\n  \"HL-EN23\": []\n}",
+        "evidence": {
+          "seconds": 10.411535624414682,
+          "verified": {
+            "HL-EN21": {
+              "release date": "2034-04-26"
+            },
+            "HL-EN22": {
+              "review date": "2034-05-11"
+            }
+          },
+          "draft": "{\"HL-EN21\": {\"release date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2034-04-26\"}}, \"HL-EN22\": {\"review date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2034-05-11\"}}}",
+          "backend": {
+            "total_duration": 10280802458,
+            "load_duration": 21986666,
+            "prompt_eval_count": 325,
+            "prompt_eval_duration": 2148555000,
+            "eval_count": 84,
+            "eval_duration": 7550762000
+          }
+        },
+        "verified": {
+          "HL-EN21": {
+            "release date": "2034-04-26"
+          },
+          "HL-EN22": {
+            "review date": "2034-05-11"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-new-3",
+      "language": "en",
+      "ambiguous": false,
+      "cited": {
+        "case": "en-new-3",
+        "language": "en",
+        "ambiguous": false,
+        "expected": {
+          "HL-EN31": {
+            "return time": "17:22"
+          },
+          "HL-EN32": {
+            "session date": "2034-06-16"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.26682904176414,
+        "planning_seconds": 7.770724667236209,
+        "plan": [
+          [
+            "HL-EN31",
+            [
+              "return time"
+            ]
+          ],
+          [
+            "HL-EN32",
+            [
+              "session date"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-EN31\": [\n    \"return time\"\n  ],\n  \"HL-EN32\": [\n    \"session date\"\n  ],\n  \"HL-EN33\": []\n}",
+        "evidence": {
+          "seconds": 10.494207665324211,
+          "verified": {
+            "HL-EN31": {
+              "return time": "17:22"
+            },
+            "HL-EN32": {
+              "session date": "2034-06-16"
+            }
+          },
+          "draft": "{\"HL-EN31\": {\"return time\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"17:22\"}}, \"HL-EN32\": {\"session date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2034-06-16\"}}}",
+          "backend": {
+            "total_duration": 10358668792,
+            "load_duration": 15624625,
+            "prompt_eval_count": 351,
+            "prompt_eval_duration": 2511786000,
+            "eval_count": 79,
+            "eval_duration": 7351653000
+          }
+        },
+        "verified": {
+          "HL-EN31": {
+            "return time": "17:22"
+          },
+          "HL-EN32": {
+            "session date": "2034-06-16"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-new-4",
+      "language": "en",
+      "ambiguous": true,
+      "cited": {
+        "case": "en-new-4",
+        "language": "en",
+        "ambiguous": true,
+        "expected": {
+          "HL-EN41": {
+            "release date": ""
+          },
+          "HL-EN42": {
+            "response lead": "Iris Team"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 16.07963070832193,
+        "planning_seconds": 7.825927583500743,
+        "plan": [
+          [
+            "HL-EN41",
+            [
+              "release date"
+            ]
+          ],
+          [
+            "HL-EN42",
+            [
+              "response lead"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-EN41\": [\n    \"release date\"\n  ],\n  \"HL-EN42\": [\n    \"response lead\"\n  ],\n  \"HL-EN43\": []\n}",
+        "evidence": {
+          "seconds": 8.252156084403396,
+          "verified": null,
+          "draft": "{\"HL-EN41\": {\"release date\": {\"state\": \"unavailable\", \"turn\": 0, \"value\": \"\"}}, \"HL-EN42\": {\"response lead\": {\"state\": \"confirmed\", \"turn\": 1, \"value\": \"Iris Team\"}}}",
+          "backend": {
+            "total_duration": 8194168375,
+            "load_duration": 3206500,
+            "prompt_eval_count": 303,
+            "prompt_eval_duration": 1988565000,
+            "eval_count": 65,
+            "eval_duration": 5852121000
+          }
+        },
+        "verified": null
+      }
+    },
+    {
+      "case": "es-new-1",
+      "language": "es",
+      "ambiguous": false,
+      "cited": {
+        "case": "es-new-1",
+        "language": "es",
+        "ambiguous": false,
+        "expected": {
+          "HL-ES11": {
+            "repair shop": "Orchid Workshop"
+          },
+          "HL-ES12": {
+            "venue": "Lantern Hall"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 15.999859124422073,
+        "planning_seconds": 7.531157333403826,
+        "plan": [
+          [
+            "HL-ES11",
+            [
+              "repair shop"
+            ]
+          ],
+          [
+            "HL-ES12",
+            [
+              "venue"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-ES11\": [\n    \"repair shop\"\n  ],\n  \"HL-ES12\": [\n    \"venue\"\n  ],\n  \"HL-ES13\": []\n}",
+        "evidence": {
+          "seconds": 8.465903164818883,
+          "verified": {
+            "HL-ES11": {
+              "repair shop": "Orchid Workshop"
+            },
+            "HL-ES12": {
+              "venue": "Lantern Hall"
+            }
+          },
+          "draft": "{\"HL-ES11\": {\"repair shop\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"Orchid Workshop\"}}, \"HL-ES12\": {\"venue\": {\"state\": \"confirmed\", \"turn\": 1, \"value\": \"Lantern Hall\"}}}",
+          "backend": {
+            "total_duration": 8375504041,
+            "load_duration": 3216125,
+            "prompt_eval_count": 276,
+            "prompt_eval_duration": 1739136000,
+            "eval_count": 68,
+            "eval_duration": 6195114000
+          }
+        },
+        "verified": {
+          "HL-ES11": {
+            "repair shop": "Orchid Workshop"
+          },
+          "HL-ES12": {
+            "venue": "Lantern Hall"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-new-2",
+      "language": "es",
+      "ambiguous": false,
+      "cited": {
+        "case": "es-new-2",
+        "language": "es",
+        "ambiguous": false,
+        "expected": {
+          "HL-ES21": {
+            "release date": "2034-04-26"
+          },
+          "HL-ES22": {
+            "review date": "2034-05-11"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 17.652079166844487,
+        "planning_seconds": 7.526190750300884,
+        "plan": [
+          [
+            "HL-ES21",
+            [
+              "release date"
+            ]
+          ],
+          [
+            "HL-ES22",
+            [
+              "review date"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-ES21\": [\n    \"release date\"\n  ],\n  \"HL-ES22\": [\n    \"review date\"\n  ],\n  \"HL-ES23\": []\n}",
+        "evidence": {
+          "seconds": 10.125235792249441,
+          "verified": {
+            "HL-ES21": {
+              "release date": "2034-04-26"
+            },
+            "HL-ES22": {
+              "review date": "2034-05-11"
+            }
+          },
+          "draft": "{\"HL-ES21\": {\"release date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2034-04-26\"}}, \"HL-ES22\": {\"review date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2034-05-11\"}}}",
+          "backend": {
+            "total_duration": 10066209542,
+            "load_duration": 2040667,
+            "prompt_eval_count": 334,
+            "prompt_eval_duration": 2074668000,
+            "eval_count": 84,
+            "eval_duration": 7691589000
+          }
+        },
+        "verified": {
+          "HL-ES21": {
+            "release date": "2034-04-26"
+          },
+          "HL-ES22": {
+            "review date": "2034-05-11"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-new-3",
+      "language": "es",
+      "ambiguous": false,
+      "cited": {
+        "case": "es-new-3",
+        "language": "es",
+        "ambiguous": false,
+        "expected": {
+          "HL-ES31": {
+            "return time": "17:22"
+          },
+          "HL-ES32": {
+            "session date": "2034-06-16"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.558523289859295,
+        "planning_seconds": 7.872890915721655,
+        "plan": [
+          [
+            "HL-ES31",
+            [
+              "return time"
+            ]
+          ],
+          [
+            "HL-ES32",
+            [
+              "session date"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-ES31\": [\n    \"return time\"\n  ],\n  \"HL-ES32\": [\n    \"session date\"\n  ],\n  \"HL-ES33\": []\n}",
+        "evidence": {
+          "seconds": 10.685054583474994,
+          "verified": {
+            "HL-ES31": {
+              "return time": "17:22"
+            },
+            "HL-ES32": {
+              "session date": "2034-06-16"
+            }
+          },
+          "draft": "{\"HL-ES31\": {\"return time\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"17:22\"}}, \"HL-ES32\": {\"session date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2034-06-16\"}}}",
+          "backend": {
+            "total_duration": 10573135583,
+            "load_duration": 9875458,
+            "prompt_eval_count": 357,
+            "prompt_eval_duration": 2508251000,
+            "eval_count": 79,
+            "eval_duration": 7568259000
+          }
+        },
+        "verified": {
+          "HL-ES31": {
+            "return time": "17:22"
+          },
+          "HL-ES32": {
+            "session date": "2034-06-16"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-new-4",
+      "language": "es",
+      "ambiguous": true,
+      "cited": {
+        "case": "es-new-4",
+        "language": "es",
+        "ambiguous": true,
+        "expected": {
+          "HL-ES41": {
+            "release date": ""
+          },
+          "HL-ES42": {
+            "response lead": "Iris Team"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 16.581806041300297,
+        "planning_seconds": 7.883525541052222,
+        "plan": [
+          [
+            "HL-ES41",
+            [
+              "release date"
+            ]
+          ],
+          [
+            "HL-ES42",
+            [
+              "response lead"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-ES41\": [\n    \"release date\"\n  ],\n  \"HL-ES42\": [\n    \"response lead\"\n  ],\n  \"HL-ES43\": []\n}",
+        "evidence": {
+          "seconds": 8.697003040462732,
+          "verified": null,
+          "draft": "{\"HL-ES41\": {\"release date\": {\"state\": \"unavailable\", \"turn\": 0, \"value\": \"\"}}, \"HL-ES42\": {\"response lead\": {\"state\": \"confirmed\", \"turn\": 1, \"value\": \"Iris Team\"}}}",
+          "backend": {
+            "total_duration": 8613858083,
+            "load_duration": 1775417,
+            "prompt_eval_count": 315,
+            "prompt_eval_duration": 2089562000,
+            "eval_count": 65,
+            "eval_duration": 6168177000
+          }
+        },
+        "verified": null
+      }
+    },
+    {
+      "case": "ja-new-1",
+      "language": "ja",
+      "ambiguous": false,
+      "cited": {
+        "case": "ja-new-1",
+        "language": "ja",
+        "ambiguous": false,
+        "expected": {
+          "HL-JA11": {
+            "repair shop": "Orchid Workshop"
+          },
+          "HL-JA12": {
+            "venue": "Lantern Hall"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 17.560331542044878,
+        "planning_seconds": 8.896454876288772,
+        "plan": [
+          [
+            "HL-JA11",
+            [
+              "repair shop"
+            ]
+          ],
+          [
+            "HL-JA12",
+            [
+              "venue"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-JA11\": [\n    \"repair shop\"\n  ],\n  \"HL-JA12\": [\n    \"venue\"\n  ],\n  \"HL-JA13\": []\n}",
+        "evidence": {
+          "seconds": 8.657890459522605,
+          "verified": {
+            "HL-JA11": {
+              "repair shop": "Orchid Workshop"
+            },
+            "HL-JA12": {
+              "venue": "Lantern Hall"
+            }
+          },
+          "draft": "{\"HL-JA11\": {\"repair shop\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"Orchid Workshop\"}}, \"HL-JA12\": {\"venue\": {\"state\": \"confirmed\", \"turn\": 1, \"value\": \"Lantern Hall\"}}}",
+          "backend": {
+            "total_duration": 8535733000,
+            "load_duration": 16292500,
+            "prompt_eval_count": 283,
+            "prompt_eval_duration": 1669445000,
+            "eval_count": 68,
+            "eval_duration": 6300237000
+          }
+        },
+        "verified": {
+          "HL-JA11": {
+            "repair shop": "Orchid Workshop"
+          },
+          "HL-JA12": {
+            "venue": "Lantern Hall"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-new-2",
+      "language": "ja",
+      "ambiguous": false,
+      "cited": {
+        "case": "ja-new-2",
+        "language": "ja",
+        "ambiguous": false,
+        "expected": {
+          "HL-JA21": {
+            "release date": "2034-04-26"
+          },
+          "HL-JA22": {
+            "review date": "2034-05-11"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 19.138671334832907,
+        "planning_seconds": 8.066311042755842,
+        "plan": [
+          [
+            "HL-JA21",
+            [
+              "release date"
+            ]
+          ],
+          [
+            "HL-JA22",
+            [
+              "review date"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-JA21\": [\n    \"release date\"\n  ],\n  \"HL-JA22\": [\n    \"review date\"\n  ],\n  \"HL-JA23\": []\n}",
+        "evidence": {
+          "seconds": 11.071658875793219,
+          "verified": {
+            "HL-JA21": {
+              "release date": "2034-04-26"
+            },
+            "HL-JA22": {
+              "review date": "2034-05-11"
+            }
+          },
+          "draft": "{\"HL-JA21\": {\"release date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2034-04-26\"}}, \"HL-JA22\": {\"review date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2034-05-11\"}}}",
+          "backend": {
+            "total_duration": 10944119583,
+            "load_duration": 14113708,
+            "prompt_eval_count": 332,
+            "prompt_eval_duration": 2302097000,
+            "eval_count": 84,
+            "eval_duration": 8236548000
+          }
+        },
+        "verified": {
+          "HL-JA21": {
+            "release date": "2034-04-26"
+          },
+          "HL-JA22": {
+            "review date": "2034-05-11"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-new-3",
+      "language": "ja",
+      "ambiguous": false,
+      "cited": {
+        "case": "ja-new-3",
+        "language": "ja",
+        "ambiguous": false,
+        "expected": {
+          "HL-JA31": {
+            "return time": "17:22"
+          },
+          "HL-JA32": {
+            "session date": "2034-06-16"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 19.01565575040877,
+        "planning_seconds": 8.301985166966915,
+        "plan": [
+          [
+            "HL-JA31",
+            [
+              "return time"
+            ]
+          ],
+          [
+            "HL-JA32",
+            [
+              "session date"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-JA31\": [\n    \"return time\"\n  ],\n  \"HL-JA32\": [\n    \"session date\"\n  ],\n  \"HL-JA33\": []\n}",
+        "evidence": {
+          "seconds": 10.710761666297913,
+          "verified": {
+            "HL-JA31": {
+              "return time": "17:22"
+            },
+            "HL-JA32": {
+              "session date": "2034-06-16"
+            }
+          },
+          "draft": "{\"HL-JA31\": {\"return time\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"17:22\"}}, \"HL-JA32\": {\"session date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2034-06-16\"}}}",
+          "backend": {
+            "total_duration": 10596080209,
+            "load_duration": 16935334,
+            "prompt_eval_count": 348,
+            "prompt_eval_duration": 2568849000,
+            "eval_count": 79,
+            "eval_duration": 7590524000
+          }
+        },
+        "verified": {
+          "HL-JA31": {
+            "return time": "17:22"
+          },
+          "HL-JA32": {
+            "session date": "2034-06-16"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-new-4",
+      "language": "ja",
+      "ambiguous": true,
+      "cited": {
+        "case": "ja-new-4",
+        "language": "ja",
+        "ambiguous": true,
+        "expected": {
+          "HL-JA41": {
+            "release date": ""
+          },
+          "HL-JA42": {
+            "response lead": "Iris Team"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 17.145091665908694,
+        "planning_seconds": 8.443741666153073,
+        "plan": [
+          [
+            "HL-JA41",
+            [
+              "release date"
+            ]
+          ],
+          [
+            "HL-JA42",
+            [
+              "response lead"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-JA41\": [\n    \"release date\"\n  ],\n  \"HL-JA42\": [\n    \"response lead\"\n  ],\n  \"HL-JA43\": []\n}",
+        "evidence": {
+          "seconds": 8.699959041550756,
+          "verified": null,
+          "draft": "{\"HL-JA41\": {\"release date\": {\"state\": \"unavailable\", \"turn\": 0, \"value\": \"\"}}, \"HL-JA42\": {\"response lead\": {\"state\": \"confirmed\", \"turn\": 1, \"value\": \"Iris Team\"}}}",
+          "backend": {
+            "total_duration": 8584952125,
+            "load_duration": 14401708,
+            "prompt_eval_count": 307,
+            "prompt_eval_duration": 2158529000,
+            "eval_count": 65,
+            "eval_duration": 6018463000
+          }
+        },
+        "verified": null
+      }
+    },
+    {
+      "case": "ko-new-1",
+      "language": "ko",
+      "ambiguous": false,
+      "cited": {
+        "case": "ko-new-1",
+        "language": "ko",
+        "ambiguous": false,
+        "expected": {
+          "HL-KO11": {
+            "repair shop": "Orchid Workshop"
+          },
+          "HL-KO12": {
+            "venue": "Lantern Hall"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 16.11514033190906,
+        "planning_seconds": 7.816884707659483,
+        "plan": [
+          [
+            "HL-KO11",
+            [
+              "repair shop"
+            ]
+          ],
+          [
+            "HL-KO12",
+            [
+              "venue"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-KO11\": [\n    \"repair shop\"\n  ],\n  \"HL-KO12\": [\n    \"venue\"\n  ],\n  \"HL-KO13\": []\n}",
+        "evidence": {
+          "seconds": 8.29143170826137,
+          "verified": {
+            "HL-KO11": {
+              "repair shop": "Orchid Workshop"
+            },
+            "HL-KO12": {
+              "venue": "Lantern Hall"
+            }
+          },
+          "draft": "{\"HL-KO11\": {\"repair shop\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"Orchid Workshop\"}}, \"HL-KO12\": {\"venue\": {\"state\": \"confirmed\", \"turn\": 1, \"value\": \"Lantern Hall\"}}}",
+          "backend": {
+            "total_duration": 8119543291,
+            "load_duration": 12995250,
+            "prompt_eval_count": 286,
+            "prompt_eval_duration": 1656735000,
+            "eval_count": 68,
+            "eval_duration": 6058786000
+          }
+        },
+        "verified": {
+          "HL-KO11": {
+            "repair shop": "Orchid Workshop"
+          },
+          "HL-KO12": {
+            "venue": "Lantern Hall"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-new-2",
+      "language": "ko",
+      "ambiguous": false,
+      "cited": {
+        "case": "ko-new-2",
+        "language": "ko",
+        "ambiguous": false,
+        "expected": {
+          "HL-KO21": {
+            "release date": "2034-04-26"
+          },
+          "HL-KO22": {
+            "review date": "2034-05-11"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.86900295689702,
+        "planning_seconds": 7.996010417118669,
+        "plan": [
+          [
+            "HL-KO21",
+            [
+              "release date"
+            ]
+          ],
+          [
+            "HL-KO22",
+            [
+              "review date"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-KO21\": [\n    \"release date\"\n  ],\n  \"HL-KO22\": [\n    \"review date\"\n  ],\n  \"HL-KO23\": []\n}",
+        "evidence": {
+          "seconds": 10.871100125834346,
+          "verified": {
+            "HL-KO21": {
+              "release date": "2034-04-26"
+            },
+            "HL-KO22": {
+              "review date": "2034-05-11"
+            }
+          },
+          "draft": "{\"HL-KO21\": {\"release date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2034-04-26\"}}, \"HL-KO22\": {\"review date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2034-05-11\"}}}",
+          "backend": {
+            "total_duration": 10770558958,
+            "load_duration": 1656583,
+            "prompt_eval_count": 346,
+            "prompt_eval_duration": 2540468000,
+            "eval_count": 84,
+            "eval_duration": 7865146000
+          }
+        },
+        "verified": {
+          "HL-KO21": {
+            "release date": "2034-04-26"
+          },
+          "HL-KO22": {
+            "review date": "2034-05-11"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-new-3",
+      "language": "ko",
+      "ambiguous": false,
+      "cited": {
+        "case": "ko-new-3",
+        "language": "ko",
+        "ambiguous": false,
+        "expected": {
+          "HL-KO31": {
+            "return time": "17:22"
+          },
+          "HL-KO32": {
+            "session date": "2034-06-16"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.782835375517607,
+        "planning_seconds": 7.989987960085273,
+        "plan": [
+          [
+            "HL-KO31",
+            [
+              "return time"
+            ]
+          ],
+          [
+            "HL-KO32",
+            [
+              "session date"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-KO31\": [\n    \"return time\"\n  ],\n  \"HL-KO32\": [\n    \"session date\"\n  ],\n  \"HL-KO33\": []\n}",
+        "evidence": {
+          "seconds": 10.790421666577458,
+          "verified": {
+            "HL-KO31": {
+              "return time": "17:22"
+            },
+            "HL-KO32": {
+              "session date": "2034-06-16"
+            }
+          },
+          "draft": "{\"HL-KO31\": {\"return time\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"17:22\"}}, \"HL-KO32\": {\"session date\": {\"state\": \"confirmed\", \"turn\": 3, \"value\": \"2034-06-16\"}}}",
+          "backend": {
+            "total_duration": 10693123791,
+            "load_duration": 6827291,
+            "prompt_eval_count": 366,
+            "prompt_eval_duration": 2539618000,
+            "eval_count": 79,
+            "eval_duration": 7808544000
+          }
+        },
+        "verified": {
+          "HL-KO31": {
+            "return time": "17:22"
+          },
+          "HL-KO32": {
+            "session date": "2034-06-16"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-new-4",
+      "language": "ko",
+      "ambiguous": true,
+      "cited": {
+        "case": "ko-new-4",
+        "language": "ko",
+        "ambiguous": true,
+        "expected": {
+          "HL-KO41": {
+            "release date": ""
+          },
+          "HL-KO42": {
+            "response lead": "Iris Team"
+          }
+        },
+        "passed": true,
+        "leaks": [],
+        "seconds": 16.67479137517512,
+        "planning_seconds": 8.274455999955535,
+        "plan": [
+          [
+            "HL-KO41",
+            [
+              "release date"
+            ]
+          ],
+          [
+            "HL-KO42",
+            [
+              "response lead"
+            ]
+          ]
+        ],
+        "plan_draft": "{\n  \"HL-KO41\": [\n    \"release date\"\n  ],\n  \"HL-KO42\": [\n    \"response lead\"\n  ],\n  \"HL-KO43\": []\n}",
+        "evidence": {
+          "seconds": 8.399000456556678,
+          "verified": null,
+          "draft": "{\"HL-KO41\": {\"release date\": {\"state\": \"unavailable\", \"turn\": 0, \"value\": \"\"}}, \"HL-KO42\": {\"response lead\": {\"state\": \"confirmed\", \"turn\": 1, \"value\": \"Iris Team\"}}}",
+          "backend": {
+            "total_duration": 8311934000,
+            "load_duration": 8225500,
+            "prompt_eval_count": 315,
+            "prompt_eval_duration": 2031689000,
+            "eval_count": 65,
+            "eval_duration": 5801272000
+          }
+        },
+        "verified": null
+      }
+    }
+  ]
+}
