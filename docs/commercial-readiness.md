@@ -182,6 +182,18 @@ python research/evaluations/rtm_field_readiness.py \
 
 통제 자료 144건에서 정상 3개 구간을 통과했습니다. 전체 집계에서는 기준을 통과한 중간 공백, 한 구간의 표본 부족, 국소 지연·오류·예측 열화는 시간 구간 기준으로 각각 걸러냈습니다. [시간 구간 사전 등록](../research-history/field-window-autoresearch.md) · [평가 269](../research/results/rtm-autoresearch-269.json)
 
+### 수집 대상 대조
+
+수집 원장에 기록되기 전에 누락된 시도까지 확인하려면, 승인된 요청을 전달하는 운영 경로에서 예측 호출 전에 대상 목록을 보존합니다. 목록 첫 줄에 `schema` 값 `rtm/field-cohort/1`과 내보내기 메타데이터의 `capture`, `release_commit`, `source_kind`, `reference_sha256`을 기록합니다. 이후 각 줄에 실제 요청과 동일한 `scope`, `event`와 등록 UTC 시각 `eligible_at`을 기록합니다.
+
+```sh
+python research/evaluations/rtm_field_cohort.py --cohort "$local_attempt_register" \
+  --traces "$paired_field_trace" --capture "$capture_manifest" \
+  --pseudonym-key "$local_pseudonym_key" > "$local_cohort_report"
+```
+
+결과는 미수집, 미등록 수집, 예측 뒤 등록을 집계합니다. 대조에 실패하면 종료 코드 2와 집계를 반환합니다. 원본 목록과 가명화 키는 승인된 현장에 보관합니다. 목록이 승인된 전체 대상과 일치하는지는 목록을 관리하는 운영자가 확인합니다. 통제 시험에서는 기존 평가 점수가 통과한 표본 누락과 같은 건수의 표본 교체를 모두 탐지했습니다. [분모 대조 277](../research/results/rtm-autoresearch-277.json)
+
 ### 독립 검토 기록을 붙인 현장 판정
 
 데이터 소유권자와 평가 검토자가 동일한 자료와 정책을 확인했다면 선택적으로 서명 영수증을 보관할 수 있습니다. 승인서의 `schema`는 `rtm/field-approval/1`이며, 수집 내보내기 메타데이터와 채점 정책 원본의 SHA-256을 `capture_sha256`과 `policy_sha256`에 기록합니다. `approved_at`과 `expires_at`의 UTC 시각을 함께 기록합니다. 각 검토자는 자신의 키로 해당 역할(`data-owner` 또는 `reviewer`)의 영수증을 발행합니다.
