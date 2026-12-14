@@ -103,7 +103,7 @@ class Discovery:
         self._forecast_compound = compound
         if bounded_forecast:
             self._bounds = {key: (values[0], values[-1]) for key, values in constants.items()}
-            self._categories = {key: frozenset(values) for key, values in constants.items() if categorical(key)}
+            self._levels = {key: frozenset(values) for key, values in constants.items()}
         for left in fields:
             for right in constants[left]:
                 if not categorical(left):
@@ -217,7 +217,7 @@ class Discovery:
         if self._forecast_atoms is None or self._bounds.keys() != point.keys():
             return None
         if any(type(value) is not int or not self._bounds[key][0] <= value <= self._bounds[key][1]
-               or (key in self._categories and value not in self._categories[key]) for key, value in point.items()):
+               or (categorical(key) and value not in self._levels[key]) for key, value in point.items()):
             return None
         positive, negative = self._outcome_masks()
         if (not positive or not negative or positive & negative
@@ -230,6 +230,13 @@ class Discovery:
         for mask, condition in self._forecast_atoms:
             joint = mask | query if condition.holds(point) else mask
             atoms.update((joint, joint ^ full))
+        for column, (field, levels) in enumerate(self._levels.items()):
+            value = point[field]
+            if value not in levels:
+                # The next observed threshold has the same grid mask and a true query bit.
+                # A threshold equal to the query adds the false bit possible within the gap.
+                mask = sum(1 << i for i, row in enumerate(self._rows) if row[column] < value)
+                atoms.update((mask, mask ^ full))
         # The extra bit prevents collapsing two expressions that only agree on the approved grid.
         candidates = atoms
         if self._forecast_compound:
