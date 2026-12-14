@@ -1,0 +1,36 @@
+{
+  "run": 304,
+  "decision": "keep",
+  "restore_seconds": 69.28857170790434,
+  "maximum_probability_difference": 1.2731774735597057e-06,
+  "forecast_cases": 24,
+  "audits": {
+    "older": {
+      "openapi": 7,
+      "mcp": 7
+    },
+    "newest": {
+      "openapi": 8,
+      "mcp": 7
+    },
+    "restored": {
+      "mcp": 7,
+      "openapi": 9
+    }
+  },
+  "transfer_sha256": {
+    "manifest.json": "78f32a4cc46f92dd76d219251f48478cf8710de6e81abd96bff46b93f6d536e6",
+    "older.sqlite3": "a5fbb1919ac07a1532c4a0aa58fbb27d7ab02b4e37269bc6cfa87a96f844d273",
+    "newest.sqlite3": "50ba231a08e79cad02b4bf4f68c621db8c33ba7d954d191f2e18a9836310173e"
+  },
+  "fresh_credentials": true,
+  "rejected_stale_revision": true,
+  "source_killed": true,
+  "approved_customer_cases": 0,
+  "source_commit": "ec1666b380f92938119d988893af07c3127220b0",
+  "source_platform": "NVIDIA GB10 Linux ARM64",
+  "standby_platform": "Apple macOS ARM64",
+  "inference": "Qwen CPU on both hosts",
+  "source_stage_sha256": "a34b28a8bb998456a3e8137be652819497a423a53cb2b9bd6b64cf78ac8fec2f",
+  "standby_stage_sha256": "ef463bd0c9e5e2b038676bb5e6da6d8c62cce894c66fc6951540ff9fa7532475"
+}
