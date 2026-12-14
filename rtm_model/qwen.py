@@ -37,13 +37,13 @@ class PersistentRTM(nn.Module):
         self.register_buffer("slopes", torch.tensor(runtime.slopes, dtype=torch.float64))
 
     @classmethod
-    def load(cls, checkpoint, memory_weights, *, scope):
+    def load(cls, checkpoint, memory_weights, *, scope, threads=4):
         memory_weights = Path(memory_weights)
         memory = RelationMemory().eval().requires_grad_(False)
         memory.load_state_dict(load_file(memory_weights), strict=True)
         with memory_weights.open("rb") as file:
             weights_digest = file_digest(file, "sha256").hexdigest()
-        return cls(QwenRuntime(Path(checkpoint)), memory, weights_digest, scope).eval()
+        return cls(QwenRuntime(Path(checkpoint), threads), memory, weights_digest, scope).eval()
 
     def observe(self, observation):
         with self._lock:

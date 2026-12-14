@@ -12,9 +12,10 @@ from .discovery import Discovery, Evidence
 
 
 class SchemaRTM(nn.Module):
-    def __init__(self, reader, schema_digest, points, *, compound=False):
+    def __init__(self, reader, schema_digest, points, *, compound=False, scope=None):
         super().__init__()
         self.reader = reader
+        self.scope = reader.scope if scope is None else scope
         self.schema_digest = schema_digest
         self.compound = compound
         self._points = tuple(dict(point) for point in points)
@@ -62,7 +63,7 @@ class SchemaRTM(nn.Module):
 
     def snapshot(self):
         with self._lock:
-            return {"schema": "rtm/discovered-scope/1", "scope": self.reader.scope, "schema_sha256": self.schema_digest,
+            return {"schema": "rtm/discovered-scope/1", "scope": self.scope, "schema_sha256": self.schema_digest,
                     "grid_sha256": self.grid_digest, "weights_sha256": self.reader.weights_digest,
                     "compound": self.compound,
                     "revision": self._discovery.revision,
@@ -87,6 +88,11 @@ class SchemaRTM(nn.Module):
         with self._lock:
             self._discovery = restored
             self._publish()
+
+    def replay(self, snapshot):
+        memory = SchemaRTM(self.reader, self.schema_digest, self._points, compound=self.compound, scope=self.scope)
+        memory.restore(snapshot)
+        return memory
 
     def forecast(self, points):
         with self._lock:

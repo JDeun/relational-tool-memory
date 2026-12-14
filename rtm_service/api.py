@@ -24,8 +24,9 @@ def failure(error):
 
 
 class Access:
-    def __init__(self, app, token, counters, lock):
+    def __init__(self, app, token, counters, lock, *, executor_token=None):
         self.app, self.token, self.counters, self.lock = app, token, counters, lock
+        self.executor_token = executor_token
 
     async def __call__(self, scope, receive, send):
         async def count(message):
@@ -38,7 +39,10 @@ class Access:
         if scope["type"] == "http" and scope["path"] not in ("/healthz", "/readyz"):
             credentials = [value for name, value in scope["headers"] if name == b"authorization"]
             scheme, _, value = credentials[0].partition(b" ") if len(credentials) == 1 else (b"", b"", b"")
-            if scheme.lower() != b"bearer" or not compare_digest(self.token, value):
+            expected = self.token
+            if self.executor_token is not None and scope["path"].endswith(("/probe", "/events")):
+                expected = self.executor_token
+            if scheme.lower() != b"bearer" or not compare_digest(expected, value):
                 response = JSONResponse({"error": "unauthorized"}, status_code=401, headers={"WWW-Authenticate": "Bearer"})
                 return await response(scope, receive, count)
         await self.app(scope, receive, count)

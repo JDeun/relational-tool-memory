@@ -8,7 +8,7 @@ from threading import Lock
 from jsonschema import ValidationError
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
-from starlette.responses import JSONResponse
+from starlette.responses import JSONResponse, PlainTextResponse
 from starlette.routing import Route
 
 from rtm_service.api import Access, body, failure
@@ -16,19 +16,27 @@ from rtm_service.ledger import ServiceError
 from rtm_service.memory import identifier, shape, require
 
 
-def schema_app(cases, token, *, prewarm=True):
+def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None):
     if not isinstance(token, bytes) or not re.fullmatch(rb"[A-Za-z0-9._~-]{32,256}", token):
         raise ValueError("Expected a 32 to 256 character service token.")
+    if journal is not None and (not isinstance(executor_token, bytes) or executor_token == token
+                                or not re.fullmatch(rb"[A-Za-z0-9._~-]{32,256}", executor_token)):
+        raise ValueError("Durable evidence requires a separate executor token.")
     cases = dict(cases)
+    counters, lock = Counter(), Lock()
     for name, (schema, memory) in cases.items():
         identifier(name)
         if schema.digest != memory.schema_digest:
             raise ValueError("The registered schema does not match the memory.")
 
-    async def forecast(request):
+    def scope(request):
         name = identifier(request.path_params["scope"])
         if name not in cases:
             raise ServiceError(404, "unknown_scope", "No matching schema memory.")
+        return name
+
+    async def forecast(request):
+        name = scope(request)
         schema, memory = cases[name]
         query = await body(request)
         shape(query, ("payload", "context", "schema_sha256"))
@@ -41,7 +49,10 @@ def schema_app(cases, token, *, prewarm=True):
                 point = schema.measure(query["payload"], context=query["context"])
             except ValidationError as exc:
                 raise ServiceError(422, "schema_violation", "Tool arguments did not match the registered declaration.") from exc
-            revision, probability = memory.forecast_measurement(point)
+            if journal is None:
+                revision, probability = memory.forecast_measurement(point)
+            else:
+                revision, probability = journal.forecast(name, point)
             if probability is None:
                 return {"status": "abstained", "revision": revision}
             return {"status": "predicted", "revision": revision, "probability": probability}
@@ -51,6 +62,28 @@ def schema_app(cases, token, *, prewarm=True):
     async def error(_, exception):
         return failure(exception)
 
+    async def health(_request):
+        return JSONResponse({"status": "ok"})
+
+    def ready_state(_request):
+        value = journal is None or journal.ledger.ready()
+        return JSONResponse({"ready": value}, status_code=200 if value else 503)
+
+    def metrics(_request):
+        with lock:
+            samples = sorted(counters.items())
+        values = [f'rtm_http_responses_total{{status="{status}"}} {count}' for status, count in samples]
+        return PlainTextResponse("\n".join(["# TYPE rtm_http_responses_total counter", *values, ""]),
+                                 media_type="text/plain; version=0.0.4")
+
+    def probe(request):
+        return JSONResponse(journal.plan(scope(request)))
+
+    async def events(request):
+        name, event = scope(request), await body(request)
+        revision, committed = await run_in_threadpool(journal.append, name, event)
+        return JSONResponse({"revision": revision, "replayed": not committed}, status_code=201 if committed else 200)
+
     @asynccontextmanager
     async def ready(_app):
         if prewarm:
@@ -58,6 +91,10 @@ def schema_app(cases, token, *, prewarm=True):
                 await run_in_threadpool(memory.prewarm)
         yield
 
-    app = Starlette(routes=[Route("/v2/schema-memories/{scope}/forecast", forecast, methods=["POST"])],
-                    exception_handlers={ServiceError: error}, lifespan=ready)
-    return Access(app, token, Counter(), Lock())
+    prefix = "/v2/schema-memories/{scope}"
+    routes = [Route("/healthz", health), Route("/readyz", ready_state), Route("/metrics", metrics),
+              Route(prefix + "/forecast", forecast, methods=["POST"])]
+    if journal is not None:
+        routes.extend((Route(prefix + "/probe", probe), Route(prefix + "/events", events, methods=["POST"])))
+    app = Starlette(routes=routes, exception_handlers={ServiceError: error}, lifespan=ready)
+    return Access(app, token, counters, lock, executor_token=executor_token)
