@@ -54,7 +54,7 @@ def choose(rows, channels):
     return next(iter(candidates)) if len(candidates) == 1 else None
 
 
-def trial(transport, *, mode, relabel):
+def trial(transport, *, mode, relabel, target_axis):
     _, execute, acquire, nesting = transport
     channels = {"sensor-1": "policy", "sensor-2": "layout"}
     if relabel:
@@ -62,7 +62,7 @@ def trial(transport, *, mode, relabel):
     channel_ids = set(channels)
     measured = {channel: acquire(name) for channel, name in channels.items()}
     profiles = [name for name, axes in PROFILES.items() if mode != "correlated" or axes[0] == axes[1]]
-    target = 2 if mode == "mixed" else int(relabel)
+    target = 2 if mode == "mixed" else target_axis
 
     def physical(profile, override):
         body = {"profile": profile, "kind": target, "bad": 1, "override": override, "batch": 0}
@@ -85,7 +85,7 @@ def trial(transport, *, mode, relabel):
     assert choose(removed, channel_ids) is None
     restored = json.loads(json.dumps(rows))
     assert choose(restored, channel_ids) == selected
-    return {"mode": mode, "relabel": relabel, "selected": selected, "expected": expected,
+    return {"mode": mode, "relabel": relabel, "targetAxis": target_axis, "selected": selected, "expected": expected,
             "interventions": len(profiles), "measurements": len(channels)}
 
 
@@ -96,8 +96,9 @@ def main():
             db.execute("CREATE TABLE profile(name TEXT PRIMARY KEY, strict INTEGER, theme INTEGER)")
             db.executemany("INSERT INTO profile VALUES (?, ?, ?)", [(name, *values) for name, values in PROFILES.items()])
         with http_tool(database, preview=http_result) as http, mcp_tool(database, entrypoint=__file__) as mcp:
-            rows = {protocol: [trial(tool, mode=mode, relabel=relabel)
-                               for mode, relabel in product(("orthogonal", "correlated", "mixed"), (False, True))]
+            rows = {protocol: [trial(tool, mode=mode, relabel=relabel, target_axis=axis)
+                               for mode, relabel in product(("orthogonal", "correlated", "mixed"), (False, True))
+                               for axis in ((0,) if mode == "mixed" else (0, 1))]
                     for protocol, tool in (("openapi", http), ("mcp", mcp))}
     print(json.dumps({"run": 356, "decision": "keep", "transports": rows,
                       "actualInterventions": sum(row["interventions"] for values in rows.values() for row in values),
