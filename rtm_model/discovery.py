@@ -1,7 +1,7 @@
 """Induce scoped comparisons and verify them with approved tool experiments."""
 
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import chain, combinations
 from operator import and_, eq, lt, or_, xor
 
 
@@ -84,7 +84,7 @@ class Evidence:
 class Discovery:
     """One finite, authorized experiment grid. The supported grammar is numeric comparison."""
 
-    def __init__(self, points, *, relational=True, compound=False, read_only=()):
+    def __init__(self, points, *, relational=True, compound=False, read_only=(), bounded_forecast=False):
         points = tuple(dict(point) for point in points)
         if not 1 <= len(points) <= 128:
             raise ValueError("Expected at most 128 approved points.")
@@ -99,6 +99,11 @@ class Discovery:
         self._grid_mask = (1 << len(points)) - 1
         self._hypotheses = {0: [None], self._grid_mask: [None]}
         constants = {key: sorted({point[key] for point in points}) for key in fields}
+        self._forecast_atoms = [] if bounded_forecast else None
+        self._forecast_compound = compound
+        if bounded_forecast:
+            self._bounds = {key: (values[0], values[-1]) for key, values in constants.items()}
+            self._categories = {key: frozenset(values) for key, values in constants.items() if categorical(key)}
         for left in fields:
             for right in constants[left]:
                 if not categorical(left):
@@ -124,6 +129,8 @@ class Discovery:
 
     def _add(self, condition, points):
         mask = sum(1 << i for i, point in enumerate(points) if condition.holds(point))
+        if self._forecast_atoms is not None:
+            self._forecast_atoms.append((mask, condition))
         if mask in (0, self._grid_mask):
             return
         self._hypotheses.setdefault(mask, []).append(condition)
@@ -161,13 +168,17 @@ class Discovery:
         del self._events[identity]
         self.revision += 1
 
-    def survivors(self):
+    def _outcome_masks(self):
         positive = negative = 0
         for row in self._events.values():
             if row.rejected:
                 positive |= 1 << row.point
             else:
                 negative |= 1 << row.point
+        return positive, negative
+
+    def survivors(self):
+        positive, negative = self._outcome_masks()
         if positive & negative:
             return ()
         return tuple(mask for mask in self._hypotheses if mask & positive == positive and not mask & negative)
@@ -201,6 +212,38 @@ class Discovery:
             return None
         survivors = self.survivors()
         return self._agreed(survivors, point)
+
+    def forecast_new(self, point):
+        if self._forecast_atoms is None or self._bounds.keys() != point.keys():
+            return None
+        if any(type(value) is not int or not self._bounds[key][0] <= value <= self._bounds[key][1]
+               or (key in self._categories and value not in self._categories[key]) for key, value in point.items()):
+            return None
+        positive, negative = self._outcome_masks()
+        if (not positive or not negative or positive & negative
+                or not any(row.kind == "intervention" for row in self._events.values())):
+            return None
+
+        query = self._grid_mask+1
+        full = self._grid_mask | query
+        atoms = {0, full}
+        for mask, condition in self._forecast_atoms:
+            joint = mask | query if condition.holds(point) else mask
+            atoms.update((joint, joint ^ full))
+        # The extra bit prevents collapsing two expressions that only agree on the approved grid.
+        candidates = atoms
+        if self._forecast_compound:
+            candidates = chain(atoms, (apply(first, second) for first, second in combinations(atoms, 2)
+                                      for apply in CONNECTIVES.values()))
+        agreed = None
+        for mask in candidates:
+            if mask & positive != positive or mask & negative:
+                continue
+            value = int(bool(mask & query))
+            if agreed is not None and value != agreed:
+                return None
+            agreed = value
+        return agreed
 
     @staticmethod
     def _agreed(survivors, point):

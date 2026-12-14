@@ -22,6 +22,60 @@ class Reader(nn.Module):
 
 
 class SchemaDiscoveryContract(unittest.TestCase):
+    def test_bounded_forecast_replays_and_requires_an_approved_intervention(self):
+        omitted = ((3, 1), (1, 3))
+        grid = [{"size": size, "quota": quota} for size in range(4) for quota in range(4)
+                if (size, quota) not in omitted]
+        memory = SchemaRTM(Reader(), "bounded", grid, bounded_forecast=True)
+        unconfigured = SchemaRTM(Reader(), "bounded", grid)
+
+        def label(index):
+            return int(grid[index]["size"] > grid[index]["quota"])
+
+        for i, point in enumerate(grid):
+            if point["quota"] == 2 and point["size"] != 2:
+                memory.observe(f"observed-{i}", i, label(i))
+        new = {"size": 3, "quota": 1}
+        self.assertIsNone(memory.forecast_measurement(new)[1])
+        while check := memory.plan():
+            memory.record(f"probe-{check.point}", check, label(check.point))
+        prediction = memory.forecast_measurement(new)
+        self.assertEqual(prediction[1], 0.9)
+        self.assertEqual(memory.forecast_measurement({"size": 1, "quota": 3})[1], 0.1)
+        self.assertIsNone(memory.forecast_measurement({"size": 4, "quota": 1})[1])
+        self.assertIsNone(memory.forecast_measurement({**new, "unexpected": 0})[1])
+        self.assertIsNone(unconfigured.forecast_measurement(new)[1])
+        self.assertEqual(memory.replay(memory.snapshot()).forecast_measurement(new), prediction)
+        with self.assertRaises(ValueError):
+            unconfigured.restore(memory.snapshot())
+        previous = memory.snapshot()["evidence"][0][1]
+        memory.observe("contradiction", previous["point"], 1-previous["rejected"])
+        self.assertIsNone(memory.forecast_measurement(new)[1])
+        memory.retract("contradiction")
+        self.assertEqual(memory.forecast_measurement(new)[1], prediction[1])
+
+    def test_bounded_forecast_retains_aliases_that_diverge_beyond_grid(self):
+        grid = [{"size": size, "quota": quota, "proxy": quota} for size in range(4) for quota in range(4)]
+        study = Discovery(grid, bounded_forecast=True)
+        for i, point in enumerate(grid):
+            if point["quota"] == 2 and point["size"] != 2:
+                study.observe(f"seed-{i}", Evidence(i, int(point["size"] > point["quota"])))
+        check = study.plan()
+        self.assertIsNotNone(check)
+        study.record("boundary", check, int(grid[check.point]["size"] > grid[check.point]["quota"]))
+        self.assertIsNone(study.forecast_new({"size": 2, "quota": 1, "proxy": 3}))
+
+    def test_bounded_compound_retains_an_atom_that_is_constant_on_approved_rows(self):
+        grid = [{"x": a, "y": a, "z": z} for a in range(4) for z in range(4)]
+        study = Discovery(grid, bounded_forecast=True, compound=True)
+        for i, point in enumerate(grid):
+            if point["x"] == 2 and point["z"] != 2:
+                study.observe(f"seed-{i}", Evidence(i, int(point["z"] >= 2)))
+        while check := study.plan():
+            study.record(f"probe-{check.point}", check, int(grid[check.point]["z"] >= 2))
+        self.assertTrue(any(event.kind == "intervention" for _, event in study.evidence))
+        self.assertIsNone(study.forecast_new({"x": 1, "y": 3, "z": 0}))
+
     def test_forecast_rejects_ambiguous_evidence_and_preserves_recovery(self):
         memory = SchemaRTM(Reader(), "digest-a", POINTS)
         self.assertEqual(memory.forecast([0, -1]), (0, [None, None]))
