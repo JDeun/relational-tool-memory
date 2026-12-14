@@ -73,7 +73,8 @@ def forecast_snapshot(writer, scope):
 
 def run(checkpoint, weights, dataset):
     datasets = sample(dataset)
-    with TemporaryDirectory(prefix="rtm-workflow-general-") as temp, backend_relay() as (port, offline), +            openapi(True) as http, mcp(True) as parcel:
+    with (TemporaryDirectory(prefix="rtm-workflow-general-") as temp,
+          backend_relay() as (port, offline), openapi(True) as http, mcp(True) as parcel):
         root = Path(temp)
         arms = (Arm("openapi", http, bound=True), Arm("mcp", parcel, bound=True))
         scope_file = root / "scopes.json"
