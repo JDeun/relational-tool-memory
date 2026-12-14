@@ -27,24 +27,29 @@ def measure_load(arms, samples, duration):
     deadline = monotonic() + duration
 
     def read(arm, query, expected):
-        elapsed, fallback, abstained = [], 0, 0
+        elapsed, fallback, abstained, revision_races = [], 0, 0, 0
         waits.wait()
-        path = f"{API}/{arm.name}/forecast"
+        base = f"{API}/{arm.name}"
         while monotonic() < deadline:
             started = perf_counter()
-            status, result = arm.reads.request("POST", path, query)
+            status, receipt = arm.writes.request("POST", f"{base}/instrument-receipt", query)
+            assert status == 200, (status, receipt)
+            status, result = arm.reads.request("POST", f"{base}/forecast", {**query, "instrument_receipt": receipt})
             elapsed.append((perf_counter() - started) * 1000)
             assert status == 200, (status, result)
             if arm is http:
                 revision = result.pop("revision")
-                assert initial <= revision, result
-                expected_at_revision = withdrawn if (revision - initial) % 2 else expected
+                assert initial <= receipt["revision"] <= revision, (receipt, result, revision)
+                raced = receipt["revision"] != revision
+                revision_races += raced
+                expected_at_revision = withdrawn if raced or (revision - initial) % 2 else expected
                 assert result == expected_at_revision, (revision, result, expected_at_revision)
             else:
+                assert receipt["revision"] == expected["revision"], receipt
                 assert result == expected, (result, expected)
             fallback += result["status"] == "tentative"
             abstained += result["status"] == "abstained"
-        return elapsed, fallback, abstained
+        return elapsed, fallback, abstained, revision_races
 
     def rotate():
         cycles = 0
@@ -64,14 +69,15 @@ def measure_load(arms, samples, duration):
         cycles = pool.submit(rotate)
         reports = [result.result() for result in reads]
         restored = cycles.result()
-    milliseconds = sorted(ms for elapsed, _, _ in reports for ms in elapsed)
+    milliseconds = sorted(ms for elapsed, *_ in reports for ms in elapsed)
     p95, p99 = (milliseconds[ceil(len(milliseconds) * p) - 1] for p in (.95, .99))
     assert restored >= 20 and p95 <= 40 and p99 <= 80, (restored, p95, p99)
-    assert all(attempts and filled > 0 for attempts, filled, _ in reports)
-    assert all(abstained > 0 for _, _, abstained in reports[:3])
-    assert all(abstained == 0 for _, _, abstained in reports[3:])
+    assert all(attempts and filled > 0 for attempts, filled, *_ in reports)
+    assert all(abstained > 0 for _, _, abstained, _ in reports[:3])
+    assert all(abstained == 0 for _, _, abstained, _ in reports[3:])
     return {"requests": len(milliseconds), "p95Ms": p95, "p99Ms": p99, "withdrawRestoreCycles": restored,
             "tentativeResponses": sum(row[1] for row in reports), "abstentions": sum(row[2] for row in reports),
+            "revisionRacesAbstained": sum(row[3] for row in reports), "timedFreshReceiptAndForecast": True,
             "crossScopeErrors": 0, "httpErrors": 0}
 
 
@@ -121,7 +127,13 @@ def exercise(root, checkpoint, weights, duration, *, held):
                         preserved += 1
                         rollback_samples.setdefault(name, index)
                         continue
-                    assert result == expected and expected["status"] == "tentative", (name, index, result, expected)
+                    assert result == baseline
+                    query = arm.query(index)
+                    status, receipt = arm.request("POST", "instrument-receipt", query)
+                    assert status == 200 and receipt["revision"] == arm.revision
+                    status, result = arm.request("POST", "forecast", {**query, "instrument_receipt": receipt}, reader=True)
+                    assert status == 200 and result == expected and expected["status"] == "tentative", (
+                        name, index, result, expected)
                     truth = arm.execute(arm.payloads[index])
                     assert int(result["probability"] >= .5) == truth, (truth, result)
                     if name == "pilot-http":
@@ -131,6 +143,7 @@ def exercise(root, checkpoint, weights, duration, *, held):
                     fills += 1
                 sample = next(iter(baselines[name]))
                 assert arm.request("POST", "hypothesis-forecast", arm.query(sample), reader=True)[0] == 401
+                assert arm.request("POST", "instrument-receipt", arm.query(sample), reader=True)[0] == 401
                 assert arm.request("GET", "probe", reader=True)[0] == 401
                 assert arm.request("POST", "events", {}, reader=True)[0] == 401
                 if name != "disabled":
@@ -156,6 +169,6 @@ if __name__ == "__main__":
     parser.add_argument("--control", action="store_true", help="Run the previously qualified load-control scopes")
     args = parser.parse_args()
     with TemporaryDirectory(prefix="rtm-pilot-364-") as directory:
-        overall = {"run": 364, **exercise(Path(directory), args.checkpoint, args.weights, args.duration,
+        overall = {"run": 368, **exercise(Path(directory), args.checkpoint, args.weights, args.duration,
                                           held=not args.control)}
     print(json.dumps(overall, indent=2))
