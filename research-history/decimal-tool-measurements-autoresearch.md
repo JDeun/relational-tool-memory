@@ -118,3 +118,7 @@ docker build --label "org.opencontainers.image.revision=$release" --tag rtm:type
 PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/rtm_typed_instrument_container.py \
   --checkpoint "$rtm_checkpoint" --image rtm:typed-instruments --release-commit "$release"
 ```
+
+## 실행 326 · 승인 계측의 철회와 재획득 중 동시 예측
+
+324의 동일 ARM64 이미지와 OpenAPI·MCP 스코프를 사용한다. 각 도구에 실제 개입을 기록한 뒤 12개 작업자가 120초 동안 초당 48번 보류 조합을 읽는다. OpenAPI에서 단위 지정 한계 계측을 열 번 철회하고 실제 읽기값으로 다시 연결한다. 예측의 리비전에 따라 정상 예측이나 보류를 기대하고, 변경하지 않는 MCP의 결과도 같은 방법으로 확인한다. 5,000회 이상 요청과 독립 범위의 정상 예측 2,000회 이상, 철회한 10개 리비전 모두의 보류 확인, 결과·리비전 오류 0건, p95 100ms·p99 250ms 이내, 강제 종료 뒤 90초 안에 복구와 두 원장 감사를 기준으로 둔다. 부하의 반복 요청을 별개의 도구 사례나 고객 표본으로 계산하지 않는다.
