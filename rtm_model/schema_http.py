@@ -91,6 +91,12 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         value = await chat_backend.ready()
         return JSONResponse({"ready": value}, status_code=200 if value else 503)
 
+    async def verified_summary(request):
+        query = await body(request)
+        shape(query, ("messages",))
+        answer = await chat_backend.verified_summary(history(query["messages"]))
+        return JSONResponse({**answer, "forecast": None})
+
     async def chat_warmup(_request):
         await chat_backend.warmup()
         return JSONResponse({"ready": True})
@@ -141,6 +147,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
                        Route(prefix + "/events", events, methods=["POST"])))
     if chat_backend is not None:
         routes.extend((Route("/v2/chat", chat, methods=["POST"]), Route("/v2/chat/ready", chat_ready),
+                       Route("/v2/chat/verified-summary", verified_summary, methods=["POST"]),
                        Route("/v2/chat/warmup", chat_warmup, methods=["POST"])))
     app = Starlette(routes=routes, exception_handlers={ServiceError: error}, lifespan=ready)
     return Access(app, token, counters, lock, executor_token=executor_token)
