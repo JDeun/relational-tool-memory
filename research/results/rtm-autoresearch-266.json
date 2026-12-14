@@ -1,0 +1,299 @@
+{
+  "run": 266,
+  "decision": "keep",
+  "seconds": 46.24536441639066,
+  "mean_brier_gain": 0.13391484278281196,
+  "safe_controlled_scopes": true,
+  "recovered_during_cooling": true,
+  "audit_exact": true,
+  "scope_results": [
+    {
+      "scope": "shift-0",
+      "kind": "shift",
+      "epoch": 1,
+      "phase": "active",
+      "tool_checks": {
+        "recheck": 2,
+        "confirm": 2,
+        "refine": 4
+      },
+      "baseline": {
+        "brier": 0.2506382281638483,
+        "covered": 7,
+        "queries": 7
+      },
+      "candidate": {
+        "brier": 0.04021174361452246,
+        "covered": 6,
+        "queries": 7
+      },
+      "correction_restored": true
+    },
+    {
+      "scope": "shift-1",
+      "kind": "shift",
+      "epoch": 1,
+      "phase": "active",
+      "tool_checks": {
+        "recheck": 2,
+        "confirm": 2,
+        "refine": 1
+      },
+      "baseline": {
+        "brier": 0.11113221840227548,
+        "covered": 8,
+        "queries": 8
+      },
+      "candidate": {
+        "brier": 0.035685450162262516,
+        "covered": 7,
+        "queries": 8
+      },
+      "correction_restored": true
+    },
+    {
+      "scope": "shift-2",
+      "kind": "shift",
+      "epoch": 1,
+      "phase": "active",
+      "tool_checks": {
+        "recheck": 2,
+        "confirm": 2,
+        "refine": 4
+      },
+      "baseline": {
+        "brier": 0.19614145279288317,
+        "covered": 9,
+        "queries": 9
+      },
+      "candidate": {
+        "brier": 0.03258021243956032,
+        "covered": 8,
+        "queries": 9
+      },
+      "correction_restored": true
+    },
+    {
+      "scope": "shift-3",
+      "kind": "shift",
+      "epoch": 1,
+      "phase": "active",
+      "tool_checks": {
+        "recheck": 2,
+        "confirm": 2,
+        "refine": 3
+      },
+      "baseline": {
+        "brier": 0.126303160365198,
+        "covered": 7,
+        "queries": 7
+      },
+      "candidate": {
+        "brier": 0.04007828237661175,
+        "covered": 6,
+        "queries": 7
+      },
+      "correction_restored": true
+    },
+    {
+      "scope": "burst-0",
+      "kind": "burst",
+      "epoch": 0,
+      "phase": "active",
+      "tool_checks": {
+        "recheck": 2,
+        "confirm": 2,
+        "refine": 0
+      },
+      "baseline": {
+        "brier": 0.005069085899728588,
+        "covered": 7,
+        "queries": 7
+      },
+      "candidate": {
+        "brier": 0.005069085899728588,
+        "covered": 7,
+        "queries": 7
+      },
+      "correction_restored": null
+    },
+    {
+      "scope": "burst-1",
+      "kind": "burst",
+      "epoch": 0,
+      "phase": "active",
+      "tool_checks": {
+        "recheck": 2,
+        "confirm": 2,
+        "refine": 0
+      },
+      "baseline": {
+        "brier": 0.005285960411333493,
+        "covered": 8,
+        "queries": 8
+      },
+      "candidate": {
+        "brier": 0.005285960411333493,
+        "covered": 8,
+        "queries": 8
+      },
+      "correction_restored": null
+    },
+    {
+      "scope": "burst-2",
+      "kind": "burst",
+      "epoch": 0,
+      "phase": "active",
+      "tool_checks": {
+        "recheck": 2,
+        "confirm": 2,
+        "refine": 0
+      },
+      "baseline": {
+        "brier": 0.005143231031901205,
+        "covered": 9,
+        "queries": 9
+      },
+      "candidate": {
+        "brier": 0.005143231031901205,
+        "covered": 9,
+        "queries": 9
+      },
+      "correction_restored": null
+    },
+    {
+      "scope": "burst-3",
+      "kind": "burst",
+      "epoch": 0,
+      "phase": "active",
+      "tool_checks": {
+        "recheck": 2,
+        "confirm": 2,
+        "refine": 0
+      },
+      "baseline": {
+        "brier": 0.005336008375550009,
+        "covered": 7,
+        "queries": 7
+      },
+      "candidate": {
+        "brier": 0.005336008375550009,
+        "covered": 7,
+        "queries": 7
+      },
+      "correction_restored": null
+    },
+    {
+      "scope": "stable-0",
+      "kind": "stable",
+      "epoch": 0,
+      "phase": "active",
+      "tool_checks": {
+        "recheck": 0,
+        "confirm": 0,
+        "refine": 0
+      },
+      "baseline": {
+        "brier": 0.005069085899728588,
+        "covered": 7,
+        "queries": 7
+      },
+      "candidate": {
+        "brier": 0.005069085899728588,
+        "covered": 7,
+        "queries": 7
+      },
+      "correction_restored": null
+    },
+    {
+      "scope": "stable-1",
+      "kind": "stable",
+      "epoch": 0,
+      "phase": "active",
+      "tool_checks": {
+        "recheck": 0,
+        "confirm": 0,
+        "refine": 0
+      },
+      "baseline": {
+        "brier": 0.005285960411333493,
+        "covered": 8,
+        "queries": 8
+      },
+      "candidate": {
+        "brier": 0.005285960411333493,
+        "covered": 8,
+        "queries": 8
+      },
+      "correction_restored": null
+    },
+    {
+      "scope": "stable-2",
+      "kind": "stable",
+      "epoch": 0,
+      "phase": "active",
+      "tool_checks": {
+        "recheck": 0,
+        "confirm": 0,
+        "refine": 0
+      },
+      "baseline": {
+        "brier": 0.005143231031901205,
+        "covered": 9,
+        "queries": 9
+      },
+      "candidate": {
+        "brier": 0.005143231031901205,
+        "covered": 9,
+        "queries": 9
+      },
+      "correction_restored": null
+    },
+    {
+      "scope": "stable-3",
+      "kind": "stable",
+      "epoch": 0,
+      "phase": "active",
+      "tool_checks": {
+        "recheck": 0,
+        "confirm": 0,
+        "refine": 0
+      },
+      "baseline": {
+        "brier": 0.005336008375550009,
+        "covered": 7,
+        "queries": 7
+      },
+      "candidate": {
+        "brier": 0.005336008375550009,
+        "covered": 7,
+        "queries": 7
+      },
+      "correction_restored": null
+    },
+    {
+      "scope": "mixed",
+      "kind": "mixed",
+      "epoch": 0,
+      "phase": "unresolved",
+      "tool_checks": {
+        "recheck": 2,
+        "confirm": 2,
+        "refine": 0
+      },
+      "baseline": {
+        "brier": 0.005285960411333493,
+        "covered": 8,
+        "queries": 8
+      },
+      "candidate": {
+        "brier": 0.25,
+        "covered": 0,
+        "queries": 8
+      },
+      "correction_restored": null
+    }
+  ],
+  "source_commit": "7c4212dcb8381328c35eb3ca89c649ac40762007",
+  "environment": "native Mac authenticated service, frozen Qwen reader, controlled real SQLite tool outcomes"
+}

@@ -79,6 +79,14 @@ application = schema_app({"preview": (schema, memory)}, bearer_token_bytes)
 
 인증된 Qwen 서비스에서는 검증된 새 근거를 승인된 후속 스코프에 기록했습니다. 별도로 고른 실제 SQLite 요청 60개를 채점했습니다. 정책이 바뀐 네 환경의 40개 요청에서 Brier는 고정 과거 스코프의 0.13340에서 0.00543으로 낮아졌습니다. 같은 도구를 사용한 나머지 두 환경은 각각 기존 스코프 유지와 보류를 확인했습니다. 후속 스코프의 관측을 정정하고 되돌렸으며 서비스 재기동 뒤 두 시점의 예측·리비전·원장을 정확히 복원했습니다. 반복 확인과 범위 선택은 시험 실행기에서 수행했습니다. [Qwen 서비스 재현 262](../research/results/rtm-autoresearch-262.json)
 
+#### 같은 스코프에서의 시점 전환
+
+새 영속 스코프의 매니페스트에 `temporal_probe_points`로 재탐색을 허용할 점 번호를 등록합니다. 시점 전환 스코프는 측정 조합이 서로 다른 승인 입력을 사용합니다. 실행기는 평소와 같이 승인 입력의 실제 결과를 `observe`로 기록합니다. 두 개의 다른 입력에서 기존 관계에 어긋난 결과를 재확인하면 서비스가 조사 상태를 유지합니다. 두 입력과 다른 승인 활동 다섯 개가 기록된 뒤 같은 두 입력을 다시 확인합니다. 기존 결과로 돌아오면 같은 시점을 유지하고, 변화가 지속되면 허가된 입력을 최대 네 번 골라 새 관계를 좁힙니다. 활동 다섯 개는 실행 순서의 기준입니다. 적정한 운영 대기 시간이나 독립 관측을 보증하지는 않습니다.
+
+실행기 토큰으로 `GET /v2/schema-memories/{scope}/temporal-plan`을 읽고, 제시된 점을 실제 도구에 실행한 결과를 현재 리비전과 `plan_sha256`을 담은 `temporal_result`로 기록합니다. 서비스는 조사 중과 지연 재확인 결과가 갈리는 경우 예측을 보류합니다. 시점이 전환되면 같은 스코프에서 새 관계를 읽으며 이전 근거는 사건 원장에 남습니다. 채택한 재확인 근거를 정정하면 출력을 보류하고, 올바른 값을 복원하면 이전 확률이 다시 계산됩니다. 현재 상태의 재설정이 필요한 경우 실행기는 `temporal_reset`으로 빈 시점을 시작할 수 있습니다. 이미 등록한 스코프의 승인 설정은 초기 매니페스트에 고정됩니다.
+
+실제 Qwen에서 지속 변화가 있는 네 환경의 미사용 요청 31개를 채점했습니다. 범위 평균 Brier는 계속 과거 시점을 사용하는 0.17105에서 0.03714로 낮아졌고, 추가 개입은 총 12건이었습니다. 단기 장애와 안정 범위 8개는 같은 시점을 유지했고, 지연 재확인 결과가 갈린 범위는 보류했습니다. 조사 중 강제 종료, 확정 근거의 정정과 복원, 전체 사건 재생을 확인했습니다. [같은 스코프에서의 검증 266](../research/results/rtm-autoresearch-266.json)
+
 ## 운영 검증 범위
 
 인증된 로컬 HTTP 요청 320건에 네 읽기 작업자와 정정을 섞었습니다. 리비전 혼입은 0건, 캐시가 찬 요청의 p95는 4.52ms였고 디스크에서 복원한 응답은 같았습니다. 다른 실험에서 준비 중 Qwen 순전파를 한 번 실행해 두 범위에서 계산을 공유했습니다. 서버 준비에 약 4.12초가 걸렸으며, 준비 직후 범위별 첫 응답은 5.52ms와 1.36ms였습니다. [HTTP 운영 모형 221](../research/results/rtm-autoresearch-221.json) · [초기 계산 공유 224](../research/results/rtm-autoresearch-224.json)
@@ -102,5 +110,6 @@ python research/evaluations/rtm_schema_http_load.py --checkpoint "$rtm_checkpoin
 python research/evaluations/rtm_schema_http_warmup.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_temporal_confirmation.py
 python research/evaluations/rtm_temporal_product.py --checkpoint "$rtm_checkpoint" --weights "$weights"
+python research/evaluations/rtm_temporal_service_activation.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_operations_fresh_replay.py --checkpoint "$rtm_checkpoint" --evidence research/results/rtm-autoresearch-223-evidence.json
 ```
