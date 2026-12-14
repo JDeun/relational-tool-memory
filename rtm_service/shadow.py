@@ -29,9 +29,11 @@ HYPOTHESIS_COMPARISON = "hypothesis-vs-structural/1"
 FALLBACK_COMPARISON = "structural-with-hypothesis-on-abstention/1"
 VERSIONED_COMPARISON = "policy-version-fallback/1"
 DISPATCH_COMPARISON = "policy-version-dispatch/1"
-VERSIONED_COMPARISONS = (VERSIONED_COMPARISON, DISPATCH_COMPARISON)
-FALLBACK_COMPARISONS = (FALLBACK_COMPARISON, *VERSIONED_COMPARISONS)
-COMPARISONS = (HYPOTHESIS_COMPARISON, *FALLBACK_COMPARISONS)
+EXTERNAL_DISPATCH_COMPARISON = "policy-version-external-reference-dispatch/1"
+DISPATCH_COMPARISONS = (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON)
+VERSIONED_COMPARISONS = (VERSIONED_COMPARISON, *DISPATCH_COMPARISONS)
+FALLBACK_COMPARISONS = (FALLBACK_COMPARISON, VERSIONED_COMPARISON, DISPATCH_COMPARISON)
+COMPARISONS = (HYPOTHESIS_COMPARISON, *FALLBACK_COMPARISONS, EXTERNAL_DISPATCH_COMPARISON)
 SHA256 = re.compile(r"[0-9a-f]{64}")
 SHA1 = re.compile(r"[0-9a-f]{40}")
 SOURCES = ("fixture", "public-replay", "customer-shadow")
@@ -128,7 +130,8 @@ class ShadowCapture:
         self.comparison = metadata.get("comparison")
         require("comparison" not in metadata or self.comparison in COMPARISONS, "Unknown shadow comparison.")
         self.versioned = self.comparison in VERSIONED_COMPARISONS
-        self.dispatch_required = self.comparison == DISPATCH_COMPARISON
+        self.external_reference = self.comparison == EXTERNAL_DISPATCH_COMPARISON
+        self.dispatch_required = self.comparison in DISPATCH_COMPARISONS
         storage_version = 4 if self.dispatch_required else 3 if self.versioned else 2 if self.comparison else 1
         require(hex_value(metadata["capture"]) and hex_value(metadata["reference_sha256"])
                 and hex_value(metadata["release_commit"], SHA1), "Invalid capture, reference, or release digest.")
@@ -240,19 +243,29 @@ class ShadowCapture:
         return db.execute("SELECT * FROM attempts WHERE event=?", (event,)).fetchone()
 
     def reserve(self, scope, request, *, exact_decimals=False):
-        fields = ("event", "forecast") if self.comparison else ("event", "reference_sha256", "reference_ppm", "forecast")
+        supplied_reference = not self.comparison or self.external_reference
+        fields = ("event", "forecast")
+        if supplied_reference:
+            fields = (*fields, "reference_sha256", "reference_ppm")
         if self.versioned:
             fields = (*fields, "policy_version")
+        if self.external_reference:
+            fields = (*fields, "reference_policy_version")
         shape(request, fields)
         event = self.event_key(scope, request["event"])
         version = request.get("policy_version")
         require(not self.versioned or valid_version(version), "Expected an opaque tool policy version.")
         ppm = 0
-        if not self.comparison:
+        if supplied_reference:
             if request["reference_sha256"] != self.metadata["reference_sha256"]:
                 raise ServiceError(409, "shadow_reference_changed", "The supplied comparator is not registered for this capture.")
             ppm = request["reference_ppm"]
-            require(type(ppm) is int and 0 <= ppm <= 1_000_000, "Expected a comparator probability in parts per million.")
+            if self.external_reference and request["reference_policy_version"] != version:
+                raise ServiceError(409, "shadow_reference_version_conflict", "The comparator must observe the forecast policy version.")
+            if self.external_reference and ppm is None:
+                ppm = -1
+            else:
+                require(type(ppm) is int and 0 <= ppm <= 1_000_000, "Expected a comparator probability in parts per million.")
         purpose = "forecast-exact-decimal/1" if exact_decimals else "forecast"
         try:
             fingerprint = self.digest(purpose, scope, request, exact_decimals=exact_decimals)
@@ -268,7 +281,7 @@ class ShadowCapture:
                 row = self._expired(db, event, row, stamp(current))
                 if row["status"] == "pending":
                     raise ServiceError(409, "shadow_pending", "The forecast attempt is still in progress.")
-                return event, receipt(row, replayed=True)
+                return event, receipt(row, replayed=True, external=self.external_reference)
             db.execute("""INSERT INTO attempts(event, scope, fingerprint, started_at, deadline, reference_ppm)
                           VALUES (?, ?, ?, ?, ?, ?)""",
                        (event, self.digest("scope", scope), fingerprint, stamp(current), stamp(current + self.timeout), ppm))
@@ -283,10 +296,11 @@ class ShadowCapture:
         status = result["status"] if result is not None else "error"
         probability = result.get("probability") if result is not None else None
         revision = result.get("revision") if result is not None else None
-        candidate_status = status
-        reference = result.get("reference_probability") if self.comparison and result is not None else None
+        candidate_status = "structural" if self.external_reference and status == "predicted" else status
+        reference = (result.get("reference_probability")
+                     if self.comparison and not self.external_reference and result is not None else None)
         if result is not None:
-            predicted = ("tentative", "certified") if self.comparison else ("predicted",)
+            predicted = ("tentative", "certified") if self.comparison and not self.external_reference else ("predicted",)
             if self.comparison in FALLBACK_COMPARISONS:
                 predicted = (*predicted, "structural")
             valid = ((status in predicted and valid_probability(probability)) or (status == "abstained" and probability is None))
@@ -304,7 +318,7 @@ class ShadowCapture:
             instant = stamp(current)
             row = self._expired(db, event, self._row(db, event), instant)
             if row["status"] != "pending":
-                return receipt(row, replayed=True)
+                return receipt(row, replayed=True, external=self.external_reference)
             elapsed = (current - datetime.fromisoformat(row["started_at"])).total_seconds() * 1000
             saved_status, saved_probability, saved_revision = (
                 (status, probability, revision) if elapsed >= 0 else ("error", None, None))
@@ -314,7 +328,7 @@ class ShadowCapture:
             if self.comparison and saved_status != "error":
                 db.execute("UPDATE attempts SET candidate_status=?, reference_probability=? WHERE event=?",
                            (candidate_status, reference, event))
-            return receipt(self._row(db, event), replayed=False)
+            return receipt(self._row(db, event), replayed=False, external=self.external_reference)
 
         return self._commit(write)
 
@@ -430,17 +444,26 @@ def valid_probability(value):
     return type(value) in (float, int) and 0 <= value <= 1 and isfinite(value)
 
 
-def pair_details(row):
+def reference_probability(row, *, external):
+    if external:
+        ppm = row["reference_ppm"]
+        return None if ppm < 0 else ppm / 1_000_000
+    return row["reference_probability"]
+
+
+def pair_details(row, *, external=False):
     candidate = row["candidate_status"] or "error"
-    reference = row["reference_probability"]
-    reference_status = "error" if candidate == "error" else "abstained" if reference is None else "predicted"
+    reference = reference_probability(row, external=external)
+    reference_status = "abstained" if reference is None else "predicted"
+    if candidate == "error" and not external:
+        reference_status = "error"
     return {"candidate_status": candidate, "reference_status": reference_status, "revision": row["revision"]}
 
 
-def receipt(row, *, replayed):
+def receipt(row, *, replayed, external=False):
     value = {"status": row["status"], "revision": row["revision"], "probability": row["probability"], "replayed": replayed}
     if "candidate_status" in row.keys():
-        value.update(pair=pair_details(row), reference_probability=row["reference_probability"])
+        value.update(pair=pair_details(row, external=external), reference_probability=reference_probability(row, external=external))
     return value
 
 
@@ -470,8 +493,9 @@ def export(path, output):
             raise RuntimeError("Expected a consistent comparison binding.")
         if versioned != (metadata.get("comparison") in VERSIONED_COMPARISONS):
             raise RuntimeError("Expected a consistent policy-version binding.")
-        if dispatch != (metadata.get("comparison") == DISPATCH_COMPARISON):
+        if dispatch != (metadata.get("comparison") in DISPATCH_COMPARISONS):
             raise RuntimeError("Expected a consistent execution-grant binding.")
+        external = metadata.get("comparison") == EXTERNAL_DISPATCH_COMPARISON
         current = stamp(now_utc())
         counts = db.execute("""SELECT count(*), count(outcome), count(CASE WHEN status='pending' AND deadline>? THEN 1 END)
                               FROM attempts""", (current,)).fetchone()
@@ -498,11 +522,11 @@ def export(path, output):
                     record = {"event": row["event"], "scope": row["scope"], "status": "error" if expired else row["status"],
                               "prediction_at": row["started_at"] if expired else row["prediction_at"],
                               "elapsed_ms": elapsed, "rtm_probability": row["probability"],
-                              "reference_probability": (row["reference_probability"] if paired
+                              "reference_probability": (reference_probability(row, external=external) if paired
                                                         else row["reference_ppm"] / 1_000_000),
                               "outcome": row["outcome"], "outcome_at": row["outcome_at"]}
                     if paired:
-                        record["pair"] = pair_details(row)
+                        record["pair"] = pair_details(row, external=external)
                     if versioned:
                         record["execution"] = {"status": row["execution_status"], "policy_version": row["expected_policy"],
                                                "reported_version": row["reported_policy"], "reported_at": row["execution_at"]}

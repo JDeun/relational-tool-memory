@@ -15,6 +15,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory, TemporaryFile
 from threading import RLock, Thread
+from time import sleep
+from types import SimpleNamespace
 
 from anyio.from_thread import start_blocking_portal
 import httpx
@@ -29,6 +31,7 @@ from werkzeug.wrappers import Request, Response
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.versioned_execution import execute_versioned, recover_versioned, valid_attempt, valid_version
 from rtm_schema_release import API, append, event, serve
+from rtm_schema_versioned_execution import VersionedCaptureTrial
 from tool_transports import QuietHandler
 
 
@@ -49,6 +52,8 @@ OPENAPI = {
 CATALOG = {"purpose": "Determine the maximum accepted ticket size in the current processing plan.",
            "channels": {"capacity": "Read the enforced numeric capacity of the current processing plan.",
                         "display": "Read the character count of the decorative display label."}}
+FREQUENCY_REFERENCE = sha256(b"rtm/optional-tool/initial-observation-capacity-frequency/laplace-1").hexdigest()
+NEW_CAPACITIES = (3, 4, 6, 7, 8)
 
 
 def request_payload(transport, amount, argument, *, numeric=False):
@@ -69,7 +74,7 @@ class IntakePolicy:
         self.configure(5 if numeric else 3, False)
 
     def configure(self, capacity, paused):
-        levels = (2, 5, 9) if self.numeric else (1, 3, 5)
+        levels = range(2, 10) if self.numeric else (1, 3, 5)
         if capacity not in levels or type(paused) is not bool:
             raise ValueError("Unregistered fixture policy")
         with self.lock:
@@ -300,7 +305,7 @@ def observe_tool(tool, payload, row, *, paused=False):
 
 def measure(writer, name, schema, tool, grid, revision):
     configure, read, _execute = tool[3:6]
-    acquired = []
+    acquired = {}
     while "capacity" not in acquired and len(acquired) < len(CATALOG["channels"]):
         status, result = writer.request("GET", f"{API}/{name}/instrument-plan")
         assert status == 200 and result["revision"] == revision and result["plan"], result
@@ -312,14 +317,16 @@ def measure(writer, name, schema, tool, grid, revision):
             values.append(read(instrument))
         revision = append(writer, name, event(schema, f"measure-{len(acquired)}", revision, "measure",
                           instrument=instrument, values=values, plan_sha256=plan["plan_sha256"]))["revision"]
-        acquired.append(instrument)
+        acquired[instrument] = values
     assert "capacity" in acquired
     return revision, acquired
 
 
-def guarded_outcomes(reader, writer, name, control, schema, tool, held, payload_for, channels, revision):
+def guarded_outcomes(reader, writer, name, control, schema, tool, held, payload_for, channels, revision,
+                     *, capture=None, reference=None, interval=0):
     hooks = tool[6]
     path = f"{API}/{name}/versioned-forecast"
+    arm = SimpleNamespace(name=name, writes=writer, reads=reader)
 
     def request(row):
         return {"payload": payload_for(row[0], row[2]), "context": {}, "schema_sha256": schema.digest}
@@ -329,20 +336,31 @@ def guarded_outcomes(reader, writer, name, control, schema, tool, held, payload_
         return {**state, "measurements": {channel: state["measurements"][channel] for channel in channels}}
 
     def run_attempt(row, identity, *, change=False, restore=False):
+        if interval:
+            sleep(interval)
         assert tool[3](row[1], False) == {"configured": True}
         attempt = sha256(f"{name}/{identity}".encode()).hexdigest()
 
         def forecast(envelope):
-            status, reply = writer.request("POST", path, envelope)
-            assert status == 200 and reply["revision"] == revision, (status, reply)
+            if capture is None:
+                status, reply = writer.request("POST", path, envelope)
+                assert status == 200 and reply["revision"] == revision, (status, reply)
+            else:
+                ppm = reference(envelope["forecast"]["measurements"]["capacity"])
+                reply = capture.forecast(arm, envelope, reference_ppm=ppm)
+                assert reply["revision"] == revision
             if change:
                 assert tool[3]({2: 5, 5: 9, 9: 2}[row[1]], False) == {"configured": True}
                 if restore:
                     assert tool[3](row[1], False) == {"configured": True}
             return reply
 
-        versioned = execute_versioned(request(row), attempt, snapshot=snapshot, forecast=forecast,
-            execute=lambda query, version, identifier: hooks["execute"](query["payload"], version, identifier))
+        def execute(query, version, identifier):
+            if capture is not None:
+                capture.dispatch(arm, version, identifier)
+            return hooks["execute"](query["payload"], version, identifier)
+
+        versioned = execute_versioned(request(row), attempt, snapshot=snapshot, forecast=forecast, execute=execute)
         return versioned
 
     envelope = {"forecast": request(held[0]), "attempt": "a"*64, "policy_version": "policy-1"}
@@ -363,12 +381,29 @@ def guarded_outcomes(reader, writer, name, control, schema, tool, held, payload_
     recovered = recover_versioned(last["attempt"], last["policy_version"], lookup=hooks["lookup"])
     assert recovered == {key: value for key, value in last.items() if key != "forecast"}
     assert hooks["count"]() == before + len(completed)
+    if capture is not None:
+        for result in (*completed[:-1], *conflicts):
+            capture.outcome(arm, result)
+        capture.recoveries[name] = (hooks["lookup"], hooks, last["attempt"], last["policy_version"], recovered)
     return [row["outcome"] for row in completed], {"matched": correct, "preExecutionConflicts": len(conflicts),
         "restoredPolicyConflicts": len(conflicts)//2, "readOnlyRecovery": True, "operations": hooks["count"]()-before,
         "readersAndUnapprovedScopesRejected": True}
 
 
-def exercise(reader, writer, transport, tool, grid, held, *, numeric=False, guarded=False):
+def frequency_reference(observations, measured):
+    by_capacity = {}
+    for point, outcome in observations.items():
+        by_capacity.setdefault(measured[point], []).append(outcome)
+    pooled = tuple(observations.values())
+
+    def probability(capacity):
+        outcomes = by_capacity.get(capacity, pooled)
+        return round(1_000_000 * (1 + sum(outcomes)) / (2 + len(outcomes)))
+
+    return probability
+
+
+def exercise(reader, writer, transport, tool, grid, held, *, numeric=False, guarded=False, capture=None, interval=0):
     schema, baseline = tool[:2]
     names = {f"{transport}-presence": schema, f"{transport}-control": baseline}
     candidate_name, control_name = names
@@ -419,8 +454,10 @@ def exercise(reader, writer, transport, tool, grid, held, *, numeric=False, guar
             forecasts[name].append((predicted.get("probability"), receipt))
     policy_bound = None
     if guarded:
+        reference = frequency_reference(observations, acquired[candidate_name]["capacity"]) if capture is not None else None
         actuals, policy_bound = guarded_outcomes(reader, writer, candidate_name, control_name, schema, tool, held,
-                                                payload_for, acquired[candidate_name], revisions[candidate_name])
+                                                payload_for, acquired[candidate_name], revisions[candidate_name],
+                                                capture=capture, reference=reference, interval=interval)
     else:
         actuals = [observe_tool(tool, payload_for(row[0], row[2]), row) for row in held]
     metrics = {}
@@ -457,13 +494,14 @@ def exercise(reader, writer, transport, tool, grid, held, *, numeric=False, guar
 
     replay = [(route, query, {**value, "revision": revisions[name]}) for name, entries in forecasts.items()
               for _, (route, query, value) in entries]
-    return {"scopes": metrics, "instruments": acquired, "initialObservations": len(seeds), "interventions": interventions,
+    return {"scopes": metrics, "instruments": {name: list(values) for name, values in acquired.items()},
+            "initialObservations": len(seeds), "interventions": interventions,
             "withdrawalRestored": True, "revisions": revisions,
             **({"zeroAndOmitted": zero_and_omitted} if numeric else {}),
             **({"policyBound": policy_bound} if guarded else {})}, replay
 
 
-def run(checkpoint, weights, *, numeric=False, guarded=False):
+def run(checkpoint, weights, *, numeric=False, guarded=False, external_release=None, field_window=False):
     if numeric:
         rows = [(n, c, 2) for n, c in product(range(13), (2, 5, 9))]
         rows.extend((0, c, state) for c, state in product((2, 5, 9), (0, 1)))
@@ -473,6 +511,8 @@ def run(checkpoint, weights, *, numeric=False, guarded=False):
         rows = list(product(range(8), (1, 3, 5), (0, 1, 2)))
         held = [row for row in rows if (row[0]+2*row[1]+row[2]) % 4 == 1]
     grid = [row for row in rows if row not in held]
+    if field_window:
+        held.extend((amount, capacity, 2) for capacity, amount in product(NEW_CAPACITIES, range(13)))
     with TemporaryDirectory(prefix="rtm-optional-arguments-") as temp, openapi(numeric) as http_tool, mcp(numeric) as mcp_tool:
         root = Path(temp)
         tools = {"openapi": http_tool, "mcp": mcp_tool}
@@ -495,26 +535,47 @@ def run(checkpoint, weights, *, numeric=False, guarded=False):
             (root / role).write_text(token)
         common = ("--checkpoint", checkpoint, "--schema-manifest", manifest, "--memory-weights", weights)
         results, replay = {}, []
-        versioned = tuple(part for name in tools for part in ("--versioned-execution-scope", f"{name}-presence")) if guarded else ()
-        with serve(root, common + versioned, database, viewer, executor, startup_timeout=180) as (process, reader, writer):
+        approved = tuple(f"{name}-presence" for name in tools)
+        versioned = tuple(part for name in approved for part in ("--versioned-execution-scope", name)) if guarded else ()
+        capture = (VersionedCaptureTrial(root, external_release, approved, external_reference=FREQUENCY_REFERENCE)
+                   if external_release is not None else None)
+        options = (*versioned, "--shadow-config", capture.config) if capture is not None else versioned
+        with serve(root, common + options, database, viewer, executor, startup_timeout=180) as (process, reader, writer):
             writer.timeout = 120
             for name, tool in tools.items():
-                results[name], receipts = exercise(reader, writer, name, tool, grid, held, numeric=numeric, guarded=guarded)
+                results[name], receipts = exercise(reader, writer, name, tool, grid, held,
+                                                   numeric=numeric, guarded=guarded, capture=capture,
+                                                   interval=.16 if field_window else 0)
                 replay.extend(receipts)
             process.kill()
             assert process.wait(timeout=20) < 0
-        with serve(root, common + versioned, database, viewer, executor, startup_timeout=180) as (_, reader, _):
+        with serve(root, common + options, database, viewer, executor, startup_timeout=180) as (_, reader, writer):
             for route, data, response in replay:
                 assert reader.request("POST", route, data) == (200, response)
+            if capture is not None:
+                def physical_count(hooks, attempt):
+                    assert hooks["count"]() == len(held)
+                    return int(hooks["lookup"](attempt) is not None)
+
+                capture.recover_after_restart(writer, physical_count=physical_count)
         command = (sys.executable, "-m", "rtm_service", "audit-schema", "--db", database, *common)
         audit = json.loads(subprocess.check_output(command, timeout=180))
         assert audit == {name: rev for result in results.values() for name, rev in result["revisions"].items()}
+        summary = capture.report() if capture is not None else None
     passed = all(result["scopes"][f"{name}-presence"]["covered"] >= 12
                  and result["scopes"][f"{name}-presence"]["incorrect"] == 0
                  and result["scopes"][f"{name}-presence"]["brier"] < result["scopes"][f"{name}-control"]["brier"]
                  for name, result in results.items())
-    return {"run": 394 if guarded else 393 if numeric else 392, "accepted": passed, "results": results,
+    if summary is not None:
+        scores = summary["pooledBrier"]
+        passed = passed and scores["rtm"] < scores["reference"] and summary["registered"] == 2 * (len(held) + 6)
+        if field_window:
+            passed = passed and all(summary["metricGates"].values()) and summary["labeled"] == 156 and all(
+                result["policyBound"]["matched"] == len(held) for result in results.values())
+    scenario = 396 if field_window else 395 if external_release is not None else 394 if guarded else 393 if numeric else 392
+    return {"run": scenario, "accepted": passed, "results": results,
             "restartReplayed": len(replay), "ledgerAudit": audit,
+            **({"capture": summary} if summary is not None else {}),
             "approvedCustomerCases": 0}
 
 
@@ -527,7 +588,14 @@ if __name__ == "__main__":
         parser.add_argument("--weights", type=Path, required=True)
         parser.add_argument("--optional-integer", action="store_true")
         parser.add_argument("--guarded", action="store_true")
+        parser.add_argument("--external-release")
+        parser.add_argument("--field-window", action="store_true")
         args = parser.parse_args()
         if args.guarded and not args.optional_integer:
             parser.error("--guarded requires --optional-integer")
-        print(json.dumps(run(args.checkpoint, args.weights, numeric=args.optional_integer, guarded=args.guarded), indent=2))
+        if args.external_release is not None and not args.guarded:
+            parser.error("--external-release requires --guarded")
+        if args.field_window and args.external_release is None:
+            parser.error("--field-window requires --external-release")
+        print(json.dumps(run(args.checkpoint, args.weights, numeric=args.optional_integer, guarded=args.guarded,
+                             external_release=args.external_release, field_window=args.field_window), indent=2))

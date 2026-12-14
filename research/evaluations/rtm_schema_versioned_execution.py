@@ -26,7 +26,7 @@ from werkzeug.wrappers import Request, Response
 
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.ledger import safe_journal_mode
-from rtm_service.shadow import DISPATCH_COMPARISON, VERSIONED_COMPARISON, export, now_utc, stamp
+from rtm_service.shadow import DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON, VERSIONED_COMPARISON, export, now_utc, stamp
 from rtm_service.versioned_execution import execute_versioned, recover_versioned, valid_attempt, valid_version
 from rtm_field_attestation import COHORT_SCHEMA, admit
 from rtm_field_attestation_fixture import digest, dump, encoding, signatures_for
@@ -258,16 +258,19 @@ def attempt_id(*parts):
 
 
 class VersionedCaptureTrial:
-    def __init__(self, root, release_commit, scopes, *, dispatch=False):
+    def __init__(self, root, release_commit, scopes, *, dispatch=False, external_reference=None):
         self.root, self.trials = root, 0
         self._register_lock = Lock()
-        self.dispatch_required = dispatch
+        self.dispatch_required = dispatch or external_reference is not None
+        self.external_reference = external_reference
         self.recoveries = {}
         self.key = secrets.token_bytes(32)
         self.predictor, self.observer = secrets.token_hex(32), secrets.token_hex(32)
-        self.metadata = {"capture": secrets.token_hex(32), "reference_sha256": "a"*64,
-                         "release_commit": release_commit,
-                         "comparison": DISPATCH_COMPARISON if dispatch else VERSIONED_COMPARISON, "source_kind": "fixture"}
+        comparison = DISPATCH_COMPARISON if dispatch else VERSIONED_COMPARISON
+        if self.external_reference is not None:
+            comparison = EXTERNAL_DISPATCH_COMPARISON
+        self.metadata = {"capture": secrets.token_hex(32), "reference_sha256": external_reference or "a"*64,
+                         "release_commit": release_commit, "comparison": comparison, "source_kind": "fixture"}
         for name, data in (("capture-key", self.key), ("predictor", self.predictor.encode()), ("observer", self.observer.encode())):
             path = root / name
             path.write_bytes(data)
@@ -279,7 +282,7 @@ class VersionedCaptureTrial:
                                       "database": "shadow.sqlite3", "key_file": "capture-key",
                                       "prediction_token_file": "predictor", "outcome_token_file": "observer"}))
 
-    def forecast(self, arm, envelope, *, verify_replay=True):
+    def forecast(self, arm, envelope, *, verify_replay=True, reference_ppm=None):
         event = envelope["attempt"]
         with self._register_lock, self.register.open("ab") as stream:
             stream.write(encoding(({"scope": arm.name, "event": event, "eligible_at": stamp(now_utc())},)))
@@ -288,16 +291,25 @@ class VersionedCaptureTrial:
             self.trials += 1
             first = self.trials == 1
         query = {"event": event, "forecast": envelope["forecast"], "policy_version": envelope["policy_version"]}
+        if self.external_reference is not None:
+            query.update(reference_sha256=self.external_reference, reference_ppm=reference_ppm,
+                         reference_policy_version=envelope["policy_version"])
         path = f"{API}/{arm.name}/shadow-forecast"
         client = Client(arm.writes.port, self.predictor)
         if first:
             early = {"event": event, "status": "unverified", "outcome_at": stamp(now_utc())}
             observer = Client(arm.writes.port, self.observer)
             assert observer.request("POST", f"{API}/{arm.name}/shadow-outcome", early)[0] == 404
+            if self.external_reference is not None:
+                assert client.request("POST", path, {**query, "reference_sha256": "f"*64})[1]["error"] == "shadow_reference_changed"
+                assert client.request("POST", path, {**query, "reference_policy_version": "other-policy"})[1]["error"] == "shadow_reference_version_conflict"
         status, receipt = client.request("POST", path, query)
         assert status == 200 and receipt["decision"]["attempt"] == event and not receipt["replayed"], (status, receipt)
         if verify_replay:
             assert client.request("POST", path, query) == (200, {**receipt, "replayed": True})
+        if first and self.external_reference is not None:
+            other_probability = 1 if reference_ppm == 0 else 0
+            assert client.request("POST", path, {**query, "reference_ppm": other_probability})[1]["error"] == "shadow_event_conflict"
         return receipt["decision"]
 
     def dispatch(self, arm, version, attempt):
@@ -331,12 +343,12 @@ class VersionedCaptureTrial:
         if verify_replay:
             assert client.request("POST", path, outcome) == (200, {"replayed": True})
 
-    def recover_after_restart(self, writes):
+    def recover_after_restart(self, writes, *, physical_count=count):
         for name, (lookup, path, attempt, version, expected) in self.recoveries.items():
             assert writes.request("POST", f"{API}/{name}/shadow-dispatch",
                                   {"event": attempt, "policy_version": version}) == (200, {"granted": False})
             evidence = recover_versioned(attempt, version, lookup=lookup)
-            assert evidence == expected and count(path, attempt) == 1, evidence
+            assert evidence == expected and physical_count(path, attempt) == 1, evidence
             outcome = {"event": attempt, "outcome_at": stamp(now_utc()), "policy_version": version,
                        "status": "completed", "outcome": evidence["outcome"]}
             observer = Client(writes.port, self.observer)
@@ -367,7 +379,9 @@ class VersionedCaptureTrial:
         assert states.get("unverified", 0) == (0 if self.dispatch_required else 2)
         return {"executionResponses": states, "registered": verified["enrolled"], "labeled": metrics["labeled"],
                 "rates": metrics["rates"], "pooledBrier": metrics["pooledBrier"], "signedVerified": True,
-                "cohortVerified": True, "fieldEligible": verified["passedAttestedFieldGate"]}
+                "cohortVerified": True, "fieldEligible": verified["passedAttestedFieldGate"],
+                **({"metricGates": metrics["gates"], "windowSeconds": metrics["windowSeconds"],
+                    "p95Ms": metrics["p95Ms"], "p99Ms": metrics["p99Ms"]} if self.external_reference is not None else {})}
 
 
 def exercise(arm, path, read, provider_execute, lookup, capture=None):

@@ -18,9 +18,11 @@ COMPARISON = "hypothesis-vs-structural/1"
 FALLBACK_COMPARISON = "structural-with-hypothesis-on-abstention/1"
 VERSIONED_COMPARISON = "policy-version-fallback/1"
 DISPATCH_COMPARISON = "policy-version-dispatch/1"
-VERSIONED_COMPARISONS = (VERSIONED_COMPARISON, DISPATCH_COMPARISON)
-FALLBACK_COMPARISONS = (FALLBACK_COMPARISON, *VERSIONED_COMPARISONS)
-COMPARISONS = (COMPARISON, *FALLBACK_COMPARISONS)
+EXTERNAL_DISPATCH_COMPARISON = "policy-version-external-reference-dispatch/1"
+DISPATCH_COMPARISONS = (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON)
+VERSIONED_COMPARISONS = (VERSIONED_COMPARISON, *DISPATCH_COMPARISONS)
+FALLBACK_COMPARISONS = (FALLBACK_COMPARISON, VERSIONED_COMPARISON, DISPATCH_COMPARISON)
+COMPARISONS = (COMPARISON, *FALLBACK_COMPARISONS, EXTERNAL_DISPATCH_COMPARISON)
 CAPTURE_FIELDS = ("capture", "release_commit", "source_kind", "reference_sha256", "tracesSha256", "cases", "labeled")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 SHA1 = re.compile(r"[0-9a-f]{40}\Z")
@@ -117,9 +119,17 @@ def sample_from(sample, *, comparison=None):
             require((reference is None and pair["candidate_status"] != "structural")
                     or (pair["candidate_status"] == "structural" and forecast == reference),
                     "Invalid fallback with an available structural forecast.")
+        if comparison == EXTERNAL_DISPATCH_COMPARISON:
+            candidate_status["predicted"] = ("structural",)
         require(pair["candidate_status"] in candidate_status[status], "Invalid candidate status.")
         revision = pair["revision"]
-        if status == "error":
+        if comparison == EXTERNAL_DISPATCH_COMPARISON:
+            expected = "abstained" if reference is None else "predicted"
+            require(pair["reference_status"] == expected and (reference is None or number(reference, maximum=1)),
+                    "Invalid independent reference.")
+            require(revision is None if status == "error" else type(revision) is int and 0 <= revision < 2**63,
+                    "Invalid structural revision.")
+        elif status == "error":
             require(revision is None and pair["reference_status"] == "error" and reference is None,
                     "An error cannot contain an evaluated pair.")
         else:
@@ -138,7 +148,7 @@ def sample_from(sample, *, comparison=None):
     if comparison in VERSIONED_COMPARISONS:
         execution = sample["execution"]
         execution_fields = ("status", "policy_version", "reported_version", "reported_at")
-        if comparison == DISPATCH_COMPARISON:
+        if comparison in DISPATCH_COMPARISONS:
             execution_fields = (*execution_fields, "dispatch_at")
         exact(execution, execution_fields)
         state, version, reported = execution["status"], execution["policy_version"], execution["reported_version"]
@@ -148,7 +158,7 @@ def sample_from(sample, *, comparison=None):
             require(execution["reported_at"] is None, "A pending execution cannot have a reporting time.")
         else:
             require(started < time_utc(execution["reported_at"]), "Execution evidence must follow the forecast.")
-        if comparison == DISPATCH_COMPARISON:
+        if comparison in DISPATCH_COMPARISONS:
             dispatched = execution["dispatch_at"]
             if dispatched is None:
                 require(state in ("pending", "unverified"), "A reported execution is missing its grant.")

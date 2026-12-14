@@ -1,0 +1,134 @@
+{
+  "run": 395,
+  "accepted": true,
+  "results": {
+    "openapi": {
+      "scopes": {
+        "openapi-presence": {
+          "heldOut": 13,
+          "covered": 13,
+          "incorrect": 0,
+          "brier": 0.005366720549649117
+        },
+        "openapi-control": {
+          "heldOut": 13,
+          "covered": 0,
+          "incorrect": 0,
+          "brier": 0.25
+        }
+      },
+      "instruments": {
+        "openapi-presence": [
+          "capacity"
+        ],
+        "openapi-control": [
+          "capacity"
+        ]
+      },
+      "initialObservations": 12,
+      "interventions": 1,
+      "withdrawalRestored": true,
+      "revisions": {
+        "openapi-presence": 16,
+        "openapi-control": 14
+      },
+      "zeroAndOmitted": [
+        0,
+        0
+      ],
+      "policyBound": {
+        "matched": 13,
+        "preExecutionConflicts": 6,
+        "restoredPolicyConflicts": 3,
+        "readOnlyRecovery": true,
+        "operations": 13,
+        "readersAndUnapprovedScopesRejected": true
+      }
+    },
+    "mcp": {
+      "scopes": {
+        "mcp-presence": {
+          "heldOut": 13,
+          "covered": 13,
+          "incorrect": 0,
+          "brier": 0.005366720549649117
+        },
+        "mcp-control": {
+          "heldOut": 13,
+          "covered": 0,
+          "incorrect": 0,
+          "brier": 0.25
+        }
+      },
+      "instruments": {
+        "mcp-presence": [
+          "capacity"
+        ],
+        "mcp-control": [
+          "capacity"
+        ]
+      },
+      "initialObservations": 12,
+      "interventions": 1,
+      "withdrawalRestored": true,
+      "revisions": {
+        "mcp-presence": 16,
+        "mcp-control": 14
+      },
+      "zeroAndOmitted": [
+        0,
+        1
+      ],
+      "policyBound": {
+        "matched": 13,
+        "preExecutionConflicts": 6,
+        "restoredPolicyConflicts": 3,
+        "readOnlyRecovery": true,
+        "operations": 13,
+        "readersAndUnapprovedScopesRejected": true
+      }
+    }
+  },
+  "restartReplayed": 52,
+  "ledgerAudit": {
+    "mcp-control": 14,
+    "mcp-presence": 16,
+    "openapi-control": 14,
+    "openapi-presence": 16
+  },
+  "capture": {
+    "executionResponses": {
+      "completed": 26,
+      "policy_changed": 12
+    },
+    "registered": 38,
+    "labeled": 26,
+    "rates": {
+      "labels": 0.6842105263157895,
+      "forecasts": 1.0,
+      "errors": 0.0
+    },
+    "pooledBrier": {
+      "rtm": 0.005366720549649117,
+      "reference": 0.22115384615384615
+    },
+    "signedVerified": true,
+    "cohortVerified": true,
+    "fieldEligible": false,
+    "metricGates": {
+      "count": true,
+      "scopes": true,
+      "window": false,
+      "labelRate": false,
+      "forecastRate": true,
+      "errorRate": true,
+      "p95": true,
+      "p99": true,
+      "scopeLabels": true,
+      "pooledBrier": true,
+      "scopeBalancedBrier": true,
+      "worstScope": true
+    }
+  },
+  "approvedCustomerCases": 0
+}

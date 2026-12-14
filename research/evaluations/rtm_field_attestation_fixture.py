@@ -10,8 +10,9 @@ import subprocess
 
 from rtm_field_attestation import COHORT_SCHEMA, SCHEMA, admit
 from rtm_field_cohort import SCHEMA as REGISTER_SCHEMA
-from rtm_field_readiness import (COMPARISON, DISPATCH_COMPARISON, FALLBACK_COMPARISON, PAIRED_STAMP, STAMP,
-                                 VERSIONED_COMPARISON, VERSIONED_COMPARISONS, evaluate, sample_from)
+from rtm_field_readiness import (COMPARISON, DISPATCH_COMPARISON, DISPATCH_COMPARISONS, EXTERNAL_DISPATCH_COMPARISON,
+                                 FALLBACK_COMPARISON, PAIRED_STAMP, STAMP, VERSIONED_COMPARISON,
+                                 VERSIONED_COMPARISONS, evaluate, sample_from)
 from rtm_field_readiness_fixture import POLICY, fixture
 from rtm_field_trace_join import pseudonym
 
@@ -69,16 +70,23 @@ def paired_review(now, comparison=COMPARISON):
         pairs.append({**sample, "event": pseudonym(key, binding["capture"], "event", scope, event),
                       "scope": pseudonym(key, binding["capture"], "scope", scope), "reference_probability": None,
                       "pair": {"candidate_status": "tentative", "reference_status": "abstained", "revision": 7}})
+        if comparison == EXTERNAL_DISPATCH_COMPARISON:
+            pairs[-1].update(reference_probability=sample["reference_probability"],
+                             pair={"candidate_status": "structural", "reference_status": "predicted", "revision": 7})
         if comparison in VERSIONED_COMPARISONS:
             version = digest(f"version-{index}".encode())
             execution = {"status": "completed", "policy_version": version, "reported_version": version,
                          "reported_at": sample["outcome_at"]}
-            if comparison == DISPATCH_COMPARISON:
+            if comparison in DISPATCH_COMPARISONS:
                 execution["dispatch_at"] = sample["prediction_at"]
             if index >= 24:
                 execution["status"] = "policy_changed" if index == 24 else "unverified"
                 execution["reported_version"] = ("a" * 64) if index == 24 else None
                 pairs[-1].update(outcome=None, outcome_at=None)
+                if comparison == EXTERNAL_DISPATCH_COMPARISON and execution["status"] == "unverified":
+                    execution["dispatch_at"] = None
+                    pairs[-1].update(status="error", rtm_probability=None,
+                                     pair={"candidate_status": "error", "reference_status": "predicted", "revision": None})
             pairs[-1]["execution"] = execution
     header = {"schema": PAIRED_STAMP, "source_kind": binding["source_kind"], "release_commit": binding["release_commit"],
               "comparison": comparison}
@@ -138,7 +146,7 @@ def paired_review(now, comparison=COMPARISON):
         else:
             raise AssertionError("A labeled policy-version mismatch was accepted.")
         report["executions"] = evidence["executionResponses"]
-    if comparison == DISPATCH_COMPARISON:
+    if comparison in DISPATCH_COMPARISONS:
         altered = {**pairs[0], "execution": {**pairs[0]["execution"], "dispatch_at": None}}
         try:
             sample_from(altered, comparison=comparison)
@@ -146,6 +154,10 @@ def paired_review(now, comparison=COMPARISON):
             report["missingDispatchRejected"] = True
         else:
             raise AssertionError("An outcome without a dispatch grant was accepted.")
+    if comparison == EXTERNAL_DISPATCH_COMPARISON:
+        assert evidence["referenceResponses"] == {"predicted": 26}
+        assert evidence["pooledBrier"]["rtm"] < evidence["pooledBrier"]["reference"]
+        report["failedCandidatePreservedReference"] = True
     return report
 
 
@@ -203,7 +215,8 @@ def main():
                       "healthy_fixture_passed_metrics": valid["passedMetricGates"], "approved_customer_cases": 0,
                       "signed_bad_metrics_rejected": not poor["passedAttestedFieldGate"], "rejected_cases": list(failures),
                       "pairedComparison": paired_review(now), "versionedComparison": paired_review(now, VERSIONED_COMPARISON),
-                      "dispatchComparison": paired_review(now, DISPATCH_COMPARISON)},
+                      "dispatchComparison": paired_review(now, DISPATCH_COMPARISON),
+                      "externalDispatchComparison": paired_review(now, EXTERNAL_DISPATCH_COMPARISON)},
                      indent=2))
 
 
