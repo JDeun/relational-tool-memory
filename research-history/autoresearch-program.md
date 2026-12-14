@@ -2,6 +2,8 @@
 
 [Karpathy의 autoresearch](https://github.com/karpathy/autoresearch/blob/master/program.md)에서 고정 평가, 기준선 실행, 제한된 후보 변경, 결과에 따른 채택 판단 방식을 가져온다. RTM의 실험 등록부와 Git 커밋에 통과·실패 및 판단 근거를 남긴다.
 
+시점이 바뀐 도구의 단기 장애와 능동 재탐색은 [시간 조건 Autoresearch 264–265](delayed-temporal-autoresearch.md)에 등록한다.
+
 ## M1–M3 설계 검증
 
 1. 변경 전에 가설, 대조 조건, 고정 예제, 통과 기준, 실행 범위를 등록한다. [종료 기준](../docs/m3-exit-gate.md)과 [개념 기준선](../docs/concept-freeze-v0.3.md)을 유지한다.
