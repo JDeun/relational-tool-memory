@@ -15,6 +15,9 @@ from rtm_schema_transports import http_endpoint, http_payload, mcp_endpoint, mcp
 from rtm_unlogged_conditions import CAP, brier
 
 
+GRID = tuple(product(range(5), range(5), (False, True)))
+
+
 def audit_concurrent(memory, queries, last):
     snapshot = memory.snapshot()
     revision, original = memory.forecast(queries)
@@ -62,32 +65,32 @@ def audit_concurrent(memory, queries, last):
             "warmP95Ms": durations[ceil(0.95 * len(durations)) - 1], "warmReadsPerSecond": len(entries) / duration}
 
 
+def learn_schema(reader, schema, execute, payload):
+    points = [schema.measure(payload(*point, "measurement"), context={}) for point in GRID]
+    model = SchemaRTM(reader, schema.digest, points)
+    seen = {i for i, (_, limit, bit) in enumerate(GRID) if limit == 2 and not bit}
+    for i in sorted(seen):
+        model.observe(f"observed-{i}", i, execute(payload(*GRID[i], "initial")))
+    last = None
+    for step in range(CAP):
+        check = model.plan()
+        if check is None:
+            break
+        outcome = execute(payload(*GRID[check.point], "controlled"))
+        last = (f"intervention-{step}", outcome, check.point)
+        model.record(last[0], check, outcome)
+        seen.add(check.point)
+    assert last is not None
+    return model, points, last, sorted(set(range(len(GRID))) - seen)[::3]
+
+
 def replay(reader, endpoint, payload):
     with endpoint() as (schema, execute, _):
-        actions = tuple(product(range(5), range(5), (False, True)))
-
-        def call(point, marker):
-            return execute(payload(*actions[point], marker))
-
-        points = [schema.measure(payload(*point, "measurement"), context={}) for point in actions]
-        model = SchemaRTM(reader, schema.digest, points)
-        seen = {i for i, (_, limit, bit) in enumerate(actions) if limit == 2 and not bit}
-        for i in sorted(seen):
-            model.observe(f"observed-{i}", i, call(i, "initial"))
-        last = None
-        for step in range(CAP):
-            check = model.plan()
-            if check is None:
-                break
-            last = (f"intervention-{step}", call(check.point, "controlled"))
-            model.record(last[0], check, last[1])
-            seen.add(check.point)
-        assert last is not None
-        queries = sorted(set(range(len(actions))) - seen)[::3]
+        model, _, last, queries = learn_schema(reader, schema, execute, payload)
         started = perf_counter()
         _, predictions = model.forecast(queries)
         cold = (perf_counter() - started) * 1000
-        expected = [call(i, "new-value") for i in queries]
+        expected = [execute(payload(*GRID[i], "new-value")) for i in queries]
         unchanged = model.snapshot()
         try:
             model.restore({**unchanged, "schema_sha256": "changed"})
@@ -96,7 +99,7 @@ def replay(reader, endpoint, payload):
         else:
             raise AssertionError("A snapshot with a changed schema was accepted.")
         return {**brier(predictions, expected), "coldBatchMs": cold,
-                "usedRealTools": True, "changedSchemaRejected": True, **audit_concurrent(model, queries, last)}
+                "usedRealTools": True, "changedSchemaRejected": True, **audit_concurrent(model, queries, last[:2])}
 
 
 def main():

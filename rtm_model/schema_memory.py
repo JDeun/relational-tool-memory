@@ -17,7 +17,9 @@ class SchemaRTM(nn.Module):
         self.reader = reader
         self.schema_digest = schema_digest
         self._points = tuple(dict(point) for point in points)
-        self.grid_digest = sha256(json.dumps([sorted(point.items()) for point in self._points],
+        keys = [tuple(sorted(point.items())) for point in self._points]
+        self._point_indices = {key: i for i, key in enumerate(keys)}
+        self.grid_digest = sha256(json.dumps(keys,
                                              separators=(",", ":")).encode()).hexdigest()
         self._discovery = Discovery(self._points)
         self._lock = RLock()
@@ -56,14 +58,16 @@ class SchemaRTM(nn.Module):
 
     def restore(self, snapshot):
         binding = self.snapshot()
-        champs = ("schema", "scope", "schema_sha256", "grid_sha256", "weights_sha256")
-        if any(snapshot[key] != binding[key] for key in champs):
+        fields = ("schema", "scope", "schema_sha256", "grid_sha256", "weights_sha256")
+        if any(snapshot[key] != binding[key] for key in fields):
             raise ValueError("Snapshot schema, evidence grid, scope and model weights must match.")
         restored = Discovery(self._points)
+        seen = set()
         for identity, fields in snapshot["evidence"]:
-            if any(identity == key for key, _ in restored.evidence):
+            if identity in seen:
                 raise ValueError("Duplicate execution identity in a snapshot.")
             restored.observe(identity, Evidence(**fields))
+            seen.add(identity)
         revision = snapshot["revision"]
         if type(revision) is not int or revision < restored.revision:
             raise ValueError("Invalid snapshot revision.")
@@ -78,3 +82,8 @@ class SchemaRTM(nn.Module):
             if self._decoder_scores is None and any(value >= 0 for value in selected):
                 self._decoder_scores = self.reader.decode_schema_outcomes()
             return self._discovery.revision, [None if value < 0 else self._decoder_scores[value] for value in selected]
+
+    def forecast_measurement(self, point):
+        index = self._point_indices.get(tuple(sorted(point.items())))
+        revision, (probability,) = self.forecast([index])
+        return revision, probability
