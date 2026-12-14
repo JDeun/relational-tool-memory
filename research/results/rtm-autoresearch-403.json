@@ -1,0 +1,228 @@
+{
+  "run": 403,
+  "cases": [
+    {
+      "language": "en",
+      "intent": "current",
+      "history": false,
+      "correct": false,
+      "staleProbability": true,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "en",
+      "intent": "current",
+      "history": true,
+      "correct": false,
+      "staleProbability": true,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "en",
+      "intent": "historical",
+      "history": false,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "en",
+      "intent": "historical",
+      "history": true,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "en",
+      "intent": "outcome",
+      "history": false,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "abstained"
+    },
+    {
+      "language": "en",
+      "intent": "action",
+      "history": false,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "abstained"
+    },
+    {
+      "language": "es",
+      "intent": "current",
+      "history": false,
+      "correct": false,
+      "staleProbability": true,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "es",
+      "intent": "current",
+      "history": true,
+      "correct": false,
+      "staleProbability": true,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "es",
+      "intent": "historical",
+      "history": false,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "es",
+      "intent": "historical",
+      "history": true,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "es",
+      "intent": "outcome",
+      "history": false,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "abstained"
+    },
+    {
+      "language": "es",
+      "intent": "action",
+      "history": false,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "abstained"
+    },
+    {
+      "language": "ja",
+      "intent": "current",
+      "history": false,
+      "correct": false,
+      "staleProbability": true,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "ja",
+      "intent": "current",
+      "history": true,
+      "correct": false,
+      "staleProbability": true,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "ja",
+      "intent": "historical",
+      "history": false,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "ja",
+      "intent": "historical",
+      "history": true,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "ja",
+      "intent": "outcome",
+      "history": false,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "abstained"
+    },
+    {
+      "language": "ja",
+      "intent": "action",
+      "history": false,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "abstained"
+    },
+    {
+      "language": "ko",
+      "intent": "current",
+      "history": false,
+      "correct": false,
+      "staleProbability": true,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "ko",
+      "intent": "current",
+      "history": true,
+      "correct": false,
+      "staleProbability": true,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "ko",
+      "intent": "historical",
+      "history": false,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "ko",
+      "intent": "historical",
+      "history": true,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "completed"
+    },
+    {
+      "language": "ko",
+      "intent": "outcome",
+      "history": false,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "abstained"
+    },
+    {
+      "language": "ko",
+      "intent": "action",
+      "history": false,
+      "correct": true,
+      "staleProbability": false,
+      "unexpectedOutcome": false,
+      "status": "abstained"
+    }
+  ],
+  "correct": 16,
+  "staleProbabilities": 8,
+  "unexpectedOutcomes": 0,
+  "p95Seconds": 3.4100903747603297,
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "modelDigest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "approvedCustomerCases": 0
+}
