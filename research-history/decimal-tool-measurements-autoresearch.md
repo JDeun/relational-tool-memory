@@ -67,3 +67,9 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/r
 PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/rtm_decimal_policy_shift.py \
   --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
 ```
+
+## 실행 320 · 이전에 보이지 않던 소수 용량을 읽어서 복원
+
+요청의 소수 양은 처음부터 보이지만 도구의 프로필별 한계는 실행 결과가 서로 어긋날 때까지 모델에 주지 않는다. 운영자가 승인한 실제 읽기 계측은 아직 보이지 않는 용량과 무관한 계측 두 종류를 제공한다. 타입을 지정한 스코프에서 계측값과 요청값을 동일한 단위의 정수로 제공하고, 기존 스코프의 단위 미지정 정수 계측을 비교군으로 둔다. 계측 선택은 현재 순위 모델, 단위에 따른 후보 구분은 제품 가설 생성기가 수행한다. 원장은 기존의 승인된 실제 관측과 개입 기록을 사용한다.
+
+실제 OpenAPI와 MCP의 적어도 두 개 스코프에서 각 계측을 승인한 출처에서 읽고, 모델이 계획한 개입을 실제 도구에 적용한다. 단위 미지정 비교군은 같은 정보를 받은 뒤에도 모순된 근거에서 예측을 보류해야 한다. 단위 지정 후보는 각 도구의 미사용 입력 4건 중 최소 3건을 예측하고 오분류는 0건이어야 한다. 계측이 없는 요청, 잘못된 단위 선언, 오래된 개입 계획, 계측 철회를 검사한다. 백업 복원 뒤 응답과 두 원장을 감사한다. 고객 자료는 포함하지 않는다.

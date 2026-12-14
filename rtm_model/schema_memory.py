@@ -1,5 +1,6 @@
 """Revisioned schema discovery state connected to the trained Qwen reader."""
 
+from copy import deepcopy
 from dataclasses import asdict
 from hashlib import sha256
 import json
@@ -19,12 +20,21 @@ class SchemaRTM(nn.Module):
         self.scope = reader.scope if scope is None else scope
         self.schema_digest = schema_digest
         self.compound = compound
-        self.instrumentation = instrumentation
+        self.instrumentation = deepcopy(instrumentation)
+        self._instrument_fields = {}
+        if self.instrumentation is not None:
+            decimal_channels = self.instrumentation.get("decimal_channels", {})
+            for name in self.instrumentation["channels"]:
+                field = ("instrument", name)
+                if name in decimal_channels:
+                    units = decimal_channels[name]
+                    field = ("decimal", units["unit"], str(units["places"]), *field)
+                self._instrument_fields[name] = field
         if type(bounded_forecast) is not bool:
             raise ValueError("Expected a Boolean bounded forecast setting.")
         self.bounded_forecast = bounded_forecast
-        self._catalog_digest = (sha256(json.dumps(instrumentation, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-                                if instrumentation is not None else None)
+        self._catalog_digest = (sha256(json.dumps(self.instrumentation, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+                                if self.instrumentation is not None else None)
         self._points = tuple(dict(point) for point in points)
         if temporal_probes is not None:
             temporal_probes = tuple(temporal_probes)
@@ -58,7 +68,7 @@ class SchemaRTM(nn.Module):
                 for i, point in enumerate(self._point_keys)}
 
     def _reconstruct(self, channels, evidence, revision):
-        fields = {name: ("instrument", name) for name in channels}
+        fields = {name: self._instrument_fields[name] for name in channels}
         grid = [{**point, **{field: channels[name][i] for name, field in fields.items()}}
                 for i, point in enumerate(self._points)]
         restored = Discovery(grid, compound=self.compound, read_only=fields.values(),
@@ -204,7 +214,7 @@ class SchemaRTM(nn.Module):
             key = (tuple(sorted(point.items())), tuple(sorted(supplied.items())))
             index = self._point_indices.get(key)
             if index is None and self.bounded_forecast and supplied.keys() == self._measurements.keys():
-                measured = {**point, **{("instrument", name): value for name, value in supplied.items()}}
+                measured = {**point, **{self._instrument_fields[name]: value for name, value in supplied.items()}}
                 agreed = self._discovery.forecast_new(measured)
                 if agreed is not None:
                     self.prewarm()

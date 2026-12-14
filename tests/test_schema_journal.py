@@ -15,6 +15,7 @@ from torch import nn
 from rtm_model.qwen import PersistentRTM
 from rtm_model.schema_http import schema_app
 from rtm_model.schema_journal import SchemaJournal
+from rtm_model.schema_manifest import instrument_catalog
 from rtm_model.schema_memory import SchemaRTM
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.__main__ import open_schema_journal
@@ -32,6 +33,28 @@ class FakeReader(nn.Module):
 
     def prepare_instrument_ranking(self, ledger, purpose, descriptions):
         return sorted(range(len(descriptions)), key=lambda index: descriptions[index] != "limit")
+
+
+class DecimalInstrumentRecovery(TestCase):
+    def test_only_unit_matched_instrument_can_resolve_contradictory_decimal_rows(self):
+        measure = ("decimal", "meter", "2", "request", "used")
+        points = [{measure: value} for value in (4, 30, 30, 58)]
+        catalog = {"purpose": "Detect a request above the read-only capacity.", "channels": {"cap": "limit", "theme": "theme"}}
+        controls = instrument_catalog(catalog, {measure})
+        typed = instrument_catalog({**catalog, "decimal_channels": {"cap": {"unit": "meter", "places": 2}}}, {measure})
+        with self.assertRaisesRegex(ServiceError, "share a declared request unit"):
+            instrument_catalog({**catalog, "decimal_channels": {"cap": {"unit": "meter", "places": 3}}}, {measure})
+        for policy, expected in ((controls, False), (typed, True)):
+            with self.subTest(policy=policy):
+                model = SchemaRTM(FakeReader(), "binding", points, instrumentation=policy)
+                for index, label in enumerate((0, 1, 0, 1)):
+                    model.observe(f"sample-{index}", index, label)
+                self.assertFalse(model.has_hypotheses())
+                model.measure("cap", [12, 12, 52, 52])
+                self.assertEqual(model.has_hypotheses(), expected)
+                restored = model.replay(model.snapshot())
+                self.assertEqual(restored.forecast_measurement(points[1], {"cap": 12})[1], .9 if expected else None)
+                self.assertIsNone(restored.forecast_measurement(points[1])[1])
 
 
 class ExactDecimalForecast(IsolatedAsyncioTestCase):
