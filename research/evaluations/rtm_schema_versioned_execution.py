@@ -1,7 +1,7 @@
 """Exercise the product wrapper against real version-conditional HTTP and MCP tools."""
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
@@ -14,7 +14,7 @@ import sqlite3
 import sys
 from tempfile import TemporaryDirectory, TemporaryFile
 from threading import Lock, Thread
-from time import monotonic
+from time import monotonic, sleep
 
 from anyio.from_thread import start_blocking_portal
 from jsonschema import Draft202012Validator
@@ -257,10 +257,61 @@ def attempt_id(*parts):
     return sha256(json.dumps(parts).encode()).hexdigest()
 
 
+def sync_registration(stream, records):
+    stream.writelines(records)
+    stream.flush()
+    os.fsync(stream.fileno())
+
+
+class GroupedRegistration:
+    def __init__(self, pool, stream):
+        self.pool, self.stream = pool, stream
+        self.lock = Lock()
+        self.pending = []
+        self.running = False
+        self.error = None
+
+    def record(self, data):
+        committed = Future()
+        with self.lock:
+            if self.error is not None:
+                raise RuntimeError("Upstream registration stopped after a failed sync.") from self.error
+            self.pending.append((data, committed))
+            if not self.running:
+                self.running = True
+                self.pool.submit(self.drain)
+        committed.result()
+
+    def drain(self):
+        while True:
+            sleep(.001)
+            with self.lock:
+                batch = self.pending[:8]
+                del self.pending[:8]
+            try:
+                sync_registration(self.stream, (data for data, _ in batch))
+            except Exception as exc:
+                with self.lock:
+                    self.error = exc
+                    failed = batch + self.pending
+                    self.pending.clear()
+                    self.running = False
+                for _, committed in failed:
+                    committed.set_exception(exc)
+                return
+            for _, committed in batch:
+                committed.set_result(None)
+            with self.lock:
+                if not self.pending:
+                    self.running = False
+                    return
+
+
 class VersionedCaptureTrial:
     def __init__(self, root, release_commit, scopes, *, dispatch=False):
         self.root, self.trials = root, 0
         self._register_lock = Lock()
+        self._grouped_register = None
         self.dispatch_required = dispatch
         self.recoveries = {}
         self.key = secrets.token_bytes(32)
@@ -279,14 +330,33 @@ class VersionedCaptureTrial:
                                       "database": "shadow.sqlite3", "key_file": "capture-key",
                                       "prediction_token_file": "predictor", "outcome_token_file": "observer"}))
 
+    @contextmanager
+    def registration_lifetime(self, group):
+        if not group:
+            yield
+            return
+        with self.register.open("ab") as stream, ThreadPoolExecutor(max_workers=1) as pool:
+            self._grouped_register = GroupedRegistration(pool, stream)
+            try:
+                yield
+            finally:
+                self._grouped_register = None
+
+    def register_attempt(self, name, event):
+        record = encoding(({"scope": name, "event": event, "eligible_at": stamp(now_utc())},))
+        registrar = self._grouped_register
+        if registrar is not None:
+            registrar.record(record)
+        with self._register_lock:
+            if registrar is None:
+                with self.register.open("ab") as stream:
+                    sync_registration(stream, (record,))
+            self.trials += 1
+            return self.trials == 1
+
     def forecast(self, arm, envelope, *, verify_replay=True):
         event = envelope["attempt"]
-        with self._register_lock, self.register.open("ab") as stream:
-            stream.write(encoding(({"scope": arm.name, "event": event, "eligible_at": stamp(now_utc())},)))
-            stream.flush()
-            os.fsync(stream.fileno())
-            self.trials += 1
-            first = self.trials == 1
+        first = self.register_attempt(arm.name, event)
         query = {"event": event, "forecast": envelope["forecast"], "policy_version": envelope["policy_version"]}
         path = f"{API}/{arm.name}/shadow-forecast"
         client = Client(arm.writes.port, self.predictor)
@@ -469,7 +539,7 @@ def exercise(arm, path, read, provider_execute, lookup, capture=None):
 
 
 def release(checkpoint, weights, capture_release=None, *, dispatch=False, load_duration=None, window_seconds=None,
-            provider_wal=False):
+            provider_wal=False, grouped_register=False):
     with TemporaryDirectory(prefix="rtm-versioned-370-") as directory:
         root = Path(directory)
         http_db, mcp_db = root / "http.sqlite3", root / "mcp.sqlite3"
@@ -505,8 +575,9 @@ def release(checkpoint, weights, capture_release=None, *, dispatch=False, load_d
                     arms[name] = arm
                 assert sum(r["completed"] for r in reports.values()) >= 24
                 if load_duration is not None:
-                    load = exercise_versioned_load(arms, providers, capture, select_profile=select_profile, count=count,
-                                                   duration=load_duration, window_seconds=window_seconds)
+                    with capture.registration_lifetime(grouped_register):
+                        load = exercise_versioned_load(arms, providers, capture, select_profile=select_profile, count=count,
+                                                       duration=load_duration, window_seconds=window_seconds)
                 if dispatch:
                     process.kill()
                     assert process.wait(timeout=20) < 0
@@ -521,7 +592,8 @@ def release(checkpoint, weights, capture_release=None, *, dispatch=False, load_d
             with closing(sqlite3.connect(root / "shadow.sqlite3")) as db:
                 evidence["storage"] = {"sqlite": sqlite3.sqlite_version,
                                        "shadowJournalMode": db.execute("PRAGMA journal_mode").fetchone()[0],
-                                       "providerJournalModes": {"http": http_mode, "mcp": mcp_mode}}
+                                       "providerJournalModes": {"http": http_mode, "mcp": mcp_mode},
+                                       "loadRegisterSync": "grouped" if grouped_register else "per-record"}
             if load is not None:
                 evidence["load"] = load
             return {"scopes": reports, "approvedCustomerCases": 0, **evidence}
@@ -542,6 +614,7 @@ if __name__ == "__main__":
         parser.add_argument("--load-seconds", type=float, help="Time the R375 versioned live pipeline under mixed load")
         parser.add_argument("--load-window-seconds", type=int, help="Score separate fixed windows for R376")
         parser.add_argument("--provider-wal", action="store_true", help="Use patched, fully synchronous WAL on the two tools")
+        parser.add_argument("--group-register", action="store_true", help="Group fully synchronized upstream load registrations")
         args = parser.parse_args()
         if args.dispatch_guard and not args.versioned_shadow_release:
             parser.error("The dispatch guard requires a signed capture release.")
@@ -550,8 +623,8 @@ if __name__ == "__main__":
         if args.load_window_seconds is not None and (not args.load_seconds or args.load_window_seconds < 1
                                                       or args.load_seconds % args.load_window_seconds != 0):
             parser.error("The load duration must divide into complete windows.")
-        if args.provider_wal and not args.load_seconds:
-            parser.error("Provider WAL is qualified with the mixed load.")
+        if (args.provider_wal or args.group_register) and not args.load_seconds:
+            parser.error("The provider WAL and grouped register options require the mixed load.")
         started = monotonic()
         run = 374 if args.dispatch_guard else 371 if args.versioned_shadow_release else 370
         if args.load_seconds is not None:
@@ -560,5 +633,6 @@ if __name__ == "__main__":
             run = 376
         print(json.dumps({"run": run, **release(args.checkpoint, args.weights, args.versioned_shadow_release,
                                                 dispatch=args.dispatch_guard, load_duration=args.load_seconds,
-                                                window_seconds=args.load_window_seconds, provider_wal=args.provider_wal),
+                                                window_seconds=args.load_window_seconds, provider_wal=args.provider_wal,
+                                                grouped_register=args.group_register),
                           "seconds": monotonic() - started}, indent=2))
