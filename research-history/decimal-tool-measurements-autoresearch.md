@@ -47,3 +47,10 @@ python research/evaluations/rtm_exact_decimal_release.py --checkpoint "$rtm_chec
 312의 제품 커밋에 소수값을 쓰는 두 도구를 연결한다. 12개 작업자가 120초 동안 이미 검증한 입력 24개를 교대로 읽는다. OpenAPI의 근거에 모순을 추가했다 철회하는 작업과, MCP의 읽기 결과를 같은 숫자의 다른 표기로 재전송해 실제 도구 결과를 붙이는 섀도 작업을 동시에 실행한다. 요청 수는 반복된 부하의 크기이며 독립 테스트 사례 수가 아니다.
 
 예측 요청 최소 1,500건, 모순 추가 및 철회 각 12회 이상, 리비전·판정 불일치 0건, p95 100ms 및 p99 250ms 이하를 요구한다. 실제 MCP를 호출한 섀도 비교 60건에서 재전송은 중복을 만들지 않아야 한다. 강제 종료 뒤 24개 응답과 두 원장을 재현하고, 가명화한 섀도 자료에는 원문 요청을 저장하지 않는다. 실제 고객 표본은 0건이다.
+
+[실행 314 결과](../research/results/rtm-autoresearch-314.json)에서 120초 동안 137,194개 읽기를 받았고, p95는 18.92ms, p99는 32.55ms였다. 모순 추가와 철회를 각각 214회 섞은 동안 예상한 예측이나 리비전과 어긋난 건은 0건이었다. 예상한 보류는 35,041건이었다. 실제 MCP 결과로 라벨링한 60건마다 표기 변형을 재전송해도 한 건씩만 수집됐다. 강제 종료와 재가동 뒤 24개 응답, 섀도 재전송, 두 범위의 리비전이 일치했다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/rtm_decimal_mixed_load.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```
