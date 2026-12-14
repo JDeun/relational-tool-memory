@@ -120,18 +120,19 @@ def hold_lock(name, writer, path, receipt):
     return committed["revision"]
 
 
-def soak(client, writer, cases, trained, *, paced):
+def soak(client, writer, cases, trained, *, paced, duration):
     name = NAMES[0]
     schema, payload, execute = cases[name]
     last, queries, seed = trained[name]
     baseline = last["rejected"]
     start = monotonic()
-    deadline = start + 65
+    deadline = start + duration
+    edit_count = 2 * ((duration - 6) // 8)
 
     def edits():
         revision = next(iter(seed.values()))["revision"]
         expected = {revision: seed}
-        for step in range(14):
+        for step in range(edit_count):
             sleep(max(0, start + (step + 1) * 4 - monotonic()))
             checked = execute(payload(*GRID[last["point"]], "soak-confirmation"))
             assert checked == baseline
@@ -177,8 +178,8 @@ def soak(client, writer, cases, trained, *, paced):
     with ThreadPoolExecutor(9) as pool:
         writer_future = pool.submit(edits)
         readers = [pool.submit(traffic, i) for i in range(8)]
-        indexed, last_revision, receipt = writer_future.result(timeout=85)
-        records = [record for future in readers for record in future.result(timeout=85)]
+        indexed, last_revision, receipt = writer_future.result(timeout=duration + 30)
+        records = [record for future in readers for record in future.result(timeout=duration + 30)]
     wall = monotonic() - start
     successful = [row for row in records if row[2] == 200]
     assert successful, "The load driver received no successful response."
@@ -194,14 +195,21 @@ def soak(client, writer, cases, trained, *, paced):
             "observedRevisions": len({(row[0], row[3]["revision"]) for row in successful})}, last_revision, receipt
 
 
-def exercise(image, checkpoint, *, paced):
+def resident_kib(container_name):
+    return next(int(line.split()[1]) for line in docker("exec", container_name, "cat", "/proc/1/status").splitlines()
+                if line.startswith("VmRSS:"))
+
+
+def exercise(image, checkpoint, *, paced, duration):
     with http_endpoint() as http, mcp_endpoint() as mcp:
         cases, configuration = deployment_fixture(http, mcp)
         viewer, executor = secrets.token_hex(32), secrets.token_hex(32)
         with volume_for(image, configuration, viewer, executor) as volume:
             with container(image, volume, checkpoint, viewer, executor) as (instance, read, write, startup):
                 trained = {name: train(read, write, name, *parameters) for name, parameters in cases.items()}
-                traffic, revision, latest = soak(read, write, cases, trained, paced=paced)
+                initial_rss = resident_kib(instance)
+                traffic, revision, latest = soak(read, write, cases, trained, paced=paced, duration=duration)
+                final_rss = resident_kib(instance)
                 receipt = event(cases[NAMES[0]][0], "lock-retry", revision, "correct",
                                 target=latest["event_id"], rejected=latest["rejected"])
                 accepted = hold_lock(instance, write, f"{API}/{NAMES[0]}/events", receipt)
@@ -217,7 +225,8 @@ def exercise(image, checkpoint, *, paced):
     assert (metadata["Os"], metadata["Architecture"]) == ("linux", "arm64")
     return {"containerImage": metadata["Id"], "startupSeconds": startup, "recoverySeconds": recovery,
             "nonRootUser": 10001, "readOnlyRoot": True, "traffic": traffic, "lockRetryExact": True,
-            "killRecoveryExact": True, "lastAcknowledged": accepted}
+            "killRecoveryExact": True, "lastAcknowledged": accepted,
+            "residentKiB": {"before": initial_rss, "after": final_rss, "growth": final_rss - initial_rss}}
 
 
 def main():
@@ -225,14 +234,22 @@ def main():
     parser.add_argument("--image", required=True)
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--paced", action="store_true")
+    parser.add_argument("--extended", action="store_true")
     args = parser.parse_args()
-    signal.alarm(420)
+    if args.extended and not args.paced:
+        parser.error("--extended requires --paced")
+    signal.alarm(540 if args.extended else 420)
     started = monotonic()
-    validation = exercise(args.image, args.checkpoint, paced=args.paced)
+    duration = 300 if args.extended else 65
+    validation = exercise(args.image, args.checkpoint, paced=args.paced, duration=duration)
     traffic = validation["traffic"]
-    passed = (traffic["requests"] >= 2000 and traffic["elapsedSeconds"] >= 60 and traffic["errorRate"] <= 0.005
+    minimum_requests, minimum_time = (10000, 300) if args.extended else (2000, 60)
+    passed = (traffic["requests"] >= minimum_requests and traffic["elapsedSeconds"] >= minimum_time and traffic["errorRate"] <= 0.005
               and traffic["p95Ms"] <= 200 and traffic["p99Ms"] <= 500 and validation["recoverySeconds"] <= 90)
-    print(json.dumps({"run": 229 if args.paced else 227, "seconds": monotonic() - started,
+    if args.extended:
+        passed = passed and validation["residentKiB"]["growth"] <= 128 * 1024
+    run_id = 230 if args.extended else 229 if args.paced else 227
+    print(json.dumps({"run": run_id, "seconds": monotonic() - started,
                       "trafficSource": "controlled loopback traffic to Linux ARM64",
                       "decision": "keep" if passed else "discard", **validation}, indent=2))
 
