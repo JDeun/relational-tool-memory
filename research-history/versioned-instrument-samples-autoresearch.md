@@ -20,6 +20,8 @@ Mac과 GB10의 실제 OpenAPI·MCP에서 수집기는 19번째 읽기에서 정�
 
 Mac은 `04fd1ea7ed4816ab577e11db636f0e14b7244f1b`, GB10은 문서만 더한 `2c8fb5f380d87b5c09483ab4907ec2bac791638f`에서 실행했다. 두 장비의 결과가 바이트 단위로 일치했고 SHA-256은 `d727726e7835d6a86ed06cdd47a425b4d14e8dd29214c0830b49a6b048dd515c`이다. 로컬 서비스·스키마·원장 시험은 83건이 통과했다. [실행 439](../research/results/rtm-autoresearch-439.json)
 
+업그레이드 대조에서는 R438 코드로 만든 기존 SQLite 원장의 스냅샷을 보존하고 R439 코드로 원시 이벤트를 감사했다. 이전 형식을 사용한 두 스코프의 리비전은 각각 4로 일치했다. 기존 증거도 읽을 수 있으며, 새 스코프에서만 지점별 정책 근거를 활성화한다.
+
 ```sh
 PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
   python research/evaluations/rtm_instrument_version_race.py --checkpoint "$rtm_checkpoint" \
