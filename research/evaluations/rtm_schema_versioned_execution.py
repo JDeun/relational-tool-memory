@@ -25,6 +25,7 @@ from werkzeug.serving import make_server
 from werkzeug.wrappers import Request, Response
 
 from rtm_model.tool_schema import ToolSchema
+from rtm_service.ledger import safe_journal_mode
 from rtm_service.shadow import DISPATCH_COMPARISON, VERSIONED_COMPARISON, export, now_utc, stamp
 from rtm_service.versioned_execution import execute_versioned, recover_versioned, valid_attempt, valid_version
 from rtm_field_attestation import COHORT_SCHEMA, admit
@@ -49,6 +50,31 @@ def initialize(path):
         db.execute("INSERT INTO active VALUES (0, ?, 1)", (HELD_PROFILES[0],))
         db.execute("CREATE TABLE executions(attempt TEXT PRIMARY KEY, request TEXT NOT NULL, receipt TEXT NOT NULL)")
         db.commit()
+
+
+def require_provider_wal_runtime(path):
+    if safe_journal_mode(sqlite3.sqlite_version_info) != "WAL":
+        raise RuntimeError("The provider WAL trial requires a patched SQLite runtime.")
+    with closing(sqlite3.connect(path)) as db:
+        if db.execute("PRAGMA synchronous").fetchone()[0] < 2:
+            raise RuntimeError("The provider WAL trial requires FULL or EXTRA synchronization.")
+
+
+@contextmanager
+def provider_journal(path, use_wal):
+    if not use_wal:
+        with closing(sqlite3.connect(path)) as db:
+            mode = db.execute("PRAGMA journal_mode").fetchone()[0]
+        yield mode
+        return
+    require_provider_wal_runtime(path)
+    with closing(sqlite3.connect(path)) as db:
+        mode = db.execute("PRAGMA journal_mode=WAL").fetchone()[0]
+        if mode != "wal":
+            raise RuntimeError("Could not enable the provider WAL journal.")
+        db.execute("SELECT 1 FROM active").fetchall()
+        require_provider_wal_runtime(path)
+        yield mode
 
 
 def select_profile(path, kind, profile):
@@ -194,9 +220,14 @@ def serve_mcp_provider(path):
 
 
 @contextmanager
-def mcp_provider(path):
-    params = StdioServerParameters(command=sys.executable, args=[__file__, "--stdio", str(path)],
-                                   env={"PYTHONPATH": os.environ["PYTHONPATH"], "PYTHONDONTWRITEBYTECODE": "1"})
+def mcp_provider(path, *, provider_wal=False):
+    arguments = [__file__, "--stdio", str(path)]
+    env = {"PYTHONPATH": os.environ["PYTHONPATH"], "PYTHONDONTWRITEBYTECODE": "1"}
+    if provider_wal:
+        arguments.append("--provider-wal")
+        if "LD_LIBRARY_PATH" in os.environ:
+            env["LD_LIBRARY_PATH"] = os.environ["LD_LIBRARY_PATH"]
+    params = StdioServerParameters(command=sys.executable, args=arguments, env=env)
     with TemporaryFile(mode="w+") as log, start_blocking_portal() as portal:
         client = MCPClient(stdio_client(params, errlog=log))
         with portal.wrap_async_context_manager(client):
@@ -437,13 +468,15 @@ def exercise(arm, path, read, provider_execute, lookup, capture=None):
             "originalRevisionPreserved": arm.revision}
 
 
-def release(checkpoint, weights, capture_release=None, *, dispatch=False, load_duration=None, window_seconds=None):
+def release(checkpoint, weights, capture_release=None, *, dispatch=False, load_duration=None, window_seconds=None,
+            provider_wal=False):
     with TemporaryDirectory(prefix="rtm-versioned-370-") as directory:
         root = Path(directory)
         http_db, mcp_db = root / "http.sqlite3", root / "mcp.sqlite3"
         initialize(http_db)
         initialize(mcp_db)
-        with openapi_provider(http_db) as http, mcp_provider(mcp_db) as mcp:
+        with (provider_journal(http_db, provider_wal) as http_mode, provider_journal(mcp_db, provider_wal) as mcp_mode,
+              openapi_provider(http_db) as http, mcp_provider(mcp_db, provider_wal=provider_wal) as mcp):
             providers = {"http": (http_db, http), "mcp": (mcp_db, mcp)}
             cases = {name: declaration(name, provider[0], 0, HELD_PROFILES, controlled=True)
                      for name, (_, provider) in providers.items()}
@@ -487,7 +520,8 @@ def release(checkpoint, weights, capture_release=None, *, dispatch=False, load_d
         if capture is not None:
             with closing(sqlite3.connect(root / "shadow.sqlite3")) as db:
                 evidence["storage"] = {"sqlite": sqlite3.sqlite_version,
-                                       "shadowJournalMode": db.execute("PRAGMA journal_mode").fetchone()[0]}
+                                       "shadowJournalMode": db.execute("PRAGMA journal_mode").fetchone()[0],
+                                       "providerJournalModes": {"http": http_mode, "mcp": mcp_mode}}
             if load is not None:
                 evidence["load"] = load
             return {"scopes": reports, "approvedCustomerCases": 0, **evidence}
@@ -495,7 +529,10 @@ def release(checkpoint, weights, capture_release=None, *, dispatch=False, load_d
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--stdio"]:
-        serve_mcp_provider(Path(sys.argv[2]))
+        path = Path(sys.argv[2])
+        if sys.argv[3:] == ["--provider-wal"]:
+            require_provider_wal_runtime(path)
+        serve_mcp_provider(path)
     else:
         parser = argparse.ArgumentParser()
         parser.add_argument("--checkpoint", type=Path, required=True)
@@ -504,6 +541,7 @@ if __name__ == "__main__":
         parser.add_argument("--dispatch-guard", action="store_true", help="Verify the R374 durable single-dispatch protocol")
         parser.add_argument("--load-seconds", type=float, help="Time the R375 versioned live pipeline under mixed load")
         parser.add_argument("--load-window-seconds", type=int, help="Score separate fixed windows for R376")
+        parser.add_argument("--provider-wal", action="store_true", help="Use patched, fully synchronous WAL on the two tools")
         args = parser.parse_args()
         if args.dispatch_guard and not args.versioned_shadow_release:
             parser.error("The dispatch guard requires a signed capture release.")
@@ -512,6 +550,8 @@ if __name__ == "__main__":
         if args.load_window_seconds is not None and (not args.load_seconds or args.load_window_seconds < 1
                                                       or args.load_seconds % args.load_window_seconds != 0):
             parser.error("The load duration must divide into complete windows.")
+        if args.provider_wal and not args.load_seconds:
+            parser.error("Provider WAL is qualified with the mixed load.")
         started = monotonic()
         run = 374 if args.dispatch_guard else 371 if args.versioned_shadow_release else 370
         if args.load_seconds is not None:
@@ -520,5 +560,5 @@ if __name__ == "__main__":
             run = 376
         print(json.dumps({"run": run, **release(args.checkpoint, args.weights, args.versioned_shadow_release,
                                                 dispatch=args.dispatch_guard, load_duration=args.load_seconds,
-                                                window_seconds=args.load_window_seconds),
+                                                window_seconds=args.load_window_seconds, provider_wal=args.provider_wal),
                           "seconds": monotonic() - started}, indent=2))
