@@ -88,7 +88,7 @@ docker build --tag rtm:commercial-validation -f deploy/rtm/Dockerfile .
 export PYTHONPATH="$PWD:$PWD/tests"
 python research/evaluations/rtm_schema_staged_checkpoint.py --durable-cache \
   --image rtm:commercial-validation --checkpoint "$rtm_checkpoint"
-python research/evaluations/rtm_schema_container_soak.py --durable-cache --staged --paced --extended \
+python research/evaluations/rtm_schema_container_soak.py --ten-minute --durable-cache --staged --paced --extended \
   --image rtm:commercial-validation --checkpoint "$rtm_checkpoint"
 python research/evaluations/rtm_schema_release_tls.py --challenge-calibration \
   --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
@@ -99,3 +99,24 @@ python research/evaluations/rtm_schema_instrument_acquisition.py --require-ranki
 python research/evaluations/rtm_ci_readiness.py --followup \
   --checkpoint "$rtm_checkpoint" --evidence research/results/rtm-autoresearch-238-evidence.json
 ```
+
+## 승인된 운영 자료의 채점
+
+이진 도구 예측을 실제 고객 범위에서 평가할 때는 사전에 고정한 운영 정책과 가명 처리한 JSONL을 로컬에서 사용합니다. 첫 줄에 `schema: "rtm/paired-field-traces/1"`, `source_kind`, 정식 40자리 `release_commit`을 기록합니다. 출처는 `fixture`, `public-replay`, `customer-shadow`, `customer-production` 중 하나입니다. 이후 한 줄마다 하나의 실제 시도를 기록합니다.
+
+| 필드 | 값 |
+| --- | --- |
+| `event`, `scope` | 각각 64자리 가명 실행 ID와 범위 ID |
+| `prediction_at`, `outcome_at` | `Z`로 끝나는 UTC 예측 시각과 실제 확인 시각. 실제 결과 미확인 시 확인 시각은 `null` |
+| `status`, `elapsed_ms` | `predicted`, `abstained`, `error` 중 하나와 그 요청에 걸린 밀리초 |
+| `rtm_probability`, `reference_probability` | 같은 시점과 정보로 낸 확률. RTM이 보류하거나 오류가 났을 때 RTM 값은 `null` |
+| `outcome` | 실제로 확인한 0 또는 1. 아직 확인하지 못한 경우 `null` |
+
+정책에는 최소 사례·범위·관측 기간·범위별 유효 결과 수, 결과 확인율과 예측률, 오류율, p95와 p99 지연, Brier 개선 및 범위별 최대 열화 기준을 둡니다. [정책 필드와 검증 예시](../research/evaluations/rtm_field_readiness_fixture.py)
+
+```sh
+python research/evaluations/rtm_field_readiness.py \
+  --traces "$approved_trace_file" --policy "$preregistered_field_policy" > "$local_field_report"
+```
+
+평가기는 사례별 정보 없이 집계와 입력 해시를 반환합니다. 가명 ID라도 실제 운영 자료와 개별 추적은 승인된 환경에 보관합니다. 고객 출처는 운영자가 확인하며, 지표만으로 출처를 증명할 수 없습니다. 정상 시험 자료가 모든 수치를 통과해도 고객 자료 적격 판정은 내리지 않습니다. [검증 254](../research/results/rtm-autoresearch-254.json)
