@@ -21,7 +21,10 @@ def canonical_decimal_json(value):
     """Serialize numbers without rounding or expanding arbitrary exponents."""
     if type(value) in (int, float, Decimal):
         negative, digits, exponent = decimal_parts(value)
-        return ("-" if negative else "") + digits + (f"e{exponent}" if exponent else "")
+        sign = "-" if negative else ""
+        if exponent >= 0 and len(digits)+exponent <= 19:
+            return sign+digits+"0"*exponent
+        return sign+digits+f"e{exponent}"
     if isinstance(value, dict):
         return "{" + ",".join(f"{json.dumps(key)}:{canonical_decimal_json(item)}"
                               for key, item in sorted(value.items())) + "}"

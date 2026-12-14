@@ -103,6 +103,19 @@ class ExactDecimalForecast(IsolatedAsyncioTestCase):
             self.assertEqual(replayed.json(), {**first.json(), "replayed": True})
             self.assertEqual(conflicting.status_code, 409)
 
+    def test_local_reference_keeps_exact_arithmetic_without_rewriting_data(self):
+        dialect = "https://json-schema.org/draft/2020-12/schema"
+        document = {"$schema": dialect, "type": "object", "properties": {
+            "meter": {"$ref": "#/allOf/0/$defs/reading"}, "metadata": {"const": {"$schema": "user data"}}},
+            "allOf": [{"$defs": {"reading": {"$schema": dialect, "type": "number", "multipleOf": Decimal("1e-30")}}}]}
+        exact = ToolSchema(document, decimal_groups=[{"unit": "meter", "places": 2, "paths": [["meter"]]}])
+        point = exact.measure({"meter": Decimal("90071992547409.91"), "metadata": {"$schema": "user data"}}, context={})
+        self.assertEqual(point[("decimal", "meter", "2", "request", "meter")], 2**53-1)
+        self.assertEqual(exact.document, document)
+        document["allOf"][0]["$defs"]["reading"]["$schema"] = "http://json-schema.org/draft-07/schema#"
+        with self.assertRaisesRegex(ValueError, "require JSON Schema Draft 2020-12"):
+            ToolSchema(document, decimal_groups=[{"unit": "meter", "places": 2, "paths": [["meter"]]}])
+
 
 class RecoveryRevisions(TestCase):
     def test_recovery_checks_all_minimum_revisions_before_reopening(self):
