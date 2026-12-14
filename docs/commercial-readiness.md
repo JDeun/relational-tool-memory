@@ -243,6 +243,19 @@ python research/evaluations/rtm_field_attestation.py --traces "$paired_field_tra
   --receipts "$two_role_receipts" --trust "$trusted_deployment"
 ```
 
+두 검토자가 같은 전체 요청 목록까지 승인하는 경우 `rtm/field-approval/2` 형식을 사용합니다. 목록 원본의 SHA-256을 `cohort_sha256`에 기록하고, 각 검토자가 서명을 발행할 때 마지막 인수로 같은 목록을 전달합니다. 검증에는 목록과 해당 수집의 가명화 키를 함께 사용합니다.
+
+```sh
+node research/evaluations/issue-field-receipt.mjs "$role" \
+  "$capture_manifest" "$field_policy" "$approval" "$reviewer_private_key" "$local_attempt_register" > "$role_receipt"
+python research/evaluations/rtm_field_attestation.py --traces "$paired_field_trace" \
+  --policy "$field_policy" --capture "$capture_manifest" --approval "$approval" \
+  --receipts "$two_role_receipts" --trust "$trusted_deployment" \
+  --cohort "$local_attempt_register" --pseudonym-key "$local_pseudonym_key"
+```
+
+이 형식의 판정은 비교 파일과 정책의 서명 검증에 전체 요청 목록 대조를 포함합니다. 등록 목록에 미수집, 미등록 수집, 예측 이후 등록이 발견되면 판정을 발행하지 않습니다. 실제 Qwen·SQLite 시험에서는 36건을 일치시켰고, 서명 뒤 바꾼 목록·정책, 빠진 목록, 잘못된 키, 별도로 서명했지만 요청이 누락된 목록을 거부했습니다. 목록과 키는 승인된 환경에서만 취급합니다. [서명과 전체 요청 대조 284](../research/results/rtm-autoresearch-284.json)
+
 통제 환경에서 실제 Qwen과 SQLite로 낸 비교 36건을 독립 요청 목록과 대조한 뒤, 동일한 자료와 정책으로 두 역할의 서명을 검증했습니다. 전달하지 않은 요청 한 건은 수집 대조에서 검출했고 서명 뒤 변경한 정책은 거부했습니다. 승인된 고객 자료는 이 시험에 포함되지 않았습니다. [통합 평가 280](../research/results/rtm-autoresearch-280.json) · [실행 절차](../research-history/field-workflow-autoresearch.md)
 
 NVIDIA GB10 Linux ARM64에서 같은 릴리스를 공식 Dockerfile로 빌드해 혼합 부하를 재검증했습니다. 180초 동안 일반 예측 8,648건, p95 3.33ms, p99 3.71ms, 오류와 예상값 불일치 0건이었습니다. 통제 비교 177건을 함께 기록했고, 잠금 격리와 강제 종료 후 3.49초 복구를 통과했습니다. 제품 컨테이너는 CPU 추론을 사용했고, 별도의 PyTorch CUDA 검사는 동일 장비에서 통과했습니다. 실제 고객 운영에서의 성능과 지속 서비스 수준은 승인된 트래픽으로 별도 검증해야 합니다. [GB10 배포 검증 282](../research/results/rtm-autoresearch-282.json)

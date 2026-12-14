@@ -1,0 +1,45 @@
+{
+  "run": 284,
+  "decision": "keep",
+  "seconds": 21.33248183503747,
+  "cohort": {
+    "schema": "rtm/field-cohort-result/1",
+    "sourceKind": "fixture",
+    "releaseCommit": "be280d9e1f1e24650fea0a37d98dfb3ed223fe06",
+    "cohortSha256": "6b1c7e6b6cb9da5c3c9fd46a7afb3775af1366b2f1a79e2aee2c2b45f2e6839d",
+    "tracesSha256": "462bd38ffaef2bbf38d8e5eb055975b7142e8ab1798541eb3eaf906c2cefca24",
+    "captureSha256": "1c9c26092fb2bd4e5b29ebf36f3bfcac6e13ca3dbb2493097a3d0f22358d5097",
+    "enrolled": 36,
+    "captured": 36,
+    "matched": 36,
+    "missing": 0,
+    "unregistered": 0,
+    "lateRegistration": 0,
+    "complete": true
+  },
+  "review": {
+    "schema": "rtm/field-admission-result/2",
+    "releaseCommit": "be280d9e1f1e24650fea0a37d98dfb3ed223fe06",
+    "sourceKind": "fixture",
+    "cases": 36,
+    "tracesSha256": "462bd38ffaef2bbf38d8e5eb055975b7142e8ab1798541eb3eaf906c2cefca24",
+    "policySha256": "459b2117a21a5257cd5060847d93c6fe14ebaca590de525fd57802f50fb3df48",
+    "approvalSha256": "4137a6911e844a44de5012231e7a68a09bb480bfd0b2ffebae955174db425ce8",
+    "signedReviewVerified": true,
+    "passedMetricGates": true,
+    "passedAttestedFieldGate": false,
+    "cohortSha256": "6b1c7e6b6cb9da5c3c9fd46a7afb3775af1366b2f1a79e2aee2c2b45f2e6839d",
+    "cohortVerified": true,
+    "enrolled": 36
+  },
+  "omittedDispatchDetected": true,
+  "modifiedPolicyRejected": true,
+  "approvedCustomerCases": 0,
+  "rejectedCohortControls": [
+    "unapproved_register",
+    "register_absent",
+    "wrong_key",
+    "signed_incomplete_register"
+  ],
+  "source_commit": "6558bfd0c1e084ef78421a1b440ee988e9a1eb3d"
+}
