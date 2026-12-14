@@ -51,7 +51,7 @@ def minor_units(value, places):
     return -scaled if negative else scaled
 
 
-def decimal_measurements(payload, channels):
+def decimal_measurements(payload, channels, *, optional_integers=()):
     features = {}
     pending = [((), payload)]
     while pending:
@@ -59,7 +59,7 @@ def decimal_measurements(payload, channels):
         if path in channels:
             unit, places = channels[path]
             features[("decimal", unit, str(places), "request", *path)] = minor_units(value, places)
-        elif type(value) in (Decimal, float):
+        elif type(value) in (Decimal, float) and path not in optional_integers:
             raise DecimalMeasurementError("JSON decimals require a declared measurement path.")
         elif isinstance(value, dict):
             pending.extend(((*path, key), child) for key, child in value.items())
