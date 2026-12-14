@@ -1,0 +1,63 @@
+{
+  "run": 350,
+  "scopes": {
+    "openapi": {
+      "revision": 14,
+      "readChannels": [
+        "policy"
+      ],
+      "interventions": 9,
+      "sources": 3,
+      "held": 21,
+      "positives": 2,
+      "changed": 21,
+      "learnedBrier": 6.361424300522369e-11,
+      "structuralBrier": 0.005780881248997023,
+      "learnedWrong": 0,
+      "certifiedObservedPoints": 11,
+      "tentativeUnexecutedPoints": 21
+    },
+    "mcp": {
+      "revision": 14,
+      "readChannels": [
+        "policy"
+      ],
+      "interventions": 9,
+      "sources": 3,
+      "held": 21,
+      "positives": 2,
+      "changed": 21,
+      "learnedBrier": 6.361424300522369e-11,
+      "structuralBrier": 0.005780881248997023,
+      "learnedWrong": 0,
+      "certifiedObservedPoints": 11,
+      "tentativeUnexecutedPoints": 21
+    },
+    "same-source": {
+      "duplicateSourceAbstentions": 21,
+      "revision": 12
+    }
+  },
+  "audit": {
+    "active": {
+      "mcp": 14,
+      "openapi": 14,
+      "same-source": 12
+    },
+    "backup": {
+      "mcp": 14,
+      "openapi": 14,
+      "same-source": 12
+    }
+  },
+  "killRecoveryExact": true,
+  "backupRecoveryExact": true,
+  "traffic": {
+    "requests": 168,
+    "workers": 8,
+    "mismatches": 0,
+    "p95Ms": 10.769021697342396
+  },
+  "seconds": 71.2690703398548,
+  "approvedCustomerCases": 0
+}
