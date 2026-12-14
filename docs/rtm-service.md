@@ -37,6 +37,13 @@ docker run -d --name rtm --read-only --tmpfs /tmp --cap-drop ALL --security-opt 
   --mount type=volume,src=rtm-secrets,dst=/run/secrets,readonly rtm:1.0.0
 ```
 
+정책 버전을 확인하는 섀도 수집에 수정 SQLite가 필요하면, 위에서 빌드한 RTM 이미지에 검증된 런타임을 추가한다. 이 이미지도 UID/GID `10001`로 실행한다. 섀도 수집·실행권·커밋 실패 및 서비스 계약 54개를 Linux ARM64에서 확인했다. [섀도 운영 절차](commercial-readiness.md#도구-정책-버전으로-실행을-제한하는-예측) · [이미지 검증](../research/results/rtm-autoresearch-384.json)
+
+```bash
+docker build -f deploy/rtm/Dockerfile.wal --build-arg RTM_BASE_IMAGE=rtm:1.0.0 -t rtm:1.0.0-wal .
+docker run --rm --entrypoint python rtm:1.0.0-wal -c 'import sqlite3; print(sqlite3.sqlite_version)'
+```
+
 ## API 계약
 
 준비 및 생존 경로를 제외한 모든 요청에는 `Authorization: Bearer <token>`이 필요하다. JSON 요청은 `Content-Type: application/json`을 사용한다.
