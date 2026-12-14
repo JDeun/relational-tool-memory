@@ -16,6 +16,7 @@ from rtm_model.schema_http import schema_app
 from rtm_model.schema_journal import SchemaJournal
 from rtm_model.schema_memory import SchemaRTM
 from rtm_model.tool_schema import ToolSchema
+from rtm_service.__main__ import open_schema_journal
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
 from rtm_service.shadow import ShadowCapture, export, stamp
@@ -30,6 +31,39 @@ class FakeReader(nn.Module):
 
     def prepare_instrument_ranking(self, ledger, purpose, descriptions):
         return sorted(range(len(descriptions)), key=lambda index: descriptions[index] != "limit")
+
+
+class RecoveryRevisions(TestCase):
+    def test_recovery_checks_all_minimum_revisions_before_reopening(self):
+        folder = Path(self.enterContext(TemporaryDirectory()))
+        active, earlier, minimum = (folder / name for name in ("active", "earlier", "minimum.json"))
+        schema = ToolSchema({"type": "integer"})
+        points = [schema.measure(1, context={})]
+        cases = {scope: (schema, SchemaRTM(FakeReader(), schema.digest, points, scope=scope))
+                 for scope in ("one", "two")}
+        journal = open_schema_journal(active, cases, None)
+        journal.ledger.backup(earlier)
+        first = {"event_id": "first", "expected_revision": 0, "type": "observe", "point": 0,
+                 "rejected": 0, "source": "unit", "schema_sha256": schema.digest}
+        journal.append("one", first)
+        minimum.write_text('{"one":1,"two":0}')
+        self.assertEqual(open_schema_journal(active, cases, minimum).audit(), {"one": 1, "two": 0})
+        with self.assertRaisesRegex(ValueError, "below the configured minimum for one"):
+            open_schema_journal(earlier, cases, minimum)
+        missing = folder / "absent"
+        with self.assertRaisesRegex(ValueError, "existing ledger"):
+            open_schema_journal(missing, cases, minimum)
+        self.assertFalse(missing.exists())
+        for value in ('{"one":1}', '{"one":1,"two":false}', '{"one":1,"one":0,"two":0}', '{"one":1,"two":-1}'):
+            with self.subTest(value=value):
+                minimum.write_text(value)
+                with self.assertRaisesRegex(ValueError, "minimum scope revisions|each declared scope"):
+                    open_schema_journal(active, cases, minimum)
+        minimum.write_text('{"one":1,"two":0}')
+        with journal.ledger.connect(write=True) as database:
+            database.execute("UPDATE events SET digest='invalid' WHERE name='one'")
+        with self.assertRaisesRegex(ValueError, "ledger audit failed"):
+            open_schema_journal(active, cases, minimum)
 
 
 class ProspectiveCapture(TestCase):

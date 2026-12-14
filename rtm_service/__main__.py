@@ -41,6 +41,37 @@ def configure_shadow(path, ledger, cases, viewer, executor, parser):
         parser.error("invalid shadow capture configuration" + (f": {exc.message}" if isinstance(exc, ServiceError) else ""))
 
 
+def open_schema_journal(database, cases, minimum_revisions):
+    from rtm_model.schema_journal import SchemaJournal
+
+    if minimum_revisions is None:
+        return SchemaJournal(Ledger(database), cases)
+    if not database.is_file():
+        raise ValueError("Schema recovery requires an existing ledger.")
+
+    from .api import unique_fields
+
+    try:
+        minimum = json.loads(minimum_revisions.read_bytes(), object_pairs_hook=unique_fields)
+    except (OSError, ValueError, RecursionError) as exc:
+        raise ValueError("Could not read the minimum scope revisions file.") from exc
+    if (not isinstance(minimum, dict) or minimum.keys() != cases.keys()
+            or any(type(value) is not int or not 0 <= value < 2**63 for value in minimum.values())):
+        raise ValueError("Minimum revisions must specify an integer revision for each declared scope.")
+
+    try:
+        journal = SchemaJournal(Ledger(database), cases, create=False)
+        restored = journal.audit()
+    except (KeyError, OSError, RuntimeError, ValueError, sqlite3.Error, ServiceError) as exc:
+        raise ValueError("Schema recovery ledger audit failed.") from exc
+    if restored.keys() != minimum.keys():
+        raise ValueError("The recovered scopes must match the schema declaration.")
+    stale = sorted(name for name, revision in minimum.items() if restored[name] < revision)
+    if stale:
+        raise ValueError(f"Recovered scope revisions are below the configured minimum for {', '.join(stale)}.")
+    return journal
+
+
 def main():
     parser = argparse.ArgumentParser(prog="rtm-service")
     parser.add_argument("--version", action="version", version=VERSION)
@@ -57,6 +88,7 @@ def main():
     serve.add_argument("--schema-manifest", type=Path)
     serve.add_argument("--memory-weights", type=Path)
     serve.add_argument("--executor-token-file", type=Path)
+    serve.add_argument("--minimum-scope-revisions", type=Path)
     serve.add_argument("--chat-model")
     serve.add_argument("--chat-digest")
     serve.add_argument("--chat-port", type=int, default=11434)
@@ -117,6 +149,8 @@ def main():
         parser.error("schema service requires --schema-manifest, --memory-weights and --executor-token-file")
     if args.shadow_config and not all(schema):
         parser.error("shadow capture requires the durable schema service")
+    if args.minimum_scope_revisions and not all(schema):
+        parser.error("minimum scope revisions require the durable schema service")
     chat_backend = None
     if args.chat_model is not None or args.chat_digest is not None:
         if not args.schema_manifest or not args.chat_model or not args.chat_digest:
@@ -132,17 +166,20 @@ def main():
 
     if args.schema_manifest:
         from rtm_model.schema_http import schema_app
-        from rtm_model.schema_journal import SchemaJournal
         from rtm_model.schema_manifest import load_cases
 
         executor = service_token(args.executor_token_file, parser)
         if executor == token:
             parser.error("the forecast and executor tokens must differ")
         cases = load_cases(args.schema_manifest, args.checkpoint, args.memory_weights, threads=args.threads)
-        shadow, roles = (configure_shadow(args.shadow_config, args.db, cases, token, executor, parser)
-                         if args.shadow_config else (None, ()))
         try:
-            app = schema_app(cases, token, journal=SchemaJournal(Ledger(args.db), cases), executor_token=executor,
+            journal = (open_schema_journal(args.db, cases, args.minimum_scope_revisions)
+                       if args.minimum_scope_revisions else None)
+            shadow, roles = (configure_shadow(args.shadow_config, args.db, cases, token, executor, parser)
+                             if args.shadow_config else (None, ()))
+            if journal is None:
+                journal = open_schema_journal(args.db, cases, None)
+            app = schema_app(cases, token, journal=journal, executor_token=executor,
                              chat_backend=chat_backend, shadow=shadow, shadow_tokens=roles)
         except ValueError as exc:
             parser.error(str(exc))

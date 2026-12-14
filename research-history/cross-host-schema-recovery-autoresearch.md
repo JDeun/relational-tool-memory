@@ -18,3 +18,9 @@ python research/evaluations/rtm_cross_host_schema_recovery.py primary \
 python research/evaluations/rtm_cross_host_schema_recovery.py restore \
   --directory "$standby_evidence_path" --checkpoint "$rtm_checkpoint" --weights "$weights"
 ```
+
+## 실행 306 · 복구 시작 시 승인한 최소 리비전 확인
+
+스키마 서비스의 시작 옵션 `--minimum-scope-revisions`에 운영자가 최신 원장에서 확인한 범위별 최소 리비전을 제공한다. 파일은 현재 스키마 선언의 모든 범위를 한 번씩 지정한다. 서비스는 기존 원장을 처음부터 감사하고 초기 바인딩과 리비전 하한을 검증한 뒤에만 HTTP 요청을 받는다. 하한에 못 미치는 유효한 이전 백업과 감사에 실패하는 원장은 기동을 중단한다. 새 인스턴스가 증거를 추가하면 같은 하한으로 재시작할 수 있다. 설정이 없는 실행에서는 현재 초기화 절차를 사용한다.
+
+304에서 보존한 두 물리 백업과 같은 선언을 사용한다. 이전 백업, 리비전 범위가 빠진 파일, 최신 백업에서 만든 정정 실패 대조, 존재하지 않는 원장을 모두 거부한다. 최신 백업으로 시작해 같은 24개 응답을 확인하고, 새 증거로 리비전을 높인 뒤 같은 하한을 가지고 재시작한다. 변경 대상은 기존 승인 작업의 수동 복구 경로다. 원장 복제, 자동 리더 선출, 실제 고객 트래픽은 별도 검증 대상이다.
