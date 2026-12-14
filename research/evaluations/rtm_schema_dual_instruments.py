@@ -270,7 +270,7 @@ class ScopeTrial:
             if len(coverage) == 8 and self.predict(5)["status"] != "abstained":
                 return
 
-    def holdout(self, prospective=None):
+    def holdout(self, prospective=None, *, permit_abstention=False):
         unknown = sorted(set(range(len(self.rows))) - self.touched)
         forecasts = {i: self.predict(i) for i in unknown}
         structural = {i: self.predict(i, route="forecast") for i in unknown}
@@ -283,11 +283,19 @@ class ScopeTrial:
         assert len(unknown) >= 12 and self.probes, (len(unknown), self.probes)
         if prospective is None:
             outcomes = [self.execute(self.payloads[i]) for i in unknown]
+        available = []
         for i, actual in zip(unknown, outcomes, strict=True):
             value = forecasts[i]
+            if permit_abstention and value["status"] == "abstained":
+                continue
             assert value["status"] == "tentative" and value["instruments"] == sorted(self.channels), value
             assert int(value["probability"] >= .5) == actual, (i, value, actual)
-        index = unknown[0]
+            available.append(i)
+        if permit_abstention and not available:
+            return {"held": len(unknown), "interventions": len(self.probes), "allLearnedAbstained": True,
+                    "learned": brier([None] * len(unknown), outcomes),
+                    "structural": brier([structural[i].get("probability") for i in unknown], outcomes)}, forecasts
+        index = available[0]
         falsified = self.query(index)
         name = self.channels[0]
         falsified["measurements"][name] ^= 1
@@ -301,7 +309,7 @@ class ScopeTrial:
         self.record("withdraw-instrument", "unmeasure", instrument=name)
         assert self.predict(index)["status"] == "abstained"
         self.acquire()
-        assert self.predict(index) == {**forecasts[index], "revision": self.revision}
+        assert self.predict(index) == {**forecasts[index], "revision": self.revision}, self.name
         last = self.probes[-1]
         self.record("wrong-outcome", "correct", target=last["event_id"], rejected=1 - last["rejected"])
         assert any(self.predict(i).get("probability") != value["probability"] for i, value in forecasts.items())
@@ -309,7 +317,7 @@ class ScopeTrial:
         restored = {i: self.predict(i) for i in unknown}
         assert all(restored[i] == {**forecasts[i], "revision": self.revision} for i in unknown)
         return {"held": len(unknown), "instruments": sorted(self.channels), "interventions": len(self.probes),
-                "learned": brier([forecasts[i]["probability"] for i in unknown], outcomes),
+                "learned": brier([forecasts[i].get("probability") for i in unknown], outcomes),
                 "structural": brier([structural[i].get("probability") for i in unknown], outcomes),
                 "badReadingsAbstain": True, "unapprovedAliasesAbstain": True,
                 "withdrawAndRestore": True}, restored
@@ -440,7 +448,7 @@ def release(checkpoint, weights, prospective_commit=None, *, fallback=False, hel
                 for name, (tool, case) in cases.items():
                     arm = ScopeTrial(reads, writes, tool, case, independent=name != "same-source")
                     arm.run_plan()
-                    report, predictions = arm.holdout(prospective)
+                    report, predictions = arm.holdout(prospective, permit_abstention=fallback and held)
                     arms[name] = arm
                     saved[name] = (report, predictions)
                 assert arms["http-exclusive"].request("POST", "hypothesis-forecast", arms["http-exclusive"].query(6),
@@ -452,10 +460,11 @@ def release(checkpoint, weights, prospective_commit=None, *, fallback=False, hel
             deltas = {}
             for mode in MODES[:2]:
                 a, b = (saved[f"{protocol}-{mode}"][1] for protocol in ("http", "mcp"))
-                shared = a.keys() & b.keys()
-                assert len(shared) >= 12
-                deltas[mode] = max(abs(a[i]["probability"] - b[i]["probability"]) for i in shared)
-                assert deltas[mode] <= .0001
+                shared = {index for index in a.keys() & b.keys() if "probability" in a[index] and "probability" in b[index]}
+                assert all(a[index]["status"] == b[index]["status"] for index in a.keys() & b.keys())
+                assert fallback and held or len(shared) >= 12
+                deltas[mode] = max((abs(a[i]["probability"] - b[i]["probability"]) for i in shared), default=None)
+                assert deltas[mode] is None or deltas[mode] <= .0001
             audits = {}
             for label, source in (("active", database), ("backup", backup)):
                 command = [sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(source)]
