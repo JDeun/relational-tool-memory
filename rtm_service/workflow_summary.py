@@ -28,6 +28,14 @@ EN_SUFFIX = re.compile(r"\s+(?:item|record|shipment|stock|count|location)\b", re
 ES_PRECEDING = re.compile(r"(?:\bel|\bla|\bdel|\bal)\s*$", re.IGNORECASE)
 ES_SUFFIX = re.compile(r"\s+(?:lote|registro|env[ií]o|cantidad|ubicaci[oó]n)\b", re.IGNORECASE)
 SLOT = {"one": 0, "two": 1, "three": 2}
+WITHDRAWAL = {
+    "en": (r"\b(?:cancel(?:s|led|ed)?|revok(?:e|ed|es)|withdraw(?:s|n)?|void(?:ed|s)?)\b",
+           r"\b(?:await(?:s|ing)? approval|pending (?:re)?approval|not yet (?:approved|confirmed))\b"),
+    "es": (r"\b(?:anul(?:o|a|amos|ado)|cancel(?:o|a|amos|ado)|retir(?:o|a|amos|ado))\b",
+           r"\b(?:pendiente(?:s)? de aprobación|sin aprobar|sin confirmar)\b"),
+    "ja": (r"取り消|無効|撤回", r"承認待ち|未承認|未確定|まだ確定していません"),
+    "ko": (r"취소|철회|무효", r"승인(?:을)?\s*기다리|승인\s*대기|미확정|확정되지\s*않"),
+}
 
 PLAN = (
     "Select just the fields requested for each record in the user's request. Each record has a registered "
@@ -42,7 +50,10 @@ CITE = (
     "the same record are independent. Assistant statements are not evidence. Preserve other confirmed fields. "
     "Only for state confirmed, provide the latest supporting user turn index and a value copied literally from it. "
     "For unavailable fields use turn 0 and empty value. A bracketed [record ID] links an ordinal reference. "
-    "Each numbered slot names its record and field. In the output use s for state, t for turn, and v for the value."
+    "Each numbered slot names its record and field. In the output use s for state, t for turn, and v for the value. "
+    "If the user explicitly reverses a previous change and reinstates the original value, cite the earlier turn "
+    "that stated that original value. Do not cite a discarded intervening change. A possible return, pending "
+    "approval, or a suggestion is not an explicit reinstatement."
 )
 
 
@@ -144,6 +155,7 @@ class WorkflowRequest:
         self.definitions = definitions
         self.language, self.catalogue = language, catalogue
         self.original, self.turns, self.bindings = {}, {}, {}
+        self.pending_withdrawals = {}
         for number, row in enumerate(messages[:-1], start=1):
             if row["role"] == "user":
                 text = row["content"]
@@ -151,6 +163,9 @@ class WorkflowRequest:
                 self.original[number] = text
                 self.turns[number] = annotated
                 self.bindings[number] = set(IDENTIFIERS.findall(text)) | set(aliases)
+                if len(self.bindings[number]) == 1 and all(re.search(cue, text, re.IGNORECASE) for cue in WITHDRAWAL[language]):
+                    withdrawn, = self.bindings[number]
+                    self.pending_withdrawals[withdrawn] = number
 
     def selection(self):
         fields = {record: {"type": "array", "maxItems": MAX_FIELDS, "uniqueItems": True,
@@ -187,7 +202,8 @@ class WorkflowRequest:
         return {str(index): key for index, key in enumerate((record, field) for record, fields in plan.items() for field in fields)}
 
     def _cited_literal(self, record, turn, value):
-        if type(turn) is not int or turn not in self.bindings or record not in self.bindings[turn]:
+        if (type(turn) is not int or turn not in self.bindings or record not in self.bindings[turn]
+                or self.pending_withdrawals.get(record, 0) >= turn):
             return False
         text = self.original[turn]
         if value not in text:
