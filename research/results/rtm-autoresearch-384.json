@@ -1,6 +1,6 @@
 {
   "run": 384,
-  "dockerfileCommit": "cf4d527",
+  "dockerfileCommit": "cf4d52701e1b04a514038cd73e73fe5175bc88e5",
   "serviceCommit": "2a4e706629e1d9f965524e0e8f6b1612e1e52785",
   "environment": "Mac-hosted Linux ARM64 Docker",
   "image": {
