@@ -81,7 +81,7 @@ Mac에서 고정 Gemma 모델로 공개 Belebele 문항 96개를 평가했습니
 
 업무별 스키마에서 필드를 선택하는 연구 후보는 서로 다른 업무를 묻는 새 다국어 대화에서 반환할 수 있는 답 12/12건을 맞혔습니다. 공통 필드 목록의 비교군은 10/12건이었습니다. 두 방법 모두 스페인어 대화 한 건에서 철회한 날짜를 반환해 미확정 요청 보류 기준을 충족하지 못했습니다. [새 복수 업무 시험 319](../research/results/rtm-autoresearch-319.json)
 
-후속 후보는 필드마다 현재 유효 여부와 그 값을 확인한 사용자 발언을 검사합니다. 처음 보는 업무 스키마 네 개를 명시한 새 네 언어 대화에서 답변 가능 사례 12/12건을 맞혔고 미확정 요청 4/4건을 보류했습니다. 기존 값의 노출은 0건이고 p95는 19.14초였습니다. 후보는 통합 전 연구 단계에 있습니다. [철회 오류 재현과 수정](../research/results/rtm-autoresearch-323.json) · [신규 업무 스키마 평가](../research/results/rtm-autoresearch-325.json)
+후속 후보는 필드마다 현재 유효 여부와 그 값을 확인한 사용자 발언을 검사합니다. API 통합 전 시험에서 처음 보는 업무 스키마 네 개를 명시한 네 언어 대화의 답변 가능 사례 12/12건을 맞혔고 미확정 요청 4/4건을 보류했습니다. 기존 값의 노출은 0건이고 p95는 19.14초였습니다. [철회 오류 재현과 수정](../research/results/rtm-autoresearch-323.json) · [신규 업무 스키마 평가](../research/results/rtm-autoresearch-325.json)
 
 ### 업무 필드 요약 API
 
@@ -111,6 +111,8 @@ Mac에서 고정 Gemma 모델로 공개 Belebele 문항 96개를 평가했습니
 대화의 마지막 메시지는 요청이므로 인용 출처가 될 수 없습니다. 새 값 확인과 질문을 한 문장으로 받을 경우 그 전에 별도 사용자 발언에 확정 값을 남긴 뒤 호출합니다. 성공 응답에는 `status: "completed"`, `fields`, `contract_sha256`, 로컬 모델 이름과 다이제스트가 들어 있습니다. `fields`는 기록 ID 및 필드 이름 아래 `value`와 1부터 시작하는 사용자 `turn`을 제공합니다. 한 필드라도 확인할 수 없으면 전체 응답은 `status: "abstained"`와 `fields: null`로 반환합니다. 계약 해시가 달라지면 409, 추론 슬롯이 사용 중이거나 로컬 모델이 연결되지 않으면 503이 반환됩니다.
 
 원문 대조는 날짜의 정정, 발언의 주체, 기록 ID와 값 형식을 점검하는 데 사용합니다. 같은 원문 발언에 여러 업무가 있거나 상충 문장이 있는 경우의 의미 판정에는 모델이 관여합니다. 운영자는 업무 시스템의 확정값이 필요한 호출에서 인용과 원본 기록을 대조할 수 있습니다. [업무 필드 API의 구현](../rtm_service/workflow_summary.py)
+
+실제 HTTP의 선별시험은 12/12건 정답, 미확정 보류 4/4건, p95 24.39초였습니다. 그 뒤 새 업무 계약 네 개에 대한 보류 시험은 11/12건 정답, 미확정 보류 4/4건, p95 24.43초였습니다. 한국어의 명시적 정정 취소와 원래 값 복원 사례 한 건은 답을 반환하지 않고 보류했습니다. 두 시험 모두 철회·무관 값 노출은 0건이었고, 추론 서버 중단 중 도구 예측 및 재기동 뒤 원장과 결과 보존을 확인했습니다. [HTTP 선별 329](../research/results/rtm-autoresearch-329.json) · [새 업무 HTTP 시험 335](../research/results/rtm-autoresearch-335.json)
 
 재현에는 256의 고정 모델과 다이제스트, Qwen 체크포인트, 학습한 기억 가중치를 사용합니다. Belebele 원본의 `data/` 폴더에서 `eng_Latn.jsonl`, `spa_Latn.jsonl`, `jpn_Jpan.jsonl`, `kor_Hang.jsonl`을 받으면 평가기가 해시를 확인합니다. [고정 리비전의 Belebele 데이터](https://huggingface.co/datasets/facebook/belebele/tree/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data) · [고정 모델과 다이제스트](../research/results/rtm-autoresearch-256.json)
 

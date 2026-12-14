@@ -170,3 +170,12 @@ python research/evaluations/rtm_summary_new_contracts.py
 ## 실행 335 · 실제 API에서 확정값 복원과 미결 상태 판별
 
 329에 쓰지 않은 배송·송장·예약·제조 업무 계약을 연결한다. 영어·스페인어·일본어·한국어 각각에서 서로 다른 업무 동시 조회, 확정했던 정정의 취소 및 명시적 원래 값 복귀, 관련 없는 기록 포함, 두 대안 중 미확정 날짜의 보류를 평가한다. API만 사용하며 허용 기록·개인 정보·도구 자격은 통제된 시험 자료를 사용한다. 329의 정확도·보류·지연·장애 격리 기준을 유지한다. 고객 자료는 포함하지 않는다.
+
+[실행 335](../research/results/rtm-autoresearch-335.json)의 실제 HTTP는 새 업무에서 11/12건을 맞혔고 미확정 4/4건을 보류했다. 영어·스페인어·일본어는 각각 3/3건, 한국어는 2/3건이었다. 한국어 예약의 과거 정정을 취소해 원래 장소를 확정한 사례에서 API가 추가 답변을 보류했다. 금지값 노출 0건, p95 24.43초로 채택 기준을 통과했다. 독립 백엔드 장애와 재시작 검사도 통과했다. 실행 커밋은 `8d05e91cbc189da0a5ce157d0c8cefa1433c2593`, 결과 SHA-256은 `493cefc283a1289da782ea69c94dcaaa6f5a9a7a4a55790bc9528580f84d6c22`다.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD:$PWD/research/runtime"
+weights=research/models/rtm-persistent-sparse.safetensors
+python research/evaluations/rtm_workflow_summary_http.py --run 329 --checkpoint "$rtm_checkpoint" --weights "$weights"
+python research/evaluations/rtm_workflow_summary_http.py --run 335 --checkpoint "$rtm_checkpoint" --weights "$weights"
+```
