@@ -1,0 +1,41 @@
+{
+  "run": 215,
+  "seconds": 92.88605025038123,
+  "weightsSha256": "132e4b65b4514ebb487a29b5b7728c34c8da636e04c8388b0014cb55ba34e8bc",
+  "worlds": 12,
+  "confirmed": 12,
+  "physicalSourceInterventions": 24,
+  "targetQueries": 24,
+  "exactCorrectionAudits": 2,
+  "arms": {
+    "beforeProbes": {
+      "brier": 0.25,
+      "coverage": 0,
+      "correct": 0
+    },
+    "original": {
+      "brier": 0.05857302987632326,
+      "coverage": 1,
+      "correct": 23
+    },
+    "augmented": {
+      "brier": 0.0054650860231330095,
+      "coverage": 1,
+      "correct": 24
+    },
+    "originalMemory": {
+      "brier": 0.05549328786678134,
+      "coverage": 1,
+      "correct": 23
+    },
+    "augmentedMemory": {
+      "brier": 0.000009485934574828447,
+      "coverage": 1,
+      "correct": 24
+    }
+  },
+  "matchedQwenGain": 0.05310794385319025,
+  "decision": "keep",
+  "source": "da5bd1f26b4b0c3eca301f92e60eca161a794b14",
+  "device": "darwin-arm64-cpu"
+}

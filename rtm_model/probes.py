@@ -10,6 +10,7 @@ class ProbePlan(NamedTuple):
     revision: int
     descriptor: tuple[int, ...]
     hypotheses: tuple[str, ...]
+    epoch: object
 
 
 @dataclass(frozen=True)
@@ -38,7 +39,7 @@ class ProbeStudy:
         return [(name, outcomes) for name, outcomes in self.hypotheses
                 if all(outcomes[index] == outcome for index, outcome in evidence)]
 
-    def plan(self, revision, survivors, forecasts):
+    def plan(self, revision, survivors, forecasts, *, epoch):
         if len(forecasts) != len(self.descriptors):
             raise ValueError("Expected one forecast per permitted probe.")
         options = []
@@ -50,7 +51,7 @@ class ProbeStudy:
                 options.append((max(ones, zeros), uncertainty, index, descriptor))
         if not options:
             return None
-        return ProbePlan(revision, min(options)[-1], tuple(name for name, _ in survivors))
+        return ProbePlan(revision, min(options)[-1], tuple(name for name, _ in survivors), epoch)
 
     def conclusion(self, observations):
         survivors = self.survivors(observations)
@@ -59,7 +60,7 @@ class ProbeStudy:
         return survivors[0][0]
 
 
-def validate_receipt(plan, revision, receipt):
-    if (plan.revision != revision or not isinstance(receipt, Observation) or receipt.kind != "intervention"
+def validate_receipt(plan, revision, receipt, *, epoch):
+    if (plan.epoch is not epoch or plan.revision != revision or not isinstance(receipt, Observation) or receipt.kind != "intervention"
             or plan.descriptor != receipt.descriptor):
-        raise ValueError("The execution receipt must match a probe at the current memory revision.")
+        raise ValueError("The execution receipt must match a probe in the current model session and memory revision.")

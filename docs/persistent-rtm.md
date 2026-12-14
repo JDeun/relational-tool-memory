@@ -15,7 +15,7 @@ flowchart LR
   L --> Q[동결 Qwen 11번 층 뒤의 어댑터]
   Q --> F[결과 확률 또는 보류]
   F --> U[목표별 행동 선택]
-  F --> H[경쟁 가설과 허용된 개입]
+  L --> H[경쟁 가설과 허용된 개입]
   H --> O
   C[정정 또는 철회] --> W
   C --> E
@@ -37,7 +37,7 @@ $$
 
 ## 관측, 개입과 정정
 
-`ProbeStudy`에 운영자가 승인한 입력과 경쟁 설명의 결과 예상치를 지정합니다. 모델은 실제 개입 기록과 일치하는 설명만 유지하고, 가능한 결과 중 최악의 잔여 후보 수가 가장 작은 개입을 고릅니다. 동률이면 학습한 메모리의 예측 불확실성을 참조합니다. 도구는 호출자가 실행하며, 현재 리비전에 해당하는 실제 실행 기록을 `record_probe`에 넘깁니다. 후보가 여럿이거나 하나도 맞지 않으면 결론은 보류됩니다. 결론은 제공한 조건과 가설 범위에 한정됩니다. 독립 출처 그룹과 실제 실행 여부는 증거 수집기가 보장해야 합니다. [개입 계약 구현](../rtm_model/probes.py) · [출처 검증 실험 201–206](autoresearch-cycle-v1.md#실행-출처-검증과-잡음-조건의-개입-비교)
+`ProbeStudy`에 운영자가 승인한 입력과 경쟁 설명의 결과 예상치를 지정합니다. 모델은 실제 개입 기록과 일치하는 설명만 유지하고, 가능한 결과 중 최악의 잔여 후보 수가 가장 작은 개입을 고릅니다. 동률이면 학습한 메모리의 예측 불확실성을 참조합니다. 도구는 호출자가 실행하며, 현재 모델 세션과 리비전에서 계획한 실제 실행 기록을 `record_probe`에 넘깁니다. 스냅샷을 복원하면 새 개입 계획을 요청해야 합니다. 후보가 여럿이거나 하나도 맞지 않으면 결론은 보류됩니다. 결론은 제공한 조건과 가설 범위에 한정됩니다. 독립 출처 그룹과 실제 실행 여부는 증거 수집기가 보장해야 합니다. [개입 계약 구현](../rtm_model/probes.py) · [출처 검증 실험 201–206](autoresearch-cycle-v1.md#실행-출처-검증과-잡음-조건의-개입-비교)
 
 ## 모델 사용
 
@@ -69,6 +69,11 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_persistent_capacity.py
 PYTHONPATH="$PWD" python research/evaluations/rtm_persistent_qwen.py --checkpoint ./checkpoints/qwen35 --weights /tmp/persistent.safetensors
 PYTHONPATH="$PWD" python research/evaluations/rtm_persistent_probes.py --checkpoint ./checkpoints/qwen35 --weights /tmp/persistent.safetensors
 PYTHONPATH="$PWD" python research/evaluations/rtm_function_language.py --checkpoint ./checkpoints/qwen35 --weights /tmp/persistent.safetensors
+PYTHONPATH="$PWD" python research/evaluations/rtm_sparse_training.py --baseline /tmp/persistent.safetensors --output /tmp/persistent-sparse.safetensors
+PYTHONPATH="$PWD" python research/evaluations/rtm_sparse_training.py --baseline /tmp/persistent.safetensors --audit /tmp/persistent-sparse.safetensors
+PYTHONPATH="$PWD" python research/evaluations/rtm_sparse_probes.py --checkpoint ./checkpoints/qwen35 --baseline /tmp/persistent.safetensors --weights /tmp/persistent-sparse.safetensors
 ```
+
+[기본 가중치](../research/models/rtm-persistent-functional.safetensors)는 열 건의 지원 관측을 학습에 사용합니다. [관측량을 증강한 가중치](../research/models/rtm-persistent-sparse.safetensors)는 각 조건당 하나의 개입만 얻는 경우도 학습했습니다. 같은 PyTorch 구조와 Qwen 어댑터를 사용하며 가중치를 바꿀 경우 관측 스냅샷에서 상태를 새 버전으로 재생하는 절차가 필요합니다. [실험 207–215와 채택 판정](autoresearch-cycle-v1.md#학습형-내부-쓰기와-미경험-도구)
 
 자연어 설명에서 기능을 매핑하는 후보는 별도 통과 기준을 적용합니다. 외부 고객 트래픽이나 임의 API·MCP 스키마, 새로운 기능을 직접 발명하는 경우, 결과 유형을 여러 종류로 늘리는 경우에는 후속 검증이 필요합니다. [원래 설계와 증거의 추적](README.md#원래-구상과-현재-검증-범위) · [등록한 판정 기준](../research-history/autoresearch-program.md)

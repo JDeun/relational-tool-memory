@@ -28,6 +28,7 @@ class PersistentRTM(nn.Module):
         self.tokenizer = runtime.tokenizer
         self._inference = runtime.inference
         self._lock = RLock()
+        self._probe_epoch = object()
         self.weights_digest = weights_digest
         self.scope = scope
         self.register_buffer("answer_ids", torch.tensor(runtime.columns, dtype=torch.long))
@@ -61,11 +62,11 @@ class PersistentRTM(nn.Module):
         with self._lock, self._inference():
             surviving = study.survivors(self.memory.observations)
             forecasts = self.memory.predict(study.descriptors)
-            return study.plan(self.memory.revision, surviving, forecasts)
+            return study.plan(self.memory.revision, surviving, forecasts, epoch=self._probe_epoch)
 
     def record_probe(self, plan, receipt):
         with self._lock:
-            validate_receipt(plan, self.memory.revision, receipt)
+            validate_receipt(plan, self.memory.revision, receipt, epoch=self._probe_epoch)
             if any(record.group == receipt.group or record.identity == receipt.identity for record in self.memory.observations):
                 raise ValueError("A probe requires a new independently identified execution.")
             return self.memory.observe(receipt)
@@ -87,6 +88,7 @@ class PersistentRTM(nn.Module):
         observations = [Observation(**{**row, "descriptor": tuple(row["descriptor"])}) for row in snapshot["observations"]]
         with self._lock:
             self.memory.restore(observations, snapshot["revision"])
+            self._probe_epoch = object()
 
     def forward(self, input_ids, **kwargs):
         with self._lock, self._inference():
