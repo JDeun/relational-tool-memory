@@ -11,7 +11,7 @@ import signal
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from time import monotonic
+from time import monotonic, sleep
 
 from rtm_field_readiness import evaluate, policy_from
 from rtm_field_readiness_fixture import POLICY
@@ -63,10 +63,12 @@ def evaluate_tool(cap, point):
         return execute(tool, point)
 
 
-def put_label(observer, scope, attempt, cap, *, rejected=None, expected=201):
+def put_label(observer, scope, attempt, cap, *, rejected=None, expected=201, receipt_delay=0):
     point = attempt["forecast"]["payload"]["units"]
     value = evaluate_tool(cap, point) if rejected is None else rejected
     record = {"event": attempt["event"], "outcome_at": stamp(now_utc()), "outcome": value}
+    if receipt_delay:
+        sleep(receipt_delay)
     status, body = observer.request("POST", f"{API}/{scope}/shadow-outcome", record)
     assert status == expected, (status, body)
     return record

@@ -1,0 +1,10 @@
+{
+  "run": 274,
+  "decision": "incomplete",
+  "source_commit": "bbd13b3f6a461771f4157a59e038d3c7bbb47cf6",
+  "runtime_commit": "9659f7576ca881390779b7ea1269592081cba28e",
+  "image": "sha256:f60babf72c00a76d04cbe26f9b7b26b73aa20cad132608f0a1edd0e8dce76bdd",
+  "trained_scopes": 3,
+  "started_mixed_load": false,
+  "failure": "The Linux evaluation harness did not import the existing resident_kib helper."
+}

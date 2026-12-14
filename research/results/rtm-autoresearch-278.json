@@ -1,0 +1,86 @@
+{
+  "run": 278,
+  "decision": "keep",
+  "seconds": 351.44132112525403,
+  "image": "sha256:f60babf72c00a76d04cbe26f9b7b26b73aa20cad132608f0a1edd0e8dce76bdd",
+  "device": "linux/arm64",
+  "startup_seconds": 34.41365424916148,
+  "recovery_seconds": 37.21675066649914,
+  "capture_export_exact": true,
+  "lock_isolated": true,
+  "original_ledger_exact": true,
+  "production_forecasts": {
+    "seconds": 180.15664058364928,
+    "requests": 8648,
+    "error_rate": 0.0,
+    "p95_ms": 7.612291723489761,
+    "p99_ms": 10.62525063753128,
+    "incorrect": 0,
+    "rss_change_kib": -1006656
+  },
+  "field_metrics": {
+    "sourceKind": "fixture",
+    "releaseCommit": "9659f7576ca881390779b7ea1269592081cba28e",
+    "cases": 177,
+    "scopes": 3,
+    "labeled": 176,
+    "windowSeconds": 175.017336,
+    "responses": {
+      "predicted": 177
+    },
+    "tracesSha256": "d860915dca578b0b6a15bc966f621c0987cc73e5ce5b50f582eeb201b44cb96c",
+    "p95Ms": 8.097999999999999,
+    "p99Ms": 10.449,
+    "rates": {
+      "labels": 0.9943502824858758,
+      "forecasts": 1.0,
+      "errors": 0.0
+    },
+    "pooledBrier": {
+      "rtm": 0.005317712052168056,
+      "reference": 0.25
+    },
+    "scopeBalancedBrier": {
+      "rtm": 0.00531763068429229,
+      "reference": 0.25
+    },
+    "worstScopeBrierRegression": -0.2445006748491205,
+    "gates": {
+      "count": true,
+      "scopes": true,
+      "window": true,
+      "labelRate": true,
+      "forecastRate": true,
+      "errorRate": true,
+      "p95": true,
+      "p99": true,
+      "scopeLabels": true,
+      "pooledBrier": true,
+      "scopeBalancedBrier": true,
+      "worstScope": true,
+      "windowsPresent": true,
+      "windowsLabeled": true,
+      "windowsSLA": true,
+      "windowsBrier": true
+    },
+    "passedMetricGates": true,
+    "eligiblePendingSourceVerification": false,
+    "fieldWindows": {
+      "expected": 3,
+      "observed": 3,
+      "labeled": 3,
+      "minimumObservedLabels": 56,
+      "worstBrierRegression": -0.2446640847916247
+    }
+  },
+  "runtime_commit": "9659f7576ca881390779b7ea1269592081cba28e",
+  "runtime_merge_commit": "097c9eeb1eebcdd676d5c0893569fd9d75bb0ac1",
+  "source_commit": "8fae767ca59ee5e76cb1000bb7812671a4cc0548",
+  "archived_replay_commit": "ed1eff1ae46a0900a4d9882eb669fafea45f97ce",
+  "image_base": "sha256:09329be27d0fd2a6ef5974e0df7f8569e7d67af8b1ddf16251f6e6f0a907f4fd",
+  "image_overlay": [
+    "rtm_service",
+    "rtm_model"
+  ],
+  "customerEvidence": false
+}

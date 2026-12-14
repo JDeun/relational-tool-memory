@@ -2595,3 +2595,11 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 [실행 267](../research/results/rtm-autoresearch-267.json)은 Linux에서 32,549건의 10분 부하를 통과했지만 저장소 잠금 이후의 시험 경로 오류로 복구 검증까지 가지 못했다. 같은 이미지와 기준으로 시험기를 수정해 반복한 [실행 270](../research/results/rtm-autoresearch-270.json)에서는 동일한 32,549건, p95 7.77ms, p99 12.35ms, 오류와 리비전 혼입 0건으로 다시 통과했다. 쓰기 잠금 해제 뒤 같은 근거를 한 번만 반영했고, 강제 종료 뒤 43.32초에 승인 시점을 복원했다. 사건 재생 감사도 통과했다.
 
 [실행 271](../research/results/rtm-autoresearch-271.json)은 기존 입력만으로 설명할 수 없는 네 SQLite 시점에서 새 관계를 찾아냈다. 동결 Qwen이 대조용 표시값 대신 실제 한계 읽기 도구를 각 범위에서 처음 선택했고, 미사용 실제 요청 34개의 범위 평균 Brier는 0.02978이었다. 다른 범위와 재기동 전 계획을 거절했고, 필요한 계측값이 빠진 추가 개입 기록 두 건도 거절했다. [사전 등록](../research-history/temporal-instrument-autoresearch.md)
+
+## 실제 운영 비교를 위한 사전 수집
+
+[실행 273](../research/results/rtm-autoresearch-273.json)은 실제 Qwen 서비스와 세 SQLite 도구에서 39건의 비교 예측을 예약했다. 결과 38건 중 RTM과 같은 관측을 사용한 경험 빈도의 Brier는 0.25, RTM은 0.01823이었다. 보류 1건, 오류 2건과 결과 누락 1건을 수집에 남겼다. 권한·시점 검사를 거친 결과 파일은 기존 채점기와 일치했고 원래 관계 저널은 그대로였다. 이 결과의 클라이언트는 통제 시험이며 3초로 설정한 시간 제한을 시험하기 위해 추론 전 프로세스를 종료했다. [사전 등록](../research-history/shadow-capture-autoresearch.md)
+
+[실행 274](../research/results/rtm-autoresearch-274.json)는 Linux에서 세 스코프 학습 뒤 시험기의 누락된 계측 함수 가져오기 구문으로 중단됐다. 이를 복구한 [실행 276](../research/results/rtm-autoresearch-276.json)은 부하에 진입했지만 맥 호스트에서 찍은 결과 시각을 Linux 서비스가 거절했다. 두 차례 모두 전체 부하와 복구 지표를 얻지 못했다.
+
+[실행 278](../research/results/rtm-autoresearch-278.json)에서는 같은 Linux VM의 독립 컨테이너에서 결과를 관측했다. 일반 예측 8,648건의 오류와 예상값 불일치는 0건이었고 p95는 7.61ms, p99는 10.63ms였다. 비교 시도 177개 중 실제 결과 176개를 확보했다. 세 시간 구간이 모두 사전 기준을 통과했고 비교 시험의 Brier는 RTM 0.00532, 경험 빈도 0.25였다. 수집 잠금은 일반 예측을 차단하지 않았고, 강제 종료 후 37.22초에 동일 응답과 수집 파일을 복원했다. 초기 관측을 담은 관계 원장도 독립 감사를 통과했다.

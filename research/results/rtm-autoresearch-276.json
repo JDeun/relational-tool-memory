@@ -1,0 +1,9 @@
+{
+  "run": 276,
+  "decision": "incomplete",
+  "source_commit": "91c4a4e835d462c6ddcc6581c321a9535b87ff75",
+  "runtime_commit": "9659f7576ca881390779b7ea1269592081cba28e",
+  "image": "sha256:f60babf72c00a76d04cbe26f9b7b26b73aa20cad132608f0a1edd0e8dce76bdd",
+  "started_mixed_load": true,
+  "failure": "The Linux capture service returned HTTP 409 shadow_outcome_order for an observation timestamp generated on the Mac host. The failed run did not retain comparative load or recovery metrics."
+}

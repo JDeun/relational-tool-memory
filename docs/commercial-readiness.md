@@ -126,6 +126,8 @@ python -m rtm_service audit-schema \
 
 시점 전환과 정정이 활성화된 Linux ARM64 서비스로 10분 동안 요청 32,549건을 처리했습니다. p95는 7.77ms, p99는 12.35ms였고 오류와 리비전 혼입이 0건이었습니다. 쓰기 잠금 해제와 강제 종료 뒤 확정 리비전, 읽기 상태, 정정 재전송을 복원했습니다. 이 시험은 시간 조건 기능을 도입한 릴리스 후보에 대해 시행했습니다. 승인된 현장 트래픽의 시간 구간별 서비스 수준은 아래 평가로 별도로 확인합니다. [Linux 재시험 270](../research/results/rtm-autoresearch-270.json)
 
+별도 수집을 켠 Linux ARM64 후보는 3분 동안 일반 예측 8,648건을 처리하며 통제 비교 시도 177건과 SQLite 결과 176건을 기록했습니다. 일반 예측 p95 7.61ms, p99 10.63ms였으며 오류와 예상 밖 응답은 0건이었습니다. 일반 예측을 계속 제공하는 동안 수집 원장 잠금을 감지하고 재시도를 한 번 반영했습니다. 강제 종료 후 37.22초에 서비스를 복원했고 수집 파일과 기존 관계 원장이 모두 일치했습니다. [혼합 부하와 복구 278](../research/results/rtm-autoresearch-278.json)
+
 ## 재현
 
 [고정 체크포인트와 로컬 전송 시험 의존성](schema-discovery.md#재현)을 준비한 뒤 저장소 루트에서 실행합니다. Linux ARM64 시험은 Docker에서 전용 읽기 전용 모델 볼륨과 별도의 임시 증거 볼륨을 만듭니다.
@@ -147,7 +149,37 @@ python research/evaluations/rtm_ci_readiness.py --followup \
   --checkpoint "$rtm_checkpoint" --evidence research/results/rtm-autoresearch-238-evidence.json
 ```
 
-## 승인된 운영 자료의 채점
+동일한 Linux ARM64 방식으로 비교 수집과 정상 예측이 섞인 운영을 재현할 수 있습니다. `rtm_release_commit`은 빌드한 릴리스의 전체 커밋을 지정합니다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_shadow_linux.py --run 278 \
+  --image rtm:commercial-validation --checkpoint "$rtm_checkpoint" --release "$rtm_release_commit"
+```
+
+## 승인된 운영 자료의 수집과 채점
+
+### 서비스에서 비교 예측 수집
+
+인증된 영속 스키마 서비스에 `--shadow-config`를 주면 승인 범위의 두 예측과 사후 결과를 별도 SQLite 원장에 보관합니다. 설정의 `database`, `key_file`, `prediction_token_file`, `outcome_token_file`은 설정 파일 기준 경로입니다. `key_file`은 32바이트 가명화 키를 읽습니다. 예측 비교와 실제 결과 제출에는 기존 일반 예측·개입 자격과 서로 다른 토큰을 사용합니다.
+
+설정의 `capture` 객체에는 64자리 16진수 수집 ID인 `capture`, 전체 Git 커밋인 `release_commit`, `source_kind`, 운영에서 고정한 대조군의 `reference_sha256`, 등록된 `scopes`, `timeout_ms`를 둡니다. 승인된 고객 섀도 수집의 출처 값은 `customer-shadow`입니다. 인증된 요청의 예측과 결과는 다음 두 경로로 나눕니다.
+
+| 경로 | 요청 필드 |
+| --- | --- |
+| `POST /v2/schema-memories/{scope}/shadow-forecast` | `event`는 요청별 64자리 불투명 16진수 ID, `reference_sha256`은 등록된 대조군 해시, `reference_ppm`은 결과 확인 전에 같은 입력으로 산출한 대조 확률의 백만분율 정수, `forecast`는 기존 예측 요청 객체 |
+| `POST /v2/schema-memories/{scope}/shadow-outcome` | 같은 `event`, 실제 확인 시각 `outcome_at`, 실제 결과 `outcome` 0 또는 1 |
+
+관측기는 서비스와 동기화된 시계에서 확인 시각을 UTC로 기록합니다. 결과 시각이 확정된 예측보다 늦고 제출을 받은 시각을 넘지 않아야 합니다. 같은 요청을 재전송하면 원장에 있는 응답을 돌려줍니다. 기한까지 완료되지 않은 예약은 오류로 집계합니다. 수집 원장은 원본 입력과 도구 출력 본문을 저장하지 않으며 두 경로로 관계 기억을 학습시키거나 도구를 호출하지 않습니다.
+
+```sh
+python -m rtm_service export-shadow --db "$shadow_database" \
+  --output "$paired_field_trace" > "$capture_manifest"
+```
+
+실행 중인 예약이 정리된 후 새 출력 파일로 내보냅니다. 표본과 결과 수, 출처, 후보·대조군의 버전, 내보낸 자료의 해시는 표준 출력의 메타데이터에 남습니다. [실제 Qwen과 SQLite 수집 시험 273](../research/results/rtm-autoresearch-273.json)
+
+### 채점 형식
 
 이진 도구 예측을 실제 고객 범위에서 평가할 때는 사전에 고정한 운영 정책과 가명 처리한 JSONL을 로컬에서 사용합니다. 첫 줄에 `schema: "rtm/paired-field-traces/1"`, `source_kind`, 정식 40자리 `release_commit`을 기록합니다. 출처는 `fixture`, `public-replay`, `customer-shadow`, `customer-production` 중 하나입니다. 이후 한 줄마다 하나의 실제 시도를 기록합니다.
 
