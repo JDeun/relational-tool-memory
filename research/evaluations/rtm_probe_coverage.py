@@ -1,6 +1,7 @@
 """Compare exhaustive bounded probe selectors on actual SQLite constraints."""
 
 from contextlib import closing
+import argparse
 from itertools import product
 import json
 from operator import and_, or_
@@ -25,6 +26,10 @@ def disagreements(masks, pending):
 
 
 class CoverageDiscovery(Discovery):
+    @staticmethod
+    def objective(rejects, accepts, pending):
+        return max(disagreements(rejects, pending), disagreements(accepts, pending))
+
     def plan(self):
         survivors = self.survivors()
         seen = {event.point for event in self._events.values()}
@@ -38,7 +43,7 @@ class CoverageDiscovery(Discovery):
                 accepts = [mask for mask in survivors if not mask & (1 << point)]
                 if not rejects or not accepts:
                     continue
-                ambiguity = max(disagreements(rejects, pending), disagreements(accepts, pending))
+                ambiguity = self.objective(rejects, accepts, pending)
                 options.append((ambiguity, max(len(rejects), len(accepts)), point, anchor))
         if not options:
             return None
@@ -46,14 +51,20 @@ class CoverageDiscovery(Discovery):
         return Check(self.revision, anchor, point, self._epoch)
 
 
-def trial(index):
-    rng = Random(f"rtm/247/coverage/{index}")
+class ExpectedCoverageDiscovery(CoverageDiscovery):
+    @staticmethod
+    def objective(rejects, accepts, pending):
+        return len(rejects) * disagreements(rejects, pending) + len(accepts) * disagreements(accepts, pending)
+
+
+def trial(index, run_id, candidate):
+    rng = Random(f"rtm/{run_id}/coverage/{index}")
     modes = list(MODES)
     rng.shuffle(modes)
     forbidden, comparison = modes[:2]
-    cap = 1 + (index // 2) % 3
+    cap = 1 + (index // 2) % (4 if run_id == 248 else 3)
     both = index % 2 == 0
-    commands = list(product(modes, range(6)))
+    commands = list(product(modes, range(7 if run_id == 248 else 6)))
     rng.shuffle(commands)
     points = [SCHEMA.measure({"job": {"operation": name, "units": units}}, context={}) for name, units in commands]
     first_size = cap + int(both)
@@ -73,7 +84,7 @@ def trial(index):
 
     initial = {i: execute(i) for i in observed}
     attempted, memories = set(observed), {}
-    for model in (Discovery, CoverageDiscovery):
+    for model in (Discovery, candidate):
         memory = model(points, compound=True)
         for point, outcome in initial.items():
             memory.observe(f"seed-{point}", Evidence(point, outcome))
@@ -96,17 +107,22 @@ def trial(index):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--expected-coverage", action="store_true")
+    args = parser.parse_args()
+    run_id = 248 if args.expected_coverage else 247
+    candidate = ExpectedCoverageDiscovery if args.expected_coverage else CoverageDiscovery
     signal.alarm(300)
     began = monotonic()
-    trials = [trial(i) for i in range(24)]
+    trials = [trial(i, run_id, candidate) for i in range(24)]
     count = sum(row["withheld"] for row in trials)
     report = {}
-    for name, key in (("current", "Discovery"), ("candidate", "CoverageDiscovery")):
+    for name, key in (("current", "Discovery"), ("candidate", candidate.__name__)):
         report[name] = {"coverage": sum(row["scores"][key]["covered"] for row in trials) / count,
                         "brier": sum(row["scores"][key]["squaredError"] for row in trials) / count}
     old, new = report["current"], report["candidate"]
     accepted = new["coverage"] - old["coverage"] >= 0.08 and new["brier"] - old["brier"] <= 0.003
-    print(json.dumps({"run": 247, "seconds": monotonic() - began, "decision": "keep" if accepted else "discard",
+    print(json.dumps({"run": run_id, "seconds": monotonic() - began, "decision": "keep" if accepted else "discard",
                       "withheld": count, **report, "trials": trials}, indent=2))
 
 
