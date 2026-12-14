@@ -463,8 +463,8 @@ def release(checkpoint, weights, prospective_commit=None, *, fallback=False, hel
                 shared = {index for index in a.keys() & b.keys() if "probability" in a[index] and "probability" in b[index]}
                 assert all(a[index]["status"] == b[index]["status"] for index in a.keys() & b.keys())
                 assert fallback and held or len(shared) >= 12
-                deltas[mode] = max((abs(a[i]["probability"] - b[i]["probability"]) for i in shared), default=0.0)
-                assert deltas[mode] <= .0001
+                deltas[mode] = max((abs(a[i]["probability"] - b[i]["probability"]) for i in shared), default=None)
+                assert deltas[mode] is None or deltas[mode] <= .0001
             audits = {}
             for label, source in (("active", database), ("backup", backup)):
                 command = [sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(source)]
