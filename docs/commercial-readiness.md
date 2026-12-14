@@ -243,6 +243,16 @@ Python의 `rtm_service.versioned_execution.execute_versioned`는 운영자가 �
 
 GB10의 OpenAPI·MCP 통제 시험에서 총 74건의 상태 일치 실행과 12건의 실행 전 충돌을 확인했습니다. 이 경로를 사용할 수 있는 범위는 시스템이 해당 조건을 원자적으로 적용하는 승인 도구입니다. [조건부 실행 절차와 재현](../research-history/version-conditional-tool-execution-autoresearch.md)
 
+정책 버전이 연결된 섀도 자료를 수집할 때는 `capture.comparison`을 `policy-version-fallback/1`로 지정합니다. `shadow-forecast`에 `event`, `policy_version`, `forecast`를 전달하고, 응답의 `decision`을 조건부 실행 래퍼에 넘깁니다. `event`는 도구로 전달할 실행 시도 ID와 같습니다. `shadow-outcome`에는 해당 `event`, UTC 확인 시각인 `outcome_at`, 다음 상태를 기록합니다.
+
+| 실행 상태 | 추가 필드 |
+| --- | --- |
+| `completed` | 실행을 확인한 도구 `policy_version`과 0 또는 1인 `outcome` |
+| `policy_changed` | 실행 전 조건 충돌에서 확인한 새 `policy_version` |
+| `unverified` | 실행 여부가 확인되지 않은 보고. 결과 필드는 생략 |
+
+확인된 실행 버전이 예측 버전과 같을 때만 해당 결과를 채점합니다. 충돌·미확인 시도도 전체 등록 목록에 남으며, 미확인은 운영 오류로 집계합니다. 내보내기의 버전 식별자는 시도별 가명 값입니다. 검증기는 두 역할의 서명과 전체 등록 목록을 함께 검사합니다. GB10의 통제 자료 88건에서 같은 버전으로 완료된 74건을 채점하고, 충돌 12건과 미확인 2건을 같은 분모에 보존했습니다. [정책 버전 섀도 기록](../research-history/version-bound-field-evidence-autoresearch.md)
+
 ### 채점 형식
 
 이진 도구 예측을 실제 고객 범위에서 평가할 때는 사전에 고정한 운영 정책과 가명 처리한 JSONL을 로컬에서 사용합니다. 첫 줄에 `schema: "rtm/paired-field-traces/1"`, `source_kind`, 정식 40자리 `release_commit`을 기록합니다. 출처는 `fixture`, `public-replay`, `customer-shadow`, `customer-production` 중 하나입니다. 이후 한 줄마다 하나의 실제 시도를 기록합니다.
