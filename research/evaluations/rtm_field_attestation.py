@@ -1,0 +1,84 @@
+"""Bind an independently reviewed field decision to the exact inputs scored locally."""
+
+import argparse
+from base64 import b64encode
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+
+from rtm_field_readiness import SHA1, SHA256, decode, evaluate, exact, policy_from, require, time_utc
+
+
+SCHEMA = "rtm/field-approval/1"
+VERIFIER = Path(__file__).with_name("verify-field-receipts.mjs").resolve()
+TRUST_BINDING = ("capture", "release_commit", "reference_sha256", "policy_sha256")
+CAPTURE_FIELDS = ("capture", "release_commit", "source_kind", "reference_sha256", "tracesSha256", "cases", "labeled")
+
+
+def checked_signatures(capture_id, statement, receipts, trust_keys):
+    exact(receipts, ("data_owner", "reviewer"))
+    query = {"capture": capture_id, "data": b64encode(statement).decode("ascii"),
+             "ownerKey": trust_keys[0], "reviewerKey": trust_keys[1], "ownerReceipt": receipts["data_owner"],
+             "reviewerReceipt": receipts["reviewer"]}
+    env = {name: value for name, value in os.environ.items() if name not in ("NODE_OPTIONS", "NODE_PATH")}
+    result = subprocess.run(["node", str(VERIFIER)], input=json.dumps(query), text=True,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10, env=env)
+    require(result.returncode == 0, "The two independent field receipts did not verify.")
+
+
+def admit(traces, policy_bytes, capture_bytes, statement, receipts, deployment, trust_keys, instant):
+    policy = policy_from(decode(policy_bytes))
+    capture = decode(capture_bytes)
+    exact(capture, CAPTURE_FIELDS)
+    require(isinstance(capture["release_commit"], str) and SHA1.fullmatch(capture["release_commit"]),
+            "Expected a full registered release commit.")
+    for key in ("capture", "reference_sha256", "tracesSha256"):
+        require(isinstance(capture[key], str) and SHA256.fullmatch(capture[key]), "Invalid capture metadata digest.")
+    require(type(capture["cases"]) is int and type(capture["labeled"]) is int
+            and 0 <= capture["labeled"] <= capture["cases"], "Invalid captured result counts.")
+    exact(deployment, TRUST_BINDING)
+    approved = decode(statement)
+    exact(approved, ("schema", "capture_sha256", "policy_sha256", "approved_at", "expires_at"))
+    require(approved["schema"] == SCHEMA, "Unexpected field approval format.")
+    policy_hash = sha256(policy_bytes).hexdigest()
+    require(all(capture[field] == deployment[field] for field in TRUST_BINDING if field != "policy_sha256")
+            and deployment["policy_sha256"] == policy_hash, "Capture and policy must match the trusted deployment.")
+    require(approved["capture_sha256"] == sha256(capture_bytes).hexdigest() and approved["policy_sha256"] == policy_hash,
+            "Approval does not bind these capture and policy bytes.")
+    approved_at, expires_at = time_utc(approved["approved_at"]), time_utc(approved["expires_at"])
+    require(approved_at <= instant < expires_at, "Field approval is expired or not yet valid.")
+    checked_signatures(capture["capture"], statement, receipts, trust_keys)
+    report = evaluate(traces, policy)
+    require((report["sourceKind"], report["releaseCommit"], report["tracesSha256"], report["cases"], report["labeled"])
+            == (capture["source_kind"], capture["release_commit"], capture["tracesSha256"], capture["cases"], capture["labeled"]),
+            "The verified capture does not match the scored observations.")
+    return {"schema": "rtm/field-admission-result/1", "releaseCommit": report["releaseCommit"],
+            "sourceKind": report["sourceKind"], "cases": report["cases"], "tracesSha256": report["tracesSha256"],
+            "policySha256": policy_hash, "approvalSha256": sha256(statement).hexdigest(), "signedReviewVerified": True,
+            "passedMetricGates": report["passedMetricGates"],
+            "passedAttestedFieldGate": report["eligiblePendingSourceVerification"]}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    for name in ("traces", "policy", "capture", "approval", "receipts", "trust"):
+        parser.add_argument(f"--{name}", required=True, type=Path)
+    args = parser.parse_args()
+    try:
+        trust = decode(args.trust.read_bytes())
+        exact(trust, ("deployment", "data_owner_key", "reviewer_key"))
+        root = args.trust.resolve().parent
+        keys = tuple((root / trust[field]).read_text() for field in ("data_owner_key", "reviewer_key"))
+        with args.traces.open("rb") as traces:
+            outcome = admit(traces, args.policy.read_bytes(), args.capture.read_bytes(), args.approval.read_bytes(),
+                            decode(args.receipts.read_bytes()), trust["deployment"], keys, datetime.now(timezone.utc))
+    except (OSError, ValueError, TypeError, RecursionError, subprocess.TimeoutExpired):
+        raise SystemExit("Could not verify the signed field evidence against the trusted deployment and policy.") from None
+    print(json.dumps(outcome, indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
