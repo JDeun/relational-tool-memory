@@ -4,6 +4,7 @@ import argparse
 from hashlib import sha256
 from itertools import product
 import json
+from operator import ge, gt
 from pathlib import Path
 import secrets
 from statistics import mean
@@ -14,7 +15,7 @@ from rtm_multilingual_execution_status import DEFAULT_DIGEST, DEFAULT_MODEL
 from rtm_schema_release import API, append, event, serve
 from rtm_service.versioned_execution import execute_versioned
 from rtm_workflow_payload_release import COPY_FIELD, LANGUAGES, LANE_FIELD, ROUTE, manifest
-from rtm_workflow_payload_transports import REGIONAL_LIMITS, TOKENS, mcp, openapi, request_payload
+from rtm_workflow_payload_transports import FIELDS, REGIONAL_LIMITS, TOKENS, mcp, openapi, request_payload
 
 
 SITES = ("north", "south")
@@ -144,9 +145,25 @@ def workflow_manifest(arms):
     return json.dumps(raw).encode()
 
 
+def quota_comparisons(arm):
+    histories = []
+    for row in arm.evidence:
+        site, lane, count = row["point"]
+        query = arm.query(request_payload(arm.name, count, lane, site=site))
+        capacity = arm.snapshot(query)["measurements"]["capacity"]
+        histories.append((capacity, lane, count, row["outcome"]))
+    candidates = tuple(product((None, *TOKENS), (gt, ge)))
+    consistent = [(lane, compare) for lane, compare in candidates
+                  if all(int((lane is None or lane == actual_lane) and compare(count, capacity)) == outcome
+                         for capacity, actual_lane, count, outcome in histories)]
+    assert consistent
+    return consistent
+
+
 def assess(writer, arms, contract_digest, *, provider_only):
     rows = []
     for name, arm in arms.items():
+        comparator = quota_comparisons(arm)
         for i, (site, lane, count) in enumerate(product(SITES, TOKENS, HELD)):
             language = tuple(LANGUAGES)[i % len(LANGUAGES)]
             confirmed, question, *_ = LANGUAGES[language]
@@ -177,13 +194,28 @@ def assess(writer, arms, contract_digest, *, provider_only):
                 assert result["outcome"] == reference
                 probability = result["forecast"].get("probability")
                 source = [item["outcome"] for item in arm.evidence if item["point"][1] == lane]
-                row.update(actual=result["outcome"], probability=probability,
+                capacity = arm.snapshot(answer["forecast"])["measurements"]["capacity"]
+                supported = mean(int((chosen is None or chosen == lane) and compare(count, capacity))
+                                 for chosen, compare in comparator)
+                row.update(draft=answer if not provider_only else None, actual=result["outcome"], probability=probability,
                            correct=probability is not None and int(probability >= .5) == reference,
-                           laneFrequency=(sum(source)+1)/(len(source)+2), capacityOnly=int(quota_exceeded), direct=reference)
+                           laneFrequency=(sum(source)+1)/(len(source)+2), capacityOnly=int(quota_exceeded),
+                           sameEvidenceRule=supported, direct=reference)
                 assert {key: item.hooks["count"]() for key, item in arms.items()} == {**before, name: before[name]+1}
             rows.append(row)
             print(f"{name}/{site}/{lane}/{count}: {row['correct']}", file=sys.stderr, flush=True)
     return rows
+
+
+def observed_lane_effects(rows):
+    values = {(row["provider"], row["site"], row["copies"], row["lane"]): row["actual"]
+              for row in rows if row["draftMatched"]}
+    changed = []
+    for name, site, count in product(FIELDS, SITES, HELD):
+        first, second = (values.get((name, site, count, lane)) for lane in TOKENS)
+        if first is not None and second is not None and first != second:
+            changed.append({"provider": name, "site": site, "copies": count, "outcomes": dict(zip(TOKENS, (first, second)))})
+    return changed
 
 
 def run(checkpoint, weights, model, digest, *, provider_only):
@@ -216,13 +248,15 @@ def run(checkpoint, weights, model, digest, *, provider_only):
             rows = assess(writer, arms, sha256(raw).hexdigest(), provider_only=provider_only)
     matched = [row for row in rows if row["draftMatched"]]
     scores = {field: mean(((.5 if row[field] is None else row[field]) - row["actual"])**2 for row in matched)
-              for field in ("probability", "laneFrequency", "capacityOnly", "direct")} if matched else {}
+              for field in ("probability", "laneFrequency", "capacityOnly", "sameEvidenceRule", "direct")} if matched else {}
+    effects = observed_lane_effects(rows)
     accepted = (not provider_only and all(row["correct"] for row in rows)
+                and {(row["provider"], row["site"]) for row in effects} == set(product(arms, SITES))
                 and scores["probability"] < min(scores["laneFrequency"], scores["capacityOnly"]))
     return {"run": 436, "accepted": accepted, "providerOnlyDiagnostic": provider_only,
             "held": len(rows), "draftsMatched": len(matched), "correct": sum(row["correct"] for row in rows),
             "abstained": sum(row.get("probability") is None for row in matched), "outOfRangeAbstained": fenced,
-            "brier": scores, "providers": records, "cases": rows, "approvedCustomerCases": 0}
+            "brier": scores, "observedLaneEffects": effects, "providers": records, "cases": rows, "approvedCustomerCases": 0}
 
 
 if __name__ == "__main__":
