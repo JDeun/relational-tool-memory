@@ -1,0 +1,3378 @@
+{
+  "run": 343,
+  "decision": "discard",
+  "reports": {
+    "one-context": {
+      "direct": 0.11111111111111112,
+      "signed": 0.09392654720425604,
+      "unsigned": 0.10729846106653208,
+      "frozen": 0.3503273115434195,
+      "signedQwen": 0.08028454031853803,
+      "unsignedQwen": 0.09361970713031947,
+      "frozenQwen": 0.36456530467988474
+    },
+    "conjunction": {
+      "direct": 0.3288888888888889,
+      "signed": 0.3981913745204546,
+      "unsigned": 0.3804582849897716,
+      "frozen": 0.289032010331826,
+      "signedQwen": 0.4150130262386867,
+      "unsignedQwen": 0.3995465431668387,
+      "frozenQwen": 0.28011167126893716
+    },
+    "exclusive": {
+      "direct": 0.039999999999999994,
+      "signed": 0.03839795113055228,
+      "unsigned": 0.03963947068096144,
+      "frozen": 0.3916696990844699,
+      "signedQwen": 0.032124871393979765,
+      "unsignedQwen": 0.033185271312798956,
+      "frozenQwen": 0.40294978014088684
+    },
+    "all": {
+      "direct": 0.16,
+      "signed": 0.17683862428508765,
+      "unsigned": 0.1757987389124217,
+      "frozen": 0.3436763403199052,
+      "signedQwen": 0.17580747931706817,
+      "unsignedQwen": 0.17545050720331903,
+      "frozenQwen": 0.34920891869656956
+    }
+  },
+  "rows": [
+    {
+      "family": "one-context",
+      "episode": 0,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.28287774324417114,
+        "unsigned": 0.32368308305740356,
+        "frozen": 0.41753247380256653,
+        "signedQwen": 0.25123628734276904,
+        "unsignedQwen": 0.2913986252259348,
+        "frozenQwen": 0.3970922046285934
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 1,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.3785307705402374,
+        "unsigned": 0.37288448214530945,
+        "frozen": 0.4526723027229309,
+        "signedQwen": 0.3509858428102327,
+        "unsignedQwen": 0.3445314230403905,
+        "frozenQwen": 0.4402552290566168
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 2,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.2811678647994995,
+        "unsigned": 0.3080955743789673,
+        "frozen": 0.7865641713142395,
+        "signedQwen": 0.2494205967862217,
+        "unsignedQwen": 0.27542268185249835,
+        "frozenQwen": 0.8135211688588673
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 3,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.30802732706069946,
+        "unsigned": 0.32832440733909607,
+        "frozen": 0.2660026550292969,
+        "signedQwen": 0.27535875654125436,
+        "unsignedQwen": 0.2960580783568054,
+        "frozenQwen": 0.23554908904184693
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 4,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6481005549430847,
+        "unsigned": 0.6272227764129639,
+        "frozen": 0.26623260974884033,
+        "signedQwen": 0.6807908663246993,
+        "unsignedQwen": 0.6570399206703864,
+        "frozenQwen": 0.23575717327488852
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 5,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6626152992248535,
+        "unsigned": 0.6411077976226807,
+        "frozen": 0.28317373991012573,
+        "signedQwen": 0.6966396762730698,
+        "unsignedQwen": 0.6728140301186462,
+        "frozenQwen": 0.2510544526279442
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 6,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.30346962809562683,
+        "unsigned": 0.3197319209575653,
+        "frozen": 0.5990751385688782,
+        "signedQwen": 0.27105010504869764,
+        "unsignedQwen": 0.2873541474087614,
+        "frozenQwen": 0.6238741942987726
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 7,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.8883576989173889,
+        "unsigned": 0.8769701719284058,
+        "frozen": 0.5416364073753357,
+        "signedQwen": 0.8815671190259621,
+        "unsignedQwen": 0.8751927777316514,
+        "frozenQwen": 0.5528414044052435
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 8,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.7948061227798462,
+        "unsigned": 0.7738077640533447,
+        "frozen": 0.5901377201080322,
+        "signedQwen": 0.8202600604436633,
+        "unsignedQwen": 0.8035750326987762,
+        "frozenQwen": 0.6130603576343417
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 9,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.7782847881317139,
+        "unsigned": 0.7501160502433777,
+        "frozen": 0.5054658651351929,
+        "signedQwen": 0.8071575806887155,
+        "unsignedQwen": 0.7833238698180767,
+        "frozenQwen": 0.5069353712978959
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 10,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6603661179542542,
+        "unsigned": 0.6491521000862122,
+        "frozen": 0.2738324701786041,
+        "signedQwen": 0.6942120789798925,
+        "unsignedQwen": 0.6818322449896205,
+        "frozenQwen": 0.24239238996374532
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 11,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.2363983541727066,
+        "unsigned": 0.2569076418876648,
+        "frozen": 0.636863648891449,
+        "signedQwen": 0.2103621632819176,
+        "unsignedQwen": 0.2277328230410753,
+        "frozenQwen": 0.6681647874975825
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 12,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.30346962809562683,
+        "unsigned": 0.3197319209575653,
+        "frozen": 0.5990751385688782,
+        "signedQwen": 0.27105010504869764,
+        "unsignedQwen": 0.2873541474087614,
+        "frozenQwen": 0.6238741942987726
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 13,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.90260910987854,
+        "unsigned": 0.8697375059127808,
+        "frozen": 0.4759446382522583,
+        "signedQwen": 0.8891034326596872,
+        "unsignedQwen": 0.8709222821255946,
+        "frozenQwen": 0.46949512972966556
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 14,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6781598329544067,
+        "unsigned": 0.6663011908531189,
+        "frozen": 0.5602346062660217,
+        "signedQwen": 0.7136185033843169,
+        "unsignedQwen": 0.7009418020872586,
+        "frozenQwen": 0.5761856535941188
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 15,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.23595835268497467,
+        "unsigned": 0.27018943428993225,
+        "frozen": 0.7074930667877197,
+        "signedQwen": 0.20972001173387822,
+        "unsignedQwen": 0.23932459962990832,
+        "frozenQwen": 0.7433702015510443
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 16,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.3780818581581116,
+        "unsigned": 0.4377157986164093,
+        "frozen": 0.46347811818122864,
+        "signedQwen": 0.35067156121809184,
+        "unsignedQwen": 0.4217147946437518,
+        "frozenQwen": 0.4537857091713202
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 17,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.3996042013168335,
+        "unsigned": 0.41316214203834534,
+        "frozen": 0.752190351486206,
+        "signedQwen": 0.37570425100025634,
+        "unsignedQwen": 0.39187244218908285,
+        "frozenQwen": 0.7852355017631263
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 18,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6432937979698181,
+        "unsigned": 0.6482630372047424,
+        "frozen": 0.25966712832450867,
+        "signedQwen": 0.6752837599880726,
+        "unsignedQwen": 0.6808576172966239,
+        "frozenQwen": 0.22963151160789896
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 19,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.23390938341617584,
+        "unsigned": 0.25311774015426636,
+        "frozen": 0.9173430800437927,
+        "signedQwen": 0.20774904871453145,
+        "unsignedQwen": 0.22392788916158396,
+        "frozenQwen": 0.8957571591982861
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 20,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6781598329544067,
+        "unsigned": 0.6663011908531189,
+        "frozen": 0.5602346062660217,
+        "signedQwen": 0.7136185033843169,
+        "unsignedQwen": 0.7009418020872586,
+        "frozenQwen": 0.5761856535941188
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 21,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6603661179542542,
+        "unsigned": 0.6491521000862122,
+        "frozen": 0.2738324701786041,
+        "signedQwen": 0.6942120789798925,
+        "unsignedQwen": 0.6818322449896205,
+        "frozenQwen": 0.24239238996374532
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 22,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.8254528641700745,
+        "unsigned": 0.8044033050537109,
+        "frozen": 0.5069687962532043,
+        "signedQwen": 0.8422794185247804,
+        "unsignedQwen": 0.8271952697506687,
+        "frozenQwen": 0.5088706584159159
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 23,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.7487578988075256,
+        "unsigned": 0.7176578640937805,
+        "frozen": 0.5227396488189697,
+        "signedQwen": 0.7821563365044467,
+        "unsignedQwen": 0.7534223611432763,
+        "frozenQwen": 0.528892143644563
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 24,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.36300429701805115,
+        "unsigned": 0.3963804543018341,
+        "frozen": 0.5074130296707153,
+        "signedQwen": 0.33340754881784945,
+        "unsignedQwen": 0.3717428867174005,
+        "frozenQwen": 0.509418412154705
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 25,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.8254528641700745,
+        "unsigned": 0.8044033050537109,
+        "frozen": 0.5069687962532043,
+        "signedQwen": 0.8422794185247804,
+        "unsignedQwen": 0.8271952697506687,
+        "frozenQwen": 0.5088706584159159
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 26,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6767613887786865,
+        "unsigned": 0.6581195592880249,
+        "frozen": 0.5707815289497375,
+        "signedQwen": 0.7121152517540947,
+        "unsignedQwen": 0.6920252963539837,
+        "frozenQwen": 0.5892985687331861
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 27,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.90260910987854,
+        "unsigned": 0.8697375059127808,
+        "frozen": 0.4759446382522583,
+        "signedQwen": 0.8891034326596872,
+        "unsignedQwen": 0.8709222821255946,
+        "frozenQwen": 0.46949512972966556
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 28,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.48735591769218445,
+        "unsigned": 0.4923279285430908,
+        "frozen": 0.7789158225059509,
+        "signedQwen": 0.48396711525116215,
+        "unsignedQwen": 0.4903003807538556,
+        "frozenQwen": 0.8077313969313302
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 29,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6585536599159241,
+        "unsigned": 0.6512331366539001,
+        "frozen": 0.2596448063850403,
+        "signedQwen": 0.6922493255216664,
+        "unsignedQwen": 0.6841504490719517,
+        "frozenQwen": 0.22961565046416224
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 30,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.4597647190093994,
+        "unsigned": 0.514809787273407,
+        "frozen": 0.5290486216545105,
+        "signedQwen": 0.44914955761037334,
+        "unsignedQwen": 0.5187985664545017,
+        "frozenQwen": 0.5368916919838531
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 31,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.90260910987854,
+        "unsigned": 0.8697375059127808,
+        "frozen": 0.4759446382522583,
+        "signedQwen": 0.8891034326596872,
+        "unsignedQwen": 0.8709222821255946,
+        "frozenQwen": 0.46949512972966556
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 32,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.9517927169799805,
+        "unsigned": 0.940230667591095,
+        "frozen": 0.49601325392723083,
+        "signedQwen": 0.9122191816299762,
+        "unsignedQwen": 0.9072147844620947,
+        "frozenQwen": 0.4949726072899401
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 33,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.8719333410263062,
+        "unsigned": 0.8342089056968689,
+        "frozen": 0.5006455183029175,
+        "signedQwen": 0.8718789204909028,
+        "unsignedQwen": 0.8482488644951134,
+        "frozenQwen": 0.5008128779228453
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 34,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.30346962809562683,
+        "unsigned": 0.3197319209575653,
+        "frozen": 0.5990751385688782,
+        "signedQwen": 0.27105010504869764,
+        "unsignedQwen": 0.2873541474087614,
+        "frozenQwen": 0.6238741942987726
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 35,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6481005549430847,
+        "unsigned": 0.6272227764129639,
+        "frozen": 0.26623260974884033,
+        "signedQwen": 0.6807908663246993,
+        "unsignedQwen": 0.6570399206703864,
+        "frozenQwen": 0.23575717327488852
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 36,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6432937979698181,
+        "unsigned": 0.6482630372047424,
+        "frozen": 0.25966712832450867,
+        "signedQwen": 0.6752837599880726,
+        "unsignedQwen": 0.6808576172966239,
+        "frozenQwen": 0.22963151160789896
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 37,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6522372364997864,
+        "unsigned": 0.6253783702850342,
+        "frozen": 0.262873113155365,
+        "signedQwen": 0.6853993690920344,
+        "unsignedQwen": 0.6548986772168202,
+        "frozenQwen": 0.23274757416073238
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 38,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.8632543683052063,
+        "unsigned": 0.8500802516937256,
+        "frozen": 0.5041075944900513,
+        "signedQwen": 0.8663727348453689,
+        "unsignedQwen": 0.8582447494763579,
+        "frozenQwen": 0.5052114943680858
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 39,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.4597647190093994,
+        "unsigned": 0.514809787273407,
+        "frozen": 0.5290486216545105,
+        "signedQwen": 0.44914955761037334,
+        "unsignedQwen": 0.5187985664545017,
+        "frozenQwen": 0.5368916919838531
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 40,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.4597647190093994,
+        "unsigned": 0.514809787273407,
+        "frozen": 0.5290486216545105,
+        "signedQwen": 0.44914955761037334,
+        "unsignedQwen": 0.5187985664545017,
+        "frozenQwen": 0.5368916919838531
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 41,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.7786714434623718,
+        "unsigned": 0.7547409534454346,
+        "frozen": 0.5042092204093933,
+        "signedQwen": 0.8074800821430275,
+        "unsignedQwen": 0.7873868695964338,
+        "frozenQwen": 0.5053477200112552
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 42,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.9517927169799805,
+        "unsigned": 0.940230667591095,
+        "frozen": 0.49601325392723083,
+        "signedQwen": 0.9122191816299762,
+        "unsignedQwen": 0.9072147844620947,
+        "frozenQwen": 0.4949726072899401
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 43,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.2811678647994995,
+        "unsigned": 0.3080955743789673,
+        "frozen": 0.7865641713142395,
+        "signedQwen": 0.2494205967862217,
+        "unsignedQwen": 0.27542268185249835,
+        "frozenQwen": 0.8135211688588673
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 44,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.36300429701805115,
+        "unsigned": 0.3963804543018341,
+        "frozen": 0.5074130296707153,
+        "signedQwen": 0.33340754881784945,
+        "unsignedQwen": 0.3717428867174005,
+        "frozenQwen": 0.509418412154705
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 45,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.36352190375328064,
+        "unsigned": 0.37069499492645264,
+        "frozen": 0.4433441162109375,
+        "signedQwen": 0.33421613143972445,
+        "unsignedQwen": 0.34225717670397887,
+        "frozenQwen": 0.4286715602891394
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 46,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.40618637204170227,
+        "unsigned": 0.4047471582889557,
+        "frozen": 0.19527702033519745,
+        "signedQwen": 0.3834473580219826,
+        "unsignedQwen": 0.38175468580220884,
+        "frozenQwen": 0.17827863553310627
+      }
+    },
+    {
+      "family": "one-context",
+      "episode": 47,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6626152992248535,
+        "unsigned": 0.6411077976226807,
+        "frozen": 0.28317373991012573,
+        "signedQwen": 0.6966396762730698,
+        "unsignedQwen": 0.6728140301186462,
+        "frozenQwen": 0.2510544526279442
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 0,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.90260910987854,
+        "unsigned": 0.8697375059127808,
+        "frozen": 0.4759446382522583,
+        "signedQwen": 0.8891034326596872,
+        "unsignedQwen": 0.8709222821255946,
+        "frozenQwen": 0.46949512972966556
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 1,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.7782847881317139,
+        "unsigned": 0.7501160502433777,
+        "frozen": 0.5054658651351929,
+        "signedQwen": 0.8071575806887155,
+        "unsignedQwen": 0.7833238698180767,
+        "frozenQwen": 0.5069353712978959
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 2,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.2823929488658905,
+        "unsigned": 0.3054240047931671,
+        "frozen": 0.5036662220954895,
+        "signedQwen": 0.2508190366943874,
+        "unsignedQwen": 0.27297145501539916,
+        "frozenQwen": 0.5047000498355032
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 3,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.7377110719680786,
+        "unsigned": 0.7105863094329834,
+        "frozen": 0.5291465520858765,
+        "signedQwen": 0.7722081638246638,
+        "unsignedQwen": 0.7465639673295917,
+        "frozenQwen": 0.5370069389292422
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 4,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 1.0,
+        "signed": 0.9917520880699158,
+        "unsigned": 0.9887714982032776,
+        "frozen": 0.48120829463005066,
+        "signedQwen": 0.9268736883340932,
+        "unsignedQwen": 0.9258089059148057,
+        "frozenQwen": 0.4761408774023607
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 5,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.23595835268497467,
+        "unsigned": 0.27018943428993225,
+        "frozen": 0.7074930667877197,
+        "signedQwen": 0.20972001173387822,
+        "unsignedQwen": 0.23932459962990832,
+        "frozenQwen": 0.7433702015510443
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 6,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 1.0,
+        "signed": 0.9896522164344788,
+        "unsigned": 0.9851633906364441,
+        "frozen": 0.47521981596946716,
+        "signedQwen": 0.926532067907635,
+        "unsignedQwen": 0.9249092424097755,
+        "frozenQwen": 0.46858593234645585
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 7,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.36300429701805115,
+        "unsigned": 0.3963804543018341,
+        "frozen": 0.5074130296707153,
+        "signedQwen": 0.33340754881784945,
+        "unsignedQwen": 0.3717428867174005,
+        "frozenQwen": 0.509418412154705
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 8,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 1.0,
+        "signed": 0.995837926864624,
+        "unsigned": 0.9941052198410034,
+        "frozen": 0.4366357624530792,
+        "signedQwen": 0.929130375560233,
+        "unsignedQwen": 0.9285259694919522,
+        "frozenQwen": 0.4204209448477748
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 9,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 1.0,
+        "signed": 0.9889792203903198,
+        "unsigned": 0.9831748604774475,
+        "frozen": 0.500933051109314,
+        "signedQwen": 0.9262888326082068,
+        "unsignedQwen": 0.9241814089921617,
+        "frozenQwen": 0.5011937880973816
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 10,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.0,
+        "signed": 0.07105445116758347,
+        "unsigned": 0.08065536618232727,
+        "frozen": 0.9889483451843262,
+        "signedQwen": 0.10503394433362663,
+        "unsignedQwen": 0.10955064415001459,
+        "frozenQwen": 0.9258791646615024
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 11,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.3996042013168335,
+        "unsigned": 0.41316214203834534,
+        "frozen": 0.752190351486206,
+        "signedQwen": 0.37570425100025634,
+        "unsignedQwen": 0.39187244218908285,
+        "frozenQwen": 0.7852355017631263
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 12,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.1758045107126236,
+        "unsigned": 0.20507071912288666,
+        "frozen": 0.8768289089202881,
+        "signedQwen": 0.16503156598752555,
+        "unsignedQwen": 0.18585679708455174,
+        "frozenQwen": 0.8751177122313285
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 13,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.9504979252815247,
+        "unsigned": 0.9503546953201294,
+        "frozen": 0.4921211302280426,
+        "signedQwen": 0.9116614777822323,
+        "unsignedQwen": 0.9116032919690724,
+        "frozenQwen": 0.49000835323672287
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 14,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 1.0,
+        "signed": 0.9962437152862549,
+        "unsigned": 0.9944270849227905,
+        "frozen": 0.4411240816116333,
+        "signedQwen": 0.9292716361872355,
+        "unsignedQwen": 0.9286348816948243,
+        "frozenQwen": 0.42594087254101287
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 15,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.8719333410263062,
+        "unsigned": 0.8342089056968689,
+        "frozen": 0.5006455183029175,
+        "signedQwen": 0.8718789204909028,
+        "unsignedQwen": 0.8482488644951134,
+        "frozenQwen": 0.5008128779228453
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 16,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 1.0,
+        "signed": 0.9959601759910583,
+        "unsigned": 0.9941462278366089,
+        "frozen": 0.44903290271759033,
+        "signedQwen": 0.9291737987410287,
+        "unsignedQwen": 0.9285380495570739,
+        "frozenQwen": 0.4357562803764884
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 17,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.9517927169799805,
+        "unsigned": 0.940230667591095,
+        "frozen": 0.49601325392723083,
+        "signedQwen": 0.9122191816299762,
+        "unsignedQwen": 0.9072147844620947,
+        "frozenQwen": 0.4949726072899401
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 18,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 1.0,
+        "signed": 0.9889792203903198,
+        "unsigned": 0.9831748604774475,
+        "frozen": 0.500933051109314,
+        "signedQwen": 0.9262888326082068,
+        "unsignedQwen": 0.9241814089921617,
+        "frozenQwen": 0.5011937880973816
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 19,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 1.0,
+        "signed": 0.9941422343254089,
+        "unsigned": 0.9909775257110596,
+        "frozen": 0.47188547253608704,
+        "signedQwen": 0.9284823821247112,
+        "unsignedQwen": 0.9273667771000516,
+        "frozenQwen": 0.4643685636216511
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 20,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.8719333410263062,
+        "unsigned": 0.8342089056968689,
+        "frozen": 0.5006455183029175,
+        "signedQwen": 0.8718789204909028,
+        "unsignedQwen": 0.8482488644951134,
+        "frozenQwen": 0.5008128779228453
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 21,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.36352190375328064,
+        "unsigned": 0.37069499492645264,
+        "frozen": 0.4433441162109375,
+        "signedQwen": 0.33421613143972445,
+        "unsignedQwen": 0.34225717670397887,
+        "frozenQwen": 0.4286715602891394
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 22,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.2812926173210144,
+        "unsigned": 0.2813917100429535,
+        "frozen": 0.309115469455719,
+        "signedQwen": 0.2495338111083719,
+        "unsignedQwen": 0.24961218149829317,
+        "frozenQwen": 0.2764315189419002
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 23,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 1.0,
+        "signed": 0.995837926864624,
+        "unsigned": 0.9941052198410034,
+        "frozen": 0.4366357624530792,
+        "signedQwen": 0.929130375560233,
+        "unsignedQwen": 0.9285259694919522,
+        "frozenQwen": 0.4204209448477748
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 24,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6603661179542542,
+        "unsigned": 0.6491521000862122,
+        "frozen": 0.2738324701786041,
+        "signedQwen": 0.6942120789798925,
+        "unsignedQwen": 0.6818322449896205,
+        "frozenQwen": 0.24239238996374532
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 25,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.8883576989173889,
+        "unsigned": 0.8769701719284058,
+        "frozen": 0.5416364073753357,
+        "signedQwen": 0.8815671190259621,
+        "unsignedQwen": 0.8751927777316514,
+        "frozenQwen": 0.5528414044052435
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 26,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.8793516159057617,
+        "unsigned": 0.8722430467605591,
+        "frozen": 0.5580641627311707,
+        "signedQwen": 0.8765483672612475,
+        "unsignedQwen": 0.8724663862108645,
+        "frozenQwen": 0.5734851718622654
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 27,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.9269267916679382,
+        "unsigned": 0.9281721115112305,
+        "frozen": 0.5107203722000122,
+        "signedQwen": 0.900332607613595,
+        "unsignedQwen": 0.900912674470523,
+        "frozenQwen": 0.5136239963825383
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 28,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6432937979698181,
+        "unsigned": 0.6482630372047424,
+        "frozen": 0.25966712832450867,
+        "signedQwen": 0.6752837599880726,
+        "unsignedQwen": 0.6808576172966239,
+        "frozenQwen": 0.22963151160789896
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 29,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6585536599159241,
+        "unsigned": 0.6512331366539001,
+        "frozen": 0.2596448063850403,
+        "signedQwen": 0.6922493255216664,
+        "unsignedQwen": 0.6841504490719517,
+        "frozenQwen": 0.22961565046416224
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 30,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.22025242447853088,
+        "unsigned": 0.23120731115341187,
+        "frozen": 0.599880576133728,
+        "signedQwen": 0.1973963326930004,
+        "unsignedQwen": 0.2061282288900652,
+        "frozenQwen": 0.6247771359555258
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 31,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 1.0,
+        "signed": 0.9907633662223816,
+        "unsigned": 0.9867622256278992,
+        "frozen": 0.49402037262916565,
+        "signedQwen": 0.9265267921123381,
+        "unsignedQwen": 0.9250867339436591,
+        "frozenQwen": 0.4923947941709511
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 32,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.0,
+        "signed": 0.10206621885299683,
+        "unsigned": 0.11406080424785614,
+        "frozen": 0.968090832233429,
+        "signedQwen": 0.12062602336804605,
+        "unsignedQwen": 0.12699631177516893,
+        "frozenQwen": 0.9184294699052662
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 33,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.0,
+        "signed": 0.07105445116758347,
+        "unsigned": 0.08065536618232727,
+        "frozen": 0.9889483451843262,
+        "signedQwen": 0.10503394433362663,
+        "unsignedQwen": 0.10955064415001459,
+        "frozenQwen": 0.9258791646615024
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 34,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.0,
+        "signed": 0.073845773935318,
+        "unsigned": 0.08190933614969254,
+        "frozen": 0.9734260439872742,
+        "signedQwen": 0.1067454763288956,
+        "unsignedQwen": 0.1105493668565229,
+        "frozenQwen": 0.9205144537740988
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 35,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.7948061227798462,
+        "unsigned": 0.7738077640533447,
+        "frozen": 0.5901377201080322,
+        "signedQwen": 0.8202600604436633,
+        "unsignedQwen": 0.8035750326987762,
+        "frozenQwen": 0.6130603576343417
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 36,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.3785307705402374,
+        "unsigned": 0.37288448214530945,
+        "frozen": 0.4526723027229309,
+        "signedQwen": 0.3509858428102327,
+        "unsignedQwen": 0.3445314230403905,
+        "frozenQwen": 0.4402552290566168
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 37,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.23595835268497467,
+        "unsigned": 0.27018943428993225,
+        "frozen": 0.7074930667877197,
+        "signedQwen": 0.20972001173387822,
+        "unsignedQwen": 0.23932459962990832,
+        "frozenQwen": 0.7433702015510443
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 38,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.3042973279953003,
+        "unsigned": 0.3385412395000458,
+        "frozen": 0.5404306054115295,
+        "signedQwen": 0.27143513056735286,
+        "unsignedQwen": 0.3066666672300456,
+        "frozenQwen": 0.5512737154532596
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 39,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.33782723546028137,
+        "unsigned": 0.36357229948043823,
+        "frozen": 0.5398887395858765,
+        "signedQwen": 0.3062403245804832,
+        "unsignedQwen": 0.334301707798073,
+        "frozenQwen": 0.5506217648714561
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 40,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.7786714434623718,
+        "unsigned": 0.7547409534454346,
+        "frozen": 0.5042092204093933,
+        "signedQwen": 0.8074800821430275,
+        "unsignedQwen": 0.7873868695964338,
+        "frozenQwen": 0.5053477200112552
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 41,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.6666666666666666,
+        "signed": 0.6626152992248535,
+        "unsigned": 0.6411077976226807,
+        "frozen": 0.28317373991012573,
+        "signedQwen": 0.6966396762730698,
+        "unsignedQwen": 0.6728140301186462,
+        "frozenQwen": 0.2510544526279442
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 42,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.2819302976131439,
+        "unsigned": 0.31878411769866943,
+        "frozen": 0.8456922173500061,
+        "signedQwen": 0.25038637132995667,
+        "unsignedQwen": 0.28638349675315444,
+        "frozenQwen": 0.8561723236393285
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 43,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 1.0,
+        "signed": 0.9888247847557068,
+        "unsigned": 0.9834469556808472,
+        "frozen": 0.49080297350883484,
+        "signedQwen": 0.9262398778259165,
+        "unsignedQwen": 0.9242851597794401,
+        "frozenQwen": 0.48831199377551754
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 44,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.3333333333333333,
+        "signed": 0.2811678647994995,
+        "unsigned": 0.3080955743789673,
+        "frozen": 0.7865641713142395,
+        "signedQwen": 0.2494205967862217,
+        "unsignedQwen": 0.27542268185249835,
+        "frozenQwen": 0.8135211688588673
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 45,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.0,
+        "signed": 0.09808780252933502,
+        "unsigned": 0.11994792520999908,
+        "frozen": 0.8958844542503357,
+        "signedQwen": 0.11895884739590598,
+        "unsignedQwen": 0.13060364453124199,
+        "frozenQwen": 0.8855740986554734
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 46,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.8446357250213623,
+        "unsigned": 0.8447474837303162,
+        "frozen": 0.26923811435699463,
+        "signedQwen": 0.8547623063706714,
+        "unsignedQwen": 0.8548322250083032,
+        "frozenQwen": 0.2382042722046847
+      }
+    },
+    {
+      "family": "conjunction",
+      "episode": 47,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.8293794989585876,
+        "unsigned": 0.830449104309082,
+        "frozen": 0.29090139269828796,
+        "signedQwen": 0.8449889330548834,
+        "unsignedQwen": 0.8457163241723357,
+        "frozenQwen": 0.25860870618918436
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 0,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.1702284961938858,
+        "unsigned": 0.18093891441822052,
+        "frozen": 0.7894261479377747,
+        "signedQwen": 0.16128422372778636,
+        "unsignedQwen": 0.16854210629540936,
+        "frozenQwen": 0.816087131258013
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 1,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.25684854388237,
+        "unsigned": 0.26948586106300354,
+        "frozen": 0.6301197409629822,
+        "signedQwen": 0.22772578383298675,
+        "unsignedQwen": 0.2389484465266073,
+        "frozenQwen": 0.6604776132205351
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 2,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.8293794989585876,
+        "unsigned": 0.830449104309082,
+        "frozen": 0.29090139269828796,
+        "signedQwen": 0.8449889330548834,
+        "unsignedQwen": 0.8457163241723357,
+        "frozenQwen": 0.25860870618918436
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 3,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.8446357250213623,
+        "unsigned": 0.8447474837303162,
+        "frozen": 0.26923811435699463,
+        "signedQwen": 0.8547623063706714,
+        "unsignedQwen": 0.8548322250083032,
+        "frozenQwen": 0.2382042722046847
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 4,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.9269267916679382,
+        "unsigned": 0.9281721115112305,
+        "frozen": 0.5107203722000122,
+        "signedQwen": 0.900332607613595,
+        "unsignedQwen": 0.900912674470523,
+        "frozenQwen": 0.5136239963825383
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 5,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.8157098889350891,
+        "unsigned": 0.8452280163764954,
+        "frozen": 0.4922729730606079,
+        "signedQwen": 0.8357071897400693,
+        "unsignedQwen": 0.8558115974347114,
+        "frozenQwen": 0.4901723344077536
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 6,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.9116653800010681,
+        "unsigned": 0.9140706062316895,
+        "frozen": 0.504912793636322,
+        "signedQwen": 0.8933528014890759,
+        "unsignedQwen": 0.89453556601966,
+        "frozenQwen": 0.5062534335890122
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 7,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.2812926173210144,
+        "unsigned": 0.2813917100429535,
+        "frozen": 0.309115469455719,
+        "signedQwen": 0.2495338111083719,
+        "unsignedQwen": 0.24961218149829317,
+        "frozenQwen": 0.2764315189419002
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 8,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.1702284961938858,
+        "unsigned": 0.18093891441822052,
+        "frozen": 0.7894261479377747,
+        "signedQwen": 0.16128422372778636,
+        "unsignedQwen": 0.16854210629540936,
+        "frozenQwen": 0.816087131258013
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 9,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.8157098889350891,
+        "unsigned": 0.8452280163764954,
+        "frozen": 0.4922729730606079,
+        "signedQwen": 0.8357071897400693,
+        "unsignedQwen": 0.8558115974347114,
+        "frozenQwen": 0.4901723344077536
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 10,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.24371060729026794,
+        "unsigned": 0.2575433552265167,
+        "frozen": 0.5824750065803528,
+        "signedQwen": 0.21589331286552013,
+        "unsignedQwen": 0.22776726444225265,
+        "frozenQwen": 0.6035990964313824
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 11,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.24371060729026794,
+        "unsigned": 0.2575433552265167,
+        "frozen": 0.5824750065803528,
+        "signedQwen": 0.21589331286552013,
+        "unsignedQwen": 0.22776726444225265,
+        "frozenQwen": 0.6035990964313824
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 12,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.834799587726593,
+        "unsigned": 0.8345414400100708,
+        "frozen": 0.31453633308410645,
+        "signedQwen": 0.8482998181748441,
+        "unsignedQwen": 0.8481196289560701,
+        "frozenQwen": 0.2816936964397793
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 13,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.834799587726593,
+        "unsigned": 0.8345414400100708,
+        "frozen": 0.31453633308410645,
+        "signedQwen": 0.8482998181748441,
+        "unsignedQwen": 0.8481196289560701,
+        "frozenQwen": 0.2816936964397793
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 14,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.9269267916679382,
+        "unsigned": 0.9281721115112305,
+        "frozen": 0.5107203722000122,
+        "signedQwen": 0.900332607613595,
+        "unsignedQwen": 0.900912674470523,
+        "frozenQwen": 0.5136239963825383
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 15,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.8171260356903076,
+        "unsigned": 0.8243907690048218,
+        "frozen": 0.28915271162986755,
+        "signedQwen": 0.8364453554244466,
+        "unsignedQwen": 0.8415444664678349,
+        "frozenQwen": 0.25694006839456046
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 16,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.9116653800010681,
+        "unsigned": 0.9140706062316895,
+        "frozen": 0.504912793636322,
+        "signedQwen": 0.8933528014890759,
+        "unsignedQwen": 0.89453556601966,
+        "frozenQwen": 0.5062534335890122
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 17,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.15798377990722656,
+        "unsigned": 0.15568402409553528,
+        "frozen": 0.940535306930542,
+        "signedQwen": 0.15251670019749136,
+        "unsignedQwen": 0.15106265251114512,
+        "frozenQwen": 0.9065278795621231
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 18,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.27213263511657715,
+        "unsigned": 0.279460608959198,
+        "frozen": 0.2437071055173874,
+        "signedQwen": 0.24107816887327263,
+        "unsignedQwen": 0.24783136245059478,
+        "frozenQwen": 0.21616536774688327
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 19,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.303789347410202,
+        "unsigned": 0.30387353897094727,
+        "frozen": 0.6295862197875977,
+        "signedQwen": 0.27132731070091276,
+        "unsignedQwen": 0.2714063062453342,
+        "frozenQwen": 0.6598075294113176
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 20,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.15798377990722656,
+        "unsigned": 0.15568402409553528,
+        "frozen": 0.940535306930542,
+        "signedQwen": 0.15251670019749136,
+        "unsignedQwen": 0.15106265251114512,
+        "frozenQwen": 0.9065278795621231
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 21,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.1702284961938858,
+        "unsigned": 0.18093891441822052,
+        "frozen": 0.7894261479377747,
+        "signedQwen": 0.16128422372778636,
+        "unsignedQwen": 0.16854210629540936,
+        "frozenQwen": 0.816087131258013
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 22,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.8446357250213623,
+        "unsigned": 0.8447474837303162,
+        "frozen": 0.26923811435699463,
+        "signedQwen": 0.8547623063706714,
+        "unsignedQwen": 0.8548322250083032,
+        "frozenQwen": 0.2382042722046847
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 23,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.9230944514274597,
+        "unsigned": 0.9358681440353394,
+        "frozen": 0.58868408203125,
+        "signedQwen": 0.8992793801648093,
+        "unsignedQwen": 0.9052020854925757,
+        "frozenQwen": 0.611247134359113
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 24,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.8171260356903076,
+        "unsigned": 0.8243907690048218,
+        "frozen": 0.28915271162986755,
+        "signedQwen": 0.8364453554244466,
+        "unsignedQwen": 0.8415444664678349,
+        "frozenQwen": 0.25694006839456046
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 25,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.24983271956443787,
+        "unsigned": 0.26120617985725403,
+        "frozen": 0.5766010880470276,
+        "signedQwen": 0.2210866062911662,
+        "unsignedQwen": 0.23101506664331337,
+        "frozenQwen": 0.5963841822287266
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 26,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.22025242447853088,
+        "unsigned": 0.23120731115341187,
+        "frozen": 0.599880576133728,
+        "signedQwen": 0.1973963326930004,
+        "unsignedQwen": 0.2061282288900652,
+        "frozenQwen": 0.6247771359555258
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 27,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.9116653800010681,
+        "unsigned": 0.9140706062316895,
+        "frozen": 0.504912793636322,
+        "signedQwen": 0.8933528014890759,
+        "unsignedQwen": 0.89453556601966,
+        "frozenQwen": 0.5062534335890122
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 28,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.15798377990722656,
+        "unsigned": 0.15568402409553528,
+        "frozen": 0.940535306930542,
+        "signedQwen": 0.15251670019749136,
+        "unsignedQwen": 0.15106265251114512,
+        "frozenQwen": 0.9065278795621231
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 29,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.8171260356903076,
+        "unsigned": 0.8243907690048218,
+        "frozen": 0.28915271162986755,
+        "signedQwen": 0.8364453554244466,
+        "unsignedQwen": 0.8415444664678349,
+        "frozenQwen": 0.25694006839456046
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 30,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.8606504797935486,
+        "unsigned": 0.8639681339263916,
+        "frozen": 0.5594661235809326,
+        "signedQwen": 0.8655475223370933,
+        "unsignedQwen": 0.8675487180769508,
+        "frozenQwen": 0.5752418308408984
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 31,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.24371060729026794,
+        "unsigned": 0.2575433552265167,
+        "frozen": 0.5824750065803528,
+        "signedQwen": 0.21589331286552013,
+        "unsignedQwen": 0.22776726444225265,
+        "frozenQwen": 0.6035990964313824
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 32,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.834799587726593,
+        "unsigned": 0.8345414400100708,
+        "frozen": 0.31453633308410645,
+        "signedQwen": 0.8482998181748441,
+        "unsignedQwen": 0.8481196289560701,
+        "frozenQwen": 0.2816936964397793
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 33,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.19119392335414886,
+        "unsigned": 0.18884342908859253,
+        "frozen": 0.848138153553009,
+        "signedQwen": 0.17535313517103598,
+        "unsignedQwen": 0.17367247642377076,
+        "frozenQwen": 0.8573593512193637
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 34,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.9230944514274597,
+        "unsigned": 0.9358681440353394,
+        "frozen": 0.58868408203125,
+        "signedQwen": 0.8992793801648093,
+        "unsignedQwen": 0.9052020854925757,
+        "frozenQwen": 0.611247134359113
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 35,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.8793516159057617,
+        "unsigned": 0.8722430467605591,
+        "frozen": 0.5580641627311707,
+        "signedQwen": 0.8765483672612475,
+        "unsignedQwen": 0.8724663862108645,
+        "frozenQwen": 0.5734851718622654
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 36,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.8293794989585876,
+        "unsigned": 0.830449104309082,
+        "frozen": 0.29090139269828796,
+        "signedQwen": 0.8449889330548834,
+        "unsignedQwen": 0.8457163241723357,
+        "frozenQwen": 0.25860870618918436
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 37,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.2812926173210144,
+        "unsigned": 0.2813917100429535,
+        "frozen": 0.309115469455719,
+        "signedQwen": 0.2495338111083719,
+        "unsignedQwen": 0.24961218149829317,
+        "frozenQwen": 0.2764315189419002
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 38,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.2823929488658905,
+        "unsigned": 0.3054240047931671,
+        "frozen": 0.5036662220954895,
+        "signedQwen": 0.2508190366943874,
+        "unsignedQwen": 0.27297145501539916,
+        "frozenQwen": 0.5047000498355032
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 39,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.24371060729026794,
+        "unsigned": 0.2575433552265167,
+        "frozen": 0.5824750065803528,
+        "signedQwen": 0.21589331286552013,
+        "unsignedQwen": 0.22776726444225265,
+        "frozenQwen": 0.6035990964313824
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 40,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.24371060729026794,
+        "unsigned": 0.2575433552265167,
+        "frozen": 0.5824750065803528,
+        "signedQwen": 0.21589331286552013,
+        "unsignedQwen": 0.22776726444225265,
+        "frozenQwen": 0.6035990964313824
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 41,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.2812926173210144,
+        "unsigned": 0.2813917100429535,
+        "frozen": 0.309115469455719,
+        "signedQwen": 0.2495338111083719,
+        "unsignedQwen": 0.24961218149829317,
+        "frozenQwen": 0.2764315189419002
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 42,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.24983271956443787,
+        "unsigned": 0.26120617985725403,
+        "frozen": 0.5766010880470276,
+        "signedQwen": 0.2210866062911662,
+        "unsignedQwen": 0.23101506664331337,
+        "frozenQwen": 0.5963841822287266
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 43,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.9230944514274597,
+        "unsigned": 0.9358681440353394,
+        "frozen": 0.58868408203125,
+        "signedQwen": 0.8992793801648093,
+        "unsignedQwen": 0.9052020854925757,
+        "frozenQwen": 0.611247134359113
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 44,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.24371060729026794,
+        "unsigned": 0.2575433552265167,
+        "frozen": 0.5824750065803528,
+        "signedQwen": 0.21589331286552013,
+        "unsignedQwen": 0.22776726444225265,
+        "frozenQwen": 0.6035990964313824
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 45,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 1,
+      "estimates": {
+        "direct": 0.8,
+        "signed": 0.8446357250213623,
+        "unsigned": 0.8447474837303162,
+        "frozen": 0.26923811435699463,
+        "signedQwen": 0.8547623063706714,
+        "unsignedQwen": 0.8548322250083032,
+        "frozenQwen": 0.2382042722046847
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 46,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.27213263511657715,
+        "unsigned": 0.279460608959198,
+        "frozen": 0.2437071055173874,
+        "signedQwen": 0.24107816887327263,
+        "unsignedQwen": 0.24783136245059478,
+        "frozenQwen": 0.21616536774688327
+      }
+    },
+    {
+      "family": "exclusive",
+      "episode": 47,
+      "query": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": 0,
+      "estimates": {
+        "direct": 0.2,
+        "signed": 0.15798377990722656,
+        "unsigned": 0.15568402409553528,
+        "frozen": 0.940535306930542,
+        "signedQwen": 0.15251670019749136,
+        "unsignedQwen": 0.15106265251114512,
+        "frozenQwen": 0.9065278795621231
+      }
+    }
+  ],
+  "toolCalls": 864,
+  "actualInterventions": 288,
+  "device": "cuda",
+  "trainingLoss": {
+    "signed": [
+      0.6866912841796875,
+      0.45602747797966003,
+      0.5736308693885803,
+      0.5147396326065063,
+      0.44702354073524475
+    ],
+    "unsigned": [
+      0.6865747570991516,
+      0.4554193317890167,
+      0.5724418759346008,
+      0.5148670673370361,
+      0.44586172699928284
+    ]
+  },
+  "parametersPerArm": 12393,
+  "seconds": 39.97992574982345,
+  "approvedCustomerCases": 0
+}
