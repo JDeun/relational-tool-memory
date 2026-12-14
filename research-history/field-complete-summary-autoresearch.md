@@ -142,3 +142,11 @@ python research/evaluations/rtm_summary_mixed_contracts.py
 ## 실행 325 · 미사용 업무 스키마에서 인용 검증
 
 323의 모델 및 유효 여부 확인을 유지하고 정비, 교육, 화물 보류, 사고 대응의 새 업무 스키마 네 개를 공급한다. 이 스키마에 해당하는 새 네 언어 대화에 두 업무의 동시 요청, 동일한 형식의 별개 날짜, 승인하지 않은 제안, 무기한 연기 및 종료 시점의 정정을 넣는다. 모델에 제공하는 계약은 기록별 업무 종류와 전체 필드 정의다. 답변할 수 있는 12건에서 11건 이상, 언어마다 2건 이상, 금지값 노출 0건, 확정할 수 없는 4건 보류, p95 25초 이하를 요구한다. 323이 선별을 통과할 때만 실행한다.
+
+[실행 325 결과](../research/results/rtm-autoresearch-325.json)에서 새 업무 스키마 네 개의 답변 가능 사례를 12/12건 맞혔다. 네 언어에서 각각 3/3건을 맞혔고, 유효 여부를 확정할 수 없는 네 요청을 모두 보류했다. 금지값 노출은 0건, p95는 19.14초였다. 이 결과는 운영자가 제공한 새 업무 계약과 로컬 모델로 얻은 제품 API 통합 후보 근거다. 실행 커밋은 `8707c8bd801aae3aab402a21c3f0e801eae7f9d0`이며 결과 SHA-256은 `2e0526c66eda2ea91126d7e97d38b80165efff13d040a59ebf592183a33fb234`다.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime"
+python research/evaluations/rtm_summary_cited_status.py
+python research/evaluations/rtm_summary_new_contracts.py
+```
