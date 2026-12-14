@@ -1,0 +1,64 @@
+{
+  "run": 406,
+  "reproduced": true,
+  "scenarios": {
+    "selective_reference": {
+      "existingGatesPassed": true,
+      "rates": {
+        "labels": 1.0,
+        "forecasts": 1.0,
+        "errors": 0.0
+      },
+      "comparisonForecasts": {
+        "predicted": 6,
+        "abstained": 34
+      },
+      "pooledBrier": {
+        "rtm": 0.01,
+        "reference": 0.212875
+      },
+      "executionResponses": {
+        "completed": 40
+      }
+    },
+    "missing_outcomes": {
+      "existingGatesPassed": true,
+      "rates": {
+        "labels": 0.95,
+        "forecasts": 0.95,
+        "errors": 0.05
+      },
+      "comparisonForecasts": {
+        "predicted": 40
+      },
+      "pooledBrier": {
+        "rtm": 0.06760000000000002,
+        "reference": 0.10240000000000002
+      },
+      "executionResponses": {
+        "completed": 38,
+        "unverified": 2
+      }
+    },
+    "policy_conflicts": {
+      "existingGatesPassed": true,
+      "rates": {
+        "labels": 0.9,
+        "forecasts": 1.0,
+        "errors": 0.0
+      },
+      "comparisonForecasts": {
+        "predicted": 40
+      },
+      "pooledBrier": {
+        "rtm": 0.01,
+        "reference": 0.2025
+      },
+      "executionResponses": {
+        "completed": 36,
+        "policy_changed": 4
+      }
+    }
+  },
+  "approvedCustomerCases": 0
+}

@@ -1,0 +1,163 @@
+{
+  "run": 408,
+  "accepted": true,
+  "results": {
+    "openapi": {
+      "scopes": {
+        "openapi-presence": {
+          "heldOut": 78,
+          "covered": 78,
+          "incorrect": 0,
+          "brier": 0.005402660114468563
+        },
+        "openapi-control": {
+          "heldOut": 78,
+          "covered": 0,
+          "incorrect": 0,
+          "brier": 0.25
+        }
+      },
+      "instruments": {
+        "openapi-presence": [
+          "capacity"
+        ],
+        "openapi-control": [
+          "capacity"
+        ]
+      },
+      "initialObservations": 12,
+      "interventions": 1,
+      "withdrawalRestored": true,
+      "revisions": {
+        "openapi-presence": 16,
+        "openapi-control": 14
+      },
+      "zeroAndOmitted": [
+        0,
+        0
+      ],
+      "policyBound": {
+        "matched": 78,
+        "preExecutionConflicts": 6,
+        "restoredPolicyConflicts": 3,
+        "readOnlyRecovery": true,
+        "operations": 78,
+        "readersAndUnapprovedScopesRejected": true
+      }
+    },
+    "mcp": {
+      "scopes": {
+        "mcp-presence": {
+          "heldOut": 78,
+          "covered": 78,
+          "incorrect": 0,
+          "brier": 0.005342760839769487
+        },
+        "mcp-control": {
+          "heldOut": 78,
+          "covered": 0,
+          "incorrect": 0,
+          "brier": 0.25
+        }
+      },
+      "instruments": {
+        "mcp-presence": [
+          "capacity"
+        ],
+        "mcp-control": [
+          "capacity"
+        ]
+      },
+      "initialObservations": 12,
+      "interventions": 1,
+      "withdrawalRestored": true,
+      "revisions": {
+        "mcp-presence": 16,
+        "mcp-control": 14
+      },
+      "zeroAndOmitted": [
+        0,
+        1
+      ],
+      "policyBound": {
+        "matched": 78,
+        "preExecutionConflicts": 6,
+        "restoredPolicyConflicts": 3,
+        "readOnlyRecovery": true,
+        "operations": 78,
+        "readersAndUnapprovedScopesRejected": true
+      }
+    }
+  },
+  "restartReplayed": 312,
+  "ledgerAudit": {
+    "mcp-control": 14,
+    "mcp-presence": 16,
+    "openapi-control": 14,
+    "openapi-presence": 16
+  },
+  "capture": {
+    "executionResponses": {
+      "completed": 156,
+      "policy_changed": 12
+    },
+    "registered": 168,
+    "labeled": 156,
+    "rates": {
+      "labels": 0.9285714285714286,
+      "forecasts": 1.0,
+      "errors": 0.0
+    },
+    "pooledBrier": {
+      "rtm": 0.005372710477119031,
+      "reference": 0.24519230769230768
+    },
+    "signedVerified": true,
+    "cohortVerified": true,
+    "fieldEligible": false,
+    "metricGates": {
+      "count": true,
+      "scopes": true,
+      "window": true,
+      "labelRate": true,
+      "forecastRate": true,
+      "errorRate": true,
+      "p95": true,
+      "p99": true,
+      "scopeLabels": true,
+      "pooledBrier": true,
+      "scopeBalancedBrier": true,
+      "worstScope": true,
+      "pairedLabelRate": true,
+      "pairedScopeRate": true,
+      "pairedScopeLabels": true,
+      "pairedBrierGain": true,
+      "pairedWorstScope": true,
+      "boundedBrierGain": true,
+      "boundedWorstScope": true
+    },
+    "windowSeconds": 33.874345,
+    "p95Ms": 9.509,
+    "p99Ms": 13.142,
+    "pairedUtility": {
+      "eligible": 156,
+      "excludedPolicyConflicts": 12,
+      "unresolvedLabels": 0,
+      "pairedLabels": 156,
+      "pairedLabelRate": 1.0,
+      "minimumScopePairedLabels": 78,
+      "minimumScopePairedLabelRate": 1.0,
+      "pooledPairedGain": 0.23981959721518864,
+      "scopeBalancedPairedGain": 0.23981959721518867,
+      "worstScopePairedGain": 0.23978964757783913,
+      "pooledGainBounds": {
+        "lower": 0.23981959721518864,
+        "upper": 0.23981959721518864
+      },
+      "scopeBalancedLowerGain": 0.23981959721518867,
+      "worstScopeLowerGain": 0.23978964757783913
+    },
+    "policySha256": "956526d41ae80393d9ebe4fef8cb7b13ca3f26870cc9cded59a7b333bda4a5e7"
+  },
+  "approvedCustomerCases": 0
+}
