@@ -94,13 +94,13 @@ def exact_probability(registered, start, origin, a, b, *, sharing):
     return sum(weight*result for weight, result in zip(weights, outcomes, strict=True))/sum(weights)
 
 
-def evaluate(model, learned, ablated, db, index):
-    defaults, effects, seen, common = episode("physical-unseen", index)
+def evaluate(model, learned, ablated, db, index, *, split="physical-unseen", execute_tool=execute):
+    defaults, effects, seen, common = episode(split, index)
     records, target_evidence = [], {2: [], 3: []}
     values = {}
     for offset, (kind, profile, malformed) in enumerate(sorted(seen)):
         key = f"new-observation-{index}-{offset}"
-        result = execute(db, kind, PROFILES[profile], malformed, defaults, effects, key)
+        result = execute_tool(db, kind, PROFILES[profile], malformed, defaults, effects, key)
         a, b = measures(db, PROFILES[profile])
         values[kind, a, b, malformed] = result
         records.append(Observation(key, f"execution-{offset}", descriptor(kind, a, b, malformed), result,
@@ -108,19 +108,25 @@ def evaluate(model, learned, ablated, db, index):
         if kind in target_evidence and malformed:
             target_evidence[kind].append((a, b, result))
     origin = (values[0, 0, 0, 1] ^ values[0, 1, 0, 1], values[1, 0, 0, 1] ^ values[1, 0, 1, 1])
-    labels, queries, pooled, separate = [], [], [], []
+    labels, queries, pooled, separate, incompatible = [], [], [], [], []
     for kind, profile in product((2, 3), (1, 2, 3)):
         if (kind, profile, 1) in seen:
             continue
         a, b = measures(db, PROFILES[profile])
         queries.append(descriptor(kind, a, b, 1))
-        labels.append(execute(db, kind, PROFILES[profile], 1, defaults, effects, f"untouched-{index}-{kind}-{profile}"))
+        labels.append(execute_tool(db, kind, PROFILES[profile], 1, defaults, effects, f"untouched-{index}-{kind}-{profile}"))
         forecast = (target_evidence[kind], values[kind, 0, 0, 1], origin, a, b)
         pooled.append(exact_probability(*forecast, sharing=True))
         separate.append(exact_probability(*forecast, sharing=False))
+        compatible = all(values[kind, 0, 0, 1] ^ (i & origin[0]) ^ (j & origin[1]) == actual
+                         for i, j, actual in target_evidence[kind])
+        incompatible.append(not compatible or len(target_evidence[kind]) == 3)
     estimates = {"pooled_exact": pooled, "separate_exact": separate}
     inputs, results = [], []
-    for name, memory in (("original", model.memory), ("trained", learned), ("ablated", ablated)):
+    models = {"original": model.memory, "trained": learned}
+    if ablated is not None:
+        models["ablated"] = ablated
+    for name, memory in models.items():
         memory.replace_observations(records)
         with torch.inference_mode():
             columns, probs, supported = memory.scores(queries)
@@ -130,10 +136,11 @@ def evaluate(model, learned, ablated, db, index):
         results.append(probs)
     with torch.inference_mode():
         decoded = model.read_qwen(torch.cat(inputs), torch.cat(results)).tolist()
-    for arm, name in enumerate(("original", "trained", "ablated")):
+    for arm, name in enumerate(models):
         estimates[name] = decoded[arm*len(labels):(arm+1)*len(labels)]
     return {"world": index, "shared_policy": common, "heldout": len(labels), "actual_interventions": sum(row.kind == "intervention" for row in records),
-            "labels": labels, "estimates": estimates, "scores": {name: brier(values, labels)["brier"] for name, values in estimates.items()}}
+            "gated_by_local_evidence": incompatible, "labels": labels, "estimates": estimates,
+            "scores": {name: brier(values, labels)["brier"] for name, values in estimates.items()}}
 
 
 def main():
