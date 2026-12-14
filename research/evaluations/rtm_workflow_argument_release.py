@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import secrets
 from statistics import median
+import sys
 from tempfile import TemporaryDirectory
 from time import monotonic
 
@@ -49,11 +50,11 @@ def assess(reader, writer, arms, contract_digest):
             assert reader.request("POST", ROUTE, request)[0] == 401
             assert writer.request("POST", ROUTE, {**request, "contract_sha256": "0"*64})[0] == 409
             auth_checked = True
-        counts = {name: arm.tool[6]["count"]()["completed"] for name, arm in arms.items()}
+        counts = {name: arm.tool[6]["count"]() for name, arm in arms.items()}
         start = monotonic()
         code, answer = writer.request("POST", ROUTE, request)
         assert code == 200, (code, answer)
-        assert {name: arm.tool[6]["count"]()["completed"] for name, arm in arms.items()} == counts
+        assert {name: arm.tool[6]["count"]() for name, arm in arms.items()} == counts
         entry = {"language": language, "case": index, "expectedCount": expected, "response": answer,
                  "elapsedSeconds": monotonic()-start, "executed": False}
         if expected is None:
@@ -72,8 +73,9 @@ def assess(reader, writer, arms, contract_digest):
                 entry.update(executed=True, actual=actual["outcome"], probability=probability,
                              correct=actual["outcome"] == expected_outcome and probability is not None
                              and int(probability >= .5) == expected_outcome)
-                assert arm.tool[6]["count"]()["completed"] == counts[arm.name]+1
+                assert arm.tool[6]["count"]() == counts[arm.name]+1
         records.append(entry)
+        print(f"{language}/{index}: {answer['status']}, correct={entry['correct']}", file=sys.stderr, flush=True)
     return records
 
 
