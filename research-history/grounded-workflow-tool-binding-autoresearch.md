@@ -32,6 +32,8 @@ GB10에서 확인 가능한 초안 6건을 재생했다. 기존 격자는 네 �
 
 Mac의 고정 Gemma와 제품 HTTP에서 기존 24건과 독립 12건을 모두 맞혔다. 확정 요청 16건의 스코프·정수·출처가 일치했고 두 실제 도구에서 RTM 예측과 실행 결과를 대조했다. 보류 20건의 실제 실행은 0건이다. 같은 문장에서 다른 기록의 숫자를 인용한 사례 네 건도 모두 입력으로 사용할 수 없었다. 기존 24건의 초안 판독 중앙값은 두 단계 요약·인용 경로 11.05초, 단일 의미 확인 경로 1.18초였다. 보류 중에는 코드 검증에서 종료되어 모델에 보내지 않은 요청도 포함한다. 실행 코드 `15bf4a1c9a4a8e4fa25d30ee0820fdb4925b0c47`의 결과 SHA-256은 `dd8ef525684bba5f012c99c2f969390f1ccfc35158cf53d5317cafcda74c7f5f`이다. 승인 고객 표본은 0건이다. [실행 426](../research/results/rtm-autoresearch-426.json)
 
+유니코드 정수 경계 수정 후 코드 `f99de1cbe8f09330b9ea19c69fa5bbc01c790dda`로 36건을 전부 다시 실행했다. 판독 시간 외 모든 기록과 응답이 일치했다. 정수 초안 16개와 보류 20개의 공급자 호출 여부도 같았다. 재시험 결과 SHA-256은 `ebd221fa939fde98e54aad38951fd175d25b495e9a75222e25a7a8bc40390cae`이다. [수정 후 재현](../research/results/rtm-autoresearch-426-unicode-replay.json) · [정수 경계 429](workflow-numeric-boundary-autoresearch.md)
+
 ```sh
 PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
   python research/evaluations/rtm_workflow_argument_release.py \
