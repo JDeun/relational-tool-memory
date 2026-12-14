@@ -115,7 +115,8 @@ def world(index, decoder):
                 return 1
             return 0
 
-        original = {i: actual(point) for i, point in enumerate(points) if point[1] == 2 and point[2] == 1}
+        original = {i: actual(point) for i, point in enumerate(points)
+                    if point[0] != 2 and point[1] == 2 and point[2] == 1}
         memory, used, _ = run(grid, original, lambda i: actual(points[i]), compound=compound, budget=12)
         assert len(memory.evidence) > len(original)
         pool = joint_masks(grid, unknowns, compound=compound)
@@ -159,7 +160,7 @@ def main():
     positive, negative = (aggregate(worlds, "candidate") for worlds in (generalization, alias))
     overall = aggregate(rows, "candidate")
     kept = positive["coverage"] >= .5 and positive["wrong"] == 0 and negative["predicted"] == 0 and overall["brier"] <= .21
-    print(json.dumps({"run": 293, "decision": "fresh-holdout-candidate" if kept else "discard", "qwen_decoder": decoder,
+    print(json.dumps({"run": 294, "decision": "fresh-holdout-candidate" if kept else "discard", "qwen_decoder": decoder,
                       "seconds": monotonic()-started, "candidate": {"generalization": positive, "ambiguous": negative,
                       "overall": overall}, "first_representative": aggregate(rows, "representative"),
                       "current_grid_only_off_grid_brier": .25, "approved_customer_cases": 0, "worlds": rows}, indent=2))
