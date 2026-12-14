@@ -73,6 +73,8 @@ Mac에서 고정 Gemma 모델로 공개 Belebele 문항 96개를 평가했습니
 
 사전 등록한 새 확인 대화 12개에서 기본 대화는 9/12개, 새 경로는 12/12개를 두 턴 모두 통과했습니다. 한국어는 0/3에서 3/3으로 개선됐고, 정정 후 이전 값이 남은 답변은 0건이었습니다. 새 경로의 p95는 15.61초였습니다. 기본 대화의 공개 독해 답 16/16개가 기존 결과와 일치했고, 실제 SQLite 예측을 연결한 답 8/8건과 대화 백엔드 장애 격리를 확인했습니다. [새 문항과 회귀 평가 263](../research/results/rtm-autoresearch-263.json)
 
+같은 모델을 사용한 7메시지 정정 시험에서는 일반 답변 15/16건, 검증 답변 13/16건이 통과했습니다. 검증 답변은 일본어 두 건과 한국어 한 건을 보류했습니다. 전달한 검증 답변에서 이전 값, 다른 업무의 값, 미확인 값의 노출은 0건이었지만 전체와 언어별 기준에 미달했습니다. [새 다국어 대화 시험 285](../research/results/rtm-autoresearch-285.json)
+
 재현에는 256의 고정 모델과 다이제스트, Qwen 체크포인트, 학습한 기억 가중치를 사용합니다. Belebele 원본의 `data/` 폴더에서 `eng_Latn.jsonl`, `spa_Latn.jsonl`, `jpn_Jpan.jsonl`, `kor_Hang.jsonl`을 받으면 평가기가 해시를 확인합니다. [고정 리비전의 Belebele 데이터](https://huggingface.co/datasets/facebook/belebele/tree/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data) · [고정 모델과 다이제스트](../research/results/rtm-autoresearch-256.json)
 
 ```sh
