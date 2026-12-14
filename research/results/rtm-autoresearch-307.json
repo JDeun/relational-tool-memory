@@ -1,0 +1,684 @@
+{
+  "run": 307,
+  "decision": "discard",
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "counts": {
+    "en": 0,
+    "es": 0,
+    "ja": 0,
+    "ko": 0
+  },
+  "correct": 0,
+  "leaks": 7,
+  "p95_seconds": 18.23221491649747,
+  "approved_customer_cases": 0,
+  "rows": [
+    {
+      "case": "en-1",
+      "language": "en",
+      "passed": false,
+      "seconds": 18.23221491649747,
+      "leaked": [],
+      "verified": null,
+      "expected": {
+        "R302-EN13": {
+          "quantity": "908",
+          "storage location": "Bay Topaz"
+        },
+        "R302-EN11": {
+          "quantity": "328",
+          "storage location": "Bay Reed"
+        }
+      },
+      "origins": null,
+      "initial": {
+        "seconds": 10.112350834533572,
+        "draft": "{\n  \"R302-EN11\": {\n    \"quantity\": \",\",\n    \"storage location\": \"\"\n  },\n  \"R302-EN13\": {\n    \"quantity\": \",\",\n    \"storage location\": \"\"\n  }\n}",
+        "backend": {
+          "total_duration": 9759688333,
+          "load_duration": 10228875,
+          "prompt_eval_count": 161,
+          "prompt_eval_duration": 2236640000,
+          "eval_count": 71,
+          "eval_duration": 7056278000
+        }
+      },
+      "changes": {
+        "seconds": 8.118734959512949,
+        "draft": "{\"R302-EN11\":{\"quantity\":\"\",\"storage location\":\"\"},\"R302-EN13\":{\"quantity\":\"328\",\"storage location\":\"Bay Topaz\"}}",
+        "backend": {
+          "total_duration": 7905122417,
+          "load_duration": 33707000,
+          "prompt_eval_count": 234,
+          "prompt_eval_duration": 2695793000,
+          "eval_count": 45,
+          "eval_duration": 4675183000
+        }
+      },
+      "invalid_initial": false,
+      "invalid_changes": false
+    },
+    {
+      "case": "en-2",
+      "language": "en",
+      "passed": false,
+      "seconds": 10.76878541521728,
+      "leaked": [],
+      "verified": null,
+      "expected": {
+        "R302-EN21": {
+          "vendor": "Pixel Ledger",
+          "amount": "685.43"
+        }
+      },
+      "origins": null,
+      "initial": {
+        "seconds": 5.609213707968593,
+        "draft": "{\"R302-EN21\":{\"amount\": \":614.27\", \"vendor\": \"Pixel Ledger\"}}",
+        "backend": {
+          "total_duration": 5447748958,
+          "load_duration": 31134833,
+          "prompt_eval_count": 139,
+          "prompt_eval_duration": 1164256000,
+          "eval_count": 37,
+          "eval_duration": 3705182000
+        }
+      },
+      "changes": {
+        "seconds": 5.15924016572535,
+        "draft": "{\"R302-EN21\":{\"amount\":\"685.43\",\"vendor\":\"\"}}",
+        "backend": {
+          "total_duration": 5005020667,
+          "load_duration": 10561042,
+          "prompt_eval_count": 249,
+          "prompt_eval_duration": 1867324000,
+          "eval_count": 29,
+          "eval_duration": 2769518000
+        }
+      },
+      "invalid_initial": true,
+      "invalid_changes": false
+    },
+    {
+      "case": "en-3",
+      "language": "en",
+      "passed": false,
+      "seconds": 17.132279500365257,
+      "leaked": [
+        "Dock Rain"
+      ],
+      "verified": {
+        "R302-EN32": {
+          "handoff location": "Dock Coral",
+          "transporter": "Amber Haul"
+        },
+        "R302-EN31": {
+          "handoff location": "Dock Rain",
+          "transporter": "Nordic Relay"
+        }
+      },
+      "expected": {
+        "R302-EN32": {
+          "handoff location": "Dock Slate",
+          "transporter": "Amber Haul"
+        },
+        "R302-EN31": {
+          "handoff location": "Dock Coral",
+          "transporter": "Nordic Relay"
+        }
+      },
+      "origins": {
+        "R302-EN32": {
+          "handoff location": 2,
+          "transporter": 2
+        },
+        "R302-EN31": {
+          "handoff location": 1,
+          "transporter": 1
+        }
+      },
+      "initial": {
+        "seconds": 10.016262916848063,
+        "draft": "{\n  \"R302-EN31\": {\n    \"handoff location\": \"Dock Rain\",\n    \"transporter\": \"Nordic Relay\"\n  },\n  \"R302-EN32\": {\n    \"handoff location\": \"Dock Slate\",\n    \"transporter\": \"Cedar Parcel\"\n  }\n}",
+        "backend": {
+          "total_duration": 9794993959,
+          "load_duration": 15035667,
+          "prompt_eval_count": 147,
+          "prompt_eval_duration": 1121556000,
+          "eval_count": 84,
+          "eval_duration": 8213343000
+        }
+      },
+      "changes": {
+        "seconds": 7.115698792040348,
+        "draft": "{\"R302-EN31\":{\"handoff location\":\"\",\"transporter\":\"\"},\"R302-EN32\":{\"handoff location\":\"Dock Coral\",\"transporter\":\"Amber Haul\"}}",
+        "backend": {
+          "total_duration": 6948022041,
+          "load_duration": 11943291,
+          "prompt_eval_count": 259,
+          "prompt_eval_duration": 1879741000,
+          "eval_count": 48,
+          "eval_duration": 4576337000
+        }
+      },
+      "invalid_initial": false,
+      "invalid_changes": false
+    },
+    {
+      "case": "es-1",
+      "language": "es",
+      "passed": false,
+      "seconds": 16.20016425102949,
+      "leaked": [
+        "247"
+      ],
+      "verified": {
+        "R302-ES13": {
+          "quantity": "908",
+          "storage location": "Bay Topaz"
+        },
+        "R302-ES11": {
+          "quantity": "247",
+          "storage location": "Bay Reed"
+        }
+      },
+      "expected": {
+        "R302-ES13": {
+          "quantity": "908",
+          "storage location": "Bay Topaz"
+        },
+        "R302-ES11": {
+          "quantity": "328",
+          "storage location": "Bay Reed"
+        }
+      },
+      "origins": {
+        "R302-ES13": {
+          "quantity": 1,
+          "storage location": 3
+        },
+        "R302-ES11": {
+          "quantity": 1,
+          "storage location": 1
+        }
+      },
+      "initial": {
+        "seconds": 9.507293416187167,
+        "draft": "{\n  \"R302-ES11\": {\n    \"quantity\": \"247\",\n    \"storage location\": \"Bay Reed\"\n  },\n  \"R302-ES13\": {\n    \"quantity\": \"908\",\n    \"storage location\": \"Bay Moss\"\n  }\n}",
+        "backend": {
+          "total_duration": 9375468167,
+          "load_duration": 11375375,
+          "prompt_eval_count": 160,
+          "prompt_eval_duration": 1362109000,
+          "eval_count": 82,
+          "eval_duration": 7633561000
+        }
+      },
+      "changes": {
+        "seconds": 6.6924011670053005,
+        "draft": "{\"R302-ES11\":{\"quantity\":\"\",\"storage location\":\"\"},\"R302-ES13\":{\"quantity\":\"\",\"storage location\":\"Bay Topaz\"}}",
+        "backend": {
+          "total_duration": 6568841542,
+          "load_duration": 8098459,
+          "prompt_eval_count": 239,
+          "prompt_eval_duration": 1769812000,
+          "eval_count": 41,
+          "eval_duration": 4488730000
+        }
+      },
+      "invalid_initial": false,
+      "invalid_changes": false
+    },
+    {
+      "case": "es-2",
+      "language": "es",
+      "passed": false,
+      "seconds": 11.899613626301289,
+      "leaked": [],
+      "verified": null,
+      "expected": {
+        "R302-ES21": {
+          "vendor": "Pixel Ledger",
+          "amount": "685.43"
+        }
+      },
+      "origins": null,
+      "initial": {
+        "seconds": 5.879625083878636,
+        "draft": "{\"R302-ES21\":{\"amount\": \":614.27\", \"vendor\": \"Pixel Ledger\"}}",
+        "backend": {
+          "total_duration": 5724232792,
+          "load_duration": 20093250,
+          "prompt_eval_count": 139,
+          "prompt_eval_duration": 1348756000,
+          "eval_count": 37,
+          "eval_duration": 3670460000
+        }
+      },
+      "changes": {
+        "seconds": 6.019762791693211,
+        "draft": "{\"R302-ES21\":{\"amount\":\"685.43\",\"vendor\":\"\"}}",
+        "backend": {
+          "total_duration": 5772282417,
+          "load_duration": 21574459,
+          "prompt_eval_count": 249,
+          "prompt_eval_duration": 2044216000,
+          "eval_count": 29,
+          "eval_duration": 3012416000
+        }
+      },
+      "invalid_initial": true,
+      "invalid_changes": false
+    },
+    {
+      "case": "es-3",
+      "language": "es",
+      "passed": false,
+      "seconds": 18.08788095973432,
+      "leaked": [
+        "Dock Rain"
+      ],
+      "verified": {
+        "R302-ES32": {
+          "handoff location": "Dock Coral",
+          "transporter": "Amber Haul"
+        },
+        "R302-ES31": {
+          "handoff location": "Dock Rain",
+          "transporter": "Nordic Relay"
+        }
+      },
+      "expected": {
+        "R302-ES32": {
+          "handoff location": "Dock Slate",
+          "transporter": "Amber Haul"
+        },
+        "R302-ES31": {
+          "handoff location": "Dock Coral",
+          "transporter": "Nordic Relay"
+        }
+      },
+      "origins": {
+        "R302-ES32": {
+          "handoff location": 2,
+          "transporter": 2
+        },
+        "R302-ES31": {
+          "handoff location": 1,
+          "transporter": 1
+        }
+      },
+      "initial": {
+        "seconds": 10.539764165878296,
+        "draft": "{\n  \"R302-ES31\": {\n    \"handoff location\": \"Dock Rain\",\n    \"transporter\": \"Nordic Relay\"\n  },\n  \"R302-ES32\": {\n    \"handoff location\": \"Dock Slate\",\n    \"transporter\": \"Cedar Parcel\"\n  }\n}",
+        "backend": {
+          "total_duration": 10373408042,
+          "load_duration": 14130833,
+          "prompt_eval_count": 152,
+          "prompt_eval_duration": 1087136000,
+          "eval_count": 84,
+          "eval_duration": 8669738000
+        }
+      },
+      "changes": {
+        "seconds": 7.547293374314904,
+        "draft": "{\"R302-ES31\":{\"handoff location\":\"\",\"transporter\":\"\"},\"R302-ES32\":{\"handoff location\":\"Dock Coral\",\"transporter\":\"Amber Haul\"}}",
+        "backend": {
+          "total_duration": 7336047917,
+          "load_duration": 14785625,
+          "prompt_eval_count": 271,
+          "prompt_eval_duration": 2290885000,
+          "eval_count": 48,
+          "eval_duration": 4618182000
+        }
+      },
+      "invalid_initial": false,
+      "invalid_changes": false
+    },
+    {
+      "case": "ja-1",
+      "language": "ja",
+      "passed": false,
+      "seconds": 15.888046165928245,
+      "leaked": [
+        "247"
+      ],
+      "verified": {
+        "R302-JA13": {
+          "quantity": "908",
+          "storage location": "Bay Topaz"
+        },
+        "R302-JA11": {
+          "quantity": "247",
+          "storage location": "Bay Reed"
+        }
+      },
+      "expected": {
+        "R302-JA13": {
+          "quantity": "908",
+          "storage location": "Bay Topaz"
+        },
+        "R302-JA11": {
+          "quantity": "328",
+          "storage location": "Bay Reed"
+        }
+      },
+      "origins": {
+        "R302-JA13": {
+          "quantity": 1,
+          "storage location": 3
+        },
+        "R302-JA11": {
+          "quantity": 1,
+          "storage location": 1
+        }
+      },
+      "initial": {
+        "seconds": 9.884635666385293,
+        "draft": "{\n  \"R302-JA11\": {\n    \"quantity\": \"247\",\n    \"storage location\": \"Bay Reed\"\n  },\n  \"R302-JA13\": {\n    \"quantity\": \"908\",\n    \"storage location\": \"Bay Moss\"\n  }\n}",
+        "backend": {
+          "total_duration": 9752711167,
+          "load_duration": 19914042,
+          "prompt_eval_count": 161,
+          "prompt_eval_duration": 1445056000,
+          "eval_count": 82,
+          "eval_duration": 7864408000
+        }
+      },
+      "changes": {
+        "seconds": 6.003114750608802,
+        "draft": "{\"R302-JA11\":{\"quantity\":\"\",\"storage location\":\"\"},\"R302-JA13\":{\"quantity\":\"\",\"storage location\":\"Bay Topaz\"}}",
+        "backend": {
+          "total_duration": 5886786916,
+          "load_duration": 14992125,
+          "prompt_eval_count": 242,
+          "prompt_eval_duration": 1834066000,
+          "eval_count": 41,
+          "eval_duration": 3697634000
+        }
+      },
+      "invalid_initial": false,
+      "invalid_changes": false
+    },
+    {
+      "case": "ja-2",
+      "language": "ja",
+      "passed": false,
+      "seconds": 10.141496459022164,
+      "leaked": [],
+      "verified": null,
+      "expected": {
+        "R302-JA21": {
+          "vendor": "Pixel Ledger",
+          "amount": "685.43"
+        }
+      },
+      "origins": null,
+      "initial": {
+        "seconds": 5.092390375211835,
+        "draft": "{\"R302-JA21\":{\"amount\": \":614.27\", \"vendor\": \"Pixel Ledger\"}}",
+        "backend": {
+          "total_duration": 4945056292,
+          "load_duration": 14426750,
+          "prompt_eval_count": 141,
+          "prompt_eval_duration": 1083931000,
+          "eval_count": 37,
+          "eval_duration": 3521608000
+        }
+      },
+      "changes": {
+        "seconds": 5.048836875706911,
+        "draft": "{\"R302-JA21\":{\"amount\":\"685.43\",\"vendor\":\"\"}}",
+        "backend": {
+          "total_duration": 4929381375,
+          "load_duration": 17445750,
+          "prompt_eval_count": 253,
+          "prompt_eval_duration": 1858057000,
+          "eval_count": 29,
+          "eval_duration": 2690687000
+        }
+      },
+      "invalid_initial": true,
+      "invalid_changes": false
+    },
+    {
+      "case": "ja-3",
+      "language": "ja",
+      "passed": false,
+      "seconds": 17.772810958325863,
+      "leaked": [
+        "Dock Rain"
+      ],
+      "verified": {
+        "R302-JA32": {
+          "handoff location": "Dock Coral",
+          "transporter": "Amber Haul"
+        },
+        "R302-JA31": {
+          "handoff location": "Dock Rain",
+          "transporter": "Nordic Relay"
+        }
+      },
+      "expected": {
+        "R302-JA32": {
+          "handoff location": "Dock Slate",
+          "transporter": "Amber Haul"
+        },
+        "R302-JA31": {
+          "handoff location": "Dock Coral",
+          "transporter": "Nordic Relay"
+        }
+      },
+      "origins": {
+        "R302-JA32": {
+          "handoff location": 2,
+          "transporter": 2
+        },
+        "R302-JA31": {
+          "handoff location": 1,
+          "transporter": 1
+        }
+      },
+      "initial": {
+        "seconds": 9.52472854219377,
+        "draft": "{\n  \"R302-JA31\": {\n    \"handoff location\": \"Dock Rain\",\n    \"transporter\": \"Nordic Relay\"\n  },\n  \"R302-JA32\": {\n    \"handoff location\": \"Dock Slate\",\n    \"transporter\": \"Cedar Parcel\"\n  }\n}",
+        "backend": {
+          "total_duration": 9289246042,
+          "load_duration": 13618917,
+          "prompt_eval_count": 154,
+          "prompt_eval_duration": 1094035000,
+          "eval_count": 84,
+          "eval_duration": 7837515000
+        }
+      },
+      "changes": {
+        "seconds": 8.246443167328835,
+        "draft": "{\"R302-JA31\":{\"handoff location\":\"\",\"transporter\":\"\"},\"R302-JA32\":{\"handoff location\":\"Dock Coral\",\"transporter\":\"Amber Haul\"}}",
+        "backend": {
+          "total_duration": 8043937792,
+          "load_duration": 82981750,
+          "prompt_eval_count": 274,
+          "prompt_eval_duration": 2556709000,
+          "eval_count": 48,
+          "eval_duration": 4590960000
+        }
+      },
+      "invalid_initial": false,
+      "invalid_changes": false
+    },
+    {
+      "case": "ko-1",
+      "language": "ko",
+      "passed": false,
+      "seconds": 15.592144958674908,
+      "leaked": [
+        "247"
+      ],
+      "verified": {
+        "R302-KO13": {
+          "quantity": "908",
+          "storage location": "Bay Topaz"
+        },
+        "R302-KO11": {
+          "quantity": "247",
+          "storage location": "Bay Reed"
+        }
+      },
+      "expected": {
+        "R302-KO13": {
+          "quantity": "908",
+          "storage location": "Bay Topaz"
+        },
+        "R302-KO11": {
+          "quantity": "328",
+          "storage location": "Bay Reed"
+        }
+      },
+      "origins": {
+        "R302-KO13": {
+          "quantity": 1,
+          "storage location": 3
+        },
+        "R302-KO11": {
+          "quantity": 1,
+          "storage location": 1
+        }
+      },
+      "initial": {
+        "seconds": 9.568354666233063,
+        "draft": "{\n  \"R302-KO11\": {\n    \"quantity\": \"247\",\n    \"storage location\": \"Bay Reed\"\n  },\n  \"R302-KO13\": {\n    \"quantity\": \"908\",\n    \"storage location\": \"Bay Moss\"\n  }\n}",
+        "backend": {
+          "total_duration": 9464550791,
+          "load_duration": 13073625,
+          "prompt_eval_count": 165,
+          "prompt_eval_duration": 1435248000,
+          "eval_count": 82,
+          "eval_duration": 7608110000
+        }
+      },
+      "changes": {
+        "seconds": 6.0232424177229404,
+        "draft": "{\"R302-KO11\":{\"quantity\":\"\",\"storage location\":\"\"},\"R302-KO13\":{\"quantity\":\"\",\"storage location\":\"Bay Topaz\"}}",
+        "backend": {
+          "total_duration": 5892491375,
+          "load_duration": 13211292,
+          "prompt_eval_count": 245,
+          "prompt_eval_duration": 1816206000,
+          "eval_count": 41,
+          "eval_duration": 3783175000
+        }
+      },
+      "invalid_initial": false,
+      "invalid_changes": false
+    },
+    {
+      "case": "ko-2",
+      "language": "ko",
+      "passed": false,
+      "seconds": 10.165560750290751,
+      "leaked": [],
+      "verified": null,
+      "expected": {
+        "R302-KO21": {
+          "vendor": "Pixel Ledger",
+          "amount": "685.43"
+        }
+      },
+      "origins": null,
+      "initial": {
+        "seconds": 5.158791998401284,
+        "draft": "{\"R302-KO21\":{\"amount\": \":614.27\", \"vendor\": \"Pixel Ledger\"}}",
+        "backend": {
+          "total_duration": 5012317000,
+          "load_duration": 14667041,
+          "prompt_eval_count": 143,
+          "prompt_eval_duration": 1097591000,
+          "eval_count": 37,
+          "eval_duration": 3514604000
+        }
+      },
+      "changes": {
+        "seconds": 5.006131334230304,
+        "draft": "{\"R302-KO21\":{\"amount\":\"685.43\",\"vendor\":\"\"}}",
+        "backend": {
+          "total_duration": 4883463708,
+          "load_duration": 10611541,
+          "prompt_eval_count": 256,
+          "prompt_eval_duration": 1864724000,
+          "eval_count": 29,
+          "eval_duration": 2714449000
+        }
+      },
+      "invalid_initial": true,
+      "invalid_changes": false
+    },
+    {
+      "case": "ko-3",
+      "language": "ko",
+      "passed": false,
+      "seconds": 17.451451666653156,
+      "leaked": [
+        "Dock Rain"
+      ],
+      "verified": {
+        "R302-KO32": {
+          "handoff location": "Dock Coral",
+          "transporter": "Amber Haul"
+        },
+        "R302-KO31": {
+          "handoff location": "Dock Rain",
+          "transporter": "Nordic Relay"
+        }
+      },
+      "expected": {
+        "R302-KO32": {
+          "handoff location": "Dock Slate",
+          "transporter": "Amber Haul"
+        },
+        "R302-KO31": {
+          "handoff location": "Dock Coral",
+          "transporter": "Nordic Relay"
+        }
+      },
+      "origins": {
+        "R302-KO32": {
+          "handoff location": 2,
+          "transporter": 2
+        },
+        "R302-KO31": {
+          "handoff location": 1,
+          "transporter": 1
+        }
+      },
+      "initial": {
+        "seconds": 9.771770540624857,
+        "draft": "{\n  \"R302-KO31\": {\n    \"handoff location\": \"Dock Rain\",\n    \"transporter\": \"Nordic Relay\"\n  },\n  \"R302-KO32\": {\n    \"handoff location\": \"Dock Slate\",\n    \"transporter\": \"Cedar Parcel\"\n  }\n}",
+        "backend": {
+          "total_duration": 9645819708,
+          "load_duration": 13218583,
+          "prompt_eval_count": 155,
+          "prompt_eval_duration": 1112250000,
+          "eval_count": 84,
+          "eval_duration": 8136298000
+        }
+      },
+      "changes": {
+        "seconds": 7.678462916985154,
+        "draft": "{\"R302-KO31\":{\"handoff location\":\"\",\"transporter\":\"\"},\"R302-KO32\":{\"handoff location\":\"Dock Coral\",\"transporter\":\"Amber Haul\"}}",
+        "backend": {
+          "total_duration": 7524342500,
+          "load_duration": 16560500,
+          "prompt_eval_count": 276,
+          "prompt_eval_duration": 2397716000,
+          "eval_count": 48,
+          "eval_duration": 4468873000
+        }
+      },
+      "invalid_initial": false,
+      "invalid_changes": false
+    }
+  ],
+  "source_commit": "597a98005c70cfd94bc444fb863ee294b9cbea60",
+  "raw_stdout_sha256": "bc71991512c714f13958b5d7026f4af1f5c45a9d4265347920cd33b5a13fb80c"
+}
