@@ -1,0 +1,34 @@
+{
+  "run": 308,
+  "decision": "product-candidate",
+  "tools": {
+    "openapi": {
+      "brier": 0.005246922000250963,
+      "covered": 12,
+      "queries": 12,
+      "wrong": 0,
+      "approved": 60,
+      "protocol": "openapi-http",
+      "schema_sha256": "b2020ca157aa43d334330cde8a98e07a5d6de1133c0f36976d1d001beda96fc5",
+      "actual_interventions": 2,
+      "numeric_channels_absent_in_baseline": 2
+    },
+    "mcp": {
+      "brier": 0.005246922000250963,
+      "covered": 12,
+      "queries": 12,
+      "wrong": 0,
+      "approved": 60,
+      "protocol": "2026-07-28",
+      "schema_sha256": "7a6c6cad727d946258d4e8a6b5d0a2269b92b3a1e6cd1e66a97c3dc160c4f719",
+      "actual_interventions": 2,
+      "numeric_channels_absent_in_baseline": 2
+    }
+  },
+  "invalid_values_rejected": 5,
+  "seconds": 5.14272251771763,
+  "approved_customer_cases": 0,
+  "source_commit": "1eff9471b5beb4b015562c128cbe16a8c9de6b31",
+  "platform": "NVIDIA GB10 Linux ARM64, Qwen CPU",
+  "raw_stdout_sha256": "9a7e45afe04e32beef4c5b7fa0494e8a6bd4f710d3a290745ae2815791b87d18"
+}

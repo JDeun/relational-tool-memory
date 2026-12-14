@@ -111,6 +111,8 @@ application = schema_app({"preview": (schema, memory)}, bearer_token_bytes)
 
 GB10의 영속 Qwen 서비스에서 두 전송의 새 조합 24건을 맞혔고, 가설이 충돌한 20건과 기본 스코프에 보낸 새 조합 24건을 모두 보류했습니다. 수정 커밋에서 따뜻한 새 조합 예측 p95는 1.13ms였습니다. 모순을 추가할 때 예측을 보류했고 철회 후 같은 확률로 복원했습니다. 강제 종료 뒤 74개 응답을 동일하게 재생하고 여섯 스코프의 원장을 감사했습니다. 별도 시험에서는 네 차례의 규칙 변경 후 새 입력 40건 중 36건을 맞혔고 불확실한 수치 경계 네 건을 모두 보류했습니다. [영속 제품 검증](../research/results/rtm-autoresearch-297.json) · [규칙 변경과 수정 커밋](../research/results/rtm-autoresearch-299.json)
 
+같은 단위의 두 자리 소수를 비교하는 연구 후보는 실제 OpenAPI·MCP에서 두 번씩 개입해 새 조합 24건을 맞혔습니다. 제품 HTTP에서는 소수 요청을 거부합니다. 별도 대조에서 일반 부동소수점 JSON 변환으로 인해 허용 정밀도 밖 입력이 통과하고 큰 숫자의 마지막 단위가 바뀌는 경우를 확인했습니다. [소수 관계 발견과 전송 정밀도](../research-history/decimal-tool-measurements-autoresearch.md)
+
 ## 재현
 
 Python은 [고정 체크포인트와 CPU 런타임](rtm-service.md#모델과-시작)을 사용합니다. 스키마와 실제 전송 시험에는 `jsonschema==4.26.0`, `mcp==2.3.0`, `flask==3.1.3`이 추가로 필요합니다. 아래 명령은 로컬 도구 실행과 GitHub에 보존한 공개 CI 메타데이터의 재생에 사용합니다.

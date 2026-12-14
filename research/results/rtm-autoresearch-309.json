@@ -1,0 +1,54 @@
+{
+  "run": 309,
+  "decision": "exact-wire-required",
+  "raw_exact_units": {
+    "0.01": 1,
+    "1e-2": 1,
+    "-0.00": 0,
+    "1.2300": 123,
+    "90071992547409.91": 9007199254740991
+  },
+  "rejected_by_exact_conversion": [
+    "0.010000000000000000001",
+    "90071992547409.92",
+    "1e1000000",
+    "1e-1000000",
+    "NaN"
+  ],
+  "rounded_precision_false_acceptance": 1,
+  "rounded_large_units": 9007199254740990,
+  "current_product_api": {
+    "0": {
+      "status": 200,
+      "response": {
+        "status": "abstained",
+        "revision": 0
+      }
+    },
+    "0.01": {
+      "status": 400,
+      "response": {
+        "error": "invalid_json",
+        "message": "Invalid JSON request."
+      }
+    },
+    "0.010000000000000000001": {
+      "status": 400,
+      "response": {
+        "error": "invalid_json",
+        "message": "Invalid JSON request."
+      }
+    },
+    "90071992547409.91": {
+      "status": 400,
+      "response": {
+        "error": "invalid_json",
+        "message": "Invalid JSON request."
+      }
+    }
+  },
+  "approved_customer_cases": 0,
+  "source_commit": "3c79de1964145d8afd2c18e45921a4beabfd11b8",
+  "platform": "NVIDIA GB10 Linux ARM64, Qwen CPU",
+  "raw_stdout_sha256": "d7dc62499d1d1e71afa10763dd9b0d2ddaeefeac0c8836d7d366ca14aa8a54e0"
+}
