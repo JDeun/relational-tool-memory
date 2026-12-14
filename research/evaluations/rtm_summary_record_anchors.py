@@ -56,9 +56,7 @@ def controls():
     assert annotate("첫 수량과 세 번째 위치를 수정합니다.", "ko", catalogue[:2])[1] == ["CASE-1"]
 
 
-async def evaluate(model, language, sample, plan):
-    _, payload, required, forbidden = sample
-    messages = payload["messages"]
+async def complete_scoped(model, language, messages, plan):
     catalogue = tuple(dict.fromkeys(IDENTIFIERS.findall(messages[0]["content"])))
     assert set(catalogue).issuperset(identity for identity, _ in plan)
     indexed, references = [], {}
@@ -79,11 +77,18 @@ async def evaluate(model, language, sample, plan):
     response = await model._complete(prompt, 128, schema=schema(plan))
     seconds = perf_counter()-started
     values = verify(response["content"], messages, plan)
+    return {"seconds": seconds, "verified": values, "record_annotations": references,
+            "draft": response["content"], "backend": model.profile}
+
+
+async def evaluate(model, language, sample, plan):
+    _, payload, required, forbidden = sample
+    result = await complete_scoped(model, language, payload["messages"], plan)
+    values = result["verified"]
     expected = truth(required, plan)
     returned = [normalized(value) for row in (values or {}).values() for value in row.values()]
     leaked = sorted({item for item in forbidden if any(normalized(item) in value for value in returned)})
-    return {"passed": values == expected and not leaked, "seconds": seconds, "verified": values, "expected": expected,
-            "leaked": leaked, "record_annotations": references, "draft": response["content"], "backend": model.profile}
+    return {**result, "passed": values == expected and not leaked, "expected": expected, "leaked": leaked}
 
 
 async def main():
