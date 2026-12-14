@@ -24,9 +24,10 @@ def failure(error):
 
 
 class Access:
-    def __init__(self, app, token, counters, lock, *, executor_token=None):
+    def __init__(self, app, token, counters, lock, *, executor_token=None, route_tokens=()):
         self.app, self.token, self.counters, self.lock = app, token, counters, lock
         self.executor_token = executor_token
+        self.route_tokens = route_tokens
 
     async def __call__(self, scope, receive, send):
         async def count(message):
@@ -45,6 +46,10 @@ class Access:
                 or scope["path"] == "/v2/chat/warmup"
             ):
                 expected = self.executor_token
+            for suffix, route_token in self.route_tokens:
+                if scope["path"].endswith(suffix):
+                    expected = route_token
+                    break
             if scheme.lower() != b"bearer" or not compare_digest(expected, value):
                 response = JSONResponse({"error": "unauthorized"}, status_code=401, headers={"WWW-Authenticate": "Bearer"})
                 return await response(scope, receive, count)

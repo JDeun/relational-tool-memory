@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 import re
 from threading import Lock
 
+from anyio import CancelScope
 from jsonschema import ValidationError
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
@@ -17,7 +18,8 @@ from rtm_service.ledger import ServiceError
 from rtm_service.memory import identifier, shape, require
 
 
-def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None, chat_backend=None):
+def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None, chat_backend=None,
+               shadow=None, shadow_tokens=()):
     if not isinstance(token, bytes) or not re.fullmatch(rb"[A-Za-z0-9._~-]{32,256}", token):
         raise ValueError("Expected a 32 to 256 character service token.")
     if journal is not None and (not isinstance(executor_token, bytes) or executor_token == token
@@ -29,6 +31,14 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         identifier(name)
         if schema.digest != memory.schema_digest:
             raise ValueError("The registered schema does not match the memory.")
+    if shadow is not None:
+        if (journal is None or not shadow.scopes <= cases.keys() or len(shadow_tokens) != 2
+                or any(not isinstance(role, bytes) or not re.fullmatch(rb"[A-Za-z0-9._~-]{32,256}", role)
+                       for role in shadow_tokens)
+                or len({token, executor_token, *shadow_tokens}) != 4):
+            raise ValueError("Shadow capture requires approved schema scopes and distinct credentials.")
+    elif shadow_tokens:
+        raise ValueError("Shadow credentials require capture storage.")
 
     def named_scope(value):
         name = identifier(value)
@@ -70,6 +80,28 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
 
     async def forecast(request):
         return JSONResponse(await read_forecast(scope(request), await body(request)))
+
+    async def shadow_forecast(request):
+        name, attempt = scope(request), await body(request)
+        event_id, recorded = await run_in_threadpool(shadow.reserve, name, attempt)
+        if recorded is not None:
+            return JSONResponse(recorded)
+        try:
+            result = await read_forecast(name, attempt["forecast"])
+        except ServiceError:
+            result = None
+        except BaseException:
+            with CancelScope(shield=True):
+                await run_in_threadpool(shadow.finish, event_id, None)
+            raise
+        with CancelScope(shield=True):
+            recorded = await run_in_threadpool(shadow.finish, event_id, result)
+        return JSONResponse(recorded)
+
+    async def shadow_outcome(request):
+        name, observation = scope(request), await body(request)
+        accepted = await run_in_threadpool(shadow.outcome, name, observation)
+        return JSONResponse({"replayed": not accepted}, status_code=201 if accepted else 200)
 
     async def chat(request):
         query = await body(request)
@@ -153,5 +185,10 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         routes.extend((Route("/v2/chat", chat, methods=["POST"]), Route("/v2/chat/ready", chat_ready),
                        Route("/v2/chat/verified-summary", verified_summary, methods=["POST"]),
                        Route("/v2/chat/warmup", chat_warmup, methods=["POST"])))
+    role_routes = ()
+    if shadow is not None:
+        routes.extend((Route(prefix + "/shadow-forecast", shadow_forecast, methods=["POST"]),
+                       Route(prefix + "/shadow-outcome", shadow_outcome, methods=["POST"])))
+        role_routes = tuple(zip(("/shadow-forecast", "/shadow-outcome"), shadow_tokens, strict=True))
     app = Starlette(routes=routes, exception_handlers={ServiceError: error}, lifespan=ready)
-    return Access(app, token, counters, lock, executor_token=executor_token)
+    return Access(app, token, counters, lock, executor_token=executor_token, route_tokens=role_routes)
