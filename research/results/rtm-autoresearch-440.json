@@ -1,0 +1,42 @@
+{
+  "run": 440,
+  "manifest": [
+    {
+      "order": [
+        "guarded",
+        "legacy"
+      ],
+      "configured": {
+        "guarded": false,
+        "legacy": false
+      }
+    },
+    {
+      "order": [
+        "legacy",
+        "guarded"
+      ],
+      "configured": {
+        "legacy": true,
+        "guarded": true
+      }
+    }
+  ],
+  "providers": {
+    "openapi": {
+      "executedOutcome": 0,
+      "otherPointOutcome": 1,
+      "wrongPointAccepted": true,
+      "reassignedEventAccepted": true,
+      "providerOperations": 2
+    },
+    "mcp": {
+      "executedOutcome": 0,
+      "otherPointOutcome": 1,
+      "wrongPointAccepted": true,
+      "reassignedEventAccepted": true,
+      "providerOperations": 2
+    }
+  },
+  "approvedCustomerCases": 0
+}

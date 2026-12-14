@@ -1,11 +1,15 @@
 """Pair a scoped RTM forecast with a tool's own atomic version precondition."""
 
 from copy import deepcopy
+from hashlib import sha256
 import re
+
+from .decimal_json import canonical_decimal_json
 
 
 _VERSION = re.compile(r"[A-Za-z0-9._~-]{1,128}")
 _ATTEMPT = re.compile(r"[0-9a-f]{64}")
+_SCOPE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}")
 _REQUEST_FIELDS = {"payload", "context", "schema_sha256"}
 
 
@@ -28,6 +32,26 @@ def _require(condition, message):
 
 def _shape(value, fields):
     return isinstance(value, dict) and value.keys() == fields
+
+
+def request_identity(payload, context):
+    request = canonical_decimal_json(["rtm/hypothesis-request/1", payload, context])
+    return sha256(request.encode()).hexdigest()
+
+
+def execution_receipt_binding(query, scope):
+    if not _shape(query, _REQUEST_FIELDS) or not isinstance(scope, str) or not _SCOPE.fullmatch(scope):
+        raise ValueError("Expected a schema forecast request and evidence scope.")
+    return {"scope": scope, "request_sha256": request_identity(query["payload"], query["context"])}
+
+
+def valid_execution_receipt(receipt):
+    return (_shape(receipt, {"attempt", "policy_version", "status", "outcome", "scope", "request_sha256"})
+            and receipt["status"] == "completed"
+            and valid_attempt(receipt["attempt"]) and valid_attempt(receipt["request_sha256"])
+            and valid_version(receipt["policy_version"])
+            and isinstance(receipt["scope"], str) and _SCOPE.fullmatch(receipt["scope"]) is not None
+            and type(receipt["outcome"]) is int and receipt["outcome"] in (0, 1))
 
 
 def valid_measurement_reading(reading, point):
@@ -61,32 +85,37 @@ def collect_versioned_measurement(ticket, *, read):
             "plan_sha256": plan["plan_sha256"], "readings": readings}
 
 
-def _execution_evidence(result, version, attempt):
+def _execution_evidence(result, version, attempt, binding):
     common = {"attempt", "policy_version", "status"}
     _require(isinstance(result, dict), "The provider did not confirm the result of execution.")
     if result.get("status") == "policy_changed":
         _require(_shape(result, common) and result["attempt"] == attempt
                  and valid_version(result["policy_version"]) and result["policy_version"] != version,
                  "The provider did not confirm a pre-execution policy conflict.")
-    else:
+    elif binding is None:
         _require(_shape(result, common | {"outcome"}) and result["status"] == "completed"
                  and result["attempt"] == attempt and result["policy_version"] == version
                  and type(result["outcome"]) is int and result["outcome"] in (0, 1),
                  "The provider did not confirm execution under the forecast policy version.")
+    else:
+        _require(valid_execution_receipt(result) and result["attempt"] == attempt
+                 and result["policy_version"] == version and all(result[key] == value for key, value in binding.items()),
+                 "The provider did not confirm execution of this request under the forecast scope and policy.")
     return result.copy()
 
 
-def recover_versioned(attempt, policy_version, *, lookup):
+def recover_versioned(attempt, policy_version, *, lookup, query=None, evidence_scope=None):
     """Resolve a possibly executed attempt using only the provider's read-only lookup."""
     if not valid_attempt(attempt) or not valid_version(policy_version):
         raise ValueError("Expected an attempt ID and an opaque tool policy version.")
+    binding = None if query is None and evidence_scope is None else execution_receipt_binding(query, evidence_scope)
     result = lookup(attempt)
     if result is None:
         return {"attempt": attempt, "status": "unverified"}
-    return _execution_evidence(result, policy_version, attempt)
+    return _execution_evidence(result, policy_version, attempt, binding)
 
 
-def execute_versioned(query, attempt, *, snapshot, forecast, execute):
+def execute_versioned(query, attempt, *, snapshot, forecast, execute, evidence_scope=None):
     """Run a single attempt with an integrator's versioned provider callbacks.
 
     `snapshot(query)` reads the measurements and policy version atomically.
@@ -94,11 +123,14 @@ def execute_versioned(query, attempt, *, snapshot, forecast, execute):
     `execute(query, policy_version, attempt)` must apply the version as a
     precondition in the provider's execution transaction. It echoes the attempt
     and confirmed execution version, or returns a definitive pre-execution
-    conflict. Transport failures propagate because execution may have occurred.
+    conflict. With an evidence scope the provider must also echo the scope and
+    executed request identity in its completed receipt. Transport failures
+    propagate because execution may have occurred.
     """
     if not valid_attempt(attempt) or not _shape(query, _REQUEST_FIELDS):
         raise ValueError("Expected an attempt ID and a schema forecast request.")
     query = deepcopy(query)
+    binding = None if evidence_scope is None else execution_receipt_binding(query, evidence_scope)
     state = snapshot(deepcopy(query))
     _require(_shape(state, {"policy_version", "measurements"})
              and valid_version(state["policy_version"]) and isinstance(state["measurements"], dict),
@@ -121,7 +153,7 @@ def execute_versioned(query, attempt, *, snapshot, forecast, execute):
              "The forecast is not tied to this attempt and policy version.")
     decision = decision.copy()
 
-    result = _execution_evidence(execute(deepcopy(query), version, attempt), version, attempt)
+    result = _execution_evidence(execute(deepcopy(query), version, attempt), version, attempt, binding)
     if result["status"] == "policy_changed":
         return result
     return {**result, "forecast": decision}

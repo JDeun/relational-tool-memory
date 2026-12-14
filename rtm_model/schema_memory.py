@@ -9,6 +9,8 @@ from threading import RLock
 import torch
 from torch import nn
 
+from rtm_service.versioned_execution import valid_attempt
+
 from .discovery import Discovery, Evidence
 from .hypothesis_slots import HypothesisSlots
 from .memory import CAPABILITIES, Observation
@@ -18,7 +20,8 @@ from .schema_relation import select_relation_instruments, supported_relation
 class SchemaRTM(nn.Module):
     def __init__(self, reader, schema_digest, points, *, compound=False, scope=None, instrumentation=None,
                  temporal_probes=None, bounded_forecast=False, relation_projection=None, hypothesis_prior=None,
-                 request_identities=None, bind_policy_version=False, require_versioned_measurements=False):
+                 request_identities=None, bind_policy_version=False, require_versioned_measurements=False,
+                 require_execution_receipts=False):
         super().__init__()
         self.reader = reader
         self.scope = reader.scope if scope is None else scope
@@ -51,6 +54,16 @@ class SchemaRTM(nn.Module):
         self.hypothesis_prior = deepcopy(hypothesis_prior)
         self.hypothesis_slots = HypothesisSlots(self.hypothesis_prior) if self.hypothesis_prior is not None else None
         self._request_identities = tuple(request_identities or ())
+        if type(require_execution_receipts) is not bool or (require_execution_receipts and not bind_policy_version):
+            raise ValueError("Execution receipts require a policy-bound scope.")
+        self._execution_binding = None
+        if require_execution_receipts:
+            if (len(self._request_identities) != self.point_count or not all(map(valid_attempt, self._request_identities))
+                    or len(set(self._request_identities)) != self.point_count):
+                raise ValueError("Execution receipt scopes require distinct raw identities for approved points.")
+            payload = ["rtm/execution-grid/1", self._request_identities]
+            self._execution_binding = sha256(json.dumps(payload, separators=(",", ":")).encode()).hexdigest()
+        self.require_execution_receipts = require_execution_receipts
         self._hypothesis_binding = None
         if relation_projection is not None and self.hypothesis_slots is None:
             raise ValueError("A relation projection requires a hypothesis prior.")
@@ -91,6 +104,11 @@ class SchemaRTM(nn.Module):
     @property
     def point_count(self):
         return len(self._points)
+
+    def execution_request_identity(self, point):
+        if self.require_execution_receipts and 0 <= point < self.point_count:
+            return self._request_identities[point]
+        return None
 
     def _indices(self, channels):
         return {(point, tuple((name, channel[i]) for name, channel in sorted(channels.items()))): i
@@ -217,6 +235,8 @@ class SchemaRTM(nn.Module):
                 state["bind_policy_version"] = True
             if self.require_versioned_measurements:
                 state["require_versioned_measurements"] = True
+            if self._execution_binding is not None:
+                state["execution_grid_sha256"] = self._execution_binding
             if self.relation_projection is not None:
                 state["relation_projection_sha256"] = self.relation_projection.digest
             if self._hypothesis_binding is not None:
@@ -230,6 +250,7 @@ class SchemaRTM(nn.Module):
                 or snapshot.get("bounded_forecast", False) is not self.bounded_forecast
                 or snapshot.get("bind_policy_version", False) is not self.bind_policy_version
                 or snapshot.get("require_versioned_measurements", False) is not self.require_versioned_measurements
+                or snapshot.get("execution_grid_sha256") != self._execution_binding
                 or snapshot.get("temporal_probe_points") != binding.get("temporal_probe_points")
                 or snapshot.get("relation_projection_sha256") != binding.get("relation_projection_sha256")
                 or snapshot.get("hypothesis_prior_sha256") != self._hypothesis_binding
@@ -250,7 +271,8 @@ class SchemaRTM(nn.Module):
                            bounded_forecast=self.bounded_forecast, relation_projection=self.relation_projection,
                            hypothesis_prior=self.hypothesis_prior, request_identities=self._request_identities,
                            bind_policy_version=self.bind_policy_version,
-                           require_versioned_measurements=self.require_versioned_measurements)
+                           require_versioned_measurements=self.require_versioned_measurements,
+                           require_execution_receipts=self.require_execution_receipts)
         memory.restore(snapshot)
         return memory
 

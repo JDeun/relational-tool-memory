@@ -9,7 +9,7 @@ from threading import RLock
 
 from rtm_service.ledger import ServiceError, canonical
 from rtm_service.memory import identifier, require, shape, text
-from rtm_service.versioned_execution import valid_measurement_reading, valid_version
+from rtm_service.versioned_execution import valid_execution_receipt, valid_measurement_reading, valid_version
 
 from .schema_temporal import TemporalWorkflow, initial
 
@@ -17,6 +17,7 @@ EVENTS = {"observe": ("point", "rejected"), "probe": ("point", "rejected", "plan
           "correct": ("target", "rejected"), "retract": ("target",),
           "measure": ("instrument", "plan_sha256"), "unmeasure": ("instrument",),
           "temporal_result": ("point", "rejected", "plan_sha256"), "temporal_reset": (), "policy_epoch": ()}
+EXECUTIONS = ("observe", "probe", "temporal_result")
 
 
 def validate_event(event):
@@ -25,7 +26,8 @@ def validate_event(event):
     measured = event["type"] == "temporal_result" and "measurements" in event
     versioned = event["type"] == "policy_epoch" or "policy_version" in event
     batch = (("readings",) if "readings" in event else ("values",)) if event["type"] == "measure" else ()
-    optional = (("measurements",) if measured else ()) + (("policy_version",) if versioned else ()) + batch
+    receipt = ("receipt",) if event["type"] in EXECUTIONS and "receipt" in event else ()
+    optional = (("measurements",) if measured else ()) + (("policy_version",) if versioned else ()) + batch + receipt
     shape(event, ("event_id", "expected_revision", "type", "schema_sha256", "source", *EVENTS[event["type"]], *optional))
     identifier(event["event_id"])
     text(event["source"])
@@ -33,6 +35,8 @@ def validate_event(event):
             "Invalid expected revision.")
     if versioned:
         require(valid_version(event["policy_version"]), "Expected an opaque tool policy version.")
+    if receipt:
+        require(valid_execution_receipt(event["receipt"]), "Expected a completed provider execution receipt.")
     if "target" in event:
         identifier(event["target"])
     if "point" in event:
@@ -245,6 +249,16 @@ class SchemaJournal:
             return
         elif not versions or requested != versions[-1]:
             raise ServiceError(409, "evidence_policy_version_conflict", "Evidence must match the active policy version.")
+        if kind in EXECUTIONS and memory.require_execution_receipts:
+            receipt = event.get("receipt")
+            if receipt is None:
+                raise ServiceError(409, "execution_receipt_required", "This scope requires a completed provider receipt.")
+            if (not valid_execution_receipt(receipt) or receipt["scope"] != name or receipt["policy_version"] != requested
+                    or receipt["attempt"] != event["event_id"] or receipt["outcome"] != event["rejected"]
+                    or receipt["request_sha256"] != memory.execution_request_identity(event["point"])):
+                raise ServiceError(409, "execution_receipt_conflict", "The receipt does not match this approved execution.")
+        elif "receipt" in event:
+            raise ServiceError(409, "execution_receipts_unavailable", "This scope has no binding for provider receipts.")
         working_measurement = temporal is not None and (
             (kind == "measure" and temporal.state["phase"] == "measuring")
             or (kind == "unmeasure" and temporal.state["phase"] in ("measuring", "refining")))
