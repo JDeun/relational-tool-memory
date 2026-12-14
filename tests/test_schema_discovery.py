@@ -212,8 +212,8 @@ class SchemaDiscoveryContract(unittest.TestCase):
         self.assertNotIn(("value", "request", "limit"), zero)
         rule = compare(cap, "<", key)
         self.assertEqual([rule.holds(row) for row in (missing, explicit_null, zero)], [False, False, True])
-        self.assertEqual(schema.measure({"limit": 0.0}, context={"cap": -1}), zero)
-        for value in (False, 0.01, "0", 2**53):
+        self.assertEqual(schema.measure({"limit": Decimal("0.0")}, context={"cap": -1}), zero)
+        for value in (False, 0.0, 0.01, "0", 2**53):
             with self.subTest(value=value), self.assertRaises(ValidationError):
                 schema.measure({"limit": value}, context={})
 
@@ -235,3 +235,11 @@ class SchemaDiscoveryContract(unittest.TestCase):
         features = schema.measure({"limit": Decimal("2.0"), "weight": Decimal("0.1")}, context={})
         self.assertEqual(features[("optional_integer", "request", "limit")], 2)
         self.assertEqual(features[("decimal", "kg", "1", "request", "weight")], 1)
+
+    def test_comparison_of_two_optional_integers_requires_both_values(self):
+        schema = ToolSchema({}, optional_integer_paths=[["floor"], ["ceiling"]])
+        rule = compare(("optional_integer", "request", "floor"), "<", ("optional_integer", "request", "ceiling"))
+        arguments = ({"floor": 0, "ceiling": 1}, {"ceiling": 1}, {"floor": -1, "ceiling": None},
+                     {"floor": 1, "ceiling": 0}, {})
+        self.assertEqual([rule.holds(schema.measure(payload, context={})) for payload in arguments],
+                         [True, False, False, False, False])

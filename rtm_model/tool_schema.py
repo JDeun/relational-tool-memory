@@ -237,8 +237,6 @@ class ToolSchema:
                 features.pop(("value", "request", *path), None)
                 integer = 0
                 if state == 2:
-                    if type(value) is float and value.is_integer():
-                        value = int(value)
                     try:
                         integer = minor_units(value, 0)
                     except DecimalMeasurementError as exc:
