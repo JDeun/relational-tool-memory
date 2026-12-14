@@ -367,6 +367,20 @@ class ShadowCapture:
 
         return self._commit(write)
 
+    def execution_view(self, scope, event_id):
+        if not self.dispatch_required:
+            raise ServiceError(404, "shadow_execution_unavailable", "This capture does not expose execution records.")
+        event = self.event_key(scope, event_id)
+        with sqlite_connection(self.path, readonly=True) as db:
+            row = self._row(db, event)
+            if row is None:
+                raise ServiceError(404, "shadow_attempt_missing", "This event has no recorded forecast attempt.")
+            execution = row["execution_status"]
+            if execution == "pending":
+                execution = "awaiting_confirmation" if row["dispatch_at"] else "not_dispatched"
+            return {"execution": execution, "outcome": row["outcome"], "observed_at": stamp(now_utc()),
+                    "forecast_status": row["candidate_status"], "probability": row["probability"]}
+
     def _versioned_outcome(self, scope, body):
         require(isinstance(body, dict), "Expected a tool execution report.")
         status = body.get("status")

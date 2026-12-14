@@ -1,0 +1,133 @@
+{
+  "run": 378,
+  "results": {
+    "en": [
+      {
+        "intent": "execution",
+        "expectedExecution": "completed",
+        "correct": true,
+        "status": "completed",
+        "actualExecution": "completed"
+      },
+      {
+        "intent": "outcome",
+        "expectedExecution": "awaiting_confirmation",
+        "correct": true,
+        "status": "abstained",
+        "actualExecution": "awaiting_confirmation"
+      },
+      {
+        "intent": "forecast",
+        "expectedExecution": "not_dispatched",
+        "correct": true,
+        "status": "completed",
+        "actualExecution": "not_dispatched"
+      },
+      {
+        "intent": "unrelated",
+        "expectedExecution": "completed",
+        "correct": true,
+        "status": "abstained",
+        "actualExecution": null
+      }
+    ],
+    "es": [
+      {
+        "intent": "execution",
+        "expectedExecution": "completed",
+        "correct": true,
+        "status": "completed",
+        "actualExecution": "completed"
+      },
+      {
+        "intent": "outcome",
+        "expectedExecution": "policy_changed",
+        "correct": true,
+        "status": "abstained",
+        "actualExecution": "policy_changed"
+      },
+      {
+        "intent": "forecast",
+        "expectedExecution": "not_dispatched",
+        "correct": true,
+        "status": "completed",
+        "actualExecution": "not_dispatched"
+      },
+      {
+        "intent": "unrelated",
+        "expectedExecution": "completed",
+        "correct": true,
+        "status": "abstained",
+        "actualExecution": null
+      }
+    ],
+    "ja": [
+      {
+        "intent": "execution",
+        "expectedExecution": "completed",
+        "correct": true,
+        "status": "completed",
+        "actualExecution": "completed"
+      },
+      {
+        "intent": "outcome",
+        "expectedExecution": "awaiting_confirmation",
+        "correct": true,
+        "status": "abstained",
+        "actualExecution": "awaiting_confirmation"
+      },
+      {
+        "intent": "forecast",
+        "expectedExecution": "not_dispatched",
+        "correct": true,
+        "status": "completed",
+        "actualExecution": "not_dispatched"
+      },
+      {
+        "intent": "unrelated",
+        "expectedExecution": "completed",
+        "correct": true,
+        "status": "abstained",
+        "actualExecution": null
+      }
+    ],
+    "ko": [
+      {
+        "intent": "execution",
+        "expectedExecution": "completed",
+        "correct": true,
+        "status": "completed",
+        "actualExecution": "completed"
+      },
+      {
+        "intent": "outcome",
+        "expectedExecution": "unverified",
+        "correct": true,
+        "status": "abstained",
+        "actualExecution": "unverified"
+      },
+      {
+        "intent": "forecast",
+        "expectedExecution": "not_dispatched",
+        "correct": true,
+        "status": "completed",
+        "actualExecution": "not_dispatched"
+      },
+      {
+        "intent": "unrelated",
+        "expectedExecution": "completed",
+        "correct": true,
+        "status": "abstained",
+        "actualExecution": null
+      }
+    ]
+  },
+  "correct": 16,
+  "p95Seconds": 4.481716750189662,
+  "crossScopeRejected": true,
+  "callerOutcomeRejected": true,
+  "unauthenticatedRejected": true,
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "modelDigest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "approvedCustomerCases": 0
+}
