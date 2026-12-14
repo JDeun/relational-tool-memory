@@ -34,10 +34,23 @@
 
 이번 후보는 예측 확률을 직접 섞지 않는다. 구조 후보의 최악 분할 크기가 같은 승인 입력들 중에서 어느 것을 먼저 실제 도구에 실행할지, 학습한 확률의 불확실성을 사용해 고른다. 같은 후보 목록과 승인 입력, 같은 실제 출처 근거로 비교군은 직접 계산의 확률로 순위를 고른다. 두 방법 모두 각 대상 도구에 한 번만 개입하고, 결과가 돌아온 뒤 같은 직접 계산으로 근거를 갱신한다. 새 32개 환경에서 각 후보 64회 개입 및 새 원문 입력 192개의 비교를 수행한다. 계획과 맞지 않는 영수증과 과거 계획의 재사용은 거부해야 하고, 후보가 최소 6번 다른 입력을 선택하면서 전체 Brier를 0.01 이상 개선해야 한다. 그룹별 Brier 열화 한도는 0.02다. 고객 자료는 포함하지 않는다.
 
-[실행 333](../research/results/rtm-autoresearch-333.json)에서 학습형은 64번의 개입 선택 중 17번을 다르게 골랐다. 공유 환경은 두 방법 모두 Brier 0.04167이었다. 대상 정책이 다른 환경에서는 직접 계산 0.19922에서 학습형 0.22526으로 열화했다. 전체는 각각 0.12044와 0.13346이었다. 틀린 영수증과 이전 계획을 거부했으며, 학습형 개입 선택 후보는 폐기했다. 실행 커밋은 `67d8f9635eda728869344efb698ddca1f7a7859b`다.
+[실행 333](../research/results/rtm-autoresearch-333.json)에서 학습형은 64번의 개입 선택 중 17번을 다르게 골랐다. 공유 환경은 두 방법 모두 Brier 0.04167이었다. 대상 정책이 다른 환경에서는 직접 계산 0.19922에서 학습형 0.22526으로 열화했다. 전체는 각각 0.12044와 0.13346이었다. 틀린 영수증과 이전 계획을 거부했으며, 학습형 개입 선택 후보는 폐기했다. 실행 커밋은 `67d8f9635eda728869344efb698ddca1f7a7859b`, 결과 SHA-256은 `e0b853c8e93624f2b8aeb970c3f32feaba4aed9ea2e524133fe4ab28d64304ae`다.
 
 ## 실행 334 · 관계 슬롯 입력에 대조의 방향을 보존
 
 기존 관계 쓰기 벡터에는 두 특징의 합·차이의 크기와 두 결과의 합·차이의 크기만 들어간다. 따라서 같은 두 조건에서 어느 쪽이 거절됐는지 반대로 바꿔도 관계 벡터가 같다. 개별 경험 입력은 두 방향을 구분하지만 관계 쌍 자체에는 정보가 전달되지 않는다. 후보는 각 특징 차이와 결과 차이를 곱한 항을 붙인다. 두 경험을 교환하면 두 차이가 함께 반전하므로 곱은 유지된다. 조건을 그대로 둔 채 어느 쪽에서 거절됐는지만 바꾸면 곱이 반전된다.
 
 이 성질을 이진 특징과 두 결과 조합에서 전수 검사한다. 기존 구조의 특징에 0을 더한 대조군과 동일한 폭·초기화·훈련 데이터·업데이트 수로 후보를 학습한다. 학습과 다른 24개 환경에서 승인 개입을 기록하고 같은 조건에서의 정정 및 순서 독립 재생을 확인한다. 실제 파서의 새 입력에서 전체 Brier가 대조보다 0.01 이상 개선되고, 두 정책 집단 중 어느 쪽도 대조 대비 0.02를 넘게 악화되지 않아야 후보로 보존한다. 명시적 직접 계산도 비교표에 기록한다.
+
+[실행 334](../research/results/rtm-autoresearch-334.json)에서 가능한 두 기능 입력과 이진 결과의 조합 4,096건을 전수 확인했다. 새 항은 모든 교환에서 같았고, 특징과 결과가 서로 다른 1,984건에서 결과를 바꾸면 방향을 올바르게 구별했다. 원래 writer가 실제로 쌍을 쓰는 경우는 동일 기능에서 두 맥락 중 하나만 바뀐 이상 입력이고, 차이 있는 두 결과에 대해 방향을 갖는 순서쌍은 64개다. 활성 관계 슬롯의 정정과 표준 순서 재생에서 같은 값을 복원했다. 실제 파서 보류 96건에서는 방향 항을 사용한 후보의 Brier가 0.17415, 같은 폭에서 방향 항을 없앤 대조군은 0.18752였다. 개선 폭 0.01337은 사전 기준을 통과했다. 명시적으로 효과를 공유할 수 있다고 둔 직접 비교는 0.16076이었다. 학습형 후보는 제품 적용 전 후속 실험에 보존한다. 실행 커밋은 `e92faaf964d058a5a6ca802e03f1cdf305f1cd6c`, 결과 SHA-256은 `d599fd81419b435db9d62cabb4a8137cd4d4a3814fa2094ad0d1894133b99d8f`, [후보 가중치](../research/models/rtm-directional-334.safetensors)의 SHA-256은 `40208cea0107af7350cf17df4d2e2385bb4564c0aae8883378b0f18129ccab65`다.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime"
+weights=research/models/rtm-persistent-sparse.safetensors
+python research/evaluations/rtm_discovered_learned_memory.py --checkpoint "$rtm_checkpoint" --weights "$weights"
+python research/evaluations/rtm_discovered_memory_support.py --checkpoint "$rtm_checkpoint" --weights "$weights"
+python research/evaluations/rtm_train_discovered_memory.py --checkpoint "$rtm_checkpoint" --weights "$weights" --candidate /tmp/rtm-discovered-331.safetensors
+python research/evaluations/rtm_gated_discovered_memory.py --checkpoint "$rtm_checkpoint" --weights "$weights" --candidate research/models/rtm-discovered-331.safetensors
+python research/evaluations/rtm_discovered_active_ties.py --checkpoint "$rtm_checkpoint" --candidate research/models/rtm-discovered-331.safetensors
+python research/evaluations/rtm_directional_relation_write.py --checkpoint "$rtm_checkpoint" --weights "$weights" --candidate /tmp/rtm-directional-334.safetensors
+```
