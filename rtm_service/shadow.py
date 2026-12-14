@@ -17,7 +17,7 @@ from tempfile import NamedTemporaryFile
 from threading import Condition, Lock, Thread
 
 from .decimal_json import canonical_decimal_json
-from .ledger import ServiceError, canonical, safe_journal_mode, sqlite_connection
+from .ledger import ServiceError, canonical, safe_journal_mode, sqlite_connection, sqlite_transaction
 from .memory import identifier, require, shape
 from .versioned_execution import valid_version
 
@@ -192,10 +192,10 @@ class ShadowCapture:
         if self.journal_mode != "WAL":
             yield
             return
-        # Keep WAL present without holding a read transaction or weakening commits.
-        with sqlite_connection(self.path) as db:
+        # The writer owns this connection until it finishes and is joined.
+        with sqlite_connection(self.path, shared=True) as db:
             db.execute("SELECT 1 FROM binding").fetchall()
-            writer = ShadowWriter(self._write)
+            writer = ShadowWriter(lambda: self._write(db))
             self._batch = writer
             try:
                 yield
@@ -204,8 +204,9 @@ class ShadowCapture:
                 writer.close()
 
     @contextmanager
-    def _write(self):
-        with self._writer, sqlite_connection(self.path, write=True) as db:
+    def _write(self, connection=None):
+        transaction = sqlite_connection(self.path, write=True) if connection is None else sqlite_transaction(connection)
+        with self._writer, transaction as db:
             yield db
 
     def _commit(self, operation):
