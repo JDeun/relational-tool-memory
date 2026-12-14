@@ -18,6 +18,18 @@ def api(path):
     return json.loads(check_output(("gh", "api", f"repos/{REPO}/{path}"), text=True, timeout=20))
 
 
+def receipt(number):
+    owner, repo = REPO.split("/")
+    query = """query($owner:String!, $repo:String!, $number:Int!) {
+      repository(owner:$owner, name:$repo) {
+        pullRequest(number:$number) { body createdAt lastEditedAt }
+      }
+    }"""
+    arguments = ("gh", "api", "graphql", "-f", f"query={query}", "-f", f"owner={owner}", "-f", f"repo={repo}",
+                 "-F", f"number={number}")
+    return json.loads(check_output(arguments, text=True, timeout=20))["data"]["repository"]["pullRequest"]
+
+
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
@@ -76,16 +88,20 @@ def score(input_path, prediction_path, pr_number):
     assert predicted["inputSha256"] == sha256(raw).hexdigest()
     for name in ("run", "job", "head"):
         assert observed[name] == predicted[name]
-    review = api(f"pulls/{pr_number}")
+    review = receipt(pr_number)
     job = api(f"actions/jobs/{observed['job']}")
-    marker = f'live-prediction-sha256={sha256(prediction_path.read_bytes()).hexdigest()}'
-    assert marker in review["body"] and job["run_id"] == observed["run"]
+    prediction_digest = sha256(prediction_path.read_bytes()).hexdigest()
+    marker = f"live-prediction-sha256={prediction_digest}"
+    assert review["body"].splitlines().count(marker) == 1
+    assert job["run_id"] == observed["run"] and job["head_sha"] == observed["head"]
     assert job["status"] == "completed" and job["started_at"] == observed["jobStart"]
-    assert observed["observedAt"] <= predicted["forecastTime"] <= review["created_at"] < job["completed_at"]
+    content_time = review["lastEditedAt"] or review["createdAt"]
+    assert review["createdAt"] <= content_time < job["completed_at"]
+    assert observed["observedAt"] <= predicted["forecastTime"] <= content_time
     actual = timestamp(job["completed_at"])-timestamp(job["started_at"])
     return {"run": observed["run"], "job": observed["job"], "head": observed["head"], "actualSeconds": actual,
-            "serverReceipt": {"pullRequest": pr_number, "createdAt": review["created_at"],
-                              "predictionSha256": marker.split("=")[1]},
+            "serverReceipt": {"pullRequest": pr_number, "createdAt": review["createdAt"],
+                              "lastEditedAt": review["lastEditedAt"], "predictionSha256": prediction_digest},
             "jobCompletedAt": job["completed_at"], "conclusion": job["conclusion"], "approvedCustomerCases": 0,
             "absoluteErrors": {name: abs(predicted[name]-actual) for name in ("rtm", "direct", "recent")}}
 
