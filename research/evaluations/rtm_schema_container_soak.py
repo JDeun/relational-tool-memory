@@ -285,6 +285,7 @@ def main():
     parser.add_argument("--staged", action="store_true")
     parser.add_argument("--single-warmup", action="store_true")
     parser.add_argument("--durable-cache", action="store_true")
+    parser.add_argument("--ten-minute", action="store_true")
     args = parser.parse_args()
     if args.extended and not args.paced:
         parser.error("--extended requires --paced")
@@ -294,9 +295,11 @@ def main():
         parser.error("--single-warmup requires --staged")
     if args.durable_cache and (not args.staged or args.single_warmup):
         parser.error("--durable-cache requires --staged and cannot be combined with --single-warmup")
-    signal.alarm(600 if args.durable_cache else 540 if args.extended else 420)
+    if args.ten_minute and not args.durable_cache:
+        parser.error("--ten-minute requires --durable-cache")
+    signal.alarm(960 if args.ten_minute else 600 if args.durable_cache else 540 if args.extended else 420)
     started = monotonic()
-    duration = 300 if args.extended else 65
+    duration = 600 if args.ten_minute else 300 if args.extended else 65
     if args.staged:
         with staged_model(args.image, args.checkpoint) as (volume, size, staging):
             validation = exercise(args.image, args.checkpoint, paced=args.paced, duration=duration, checkpoint_volume=volume,
@@ -307,12 +310,12 @@ def main():
     else:
         validation = exercise(args.image, args.checkpoint, paced=args.paced, duration=duration)
     traffic = validation["traffic"]
-    minimum_requests, minimum_time = (10000, 300) if args.extended else (2000, 60)
+    minimum_requests, minimum_time = ((25000, 600) if args.ten_minute else (10000, 300) if args.extended else (2000, 60))
     passed = (traffic["requests"] >= minimum_requests and traffic["elapsedSeconds"] >= minimum_time and traffic["errorRate"] <= 0.005
               and traffic["p95Ms"] <= 200 and traffic["p99Ms"] <= 500 and validation["recoverySeconds"] <= 90)
     if args.extended:
         passed = passed and validation["residentKiB"]["growth"] <= 128 * 1024
-    run_id = (236 if args.durable_cache else 234 if args.single_warmup else 232 if args.staged else
+    run_id = (253 if args.ten_minute else 236 if args.durable_cache else 234 if args.single_warmup else 232 if args.staged else
               230 if args.extended else 229 if args.paced else 227)
     print(json.dumps({"run": run_id, "seconds": monotonic() - started,
                       "trafficSource": "controlled loopback traffic to Linux ARM64",

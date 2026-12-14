@@ -1,0 +1,14 @@
+{
+  "run": 254,
+  "decision": "keep",
+  "sourceKind": "fixture",
+  "customerEvidence": false,
+  "healthyMetricGates": true,
+  "rejectedLatency": true,
+  "rejectedErrors": true,
+  "rejectedScopeRegression": true,
+  "rejectedMissingLabels": true,
+  "duplicateRejected": true,
+  "lateForecastRejected": true,
+  "source": "e24f388"
+}
