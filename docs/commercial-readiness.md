@@ -65,6 +65,21 @@ python -m rtm_service serve \
 
 Mac에서 고정 Gemma 모델로 공개 Belebele 문항 96개를 평가했습니다. 영어·스페인어 각 23/24, 일본어 21/24, 한국어 22/24였고 모델을 준비한 뒤 HTTP p95는 5.15초였습니다. 실제 SQLite 예측을 연결한 요청은 네 언어 합계 8/8건에서 수락·거부를 정확히 답했습니다. 대화 모델을 같은 프로세스의 실행 중에 연결 해제해도 도구 예측과 원장은 유지됐습니다. [공개 시험과 장애 격리 결과](../research/results/rtm-autoresearch-256.json)
 
+첫 자유형 사실 정정 시험에서 두 턴을 모두 통과한 대화는 10/12개였습니다. 한국어는 1/3개를 통과해 언어별 기준인 2/3개에 미달했습니다. Gemma 가중치는 운영자가 별도로 설치하며 사용에는 Gemma 이용약관이 적용됩니다. [정정 평가 257](../research/results/rtm-autoresearch-257.json) · [Gemma 이용약관](https://gemma.ai/resources/terms/)
+
+후속 12건에서 사실 보존 지시를 넣어 정답이 9건에서 10건으로 늘었습니다. 한국어는 1/3에 그쳐 제품에는 적용하지 않았습니다. [새 문항 비교 258](../research/results/rtm-autoresearch-258.json)
+
+재현에는 256의 고정 모델과 다이제스트, Qwen 체크포인트, 학습한 기억 가중치를 사용합니다. Belebele 원본의 `data/` 폴더에서 `eng_Latn.jsonl`, `spa_Latn.jsonl`, `jpn_Jpan.jsonl`, `kor_Hang.jsonl`을 받으면 평가기가 해시를 확인합니다. [고정 리비전의 Belebele 데이터](https://huggingface.co/datasets/facebook/belebele/tree/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data) · [고정 모델과 다이제스트](../research/results/rtm-autoresearch-256.json)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime"
+python research/evaluations/rtm_grounded_conversations.py --prepared \
+  --dataset "$belebele_directory" --checkpoint "$rtm_checkpoint" \
+  --weights research/models/rtm-persistent-sparse.safetensors
+python research/evaluations/rtm_conversation_revisions.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```
+
 ## 복구와 운영 기준
 
 SQLite 트랜잭션이 증거와 표시 리비전을 함께 커밋합니다. WAL 결함 수정이 적용된 것으로 확인되는 SQLite에서는 WAL을 사용하며, 다른 버전은 롤백 저널과 전체 동기화 모드를 사용합니다. 기존 선언·승인 입력·모델 가중치의 결합이 바뀌면 같은 저널로 시작할 수 없습니다. 선언 변경은 별도 데이터 경로에서 시험하고, 롤백할 때 기존 선언과 저널을 함께 사용합니다. [SQLite WAL 결함과 수정 버전](https://sqlite.org/wal.html#the_wal_reset_bug)
@@ -126,6 +141,16 @@ python research/evaluations/rtm_ci_readiness.py --followup \
 ## 승인된 운영 자료의 채점
 
 이진 도구 예측을 실제 고객 범위에서 평가할 때는 사전에 고정한 운영 정책과 가명 처리한 JSONL을 로컬에서 사용합니다. 첫 줄에 `schema: "rtm/paired-field-traces/1"`, `source_kind`, 정식 40자리 `release_commit`을 기록합니다. 출처는 `fixture`, `public-replay`, `customer-shadow`, `customer-production` 중 하나입니다. 이후 한 줄마다 하나의 실제 시도를 기록합니다.
+
+예측과 결과를 별도로 내보내는 운영 환경에서는 `rtm_field_trace_join.py`로 채점 입력을 만듭니다. 두 JSONL 파일의 첫 줄에 같은 `capture`(수집별 64자리 16진수 ID), `source_kind`, `release_commit`을 기록합니다. 예측 파일의 스키마는 `rtm/field-predictions/1`이며 모든 시도의 `scope`, `event`, `prediction_at`, `status`, `elapsed_ms`, `rtm_probability`, `reference_probability`를 기록합니다. 결과 파일의 스키마는 `rtm/field-outcomes/1`이며 확인된 시도의 `scope`, `event`, `outcome_at`, `outcome`을 기록합니다. 한 수집의 두 파일에서 동일한 범위와 시도 식별자를 사용합니다. 한 시도에 대한 두 예측은 실제 결과를 확인하기 전에 기록합니다.
+
+```sh
+python research/evaluations/rtm_field_trace_join.py \
+  --predictions "$prediction_export" --outcomes "$outcome_export" \
+  --pseudonym-key "$local_pseudonym_key" --output "$paired_field_trace"
+```
+
+별도로 생성한 32바이트 비밀 키로 해당 수집의 식별자를 가명화합니다. 예측 기록은 결과가 없어도 유지합니다. 기존 출력 파일은 보존합니다. 자료의 수집 ID가 다르거나, 시도가 중복되거나, 결과에 대응하는 예측이 없거나, 예측이 결과 이후에 기록됐으면 입력을 거부합니다. 원본 두 파일과 키, 가명화한 결과는 승인된 현장 환경에 저장합니다. [결합 계약 시험 259](../research/results/rtm-autoresearch-259.json)
 
 | 필드 | 값 |
 | --- | --- |

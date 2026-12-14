@@ -1,0 +1,550 @@
+{
+  "run": 258,
+  "decision": "discard",
+  "seconds": 449.04742925055325,
+  "preparation": {
+    "already_resident": false,
+    "seconds": 29.470809500664473
+  },
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "dataset_revision": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+  "paired": {
+    "details": {
+      "en": {
+        "RTM-EL52": {
+          "baseline": {
+            "case": "RTM-EL52",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "candidate": {
+            "case": "RTM-EL52",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        },
+        "RTM-ER64": {
+          "candidate": {
+            "case": "RTM-ER64",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "baseline": {
+            "case": "RTM-ER64",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        },
+        "RTM-EI76": {
+          "baseline": {
+            "case": "RTM-EI76",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "candidate": {
+            "case": "RTM-EI76",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        }
+      },
+      "es": {
+        "RTM-SL53": {
+          "candidate": {
+            "case": "RTM-SL53",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "baseline": {
+            "case": "RTM-SL53",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        },
+        "RTM-SR65": {
+          "baseline": {
+            "case": "RTM-SR65",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "candidate": {
+            "case": "RTM-SR65",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        },
+        "RTM-SI77": {
+          "candidate": {
+            "case": "RTM-SI77",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "baseline": {
+            "case": "RTM-SI77",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        }
+      },
+      "ja": {
+        "RTM-JL54": {
+          "baseline": {
+            "case": "RTM-JL54",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "candidate": {
+            "case": "RTM-JL54",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        },
+        "RTM-JR66": {
+          "candidate": {
+            "case": "RTM-JR66",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "baseline": {
+            "case": "RTM-JR66",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        },
+        "RTM-JI78": {
+          "baseline": {
+            "case": "RTM-JI78",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "candidate": {
+            "case": "RTM-JI78",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          }
+        }
+      },
+      "ko": {
+        "RTM-KL55": {
+          "candidate": {
+            "case": "RTM-KL55",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": true
+          },
+          "baseline": {
+            "case": "RTM-KL55",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [
+                "노을 도서관",
+                "푸른 창구"
+              ],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": false
+            },
+            "revision": {
+              "missing": [
+                "노을 도서관",
+                "푸른 창구"
+              ],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": false
+            },
+            "passed": false
+          }
+        },
+        "RTM-KR67": {
+          "baseline": {
+            "case": "RTM-KR67",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": true,
+              "sentence": true,
+              "passed": false
+            },
+            "passed": false
+          },
+          "candidate": {
+            "case": "RTM-KR67",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": true,
+              "sentence": true,
+              "passed": false
+            },
+            "passed": false
+          }
+        },
+        "RTM-KI79": {
+          "candidate": {
+            "case": "RTM-KI79",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [
+                "10:26",
+                "2028-01-07",
+                "북쪽 계단실"
+              ],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": false
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": false
+          },
+          "baseline": {
+            "case": "RTM-KI79",
+            "first_status": 200,
+            "second_status": 200,
+            "first": {
+              "missing": [
+                "RTM-KI79"
+              ],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": false
+            },
+            "revision": {
+              "missing": [],
+              "retained_obsolete": false,
+              "sentence": true,
+              "passed": true
+            },
+            "passed": false
+          }
+        }
+      }
+    },
+    "scores": {
+      "baseline": {
+        "en": 3,
+        "es": 3,
+        "ja": 3,
+        "ko": 0
+      },
+      "candidate": {
+        "en": 3,
+        "es": 3,
+        "ja": 3,
+        "ko": 1
+      }
+    },
+    "passed": false
+  },
+  "diagnostics": [
+    {
+      "case": "RTM-KA21",
+      "first_status": 200,
+      "second_status": 200,
+      "first": {
+        "missing": [],
+        "retained_obsolete": false,
+        "sentence": true,
+        "passed": true
+      },
+      "revision": {
+        "missing": [],
+        "retained_obsolete": false,
+        "sentence": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "case": "RTM-KT41",
+      "first_status": 200,
+      "second_status": 200,
+      "first": {
+        "missing": [],
+        "retained_obsolete": false,
+        "sentence": true,
+        "passed": true
+      },
+      "revision": {
+        "missing": [
+          "10:10"
+        ],
+        "retained_obsolete": true,
+        "sentence": true,
+        "passed": false
+      },
+      "passed": false
+    }
+  ],
+  "release": null,
+  "source_commit": "b3f630ed6da79b61c8c8b4c512398725274f0482",
+  "release_note": "Pre-registered multilingual gate failed. Full public QA and linked-tool regression were not started."
+}

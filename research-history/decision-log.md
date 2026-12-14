@@ -127,3 +127,5 @@ Pilot 009/010의 Node 22 CI를 각각 21/22 verification steps success로 확인
 | D-062 | 스키마에서 명시적으로 허용한 문자열 열거값의 동등 비교를 개입 가설에 추가한다. 관련 근거가 부족한 범위에서는 예측을 보류한다. | [범주형 검증 245](../research/results/rtm-autoresearch-245.json) |
 | D-063 | 동일 크기 지시 학습 Qwen의 기존 어댑터 직접 이전과 중립 판독 재보정은 배포 변경으로 채택하지 않는다. 동일한 어댑터 삽입 모양으로는 실제 도구와 대화 품질 기준을 함께 만족하지 못했다. | [구조 검사 250](../research/results/rtm-autoresearch-250.json) · [직접 이전 251](../research/results/rtm-autoresearch-251.json) · [재보정 252](../research/results/rtm-autoresearch-252.json) |
 | D-064 | 선택형 대화 경로는 고정한 로컬 Gemma에서 일반 텍스트를 생성한다. 승인 예측을 명시한 요청에는 읽기 전용 RTM 확률과 리비전을 전달한다. 대화 모델 준비와 장애는 스키마 예측에서 독립적으로 처리한다. | [초기 검증 255](../research/results/rtm-autoresearch-255.json) · [공개 QA·실제 도구·장애 격리 256](../research/results/rtm-autoresearch-256.json) |
+| D-065 | 운영 예측과 뒤늦게 관측한 결과는 같은 수집의 독립 기록으로 받고 로컬에서 가명화해 결합한다. 보류·오류·미확인 결과를 평가 표본에 유지한다. | [현장 결합 계약 시험 259](../research/results/rtm-autoresearch-259.json) |
+| D-066 | 일반 대화의 사실 보존 지시 후보는 연구 기록에 남긴다. 새 표본에서 한국어 정정 기준을 채우지 못해 256의 제품 설정을 유지한다. | [기준 대화 257](../research/results/rtm-autoresearch-257.json) · [새 문항 비교 258](../research/results/rtm-autoresearch-258.json) |
