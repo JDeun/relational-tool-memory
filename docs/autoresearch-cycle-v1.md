@@ -2536,4 +2536,5 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 | [235](../research/results/rtm-autoresearch-235.json) | 중립 판독 두 개를 첫 기동에 계산하고 재기동에서 재사용했다. 각각 58.76초와 42.97초에 준비했고 승인된 리비전, 예측, 재전송 결과가 정확히 일치했다. | 채택 |
 | [236](../research/results/rtm-autoresearch-236.json) | 같은 Linux 이미지에서 300.11초간 16,223건, p95 13.84ms와 p99 18.97ms, 오류 0건과 리비전 혼입 0건이었다. RSS 순증가, SQLite 잠금 재시도와 51.29초 강제 종료 복구 기준을 통과했다. | 채택 |
 | [237](../research/results/rtm-autoresearch-237.json) | TLS 1.3에서 역할·인증서·본문 제한을 재검증했다. 손상된 판독 캐시를 다시 계산해 15.18초에 원래 확률, 리비전과 재전송 판정을 복원했다. | 채택 |
+| [238](../research/results/rtm-autoresearch-238.json) | 새 공개 CI 9건에서 RTM 38.88초, 직접 계산 38.90초, 최근 평균 84.61초였다. 누적 작업 26건, 고유 커밋 17개에서 작업별·커밋별 기준을 통과했다. | 채택 |
 | [239](../research/results/rtm-autoresearch-239.json) | 예측 연결 63개가 열린 상태로 세 차례 새 쓰기가 503을 받았다. 연결 해제 뒤 이전 예측은 매번 18ms 이내에 복구됐으며 재전송한 증거를 한 번만 반영했다. | 채택 |

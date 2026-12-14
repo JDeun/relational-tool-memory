@@ -1,0 +1,142 @@
+{
+  "run": 238,
+  "fresh": {
+    "run": 238,
+    "seconds": 36.27890175022185,
+    "evidenceSha256": "ebdb2cebf7815f0a0b45d5d14436212ee99ae22d3e49fd9b0bcee1bf07692eff",
+    "captured": 9,
+    "heldout": 9,
+    "uniqueCommits": 5,
+    "maeSeconds": {
+      "rtm": 38.88236834982063,
+      "direct": 38.89875389408098,
+      "recent": 84.61111111111111
+    },
+    "excludedAtCollection": {},
+    "abstentions": [],
+    "forecasts": [
+      {
+        "run": 49215254024,
+        "job": 151404097885,
+        "head": "e6875b981e1e50aa4b621067ca46a46d23931715",
+        "event": "push",
+        "rtm": 751.5957736177518,
+        "direct": 751.6028037383178,
+        "recent": 595.5,
+        "actual": 798
+      },
+      {
+        "run": 49215307192,
+        "job": 151404265909,
+        "head": "e6875b981e1e50aa4b621067ca46a46d23931715",
+        "event": "pull_request",
+        "rtm": 575.9444617899319,
+        "direct": 575.9859813084113,
+        "recent": 595.5,
+        "actual": 534
+      },
+      {
+        "run": 49215499922,
+        "job": 151404880106,
+        "head": "6a5a3878e4ff3c2a0114a72c4fab35c7716c0ac6",
+        "event": "pull_request",
+        "rtm": 699.9996872576246,
+        "direct": 700.0140186915887,
+        "recent": 595.5,
+        "actual": 741
+      },
+      {
+        "run": 49216812220,
+        "job": 151409042179,
+        "head": "29aafe0d0ea4ceaa0c86bb6b9ab841980b5cbca9",
+        "event": "push",
+        "rtm": 628.4684806448244,
+        "direct": 628.5,
+        "recent": 595.5,
+        "actual": 557
+      },
+      {
+        "run": 49216819847,
+        "job": 151409066808,
+        "head": "29aafe0d0ea4ceaa0c86bb6b9ab841980b5cbca9",
+        "event": "pull_request",
+        "rtm": 544.157520782366,
+        "direct": 544.1728971962616,
+        "recent": 595.5,
+        "actual": 504
+      },
+      {
+        "run": 49217739961,
+        "job": 151412001628,
+        "head": "c0cbc64a0df6b446779a5a092007f7711a90312f",
+        "event": "push",
+        "rtm": 585.8537851584952,
+        "direct": 585.8738317757009,
+        "recent": 595.5,
+        "actual": 530
+      },
+      {
+        "run": 49217745433,
+        "job": 151412021078,
+        "head": "c0cbc64a0df6b446779a5a092007f7711a90312f",
+        "event": "pull_request",
+        "rtm": 639.511877366646,
+        "direct": 639.5373831775701,
+        "recent": 595.5,
+        "actual": 629
+      },
+      {
+        "run": 49218218982,
+        "job": 151413518219,
+        "head": "231356cb69bded54b765d3a0913feb0e0eb4b546",
+        "event": "push",
+        "rtm": 557.0746525095332,
+        "direct": 557.0981308411215,
+        "recent": 595.5,
+        "actual": 523
+      },
+      {
+        "run": 49218225914,
+        "job": 151413538636,
+        "head": "231356cb69bded54b765d3a0913feb0e0eb4b546",
+        "event": "pull_request",
+        "rtm": 654.5259977719655,
+        "direct": 654.5373831775701,
+        "recent": 595.5,
+        "actual": 646
+      }
+    ],
+    "decision": "discard"
+  },
+  "priorJobs": 17,
+  "jobs": 26,
+  "uniqueCommits": 17,
+  "maeSeconds": {
+    "rtm": 35.2024167420581,
+    "direct": 35.209202012940324,
+    "recent": 87.34615384615384
+  },
+  "commitWeightedMaeSeconds": {
+    "rtm": 34.10532727955107,
+    "direct": 34.109400769653654,
+    "recent": 90.38235294117646
+  },
+  "independentWindow": {
+    "jobs": 9,
+    "uniqueCommits": 5,
+    "maeSeconds": {
+      "rtm": 38.88236834982063,
+      "direct": 38.89875389408098,
+      "recent": 84.61111111111111
+    },
+    "commitWeightedMaeSeconds": {
+      "rtm": 39.09416278907611,
+      "direct": 39.10747663551401,
+      "recent": 90.7
+    }
+  },
+  "decision": "keep",
+  "source": "917f07c6703ad95e59d496f45b6f963b5b2203c2",
+  "captureReproduced": true,
+  "device": "darwin-arm64"
+}
