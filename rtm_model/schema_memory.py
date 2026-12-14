@@ -11,8 +11,8 @@ from torch import nn
 
 from .discovery import Discovery, Evidence
 from .hypothesis_slots import HypothesisSlots
-from .memory import Observation
-from .schema_relation import select_relation_instrument, supported_relation
+from .memory import CAPABILITIES, Observation
+from .schema_relation import select_relation_instruments, supported_relation
 
 
 class SchemaRTM(nn.Module):
@@ -93,8 +93,9 @@ class SchemaRTM(nn.Module):
         fields = {name: self._instrument_fields[name] for name in channels}
         grid = [{**point, **{field: channels[name][i] for name, field in fields.items()}}
                 for i, point in enumerate(self._points)]
+        rules = () if self.relation_projection is None else self.relation_projection.guarded_rules(grid, fields.values())
         restored = Discovery(grid, compound=self.compound, read_only=fields.values(),
-                             bounded_forecast=self.bounded_forecast)
+                             bounded_forecast=self.bounded_forecast, guarded_rules=rules)
         seen = set()
         for identity, record in evidence:
             if identity in seen:
@@ -271,18 +272,19 @@ class SchemaRTM(nn.Module):
             point = self._points[record.point]
             measured = {self._instrument_fields[name]: values[record.point] for name, values in self._measurements.items()}
             records.append((point, measured, record.rejected, record.kind, sources[identity]))
-        instrument = None
+        instruments = ()
         if self.relation_projection.automatic:
-            instrument = select_relation_instrument(records, set(self._instrument_fields.values()))
-            if instrument is None:
+            instruments = select_relation_instruments(records, set(self._instrument_fields.values()),
+                                                     self.relation_projection.automatic_count)
+            if instruments is None:
                 return None
         rows = []
         for (identity, _), (point, measured, rejected, kind, source) in zip(evidence, records, strict=True):
-            descriptor = self.relation_projection.descriptor({**point, **measured}, instrument)
+            descriptor = self.relation_projection.descriptor({**point, **measured}, instruments)
             if descriptor is None:
                 return None
             rows.append(Observation(identity, source, descriptor, rejected, kind))
-        return rows, instrument
+        return rows, instruments
 
     def _relation_point(self, point, instruments, identity):
         supplied = instruments or {}
@@ -305,21 +307,27 @@ class SchemaRTM(nn.Module):
                 projection = self._relation_rows(read_sources)
                 if projection is None:
                     return None
-                rows, instrument = projection
-                self._hypothesis_view = rows, instrument, self.hypothesis_slots.restore(rows), {}
-            rows, instrument, belief, decoded = self._hypothesis_view
-            descriptor = self.relation_projection.descriptor(measured, instrument)
+                rows, selected = projection
+                self._hypothesis_view = rows, selected, self.hypothesis_slots.restore(rows), {}
+            rows, selected, belief, decoded = self._hypothesis_view
+            descriptor = self.relation_projection.descriptor(measured, selected)
             if descriptor is None or belief is None or not supported_relation(rows, descriptor):
                 return None
             probability, observed = self.hypothesis_slots.read(belief, descriptor)
             if not any(record.point == index for _, record in self._discovery.evidence):
                 observed = None
             if descriptor not in decoded:
-                decoded[descriptor] = self.reader.decode_hypothesis_forecast(descriptor, probability)
+                decoder = descriptor
+                if len(selected) == 2:
+                    a, b = sorted(descriptor[CAPABILITIES:CAPABILITIES + 2])
+                    decoder = (*descriptor[:CAPABILITIES], a, b, descriptor[-1])
+                decoded[descriptor] = self.reader.decode_hypothesis_forecast(decoder, probability)
             calibrated = decoded[descriptor]
             if observed is not None and int(calibrated >= .5) != observed:
                 return None
             result = {"status": "tentative" if observed is None else "certified", "probability": calibrated}
-            if instrument is not None:
-                result["instrument"] = instrument[-1]
+            if len(selected) == 1:
+                result["instrument"] = selected[0][-1]
+            elif selected:
+                result["instruments"] = [instrument[-1] for instrument in selected]
             return result

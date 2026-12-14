@@ -1,0 +1,363 @@
+"""Exercise two automatically chosen instrument roles through the running service."""
+
+import argparse
+from contextlib import closing, contextmanager
+from itertools import product
+import json
+import os
+from pathlib import Path
+import secrets
+import sqlite3
+import sys
+from subprocess import run
+from tempfile import TemporaryDirectory, TemporaryFile
+from threading import Thread
+from time import monotonic
+
+from anyio.from_thread import start_blocking_portal
+from jsonschema import Draft202012Validator
+from mcp import Client as MCPClient, StdioServerParameters
+from mcp.client.stdio import stdio_client
+from mcp.server.mcpserver import MCPServer
+from pydantic import BaseModel
+from werkzeug.serving import make_server
+from werkzeug.wrappers import Request, Response
+
+from rtm_model.tool_schema import ToolSchema
+from rtm_schema_release import API, append, event, serve
+from rtm_unlogged_conditions import brier
+from test_rtm_service import Client
+from tool_transports import QuietHandler
+
+
+MODES = ("exclusive", "conjunction", "single", "confounded")
+PROFILES = tuple(f"zone-{i}" for i in range(4))
+OPEN_NAMES = ("north", "south")
+# Instrument names and their lexicographic order are different in the MCP schema.
+MCP_NAMES = ("blue", "amber")
+
+
+class Batch(BaseModel):
+    profile: str
+    bad: int
+    batch: int
+    kind: int
+
+
+PATH = "/check-batch"
+OPENAPI = {"openapi": "3.1.2", "info": {"title": "Approval gate", "version": "1"},
+           "paths": {PATH: {"post": {"requestBody": {"content": {"application/json": {
+               "schema": Batch.model_json_schema()}}}, "responses": {"200": {"description": "Observed result"}}}}}}
+
+
+def instrument(database, kind, axis):
+    with closing(sqlite3.connect(database)) as db:
+        readings = db.execute("SELECT profile, gate_a, gate_b FROM settings WHERE kind = ?", (kind,)).fetchall()
+    return {profile: (first, second)[axis] for profile, first, second in readings}
+
+
+def capacity(database, payload):
+    with closing(sqlite3.connect(database)) as db:
+        first, second = db.execute("SELECT gate_a, gate_b FROM settings WHERE kind = ? AND profile = ?",
+                                  (payload["kind"], payload["profile"])).fetchone()
+    restricted = (first ^ second, first & second, first, first)[payload["kind"]]
+    return 1 if restricted else 3
+
+
+@contextmanager
+def openapi_tool(database):
+    schema = ToolSchema.from_openapi(OPENAPI, PATH, "post")
+
+    @Request.application
+    def endpoint(request):
+        if request.path == "/openapi.json" and request.method == "GET":
+            value = OPENAPI
+        elif request.path == "/settings" and request.method == "GET":
+            value = instrument(database, int(request.args["kind"]), OPEN_NAMES.index(request.args["channel"]))
+        elif request.path == PATH and request.method == "POST":
+            payload = request.get_json()
+            if not schema.validator.is_valid(payload):
+                return Response(status=400)
+            limit = Draft202012Validator({"type": "array", "maxItems": capacity(database, payload)})
+            value = {"rejected": int(not limit.is_valid([1] * (1 + payload["bad"])))}
+        else:
+            return Response(status=404)
+        return Response(json.dumps(value), content_type="application/json")
+
+    with make_server("127.0.0.1", 0, endpoint, request_handler=QuietHandler) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        client = Client(server.server_port, "")
+
+        def request(method, path, payload=None):
+            status, data = client.request(method, path, payload, auth=False)
+            assert status == 200, (status, data)
+            return data
+
+        try:
+            published = request("GET", "/openapi.json")
+            yield (ToolSchema.from_openapi(published, PATH, "post"),
+                   lambda payload: request("POST", PATH, payload)["rejected"],
+                   lambda kind, name: request("GET", f"/settings?kind={kind}&channel={name}"),
+                   OPEN_NAMES, ())
+        finally:
+            server.shutdown()
+            worker.join()
+
+
+def serve_mcp(database):
+    server = MCPServer("SQL preview gate")
+
+    @server.tool()
+    def preview(batch: Batch) -> dict[str, int]:
+        limit = capacity(database, batch.model_dump())
+        with closing(sqlite3.connect(":memory:")) as db:
+            db.execute("CREATE TABLE plan(units INTEGER, cap INTEGER, CHECK(units <= cap))")
+            try:
+                db.execute("INSERT INTO plan VALUES (?, ?)", (1 + batch.bad, limit))
+            except sqlite3.IntegrityError as error:
+                assert "units <= cap" in str(error)
+                return {"rejected": 1}
+        return {"rejected": 0}
+
+    @server.tool()
+    def measure(kind: int, channel: str) -> dict[str, int]:
+        return instrument(database, kind, MCP_NAMES.index(channel))
+
+    server.run(transport="stdio")
+
+
+@contextmanager
+def mcp_tool(database):
+    params = StdioServerParameters(command=sys.executable, args=[__file__, "--stdio", str(database)],
+                                   env={"PYTHONPATH": os.environ["PYTHONPATH"], "PYTHONDONTWRITEBYTECODE": "1"})
+    with TemporaryFile(mode="w+") as log, start_blocking_portal() as portal:
+        client = MCPClient(stdio_client(params, errlog=log))
+        with portal.wrap_async_context_manager(client):
+            published = {tool.name: tool for tool in portal.call(client.list_tools).tools}
+
+            def call(tool, args):
+                outcome = portal.call(client.call_tool, tool, args)
+                assert not outcome.is_error, outcome
+                return outcome.structured_content
+
+            yield (ToolSchema.from_mcp(published["preview"]), lambda payload: call("preview", payload)["rejected"],
+                   lambda kind, name: call("measure", {"kind": kind, "channel": name}), MCP_NAMES, ("batch",))
+
+
+def declaration(name, transport, kind):
+    schema, _, _, channels, nesting = transport
+    rows = [{"profile": profile, "bad": bad, "batch": copy, "kind": kind}
+            for profile, bad, copy in product(PROFILES, range(2), range(6))]
+    payloads = [{"batch": row} for row in rows] if nesting else rows
+    request = ["value", "request", *nesting]
+    return {"name": name, "schema": schema.document, "compound": True,
+            "points": [{"payload": p, "context": {}} for p in payloads],
+            "instrumentation": {"purpose": "Confirm the current preview policy for a batch.",
+                                "channels": {channel: f"Read registered setting {channel}." for channel in channels}},
+            "relation_projection": {"capability": [*request, "kind"], "input": [*request, "bad"],
+                                    "contexts": [["instrument", "*"], ["instrument", "*"]]},
+            "hypothesis_prior": {"one-context": .25, "conjunction": .50, "exclusive": .25}}, rows, payloads
+
+
+class ScopeTrial:
+    def __init__(self, reads, writes, transport, case, *, independent):
+        self.reads, self.writes = reads, writes
+        self.schema, self.execute, self.read_instrument, self.channels, self.nesting = transport
+        definition, self.rows, self.payloads = case
+        self.name = definition["name"]
+        self.kind = self.rows[0]["kind"]
+        self.independent = independent
+        self.revision = 0
+        self.measured = {}
+        self.touched = set()
+        self.probes = []
+
+    def request(self, method, route, body=None, *, reader=False, alias=None):
+        client = self.reads if reader else self.writes
+        return client.request(method, f"{API}/{alias or self.name}/{route}", body)
+
+    def record(self, identity, kind, *, expect=201, **data):
+        source = kind if self.independent else "shared-worker"
+        receipt = event(self.schema, identity, self.revision, kind, **data)
+        receipt["source"] = source
+        response = self.request("POST", "events", receipt)
+        assert response[0] == expect, response
+        if expect == 201:
+            self.revision = response[1]["revision"]
+        return receipt
+
+    def ticket(self, route):
+        status, response = self.request("GET", route)
+        assert status == 200 and response["revision"] == self.revision, (status, response)
+        return response["plan"]
+
+    def query(self, index):
+        return {"payload": self.payloads[index], "context": {}, "schema_sha256": self.schema.digest,
+                "measurements": {name: values[index] for name, values in self.measured.items()}}
+
+    def predict(self, index, route="hypothesis-forecast"):
+        status, response = self.request("POST", route, self.query(index), reader=(route == "forecast"))
+        assert status == 200, (status, response)
+        return response
+
+    def acquire(self, *, verify_stale=False):
+        while ticket := self.ticket("instrument-plan"):
+            name = ticket["instrument"]
+            readings = self.read_instrument(self.kind, name)
+            values = [readings[row["profile"]] for row in self.rows]
+            receipt = self.record(f"measure-{name}-{self.revision}", "measure",
+                                   instrument=name, values=values, plan_sha256=ticket["plan_sha256"])
+            if verify_stale:
+                response = self.request("POST", "events", {**receipt, "event_id": "expired-measurement",
+                                                          "expected_revision": self.revision})
+                assert response[0] == 409, response
+            self.measured[name] = values
+
+    def observe(self, index):
+        if index not in self.touched:
+            self.record(f"observation-{index}", "observe", point=index, rejected=self.execute(self.payloads[index]))
+            self.touched.add(index)
+
+    def run_plan(self):
+        assert self.predict(0)["status"] == "abstained"
+        assert self.request("POST", "hypothesis-forecast", self.query(0), reader=True)[0] == 401
+        contrasting = 42 if self.kind == 1 else 30
+        for index in (0, 12, 24, 36, 6, contrasting):
+            self.observe(index)
+        self.acquire(verify_stale=True)
+        assert self.measured.keys() == set(self.channels)
+        assert self.predict(0)["status"] == "abstained"
+        for round_number in range(10):
+            ticket = self.ticket("probe")
+            if ticket is None:
+                return
+            index = ticket["point"]
+            assert index not in self.touched
+            assert all(values[index] == values[ticket["anchor"]] for values in self.measured.values())
+            outcome = self.execute(self.payloads[index])
+            receipt = self.record(f"probe-{round_number}", "probe", point=index, rejected=outcome,
+                                   plan_sha256=ticket["plan_sha256"])
+            self.probes.append(receipt)
+            self.touched.add(index)
+            assert self.request("POST", "events", receipt) == (200, {"revision": self.revision, "replayed": True})
+            stale = {**receipt, "event_id": "expired-probe", "expected_revision": self.revision}
+            assert self.request("POST", "events", stale)[0] == 409
+            for other, row in enumerate(self.rows):
+                if (all(row[key] == self.rows[index][key] for key in row if key != "profile")
+                        and sum(values[other] != values[index] for values in self.measured.values()) == 1):
+                    self.observe(other)
+            coverage = {(self.rows[i]["bad"], *(values[i] for values in self.measured.values())) for i in self.touched}
+            if len(coverage) == 8 and self.predict(5)["status"] != "abstained":
+                return
+
+    def holdout(self):
+        unknown = sorted(set(range(len(self.rows))) - self.touched)
+        forecasts = {i: self.predict(i) for i in unknown}
+        structural = {i: self.predict(i, route="forecast") for i in unknown}
+        if self.kind > 1 or not self.independent:
+            assert all(value["status"] == "abstained" for value in forecasts.values()), forecasts
+            return {"abstained": len(unknown), "interventions": len(self.probes)}, forecasts
+
+        assert len(unknown) >= 12 and self.probes, (len(unknown), self.probes)
+        outcomes = [self.execute(self.payloads[i]) for i in unknown]
+        for i, actual in zip(unknown, outcomes, strict=True):
+            value = forecasts[i]
+            assert value["status"] == "tentative" and value["instruments"] == sorted(self.channels), value
+            assert int(value["probability"] >= .5) == actual, (i, value, actual)
+        index = unknown[0]
+        falsified = self.query(index)
+        name = self.channels[0]
+        falsified["measurements"][name] ^= 1
+        assert self.request("POST", "hypothesis-forecast", falsified)[1]["status"] == "abstained"
+        alias = self.query(index)
+        raw = (alias["payload"]["batch"] if self.nesting else alias["payload"]).copy()
+        raw["profile"] = "zone-X"
+        alias["payload"] = {"batch": raw} if self.nesting else raw
+        assert self.request("POST", "hypothesis-forecast", alias)[1]["status"] == "abstained"
+        del self.measured[name]
+        self.record("withdraw-instrument", "unmeasure", instrument=name)
+        assert self.predict(index)["status"] == "abstained"
+        self.acquire()
+        assert self.predict(index) == {**forecasts[index], "revision": self.revision}
+        last = self.probes[-1]
+        self.record("wrong-outcome", "correct", target=last["event_id"], rejected=1 - last["rejected"])
+        assert any(self.predict(i).get("probability") != value["probability"] for i, value in forecasts.items())
+        self.record("restore-outcome", "correct", target=last["event_id"], rejected=last["rejected"])
+        restored = {i: self.predict(i) for i in unknown}
+        assert all(restored[i] == {**forecasts[i], "revision": self.revision} for i in unknown)
+        return {"held": len(unknown), "instruments": sorted(self.channels), "interventions": len(self.probes),
+                "learned": brier([forecasts[i]["probability"] for i in unknown], outcomes),
+                "structural": brier([structural[i].get("probability") for i in unknown], outcomes),
+                "badReadingsAbstain": True, "unapprovedAliasesAbstain": True,
+                "withdrawAndRestore": True}, restored
+
+
+def release(checkpoint, weights):
+    with TemporaryDirectory(prefix="rtm-dual-361-") as temporary:
+        root = Path(temporary)
+        control_db = root / "policy.sqlite3"
+        with closing(sqlite3.connect(control_db)) as db:
+            db.execute("CREATE TABLE settings(kind INTEGER, profile TEXT, gate_a INTEGER, gate_b INTEGER)")
+            db.executemany("INSERT INTO settings VALUES (?, ?, ?, ?)",
+                           [(kind, profile, i // 2, i // 2 if kind == 3 else i % 2)
+                            for kind in range(len(MODES)) for i, profile in enumerate(PROFILES)])
+            db.commit()
+        with openapi_tool(control_db) as http, mcp_tool(control_db) as mcp:
+            cases = {f"{protocol}-{mode}": (tool, declaration(f"{protocol}-{mode}", tool, kind))
+                     for protocol, tool in (("http", http), ("mcp", mcp)) for kind, mode in enumerate(MODES)}
+            cases["same-source"] = (http, declaration("same-source", http, 0))
+            manifest = root / "scopes.json"
+            manifest.write_text(json.dumps({"scopes": [case[0] for _, case in cases.values()]}))
+            viewer, executor = secrets.token_hex(32), secrets.token_hex(32)
+            for name, value in (("viewer", viewer), ("executor", executor)):
+                key = root / name
+                key.write_text(value)
+                key.chmod(0o600)
+            database, backup = root / "active.sqlite3", root / "backup.sqlite3"
+            common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest))
+            saved, arms = {}, {}
+            with serve(root, common, database, viewer, executor, startup_timeout=150) as (process, reads, writes):
+                for name, (tool, case) in cases.items():
+                    arm = ScopeTrial(reads, writes, tool, case, independent=name != "same-source")
+                    arm.run_plan()
+                    report, predictions = arm.holdout()
+                    arms[name] = arm
+                    saved[name] = (report, predictions)
+                assert arms["http-exclusive"].request("POST", "hypothesis-forecast", arms["http-exclusive"].query(6),
+                                                      alias="mcp-exclusive")[0] == 409
+                run([sys.executable, "-m", "rtm_service", "backup", "--db", str(database), "--output", str(backup)],
+                    check=True, timeout=25, capture_output=True)
+                process.kill()
+                assert process.wait(timeout=20) < 0
+            deltas = {}
+            for mode in MODES[:2]:
+                a, b = (saved[f"{protocol}-{mode}"][1] for protocol in ("http", "mcp"))
+                shared = a.keys() & b.keys()
+                assert len(shared) >= 12
+                deltas[mode] = max(abs(a[i]["probability"] - b[i]["probability"]) for i in shared)
+                assert deltas[mode] <= .0001
+            audits = {}
+            for label, source in (("active", database), ("backup", backup)):
+                command = [sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(source)]
+                audits[label] = json.loads(run(command, check=True, capture_output=True, text=True, timeout=60).stdout)
+                assert audits[label] == {name: arm.revision for name, arm in arms.items()}
+                with serve(root, common, source, viewer, executor, startup_timeout=150) as (_, _, writes):
+                    for name, (_, expected) in saved.items():
+                        for index, value in expected.items():
+                            assert writes.request("POST", f"{API}/{name}/hypothesis-forecast",
+                                                  arms[name].query(index)) == (200, value)
+    return {"scopes": {name: report for name, (report, _) in saved.items()}, "protocolDelta": deltas,
+            "audit": audits, "killRecoveryExact": True, "backupRecoveryExact": True, "approvedCustomerCases": 0}
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--stdio"]:
+        serve_mcp(Path(sys.argv[2]))
+    else:
+        parser = argparse.ArgumentParser()
+        parser.add_argument("--checkpoint", type=Path, required=True)
+        parser.add_argument("--weights", type=Path, required=True)
+        args = parser.parse_args()
+        started = monotonic()
+        print(json.dumps({"run": 361, **release(args.checkpoint, args.weights), "seconds": monotonic() - started}, indent=2))

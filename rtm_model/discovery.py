@@ -68,6 +68,17 @@ class Compound:
 
 
 @dataclass(frozen=True)
+class GuardedTruthTable:
+    guard: tuple[str, ...]
+    contexts: tuple[tuple[str, ...], tuple[str, ...]]
+    mask: int
+
+    def holds(self, row):
+        first, second = (row[context] for context in self.contexts)
+        return row[self.guard] == 1 and bool(self.mask & (1 << (2 * first + second)))
+
+
+@dataclass(frozen=True)
 class Check:
     basis: int
     anchor: int
@@ -90,7 +101,8 @@ class Evidence:
 class Discovery:
     """One finite, authorized experiment grid. The supported grammar is numeric comparison."""
 
-    def __init__(self, points, *, relational=True, compound=False, read_only=(), bounded_forecast=False):
+    def __init__(self, points, *, relational=True, compound=False, read_only=(), bounded_forecast=False,
+                 guarded_rules=()):
         points = tuple(dict(point) for point in points)
         if not 1 <= len(points) <= 128:
             raise ValueError("Expected at most 128 approved points.")
@@ -125,6 +137,12 @@ class Discovery:
                     self._add(Condition(left, "=", right), points)
         if compound:
             self._compose()
+        self._guarded_rules = []
+        for rule in guarded_rules:
+            mask = sum(1 << i for i, point in enumerate(points) if rule.holds(point))
+            self._hypotheses.setdefault(mask, []).append(rule)
+            if bounded_forecast:
+                self._guarded_rules.append((mask, rule))
         self._events = {}
         self._epoch = object()
         self.revision = 0
@@ -248,6 +266,9 @@ class Discovery:
         if self._forecast_compound:
             candidates = chain(atoms, (apply(first, second) for first, second in combinations(atoms, 2)
                                       for apply in CONNECTIVES.values()))
+        if self._guarded_rules:
+            candidates = chain(candidates, (mask | query if rule.holds(point) else mask
+                                            for mask, rule in self._guarded_rules))
         agreed = None
         for mask in candidates:
             if mask & positive != positive or mask & negative:

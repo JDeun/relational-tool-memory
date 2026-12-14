@@ -20,7 +20,7 @@ from rtm_model.schema_http import schema_app
 from rtm_model.schema_journal import SchemaJournal
 from rtm_model.schema_manifest import instrument_catalog
 from rtm_model.schema_memory import SchemaRTM
-from rtm_model.schema_relation import RelationProjection, request_identity, select_relation_instrument, supported_relation
+from rtm_model.schema_relation import RelationProjection, request_identity, select_relation_instruments, supported_relation
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.__main__ import open_schema_journal
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode
@@ -150,10 +150,13 @@ class LearnedInstrumentSelection(TestCase):
         coupled = ({}, {first: 1, second: 1}, 1, "intervention", "trusted-b")
         competitor = ({}, {first: 0, second: 1}, 1, "intervention", "trusted-c")
         candidates = {first, second}
-        self.assertEqual(select_relation_instrument([zero, orthogonal], candidates), first)
-        self.assertIsNone(select_relation_instrument([zero, coupled], candidates))
-        self.assertIsNone(select_relation_instrument([zero, orthogonal, competitor], candidates))
-        self.assertIsNone(select_relation_instrument([zero, orthogonal], candidates | {("instrument", "unmeasured")}))
+        self.assertEqual(select_relation_instruments([zero, orthogonal], candidates, 1), (first,))
+        self.assertIsNone(select_relation_instruments([zero, coupled], candidates, 1))
+        self.assertIsNone(select_relation_instruments([zero, orthogonal, competitor], candidates, 1))
+        self.assertIsNone(select_relation_instruments([zero, orthogonal], candidates | {("instrument", "unmeasured")}, 1))
+        self.assertIsNone(select_relation_instruments([zero, orthogonal], candidates, 2))
+        self.assertIsNone(select_relation_instruments([zero, coupled, competitor], candidates, 2))
+        self.assertEqual(select_relation_instruments([competitor, zero, orthogonal], candidates, 2), (first, second))
 
     def test_dynamic_projection_checks_other_channels_after_first_resolution(self):
         schema = ToolSchema({"type": "object"})
@@ -177,6 +180,33 @@ class LearnedInstrumentSelection(TestCase):
         restored = memory.replay(memory.snapshot())
         restored.unmeasure("two")
         self.assertEqual(restored.measurement_candidates(), (("two", "theme"),))
+
+    def test_dual_projection_replays_input_gated_conjunction_without_widening_legacy_rules(self):
+        schema = ToolSchema({"type": "object"})
+        payloads = [{"profile": profile, "kind": 0, "bad": bad, "batch": variant}
+                    for profile in ("a0", "a1", "a2", "a3") for bad in range(2) for variant in (0, 2)]
+        points = [schema.measure(row, context={}) for row in payloads]
+        measurements = {"one": [int(row["profile"][1]) // 2 for row in payloads],
+                        "two": [int(row["profile"][1]) % 2 for row in payloads]}
+        projection = RelationProjection.load({"capability": ["value", "request", "kind"],
+                                              "input": ["value", "request", "bad"],
+                                              "contexts": [["instrument", "*"], ["instrument", "*"]]})
+        settings = {"instrumentation": {"purpose": "check", "channels": {"one": "limit", "two": "mode"}},
+                    "compound": True, "bounded_forecast": True}
+        memory = SchemaRTM(FakeReader(), schema.digest, points, relation_projection=projection,
+                           hypothesis_prior={"one-context": .25, "conjunction": .50, "exclusive": .25},
+                           request_identities=[request_identity(payload, {}) for payload in payloads], **settings)
+        legacy = SchemaRTM(FakeReader(), schema.digest, points, **settings)
+        evidence = [[f"sample-{index}", {"point": index, "kind": "intervention" if index == 14 else "observation",
+                                       "rejected": row["bad"] & measurements["one"][index] & measurements["two"][index]}]
+                    for index, row in enumerate(payloads)]
+        restored = memory.fresh_projection(evidence, measurements=measurements)
+        self.assertTrue(restored.has_hypotheses())
+        self.assertFalse(legacy.fresh_projection(evidence, measurements=measurements).has_hypotheses())
+        unseen = schema.measure({**payloads[14], "batch": 1}, context={})
+        self.assertEqual(restored.forecast_measurement(unseen, {"one": 1, "two": 1})[1], .9)
+        self.assertEqual(restored.forecast_measurement(unseen, {"one": 1, "two": 0})[1], .1)
+
 
 class DecimalInstrumentRecovery(TestCase):
     def test_only_unit_matched_instrument_can_resolve_contradictory_decimal_rows(self):

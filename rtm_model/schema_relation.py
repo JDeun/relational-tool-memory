@@ -7,6 +7,7 @@ from itertools import combinations
 from rtm_service.decimal_json import canonical_decimal_json
 from rtm_service.ledger import canonical
 
+from .discovery import GuardedTruthTable
 from .memory import CAPABILITIES
 
 
@@ -34,13 +35,18 @@ class RelationProjection:
                for key in fields):
             raise ValueError("Expected relation measurement paths.")
         keys = tuple(tuple(key) for key in fields)
-        if len(set(keys)) != 4:
-            raise ValueError("Relation measurement paths must be distinct.")
+        concrete = [key for key in keys if key != AUTOMATIC_INSTRUMENT]
+        if AUTOMATIC_INSTRUMENT in keys[:2] or len(set(concrete)) != len(concrete):
+            raise ValueError("Relation measurement paths must be distinct, except for the two automatic contexts.")
         return cls(keys[0], keys[1], keys[2:])
 
     @property
     def automatic(self):
-        return AUTOMATIC_INSTRUMENT in self.contexts
+        return bool(self.automatic_count)
+
+    @property
+    def automatic_count(self):
+        return self.contexts.count(AUTOMATIC_INSTRUMENT)
 
     @property
     def digest(self):
@@ -50,8 +56,8 @@ class RelationProjection:
     def validate(self, points, instruments):
         measured = set(instruments)
         if self.automatic:
-            if not any(key[0] == "instrument" for key in measured) or measured.intersection(self.contexts):
-                raise ValueError("An automatic context needs binary instrument candidates and one fixed request context.")
+            if sum(key[0] == "instrument" for key in measured) < self.automatic_count or measured.intersection(self.contexts):
+                raise ValueError("Automatic contexts require enough binary instrument candidates and no fixed instrument context.")
         elif not measured.intersection(self.contexts):
             raise ValueError("At least one relation context must be a registered instrument.")
         if self.capability in measured or self.input_state in measured:
@@ -62,21 +68,32 @@ class RelationProjection:
         if any(self.descriptor({**point, **placeholder}) is None for point in points):
             raise ValueError("Relation paths must measure valid capability and binary fields at every approved point.")
 
-    def descriptor(self, fields, instrument=None):
+    def descriptor(self, fields, instruments=()):
         capability = fields.get(self.capability)
-        bits = tuple(fields.get(instrument if instrument is not None and key == AUTOMATIC_INSTRUMENT else key)
-                     for key in (*self.contexts, self.input_state))
+        resolved = iter(instruments)
+        contexts = tuple(next(resolved, key) if key == AUTOMATIC_INSTRUMENT else key for key in self.contexts)
+        bits = tuple(fields.get(key) for key in (*contexts, self.input_state))
         if (type(capability) is not int or not 0 <= capability < CAPABILITIES
                 or any(type(bit) is not int or bit not in (0, 1) for bit in bits)):
             return None
         return (*(int(index == capability) for index in range(CAPABILITIES)), *bits)
 
+    def guarded_rules(self, points, fields):
+        if self.automatic_count == 2:
+            for pair in combinations(sorted(binary_instruments(points, fields)), 2):
+                for mask in range(1, 16):
+                    yield GuardedTruthTable(self.input_state, pair, mask)
 
-def select_relation_instrument(rows, fields):
+
+def binary_instruments(points, fields):
+    return {field for field in fields if field[0] == "instrument"
+            and all(point[field] in (0, 1) for point in points)}
+
+
+def select_relation_instruments(rows, fields, count):
     if not rows or any(measured.keys() != fields for _, measured, _, _, _ in rows):
         return None
-    binary = {field for field in fields if field[0] == "instrument"
-              and all(measured[field] in (0, 1) for _, measured, _, _, _ in rows)}
+    binary = binary_instruments(tuple(measured for _, measured, _, _, _ in rows), fields)
     candidates = set()
     for first, second in combinations(rows, 2):
         left, measured, outcome, kind, source = first
@@ -87,9 +104,9 @@ def select_relation_instrument(rows, fields):
         changed = {field for field in fields if measured[field] != compared[field]}
         if len(changed) == 1:
             candidates.update(changed & binary)
-        if len(candidates) > 1:
+        if len(candidates) > count:
             return None
-    return next(iter(candidates), None)
+    return tuple(sorted(candidates)) if len(candidates) == count else None
 
 
 def supported_relation(rows, descriptor):
