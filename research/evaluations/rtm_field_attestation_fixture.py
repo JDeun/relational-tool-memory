@@ -10,8 +10,8 @@ import subprocess
 
 from rtm_field_attestation import COHORT_SCHEMA, SCHEMA, admit
 from rtm_field_cohort import SCHEMA as REGISTER_SCHEMA
-from rtm_field_readiness import (COMPARISON, FALLBACK_COMPARISON, PAIRED_STAMP, STAMP, VERSIONED_COMPARISON,
-                                 evaluate, sample_from)
+from rtm_field_readiness import (COMPARISON, DISPATCH_COMPARISON, FALLBACK_COMPARISON, PAIRED_STAMP, STAMP,
+                                 VERSIONED_COMPARISON, VERSIONED_COMPARISONS, evaluate, sample_from)
 from rtm_field_readiness_fixture import POLICY, fixture
 from rtm_field_trace_join import pseudonym
 
@@ -61,7 +61,7 @@ def paired_review(now, comparison=COMPARISON):
                "reference_sha256": "c"*64, "comparison": comparison}
     registered, pairs = [], []
     cases = fixture()
-    if comparison == VERSIONED_COMPARISON:
+    if comparison in VERSIONED_COMPARISONS:
         cases += cases[:2]
     for index, sample in enumerate(cases):
         scope, event = f"scope-{index % 2}", digest(f"pair-{index}".encode())
@@ -69,10 +69,12 @@ def paired_review(now, comparison=COMPARISON):
         pairs.append({**sample, "event": pseudonym(key, binding["capture"], "event", scope, event),
                       "scope": pseudonym(key, binding["capture"], "scope", scope), "reference_probability": None,
                       "pair": {"candidate_status": "tentative", "reference_status": "abstained", "revision": 7}})
-        if comparison == VERSIONED_COMPARISON:
+        if comparison in VERSIONED_COMPARISONS:
             version = digest(f"version-{index}".encode())
             execution = {"status": "completed", "policy_version": version, "reported_version": version,
                          "reported_at": sample["outcome_at"]}
+            if comparison == DISPATCH_COMPARISON:
+                execution["dispatch_at"] = sample["prediction_at"]
             if index >= 24:
                 execution["status"] = "policy_changed" if index == 24 else "unverified"
                 execution["reported_version"] = ("a" * 64) if index == 24 else None
@@ -124,7 +126,7 @@ def paired_review(now, comparison=COMPARISON):
     else:
         raise AssertionError("Fallback accepted an overwritten structural forecast.")
     report = {"labeled": capture["labeled"], "signedCohortVerified": valid["cohortVerified"], "rejected": list(negative)}
-    if comparison == VERSIONED_COMPARISON:
+    if comparison in VERSIONED_COMPARISONS:
         evidence = evaluate(BytesIO(traces), POLICY)
         assert evidence["executionResponses"] == {"completed": 24, "policy_changed": 1, "unverified": 1}
         assert evidence["rates"]["errors"] == 1 / 26
@@ -136,6 +138,14 @@ def paired_review(now, comparison=COMPARISON):
         else:
             raise AssertionError("A labeled policy-version mismatch was accepted.")
         report["executions"] = evidence["executionResponses"]
+    if comparison == DISPATCH_COMPARISON:
+        altered = {**pairs[0], "execution": {**pairs[0]["execution"], "dispatch_at": None}}
+        try:
+            sample_from(altered, comparison=comparison)
+        except ValueError:
+            report["missingDispatchRejected"] = True
+        else:
+            raise AssertionError("An outcome without a dispatch grant was accepted.")
     return report
 
 
@@ -192,7 +202,8 @@ def main():
     print(json.dumps({"run": 275, "decision": "keep", "verified_independent_receipts": valid["signedReviewVerified"],
                       "healthy_fixture_passed_metrics": valid["passedMetricGates"], "approved_customer_cases": 0,
                       "signed_bad_metrics_rejected": not poor["passedAttestedFieldGate"], "rejected_cases": list(failures),
-                      "pairedComparison": paired_review(now), "versionedComparison": paired_review(now, VERSIONED_COMPARISON)},
+                      "pairedComparison": paired_review(now), "versionedComparison": paired_review(now, VERSIONED_COMPARISON),
+                      "dispatchComparison": paired_review(now, DISPATCH_COMPARISON)},
                      indent=2))
 
 

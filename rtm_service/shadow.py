@@ -24,7 +24,9 @@ PAIRED_TRACE_SCHEMA = "rtm/paired-field-traces/2"
 HYPOTHESIS_COMPARISON = "hypothesis-vs-structural/1"
 FALLBACK_COMPARISON = "structural-with-hypothesis-on-abstention/1"
 VERSIONED_COMPARISON = "policy-version-fallback/1"
-FALLBACK_COMPARISONS = (FALLBACK_COMPARISON, VERSIONED_COMPARISON)
+DISPATCH_COMPARISON = "policy-version-dispatch/1"
+VERSIONED_COMPARISONS = (VERSIONED_COMPARISON, DISPATCH_COMPARISON)
+FALLBACK_COMPARISONS = (FALLBACK_COMPARISON, *VERSIONED_COMPARISONS)
 COMPARISONS = (HYPOTHESIS_COMPARISON, *FALLBACK_COMPARISONS)
 SHA256 = re.compile(r"[0-9a-f]{64}")
 SHA1 = re.compile(r"[0-9a-f]{40}")
@@ -59,8 +61,9 @@ class ShadowCapture:
         shape(metadata, (*public, "scopes", "timeout_ms"))
         self.comparison = metadata.get("comparison")
         require("comparison" not in metadata or self.comparison in COMPARISONS, "Unknown shadow comparison.")
-        self.versioned = self.comparison == VERSIONED_COMPARISON
-        storage_version = 3 if self.versioned else 2 if self.comparison else 1
+        self.versioned = self.comparison in VERSIONED_COMPARISONS
+        self.dispatch_required = self.comparison == DISPATCH_COMPARISON
+        storage_version = 4 if self.dispatch_required else 3 if self.versioned else 2 if self.comparison else 1
         require(hex_value(metadata["capture"]) and hex_value(metadata["reference_sha256"])
                 and hex_value(metadata["release_commit"], SHA1), "Invalid capture, reference, or release digest.")
         require(metadata["source_kind"] in SOURCES, "Invalid shadow traffic source.")
@@ -96,6 +99,8 @@ class ShadowCapture:
                     db.execute("ALTER TABLE attempts ADD COLUMN reported_policy TEXT")
                     db.execute("ALTER TABLE attempts ADD COLUMN execution_status TEXT DEFAULT 'pending'")
                     db.execute("ALTER TABLE attempts ADD COLUMN execution_at TEXT")
+                if self.dispatch_required:
+                    db.execute("ALTER TABLE attempts ADD COLUMN dispatch_at TEXT")
                 db.execute("INSERT INTO binding VALUES (?, ?)", (canonical(self.metadata), binding))
                 db.execute(f"PRAGMA application_id={APP_ID}")
                 db.execute(f"PRAGMA user_version={storage_version}")
@@ -223,6 +228,28 @@ class ShadowCapture:
             db.execute("UPDATE attempts SET outcome=?, outcome_at=? WHERE event=?", (label, seen, event))
         return True
 
+    def grant_dispatch(self, scope, body):
+        if not self.dispatch_required:
+            raise ServiceError(404, "shadow_dispatch_unavailable", "This capture does not issue execution grants.")
+        shape(body, ("event", "policy_version"))
+        event = self.event_key(scope, body["event"])
+        require(valid_version(body["policy_version"]), "Expected an opaque tool policy version.")
+        version = self.digest("tool-policy/1", event, body["policy_version"])
+        with sqlite_connection(self.path, write=True) as db:
+            row = self._row(db, event)
+            if row is None:
+                raise ServiceError(404, "shadow_attempt_missing", "This event has no recorded forecast attempt.")
+            current = stamp(now_utc())
+            row = self._expired(db, event, row, current)
+            if row["expected_policy"] != version:
+                raise ServiceError(409, "shadow_policy_version_conflict", "This execution grant requires the forecast policy version.")
+            if row["dispatch_at"] is not None or row["execution_at"] is not None:
+                return False
+            if row["status"] not in ("predicted", "abstained") or current < row["prediction_at"]:
+                raise ServiceError(409, "shadow_dispatch_order", "An execution grant requires a committed forecast decision.")
+            db.execute("UPDATE attempts SET dispatch_at=? WHERE event=?", (current, event))
+            return True
+
     def _versioned_outcome(self, scope, body):
         require(isinstance(body, dict), "Expected a tool execution report.")
         status = body.get("status")
@@ -252,6 +279,10 @@ class ShadowCapture:
                 return False
             if row["status"] == "pending" or not row["prediction_at"] < seen <= current:
                 raise ServiceError(409, "shadow_outcome_order", "An execution report must follow the committed prediction.")
+            if self.dispatch_required:
+                dispatched = row["dispatch_at"]
+                if (dispatched is None and status != "unverified") or (dispatched is not None and seen <= dispatched):
+                    raise ServiceError(409, "shadow_dispatch_order", "A confirmed execution report must follow its execution grant.")
             if status != "unverified" and (reported == row["expected_policy"]) != (status == "completed"):
                 raise ServiceError(409, "shadow_policy_version_conflict", "The execution version disagrees with the forecast.")
             db.execute("""UPDATE attempts SET execution_status=?, reported_policy=?, execution_at=?, outcome=?, outcome_at=?
@@ -284,7 +315,7 @@ def identity(db):
 
 def require_capture(db):
     app_id, version = identity(db)
-    if app_id != APP_ID or version not in (1, 2, 3):
+    if app_id != APP_ID or version not in (1, 2, 3, 4):
         raise RuntimeError("Expected an RTM shadow capture database.")
     return version
 
@@ -297,11 +328,14 @@ def export(path, output):
         version = require_capture(db)
         metadata = json.loads(db.execute("SELECT metadata FROM binding").fetchone()[0])
         paired = version >= 2
-        versioned = version == 3
+        versioned = version >= 3
+        dispatch = version == 4
         if paired != ("comparison" in metadata) or (paired and metadata["comparison"] not in COMPARISONS):
             raise RuntimeError("Expected a consistent comparison binding.")
-        if versioned != (metadata.get("comparison") == VERSIONED_COMPARISON):
+        if versioned != (metadata.get("comparison") in VERSIONED_COMPARISONS):
             raise RuntimeError("Expected a consistent policy-version binding.")
+        if dispatch != (metadata.get("comparison") == DISPATCH_COMPARISON):
+            raise RuntimeError("Expected a consistent execution-grant binding.")
         current = stamp(now_utc())
         counts = db.execute("""SELECT count(*), count(outcome), count(CASE WHEN status='pending' AND deadline>? THEN 1 END)
                               FROM attempts""", (current,)).fetchone()
@@ -336,6 +370,8 @@ def export(path, output):
                     if versioned:
                         record["execution"] = {"status": row["execution_status"], "policy_version": row["expected_policy"],
                                                "reported_version": row["reported_policy"], "reported_at": row["execution_at"]}
+                    if dispatch:
+                        record["execution"]["dispatch_at"] = row["dispatch_at"]
                     emit(record)
                 handle.flush()
                 os.fsync(handle.fileno())

@@ -1,0 +1,52 @@
+{
+  "run": 374,
+  "scopes": {
+    "http": {
+      "completed": 37,
+      "accurateLearnedFills": 10,
+      "conflictsBeforeExecution": 6,
+      "restoredPolicyConflicts": 3,
+      "ambiguousReplyReplayedExactlyOnce": true,
+      "readerDenied": true,
+      "unapprovedScopeDenied": true,
+      "originalRevisionPreserved": 13
+    },
+    "mcp": {
+      "completed": 37,
+      "accurateLearnedFills": 10,
+      "conflictsBeforeExecution": 6,
+      "restoredPolicyConflicts": 3,
+      "ambiguousReplyReplayedExactlyOnce": true,
+      "readerDenied": true,
+      "unapprovedScopeDenied": true,
+      "originalRevisionPreserved": 13
+    }
+  },
+  "approvedCustomerCases": 0,
+  "capture": {
+    "executionResponses": {
+      "completed": 76,
+      "policy_changed": 12
+    },
+    "registered": 88,
+    "labeled": 76,
+    "rates": {
+      "labels": 0.8636363636363636,
+      "forecasts": 1.0,
+      "errors": 0.0
+    },
+    "pooledBrier": {
+      "rtm": 0.00417070027473199,
+      "reference": 0.07653912132479679
+    },
+    "signedVerified": true,
+    "cohortVerified": true,
+    "fieldEligible": false
+  },
+  "durability": {
+    "singleGrantAcrossFourRequests": true,
+    "recoveredAfterServiceKill": 2,
+    "providerOperationsRepeatedOnRecovery": 0
+  },
+  "seconds": 27.094644259661436
+}

@@ -253,6 +253,8 @@ GB10의 OpenAPI·MCP 통제 시험에서 총 74건의 상태 일치 실행과 12
 
 확인된 실행 버전이 예측 버전과 같을 때만 해당 결과를 채점합니다. 충돌·미확인 시도도 전체 등록 목록에 남으며, 미확인은 운영 오류로 집계합니다. 내보내기의 버전 식별자는 시도별 가명 값입니다. 검증기는 두 역할의 서명과 전체 등록 목록을 함께 검사합니다. GB10의 통제 자료 88건에서 같은 버전으로 완료된 74건을 채점하고, 충돌 12건과 미확인 2건을 같은 분모에 보존했습니다. [정책 버전 섀도 기록](../research-history/version-bound-field-evidence-autoresearch.md)
 
+예측과 실제 실행 사이에서 연결이 끊겨도 같은 권한이 재발급되지 않게 하려면 `policy-version-dispatch/1`을 사용합니다. 조건부 도구를 호출하기 전에 실행기 토큰으로 `POST /v2/schema-memories/{scope}/shadow-dispatch`에 `event`와 예측에 포함된 `policy_version`을 제출합니다. HTTP 201과 `granted: true`를 받은 실행기가 그 시도를 실행합니다. 같은 요청으로 `granted: false`를 받거나 응답이 유실되면 공급자의 읽기 전용 시도 조회를 사용합니다. Python의 `recover_versioned`는 조회한 결과에서 시도 ID와 원래 정책 버전을 검증합니다. 이 비교 형식에서는 실행권 발급 이후에 확인된 결과를 받습니다. [권한 발급과 재시작 복구 시험](../research-history/durable-tool-dispatch-autoresearch.md)
+
 ### 채점 형식
 
 이진 도구 예측을 실제 고객 범위에서 평가할 때는 사전에 고정한 운영 정책과 가명 처리한 JSONL을 로컬에서 사용합니다. 첫 줄에 `schema: "rtm/paired-field-traces/1"`, `source_kind`, 정식 40자리 `release_commit`을 기록합니다. 출처는 `fixture`, `public-replay`, `customer-shadow`, `customer-production` 중 하나입니다. 이후 한 줄마다 하나의 실제 시도를 기록합니다.

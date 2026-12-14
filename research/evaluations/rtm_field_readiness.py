@@ -17,7 +17,9 @@ PAIRED_STAMP = "rtm/paired-field-traces/2"
 COMPARISON = "hypothesis-vs-structural/1"
 FALLBACK_COMPARISON = "structural-with-hypothesis-on-abstention/1"
 VERSIONED_COMPARISON = "policy-version-fallback/1"
-FALLBACK_COMPARISONS = (FALLBACK_COMPARISON, VERSIONED_COMPARISON)
+DISPATCH_COMPARISON = "policy-version-dispatch/1"
+VERSIONED_COMPARISONS = (VERSIONED_COMPARISON, DISPATCH_COMPARISON)
+FALLBACK_COMPARISONS = (FALLBACK_COMPARISON, *VERSIONED_COMPARISONS)
 COMPARISONS = (COMPARISON, *FALLBACK_COMPARISONS)
 CAPTURE_FIELDS = ("capture", "release_commit", "source_kind", "reference_sha256", "tracesSha256", "cases", "labeled")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
@@ -95,7 +97,7 @@ def sample_from(sample, *, comparison=None):
               "rtm_probability", "reference_probability", "elapsed_ms")
     if comparison:
         fields = (*fields, "pair")
-    if comparison == VERSIONED_COMPARISON:
+    if comparison in VERSIONED_COMPARISONS:
         fields = (*fields, "execution")
     exact(sample, fields)
     for key in ("event", "scope"):
@@ -133,9 +135,12 @@ def sample_from(sample, *, comparison=None):
     else:
         require(type(outcome) is int and outcome in (0, 1), "Expected a binary outcome.")
         require(started < time_utc(sample["outcome_at"]), "A forecast must precede the measured outcome.")
-    if comparison == VERSIONED_COMPARISON:
+    if comparison in VERSIONED_COMPARISONS:
         execution = sample["execution"]
-        exact(execution, ("status", "policy_version", "reported_version", "reported_at"))
+        execution_fields = ("status", "policy_version", "reported_version", "reported_at")
+        if comparison == DISPATCH_COMPARISON:
+            execution_fields = (*execution_fields, "dispatch_at")
+        exact(execution, execution_fields)
         state, version, reported = execution["status"], execution["policy_version"], execution["reported_version"]
         require(isinstance(version, str) and SHA256.fullmatch(version), "Invalid expected tool policy pseudonym.")
         require(state in ("pending", "completed", "policy_changed", "unverified"), "Unknown execution evidence state.")
@@ -143,6 +148,15 @@ def sample_from(sample, *, comparison=None):
             require(execution["reported_at"] is None, "A pending execution cannot have a reporting time.")
         else:
             require(started < time_utc(execution["reported_at"]), "Execution evidence must follow the forecast.")
+        if comparison == DISPATCH_COMPARISON:
+            dispatched = execution["dispatch_at"]
+            if dispatched is None:
+                require(state in ("pending", "unverified"), "A reported execution is missing its grant.")
+            else:
+                granted_at = time_utc(dispatched)
+                require(status != "error" and started <= granted_at and (
+                    execution["reported_at"] is None or granted_at < time_utc(execution["reported_at"])),
+                    "Execution grant timestamps are inconsistent.")
         if state == "completed":
             require(reported == version and outcome is not None and sample["outcome_at"] == execution["reported_at"],
                     "A completed outcome must match the prediction policy version.")
@@ -251,7 +265,7 @@ def evaluate(handle, policy):
         if comparison:
             pair_counts[sample["pair"]["candidate_status"]] += 1
             reference_counts[sample["pair"]["reference_status"]] += 1
-        if comparison == VERSIONED_COMPARISON:
+        if comparison in VERSIONED_COMPARISONS:
             executions[sample["execution"]["status"]] += 1
         scopes[sample["scope"]].add(sample)
         latencies.append(sample["elapsed_ms"])
@@ -284,7 +298,7 @@ def evaluate(handle, policy):
     if comparison:
         evidence.update(comparison=header["comparison"], candidateResponses=dict(pair_counts),
                         referenceResponses=dict(reference_counts))
-    if comparison == VERSIONED_COMPARISON:
+    if comparison in VERSIONED_COMPARISONS:
         evidence["executionResponses"] = dict(executions)
     if window_gate is not None:
         by_window, summary = window_evidence(windows, window_gate, policy)
