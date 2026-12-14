@@ -4,6 +4,7 @@ from datetime import date, time
 from hashlib import sha256
 import json
 import re
+from unicodedata import category
 
 from .api import unique_fields
 from .ledger import ServiceError
@@ -15,7 +16,9 @@ CONTRACT_NAME = re.compile(r"[A-Za-z][A-Za-z0-9 _-]{0,39}")
 DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 CLOCK = re.compile(r"[0-9]{2}:[0-9]{2}")
 CLAUSE_BREAK = re.compile(r"[.!?。！？;；\n]")
-UNSIGNED_LITERAL = re.compile(r"(?<![A-Za-z0-9_.+:/-])(?<![0-9],)(?:0|[1-9][0-9]{0,15})(?![A-Za-z0-9%％:/-]|[.,][0-9])")
+ASCII_DIGITS = re.compile(r"[0-9]+")
+DECIMAL_MARKS = ".．٫"
+NUMBER_SEPARATORS = DECIMAL_MARKS + ",，٬ \u00a0\u2009\u202f"
 MAX_RECORDS = 6
 MAX_FIELDS = 5
 MAX_SELECTED_FIELDS = 6
@@ -113,10 +116,27 @@ def valid_value(value, kind):
     return kind == "text"
 
 
+def continues_number(text, index, direction):
+    if not 0 <= index < len(text):
+        return False
+    neighbor = text[index]
+    if (neighbor.isnumeric() or (neighbor.isascii() and neighbor.isalpha())
+            or neighbor in "_%％٪‰‱:/"):
+        return True
+    if category(neighbor) in ("Pd", "Sm", "Sc", "Cf") and not (direction == -1 and neighbor in "=＝"):
+        return True
+    if direction == -1 and neighbor in DECIMAL_MARKS:
+        return True
+    farther = index + direction
+    return neighbor in NUMBER_SEPARATORS and 0 <= farther < len(text) and text[farther].isnumeric()
+
+
 def owned_integer(text, record):
     """Read one number from a clause with explicit record-to-value attribution."""
     matches = []
-    numbers = list(UNSIGNED_LITERAL.finditer(text))
+    numbers = [number for number in ASCII_DIGITS.finditer(text)
+               if len(number[0]) <= 16 and (number[0] == "0" or not number[0].startswith("0"))
+               and not continues_number(text, number.start()-1, -1) and not continues_number(text, number.end(), 1)]
     boundaries = [0, *(break_at.end() for break_at in CLAUSE_BREAK.finditer(text)), len(text)]
     for start, end in zip(boundaries, boundaries[1:]):
         labels = list(IDENTIFIERS.finditer(text, start, end))
