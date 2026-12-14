@@ -133,6 +133,10 @@ class Discovery:
             self._events[identity] = new
             self.revision += 1
 
+    def retract(self, identity):
+        del self._events[identity]
+        self.revision += 1
+
     def survivors(self):
         positive = negative = 0
         for row in self._events.values():

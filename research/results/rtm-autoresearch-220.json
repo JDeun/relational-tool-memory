@@ -1,0 +1,45 @@
+{
+  "run": 220,
+  "seconds": 24.620200792327523,
+  "weightsSha256": "132e4b65b4514ebb487a29b5b7728c34c8da636e04c8388b0014cb55ba34e8bc",
+  "trafficSource": "local read-only fixtures and generated concurrent client requests",
+  "reports": {
+    "openapi": {
+      "brier": 0.005496161861042862,
+      "covered": 15,
+      "queries": 15,
+      "coldBatchMs": 3802.60662548244,
+      "usedRealTools": true,
+      "changedSchemaRejected": true,
+      "reads": 960,
+      "writers": 1,
+      "corrections": 12,
+      "concurrentReaders": 4,
+      "revisionMismatches": 0,
+      "restoredExactly": true,
+      "warmP50Ms": 0.006084330379962921,
+      "warmP95Ms": 0.1627076417207718,
+      "warmReadsPerSecond": 78232.42485782127
+    },
+    "mcp": {
+      "brier": 0.005309316127967867,
+      "covered": 15,
+      "queries": 15,
+      "coldBatchMs": 3848.911875858903,
+      "usedRealTools": true,
+      "changedSchemaRejected": true,
+      "reads": 960,
+      "writers": 1,
+      "corrections": 12,
+      "concurrentReaders": 4,
+      "revisionMismatches": 0,
+      "restoredExactly": true,
+      "warmP50Ms": 0.005749985575675964,
+      "warmP95Ms": 0.1399591565132141,
+      "warmReadsPerSecond": 87636.89339300532
+    }
+  },
+  "decision": "keep",
+  "source": "65efd05f456530db47437bf4cd19b1cd3d89fd76",
+  "device": "darwin-arm64-cpu"
+}

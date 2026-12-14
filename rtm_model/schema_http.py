@@ -1,6 +1,7 @@
 """Authenticated HTTP entry point for pre-registered read-only schema forecasts."""
 
 from collections import Counter
+from contextlib import asynccontextmanager
 from threading import Lock
 
 from jsonschema import ValidationError
@@ -14,7 +15,7 @@ from rtm_service.ledger import ServiceError
 from rtm_service.memory import identifier, shape, require
 
 
-def schema_app(cases, token):
+def schema_app(cases, token, *, prewarm=True):
     cases = dict(cases)
     for name, (schema, memory) in cases.items():
         identifier(name)
@@ -47,6 +48,13 @@ def schema_app(cases, token):
     async def error(_, exception):
         return failure(exception)
 
+    @asynccontextmanager
+    async def ready(_app):
+        if prewarm:
+            for _, memory in cases.values():
+                await run_in_threadpool(memory.prewarm)
+        yield
+
     app = Starlette(routes=[Route("/v2/schema-memories/{scope}/forecast", forecast, methods=["POST"])],
-                    exception_handlers={ServiceError: error})
+                    exception_handlers={ServiceError: error}, lifespan=ready)
     return Access(app, token, Counter(), Lock())

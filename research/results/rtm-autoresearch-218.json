@@ -1,0 +1,477 @@
+{
+  "run": 218,
+  "seconds": 0.18824858404695988,
+  "worlds": 24,
+  "holdoutCalls": 1056,
+  "verified": 24,
+  "brier": {
+    "singleField": 0.25,
+    "comparisons": 0.0
+  },
+  "exactCorrection": true,
+  "unresolvedIfUnmeasured": [
+    true,
+    true
+  ],
+  "worldResults": [
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    },
+    {
+      "verifiedNewCondition": true,
+      "holdout": [
+        {
+          "brier": 0.25,
+          "covered": 44,
+          "queries": 44
+        },
+        {
+          "brier": 0,
+          "covered": 44,
+          "queries": 44
+        }
+      ],
+      "probes": [
+        0,
+        1
+      ]
+    }
+  ],
+  "decision": "keep",
+  "source": "2a43b9ff611ca994f5cefd850195df2b3ddd0741",
+  "device": "darwin-arm64-cpu"
+}

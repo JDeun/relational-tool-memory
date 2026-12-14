@@ -50,6 +50,16 @@ class SchemaRTM(nn.Module):
             self._discovery.correct(identity, rejected)
             self._publish()
 
+    def retract(self, identity):
+        with self._lock:
+            self._discovery.retract(identity)
+            self._publish()
+
+    def prewarm(self):
+        with self._lock:
+            if self._decoder_scores is None:
+                self._decoder_scores = self.reader.decode_schema_outcomes()
+
     def snapshot(self):
         with self._lock:
             return {"schema": "rtm/discovered-scope/1", "scope": self.reader.scope, "schema_sha256": self.schema_digest,
@@ -82,7 +92,7 @@ class SchemaRTM(nn.Module):
         with self._lock:
             selected = [int(self.agreements[i]) if type(i) is int and 0 <= i < len(self.agreements) else -1 for i in points]
             if self._decoder_scores is None and any(value >= 0 for value in selected):
-                self._decoder_scores = self.reader.decode_schema_outcomes()
+                self.prewarm()
             return self._discovery.revision, [None if value < 0 else self._decoder_scores[value] for value in selected]
 
     def forecast_measurement(self, point):

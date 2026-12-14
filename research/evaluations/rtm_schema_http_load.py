@@ -28,16 +28,16 @@ PATH = "/v2/schema-memories/bundle/forecast"
 
 
 @contextmanager
-def live(schema, memory):
+def live_cases(cases, *, prewarm):
     token = secrets.token_hex(32)
-    app = schema_app({"bundle": (schema, memory)}, token.encode())
+    app = schema_app(cases, token.encode(), prewarm=prewarm)
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
-        server = uvicorn.Server(uvicorn.Config(app, log_level="warning", access_log=False, lifespan="off", ws="none"))
+        server = uvicorn.Server(uvicorn.Config(app, log_level="warning", access_log=False, lifespan="on", ws="none"))
         worker = Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
         worker.start()
         try:
-            deadline = monotonic() + 10
+            deadline = monotonic() + 30
             while not server.started and worker.is_alive() and monotonic() < deadline:
                 sleep(0.02)
             assert server.started
@@ -45,6 +45,10 @@ def live(schema, memory):
         finally:
             server.should_exit = True
             worker.join(timeout=10)
+
+
+def live(schema, memory):
+    return live_cases({"bundle": (schema, memory)}, prewarm=False)
 
 
 def request(schema, point):

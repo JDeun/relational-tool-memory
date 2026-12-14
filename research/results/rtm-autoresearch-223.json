@@ -1,0 +1,87 @@
+{
+  "run": 223,
+  "seconds": 25.901645459234715,
+  "evidenceSha256": "6628953addea321ec5e5110ddfbaa47b2d0149a3ba52de5f404fc85813526895",
+  "captured": 7,
+  "heldout": 6,
+  "uniqueCommits": 4,
+  "maeSeconds": {
+    "rtm": 20.957051168440007,
+    "direct": 20.959501557632393,
+    "recent": 54.5
+  },
+  "excludedAtCollection": {
+    "unavailableProbe": 2
+  },
+  "abstentions": [
+    {
+      "job": 151337317307,
+      "reason": "probe_unavailable"
+    }
+  ],
+  "forecasts": [
+    {
+      "run": 49193173107,
+      "job": 151332916364,
+      "head": "b080a6e62755a22bdff1a42ae8bd81e6206af281",
+      "event": "push",
+      "rtm": 595.7516238883086,
+      "direct": 595.7616822429907,
+      "recent": 595.5,
+      "actual": 592
+    },
+    {
+      "run": 49193178372,
+      "job": 151332933449,
+      "head": "b080a6e62755a22bdff1a42ae8bd81e6206af281",
+      "event": "pull_request",
+      "rtm": 621.5320646284595,
+      "direct": 621.5747663551401,
+      "recent": 595.5,
+      "actual": 604
+    },
+    {
+      "run": 49193513672,
+      "job": 151334000328,
+      "head": "16e5950327813f149a1fb5609bddec0b49ad013d",
+      "event": "push",
+      "rtm": 604.713619580643,
+      "direct": 604.7242990654206,
+      "recent": 595.5,
+      "actual": 597
+    },
+    {
+      "run": 49193518254,
+      "job": 151334014642,
+      "head": "16e5950327813f149a1fb5609bddec0b49ad013d",
+      "event": "pull_request",
+      "rtm": 716.8225869699177,
+      "direct": 716.8644859813085,
+      "recent": 595.5,
+      "actual": 766
+    },
+    {
+      "run": 49194545560,
+      "job": 151337301158,
+      "head": "8f2fba10c51b082d65f0326027b79e3c4d29415d",
+      "event": "push",
+      "rtm": 609.6686796950354,
+      "direct": 609.6869158878505,
+      "recent": 595.5,
+      "actual": 607
+    },
+    {
+      "run": 49195026782,
+      "job": 151338825961,
+      "head": "6ae4f60f39d4bb35804adfcd022972205c14c245",
+      "event": "push",
+      "rtm": 682.1010938118887,
+      "direct": 682.1261682242991,
+      "recent": 595.5,
+      "actual": 727
+    }
+  ],
+  "decision": "discard",
+  "source": "b3e7f94e1bae291ada70cf38fa25978e699d0036",
+  "device": "darwin-arm64-cpu"
+}

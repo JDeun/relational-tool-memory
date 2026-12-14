@@ -6,6 +6,7 @@ import json
 from urllib.parse import unquote
 
 from jsonschema import Draft202012Validator
+from referencing import Registry
 
 from .discovery import measurements
 
@@ -37,7 +38,7 @@ class ToolSchema:
         self.document = deepcopy(schema)
         local_references(self.document)
         Draft202012Validator.check_schema(self.document)
-        self.validator = Draft202012Validator(self.document)
+        self.validator = Draft202012Validator(self.document, registry=Registry())
         encoded = json.dumps(self.document, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
         self.digest = sha256(encoded.encode()).hexdigest()
 

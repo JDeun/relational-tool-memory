@@ -1,0 +1,67 @@
+{
+  "run": 219,
+  "seconds": 2.109044875949621,
+  "reports": {
+    "openapi": {
+      "brier": 0,
+      "covered": 44,
+      "queries": 44,
+      "interventions": 1,
+      "schemaSha256": "c6d9523064cb6e53e4132c38c976eb9df30f68aa9eac72e0579ee29613dc574c",
+      "protocolVersion": null,
+      "verifiedConditions": [
+        {
+          "left": [
+            "value",
+            "request",
+            "batch",
+            "schedule",
+            "limit"
+          ],
+          "operator": "<",
+          "right": [
+            "length",
+            "request",
+            "batch",
+            "segments"
+          ],
+          "negated": false
+        }
+      ],
+      "closedTransportProducedNoEvidence": true
+    },
+    "mcp": {
+      "brier": 0,
+      "covered": 44,
+      "queries": 44,
+      "interventions": 1,
+      "schemaSha256": "f80ade4dd1803bf9e144dadc13ad08f05e719773ac85a9c81f7231b961ddd7f7",
+      "protocolVersion": "2026-07-28",
+      "verifiedConditions": [
+        {
+          "left": [
+            "length",
+            "request",
+            "parcel",
+            "pieces"
+          ],
+          "operator": "<",
+          "right": [
+            "value",
+            "request",
+            "parcel",
+            "tier",
+            "ceiling"
+          ],
+          "negated": true
+        }
+      ],
+      "closedTransportProducedNoEvidence": true
+    }
+  },
+  "remoteRefRejected": true,
+  "invalidToolResponseIgnored": true,
+  "decision": "keep",
+  "source": "65efd05f456530db47437bf4cd19b1cd3d89fd76",
+  "device": "darwin-arm64-cpu"
+}
