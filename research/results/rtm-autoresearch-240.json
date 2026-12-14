@@ -1,0 +1,99 @@
+{
+  "run": 240,
+  "seconds": 87.3201974593103,
+  "decision": "keep",
+  "relevantSelections": 8,
+  "fixedFirstSelections": 2,
+  "scopesWithRealInterventions": 8,
+  "withheldCalls": 136,
+  "brier": {
+    "original": 0.25,
+    "withMeasurement": 0.005443954965036613
+  },
+  "exactCorrectionAndRestart": true,
+  "rejectedStaleAndForeignPlans": true,
+  "trials": [
+    {
+      "scope": "case-0",
+      "actualTool": "sqlite",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": true,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.0054302163081928635,
+      "covered": 17
+    },
+    {
+      "scope": "case-1",
+      "actualTool": "sqlite",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": false,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.0054302163081928635,
+      "covered": 17
+    },
+    {
+      "scope": "case-2",
+      "actualTool": "sqlite",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": false,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.0054302163081928635,
+      "covered": 17
+    },
+    {
+      "scope": "case-3",
+      "actualTool": "sqlite",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": false,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.005485170935567862,
+      "covered": 17
+    },
+    {
+      "scope": "case-4",
+      "actualTool": "openapi-http",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": true,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.0054302163081928635,
+      "covered": 17
+    },
+    {
+      "scope": "case-5",
+      "actualTool": "openapi-http",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": false,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.005485170935567862,
+      "covered": 17
+    },
+    {
+      "scope": "case-6",
+      "actualTool": "openapi-http",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": false,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.0054302163081928635,
+      "covered": 17
+    },
+    {
+      "scope": "case-7",
+      "actualTool": "openapi-http",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": false,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.0054302163081928635,
+      "covered": 17
+    }
+  ],
+  "source": "647cb969d7898e2e704f329fba213fae5a77782f",
+  "device": "darwin-arm64"
+}
