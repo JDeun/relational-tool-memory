@@ -24,6 +24,14 @@ from test_rtm_service import Client
 
 
 EVALUATIONS = Path(__file__).resolve().parent
+KEYGEN = """
+import {generateKeyPairSync} from 'node:crypto';
+import {writeFileSync} from 'node:fs';
+const [privatePath, publicPath] = process.argv.slice(1);
+const keys = generateKeyPairSync('ed25519');
+writeFileSync(privatePath, keys.privateKey.export({type: 'pkcs8', format: 'pem'}), {mode: 0o600});
+writeFileSync(publicPath, keys.publicKey.export({type: 'spki', format: 'pem'}));
+"""
 
 
 def write_json(path, value):
@@ -107,12 +115,12 @@ def signed_review(directory, trace, capture):
     approval = write_json(directory / "approval.json", {"schema": APPROVAL, "policy_sha256": policy_hash,
                           "capture_sha256": sha256(capture.read_bytes()).hexdigest(), "approved_at": stamp(now),
                           "expires_at": stamp(now + timedelta(minutes=5))})
-    trust = {"deployment": {key: ({**metadata, "policy_sha256": policy_hash})[key] for key in TRUST_BINDING}}
+    approved_deployment = {**metadata, "policy_sha256": policy_hash}
+    trust = {"deployment": {key: approved_deployment[key] for key in TRUST_BINDING}}
     receipts = {}
     for role in ("data-owner", "reviewer"):
         private, public = (directory / f"{role}-{name}.pem" for name in ("private", "public"))
-        run("openssl", "genpkey", "-algorithm", "ED25519", "-out", private)
-        run("openssl", "pkey", "-in", private, "-pubout", "-out", public)
+        run("node", "--input-type=module", "-e", KEYGEN, private, public)
         receipts[role.replace("-", "_")] = json.loads(run("node", EVALUATIONS / "issue-field-receipt.mjs",
                                                         role, capture, policy, approval, private))
         trust[f"{role.replace('-', '_')}_key"] = public.name
@@ -136,8 +144,8 @@ def main():
     args = parser.parse_args()
     signal.alarm(180)
     started = monotonic()
+    os.umask(0o077)
     with TemporaryDirectory(prefix="rtm-field-workflow-") as temp:
-        os.umask(0o077)
         directory = Path(temp)
         trace, capture, complete = collect(directory, args.checkpoint, args.weights, args.release)
         report = signed_review(directory, trace, capture)
