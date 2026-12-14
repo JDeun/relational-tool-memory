@@ -26,6 +26,26 @@ def safe_journal_mode(version):
     return "WAL" if version >= (3, 51, 3) or fixed_backport else "DELETE"
 
 
+@contextmanager
+def sqlite_connection(path, *, write=False, readonly=False):
+    target = Path(path).resolve().as_uri() + "?mode=ro" if readonly else path
+    db = sqlite3.connect(target, uri=readonly, timeout=5, isolation_level=None)
+    try:
+        db.execute("PRAGMA foreign_keys=ON")
+        db.execute("PRAGMA synchronous=EXTRA")
+        if write:
+            db.execute("BEGIN IMMEDIATE")
+        yield db
+        if write:
+            db.commit()
+    except sqlite3.OperationalError as exc:
+        if (exc.sqlite_errorcode & 255) in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+            raise ServiceError(503, "busy", "Storage is busy. Retry shortly.") from exc
+        raise
+    finally:
+        db.close()
+
+
 class Ledger:
     def __init__(self, path):
         self.path = Path(path).resolve()
@@ -63,23 +83,8 @@ class Ledger:
             return 0
         raise RuntimeError("Database is not an empty file or a supported RTM ledger.")
 
-    @contextmanager
     def connect(self, *, write=False):
-        db = sqlite3.connect(self.path, timeout=5, isolation_level=None)
-        try:
-            db.execute("PRAGMA foreign_keys=ON")
-            db.execute("PRAGMA synchronous=EXTRA")
-            if write:
-                db.execute("BEGIN IMMEDIATE")
-            yield db
-            if write:
-                db.commit()
-        except sqlite3.OperationalError as exc:
-            if (exc.sqlite_errorcode & 255) in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
-                raise ServiceError(503, "busy", "Storage is busy. Retry shortly.") from exc
-            raise
-        finally:
-            db.close()
+        return sqlite_connection(self.path, write=write)
 
     def create(self, name, fields, probe_fields):
         manifest = {"fields": fields, "probe_fields": probe_fields}

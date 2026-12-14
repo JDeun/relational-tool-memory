@@ -1,10 +1,11 @@
 from pathlib import Path
+from datetime import datetime, timedelta, timezone
 import json
 import sqlite3
 from tempfile import TemporaryDirectory
 from threading import RLock
 from unittest import IsolatedAsyncioTestCase, TestCase
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, patch
 
 import httpx
 
@@ -17,6 +18,7 @@ from rtm_model.schema_memory import SchemaRTM
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
+from rtm_service.shadow import ShadowCapture, export, stamp
 
 
 class FakeReader(nn.Module):
@@ -28,6 +30,69 @@ class FakeReader(nn.Module):
 
     def prepare_instrument_ranking(self, ledger, purpose, descriptions):
         return sorted(range(len(descriptions)), key=lambda index: descriptions[index] != "limit")
+
+
+class ProspectiveCapture(TestCase):
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.path = self.folder / "shadow.sqlite"
+        self.meta = {"capture": "a" * 64, "reference_sha256": "b" * 64, "release_commit": "c" * 40,
+                     "source_kind": "fixture", "timeout_ms": 1000, "scopes": ["approved"]}
+        self.store = ShadowCapture(self.path, self.meta, b"k" * 32)
+        self.request = {"event": "e" * 64, "reference_sha256": self.meta["reference_sha256"],
+                        "reference_ppm": 375_000, "forecast": {"payload": "private forecast content"}}
+        self.start = datetime(2026, 1, 12, tzinfo=timezone.utc)
+
+    def test_finalize_then_record_outcome_without_raw_input(self):
+        with patch("rtm_service.shadow.now_utc", return_value=self.start):
+            key, prior = self.store.reserve("approved", self.request)
+            self.assertIsNone(prior)
+            with self.assertRaisesRegex(ServiceError, "still in progress"):
+                self.store.reserve("approved", self.request)
+            saved = self.store.finish(key, {"status": "predicted", "probability": .8, "revision": 4})
+        label = {"event": self.request["event"], "outcome": 1, "outcome_at": stamp(self.start)}
+        with patch("rtm_service.shadow.now_utc", return_value=self.start + timedelta(seconds=3)):
+            with self.assertRaisesRegex(ServiceError, "must follow"):
+                self.store.outcome("approved", label)
+            label["outcome_at"] = stamp(self.start + timedelta(seconds=1))
+            self.assertTrue(self.store.outcome("approved", label))
+            self.assertFalse(self.store.outcome("approved", label))
+            with self.assertRaisesRegex(ServiceError, "outcome differs"):
+                self.store.outcome("approved", {**label, "outcome": 0})
+            self.assertEqual(self.store.reserve("approved", self.request), (key, {**saved, "replayed": True}))
+            with self.assertRaisesRegex(ServiceError, "different forecast"):
+                self.store.reserve("approved", {**self.request, "reference_ppm": 0})
+            with self.assertRaisesRegex(ServiceError, "different binding"):
+                ShadowCapture(self.path, {**self.meta, "timeout_ms": 2000}, b"k" * 32)
+            target = self.folder / "trace.jsonl"
+            report = export(self.path, target)
+        header, row = map(json.loads, target.read_bytes().splitlines())
+        self.assertEqual(header["source_kind"], "fixture")
+        self.assertEqual((row["rtm_probability"], row["reference_probability"], row["outcome"]), (.8, .375, 1))
+        self.assertEqual((report["cases"], report["labeled"]), (1, 1))
+        for secret in (self.request["event"].encode(), b"approved", b"private forecast content"):
+            self.assertNotIn(secret, self.path.read_bytes())
+            self.assertNotIn(secret, target.read_bytes())
+
+    def test_abandoned_reservation_is_counted_without_rerun(self):
+        target = self.folder / "trace.jsonl"
+        with patch("rtm_service.shadow.now_utc", return_value=self.start):
+            event_id, _ = self.store.reserve("approved", self.request)
+            with self.assertRaisesRegex(RuntimeError, "unfinished"):
+                export(self.path, target)
+        restarted = ShadowCapture(self.path, self.meta, b"k" * 32)
+        with patch("rtm_service.shadow.now_utc", return_value=self.start + timedelta(seconds=2)):
+            replay = restarted.reserve("approved", self.request)[1]
+            self.assertEqual(replay, {"status": "error", "revision": None, "probability": None, "replayed": True})
+            self.assertEqual(restarted.finish(event_id, {"status": "predicted", "revision": 2, "probability": 1}), replay)
+            label = {"event": self.request["event"], "outcome": 0,
+                     "outcome_at": stamp(self.start + timedelta(milliseconds=200))}
+            self.assertTrue(restarted.outcome("approved", label))
+            export(self.path, target)
+            with self.assertRaises(FileExistsError):
+                export(self.path, target)
+        row = json.loads(target.read_bytes().splitlines()[1])
+        self.assertEqual((row["status"], row["prediction_at"], row["elapsed_ms"]), ("error", stamp(self.start), 1000))
 
 
 class CalibrationReader:

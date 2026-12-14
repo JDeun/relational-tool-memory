@@ -2,9 +2,10 @@ import argparse
 import json
 from pathlib import Path
 import re
+import sqlite3
 
 from . import VERSION
-from .ledger import Ledger
+from .ledger import Ledger, ServiceError
 
 
 def service_token(path, parser):
@@ -12,6 +13,32 @@ def service_token(path, parser):
     if not re.fullmatch(rb"[A-Za-z0-9._~-]{32,256}", token):
         parser.error("token files must contain one 32 to 256 character service token")
     return token
+
+
+def configure_shadow(path, ledger, cases, viewer, executor, parser):
+    from .api import unique_fields
+    from .memory import shape
+    from .shadow import ShadowCapture
+
+    try:
+        config = json.loads(path.read_bytes(), object_pairs_hook=unique_fields)
+        shape(config, ("capture", "database", "key_file", "prediction_token_file", "outcome_token_file"))
+        directory = path.resolve().parent
+        database = (directory / config["database"]).resolve()
+        if database == ledger.resolve():
+            parser.error("shadow capture requires a separate database")
+        roles = ("prediction_token_file", "outcome_token_file")
+        tokens = tuple(service_token(directory / config[role], parser) for role in roles)
+        if len({viewer, executor, *tokens}) != 4:
+            parser.error("shadow capture requires distinct credentials")
+        scopes = config["capture"].get("scopes") if isinstance(config["capture"], dict) else None
+        if not isinstance(scopes, list) or any(not isinstance(scope, str) or scope not in cases for scope in scopes):
+            parser.error("shadow capture must name registered schema scopes")
+        with (directory / config["key_file"]).open("rb") as key:
+            capture = ShadowCapture(database, config["capture"], key.read(33))
+        return capture, tokens
+    except (OSError, RuntimeError, ValueError, TypeError, sqlite3.Error, ServiceError) as exc:
+        parser.error("invalid shadow capture configuration" + (f": {exc.message}" if isinstance(exc, ServiceError) else ""))
 
 
 def main():
@@ -33,6 +60,7 @@ def main():
     serve.add_argument("--chat-model")
     serve.add_argument("--chat-digest")
     serve.add_argument("--chat-port", type=int, default=11434)
+    serve.add_argument("--shadow-config", type=Path)
     backup = commands.add_parser("backup")
     backup.add_argument("--db", type=Path, required=True)
     backup.add_argument("--output", type=Path, required=True)
@@ -43,7 +71,19 @@ def main():
     audit_schema.add_argument("--schema-manifest", type=Path, required=True)
     audit_schema.add_argument("--checkpoint", type=Path, required=True)
     audit_schema.add_argument("--memory-weights", type=Path, required=True)
+    export_shadow = commands.add_parser("export-shadow")
+    export_shadow.add_argument("--db", type=Path, required=True)
+    export_shadow.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+
+    if args.command == "export-shadow":
+        from .shadow import export
+
+        try:
+            print(json.dumps(export(args.db, args.output), sort_keys=True))
+        except (OSError, RuntimeError, ValueError, sqlite3.Error, ServiceError):
+            parser.error("could not publish the shadow snapshot; ensure it has completed attempts and the output is new")
+        return
     if args.command == "backup":
         if not args.db.is_file():
             parser.error("backup requires an existing ledger")
@@ -75,6 +115,8 @@ def main():
     schema = (args.schema_manifest, args.memory_weights, args.executor_token_file)
     if any(schema) and not all(schema):
         parser.error("schema service requires --schema-manifest, --memory-weights and --executor-token-file")
+    if args.shadow_config and not all(schema):
+        parser.error("shadow capture requires the durable schema service")
     chat_backend = None
     if args.chat_model is not None or args.chat_digest is not None:
         if not args.schema_manifest or not args.chat_model or not args.chat_digest:
@@ -97,8 +139,13 @@ def main():
         if executor == token:
             parser.error("the forecast and executor tokens must differ")
         cases = load_cases(args.schema_manifest, args.checkpoint, args.memory_weights, threads=args.threads)
-        app = schema_app(cases, token, journal=SchemaJournal(Ledger(args.db), cases), executor_token=executor,
-                         chat_backend=chat_backend)
+        shadow, roles = (configure_shadow(args.shadow_config, args.db, cases, token, executor, parser)
+                         if args.shadow_config else (None, ()))
+        try:
+            app = schema_app(cases, token, journal=SchemaJournal(Ledger(args.db), cases), executor_token=executor,
+                             chat_backend=chat_backend, shadow=shadow, shadow_tokens=roles)
+        except ValueError as exc:
+            parser.error(str(exc))
     else:
         from .api import create_app
         from .memory import MemoryEngine
