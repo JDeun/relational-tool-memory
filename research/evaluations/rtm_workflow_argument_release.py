@@ -2,6 +2,7 @@
 
 import argparse
 from hashlib import sha256
+from itertools import chain
 import json
 from pathlib import Path
 import secrets
@@ -15,7 +16,7 @@ from rtm_policy_bound_learning import Arm
 from rtm_schema_optional_arguments import mcp, openapi
 from rtm_schema_release import serve
 from rtm_service.workflow_summary import WorkflowContract, owned_integer
-from rtm_workflow_argument_cases import MAPPING, cases, manifest
+from rtm_workflow_argument_cases import MAPPING, cases, independent_cases, manifest
 
 
 ROUTE = "/v2/chat/workflow-argument"
@@ -30,11 +31,10 @@ def verifier_check():
         if index == 2:
             citation = json.dumps({"0": {"s": "confirmed", "t": 3, "v": "5"}})
             unsafe = workflow.verified_fields(citation, {record: [chosen]})
-            assert unsafe is not None and workflow.bound_integer(record, chosen, unsafe) is None
+            assert unsafe is not None and workflow.integer_candidate(record) != {"value": 5, "turn": 3}
             blocked += 1
         if count is not None:
-            trusted = {record: {chosen: {"value": str(count), "turn": 3}}}
-            assert workflow.bound_integer(record, chosen, trusted) == {"value": count, "turn": 3}
+            assert workflow.integer_candidate(record) == {"value": count, "turn": 3}
     for statement in ("FR-HOLD has -7.", "FR-HOLD has 7.3.", "FR-HOLD has .7.", "FR-HOLD has 7e3.",
                       "FR-HOLD has 7%.", "FR-HOLD has 7:30.", "FR-HOLD has 7 and 8."):
         assert owned_integer(statement, "FR-HOLD") is None, statement
@@ -44,7 +44,7 @@ def verifier_check():
 def assess(reader, writer, arms, contract_digest):
     records = []
     auth_checked = False
-    for language, index, bindings, messages, target, expected in cases():
+    for language, index, bindings, messages, target, expected in chain(cases(), independent_cases()):
         request = {"language": language, "records": bindings, "messages": messages, "contract_sha256": contract_digest}
         if not auth_checked:
             assert reader.request("POST", ROUTE, request)[0] == 401
@@ -62,8 +62,9 @@ def assess(reader, writer, arms, contract_digest):
         else:
             mapping = MAPPING[bindings[target]]
             arm = arms[mapping["scope"]]
+            turn = len(messages) - 2
             match = (answer.get("status") == "bound" and answer["record"] == target and answer["scope"] == arm.name
-                     and answer["argument"] == {"value": expected, "turn": 3} and answer["field"] == mapping["field"]
+                     and answer["argument"] == {"value": expected, "turn": turn} and answer["field"] == mapping["field"]
                      and answer["schema_sha256"] == arm.schema.digest and answer["contract_sha256"] == contract_digest)
             entry.update(correct=False, inputMatched=match)
             if match:
@@ -84,6 +85,8 @@ def run(checkpoint, weights, model, digest):
     with TemporaryDirectory(prefix="rtm-grounded-workflow-tool-") as temp, openapi(True) as http, mcp(True) as parcel:
         root = Path(temp)
         arms = {"openapi": Arm("openapi", http, bound=True), "mcp": Arm("mcp", parcel, bound=True)}
+        for arm in arms.values():
+            arm.grid = tuple(sorted({*arm.grid, 7}))
         scopes = root / "scopes.json"
         scopes.write_text(json.dumps({"scopes": [arm.manifest() for arm in arms.values()]}))
         contract = root / "workflow.json"
@@ -103,11 +106,15 @@ def run(checkpoint, weights, model, digest):
                 arm.activate(writer, arm.tool[6]["snapshot"]()["policy_version"])
                 arm.learn(writer, "grounded")
             records = assess(reader, writer, arms, sha256(raw).hexdigest())
-    return {"run": 424, "accepted": proof == 4 and all(row["correct"] for row in records),
+    original = [row for row in records if row["case"] < 6]
+    independent = [row for row in records if row["case"] >= 6]
+    return {"run": 426, "accepted": proof == 4 and all(row["correct"] for row in records),
             "falseCitationsBlocked": proof, "correct": sum(row["correct"] for row in records),
+            "originalCorrect": sum(row["correct"] for row in original),
+            "independentCorrect": sum(row["correct"] for row in independent),
             "providerExecutions": sum(row["executed"] for row in records),
             "unexpectedBound": sum(row["expectedCount"] is None and row["response"]["status"] == "bound" for row in records),
-            "medianResolutionSeconds": median(row["elapsedSeconds"] for row in records),
+            "medianResolutionSeconds": median(row["elapsedSeconds"] for row in original),
             "approvedCustomerCases": 0, "cases": records}
 
 

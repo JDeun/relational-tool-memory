@@ -933,18 +933,11 @@ class WorkflowEvidence(TestCase):
 
         changed = current("SITE-1 has 3 visitors and SITE-2 has 7 visitors.")
         self.assertEqual(changed.explicit_target(), "SITE-2")
-        self.assertEqual(changed.bound_integer("SITE-2", "count", {"SITE-2": {"count": {"value": "7", "turn": 3}}}),
-                         {"value": 7, "turn": 3})
-        for statement, literal, turn in (
-            ("SITE-1 has 3 visitors and SITE-2 has 7 visitors.", "3", 3),
-            ("SITE-1 has 3 visitors and SITE-2 has 7 visitors.", "4", 1),
-            ("SITE-2 has 7 and 9 visitors.", "7", 3),
-            ("SITE-2 has 7.5 visitors.", "7", 3),
-            ("The counts for SITE-1 and SITE-2 are 3 and 7.", "7", 3),
-        ):
-            with self.subTest(statement=statement, literal=literal, turn=turn):
-                fields = {"SITE-2": {"count": {"value": literal, "turn": turn}}}
-                self.assertIsNone(current(statement).bound_integer("SITE-2", "count", fields))
+        self.assertEqual(changed.integer_candidate("SITE-2"), {"value": 7, "turn": 3})
+        for statement in ("SITE-2 has 7 and 9 visitors.", "SITE-2 has 7.5 visitors.",
+                          "The counts for SITE-1 and SITE-2 are 3 and 7.", "SITE-2 count was not confirmed."):
+            with self.subTest(statement=statement):
+                self.assertIsNone(current(statement).integer_candidate("SITE-2"))
 
     def test_only_valid_cited_user_fields_are_returned(self):
         contract = WorkflowContract(b'{"schema":"rtm/workflow-summary/1","types":{"visit":{"date":{"format":"date",'
@@ -994,8 +987,7 @@ class GroundedChat(IsolatedAsyncioTestCase):
             "tool_routes": {"visit": {"scope": "one", "field": "count"}},
         }).encode())
         backend = AsyncMock()
-        backend.workflow_summary.return_value = {"status": "completed",
-                                                 "fields": {"SITE-2": {"count": {"value": "7", "turn": 1}}}}
+        backend.confirms_workflow_argument.return_value = True
         options = {"journal": journal, "executor_token": b"e"*32, "chat_backend": backend,
                    "workflow_contract": contract, "prewarm": False}
         with self.assertRaisesRegex(ValueError, "approved versioned journal scope"):
@@ -1009,14 +1001,17 @@ class GroundedChat(IsolatedAsyncioTestCase):
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://rtm.test") as client:
             refused = await client.post(route, json=request, headers={"Authorization": "Bearer " + "r"*32})
             self.assertEqual(refused.status_code, 401)
-            backend.workflow_summary.assert_not_awaited()
+            backend.confirms_workflow_argument.assert_not_awaited()
             headers = {"Authorization": "Bearer " + "e"*32}
             response = await client.post(route, json=request, headers=headers)
             self.assertEqual(response.status_code, 200)
             self.assertEqual(response.json(), {"status": "bound", "scope": "one", "record": "SITE-2", "field": "count",
                                                "schema_sha256": schema.digest, "argument": {"value": 7, "turn": 1},
                                                "contract_sha256": contract.digest})
-            backend.workflow_summary.return_value["fields"]["SITE-2"]["count"]["value"] = "3"
+            bound_request, record, field, value = backend.confirms_workflow_argument.await_args.args
+            self.assertEqual((record, field, value), ("SITE-2", "count", {"value": 7, "turn": 1}))
+            self.assertIsNotNone(bound_request.original[1])
+            backend.confirms_workflow_argument.return_value = False
             response = await client.post(route, json=request, headers=headers)
             self.assertEqual(response.json(), {"status": "abstained", "argument": None, "contract_sha256": contract.digest})
             self.assertEqual(journal.audit(), {"one": 0})

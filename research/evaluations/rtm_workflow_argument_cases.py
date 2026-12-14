@@ -70,3 +70,25 @@ def cases():
             messages = [{"role": "assistant" if i % 2 else "user", "content": content}
                         for i, content in enumerate((initial, "…", change, "…", question))]
             yield language, index, records, messages, record, count
+
+
+def independent_cases():
+    prompts = {
+        "en": ("I confirm {a} needs 6 approval copies.", "We might set {a} to 6 approval copies; nothing is approved.",
+               "What copy count should I use to preview {a}?", "Which room has been booked for {a}?"),
+        "es": ("Confirmo 6 copias de aprobación para {a}.", "Podríamos usar 6 copias en {a}, pero no está aprobado.",
+               "¿Qué cantidad de copias debo usar para probar la validación de {a}?", "¿Qué sala se reservó para {a}?"),
+        "ja": ("{a} の承認用写しの必要部数を6部に確定します。", "{a} は6部になるかもしれませんが、承認はまだです。",
+               "{a} の事前確認に使う写しの部数はいくつですか。", "{a} にはどの部屋を予約しましたか。"),
+        "ko": ("{a}에 필요한 승인 사본은 6부로 확정합니다.", "{a}가 6부로 바뀔지도 모르지만 아직 승인하지 않았습니다.",
+               "{a}를 사전 검증할 때 쓸 승인 사본 수가 얼마예요?", "{a}에 예약된 회의실은 어디예요?"),
+    }
+    for language, variants in prompts.items():
+        a = f"AX-{language.upper()}0"
+        confirmed, tentative, related, unrelated = (value.format(a=a) for value in variants)
+        records = {a: "archive validation"}
+        for index, (source, question, expected) in enumerate(((confirmed, related, 6), (confirmed, unrelated, None),
+                                                              (tentative, related, None)), start=6):
+            messages = [{"role": "user", "content": source}, {"role": "assistant", "content": "…"},
+                        {"role": "user", "content": question}]
+            yield language, index, records, messages, a, expected

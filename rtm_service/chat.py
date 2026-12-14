@@ -185,3 +185,14 @@ class LocalChat:
         if fields is None:
             return withheld
         return {"status": "completed", "fields": fields, "model": self.model, "model_digest": self.digest}
+
+    async def confirms_workflow_argument(self, workflow, record, field, argument):
+        messages, schema = workflow.argument_confirmation(record, field, argument)
+        answer = await self._complete(messages, 24, schema=schema)
+        if answer["finish_reason"] != "stop":
+            return False
+        try:
+            decision = json.loads(answer["content"], object_pairs_hook=unique_fields)
+        except (ValueError, RecursionError):
+            return False
+        return isinstance(decision, dict) and decision.keys() == {"confirmed"} and decision["confirmed"] is True

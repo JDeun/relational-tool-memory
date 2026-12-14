@@ -233,9 +233,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         withheld = {"status": "abstained", "argument": None, "contract_sha256": workflow_contract.digest}
         if route is None:
             return JSONResponse(withheld)
-        answer = await chat_backend.workflow_summary(workflow)
-        argument = workflow.bound_integer(record, route["field"], answer["fields"])
-        if argument is None:
+        argument = workflow.integer_candidate(record)
+        if argument is None or not await chat_backend.confirms_workflow_argument(workflow, record, route["field"], argument):
             return JSONResponse(withheld)
         name = route["scope"]
         return JSONResponse({"status": "bound", "record": record, "scope": name, "field": route["field"],
