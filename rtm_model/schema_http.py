@@ -15,7 +15,7 @@ from starlette.routing import Route
 from rtm_service.api import Access, body, failure
 from rtm_service.chat import grounded_history, history
 from rtm_service.decimal_json import contains_decimal
-from rtm_service.execution_summary import MESSAGES as EXECUTION_LANGUAGES, execution_summary
+from rtm_service.execution_summary import MESSAGES as EXECUTION_LANGUAGES, execution_summary, forecast_summary
 from rtm_service.ledger import ServiceError
 from rtm_service.memory import identifier, shape, require
 from rtm_service.shadow import FALLBACK_COMPARISON, FALLBACK_COMPARISONS
@@ -132,18 +132,24 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
             decision["probability"] = probability
         return decision
 
+    def validate_versioned(query):
+        shape(query, ("attempt", "policy_version", "forecast"))
+        require(valid_attempt(query["attempt"]) and valid_version(query["policy_version"]),
+                "Expected an attempt ID and an opaque tool policy version.")
+
+    async def read_versioned(name, query):
+        comparison = FALLBACK_COMPARISON if cases[name][1].hypothesis_slots is not None else None
+        result = await read_forecast(name, query["forecast"], comparison=comparison, policy_version=query["policy_version"])
+        return versioned_decision(query["attempt"], query["policy_version"], result["revision"],
+                                  result["status"], result.get("probability"))
+
     async def versioned_forecast(request):
         name = scope(request)
         if name not in versioned_scopes:
             raise ServiceError(404, "versioned_forecast_unavailable", "This scope has no approved versioned forecast.")
         query = await body(request, exact_decimals=cases[name][0].accepts_decimals)
-        shape(query, ("attempt", "policy_version", "forecast"))
-        require(valid_attempt(query["attempt"]) and valid_version(query["policy_version"]),
-                "Expected an attempt ID and an opaque tool policy version.")
-        comparison = FALLBACK_COMPARISON if cases[name][1].hypothesis_slots is not None else None
-        result = await read_forecast(name, query["forecast"], comparison=comparison, policy_version=query["policy_version"])
-        return JSONResponse(versioned_decision(query["attempt"], query["policy_version"], result["revision"],
-                                                result["status"], result.get("probability")))
+        validate_versioned(query)
+        return JSONResponse(await read_versioned(name, query))
 
     async def shadow_forecast(request):
         name = scope(request)
@@ -228,6 +234,22 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
             evidence = await run_in_threadpool(shadow.execution_view, name, query["attempt"])
         return JSONResponse(execution_summary(language, intent, evidence))
 
+    async def summarize_forecast(request):
+        query = await body(request, exact_decimals=has_decimal_scope)
+        shape(query, ("scope", "snapshot", "language", "messages"))
+        language = query["language"]
+        require(isinstance(language, str) and language in EXECUTION_LANGUAGES, "Unsupported forecast explanation language.")
+        name = named_scope(query["scope"])
+        if name not in bound_scopes:
+            raise ServiceError(404, "versioned_chat_unavailable", "This scope does not bind forecasts to learned policy versions.")
+        snapshot = query["snapshot"]
+        validate_versioned(snapshot)
+        if has_decimal_scope and not cases[name][0].accepts_decimals and contains_decimal(snapshot["forecast"]):
+            raise ServiceError(400, "invalid_json", "Invalid JSON request.")
+        intent = await chat_backend.execution_intent(history(query["messages"]))
+        decision = await read_versioned(name, snapshot) if intent == "current_forecast" else None
+        return JSONResponse(forecast_summary(language, decision))
+
     async def chat_warmup(_request):
         await chat_backend.warmup()
         return JSONResponse({"ready": True})
@@ -290,6 +312,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
                        Route("/v2/chat/warmup", chat_warmup, methods=["POST"])))
         if shadow is not None and shadow.dispatch_required:
             routes.append(Route("/v2/chat/tool-execution", summarize_execution, methods=["POST"]))
+        if bound_scopes:
+            routes.append(Route("/v2/chat/versioned-forecast", summarize_forecast, methods=["POST"]))
     if workflow_contract is not None:
         routes.append(Route("/v2/chat/workflow-summary", workflow_summary, methods=["POST"]))
     role_routes = ()

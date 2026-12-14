@@ -977,6 +977,65 @@ class GroundedChat(IsolatedAsyncioTestCase):
             self.assertEqual((await client.post("/v2/schema-memories/one/forecast", json=self.forecast)).status_code, 200)
         self.assertEqual(self.journal.audit(), {"one": 1})
 
+    async def test_versioned_chat_separates_past_records_and_rechecks_policy_after_inference(self):
+        root = Path(self.enterContext(TemporaryDirectory()))
+        schema = ToolSchema({"type": "integer"})
+        memory = SchemaRTM(FakeReader(), schema.digest, [schema.measure(1, context={})],
+                           scope="bound", bind_policy_version=True)
+        cases = {**self.cases, "bound": (schema, memory)}
+        journal = SchemaJournal(Ledger(root / "ledger.sqlite3"), cases)
+        scope, version, attempt = "bound", "first", "a"*64
+        entry = {"type": "policy_epoch", "expected_revision": 0, "event_id": "first", "source": "fixture",
+                 "schema_sha256": schema.digest, "policy_version": version}
+        journal.append(scope, entry)
+        journal.append(scope, {**entry, "type": "observe", "expected_revision": 1, "event_id": "observed",
+                               "point": 0, "rejected": 0})
+        metadata = {"capture": "a"*64, "reference_sha256": "b"*64, "release_commit": "c"*40,
+                    "source_kind": "fixture", "timeout_ms": 1000, "scopes": [scope],
+                    "comparison": EXTERNAL_DISPATCH_COMPARISON}
+        shadow = ShadowCapture(root / "shadow.sqlite3", metadata, b"k"*32)
+        query = {"payload": 1, "context": {}, "schema_sha256": schema.digest}
+        saved, _ = shadow.reserve(scope, {"event": attempt, "policy_version": version, "reference_policy_version": version,
+                                         "forecast": query, "reference_sha256": metadata["reference_sha256"], "reference_ppm": 500_000})
+        shadow.finish(saved, {"status": "predicted", "revision": 2, "probability": .1})
+        app = schema_app(cases, self.read_token, prewarm=False, journal=journal, executor_token=self.exec_token,
+                         chat_backend=self.backend, versioned_scopes=(scope, "one"), shadow=shadow,
+                         shadow_tokens=(b"p"*32, b"o"*32))
+        writer = {"Authorization": "Bearer " + self.exec_token.decode()}
+        messages = [{"role": "user", "content": "What is the estimate for the current policy?"}]
+        request = {"scope": scope, "language": "en", "messages": messages,
+                   "snapshot": {"attempt": attempt, "policy_version": version, "forecast": query}}
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test", headers={
+                "Authorization": "Bearer " + self.read_token.decode()}) as client:
+            route = "/v2/chat/versioned-forecast"
+            self.backend.execution_intent.return_value = "current_forecast"
+            self.assertEqual((await client.post(route, json=request)).status_code, 401)
+            self.assertEqual((await client.post(route, headers=writer, json={**request, "scope": "one"})).status_code, 404)
+            history = await client.post("/v2/chat/tool-execution", json={"scope": scope, "language": "en", "attempt": attempt,
+                                                                       "messages": messages})
+            self.assertEqual(history.json()["status"], "abstained")
+            self.assertNotIn("probability", history.json())
+            current = await client.post(route, headers=writer, json=request)
+            self.assertEqual(current.json()["forecast"], {"attempt": attempt, "policy_version": version, "revision": 2,
+                                                          "status": "predicted", "probability": .1})
+
+            async def change_policy(_):
+                journal.append(scope, {**entry, "expected_revision": 2, "event_id": "second", "policy_version": "second"})
+                return "current_forecast"
+
+            self.backend.execution_intent.side_effect = change_policy
+            changed = await client.post(route, headers=writer, json=request)
+            self.assertEqual(changed.json()["forecast"], {"attempt": attempt, "policy_version": version,
+                                                          "revision": 3, "status": "abstained"})
+            self.backend.execution_intent.side_effect = None
+            self.backend.execution_intent.return_value = "forecast"
+            previous = await client.post("/v2/chat/tool-execution", json={"scope": scope, "language": "en", "attempt": attempt,
+                                                                         "messages": messages})
+            self.assertEqual(previous.json()["probability"], .1)
+            refusal = await client.post(route, headers=writer, json=request)
+            self.assertIsNone(refusal.json()["forecast"])
+        self.backend.complete.assert_not_awaited()
+
     async def test_chat_readiness_is_separate_and_requires_executor_to_prepare(self):
         self.backend.ready.return_value = False
         async with self.client() as client:
