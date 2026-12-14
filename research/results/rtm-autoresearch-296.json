@@ -1,0 +1,140 @@
+{
+  "run": 296,
+  "decision": "bounded-product-candidate",
+  "seconds": 4.312503418885171,
+  "decoder": [
+    0.07661510593297752,
+    0.929747272139683
+  ],
+  "transports": {
+    "openapi": {
+      "schema_sha256": "c6d9523064cb6e53e4132c38c976eb9df30f68aa9eac72e0579ee29613dc574c",
+      "protocol_version": null,
+      "ordinary": {
+        "approved_points": 60,
+        "actual_interventions": 2,
+        "joint": {
+          "brier": 0.005246922000250963,
+          "covered": 12,
+          "queries": 12,
+          "wrong": 0
+        },
+        "representative": {
+          "brier": 0.005246922000250963,
+          "covered": 12,
+          "queries": 12,
+          "wrong": 0
+        },
+        "abstain": {
+          "brier": 0.25,
+          "covered": 0,
+          "queries": 12,
+          "wrong": 0
+        }
+      },
+      "ambiguous": {
+        "approved_points": 72,
+        "actual_interventions": 1,
+        "joint": {
+          "brier": 0.25,
+          "covered": 0,
+          "queries": 10,
+          "wrong": 0
+        },
+        "representative": {
+          "brier": 0.5572149950255909,
+          "covered": 5,
+          "queries": 10,
+          "wrong": 5
+        },
+        "abstain": {
+          "brier": 0.25,
+          "covered": 0,
+          "queries": 10,
+          "wrong": 0
+        }
+      }
+    },
+    "mcp": {
+      "schema_sha256": "f80ade4dd1803bf9e144dadc13ad08f05e719773ac85a9c81f7231b961ddd7f7",
+      "protocol_version": "2026-07-28",
+      "ordinary": {
+        "approved_points": 60,
+        "actual_interventions": 2,
+        "joint": {
+          "brier": 0.005246922000250963,
+          "covered": 12,
+          "queries": 12,
+          "wrong": 0
+        },
+        "representative": {
+          "brier": 0.005246922000250963,
+          "covered": 12,
+          "queries": 12,
+          "wrong": 0
+        },
+        "abstain": {
+          "brier": 0.25,
+          "covered": 0,
+          "queries": 12,
+          "wrong": 0
+        }
+      },
+      "ambiguous": {
+        "approved_points": 72,
+        "actual_interventions": 1,
+        "joint": {
+          "brier": 0.25,
+          "covered": 0,
+          "queries": 10,
+          "wrong": 0
+        },
+        "representative": {
+          "brier": 0.5572149950255909,
+          "covered": 5,
+          "queries": 10,
+          "wrong": 5
+        },
+        "abstain": {
+          "brier": 0.25,
+          "covered": 0,
+          "queries": 10,
+          "wrong": 0
+        }
+      }
+    }
+  },
+  "rule_shift": {
+    "actual_interventions": 2,
+    "unbounded": {
+      "joint": {
+        "brier": 0.8644299900511817,
+        "covered": 5,
+        "queries": 5,
+        "wrong": 5
+      },
+      "representative": {
+        "brier": 0.8644299900511817,
+        "covered": 5,
+        "queries": 5,
+        "wrong": 5
+      },
+      "abstain": {
+        "brier": 0.25,
+        "covered": 0,
+        "queries": 5,
+        "wrong": 0
+      }
+    },
+    "bounded": {
+      "brier": 0.25,
+      "covered": 0,
+      "queries": 5,
+      "wrong": 0
+    }
+  },
+  "approved_customer_cases": 0,
+  "source_commit": "125a047a8aedf7bace52aaf97d4f2070f2b72518",
+  "host": "NVIDIA GB10 ARM64",
+  "decoder_device": "cpu"
+}
