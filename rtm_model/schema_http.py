@@ -124,6 +124,9 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     def instrument_plan(request):
         return JSONResponse(journal.measurement_plan(scope(request)))
 
+    def temporal_plan(request):
+        return JSONResponse(journal.temporal_plan(scope(request)))
+
     async def events(request):
         name, event = scope(request), await body(request)
         revision, committed = await run_in_threadpool(journal.append, name, event)
@@ -144,6 +147,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
               Route(prefix + "/forecast", forecast, methods=["POST"])]
     if journal is not None:
         routes.extend((Route(prefix + "/probe", probe), Route(prefix + "/instrument-plan", instrument_plan),
+                       Route(prefix + "/temporal-plan", temporal_plan),
                        Route(prefix + "/events", events, methods=["POST"])))
     if chat_backend is not None:
         routes.extend((Route("/v2/chat", chat, methods=["POST"]), Route("/v2/chat/ready", chat_ready),

@@ -246,6 +246,37 @@ class DurableSchemas(TestCase):
             journal.append("one", repeated)
         self.assertEqual(raised.exception.code, "stale_revision")
 
+    def test_temporal_confirmation_is_revision_bound_and_survives_restart(self):
+        points = [self.schema.measure(i, context={}) for i in range(16)]
+        cases = {name: (self.schema, SchemaRTM(FakeReader(), self.schema.digest, points, scope=name,
+                                             temporal_probes=[10, 11, 12]))
+                 for name in ("one", "two")}
+        journal = SchemaJournal(Ledger(self.path), cases)
+        for name in cases:
+            for i, (point, truth) in enumerate(((0, 0), (7, 0), (8, 1), (15, 1), (6, 1))):
+                journal.append(name, self.event(f"seed-{i}", i, point=point, rejected=truth))
+        self.assertEqual(journal.forecast("one", points[0]), (5, None))
+        plan = journal.temporal_plan("one")["plan"]
+        receipt = self.event("rechecked", 5, "temporal_result", point=6, rejected=1,
+                             plan_sha256=plan["plan_sha256"])
+        with self.assertRaises(ServiceError) as foreign:
+            journal.append("two", receipt)
+        self.assertEqual(foreign.exception.code, "stale_temporal_plan")
+        journal.append("one", receipt)
+        journal.append("one", self.event("another", 6, point=5, rejected=1))
+        pending = journal.temporal_plan("one")
+        restarted = SchemaJournal(Ledger(self.path), cases, create=False)
+        self.assertEqual(restarted.temporal_plan("one"), pending)
+        self.assertEqual(restarted.append("one", receipt), (6, False))
+        self.assertEqual(restarted.audit(), {"one": 7, "two": 5})
+        restarted.append("one", self.event("withdraw", 7, "retract", target="another"))
+        self.assertEqual(restarted.temporal_plan("one")["phase"], "unresolved")
+        self.assertEqual(restarted.forecast("one", points[0]), (8, None))
+        restarted.append("one", self.event("reset", 8, "temporal_reset"))
+        self.assertEqual(restarted.temporal_plan("one"), {"revision": 9, "epoch": 1, "phase": "active", "plan": None})
+        self.assertEqual(restarted.forecast("one", points[0]), (9, None))
+        self.assertEqual(restarted.audit(), {"one": 9, "two": 5})
+
     def test_storage_does_not_use_wal_on_unfixed_sqlite(self):
         ledger = self.journal().ledger
         self.assertEqual(safe_journal_mode((3, 50, 4)), "DELETE")

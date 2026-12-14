@@ -1,0 +1,157 @@
+"""Durable workflow for corroborating and refining a change in tool behavior."""
+
+from rtm_service.ledger import ServiceError
+
+from .discovery import Evidence
+
+
+ACTIVITY_GAP = 5
+REFINEMENT_BUDGET = 4
+MAX_INVESTIGATION_RECORDS = 128
+
+
+def initial(epoch=0, proof=()):
+    return {"phase": "active", "epoch": epoch, "proof": list(proof)}
+
+
+class TemporalWorkflow:
+    def __init__(self, state, memory):
+        self.state = state
+        self.memory = memory
+
+    def active(self):
+        if self.state["phase"] != "active":
+            return False
+        proof = self.state["proof"]
+        if not proof:
+            return True
+        labels = {identity: evidence["rejected"] for identity, evidence in self.memory.snapshot()["evidence"]}
+        return all(labels.get(identity) == outcome for identity, outcome in proof)
+
+    def plan(self):
+        phase = self.state["phase"]
+        if phase == "early":
+            return {"kind": "recheck", "point": self.state["records"][-1][1]["point"]}
+        if phase == "late":
+            return {"kind": "confirm", "point": self.state["witnesses"][len(self.state["late"])][0]}
+        if phase == "refining":
+            check = self._projection().plan(self.memory.temporal_probes)
+            if check is not None:
+                return {"kind": "refine", "point": check.point, "anchor": check.anchor}
+        return None
+
+    def observe(self, identity, point, rejected):
+        phase = self.state["phase"]
+        if phase == "active":
+            if not self.active():
+                raise ServiceError(409, "temporal_proof_changed", "Correct the invalidated evidence or reset this epoch.")
+            agreed = self.memory.agreed_outcome(point)
+            if agreed is None or agreed == rejected:
+                self.memory.observe(identity, point, rejected)
+                return
+            self.state.update(phase="seeking", records=[], witnesses=[], activity=[], late=[])
+        elif phase not in ("seeking", "cooling"):
+            raise ServiceError(409, "temporal_step_required", "Resolve the current temporal step before adding activity.")
+
+        self._add(identity, point, rejected)
+        if self.state["phase"] == "unresolved":
+            return
+        witnesses = {witness[0] for witness in self.state["witnesses"]}
+        if phase == "cooling":
+            activity = self.state["activity"]
+            if point not in witnesses and point not in activity:
+                activity.append(point)
+            if len(activity) >= ACTIVITY_GAP:
+                self.state["phase"] = "late"
+        elif point not in witnesses and self.memory.agreed_outcome(point) == 1 - rejected:
+            self.state["phase"] = "early"
+
+    def result(self, identity, plan, rejected):
+        phase = self.state["phase"]
+        point = plan["point"]
+        if phase == "early":
+            observed = self.state["records"][-1]
+            first = observed[1]["rejected"]
+            if rejected != first:
+                self.state["records"].pop()
+                if not self.state["witnesses"]:
+                    self._active()
+                    return
+            else:
+                self._add(identity, point, rejected, "intervention")
+                self.state["witnesses"].append([point, rejected, observed[0], identity])
+            if self.state["phase"] != "unresolved":
+                self.state["phase"] = "cooling" if len(self.state["witnesses"]) == 2 else "seeking"
+        elif phase == "late":
+            self._add(identity, point, rejected, "intervention")
+            if self.state["phase"] == "unresolved":
+                return
+            self.state["late"].append([identity, rejected])
+            if len(self.state["late"]) == 2:
+                self._confirm()
+        else:
+            self._add(identity, point, rejected, "intervention")
+            if self.state["phase"] != "unresolved":
+                self.state["refinements"] += 1
+                self._refine_or_activate()
+
+    def _confirm(self):
+        expected = [row[1] for row in self.state["witnesses"]]
+        observed = [row[1] for row in self.state["late"]]
+        if observed == [1 - value for value in expected]:
+            self._active()
+        elif observed == expected:
+            self.state.update(phase="refining", refinements=0)
+            self._refine_or_activate()
+        else:
+            self.state["phase"] = "unresolved"
+
+    def _projection(self):
+        return self.memory.fresh_projection(self.state["records"])
+
+    def _refine_or_activate(self):
+        projection = self._projection()
+        labels = {record["rejected"] for _, record in self.state["records"]}
+        if labels != {0, 1} or not projection.has_hypotheses():
+            self.state["phase"] = "unresolved"
+            return
+        if self.state["refinements"] < REFINEMENT_BUDGET and projection.plan(self.memory.temporal_probes) is not None:
+            return
+        proof = [[identity, outcome] for _, outcome, *ids in self.state["witnesses"] for identity in ids]
+        proof.extend(self.state["late"])
+        self.memory.restore(projection.snapshot())
+        self._active(advance=True, proof=proof)
+
+    def _active(self, *, advance=False, proof=None):
+        state = initial(self.state["epoch"] + int(advance), self.state["proof"] if proof is None else proof)
+        self.state.clear()
+        self.state.update(state)
+
+    def _add(self, identity, point, result, kind="observation"):
+        if len(self.state["records"]) == MAX_INVESTIGATION_RECORDS:
+            self.state["phase"] = "unresolved"
+            return
+        row = Evidence(point, result, kind)
+        self.state["records"].append([identity, {"point": row.point, "rejected": row.rejected, "kind": row.kind}])
+
+    def reset(self):
+        if self.active():
+            raise ServiceError(409, "temporal_epoch_active", "The active epoch has no unresolved evidence.")
+        self.memory.restore(self.memory.fresh_projection([]).snapshot())
+        self._active(advance=True, proof=[])
+
+    def amend(self, identity, rejected=None):
+        if self.state["phase"] != "active":
+            for i, (candidate, row) in enumerate(self.state["records"]):
+                if identity == candidate:
+                    if rejected is None:
+                        del self.state["records"][i]
+                    else:
+                        row["rejected"] = rejected
+                    self.state["phase"] = "unresolved"
+                    return
+            self.state["phase"] = "unresolved"
+        if rejected is None:
+            self.memory.retract(identity)
+        else:
+            self.memory.correct(identity, rejected)

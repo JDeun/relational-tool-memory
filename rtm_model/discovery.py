@@ -175,13 +175,13 @@ class Discovery:
     def needs_measurement(self):
         return len({row.rejected for row in self._events.values()}) == 2 and not self.survivors()
 
-    def plan(self):
+    def plan(self, allowed=None):
         survivors = self.survivors()
         seen = {event.point for event in self._events.values()}
         options = []
         for anchor in sorted(seen):
             for point in self._near[anchor]:
-                if point in seen:
+                if point in seen or (allowed is not None and point not in allowed):
                     continue
                 ones = sum(bool(mask & (1 << point)) for mask in survivors)
                 if 0 < ones < len(survivors):

@@ -12,7 +12,8 @@ from .discovery import Discovery, Evidence
 
 
 class SchemaRTM(nn.Module):
-    def __init__(self, reader, schema_digest, points, *, compound=False, scope=None, instrumentation=None):
+    def __init__(self, reader, schema_digest, points, *, compound=False, scope=None, instrumentation=None,
+                 temporal_probes=None):
         super().__init__()
         self.reader = reader
         self.scope = reader.scope if scope is None else scope
@@ -22,7 +23,16 @@ class SchemaRTM(nn.Module):
         self._catalog_digest = (sha256(json.dumps(instrumentation, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
                                 if instrumentation is not None else None)
         self._points = tuple(dict(point) for point in points)
+        if temporal_probes is not None:
+            temporal_probes = tuple(temporal_probes)
+            if (not temporal_probes or
+                    any(type(point) is not int or not 0 <= point < len(self._points) for point in temporal_probes)
+                    or len(set(temporal_probes)) != len(temporal_probes)):
+                raise ValueError("Invalid temporal refinement points.")
+        self.temporal_probes = temporal_probes
         self._point_keys = tuple(tuple(sorted(point.items())) for point in self._points)
+        if temporal_probes is not None and len(set(self._point_keys)) != len(self._point_keys):
+            raise ValueError("Temporal scopes require distinct measured points.")
         self._measurements = {}
         self._point_indices = self._indices(self._measurements)
         self.grid_digest = sha256(json.dumps(self._point_keys,
@@ -98,9 +108,25 @@ class SchemaRTM(nn.Module):
             self._discovery.observe(identity, Evidence(point, rejected))
             self._publish()
 
-    def plan(self):
+    def plan(self, allowed=None):
         with self._lock:
-            return self._discovery.plan()
+            return self._discovery.plan(allowed)
+
+    def agreed_outcome(self, point):
+        with self._lock:
+            value = int(self.agreements[point])
+            return None if value < 0 else value
+
+    def has_hypotheses(self):
+        with self._lock:
+            return bool(self._discovery.survivors())
+
+    def fresh_projection(self, evidence):
+        state = self.snapshot()
+        state.update(revision=len(evidence), evidence=evidence)
+        if self.instrumentation is not None:
+            state["measured"] = {}
+        return self.replay(state)
 
     def record(self, identity, check, rejected):
         with self._lock:
@@ -131,12 +157,15 @@ class SchemaRTM(nn.Module):
                     "evidence": [[key, asdict(record)] for key, record in self._discovery.evidence]}
             if self.instrumentation is not None:
                 state.update(instrument_catalog_sha256=self._catalog_digest, measured=self._measurements.copy())
+            if self.temporal_probes is not None:
+                state["temporal_probe_points"] = list(self.temporal_probes)
             return state
 
     def restore(self, snapshot):
         binding = self.snapshot()
         fields = ("schema", "scope", "schema_sha256", "grid_sha256", "weights_sha256", "compound")
         if (any(snapshot[key] != binding[key] for key in fields)
+                or snapshot.get("temporal_probe_points") != binding.get("temporal_probe_points")
                 or snapshot.get("instrument_catalog_sha256") != self._catalog_digest):
             raise ValueError("Snapshot schema, evidence grid, scope and model weights must match.")
         channels = {name: self._validate_channel(name, values) for name, values in snapshot.get("measured", {}).items()}
@@ -150,7 +179,7 @@ class SchemaRTM(nn.Module):
 
     def replay(self, snapshot):
         memory = SchemaRTM(self.reader, self.schema_digest, self._points, compound=self.compound, scope=self.scope,
-                           instrumentation=self.instrumentation)
+                           instrumentation=self.instrumentation, temporal_probes=self.temporal_probes)
         memory.restore(snapshot)
         return memory
 
