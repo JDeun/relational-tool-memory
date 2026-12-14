@@ -1,0 +1,28 @@
+{
+  "run": 204,
+  "model": {
+    "checkpoint": "Qwen/Qwen3.5-0.8B-Base",
+    "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "device": "cpu"
+  },
+  "registeredWorkers": 5,
+  "observations": 64,
+  "sharedObservations": 0,
+  "sharedAbstained": true,
+  "verifiedInterventions": 1,
+  "relation": {
+    "operation": "and",
+    "fields": [
+      "f0",
+      "f6"
+    ]
+  },
+  "exactForecastRecovery": true,
+  "ledgerRevision": 4,
+  "audit": {
+    "verified-provenance": 4,
+    "shared-provenance": 0
+  },
+  "decision": "keep",
+  "source": "b5e8d3465aecd0793487b994a4f483c40886ded9"
+}
