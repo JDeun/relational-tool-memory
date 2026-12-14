@@ -1,0 +1,246 @@
+{
+  "run": 365,
+  "scopes": {
+    "http-exclusive": {
+      "held": 37,
+      "instruments": [
+        "echo",
+        "kappa"
+      ],
+      "interventions": 2,
+      "learned": {
+        "brier": 5.613185490287415e-11,
+        "covered": 37,
+        "queries": 37
+      },
+      "structural": {
+        "brier": 0.07185098946871019,
+        "covered": 27,
+        "queries": 37
+      },
+      "badReadingsAbstain": true,
+      "unapprovedAliasesAbstain": true,
+      "withdrawAndRestore": true
+    },
+    "http-conjunction": {
+      "held": 34,
+      "instruments": [
+        "echo",
+        "kappa"
+      ],
+      "interventions": 4,
+      "learned": {
+        "brier": 8.353621190645783e-11,
+        "covered": 34,
+        "queries": 34
+      },
+      "structural": {
+        "brier": 0.005732458473988189,
+        "covered": 34,
+        "queries": 34
+      },
+      "badReadingsAbstain": true,
+      "unapprovedAliasesAbstain": true,
+      "withdrawAndRestore": true
+    },
+    "http-single": {
+      "abstained": 34,
+      "interventions": 3
+    },
+    "http-confounded": {
+      "abstained": 38,
+      "interventions": 4
+    },
+    "mcp-exclusive": {
+      "held": 37,
+      "instruments": [
+        "olive",
+        "saffron"
+      ],
+      "interventions": 2,
+      "learned": {
+        "brier": 5.613185490287415e-11,
+        "covered": 37,
+        "queries": 37
+      },
+      "structural": {
+        "brier": 0.07185098946871019,
+        "covered": 27,
+        "queries": 37
+      },
+      "badReadingsAbstain": true,
+      "unapprovedAliasesAbstain": true,
+      "withdrawAndRestore": true
+    },
+    "mcp-conjunction": {
+      "held": 34,
+      "instruments": [
+        "olive",
+        "saffron"
+      ],
+      "interventions": 4,
+      "learned": {
+        "brier": 8.353621190645783e-11,
+        "covered": 34,
+        "queries": 34
+      },
+      "structural": {
+        "brier": 0.005732458473988189,
+        "covered": 34,
+        "queries": 34
+      },
+      "badReadingsAbstain": true,
+      "unapprovedAliasesAbstain": true,
+      "withdrawAndRestore": true
+    },
+    "mcp-single": {
+      "abstained": 34,
+      "interventions": 3
+    },
+    "mcp-confounded": {
+      "abstained": 38,
+      "interventions": 4
+    },
+    "same-source": {
+      "abstained": 34,
+      "interventions": 3
+    }
+  },
+  "protocolDelta": {
+    "exclusive": 0.0,
+    "conjunction": 0.0
+  },
+  "audit": {
+    "active": {
+      "http-confounded": 12,
+      "http-conjunction": 20,
+      "http-exclusive": 17,
+      "http-single": 16,
+      "mcp-confounded": 12,
+      "mcp-conjunction": 20,
+      "mcp-exclusive": 17,
+      "mcp-single": 16,
+      "same-source": 16
+    },
+    "backup": {
+      "http-confounded": 12,
+      "http-conjunction": 20,
+      "http-exclusive": 17,
+      "http-single": 16,
+      "mcp-confounded": 12,
+      "mcp-conjunction": 20,
+      "mcp-exclusive": 17,
+      "mcp-single": 16,
+      "same-source": 16
+    }
+  },
+  "killRecoveryExact": true,
+  "backupRecoveryExact": true,
+  "approvedCustomerCases": 0,
+  "prospective": {
+    "registered": 320,
+    "matched": 320,
+    "labeled": 320,
+    "learned": {
+      "structural": 300,
+      "tentative": 20
+    },
+    "structural": {
+      "predicted": 300,
+      "abstained": 20
+    },
+    "pooledBrier": {
+      "rtm": 0.005336562194535417,
+      "reference": 0.020961562193981226
+    },
+    "p95Ms": 6.397,
+    "p99Ms": 9.440999999999999,
+    "directForecastMatch": true,
+    "replayedAfterKill": true,
+    "commercialEligible": false,
+    "learnedFills": 20,
+    "structuralPreserved": 300,
+    "wrongOrUnsupportedFills": 0,
+    "scopeBrierDelta": {
+      "http-exclusive": -0.06756756756517103,
+      "http-conjunction": 0.0,
+      "http-single": 0.0,
+      "http-confounded": 0.0,
+      "mcp-exclusive": -0.06756756756517103,
+      "mcp-conjunction": 0.0,
+      "mcp-single": 0.0,
+      "mcp-confounded": 0.0,
+      "same-source": 0.0
+    },
+    "gates": {
+      "minimumFills": true,
+      "noWrongOrUnsupportedFills": true,
+      "sameStructure": true,
+      "pooledGain": true,
+      "noScopeRegression": true
+    },
+    "accepted": true
+  },
+  "profileWidths": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "held": true,
+  "seconds": 97.98626679228619,
+  "macReplication": {
+    "prospective": {
+      "registered": 320,
+      "matched": 320,
+      "labeled": 320,
+      "learned": {
+        "structural": 300,
+        "tentative": 20
+      },
+      "structural": {
+        "predicted": 300,
+        "abstained": 20
+      },
+      "pooledBrier": {
+        "rtm": 0.005336578016536107,
+        "reference": 0.020961578013223393
+      },
+      "p95Ms": 1.8190000000000002,
+      "p99Ms": 2.569,
+      "directForecastMatch": true,
+      "replayedAfterKill": true,
+      "commercialEligible": false,
+      "learnedFills": 20,
+      "structuralPreserved": 300,
+      "wrongOrUnsupportedFills": 0,
+      "scopeBrierDelta": {
+        "http-exclusive": -0.06756756755324225,
+        "http-conjunction": 0.0,
+        "http-single": 0.0,
+        "http-confounded": 0.0,
+        "mcp-exclusive": -0.06756756755324225,
+        "mcp-conjunction": 0.0,
+        "mcp-single": 0.0,
+        "mcp-confounded": 0.0,
+        "same-source": 0.0
+      },
+      "gates": {
+        "minimumFills": true,
+        "noWrongOrUnsupportedFills": true,
+        "sameStructure": true,
+        "pooledGain": true,
+        "noScopeRegression": true
+      },
+      "accepted": true
+    },
+    "profileWidths": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "killRecoveryExact": true,
+    "backupRecoveryExact": true
+  }
+}
