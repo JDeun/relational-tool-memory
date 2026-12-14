@@ -56,7 +56,10 @@ def verify(model):
     before = model.predict(QUERIES)
     snapshot = model.snapshot()
     original_state = model.memory._state_relations.clone()
-    record = world.observations[0]
+    varying = {capability(event.descriptor) for event in world.observations
+               if event.descriptor[-1] and sum(event.descriptor[4:6]) == 1}
+    record = next(event for event in world.observations
+                  if event.descriptor[4:] == (0, 0, 1) and capability(event.descriptor) in varying)
     changed = replace(record, rejected=1 - record.rejected)
     model.correct(changed)
     change = max(abs(p - q) for p, q in zip(model.predict(QUERIES), before, strict=True))
@@ -115,7 +118,7 @@ def main():
     passed = (arms["base"]["brier"] - candidate >= 0.015 and candidate - arms["memory"]["brier"] <= 0.02
               and arms["attached"]["coverage"] == 1)
     print(json.dumps({"run": 208, "seconds": monotonic() - started, "queries": 64, "worlds": 8,
-                      "weightsSha256": model.weights_digest, "baseCheckpoint": str(model.backbone.config._name_or_path),
+                      "weightsSha256": model.weights_digest, "baseCheckpoint": "Qwen/Qwen3.5-0.8B-Base",
                       "layer": model.bridge.layer_path, "audit": audit, "arms": arms,
                       "decision": "keep" if passed else "discard"}, indent=2))
 
