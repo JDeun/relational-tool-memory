@@ -21,13 +21,13 @@ BOUNDARY = 7
 def read_drafts(path):
     raw = path.read_bytes()
     outcome = json.loads(raw)
-    assert outcome["run"] == 424
+    assert outcome["run"] in (424, 426)
     drafts = []
     for row in outcome["cases"]:
         if row.get("inputMatched"):
             response = row["response"]
             drafts.append((row["language"], row["case"], response))
-    return drafts, sha256(raw).hexdigest()
+    return drafts, sha256(raw).hexdigest(), outcome["run"], outcome["accepted"]
 
 
 def verified_expectation(arm, value, capacity):
@@ -115,14 +115,16 @@ def trial(checkpoint, weights, drafts, *, augmented):
 
 
 def run(checkpoint, weights, evidence):
-    drafts, digest = read_drafts(evidence)
+    drafts, digest, source_run, qualified = read_drafts(evidence)
     old = trial(checkpoint, weights, drafts, augmented=False)
     new = trial(checkpoint, weights, drafts, augmented=True)
     old_boundary = [row for row in old["rows"] if row["scope"] == "mcp" and row["count"] == BOUNDARY]
-    accepted = (new["correct"] == len(drafts) == 12 and len(old_boundary) == 4
+    required = 12 if source_run == 424 else 16
+    accepted = (qualified and new["correct"] == len(drafts) == required and len(old_boundary) == 4
                 and all(row["probability"] is None for row in old_boundary)
                 and new["selectedBoundary"] and all(row["correct"] for row in new["policyChanges"]))
-    return {"run": 425, "accepted": accepted, "evidenceSha256": digest, "boundDrafts": len(drafts),
+    return {"run": 425 if source_run == 424 else 427, "accepted": accepted, "sourceRun": source_run,
+            "evidenceSha256": digest, "boundDrafts": len(drafts),
             "sparse": old, "augmented": new, "approvedCustomerCases": 0}
 
 
