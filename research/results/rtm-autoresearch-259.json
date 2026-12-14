@@ -1,0 +1,63 @@
+{
+  "run": 259,
+  "decision": "keep",
+  "source_kind": "fixture",
+  "customer_evidence": false,
+  "report": {
+    "sourceKind": "fixture",
+    "releaseCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "cases": 120,
+    "scopes": 2,
+    "labeled": 108,
+    "windowSeconds": 59.0,
+    "responses": {
+      "abstained": 12,
+      "error": 6,
+      "predicted": 102
+    },
+    "tracesSha256": "ff137f1e8d263015fe876d4429a2d19ae70c2fcd0ef6628d93901801e880e202",
+    "p95Ms": 66,
+    "p99Ms": 69,
+    "rates": {
+      "labels": 0.9,
+      "forecasts": 0.85,
+      "errors": 0.05
+    },
+    "pooledBrier": {
+      "rtm": 0.04555555555555538,
+      "reference": 0.25
+    },
+    "scopeBalancedBrier": {
+      "rtm": 0.04555555555555538,
+      "reference": 0.25
+    },
+    "worstScopeBrierRegression": -0.20444444444444462,
+    "gates": {
+      "count": true,
+      "scopes": true,
+      "window": true,
+      "labelRate": true,
+      "forecastRate": true,
+      "errorRate": true,
+      "p95": true,
+      "p99": true,
+      "scopeLabels": true,
+      "pooledBrier": true,
+      "scopeBalancedBrier": true,
+      "worstScope": true
+    },
+    "passedMetricGates": true,
+    "eligiblePendingSourceVerification": false
+  },
+  "negative_cases": [
+    "wrong_capture",
+    "duplicate_prediction",
+    "duplicate_outcome",
+    "orphaned_outcome",
+    "late_prediction",
+    "short_key"
+  ],
+  "existing_output_preserved": true,
+  "stable_under_label_reordering": true,
+  "identifiers_separated_by_key_and_capture": true
+}

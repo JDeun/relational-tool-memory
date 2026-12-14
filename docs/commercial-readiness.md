@@ -129,6 +129,16 @@ python research/evaluations/rtm_ci_readiness.py --followup \
 
 이진 도구 예측을 실제 고객 범위에서 평가할 때는 사전에 고정한 운영 정책과 가명 처리한 JSONL을 로컬에서 사용합니다. 첫 줄에 `schema: "rtm/paired-field-traces/1"`, `source_kind`, 정식 40자리 `release_commit`을 기록합니다. 출처는 `fixture`, `public-replay`, `customer-shadow`, `customer-production` 중 하나입니다. 이후 한 줄마다 하나의 실제 시도를 기록합니다.
 
+예측과 결과를 별도로 내보내는 운영 환경에서는 `rtm_field_trace_join.py`로 채점 입력을 만듭니다. 두 JSONL 파일의 첫 줄에 같은 `capture`(수집별 64자리 16진수 ID), `source_kind`, `release_commit`을 기록합니다. 예측 파일의 스키마는 `rtm/field-predictions/1`이며 모든 시도의 `scope`, `event`, `prediction_at`, `status`, `elapsed_ms`, `rtm_probability`, `reference_probability`를 기록합니다. 결과 파일의 스키마는 `rtm/field-outcomes/1`이며 확인된 시도의 `scope`, `event`, `outcome_at`, `outcome`을 기록합니다. 한 수집의 두 파일에서 동일한 범위와 시도 식별자를 사용합니다. 한 시도에 대한 두 예측은 실제 결과를 확인하기 전에 기록합니다.
+
+```sh
+python research/evaluations/rtm_field_trace_join.py \
+  --predictions "$prediction_export" --outcomes "$outcome_export" \
+  --pseudonym-key "$local_pseudonym_key" --output "$paired_field_trace"
+```
+
+별도로 생성한 32바이트 비밀 키로 해당 수집의 식별자를 가명화합니다. 예측 기록은 결과가 없어도 유지합니다. 기존 출력 파일은 보존하며, 서로 다른 수집, 중복, 연결 선행 예측 누락 또는 잘못된 사건 순서가 있으면 새 파일을 게시하지 않습니다. 원본 두 파일과 키, 가명화한 결과는 승인된 현장 환경에 저장합니다. [결합 계약 시험 259](../research/results/rtm-autoresearch-259.json)
+
 | 필드 | 값 |
 | --- | --- |
 | `event`, `scope` | 각각 64자리 가명 실행 ID와 범위 ID |
