@@ -11,7 +11,7 @@ from rtm_service.model import QwenRuntime
 from qwen_joint_triple_readout import QUESTIONS
 from qwen_physical_lora import encode
 
-from .memory import CAPABILITIES, Observation, RelationMemory
+from .memory import CAPABILITIES, FEATURES, Observation, RelationMemory
 from .probes import validate_receipt
 
 
@@ -116,3 +116,9 @@ class PersistentRTM(nn.Module):
                 return [None] * len(queries)
             prediction = iter(self.read_qwen(queries[supported], values[supported]).tolist())
             return [next(prediction) if ready else None for ready in supported.tolist()]
+
+    def decode_schema_outcomes(self):
+        with self._lock, self._inference():
+            # Use the existing neutral context calibration for both verified binary outcomes.
+            queries = self.memory.key.weight.new_zeros((2, FEATURES))
+            return tuple(self.read_qwen(queries, queries.new_tensor((0.0, 1.0))).tolist())

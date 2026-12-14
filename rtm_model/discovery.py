@@ -36,6 +36,7 @@ class Check:
     basis: int
     anchor: int
     point: int
+    epoch: object
 
 
 @dataclass(frozen=True)
@@ -77,7 +78,12 @@ class Discovery:
                 self._add(Condition(right, "<", left), points)
                 self._add(Condition(left, "=", right), points)
         self._events = {}
+        self._epoch = object()
         self.revision = 0
+
+    @property
+    def evidence(self):
+        return tuple(self._events.items())
 
     def _add(self, condition, points):
         mask = sum(1 << i for i, point in enumerate(points) if condition.holds(point))
@@ -128,7 +134,7 @@ class Discovery:
         if not options:
             return None
         _, point, anchor = min(options)
-        return Check(self.revision, anchor, point)
+        return Check(self.revision, anchor, point, self._epoch)
 
     def record(self, identity, check, rejected):
         if self.plan() != check or check is None:
@@ -139,10 +145,18 @@ class Discovery:
         if type(point) is not int or not 0 <= point < len(self._rows):
             return None
         survivors = self.survivors()
+        return self._agreed(survivors, point)
+
+    @staticmethod
+    def _agreed(survivors, point):
         if not survivors:
             return None
         possible = {int(bool(mask & (1 << point))) for mask in survivors}
         return possible.pop() if len(possible) == 1 else None
+
+    def agreements(self):
+        survivors = self.survivors()
+        return [self._agreed(survivors, point) for point in range(len(self._rows))]
 
     def explanation(self):
         survivors = self.survivors()

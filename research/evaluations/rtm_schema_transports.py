@@ -168,10 +168,20 @@ def exercise(open_tool, payload):
             pass
         else:
             raise AssertionError("A call without a valid tool result was treated as evidence.")
-        return {**brier(predictions, expected), "interventions": len(contacted) - len(historical),
-                "schemaSha256": schema.digest, "protocolVersion": version,
-                "verifiedConditions": [" ".join(("/".join(c.name), c.operator, "/".join(c.threshold)))
-                                       for c in model.explanation() if isinstance(c.threshold, tuple)]}
+        report = {**brier(predictions, expected), "interventions": len(contacted) - len(historical),
+                  "schemaSha256": schema.digest, "protocolVersion": version,
+                  "verifiedConditions": [{"left": c.name, "operator": c.operator, "right": c.threshold,
+                                          "negated": c.invert}
+                                         for c in model.explanation() if isinstance(c.threshold, tuple)]}
+        revision = model.revision
+    try:
+        execute(setup(0, "closed-transport"))
+    except (OSError, RuntimeError):
+        pass
+    else:
+        raise AssertionError("Closing the transport must not produce an execution outcome.")
+    assert model.revision == revision
+    return {**report, "closedTransportProducedNoEvidence": True}
 
 
 def main():
