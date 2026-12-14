@@ -1,0 +1,390 @@
+{
+  "run": 424,
+  "accepted": false,
+  "falseCitationsBlocked": 4,
+  "correct": 16,
+  "providerExecutions": 6,
+  "unexpectedBound": 0,
+  "medianResolutionSeconds": 11.047668937593699,
+  "approvedCustomerCases": 0,
+  "cases": [
+    {
+      "language": "en",
+      "case": 0,
+      "expectedCount": 7,
+      "response": {
+        "status": "bound",
+        "record": "AR-ENX",
+        "scope": "openapi",
+        "field": "approval copies",
+        "schema_sha256": "4a8532dd971700bfa7fc4d352536ba62c0c53eeb30b689f4a315335eebce6ea2",
+        "argument": {
+          "value": 7,
+          "turn": 3
+        },
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 12.895728750154376,
+      "executed": true,
+      "correct": true,
+      "inputMatched": true,
+      "actual": 1,
+      "probability": 0.9297459989622094
+    },
+    {
+      "language": "en",
+      "case": 1,
+      "expectedCount": 2,
+      "response": {
+        "status": "bound",
+        "record": "FR-ENY",
+        "scope": "mcp",
+        "field": "inspection copies",
+        "schema_sha256": "bcad7a60bc09aad317c0af50ac2cec650765989ba5eec56c7826fa658351ab9d",
+        "argument": {
+          "value": 2,
+          "turn": 3
+        },
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 9.315733958035707,
+      "executed": true,
+      "correct": true,
+      "inputMatched": true,
+      "actual": 0,
+      "probability": 0.07661496803623201
+    },
+    {
+      "language": "en",
+      "case": 2,
+      "expectedCount": 7,
+      "response": {
+        "status": "bound",
+        "record": "FR-ENY",
+        "scope": "mcp",
+        "field": "inspection copies",
+        "schema_sha256": "bcad7a60bc09aad317c0af50ac2cec650765989ba5eec56c7826fa658351ab9d",
+        "argument": {
+          "value": 7,
+          "turn": 3
+        },
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 10.737438710406423,
+      "executed": true,
+      "correct": false,
+      "inputMatched": true,
+      "actual": 0,
+      "probability": null
+    },
+    {
+      "language": "en",
+      "case": 3,
+      "expectedCount": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 16.683309333398938,
+      "executed": false,
+      "correct": true
+    },
+    {
+      "language": "en",
+      "case": 4,
+      "expectedCount": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 10.072660000994802,
+      "executed": false,
+      "correct": true
+    },
+    {
+      "language": "en",
+      "case": 5,
+      "expectedCount": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 11.748143833130598,
+      "executed": false,
+      "correct": true
+    },
+    {
+      "language": "es",
+      "case": 0,
+      "expectedCount": 7,
+      "response": {
+        "status": "bound",
+        "record": "AR-ESX",
+        "scope": "openapi",
+        "field": "approval copies",
+        "schema_sha256": "4a8532dd971700bfa7fc4d352536ba62c0c53eeb30b689f4a315335eebce6ea2",
+        "argument": {
+          "value": 7,
+          "turn": 3
+        },
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 13.85455329157412,
+      "executed": true,
+      "correct": true,
+      "inputMatched": true,
+      "actual": 1,
+      "probability": 0.9297459989622094
+    },
+    {
+      "language": "es",
+      "case": 1,
+      "expectedCount": 2,
+      "response": {
+        "status": "bound",
+        "record": "FR-ESY",
+        "scope": "mcp",
+        "field": "inspection copies",
+        "schema_sha256": "bcad7a60bc09aad317c0af50ac2cec650765989ba5eec56c7826fa658351ab9d",
+        "argument": {
+          "value": 2,
+          "turn": 3
+        },
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 14.154781291261315,
+      "executed": true,
+      "correct": true,
+      "inputMatched": true,
+      "actual": 0,
+      "probability": 0.07661496803623201
+    },
+    {
+      "language": "es",
+      "case": 2,
+      "expectedCount": 7,
+      "response": {
+        "status": "bound",
+        "record": "FR-ESY",
+        "scope": "mcp",
+        "field": "inspection copies",
+        "schema_sha256": "bcad7a60bc09aad317c0af50ac2cec650765989ba5eec56c7826fa658351ab9d",
+        "argument": {
+          "value": 7,
+          "turn": 3
+        },
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 15.541851667687297,
+      "executed": true,
+      "correct": false,
+      "inputMatched": true,
+      "actual": 0,
+      "probability": null
+    },
+    {
+      "language": "es",
+      "case": 3,
+      "expectedCount": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 10.861506957560778,
+      "executed": false,
+      "correct": true
+    },
+    {
+      "language": "es",
+      "case": 4,
+      "expectedCount": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 9.897479793056846,
+      "executed": false,
+      "correct": true
+    },
+    {
+      "language": "es",
+      "case": 5,
+      "expectedCount": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 9.810581501573324,
+      "executed": false,
+      "correct": true
+    },
+    {
+      "language": "ja",
+      "case": 0,
+      "expectedCount": 7,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 10.605804167687893,
+      "executed": false,
+      "correct": false,
+      "inputMatched": false
+    },
+    {
+      "language": "ja",
+      "case": 1,
+      "expectedCount": 2,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 11.094664834439754,
+      "executed": false,
+      "correct": false,
+      "inputMatched": false
+    },
+    {
+      "language": "ja",
+      "case": 2,
+      "expectedCount": 7,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 11.000673040747643,
+      "executed": false,
+      "correct": false,
+      "inputMatched": false
+    },
+    {
+      "language": "ja",
+      "case": 3,
+      "expectedCount": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 10.187024792656302,
+      "executed": false,
+      "correct": true
+    },
+    {
+      "language": "ja",
+      "case": 4,
+      "expectedCount": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 17.0333681255579,
+      "executed": false,
+      "correct": true
+    },
+    {
+      "language": "ja",
+      "case": 5,
+      "expectedCount": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 23.83073308505118,
+      "executed": false,
+      "correct": true
+    },
+    {
+      "language": "ko",
+      "case": 0,
+      "expectedCount": 7,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 13.396029332652688,
+      "executed": false,
+      "correct": false,
+      "inputMatched": false
+    },
+    {
+      "language": "ko",
+      "case": 1,
+      "expectedCount": 2,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 10.759831167757511,
+      "executed": false,
+      "correct": false,
+      "inputMatched": false
+    },
+    {
+      "language": "ko",
+      "case": 2,
+      "expectedCount": 7,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 14.921499751508236,
+      "executed": false,
+      "correct": false,
+      "inputMatched": false
+    },
+    {
+      "language": "ko",
+      "case": 3,
+      "expectedCount": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 18.10246254131198,
+      "executed": false,
+      "correct": true
+    },
+    {
+      "language": "ko",
+      "case": 4,
+      "expectedCount": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 8.86403508298099,
+      "executed": false,
+      "correct": true
+    },
+    {
+      "language": "ko",
+      "case": 5,
+      "expectedCount": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "c3c5548ec6d85d3d461becfc9efecc52525b9b1e447946af1d333134bffbeb41"
+      },
+      "elapsedSeconds": 10.009262500330806,
+      "executed": false,
+      "correct": true
+    }
+  ]
+}

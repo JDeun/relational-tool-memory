@@ -1,0 +1,274 @@
+{
+  "run": 428,
+  "accepted": true,
+  "exactDirectAgreement": 32,
+  "rows": [
+    {
+      "language": "en",
+      "case": "3498c3e9e2e9486eb395bf1f53c5c1102563300ad338db68a450eb5e05165ab7",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 3.075356749817729
+    },
+    {
+      "language": "en",
+      "case": "1bd20c5e1df39152706cb8a9f9848eec26a1bbd21db95f552939c28680cafd5a",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 3.1021267492324114
+    },
+    {
+      "language": "en",
+      "case": "ca4ca388dac63d142aefe7ac5867d6662f64ec22addda652cae34d5de2d024a5",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 2.0842253733426332
+    },
+    {
+      "language": "en",
+      "case": "eafae02add44014a0c4f2e54a218075a05d0c0049a9410ca8d90ea4096ba6950",
+      "choice": "4",
+      "direct": "4",
+      "correct": true,
+      "seconds": 2.5076898764818907
+    },
+    {
+      "language": "en",
+      "case": "7a4945a3facde5a61ec4111277772809b0a4e72b53972f5f14ced2d40c44db60",
+      "choice": "2",
+      "direct": "2",
+      "correct": true,
+      "seconds": 2.9945887085050344
+    },
+    {
+      "language": "en",
+      "case": "6ff2594bc0fa0d30fdb59a6f8f68a2224996f160fbc44212f0409dc0689329b5",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 2.305166708305478
+    },
+    {
+      "language": "en",
+      "case": "07db7703ecb0780d6c652605a4ee0524075cfacd165dd1c3b01d13db5b47e216",
+      "choice": "3",
+      "direct": "3",
+      "correct": true,
+      "seconds": 3.3303954154253006
+    },
+    {
+      "language": "en",
+      "case": "728e911dc25d60126d56b80b28bd47304f023deeee3f3b38740f015a030923f1",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 2.228862540796399
+    },
+    {
+      "language": "es",
+      "case": "3498c3e9e2e9486eb395bf1f53c5c1102563300ad338db68a450eb5e05165ab7",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 2.512531666085124
+    },
+    {
+      "language": "es",
+      "case": "1bd20c5e1df39152706cb8a9f9848eec26a1bbd21db95f552939c28680cafd5a",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 4.00186487659812
+    },
+    {
+      "language": "es",
+      "case": "ca4ca388dac63d142aefe7ac5867d6662f64ec22addda652cae34d5de2d024a5",
+      "choice": "2",
+      "direct": "2",
+      "correct": false,
+      "seconds": 2.691721376031637
+    },
+    {
+      "language": "es",
+      "case": "eafae02add44014a0c4f2e54a218075a05d0c0049a9410ca8d90ea4096ba6950",
+      "choice": "4",
+      "direct": "4",
+      "correct": true,
+      "seconds": 3.0037387926131487
+    },
+    {
+      "language": "es",
+      "case": "7a4945a3facde5a61ec4111277772809b0a4e72b53972f5f14ced2d40c44db60",
+      "choice": "2",
+      "direct": "2",
+      "correct": true,
+      "seconds": 3.933620000258088
+    },
+    {
+      "language": "es",
+      "case": "6ff2594bc0fa0d30fdb59a6f8f68a2224996f160fbc44212f0409dc0689329b5",
+      "choice": null,
+      "direct": null,
+      "correct": false,
+      "seconds": 7.755515664815903
+    },
+    {
+      "language": "es",
+      "case": "07db7703ecb0780d6c652605a4ee0524075cfacd165dd1c3b01d13db5b47e216",
+      "choice": "3",
+      "direct": "3",
+      "correct": true,
+      "seconds": 5.428366417065263
+    },
+    {
+      "language": "es",
+      "case": "728e911dc25d60126d56b80b28bd47304f023deeee3f3b38740f015a030923f1",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 2.6251132506877184
+    },
+    {
+      "language": "ja",
+      "case": "3498c3e9e2e9486eb395bf1f53c5c1102563300ad338db68a450eb5e05165ab7",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 2.6124048344790936
+    },
+    {
+      "language": "ja",
+      "case": "1bd20c5e1df39152706cb8a9f9848eec26a1bbd21db95f552939c28680cafd5a",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 3.505449540913105
+    },
+    {
+      "language": "ja",
+      "case": "ca4ca388dac63d142aefe7ac5867d6662f64ec22addda652cae34d5de2d024a5",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 2.104498917236924
+    },
+    {
+      "language": "ja",
+      "case": "eafae02add44014a0c4f2e54a218075a05d0c0049a9410ca8d90ea4096ba6950",
+      "choice": "3",
+      "direct": "3",
+      "correct": false,
+      "seconds": 2.832040125504136
+    },
+    {
+      "language": "ja",
+      "case": "7a4945a3facde5a61ec4111277772809b0a4e72b53972f5f14ced2d40c44db60",
+      "choice": "2",
+      "direct": "2",
+      "correct": true,
+      "seconds": 3.629001084715128
+    },
+    {
+      "language": "ja",
+      "case": "6ff2594bc0fa0d30fdb59a6f8f68a2224996f160fbc44212f0409dc0689329b5",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 2.2361574172973633
+    },
+    {
+      "language": "ja",
+      "case": "07db7703ecb0780d6c652605a4ee0524075cfacd165dd1c3b01d13db5b47e216",
+      "choice": "3",
+      "direct": "3",
+      "correct": true,
+      "seconds": 2.9740723334252834
+    },
+    {
+      "language": "ja",
+      "case": "728e911dc25d60126d56b80b28bd47304f023deeee3f3b38740f015a030923f1",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 2.564915956929326
+    },
+    {
+      "language": "ko",
+      "case": "3498c3e9e2e9486eb395bf1f53c5c1102563300ad338db68a450eb5e05165ab7",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 2.859977375715971
+    },
+    {
+      "language": "ko",
+      "case": "1bd20c5e1df39152706cb8a9f9848eec26a1bbd21db95f552939c28680cafd5a",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 5.478049751371145
+    },
+    {
+      "language": "ko",
+      "case": "ca4ca388dac63d142aefe7ac5867d6662f64ec22addda652cae34d5de2d024a5",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 2.2730665002018213
+    },
+    {
+      "language": "ko",
+      "case": "eafae02add44014a0c4f2e54a218075a05d0c0049a9410ca8d90ea4096ba6950",
+      "choice": "4",
+      "direct": "4",
+      "correct": true,
+      "seconds": 2.95168250054121
+    },
+    {
+      "language": "ko",
+      "case": "7a4945a3facde5a61ec4111277772809b0a4e72b53972f5f14ced2d40c44db60",
+      "choice": "2",
+      "direct": "2",
+      "correct": true,
+      "seconds": 6.0640916265547276
+    },
+    {
+      "language": "ko",
+      "case": "6ff2594bc0fa0d30fdb59a6f8f68a2224996f160fbc44212f0409dc0689329b5",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 2.9324740413576365
+    },
+    {
+      "language": "ko",
+      "case": "07db7703ecb0780d6c652605a4ee0524075cfacd165dd1c3b01d13db5b47e216",
+      "choice": "3",
+      "direct": "3",
+      "correct": true,
+      "seconds": 3.4269162490963936
+    },
+    {
+      "language": "ko",
+      "case": "728e911dc25d60126d56b80b28bd47304f023deeee3f3b38740f015a030923f1",
+      "choice": "1",
+      "direct": "1",
+      "correct": true,
+      "seconds": 2.6203167103230953
+    }
+  ],
+  "correctByLanguage": {
+    "en": 8,
+    "es": 6,
+    "ja": 7,
+    "ko": 8
+  },
+  "p95Seconds": 6.0640916265547276,
+  "providerCallsFromChat": 0,
+  "journalsUnchanged": true,
+  "forecastsAvailableDuringChatOutage": 2,
+  "approvedCustomerCases": 0
+}
