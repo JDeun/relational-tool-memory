@@ -59,7 +59,7 @@ def evaluate(database, row):
 
 
 @contextmanager
-def http_tool(database):
+def http_tool(database, *, preview=evaluate):
     schema = ToolSchema.from_openapi(OPENAPI, TOOL, "post")
 
     @Request.application
@@ -69,7 +69,7 @@ def http_tool(database):
         if request.method == "GET" and request.path == "/channel":
             value = read_channel(database, request.args["name"])
         elif request.method == "POST" and request.path == TOOL and schema.validator.is_valid(request.get_json()):
-            value = evaluate(database, request.get_json())
+            value = preview(database, request.get_json())
         else:
             return Response(status=404)
         return Response(json.dumps(value), content_type="application/json")
@@ -94,12 +94,12 @@ def http_tool(database):
             worker.join()
 
 
-def serve_mcp(database):
+def serve_mcp(database, *, execute=evaluate):
     app = MCPServer("Read-only validation preview")
 
     @app.tool()
     def preview(batch: Batch) -> dict[str, int]:
-        return evaluate(database, batch.model_dump())
+        return execute(database, batch.model_dump())
 
     @app.tool()
     def read_setting(name: str) -> dict[str, int]:
@@ -109,8 +109,8 @@ def serve_mcp(database):
 
 
 @contextmanager
-def mcp_tool(database):
-    params = StdioServerParameters(command=sys.executable, args=[__file__, "--stdio", str(database)],
+def mcp_tool(database, *, entrypoint=__file__):
+    params = StdioServerParameters(command=sys.executable, args=[entrypoint, "--stdio", str(database)],
                                    env={"PYTHONPATH": os.environ["PYTHONPATH"], "PYTHONDONTWRITEBYTECODE": "1"})
     with TemporaryFile(mode="w+") as log, start_blocking_portal() as portal:
         client = MCPClient(stdio_client(params, errlog=log))
