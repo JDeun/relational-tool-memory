@@ -2603,3 +2603,21 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 [실행 274](../research/results/rtm-autoresearch-274.json)는 Linux에서 세 스코프 학습 뒤 시험기의 누락된 계측 함수 가져오기 구문으로 중단됐다. 이를 복구한 [실행 276](../research/results/rtm-autoresearch-276.json)은 부하에 진입했지만 맥 호스트에서 찍은 결과 시각을 Linux 서비스가 거절했다. 두 차례 모두 전체 부하와 복구 지표를 얻지 못했다.
 
 [실행 278](../research/results/rtm-autoresearch-278.json)에서는 같은 Linux VM의 독립 컨테이너에서 결과를 관측했다. 일반 예측 8,648건의 오류와 예상값 불일치는 0건이었고 p95는 7.61ms, p99는 10.63ms였다. 비교 시도 177개 중 실제 결과 176개를 확보했다. 세 시간 구간이 모두 사전 기준을 통과했고 비교 시험의 Brier는 RTM 0.00532, 경험 빈도 0.25였다. 수집 잠금은 일반 예측을 차단하지 않았고, 강제 종료 후 37.22초에 동일 응답과 수집 파일을 복원했다. 초기 관측을 담은 관계 원장도 독립 감사를 통과했다.
+
+## 버전이 바뀌는 도구의 실행과 복구
+
+[실행 370](../research/results/rtm-autoresearch-370.json)에서 정책 버전을 도구의 실행 트랜잭션에서 확인했다. 두 실제 도구에서 확인된 실행 74건 중 구조 판독이 보류한 20건을 학습형 관계 판독이 정확히 보완했고, 버전 충돌 12건은 실행 전에 막았다. [실행 374](../research/results/rtm-autoresearch-374.json)에서는 두 실제 실행의 응답을 유실한 뒤 RTM을 강제 종료했다. 재시작 뒤 공급자에게 읽기 전용으로 결과를 조회했고 작업 재실행은 0건이었다.
+
+[실행 373](../research/results/rtm-autoresearch-373.json)의 실제 Git에서는 새 승인점 152건을 정확히 분류했다. 구조 판독도 152건을 예측했으며 학습형의 추가 보완 건수는 0이었다. 두 입력의 영향을 구분할 수 없게 만든 대조군 32건은 모두 보류했다. [실행 378](../research/results/rtm-autoresearch-378.json)은 이미 등록된 실행의 상태와 확인된 결과를 묻는 영어·스페인어·일본어·한국어 질문 16건에서 원장 근거와 일치했다.
+
+GB10에서 버전 조회, 독립 전향 등록, RTM 예측, 실행권, 도구의 실제 실행과 결과 기록을 모두 재는 120초 부하의 p95 기준은 40ms, p99 기준은 80ms였다. 모든 결과는 통제된 도구의 반복 부하이며 승인 고객 표본은 0건이다.
+
+| 실행 | 변경 | 전체 p95 | 전체 p99 | 사전 지연 기준 |
+| --- | --- | ---: | ---: | --- |
+| [375](../research/results/rtm-autoresearch-375.json) | 최초 전체 경로 | 486.24ms | 1049.30ms | 미달 |
+| [377](../research/results/rtm-autoresearch-377.json) | 수집 쓰기 직렬화 | 131.89ms | 139.19ms | 미달 |
+| [379](../research/results/rtm-autoresearch-379.json) | 수정 SQLite의 WAL | 158.34ms | 169.13ms | 미달 |
+| [380](../research/results/rtm-autoresearch-380.json) | 서비스 수명 동안 유휴 WAL 연결 유지 | 66.97ms | 72.90ms | p95 미달 |
+| [381](../research/results/rtm-autoresearch-381.json) | 수집 요청의 영속 그룹 커밋 | 48.60ms | 59.77ms | p95 미달 |
+| [382](../research/results/rtm-autoresearch-382.json) | 두 실제 공급자의 전체 동기화 WAL | 41.00ms | 44.27ms | p95 미달 |
+| [383](../research/results/rtm-autoresearch-383.json) | 독립 목록 동기화 묶음 | 41.37ms | 44.79ms | p95 미달, 변경 기각 |
