@@ -1,0 +1,36 @@
+{
+  "run": 386,
+  "seconds": 215.72316112555563,
+  "oldHarnessRun": 229,
+  "trafficSource": "controlled OpenAPI and MCP forecasts",
+  "approvedCustomerCases": 0,
+  "checkpointBytes": 1759820315,
+  "checkpointStagingSeconds": 35.62268150039017,
+  "accepted": true,
+  "containerImage": "sha256:7bfe922bd09d646dd6e80c8fbe98aefbfa69c6ba1154604db8a0e5d95df111ee",
+  "startupSeconds": 49.211422791704535,
+  "recoverySeconds": 45.69715262390673,
+  "nonRootUser": 10001,
+  "readOnlyRoot": true,
+  "traffic": {
+    "requests": 3509,
+    "successful": 3509,
+    "elapsedSeconds": 65.09354691579938,
+    "errorRate": 0.0,
+    "p50Ms": 5.220208317041397,
+    "p95Ms": 8.538499474525452,
+    "p99Ms": 12.443335726857185,
+    "connectionErrors": 0,
+    "requestsPerSecond": 53.9070332814865,
+    "revisionMismatches": 0,
+    "observedRevisions": 16
+  },
+  "lockRetryExact": true,
+  "killRecoveryExact": true,
+  "lastAcknowledged": 21,
+  "residentKiB": {
+    "before": 6340228,
+    "after": 5322472,
+    "growth": -1017756
+  }
+}
