@@ -18,13 +18,14 @@ from rtm_service.decimal_json import contains_decimal
 from rtm_service.ledger import ServiceError
 from rtm_service.memory import identifier, shape, require
 from rtm_service.shadow import FALLBACK_COMPARISON
+from rtm_service.versioned_execution import valid_attempt, valid_version
 
 from .decimal_measurement import DecimalMeasurementError
 from .schema_relation import request_identity
 
 
 def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None, chat_backend=None,
-               workflow_contract=None, shadow=None, shadow_tokens=()):
+               workflow_contract=None, shadow=None, shadow_tokens=(), versioned_scopes=()):
     if not isinstance(token, bytes) or not re.fullmatch(rb"[A-Za-z0-9._~-]{32,256}", token):
         raise ValueError("Expected a 32 to 256 character service token.")
     if journal is not None and (not isinstance(executor_token, bytes) or executor_token == token
@@ -33,6 +34,10 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     if workflow_contract is not None and chat_backend is None:
         raise ValueError("A workflow contract requires the local chat backend.")
     cases = dict(cases)
+    versioned_scopes = frozenset(versioned_scopes)
+    if versioned_scopes and (journal is None or not versioned_scopes <= cases.keys()
+                             or any(cases[name][1].hypothesis_slots is None for name in versioned_scopes)):
+        raise ValueError("Versioned forecasting requires approved journal scopes with a hypothesis prior.")
     has_decimal_scope = any(schema.accepts_decimals for schema, _ in cases.values())
     counters, lock = Counter(), Lock()
     for name, (schema, memory) in cases.items():
@@ -109,6 +114,22 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         name = scope(request)
         query = await body(request, exact_decimals=cases[name][0].accepts_decimals)
         return JSONResponse(await read_forecast(name, query, hypothesis=True))
+
+    async def versioned_forecast(request):
+        name = scope(request)
+        if name not in versioned_scopes:
+            raise ServiceError(404, "versioned_forecast_unavailable", "This scope has no approved versioned forecast.")
+        query = await body(request, exact_decimals=cases[name][0].accepts_decimals)
+        shape(query, ("attempt", "policy_version", "forecast"))
+        require(valid_attempt(query["attempt"]) and valid_version(query["policy_version"]),
+                "Expected an attempt ID and an opaque tool policy version.")
+        result = await read_forecast(name, query["forecast"], comparison=FALLBACK_COMPARISON)
+        status = "predicted" if result["status"] == "structural" else result["status"]
+        response = {"attempt": query["attempt"], "policy_version": query["policy_version"], "revision": result["revision"],
+                    "status": status}
+        if status != "abstained":
+            response["probability"] = result["probability"]
+        return JSONResponse(response)
 
     async def shadow_forecast(request):
         name = scope(request)
@@ -223,6 +244,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
                        Route(prefix + "/temporal-plan", temporal_plan),
                        Route(prefix + "/hypothesis-forecast", hypothesis_forecast, methods=["POST"]),
                        Route(prefix + "/events", events, methods=["POST"])))
+    if versioned_scopes:
+        routes.append(Route(prefix + "/versioned-forecast", versioned_forecast, methods=["POST"]))
     if chat_backend is not None:
         routes.extend((Route("/v2/chat", chat, methods=["POST"]), Route("/v2/chat/ready", chat_ready),
                        Route("/v2/chat/verified-summary", verified_summary, methods=["POST"]),
