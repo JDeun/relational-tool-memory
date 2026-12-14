@@ -1,7 +1,7 @@
 """Test fresh multilingual questions about production execution records."""
 
 import argparse
-from contextlib import closing
+from contextlib import closing, contextmanager
 from hashlib import sha256
 import json
 from math import ceil
@@ -73,7 +73,8 @@ def record(capture, scope, state):
     return attempt
 
 
-def run(checkpoint, weights, model, digest):
+@contextmanager
+def status_service(checkpoint, weights, model, digest):
     with TemporaryDirectory(prefix="rtm-language-execution-378-") as directory:
         folder = Path(directory)
         scopes = ("tool-scope", "other-scope")
@@ -96,44 +97,49 @@ def run(checkpoint, weights, model, digest):
         command = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest),
                    "--chat-model", model, "--chat-digest", digest, "--shadow-config", str(shadow),
                    "--versioned-execution-scope", scopes[0], "--versioned-execution-scope", scopes[1])
-        latencies, results = [], {}
         with serve(folder, command, folder / "ledger.sqlite3", tokens["viewer"], tokens["executor"], startup_timeout=150) as (_, read, write):
             write.timeout = 125
             read.timeout = 55
             assert write.request("POST", "/v2/chat/warmup") == (200, {"ready": True})
-            for language, texts in QUESTIONS.items():
-                controls = (("completed", "completed", "execution"),
-                            (OUTCOME_STATES[language], "abstained", "outcome"),
-                            ("not_dispatched", "completed", "forecast"),
-                            ("completed", "abstained", "unrelated"))
-                results[language] = []
-                for text, (state, status, intent) in zip(texts, controls, strict=True):
-                    query = {"scope": scopes[0], "attempt": attempts[state], "language": language,
-                             "messages": [{"role": "user", "content": text}]}
-                    started = monotonic()
-                    code, reply = read.request("POST", "/v2/chat/tool-execution", query)
-                    latencies.append(monotonic() - started)
-                    assert code == 200, (code, reply)
-                    if intent == "unrelated":
-                        correct = reply == {"status": "abstained", "content": None}
-                    else:
-                        correct = reply["status"] == status and reply.get("execution") == state and bool(reply["content"])
-                        if intent == "forecast":
-                            correct = correct and reply.get("probability") == .81 and reply.get("forecast_status") == "tentative"
-                        elif intent == "outcome":
-                            correct = correct and "outcome" not in reply
-                    results[language].append({"intent": intent, "expectedExecution": state, "correct": correct,
-                                              "status": reply["status"], "actualExecution": reply.get("execution")})
-            query = {"scope": scopes[1], "attempt": attempts["completed"], "language": "ko",
-                     "messages": [{"role": "user", "content": QUESTIONS["ko"][0]}]}
-            assert read.request("POST", "/v2/chat/tool-execution", query)[0] == 404
-            assert read.request("POST", "/v2/chat/tool-execution",
-                                {**query, "scope": scopes[0], "outcome": 1})[0] == 422
-            assert read.request("POST", "/v2/chat/tool-execution", query, auth=False)[0] == 401
-        return {"run": 378, "results": results, "correct": sum(case["correct"] for cases in results.values() for case in cases),
-                "p95Seconds": sorted(latencies)[ceil(len(latencies) * .95) - 1], "crossScopeRejected": True,
-                "callerOutcomeRejected": True, "unauthenticatedRejected": True, "model": model, "modelDigest": digest,
-                "approvedCustomerCases": 0}
+            yield read, scopes, attempts
+
+
+def run(checkpoint, weights, model, digest):
+    latencies, results = [], {}
+    with status_service(checkpoint, weights, model, digest) as (read, scopes, attempts):
+        for language, texts in QUESTIONS.items():
+            controls = (("completed", "completed", "execution"),
+                        (OUTCOME_STATES[language], "abstained", "outcome"),
+                        ("not_dispatched", "completed", "forecast"),
+                        ("completed", "abstained", "unrelated"))
+            results[language] = []
+            for text, (state, status, intent) in zip(texts, controls, strict=True):
+                query = {"scope": scopes[0], "attempt": attempts[state], "language": language,
+                         "messages": [{"role": "user", "content": text}]}
+                started = monotonic()
+                code, reply = read.request("POST", "/v2/chat/tool-execution", query)
+                latencies.append(monotonic() - started)
+                assert code == 200, (code, reply)
+                if intent == "unrelated":
+                    correct = reply == {"status": "abstained", "content": None}
+                else:
+                    correct = reply["status"] == status and reply.get("execution") == state and bool(reply["content"])
+                    if intent == "forecast":
+                        correct = correct and reply.get("probability") == .81 and reply.get("forecast_status") == "tentative"
+                    elif intent == "outcome":
+                        correct = correct and "outcome" not in reply
+                results[language].append({"intent": intent, "expectedExecution": state, "correct": correct,
+                                          "status": reply["status"], "actualExecution": reply.get("execution")})
+        query = {"scope": scopes[1], "attempt": attempts["completed"], "language": "ko",
+                 "messages": [{"role": "user", "content": QUESTIONS["ko"][0]}]}
+        assert read.request("POST", "/v2/chat/tool-execution", query)[0] == 404
+        assert read.request("POST", "/v2/chat/tool-execution",
+                            {**query, "scope": scopes[0], "outcome": 1})[0] == 422
+        assert read.request("POST", "/v2/chat/tool-execution", query, auth=False)[0] == 401
+    return {"run": 378, "results": results, "correct": sum(case["correct"] for cases in results.values() for case in cases),
+            "p95Seconds": sorted(latencies)[ceil(len(latencies) * .95) - 1], "crossScopeRejected": True,
+            "callerOutcomeRejected": True, "unauthenticatedRejected": True, "model": model, "modelDigest": digest,
+            "approvedCustomerCases": 0}
 
 
 if __name__ == "__main__":

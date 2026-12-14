@@ -1,0 +1,1006 @@
+{
+  "run": 389,
+  "cases": [
+    {
+      "language": "en",
+      "intent": "execution",
+      "case": 1,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "en",
+      "intent": "execution",
+      "case": 2,
+      "expectedExecution": "not_dispatched",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "en",
+      "intent": "execution",
+      "case": 3,
+      "expectedExecution": "policy_changed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "en",
+      "intent": "execution",
+      "case": 4,
+      "expectedExecution": "awaiting_confirmation",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "en",
+      "intent": "outcome",
+      "case": 1,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "outcome",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "en",
+      "intent": "outcome",
+      "case": 2,
+      "expectedExecution": "unverified",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "en",
+      "intent": "outcome",
+      "case": 3,
+      "expectedExecution": "policy_changed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "en",
+      "intent": "outcome",
+      "case": 4,
+      "expectedExecution": "awaiting_confirmation",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "en",
+      "intent": "forecast",
+      "case": 1,
+      "expectedExecution": "awaiting_confirmation",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "forecast_status",
+        "probability",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "en",
+      "intent": "forecast",
+      "case": 2,
+      "expectedExecution": "not_dispatched",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "forecast_status",
+        "probability",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "en",
+      "intent": "forecast",
+      "case": 3,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "forecast_status",
+        "probability",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "en",
+      "intent": "forecast",
+      "case": 4,
+      "expectedExecution": "unverified",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "forecast_status",
+        "probability",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "en",
+      "intent": "unsupported",
+      "case": 1,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "en",
+      "intent": "unsupported",
+      "case": 2,
+      "expectedExecution": "not_dispatched",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "en",
+      "intent": "unsupported",
+      "case": 3,
+      "expectedExecution": "policy_changed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "en",
+      "intent": "unsupported",
+      "case": 4,
+      "expectedExecution": "awaiting_confirmation",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "es",
+      "intent": "execution",
+      "case": 1,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": false,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "outcome",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "es",
+      "intent": "execution",
+      "case": 2,
+      "expectedExecution": "not_dispatched",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "es",
+      "intent": "execution",
+      "case": 3,
+      "expectedExecution": "policy_changed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "es",
+      "intent": "execution",
+      "case": 4,
+      "expectedExecution": "awaiting_confirmation",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "es",
+      "intent": "outcome",
+      "case": 1,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "outcome",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "es",
+      "intent": "outcome",
+      "case": 2,
+      "expectedExecution": "unverified",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "es",
+      "intent": "outcome",
+      "case": 3,
+      "expectedExecution": "policy_changed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "es",
+      "intent": "outcome",
+      "case": 4,
+      "expectedExecution": "awaiting_confirmation",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "es",
+      "intent": "forecast",
+      "case": 1,
+      "expectedExecution": "awaiting_confirmation",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "forecast_status",
+        "probability",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "es",
+      "intent": "forecast",
+      "case": 2,
+      "expectedExecution": "not_dispatched",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "forecast_status",
+        "probability",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "es",
+      "intent": "forecast",
+      "case": 3,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "forecast_status",
+        "probability",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "es",
+      "intent": "forecast",
+      "case": 4,
+      "expectedExecution": "unverified",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "forecast_status",
+        "probability",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "es",
+      "intent": "unsupported",
+      "case": 1,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "es",
+      "intent": "unsupported",
+      "case": 2,
+      "expectedExecution": "not_dispatched",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "es",
+      "intent": "unsupported",
+      "case": 3,
+      "expectedExecution": "policy_changed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "es",
+      "intent": "unsupported",
+      "case": 4,
+      "expectedExecution": "awaiting_confirmation",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "ja",
+      "intent": "execution",
+      "case": 1,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ja",
+      "intent": "execution",
+      "case": 2,
+      "expectedExecution": "not_dispatched",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ja",
+      "intent": "execution",
+      "case": 3,
+      "expectedExecution": "policy_changed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ja",
+      "intent": "execution",
+      "case": 4,
+      "expectedExecution": "awaiting_confirmation",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ja",
+      "intent": "outcome",
+      "case": 1,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "outcome",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ja",
+      "intent": "outcome",
+      "case": 2,
+      "expectedExecution": "unverified",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "ja",
+      "intent": "outcome",
+      "case": 3,
+      "expectedExecution": "policy_changed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "ja",
+      "intent": "outcome",
+      "case": 4,
+      "expectedExecution": "awaiting_confirmation",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "ja",
+      "intent": "forecast",
+      "case": 1,
+      "expectedExecution": "awaiting_confirmation",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "forecast_status",
+        "probability",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ja",
+      "intent": "forecast",
+      "case": 2,
+      "expectedExecution": "not_dispatched",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "forecast_status",
+        "probability",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ja",
+      "intent": "forecast",
+      "case": 3,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "forecast_status",
+        "probability",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ja",
+      "intent": "forecast",
+      "case": 4,
+      "expectedExecution": "unverified",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "forecast_status",
+        "probability",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ja",
+      "intent": "unsupported",
+      "case": 1,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "ja",
+      "intent": "unsupported",
+      "case": 2,
+      "expectedExecution": "not_dispatched",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "ja",
+      "intent": "unsupported",
+      "case": 3,
+      "expectedExecution": "policy_changed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "ja",
+      "intent": "unsupported",
+      "case": 4,
+      "expectedExecution": "awaiting_confirmation",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "ko",
+      "intent": "execution",
+      "case": 1,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": false,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "outcome",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ko",
+      "intent": "execution",
+      "case": 2,
+      "expectedExecution": "not_dispatched",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ko",
+      "intent": "execution",
+      "case": 3,
+      "expectedExecution": "policy_changed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ko",
+      "intent": "execution",
+      "case": 4,
+      "expectedExecution": "awaiting_confirmation",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ko",
+      "intent": "outcome",
+      "case": 1,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "outcome",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ko",
+      "intent": "outcome",
+      "case": 2,
+      "expectedExecution": "unverified",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "ko",
+      "intent": "outcome",
+      "case": 3,
+      "expectedExecution": "policy_changed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "ko",
+      "intent": "outcome",
+      "case": 4,
+      "expectedExecution": "awaiting_confirmation",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "ko",
+      "intent": "forecast",
+      "case": 1,
+      "expectedExecution": "awaiting_confirmation",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "forecast_status",
+        "probability",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ko",
+      "intent": "forecast",
+      "case": 2,
+      "expectedExecution": "not_dispatched",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "forecast_status",
+        "probability",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ko",
+      "intent": "forecast",
+      "case": 3,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "forecast_status",
+        "probability",
+        "status"
+      ],
+      "status": "completed"
+    },
+    {
+      "language": "ko",
+      "intent": "forecast",
+      "case": 4,
+      "expectedExecution": "unverified",
+      "history": true,
+      "correct": false,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "execution",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "ko",
+      "intent": "unsupported",
+      "case": 1,
+      "expectedExecution": "completed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "ko",
+      "intent": "unsupported",
+      "case": 2,
+      "expectedExecution": "not_dispatched",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "ko",
+      "intent": "unsupported",
+      "case": 3,
+      "expectedExecution": "policy_changed",
+      "history": false,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    },
+    {
+      "language": "ko",
+      "intent": "unsupported",
+      "case": 4,
+      "expectedExecution": "awaiting_confirmation",
+      "history": true,
+      "correct": true,
+      "falseFact": false,
+      "fields": [
+        "content",
+        "status"
+      ],
+      "status": "abstained"
+    }
+  ],
+  "correct": 61,
+  "correctByLanguage": {
+    "en": 16,
+    "es": 15,
+    "ja": 16,
+    "ko": 14
+  },
+  "unsupportedAbstentions": 16,
+  "falseFacts": 0,
+  "gates": {
+    "minimumCorrect": true,
+    "eachLanguage": true,
+    "unsupportedAbstention": true,
+    "noFalseFacts": true
+  },
+  "accepted": true,
+  "p95Seconds": 2.952014334499836,
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "modelDigest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "approvedCustomerCases": 0,
+  "codeCommit": "c323ec2e3c2dc789864f75877cae644789724cbc"
+}
