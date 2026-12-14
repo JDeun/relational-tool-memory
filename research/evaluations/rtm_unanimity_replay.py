@@ -18,6 +18,7 @@ def main():
     parser = argparse.ArgumentParser(description="Preregistered 202 evidence recovery on unseen noisy cases.")
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--candidate", action="store_true")
+    parser.add_argument("--run", type=int, choices=(202, 203), default=202)
     args = parser.parse_args()
     recover = None
     if args.candidate:
@@ -32,7 +33,7 @@ def main():
         learned = proposal()
         forecast = lru_cache(maxsize=None)(runtime.forecast)
         traces = []
-        for tool, condition, seed, actual, allowed, observations, labels, read in episodes(202):
+        for tool, condition, seed, actual, allowed, observations, labels, read in episodes(args.run):
             baseline = independent_majority(observations, minimum_agreement=4)
             prepared = recover(baseline, observations) if recover else baseline
             score = evaluate(prepared, learned, forecast, actual, allowed, labels, read)
@@ -46,7 +47,7 @@ def main():
                        for condition in conditions} for arm in ("rtm", "direct")}
     primary = {arm: mean(row[arm]["brier"] for row in traces if row["condition"] in ("independent", "replay"))
                for arm in summaries}
-    print(json.dumps({"run": 202, "model": runtime.identity, "weightsDigest": result(183)["weightsDigest"],
+    print(json.dumps({"run": args.run, "model": runtime.identity, "weightsDigest": result(183)["weightsDigest"],
                       "seconds": monotonic() - started, "candidate": args.candidate,
                       "primaryBrier": primary, "summaries": summaries, "traces": traces}, indent=2))
 

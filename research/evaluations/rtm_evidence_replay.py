@@ -22,7 +22,7 @@ CONDITIONS = ("clean", "independent", "replay", "shared")
 
 
 def episodes(run_id):
-    error_rate = 0.18 if run_id == 202 else 0.12
+    error_rate = {202: 0.18, 203: 0.24}.get(run_id, 0.12)
     for (tool, (op, _, _)), seed in product(TOOLS.items(), range(8)):
         rng = Random(f"rtm/{run_id}/layout/{tool}/{seed}")
         observed, truths, (anchor, *_) = table(7, 3, op, rng, lambda *_: 0)
@@ -57,7 +57,7 @@ def episodes(run_id):
             return invalid_utf8(b" ".join(b"\xff" if bits[i] else b"ok" for i in fields))
 
         labels = [(bits, read(bits, "held")) for bits in BITS]
-        conditions = ("outside", "outsideNoisy") if run_id == 202 else ("outside",)
+        conditions = ("outside", "outsideNoisy") if run_id in (202, 203) else ("outside",)
         for condition in conditions:
             noise = Random(f"rtm/{run_id}/{condition}/{seed}")
             observations = [(bits, run, read(bits, "observe") ^ (condition == "outsideNoisy" and noise.random() < error_rate))
