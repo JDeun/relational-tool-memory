@@ -1,0 +1,32 @@
+{
+  "run": 270,
+  "decision": "keep",
+  "seconds": 792.1261919587851,
+  "image": "sha256:ca31ecb54cf4102f846be84409b57d2a07c5a40734b8084501f36d5cf1840f26",
+  "device": "linux/arm64",
+  "read_only_nonroot": true,
+  "checkpoint_bytes": 1759820315,
+  "staging_seconds": 30.962959334254265,
+  "startup_seconds": 57.28872071020305,
+  "recovery_seconds": 43.31855645775795,
+  "rss_before_kib": 6819148,
+  "rss_after_kib": 5705496,
+  "traffic": {
+    "requests": 32549,
+    "seconds": 600.1394858751446,
+    "error_rate": 0.0,
+    "errors": {},
+    "p95_ms": 7.765207439661026,
+    "p99_ms": 12.353833764791489,
+    "revision_mismatches": 0,
+    "observed_states": 160
+  },
+  "kill_recovery_exact": true,
+  "lock_retry_exact": true,
+  "audit_exact": true,
+  "source_commit": "c36927ecb85eeb75c75764b0a2d9947d520aa86a",
+  "runtime_commit": "7c4212dcb8381328c35eb3ca89c649ac40762007",
+  "merged_runtime_commit": "02146ef0fbdd73ac37e4eb6911ef904fe5bdf629",
+  "base_image": "sha256:e5a75fd6cf2cc6e9e6b09765c289af7457139b2ae5e330e8ecb77a481767f3b8",
+  "image_assembly": "Locally archived runtime paths from the exact commit layered onto the prior Linux release image. Locked distributions were unchanged and pip check passed. The normal Dockerfile build also passed independently in GitHub CI."
+}

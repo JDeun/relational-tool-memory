@@ -133,3 +133,6 @@ Pilot 009/010의 Node 22 CI를 각각 21/22 verification steps success로 확인
 | D-068 | 시점 변경은 서로 다른 두 입력의 실제 재확인과 최신 관측의 일관성으로 검증한다. 이전 범위의 원장을 보존하고 검증된 후속 범위로 읽는 실행기를 후보로 채택한다. | [시점 변경 261](../research/results/rtm-autoresearch-261.json) · [Qwen 연결 262](../research/results/rtm-autoresearch-262.json) |
 | D-069 | 단기 이상을 걸러낸 지연 재확인만으로는 새 시점의 예측 기준에 미달했다. 재확인 후 실제 개입을 추가해 관계 후보를 좁히는 방식을 독립 실험에서 채택한다. | [지연 재확인 264](../research/results/rtm-autoresearch-264.json) · [능동 재탐색 265](../research/results/rtm-autoresearch-265.json) |
 | D-070 | 인증된 사실 확인 응답에서 사용자에게서 확인된 문자열을 검증한 뒤 정정을 게시한다. 새 업무 문항에서 언어별 기준을 통과했으며 기존 대화 및 도구 예측은 회귀 시험으로 확인했다. | [정정 경로의 독립 제품 시험 263](../research/results/rtm-autoresearch-263.json) |
+| D-071 | 승인된 범위에서 시점 변경의 재확인과 능동 탐색을 서버 원장으로 관리한다. 시점 판정이 남아 있거나 확정 근거가 바뀌면 예측을 보류하고, 적격성이 회복되면 같은 범위에서 판독한다. | [시점 전환·정정·복구 266](../research/results/rtm-autoresearch-266.json) |
+| D-072 | 시점 전환 제품 경로가 실제 도구의 연속 정책 변경과 비루트 Linux 10분 부하 관문을 통과했다. | [OpenAPI와 MCP 268](../research/results/rtm-autoresearch-268.json) · [Linux 완료 270](../research/results/rtm-autoresearch-270.json) |
+| D-073 | 새 시점의 후보가 현재 입력으로 설명되지 않으면 등록된 읽기 도구로 추가 정보를 얻고, 후속 개입은 그 시점의 계측값에 묶는다. | [숨은 변수 검증 271](../research/results/rtm-autoresearch-271.json) |

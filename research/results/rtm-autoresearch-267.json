@@ -1,0 +1,21 @@
+{
+  "traffic": {
+    "requests": 32549,
+    "seconds": 600.1487093325704,
+    "error_rate": 0.0,
+    "errors": {},
+    "p95_ms": 6.859375163912773,
+    "p99_ms": 11.414917185902596,
+    "revision_mismatches": 0,
+    "observed_states": 157
+  },
+  "rss_change_kib": -1050080,
+  "run": 267,
+  "decision": "incomplete",
+  "source_commit": "d4675d9e7853ee6c7bff69a10cc8c8c7677979e9",
+  "runtime_commit": "7c4212dcb8381328c35eb3ca89c649ac40762007",
+  "image": "sha256:ca31ecb54cf4102f846be84409b57d2a07c5a40734b8084501f36d5cf1840f26",
+  "lock_busy_503_observed": true,
+  "completed_recovery": false,
+  "reason": "The test helper retried against legacy scope bundle rather than live-change and ended on 404."
+}

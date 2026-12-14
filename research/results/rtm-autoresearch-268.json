@@ -1,0 +1,95 @@
+{
+  "run": 268,
+  "decision": "keep",
+  "seconds": 39.33400362543762,
+  "mean_brier_gain": 0.2846983196191391,
+  "stages": [
+    {
+      "tool": "dispatch",
+      "protocol": "openapi-http",
+      "expected_epoch": 1,
+      "epoch": 1,
+      "phase": "active",
+      "results": 6,
+      "refinements": 3,
+      "transport_failure_recovered": true,
+      "previous_plan_rejected": false,
+      "prior": {
+        "brier": 0.2919000716359783,
+        "covered": 6,
+        "queries": 6
+      },
+      "current": {
+        "brier": 0.04640250632843155,
+        "covered": 5,
+        "queries": 6
+      }
+    },
+    {
+      "tool": "dispatch",
+      "protocol": "openapi-http",
+      "expected_epoch": 2,
+      "epoch": 2,
+      "phase": "active",
+      "results": 6,
+      "refinements": 4,
+      "transport_failure_recovered": false,
+      "previous_plan_rejected": true,
+      "prior": {
+        "brier": 0.32865919430427687,
+        "covered": 5,
+        "queries": 6
+      },
+      "current": {
+        "brier": 0.04593539199574406,
+        "covered": 5,
+        "queries": 6
+      }
+    },
+    {
+      "tool": "parcel",
+      "protocol": "2026-07-28",
+      "expected_epoch": 1,
+      "epoch": 1,
+      "phase": "active",
+      "results": 8,
+      "refinements": 3,
+      "transport_failure_recovered": true,
+      "previous_plan_rejected": false,
+      "prior": {
+        "brier": 0.21709525497638935,
+        "covered": 8,
+        "queries": 8
+      },
+      "current": {
+        "brier": 0.035685450162262516,
+        "covered": 7,
+        "queries": 8
+      }
+    },
+    {
+      "tool": "parcel",
+      "protocol": "2026-07-28",
+      "expected_epoch": 2,
+      "epoch": 2,
+      "phase": "active",
+      "results": 8,
+      "refinements": 4,
+      "transport_failure_recovered": false,
+      "previous_plan_rejected": true,
+      "prior": {
+        "brier": 0.46543144912447193,
+        "covered": 7,
+        "queries": 8
+      },
+      "current": {
+        "brier": 0.03626934307812187,
+        "covered": 7,
+        "queries": 8
+      }
+    }
+  ],
+  "source_commit": "a6c3dbee503d4c7a71a95fc158392a65694e196c",
+  "runtime_commit": "7c4212dcb8381328c35eb3ca89c649ac40762007",
+  "source": "controlled OpenAPI loopback HTTP and MCP stdio backed by real SQLite"
+}
