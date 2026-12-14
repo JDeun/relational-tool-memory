@@ -1,0 +1,133 @@
+{
+  "run": 317,
+  "decision": "keep",
+  "seconds": 30.27003240585327,
+  "stages": [
+    {
+      "tool": "meter-http",
+      "protocol": "openapi-http",
+      "expected_epoch": 1,
+      "epoch": 1,
+      "phase": "active",
+      "results": 6,
+      "refinements": 3,
+      "transport_failure_recovered": true,
+      "previous_plan_rejected": false,
+      "prior": {
+        "brier": 0.2919008415409239,
+        "covered": 6,
+        "queries": 6
+      },
+      "current": {
+        "brier": 0.0464024906000502,
+        "covered": 5,
+        "queries": 6
+      },
+      "unseen": {
+        "brier": 0.02990911553728699,
+        "covered": 9,
+        "queries": 10
+      },
+      "unseen_wrong": 0,
+      "uncertain_boundary_withheld": true,
+      "investigation_withheld": true
+    },
+    {
+      "tool": "meter-http",
+      "protocol": "openapi-http",
+      "expected_epoch": 2,
+      "epoch": 2,
+      "phase": "active",
+      "results": 6,
+      "refinements": 4,
+      "transport_failure_recovered": false,
+      "previous_plan_rejected": true,
+      "prior": {
+        "brier": 0.32865908664473187,
+        "covered": 5,
+        "queries": 6
+      },
+      "current": {
+        "brier": 0.0459352762573974,
+        "covered": 5,
+        "queries": 6
+      },
+      "unseen": {
+        "brier": 0.02990911553728699,
+        "covered": 9,
+        "queries": 10
+      },
+      "unseen_wrong": 0,
+      "uncertain_boundary_withheld": true,
+      "investigation_withheld": true
+    },
+    {
+      "tool": "meter-mcp",
+      "protocol": "2026-07-28",
+      "expected_epoch": 1,
+      "epoch": 1,
+      "phase": "active",
+      "results": 8,
+      "refinements": 3,
+      "transport_failure_recovered": true,
+      "previous_plan_rejected": false,
+      "prior": {
+        "brier": 0.21709510714797983,
+        "covered": 8,
+        "queries": 8
+      },
+      "current": {
+        "brier": 0.035685318636001995,
+        "covered": 7,
+        "queries": 8
+      },
+      "unseen": {
+        "brier": 0.02990911553728699,
+        "covered": 9,
+        "queries": 10
+      },
+      "unseen_wrong": 0,
+      "uncertain_boundary_withheld": true,
+      "investigation_withheld": true
+    },
+    {
+      "tool": "meter-mcp",
+      "protocol": "2026-07-28",
+      "expected_epoch": 2,
+      "epoch": 2,
+      "phase": "active",
+      "results": 8,
+      "refinements": 4,
+      "transport_failure_recovered": false,
+      "previous_plan_rejected": true,
+      "prior": {
+        "brier": 0.46543259077568494,
+        "covered": 7,
+        "queries": 8
+      },
+      "current": {
+        "brier": 0.036269336564317994,
+        "covered": 7,
+        "queries": 8
+      },
+      "unseen": {
+        "brier": 0.02990911553728699,
+        "covered": 9,
+        "queries": 10
+      },
+      "unseen_wrong": 0,
+      "uncertain_boundary_withheld": true,
+      "investigation_withheld": true
+    }
+  ],
+  "force_restart_replayed": 20,
+  "ledger_audit": {
+    "meter-http": 51,
+    "meter-mcp": 51
+  },
+  "approved_customer_cases": 0,
+  "source_commit": "cc16aa9ab7abd2e9a2914f3ddb5a02788a300794",
+  "runtime_commit": "a482a711f93fb456b42ac66694815a6f1a599f09",
+  "platform": "NVIDIA GB10 Linux ARM64, Qwen CPU",
+  "raw_stdout_sha256": "12d0842e579bf10ae4405cf1c084033a60f493d144e6d2883f5696529b7e76d9"
+}
