@@ -45,7 +45,7 @@ class Access:
             if self.executor_token is not None and (
                 scope["path"].endswith(("/probe", "/instrument-plan", "/temporal-plan", "/events", "/hypothesis-forecast",
                                         "/versioned-forecast", "/shadow-dispatch"))
-                or scope["path"] == "/v2/chat/warmup"
+                or scope["path"] in ("/v2/chat/warmup", "/v2/chat/workflow-argument")
             ):
                 expected = self.executor_token
             for suffix, route_token in self.route_tokens:

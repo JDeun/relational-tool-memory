@@ -41,6 +41,9 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     bound_scopes = {name for name, (_, memory) in cases.items() if memory.bind_policy_version}
     if not bound_scopes <= versioned_scopes:
         raise ValueError("Policy-bound evidence requires an approved versioned journal scope.")
+    if workflow_contract is not None and any(route["scope"] not in bound_scopes
+                                             for route in workflow_contract.tool_routes.values()):
+        raise ValueError("Workflow tool routes require approved policy-bound scopes.")
     has_decimal_scope = any(schema.accepts_decimals for schema, _ in cases.values())
     counters, lock = Counter(), Lock()
     for name, (schema, memory) in cases.items():
@@ -213,12 +216,30 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         answer = await chat_backend.verified_summary(history(query["messages"]))
         return JSONResponse({**answer, "forecast": None})
 
-    async def workflow_summary(request):
+    async def read_workflow(request):
         query = await body(request)
         shape(query, ("messages", "contract_sha256", "language", "records"))
-        workflow = workflow_contract.request(query["contract_sha256"], query["language"], query["records"], history(query["messages"]))
+        return workflow_contract.request(query["contract_sha256"], query["language"], query["records"], history(query["messages"]))
+
+    async def workflow_summary(request):
+        workflow = await read_workflow(request)
         answer = await chat_backend.workflow_summary(workflow)
         return JSONResponse({**answer, "contract_sha256": workflow_contract.digest})
+
+    async def workflow_argument(request):
+        workflow = await read_workflow(request)
+        record = workflow.explicit_target()
+        route = workflow_contract.tool_routes.get(workflow.records.get(record))
+        withheld = {"status": "abstained", "argument": None, "contract_sha256": workflow_contract.digest}
+        if route is None:
+            return JSONResponse(withheld)
+        argument = workflow.integer_candidate(record)
+        if argument is None or not await chat_backend.confirms_workflow_argument(workflow, record, route["field"], argument):
+            return JSONResponse(withheld)
+        name = route["scope"]
+        return JSONResponse({"status": "bound", "record": record, "scope": name, "field": route["field"],
+                             "schema_sha256": cases[name][0].digest, "argument": argument,
+                             "contract_sha256": workflow_contract.digest})
 
     async def summarize_execution(request):
         query = await body(request)
@@ -316,6 +337,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
             routes.append(Route("/v2/chat/versioned-forecast", summarize_forecast, methods=["POST"]))
     if workflow_contract is not None:
         routes.append(Route("/v2/chat/workflow-summary", workflow_summary, methods=["POST"]))
+        if workflow_contract.tool_routes:
+            routes.append(Route("/v2/chat/workflow-argument", workflow_argument, methods=["POST"]))
     role_routes = ()
     if shadow is not None:
         routes.extend((Route(prefix + "/shadow-forecast", shadow_forecast, methods=["POST"]),

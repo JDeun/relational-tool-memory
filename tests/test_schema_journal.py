@@ -917,6 +917,28 @@ class CalibrationReader:
 
 
 class WorkflowEvidence(TestCase):
+    def test_tool_integer_requires_latest_explicit_ownership_and_whole_literal(self):
+        contract = WorkflowContract(json.dumps({
+            "schema": "rtm/workflow-summary/1",
+            "types": {"visit": {"count": {"format": "text", "description": "Visitor count"}}},
+            "tool_routes": {"visit": {"scope": "one", "field": "count"}},
+        }).encode())
+        first = {"role": "user", "content": "SITE-1 has 3 visitors. SITE-2 has 4 visitors."}
+        final = {"role": "user", "content": "How many visitors should the tool preview for SITE-2?"}
+        echo = {"role": "assistant", "content": "Recorded."}
+
+        def current(statement):
+            return contract.request(contract.digest, "en", {"SITE-1": "visit", "SITE-2": "visit"},
+                                    [first, echo, {"role": "user", "content": statement}, echo, final])
+
+        changed = current("SITE-1 has 3 visitors and SITE-2 has 7 visitors.")
+        self.assertEqual(changed.explicit_target(), "SITE-2")
+        self.assertEqual(changed.integer_candidate("SITE-2"), {"value": 7, "turn": 3})
+        for statement in ("SITE-2 has 7 and 9 visitors.", "SITE-2 has 7.5 visitors.",
+                          "The counts for SITE-1 and SITE-2 are 3 and 7.", "SITE-2 count was not confirmed."):
+            with self.subTest(statement=statement):
+                self.assertIsNone(current(statement).integer_candidate("SITE-2"))
+
     def test_only_valid_cited_user_fields_are_returned(self):
         contract = WorkflowContract(b'{"schema":"rtm/workflow-summary/1","types":{"visit":{"date":{"format":"date",'
                                     b'"description":"Day of the visit."}}}}')
@@ -952,6 +974,48 @@ class WorkflowEvidence(TestCase):
 
 
 class GroundedChat(IsolatedAsyncioTestCase):
+    async def test_workflow_argument_uses_the_registered_scope_and_executor_role(self):
+        schema = ToolSchema({"type": "integer"})
+        memory = SchemaRTM(FakeReader(), schema.digest, [schema.measure(1, context={})], scope="one",
+                           bind_policy_version=True)
+        cases = {"one": (schema, memory)}
+        root = Path(self.enterContext(TemporaryDirectory()))
+        journal = SchemaJournal(Ledger(root / "bound.sqlite3"), cases)
+        contract = WorkflowContract(json.dumps({
+            "schema": "rtm/workflow-summary/1",
+            "types": {"visit": {"count": {"format": "text", "description": "Visitor count"}}},
+            "tool_routes": {"visit": {"scope": "one", "field": "count"}},
+        }).encode())
+        backend = AsyncMock()
+        backend.confirms_workflow_argument.return_value = True
+        options = {"journal": journal, "executor_token": b"e"*32, "chat_backend": backend,
+                   "workflow_contract": contract, "prewarm": False}
+        with self.assertRaisesRegex(ValueError, "approved versioned journal scope"):
+            schema_app(cases, b"r"*32, **options)
+        app = schema_app(cases, b"r"*32, versioned_scopes={"one"}, **options)
+        request = {"messages": [{"role": "user", "content": "SITE-1 has 3 visitors and SITE-2 has 7 visitors."},
+                               {"role": "assistant", "content": "Recorded."},
+                               {"role": "user", "content": "How many visitors for SITE-2?"}],
+                   "contract_sha256": contract.digest, "records": {"SITE-1": "visit", "SITE-2": "visit"}, "language": "en"}
+        route = "/v2/chat/workflow-argument"
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://rtm.test") as client:
+            refused = await client.post(route, json=request, headers={"Authorization": "Bearer " + "r"*32})
+            self.assertEqual(refused.status_code, 401)
+            backend.confirms_workflow_argument.assert_not_awaited()
+            headers = {"Authorization": "Bearer " + "e"*32}
+            response = await client.post(route, json=request, headers=headers)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json(), {"status": "bound", "scope": "one", "record": "SITE-2", "field": "count",
+                                               "schema_sha256": schema.digest, "argument": {"value": 7, "turn": 1},
+                                               "contract_sha256": contract.digest})
+            bound_request, record, field, value = backend.confirms_workflow_argument.await_args.args
+            self.assertEqual((record, field, value), ("SITE-2", "count", {"value": 7, "turn": 1}))
+            self.assertIsNotNone(bound_request.original[1])
+            backend.confirms_workflow_argument.return_value = False
+            response = await client.post(route, json=request, headers=headers)
+            self.assertEqual(response.json(), {"status": "abstained", "argument": None, "contract_sha256": contract.digest})
+            self.assertEqual(journal.audit(), {"one": 0})
+
     def setUp(self):
         schema = ToolSchema({"type": "integer"})
         point = schema.measure(1, context={})
