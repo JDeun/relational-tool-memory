@@ -18,7 +18,7 @@ from .schema_relation import select_relation_instruments, supported_relation
 class SchemaRTM(nn.Module):
     def __init__(self, reader, schema_digest, points, *, compound=False, scope=None, instrumentation=None,
                  temporal_probes=None, bounded_forecast=False, relation_projection=None, hypothesis_prior=None,
-                 request_identities=None, bind_policy_version=False):
+                 request_identities=None, bind_policy_version=False, require_versioned_measurements=False):
         super().__init__()
         self.reader = reader
         self.scope = reader.scope if scope is None else scope
@@ -38,8 +38,12 @@ class SchemaRTM(nn.Module):
             raise ValueError("Expected a Boolean bounded forecast setting.")
         if type(bind_policy_version) is not bool:
             raise ValueError("Expected a Boolean policy version binding setting.")
+        if type(require_versioned_measurements) is not bool or (require_versioned_measurements
+                and (not bind_policy_version or instrumentation is None)):
+            raise ValueError("Versioned measurements require a policy-bound scope with registered instruments.")
         self.bounded_forecast = bounded_forecast
         self.bind_policy_version = bind_policy_version
+        self.require_versioned_measurements = require_versioned_measurements
         self._catalog_digest = (sha256(json.dumps(self.instrumentation, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
                                 if self.instrumentation is not None else None)
         self._points = tuple(dict(point) for point in points)
@@ -211,6 +215,8 @@ class SchemaRTM(nn.Module):
                 state["bounded_forecast"] = True
             if self.bind_policy_version:
                 state["bind_policy_version"] = True
+            if self.require_versioned_measurements:
+                state["require_versioned_measurements"] = True
             if self.relation_projection is not None:
                 state["relation_projection_sha256"] = self.relation_projection.digest
             if self._hypothesis_binding is not None:
@@ -223,6 +229,7 @@ class SchemaRTM(nn.Module):
         if (any(snapshot[key] != binding[key] for key in fields)
                 or snapshot.get("bounded_forecast", False) is not self.bounded_forecast
                 or snapshot.get("bind_policy_version", False) is not self.bind_policy_version
+                or snapshot.get("require_versioned_measurements", False) is not self.require_versioned_measurements
                 or snapshot.get("temporal_probe_points") != binding.get("temporal_probe_points")
                 or snapshot.get("relation_projection_sha256") != binding.get("relation_projection_sha256")
                 or snapshot.get("hypothesis_prior_sha256") != self._hypothesis_binding
@@ -242,7 +249,8 @@ class SchemaRTM(nn.Module):
                            instrumentation=self.instrumentation, temporal_probes=self.temporal_probes,
                            bounded_forecast=self.bounded_forecast, relation_projection=self.relation_projection,
                            hypothesis_prior=self.hypothesis_prior, request_identities=self._request_identities,
-                           bind_policy_version=self.bind_policy_version)
+                           bind_policy_version=self.bind_policy_version,
+                           require_versioned_measurements=self.require_versioned_measurements)
         memory.restore(snapshot)
         return memory
 

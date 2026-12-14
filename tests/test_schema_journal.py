@@ -28,7 +28,7 @@ from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode, sqlite_c
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
 from rtm_service.shadow import (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON, FALLBACK_COMPARISON,
                                 HYPOTHESIS_COMPARISON, VERSIONED_COMPARISON, ShadowCapture, ShadowWriter, export, stamp)
-from rtm_service.versioned_execution import ToolProtocolError, execute_versioned, recover_versioned
+from rtm_service.versioned_execution import ToolProtocolError, collect_versioned_measurement, execute_versioned, recover_versioned
 from rtm_service.workflow_summary import WorkflowContract, owned_integer
 
 
@@ -108,6 +108,29 @@ class VersionedToolExecution(TestCase):
         self.assertEqual(recover_versioned(self.attempt, "policy-7", lookup=lambda attempt: completed), completed)
         with self.assertRaisesRegex(ToolProtocolError, "did not confirm execution"):
             recover_versioned(self.attempt, "policy-9", lookup=lambda attempt: completed)
+
+    def test_measurement_collection_checks_each_point_and_discards_partial_versions(self):
+        plan = {"instrument": "limit", "point_count": 3, "plan_sha256": "b"*64, "sample_format": "versioned"}
+        ticket = {"revision": 2, "policy_version": "policy-7", "plan": plan}
+        calls = []
+
+        def reading(instrument, point):
+            self.assertEqual(instrument, "limit")
+            return {"point": point, "policy_version": "policy-7", "value": point+1}
+
+        def changed_read(instrument, point):
+            calls.append(point)
+            value = reading(instrument, point)
+            return {**value, "policy_version": "policy-9"} if point else value
+
+        self.assertEqual(collect_versioned_measurement(ticket, read=changed_read),
+                         {"status": "policy_changed", "policy_version": "policy-9"})
+        self.assertEqual(calls, [0, 1])
+        result = collect_versioned_measurement(ticket, read=reading)
+        self.assertEqual(result, {"status": "completed", "instrument": "limit", "plan_sha256": "b"*64,
+                                  "policy_version": "policy-7", "readings": [reading("limit", i) for i in range(3)]})
+        with self.assertRaisesRegex(ToolProtocolError, "did not confirm the point"):
+            collect_versioned_measurement(ticket, read=lambda name, point: reading(name, point+1))
 
 
 class VersionedForecastRoute(IsolatedAsyncioTestCase):
