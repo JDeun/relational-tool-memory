@@ -1,0 +1,133 @@
+{
+  "run": 298,
+  "decision": "discard",
+  "seconds": 30.04689493495971,
+  "stages": [
+    {
+      "tool": "dispatch",
+      "protocol": "openapi-http",
+      "expected_epoch": 1,
+      "epoch": 1,
+      "phase": "active",
+      "results": 6,
+      "refinements": 3,
+      "transport_failure_recovered": true,
+      "previous_plan_rejected": false,
+      "prior": {
+        "brier": 0.2919008415409239,
+        "covered": 6,
+        "queries": 6
+      },
+      "current": {
+        "brier": 0.0464024906000502,
+        "covered": 5,
+        "queries": 6
+      },
+      "unseen": {
+        "brier": 0.02990911553728699,
+        "covered": 9,
+        "queries": 10
+      },
+      "unseen_wrong": 0,
+      "uncertain_boundary_withheld": true,
+      "investigation_withheld": true
+    },
+    {
+      "tool": "dispatch",
+      "protocol": "openapi-http",
+      "expected_epoch": 2,
+      "epoch": 2,
+      "phase": "active",
+      "results": 6,
+      "refinements": 4,
+      "transport_failure_recovered": false,
+      "previous_plan_rejected": true,
+      "prior": {
+        "brier": 0.32865908664473187,
+        "covered": 5,
+        "queries": 6
+      },
+      "current": {
+        "brier": 0.0459352762573974,
+        "covered": 5,
+        "queries": 6
+      },
+      "unseen": {
+        "brier": 0.02990911553728699,
+        "covered": 9,
+        "queries": 10
+      },
+      "unseen_wrong": 0,
+      "uncertain_boundary_withheld": true,
+      "investigation_withheld": true
+    },
+    {
+      "tool": "parcel",
+      "protocol": "2026-07-28",
+      "expected_epoch": 1,
+      "epoch": 1,
+      "phase": "active",
+      "results": 8,
+      "refinements": 3,
+      "transport_failure_recovered": true,
+      "previous_plan_rejected": false,
+      "prior": {
+        "brier": 0.21709510714797983,
+        "covered": 8,
+        "queries": 8
+      },
+      "current": {
+        "brier": 0.035685318636001995,
+        "covered": 7,
+        "queries": 8
+      },
+      "unseen": {
+        "brier": 0.02990911553728699,
+        "covered": 9,
+        "queries": 10
+      },
+      "unseen_wrong": 0,
+      "uncertain_boundary_withheld": true,
+      "investigation_withheld": true
+    },
+    {
+      "tool": "parcel",
+      "protocol": "2026-07-28",
+      "expected_epoch": 2,
+      "epoch": 2,
+      "phase": "active",
+      "results": 8,
+      "refinements": 4,
+      "transport_failure_recovered": false,
+      "previous_plan_rejected": true,
+      "prior": {
+        "brier": 0.46543259077568494,
+        "covered": 7,
+        "queries": 8
+      },
+      "current": {
+        "brier": 0.036269336564317994,
+        "covered": 7,
+        "queries": 8
+      },
+      "unseen": {
+        "brier": 0.09017308179640363,
+        "covered": 10,
+        "queries": 10
+      },
+      "unseen_wrong": 1,
+      "uncertain_boundary_withheld": false,
+      "investigation_withheld": true
+    }
+  ],
+  "force_restart_replayed": 20,
+  "ledger_audit": {
+    "dispatch": 51,
+    "parcel": 51
+  },
+  "approved_customer_cases": 0,
+  "source_commit": "c4722ec937936749e6d30ffd3a16c4075314bc49",
+  "runtime_commit": "5344fc24f3cfeab7096a2bc9a73a75a2726d5d85",
+  "platform": "NVIDIA GB10 Linux ARM64, Qwen CPU",
+  "raw_stdout_sha256": "cb38953ee715810e6f07d9a2cf81bf0e9a259ae6393747ab935cceddb0b9c13b"
+}
