@@ -1,0 +1,85 @@
+{
+  "run": 402,
+  "accepted": true,
+  "results": {
+    "openapi": {
+      "inFlightBlocked": 4,
+      "beforeActivation": {
+        "attempts": 4,
+        "predicted": 0,
+        "wrong": 0,
+        "versions": [
+          "policy-3"
+        ]
+      },
+      "otherScope": {
+        "attempts": 4,
+        "predicted": 4,
+        "wrong": 0,
+        "versions": [
+          "policy-2"
+        ]
+      },
+      "writesAccepted": 1,
+      "realInterventions": 3,
+      "afterLearning": {
+        "attempts": 4,
+        "predicted": 4,
+        "wrong": 0,
+        "versions": [
+          "policy-3"
+        ]
+      },
+      "abstainedInputs": [],
+      "otherScopeBefore": {
+        "attempts": 4,
+        "predicted": 4,
+        "wrong": 0,
+        "versions": [
+          "policy-2"
+        ]
+      }
+    },
+    "mcp": {
+      "inFlightBlocked": 4,
+      "beforeActivation": {
+        "attempts": 4,
+        "predicted": 0,
+        "wrong": 0,
+        "versions": [
+          "policy-3"
+        ]
+      },
+      "otherScope": {
+        "attempts": 4,
+        "predicted": 4,
+        "wrong": 0,
+        "versions": [
+          "policy-3"
+        ]
+      },
+      "writesAccepted": 1,
+      "realInterventions": 3,
+      "afterLearning": {
+        "attempts": 4,
+        "predicted": 3,
+        "wrong": 0,
+        "versions": [
+          "policy-3"
+        ]
+      },
+      "abstainedInputs": [
+        7
+      ],
+      "otherScopeBefore": {
+        "attempts": 4,
+        "predicted": 4,
+        "wrong": 0,
+        "versions": [
+          "policy-3"
+        ]
+      }
+    }
+  },
+  "approvedCustomerCases": 0
+}
