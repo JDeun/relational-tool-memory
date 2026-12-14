@@ -355,33 +355,38 @@ class VersionedCaptureTrial:
             assert observer.request("POST", f"{API}/{name}/shadow-outcome", outcome) == (201, {"replayed": False})
             assert observer.request("POST", f"{API}/{name}/shadow-outcome", outcome) == (200, {"replayed": True})
 
-    def report(self):
+    def report(self, policy=POLICY):
         path = self.root / "traces.jsonl"
         capture = dump(export(self.root / "shadow.sqlite3", path))
         trace = path.read_bytes()
         roster = self.register.read_bytes()
-        policy = dump(POLICY)
+        policy_bytes = dump(policy)
         instant = datetime.now(timezone.utc)
         approval = {"schema": COHORT_SCHEMA, "capture_sha256": digest(capture), "cohort_sha256": digest(roster),
-                    "policy_sha256": digest(policy), "approved_at": stamp(instant - timedelta(seconds=1)),
+                    "policy_sha256": digest(policy_bytes), "approved_at": stamp(instant - timedelta(seconds=1)),
                     "expires_at": stamp(instant + timedelta(minutes=1))}
         deployment = {field: self.metadata[field] for field in ("capture", "comparison", "release_commit", "reference_sha256")}
-        deployment["policy_sha256"] = digest(policy)
+        deployment["policy_sha256"] = digest(policy_bytes)
         signed = signatures_for(self.metadata["capture"], {"main": approval})
-        verified = admit(BytesIO(trace), policy, capture, dump(approval), signed["envelopes"]["main"], deployment,
+        verified = admit(BytesIO(trace), policy_bytes, capture, dump(approval), signed["envelopes"]["main"], deployment,
                          (signed["owner"], signed["reviewer"]), instant, cohort=BytesIO(roster), pseudonym_key=self.key)
-        metrics = evaluate(BytesIO(trace), POLICY)
+        metrics = evaluate(BytesIO(trace), policy)
         assert verified["cohortVerified"] and verified["signedReviewVerified"] and not verified["passedAttestedFieldGate"]
         assert verified["enrolled"] == metrics["cases"] == self.trials, (verified, metrics)
         states = metrics["executionResponses"]
         assert states["completed"] == metrics["labeled"] >= 24
         assert states["policy_changed"] >= 12 and states.get("pending", 0) == 0
         assert states.get("unverified", 0) == (0 if self.dispatch_required else 2)
+        utility = {}
+        if "pairedUtility" in metrics:
+            assert metrics["pairedUtility"] == verified["pairedUtility"]
+            utility = {"pairedUtility": metrics["pairedUtility"], "policySha256": verified["policySha256"]}
         return {"executionResponses": states, "registered": verified["enrolled"], "labeled": metrics["labeled"],
                 "rates": metrics["rates"], "pooledBrier": metrics["pooledBrier"], "signedVerified": True,
                 "cohortVerified": True, "fieldEligible": verified["passedAttestedFieldGate"],
                 **({"metricGates": metrics["gates"], "windowSeconds": metrics["windowSeconds"],
-                    "p95Ms": metrics["p95Ms"], "p99Ms": metrics["p99Ms"]} if self.external_reference is not None else {})}
+                    "p95Ms": metrics["p95Ms"], "p99Ms": metrics["p99Ms"]} if self.external_reference is not None else {}),
+                **utility}
 
 
 def exercise(arm, path, read, provider_execute, lookup, capture=None):

@@ -30,6 +30,7 @@ from werkzeug.wrappers import Request, Response
 
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.versioned_execution import execute_versioned, recover_versioned, valid_attempt, valid_version
+from rtm_field_readiness import PAIRED_UTILITY, decode, policy_from
 from rtm_schema_release import API, append, event, serve
 from rtm_schema_versioned_execution import VersionedCaptureTrial
 from tool_transports import QuietHandler
@@ -501,7 +502,7 @@ def exercise(reader, writer, transport, tool, grid, held, *, numeric=False, guar
             **({"policyBound": policy_bound} if guarded else {})}, replay
 
 
-def run(checkpoint, weights, *, numeric=False, guarded=False, external_release=None, field_window=False):
+def run(checkpoint, weights, *, numeric=False, guarded=False, external_release=None, field_window=False, field_policy=None):
     if numeric:
         rows = [(n, c, 2) for n, c in product(range(13), (2, 5, 9))]
         rows.extend((0, c, state) for c, state in product((2, 5, 9), (0, 1)))
@@ -561,7 +562,9 @@ def run(checkpoint, weights, *, numeric=False, guarded=False, external_release=N
         command = (sys.executable, "-m", "rtm_service", "audit-schema", "--db", database, *common)
         audit = json.loads(subprocess.check_output(command, timeout=180))
         assert audit == {name: rev for result in results.values() for name, rev in result["revisions"].items()}
-        summary = capture.report() if capture is not None else None
+        summary = None
+        if capture is not None:
+            summary = capture.report() if field_policy is None else capture.report(field_policy)
     passed = all(result["scopes"][f"{name}-presence"]["covered"] >= 12
                  and result["scopes"][f"{name}-presence"]["incorrect"] == 0
                  and result["scopes"][f"{name}-presence"]["brier"] < result["scopes"][f"{name}-control"]["brier"]
@@ -572,7 +575,12 @@ def run(checkpoint, weights, *, numeric=False, guarded=False, external_release=N
         if field_window:
             passed = passed and all(summary["metricGates"].values()) and summary["labeled"] == 156 and all(
                 result["policyBound"]["matched"] == len(held) for result in results.values())
-    scenario = 396 if field_window else 395 if external_release is not None else 394 if guarded else 393 if numeric else 392
+    if field_policy is not None:
+        utility = summary["pairedUtility"]
+        passed = (passed and utility["eligible"] == utility["pairedLabels"] == 156 and utility["unresolvedLabels"] == 0
+                  and utility["excludedPolicyConflicts"] == 12)
+    scenario = (408 if field_policy is not None else 396 if field_window else 395 if external_release is not None
+                else 394 if guarded else 393 if numeric else 392)
     return {"run": scenario, "accepted": passed, "results": results,
             "restartReplayed": len(replay), "ledgerAudit": audit,
             **({"capture": summary} if summary is not None else {}),
@@ -590,6 +598,7 @@ if __name__ == "__main__":
         parser.add_argument("--guarded", action="store_true")
         parser.add_argument("--external-release")
         parser.add_argument("--field-window", action="store_true")
+        parser.add_argument("--field-policy", type=Path)
         args = parser.parse_args()
         if args.guarded and not args.optional_integer:
             parser.error("--guarded requires --optional-integer")
@@ -597,5 +606,11 @@ if __name__ == "__main__":
             parser.error("--external-release requires --guarded")
         if args.field_window and args.external_release is None:
             parser.error("--field-window requires --external-release")
+        field_policy = None
+        if args.field_policy is not None:
+            field_policy = policy_from(decode(args.field_policy.read_bytes()))
+            if not args.field_window or PAIRED_UTILITY not in field_policy:
+                parser.error("--field-policy requires --field-window and a paired utility gate")
         print(json.dumps(run(args.checkpoint, args.weights, numeric=args.optional_integer, guarded=args.guarded,
-                             external_release=args.external_release, field_window=args.field_window), indent=2))
+                             external_release=args.external_release, field_window=args.field_window,
+                             field_policy=field_policy), indent=2))

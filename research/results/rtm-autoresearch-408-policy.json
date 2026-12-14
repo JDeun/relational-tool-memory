@@ -1,0 +1,17 @@
+{
+  "minimum_cases": 24,
+  "minimum_scopes": 2,
+  "minimum_labels_per_scope": 8,
+  "minimum_window_seconds": 20,
+  "minimum_label_rate": 0.9,
+  "minimum_forecast_rate": 0.8,
+  "maximum_error_rate": 0.05,
+  "minimum_brier_gain": 0.025,
+  "maximum_scope_brier_regression": 0.02,
+  "maximum_p95_ms": 100,
+  "maximum_p99_ms": 150,
+  "paired_utility_gate": {
+    "minimum_paired_label_rate": 0.85,
+    "minimum_paired_labels_per_scope": 60
+  }
+}

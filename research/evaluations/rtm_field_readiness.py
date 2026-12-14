@@ -32,6 +32,7 @@ RATES = ("minimum_label_rate", "minimum_forecast_rate", "maximum_error_rate",
          "minimum_brier_gain", "maximum_scope_brier_regression")
 LATENCY = ("maximum_p95_ms", "maximum_p99_ms")
 WINDOW = "window_gate"
+PAIRED_UTILITY = "paired_utility_gate"
 
 
 def require(condition, message):
@@ -63,7 +64,7 @@ def time_utc(value):
 
 
 def policy_from(document):
-    optional = (WINDOW,) if isinstance(document, dict) and WINDOW in document else ()
+    optional = tuple(key for key in (WINDOW, PAIRED_UTILITY) if isinstance(document, dict) and key in document)
     exact(document, COUNTS + RATES + LATENCY + optional)
     for key in COUNTS:
         value = document[key]
@@ -73,13 +74,19 @@ def policy_from(document):
     for key in LATENCY:
         require(number(document[key]) and document[key] > 0, f"Expected positive milliseconds for {key}.")
     require(document["maximum_p95_ms"] <= document["maximum_p99_ms"], "p95 limit must not exceed p99 limit.")
-    if optional:
+    if WINDOW in optional:
         gate = document[WINDOW]
         exact(gate, ("start", "window_seconds", "windows", "minimum_labels", "maximum_brier_regression"))
         time_utc(gate["start"])
         for key in ("window_seconds", "windows", "minimum_labels"):
             require(type(gate[key]) is int and gate[key] > 0, f"Expected a positive window value for {key}.")
         require(number(gate["maximum_brier_regression"], maximum=1), "Expected a window regression rate in [0, 1].")
+    if PAIRED_UTILITY in optional:
+        pair_gate = document[PAIRED_UTILITY]
+        exact(pair_gate, ("minimum_paired_label_rate", "minimum_paired_labels_per_scope"))
+        paired_rate, pairs = pair_gate["minimum_paired_label_rate"], pair_gate["minimum_paired_labels_per_scope"]
+        require(number(paired_rate, maximum=1) and paired_rate > 0, "Expected a positive paired label rate in (0, 1].")
+        require(type(pairs) is int and pairs > 0, "Expected a positive paired label count per scope.")
     return document
 
 
@@ -204,6 +211,92 @@ class Scope:
         return (self.rtm_error / self.labels, self.reference_error / self.labels)
 
 
+@dataclass
+class PairedUtility:
+    eligible: int = 0
+    paired_labels: int = 0
+    paired_gain: float = 0.0
+    unresolved: int = 0
+    conflicts: int = 0
+    lower_gain: float = 0.0
+    upper_gain: float = 0.0
+
+    def add(self, sample):
+        execution = sample.get("execution")
+        if execution and execution["status"] == "policy_changed":
+            self.conflicts += 1
+            return
+        self.eligible += 1
+        observed = sample["outcome"]
+        forecast, reference = sample["rtm_probability"], sample["reference_probability"]
+        paired = forecast is not None and reference is not None
+        candidate = .5 if forecast is None else forecast
+        baseline = .5 if reference is None else reference
+        if observed is None:
+            self.unresolved += 1
+            gain_at_zero = (baseline - candidate) * (baseline + candidate)
+            gain_at_one = (baseline - candidate) * (baseline + candidate - 2)
+            self.lower_gain += min(gain_at_zero, gain_at_one)
+            self.upper_gain += max(gain_at_zero, gain_at_one)
+            return
+        gain = (baseline - candidate) * (baseline + candidate - 2*observed)
+        self.lower_gain += gain
+        self.upper_gain += gain
+        if paired:
+            self.paired_labels += 1
+            self.paired_gain += gain
+
+    def pair_gain(self):
+        return self.paired_gain / self.paired_labels if self.paired_labels else None
+
+    def minimum_gain(self):
+        return self.lower_gain / self.eligible if self.eligible else None
+
+
+def utility_evidence(scopes, windows, policy):
+    gate = policy[PAIRED_UTILITY]
+    gain = policy["minimum_brier_gain"]
+    maximum_regression = policy["maximum_scope_brier_regression"]
+    eligible = sum(scope.eligible for scope in scopes)
+    paired = sum(scope.paired_labels for scope in scopes)
+    coverage = paired / eligible if eligible else 0.0
+    pair_gains = [scope.pair_gain() for scope in scopes if scope.paired_labels]
+    lower_gains = [scope.minimum_gain() for scope in scopes if scope.eligible]
+    pooled_pair = sum(scope.paired_gain for scope in scopes) / paired if paired else None
+    lower = sum(scope.lower_gain for scope in scopes) / eligible if eligible else None
+    upper = sum(scope.upper_gain for scope in scopes) / eligible if eligible else None
+    all_paired = len(pair_gains) == len(scopes)
+    all_eligible = len(lower_gains) == len(scopes)
+    scope_rate = min(scope.paired_labels / scope.eligible for scope in scopes) if all_eligible else None
+    gates = {
+        "pairedLabelRate": coverage >= gate["minimum_paired_label_rate"],
+        "pairedScopeRate": scope_rate is not None and scope_rate >= gate["minimum_paired_label_rate"],
+        "pairedScopeLabels": all(scope.paired_labels >= gate["minimum_paired_labels_per_scope"] for scope in scopes),
+        "pairedBrierGain": pooled_pair is not None and pooled_pair >= gain and all_paired and mean(pair_gains) >= gain,
+        "pairedWorstScope": all_paired and min(pair_gains) >= -maximum_regression,
+        "boundedBrierGain": lower is not None and lower >= gain and all_eligible and mean(lower_gains) >= gain,
+        "boundedWorstScope": all_eligible and min(lower_gains) >= -maximum_regression,
+    }
+    report = {"eligible": eligible, "excludedPolicyConflicts": sum(scope.conflicts for scope in scopes),
+              "unresolvedLabels": sum(scope.unresolved for scope in scopes), "pairedLabels": paired,
+              "pairedLabelRate": coverage, "minimumScopePairedLabels": min(scope.paired_labels for scope in scopes),
+              "minimumScopePairedLabelRate": scope_rate,
+              "pooledPairedGain": pooled_pair, "scopeBalancedPairedGain": mean(pair_gains) if all_paired else None,
+              "worstScopePairedGain": min(pair_gains) if all_paired else None,
+              "pooledGainBounds": {"lower": lower, "upper": upper},
+              "scopeBalancedLowerGain": mean(lower_gains) if all_eligible else None,
+              "worstScopeLowerGain": min(lower_gains) if all_eligible else None}
+    if WINDOW in policy:
+        time_policy = policy[WINDOW]
+        available = len(windows) == time_policy["windows"] and all(window.eligible for window in windows)
+        window_lower = min(window.minimum_gain() for window in windows) if available else None
+        window_rate = min(window.paired_labels / window.eligible for window in windows) if available else None
+        gates["windowsPairedRate"] = window_rate is not None and window_rate >= gate["minimum_paired_label_rate"]
+        gates["windowsBoundedBrier"] = window_lower is not None and window_lower >= -time_policy["maximum_brier_regression"]
+        report.update(worstWindowLowerGain=window_lower, minimumWindowPairedLabelRate=window_rate)
+    return gates, report
+
+
 def quantiles(ms):
     ordered = sorted(ms)
     return tuple(ordered[ceil(len(ordered) * p) - 1] for p in (.95, .99))
@@ -256,6 +349,8 @@ def evaluate(handle, policy):
     comparison = header.get("comparison")
     window_gate = policy.get(WINDOW)
     windows = defaultdict(Window)
+    scoped_utility = defaultdict(PairedUtility) if PAIRED_UTILITY in policy else None
+    window_utility = defaultdict(PairedUtility) if scoped_utility is not None and window_gate else None
     origin = time_utc(window_gate["start"]) if window_gate is not None else None
     earliest = latest = None
     for line_number, line in enumerate(handle, 2):
@@ -268,6 +363,8 @@ def evaluate(handle, policy):
                 bucket = (delta.days * 86400 + delta.seconds) // window_gate["window_seconds"]
                 require(0 <= bucket < window_gate["windows"], "Prediction lies outside the registered field windows.")
                 windows[bucket].add(sample)
+                if window_utility is not None:
+                    window_utility[bucket].add(sample)
         except ValueError as exc:
             raise ValueError(f"Trace line {line_number}: {exc}") from None
         seen.add(sample["event"])
@@ -278,6 +375,8 @@ def evaluate(handle, policy):
         if comparison in VERSIONED_COMPARISONS:
             executions[sample["execution"]["status"]] += 1
         scopes[sample["scope"]].add(sample)
+        if scoped_utility is not None:
+            scoped_utility[sample["scope"]].add(sample)
         latencies.append(sample["elapsed_ms"])
         earliest = instant if earliest is None else min(instant, earliest)
         latest = instant if latest is None else max(instant, latest)
@@ -314,6 +413,11 @@ def evaluate(handle, policy):
         by_window, summary = window_evidence(windows, window_gate, policy)
         gates.update(by_window)
         evidence["fieldWindows"] = summary
+    if scoped_utility is not None:
+        utility_gates, summary = utility_evidence(list(scoped_utility.values()),
+                                                  list(window_utility.values()) if window_utility is not None else (), policy)
+        gates.update(utility_gates)
+        evidence["pairedUtility"] = summary
     passed = all(gates.values())
     return {"sourceKind": header["source_kind"], "releaseCommit": header["release_commit"], "cases": count,
             "scopes": len(scopes), "labeled": labels, "windowSeconds": window, "responses": dict(counts),
@@ -322,7 +426,8 @@ def evaluate(handle, policy):
             "pooledBrier": dict(zip(("rtm", "reference"), pooled, strict=True)) if pooled else None,
             "scopeBalancedBrier": dict(zip(("rtm", "reference"), balanced, strict=True)) if balanced else None,
             "worstScopeBrierRegression": worst, "gates": gates, "passedMetricGates": passed,
-            "eligiblePendingSourceVerification": passed and header["source_kind"].startswith("customer-"), **evidence}
+            "eligiblePendingSourceVerification": (passed and scoped_utility is not None
+                                                   and header["source_kind"].startswith("customer-")), **evidence}
 
 
 def main():

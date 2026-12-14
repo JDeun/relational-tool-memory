@@ -61,7 +61,9 @@ jobs:
       - name: Independent public API fixtures
         run: node --test research/reference/integrated-memory.test.mjs
       - name: Check paired field capture and signed cohort evidence
-        run: PYTHONDONTWRITEBYTECODE=1 python3 research/evaluations/rtm_field_attestation_fixture.py
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 research/evaluations/rtm_field_attestation_fixture.py
+          PYTHONDONTWRITEBYTECODE=1 python3 research/evaluations/rtm_field_utility_fixture.py --utility
       - name: Exact arithmetic and mathematical witnesses
         run: node research/reference/math-contract-v0.2.mjs
       - name: Full-dimensional mathematical and gradient checks
