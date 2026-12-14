@@ -50,7 +50,14 @@ def strict_object(properties):
 class RegionalPolicy(IntakePolicy):
     def __init__(self, transport):
         self.transport = transport
+        self.switched = False
         super().__init__(numeric=True)
+
+    def switch_lanes(self):
+        with self.lock:
+            self.switched = not self.switched
+            self.generation += 1
+        return {"switched": True}
 
     def measurement(self, site, name):
         with self.lock:
@@ -67,16 +74,17 @@ class RegionalPolicy(IntakePolicy):
         amount = payload[root][count]["value"]
         chosen = payload[root][lane]["value"]
         limit = self.measurement(payload["site"], "capacity")["value"]
+        limited = TOKENS[int(self.switched) if self.transport == "openapi" else int(not self.switched)]
         if self.transport == "openapi":
             with closing(sqlite3.connect(":memory:")) as db:
-                db.execute("""CREATE TABLE preview(copies INTEGER, lane TEXT, quota INTEGER,
-                           CHECK(lane <> 'amber' OR copies <= quota))""")
+                db.execute("""CREATE TABLE preview(copies INTEGER, lane TEXT, quota INTEGER, limited TEXT,
+                           CHECK(lane <> limited OR copies <= quota))""")
                 try:
-                    db.execute("INSERT INTO preview VALUES (?, ?, ?)", (amount, chosen, limit))
+                    db.execute("INSERT INTO preview VALUES (?, ?, ?, ?)", (amount, chosen, limit, limited))
                 except sqlite3.IntegrityError:
                     return 1
             return 0
-        guard = {"if": {"properties": {"lane": {"const": "slate"}}},
+        guard = {"if": {"properties": {"lane": {"const": limited}}},
                  "then": {"properties": {"copies": {"exclusiveMaximum": limit}}}}
         return int(not Draft202012Validator(guard).is_valid({"copies": amount, "lane": chosen}))
 
@@ -109,6 +117,8 @@ def openapi(*, regional=False):
             data = policy.regional_snapshot(request.get_json()["site"])
         elif regional and (request.method, request.path) == ("POST", "/measure"):
             data = policy.measurement(**request.get_json())
+        elif regional and (request.method, request.path) == ("POST", "/switch"):
+            data = policy.switch_lanes()
         elif (request.method, request.path) == ("GET", "/count"):
             data = policy.operation_count()
         elif (request.method, request.path) == ("POST", "/policy"):
@@ -135,7 +145,8 @@ def openapi(*, regional=False):
                     return response.json()
 
                 regional_hooks = ({"snapshot": lambda payload: call("POST", "/snapshot", json={"site": payload["site"]}),
-                                   "measure": lambda site, name: call("POST", "/measure", json={"site": site, "name": name})["value"]}
+                                   "measure": lambda site, name: call("POST", "/measure", json={"site": site, "name": name})["value"],
+                                   "switch": lambda: call("POST", "/switch")}
                                   if regional else {})
                 yield (ToolSchema.from_openapi(call("GET", "/openapi.json"), PATH, "post", categorical=regional),
                        {"configure": lambda capacity, paused: call("POST", "/policy", json={"capacity": capacity, "paused": paused}),
@@ -193,6 +204,10 @@ def serve_mcp(*, regional=False):
             return policy.measurement(site, name)
 
         @server.tool()
+        def switch() -> dict[str, bool]:
+            return policy.switch_lanes()
+
+        @server.tool()
         def conditional(freight: Freight, mode: Literal["preview"], site: Site,
                         policy_version: str, attempt: str) -> dict[str, object]:
             payload = {"freight": freight.model_dump(), "mode": mode, "site": site}
@@ -230,7 +245,8 @@ def mcp(*, regional=False):
                 return response.structured_content
 
             regional_hooks = ({"snapshot": lambda payload: call("snapshot", {"site": payload["site"]}),
-                               "measure": lambda site, name: call("measure", {"site": site, "name": name})["value"]}
+                               "measure": lambda site, name: call("measure", {"site": site, "name": name})["value"],
+                               "switch": lambda: call("switch", {})}
                               if regional else {})
             yield (ToolSchema.from_mcp(tool, categorical=regional),
                    {"configure": lambda capacity, paused: call("configure", {"capacity": capacity, "paused": paused}),

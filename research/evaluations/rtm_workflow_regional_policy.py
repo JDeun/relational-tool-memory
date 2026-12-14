@@ -97,11 +97,14 @@ class RegionalArm:
         assert [first_entry["rejected"], second_entry["rejected"]] == [1, 0]
         state = self.forecast_only(writer, self.query(self.payloads[first]), "before-instrument")
         assert state["status"] == "abstained" and self.plan(writer, "probe") is None
+        return self.refine(writer, "regional")
+
+    def refine(self, writer, prefix):
         while plan := self.plan(writer, "instrument-plan"):
             chosen = plan["instrument"]
             # Each reading goes through the approved provider transport. No label is added during measurement.
             values = [self.hooks["measure"](site, chosen) for site, _, _ in self.points]
-            self.record(writer, "measure", f"regional-measure-{chosen}", instrument=chosen,
+            self.record(writer, "measure", f"{prefix}-measure-{chosen}", instrument=chosen,
                         values=values, plan_sha256=plan["plan_sha256"])
             self.instruments.append(chosen)
         assert "capacity" in self.instruments, self.instruments
@@ -109,7 +112,7 @@ class RegionalArm:
         while plan := self.plan(writer, "probe"):
             left, right = (self.points[plan[key]] for key in ("anchor", "point"))
             assert left[0] == right[0] and sum(x != y for x, y in zip(left, right, strict=True)) == 1, (left, right)
-            entry = self.collect(writer, plan["point"], "probe", f"regional-probe-{len(probes)}", plan_sha256=plan["plan_sha256"])
+            entry = self.collect(writer, plan["point"], "probe", f"{prefix}-probe-{len(probes)}", plan_sha256=plan["plan_sha256"])
             probes.append({"anchor": left, "tested": right, "event": entry})
         assert probes, self.evidence
         return probes
