@@ -44,7 +44,7 @@ class Access:
             expected = self.token
             if self.executor_token is not None and (
                 scope["path"].endswith(("/probe", "/instrument-plan", "/temporal-plan", "/events", "/hypothesis-forecast",
-                                        "/versioned-forecast"))
+                                        "/versioned-forecast", "/shadow-dispatch"))
                 or scope["path"] == "/v2/chat/warmup"
             ):
                 expected = self.executor_token

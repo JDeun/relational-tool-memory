@@ -30,6 +30,31 @@ def _shape(value, fields):
     return isinstance(value, dict) and value.keys() == fields
 
 
+def _execution_evidence(result, version, attempt):
+    common = {"attempt", "policy_version", "status"}
+    _require(isinstance(result, dict), "The provider did not confirm the result of execution.")
+    if result.get("status") == "policy_changed":
+        _require(_shape(result, common) and result["attempt"] == attempt
+                 and valid_version(result["policy_version"]) and result["policy_version"] != version,
+                 "The provider did not confirm a pre-execution policy conflict.")
+    else:
+        _require(_shape(result, common | {"outcome"}) and result["status"] == "completed"
+                 and result["attempt"] == attempt and result["policy_version"] == version
+                 and type(result["outcome"]) is int and result["outcome"] in (0, 1),
+                 "The provider did not confirm execution under the forecast policy version.")
+    return result.copy()
+
+
+def recover_versioned(attempt, policy_version, *, lookup):
+    """Resolve a possibly executed attempt using only the provider's read-only lookup."""
+    if not valid_attempt(attempt) or not valid_version(policy_version):
+        raise ValueError("Expected an attempt ID and an opaque tool policy version.")
+    result = lookup(attempt)
+    if result is None:
+        return {"attempt": attempt, "status": "unverified"}
+    return _execution_evidence(result, policy_version, attempt)
+
+
 def execute_versioned(query, attempt, *, snapshot, forecast, execute):
     """Run a single attempt with an integrator's versioned provider callbacks.
 
@@ -65,16 +90,7 @@ def execute_versioned(query, attempt, *, snapshot, forecast, execute):
              "The forecast is not tied to this attempt and policy version.")
     decision = decision.copy()
 
-    result = execute(deepcopy(query), version, attempt)
-    common = {"attempt", "policy_version", "status"}
-    _require(isinstance(result, dict), "The provider did not confirm the result of execution.")
-    if result.get("status") == "policy_changed":
-        _require(_shape(result, common) and result["attempt"] == attempt
-                 and valid_version(result["policy_version"]) and result["policy_version"] != version,
-                 "The provider did not confirm a pre-execution policy conflict.")
-        return result.copy()
-    _require(_shape(result, common | {"outcome"}) and result["status"] == "completed"
-             and result["attempt"] == attempt and result["policy_version"] == version
-             and type(result["outcome"]) is int and result["outcome"] in (0, 1),
-             "The provider did not confirm execution under the forecast policy version.")
+    result = _execution_evidence(execute(deepcopy(query), version, attempt), version, attempt)
+    if result["status"] == "policy_changed":
+        return result
     return {**result, "forecast": decision}

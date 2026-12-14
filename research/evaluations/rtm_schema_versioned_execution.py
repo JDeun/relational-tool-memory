@@ -1,6 +1,7 @@
 """Exercise the product wrapper against real version-conditional HTTP and MCP tools."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
@@ -24,8 +25,8 @@ from werkzeug.serving import make_server
 from werkzeug.wrappers import Request, Response
 
 from rtm_model.tool_schema import ToolSchema
-from rtm_service.shadow import VERSIONED_COMPARISON, export, now_utc, stamp
-from rtm_service.versioned_execution import execute_versioned, valid_attempt, valid_version
+from rtm_service.shadow import DISPATCH_COMPARISON, VERSIONED_COMPARISON, export, now_utc, stamp
+from rtm_service.versioned_execution import execute_versioned, recover_versioned, valid_attempt, valid_version
 from rtm_field_attestation import COHORT_SCHEMA, admit
 from rtm_field_attestation_fixture import digest, dump, encoding, signatures_for
 from rtm_field_cohort import SCHEMA as REGISTER_SCHEMA
@@ -106,6 +107,13 @@ def conditional(path, payload, policy_version, attempt, *, mcp):
     return receipt
 
 
+def lookup_attempt(path, attempt):
+    assert valid_attempt(attempt)
+    with closing(sqlite3.connect(path)) as db:
+        row = db.execute("SELECT receipt FROM executions WHERE attempt=?", (attempt,)).fetchone()
+    return {"receipt": json.loads(row[0]) if row else None}
+
+
 @contextmanager
 def openapi_provider(path):
     schema = ToolSchema.from_openapi(OPENAPI, PATH, "post")
@@ -117,6 +125,8 @@ def openapi_provider(path):
         if request.path == "/settings" and request.method == "GET":
             reading = instrument(path, int(request.args["kind"]), HELD_OPEN_NAMES.index(request.args["channel"]))
             return Response(json.dumps(reading), content_type="application/json")
+        if request.path == "/attempt" and request.method == "POST":
+            return Response(json.dumps(lookup_attempt(path, request.get_json()["attempt"])), content_type="application/json")
         if request.method != "POST" or request.path not in (PATH, "/snapshot", "/conditional"):
             return Response(status=404)
         body = request.get_json()
@@ -149,7 +159,8 @@ def openapi_provider(path):
             yield (tool, lambda query: request("POST", "/snapshot", query["payload"]),
                    lambda query, version, attempt: request("POST", "/conditional",
                                                            {"payload": query["payload"], "policy_version": version,
-                                                            "attempt": attempt}, accepted=(200, 409, 412)))
+                                                            "attempt": attempt}, accepted=(200, 409, 412)),
+                   lambda attempt: request("POST", "/attempt", {"attempt": attempt})["receipt"])
         finally:
             server.shutdown()
             worker.join()
@@ -174,6 +185,10 @@ def serve_mcp_provider(path):
     def conditional_check(batch: Batch, policy_version: str, attempt: str) -> dict[str, object]:
         return conditional(path, batch.model_dump(), policy_version, attempt, mcp=True)
 
+    @server.tool()
+    def read_attempt(attempt: str) -> dict[str, object]:
+        return lookup_attempt(path, attempt)
+
     server.run(transport="stdio")
 
 
@@ -195,7 +210,8 @@ def mcp_provider(path):
                     lambda kind, name: call("measure", {"kind": kind, "channel": name}), HELD_MCP_NAMES, ("batch",))
             yield (tool, lambda query: call("read_policy", query["payload"]),
                    lambda query, version, attempt: call("conditional_check",
-                                                        {**query["payload"], "policy_version": version, "attempt": attempt}))
+                                                        {**query["payload"], "policy_version": version, "attempt": attempt}),
+                   lambda attempt: call("read_attempt", {"attempt": attempt})["receipt"])
 
 
 def count(path, attempt=None):
@@ -210,28 +226,37 @@ def attempt_id(*parts):
 
 
 class VersionedCaptureTrial:
-    def __init__(self, root, release_commit, scopes):
-        self.root, self.trials = root, []
+    def __init__(self, root, release_commit, scopes, *, dispatch=False):
+        self.root, self.trials = root, 0
+        self.dispatch_required = dispatch
+        self.recoveries = {}
         self.key = secrets.token_bytes(32)
         self.predictor, self.observer = secrets.token_hex(32), secrets.token_hex(32)
         self.metadata = {"capture": secrets.token_hex(32), "reference_sha256": "a"*64,
-                         "release_commit": release_commit, "comparison": VERSIONED_COMPARISON, "source_kind": "fixture"}
+                         "release_commit": release_commit,
+                         "comparison": DISPATCH_COMPARISON if dispatch else VERSIONED_COMPARISON, "source_kind": "fixture"}
         for name, data in (("capture-key", self.key), ("predictor", self.predictor.encode()), ("observer", self.observer.encode())):
             path = root / name
             path.write_bytes(data)
             path.chmod(0o600)
         self.config = root / "shadow.json"
+        self.register = root / "upstream.jsonl"
+        self.register.write_bytes(encoding(({"schema": REGISTER_SCHEMA, **self.metadata},)))
         self.config.write_bytes(dump({"capture": {**self.metadata, "scopes": list(scopes), "timeout_ms": 3000},
                                       "database": "shadow.sqlite3", "key_file": "capture-key",
                                       "prediction_token_file": "predictor", "outcome_token_file": "observer"}))
 
     def forecast(self, arm, envelope):
         event = envelope["attempt"]
-        self.trials.append({"scope": arm.name, "event": event, "eligible_at": stamp(now_utc())})
+        with self.register.open("ab") as stream:
+            stream.write(encoding(({"scope": arm.name, "event": event, "eligible_at": stamp(now_utc())},)))
+            stream.flush()
+            os.fsync(stream.fileno())
+        self.trials += 1
         query = {"event": event, "forecast": envelope["forecast"], "policy_version": envelope["policy_version"]}
         path = f"{API}/{arm.name}/shadow-forecast"
         client = Client(arm.writes.port, self.predictor)
-        if len(self.trials) == 1:
+        if self.trials == 1:
             early = {"event": event, "status": "unverified", "outcome_at": stamp(now_utc())}
             observer = Client(arm.writes.port, self.observer)
             assert observer.request("POST", f"{API}/{arm.name}/shadow-outcome", early)[0] == 404
@@ -240,22 +265,53 @@ class VersionedCaptureTrial:
         assert client.request("POST", path, query) == (200, {**receipt, "replayed": True})
         return receipt["decision"]
 
+    def dispatch(self, arm, version, attempt):
+        if not self.dispatch_required:
+            return
+        args = {"event": attempt, "policy_version": version}
+        path = f"{API}/{arm.name}/shadow-dispatch"
+        if self.trials == 1:
+            assert arm.reads.request("POST", path, args)[0] == 401
+            assert Client(arm.writes.port, self.predictor).request("POST", path, args)[0] == 401
+            premature = {**args, "status": "completed", "outcome": 0, "outcome_at": stamp(now_utc())}
+            observer = Client(arm.writes.port, self.observer)
+            assert observer.request("POST", f"{API}/{arm.name}/shadow-outcome", premature)[0] == 409
+            assert arm.writes.request("POST", path, {**args, "policy_version": "wrong-version"})[0] == 409
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                results = list(pool.map(lambda _: arm.writes.request("POST", path, args), range(4)))
+            assert results.count((201, {"granted": True})) == 1, results
+            assert results.count((200, {"granted": False})) == 3, results
+        else:
+            assert arm.writes.request("POST", path, args) == (201, {"granted": True})
+
     def outcome(self, arm, result):
         outcome = {key: value for key, value in result.items() if key in ("status", "policy_version", "outcome")}
         outcome.update(event=result["attempt"], outcome_at=stamp(now_utc()))
         client = Client(arm.writes.port, self.observer)
         path = f"{API}/{arm.name}/shadow-outcome"
-        if len(self.trials) == 1:
+        if self.trials == 1:
             assert client.request("POST", path, {**outcome, "policy_version": "incorrect-version"})[0] == 409
             assert client.request("POST", f"{API}/mcp/shadow-outcome", outcome)[0] == 404
         assert client.request("POST", path, outcome) == (201, {"replayed": False})
         assert client.request("POST", path, outcome) == (200, {"replayed": True})
 
+    def recover_after_restart(self, writes):
+        for name, (lookup, path, attempt, version, expected) in self.recoveries.items():
+            assert writes.request("POST", f"{API}/{name}/shadow-dispatch",
+                                  {"event": attempt, "policy_version": version}) == (200, {"granted": False})
+            evidence = recover_versioned(attempt, version, lookup=lookup)
+            assert evidence == expected and count(path, attempt) == 1, evidence
+            outcome = {"event": attempt, "outcome_at": stamp(now_utc()), "policy_version": version,
+                       "status": "completed", "outcome": evidence["outcome"]}
+            observer = Client(writes.port, self.observer)
+            assert observer.request("POST", f"{API}/{name}/shadow-outcome", outcome) == (201, {"replayed": False})
+            assert observer.request("POST", f"{API}/{name}/shadow-outcome", outcome) == (200, {"replayed": True})
+
     def report(self):
         path = self.root / "traces.jsonl"
         capture = dump(export(self.root / "shadow.sqlite3", path))
         trace = path.read_bytes()
-        roster = encoding(({"schema": REGISTER_SCHEMA, **self.metadata}, *self.trials))
+        roster = self.register.read_bytes()
         policy = dump(POLICY)
         instant = datetime.now(timezone.utc)
         approval = {"schema": COHORT_SCHEMA, "capture_sha256": digest(capture), "cohort_sha256": digest(roster),
@@ -268,16 +324,17 @@ class VersionedCaptureTrial:
                          (signed["owner"], signed["reviewer"]), instant, cohort=BytesIO(roster), pseudonym_key=self.key)
         metrics = evaluate(BytesIO(trace), POLICY)
         assert verified["cohortVerified"] and verified["signedReviewVerified"] and not verified["passedAttestedFieldGate"]
-        assert verified["enrolled"] == metrics["cases"] == len(self.trials), (verified, metrics)
+        assert verified["enrolled"] == metrics["cases"] == self.trials, (verified, metrics)
         states = metrics["executionResponses"]
         assert states["completed"] == metrics["labeled"] >= 24
-        assert states["policy_changed"] >= 12 and states["unverified"] == 2 and states.get("pending", 0) == 0
+        assert states["policy_changed"] >= 12 and states.get("pending", 0) == 0
+        assert states.get("unverified", 0) == (0 if self.dispatch_required else 2)
         return {"executionResponses": states, "registered": verified["enrolled"], "labeled": metrics["labeled"],
                 "rates": metrics["rates"], "pooledBrier": metrics["pooledBrier"], "signedVerified": True,
                 "cohortVerified": True, "fieldEligible": verified["passedAttestedFieldGate"]}
 
 
-def exercise(arm, path, read, execute, capture=None):
+def exercise(arm, path, read, provider_execute, lookup, capture=None):
     initial_plan = arm.ticket("probe")
 
     def forecast(envelope):
@@ -286,6 +343,11 @@ def exercise(arm, path, read, execute, capture=None):
         status, result = arm.request("POST", "versioned-forecast", envelope)
         assert status == 200, (status, result)
         return result
+
+    def execute(query, version, attempt):
+        if capture is not None:
+            capture.dispatch(arm, version, attempt)
+        return provider_execute(query, version, attempt)
 
     unknown = list(sorted(set(range(len(arm.rows))) - arm.touched))
     filled = []
@@ -350,11 +412,15 @@ def exercise(arm, path, read, execute, capture=None):
     else:
         raise AssertionError("An ambiguous transport error was not propagated.")
     assert len(committed) == count(path, attempt) == 1
-    if capture is not None:
+    pending_recovery = capture is not None and capture.dispatch_required
+    if capture is not None and not pending_recovery:
         capture.outcome(arm, {"attempt": attempt, "status": "unverified"})
     version, original = committed[0]
     select_profile(path, arm.kind, HELD_PROFILES[0])
-    assert execute(request, version, attempt) == original and count(path, attempt) == 1
+    if pending_recovery:
+        capture.recoveries[arm.name] = (lookup, path, attempt, version, original)
+    else:
+        assert provider_execute(request, version, attempt) == original and count(path, attempt) == 1
     assert count(path) == len(unknown) + 1
     auth = {"attempt": attempt, "policy_version": original["policy_version"], "forecast": arm.query(filled[0])}
     assert arm.request("POST", "versioned-forecast", auth, reader=True)[0] == 401
@@ -366,7 +432,7 @@ def exercise(arm, path, read, execute, capture=None):
             "originalRevisionPreserved": arm.revision}
 
 
-def release(checkpoint, weights, capture_release=None):
+def release(checkpoint, weights, capture_release=None, *, dispatch=False):
     with TemporaryDirectory(prefix="rtm-versioned-370-") as directory:
         root = Path(directory)
         http_db, mcp_db = root / "http.sqlite3", root / "mcp.sqlite3"
@@ -386,19 +452,29 @@ def release(checkpoint, weights, capture_release=None):
                 key.chmod(0o600)
             common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest),
                       "--versioned-execution-scope", "http", "--versioned-execution-scope", "mcp")
-            capture = VersionedCaptureTrial(root, capture_release, providers) if capture_release else None
+            capture = VersionedCaptureTrial(root, capture_release, providers, dispatch=dispatch) if capture_release else None
             if capture is not None:
                 common = (*common, "--shadow-config", str(capture.config))
-            with serve(root, common, root / "ledger.sqlite3", *tokens, startup_timeout=150) as (_, reads, writes):
+            database = root / "ledger.sqlite3"
+            with serve(root, common, database, *tokens, startup_timeout=150) as (process, reads, writes):
                 reports = {}
-                for name, (path, (tool, read, execute)) in providers.items():
+                for name, (path, (tool, read, execute, lookup)) in providers.items():
                     arm = ScopeTrial(reads, writes, tool, cases[name], independent=True,
                                      prepare=lambda kind, profile: select_profile(path, kind, profile))
                     arm.run_plan()
-                    reports[name] = exercise(arm, path, read, execute, capture)
+                    reports[name] = exercise(arm, path, read, execute, lookup, capture)
                 assert sum(r["completed"] for r in reports.values()) >= 24
-                evidence = {"capture": capture.report()} if capture is not None else {}
-                return {"scopes": reports, "approvedCustomerCases": 0, **evidence}
+                if dispatch:
+                    process.kill()
+                    assert process.wait(timeout=20) < 0
+            if dispatch:
+                with serve(root, common, database, *tokens, startup_timeout=150) as (_, _, writes):
+                    capture.recover_after_restart(writes)
+            evidence = {"capture": capture.report()} if capture is not None else {}
+            if dispatch:
+                evidence["durability"] = {"singleGrantAcrossFourRequests": True, "recoveredAfterServiceKill": len(capture.recoveries),
+                                           "providerOperationsRepeatedOnRecovery": 0}
+            return {"scopes": reports, "approvedCustomerCases": 0, **evidence}
 
 
 if __name__ == "__main__":
@@ -409,8 +485,12 @@ if __name__ == "__main__":
         parser.add_argument("--checkpoint", type=Path, required=True)
         parser.add_argument("--weights", type=Path, required=True)
         parser.add_argument("--versioned-shadow-release", help="Enable the R371 signed field capture with this release SHA")
+        parser.add_argument("--dispatch-guard", action="store_true", help="Verify the R374 durable single-dispatch protocol")
         args = parser.parse_args()
+        if args.dispatch_guard and not args.versioned_shadow_release:
+            parser.error("The dispatch guard requires a signed capture release.")
         started = monotonic()
-        run = 371 if args.versioned_shadow_release else 370
-        print(json.dumps({"run": run, **release(args.checkpoint, args.weights, args.versioned_shadow_release),
+        run = 374 if args.dispatch_guard else 371 if args.versioned_shadow_release else 370
+        print(json.dumps({"run": run, **release(args.checkpoint, args.weights, args.versioned_shadow_release,
+                                                dispatch=args.dispatch_guard),
                           "seconds": monotonic() - started}, indent=2))

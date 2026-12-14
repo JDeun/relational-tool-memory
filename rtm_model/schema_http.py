@@ -162,6 +162,11 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         accepted = await run_in_threadpool(shadow.outcome, name, observation)
         return JSONResponse({"replayed": not accepted}, status_code=201 if accepted else 200)
 
+    async def shadow_dispatch(request):
+        name, grant = scope(request), await body(request)
+        accepted = await run_in_threadpool(shadow.grant_dispatch, name, grant)
+        return JSONResponse({"granted": accepted}, status_code=201 if accepted else 200)
+
     async def chat(request):
         query = await body(request, exact_decimals=has_decimal_scope)
         require(isinstance(query, dict), "Expected a conversation object.")
@@ -264,5 +269,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         routes.extend((Route(prefix + "/shadow-forecast", shadow_forecast, methods=["POST"]),
                        Route(prefix + "/shadow-outcome", shadow_outcome, methods=["POST"])))
         role_routes = tuple(zip(("/shadow-forecast", "/shadow-outcome"), shadow_tokens, strict=True))
+        if shadow.dispatch_required:
+            routes.append(Route(prefix + "/shadow-dispatch", shadow_dispatch, methods=["POST"]))
     app = Starlette(routes=routes, exception_handlers={ServiceError: error}, lifespan=ready)
     return Access(app, token, counters, lock, executor_token=executor_token, route_tokens=role_routes)

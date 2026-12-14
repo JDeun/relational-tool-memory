@@ -25,8 +25,8 @@ from rtm_model.tool_schema import ToolSchema
 from rtm_service.__main__ import open_schema_journal
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
-from rtm_service.shadow import FALLBACK_COMPARISON, HYPOTHESIS_COMPARISON, VERSIONED_COMPARISON, ShadowCapture, export, stamp
-from rtm_service.versioned_execution import ToolProtocolError, execute_versioned
+from rtm_service.shadow import DISPATCH_COMPARISON, FALLBACK_COMPARISON, HYPOTHESIS_COMPARISON, VERSIONED_COMPARISON, ShadowCapture, export, stamp
+from rtm_service.versioned_execution import ToolProtocolError, execute_versioned, recover_versioned
 from rtm_service.workflow_summary import WorkflowContract
 
 
@@ -98,6 +98,14 @@ class VersionedToolExecution(TestCase):
         with self.assertRaisesRegex(ToolProtocolError, "not tied to this attempt"):
             execute_versioned(self.query, self.attempt, snapshot=self.snapshot, forecast=wrong_forecast, execute=bad_execute)
         self.assertEqual(len(calls), 2)
+
+    def test_recovery_only_reads_provider_evidence_and_verifies_its_policy_version(self):
+        self.assertEqual(recover_versioned(self.attempt, "policy-7", lookup=lambda attempt: None),
+                         {"attempt": self.attempt, "status": "unverified"})
+        completed = {"attempt": self.attempt, "status": "completed", "policy_version": "policy-7", "outcome": 1}
+        self.assertEqual(recover_versioned(self.attempt, "policy-7", lookup=lambda attempt: completed), completed)
+        with self.assertRaisesRegex(ToolProtocolError, "did not confirm execution"):
+            recover_versioned(self.attempt, "policy-9", lookup=lambda attempt: completed)
 
 
 class VersionedForecastRoute(IsolatedAsyncioTestCase):
@@ -598,6 +606,37 @@ class ProspectiveCapture(TestCase):
         self.assertTrue(all(entries[status]["outcome"] is None for status in ("policy_changed", "unverified")))
         self.assertNotIn(version.encode(), path.read_bytes())
         self.assertNotIn(version.encode(), target.read_bytes())
+
+    def test_dispatch_grant_is_persistent_and_required_for_confirmed_outcomes(self):
+        path = self.folder / "dispatch.sqlite"
+        meta = {**self.meta, "comparison": DISPATCH_COMPARISON}
+        capture = ShadowCapture(path, meta, b"k" * 32)
+        grant = {"event": "a"*64, "policy_version": "policy-1"}
+        first = self.start
+        dispatch_time = first + timedelta(milliseconds=100)
+        report = {**grant, "outcome_at": stamp(first + timedelta(milliseconds=200)), "status": "completed", "outcome": 1}
+        with patch("rtm_service.shadow.now_utc", return_value=first):
+            key, _ = capture.reserve("approved", {**grant, "forecast": self.request["forecast"]})
+            with self.assertRaisesRegex(ServiceError, "requires a committed"):
+                capture.grant_dispatch("approved", grant)
+            capture.finish(key, {"status": "tentative", "revision": 6, "probability": .8})
+        with patch("rtm_service.shadow.now_utc", return_value=first + timedelta(seconds=1)):
+            with self.assertRaisesRegex(ServiceError, "follow its execution grant"):
+                capture.outcome("approved", report)
+            with self.assertRaisesRegex(ServiceError, "requires the forecast policy version"):
+                capture.grant_dispatch("approved", {**grant, "policy_version": "policy-2"})
+        with patch("rtm_service.shadow.now_utc", return_value=dispatch_time):
+            self.assertTrue(capture.grant_dispatch("approved", grant))
+        restored = ShadowCapture(path, meta, b"k" * 32)
+        with patch("rtm_service.shadow.now_utc", return_value=first + timedelta(seconds=1)):
+            self.assertFalse(restored.grant_dispatch("approved", grant))
+            with self.assertRaisesRegex(ServiceError, "follow its execution grant"):
+                restored.outcome("approved", {**report, "outcome_at": stamp(dispatch_time)})
+            self.assertTrue(restored.outcome("approved", report))
+            target = self.folder / "dispatch.jsonl"
+            export(path, target)
+        row = json.loads(target.read_bytes().splitlines()[1])
+        self.assertEqual(row["execution"]["dispatch_at"], stamp(dispatch_time))
 
 
 class CalibrationReader:
