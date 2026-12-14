@@ -21,7 +21,7 @@ def rejection(action):
     raise AssertionError("Expected the unsafe or mismatched receipt to be rejected.")
 
 
-def trial(model, world):
+def run_probes(model, world):
     baseline = [record for record in world.observations if record.descriptor[4:] == (0, 0, 1)]
     defaults = {capability(record.descriptor): record.rejected for record in baseline}
     for record in baseline:
@@ -43,6 +43,11 @@ def trial(model, world):
         rejection(lambda: model.record_probe(plan, last))
     found = model.probe_conclusion(study)
     assert found == "".join(map(str, world.effects)) and model.plan_probe(study) is None
+    return study, target_queries, without, last, found
+
+
+def trial(model, world):
+    study, target_queries, without, last, found = run_probes(model, world)
     with_probes = model.predict(target_queries)
     changed = replace(last, rejected=1 - last.rejected)
     model.correct(changed)

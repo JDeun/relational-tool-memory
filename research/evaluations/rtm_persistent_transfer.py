@@ -27,7 +27,7 @@ def training(worlds):
     return x, y, targets
 
 
-def fit(data, *, relational, architecture=None):
+def fit(data, *, relational, architecture=None, support_mass=None):
     torch.manual_seed(SEED)
     memory = RelationMemory(relational=relational) if architecture is None else architecture()
     optimizer = torch.optim.AdamW(memory.parameters(), lr=0.003)
@@ -40,7 +40,8 @@ def fit(data, *, relational, architecture=None):
     for step in range(STEPS):
         batch = torch.randint(len(x), (BATCH,), generator=rng)
         optimizer.zero_grad(set_to_none=True)
-        odds = memory(x[batch], y[batch], train_mass, groups, query)
+        mass = train_mass if support_mass is None else support_mass[batch]
+        odds = memory(x[batch], y[batch], mass, groups, query)
         loss = F.binary_cross_entropy_with_logits(odds, labels[batch])
         loss.backward()
         if relational:
@@ -81,18 +82,19 @@ def score(predictions, labels):
                                                         for p, y in zip(predictions, labels, strict=True))}
 
 
-def evaluate(models, split, count, *, target):
+def evaluate(models, split, count, *, target, select_support=None):
     all_predictions = {name: [] for name in (*models, "nearest", "knownMechanism")}
     labels = []
     per_world = []
     for i in range(count):
         world = World(split, i)
+        support = world.observations if select_support is None else select_support(world.observations)
         predicted = {}
         for name, model in models.items():
-            model.replace_observations(world.observations)
+            model.replace_observations(support)
             predicted[name] = model.predict(QUERIES)
-        predicted["nearest"] = [nearest(world.observations, query) for query in QUERIES]
-        predicted["knownMechanism"] = [known_mechanism(world.observations, query) for query in QUERIES]
+        predicted["nearest"] = [nearest(support, query) for query in QUERIES]
+        predicted["knownMechanism"] = [known_mechanism(support, query) for query in QUERIES]
         expected = world.labels(target=target)
         labels.extend(expected)
         for name, values in predicted.items():
