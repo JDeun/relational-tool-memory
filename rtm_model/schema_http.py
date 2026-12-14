@@ -63,11 +63,15 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     def scope(request):
         return named_scope(request.path_params["scope"])
 
-    async def read_forecast(name, query, *, hypothesis=False, comparison=None):
+    async def read_forecast(name, query, *, hypothesis=False, comparison=None, require_receipt=False, issue_receipt=False):
         schema, memory = cases[name]
         require(isinstance(query, dict), "Expected a forecast object.")
         fields = ("payload", "context", "schema_sha256")
-        shape(query, (*fields, "measurements") if "measurements" in query else fields)
+        if "measurements" in query:
+            fields = (*fields, "measurements")
+        if require_receipt and "instrument_receipt" in query:
+            fields = (*fields, "instrument_receipt")
+        shape(query, fields)
         require(isinstance(query["context"], dict), "Expected an object of pre-execution measurements.")
         instruments = query.get("measurements", {})
         require(isinstance(instruments, dict) and len(instruments) <= 8, "Expected an object of read-only measurements.")
@@ -84,10 +88,14 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
                 raise ServiceError(422, "schema_violation", "Tool arguments did not match the registered declaration.") from exc
             except DecimalMeasurementError as exc:
                 raise ServiceError(422, "invalid_measurement", str(exc)) from exc
+            if issue_receipt:
+                identity = request_identity(query["payload"], query["context"])
+                return journal.issue_instrument_receipt(name, identity, instruments)
             if comparison:
                 identity = request_identity(query["payload"], query["context"])
                 revision, candidate, reference = journal.paired_forecast(
-                    name, point, instruments, identity, fallback_only=comparison == FALLBACK_COMPARISON)
+                    name, point, instruments, identity, fallback_only=comparison == FALLBACK_COMPARISON,
+                    receipt=query.get("instrument_receipt"), require_receipt=require_receipt)
                 return {"revision": revision, "status": candidate["status"] if candidate is not None else "abstained",
                         "probability": candidate["probability"] if candidate is not None else None,
                         "reference_probability": reference}
@@ -110,7 +118,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         query = await body(request, exact_decimals=cases[name][0].accepts_decimals)
         if name not in fallback_scopes:
             return JSONResponse(await read_forecast(name, query))
-        result = await read_forecast(name, query, comparison=FALLBACK_COMPARISON)
+        result = await read_forecast(name, query, comparison=FALLBACK_COMPARISON, require_receipt=True)
         if result["status"] == "abstained":
             return JSONResponse({"status": "abstained", "revision": result["revision"]})
         status = "predicted" if result["status"] == "structural" else result["status"]
@@ -120,6 +128,13 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         name = scope(request)
         query = await body(request, exact_decimals=cases[name][0].accepts_decimals)
         return JSONResponse(await read_forecast(name, query, hypothesis=True))
+
+    async def instrument_receipt(request):
+        name = scope(request)
+        if name not in fallback_scopes:
+            raise ServiceError(404, "instrument_receipt_unavailable", "This scope has no enabled forecast fallback.")
+        query = await body(request, exact_decimals=cases[name][0].accepts_decimals)
+        return JSONResponse(await read_forecast(name, query, issue_receipt=True))
 
     async def shadow_forecast(request):
         name = scope(request)
@@ -234,6 +249,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
                        Route(prefix + "/temporal-plan", temporal_plan),
                        Route(prefix + "/hypothesis-forecast", hypothesis_forecast, methods=["POST"]),
                        Route(prefix + "/events", events, methods=["POST"])))
+    if fallback_scopes:
+        routes.append(Route(prefix + "/instrument-receipt", instrument_receipt, methods=["POST"]))
     if chat_backend is not None:
         routes.extend((Route("/v2/chat", chat, methods=["POST"]), Route("/v2/chat/ready", chat_ready),
                        Route("/v2/chat/verified-summary", verified_summary, methods=["POST"]),

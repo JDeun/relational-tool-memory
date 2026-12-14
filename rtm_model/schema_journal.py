@@ -6,6 +6,7 @@ import logging
 import re
 from secrets import token_bytes
 from threading import RLock
+from time import time_ns
 
 from rtm_service.ledger import ServiceError, canonical
 from rtm_service.memory import identifier, require, shape, text
@@ -16,6 +17,7 @@ EVENTS = {"observe": ("point", "rejected"), "probe": ("point", "rejected", "plan
           "correct": ("target", "rejected"), "retract": ("target",),
           "measure": ("instrument", "values", "plan_sha256"), "unmeasure": ("instrument",),
           "temporal_result": ("point", "rejected", "plan_sha256"), "temporal_reset": ()}
+INSTRUMENT_RECEIPT_TTL_MS = 30_000
 
 
 def validate_event(event):
@@ -132,13 +134,35 @@ class SchemaJournal:
             point, instruments, identity, lambda ids: self.ledger.receipt_sources(name, revision, ids))
         return revision, result
 
-    def paired_forecast(self, name, point, instruments, identity, *, fallback_only=False):
+    def _receipt_digest(self, name, identity, instruments, revision, expiry):
+        value = canonical(["rtm/instrument-readout/1", name, identity, instruments, revision, expiry]).encode("ascii")
+        return hmac.digest(self._measurement_key, value, "sha256").hex()
+
+    def issue_instrument_receipt(self, name, identity, instruments):
+        revision, _, _ = self._view(name)
+        expires = time_ns() // 1_000_000 + INSTRUMENT_RECEIPT_TTL_MS
+        return {"revision": revision, "expires_at_ms": expires,
+                "sha256": self._receipt_digest(name, identity, instruments, revision, expires)}
+
+    def _current_instrument_receipt(self, name, identity, instruments, revision, receipt):
+        if not isinstance(receipt, dict) or receipt.keys() != {"revision", "expires_at_ms", "sha256"}:
+            return False
+        expires, digest = receipt["expires_at_ms"], receipt["sha256"]
+        current = time_ns() // 1_000_000
+        return (type(receipt["revision"]) is int and receipt["revision"] == revision
+                and type(expires) is int and 0 < expires - current <= INSTRUMENT_RECEIPT_TTL_MS
+                and isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest) is not None
+                and hmac.compare_digest(digest, self._receipt_digest(name, identity, instruments, revision, expires)))
+
+    def paired_forecast(self, name, point, instruments, identity, *, fallback_only=False, receipt=None, require_receipt=False):
         revision, memory, temporal = self._view(name)
         if temporal is not None and not temporal.active():
             return revision, None, None
         _, reference = memory.forecast_measurement(point, instruments)
         if fallback_only and reference is not None:
             return revision, {"status": "structural", "probability": reference}, reference
+        if require_receipt and not self._current_instrument_receipt(name, identity, instruments, revision, receipt):
+            return revision, None, reference
         candidate = memory.hypothesis_forecast(
             point, instruments, identity, lambda ids: self.ledger.receipt_sources(name, revision, ids))
         return revision, candidate, reference
