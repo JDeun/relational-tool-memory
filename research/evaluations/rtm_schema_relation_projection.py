@@ -487,7 +487,8 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
                 assert runtime_log.count("Hypothesis decoder calibration: computed") == 1
                 assert runtime_log.count("Hypothesis decoder calibration: restored") == 2
                 assert all(results[name]["firstHypothesisMs"] <= 10_000 for name in ("openapi", "mcp"))
-        return {"run": 358 if swapped_names else 357 if automatic else 355 if startup_calibration
+        return {"run": 359 if swapped_names and startup_calibration else 358 if swapped_names
+                else 357 if automatic else 355 if startup_calibration
                 else 354 if raw_binding and soak == 900
                 else 353 if paired else 352 if raw_binding else 351 if soak
                 else 350 if parallel else 349 if hypothesis else 341,
