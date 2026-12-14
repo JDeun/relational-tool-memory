@@ -275,6 +275,22 @@ class WorkflowEvidence(TestCase):
         confirmed = {"0": {"s": "confirmed", "t": 3, "v": "2034-06-10"}}
         self.assertEqual(request.verified_fields(json.dumps(confirmed), plan), {"SITE-1": {"date": {"turn": 3, "value": "2034-06-10"}}})
 
+    def test_withdrawal_is_bound_to_one_record_and_a_later_confirmation_is_valid(self):
+        contract = WorkflowContract(b'{"schema":"rtm/workflow-summary/1","types":{"visit":{"date":{"format":"date",'
+                                    b'"description":"Day of the visit."}}}}')
+        messages = [{"role": "user", "content": "SITE-1 is set for 2034-06-03. SITE-2 is set for 2034-06-11."},
+                    {"role": "assistant", "content": "Recorded."},
+                    {"role": "user", "content": "I cancelled SITE-1. Its replacement is pending approval."},
+                    {"role": "assistant", "content": "Recorded."},
+                    {"role": "user", "content": "SITE-1 is now confirmed for 2034-06-20."},
+                    {"role": "assistant", "content": "Recorded."}, {"role": "user", "content": "When are SITE-1 and SITE-2?"}]
+        request = contract.request(contract.digest, "en", {"SITE-1": "visit", "SITE-2": "visit"}, messages)
+        plan = {"SITE-1": ["date"], "SITE-2": ["date"]}
+        confirmed = {"0": {"s": "confirmed", "t": 5, "v": "2034-06-20"}, "1": {"s": "confirmed", "t": 1, "v": "2034-06-11"}}
+        self.assertEqual(request.verified_fields(json.dumps(confirmed), plan)["SITE-1"]["date"], {"turn": 5, "value": "2034-06-20"})
+        confirmed["0"].update(t=1, v="2034-06-03")
+        self.assertIsNone(request.verified_fields(json.dumps(confirmed), plan))
+
 
 class GroundedChat(IsolatedAsyncioTestCase):
     def setUp(self):
