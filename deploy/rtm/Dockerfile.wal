@@ -1,0 +1,48 @@
+ARG RTM_BASE_IMAGE=rtm:contract
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS sqlite-build
+
+WORKDIR /tmp/sqlite
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends gcc libc6-dev \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN <<'SH'
+set -eu
+python - <<'PY'
+from hashlib import sha3_256
+from io import BytesIO
+from pathlib import Path
+from urllib.request import urlopen
+from zipfile import ZipFile
+
+with urlopen("https://sqlite.org/2026/sqlite-amalgamation-3510300.zip", timeout=60) as response:
+    archive = response.read()
+expected = "32d5424f97e0a7fc5ed2f6335afbb58be4e0298bd7117a34e39d345ff13d859e"
+if sha3_256(archive).hexdigest() != expected:
+    raise SystemExit("SQLite archive digest differs from the pinned release")
+with ZipFile(BytesIO(archive)) as source:
+    for name in ("sqlite3.c", "sqlite3.h"):
+        Path(name).write_bytes(source.read(f"sqlite-amalgamation-3510300/{name}"))
+PY
+mkdir -p /opt/rtm/sqlite
+gcc -O2 -fPIC -shared -Wl,-soname,libsqlite3.so.0 \
+    -DSQLITE_THREADSAFE=1 -DSQLITE_ENABLE_FTS5 -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_COLUMN_METADATA \
+    sqlite3.c -o /opt/rtm/sqlite/libsqlite3.so.0 -lm -ldl -lpthread
+SH
+
+FROM ${RTM_BASE_IMAGE}
+COPY --from=sqlite-build /opt/rtm/sqlite/ /opt/rtm/sqlite/
+ENV LD_LIBRARY_PATH=/opt/rtm/sqlite
+RUN <<'SH'
+set -eu
+python - <<'PY'
+from contextlib import closing
+import sqlite3
+
+expected = "737ae4a34738ffa0c3ff7f9bb18df914dd1cad163f28fd6b6e114a344fe6d618"
+with closing(sqlite3.connect(":memory:")) as connection:
+    source = connection.execute("SELECT sqlite_source_id()").fetchone()[0]
+if sqlite3.sqlite_version != "3.51.3" or source.split()[2] != expected:
+    raise SystemExit("The RTM image did not load the pinned SQLite release")
+PY
+SH
