@@ -2,11 +2,15 @@
 
 from dataclasses import dataclass
 from hashlib import sha256
+from itertools import combinations
 
 from rtm_service.decimal_json import canonical_decimal_json
 from rtm_service.ledger import canonical
 
 from .memory import CAPABILITIES
+
+
+AUTOMATIC_INSTRUMENT = ("instrument", "*")
 
 
 def request_identity(payload, context):
@@ -35,27 +39,57 @@ class RelationProjection:
         return cls(keys[0], keys[1], keys[2:])
 
     @property
+    def automatic(self):
+        return AUTOMATIC_INSTRUMENT in self.contexts
+
+    @property
     def digest(self):
         binding = ["rtm/relation-projection/1", self.capability, self.input_state, self.contexts]
         return sha256(canonical(binding).encode()).hexdigest()
 
     def validate(self, points, instruments):
         measured = set(instruments)
-        if not measured.intersection(self.contexts):
+        if self.automatic:
+            if not any(key[0] == "instrument" for key in measured) or measured.intersection(self.contexts):
+                raise ValueError("An automatic context needs binary instrument candidates and one fixed request context.")
+        elif not measured.intersection(self.contexts):
             raise ValueError("At least one relation context must be a registered instrument.")
         if self.capability in measured or self.input_state in measured:
             raise ValueError("Capability and input state must be available before reading instruments.")
         placeholder = dict.fromkeys(measured, 0)
+        if self.automatic:
+            placeholder[AUTOMATIC_INSTRUMENT] = 0
         if any(self.descriptor({**point, **placeholder}) is None for point in points):
             raise ValueError("Relation paths must measure valid capability and binary fields at every approved point.")
 
-    def descriptor(self, fields):
+    def descriptor(self, fields, instrument=None):
         capability = fields.get(self.capability)
-        bits = tuple(fields.get(key) for key in (*self.contexts, self.input_state))
+        bits = tuple(fields.get(instrument if instrument is not None and key == AUTOMATIC_INSTRUMENT else key)
+                     for key in (*self.contexts, self.input_state))
         if (type(capability) is not int or not 0 <= capability < CAPABILITIES
                 or any(type(bit) is not int or bit not in (0, 1) for bit in bits)):
             return None
         return (*(int(index == capability) for index in range(CAPABILITIES)), *bits)
+
+
+def select_relation_instrument(rows, fields):
+    if not rows or any(measured.keys() != fields for _, measured, _, _, _ in rows):
+        return None
+    binary = {field for field in fields if field[0] == "instrument"
+              and all(measured[field] in (0, 1) for _, measured, _, _, _ in rows)}
+    candidates = set()
+    for first, second in combinations(rows, 2):
+        left, measured, outcome, kind, source = first
+        right, compared, result, other_kind, other_source = second
+        if (left != right or outcome == result or source == other_source
+                or "intervention" not in (kind, other_kind)):
+            continue
+        changed = {field for field in fields if measured[field] != compared[field]}
+        if len(changed) == 1:
+            candidates.update(changed & binary)
+        if len(candidates) > 1:
+            return None
+    return next(iter(candidates), None)
 
 
 def supported_relation(rows, descriptor):
