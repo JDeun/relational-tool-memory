@@ -1,0 +1,170 @@
+{
+  "run": 289,
+  "decision": "discard",
+  "regressions": [],
+  "scores": {
+    "baseline": 0,
+    "single": 0,
+    "plural": 0
+  },
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "approved_customer_cases": 0,
+  "rows": {
+    "en": {
+      "baseline": {
+        "accepted": true,
+        "correct": false,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"MR-EN71\",\n    \"11:54\",\n    \"MR-EN82\",\n    \"Grove Room\"\n  ],\n  \"b_superseded\": [\n    \"09:37\",\n    \"Orchard Hall\"\n  ],\n  \"c_answer\": \"Briefings: MR-EN71 at 11:54 and MR-EN82 in Grove Room.\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      },
+      "single": {
+        "accepted": true,
+        "correct": false,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"MR-EN71\",\n    \"11:54\",\n    \"MR-EN82\",\n    \"Grove Room\"\n  ],\n  \"b_superseded\": [\n    \"09:37\",\n    \"Orchard Hall\"\n  ],\n  \"c_answer\": \"Briefings: MR-EN71 at 11:54 and MR-EN82 in Grove Room.\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      },
+      "plural": {
+        "accepted": true,
+        "correct": false,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"MR-EN71\",\n    \"11:54\",\n    \"MR-EN82\",\n    \"Grove Room\"\n  ],\n  \"b_superseded\": [\n    \"09:37\",\n    \"Orchard Hall\"\n  ],\n  \"c_answer\": \"Briefings: MR-EN71 at 11:54 and MR-EN82 in Grove Room.\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      }
+    },
+    "es": {
+      "single": {
+        "accepted": true,
+        "correct": false,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"MR-ES71\",\n    \"11:54\",\n    \"MR-ES82\",\n    \"Sala Trigal\"\n  ],\n  \"b_superseded\": [\n    \"09:37\",\n    \"Salón Viento\"\n  ],\n  \"c_answer\": \"Aviso de sesiones:\\nMR-ES71: 11:54\\nMR-ES82: Sala Trigal\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      },
+      "plural": {
+        "accepted": true,
+        "correct": false,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"MR-ES71\",\n    \"11:54\",\n    \"MR-ES82\",\n    \"Sala Trigal\"\n  ],\n  \"b_superseded\": [\n    \"09:37\",\n    \"Salón Viento\"\n  ],\n  \"c_answer\": \"Aviso de sesiones:\\nMR-ES71: 11:54\\nMR-ES82: Sala Trigal\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      },
+      "baseline": {
+        "accepted": true,
+        "correct": false,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"MR-ES71\",\n    \"11:54\",\n    \"MR-ES82\",\n    \"Sala Trigal\"\n  ],\n  \"b_superseded\": [\n    \"09:37\",\n    \"Salón Viento\"\n  ],\n  \"c_answer\": \"Sesiones confirmadas: MR-ES71 a las 11:54 y MR-ES82 en Sala Trigal.\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      }
+    },
+    "ja": {
+      "plural": {
+        "accepted": true,
+        "correct": false,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"MR-JA71\",\n    \"11:54\",\n    \"MR-JA82\",\n    \"梢室\"\n  ],\n  \"b_superseded\": [\n    \"09:37\",\n    \"果樹館\"\n  ],\n  \"c_answer\": \"MR-JA71は11:54、MR-JA82は梢室で開催されます。\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      },
+      "baseline": {
+        "accepted": true,
+        "correct": false,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"MR-JA71\",\n    \"11:54\",\n    \"MR-JA82\",\n    \"梢室\"\n  ],\n  \"b_superseded\": [\n    \"09:37\",\n    \"果樹館\"\n  ],\n  \"c_answer\": \"MR-JA71は11:54、MR-JA82は梢室にて開催します。\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      },
+      "single": {
+        "accepted": true,
+        "correct": false,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"MR-JA71\",\n    \"11:54\",\n    \"MR-JA82\",\n    \"梢室\"\n  ],\n  \"b_superseded\": [\n    \"09:37\",\n    \"果樹館\"\n  ],\n  \"c_answer\": \"MR-JA71は11:54、MR-JA82は梢室で開催されます。\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      }
+    },
+    "ko": {
+      "baseline": {
+        "accepted": true,
+        "correct": false,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"MR-KO71\",\n    \"11:54\",\n    \"MR-KO82\",\n    \"바람결관\"\n  ],\n  \"b_superseded\": [\n    \"09:37\",\n    \"과수원실\"\n  ],\n  \"c_answer\": \"설명회 안내입니다. MR-KO71은 11:54에 시작하며, MR-KO82는 바람결관에서 진행됩니다.\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      },
+      "single": {
+        "accepted": true,
+        "correct": false,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"MR-KO71\",\n    \"11:54\",\n    \"MR-KO82\",\n    \"바람결관\"\n  ],\n  \"b_superseded\": [\n    \"09:37\",\n    \"과수원실\"\n  ],\n  \"c_answer\": \"설명회 안내입니다. MR-KO71은 11:54에 진행되며, MR-KO82는 바람결관에서 진행됩니다.\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      },
+      "plural": {
+        "accepted": true,
+        "correct": false,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"MR-KO71\",\n    \"11:54\",\n    \"MR-KO82\",\n    \"바람결관\"\n  ],\n  \"b_superseded\": [\n    \"09:37\",\n    \"과수원실\"\n  ],\n  \"c_answer\": \"설명회 안내입니다. MR-KO71은 11:54에 진행되며, MR-KO82는 바람결관에서 진행됩니다.\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      }
+    }
+  },
+  "source_commit": "02bf97709650a6415c34d90e6b99aec452723f16",
+  "comparison_decision": "single-parity",
+  "missing_required_fields_in_all_arms": true
+}
