@@ -36,6 +36,7 @@ class PersistentRTM(nn.Module):
         self.bridge = runtime.bridge
         self.tokenizer = runtime.tokenizer
         self._inference = runtime.inference
+        self.rank_instruments = runtime.instruments
         self._lock = RLock()
         self._probe_epoch = object()
         self._schema_scores = None

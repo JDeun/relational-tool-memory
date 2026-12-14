@@ -39,8 +39,15 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None)
         name = scope(request)
         schema, memory = cases[name]
         query = await body(request)
-        shape(query, ("payload", "context", "schema_sha256"))
+        require(isinstance(query, dict), "Expected a forecast object.")
+        fields = ("payload", "context", "schema_sha256")
+        shape(query, (*fields, "measurements") if "measurements" in query else fields)
         require(isinstance(query["context"], dict), "Expected an object of pre-execution measurements.")
+        instruments = query.get("measurements", {})
+        require(isinstance(instruments, dict) and len(instruments) <= 8, "Expected an object of read-only measurements.")
+        for name_key, number in instruments.items():
+            identifier(name_key)
+            require(type(number) is int and abs(number) <= 2**53 - 1, "Expected an integer instrument measurement.")
         if query["schema_sha256"] != schema.digest:
             raise ServiceError(409, "schema_changed", "The registered declaration hash has changed.")
 
@@ -50,9 +57,9 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None)
             except ValidationError as exc:
                 raise ServiceError(422, "schema_violation", "Tool arguments did not match the registered declaration.") from exc
             if journal is None:
-                revision, probability = memory.forecast_measurement(point)
+                revision, probability = memory.forecast_measurement(point, instruments)
             else:
-                revision, probability = journal.forecast(name, point)
+                revision, probability = journal.forecast(name, point, instruments)
             if probability is None:
                 return {"status": "abstained", "revision": revision}
             return {"status": "predicted", "revision": revision, "probability": probability}
@@ -79,6 +86,9 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None)
     def probe(request):
         return JSONResponse(journal.plan(scope(request)))
 
+    def instrument_plan(request):
+        return JSONResponse(journal.measurement_plan(scope(request)))
+
     async def events(request):
         name, event = scope(request), await body(request)
         revision, committed = await run_in_threadpool(journal.append, name, event)
@@ -98,6 +108,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None)
     routes = [Route("/healthz", health), Route("/readyz", ready_state), Route("/metrics", metrics),
               Route(prefix + "/forecast", forecast, methods=["POST"])]
     if journal is not None:
-        routes.extend((Route(prefix + "/probe", probe), Route(prefix + "/events", events, methods=["POST"])))
+        routes.extend((Route(prefix + "/probe", probe), Route(prefix + "/instrument-plan", instrument_plan),
+                       Route(prefix + "/events", events, methods=["POST"])))
     app = Starlette(routes=routes, exception_handlers={ServiceError: error}, lifespan=ready)
     return Access(app, token, counters, lock, executor_token=executor_token)

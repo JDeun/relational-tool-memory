@@ -12,16 +12,20 @@ from .discovery import Discovery, Evidence
 
 
 class SchemaRTM(nn.Module):
-    def __init__(self, reader, schema_digest, points, *, compound=False, scope=None):
+    def __init__(self, reader, schema_digest, points, *, compound=False, scope=None, instrumentation=None):
         super().__init__()
         self.reader = reader
         self.scope = reader.scope if scope is None else scope
         self.schema_digest = schema_digest
         self.compound = compound
+        self.instrumentation = instrumentation
+        self._catalog_digest = (sha256(json.dumps(instrumentation, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+                                if instrumentation is not None else None)
         self._points = tuple(dict(point) for point in points)
-        keys = [tuple(sorted(point.items())) for point in self._points]
-        self._point_indices = {key: i for i, key in enumerate(keys)}
-        self.grid_digest = sha256(json.dumps(keys,
+        self._point_keys = tuple(tuple(sorted(point.items())) for point in self._points)
+        self._measurements = {}
+        self._point_indices = self._indices(self._measurements)
+        self.grid_digest = sha256(json.dumps(self._point_keys,
                                              separators=(",", ":")).encode()).hexdigest()
         self._discovery = Discovery(self._points, compound=self.compound)
         self._lock = RLock()
@@ -31,6 +35,63 @@ class SchemaRTM(nn.Module):
     def _publish(self):
         self.agreements.copy_(self.agreements.new_tensor([value if value is not None else -1
                                                           for value in self._discovery.agreements()]))
+
+    @property
+    def point_count(self):
+        return len(self._points)
+
+    def _indices(self, channels):
+        return {(point, tuple((name, channel[i]) for name, channel in sorted(channels.items()))): i
+                for i, point in enumerate(self._point_keys)}
+
+    def _reconstruct(self, channels, evidence, revision):
+        fields = {name: ("instrument", name) for name in channels}
+        grid = [{**point, **{field: channels[name][i] for name, field in fields.items()}}
+                for i, point in enumerate(self._points)]
+        restored = Discovery(grid, compound=self.compound, read_only=fields.values())
+        seen = set()
+        for identity, record in evidence:
+            if identity in seen:
+                raise ValueError("Duplicate execution identity in a snapshot.")
+            seen.add(identity)
+            restored.observe(identity, record)
+        if type(revision) is not int or revision < restored.revision:
+            raise ValueError("Invalid snapshot revision.")
+        restored.revision = revision
+        return restored
+
+    def measurement_candidates(self):
+        with self._lock:
+            if self.instrumentation is None or not self._discovery.needs_measurement():
+                return ()
+            return tuple((name, description) for name, description in sorted(self.instrumentation["channels"].items())
+                         if name not in self._measurements)
+
+    def _validate_channel(self, name, values):
+        if (self.instrumentation is None or name not in self.instrumentation["channels"]
+                or not isinstance(values, (tuple, list)) or len(values) != len(self._points)
+                or any(type(value) is not int or not -(2**53 - 1) <= value <= 2**53 - 1 for value in values)):
+            raise ValueError("Expected a registered instrument with one integer measurement per approved point.")
+        return tuple(values)
+
+    def measure(self, name, values):
+        with self._lock:
+            if name not in dict(self.measurement_candidates()):
+                raise ValueError("Current evidence does not require this measurement.")
+            self._set_measurements({**self._measurements, name: self._validate_channel(name, values)})
+
+    def unmeasure(self, name):
+        with self._lock:
+            if name not in self._measurements:
+                raise ValueError("The instrument has no recorded measurements.")
+            self._set_measurements({key: values for key, values in self._measurements.items() if key != name})
+
+    def _set_measurements(self, channels):
+        restored = self._reconstruct(channels, self._discovery.evidence, self._discovery.revision + 1)
+        self._discovery = restored
+        self._measurements = channels
+        self._point_indices = self._indices(channels)
+        self._publish()
 
     def observe(self, identity, point, rejected):
         with self._lock:
@@ -63,34 +124,33 @@ class SchemaRTM(nn.Module):
 
     def snapshot(self):
         with self._lock:
-            return {"schema": "rtm/discovered-scope/1", "scope": self.scope, "schema_sha256": self.schema_digest,
+            state = {"schema": "rtm/discovered-scope/1", "scope": self.scope, "schema_sha256": self.schema_digest,
                     "grid_sha256": self.grid_digest, "weights_sha256": self.reader.weights_digest,
                     "compound": self.compound,
                     "revision": self._discovery.revision,
                     "evidence": [[key, asdict(record)] for key, record in self._discovery.evidence]}
+            if self.instrumentation is not None:
+                state.update(instrument_catalog_sha256=self._catalog_digest, measured=self._measurements.copy())
+            return state
 
     def restore(self, snapshot):
         binding = self.snapshot()
         fields = ("schema", "scope", "schema_sha256", "grid_sha256", "weights_sha256", "compound")
-        if any(snapshot[key] != binding[key] for key in fields):
+        if (any(snapshot[key] != binding[key] for key in fields)
+                or snapshot.get("instrument_catalog_sha256") != self._catalog_digest):
             raise ValueError("Snapshot schema, evidence grid, scope and model weights must match.")
-        restored = Discovery(self._points, compound=self.compound)
-        seen = set()
-        for identity, fields in snapshot["evidence"]:
-            if identity in seen:
-                raise ValueError("Duplicate execution identity in a snapshot.")
-            restored.observe(identity, Evidence(**fields))
-            seen.add(identity)
-        revision = snapshot["revision"]
-        if type(revision) is not int or revision < restored.revision:
-            raise ValueError("Invalid snapshot revision.")
-        restored.revision = revision
+        channels = {name: self._validate_channel(name, values) for name, values in snapshot.get("measured", {}).items()}
+        evidence = [(identity, Evidence(**value)) for identity, value in snapshot["evidence"]]
+        restored = self._reconstruct(channels, evidence, snapshot["revision"])
         with self._lock:
             self._discovery = restored
+            self._measurements = channels
+            self._point_indices = self._indices(channels)
             self._publish()
 
     def replay(self, snapshot):
-        memory = SchemaRTM(self.reader, self.schema_digest, self._points, compound=self.compound, scope=self.scope)
+        memory = SchemaRTM(self.reader, self.schema_digest, self._points, compound=self.compound, scope=self.scope,
+                           instrumentation=self.instrumentation)
         memory.restore(snapshot)
         return memory
 
@@ -101,7 +161,9 @@ class SchemaRTM(nn.Module):
                 self.prewarm()
             return self._discovery.revision, [None if value < 0 else self._decoder_scores[value] for value in selected]
 
-    def forecast_measurement(self, point):
-        index = self._point_indices.get(tuple(sorted(point.items())))
-        revision, (probability,) = self.forecast([index])
-        return revision, probability
+    def forecast_measurement(self, point, instruments=None):
+        with self._lock:
+            key = (tuple(sorted(point.items())), tuple(sorted((instruments or {}).items())))
+            index = self._point_indices.get(key)
+            revision, (probability,) = self.forecast([index])
+            return revision, probability

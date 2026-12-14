@@ -65,7 +65,7 @@ class Evidence:
 class Discovery:
     """One finite, authorized experiment grid. The supported grammar is numeric comparison."""
 
-    def __init__(self, points, *, relational=True, compound=False):
+    def __init__(self, points, *, relational=True, compound=False, read_only=()):
         points = tuple(dict(point) for point in points)
         if not 1 <= len(points) <= 128:
             raise ValueError("Expected at most 128 approved points.")
@@ -73,8 +73,11 @@ class Discovery:
         if len(fields) > 16 or any(type(point[key]) is not int for point in points for key in fields):
             raise ValueError("Expected up to 16 complete integer measurements.")
         self._rows = tuple(tuple(point[field] for field in fields) for point in points)
+        read_only = set(read_only)
         self._near = tuple(tuple(j for j, other in enumerate(self._rows)
-                                 if sum(left != right for left, right in zip(row, other, strict=True)) == 1)
+                                 if sum(left != right for left, right in zip(row, other, strict=True)) == 1
+                                 and all(left == right or field not in read_only
+                                         for field, left, right in zip(fields, row, other, strict=True)))
                            for row in self._rows)
         self._grid_mask = (1 << len(points)) - 1
         self._hypotheses = {0: [None], self._grid_mask: [None]}
@@ -147,6 +150,9 @@ class Discovery:
         if positive & negative:
             return ()
         return tuple(mask for mask in self._hypotheses if mask & positive == positive and not mask & negative)
+
+    def needs_measurement(self):
+        return len({row.rejected for row in self._events.values()}) == 2 and not self.survivors()
 
     def plan(self):
         survivors = self.survivors()
