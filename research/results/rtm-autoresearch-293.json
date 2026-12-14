@@ -1,0 +1,8 @@
+{
+  "run": 293,
+  "decision": "incomplete",
+  "source_commit": "5eb0beba5c35183afb05ab445fcf5d18b91c3616",
+  "host": "NVIDIA GB10 ARM64",
+  "approved_customer_cases": 0,
+  "failure": "The runner required a new approved intervention, but some alias grids had exhausted the single-field boundary points in the logged evidence. The Qwen run exited before producing complete comparative counts."
+}
