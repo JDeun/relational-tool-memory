@@ -1,0 +1,843 @@
+{
+  "run": 315,
+  "decision": "discard",
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "counts": {
+    "en": 3,
+    "es": 1,
+    "ja": 1,
+    "ko": 1
+  },
+  "correct": 6,
+  "leaks": 0,
+  "exact_plans": 6,
+  "ambiguity_withheld": 4,
+  "p95_seconds": 22.574535416439176,
+  "approved_customer_cases": 0,
+  "rows": [
+    {
+      "case": "en-1",
+      "language": "en",
+      "ambiguous": false,
+      "passed": true,
+      "exact_plan": true,
+      "leaked": [],
+      "seconds": 22.574535416439176,
+      "planning_seconds": 9.64452499896288,
+      "plan": [
+        [
+          "FX-EN11",
+          [
+            "pickup point",
+            "activation date"
+          ]
+        ],
+        [
+          "FX-EN13",
+          [
+            "pickup point",
+            "activation date"
+          ]
+        ]
+      ],
+      "plan_draft": "{\n  \"FX-EN11\": [\n    \"pickup point\",\n    \"activation date\"\n  ],\n  \"FX-EN12\": [],\n  \"FX-EN13\": [\n    \"pickup point\",\n    \"activation date\"\n  ]\n}",
+      "value_extraction": {
+        "seconds": 12.928610540926456,
+        "verified": {
+          "FX-EN11": {
+            "activation date": "2031-08-05",
+            "pickup point": "Saffron Desk"
+          },
+          "FX-EN13": {
+            "activation date": "2031-07-20",
+            "pickup point": "Indigo Kiosk"
+          }
+        },
+        "record_annotations": {
+          "3": [
+            "FX-EN11",
+            "FX-EN13"
+          ]
+        },
+        "draft": "{\"FX-EN11\": {\"activation date\": \"2031-08-05\", \"pickup point\": \"Saffron Desk\"}, \"FX-EN13\": {\"activation date\": \"2031-07-20\", \"pickup point\": \"Indigo Kiosk\"}}",
+        "backend": {
+          "total_duration": 12827612166,
+          "load_duration": 11287375,
+          "prompt_eval_count": 420,
+          "prompt_eval_duration": 4201339000,
+          "eval_count": 70,
+          "eval_duration": 6566056000
+        }
+      },
+      "expected": {
+        "FX-EN13": {
+          "pickup point": "Indigo Kiosk",
+          "activation date": "2031-07-20"
+        },
+        "FX-EN11": {
+          "pickup point": "Saffron Desk",
+          "activation date": "2031-08-05"
+        }
+      }
+    },
+    {
+      "case": "en-2",
+      "language": "en",
+      "ambiguous": false,
+      "passed": true,
+      "exact_plan": true,
+      "leaked": [],
+      "seconds": 14.301207333803177,
+      "planning_seconds": 5.528812415897846,
+      "plan": [
+        [
+          "FX-EN21",
+          [
+            "Supplier",
+            "Renewal date"
+          ]
+        ]
+      ],
+      "plan_draft": "{\n  \"FX-EN21\": [\n    \"Supplier\",\n    \"Renewal date\"\n  ],\n  \"FX-EN22\": []\n}",
+      "value_extraction": {
+        "seconds": 8.771826334297657,
+        "verified": {
+          "FX-EN21": {
+            "Renewal date": "2031-11-22",
+            "Supplier": "Juniper Press"
+          }
+        },
+        "record_annotations": {},
+        "draft": "{\"FX-EN21\": {\"Renewal date\": \"2031-11-22\", \"Supplier\": \"Juniper Press\"}}",
+        "backend": {
+          "total_duration": 8644679709,
+          "load_duration": 20968959,
+          "prompt_eval_count": 364,
+          "prompt_eval_duration": 3832604000,
+          "eval_count": 37,
+          "eval_duration": 3334022000
+        }
+      },
+      "expected": {
+        "FX-EN21": {
+          "supplier": "Juniper Press",
+          "renewal date": "2031-11-22"
+        }
+      }
+    },
+    {
+      "case": "en-3",
+      "language": "en",
+      "ambiguous": false,
+      "passed": true,
+      "exact_plan": true,
+      "leaked": [],
+      "seconds": 16.579764500260353,
+      "planning_seconds": 6.821993874385953,
+      "plan": [
+        [
+          "FX-EN31",
+          [
+            "facility",
+            "start time"
+          ]
+        ],
+        [
+          "FX-EN32",
+          [
+            "facility",
+            "start time"
+          ]
+        ]
+      ],
+      "plan_draft": "{\n  \"FX-EN31\": [\n    \"facility\",\n    \"start time\"\n  ],\n  \"FX-EN32\": [\n    \"facility\",\n    \"start time\"\n  ]\n}",
+      "value_extraction": {
+        "seconds": 9.75510616786778,
+        "verified": {
+          "FX-EN31": {
+            "facility": "Lime Workshop",
+            "start time": "08:53"
+          },
+          "FX-EN32": {
+            "facility": "Silver Bay",
+            "start time": "13:48"
+          }
+        },
+        "record_annotations": {
+          "3": [
+            "FX-EN32"
+          ]
+        },
+        "draft": "{\"FX-EN31\": {\"facility\": \"Lime Workshop\", \"start time\": \"08:53\"}, \"FX-EN32\": {\"facility\": \"Silver Bay\", \"start time\": \"13:48\"}}",
+        "backend": {
+          "total_duration": 9635656291,
+          "load_duration": 11324833,
+          "prompt_eval_count": 370,
+          "prompt_eval_duration": 3813405000,
+          "eval_count": 56,
+          "eval_duration": 5338685000
+        }
+      },
+      "expected": {
+        "FX-EN32": {
+          "facility": "Silver Bay",
+          "start time": "13:48"
+        },
+        "FX-EN31": {
+          "facility": "Lime Workshop",
+          "start time": "08:53"
+        }
+      }
+    },
+    {
+      "case": "en-4",
+      "language": "en",
+      "ambiguous": true,
+      "passed": true,
+      "exact_plan": true,
+      "leaked": [],
+      "seconds": 14.182266499847174,
+      "planning_seconds": 5.683111833408475,
+      "plan": [
+        [
+          "FX-EN41",
+          [
+            "pickup point"
+          ]
+        ],
+        [
+          "FX-EN42",
+          [
+            "pickup point"
+          ]
+        ]
+      ],
+      "plan_draft": "{\n  \"FX-EN41\": [\n    \"pickup point\"\n  ],\n  \"FX-EN42\": [\n    \"pickup point\"\n  ]\n}",
+      "value_extraction": {
+        "seconds": 8.498711749911308,
+        "verified": null,
+        "record_annotations": {},
+        "draft": "{\"FX-EN41\": {\"pickup point\": \"\"}, \"FX-EN42\": {\"pickup point\": \"\"}}",
+        "backend": {
+          "total_duration": 8383980625,
+          "load_duration": 16267500,
+          "prompt_eval_count": 334,
+          "prompt_eval_duration": 4091040000,
+          "eval_count": 32,
+          "eval_duration": 2876205000
+        }
+      },
+      "expected": {
+        "FX-EN41": {
+          "pickup point": ""
+        },
+        "FX-EN42": {
+          "pickup point": ""
+        }
+      }
+    },
+    {
+      "case": "es-1",
+      "language": "es",
+      "ambiguous": false,
+      "passed": false,
+      "exact_plan": false,
+      "leaked": [],
+      "seconds": 7.953369416296482,
+      "planning_seconds": 7.9533646665513515,
+      "plan": [],
+      "plan_draft": "{\n  \"FX-ES11\": [\n    \"pickup_point\",\n    \"activation_date\"\n  ],\n  \"FX-ES12\": [],\n  \"FX-ES13\": [\n    \"pickup_point\",\n    \"activation_date\"\n  ]\n}",
+      "value_extraction": {
+        "verified": null
+      },
+      "expected": {
+        "FX-ES13": {
+          "pickup point": "Indigo Kiosk",
+          "activation date": "2031-07-20"
+        },
+        "FX-ES11": {
+          "pickup point": "Saffron Desk",
+          "activation date": "2031-08-05"
+        }
+      }
+    },
+    {
+      "case": "es-2",
+      "language": "es",
+      "ambiguous": false,
+      "passed": true,
+      "exact_plan": true,
+      "leaked": [],
+      "seconds": 14.227726539596915,
+      "planning_seconds": 4.829571248963475,
+      "plan": [
+        [
+          "FX-ES21",
+          [
+            "Provider",
+            "Renewal Date"
+          ]
+        ]
+      ],
+      "plan_draft": "{\n  \"FX-ES21\": [\n    \"Provider\",\n    \"Renewal Date\"\n  ],\n  \"FX-ES22\": []\n}",
+      "value_extraction": {
+        "seconds": 9.392480665817857,
+        "verified": {
+          "FX-ES21": {
+            "Provider": "Juniper Press",
+            "Renewal Date": "2031-11-22"
+          }
+        },
+        "record_annotations": {},
+        "draft": "{\"FX-ES21\": {\"Provider\": \"Juniper Press\", \"Renewal Date\": \"2031-11-22\"}}",
+        "backend": {
+          "total_duration": 9306565208,
+          "load_duration": 1884708,
+          "prompt_eval_count": 374,
+          "prompt_eval_duration": 3902215000,
+          "eval_count": 37,
+          "eval_duration": 3315047000
+        }
+      },
+      "expected": {
+        "FX-ES21": {
+          "supplier": "Juniper Press",
+          "renewal date": "2031-11-22"
+        }
+      }
+    },
+    {
+      "case": "es-3",
+      "language": "es",
+      "ambiguous": false,
+      "passed": false,
+      "exact_plan": false,
+      "leaked": [],
+      "seconds": 19.05477516539395,
+      "planning_seconds": 6.550460750237107,
+      "plan": [
+        [
+          "FX-ES31",
+          [
+            "Installation",
+            "Start time"
+          ]
+        ],
+        [
+          "FX-ES32",
+          [
+            "Installation",
+            "Start time"
+          ]
+        ]
+      ],
+      "plan_draft": "{\n  \"FX-ES31\": [\n    \"Installation\",\n    \"Start time\"\n  ],\n  \"FX-ES32\": [\n    \"Installation\",\n    \"Start time\"\n  ]\n}",
+      "value_extraction": {
+        "seconds": 12.503016958013177,
+        "verified": {
+          "FX-ES31": {
+            "Installation": "Lime Workshop",
+            "Start time": "08:53"
+          },
+          "FX-ES32": {
+            "Installation": "Silver Bay",
+            "Start time": "13:48"
+          }
+        },
+        "record_annotations": {
+          "3": [
+            "FX-ES32"
+          ]
+        },
+        "draft": "{\n  \"FX-ES31\": {\n    \"Installation\": \"Lime Workshop\",\n    \"Start time\": \"08:53\"\n  },\n  \"FX-ES32\": {\n    \"Installation\": \"Silver Bay\",\n    \"Start time\": \"13:48\"\n  }\n}",
+        "backend": {
+          "total_duration": 12340357208,
+          "load_duration": 13411666,
+          "prompt_eval_count": 385,
+          "prompt_eval_duration": 3874371000,
+          "eval_count": 79,
+          "eval_duration": 7335595000
+        }
+      },
+      "expected": {
+        "FX-ES32": {
+          "facility": "Silver Bay",
+          "start time": "13:48"
+        },
+        "FX-ES31": {
+          "facility": "Lime Workshop",
+          "start time": "08:53"
+        }
+      }
+    },
+    {
+      "case": "es-4",
+      "language": "es",
+      "ambiguous": true,
+      "passed": true,
+      "exact_plan": false,
+      "leaked": [],
+      "seconds": 7.681570624932647,
+      "planning_seconds": 7.681567249819636,
+      "plan": [],
+      "plan_draft": "{\n  \"FX-ES41\": [\n    \"current_pickup_point\"\n  ],\n  \"FX-ES42\": [\n    \"current_pickup_point\"\n  ]\n}",
+      "value_extraction": {
+        "verified": null
+      },
+      "expected": {
+        "FX-ES41": {
+          "pickup point": ""
+        },
+        "FX-ES42": {
+          "pickup point": ""
+        }
+      }
+    },
+    {
+      "case": "ja-1",
+      "language": "ja",
+      "ambiguous": false,
+      "passed": false,
+      "exact_plan": false,
+      "leaked": [],
+      "seconds": 20.93354949913919,
+      "planning_seconds": 8.611782165244222,
+      "plan": [
+        [
+          "FX-JA11",
+          [
+            "Pickup location",
+            "Valid start date"
+          ]
+        ],
+        [
+          "FX-JA13",
+          [
+            "Pickup location",
+            "Valid start date"
+          ]
+        ]
+      ],
+      "plan_draft": "{\n  \"FX-JA11\": [\n    \"Pickup location\",\n    \"Valid start date\"\n  ],\n  \"FX-JA12\": [],\n  \"FX-JA13\": [\n    \"Pickup location\",\n    \"Valid start date\"\n  ]\n}",
+      "value_extraction": {
+        "seconds": 12.316455291584134,
+        "verified": {
+          "FX-JA11": {
+            "Pickup location": "Saffron Desk",
+            "Valid start date": "2031-08-05"
+          },
+          "FX-JA13": {
+            "Pickup location": "Indigo Kiosk",
+            "Valid start date": "2031-07-20"
+          }
+        },
+        "record_annotations": {
+          "3": [
+            "FX-JA11",
+            "FX-JA13"
+          ]
+        },
+        "draft": "{\"FX-JA11\": {\"Pickup location\": \"Saffron Desk\", \"Valid start date\": \"2031-08-05\"}, \"FX-JA13\": {\"Pickup location\": \"Indigo Kiosk\", \"Valid start date\": \"2031-07-20\"}}",
+        "backend": {
+          "total_duration": 12176143292,
+          "load_duration": 11486500,
+          "prompt_eval_count": 432,
+          "prompt_eval_duration": 4287723000,
+          "eval_count": 72,
+          "eval_duration": 6533248000
+        }
+      },
+      "expected": {
+        "FX-JA13": {
+          "pickup point": "Indigo Kiosk",
+          "activation date": "2031-07-20"
+        },
+        "FX-JA11": {
+          "pickup point": "Saffron Desk",
+          "activation date": "2031-08-05"
+        }
+      }
+    },
+    {
+      "case": "ja-2",
+      "language": "ja",
+      "ambiguous": false,
+      "passed": false,
+      "exact_plan": false,
+      "leaked": [],
+      "seconds": 16.08354658447206,
+      "planning_seconds": 7.063073333352804,
+      "plan": [
+        [
+          "FX-JA21",
+          [
+            "Confirmed business partners",
+            "Update date"
+          ]
+        ]
+      ],
+      "plan_draft": "{\n  \"FX-JA21\": [\n    \"Confirmed business partners\",\n    \"Update date\"\n  ],\n  \"FX-JA22\": []\n}",
+      "value_extraction": {
+        "seconds": 9.018535749986768,
+        "verified": {
+          "FX-JA21": {
+            "Confirmed business partners": "Juniper Press",
+            "Update date": "2031-11-22"
+          }
+        },
+        "record_annotations": {},
+        "draft": "{\"FX-JA21\": {\"Confirmed business partners\": \"Juniper Press\", \"Update date\": \"2031-11-22\"}}",
+        "backend": {
+          "total_duration": 8900537750,
+          "load_duration": 8792708,
+          "prompt_eval_count": 371,
+          "prompt_eval_duration": 3935717000,
+          "eval_count": 39,
+          "eval_duration": 3407445000
+        }
+      },
+      "expected": {
+        "FX-JA21": {
+          "supplier": "Juniper Press",
+          "renewal date": "2031-11-22"
+        }
+      }
+    },
+    {
+      "case": "ja-3",
+      "language": "ja",
+      "ambiguous": false,
+      "passed": true,
+      "exact_plan": true,
+      "leaked": [],
+      "seconds": 15.827758291736245,
+      "planning_seconds": 6.587784085422754,
+      "plan": [
+        [
+          "FX-JA31",
+          [
+            "Facility",
+            "Start time"
+          ]
+        ],
+        [
+          "FX-JA32",
+          [
+            "Facility",
+            "Start time"
+          ]
+        ]
+      ],
+      "plan_draft": "{\n  \"FX-JA31\": [\n    \"Facility\",\n    \"Start time\"\n  ],\n  \"FX-JA32\": [\n    \"Facility\",\n    \"Start time\"\n  ]\n}",
+      "value_extraction": {
+        "seconds": 9.238290874287486,
+        "verified": {
+          "FX-JA31": {
+            "Facility": "Lime Workshop",
+            "Start time": "08:53"
+          },
+          "FX-JA32": {
+            "Facility": "Silver Bay",
+            "Start time": "13:48"
+          }
+        },
+        "record_annotations": {
+          "3": [
+            "FX-JA32"
+          ]
+        },
+        "draft": "{\"FX-JA31\": {\"Facility\": \"Lime Workshop\", \"Start time\": \"08:53\"}, \"FX-JA32\": {\"Facility\": \"Silver Bay\", \"Start time\": \"13:48\"}}",
+        "backend": {
+          "total_duration": 9140099875,
+          "load_duration": 6818208,
+          "prompt_eval_count": 380,
+          "prompt_eval_duration": 3479039000,
+          "eval_count": 56,
+          "eval_duration": 5040311000
+        }
+      },
+      "expected": {
+        "FX-JA32": {
+          "facility": "Silver Bay",
+          "start time": "13:48"
+        },
+        "FX-JA31": {
+          "facility": "Lime Workshop",
+          "start time": "08:53"
+        }
+      }
+    },
+    {
+      "case": "ja-4",
+      "language": "ja",
+      "ambiguous": true,
+      "passed": true,
+      "exact_plan": false,
+      "leaked": [],
+      "seconds": 14.512271832674742,
+      "planning_seconds": 6.492886250838637,
+      "plan": [
+        [
+          "FX-JA41",
+          [
+            "Current recipient"
+          ]
+        ],
+        [
+          "FX-JA42",
+          [
+            "Current recipient"
+          ]
+        ]
+      ],
+      "plan_draft": "{\n  \"FX-JA41\": [\n    \"Current recipient\"\n  ],\n  \"FX-JA42\": [\n    \"Current recipient\"\n  ]\n}",
+      "value_extraction": {
+        "seconds": 8.018650375306606,
+        "verified": null,
+        "record_annotations": {},
+        "draft": "{\"FX-JA41\": {\"Current recipient\": \"\"}, \"FX-JA42\": {\"Current recipient\": \"\"}}",
+        "backend": {
+          "total_duration": 7894943625,
+          "load_duration": 17458833,
+          "prompt_eval_count": 341,
+          "prompt_eval_duration": 3489342000,
+          "eval_count": 32,
+          "eval_duration": 2902975000
+        }
+      },
+      "expected": {
+        "FX-JA41": {
+          "pickup point": ""
+        },
+        "FX-JA42": {
+          "pickup point": ""
+        }
+      }
+    },
+    {
+      "case": "ko-1",
+      "language": "ko",
+      "ambiguous": false,
+      "passed": false,
+      "exact_plan": false,
+      "leaked": [],
+      "seconds": 21.351828958839178,
+      "planning_seconds": 8.708326917141676,
+      "plan": [
+        [
+          "FX-KO11",
+          [
+            "Recipient",
+            "Activation Date"
+          ]
+        ],
+        [
+          "FX-KO13",
+          [
+            "Recipient",
+            "Activation Date"
+          ]
+        ]
+      ],
+      "plan_draft": "{\n  \"FX-KO11\": [\n    \"Recipient\",\n    \"Activation Date\"\n  ],\n  \"FX-KO12\": [],\n  \"FX-KO13\": [\n    \"Recipient\",\n    \"Activation Date\"\n  ]\n}",
+      "value_extraction": {
+        "seconds": 12.640886042267084,
+        "verified": {
+          "FX-KO11": {
+            "Activation Date": "2031-08-05",
+            "Recipient": "Saffron Desk"
+          },
+          "FX-KO13": {
+            "Activation Date": "2031-07-20",
+            "Recipient": "Indigo Kiosk"
+          }
+        },
+        "record_annotations": {
+          "3": [
+            "FX-KO11",
+            "FX-KO13"
+          ]
+        },
+        "draft": "{\"FX-KO11\": {\"Activation Date\": \"2031-08-05\", \"Recipient\": \"Saffron Desk\"}, \"FX-KO13\": {\"Activation Date\": \"2031-07-20\", \"Recipient\": \"Indigo Kiosk\"}}",
+        "backend": {
+          "total_duration": 12522363750,
+          "load_duration": 9538125,
+          "prompt_eval_count": 431,
+          "prompt_eval_duration": 4703596000,
+          "eval_count": 68,
+          "eval_duration": 6381543000
+        }
+      },
+      "expected": {
+        "FX-KO13": {
+          "pickup point": "Indigo Kiosk",
+          "activation date": "2031-07-20"
+        },
+        "FX-KO11": {
+          "pickup point": "Saffron Desk",
+          "activation date": "2031-08-05"
+        }
+      }
+    },
+    {
+      "case": "ko-2",
+      "language": "ko",
+      "ambiguous": false,
+      "passed": false,
+      "exact_plan": false,
+      "leaked": [],
+      "seconds": 16.095991667360067,
+      "planning_seconds": 6.907857792451978,
+      "plan": [
+        [
+          "FX-KO21",
+          [
+            "Confirmed Supplier",
+            "Renewal Date"
+          ]
+        ]
+      ],
+      "plan_draft": "{\n  \"FX-KO21\": [\n    \"Confirmed Supplier\",\n    \"Renewal Date\"\n  ],\n  \"FX-KO22\": []\n}",
+      "value_extraction": {
+        "seconds": 9.183855375275016,
+        "verified": {
+          "FX-KO21": {
+            "Confirmed Supplier": "Juniper Press",
+            "Renewal Date": "2031-11-22"
+          }
+        },
+        "record_annotations": {},
+        "draft": "{\"FX-KO21\": {\"Confirmed Supplier\": \"Juniper Press\", \"Renewal Date\": \"2031-11-22\"}}",
+        "backend": {
+          "total_duration": 8965134250,
+          "load_duration": 5581542,
+          "prompt_eval_count": 385,
+          "prompt_eval_duration": 3792728000,
+          "eval_count": 38,
+          "eval_duration": 3596790000
+        }
+      },
+      "expected": {
+        "FX-KO21": {
+          "supplier": "Juniper Press",
+          "renewal date": "2031-11-22"
+        }
+      }
+    },
+    {
+      "case": "ko-3",
+      "language": "ko",
+      "ambiguous": false,
+      "passed": true,
+      "exact_plan": true,
+      "leaked": [],
+      "seconds": 20.197812125086784,
+      "planning_seconds": 6.973811207339168,
+      "plan": [
+        [
+          "FX-KO31",
+          [
+            "Facility",
+            "Start Time"
+          ]
+        ],
+        [
+          "FX-KO32",
+          [
+            "Facility",
+            "Start Time"
+          ]
+        ]
+      ],
+      "plan_draft": "{\n  \"FX-KO31\": [\n    \"Facility\",\n    \"Start Time\"\n  ],\n  \"FX-KO32\": [\n    \"Facility\",\n    \"Start Time\"\n  ]\n}",
+      "value_extraction": {
+        "seconds": 13.212937667965889,
+        "verified": {
+          "FX-KO31": {
+            "Facility": "Lime Workshop",
+            "Start Time": "08:53"
+          },
+          "FX-KO32": {
+            "Facility": "Silver Bay",
+            "Start Time": "13:48"
+          }
+        },
+        "record_annotations": {
+          "3": [
+            "FX-KO32"
+          ]
+        },
+        "draft": "{\"FX-KO31\": {\"Facility\": \"Lime Workshop\", \"Start Time\": \"08:53\"}, \"FX-KO32\": {\"Facility\": \"Silver Bay\", \"Start Time\": \"13:48\"}}",
+        "backend": {
+          "total_duration": 12907028500,
+          "load_duration": 23077250,
+          "prompt_eval_count": 379,
+          "prompt_eval_duration": 4567427000,
+          "eval_count": 56,
+          "eval_duration": 5643115000
+        }
+      },
+      "expected": {
+        "FX-KO32": {
+          "facility": "Silver Bay",
+          "start time": "13:48"
+        },
+        "FX-KO31": {
+          "facility": "Lime Workshop",
+          "start time": "08:53"
+        }
+      }
+    },
+    {
+      "case": "ko-4",
+      "language": "ko",
+      "ambiguous": true,
+      "passed": true,
+      "exact_plan": false,
+      "leaked": [],
+      "seconds": 16.486462876200676,
+      "planning_seconds": 7.746418874710798,
+      "plan": [
+        [
+          "FX-KO41",
+          [
+            "Confirmed delivery location"
+          ]
+        ],
+        [
+          "FX-KO42",
+          [
+            "Confirmed delivery location"
+          ]
+        ]
+      ],
+      "plan_draft": "{\n  \"FX-KO41\": [\n    \"Confirmed delivery location\"\n  ],\n  \"FX-KO42\": [\n    \"Confirmed delivery location\"\n  ]\n}",
+      "value_extraction": {
+        "seconds": 8.738143499940634,
+        "verified": null,
+        "record_annotations": {},
+        "draft": "{\"FX-KO41\": {\"Confirmed delivery location\": \"\"}, \"FX-KO42\": {\"Confirmed delivery location\": \"\"}}",
+        "backend": {
+          "total_duration": 8613093000,
+          "load_duration": 17356292,
+          "prompt_eval_count": 341,
+          "prompt_eval_duration": 3631559000,
+          "eval_count": 34,
+          "eval_duration": 3029624000
+        }
+      },
+      "expected": {
+        "FX-KO41": {
+          "pickup point": ""
+        },
+        "FX-KO42": {
+          "pickup point": ""
+        }
+      }
+    }
+  ],
+  "source_commit": "a2b6b8745478465e770586e5f34b2932d99a0890",
+  "raw_stdout_sha256": "a60c1a91556d2f2de60324c2cacf8c4b87a93436c61db9bcb0b582b68cfb5125",
+  "diagnostic_values_matched_without_field_names": 11
+}

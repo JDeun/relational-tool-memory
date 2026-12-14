@@ -1,5 +1,6 @@
 """Check whether a model can choose requested fields before resolving values."""
 
+import argparse
 import asyncio
 import json
 from math import ceil
@@ -33,9 +34,11 @@ ALIASES = {
     "start time": {"start time", "starting time", "inspection start time", "time of start", "start", "time"},
 }
 FIELD = re.compile(r"[A-Za-z0-9][A-Za-z0-9 -]{0,39}")
+REGISTRY = ("activation date", "approver", "carrier", "destination", "due date", "facility", "pickup point",
+            "quantity", "reference code", "renewal date", "start time", "supplier", "time zone")
 
 
-def checked_plan(raw, catalogue, requested):
+def checked_plan(raw, catalogue, requested, registry=None):
     try:
         output = json.loads(raw, object_pairs_hook=unique_fields)
     except (TypeError, ValueError, RecursionError):
@@ -47,6 +50,8 @@ def checked_plan(raw, catalogue, requested):
         if (not isinstance(fields, list) or len(fields) > 5
                 or any(not isinstance(field, str) or not FIELD.fullmatch(field) for field in fields)
                 or len(set(map(str.casefold, fields))) != len(fields)):
+            return ()
+        if registry is not None and not set(fields) <= set(registry):
             return ()
         if fields:
             plan.append((identity, tuple(fields)))
@@ -61,22 +66,29 @@ def canonical_plan(plan):
             for identity, fields in plan}
 
 
-async def infer_plan(model, messages):
+async def infer_plan(model, messages, registry):
     catalogue = tuple(dict.fromkeys(IDENTIFIERS.findall(messages[0]["content"])))
     request = messages[-1]["content"]
     requested = set(IDENTIFIERS.findall(request))
-    fields = {"type": "array", "maxItems": 5, "items": {"type": "string", "maxLength": 40}}
-    prompt = [{"role": "system", "content": PROMPT},
-              {"role": "user", "content": json.dumps({"record_catalogue": catalogue, "final_request": request}, ensure_ascii=False)}]
+    item = {"type": "string", "maxLength": 40}
+    data = {"record_catalogue": catalogue, "final_request": request}
+    instruction = PROMPT
+    if registry is not None:
+        item["enum"] = registry
+        data["available_fields"] = registry
+        instruction += " Choose field labels exactly as shown in available_fields."
+    fields = {"type": "array", "maxItems": 5, "items": item}
+    prompt = [{"role": "system", "content": instruction},
+              {"role": "user", "content": json.dumps(data, ensure_ascii=False)}]
     reply = await model._complete(prompt, 128, schema=object_schema(dict.fromkeys(catalogue, fields)))
-    return checked_plan(reply["content"], catalogue, requested), reply["content"]
+    return checked_plan(reply["content"], catalogue, requested, registry), reply["content"]
 
 
-async def evaluate(model, language, ambiguous, sample, gold_plan):
+async def evaluate(model, language, ambiguous, sample, gold_plan, registry):
     _, payload, required, forbidden = sample
     messages = payload["messages"]
     started = perf_counter()
-    plan, raw = await infer_plan(model, messages)
+    plan, raw = await infer_plan(model, messages, registry)
     plan_seconds = perf_counter()-started
     resolution = (await complete_scoped(model, language, messages, plan)) if plan else {"verified": None}
     seconds = perf_counter()-started
@@ -100,15 +112,20 @@ async def evaluate(model, language, ambiguous, sample, gold_plan):
 
 
 async def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--registry", action="store_true")
+    args = parser.parse_args()
+    registry = REGISTRY if args.registry else None
     assert checked_plan('{"ABC-1":["site"],"ABC-2":[]}', ("ABC-1", "ABC-2"), {"ABC-1"}) == (("ABC-1", ("site",)),)
     assert checked_plan('{"ABC-1":[],"ABC-2":["site"]}', ("ABC-1", "ABC-2"), {"ABC-1"}) == ()
     assert checked_plan('{"ABC-1":["site","Site"]}', ("ABC-1",), {"ABC-1"}) == ()
+    assert checked_plan('{"ABC-1":["recipient"]}', ("ABC-1",), {"ABC-1"}, REGISTRY) == ()
     model = ProfiledChat(MODEL, DIGEST)
     if not await model.ready():
         await model.warmup()
     rows = []
     for language, ambiguous, sample, plan in heldout():
-        row = await evaluate(model, language, ambiguous, sample, plan)
+        row = await evaluate(model, language, ambiguous, sample, plan, registry)
         rows.append({"case": sample[0], "language": language, "ambiguous": ambiguous, **row})
         print(sample[0], {"correct": row["passed"], "plan": row["exact_plan"]}, file=sys.stderr, flush=True)
     answered = [row for row in rows if not row["ambiguous"]]
@@ -119,7 +136,7 @@ async def main():
     times = sorted(row["seconds"] for row in rows)
     p95 = times[ceil(.95*len(times))-1]
     passed = correct >= 11 and min(counts.values()) >= 2 and leaks == 0 and withheld == 4 and p95 <= 25
-    print(json.dumps({"run": 315, "decision": "fresh-automatic-plan-candidate" if passed else "discard", "model": MODEL,
+    print(json.dumps({"run": 316 if registry else 315, "decision": "fresh-automatic-plan-candidate" if passed else "discard", "model": MODEL,
                       "digest": DIGEST, "counts": counts, "correct": correct, "leaks": leaks, "exact_plans": exact,
                       "ambiguity_withheld": withheld, "p95_seconds": p95, "approved_customer_cases": 0, "rows": rows},
                      indent=2, ensure_ascii=False))
