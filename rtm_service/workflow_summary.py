@@ -7,7 +7,7 @@ import re
 
 from .api import unique_fields
 from .ledger import ServiceError
-from .memory import require, shape
+from .memory import identifier, require, shape
 
 
 IDENTIFIERS = re.compile(r"(?<![A-Za-z0-9_-])[A-Z][A-Z0-9]{1,15}[-_][A-Z0-9][A-Z0-9_-]{0,23}(?![A-Za-z0-9_-])")
@@ -15,6 +15,7 @@ CONTRACT_NAME = re.compile(r"[A-Za-z][A-Za-z0-9 _-]{0,39}")
 DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 CLOCK = re.compile(r"[0-9]{2}:[0-9]{2}")
 CLAUSE_BREAK = re.compile(r"[.!?。！？;；\n]")
+UNSIGNED_LITERAL = re.compile(r"(?<![A-Za-z0-9_.+:/-])(?<![0-9],)(?:0|[1-9][0-9]{0,15})(?![A-Za-z0-9%％:/-]|[.,][0-9])")
 MAX_RECORDS = 6
 MAX_FIELDS = 5
 MAX_SELECTED_FIELDS = 6
@@ -105,11 +106,35 @@ def valid_value(value, kind):
     return kind == "text"
 
 
+def owned_integer(text, record):
+    """Read one number from a clause with explicit record-to-value attribution."""
+    matches = []
+    numbers = list(UNSIGNED_LITERAL.finditer(text))
+    boundaries = [0, *(break_at.end() for break_at in CLAUSE_BREAK.finditer(text)), len(text)]
+    for start, end in zip(boundaries, boundaries[1:]):
+        labels = list(IDENTIFIERS.finditer(text, start, end))
+        names = [label[0] for label in labels]
+        if record not in names or len(set(names)) != len(names):
+            continue
+        values = [number for number in numbers if start <= number.start() and number.end() <= end]
+        if len(labels) == 1:
+            matches.extend(values)
+            continue
+        # In a shared clause, each record must introduce exactly one independent value.
+        stops = [*(label.start() for label in labels[1:]), end]
+        groups = [[number for number in values if label.end() <= number.start() < stop]
+                  for label, stop in zip(labels, stops, strict=True)]
+        if len(values) == len(labels) and all(len(group) == 1 for group in groups):
+            matches.extend(groups[names.index(record)])
+    return matches[0][0] if len(matches) == 1 else None
+
+
 class WorkflowContract:
     def __init__(self, raw):
         require(len(raw) <= 64 * 1024, "Workflow manifest is too large.")
         config = document(raw)
-        shape(config, ("schema", "types"))
+        shape(config, ("schema", "types", "tool_routes") if isinstance(config, dict) and "tool_routes" in config
+              else ("schema", "types"))
         require(config["schema"] == "rtm/workflow-summary/1", "Unsupported workflow manifest format.")
         registered = config["types"]
         require(isinstance(registered, dict) and 1 <= len(registered) <= 32, "Expected 1 to 32 workflow types.")
@@ -123,7 +148,15 @@ class WorkflowContract:
                 desc = spec["description"]
                 require(isinstance(desc, str) and desc.strip() and len(desc.encode("utf-8")) <= 256,
                         "Expected a workflow field description of up to 256 UTF-8 bytes.")
-        self._types = registered
+        routes = config.get("tool_routes", {})
+        require(isinstance(routes, dict) and routes.keys() <= registered.keys(), "Unknown routed workflow type.")
+        for kind, route in routes.items():
+            shape(route, ("scope", "field"))
+            identifier(route["scope"])
+            field = route["field"]
+            require(isinstance(field, str) and field in registered[kind] and registered[kind][field]["format"] == "text",
+                    "A tool route requires one registered text field for its integer argument.")
+        self._types, self.tool_routes = registered, routes
         self.digest = sha256(raw).hexdigest()
 
     @classmethod
@@ -236,3 +269,21 @@ class WorkflowRequest:
                 return None
             result[record][field] = {"value": value, "turn": turn}
         return result
+
+    def bound_integer(self, record, field, fields):
+        if not isinstance(fields, dict) or fields.keys() != {record} or fields[record].keys() != {field}:
+            return None
+        entry = fields[record][field]
+        latest = max((turn for turn, records in self.bindings.items() if record in records), default=0)
+        turn, value = entry["turn"], entry["value"]
+        if (turn != latest or not self._cited_literal(record, turn, value)
+                or owned_integer(self.original[turn], record) != value):
+            return None
+        number = int(value)
+        return {"value": number, "turn": turn} if number <= 2**53 - 1 else None
+
+    def explicit_target(self):
+        targets = set(IDENTIFIERS.findall(self.request_text))
+        if len(targets) == 1 and targets <= self.records.keys():
+            return targets.pop()
+        return None
