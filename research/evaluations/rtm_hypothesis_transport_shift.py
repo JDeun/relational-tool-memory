@@ -64,9 +64,9 @@ def cases():
     return result
 
 
-def payload(world, point, nested):
+def payload(world, point, nested, *, batch=None):
     a, b, bad = FEATURES[point][4:]
-    raw = {"kind": world, "profile": PROFILES[a], "override": b, "bad": bad, "batch": point + 17}
+    raw = {"kind": world, "profile": PROFILES[a], "override": b, "bad": bad, "batch": point + 17 if batch is None else batch}
     return {"batch": raw} if nested else raw
 
 

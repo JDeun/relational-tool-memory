@@ -16,7 +16,7 @@ import torch
 
 from rtm_hypothesis_transport_shift import PRIOR, mcp_result, openapi_result, payload, point_of
 from rtm_model.qwen import PersistentRTM
-from rtm_relation_hypothesis_slots import HypothesisMemory, evidence_masks
+from rtm_relation_hypothesis_slots import MASKS, HypothesisMemory, evidence_masks
 from rtm_relation_role_training import FAMILIES, FEATURES, episode, truth
 from rtm_schema_relation_projection import http_tool, mcp_tool, serve_mcp
 
@@ -48,12 +48,12 @@ def likelihood(evidence):
             for family in FAMILIES.values()]
 
 
-def worlds():
+def worlds(run=346):
     output = []
     for protocol in ("openapi", "mcp"):
         for cohort in ("balanced", "shifted"):
             for stage, size in (("adapt", 48), ("test", 24)):
-                rng = Random(f"rtm/346/independent/{protocol}/{cohort}/{stage}")
+                rng = Random(f"rtm/{run}/independent/{protocol}/{cohort}/{stage}")
                 for i in range(size):
                     family = (tuple(FAMILIES)[i % 3] if cohort == "balanced" else "conjunction"
                               if i < 3 * size // 4 else ("one-context", "exclusive")[i % 2])
@@ -91,8 +91,19 @@ def invert(calibration, descriptor, score):
 
 
 @torch.no_grad()
-def trial(reader):
-    cases = worlds()
+def active_probe(evidence):
+    compatible = [mask for mask in MASKS if all(truth(mask, point) == value for point, value in evidence)]
+    assert compatible
+    used = {point // 2 for point, _ in evidence}
+    return next((2 * candidate + 1 for candidate in range(4) if candidate not in used
+                 and len({truth(mask, 2 * candidate + 1) for mask in compatible}) > 1
+                 and any(candidate ^ anchor in (1, 2) for anchor in used)), None)
+
+
+@torch.no_grad()
+def trial(reader, run=346):
+    cases = worlds(run)
+    active = run == 347
     calibration = decoder_table(reader)
     with TemporaryDirectory(prefix="rtm-hypothesis-346-") as folder:
         path = Path(folder) / "policy.sqlite3"
@@ -106,33 +117,52 @@ def trial(reader):
         with http_tool(path, preview=openapi_result) as http, mcp_tool(path, entrypoint=__file__) as mcp:
             tools = {"openapi": http, "mcp": mcp}
             workloads = {(protocol, cohort): [] for protocol in tools for cohort in ("balanced", "shifted")}
+            active_workloads = {key: [] for key in workloads}
             tests = []
             reads = 0
+            selected_probes = 0
             for world, (protocol, cohort, stage, _, seen, held) in enumerate(cases):
                 _, execute, acquire, nested = tools[protocol]
                 measurements = acquire("policy")
                 reads += 1
-                approved = [payload(world, index, nested) for index in seen]
+                batch = 17 if active else None
+                approved = [payload(world, index, nested, batch=batch) for index in seen]
                 evidence = [(point_of(request, measurements), execute(request)) for request in approved]
                 key = (protocol, cohort)
                 if stage == "adapt":
                     workloads[key].append(likelihood(evidence))
+                    if active:
+                        controlled = [(point, result) for point, result in evidence if point % 2]
+                        point = active_probe(controlled)
+                        if point is not None:
+                            result = execute(payload(world, point, nested, batch=batch))
+                            controlled.append((point, result))
+                            selected_probes += 1
+                        assert len(controlled) <= len(evidence)
+                        active_workloads[key].append(likelihood(controlled))
                 else:
-                    tests.append((world, key, evidence, held, payload(world, held, nested)))
+                    unseen = payload(world, held, nested, batch=batch)
+                    assert point_of(unseen, None) is None
+                    tests.append((world, key, evidence, held, unseen))
             priors = {key: fit_frequency(table) for key, table in workloads.items()}
+            active_priors = {key: fit_frequency(table) for key, table in active_workloads.items()} if active else {}
             fixed = HypothesisMemory().eval().requires_grad_(False)
             fixed.prior.copy_(torch.tensor(PRIOR))
             uniform = HypothesisMemory().eval().requires_grad_(False)
-            adapted = {}
-            for key, (prior, _) in priors.items():
-                model = HypothesisMemory().eval().requires_grad_(False)
-                model.prior.copy_((prior / SIZE).log().float())
-                adapted[key] = model
+            fitted = {}
+            for arm, training in (("adapted", priors), ("active", active_priors)):
+                for key, (prior, _) in training.items():
+                    model = HypothesisMemory().eval().requires_grad_(False)
+                    model.prior.copy_((prior / SIZE).log().float())
+                    fitted[(arm, key)] = model
             rows = []
             for world, key, evidence, held, _ in tests:
                 good, bad = evidence_masks(evidence)
                 output = {}
-                for name, model in (("adapted", adapted[key]), ("fixed", fixed), ("uniform", uniform)):
+                models = [("adapted", fitted["adapted", key]), ("fixed", fixed), ("uniform", uniform)]
+                if active:
+                    models.append(("active", fitted["active", key]))
+                for name, model in models:
                     weights, valid = model.write(good, bad)
                     assert valid.any()
                     output[name] = model.read(weights, [held]).item()
@@ -140,24 +170,26 @@ def trial(reader):
                 agreed = int(outcomes[0]) if (outcomes == outcomes[0]).all() else None
                 rows.append({"world": world, "cohort": "-".join(key), "consensus": agreed, "scores": output})
             descriptors = [FEATURES[trial[3]] for trial in tests]
-            for arm in ("fixed", "adapted"):
+            for arm in (("fixed", "adapted", "active") if active else ("fixed", "adapted")):
                 scores = read_qwen(reader, descriptors, [row["scores"][arm] for row in rows])
                 for row, descriptor, score in zip(rows, descriptors, scores, strict=True):
                     row["scores"][arm + "Qwen"] = score
                     row["scores"][arm + "Calibrated"] = invert(calibration, descriptor, score)
             for row, (_, (protocol, _), _, _, request) in zip(rows, tests, strict=True):
                 row["actual"] = tools[protocol][1](request)
-    return rows, priors, reads
+    return rows, priors, reads, active_priors, selected_probes
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
+    parser.add_argument("--active", action="store_true")
     args = parser.parse_args()
     started = monotonic()
     reader = PersistentRTM.load(args.checkpoint, args.weights, scope="hypothesis-adaptation-346", warmup=False)
-    rows, priors, reads = trial(reader)
+    run = 347 if args.active else 346
+    rows, priors, reads, active_priors, probes = trial(reader, run)
     summary = {}
     for key, (frequency, identifiable) in priors.items():
         name = "-".join(key)
@@ -167,20 +199,27 @@ def main():
                                    for arm in selection[0]["scores"]},
                          "consensus": sum(row["consensus"] is not None for row in selection),
                          "consensusWrong": sum(row["consensus"] is not None
-                                               and int(row["scores"]["adaptedCalibrated"] >= .5) != row["actual"]
+                                               and int(row["scores"]["activeCalibrated" if args.active else
+                                                                      "adaptedCalibrated"] >= .5) != row["actual"]
                                                for row in selection)}
+        if args.active:
+            frequency, identified = active_priors[key]
+            summary[name].update(activePrior=frequency.tolist(), activeLikelihoodFullRank=identified)
     passed = True
     for label, result in summary.items():
         brier = result["brier"]
-        differs = brier["adaptedCalibrated"] - brier["fixedQwen"]
+        candidate = brier["activeCalibrated" if args.active else "adaptedCalibrated"]
+        differs = candidate - brier["adaptedCalibrated" if args.active else "fixedQwen"]
         passed = passed and result["consensusWrong"] == 0
         if label.endswith("-shifted"):
-            passed = passed and differs <= -.03 and brier["adaptedCalibrated"] - brier["uniform"] <= .02
+            passed = passed and differs <= (-.02 if args.active else -.03) and candidate - brier["uniform"] <= .02
         else:
             passed = passed and differs <= .02
-    print(json.dumps({"run": 346, "decision": "keep" if passed else "discard", "groups": summary,
+    print(json.dumps({"run": run, "decision": "keep" if passed else "discard", "groups": summary,
                       "counts": {"adaptationWorlds": reads - len(rows), "holdoutWorlds": len(rows),
-                                 "executions": reads * 4 + len(rows), "instrumentReads": reads},
+                                 "executions": reads * 4 + len(rows) + probes, "instrumentReads": reads,
+                                 "extraDiscriminatingProbes": probes,
+                                 "activeAdaptationBudget": 3 * (reads - len(rows)) + probes if args.active else None},
                       "rows": rows, "approvedCustomerCases": 0, "seconds": monotonic() - started}, indent=2))
 
 
