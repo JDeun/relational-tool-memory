@@ -245,6 +245,37 @@ class SchemaDiscoveryContract(unittest.TestCase):
         self.assertEqual([rule.holds(schema.measure(payload, context={})) for payload in arguments],
                          [True, False, False, False, False])
 
+    def test_declared_text_lengths_keep_unicode_units_and_presence_separate(self):
+        path = ["items", "0", "text"]
+        schema = ToolSchema({}, text_length_paths=[path])
+        guard = ("symbol", PRESENCE_DOMAIN, "request", *path)
+        def measure(string):
+            return schema.measure({"items": [{"text": string}]}, context={"limit": -1})
+        nfd = measure("e\u0301😀")
+        nfc = measure("é😀")
+        units = [("text_length", unit, "request", *path) for unit in (
+            "codepoints", "utf8_bytes", "utf16_units", "nfc_utf8_bytes")]
+        self.assertEqual([nfd[key] for key in units], [3, 7, 4, 6])
+        self.assertEqual([nfc[key] for key in units], [2, 6, 3, 6])
+        self.assertNotEqual(schema.digest, ToolSchema({}).digest)
+        missing = schema.measure({"items": []}, context={"limit": -1})
+        null, empty = measure(None), measure("")
+        self.assertEqual([row[guard] for row in (missing, null, empty)], [0, 1, 2])
+        positive = compare(("value", "context", "limit"), "<", units[1])
+        self.assertEqual([positive.holds(row) for row in (missing, null, empty)], [False, False, True])
+        for value in (12, ["not-a-string"], "\ud800"):
+            with self.subTest(value=value), self.assertRaises(ValidationError):
+                measure(value)
+
+    def test_different_encodings_of_one_text_path_are_one_approved_intervention(self):
+        schema = ToolSchema({}, text_length_paths=[["text"]])
+        points = [schema.measure({"text": text, "other": otherwise}, context={})
+                  for text, otherwise in (("a", 0), ("e\u0301😀", 0), ("e\u0301😀", 1))]
+        study = Discovery(points)
+        study.observe("seed", Evidence(0, 0))
+        plan = study.plan()
+        self.assertEqual((plan.anchor, plan.point), (0, 1))
+
     def test_optional_value_placeholder_cannot_be_a_learned_relation_input(self):
         projection = RelationProjection.load({"capability": ["value", "request", "kind"],
             "input": ["optional_integer", "request", "quantity"],
