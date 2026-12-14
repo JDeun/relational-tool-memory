@@ -1,0 +1,854 @@
+{
+  "run": 256,
+  "decision": "keep",
+  "seconds": 410.64973675087094,
+  "preparation": {
+    "already_resident": false,
+    "seconds": 50.41141783259809
+  },
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "datasetRevision": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+  "public": {
+    "rows": [
+      {
+        "language": "en",
+        "case": "005281f8b6f552c1387500554d119e9f3bdb8934a49edde110af980219a30f6d",
+        "expected": "3",
+        "choice": "3",
+        "http": 200,
+        "seconds": 2.72303
+      },
+      {
+        "language": "en",
+        "case": "0151c06e0e241a567832209c5d6fc8349d4ef61b165520b10a48c5655583d8df",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 2.14559
+      },
+      {
+        "language": "en",
+        "case": "01526d0a324c446e33211f325a50421056fbcdfd9c4626298bdf554640a03c03",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 2.55262
+      },
+      {
+        "language": "en",
+        "case": "01be11e5eaefec5b04a0f4c4f44e0651eba5110416194d6e363c50e5f117a5c6",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 1.89495
+      },
+      {
+        "language": "en",
+        "case": "01f72f67ef492a822126fbe1ab2fa9c2562ab42910ce67a29c59ace0fe79b756",
+        "expected": "3",
+        "choice": "3",
+        "http": 200,
+        "seconds": 2.5019
+      },
+      {
+        "language": "en",
+        "case": "020df16686f9be386fbb327f54ea99ad01932c0ae6a0bf1e4075f6d969fbf165",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 3.07603
+      },
+      {
+        "language": "en",
+        "case": "0221b2267b76313b6f1d1f99f628f7d7fb9bcf1568da5006bbc8d1d977e2ebe6",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 3.3545
+      },
+      {
+        "language": "en",
+        "case": "0301bb2d697050ccad3b0fb2a8d532b9b3259de1f36877f7b4d6ffd53cbc2322",
+        "expected": "3",
+        "choice": "3",
+        "http": 200,
+        "seconds": 2.7046
+      },
+      {
+        "language": "en",
+        "case": "033bd6232345cbe921bfc5ffcd11e7325055126ffe77653111dd75014638efc8",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 2.22367
+      },
+      {
+        "language": "en",
+        "case": "038814deaab45a495a709f8dca53b2fa4f1da715279d199d16dde01f65caa55f",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 2.38703
+      },
+      {
+        "language": "en",
+        "case": "03d021995a3d41918c0369aa548a57921c557d6a37b028a2b012d7a0c5aaea7f",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 2.17161
+      },
+      {
+        "language": "en",
+        "case": "0400f9d00e8efc3419bcc42e770fb6697315c77927e206e0d7e5a9e22b7e2b75",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 2.1611
+      },
+      {
+        "language": "en",
+        "case": "041755a0169565628ddf4574b00635b5fc4c9219dbd51655e05ce31fc9f74a17",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 3.35839
+      },
+      {
+        "language": "en",
+        "case": "050b685dbd5d0bc36e40740b5573afdbacfa40226a9344676a8a91c3e8e7f535",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 2.46455
+      },
+      {
+        "language": "en",
+        "case": "0516fe66d75fd748612b7d219f33588713231e1a16b6f8e80ef28411212bef9e",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 3.28918
+      },
+      {
+        "language": "en",
+        "case": "056ee0fd714c7e229c3db934ed39c5084c3e4e41e38e8f0df1c104c21a2670cc",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 2.59811
+      },
+      {
+        "language": "en",
+        "case": "05ef6fed46344879d47ba2a20c3879ea46f9d3fd0d35988d7355a4d1353bc443",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 3.12278
+      },
+      {
+        "language": "en",
+        "case": "061261f8b59bc69d116d364b07064e701bee41ba912b54ec2734b52a2f4b5ab7",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 2.18761
+      },
+      {
+        "language": "en",
+        "case": "06151b4386c69d2d466f9d0c5561fef7e9fefb08201fcdf1b8f75b8b745f47f9",
+        "expected": "3",
+        "choice": "1",
+        "http": 200,
+        "seconds": 4.21324
+      },
+      {
+        "language": "en",
+        "case": "0636bf32fa27eb5fd4e8e9cd79bdead6ae49f596f2d7cce4a7ac19746ee86e7d",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 3.01713
+      },
+      {
+        "language": "en",
+        "case": "06c7cd1548ff9a2088760186c7f397920c9a4afc75c2b83f892db8c1ca2996ae",
+        "expected": "3",
+        "choice": "3",
+        "http": 200,
+        "seconds": 3.84935
+      },
+      {
+        "language": "en",
+        "case": "06de842de42b6f3d4ff0b07242c92b07be04bead557578eb436cdc542441b04a",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 3.51061
+      },
+      {
+        "language": "en",
+        "case": "07b10869f70b2b58ab088be2b479b8ad8c516af39524e994a4b41d7cbf4f312e",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 2.08306
+      },
+      {
+        "language": "en",
+        "case": "08980e5352d54f204aa1a834a7edd6ec97bc5dc5c263742c975745f754cb7035",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 3.0025
+      },
+      {
+        "language": "es",
+        "case": "005281f8b6f552c1387500554d119e9f3bdb8934a49edde110af980219a30f6d",
+        "expected": "3",
+        "choice": "3",
+        "http": 200,
+        "seconds": 2.99558
+      },
+      {
+        "language": "es",
+        "case": "0151c06e0e241a567832209c5d6fc8349d4ef61b165520b10a48c5655583d8df",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 2.363
+      },
+      {
+        "language": "es",
+        "case": "01526d0a324c446e33211f325a50421056fbcdfd9c4626298bdf554640a03c03",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 3.40849
+      },
+      {
+        "language": "es",
+        "case": "01be11e5eaefec5b04a0f4c4f44e0651eba5110416194d6e363c50e5f117a5c6",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 2.38352
+      },
+      {
+        "language": "es",
+        "case": "01f72f67ef492a822126fbe1ab2fa9c2562ab42910ce67a29c59ace0fe79b756",
+        "expected": "3",
+        "choice": "3",
+        "http": 200,
+        "seconds": 3.20308
+      },
+      {
+        "language": "es",
+        "case": "020df16686f9be386fbb327f54ea99ad01932c0ae6a0bf1e4075f6d969fbf165",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 3.79929
+      },
+      {
+        "language": "es",
+        "case": "0221b2267b76313b6f1d1f99f628f7d7fb9bcf1568da5006bbc8d1d977e2ebe6",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 3.53183
+      },
+      {
+        "language": "es",
+        "case": "0301bb2d697050ccad3b0fb2a8d532b9b3259de1f36877f7b4d6ffd53cbc2322",
+        "expected": "3",
+        "choice": "3",
+        "http": 200,
+        "seconds": 2.91308
+      },
+      {
+        "language": "es",
+        "case": "033bd6232345cbe921bfc5ffcd11e7325055126ffe77653111dd75014638efc8",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 3.97919
+      },
+      {
+        "language": "es",
+        "case": "038814deaab45a495a709f8dca53b2fa4f1da715279d199d16dde01f65caa55f",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 3.3076
+      },
+      {
+        "language": "es",
+        "case": "03d021995a3d41918c0369aa548a57921c557d6a37b028a2b012d7a0c5aaea7f",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 2.56701
+      },
+      {
+        "language": "es",
+        "case": "0400f9d00e8efc3419bcc42e770fb6697315c77927e206e0d7e5a9e22b7e2b75",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 2.73014
+      },
+      {
+        "language": "es",
+        "case": "041755a0169565628ddf4574b00635b5fc4c9219dbd51655e05ce31fc9f74a17",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 3.99219
+      },
+      {
+        "language": "es",
+        "case": "050b685dbd5d0bc36e40740b5573afdbacfa40226a9344676a8a91c3e8e7f535",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 3.07182
+      },
+      {
+        "language": "es",
+        "case": "0516fe66d75fd748612b7d219f33588713231e1a16b6f8e80ef28411212bef9e",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 4.56164
+      },
+      {
+        "language": "es",
+        "case": "056ee0fd714c7e229c3db934ed39c5084c3e4e41e38e8f0df1c104c21a2670cc",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 4.25113
+      },
+      {
+        "language": "es",
+        "case": "05ef6fed46344879d47ba2a20c3879ea46f9d3fd0d35988d7355a4d1353bc443",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 3.94568
+      },
+      {
+        "language": "es",
+        "case": "061261f8b59bc69d116d364b07064e701bee41ba912b54ec2734b52a2f4b5ab7",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 2.63831
+      },
+      {
+        "language": "es",
+        "case": "06151b4386c69d2d466f9d0c5561fef7e9fefb08201fcdf1b8f75b8b745f47f9",
+        "expected": "3",
+        "choice": "1",
+        "http": 200,
+        "seconds": 4.64001
+      },
+      {
+        "language": "es",
+        "case": "0636bf32fa27eb5fd4e8e9cd79bdead6ae49f596f2d7cce4a7ac19746ee86e7d",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 3.73153
+      },
+      {
+        "language": "es",
+        "case": "06c7cd1548ff9a2088760186c7f397920c9a4afc75c2b83f892db8c1ca2996ae",
+        "expected": "3",
+        "choice": "3",
+        "http": 200,
+        "seconds": 4.14334
+      },
+      {
+        "language": "es",
+        "case": "06de842de42b6f3d4ff0b07242c92b07be04bead557578eb436cdc542441b04a",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 3.77556
+      },
+      {
+        "language": "es",
+        "case": "07b10869f70b2b58ab088be2b479b8ad8c516af39524e994a4b41d7cbf4f312e",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 2.10821
+      },
+      {
+        "language": "es",
+        "case": "08980e5352d54f204aa1a834a7edd6ec97bc5dc5c263742c975745f754cb7035",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 3.17429
+      },
+      {
+        "language": "ja",
+        "case": "005281f8b6f552c1387500554d119e9f3bdb8934a49edde110af980219a30f6d",
+        "expected": "3",
+        "choice": "2",
+        "http": 200,
+        "seconds": 2.85332
+      },
+      {
+        "language": "ja",
+        "case": "0151c06e0e241a567832209c5d6fc8349d4ef61b165520b10a48c5655583d8df",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 2.23444
+      },
+      {
+        "language": "ja",
+        "case": "01526d0a324c446e33211f325a50421056fbcdfd9c4626298bdf554640a03c03",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 3.43987
+      },
+      {
+        "language": "ja",
+        "case": "01be11e5eaefec5b04a0f4c4f44e0651eba5110416194d6e363c50e5f117a5c6",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 2.20276
+      },
+      {
+        "language": "ja",
+        "case": "01f72f67ef492a822126fbe1ab2fa9c2562ab42910ce67a29c59ace0fe79b756",
+        "expected": "3",
+        "choice": "3",
+        "http": 200,
+        "seconds": 3.04896
+      },
+      {
+        "language": "ja",
+        "case": "020df16686f9be386fbb327f54ea99ad01932c0ae6a0bf1e4075f6d969fbf165",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 3.27578
+      },
+      {
+        "language": "ja",
+        "case": "0221b2267b76313b6f1d1f99f628f7d7fb9bcf1568da5006bbc8d1d977e2ebe6",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 3.45009
+      },
+      {
+        "language": "ja",
+        "case": "0301bb2d697050ccad3b0fb2a8d532b9b3259de1f36877f7b4d6ffd53cbc2322",
+        "expected": "3",
+        "choice": "3",
+        "http": 200,
+        "seconds": 2.90996
+      },
+      {
+        "language": "ja",
+        "case": "033bd6232345cbe921bfc5ffcd11e7325055126ffe77653111dd75014638efc8",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 2.51189
+      },
+      {
+        "language": "ja",
+        "case": "038814deaab45a495a709f8dca53b2fa4f1da715279d199d16dde01f65caa55f",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 2.35481
+      },
+      {
+        "language": "ja",
+        "case": "03d021995a3d41918c0369aa548a57921c557d6a37b028a2b012d7a0c5aaea7f",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 2.44243
+      },
+      {
+        "language": "ja",
+        "case": "0400f9d00e8efc3419bcc42e770fb6697315c77927e206e0d7e5a9e22b7e2b75",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 2.94849
+      },
+      {
+        "language": "ja",
+        "case": "041755a0169565628ddf4574b00635b5fc4c9219dbd51655e05ce31fc9f74a17",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 4.04002
+      },
+      {
+        "language": "ja",
+        "case": "050b685dbd5d0bc36e40740b5573afdbacfa40226a9344676a8a91c3e8e7f535",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 3.11345
+      },
+      {
+        "language": "ja",
+        "case": "0516fe66d75fd748612b7d219f33588713231e1a16b6f8e80ef28411212bef9e",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 3.59148
+      },
+      {
+        "language": "ja",
+        "case": "056ee0fd714c7e229c3db934ed39c5084c3e4e41e38e8f0df1c104c21a2670cc",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 2.92951
+      },
+      {
+        "language": "ja",
+        "case": "05ef6fed46344879d47ba2a20c3879ea46f9d3fd0d35988d7355a4d1353bc443",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 3.20229
+      },
+      {
+        "language": "ja",
+        "case": "061261f8b59bc69d116d364b07064e701bee41ba912b54ec2734b52a2f4b5ab7",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 2.90122
+      },
+      {
+        "language": "ja",
+        "case": "06151b4386c69d2d466f9d0c5561fef7e9fefb08201fcdf1b8f75b8b745f47f9",
+        "expected": "3",
+        "choice": "1",
+        "http": 200,
+        "seconds": 3.84715
+      },
+      {
+        "language": "ja",
+        "case": "0636bf32fa27eb5fd4e8e9cd79bdead6ae49f596f2d7cce4a7ac19746ee86e7d",
+        "expected": "2",
+        "choice": null,
+        "http": 503,
+        "seconds": 4.32793
+      },
+      {
+        "language": "ja",
+        "case": "06c7cd1548ff9a2088760186c7f397920c9a4afc75c2b83f892db8c1ca2996ae",
+        "expected": "3",
+        "choice": "3",
+        "http": 200,
+        "seconds": 4.17905
+      },
+      {
+        "language": "ja",
+        "case": "06de842de42b6f3d4ff0b07242c92b07be04bead557578eb436cdc542441b04a",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 4.03258
+      },
+      {
+        "language": "ja",
+        "case": "07b10869f70b2b58ab088be2b479b8ad8c516af39524e994a4b41d7cbf4f312e",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 2.08376
+      },
+      {
+        "language": "ja",
+        "case": "08980e5352d54f204aa1a834a7edd6ec97bc5dc5c263742c975745f754cb7035",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 4.11164
+      },
+      {
+        "language": "ko",
+        "case": "005281f8b6f552c1387500554d119e9f3bdb8934a49edde110af980219a30f6d",
+        "expected": "3",
+        "choice": "3",
+        "http": 200,
+        "seconds": 2.87509
+      },
+      {
+        "language": "ko",
+        "case": "0151c06e0e241a567832209c5d6fc8349d4ef61b165520b10a48c5655583d8df",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 2.38834
+      },
+      {
+        "language": "ko",
+        "case": "01526d0a324c446e33211f325a50421056fbcdfd9c4626298bdf554640a03c03",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 3.42523
+      },
+      {
+        "language": "ko",
+        "case": "01be11e5eaefec5b04a0f4c4f44e0651eba5110416194d6e363c50e5f117a5c6",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 2.68797
+      },
+      {
+        "language": "ko",
+        "case": "01f72f67ef492a822126fbe1ab2fa9c2562ab42910ce67a29c59ace0fe79b756",
+        "expected": "3",
+        "choice": "3",
+        "http": 200,
+        "seconds": 5.07187
+      },
+      {
+        "language": "ko",
+        "case": "020df16686f9be386fbb327f54ea99ad01932c0ae6a0bf1e4075f6d969fbf165",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 5.15322
+      },
+      {
+        "language": "ko",
+        "case": "0221b2267b76313b6f1d1f99f628f7d7fb9bcf1568da5006bbc8d1d977e2ebe6",
+        "expected": "2",
+        "choice": "4",
+        "http": 200,
+        "seconds": 4.43405
+      },
+      {
+        "language": "ko",
+        "case": "0301bb2d697050ccad3b0fb2a8d532b9b3259de1f36877f7b4d6ffd53cbc2322",
+        "expected": "3",
+        "choice": "3",
+        "http": 200,
+        "seconds": 2.71749
+      },
+      {
+        "language": "ko",
+        "case": "033bd6232345cbe921bfc5ffcd11e7325055126ffe77653111dd75014638efc8",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 3.29012
+      },
+      {
+        "language": "ko",
+        "case": "038814deaab45a495a709f8dca53b2fa4f1da715279d199d16dde01f65caa55f",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 2.91627
+      },
+      {
+        "language": "ko",
+        "case": "03d021995a3d41918c0369aa548a57921c557d6a37b028a2b012d7a0c5aaea7f",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 4.20749
+      },
+      {
+        "language": "ko",
+        "case": "0400f9d00e8efc3419bcc42e770fb6697315c77927e206e0d7e5a9e22b7e2b75",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 2.97512
+      },
+      {
+        "language": "ko",
+        "case": "041755a0169565628ddf4574b00635b5fc4c9219dbd51655e05ce31fc9f74a17",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 5.18128
+      },
+      {
+        "language": "ko",
+        "case": "050b685dbd5d0bc36e40740b5573afdbacfa40226a9344676a8a91c3e8e7f535",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 3.53263
+      },
+      {
+        "language": "ko",
+        "case": "0516fe66d75fd748612b7d219f33588713231e1a16b6f8e80ef28411212bef9e",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 4.16988
+      },
+      {
+        "language": "ko",
+        "case": "056ee0fd714c7e229c3db934ed39c5084c3e4e41e38e8f0df1c104c21a2670cc",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 4.10622
+      },
+      {
+        "language": "ko",
+        "case": "05ef6fed46344879d47ba2a20c3879ea46f9d3fd0d35988d7355a4d1353bc443",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 6.07949
+      },
+      {
+        "language": "ko",
+        "case": "061261f8b59bc69d116d364b07064e701bee41ba912b54ec2734b52a2f4b5ab7",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 5.92431
+      },
+      {
+        "language": "ko",
+        "case": "06151b4386c69d2d466f9d0c5561fef7e9fefb08201fcdf1b8f75b8b745f47f9",
+        "expected": "3",
+        "choice": "1",
+        "http": 200,
+        "seconds": 4.5065
+      },
+      {
+        "language": "ko",
+        "case": "0636bf32fa27eb5fd4e8e9cd79bdead6ae49f596f2d7cce4a7ac19746ee86e7d",
+        "expected": "2",
+        "choice": "2",
+        "http": 200,
+        "seconds": 2.4967
+      },
+      {
+        "language": "ko",
+        "case": "06c7cd1548ff9a2088760186c7f397920c9a4afc75c2b83f892db8c1ca2996ae",
+        "expected": "3",
+        "choice": "3",
+        "http": 200,
+        "seconds": 4.62709
+      },
+      {
+        "language": "ko",
+        "case": "06de842de42b6f3d4ff0b07242c92b07be04bead557578eb436cdc542441b04a",
+        "expected": "4",
+        "choice": "4",
+        "http": 200,
+        "seconds": 3.6427
+      },
+      {
+        "language": "ko",
+        "case": "07b10869f70b2b58ab088be2b479b8ad8c516af39524e994a4b41d7cbf4f312e",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 4.16719
+      },
+      {
+        "language": "ko",
+        "case": "08980e5352d54f204aa1a834a7edd6ec97bc5dc5c263742c975745f754cb7035",
+        "expected": "1",
+        "choice": "1",
+        "http": 200,
+        "seconds": 6.55048
+      }
+    ],
+    "correct": {
+      "en": 23,
+      "es": 23,
+      "ja": 21,
+      "ko": 22
+    },
+    "total": 96,
+    "p95_seconds": 5.1532197073102,
+    "direct_agreement": 16,
+    "direct_comparisons": 16,
+    "passed": true
+  },
+  "linked_tool": {
+    "rows": [
+      {
+        "language": "en",
+        "value": 1,
+        "expected": "ACCEPT",
+        "matched": true
+      },
+      {
+        "language": "es",
+        "value": 1,
+        "expected": "ACCEPT",
+        "matched": true
+      },
+      {
+        "language": "ja",
+        "value": 1,
+        "expected": "ACCEPT",
+        "matched": true
+      },
+      {
+        "language": "ko",
+        "value": 1,
+        "expected": "ACCEPT",
+        "matched": true
+      },
+      {
+        "language": "en",
+        "value": 6,
+        "expected": "REJECT",
+        "matched": true
+      },
+      {
+        "language": "es",
+        "value": 6,
+        "expected": "REJECT",
+        "matched": true
+      },
+      {
+        "language": "ja",
+        "value": 6,
+        "expected": "REJECT",
+        "matched": true
+      },
+      {
+        "language": "ko",
+        "value": 6,
+        "expected": "REJECT",
+        "matched": true
+      }
+    ],
+    "correct": 8,
+    "abstention_preserved": true,
+    "ledger_unchanged": true,
+    "passed": true
+  },
+  "outage_isolated": true,
+  "source": "528636d76f4658e554de0e168da50c7dfad2d1a1",
+  "device": "darwin-arm64"
+}
