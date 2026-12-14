@@ -18,11 +18,13 @@ class Observation:
     group: str
     descriptor: tuple[int, ...]
     rejected: int
+    kind: str = "observation"
 
     def __post_init__(self):
         check_descriptor(self.descriptor)
         if (not isinstance(self.identity, str) or not self.identity or not isinstance(self.group, str) or not self.group
-                or type(self.rejected) is not int or self.rejected not in (0, 1)):
+                or type(self.rejected) is not int or self.rejected not in (0, 1)
+                or self.kind not in ("observation", "intervention")):
             raise ValueError("Expected an observation identity, source group and binary tool result.")
 
 
@@ -62,6 +64,16 @@ class RelationMemory(nn.Module):
     @property
     def revision(self):
         return self._revision
+
+    @property
+    def observations(self):
+        return tuple(self._events.values())
+
+    def restore(self, observations, revision):
+        if type(revision) is not int or revision < 0:
+            raise ValueError("Invalid memory revision.")
+        self.replace_observations(observations)
+        self._revision = revision
 
     def write_state(self, descriptors, outcomes, mass, groups):
         keys = self.key(descriptors).tanh()
@@ -135,7 +147,10 @@ class RelationMemory(nn.Module):
     def correct(self, observation):
         if observation.identity not in self._events:
             raise KeyError(observation.identity)
-        if self._events[observation.identity] == observation:
+        existing = self._events[observation.identity]
+        if existing.kind != observation.kind:
+            raise ValueError("A correction must preserve the type of evidence.")
+        if existing == observation:
             return self._revision
         corrected = {**self._events, observation.identity: observation}
         self.replace_observations(corrected.values())

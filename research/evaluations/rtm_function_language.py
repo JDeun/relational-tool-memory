@@ -116,7 +116,7 @@ def main():
     args = parser.parse_args()
     signal.alarm(420)
     started = monotonic()
-    model = PersistentRTM.load(args.checkpoint, args.weights)
+    model = PersistentRTM.load(args.checkpoint, args.weights, scope="evaluation-209")
     dev = rank(model, [description for _, description in DEVELOPMENT])
     threshold = tune(dev)
     test = rank(model, [description for _, description in HOLDOUT])

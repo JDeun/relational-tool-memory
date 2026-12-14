@@ -12,13 +12,16 @@ from qwen_joint_triple_readout import QUESTIONS
 from qwen_physical_lora import encode
 
 from .memory import CAPABILITIES, Observation, RelationMemory
+from .probes import validate_receipt
 
 
 class PersistentRTM(nn.Module):
     """A frozen Qwen backbone with an owned, revisable neural memory."""
 
-    def __init__(self, runtime, memory, weights_digest):
+    def __init__(self, runtime, memory, weights_digest, scope):
         super().__init__()
+        if not isinstance(scope, str) or not scope.strip():
+            raise ValueError("A non-empty environment scope is required.")
         self.memory = memory
         self.backbone = runtime.model
         self.bridge = runtime.bridge
@@ -26,21 +29,24 @@ class PersistentRTM(nn.Module):
         self._inference = runtime.inference
         self._lock = RLock()
         self.weights_digest = weights_digest
+        self.scope = scope
         self.register_buffer("answer_ids", torch.tensor(runtime.columns, dtype=torch.long))
         self.register_buffer("centers", torch.tensor(runtime.centers, dtype=torch.float64))
         self.register_buffer("slopes", torch.tensor(runtime.slopes, dtype=torch.float64))
 
     @classmethod
-    def load(cls, checkpoint, memory_weights):
+    def load(cls, checkpoint, memory_weights, *, scope):
         memory_weights = Path(memory_weights)
         memory = RelationMemory().eval().requires_grad_(False)
         memory.load_state_dict(load_file(memory_weights), strict=True)
         with memory_weights.open("rb") as file:
             weights_digest = file_digest(file, "sha256").hexdigest()
-        return cls(QwenRuntime(Path(checkpoint)), memory, weights_digest).eval()
+        return cls(QwenRuntime(Path(checkpoint)), memory, weights_digest, scope).eval()
 
     def observe(self, observation):
         with self._lock:
+            if observation.kind != "observation":
+                raise ValueError("Use record_probe to store intervention outcomes.")
             return self.memory.observe(observation)
 
     def correct(self, observation):
@@ -51,22 +57,36 @@ class PersistentRTM(nn.Module):
         with self._lock:
             return self.memory.retract(identity)
 
+    def plan_probe(self, study):
+        with self._lock, self._inference():
+            surviving = study.survivors(self.memory.observations)
+            forecasts = self.memory.predict(study.descriptors)
+            return study.plan(self.memory.revision, surviving, forecasts)
+
+    def record_probe(self, plan, receipt):
+        with self._lock:
+            validate_receipt(plan, self.memory.revision, receipt)
+            if any(record.group == receipt.group or record.identity == receipt.identity for record in self.memory.observations):
+                raise ValueError("A probe requires a new independently identified execution.")
+            return self.memory.observe(receipt)
+
+    def probe_conclusion(self, study):
+        with self._lock:
+            return study.conclusion(self.memory.observations)
+
     def snapshot(self):
         with self._lock:
-            return {"schema": "rtm/persistent-memory/1", "weights_sha256": self.weights_digest,
+            return {"schema": "rtm/persistent-memory/1", "weights_sha256": self.weights_digest, "scope": self.scope,
                     "revision": self.memory.revision,
-                    "observations": [asdict(record) for record in self.memory._events.values()]}
+                    "observations": [asdict(record) for record in self.memory.observations]}
 
     def restore(self, snapshot):
-        if snapshot["schema"] != "rtm/persistent-memory/1" or snapshot["weights_sha256"] != self.weights_digest:
-            raise ValueError("Snapshot and memory weights must match.")
-        revision = snapshot["revision"]
-        if type(revision) is not int or revision < 0:
-            raise ValueError("Invalid memory revision.")
+        if (snapshot["schema"] != "rtm/persistent-memory/1" or snapshot["weights_sha256"] != self.weights_digest
+                or snapshot["scope"] != self.scope):
+            raise ValueError("Snapshot, environment scope and memory weights must match.")
         observations = [Observation(**{**row, "descriptor": tuple(row["descriptor"])}) for row in snapshot["observations"]]
         with self._lock:
-            self.memory.replace_observations(observations)
-            self.memory._revision = revision
+            self.memory.restore(observations, snapshot["revision"])
 
     def forward(self, input_ids, **kwargs):
         with self._lock, self._inference():

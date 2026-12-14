@@ -111,7 +111,7 @@ def main():
     args = parser.parse_args()
     signal.alarm(420)
     started = monotonic()
-    model = PersistentRTM.load(args.checkpoint, args.weights)
+    model = PersistentRTM.load(args.checkpoint, args.weights, scope="evaluation-208")
     audit = verify(model)
     arms = measure(model)
     candidate = arms["attached"]["brier"]
