@@ -22,7 +22,7 @@ CONDITIONS = ("clean", "independent", "replay", "shared")
 
 
 def episodes(run_id):
-    error_rate = {202: 0.18, 203: 0.24}.get(run_id, 0.12)
+    error_rate = {202: 0.18, 203: 0.24, 206: 0.24}.get(run_id, 0.12)
     for (tool, (op, _, _)), seed in product(TOOLS.items(), range(8)):
         rng = Random(f"rtm/{run_id}/layout/{tool}/{seed}")
         observed, truths, (anchor, *_) = table(7, 3, op, rng, lambda *_: 0)
@@ -57,7 +57,7 @@ def episodes(run_id):
             return invalid_utf8(b" ".join(b"\xff" if bits[i] else b"ok" for i in fields))
 
         labels = [(bits, read(bits, "held")) for bits in BITS]
-        conditions = ("outside", "outsideNoisy") if run_id in (202, 203) else ("outside",)
+        conditions = ("outside", "outsideNoisy") if run_id in (202, 203, 206) else ("outside",)
         for condition in conditions:
             noise = Random(f"rtm/{run_id}/{condition}/{seed}")
             observations = [(bits, run, read(bits, "observe") ^ (condition == "outsideNoisy" and noise.random() < error_rate))
@@ -72,9 +72,11 @@ def per_delivery(observations):
     return [(bits, int(2 * sum(rows) > len(rows))) for bits, rows in grouped.items() if 2 * sum(rows) != len(rows)]
 
 
-def evaluate(rows, proposer, forecast, actual, allowed, labels, read):
+def evaluate(rows, proposer, forecast, actual, allowed, labels, read, confirm=None):
     memory = CausalRelationMemory(rows, proposer)
-    checks = memory.confirm(lambda bits: read(bits, "intervention"), allowed, 2)
+    check = (lambda reader: confirm(memory, reader, allowed, 2)) if confirm else (lambda reader: memory.confirm(reader, allowed, 2))
+    checks = check(lambda bits: read(bits, "intervention"))
+    assert len(checks) <= 2
     row = memory.read()
     losses = []
     for bits, outcome in labels:
@@ -85,7 +87,7 @@ def evaluate(rows, proposer, forecast, actual, allowed, labels, read):
     if row:
         memory.retract()
         assert memory.read() is None
-        repaired = memory.confirm(lambda bits: read(bits, "reread"), allowed, 2)
+        repaired = check(lambda bits: read(bits, "reread"))
         recovered = memory.read() == row and repaired == checks
         assert recovered
     return {"correct": row is not None and row.rule == actual, "wrong": row is not None and row.rule != actual,
