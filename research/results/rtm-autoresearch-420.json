@@ -1,0 +1,1061 @@
+{
+  "run": 420,
+  "seconds": 41.49843690497801,
+  "evidenceSha256": "d1755ccd43389bc7cac06b82cb3c45b4dfac2ce99da936766d0f40e691d28953",
+  "captured": 99,
+  "heldout": 99,
+  "uniqueCommits": 71,
+  "maeSeconds": {
+    "rtm": 36.84930091480579,
+    "direct": 36.85627301047862,
+    "recent": 103.75252525252525
+  },
+  "excludedAtCollection": {
+    "outsideTimeWindow": 1
+  },
+  "abstentions": [],
+  "forecasts": [
+    {
+      "run": 49276773734,
+      "job": 151608862868,
+      "head": "5344fc24f3cfeab7096a2bc9a73a75a2726d5d85",
+      "event": "push",
+      "rtm": 646.5433456408618,
+      "direct": 646.5373831775701,
+      "recent": 595.5,
+      "actual": 651
+    },
+    {
+      "run": 49276873312,
+      "job": 151609203618,
+      "head": "5344fc24f3cfeab7096a2bc9a73a75a2726d5d85",
+      "event": "pull_request",
+      "rtm": 699.0333133178214,
+      "direct": 699.0514018691589,
+      "recent": 595.5,
+      "actual": 752
+    },
+    {
+      "run": 49278224075,
+      "job": 151613914467,
+      "head": "90a2c1ea4d856bb0746f9ac14568dcb4fe07efa9",
+      "event": "push",
+      "rtm": 553.9801486993442,
+      "direct": 553.9859813084113,
+      "recent": 595.5,
+      "actual": 497
+    },
+    {
+      "run": 49278230384,
+      "job": 151613937694,
+      "head": "90a2c1ea4d856bb0746f9ac14568dcb4fe07efa9",
+      "event": "pull_request",
+      "rtm": 577.846241436941,
+      "direct": 577.8738317757009,
+      "recent": 595.5,
+      "actual": 519
+    },
+    {
+      "run": 49279829498,
+      "job": 151619460280,
+      "head": "0fc82923d71f3b2d7c5df85d92a436e8258aac5f",
+      "event": "push",
+      "rtm": 645.3187830121124,
+      "direct": 645.3130841121495,
+      "recent": 595.5,
+      "actual": 592
+    },
+    {
+      "run": 49286323318,
+      "job": 151641844085,
+      "head": "c9e61ebb11a0b0fb6f2783a57aec7fd74865b159",
+      "event": "push",
+      "rtm": 735.5883138321115,
+      "direct": 735.6028037383178,
+      "recent": 595.5,
+      "actual": 693
+    },
+    {
+      "run": 49286471145,
+      "job": 151642361633,
+      "head": "c9e61ebb11a0b0fb6f2783a57aec7fd74865b159",
+      "event": "pull_request",
+      "rtm": 609.6297378578125,
+      "direct": 609.6495327102804,
+      "recent": 595.5,
+      "actual": 536
+    },
+    {
+      "run": 49287355435,
+      "job": 151645461252,
+      "head": "a482a711f93fb456b42ac66694815a6f1a599f09",
+      "event": "push",
+      "rtm": 549.2037929426396,
+      "direct": 549.2102803738318,
+      "recent": 595.5,
+      "actual": 514
+    },
+    {
+      "run": 49287362987,
+      "job": 151645488104,
+      "head": "a482a711f93fb456b42ac66694815a6f1a599f09",
+      "event": "pull_request",
+      "rtm": 742.6496492571222,
+      "direct": 742.6775700934579,
+      "recent": 595.5,
+      "actual": 770
+    },
+    {
+      "run": 49289720170,
+      "job": 151653672509,
+      "head": "3f8896f8a3e32256181fc5905fe1dc9ee0ee9371",
+      "event": "push",
+      "rtm": 605.6342268066571,
+      "direct": 605.6495327102804,
+      "recent": 595.5,
+      "actual": 526
+    },
+    {
+      "run": 49292559390,
+      "job": 151663495337,
+      "head": "fe3f3c60117ae43b910021aaa94e280cfe1d86aa",
+      "event": "push",
+      "rtm": 627.5871919790137,
+      "direct": 627.6121495327102,
+      "recent": 595.5,
+      "actual": 608
+    },
+    {
+      "run": 49292944535,
+      "job": 151664820126,
+      "head": "fe3f3c60117ae43b910021aaa94e280cfe1d86aa",
+      "event": "pull_request",
+      "rtm": 682.0023017838826,
+      "direct": 682.0514018691589,
+      "recent": 595.5,
+      "actual": 666
+    },
+    {
+      "run": 49295277685,
+      "job": 151672884883,
+      "head": "7a0d0be71bbd35f45fc79832513259a58825c749",
+      "event": "push",
+      "rtm": 551.1016483007113,
+      "direct": 551.0981308411215,
+      "recent": 595.5,
+      "actual": 534
+    },
+    {
+      "run": 49298318638,
+      "job": 151683579748,
+      "head": "2d520a32ee286c02ccd129ea7fdfe3c2a3112a7b",
+      "event": "push",
+      "rtm": 757.4375744241011,
+      "direct": 757.4532710280373,
+      "recent": 595.5,
+      "actual": 717
+    },
+    {
+      "run": 49298414687,
+      "job": 151683914387,
+      "head": "2d520a32ee286c02ccd129ea7fdfe3c2a3112a7b",
+      "event": "pull_request",
+      "rtm": 740.541146154277,
+      "direct": 740.5654205607476,
+      "recent": 595.5,
+      "actual": 693
+    },
+    {
+      "run": 49300092288,
+      "job": 151689810868,
+      "head": "fb964726bef573f11e759485fc1c03154d9dfd7f",
+      "event": "pull_request",
+      "rtm": 741.6867402386421,
+      "direct": 741.714953271028,
+      "recent": 595.5,
+      "actual": 798
+    },
+    {
+      "run": 49304040755,
+      "job": 151703609102,
+      "head": "fecd9287834c089f8a0c9d8a69e376cc86a2c959",
+      "event": "push",
+      "rtm": 627.5871919790137,
+      "direct": 627.6121495327102,
+      "recent": 595.5,
+      "actual": 627
+    },
+    {
+      "run": 49304263699,
+      "job": 151704392199,
+      "head": "11c0e3aee3e36bbdb4465fdb10e679a49eb17740",
+      "event": "push",
+      "rtm": 604.7621534283942,
+      "direct": 604.7616822429907,
+      "recent": 595.5,
+      "actual": 551
+    },
+    {
+      "run": 49304499212,
+      "job": 151705227464,
+      "head": "11c0e3aee3e36bbdb4465fdb10e679a49eb17740",
+      "event": "pull_request",
+      "rtm": 711.9196559171911,
+      "direct": 711.9392523364486,
+      "recent": 595.5,
+      "actual": 759
+    },
+    {
+      "run": 49307719451,
+      "job": 151716585009,
+      "head": "52d47fd85b1dec8e52c50c305b44bcb0f6417659",
+      "event": "push",
+      "rtm": 538.2216695165553,
+      "direct": 538.247663551402,
+      "recent": 595.5,
+      "actual": 484
+    },
+    {
+      "run": 49312400933,
+      "job": 151733195181,
+      "head": "cfba02e3f1e6d17b7cfbec5512980b132fece692",
+      "event": "push",
+      "rtm": 656.2990158739831,
+      "direct": 656.3130841121495,
+      "recent": 595.5,
+      "actual": 651
+    },
+    {
+      "run": 49314870936,
+      "job": 151742013819,
+      "head": "39927314d936ddfe4c825ba90b5d09dd3e74373d",
+      "event": "push",
+      "rtm": 718.8401223479148,
+      "direct": 718.8644859813085,
+      "recent": 595.5,
+      "actual": 773
+    },
+    {
+      "run": 49316791480,
+      "job": 151748898877,
+      "head": "010335707aa3c5c5bc43066f7bb12b7e834f0571",
+      "event": "push",
+      "rtm": 556.1633591466166,
+      "direct": 556.1728971962616,
+      "recent": 595.5,
+      "actual": 518
+    },
+    {
+      "run": 49317438168,
+      "job": 151751197027,
+      "head": "dc322484cb0519291da4977765c4be9542044009",
+      "event": "push",
+      "rtm": 548.2530701072594,
+      "direct": 548.247663551402,
+      "recent": 595.5,
+      "actual": 512
+    },
+    {
+      "run": 49317444618,
+      "job": 151751222177,
+      "head": "89b37a9a9414f8c34b2a1233a78ffed0f493310b",
+      "event": "push",
+      "rtm": 595.8390759133019,
+      "direct": 595.8364485981308,
+      "recent": 595.5,
+      "actual": 547
+    },
+    {
+      "run": 49317523999,
+      "job": 151751500555,
+      "head": "89b37a9a9414f8c34b2a1233a78ffed0f493310b",
+      "event": "pull_request",
+      "rtm": 605.7052148397073,
+      "direct": 605.7242990654206,
+      "recent": 595.5,
+      "actual": 548
+    },
+    {
+      "run": 49317890540,
+      "job": 151752799079,
+      "head": "002dfb4f21a4ffd37261104f4e1b2ab46ea0d687",
+      "event": "push",
+      "rtm": 589.8595823316008,
+      "direct": 589.8738317757009,
+      "recent": 595.5,
+      "actual": 584
+    },
+    {
+      "run": 49318624507,
+      "job": 151755380647,
+      "head": "24d380e68a7b226afef80e2df4f5f7f33234090f",
+      "event": "push",
+      "rtm": 619.4299424066786,
+      "direct": 619.4626168224299,
+      "recent": 595.5,
+      "actual": 537
+    },
+    {
+      "run": 49318632100,
+      "job": 151755406335,
+      "head": "960ef88168ae0df38f9a13de102d79a645d4f2c2",
+      "event": "push",
+      "rtm": 616.6790561088142,
+      "direct": 616.6869158878505,
+      "recent": 595.5,
+      "actual": 621
+    },
+    {
+      "run": 49318647811,
+      "job": 151755466333,
+      "head": "960ef88168ae0df38f9a13de102d79a645d4f2c2",
+      "event": "pull_request",
+      "rtm": 792.2007176455277,
+      "direct": 792.2289719626168,
+      "recent": 595.5,
+      "actual": 817
+    },
+    {
+      "run": 49319308448,
+      "job": 151757800425,
+      "head": "bdd85abf73159fc672d259335d6bf3c8ffc401f8",
+      "event": "push",
+      "rtm": 704.8520415594504,
+      "direct": 704.8644859813085,
+      "recent": 595.5,
+      "actual": 658
+    },
+    {
+      "run": 49321745062,
+      "job": 151766650911,
+      "head": "efd6fe1912e5c7a656c2f363b5ada81de3be0f43",
+      "event": "push",
+      "rtm": 531.2131198507694,
+      "direct": 531.247663551402,
+      "recent": 595.5,
+      "actual": 486
+    },
+    {
+      "run": 49322138052,
+      "job": 151768068297,
+      "head": "944bec1fc8707c55e52846e4bcddde8a4630cd84",
+      "event": "push",
+      "rtm": 642.4562541695484,
+      "direct": 642.4626168224299,
+      "recent": 595.5,
+      "actual": 630
+    },
+    {
+      "run": 49322138427,
+      "job": 151768069001,
+      "head": "8b08c653ce6eaf40d7e56e95ddb53fee25ad25d9",
+      "event": "push",
+      "rtm": 622.5476583954342,
+      "direct": 622.5747663551401,
+      "recent": 595.5,
+      "actual": 620
+    },
+    {
+      "run": 49322138964,
+      "job": 151768073428,
+      "head": "d30ab1ac1ca4e086baad0731f8ca850005f0ca70",
+      "event": "push",
+      "rtm": 823.8725121194785,
+      "direct": 823.8925233644859,
+      "recent": 595.5,
+      "actual": 805
+    },
+    {
+      "run": 49322260896,
+      "job": 151768518960,
+      "head": "d30ab1ac1ca4e086baad0731f8ca850005f0ca70",
+      "event": "pull_request",
+      "rtm": 729.7636609215792,
+      "direct": 729.7897196261681,
+      "recent": 595.5,
+      "actual": 775
+    },
+    {
+      "run": 49323734905,
+      "job": 151773751777,
+      "head": "653a3d80c7fc9fa443c0d24f87832a5290a33488",
+      "event": "push",
+      "rtm": 532.2950411938442,
+      "direct": 532.3224299065421,
+      "recent": 595.5,
+      "actual": 504
+    },
+    {
+      "run": 49323735997,
+      "job": 151773757383,
+      "head": "73d470b41ce4911aeeb8f489b0eb5385e8d07f20",
+      "event": "push",
+      "rtm": 715.8845948439093,
+      "direct": 715.9018691588785,
+      "recent": 595.5,
+      "actual": 741
+    },
+    {
+      "run": 49324116903,
+      "job": 151775132919,
+      "head": "8a77d323b20b2363b58142577907892b89595cce",
+      "event": "pull_request",
+      "rtm": 757.4980943350624,
+      "direct": 757.5280373831775,
+      "recent": 595.5,
+      "actual": 795
+    },
+    {
+      "run": 49324828116,
+      "job": 151777703450,
+      "head": "af0199f7977b1c8bd459fcded22565be5385e38b",
+      "event": "push",
+      "rtm": 584.8071420183803,
+      "direct": 584.8364485981308,
+      "recent": 595.5,
+      "actual": 556
+    },
+    {
+      "run": 49324921613,
+      "job": 151778032686,
+      "head": "4cce1df69edc551f0b1fa3f346dc8c843810f455",
+      "event": "pull_request",
+      "rtm": 630.5801098245486,
+      "direct": 630.6121495327102,
+      "recent": 595.5,
+      "actual": 619
+    },
+    {
+      "run": 49325063779,
+      "job": 151778530380,
+      "head": "78ebab17fae4871429c9e5fdf3cc1f6387cd2dbc",
+      "event": "pull_request",
+      "rtm": 751.588054114687,
+      "direct": 751.6028037383178,
+      "recent": 595.5,
+      "actual": 715
+    },
+    {
+      "run": 49325779306,
+      "job": 151781077045,
+      "head": "800827632fca2c7f891530e9fd1f5507f1722aa1",
+      "event": "push",
+      "rtm": 719.7322425595961,
+      "direct": 719.7523364485982,
+      "recent": 595.5,
+      "actual": 704
+    },
+    {
+      "run": 49327259520,
+      "job": 151786389844,
+      "head": "c9ab4254f8574fc822fe6f17d8264df64c56b65b",
+      "event": "push",
+      "rtm": 701.0147108802253,
+      "direct": 701.0140186915887,
+      "recent": 595.5,
+      "actual": 755
+    },
+    {
+      "run": 49327749300,
+      "job": 151788148501,
+      "head": "883fc0f94056eb41c3989b0416bc99d4d7ef907b",
+      "event": "push",
+      "rtm": 756.5598989343375,
+      "direct": 756.5654205607476,
+      "recent": 595.5,
+      "actual": 808
+    },
+    {
+      "run": 49330076624,
+      "job": 151796514237,
+      "head": "ddc123777ed43779d3698794d301a1c80d6aa318",
+      "event": "push",
+      "rtm": 576.9584000296657,
+      "direct": 576.9859813084113,
+      "recent": 595.5,
+      "actual": 517
+    },
+    {
+      "run": 49330116644,
+      "job": 151796651710,
+      "head": "ddc123777ed43779d3698794d301a1c80d6aa318",
+      "event": "pull_request",
+      "rtm": 588.8461373640165,
+      "direct": 588.8738317757009,
+      "recent": 595.5,
+      "actual": 532
+    },
+    {
+      "run": 49331628703,
+      "job": 151802102269,
+      "head": "094ca200f90517ab75d3fc2b034b9298cc01c878",
+      "event": "push",
+      "rtm": 483.5970196873299,
+      "direct": 483.62149532710276,
+      "recent": 595.5,
+      "actual": 434
+    },
+    {
+      "run": 49331672396,
+      "job": 151802255503,
+      "head": "094ca200f90517ab75d3fc2b034b9298cc01c878",
+      "event": "pull_request",
+      "rtm": 564.9678292224528,
+      "direct": 564.9859813084113,
+      "recent": 595.5,
+      "actual": 550
+    },
+    {
+      "run": 49332236659,
+      "job": 151804282798,
+      "head": "373c0f92e1c26d60053ae4ee903815431cd9e6bb",
+      "event": "push",
+      "rtm": 706.8957251055979,
+      "direct": 706.9018691588785,
+      "recent": 595.5,
+      "actual": 684
+    },
+    {
+      "run": 49334019253,
+      "job": 151810706797,
+      "head": "00d97b6f9a04bc5e46262486dad4910ce9a3b9cc",
+      "event": "push",
+      "rtm": 713.8715589648978,
+      "direct": 713.9018691588785,
+      "recent": 595.5,
+      "actual": 757
+    },
+    {
+      "run": 49334164629,
+      "job": 151811239140,
+      "head": "9426766593d148db1a9583fc8d16d5235891842c",
+      "event": "push",
+      "rtm": 584.8933579723491,
+      "direct": 584.911214953271,
+      "recent": 595.5,
+      "actual": 579
+    },
+    {
+      "run": 49334229393,
+      "job": 151811475270,
+      "head": "9426766593d148db1a9583fc8d16d5235891842c",
+      "event": "pull_request",
+      "rtm": 533.3297386567413,
+      "direct": 533.3598130841121,
+      "recent": 595.5,
+      "actual": 510
+    },
+    {
+      "run": 49335992088,
+      "job": 151817839042,
+      "head": "e3933b89b516d1710c9e2fc81ab4a8eea0f6d0ef",
+      "event": "push",
+      "rtm": 611.7415050407623,
+      "direct": 611.7616822429907,
+      "recent": 595.5,
+      "actual": 614
+    },
+    {
+      "run": 49336047018,
+      "job": 151818043054,
+      "head": "e3933b89b516d1710c9e2fc81ab4a8eea0f6d0ef",
+      "event": "pull_request",
+      "rtm": 706.9551036667725,
+      "direct": 706.9766355140187,
+      "recent": 595.5,
+      "actual": 779
+    },
+    {
+      "run": 49336429400,
+      "job": 151819416685,
+      "head": "4d4222b2bc815ddfe34c200cddf260975838a040",
+      "event": "push",
+      "rtm": 710.966402874205,
+      "direct": 710.9766355140187,
+      "recent": 595.5,
+      "actual": 772
+    },
+    {
+      "run": 49336887812,
+      "job": 151821018483,
+      "head": "92742e370309ef28a4967eea72877a034c3393cb",
+      "event": "push",
+      "rtm": 713.8715589648978,
+      "direct": 713.9018691588785,
+      "recent": 595.5,
+      "actual": 757
+    },
+    {
+      "run": 49336984722,
+      "job": 151821366990,
+      "head": "92742e370309ef28a4967eea72877a034c3393cb",
+      "event": "pull_request",
+      "rtm": 582.912144085903,
+      "direct": 582.9485981308411,
+      "recent": 595.5,
+      "actual": 527
+    },
+    {
+      "run": 49338750485,
+      "job": 151827773840,
+      "head": "d66b8528cfdbf203a2cab6d924c1e13b61d8bf13",
+      "event": "push",
+      "rtm": 648.4982153059783,
+      "direct": 648.5,
+      "recent": 595.5,
+      "actual": 645
+    },
+    {
+      "run": 49338768264,
+      "job": 151827836329,
+      "head": "d66b8528cfdbf203a2cab6d924c1e13b61d8bf13",
+      "event": "pull_request",
+      "rtm": 676.3056994170482,
+      "direct": 676.3504672897196,
+      "recent": 595.5,
+      "actual": 660
+    },
+    {
+      "run": 49339625755,
+      "job": 151830930432,
+      "head": "0effe32b6519e2c46c2a4822a093e8778e1923f5",
+      "event": "push",
+      "rtm": 524.2751437898337,
+      "direct": 524.3224299065421,
+      "recent": 595.5,
+      "actual": 473
+    },
+    {
+      "run": 49341472086,
+      "job": 151837638446,
+      "head": "7bfaaf6c95768b362db5c2e4bd041bf67e661219",
+      "event": "push",
+      "rtm": 783.2072027418292,
+      "direct": 783.2289719626168,
+      "recent": 595.5,
+      "actual": 775
+    },
+    {
+      "run": 49341828192,
+      "job": 151838938103,
+      "head": "7bfaaf6c95768b362db5c2e4bd041bf67e661219",
+      "event": "pull_request",
+      "rtm": 724.7875935988646,
+      "direct": 724.8271028037384,
+      "recent": 595.5,
+      "actual": 779
+    },
+    {
+      "run": 49342941779,
+      "job": 151842942517,
+      "head": "c9f638ef7c09e3766817aecf3cfdda771ed024f3",
+      "event": "push",
+      "rtm": 608.7545231703047,
+      "direct": 608.7616822429907,
+      "recent": 595.5,
+      "actual": 601
+    },
+    {
+      "run": 49343102132,
+      "job": 151843519634,
+      "head": "c9f638ef7c09e3766817aecf3cfdda771ed024f3",
+      "event": "pull_request",
+      "rtm": 799.1912543923253,
+      "direct": 799.1915887850466,
+      "recent": 595.5,
+      "actual": 862
+    },
+    {
+      "run": 49344207169,
+      "job": 151847453243,
+      "head": "95fefc91b4a602f42a367616f6fd9e1c3d59c7c2",
+      "event": "push",
+      "rtm": 812.0165005570443,
+      "direct": 812.0420560747664,
+      "recent": 595.5,
+      "actual": 796
+    },
+    {
+      "run": 49344356457,
+      "job": 151847982487,
+      "head": "95fefc91b4a602f42a367616f6fd9e1c3d59c7c2",
+      "event": "pull_request",
+      "rtm": 582.8050101930247,
+      "direct": 582.8364485981308,
+      "recent": 595.5,
+      "actual": 534
+    },
+    {
+      "run": 49344744606,
+      "job": 151849387790,
+      "head": "114f73bebe4cf17badd7fbbfe38410f9f97b4820",
+      "event": "push",
+      "rtm": 536.2126535053629,
+      "direct": 536.247663551402,
+      "recent": 595.5,
+      "actual": 496
+    },
+    {
+      "run": 49345403698,
+      "job": 151851716323,
+      "head": "a621c03c6b6305a2ea25c1af29d41bd2301800b4",
+      "event": "push",
+      "rtm": 774.2796351481229,
+      "direct": 774.303738317757,
+      "recent": 595.5,
+      "actual": 763
+    },
+    {
+      "run": 49345527361,
+      "job": 151852153141,
+      "head": "a621c03c6b6305a2ea25c1af29d41bd2301800b4",
+      "event": "pull_request",
+      "rtm": 697.0427080987765,
+      "direct": 697.0514018691589,
+      "recent": 595.5,
+      "actual": 749
+    },
+    {
+      "run": 49346489245,
+      "job": 151855639093,
+      "head": "4a4d91f78fa88429f8b1cc81ec7c1f70c356d259",
+      "event": "push",
+      "rtm": 546.2403233328151,
+      "direct": 546.247663551402,
+      "recent": 595.5,
+      "actual": 512
+    },
+    {
+      "run": 49347197271,
+      "job": 151858212753,
+      "head": "e14d6caed22d9e78de2e29e5ab624f254b42f81b",
+      "event": "push",
+      "rtm": 747.6043234451619,
+      "direct": 747.6028037383178,
+      "recent": 595.5,
+      "actual": 785
+    },
+    {
+      "run": 49348384902,
+      "job": 151862527500,
+      "head": "9a85a2b8c8057a631365b9c8c745c3c5e752e4e5",
+      "event": "push",
+      "rtm": 544.1579356443339,
+      "direct": 544.1728971962616,
+      "recent": 595.5,
+      "actual": 513
+    },
+    {
+      "run": 49348432089,
+      "job": 151862704960,
+      "head": "f1772dfa3c3f8880118fb8f4d941800a40bd14de",
+      "event": "push",
+      "rtm": 624.5833154147186,
+      "direct": 624.6121495327102,
+      "recent": 595.5,
+      "actual": 631
+    },
+    {
+      "run": 49348477457,
+      "job": 151862851250,
+      "head": "9a85a2b8c8057a631365b9c8c745c3c5e752e4e5",
+      "event": "pull_request",
+      "rtm": 654.3980960244189,
+      "direct": 654.4252336448599,
+      "recent": 595.5,
+      "actual": 625
+    },
+    {
+      "run": 49350778991,
+      "job": 151871150047,
+      "head": "00d0f043ff1585d567429eed2532705a7a2e3d78",
+      "event": "push",
+      "rtm": 771.3268494955784,
+      "direct": 771.3411214953271,
+      "recent": 595.5,
+      "actual": 733
+    },
+    {
+      "run": 49351324180,
+      "job": 151873114177,
+      "head": "494be4717f3f0423442372c30b21b0eedb5d0fb1",
+      "event": "push",
+      "rtm": 624.5833154147186,
+      "direct": 624.6121495327102,
+      "recent": 595.5,
+      "actual": 613
+    },
+    {
+      "run": 49351377551,
+      "job": 151873307658,
+      "head": "494be4717f3f0423442372c30b21b0eedb5d0fb1",
+      "event": "pull_request",
+      "rtm": 727.7883591955633,
+      "direct": 727.8271028037384,
+      "recent": 595.5,
+      "actual": 770
+    },
+    {
+      "run": 49352978522,
+      "job": 151879010595,
+      "head": "721ebd5b48a653c5d0cea2d73c7d917f94a1a389",
+      "event": "push",
+      "rtm": 703.0122712045444,
+      "direct": 703.0140186915887,
+      "recent": 595.5,
+      "actual": 753
+    },
+    {
+      "run": 49354273627,
+      "job": 151883717306,
+      "head": "fd0022ffdf175116e77d39110a0988b7fe673297",
+      "event": "push",
+      "rtm": 586.8778700024103,
+      "direct": 586.911214953271,
+      "recent": 595.5,
+      "actual": 540
+    },
+    {
+      "run": 49365264560,
+      "job": 151923081580,
+      "head": "22d5c4dc6b1db42445f7c547c0de0cb79ebb5090",
+      "event": "push",
+      "rtm": 725.8029081905132,
+      "direct": 725.8271028037384,
+      "recent": 595.5,
+      "actual": 774
+    },
+    {
+      "run": 49365501500,
+      "job": 151923936649,
+      "head": "22d5c4dc6b1db42445f7c547c0de0cb79ebb5090",
+      "event": "pull_request",
+      "rtm": 592.8624339596074,
+      "direct": 592.8738317757009,
+      "recent": 595.5,
+      "actual": 588
+    },
+    {
+      "run": 49367990339,
+      "job": 151932826272,
+      "head": "461d25bb1cadb0649b01730919099925831be45d",
+      "event": "push",
+      "rtm": 695.0470735200024,
+      "direct": 695.0514018691589,
+      "recent": 595.5,
+      "actual": 763
+    },
+    {
+      "run": 49368251109,
+      "job": 151933734384,
+      "head": "619c86e0e9989379bd69913542aa406156f7afed",
+      "event": "push",
+      "rtm": 610.6651594551922,
+      "direct": 610.6869158878505,
+      "recent": 595.5,
+      "actual": 543
+    },
+    {
+      "run": 49368321055,
+      "job": 151933979804,
+      "head": "619c86e0e9989379bd69913542aa406156f7afed",
+      "event": "pull_request",
+      "rtm": 501.5282510768624,
+      "direct": 501.5467289719626,
+      "recent": 595.5,
+      "actual": 458
+    },
+    {
+      "run": 49370042355,
+      "job": 151940091887,
+      "head": "17e0b881b44b8808bbcc12a9213300d7fa822053",
+      "event": "push",
+      "rtm": 561.0041222968672,
+      "direct": 561.0233644859813,
+      "recent": 595.5,
+      "actual": 535
+    },
+    {
+      "run": 49370792820,
+      "job": 151942724089,
+      "head": "2981782470d6a014a390e3c7530db7aa0bfa5700",
+      "event": "push",
+      "rtm": 607.6410092582922,
+      "direct": 607.6495327102804,
+      "recent": 595.5,
+      "actual": 513
+    },
+    {
+      "run": 49370847273,
+      "job": 151942915302,
+      "head": "2981782470d6a014a390e3c7530db7aa0bfa5700",
+      "event": "pull_request",
+      "rtm": 717.8296889685607,
+      "direct": 717.8644859813085,
+      "recent": 595.5,
+      "actual": 738
+    },
+    {
+      "run": 49373506936,
+      "job": 151952424424,
+      "head": "a20081df399d72f543e38e8b4de2e8e6da9cfd79",
+      "event": "push",
+      "rtm": 552.1612701865849,
+      "direct": 552.1728971962616,
+      "recent": 595.5,
+      "actual": 513
+    },
+    {
+      "run": 49376190373,
+      "job": 151962091903,
+      "head": "568afd842847de2ea1de1da7ddab43717e50abce",
+      "event": "push",
+      "rtm": 516.3450956008083,
+      "direct": 516.3971962616822,
+      "recent": 595.5,
+      "actual": 473
+    },
+    {
+      "run": 49376242443,
+      "job": 151962284086,
+      "head": "568afd842847de2ea1de1da7ddab43717e50abce",
+      "event": "pull_request",
+      "rtm": 716.861800459358,
+      "direct": 716.9018691588785,
+      "recent": 595.5,
+      "actual": 769
+    },
+    {
+      "run": 49378880572,
+      "job": 151971749052,
+      "head": "f07ae7365a50b1d061d1449e38d48e5d2ddc70b0",
+      "event": "push",
+      "rtm": 776.3520252422372,
+      "direct": 776.3785046728972,
+      "recent": 595.5,
+      "actual": 782
+    },
+    {
+      "run": 49381426452,
+      "job": 151980838335,
+      "head": "784df5edca71526024ada63a8f62a153f58c8bc2",
+      "event": "push",
+      "rtm": 556.2010593128681,
+      "direct": 556.2102803738318,
+      "recent": 595.5,
+      "actual": 520
+    },
+    {
+      "run": 49381472795,
+      "job": 151980995362,
+      "head": "784df5edca71526024ada63a8f62a153f58c8bc2",
+      "event": "pull_request",
+      "rtm": 566.074063190631,
+      "direct": 566.0981308411215,
+      "recent": 595.5,
+      "actual": 522
+    },
+    {
+      "run": 49383445086,
+      "job": 151988020843,
+      "head": "38e80f98a892158d2988aff59883dd8d4b76508c",
+      "event": "push",
+      "rtm": 752.6055235527724,
+      "direct": 752.6028037383178,
+      "recent": 595.5,
+      "actual": 781
+    },
+    {
+      "run": 49385408578,
+      "job": 151995015231,
+      "head": "c60f6eda604e5e1c37ec3aaf965f83858e004aad",
+      "event": "push",
+      "rtm": 647.2378463402841,
+      "direct": 647.2383177570093,
+      "recent": 595.5,
+      "actual": 560
+    },
+    {
+      "run": 49385459545,
+      "job": 151995202475,
+      "head": "c60f6eda604e5e1c37ec3aaf965f83858e004aad",
+      "event": "pull_request",
+      "rtm": 619.657315751665,
+      "direct": 619.6869158878505,
+      "recent": 595.5,
+      "actual": 633
+    },
+    {
+      "run": 49387666114,
+      "job": 152003010043,
+      "head": "2c905757a998158eec4eb57444a5daab0563b115",
+      "event": "push",
+      "rtm": 840.7696245219958,
+      "direct": 840.7803738317757,
+      "recent": 595.5,
+      "actual": 828
+    },
+    {
+      "run": 49389779454,
+      "job": 152010509741,
+      "head": "074da55c7b1e1d475b4519b681a113de743f9188",
+      "event": "push",
+      "rtm": 547.1618218560548,
+      "direct": 547.1728971962616,
+      "recent": 595.5,
+      "actual": 501
+    }
+  ],
+  "decision": "keep",
+  "jobs": 99,
+  "commitWeightedMaeSeconds": {
+    "rtm": 36.51704008470204,
+    "direct": 36.52415427142293,
+    "recent": 104.66901408450704
+  },
+  "window": [
+    "2026-12-14T11:00:00Z",
+    "2026-12-14T21:00:00Z"
+  ],
+  "coverage": 1.0,
+  "directComparison": {
+    "commitWeightedDeltaSeconds": -0.007114186720889713,
+    "bootstrap95Seconds": [
+      -0.011314287754985376,
+      -0.002847993641279585
+    ],
+    "superior": true
+  },
+  "byEvent": {
+    "pull_request": {
+      "jobs": 32,
+      "uniqueCommits": 32,
+      "maeSeconds": {
+        "rtm": 40.62676729492907,
+        "direct": 40.628796728971956,
+        "recent": 117.0
+      },
+      "commitWeightedMaeSeconds": {
+        "rtm": 40.62676729492907,
+        "direct": 40.628796728971956,
+        "recent": 117.0
+      }
+    },
+    "push": {
+      "jobs": 67,
+      "uniqueCommits": 67,
+      "maeSeconds": {
+        "rtm": 35.045137867582724,
+        "direct": 35.05447063746687,
+        "recent": 97.42537313432835
+      },
+      "commitWeightedMaeSeconds": {
+        "rtm": 35.045137867582724,
+        "direct": 35.05447063746687,
+        "recent": 97.42537313432835
+      }
+    }
+  },
+  "practicalGainOverDirect": false,
+  "approvedCustomerCases": 0
+}
