@@ -2,6 +2,9 @@
 
 import argparse
 from contextlib import closing, contextmanager
+from datetime import datetime, timezone
+from hashlib import sha256
+from io import BytesIO
 from itertools import product
 import json
 import os
@@ -24,6 +27,10 @@ from werkzeug.serving import make_server
 from werkzeug.wrappers import Request, Response
 
 from rtm_model.tool_schema import ToolSchema
+from rtm_service.shadow import HYPOTHESIS_COMPARISON, export, stamp
+from rtm_field_cohort import SCHEMA as COHORT_SCHEMA, reconcile
+from rtm_field_readiness import evaluate, policy_from
+from rtm_field_readiness_fixture import POLICY
 from rtm_schema_release import API, append, event, serve
 from rtm_unlogged_conditions import brier
 from test_rtm_service import Client
@@ -251,16 +258,19 @@ class ScopeTrial:
             if len(coverage) == 8 and self.predict(5)["status"] != "abstained":
                 return
 
-    def holdout(self):
+    def holdout(self, prospective=None):
         unknown = sorted(set(range(len(self.rows))) - self.touched)
         forecasts = {i: self.predict(i) for i in unknown}
         structural = {i: self.predict(i, route="forecast") for i in unknown}
+        if prospective is not None:
+            outcomes = prospective.measure(self, unknown, forecasts, structural)
         if self.kind > 1 or not self.independent:
             assert all(value["status"] == "abstained" for value in forecasts.values()), forecasts
             return {"abstained": len(unknown), "interventions": len(self.probes)}, forecasts
 
         assert len(unknown) >= 12 and self.probes, (len(unknown), self.probes)
-        outcomes = [self.execute(self.payloads[i]) for i in unknown]
+        if prospective is None:
+            outcomes = [self.execute(self.payloads[i]) for i in unknown]
         for i, actual in zip(unknown, outcomes, strict=True):
             value = forecasts[i]
             assert value["status"] == "tentative" and value["instruments"] == sorted(self.channels), value
@@ -293,7 +303,81 @@ class ScopeTrial:
                 "withdrawAndRestore": True}, restored
 
 
-def release(checkpoint, weights):
+class ProspectiveTrial:
+    def __init__(self, root, names, release_commit):
+        self.root = root
+        self.register, self.captured = [], []
+        self.key = secrets.token_bytes(32)
+        self.tokens = {role: secrets.token_hex(32) for role in ("prediction", "outcome")}
+        for name, secret in {"pair.key": self.key, **{role: token.encode() for role, token in self.tokens.items()}}.items():
+            (root / name).write_bytes(secret)
+            (root / name).chmod(0o600)
+        self.binding = {"capture": sha256(self.key).hexdigest(), "reference_sha256": sha256(b"schema structural").hexdigest(),
+                        "release_commit": release_commit, "source_kind": "fixture", "comparison": HYPOTHESIS_COMPARISON}
+        self.config = root / "shadow.json"
+        self.config.write_text(json.dumps({"capture": {**self.binding, "scopes": list(names), "timeout_ms": 3000},
+                                           "key_file": "pair.key", "database": "shadow.sqlite",
+                                           "prediction_token_file": "prediction", "outcome_token_file": "outcome"}))
+
+    def measure(self, arm, indices, candidates, references):
+        base = f"{API}/{arm.name}"
+        prediction = Client(arm.reads.port, self.tokens["prediction"])
+        observation = Client(arm.reads.port, self.tokens["outcome"])
+        outcomes = []
+        for index in indices:
+            event_id = sha256(f"{arm.name}/{index}".encode()).hexdigest()
+            attempt = {"event": event_id, "forecast": arm.query(index)}
+            self.register.append({"scope": arm.name, "event": event_id,
+                                  "eligible_at": stamp(datetime.now(timezone.utc))})
+            if index == indices[0]:
+                assert arm.reads.request("POST", f"{base}/shadow-forecast", attempt)[0] == 401
+                assert observation.request("POST", f"{base}/shadow-forecast", attempt)[0] == 401
+                injected = {**attempt, "reference_ppm": 0}
+                assert prediction.request("POST", f"{base}/shadow-forecast", injected)[0] == 422
+                early = {"event": event_id, "outcome": 0, "outcome_at": stamp(datetime.now(timezone.utc))}
+                assert observation.request("POST", f"{base}/shadow-outcome", early)[0] == 404
+            actual = prediction.request("POST", f"{base}/shadow-forecast", attempt)
+            candidate, reference = candidates[index], references[index]
+            expected = {"status": "abstained" if candidate["status"] == "abstained" else "predicted",
+                        "probability": candidate.get("probability"), "reference_probability": reference.get("probability"),
+                        "revision": arm.revision, "replayed": False,
+                        "pair": {"candidate_status": candidate["status"], "reference_status": reference["status"],
+                                 "revision": arm.revision}}
+            assert actual == (200, expected), (actual, expected)
+            outcomes.append(arm.execute(arm.payloads[index]))
+            outcome = {"event": event_id, "outcome": outcomes[-1], "outcome_at": stamp(datetime.now(timezone.utc))}
+            if index == indices[0]:
+                assert prediction.request("POST", f"{base}/shadow-outcome", outcome)[0] == 401
+                changed = {"event": event_id, "forecast": arm.query(indices[1])}
+                assert prediction.request("POST", f"{base}/shadow-forecast", changed)[0] == 409
+            assert observation.request("POST", f"{base}/shadow-outcome", outcome) == (201, {"replayed": False})
+            self.captured.append((base, attempt, {**expected, "replayed": True}))
+        return outcomes
+
+    def verify(self, port):
+        client = Client(port, self.tokens["prediction"])
+        for base, attempt, expected in self.captured:
+            assert client.request("POST", f"{base}/shadow-forecast", attempt) == (200, expected)
+
+    def report(self):
+        traces = self.root / "paired.jsonl"
+        manifest = export(self.root / "shadow.sqlite", traces)
+        roster = [json.dumps(item).encode() + b"\n" for item in ({"schema": COHORT_SCHEMA, **self.binding}, *self.register)]
+        with traces.open("rb") as handle:
+            joined = reconcile(BytesIO(b"".join(roster)), handle, json.dumps(manifest).encode(), self.key)
+            handle.seek(0)
+            report = evaluate(handle, policy_from(POLICY))
+        assert joined["complete"] and joined["matched"] == len(self.register)
+        assert report["labeled"] == len(self.register) and not report["eligiblePendingSourceVerification"]
+        assert report["comparison"] == HYPOTHESIS_COMPARISON
+        return {"registered": joined["enrolled"], "matched": joined["matched"], "labeled": report["labeled"],
+                "learned": report["candidateResponses"], "structural": report["referenceResponses"],
+                "pooledBrier": report["pooledBrier"], "p95Ms": report["p95Ms"], "p99Ms": report["p99Ms"],
+                "directForecastMatch": True, "replayedAfterKill": True,
+                "commercialEligible": report["eligiblePendingSourceVerification"]}
+
+
+def release(checkpoint, weights, prospective_commit=None):
     with TemporaryDirectory(prefix="rtm-dual-361-") as temporary:
         root = Path(temporary)
         control_db = root / "policy.sqlite3"
@@ -316,12 +400,14 @@ def release(checkpoint, weights):
                 key.chmod(0o600)
             database, backup = root / "active.sqlite3", root / "backup.sqlite3"
             common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest))
+            prospective = ProspectiveTrial(root, cases, prospective_commit) if prospective_commit is not None else None
+            live = (*common, "--shadow-config", str(prospective.config)) if prospective else common
             saved, arms = {}, {}
-            with serve(root, common, database, viewer, executor, startup_timeout=150) as (process, reads, writes):
+            with serve(root, live, database, viewer, executor, startup_timeout=150) as (process, reads, writes):
                 for name, (tool, case) in cases.items():
                     arm = ScopeTrial(reads, writes, tool, case, independent=name != "same-source")
                     arm.run_plan()
-                    report, predictions = arm.holdout()
+                    report, predictions = arm.holdout(prospective)
                     arms[name] = arm
                     saved[name] = (report, predictions)
                 assert arms["http-exclusive"].request("POST", "hypothesis-forecast", arms["http-exclusive"].query(6),
@@ -342,13 +428,16 @@ def release(checkpoint, weights):
                 command = [sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(source)]
                 audits[label] = json.loads(run(command, check=True, capture_output=True, text=True, timeout=60).stdout)
                 assert audits[label] == {name: arm.revision for name, arm in arms.items()}
-                with serve(root, common, source, viewer, executor, startup_timeout=150) as (_, _, writes):
+                with serve(root, live if label == "active" else common, source, viewer, executor, startup_timeout=150) as (_, _, writes):
+                    if prospective and label == "active":
+                        prospective.verify(writes.port)
                     for name, (_, expected) in saved.items():
                         for index, value in expected.items():
                             assert writes.request("POST", f"{API}/{name}/hypothesis-forecast",
                                                   arms[name].query(index)) == (200, value)
+            shadow_report = {"prospective": prospective.report()} if prospective else {}
     return {"scopes": {name: report for name, (report, _) in saved.items()}, "protocolDelta": deltas,
-            "audit": audits, "killRecoveryExact": True, "backupRecoveryExact": True, "approvedCustomerCases": 0}
+            "audit": audits, "killRecoveryExact": True, "backupRecoveryExact": True, "approvedCustomerCases": 0, **shadow_report}
 
 
 if __name__ == "__main__":
@@ -358,6 +447,9 @@ if __name__ == "__main__":
         parser = argparse.ArgumentParser()
         parser.add_argument("--checkpoint", type=Path, required=True)
         parser.add_argument("--weights", type=Path, required=True)
+        parser.add_argument("--prospective-commit", help="Full release SHA for R362 paired shadow capture")
         args = parser.parse_args()
         started = monotonic()
-        print(json.dumps({"run": 361, **release(args.checkpoint, args.weights), "seconds": monotonic() - started}, indent=2))
+        run_number = 362 if args.prospective_commit else 361
+        print(json.dumps({"run": run_number, **release(args.checkpoint, args.weights, args.prospective_commit),
+                          "seconds": monotonic() - started}, indent=2))

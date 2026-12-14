@@ -227,6 +227,12 @@ python -m rtm_service export-shadow --db "$shadow_database" \
 
 실행 중인 예약이 정리된 후 새 출력 파일로 내보냅니다. 표본과 결과 수, 출처, 후보·대조군의 버전, 내보낸 자료의 해시는 표준 출력의 메타데이터에 남습니다. [실제 Qwen과 SQLite 수집 시험 273](../research/results/rtm-autoresearch-273.json)
 
+### 학습형과 구조 판독을 함께 수집
+
+학습 가설을 등록한 범위에서 `capture.comparison`을 `hypothesis-vs-structural/1`로 설정하면 동일한 원장 리비전에서 두 판독을 실행합니다. 이 모드의 `shadow-forecast`는 `event`와 `forecast`를 받습니다. `reference_sha256`은 운영자가 승인한 구조 판독 구성의 식별자로 설정에만 넣습니다. 서비스는 두 판독을 원자적으로 확정한 뒤 같은 방식으로 사후 결과를 받습니다. 새 비교 방식에는 별도 캡처 ID와 데이터베이스 파일을 사용합니다.
+
+내보낸 `rtm/paired-field-traces/2`의 머리글에는 `comparison`이 있고, 각 행의 `pair`에는 `revision`, `candidate_status`, `reference_status`가 있습니다. 후보의 `tentative`와 `certified`를 따로 집계합니다. 두 판독 중 보류하거나 오류가 난 쪽의 확률은 `null`이며, 결과를 확인한 사례의 Brier 점수에는 0.5를 적용합니다. 이 비교를 승인하려면 수집 대상 목록 머리글과 신뢰 설정의 `deployment`에 같은 `comparison`을 넣고, `rtm/field-approval/2`로 대상 목록까지 함께 서명합니다. [비교 평가 사전 등록](../research-history/prospective-hypothesis-shadow-autoresearch.md)
+
 ### 채점 형식
 
 이진 도구 예측을 실제 고객 범위에서 평가할 때는 사전에 고정한 운영 정책과 가명 처리한 JSONL을 로컬에서 사용합니다. 첫 줄에 `schema: "rtm/paired-field-traces/1"`, `source_kind`, 정식 40자리 `release_commit`을 기록합니다. 출처는 `fixture`, `public-replay`, `customer-shadow`, `customer-production` 중 하나입니다. 이후 한 줄마다 하나의 실제 시도를 기록합니다.

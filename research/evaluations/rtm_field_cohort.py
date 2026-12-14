@@ -5,7 +5,8 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from rtm_field_readiness import CAPTURE_FIELDS, SHA256, STAMP, decode, exact, header_from, require, sample_from, time_utc
+from rtm_field_readiness import (CAPTURE_FIELDS, COMPARISON, PAIRED_STAMP, SHA256, STAMP, decode, exact,
+                                 header_from, require, sample_from, time_utc)
 from rtm_field_trace_join import MAX_LINE_BYTES, identity, pseudonym, row
 
 
@@ -22,7 +23,9 @@ def hashed_rows(handle, digest):
 def reconcile(cohort, traces, capture_bytes, key):
     require(len(key) == 32, "Expected a 32-byte capture key.")
     capture = decode(capture_bytes)
-    exact(capture, CAPTURE_FIELDS)
+    comparison = ("comparison",) if isinstance(capture, dict) and "comparison" in capture else ()
+    exact(capture, (*CAPTURE_FIELDS, *comparison))
+    require(not comparison or capture["comparison"] == COMPARISON, "Unknown capture comparison.")
     for field in ("capture", "reference_sha256", "tracesSha256"):
         require(isinstance(capture[field], str) and SHA256.fullmatch(capture[field]), "Invalid capture digest.")
     require(type(capture["cases"]) is int and type(capture["labeled"]) is int, "Invalid capture counts.")
@@ -30,12 +33,16 @@ def reconcile(cohort, traces, capture_bytes, key):
     cohort_hash, trace_hash = sha256(), sha256()
     enrolled_rows, trace_rows = hashed_rows(cohort, cohort_hash), hashed_rows(traces, trace_hash)
     header = next(enrolled_rows, None)
-    exact(header, ("schema", *BINDING))
-    require(header["schema"] == SCHEMA and all(header[field] == capture[field] for field in BINDING),
+    binding = (*BINDING, *comparison)
+    exact(header, ("schema", *binding))
+    require(header["schema"] == SCHEMA and all(header[field] == capture[field] for field in binding),
             "The upstream register describes a different capture.")
     capture_id = capture["capture"]
-    require(header_from(next(trace_rows, None)) == {"schema": STAMP, "source_kind": capture["source_kind"],
-                                                   "release_commit": capture["release_commit"]},
+    trace_header = {"schema": PAIRED_STAMP if comparison else STAMP, "source_kind": capture["source_kind"],
+                    "release_commit": capture["release_commit"]}
+    if comparison:
+        trace_header["comparison"] = capture["comparison"]
+    require(header_from(next(trace_rows, None)) == trace_header,
             "The trace describes a different capture.")
 
     pending, scopes = {}, {}
@@ -54,7 +61,7 @@ def reconcile(cohort, traces, capture_bytes, key):
     seen = set()
     labeled = unregistered = late = 0
     for sample in trace_rows:
-        started = sample_from(sample)
+        started = sample_from(sample, paired=bool(comparison))
         event = sample["event"]
         require(event not in seen, "Duplicate captured event.")
         seen.add(event)

@@ -10,7 +10,7 @@ from pathlib import Path
 import subprocess
 
 from rtm_field_cohort import reconcile
-from rtm_field_readiness import CAPTURE_FIELDS, SHA1, SHA256, decode, evaluate, exact, policy_from, require, time_utc
+from rtm_field_readiness import CAPTURE_FIELDS, COMPARISON, SHA1, SHA256, decode, evaluate, exact, policy_from, require, time_utc
 
 
 SCHEMA = "rtm/field-approval/1"
@@ -34,24 +34,28 @@ def admit(traces, policy_bytes, capture_bytes, statement, receipts, deployment, 
           *, cohort=None, pseudonym_key=None):
     policy = policy_from(decode(policy_bytes))
     capture = decode(capture_bytes)
-    exact(capture, CAPTURE_FIELDS)
+    comparison = ("comparison",) if isinstance(capture, dict) and "comparison" in capture else ()
+    exact(capture, (*CAPTURE_FIELDS, *comparison))
+    require(not comparison or capture["comparison"] == COMPARISON, "Unknown capture comparison.")
     require(isinstance(capture["release_commit"], str) and SHA1.fullmatch(capture["release_commit"]),
             "Expected a full registered release commit.")
     for key in ("capture", "reference_sha256", "tracesSha256"):
         require(isinstance(capture[key], str) and SHA256.fullmatch(capture[key]), "Invalid capture metadata digest.")
     require(type(capture["cases"]) is int and type(capture["labeled"]) is int
             and 0 <= capture["labeled"] <= capture["cases"], "Invalid captured result counts.")
-    exact(deployment, TRUST_BINDING)
+    binding = (*TRUST_BINDING, *comparison)
+    exact(deployment, binding)
     approved = decode(statement)
     schema = approved.get("schema") if isinstance(approved, dict) else None
     require(schema in (SCHEMA, COHORT_SCHEMA), "Unexpected field approval format.")
     with_cohort = schema == COHORT_SCHEMA
+    require(not comparison or with_cohort, "A hypothesis comparison requires a signed upstream register.")
     require((cohort is not None, pseudonym_key is not None) == (with_cohort, with_cohort),
             "Cohort approval requires exactly the upstream register and its pseudonym key.")
     fields = ("schema", "capture_sha256", "policy_sha256", "approved_at", "expires_at")
     exact(approved, (*fields, "cohort_sha256") if with_cohort else fields)
     policy_hash = sha256(policy_bytes).hexdigest()
-    require(all(capture[field] == deployment[field] for field in TRUST_BINDING if field != "policy_sha256")
+    require(all(capture[field] == deployment[field] for field in binding if field != "policy_sha256")
             and deployment["policy_sha256"] == policy_hash, "Capture and policy must match the trusted deployment.")
     require(approved["capture_sha256"] == sha256(capture_bytes).hexdigest() and approved["policy_sha256"] == policy_hash,
             "Approval does not bind these capture and policy bytes.")
@@ -70,6 +74,9 @@ def admit(traces, policy_bytes, capture_bytes, statement, receipts, deployment, 
     require((report["sourceKind"], report["releaseCommit"], report["tracesSha256"], report["cases"], report["labeled"])
             == (capture["source_kind"], capture["release_commit"], capture["tracesSha256"], capture["cases"], capture["labeled"]),
             "The verified capture does not match the scored observations.")
+    require(report.get("comparison") == capture.get("comparison"), "The verified trace uses a different comparison.")
+    if comparison:
+        coverage["comparison"] = capture["comparison"]
     return {"schema": f"rtm/field-admission-result/{version}", "releaseCommit": report["releaseCommit"],
             "sourceKind": report["sourceKind"], "cases": report["cases"], "tracesSha256": report["tracesSha256"],
             "policySha256": policy_hash, "approvalSha256": sha256(statement).hexdigest(), "signedReviewVerified": True,

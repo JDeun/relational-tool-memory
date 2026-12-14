@@ -44,6 +44,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
                        for role in shadow_tokens)
                 or len({token, executor_token, *shadow_tokens}) != 4):
             raise ValueError("Shadow capture requires approved schema scopes and distinct credentials.")
+        if shadow.comparison and any(cases[name][1].hypothesis_slots is None for name in shadow.scopes):
+            raise ValueError("Paired shadow capture requires a hypothesis prior in every capture scope.")
     elif shadow_tokens:
         raise ValueError("Shadow credentials require capture storage.")
 
@@ -56,7 +58,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     def scope(request):
         return named_scope(request.path_params["scope"])
 
-    async def read_forecast(name, query, *, hypothesis=False):
+    async def read_forecast(name, query, *, hypothesis=False, paired=False):
         schema, memory = cases[name]
         require(isinstance(query, dict), "Expected a forecast object.")
         fields = ("payload", "context", "schema_sha256")
@@ -77,6 +79,12 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
                 raise ServiceError(422, "schema_violation", "Tool arguments did not match the registered declaration.") from exc
             except DecimalMeasurementError as exc:
                 raise ServiceError(422, "invalid_measurement", str(exc)) from exc
+            if paired:
+                identity = request_identity(query["payload"], query["context"])
+                revision, candidate, reference = journal.paired_forecast(name, point, instruments, identity)
+                return {"revision": revision, "status": candidate["status"] if candidate is not None else "abstained",
+                        "probability": candidate["probability"] if candidate is not None else None,
+                        "reference_probability": reference}
             if hypothesis:
                 identity = request_identity(query["payload"], query["context"])
                 revision, result = journal.hypothesis_forecast(name, point, instruments, identity)
@@ -108,7 +116,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         if recorded is not None:
             return JSONResponse(recorded)
         try:
-            result = await read_forecast(name, attempt["forecast"])
+            result = await read_forecast(name, attempt["forecast"], paired=bool(shadow.comparison))
         except ServiceError:
             result = None
         except BaseException:

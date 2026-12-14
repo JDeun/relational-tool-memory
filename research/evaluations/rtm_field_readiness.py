@@ -13,6 +13,8 @@ from statistics import mean
 
 
 STAMP = "rtm/paired-field-traces/1"
+PAIRED_STAMP = "rtm/paired-field-traces/2"
+COMPARISON = "hypothesis-vs-structural/1"
 CAPTURE_FIELDS = ("capture", "release_commit", "source_kind", "reference_sha256", "tracesSha256", "cases", "labeled")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 SHA1 = re.compile(r"[0-9a-f]{40}\Z")
@@ -74,16 +76,20 @@ def policy_from(document):
 
 
 def header_from(header):
-    exact(header, ("schema", "source_kind", "release_commit"))
-    require(header["schema"] == STAMP and header["source_kind"] in KINDS, "Unknown trace schema or source kind.")
+    paired = isinstance(header, dict) and header.get("schema") == PAIRED_STAMP
+    exact(header, ("schema", "source_kind", "release_commit", "comparison") if paired
+          else ("schema", "source_kind", "release_commit"))
+    require((header.get("comparison") == COMPARISON if paired else header["schema"] == STAMP)
+            and header["source_kind"] in KINDS, "Unknown trace schema, comparison, or source kind.")
     commit = header["release_commit"]
     require(isinstance(commit, str) and SHA1.fullmatch(commit), "Expected a full release commit identifier.")
     return header
 
 
-def sample_from(sample):
-    exact(sample, ("event", "scope", "prediction_at", "outcome_at", "outcome", "status",
-                   "rtm_probability", "reference_probability", "elapsed_ms"))
+def sample_from(sample, *, paired=False):
+    fields = ("event", "scope", "prediction_at", "outcome_at", "outcome", "status",
+              "rtm_probability", "reference_probability", "elapsed_ms")
+    exact(sample, (*fields, "pair") if paired else fields)
     for key in ("event", "scope"):
         require(isinstance(sample[key], str) and SHA256.fullmatch(sample[key]), f"Expected a pseudonymous {key} identifier.")
     require(number(sample["elapsed_ms"]), "Expected nonnegative response milliseconds.")
@@ -92,7 +98,21 @@ def sample_from(sample):
     forecast, reference = sample["rtm_probability"], sample["reference_probability"]
     require(number(forecast, maximum=1) if status == "predicted" else forecast is None,
             "RTM probability does not match the forecast status.")
-    require(number(reference, maximum=1), "Expected a paired reference probability.")
+    if paired:
+        pair = sample["pair"]
+        exact(pair, ("candidate_status", "reference_status", "revision"))
+        candidate_status = {"predicted": ("certified", "tentative"), "abstained": ("abstained",), "error": ("error",)}
+        require(pair["candidate_status"] in candidate_status[status], "Invalid candidate status.")
+        revision = pair["revision"]
+        if status == "error":
+            require(revision is None and pair["reference_status"] == "error" and reference is None,
+                    "An error cannot contain an evaluated pair.")
+        else:
+            expected = "abstained" if reference is None else "predicted"
+            require(type(revision) is int and 0 <= revision < 2**63 and pair["reference_status"] == expected
+                    and (reference is None or number(reference, maximum=1)), "Invalid same-revision reference.")
+    else:
+        require(number(reference, maximum=1), "Expected a paired reference probability.")
     started = time_utc(sample["prediction_at"])
     outcome = sample["outcome"]
     if outcome is None:
@@ -118,7 +138,7 @@ class Scope:
             forecast = sample["rtm_probability"]
             reference = sample["reference_probability"]
             self.rtm_error += ((0.5 if forecast is None else forecast) - truth)**2
-            self.reference_error += (reference - truth)**2
+            self.reference_error += ((0.5 if reference is None else reference) - truth)**2
 
     def paired(self):
         return (self.rtm_error / self.labels, self.reference_error / self.labels)
@@ -172,6 +192,8 @@ def evaluate(handle, policy):
 
     header = header_from(read(handle.readline()))
     scopes, counts, seen, latencies = defaultdict(Scope), Counter(), set(), []
+    pair_counts, reference_counts = Counter(), Counter()
+    paired = header["schema"] == PAIRED_STAMP
     window_gate = policy.get(WINDOW)
     windows = defaultdict(Window)
     origin = time_utc(window_gate["start"]) if window_gate is not None else None
@@ -179,7 +201,7 @@ def evaluate(handle, policy):
     for line_number, line in enumerate(handle, 2):
         try:
             sample = read(line)
-            instant = sample_from(sample)
+            instant = sample_from(sample, paired=paired)
             require(sample["event"] not in seen, "Repeated pseudonymous event.")
             if origin is not None:
                 delta = instant - origin
@@ -190,6 +212,9 @@ def evaluate(handle, policy):
             raise ValueError(f"Trace line {line_number}: {exc}") from None
         seen.add(sample["event"])
         counts[sample["status"]] += 1
+        if paired:
+            pair_counts[sample["pair"]["candidate_status"]] += 1
+            reference_counts[sample["pair"]["reference_status"]] += 1
         scopes[sample["scope"]].add(sample)
         latencies.append(sample["elapsed_ms"])
         earliest = instant if earliest is None else min(instant, earliest)
@@ -218,6 +243,9 @@ def evaluate(handle, policy):
                  scopeBalancedBrier=balanced is not None and balanced[1] - balanced[0] >= gain,
                  worstScope=worst is not None and worst <= policy["maximum_scope_brier_regression"])
     evidence = {}
+    if paired:
+        evidence.update(comparison=header["comparison"], candidateResponses=dict(pair_counts),
+                        referenceResponses=dict(reference_counts))
     if window_gate is not None:
         by_window, summary = window_evidence(windows, window_gate, policy)
         gates.update(by_window)
