@@ -7,6 +7,7 @@ from pathlib import Path
 import secrets
 import signal
 import ssl
+import sqlite3
 from subprocess import run
 import sys
 from tempfile import TemporaryDirectory
@@ -54,7 +55,7 @@ subjectAltName=IP:127.0.0.1
     return cert, key
 
 
-def verify(checkpoint, weights):
+def verify(checkpoint, weights, *, challenge_calibration=False):
     with TemporaryDirectory(prefix="rtm-schema-tls-") as tmp, http_endpoint() as (schema, execute, _):
         directory = Path(tmp)
         cert, key = certificate(directory)
@@ -105,20 +106,40 @@ def verify(checkpoint, weights):
             assert read.request("POST", prefix + "/forecast", payload) == (200, original)
             assert append(write, "tls-preview", receipt, expected=200) == {"revision": 1, "replayed": True}
         rollback = monotonic() - started
-    return {"tlsProtocol": negotiated, "certificateVerified": True, "untrustedCertificateRejected": True,
-            "noAuthHttpStatus": no_auth, "readTokenWriteHttpStatus": read_token_write, "oversizedHttpStatus": oversized,
-            "incompatibleDeclarationRejected": True, "originalRevisionAndForecastRestored": True, "rollbackSeconds": rollback}
+        measured = {"tlsProtocol": negotiated, "certificateVerified": True, "untrustedCertificateRejected": True,
+                    "noAuthHttpStatus": no_auth, "readTokenWriteHttpStatus": read_token_write, "oversizedHttpStatus": oversized,
+                    "incompatibleDeclarationRejected": True, "originalRevisionAndForecastRestored": True, "rollbackSeconds": rollback}
+        if challenge_calibration:
+            with closing(sqlite3.connect(database)) as db, db:
+                (cached,) = db.execute("SELECT cache_key, payload, digest FROM schema_calibrations").fetchall()
+                db.execute("UPDATE schema_calibrations SET payload='[0.49,0.51]'")
+            started = monotonic()
+            with serve(directory, common, database, viewer, executor, client_factory=factory) as (_process, read, write):
+                assert read.request("POST", prefix + "/forecast", payload) == (200, original)
+                assert append(write, "tls-preview", receipt, expected=200) == {"revision": 1, "replayed": True}
+            with closing(sqlite3.connect(database)) as db:
+                assert db.execute("SELECT cache_key, payload, digest FROM schema_calibrations").fetchall() == [cached]
+            sources = [line.split(": ")[-1] for line in (directory / "server.log").read_text().splitlines()
+                       if "Schema decoder calibration:" in line]
+            assert sources == ["computed", "restored", "computed"]
+            measured.update(calibrationSources=sources, calibrationRebuiltExactly=True,
+                            damagedCacheRecoverySeconds=monotonic() - started)
+    return measured
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--weights", required=True, type=Path)
+    parser.add_argument("--challenge-calibration", action="store_true")
     args = parser.parse_args()
     signal.alarm(300)
     began = monotonic()
-    measured = verify(args.checkpoint, args.weights)
-    print(json.dumps({"run": 228, "seconds": monotonic() - began, "decision": "keep", **measured}, indent=2))
+    measured = verify(args.checkpoint, args.weights, challenge_calibration=args.challenge_calibration)
+    passed = (not args.challenge_calibration
+              or max(measured["rollbackSeconds"], measured["damagedCacheRecoverySeconds"]) <= 90)
+    print(json.dumps({"run": 237 if args.challenge_calibration else 228, "seconds": monotonic() - began,
+                      "decision": "keep" if passed else "discard", **measured}, indent=2))
 
 
 if __name__ == "__main__":
