@@ -2,6 +2,7 @@ import argparse
 import json
 from pathlib import Path
 import signal
+import sys
 from time import monotonic
 
 from rtm_model.qwen import PersistentRTM
@@ -117,9 +118,12 @@ def main():
     signal.alarm(420)
     started = monotonic()
     model = PersistentRTM.load(args.checkpoint, args.weights, scope="evaluation-209")
+    print("209: CPU checkpoint loaded", file=sys.stderr, flush=True)
     dev = rank(model, [description for _, description in DEVELOPMENT])
+    print("209: development ranking complete", file=sys.stderr, flush=True)
     threshold = tune(dev)
     test = rank(model, [description for _, description in HOLDOUT])
+    print("209: holdout ranking complete", file=sys.stderr, flush=True)
     predictions = decide(test, threshold)
     accepted, incorrect = errors(predictions, HOLDOUT)
     passed = accepted >= 14 and incorrect == 0

@@ -3,6 +3,7 @@ from dataclasses import replace
 import json
 from pathlib import Path
 import signal
+import sys
 from time import monotonic
 
 import torch
@@ -41,6 +42,7 @@ def measure(model):
         expected.extend(world.result(row, f"heldout-{i}", target=True) for i, row in enumerate(QUERIES))
         for record in world.observations:
             model.retract(record.identity)
+        print(f"208: completed world {index + 1}/8", file=sys.stderr, flush=True)
     return {name: score(values, expected) for name, values in forecasts.items()}
 
 
@@ -53,30 +55,32 @@ def verify(model):
     world = World("qwen-audit", 0)
     for record in world.observations:
         model.observe(record)
-    before = model.predict(QUERIES)
-    snapshot = model.snapshot()
-    original_state = model.memory._state_relations.clone()
     varying = {capability(event.descriptor) for event in world.observations
                if event.descriptor[-1] and sum(event.descriptor[4:6]) == 1}
     record = next(event for event in world.observations
                   if event.descriptor[4:] == (0, 0, 1) and capability(event.descriptor) in varying)
+    queries = [query for query in QUERIES if capability(query) == capability(record.descriptor)]
+    before = model.predict(queries)
+    snapshot = model.snapshot()
+    original_state = model.memory._state_relations.clone()
     changed = replace(record, rejected=1 - record.rejected)
     model.correct(changed)
-    change = max(abs(p - q) for p, q in zip(model.predict(QUERIES), before, strict=True))
+    change = max(abs(p - q) for p, q in zip(model.predict(queries), before, strict=True))
     assert change > 0 and not torch.equal(model.memory._state_relations, original_state)
     model.correct(record)
     assert torch.equal(model.memory._state_relations, original_state)
-    assert model.predict(QUERIES) == before
+    assert model.predict(queries) == before
     model.retract(record.identity)
     model.observe(record)
-    assert model.predict(QUERIES) == before
+    assert model.predict(queries) == before
     for event in world.observations:
         if capability(event.descriptor) == 0:
             model.retract(event.identity)
     assert model.predict(QUERIES[:2]) == [None, None]
     model.restore(json.loads(json.dumps(snapshot)))
-    assert model.snapshot() == snapshot and model.predict(QUERIES) == before
+    assert model.snapshot() == snapshot and model.predict(queries) == before
     assert torch.equal(model(**args).logits, plain)
+    print("208: update, replay and bypass audited", file=sys.stderr, flush=True)
 
     # Two policies use the same physical outcome probabilities with opposite goals.
     minimize_rejection = min(range(len(before)), key=before.__getitem__)
@@ -95,6 +99,7 @@ def verify(model):
     assert all(torch.isfinite(gradient).all() for gradient in gradients)
     gradient = max(float(gradient.abs().max()) for gradient in gradients)
     assert gradient > 0 and all(not p.requires_grad for p in model.backbone.parameters())
+    print("208: gradient reached persistent writer", file=sys.stderr, flush=True)
     model.memory.requires_grad_(False)
     for event in world.observations:
         model.retract(event.identity)
@@ -112,6 +117,7 @@ def main():
     signal.alarm(420)
     started = monotonic()
     model = PersistentRTM.load(args.checkpoint, args.weights, scope="evaluation-208")
+    print("208: CPU checkpoint loaded", file=sys.stderr, flush=True)
     audit = verify(model)
     arms = measure(model)
     candidate = arms["attached"]["brier"]
