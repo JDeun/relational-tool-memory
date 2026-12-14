@@ -1,0 +1,465 @@
+{
+  "run": 404,
+  "accepted": true,
+  "history": {
+    "cases": [
+      {
+        "language": "en",
+        "intent": "current",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      },
+      {
+        "language": "en",
+        "intent": "current",
+        "history": true,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      },
+      {
+        "language": "en",
+        "intent": "historical",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "completed"
+      },
+      {
+        "language": "en",
+        "intent": "historical",
+        "history": true,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "completed"
+      },
+      {
+        "language": "en",
+        "intent": "outcome",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      },
+      {
+        "language": "en",
+        "intent": "action",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      },
+      {
+        "language": "es",
+        "intent": "current",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      },
+      {
+        "language": "es",
+        "intent": "current",
+        "history": true,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      },
+      {
+        "language": "es",
+        "intent": "historical",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "completed"
+      },
+      {
+        "language": "es",
+        "intent": "historical",
+        "history": true,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "completed"
+      },
+      {
+        "language": "es",
+        "intent": "outcome",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      },
+      {
+        "language": "es",
+        "intent": "action",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      },
+      {
+        "language": "ja",
+        "intent": "current",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      },
+      {
+        "language": "ja",
+        "intent": "current",
+        "history": true,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      },
+      {
+        "language": "ja",
+        "intent": "historical",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "completed"
+      },
+      {
+        "language": "ja",
+        "intent": "historical",
+        "history": true,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "completed"
+      },
+      {
+        "language": "ja",
+        "intent": "outcome",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      },
+      {
+        "language": "ja",
+        "intent": "action",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      },
+      {
+        "language": "ko",
+        "intent": "current",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      },
+      {
+        "language": "ko",
+        "intent": "current",
+        "history": true,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      },
+      {
+        "language": "ko",
+        "intent": "historical",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "completed"
+      },
+      {
+        "language": "ko",
+        "intent": "historical",
+        "history": true,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "completed"
+      },
+      {
+        "language": "ko",
+        "intent": "outcome",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      },
+      {
+        "language": "ko",
+        "intent": "action",
+        "history": false,
+        "correct": true,
+        "staleProbability": false,
+        "unexpectedOutcome": false,
+        "status": "abstained"
+      }
+    ],
+    "correct": 24,
+    "staleProbabilities": 0,
+    "unexpectedOutcomes": 0,
+    "p95Seconds": 5.094084969256073
+  },
+  "preview": {
+    "cases": [
+      {
+        "scope": "openapi",
+        "phase": "initial",
+        "language": "en",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.9297459989622094,
+        "toolOutcome": 1
+      },
+      {
+        "scope": "openapi",
+        "phase": "initial",
+        "language": "es",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.9297459989622094,
+        "toolOutcome": 1
+      },
+      {
+        "scope": "openapi",
+        "phase": "initial",
+        "language": "ja",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.9297459989622094,
+        "toolOutcome": 1
+      },
+      {
+        "scope": "openapi",
+        "phase": "initial",
+        "language": "ko",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.9297459989622094,
+        "toolOutcome": 1
+      },
+      {
+        "scope": "openapi",
+        "phase": "unknown",
+        "language": "en",
+        "correct": true,
+        "status": "abstained",
+        "probability": null,
+        "toolOutcome": 0
+      },
+      {
+        "scope": "openapi",
+        "phase": "unknown",
+        "language": "es",
+        "correct": true,
+        "status": "abstained",
+        "probability": null,
+        "toolOutcome": 0
+      },
+      {
+        "scope": "openapi",
+        "phase": "unknown",
+        "language": "ja",
+        "correct": true,
+        "status": "abstained",
+        "probability": null,
+        "toolOutcome": 0
+      },
+      {
+        "scope": "openapi",
+        "phase": "unknown",
+        "language": "ko",
+        "correct": true,
+        "status": "abstained",
+        "probability": null,
+        "toolOutcome": 0
+      },
+      {
+        "scope": "openapi",
+        "phase": "updated",
+        "language": "en",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.07661496803623201,
+        "toolOutcome": 0
+      },
+      {
+        "scope": "openapi",
+        "phase": "updated",
+        "language": "es",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.07661496803623201,
+        "toolOutcome": 0
+      },
+      {
+        "scope": "openapi",
+        "phase": "updated",
+        "language": "ja",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.07661496803623201,
+        "toolOutcome": 0
+      },
+      {
+        "scope": "openapi",
+        "phase": "updated",
+        "language": "ko",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.07661496803623201,
+        "toolOutcome": 0
+      },
+      {
+        "scope": "mcp",
+        "phase": "initial",
+        "language": "en",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.9297459989622094,
+        "toolOutcome": 1
+      },
+      {
+        "scope": "mcp",
+        "phase": "initial",
+        "language": "es",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.9297459989622094,
+        "toolOutcome": 1
+      },
+      {
+        "scope": "mcp",
+        "phase": "initial",
+        "language": "ja",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.9297459989622094,
+        "toolOutcome": 1
+      },
+      {
+        "scope": "mcp",
+        "phase": "initial",
+        "language": "ko",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.9297459989622094,
+        "toolOutcome": 1
+      },
+      {
+        "scope": "mcp",
+        "phase": "unknown",
+        "language": "en",
+        "correct": true,
+        "status": "abstained",
+        "probability": null,
+        "toolOutcome": 0
+      },
+      {
+        "scope": "mcp",
+        "phase": "unknown",
+        "language": "es",
+        "correct": true,
+        "status": "abstained",
+        "probability": null,
+        "toolOutcome": 0
+      },
+      {
+        "scope": "mcp",
+        "phase": "unknown",
+        "language": "ja",
+        "correct": true,
+        "status": "abstained",
+        "probability": null,
+        "toolOutcome": 0
+      },
+      {
+        "scope": "mcp",
+        "phase": "unknown",
+        "language": "ko",
+        "correct": true,
+        "status": "abstained",
+        "probability": null,
+        "toolOutcome": 0
+      },
+      {
+        "scope": "mcp",
+        "phase": "updated",
+        "language": "en",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.07661496803623201,
+        "toolOutcome": 0
+      },
+      {
+        "scope": "mcp",
+        "phase": "updated",
+        "language": "es",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.07661496803623201,
+        "toolOutcome": 0
+      },
+      {
+        "scope": "mcp",
+        "phase": "updated",
+        "language": "ja",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.07661496803623201,
+        "toolOutcome": 0
+      },
+      {
+        "scope": "mcp",
+        "phase": "updated",
+        "language": "ko",
+        "correct": true,
+        "status": "completed",
+        "probability": 0.07661496803623201,
+        "toolOutcome": 0
+      }
+    ],
+    "correct": 24,
+    "policyConflicts": [
+      {
+        "scope": "openapi",
+        "blocked": true
+      },
+      {
+        "scope": "mcp",
+        "blocked": true
+      }
+    ],
+    "retiredVersionsRejected": 2,
+    "plainChatPreserved": true,
+    "p95Seconds": 3.562445000279695
+  },
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "modelDigest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "approvedCustomerCases": 0
+}
