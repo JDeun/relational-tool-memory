@@ -243,6 +243,10 @@ python -m rtm_service export-shadow --db "$shadow_database" \
 
 운영자가 서비스 실행 시 `--versioned-execution-scope <scope>`를 지정하면 실행기 권한으로 해당 범위의 `POST /v2/schema-memories/{scope}/versioned-forecast`를 호출할 수 있습니다. 요청은 64자리 16진수 시도 ID `attempt`, 도구의 불투명한 `policy_version`, 계측값을 포함한 `forecast` 객체로 구성됩니다. 응답은 시도 ID, 도구 정책 버전, RTM 원장 리비전과 판독을 연결합니다.
 
+새 스코프에 `bind_policy_version`을 활성화하면 조건부 실행과 함께 예측에 사용한 근거도 공급자 버전에 묶입니다. 새 정책을 이미 쓰고 있는 도구에는 이전 정책에서 얻은 관계 확률을 전달하지 않습니다. 권한이 있는 실행기가 확인한 정책 버전을 등록하고 실제 도구 결과로 현재 스코프의 관계를 갱신합니다. 기존 스코프에 이 설정을 적용하려면 새로운 스코프 이름으로 등록하거나 새 원장을 생성합니다. [정책 버전과 근거 등록](schema-discovery.md#공급자-정책-버전에-증거-연결)
+
+GB10에서는 기존 경로가 정책 변경을 먼저 적용한 뒤 두 도구에서 총 8건 중 4건을 틀렸습니다. 근거를 버전에 묶은 서비스는 새 버전의 학습이 시작되기 전 24건을 모두 보류했습니다. 세 시점에서 관계를 학습한 뒤 미사용 요청 36건 중 35건을 맞히고 구분할 수 없는 경계 한 건을 보류했습니다. 두 도구의 근거 정정과 복원, 강제 종료 뒤 예측과 원장 재생도 확인했습니다. [최초 오류 재현](../research/results/rtm-autoresearch-398.json) · [제품 검증](../research/results/rtm-autoresearch-400.json)
+
 영속 원장의 구조 판독 스코프에도 이 옵션을 적용할 수 있습니다. 학습 가설이 등록된 스코프에서는 구조 판독이 보류할 때 학습형 후보를 확인합니다. 학습형과 구조 판독을 함께 수집하는 섀도 비교에는 이전과 같이 학습 가설 등록이 필요합니다. [구조 판독과 실제 공급자 시험](../research-history/versioned-structural-scopes-autoresearch.md)
 
 Python의 `rtm_service.versioned_execution.execute_versioned`는 운영자가 연결한 세 콜백을 순서대로 호출합니다. `snapshot(query)`는 도구에서 같은 상태의 버전과 계측값을 읽고, `forecast(envelope)`는 위 실행기 경로를 호출합니다. `execute(query, policy_version, attempt)`는 실제 도구가 **실행 트랜잭션에서** 버전 일치 여부를 확인하는 경로를 호출합니다. 정책을 수정할 때마다 다른 버전을 부여하며 예전 설정으로 돌아올 때에도 새 버전을 발급해야 합니다. 성공 확인에는 같은 버전과 시도 ID, 관측 결과가 있어야 합니다. 실행 전 정책 충돌은 `policy_changed`로 반환하며, 응답 유실이나 완료 상태 불일치는 호출 환경에 오류로 전달합니다. 실행 여부가 불명확하다면 도구의 시도 ID 조회나 중복 방지 계약으로 확인합니다.
