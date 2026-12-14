@@ -120,13 +120,23 @@ class SchemaJournal:
 
     def learned_forecast(self, name, point, instruments=None):
         revision, memory, temporal = self._view(name)
-        if memory.relation_projection is None:
+        if memory.relation_projection is None or memory.hypothesis_slots is not None:
             raise ServiceError(404, "relation_projection_unavailable", "This scope has no approved relation projection.")
         if temporal is not None and not temporal.active():
             return revision, None
         probability = memory.learned_forecast(
             point, instruments, lambda ids: self.ledger.receipt_sources(name, revision, ids))
         return revision, probability
+
+    def hypothesis_forecast(self, name, point, instruments=None):
+        revision, memory, temporal = self._view(name)
+        if memory.hypothesis_slots is None:
+            raise ServiceError(404, "hypothesis_projection_unavailable", "This scope has no approved hypothesis prior.")
+        if temporal is not None and not temporal.active():
+            return revision, None
+        result = memory.hypothesis_forecast(
+            point, instruments, lambda ids: self.ledger.receipt_sources(name, revision, ids))
+        return revision, result
 
     def plan(self, name):
         revision, memory, temporal = self._view(name)

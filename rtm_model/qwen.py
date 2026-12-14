@@ -1,5 +1,7 @@
+from bisect import bisect_left
 from dataclasses import asdict
 from hashlib import sha256
+from math import isfinite
 from pathlib import Path
 import platform
 from threading import RLock
@@ -9,7 +11,7 @@ import torch
 from torch import nn
 import transformers
 
-from rtm_service.ledger import canonical
+from rtm_service.ledger import ServiceError, canonical
 from rtm_service.model import QwenRuntime
 from qwen_joint_triple_readout import QUESTIONS
 from qwen_physical_lora import encode
@@ -53,6 +55,7 @@ class PersistentRTM(nn.Module):
         self._lock = RLock()
         self._probe_epoch = object()
         self._schema_scores = None
+        self._hypothesis_anchors = {}
         self._schema_calibration_identity = runtime.schema_calibration_identity
         self.weights_digest = weights_digest
         self.scope = scope
@@ -146,6 +149,30 @@ class PersistentRTM(nn.Module):
                 return [None] * len(queries)
             prediction = iter(self.read_qwen(queries[supported], values[supported]).tolist())
             return [next(prediction) if ready else None for ready in supported.tolist()]
+
+    def decode_hypothesis_forecast(self, descriptor, probability):
+        key = descriptor[CAPABILITIES:CAPABILITIES+2]
+        with self._lock, self._inference():
+            knots = tuple(index / 20 for index in range(21))
+            query = self.memory.key.weight.new_tensor((descriptor,))
+            if key not in self._hypothesis_anchors:
+                anchors = self.read_qwen(query.expand(21, -1), query.new_tensor(knots)).tolist()
+                if any(not 0 <= score <= 1 for score in anchors) or any(
+                        left >= right for left, right in zip(anchors, anchors[1:])):
+                    raise ServiceError(503, "calibration_unavailable", "The hypothesis reader calibration is invalid.")
+                self._hypothesis_anchors[key] = anchors
+            anchors = self._hypothesis_anchors[key]
+            score = float(self.read_qwen(query, query.new_tensor((probability,)))[0])
+            if not isfinite(score):
+                raise ServiceError(503, "calibration_unavailable", "The hypothesis reader returned an invalid probability.")
+            index = bisect_left(anchors, score)
+            if 0 < index < len(anchors):
+                fraction = (score - anchors[index - 1]) / (anchors[index] - anchors[index - 1])
+                return knots[index - 1] + fraction * (knots[index] - knots[index - 1])
+            endpoint = 0 if index == 0 else -1
+            if abs(score - anchors[endpoint]) > 1e-4:
+                raise ServiceError(503, "calibration_unavailable", "The hypothesis reader exceeded its calibrated range.")
+            return knots[endpoint]
 
     def decode_schema_outcomes(self):
         with self._lock:

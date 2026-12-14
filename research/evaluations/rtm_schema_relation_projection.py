@@ -126,7 +126,7 @@ def mcp_tool(database, *, entrypoint=__file__):
                    lambda name: fetch("read_setting", {"name": name}), ("batch",))
 
 
-def declaration(name, source, capability):
+def declaration(name, source, capability, *, hypothesis=False):
     schema, _, _, path = source
     rows = [dict(profile=p, bad=b, override=o, batch=z, kind=capability)
             for p, b, o, z in product(("idle", "work"), range(2), range(2), range(4))]
@@ -139,16 +139,20 @@ def declaration(name, source, capability):
              "points": [{"payload": row, "context": {}} for row in payloads],
              "relation_projection": {"capability": [*request, "kind"], "input": [*request, "bad"],
                                      "contexts": [["instrument", "policy"], [*request, "override"]]}}
+    if hypothesis:
+        scope["hypothesis_prior"] = {"one-context": 0.1642387523747172, "conjunction": 0.6664069701177641,
+                                     "exclusive": 0.16935427750751877}
     return scope, rows, payloads
 
 
-def observe(read, write, name, transport, rows, payloads, *, independent=True):
+def observe(read, write, name, transport, rows, payloads, *, independent=True, hypothesis=False):
     schema, execute, measure, _ = transport
     measurements = {}
     revision = 0
     used = set()
     interventions = []
     evidence_sources = []
+    candidate = "hypothesis-forecast" if hypothesis else "relation-forecast"
 
     def fetch(method, action, body=None, client=write):
         return client.request(method, f"{API}/{name}/{action}", body)
@@ -157,7 +161,7 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True):
         return {"payload": payloads[point], "context": {}, "schema_sha256": schema.digest,
                 "measurements": values}
 
-    def forecast(point, action="relation-forecast", *, missing=False):
+    def forecast(point, action=candidate, *, missing=False):
         values = {} if missing else {key: channel[point] for key, channel in measurements.items()}
         status, reply = fetch("POST", action, query(point, values), read if action == "forecast" else write)
         assert status == 200, (status, reply)
@@ -175,7 +179,7 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True):
         assert status == 200 and answer["revision"] == revision, (status, answer, revision)
         return answer["plan"]
 
-    assert fetch("POST", "relation-forecast", query(0, {}), read)[0] == 401
+    assert fetch("POST", candidate, query(0, {}), read)[0] == 401
     assert forecast(0) == {"status": "abstained", "revision": 0}
     for point, row in enumerate(rows):
         if row["bad"] and not row["override"] and not row["batch"]:
@@ -210,7 +214,11 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True):
     if not independent:
         assert all(row["status"] == "abstained" for row in saved.values())
         return {"duplicateSourceAbstentions": len(held), "revision": revision}, {}
-    assert all(row["status"] == "predicted" for row in saved.values()), (name, used, saved)
+    assert all(row["status"] == ("tentative" if hypothesis else "predicted") for row in saved.values()), (name, used, saved)
+    certified = 0
+    if hypothesis:
+        certified = sum(forecast(i)["status"] == "certified" for i in used)
+        assert certified == len(used), (name, used, certified)
     assert all(forecast(i, missing=True)["status"] == "abstained" for i in held)
     controls = {i: forecast(i, "forecast") for i in held}
     actual = {i: execute(payloads[i]) for i in held}
@@ -232,11 +240,14 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True):
               "learnedBrier": mean((saved[i]["probability"] - actual[i]) ** 2 for i in held),
               "structuralBrier": mean((controls[i]["probability"] - actual[i]) ** 2 for i in held),
               "learnedWrong": sum(int(saved[i]["probability"] >= .5) != actual[i] for i in held)}
+    if hypothesis:
+        result["certifiedObservedPoints"] = certified
+        result["tentativeUnexecutedPoints"] = len(held)
     bodies = {i: query(i, {key: channel[i] for key, channel in measurements.items()}) for i in held}
     return result, {i: (bodies[i], row) for i, row in expected.items()}
 
 
-def release(checkpoint, weights):
+def release(checkpoint, weights, *, hypothesis=False):
     with TemporaryDirectory(prefix="rtm-relation-341-") as tmp:
         root = Path(tmp)
         policy = root / "policy.sqlite3"
@@ -246,7 +257,7 @@ def release(checkpoint, weights):
         started = monotonic()
         with http_tool(policy) as http, mcp_tool(policy) as mcp:
             tools = {"openapi": http, "mcp": mcp, "same-source": http}
-            cases = {name: declaration(name, source, capability)
+            cases = {name: declaration(name, source, capability, hypothesis=hypothesis)
                      for (name, source), capability in zip(tools.items(), (0, 1, 0), strict=True)}
             manifest = root / "scopes.json"
             manifest.write_text(json.dumps({"scopes": [case[0] for case in cases.values()]}))
@@ -257,16 +268,18 @@ def release(checkpoint, weights):
                 target.chmod(0o600)
             database, backup = root / "ledger.sqlite3", root / "restore.sqlite3"
             common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest))
+            candidate = "hypothesis-forecast" if hypothesis else "relation-forecast"
+
             def inspect(client, forecasts):
                 for name, cases in forecasts.items():
                     for query, expected in cases.values():
-                        assert client.request("POST", f"{API}/{name}/relation-forecast", query) == (200, expected)
+                        assert client.request("POST", f"{API}/{name}/{candidate}", query) == (200, expected)
 
             with serve(root, common, database, viewer, executor, startup_timeout=120) as (process, read, write):
                 results, forecasts = {}, {}
                 for name, (_, rows, payloads) in cases.items():
                     results[name], forecasts[name] = observe(read, write, name, tools[name], rows, payloads,
-                                                            independent=name != "same-source")
+                                                            independent=name != "same-source", hypothesis=hypothesis)
                 inspect(write, forecasts)
                 command = [sys.executable, "-m", "rtm_service", "backup", "--db", str(database), "--output", str(backup)]
                 run(command, check=True, capture_output=True, timeout=30)
@@ -279,7 +292,8 @@ def release(checkpoint, weights):
                 command = [sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(source)]
                 audits[label] = json.loads(run(command, check=True, capture_output=True, timeout=60).stdout)
                 assert audits[label] == {name: result["revision"] for name, result in results.items()}
-        return {"run": 341, "scopes": results, "audit": audits, "killRecoveryExact": True, "backupRecoveryExact": True,
+        return {"run": 349 if hypothesis else 341, "scopes": results, "audit": audits,
+                "killRecoveryExact": True, "backupRecoveryExact": True,
                 "seconds": monotonic() - started, "approvedCustomerCases": 0}
 
 
@@ -290,5 +304,6 @@ if __name__ == "__main__":
         parser = argparse.ArgumentParser()
         parser.add_argument("--checkpoint", type=Path, required=True)
         parser.add_argument("--weights", type=Path, required=True)
+        parser.add_argument("--hypothesis", action="store_true")
         args = parser.parse_args()
-        print(json.dumps(release(args.checkpoint, args.weights), indent=2))
+        print(json.dumps(release(args.checkpoint, args.weights, hypothesis=args.hypothesis), indent=2))
