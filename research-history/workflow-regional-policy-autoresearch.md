@@ -25,3 +25,15 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
 R436에서 채택한 원본 초안 24개를 GB10에 옮겨 스키마, 도구 입력, 분류와 실제 결과를 처음부터 재현한다. 플랫폼 간 확률 절대 차이는 앞선 재생에서 고정한 `0.00001` 이내여야 한다. 새 시행에서 분류를 얻은 직후 공급자가 제한 대상 선택값만 반대로 바꾼다. 이전 버전의 두 호출은 실행 전에 차단돼야 하며, 새 근거가 없을 때는 기존 초안 전체의 예측이 보류돼야 한다.
 
 새 시대에는 어느 선택값이 제한 대상인지 알리지 않고 두 지역·두 선택값의 같은 수량을 관측한다. 새 계측과 개입으로 결과가 뒤집힌 요청 20건과 그대로 허용된 4건을 맞혀야 한다. 제품을 강제로 종료한 뒤 24건의 확률과 원장 리비전을 같은 장비에서 정확히 재현하고, 원시 증거를 명령줄로 독립 감사한다. 대화 모델 재추론은 이 재생에 포함하지 않는다. 고객 채택은 별도 검증한다.
+
+### R437 결과
+
+GB10에서 Mac의 확정 초안 24개를 다시 실행했다. 모든 실제 결과와 예측 분류가 일치했고 플랫폼 간 확률의 최대 절대 차이는 `0.00000127318`이었다. OpenAPI와 MCP 각각에서 호출 직전에 제한 대상 선택값이 바뀐 시도를 공급자가 실제 동작 전에 차단했다. 두 스코프에서 새 정책에 대한 근거가 없을 때 24개 요청의 예측을 보류했다. 새 정책의 관측과 실제 개입 두 건씩으로 바뀐 결과 20건과 그대로 허용된 4건을 모두 맞혔다. 제품 강제 종료 후 24개 응답을 정확히 재생했고, 원시 증거의 독립 감사에서 OpenAPI 리비전 24와 MCP 리비전 21이 일치했다. Mac에서 별도로 반복한 정책 변경과 복구도 통과했다. 기존 공급자 시험의 스키마 해시 및 조건부 동작을 재현했고 서비스·스키마·원장 시험 82건을 통과했다.
+
+실행 코드 `b3fc3bfd45dedb3cb8793400e686756e7d1711bb`의 GB10 결과 SHA-256은 `0544d03e858e2bc6520c7f71e88384a38085e5e6d06f8e0a6f585d33fe194ab6`, Mac 반복 결과 SHA-256은 `6a3d123adb2d236b81f7cefe193783812c4b0a2b572eaa402f0e3b68401af457`이다. 승인 고객 표본은 0건이다. [GB10 실행 437](../research/results/rtm-autoresearch-437.json) · [Mac 반복 실행](../research/results/rtm-autoresearch-437-mac.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_workflow_regional_replay.py --checkpoint "$rtm_checkpoint" \
+  --weights research/models/rtm-persistent-sparse.safetensors --evidence research/results/rtm-autoresearch-436.json
+```
