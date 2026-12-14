@@ -32,13 +32,13 @@ def new_port():
 
 
 @contextmanager
-def serve(directory, common, database, viewer, executor):
+def serve(directory, common, database, viewer, executor, *, client_factory=Client):
     port = new_port()
     command = [sys.executable, "-m", "rtm_service", "serve", *common, "--db", str(database), "--port", str(port),
                "--token-file", str(directory / "viewer"), "--executor-token-file", str(directory / "executor")]
     with (directory / "server.log").open("a") as output:
         process = Popen(command, stdout=output, stderr=output)
-        read, write = Client(port, viewer, timeout=10), Client(port, executor, timeout=10)
+        read, write = client_factory(port, viewer, timeout=10), client_factory(port, executor, timeout=10)
         try:
             deadline = monotonic() + 40
             while monotonic() < deadline and process.poll() is None:
