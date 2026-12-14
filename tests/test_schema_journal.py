@@ -26,8 +26,8 @@ from rtm_model.tool_schema import ToolSchema
 from rtm_service.__main__ import open_schema_journal
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode, sqlite_connection, sqlite_transaction
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
-from rtm_service.shadow import (DISPATCH_COMPARISON, FALLBACK_COMPARISON, HYPOTHESIS_COMPARISON, VERSIONED_COMPARISON,
-                                ShadowCapture, ShadowWriter, export, stamp)
+from rtm_service.shadow import (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON, FALLBACK_COMPARISON,
+                                HYPOTHESIS_COMPARISON, VERSIONED_COMPARISON, ShadowCapture, ShadowWriter, export, stamp)
 from rtm_service.versioned_execution import ToolProtocolError, execute_versioned, recover_versioned
 from rtm_service.workflow_summary import WorkflowContract
 
@@ -769,6 +769,31 @@ class ProspectiveCapture(TestCase):
             export(path, target)
         row = json.loads(target.read_bytes().splitlines()[1])
         self.assertEqual(row["execution"]["dispatch_at"], stamp(dispatch_time))
+
+    def test_external_reference_is_version_bound_and_survives_candidate_failure(self):
+        path = self.folder / "external.sqlite"
+        metadata = {**self.meta, "comparison": EXTERNAL_DISPATCH_COMPARISON}
+        capture = ShadowCapture(path, metadata, b"k" * 32)
+        request = {**self.request, "policy_version": "policy-1", "reference_policy_version": "policy-1"}
+        with patch("rtm_service.shadow.now_utc", return_value=self.start):
+            with self.assertRaisesRegex(ServiceError, "must observe the forecast policy version"):
+                capture.reserve("approved", {**request, "reference_policy_version": "old-policy"})
+            with self.assertRaisesRegex(ServiceError, "not registered"):
+                capture.reserve("approved", {**request, "reference_sha256": "a" * 64})
+            event, _ = capture.reserve("approved", request)
+            receipt = capture.finish(event, None)
+            self.assertEqual(receipt["reference_probability"], .375)
+            self.assertEqual(receipt["pair"], {"candidate_status": "error", "reference_status": "predicted", "revision": None})
+            with self.assertRaisesRegex(ServiceError, "different forecast"):
+                capture.reserve("approved", {**request, "reference_ppm": 375_001})
+            second, _ = capture.reserve("approved", {**request, "event": "d" * 64, "reference_ppm": None})
+            receipt = capture.finish(second, {"status": "predicted", "probability": .1, "revision": 1})
+            self.assertEqual(receipt["pair"], {"candidate_status": "structural", "reference_status": "abstained", "revision": 1})
+            self.assertIsNone(receipt["reference_probability"])
+            target = self.folder / "external.jsonl"
+            export(path, target)
+        _, *rows = map(json.loads, target.read_bytes().splitlines())
+        self.assertEqual({row["status"]: row["reference_probability"] for row in rows}, {"error": .375, "predicted": None})
 
 
 class CalibrationReader:

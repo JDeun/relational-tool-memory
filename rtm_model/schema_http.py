@@ -50,7 +50,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
                        for role in shadow_tokens)
                 or len({token, executor_token, *shadow_tokens}) != 4):
             raise ValueError("Shadow capture requires approved schema scopes and distinct credentials.")
-        if shadow.comparison and any(cases[name][1].hypothesis_slots is None for name in shadow.scopes):
+        if shadow.comparison and not shadow.external_reference and any(
+                cases[name][1].hypothesis_slots is None for name in shadow.scopes):
             raise ValueError("Paired shadow capture requires a hypothesis prior in every capture scope.")
         if shadow.versioned and not shadow.scopes <= versioned_scopes:
             raise ValueError("A policy-version capture requires approved versioned execution scopes.")
@@ -144,7 +145,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         event_id, recorded = await run_in_threadpool(lambda: shadow.reserve(name, attempt, exact_decimals=exact))
         if recorded is None:
             try:
-                result = await read_forecast(name, attempt["forecast"], comparison=shadow.comparison)
+                comparison = None if shadow.external_reference else shadow.comparison
+                result = await read_forecast(name, attempt["forecast"], comparison=comparison)
             except ServiceError:
                 result = None
             except BaseException:

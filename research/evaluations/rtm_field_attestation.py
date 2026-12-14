@@ -49,7 +49,7 @@ def admit(traces, policy_bytes, capture_bytes, statement, receipts, deployment, 
     schema = approved.get("schema") if isinstance(approved, dict) else None
     require(schema in (SCHEMA, COHORT_SCHEMA), "Unexpected field approval format.")
     with_cohort = schema == COHORT_SCHEMA
-    require(not comparison or with_cohort, "A hypothesis comparison requires a signed upstream register.")
+    require(not comparison or with_cohort, "A paired comparison requires a signed upstream register.")
     require((cohort is not None, pseudonym_key is not None) == (with_cohort, with_cohort),
             "Cohort approval requires exactly the upstream register and its pseudonym key.")
     fields = ("schema", "capture_sha256", "policy_sha256", "approved_at", "expires_at")
