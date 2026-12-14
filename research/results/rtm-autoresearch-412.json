@@ -1,0 +1,122 @@
+{
+  "run": 412,
+  "accepted": true,
+  "scopes": {
+    "utf8-text": {
+      "heldOut": 16,
+      "covered": 16,
+      "correct": 16,
+      "brier": 0.005402660114468563,
+      "approvedProbes": 3,
+      "instruments": [
+        "limit"
+      ]
+    },
+    "utf8-length": {
+      "heldOut": 16,
+      "covered": 0,
+      "correct": 0,
+      "brier": 0.25,
+      "approvedProbes": 1,
+      "instruments": [
+        "limit"
+      ]
+    },
+    "normalized-text": {
+      "heldOut": 16,
+      "covered": 16,
+      "correct": 16,
+      "brier": 0.005402660114468563,
+      "approvedProbes": 3,
+      "instruments": [
+        "limit"
+      ]
+    },
+    "normalized-length": {
+      "heldOut": 16,
+      "covered": 0,
+      "correct": 0,
+      "brier": 0.25,
+      "approvedProbes": 1,
+      "instruments": [
+        "limit"
+      ]
+    },
+    "utf16-text": {
+      "heldOut": 16,
+      "covered": 16,
+      "correct": 16,
+      "brier": 0.005402660114468563,
+      "approvedProbes": 3,
+      "instruments": [
+        "limit"
+      ]
+    },
+    "utf16-length": {
+      "heldOut": 16,
+      "covered": 0,
+      "correct": 0,
+      "brier": 0.25,
+      "approvedProbes": 1,
+      "instruments": [
+        "limit"
+      ]
+    },
+    "codepoint-text": {
+      "heldOut": 16,
+      "covered": 16,
+      "correct": 16,
+      "brier": 0.005402660114468563,
+      "approvedProbes": 3,
+      "instruments": [
+        "limit"
+      ]
+    },
+    "codepoint-length": {
+      "heldOut": 16,
+      "covered": 16,
+      "correct": 16,
+      "brier": 0.005402660114468563,
+      "approvedProbes": 1,
+      "instruments": [
+        "limit"
+      ]
+    }
+  },
+  "balancedBrierGain": 0.1834480049141486,
+  "withdrawalRestored": true,
+  "restartReplayed": 128,
+  "ledgerAudit": {
+    "codepoint-length": 8,
+    "codepoint-text": 10,
+    "normalized-length": 8,
+    "normalized-text": 10,
+    "utf16-length": 8,
+    "utf16-text": 10,
+    "utf8-length": 8,
+    "utf8-text": 10
+  },
+  "approvedCustomerCases": 0,
+  "independentlyConfirmedPairs": {
+    "codepoint": 8,
+    "utf8": 8,
+    "utf16": 8,
+    "normalized": 8
+  },
+  "changedInterventionCoordinatesPerPair": 1,
+  "contrastingLengthRepresentationsPerPair": 1,
+  "rawResultSha256": "c5f80c754f42aa57dc25daac6b7c85b353efba018f3db4c4201ca126ea2876a6",
+  "runtime": {
+    "host": "GB10",
+    "architecture": "linux/arm64",
+    "uid": 10001,
+    "codeCommit": "acf4cde8e6bcac262c8a6235bd9c91f28687a1e9",
+    "baseImage": "sha256:a58133b6b3bbbd541e5f312061345291830899f515b7046fcc385ffce3e539f8",
+    "image": "sha256:018721c2b245c8af3c04cd35a56bb8a53b750247ae84c2a952c9096981d48f84",
+    "sqlite": "3.51.3",
+    "journalMode": "WAL",
+    "unicodeData": "15.0.0",
+    "network": "loopback only",
+    "readOnlyRoot": true
+  }
+}
