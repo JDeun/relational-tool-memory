@@ -1,6 +1,6 @@
 import argparse
 from collections import defaultdict
-from functools import lru_cache
+from functools import lru_cache, partial
 from itertools import product
 import json
 from pathlib import Path
@@ -21,9 +21,9 @@ from learned_relation_proposals import consistent_hypotheses, table
 CONDITIONS = ("clean", "independent", "replay", "shared")
 
 
-def episodes():
+def episodes(run_id):
     for (tool, (op, _, _)), seed in product(TOOLS.items(), range(8)):
-        rng = Random(f"rtm/199/layout/{tool}/{seed}")
+        rng = Random(f"rtm/{run_id}/layout/{tool}/{seed}")
         observed, truths, (anchor, *_) = table(7, 3, op, rng, lambda *_: 0)
         points = sorted({bits for bits, _ in observed})
         actual = truths[0]
@@ -35,7 +35,7 @@ def episodes():
 
         labels = [(bits, read(bits, f"held-{i}")) for i, bits in enumerate(BITS)]
         for condition in CONDITIONS:
-            noise_rng = Random(f"rtm/199/record/{tool}/{seed}/{condition}")
+            noise_rng = Random(f"rtm/{run_id}/record/{tool}/{seed}/{condition}")
             replay_at = noise_rng.choice(points)
             observations = []
             for i, bits in enumerate(points):
@@ -50,7 +50,7 @@ def episodes():
             yield tool, condition, seed, actual, allowed, observations, labels, read
 
     for seed in range(8):
-        fields = Random(f"rtm/199/outside/{seed}").sample(range(7), 3)
+        fields = Random(f"rtm/{run_id}/outside/{seed}").sample(range(7), 3)
 
         def read(bits, _marker):
             return invalid_utf8(b" ".join(b"\xff" if bits[i] else b"ok" for i in fields))
@@ -93,11 +93,11 @@ def summarize(rows):
             "calls": sum(row["interventions"] for row in rows), "brier": mean(row["brier"] for row in rows)}
 
 
-def run(runtime, candidate=None):
+def run(runtime, run_id, candidate=None):
     learned = proposal()
     forecast = lru_cache(maxsize=None)(runtime.forecast)
     traces = []
-    for tool, condition, seed, actual, allowed, observations, labels, read in episodes():
+    for tool, condition, seed, actual, allowed, observations, labels, read in episodes(run_id):
         arms = {"baseline": ([(bits, outcome) for bits, _, outcome in observations], learned, forecast),
                 "deliveryMajority": (per_delivery(observations), learned, forecast)}
         if candidate:
@@ -129,18 +129,23 @@ def main():
     parser = argparse.ArgumentParser(description="Run the preregistered evidence replay evaluation.")
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--candidate", action="store_true")
+    parser.add_argument("--run", type=int, choices=(199, 200), default=199)
+    parser.add_argument("--require-four", action="store_true")
     args = parser.parse_args()
+    if args.require_four and (not args.candidate or args.run != 200):
+        parser.error("The four-vote comparison is registered only for candidate run 200.")
     candidate = None
     if args.candidate:
         from rtm_evidence_quorum import independent_majority
 
-        candidate = independent_majority
+        candidate = partial(independent_majority, minimum_agreement=4) if args.require_four else independent_majority
     signal.alarm(300)
     start = monotonic()
     with torch.inference_mode():
         runtime = QwenRuntime(args.checkpoint)
-        scores = run(runtime, candidate)
-    print(json.dumps({"run": 199, "model": runtime.identity, "weightsDigest": result(183)["weightsDigest"],
+        scores = run(runtime, args.run, candidate)
+    print(json.dumps({"run": args.run, "minimumAgreement": 4 if args.require_four else None,
+                      "model": runtime.identity, "weightsDigest": result(183)["weightsDigest"],
                       "torch": torch.__version__, "seconds": monotonic() - start, **scores}, indent=2))
 
 
