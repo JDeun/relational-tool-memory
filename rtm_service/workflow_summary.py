@@ -5,7 +5,7 @@ from datetime import date, time
 from hashlib import sha256
 import json
 import re
-from unicodedata import category
+from unicodedata import category, name as character_name
 
 from rtm_model.tool_schema import argument_at
 
@@ -21,6 +21,7 @@ CLOCK = re.compile(r"[0-9]{2}:[0-9]{2}")
 CLAUSE_BREAK = re.compile(r"[.!?。！？;；\n]")
 ASCII_DIGITS = re.compile(r"[0-9]+")
 ENUM_TOKEN = re.compile(r"[a-z][a-z0-9_-]{0,31}")
+ENUM_BOUNDARY_SCRIPTS = {"ja": ("HIRAGANA ", "KATAKANA ", "CJK UNIFIED IDEOGRAPH"), "ko": ("HANGUL ",)}
 DECIMAL_MARKS = ".．٫"
 NUMBER_SEPARATORS = DECIMAL_MARKS + ",，٬"
 NUMBER_SPACES = " \u00a0\u2009\u202f"
@@ -153,6 +154,15 @@ def owned_integer(text, record):
                if len(number[0]) <= 16 and (number[0] == "0" or not number[0].startswith("0"))
                and not continues_number(text, number.start()-1, -1) and not continues_number(text, number.end(), 1)]
     return owned_literal(text, record, numbers)
+
+
+def continues_enum(text, index, language):
+    if not 0 <= index < len(text):
+        return False
+    character = text[index]
+    if character.isnumeric() or category(character) in ("Cf", "Mn", "Mc", "Me", "Pc", "Pd"):
+        return True
+    return character.isalpha() and not character_name(character, "").startswith(ENUM_BOUNDARY_SCRIPTS.get(language, ()))
 
 
 def owned_literal(text, record, candidates):
@@ -370,9 +380,12 @@ class WorkflowRequest:
             if binding["type"] == "integer":
                 argument = self._integer_at(record, turn)
             else:
+                text = self.original[turn]
                 tokens = "|".join(re.escape(value) for value in binding["values"])
-                candidates = list(re.finditer(rf"(?<![A-Za-z0-9_-])(?:{tokens})(?![A-Za-z0-9_-])", self.original[turn]))
-                value = owned_literal(self.original[turn], record, candidates)
+                candidates = [match for match in re.finditer(rf"(?:{tokens})(?![A-Za-z0-9_-])", text)
+                              if not continues_enum(text, match.start() - 1, self.language)
+                              and not continues_enum(text, match.end(), self.language)]
+                value = owned_literal(text, record, candidates)
                 argument = {"value": value, "turn": turn} if value and self._cited_literal(record, turn, value) else None
             if argument is None:
                 return None
