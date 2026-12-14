@@ -175,3 +175,7 @@ python research/evaluations/rtm_field_readiness.py \
 ```
 
 평가기는 사례별 정보 없이 집계와 입력 해시를 반환합니다. 가명 ID라도 실제 운영 자료와 개별 추적은 승인된 환경에 보관합니다. 고객 출처는 운영자가 확인하며, 지표만으로 출처를 증명할 수 없습니다. 정상 시험 자료가 모든 수치를 통과해도 고객 자료 적격 판정은 내리지 않습니다. [검증 254](../research/results/rtm-autoresearch-254.json)
+
+운영 기간 중 일시적인 열화를 따로 검출하려면 채점 정책에 `window_gate`를 추가합니다. UTC `start`, `window_seconds`, `windows`, `minimum_labels`, `maximum_brier_regression`을 평가 전에 고정합니다. 각 구간은 예측 시각부터 계산합니다. 실제 결과가 뒤늦게 도착해도 해당 예측의 구간에서 채점합니다. 모든 구간에서 최소 유효 결과 수와 지연·오류·보류·결과 확인율 기준을 지키고, 기준선 대비 Brier 열화가 구간별 한도를 넘지 않아야 합니다. 등록 기간 밖에 예측이 포함된 입력은 거부합니다.
+
+통제 자료 144건에서 정상 3개 구간을 통과했습니다. 전체 집계에서는 기준을 통과한 중간 공백, 한 구간의 표본 부족, 국소 지연·오류·예측 열화는 시간 구간 기준으로 각각 걸러냈습니다. [시간 구간 사전 등록](../research-history/field-window-autoresearch.md) · [평가 269](../research/results/rtm-autoresearch-269.json)
