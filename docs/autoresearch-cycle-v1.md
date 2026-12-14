@@ -2566,6 +2566,9 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 | [255](../research/results/rtm-autoresearch-255.json) | 실제 공개 문항 네 언어에서 89/96을 맞혔다. 첫 호출은 모델 준비 중 만료됐고, 대화 장애 검증 안에서 서비스 재시작이 시험 준비 제한을 넘겼다. | 종단 간 시험 미완료 |
 | [256](../research/results/rtm-autoresearch-256.json) | 대화 모델 준비 50.41초, 준비 후 공개 QA 89/96 및 p95 5.15초였다. 제품과 직접 호출은 16/16개에서 선택 답이 같았다. 실제 SQLite 근거를 연결한 네 언어 응답 8/8개가 맞았고, 실행 중 대화 모델이 차단돼도 RTM 예측과 원장은 유지됐다. | 단일 호스트 선택형 대화 경로 채택 |
 | [257](../research/results/rtm-autoresearch-257.json) | 두 턴의 사실 보존과 정정을 12건에 평가했다. 영어·스페인어·일본어는 각각 3/3, 한국어는 1/3이었다. 한국어 첫 답에서 장소값 하나가 누락됐고, 다른 답에서는 두 번째 턴에서 이전 담당팀이 남았다. | 언어별 기준 미달 |
+| [258](../research/results/rtm-autoresearch-258.json) | 새 대화 12건에서 짧은 사실 보존 지시를 추가하자 9/12에서 10/12로 올랐다. 한국어는 0/3에서 1/3으로, 이전 두 오류의 재시험에서는 한 건을 해결했다. | 한국어 기준 미달. 공개 독해·도구 회귀는 시작하지 않음 |
+
+258에서 실행한 후보의 제품 소스 커밋을 결과에 남겼다. 현재 [재현 스크립트](../research/evaluations/rtm_conversation_policy.py)는 같은 요청을 만들기 위해 후보 지시를 평가용 릴레이에서만 추가한다.
 
 ## 현장 평가를 위한 예측·결과 결합
 

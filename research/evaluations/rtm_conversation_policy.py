@@ -16,7 +16,6 @@ from rtm_grounded_conversations import (
 )
 from rtm_model.tool_schema import ToolSchema
 from rtm_schema_release import serve
-from rtm_service.chat import CONVERSATION_POLICY
 from structured_causal_discovery import DIGEST, MODEL, check_model
 
 
@@ -42,7 +41,14 @@ HELD_OUT = {
         ("점검", "RTM-KI79", "10:26", "11:52", "2028-01-07", "북쪽 계단실"),
     ),
 }
-POLICY_MESSAGE = {"role": "system", "content": CONVERSATION_POLICY}
+POLICY_MESSAGE = {
+    "role": "system",
+    "content": (
+        "Answer in the requested language and format. Preserve exact user-supplied names, identifiers and values "
+        "when they are part of the requested answer. When the user corrects a fact, use their latest value as current. "
+        "For a requested rewrite, write the full revised answer, keeping other relevant facts and omitting superseded values."
+    ),
+}
 
 
 def paired_trial(reader, control):
@@ -83,9 +89,8 @@ def main():
 
     def transform(request):
         messages = request["messages"]
-        if control.is_set() and messages:
-            assert messages[0] == POLICY_MESSAGE
-            request["messages"] = messages[1:]
+        if not control.is_set() and messages and messages[0]["role"] == "user":
+            request["messages"] = [POLICY_MESSAGE, *messages]
         return request
 
     with TemporaryDirectory(prefix="rtm-conversation-policy-") as temp, backend_relay(transform=transform) as (port, offline):
