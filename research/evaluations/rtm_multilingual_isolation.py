@@ -60,7 +60,7 @@ QUESTIONS = {
 }
 
 
-def greedy(forward, batch):
+def greedy(forward, batch, eos_tokens):
     ids, mask = batch.input_ids, batch.attention_mask
     start = ids.shape[1]
     with torch.inference_mode():
@@ -69,23 +69,29 @@ def greedy(forward, batch):
             token = logits[:, -1].argmax(dim=-1, keepdim=True)
             ids = torch.cat((ids, token), dim=1)
             mask = torch.cat((mask, torch.ones_like(token)), dim=1)
-    return ids[:, start:].tolist()
+    completions = []
+    for row in ids[:, start:].tolist():
+        stop = next((i for i, token in enumerate(row) if token in eos_tokens), len(row))
+        completions.append(row[:stop])
+    return completions
 
 
 def evaluate(model):
     world = World("commercial-multilingual-242", 0)
+    eos = model.backbone.generation_config.eos_token_id
+    eos_tokens = set(eos if isinstance(eos, list) else (eos,))
     for record in world.observations:
         model.observe(record)
     related = [descriptor(kind, bit, bit, 1) for kind in range(4) for bit in (0, 1)]
     results = {}
     for language, examples in QUESTIONS.items():
         batch = encode(model.tokenizer, [prompt for prompt, _ in examples])
-        original = greedy(model.backbone, batch)
+        original = greedy(model.backbone, batch, eos_tokens)
         assert all(value is not None for value in model.predict(related))
         rank = model.rank_instruments("Predict when a tool rejects a request with too many files.",
                                       ["Read the current maximum accepted file count.", "Read the color of the report cover."])
         assert sorted(rank) == [0, 1]
-        compared = greedy(model, batch)
+        compared = greedy(model, batch, eos_tokens)
         answers = model.tokenizer.batch_decode(compared, skip_special_tokens=True)
         records = []
         for plain, attached, decoded, (_, truth) in zip(original, compared, answers, examples, strict=True):
