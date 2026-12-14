@@ -24,6 +24,19 @@ def valid_calibration(scores):
             and 0 <= scores[0] < 0.5 < scores[1] <= 1)
 
 
+def schema_cache_key(model, weights, kind, *inputs):
+    identity = {"model": model, "weights": weights, "readout": sha256(Path(__file__).read_bytes()).hexdigest(),
+                "platform": [platform.system(), platform.machine(), platform.python_version()],
+                "torch": [torch.__version__, torch.get_num_threads(), torch.backends.cpu.get_cpu_capability()],
+                "transformers": transformers.__version__, "prompt": QUESTIONS[0]}
+    return sha256(canonical([kind, identity, *inputs]).encode()).hexdigest()
+
+
+def complete_ranking(value, size):
+    return (isinstance(value, list) and len(value) == size and all(type(index) is int for index in value)
+            and sorted(value) == list(range(size)))
+
+
 class PersistentRTM(nn.Module):
     """A frozen Qwen backbone with an owned, revisable neural memory."""
 
@@ -139,12 +152,7 @@ class PersistentRTM(nn.Module):
             return self._schema_scores
 
     def prepare_schema_outcomes(self, ledger):
-        identity = {"model": self._schema_calibration_identity, "weights": self.weights_digest,
-                    "readout": sha256(Path(__file__).read_bytes()).hexdigest(),
-                    "platform": [platform.system(), platform.machine(), platform.python_version()],
-                    "torch": [torch.__version__, torch.get_num_threads(), torch.backends.cpu.get_cpu_capability()],
-                    "transformers": transformers.__version__, "prompt": QUESTIONS[0]}
-        key = sha256(canonical(["rtm/neutral-schema-calibration/1", identity]).encode()).hexdigest()
+        key = schema_cache_key(self._schema_calibration_identity, self.weights_digest, "rtm/neutral-schema-calibration/1")
         with self._lock:
             scores = ledger.read_calibration(key)
             if valid_calibration(scores):
@@ -155,3 +163,15 @@ class PersistentRTM(nn.Module):
                 raise RuntimeError("Schema neutral calibration did not separate the two outcomes.")
             ledger.save_calibration(key, scores)
             return "computed"
+
+    def prepare_instrument_ranking(self, ledger, purpose, descriptions):
+        key = schema_cache_key(self._schema_calibration_identity, self.weights_digest,
+                               "rtm/instrument-ranking/1", purpose, descriptions)
+        with self._lock:
+            ranks = ledger.read_calibration(key)
+            if not complete_ranking(ranks, len(descriptions)):
+                ranks = self.rank_instruments(purpose, descriptions)
+                if not complete_ranking(ranks, len(descriptions)):
+                    raise RuntimeError("Instrument ranking did not return the registered candidates.")
+                ledger.save_calibration(key, ranks)
+            return ranks

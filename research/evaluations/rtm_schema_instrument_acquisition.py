@@ -208,7 +208,10 @@ def evaluate(service, audit, cases, tool):
     with service() as (read, write, _kill):
         status, denied = write.request("POST", f"{API}/{guard}/events", stale_receipt)
         assert status == 409 and denied["error"] == "stale_measurement"
+        started = monotonic()
         previous_plan = measurement(write, guard, 2)
+        measurement_replay = monotonic() - started
+        assert previous_plan["instrument"] == stale["instrument"]
         extra = event(SCHEMA, "new-evidence", 2, "observe", point=0, rejected=execute(tool, cases[guard], guard, 0))
         assert append(write, guard, extra)["revision"] == 3
         status, denied = write.request("POST", f"{API}/{guard}/events", {**stale_receipt, "expected_revision": 3,
@@ -218,7 +221,7 @@ def evaluate(service, audit, cases, tool):
             assert [forecast(read, scope, row, {name: values[i]}) for i, row in enumerate(cases[scope]["rows"])] == predictions
             assert append(write, scope, receipt, expected=200) == {"revision": 3, "replayed": True}
     assert audit() == {guard: 3, **{scope: record[-1] for scope, record in checked.items()}}
-    return trials
+    return trials, measurement_replay
 
 
 def native_trials(common, directory, cases, tool, viewer, executor):
@@ -265,11 +268,11 @@ def linux_trials(image, checkpoint, manifest, cases, tool, viewer, executor):
                                      "--schema-manifest", VOLUME + "/manifest",
                                      "--memory-weights", "/app/research/models/rtm-persistent-sparse.safetensors"))
 
-        trials = evaluate(service, audit, cases, tool)
+        trials, measurement_replay = evaluate(service, audit, cases, tool)
     metadata = json.loads(docker("image", "inspect", image))[0]
     assert (metadata["Os"], metadata["Architecture"]) == ("linux", "arm64")
     return trials, {"image": metadata["Id"], "startupSeconds": ready[0], "recoverySeconds": ready[1],
-                    "checkpointBytes": size, "stagingSeconds": staging}
+                    "checkpointBytes": size, "stagingSeconds": staging, "reissuedMeasurementSeconds": measurement_replay}
 
 
 def main():
@@ -277,9 +280,12 @@ def main():
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path)
     parser.add_argument("--image", help="Run the same trial against this Linux ARM64 image.")
+    parser.add_argument("--require-ranking-reuse", action="store_true", help="Require a reissued plan within five seconds.")
     args = parser.parse_args()
     if bool(args.weights) == bool(args.image):
         parser.error("Specify --weights for the native CLI or --image for the Linux container.")
+    if args.require_ranking_reuse and not args.image:
+        parser.error("Ranking reuse is scored in the Linux deployment trial.")
     signal.alarm(900 if args.image else 360)
     started = monotonic()
     cases = dict(fixture(number) for number in range(8))
@@ -310,13 +316,16 @@ def main():
             trials, report = linux_trials(args.image, args.checkpoint, declarations, cases, tool, viewer, executor)
         else:
             common = ("--checkpoint", str(args.checkpoint), "--memory-weights", str(args.weights), "--schema-manifest", str(manifest))
-            trials = native_trials(common, directory, cases, tool, viewer, executor)
+            trials, _ = native_trials(common, directory, cases, tool, viewer, executor)
     heldout = sum(row["withheld"] for row in trials)
     brier = sum(row["brier"] * row["withheld"] for row in trials) / heldout
     relevant = sum(row["selectedRelevant"] for row in trials)
     probed = sum(row["interventions"] > 0 for row in trials)
     passed = relevant >= 7 and probed >= 7 and brier <= 0.08 and 0.25 - brier >= 0.12
-    print(json.dumps({"run": 241 if args.image else 240, "seconds": monotonic() - started,
+    if args.require_ranking_reuse:
+        passed = passed and report["reissuedMeasurementSeconds"] <= 5
+    run_id = 243 if args.require_ranking_reuse else 241 if args.image else 240
+    print(json.dumps({"run": run_id, "seconds": monotonic() - started,
                       "decision": "keep" if passed else "discard", **report,
                       "relevantSelections": relevant, "fixedFirstSelections": sum(row["fixedFirstRelevant"] for row in trials),
                       "scopesWithRealInterventions": probed, "withheldCalls": heldout,

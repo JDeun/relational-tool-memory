@@ -20,12 +20,13 @@ class FakeReader(nn.Module):
     def decode_schema_outcomes(self):
         return 0.1, 0.9
 
-    def rank_instruments(self, purpose, descriptions):
+    def prepare_instrument_ranking(self, ledger, purpose, descriptions):
         return sorted(range(len(descriptions)), key=lambda index: descriptions[index] != "limit")
 
 
 class CalibrationReader:
     prepare_schema_outcomes = PersistentRTM.prepare_schema_outcomes
+    prepare_instrument_ranking = PersistentRTM.prepare_instrument_ranking
 
     def __init__(self, identity):
         self._schema_calibration_identity = identity
@@ -37,6 +38,10 @@ class CalibrationReader:
     def decode_schema_outcomes(self):
         self.calls += 1
         return 0.1, 0.9
+
+    def rank_instruments(self, purpose, descriptions):
+        self.calls += 1
+        return list(reversed(range(len(descriptions))))
 
 
 class DurableSchemas(TestCase):
@@ -169,3 +174,23 @@ class DurableSchemas(TestCase):
         self.assertEqual(restart.append("one", self.event("withdraw", 3, "unmeasure", instrument="b")), (4, True))
         self.assertEqual(restart.forecast("one", grid[0]), (4, None))
         self.assertEqual(restart.audit(), {"one": 4, "two": 2})
+
+    def test_cached_instrument_ranking_binds_model_purpose_and_ordered_descriptions(self):
+        ledger = Ledger(self.path)
+        descriptions = ("exterior color", "allowed size")
+        reader = CalibrationReader("fixture")
+        self.assertEqual(reader.prepare_instrument_ranking(ledger, "purpose", descriptions), [1, 0])
+        self.assertEqual(reader.calls, 1)
+        reopened = CalibrationReader("fixture")
+        self.assertEqual(reopened.prepare_instrument_ranking(Ledger(self.path), "purpose", descriptions), [1, 0])
+        self.assertEqual(reopened.calls, 0)
+        reopened.prepare_instrument_ranking(ledger, "new purpose", descriptions)
+        reopened.prepare_instrument_ranking(ledger, "purpose", descriptions[::-1])
+        self.assertEqual(reopened.calls, 2)
+        changed = CalibrationReader("new model")
+        changed.prepare_instrument_ranking(ledger, "purpose", descriptions)
+        self.assertEqual(changed.calls, 1)
+        with ledger.connect(write=True) as db:
+            db.execute("UPDATE schema_calibrations SET digest='malformed'")
+        reopened.prepare_instrument_ranking(ledger, "purpose", descriptions)
+        self.assertEqual(reopened.calls, 3)

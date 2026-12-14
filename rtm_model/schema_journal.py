@@ -96,8 +96,8 @@ class SchemaJournal:
         candidates = memory.measurement_candidates()
         plan = None
         if candidates:
-            names, descriptions = zip(*candidates, strict=True)
-            choice = memory.reader.rank_instruments(memory.instrumentation["purpose"], descriptions)[0]
+            names, descriptions = zip(*sorted(candidates, key=lambda item: item[1]), strict=True)
+            choice = memory.reader.prepare_instrument_ranking(self.ledger, memory.instrumentation["purpose"], descriptions)[0]
             instrument = names[choice]
             state = memory.snapshot()
             plan = {"instrument": instrument, "point_count": memory.point_count, "schema_sha256": state["schema_sha256"],
