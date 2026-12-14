@@ -97,7 +97,7 @@ def accepted_plan(raw, record_types, explicitly_requested):
     return tuple(plan)
 
 
-async def resolve(model, language, messages, record_types):
+async def resolve(model, language, messages, record_types, evidence_reader=complete_scoped):
     assert set(record_types) == set(IDENTIFIERS.findall(messages[0]["content"]))
     request = messages[-1]["content"]
     types = {name: {field: meaning for field, (_, meaning) in SCHEMAS[name].items()}
@@ -108,7 +108,7 @@ async def resolve(model, language, messages, record_types):
     response = await model._complete(prompt, 128, schema=plan_schema(record_types))
     planning_seconds = perf_counter()-started
     plan = accepted_plan(response["content"], record_types, set(IDENTIFIERS.findall(request)))
-    result = await complete_scoped(model, language, messages, plan) if plan else {"verified": None}
+    result = await evidence_reader(model, language, messages, plan) if plan else {"verified": None}
     seconds = perf_counter()-started
     values = result["verified"]
     if values is not None and any(not valid_value(value, SCHEMAS[record_types[record]][field][0])
@@ -118,9 +118,9 @@ async def resolve(model, language, messages, record_types):
             "evidence": result, "verified": values}
 
 
-async def trial(model, language, ambiguous, sample, plan, record_types):
+async def trial(model, language, ambiguous, sample, plan, record_types, evidence_reader=complete_scoped):
     name, payload, required, forbidden = sample
-    result = await resolve(model, language, payload["messages"], record_types)
+    result = await resolve(model, language, payload["messages"], record_types, evidence_reader)
     expected = truth(required, plan)
     values = result["verified"]
     leaked = [item for item in forbidden if any(normalized(item) in normalized(value)
