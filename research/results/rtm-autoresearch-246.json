@@ -1,0 +1,109 @@
+{
+  "run": 246,
+  "seconds": 36.27669591642916,
+  "decision": "keep",
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "ollama": "0.40.15",
+  "fixtureSha256": "bca6bfc317a2b638475bf504461df8ed56a3bbcca251948d5c54b1c58a2b18ff",
+  "correct": 13,
+  "total": 16,
+  "byLanguage": {
+    "ko": 3,
+    "en": 3,
+    "es": 3,
+    "ja": 4
+  },
+  "results": {
+    "ko": [
+      {
+        "expected": 214,
+        "decoded": "답: 214",
+        "correct": true
+      },
+      {
+        "expected": 589,
+        "decoded": "589",
+        "correct": true
+      },
+      {
+        "expected": 150,
+        "decoded": "답: 126",
+        "correct": false
+      },
+      {
+        "expected": 673,
+        "decoded": "673",
+        "correct": true
+      }
+    ],
+    "en": [
+      {
+        "expected": 241,
+        "decoded": "241",
+        "correct": true
+      },
+      {
+        "expected": 287,
+        "decoded": "287",
+        "correct": true
+      },
+      {
+        "expected": 160,
+        "decoded": "To find the total number of screws remaining, follow these steps:\n\n1.",
+        "correct": false
+      },
+      {
+        "expected": 726,
+        "decoded": "726",
+        "correct": true
+      }
+    ],
+    "es": [
+      {
+        "expected": 374,
+        "decoded": "374",
+        "correct": true
+      },
+      {
+        "expected": 647,
+        "decoded": "647",
+        "correct": true
+      },
+      {
+        "expected": 160,
+        "decoded": "Para resolver el problema, seguimos estos pasos:\n\n1.  **Piezas",
+        "correct": false
+      },
+      {
+        "expected": 267,
+        "decoded": "Respuesta: 267",
+        "correct": true
+      }
+    ],
+    "ja": [
+      {
+        "expected": 564,
+        "decoded": "564",
+        "correct": true
+      },
+      {
+        "expected": 275,
+        "decoded": "答え: 275",
+        "correct": true
+      },
+      {
+        "expected": 150,
+        "decoded": "答え: 150",
+        "correct": true
+      },
+      {
+        "expected": 493,
+        "decoded": "答え: 493",
+        "correct": true
+      }
+    ]
+  },
+  "source": "aafc4984e7f1e4a4cded1025e4f1fd66898f0147",
+  "device": "darwin-arm64"
+}

@@ -2547,3 +2547,6 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 | [241](../research/results/rtm-autoresearch-241.json) | Linux 재기동 후 최초 계측 선택이 45초를 초과했다. | 탈락 |
 | [242](../research/results/rtm-autoresearch-242.json) | 전체 입력을 매 토큰 다시 계산하는 다국어 시험이 420초 예산에 도달했다. | 품질 판정 미완료 |
 | [243](../research/results/rtm-autoresearch-243.json) | Linux에서 8개 범위와 136개 보류 결과를 재현했다. 63.52초에 재기동했으며 동일 계측 목록의 새 계획 발급은 12.72ms였다. 승인된 근거와 예측의 복원과 별도 감사를 확인했다. | 채택 |
+| [244](../research/results/rtm-autoresearch-244.json) | 캐시를 이용한 다국어 재시험도 420초 상한에 도달했다. 완료된 한국어는 3/4, 영어는 1/4였다. | 영어 품질 기준 미달, 전체 격리 판정 미완료 |
+| [245](../research/results/rtm-autoresearch-245.json) | SQLite 12개 범위에서 같은 길이의 문자열 열거 조건을 대상으로 48회 개입했다. 보류 216건 중 163건을 예측했고 Brier 0.25 → 0.06576이었다. | 채택 |
+| [246](../research/results/rtm-autoresearch-246.json) | 지시 학습 Gemma의 독립 대화 후보는 같은 16문항에서 13개를 맞혔다. 한국어·영어·스페인어는 3/4, 일본어는 4/4였다. | 제한된 모델 비교 통과 |
