@@ -27,6 +27,8 @@ OpenAPI 3.1의 `application/json` 요청 본문이나 MCP 도구의 `inputSchema
 
 `schema_app`에 도구 스키마와 활성 `SchemaRTM`을 등록하면 인증된 `POST /v2/schema-memories/{scope}/forecast`로 실행 전 예측을 받습니다. 서비스는 지정한 도구 스키마에 맞는 JSON 입력만 평가합니다. 외부 효과가 있는 실제 호출과 증거 수정은 등록된 실행기의 책임입니다. 이 경로는 Python ASGI 앱으로 사용하며 기존 1.0 CLI의 서비스 경로는 기존 운영 문서를 따릅니다. [HTTP 구현](../rtm_model/schema_http.py) · [서비스 1.0](rtm-service.md)
 
+스키마 서비스는 테스트 실행기에만 쓰기 권한을 주고 영속 원장을 사용하는 CLI 구성으로도 실행할 수 있습니다. [배포와 복구](commercial-readiness.md)
+
 ```python
 from rtm_model.qwen import PersistentRTM
 from rtm_model.schema_http import schema_app

@@ -1,0 +1,13 @@
+{
+  "run": 227,
+  "source": "cab582137eb9bd56671ebdd6fdeefcdf8c87a3ba",
+  "device": "linux-arm64",
+  "decision": "discard",
+  "setupCompleted": true,
+  "phase": "unpaced mixed traffic over one new TCP connection per HTTP request",
+  "failure": "RemoteDisconnected while transmitting a correction",
+  "hostObservedOomKill": false,
+  "soakCompleted": false,
+  "lockAndReferenceRecoveryMeasured": false,
+  "containerImage": "sha256:a61dea3f1237bfb01f62637dfab6a1d09fbfa079937b896ff12934b9f8cffdcd"
+}

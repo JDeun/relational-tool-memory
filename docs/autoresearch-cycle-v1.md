@@ -2520,3 +2520,13 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 | [224](../research/results/rtm-autoresearch-224.json) | 두 범위가 Qwen 순전파 한 번을 공유했다. HTTP 준비 4.12초, 준비 직후 첫 응답 5.52ms와 1.36ms. | 채택 |
 
 [설계와 재현](schema-discovery.md)과 [223 운영 기록의 출처](../research/results/rtm-autoresearch-223-evidence.json)를 남겼다. 218–222와 224는 승인된 실험 환경의 결과다. 223은 실험 194 이후의 공개 GitHub 작업 기록을 독립 시간 구간으로 재생했으며, 외부 고객 트래픽은 확보하지 못했다.
+
+## 배포 후보와 실제 CI 표본 확대
+
+| 실행 | 결과 | 판정 |
+| --- | --- | --- |
+| [225](../research/results/rtm-autoresearch-225.json) | 고정 정책에 신규 작업 11건을 추가했다. 총 17개 작업, 12개 커밋에서 RTM MAE 33.25초, 직접 계산 33.26초, 최근 평균 88.79초였다. 커밋을 균등 가중한 결과도 통과했다. | 채택 |
+| [226](../research/results/rtm-autoresearch-226.json) | 인증된 네이티브 CLI로 증거를 내구성 있게 기록했다. 부하 요청 480건, p95 8.47ms, 리비전 혼입 0건, 강제 종료·백업 복원 정확성을 확인했다. | 채택 |
+| [227](../research/results/rtm-autoresearch-227.json) | Linux에서 매번 새 TCP 연결을 열어 보내던 중 수정 요청의 연결이 끊겼고, 지속 부하 및 후속 복구의 한계는 측정하지 못했다. | 탈락 |
+| [228](../research/results/rtm-autoresearch-228.json) | TLS 1.3의 인증서와 호스트 검증, 권한·본문 상한, 호환되지 않는 선언의 기동 거부 및 승인 데이터 롤백을 확인했다. | 채택 |
+| [229](../research/results/rtm-autoresearch-229.json) | Linux ARM64의 읽기 전용 비루트 컨테이너에서 연결 재사용으로 65초간 3,506건을 처리했다. p99 15.88ms, 오류 0건, SQLite 잠금 해제 후 중복 없는 기록과 강제 종료 복구를 확인했다. | 채택 |

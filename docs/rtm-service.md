@@ -73,7 +73,9 @@ docker run -d --name rtm --read-only --tmpfs /tmp --cap-drop ALL --security-opt 
 
 ## 백업과 복구
 
-SQLite WAL 원장은 전체 동기화 모드에서 커밋한다. 실행 중에는 SQLite 백업 명령으로 일관된 복사본을 만든다. 백업은 새 파일에 작성되며 백업의 무결성 검사를 수행한다. 새 데이터 경로에서 감사를 통과한 복사본으로 서비스를 시작하면 기존 리비전을 복원한다. 백업과 운영 원장은 별개의 저장 위치에 둔다.
+SQLite 원장은 전체 동기화 모드에서 커밋한다. WAL 재설정 결함이 수정된 SQLite 버전에서는 WAL을 쓰며, 그 밖의 버전은 롤백 저널을 사용한다. 실행 중에는 SQLite 백업 명령으로 일관된 복사본을 만든다. 백업은 새 파일에 작성되며 백업의 무결성 검사를 수행한다. 새 데이터 경로에서 감사를 통과한 복사본으로 서비스를 시작하면 기존 리비전을 복원한다. 백업과 운영 원장은 별개의 저장 위치에 둔다. [SQLite 공식 수정 기록](https://sqlite.org/wal.html#the_wal_reset_bug)
+
+스키마 탐색 경로의 예측과 영속 증거 기록은 별도 선언과 원장 설정으로 실행한다. [스키마 서비스 구성과 복원](commercial-readiness.md)
 
 ```bash
 python -m rtm_service backup --db "$rtm_ledger" --output "$rtm_backup"

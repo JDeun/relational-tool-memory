@@ -1,0 +1,16 @@
+{
+  "run": 228,
+  "seconds": 53.81944949924946,
+  "decision": "keep",
+  "tlsProtocol": "TLSv1.3",
+  "certificateVerified": true,
+  "untrustedCertificateRejected": true,
+  "noAuthHttpStatus": 401,
+  "readTokenWriteHttpStatus": 401,
+  "oversizedHttpStatus": 413,
+  "incompatibleDeclarationRejected": true,
+  "originalRevisionAndForecastRestored": true,
+  "rollbackSeconds": 32.62593633309007,
+  "source": "3d368b6916cefad55b444e124f3b03711f3c61e1",
+  "device": "darwin-arm64-native-cli"
+}

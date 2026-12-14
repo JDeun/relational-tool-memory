@@ -23,6 +23,7 @@ RTM은 도구 경험에서 관계를 학습하는 LLM 어댑터입니다. 개별
 | 성과, 실패와 완료 범위 | [연구 성과와 문서 목록](docs/README.md) |
 | 학습 가능한 내부 쓰기와 기능 전이 | [모델 구조, 수식, 가중치 사용과 재현](docs/persistent-rtm.md) |
 | 관측에 없던 조건, API·MCP와 동시 요청 | [스키마 기반 가설 발견과 HTTP 예측](docs/schema-discovery.md) |
+| 실제 CI 표본, 내구성, 배포와 복원 | [배포 후보 및 운영 검증](docs/commercial-readiness.md) |
 | 관계 발견, 개입과 Qwen 내부 결합 | [자율 관계 기억 구조도](docs/autonomous-relation-memory.md#구조) · [관계 어댑터와 수학적 계약](docs/observed-relation-design.md) |
 | API, 컨테이너와 복구 | [RTM 서비스 1.0 운영 문서](docs/rtm-service.md) |
 | 최초 개념·설계·검증에서 현재까지 | [설계와 연구 기록의 읽는 순서](docs/README.md#설계와-연구-기록) |

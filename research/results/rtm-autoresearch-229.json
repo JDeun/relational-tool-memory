@@ -1,0 +1,31 @@
+{
+  "run": 229,
+  "seconds": 263.89674900099635,
+  "trafficSource": "controlled loopback traffic to Linux ARM64",
+  "decision": "keep",
+  "containerImage": "sha256:a61dea3f1237bfb01f62637dfab6a1d09fbfa079937b896ff12934b9f8cffdcd",
+  "startupSeconds": 89.9696472492069,
+  "recoverySeconds": 85.93938629329205,
+  "nonRootUser": 10001,
+  "readOnlyRoot": true,
+  "traffic": {
+    "requests": 3506,
+    "successful": 3506,
+    "elapsedSeconds": 65.06545249931514,
+    "errorRate": 0.0,
+    "p50Ms": 4.664603620767593,
+    "p95Ms": 8.969543501734734,
+    "p99Ms": 15.883998945355415,
+    "connectionErrors": 0,
+    "requestsPerSecond": 53.88420221986319,
+    "revisionMismatches": 0,
+    "observedRevisions": 16
+  },
+  "lockRetryExact": true,
+  "killRecoveryExact": true,
+  "lastAcknowledged": 21,
+  "source": "db0d7072ce05fb9e319d3f4b08f8f175f9207d86",
+  "device": "linux-arm64",
+  "imageAssembly": "offline test image based on the previously verified RTM runtime and hash-pinned new dependencies",
+  "baseImage": "sha256:84a095710a5c83655d1c19ec8aee2f0024346f25d340782dbe190982af36bce7"
+}

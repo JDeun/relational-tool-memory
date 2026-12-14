@@ -116,3 +116,8 @@ Pilot 009/010의 Node 22 CI를 각각 21/22 verification steps success로 확인
 | D-054 | 승인된 입력·계측에서 수치 비교를 유도하고 실제 개입을 통해 후보를 줄인다. 두 단일 비교의 결합으로 조건부 정책을 지원한다. | [발견 218](../research/results/rtm-autoresearch-218.json) · [결합 222](../research/results/rtm-autoresearch-222.json) |
 | D-055 | 새 스키마의 합의 텐서를 기존 학습 Qwen으로 읽고, 인증된 HTTP 진입점은 모델의 두 이진 판독을 준비 중 함께 계산한다. | [스키마 구조](../docs/schema-discovery.md) · [운영 모형 221](../research/results/rtm-autoresearch-221.json) · [초기 계산 224](../research/results/rtm-autoresearch-224.json) |
 | D-056 | 현재 공개 운영 구간의 1.0 시간 예측은 표본 기준 미달로 판정한다. 외부 고객 부하에는 검증 범위를 확대하지 않는다. | [새 CI 재생 223](../research/results/rtm-autoresearch-223.json) |
+
+| ID | 결정 | 근거 |
+| --- | --- | --- |
+| D-057 | 동결한 운영 정책의 평가 표본을 공개 CI 작업 17건과 고유 커밋 12개로 확대하고 커밋별 균등 가중을 함께 적용한다. | [225의 평가와 원시 기록](../research/results/rtm-autoresearch-225.json) |
+| D-058 | 읽기와 실행기 토큰을 나누고 SQLite 커밋 이전에 증거 성공 응답을 발행하지 않는다. WAL 결함 수정이 확인되는 버전을 제외한 런타임의 원장은 롤백 저널을 사용한다. | [운영 계약](../docs/commercial-readiness.md) · [복구 226](../research/results/rtm-autoresearch-226.json) · [HTTPS 228](../research/results/rtm-autoresearch-228.json) |

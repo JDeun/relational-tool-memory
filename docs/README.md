@@ -59,6 +59,7 @@ Brier는 이진 확률과 실제 결과의 제곱 오차 평균이며 낮을수�
 
 - [학습 가능한 내부 관계 기억](persistent-rtm.md)에는 모델 구조도, 쓰기와 정정 수식, 학습 가중치 사용과 재현 절차가 있습니다.
 - [새 스키마와 조건 발견](schema-discovery.md)에는 승인된 개입, 두 비교의 결합, HTTP·MCP, 인증 및 운영 평가가 있습니다.
+- [배포 후보와 운영 검증](commercial-readiness.md)에는 실제 CI 표본 확대, 실행기 권한 분리, 영속 저널, TLS, 부하, 복구 방법이 있습니다.
 - [자율 관계 기억](autonomous-relation-memory.md)에서 후보 학습, 추가 계측, 개입, 정정의 전체 흐름을 확인할 수 있습니다.
 - [관측 결합 설계](observed-relation-design.md)에는 모델 내부 어댑터의 수식, 데이터 흐름, 주소 지정, 정정과 캐시의 계약이 있습니다. [학습한 주소 지정 어댑터](../research/models/addressed.pt)
 - [서비스 1.0 운영 문서](rtm-service.md)에는 고정 모델 리비전, 컨테이너, API, 백업과 복구 방법이 있습니다. [서비스 계약 CI](../.github/workflows/rtm-service.yml)
@@ -81,6 +82,7 @@ Brier는 이진 확률과 실제 결과의 제곱 오차 평균이며 낮을수�
 - 후속 실험 201–206은 실행 출처 인증, 공유 오류 탐지, 제품 API 연결을 시험했다. 기록 오류 복구와 개입 계획 후보의 채택 판정도 남겼다. [출처와 잡음 조건의 후속 연구](autoresearch-cycle-v1.md#실행-출처-검증과-잡음-조건의-개입-비교)
 - 후속 실험 207–217은 학습 가능한 내부 쓰기, 새 도구 전이, 실제 Qwen과의 연결, 희소 개입에 맞춘 가중치와 자연어 기능 추출을 검증했다. [실행별 비교와 실패 기록](autoresearch-cycle-v1.md#학습형-내부-쓰기와-미경험-도구)
 - 후속 실험 218–224는 최초 로그에 없던 조건과 새 조합의 발견, OpenAPI·MCP 연동, 모델의 동시 요청과 복원, 새 공개 운영 기록을 검증했다. 공개 CI 시간 예측은 사전 등록한 최소 표본에 미달했다. [결과와 적용 범위](schema-discovery.md#운영-검증-범위)
+- 실행 225에서 실제 공개 CI 표본을 작업 17건과 고유 커밋 12개로 확대해 시간 예측 기준을 통과했다. 이후 스키마 예측 CLI에 증거 저널과 역할별 인증을 추가해 시험했다. [운영 검증과 배포 범위](commercial-readiness.md)
 - 병렬 수학 탐색 [001](parallel-mathematical-pilot-v0.1.md), [002](parallel-mathematical-pilot-v0.2.md), [003](parallel-mathematical-pilot-v0.3.md), [004](parallel-mathematical-pilot-v0.4.md), [005](parallel-mathematical-pilot-v0.5.md), [006](parallel-mathematical-pilot-v0.6.md), [007](parallel-mathematical-pilot-v0.7.md), [008](parallel-mathematical-pilot-v0.8.md), [009](parallel-mathematical-pilot-v0.9.md), [010](parallel-mathematical-pilot-v0.10.md), [011](parallel-mathematical-pilot-v0.11.md), [012](m3-exit-gate.md#탐색-012의-관문-기여--단일-병합-게시), [013](parallel-mathematical-pilot-v0.13.md), [014](parallel-mathematical-pilot-v0.14.md), [015](parallel-mathematical-pilot-v0.15.md)
 - [근거 등록부](evidence-register.md), [선행연구 감사](prior-art-audit-v0.1.md), [ToolMaster 비교](toolmaster-audit.md), [관계 수정 선행연구](revision-prior-art-v0.1.md), [기능 전이 선행연구](transfer-prior-art-v0.1.md), [강화학습과 선행연구](related-work-and-rl.md), [당시 선행연구 기록](../research-history/prior-art-lineage.md)
 - [2026-12-11 정리 전 README의 주요 실험 목록](https://github.com/JDeun/relational-tool-memory/blob/b8a9e08aa9df54c1c68ab0bd19a7e700cf1ecdf0/README.md#현재-상태)
