@@ -23,7 +23,7 @@ flowchart LR
 
 ## OpenAPI, MCP와 서비스
 
-OpenAPI 3.1의 `application/json` 요청 본문이나 MCP 도구의 `inputSchema`에서 입력 스키마를 가져옵니다. 새 명세의 중첩 객체, 배열과 문서 내부 참조를 실제 loopback HTTP와 MCP stdio에서 검증했습니다. 외부 참조는 네트워크로 가져오지 않으며, 예측기는 승인 목록에 없는 측정 조합에서 보류합니다. HTTP나 MCP 연결 실패, 스키마 오류, 실제 도구의 업무상 거절은 따로 처리합니다. [OpenAPI 3.1.2](https://spec.openapis.org/oas/v3.1.2.html#request-body-object) · [MCP Tools 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [프로토콜 검증 219](../research/results/rtm-autoresearch-219.json)
+OpenAPI 3.1의 `application/json` 요청 본문이나 MCP 도구의 `inputSchema`에서 입력 스키마를 가져옵니다. 새 명세의 중첩 객체, 배열과 문서 내부 참조를 실제 loopback HTTP와 MCP stdio에서 검증했습니다. 외부 참조는 네트워크로 가져오지 않습니다. 예측기는 기본 설정에서 승인 목록에 없는 측정 조합을 보류합니다. HTTP나 MCP 연결 실패, 스키마 오류, 실제 도구의 업무상 거절은 따로 처리합니다. [OpenAPI 3.1.2](https://spec.openapis.org/oas/v3.1.2.html#request-body-object) · [MCP Tools 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [프로토콜 검증 219](../research/results/rtm-autoresearch-219.json)
 
 `schema_app`에 도구 스키마와 활성 `SchemaRTM`을 등록하면 인증된 `POST /v2/schema-memories/{scope}/forecast`로 실행 전 예측을 받습니다. 서비스는 지정한 도구 스키마에 맞는 JSON 입력만 평가합니다. 외부 효과가 있는 실제 호출과 증거 수정은 등록된 실행기의 책임입니다. 이 경로는 Python ASGI 앱으로 사용하며 기존 1.0 CLI의 서비스 경로는 기존 운영 문서를 따릅니다. [HTTP 구현](../rtm_model/schema_http.py) · [서비스 1.0](rtm-service.md)
 
@@ -73,6 +73,12 @@ application = schema_app({"preview": (schema, memory)}, bearer_token_bytes)
 
 실제 SQLite 도구의 요청 유형 12개에서 초기 관측으로 구분할 수 없던 조건을 개입으로 확인했습니다. 보류 216건 중 163건에서 확률을 반환했고, 보류를 0.5로 채점한 Brier는 길이 전용 대조 0.25에서 0.06576으로 줄었습니다. [범주형 조건 평가 245](../research/results/rtm-autoresearch-245.json)
 
+### 기존 관측 범위 안의 새 조합 예측
+
+스코프를 처음 만들 때 매니페스트에 `"bounded_forecast": true`를 지정하면 기존 승인 목록의 측정값으로 구성한 새 조합에서도 읽기 전용 예측을 요청할 수 있습니다. 요청에는 승인 격자와 동일한 측정 채널과 활성 계측 항목이 필요합니다. 수치값은 채널마다 기존 최솟값과 최댓값 사이여야 하며 문자열 열거값은 승인 격자에 실제로 등장한 값이어야 합니다. 예측은 두 종류의 실제 결과와 한 번 이상의 개입이 기록되고, 관측을 설명하는 모든 가설이 새 조합에서 합의할 때만 반환됩니다.
+
+개입 계획과 증거 쓰기는 기존 승인 점에서만 수행합니다. 설정은 원장 초기 스냅샷에 결합됩니다. 다른 정책으로 다시 시작하려면 새 스코프와 원장을 구성하세요. 기존 범위 안에서 새로 생긴 업무 규칙은 현재 관측으로 식별 가능한 경우에만 감지할 수 있으므로, 도구 설정이 바뀐 경우 운영 조건의 변화 절차를 적용합니다. [제품 경로 검증 297](../research/results/rtm-autoresearch-297.json)
+
 ### 운영 조건이 바뀌는 경우
 
 과거 상태와 충돌하는 출력을 실제로 재확인하고, 서로 다른 두 입력에서 그 충돌이 재현되며 최신 관측이 기존 가설 문법으로 설명될 때 새 상태를 제안하는 실행기를 시험했습니다. 이전 시점의 원장은 유지합니다. 한 번 발생하고 재현되지 않은 이상은 기존 관계를 유지했고, 한 입력에만 지속된 예외에서는 보류했습니다. 첫 불일치를 바로 채택한 대조는 일회성 이상과 단일 입력 예외 12개 모두에서 새 시점을 잘못 제안했습니다. [통제 실험 261](../research/results/rtm-autoresearch-261.json)
@@ -99,9 +105,11 @@ application = schema_app({"preview": (schema, memory)}, bearer_token_bytes)
 
 이 구조는 원시 계측 자체를 얻을 수 없는 생산 환경의 숨은 변수, 승인된 문법으로 표현할 수 없는 실제 원인, 효과가 있는 임의 도구 호출의 자동 탐색을 검증하지 않았습니다. 외부 고객 트래픽에서 서비스 안정성·처리량·지연은 실측 자료가 필요합니다.
 
-격자 밖 읽기 전용 요청의 별도 연구에서는 승인 입력에서 같던 식을 새 입력에서 다시 비교했습니다. SQLite 환경에서 합의된 새 요청 280건은 모두 맞혔고, 두 채널이 충돌한 96건은 모두 보류했습니다. 승인 입력에서 같은 동작 중 첫 식만 고른 대조군은 28건을 잘못 예측했습니다. 실제 도구 서비스를 대상으로 한 후속 평가를 진행하며 현재 API의 승인 입력 밖 보류 행동은 유지됩니다. [연구 294](../research/results/rtm-autoresearch-294.json)
+격자 밖 읽기 전용 요청의 별도 연구에서는 승인 입력에서 같던 식을 새 입력에서 다시 비교했습니다. SQLite 환경에서 합의된 새 요청 280건은 모두 맞혔고, 두 채널이 충돌한 96건은 모두 보류했습니다. 승인 입력에서 같은 동작 중 첫 식만 고른 대조군은 28건을 잘못 예측했습니다. [연구 294](../research/results/rtm-autoresearch-294.json)
 
 별도 OpenAPI HTTP·MCP stdio 시험에서 승인 데이터의 채널 범위 안에 있는 새 조합 24건을 모두 맞혔고, 가설이 충돌한 20건은 모두 보류했습니다. 승인 범위를 벗어날 때 실제 SQLite 규칙을 바꾼 경우에는 가설이 합의해도 다섯 건을 틀렸습니다. 범위 밖 보류는 이 제어의 오분류를 막았습니다. [전송과 분포 변화 296](../research/results/rtm-autoresearch-296.json)
+
+GB10의 영속 Qwen 서비스에서 두 전송의 새 조합 24건을 맞혔고, 가설이 충돌한 20건과 기본 스코프에 보낸 새 조합 24건을 모두 보류했습니다. 새 조합의 예측 p95는 0.82ms였습니다. 모순을 추가할 때 예측을 보류했고 철회 후 같은 확률로 복원했습니다. 강제 종료 뒤 74개 응답을 동일하게 재생하고 여섯 스코프의 원장을 감사했습니다. [영속 제품 검증 297](../research/results/rtm-autoresearch-297.json)
 
 ## 재현
 
@@ -121,5 +129,7 @@ python research/evaluations/rtm_temporal_product.py --checkpoint "$rtm_checkpoin
 python research/evaluations/rtm_temporal_service_activation.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_temporal_tool_transports.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_temporal_hidden_variable.py --checkpoint "$rtm_checkpoint" --weights "$weights"
+PYTHONPATH="$PYTHONPATH:$PWD/research/runtime" \
+  python research/evaluations/rtm_bounded_forecast_product.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_operations_fresh_replay.py --checkpoint "$rtm_checkpoint" --evidence research/results/rtm-autoresearch-223-evidence.json
 ```

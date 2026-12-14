@@ -268,3 +268,5 @@ python research/evaluations/rtm_field_attestation.py --traces "$paired_field_tra
 통제 환경에서 실제 Qwen과 SQLite로 낸 비교 36건을 독립 요청 목록과 대조한 뒤, 동일한 자료와 정책으로 두 역할의 서명을 검증했습니다. 전달하지 않은 요청 한 건은 수집 대조에서 검출했고 서명 뒤 변경한 정책은 거부했습니다. 승인된 고객 자료는 이 시험에 포함되지 않았습니다. [통합 평가 280](../research/results/rtm-autoresearch-280.json) · [실행 절차](../research-history/field-workflow-autoresearch.md)
 
 NVIDIA GB10 Linux ARM64에서 같은 릴리스를 공식 Dockerfile로 빌드해 혼합 부하를 재검증했습니다. 180초 동안 일반 예측 8,648건, p95 3.33ms, p99 3.71ms, 오류와 예상값 불일치 0건이었습니다. 통제 비교 177건을 함께 기록했고, 잠금 격리와 강제 종료 후 3.49초 복구를 통과했습니다. 제품 컨테이너는 CPU 추론을 사용했고, 별도의 PyTorch CUDA 검사는 동일 장비에서 통과했습니다. 실제 고객 운영에서의 성능과 지속 서비스 수준은 승인된 트래픽으로 별도 검증해야 합니다. [GB10 배포 검증 282](../research/results/rtm-autoresearch-282.json)
+
+측정 범위 안의 새 조합 예측은 운영자가 `bounded_forecast`를 활성화한 스코프에서 제공합니다. GB10의 영속 서비스에서 OpenAPI와 MCP의 새 조합 각각 12건을 정확히 예측했고 가설이 충돌한 20건을 보류했습니다. 강제 재시작 뒤 74개 응답을 재생하고 여섯 원장 리비전을 독립 감사했습니다. 고객 표본은 0건입니다. [활성화 조건](schema-discovery.md#기존-관측-범위-안의-새-조합-예측) · [제품 결과 297](../research/results/rtm-autoresearch-297.json)
