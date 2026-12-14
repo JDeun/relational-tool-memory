@@ -84,9 +84,10 @@ def exact_completion_bounds(cases):
     return min(imputations), max(imputations)
 
 
-def signed_trial(cases, policy):
+def signed_trial(cases, policy, *, source="fixture", check_tampering=False):
     key = b"q"*32
-    binding = {**{field: value for field, value in HEADER.items() if field != "schema"},
+    header = {**HEADER, "source_kind": source}
+    binding = {**{field: value for field, value in header.items() if field != "schema"},
                "capture": "9"*64, "reference_sha256": "d"*64}
     registered, trace_rows = [], []
     for index, row in enumerate(cases):
@@ -94,7 +95,7 @@ def signed_trial(cases, policy):
         registered.append({"scope": scope, "event": event, "eligible_at": row["prediction_at"]})
         trace_rows.append({**row, "event": pseudonym(key, binding["capture"], "event", scope, event),
                            "scope": pseudonym(key, binding["capture"], "scope", scope)})
-    trace = encoding((HEADER, *trace_rows))
+    trace = encoding((header, *trace_rows))
     roster = encoding(({**binding, "schema": REGISTER_SCHEMA}, *registered))
     capture = dump({**binding, "tracesSha256": digest_bytes(trace), "cases": len(cases),
                    "labeled": sum(row["outcome"] is not None for row in cases)})
@@ -112,13 +113,14 @@ def signed_trial(cases, policy):
         return admit(BytesIO(trace), data, capture, dump(approval), signed["envelopes"]["main"], trust, keys,
                      instant, cohort=BytesIO(roster), pseudonym_key=key)
 
-    changed = {**policy, PAIRED_UTILITY: {**policy[PAIRED_UTILITY], "minimum_paired_label_rate": .1}}
-    try:
-        verify(dump(changed))
-    except ValueError as exc:
-        assert "policy" in str(exc)
-    else:
-        raise AssertionError("The unsigned change to minimum paired label coverage was accepted.")
+    if check_tampering:
+        changed = {**policy, PAIRED_UTILITY: {**policy[PAIRED_UTILITY], "minimum_paired_label_rate": .1}}
+        try:
+            verify(dump(changed))
+        except ValueError as exc:
+            assert "policy" in str(exc)
+        else:
+            raise AssertionError("The unsigned change to minimum paired label coverage was accepted.")
     return verify(policy_bytes)
 
 
@@ -150,14 +152,28 @@ def verify_utility():
         "maximum_brier_regression": .02}}
     local = score(windows, window_policy)
     assert local["gates"]["windowsSLA"] and local["gates"]["windowsBrier"] and not local["gates"]["windowsBoundedBrier"]
-    signed = {name: signed_trial(rows(name), SIGNED_POLICY) for name in reports}
+    signed = {name: signed_trial(rows(name), SIGNED_POLICY, check_tampering=True) for name in reports}
     assert all(report["signedReviewVerified"] and report["cohortVerified"] and not report["passedAttestedFieldGate"]
                for report in signed.values())
     assert {name: result["passedMetricGates"] for name, result in signed.items()} == {
         "selective_reference": False, "missing_outcomes": False, "policy_conflicts": True}
     assert signed["policy_conflicts"]["pairedUtility"] == positive["pairedUtility"]
+    skew = rows("policy_conflicts")
+    for sample in skew[:4]:
+        sample["reference_probability"] = None
+        sample["pair"]["reference_status"] = "abstained"
+    by_scope = score(skew, SIGNED_POLICY)
+    assert by_scope["gates"]["pairedLabelRate"] and by_scope["gates"]["pairedScopeLabels"]
+    assert not by_scope["gates"]["pairedScopeRate"] and not by_scope["passedMetricGates"]
+    # Use a source-tag simulation only to exercise the admission branch. No customer data is present.
+    candidate_source = "customer-shadow"
+    old = signed_trial(rows("policy_conflicts"), POLICY, source=candidate_source)
+    new = signed_trial(rows("policy_conflicts"), SIGNED_POLICY, source=candidate_source)
+    assert old["passedMetricGates"] and not old["passedAttestedFieldGate"]
+    assert new["passedMetricGates"] and new["passedAttestedFieldGate"]
     return {"run": 407, "accepted": True, "admission": signed,
             "window": {"gates": local["gates"], "utility": local["pairedUtility"]},
+            "scopeSkewRejected": True, "simulatedSourceRequiresPairedPolicy": True,
             "exactCompletionBoundsVerified": True, "unsignedPolicyChangeRejected": True, "approvedCustomerCases": 0}
 
 

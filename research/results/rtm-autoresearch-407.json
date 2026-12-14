@@ -154,6 +154,8 @@
       "minimumWindowPairedLabelRate": 0.9
     }
   },
+  "scopeSkewRejected": true,
+  "simulatedSourceRequiresPairedPolicy": true,
   "exactCompletionBoundsVerified": true,
   "unsignedPolicyChangeRejected": true,
   "approvedCustomerCases": 0
