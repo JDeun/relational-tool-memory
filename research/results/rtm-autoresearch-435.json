@@ -1,0 +1,180 @@
+{
+  "run": 435,
+  "accepted": true,
+  "busyDenials": [
+    {
+      "language": "en",
+      "status": 503,
+      "error": "chat_busy"
+    },
+    {
+      "language": "en",
+      "status": 503,
+      "error": "chat_busy"
+    },
+    {
+      "language": "en",
+      "status": 503,
+      "error": "chat_busy"
+    },
+    {
+      "language": "es",
+      "status": 503,
+      "error": "chat_busy"
+    },
+    {
+      "language": "es",
+      "status": 503,
+      "error": "chat_busy"
+    },
+    {
+      "language": "es",
+      "status": 503,
+      "error": "chat_busy"
+    },
+    {
+      "language": "ja",
+      "status": 503,
+      "error": "chat_busy"
+    },
+    {
+      "language": "ja",
+      "status": 503,
+      "error": "chat_busy"
+    },
+    {
+      "language": "ja",
+      "status": 503,
+      "error": "chat_busy"
+    },
+    {
+      "language": "ko",
+      "status": 503,
+      "error": "chat_busy"
+    },
+    {
+      "language": "ko",
+      "status": 503,
+      "error": "chat_busy"
+    },
+    {
+      "language": "ko",
+      "status": 503,
+      "error": "chat_busy"
+    }
+  ],
+  "outageDenials": [
+    {
+      "language": "en",
+      "status": 503,
+      "error": "chat_unavailable"
+    },
+    {
+      "language": "es",
+      "status": 503,
+      "error": "chat_unavailable"
+    },
+    {
+      "language": "ja",
+      "status": 503,
+      "error": "chat_unavailable"
+    },
+    {
+      "language": "ko",
+      "status": 503,
+      "error": "chat_unavailable"
+    }
+  ],
+  "recoveredLanguages": [
+    "en",
+    "es",
+    "ja",
+    "ko"
+  ],
+  "providerOperations": [
+    {
+      "phase": "busy",
+      "variant": "en",
+      "scope": "openapi",
+      "seconds": 0.06916945800185204,
+      "outcome": 1,
+      "probability": 0.9297459989622094
+    },
+    {
+      "phase": "busy",
+      "variant": "en",
+      "scope": "mcp",
+      "seconds": 0.03896762616932392,
+      "outcome": 0,
+      "probability": 0.07661496803623201
+    },
+    {
+      "phase": "busy",
+      "variant": "es",
+      "scope": "openapi",
+      "seconds": 0.010909833014011383,
+      "outcome": 1,
+      "probability": 0.9297459989622094
+    },
+    {
+      "phase": "busy",
+      "variant": "es",
+      "scope": "mcp",
+      "seconds": 0.018413832411170006,
+      "outcome": 0,
+      "probability": 0.07661496803623201
+    },
+    {
+      "phase": "busy",
+      "variant": "ja",
+      "scope": "openapi",
+      "seconds": 0.10792170837521553,
+      "outcome": 1,
+      "probability": 0.9297459989622094
+    },
+    {
+      "phase": "busy",
+      "variant": "ja",
+      "scope": "mcp",
+      "seconds": 0.08699900098145008,
+      "outcome": 0,
+      "probability": 0.07661496803623201
+    },
+    {
+      "phase": "busy",
+      "variant": "ko",
+      "scope": "openapi",
+      "seconds": 0.14913070760667324,
+      "outcome": 1,
+      "probability": 0.9297459989622094
+    },
+    {
+      "phase": "busy",
+      "variant": "ko",
+      "scope": "mcp",
+      "seconds": 0.22007987461984158,
+      "outcome": 0,
+      "probability": 0.07661496803623201
+    },
+    {
+      "phase": "offline",
+      "variant": "all",
+      "scope": "openapi",
+      "seconds": 0.23104887641966343,
+      "outcome": 1,
+      "probability": 0.9297459989622094
+    },
+    {
+      "phase": "offline",
+      "variant": "all",
+      "scope": "mcp",
+      "seconds": 0.359437333419919,
+      "outcome": 0,
+      "probability": 0.07661496803623201
+    }
+  ],
+  "p95BusyProviderSeconds": 0.22007987461984158,
+  "journalsUnchanged": true,
+  "providerCallsFromChat": 0,
+  "approvedCustomerCases": 0
+}

@@ -1,0 +1,177 @@
+{
+  "run": 433,
+  "accepted": true,
+  "inputReportSha256": "d35d2b9925d2e432882397876d65586a61437a9a4498a691945a918e24c38b4a",
+  "replayedProviderCalls": 16,
+  "providerIdempotentReceiptsMatched": true,
+  "maximumProbabilityDifference": 1.2731774735597057e-06,
+  "probabilityTolerance": 1e-05,
+  "staleSchemaRejected": true,
+  "approvedCustomerCases": 0,
+  "previews": [
+    {
+      "language": "en",
+      "case": "archive_reject",
+      "scope": "openapi",
+      "outcome": 1,
+      "probability": 0.929747272139683,
+      "referenceProbability": 0.9297459989622094,
+      "absoluteDifference": 1.2731774735597057e-06
+    },
+    {
+      "language": "en",
+      "case": "mcp_accept",
+      "scope": "mcp",
+      "outcome": 0,
+      "probability": 0.07661510593297752,
+      "referenceProbability": 0.07661496803623201,
+      "absoluteDifference": 1.3789674550845898e-07
+    },
+    {
+      "language": "en",
+      "case": "same_sentence",
+      "scope": "mcp",
+      "outcome": 1,
+      "probability": 0.929747272139683,
+      "referenceProbability": 0.9297459989622094,
+      "absoluteDifference": 1.2731774735597057e-06
+    },
+    {
+      "language": "en",
+      "case": "different_clause",
+      "scope": "openapi",
+      "outcome": 0,
+      "probability": 0.07661510593297752,
+      "referenceProbability": 0.07661496803623201,
+      "absoluteDifference": 1.3789674550845898e-07
+    },
+    {
+      "language": "es",
+      "case": "archive_reject",
+      "scope": "openapi",
+      "outcome": 1,
+      "probability": 0.929747272139683,
+      "referenceProbability": 0.9297459989622094,
+      "absoluteDifference": 1.2731774735597057e-06
+    },
+    {
+      "language": "es",
+      "case": "mcp_accept",
+      "scope": "mcp",
+      "outcome": 0,
+      "probability": 0.07661510593297752,
+      "referenceProbability": 0.07661496803623201,
+      "absoluteDifference": 1.3789674550845898e-07
+    },
+    {
+      "language": "es",
+      "case": "same_sentence",
+      "scope": "mcp",
+      "outcome": 1,
+      "probability": 0.929747272139683,
+      "referenceProbability": 0.9297459989622094,
+      "absoluteDifference": 1.2731774735597057e-06
+    },
+    {
+      "language": "es",
+      "case": "different_clause",
+      "scope": "openapi",
+      "outcome": 0,
+      "probability": 0.07661510593297752,
+      "referenceProbability": 0.07661496803623201,
+      "absoluteDifference": 1.3789674550845898e-07
+    },
+    {
+      "language": "ja",
+      "case": "archive_reject",
+      "scope": "openapi",
+      "outcome": 1,
+      "probability": 0.929747272139683,
+      "referenceProbability": 0.9297459989622094,
+      "absoluteDifference": 1.2731774735597057e-06
+    },
+    {
+      "language": "ja",
+      "case": "mcp_accept",
+      "scope": "mcp",
+      "outcome": 0,
+      "probability": 0.07661510593297752,
+      "referenceProbability": 0.07661496803623201,
+      "absoluteDifference": 1.3789674550845898e-07
+    },
+    {
+      "language": "ja",
+      "case": "same_sentence",
+      "scope": "mcp",
+      "outcome": 1,
+      "probability": 0.929747272139683,
+      "referenceProbability": 0.9297459989622094,
+      "absoluteDifference": 1.2731774735597057e-06
+    },
+    {
+      "language": "ja",
+      "case": "different_clause",
+      "scope": "openapi",
+      "outcome": 0,
+      "probability": 0.07661510593297752,
+      "referenceProbability": 0.07661496803623201,
+      "absoluteDifference": 1.3789674550845898e-07
+    },
+    {
+      "language": "ko",
+      "case": "archive_reject",
+      "scope": "openapi",
+      "outcome": 1,
+      "probability": 0.929747272139683,
+      "referenceProbability": 0.9297459989622094,
+      "absoluteDifference": 1.2731774735597057e-06
+    },
+    {
+      "language": "ko",
+      "case": "mcp_accept",
+      "scope": "mcp",
+      "outcome": 0,
+      "probability": 0.07661510593297752,
+      "referenceProbability": 0.07661496803623201,
+      "absoluteDifference": 1.3789674550845898e-07
+    },
+    {
+      "language": "ko",
+      "case": "same_sentence",
+      "scope": "mcp",
+      "outcome": 1,
+      "probability": 0.929747272139683,
+      "referenceProbability": 0.9297459989622094,
+      "absoluteDifference": 1.2731774735597057e-06
+    },
+    {
+      "language": "ko",
+      "case": "different_clause",
+      "scope": "openapi",
+      "outcome": 0,
+      "probability": 0.07661510593297752,
+      "referenceProbability": 0.07661496803623201,
+      "absoluteDifference": 1.3789674550845898e-07
+    }
+  ],
+  "policyChanges": [
+    {
+      "scope": "openapi",
+      "capacity": 8,
+      "guarded": "policy_changed",
+      "newEpochForecast": "abstained",
+      "newEpochOutcome": 0,
+      "newProbes": 3,
+      "afterLearningProbability": 0.07661510593297752
+    },
+    {
+      "scope": "mcp",
+      "capacity": 9,
+      "guarded": "policy_changed",
+      "newEpochForecast": "abstained",
+      "newEpochOutcome": 0,
+      "newProbes": 3,
+      "afterLearningProbability": 0.07661510593297752
+    }
+  ]
+}
