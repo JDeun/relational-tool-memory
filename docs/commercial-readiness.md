@@ -126,6 +126,8 @@ python -m rtm_service audit-schema \
 
 시점 전환과 정정이 활성화된 Linux ARM64 서비스로 10분 동안 요청 32,549건을 처리했습니다. p95는 7.77ms, p99는 12.35ms였고 오류와 리비전 혼입이 0건이었습니다. 쓰기 잠금 해제와 강제 종료 뒤 확정 리비전, 읽기 상태, 정정 재전송을 복원했습니다. 이 시험은 시간 조건 기능을 도입한 릴리스 후보에 대해 시행했습니다. 승인된 현장 트래픽의 시간 구간별 서비스 수준은 아래 평가로 별도로 확인합니다. [Linux 재시험 270](../research/results/rtm-autoresearch-270.json)
 
+별도 수집을 켠 Linux ARM64 후보는 3분 동안 일반 예측 8,648건을 처리하며 통제 비교 시도 177건과 SQLite 결과 176건을 기록했습니다. 일반 예측 p95 7.61ms, p99 10.63ms였으며 오류와 예상 밖 응답은 0건이었습니다. 일반 예측을 계속 제공하는 동안 수집 원장 잠금을 감지하고 재시도를 한 번 반영했습니다. 강제 종료 후 37.22초에 서비스를 복원했고 수집 파일과 기존 관계 원장이 모두 일치했습니다. [혼합 부하와 복구 278](../research/results/rtm-autoresearch-278.json)
+
 ## 재현
 
 [고정 체크포인트와 로컬 전송 시험 의존성](schema-discovery.md#재현)을 준비한 뒤 저장소 루트에서 실행합니다. Linux ARM64 시험은 Docker에서 전용 읽기 전용 모델 볼륨과 별도의 임시 증거 볼륨을 만듭니다.
@@ -145,6 +147,14 @@ python research/evaluations/rtm_schema_instrument_acquisition.py --require-ranki
   --image rtm:commercial-validation --checkpoint "$rtm_checkpoint"
 python research/evaluations/rtm_ci_readiness.py --followup \
   --checkpoint "$rtm_checkpoint" --evidence research/results/rtm-autoresearch-238-evidence.json
+```
+
+동일한 Linux ARM64 방식으로 비교 수집과 정상 예측이 섞인 운영을 재현할 수 있습니다. `rtm_release_commit`은 빌드한 릴리스의 전체 커밋을 지정합니다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_shadow_linux.py --run 278 \
+  --image rtm:commercial-validation --checkpoint "$rtm_checkpoint" --release "$rtm_release_commit"
 ```
 
 ## 승인된 운영 자료의 수집과 채점

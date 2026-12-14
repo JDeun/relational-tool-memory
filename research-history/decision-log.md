@@ -136,3 +136,5 @@ Pilot 009/010의 Node 22 CI를 각각 21/22 verification steps success로 확인
 | D-071 | 승인된 범위에서 시점 변경의 재확인과 능동 탐색을 서버 원장으로 관리한다. 시점 판정이 남아 있거나 확정 근거가 바뀌면 예측을 보류하고, 적격성이 회복되면 같은 범위에서 판독한다. | [시점 전환·정정·복구 266](../research/results/rtm-autoresearch-266.json) |
 | D-072 | 시점 전환 제품 경로가 실제 도구의 연속 정책 변경과 비루트 Linux 10분 부하 관문을 통과했다. | [OpenAPI와 MCP 268](../research/results/rtm-autoresearch-268.json) · [Linux 완료 270](../research/results/rtm-autoresearch-270.json) |
 | D-073 | 새 시점의 후보가 현재 입력으로 설명되지 않으면 등록된 읽기 도구로 추가 정보를 얻고, 후속 개입은 그 시점의 계측값에 묶는다. | [숨은 변수 검증 271](../research/results/rtm-autoresearch-271.json) |
+| D-074 | 승인된 범위에서 대조 확률을 먼저 내구성 있게 기록하고 별도 권한으로 실제 결과를 제출한다. 중단된 시도와 결과가 없는 시도도 수집에 포함한다. | [네이티브 수집 273](../research/results/rtm-autoresearch-273.json) · [Linux 혼합 부하와 복구 278](../research/results/rtm-autoresearch-278.json) |
+| D-075 | 데이터 소유자와 평가 검토자는 정확히 같은 수집 자료와 사전 등록 정책에 각자 서명하고, 검증기가 원본을 다시 채점한다. | [독립 승인 검증 275](../research/results/rtm-autoresearch-275.json) |
