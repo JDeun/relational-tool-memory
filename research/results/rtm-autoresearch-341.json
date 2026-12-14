@@ -1,0 +1,53 @@
+{
+  "run": 341,
+  "scopes": {
+    "openapi": {
+      "revision": 14,
+      "readChannels": [
+        "policy"
+      ],
+      "interventions": 9,
+      "sources": 3,
+      "held": 21,
+      "positives": 2,
+      "changed": 21,
+      "learnedBrier": 0.32840271066006654,
+      "structuralBrier": 0.005780881248997023,
+      "learnedWrong": 19
+    },
+    "mcp": {
+      "revision": 14,
+      "readChannels": [
+        "policy"
+      ],
+      "interventions": 9,
+      "sources": 3,
+      "held": 21,
+      "positives": 2,
+      "changed": 21,
+      "learnedBrier": 0.19939386448780788,
+      "structuralBrier": 0.005780881248997023,
+      "learnedWrong": 2
+    },
+    "same-source": {
+      "duplicateSourceAbstentions": 21,
+      "revision": 12
+    }
+  },
+  "audit": {
+    "active": {
+      "mcp": 14,
+      "openapi": 14,
+      "same-source": 12
+    },
+    "backup": {
+      "mcp": 14,
+      "openapi": 14,
+      "same-source": 12
+    }
+  },
+  "killRecoveryExact": true,
+  "backupRecoveryExact": true,
+  "seconds": 126.59139345912263,
+  "approvedCustomerCases": 0
+}
