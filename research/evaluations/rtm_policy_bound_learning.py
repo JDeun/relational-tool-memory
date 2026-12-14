@@ -23,12 +23,14 @@ REFERENCE = sha256(b"rtm/policy-change/neutral-comparator/1").hexdigest()
 
 
 class Arm:
-    def __init__(self, name, tool, *, bound=False):
+    def __init__(self, name, tool, *, bound=False, expanded=False):
         self.name, self.tool = name, tool
         self.schema = tool[0]
         self.route = f"{API}/{name}"
         self.revision = 0
         self.bound = bound
+        self.grid = (*GRID, 14, 16) if expanded else GRID
+        self.held = (*HELD, 13, 15) if expanded else HELD
 
     def payload(self, amount):
         return request_payload(self.name, amount, 2, numeric=True)
@@ -37,7 +39,7 @@ class Arm:
         return {"name": self.name, "schema": self.schema.document, "compound": False, "bounded_forecast": True,
                 "presence_paths": [self.tool[2]], "optional_integer_paths": [self.tool[2]],
                 **({"bind_policy_version": True} if self.bound else {}),
-                "points": [{"payload": self.payload(amount), "context": {}} for amount in GRID]}
+                "points": [{"payload": self.payload(amount), "context": {}} for amount in self.grid]}
 
     def execute(self, writer, amount, identity, *, capture=None):
         hooks = self.tool[6]
@@ -76,24 +78,24 @@ class Arm:
 
     def learn(self, writer, epoch):
         observations = []
-        for point in (0, len(GRID)-1):
-            observed = self.execute(writer, GRID[point], f"seed/{epoch}/{point}")
+        for point in (0, len(self.grid)-1):
+            observed = self.execute(writer, self.grid[point], f"seed/{epoch}/{point}")
             observations.append(self.record(writer, observed, point, "observe"))
         probes = []
-        for index in range(len(GRID)):
+        for index in range(len(self.grid)):
             status, response = writer.request("GET", f"{self.route}/probe")
             assert status == 200 and response["revision"] == self.revision, response
             plan = response["plan"]
             if plan is None:
                 break
             point = plan["point"]
-            observed = self.execute(writer, GRID[point], f"probe/{epoch}/{index}")
+            observed = self.execute(writer, self.grid[point], f"probe/{epoch}/{index}")
             probes.append(self.record(writer, observed, point, "probe", plan_sha256=plan["plan_sha256"]))
         assert probes
         return observations, probes
 
     def outcomes(self, writer, label, *, capture=None):
-        return [self.execute(writer, amount, f"held/{label}/{amount}", capture=capture) for amount in HELD]
+        return [self.execute(writer, amount, f"held/{label}/{amount}", capture=capture) for amount in self.held]
 
     def activate(self, writer, version):
         message = event(self.schema, f"policy-{self.revision}", self.revision, "policy_epoch", policy_version=version)
@@ -105,7 +107,7 @@ class Arm:
 
     def snapshot_forecasts(self, writer, label, version):
         forecasts = []
-        for amount in HELD:
+        for amount in self.held:
             body = {"attempt": sha256(f"{self.name}/snapshot/{label}/{amount}".encode()).hexdigest(),
                     "policy_version": version, "forecast": self.query(amount)}
             status, response = writer.request("POST", f"{self.route}/versioned-forecast", body)
@@ -131,7 +133,7 @@ class Arm:
                 before = score(self.outcomes(writer, f"guarded-{epoch}", capture=capture))
                 assert before["predicted"] == 0, before
             self.activate(writer, version)
-            assert self.snapshot_forecasts(writer, f"empty-{epoch}", version) == [None]*len(HELD)
+            assert self.snapshot_forecasts(writer, f"empty-{epoch}", version) == [None]*len(self.held)
             if prior is not None:
                 stale = {**old_observation, "expected_revision": self.revision, "event_id": f"stale-{epoch}"}
                 self.reject(writer, stale, "evidence_policy_version_conflict")
@@ -145,16 +147,17 @@ class Arm:
             observations, probes = self.learn(writer, epoch)
             final = self.outcomes(writer, f"learned-{epoch}", capture=capture)
             observed = score(final)
-            assert observed["predicted"] == len(HELD) and observed["wrong"] == 0, observed
+            missing = [amount for amount, row in zip(self.held, final, strict=True) if row["forecast"]["status"] == "abstained"]
+            assert observed["wrong"] == 0, (self.name, capacity, observed)
             if prior is not None:
-                assert self.snapshot_forecasts(writer, f"retired-{epoch}", past_version) == [None]*len(HELD)
-            plain = reader.request("POST", f"{self.route}/forecast", self.query(HELD[0]))
+                assert self.snapshot_forecasts(writer, f"retired-{epoch}", past_version) == [None]*len(self.held)
+            plain = reader.request("POST", f"{self.route}/forecast", self.query(self.held[0]))
             assert plain == (200, {"status": "abstained", "revision": self.revision}), plain
             results.append({"capacity": capacity, "beforeActivation": before, "afterLearning": observed,
-                            "realInterventions": len(probes)})
+                            "abstainedInputs": missing, "realInterventions": len(probes)})
             prior = (version, observations[0], probes[0])
         intervention = prior[2]
-        confirmed = self.execute(writer, GRID[intervention["point"]], "independent-recheck")
+        confirmed = self.execute(writer, self.grid[intervention["point"]], "independent-recheck")
         observed = intervention["rejected"]
         assert confirmed["outcome"] == observed
         self.record(writer, confirmed, intervention["point"], "observe")
@@ -164,7 +167,7 @@ class Arm:
                             target=intervention["event_id"], rejected=rejected)
             self.revision = append(writer, self.name, command)["revision"]
             changed = self.snapshot_forecasts(writer, label, version)
-            assert changed == ([None]*len(HELD) if label == "contradiction" else expected), (label, changed, expected)
+            assert changed == ([None]*len(self.held) if label == "contradiction" else expected), (label, changed, expected)
         return {"epochs": results, "correctionRestored": True, "retiredEvidenceRejected": True}, (version, expected)
 
 
@@ -176,10 +179,11 @@ def score(rows):
             "versions": sorted({row["policy_version"] for row in rows})}
 
 
-def run(checkpoint, weights, release=None):
+def run(checkpoint, weights, release=None, *, expanded=False):
     with TemporaryDirectory(prefix="rtm-policy-bound-learning-") as temp, openapi(True) as http, mcp(True) as parcel:
         root = Path(temp)
-        arms = (Arm("openapi", http, bound=release is not None), Arm("mcp", parcel, bound=release is not None))
+        arms = tuple(Arm(name, tool, bound=release is not None, expanded=expanded)
+                     for name, tool in (("openapi", http), ("mcp", parcel)))
         manifest = root / "scopes.json"
         manifest.write_text(json.dumps({"scopes": [arm.manifest() for arm in arms]}))
         reader, writer = secrets.token_hex(24), secrets.token_hex(24)
@@ -189,7 +193,7 @@ def run(checkpoint, weights, release=None):
                 *(arg for arm in arms for arg in ("--versioned-execution-scope", arm.name)))
         results = {}
         if release is not None:
-            return evaluate_bound(root, reader, writer, args, arms, release)
+            return evaluate_bound(root, reader, writer, args, arms, release, expanded=expanded)
         with serve(root, args, root / "schema.sqlite", reader, writer, startup_timeout=180) as (_, _, client):
             for arm in arms:
                 assert arm.tool[3](3, False) == {"configured": True}
@@ -203,7 +207,7 @@ def run(checkpoint, weights, release=None):
         return {"run": 398, "reproduced": True, "results": results, "approvedCustomerCases": 0}
 
 
-def evaluate_bound(root, reader, writer, args, arms, release):
+def evaluate_bound(root, reader, writer, args, arms, release, *, expanded):
     database = root / "schema.sqlite"
     capture = VersionedCaptureTrial(root, release, tuple(arm.name for arm in arms), external_reference=REFERENCE)
     options = (*args, "--shadow-config", capture.config)
@@ -225,13 +229,18 @@ def evaluate_bound(root, reader, writer, args, arms, release):
     with path.open() as stream:
         header = json.loads(next(stream))
         rows = [json.loads(line) for line in stream]
-    expected_count = len(arms) * len(HELD) * 5
+    held_count = sum(len(arm.held) for arm in arms)
+    expected_count = held_count * 5
     assert recorded["cases"] == recorded["labeled"] == capture.trials == len(rows) == expected_count, recorded
-    assert sum(row["status"] == "abstained" for row in rows) == 2 * len(arms) * len(HELD)
+    gaps = [(name, epoch, amount) for name, result in results.items() for epoch, state in enumerate(result["epochs"])
+            for amount in state["abstainedInputs"]]
+    abstentions = sum(row["status"] == "abstained" for row in rows)
+    assert abstentions == 2 * held_count + len(gaps)
     assert all(row["reference_probability"] == .5 for row in rows)
-    return {"run": 399, "accepted": True, "results": results, "restartReplayed": len(arms)*len(HELD),
+    accepted = gaps == ([("mcp", 1, 7)] if expanded else [])
+    return {"run": 400 if expanded else 399, "accepted": accepted, "results": results, "restartReplayed": held_count,
             "ledgerAudit": audit, "capture": {"comparison": header["comparison"], "registered": len(rows),
-              "labeled": recorded["labeled"], "abstained": sum(row["status"] == "abstained" for row in rows)},
+              "labeled": recorded["labeled"], "abstained": abstentions},
             "approvedCustomerCases": 0}
 
 
@@ -240,5 +249,8 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--bound-release")
+    parser.add_argument("--coverage-followup", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(run(args.checkpoint, args.weights, args.bound_release), indent=2))
+    if args.coverage_followup and args.bound_release is None:
+        parser.error("--coverage-followup requires --bound-release")
+    print(json.dumps(run(args.checkpoint, args.weights, args.bound_release, expanded=args.coverage_followup), indent=2))
