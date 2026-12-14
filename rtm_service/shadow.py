@@ -15,6 +15,7 @@ from tempfile import NamedTemporaryFile
 from .decimal_json import canonical_decimal_json
 from .ledger import ServiceError, canonical, sqlite_connection
 from .memory import identifier, require, shape
+from .versioned_execution import valid_version
 
 
 APP_ID = 0x52545331
@@ -22,7 +23,9 @@ TRACE_SCHEMA = "rtm/paired-field-traces/1"
 PAIRED_TRACE_SCHEMA = "rtm/paired-field-traces/2"
 HYPOTHESIS_COMPARISON = "hypothesis-vs-structural/1"
 FALLBACK_COMPARISON = "structural-with-hypothesis-on-abstention/1"
-COMPARISONS = (HYPOTHESIS_COMPARISON, FALLBACK_COMPARISON)
+VERSIONED_COMPARISON = "policy-version-fallback/1"
+FALLBACK_COMPARISONS = (FALLBACK_COMPARISON, VERSIONED_COMPARISON)
+COMPARISONS = (HYPOTHESIS_COMPARISON, *FALLBACK_COMPARISONS)
 SHA256 = re.compile(r"[0-9a-f]{64}")
 SHA1 = re.compile(r"[0-9a-f]{40}")
 SOURCES = ("fixture", "public-replay", "customer-shadow")
@@ -56,6 +59,8 @@ class ShadowCapture:
         shape(metadata, (*public, "scopes", "timeout_ms"))
         self.comparison = metadata.get("comparison")
         require("comparison" not in metadata or self.comparison in COMPARISONS, "Unknown shadow comparison.")
+        self.versioned = self.comparison == VERSIONED_COMPARISON
+        storage_version = 3 if self.versioned else 2 if self.comparison else 1
         require(hex_value(metadata["capture"]) and hex_value(metadata["reference_sha256"])
                 and hex_value(metadata["release_commit"], SHA1), "Invalid capture, reference, or release digest.")
         require(metadata["source_kind"] in SOURCES, "Invalid shadow traffic source.")
@@ -86,13 +91,18 @@ class ShadowCapture:
                 if self.comparison:
                     db.execute("ALTER TABLE attempts ADD COLUMN candidate_status TEXT")
                     db.execute("ALTER TABLE attempts ADD COLUMN reference_probability REAL")
+                if self.versioned:
+                    db.execute("ALTER TABLE attempts ADD COLUMN expected_policy TEXT")
+                    db.execute("ALTER TABLE attempts ADD COLUMN reported_policy TEXT")
+                    db.execute("ALTER TABLE attempts ADD COLUMN execution_status TEXT DEFAULT 'pending'")
+                    db.execute("ALTER TABLE attempts ADD COLUMN execution_at TEXT")
                 db.execute("INSERT INTO binding VALUES (?, ?)", (canonical(self.metadata), binding))
                 db.execute(f"PRAGMA application_id={APP_ID}")
-                db.execute(f"PRAGMA user_version={2 if self.comparison else 1}")
+                db.execute(f"PRAGMA user_version={storage_version}")
             else:
                 require_capture(db)
                 stored = db.execute("SELECT metadata, digest FROM binding").fetchone()
-                require(database_id[1] == (2 if self.comparison else 1)
+                require(database_id[1] == storage_version
                         and stored == (canonical(self.metadata), binding), "The existing capture has a different binding.")
 
     def digest(self, purpose, *parts, exact_decimals=False):
@@ -120,8 +130,12 @@ class ShadowCapture:
 
     def reserve(self, scope, request, *, exact_decimals=False):
         fields = ("event", "forecast") if self.comparison else ("event", "reference_sha256", "reference_ppm", "forecast")
+        if self.versioned:
+            fields = (*fields, "policy_version")
         shape(request, fields)
         event = self.event_key(scope, request["event"])
+        version = request.get("policy_version")
+        require(not self.versioned or valid_version(version), "Expected an opaque tool policy version.")
         ppm = 0
         if not self.comparison:
             if request["reference_sha256"] != self.metadata["reference_sha256"]:
@@ -146,6 +160,9 @@ class ShadowCapture:
             db.execute("""INSERT INTO attempts(event, scope, fingerprint, started_at, deadline, reference_ppm)
                           VALUES (?, ?, ?, ?, ?, ?)""",
                        (event, self.digest("scope", scope), fingerprint, stamp(current), stamp(current + self.timeout), ppm))
+            if self.versioned:
+                db.execute("UPDATE attempts SET expected_policy=? WHERE event=?",
+                           (self.digest("tool-policy/1", event, version), event))
         return event, None
 
     def finish(self, event, result):
@@ -156,11 +173,11 @@ class ShadowCapture:
         reference = result.get("reference_probability") if self.comparison and result is not None else None
         if result is not None:
             predicted = ("tentative", "certified") if self.comparison else ("predicted",)
-            if self.comparison == FALLBACK_COMPARISON:
+            if self.comparison in FALLBACK_COMPARISONS:
                 predicted = (*predicted, "structural")
             valid = ((status in predicted and valid_probability(probability)) or (status == "abstained" and probability is None))
             valid = valid and (reference is None or valid_probability(reference))
-            if self.comparison == FALLBACK_COMPARISON:
+            if self.comparison in FALLBACK_COMPARISONS:
                 valid = valid and ((reference is None and status != "structural")
                                    or (status == "structural" and probability == reference))
             if not valid or type(revision) is not int or not 0 <= revision < 2**63:
@@ -185,6 +202,8 @@ class ShadowCapture:
             return receipt(self._row(db, event), replayed=False)
 
     def outcome(self, scope, body):
+        if self.versioned:
+            return self._versioned_outcome(scope, body)
         shape(body, ("event", "outcome_at", "outcome"))
         event = self.event_key(scope, body["event"])
         label, seen = body["outcome"], time_from(body["outcome_at"])
@@ -202,6 +221,42 @@ class ShadowCapture:
             if row["status"] == "pending" or not row["prediction_at"] < seen <= current:
                 raise ServiceError(409, "shadow_outcome_order", "An observed result must follow the committed prediction.")
             db.execute("UPDATE attempts SET outcome=?, outcome_at=? WHERE event=?", (label, seen, event))
+        return True
+
+    def _versioned_outcome(self, scope, body):
+        require(isinstance(body, dict), "Expected a tool execution report.")
+        status = body.get("status")
+        require(status in ("completed", "policy_changed", "unverified"), "Unknown execution status.")
+        fields = ("event", "outcome_at", "status")
+        if status != "unverified":
+            fields = (*fields, "policy_version")
+        if status == "completed":
+            fields = (*fields, "outcome")
+        shape(body, fields)
+        event = self.event_key(scope, body["event"])
+        seen = time_from(body["outcome_at"])
+        label, version = body.get("outcome"), body.get("policy_version")
+        require(status != "completed" or type(label) is int and label in (0, 1), "Expected an observed binary outcome.")
+        require(status == "unverified" or valid_version(version), "Expected an opaque tool policy version.")
+        reported = self.digest("tool-policy/1", event, version) if version is not None else None
+        with sqlite_connection(self.path, write=True) as db:
+            row = self._row(db, event)
+            if row is None:
+                raise ServiceError(404, "shadow_attempt_missing", "This event has no recorded forecast attempt.")
+            current = stamp(now_utc())
+            row = self._expired(db, event, row, current)
+            if row["execution_at"] is not None:
+                previous = row["execution_status"], row["reported_policy"], row["outcome"], row["execution_at"]
+                if previous != (status, reported, label, seen):
+                    raise ServiceError(409, "shadow_outcome_conflict", "The recorded execution report differs.")
+                return False
+            if row["status"] == "pending" or not row["prediction_at"] < seen <= current:
+                raise ServiceError(409, "shadow_outcome_order", "An execution report must follow the committed prediction.")
+            if status != "unverified" and (reported == row["expected_policy"]) != (status == "completed"):
+                raise ServiceError(409, "shadow_policy_version_conflict", "The execution version disagrees with the forecast.")
+            db.execute("""UPDATE attempts SET execution_status=?, reported_policy=?, execution_at=?, outcome=?, outcome_at=?
+                          WHERE event=?""",
+                       (status, reported, seen, label, seen if status == "completed" else None, event))
         return True
 
 
@@ -229,7 +284,7 @@ def identity(db):
 
 def require_capture(db):
     app_id, version = identity(db)
-    if app_id != APP_ID or version not in (1, 2):
+    if app_id != APP_ID or version not in (1, 2, 3):
         raise RuntimeError("Expected an RTM shadow capture database.")
     return version
 
@@ -241,9 +296,12 @@ def export(path, output):
         db.execute("BEGIN")
         version = require_capture(db)
         metadata = json.loads(db.execute("SELECT metadata FROM binding").fetchone()[0])
-        paired = version == 2
+        paired = version >= 2
+        versioned = version == 3
         if paired != ("comparison" in metadata) or (paired and metadata["comparison"] not in COMPARISONS):
             raise RuntimeError("Expected a consistent comparison binding.")
+        if versioned != (metadata.get("comparison") == VERSIONED_COMPARISON):
+            raise RuntimeError("Expected a consistent policy-version binding.")
         current = stamp(now_utc())
         counts = db.execute("""SELECT count(*), count(outcome), count(CASE WHEN status='pending' AND deadline>? THEN 1 END)
                               FROM attempts""", (current,)).fetchone()
@@ -275,6 +333,9 @@ def export(path, output):
                               "outcome": row["outcome"], "outcome_at": row["outcome_at"]}
                     if paired:
                         record["pair"] = pair_details(row)
+                    if versioned:
+                        record["execution"] = {"status": row["execution_status"], "policy_version": row["expected_policy"],
+                                               "reported_version": row["reported_policy"], "reported_at": row["execution_at"]}
                     emit(record)
                 handle.flush()
                 os.fsync(handle.fileno())

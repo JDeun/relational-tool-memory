@@ -2,8 +2,9 @@
 
 import argparse
 from contextlib import closing, contextmanager
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
-from itertools import product
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -23,7 +24,13 @@ from werkzeug.serving import make_server
 from werkzeug.wrappers import Request, Response
 
 from rtm_model.tool_schema import ToolSchema
+from rtm_service.shadow import VERSIONED_COMPARISON, export, now_utc, stamp
 from rtm_service.versioned_execution import execute_versioned, valid_attempt, valid_version
+from rtm_field_attestation import COHORT_SCHEMA, admit
+from rtm_field_attestation_fixture import digest, dump, encoding, signatures_for
+from rtm_field_cohort import SCHEMA as REGISTER_SCHEMA
+from rtm_field_readiness import evaluate
+from rtm_field_readiness_fixture import POLICY
 from rtm_schema_dual_instruments import (
     API, Batch, HELD_MCP_NAMES, HELD_OPEN_NAMES, HELD_PROFILES, OPENAPI, PATH, ScopeTrial, declaration, instrument, serve,
 )
@@ -202,10 +209,80 @@ def attempt_id(*parts):
     return sha256(json.dumps(parts).encode()).hexdigest()
 
 
-def exercise(arm, path, read, execute):
+class VersionedCaptureTrial:
+    def __init__(self, root, release_commit, scopes):
+        self.root, self.trials = root, []
+        self.key = secrets.token_bytes(32)
+        self.predictor, self.observer = secrets.token_hex(32), secrets.token_hex(32)
+        self.metadata = {"capture": secrets.token_hex(32), "reference_sha256": "a"*64,
+                         "release_commit": release_commit, "comparison": VERSIONED_COMPARISON, "source_kind": "fixture"}
+        for name, data in (("capture-key", self.key), ("predictor", self.predictor.encode()), ("observer", self.observer.encode())):
+            path = root / name
+            path.write_bytes(data)
+            path.chmod(0o600)
+        self.config = root / "shadow.json"
+        self.config.write_bytes(dump({"capture": {**self.metadata, "scopes": list(scopes), "timeout_ms": 3000},
+                                      "database": "shadow.sqlite3", "key_file": "capture-key",
+                                      "prediction_token_file": "predictor", "outcome_token_file": "observer"}))
+
+    def forecast(self, arm, envelope):
+        event = envelope["attempt"]
+        self.trials.append({"scope": arm.name, "event": event, "eligible_at": stamp(now_utc())})
+        query = {"event": event, "forecast": envelope["forecast"], "policy_version": envelope["policy_version"]}
+        path = f"{API}/{arm.name}/shadow-forecast"
+        client = Client(arm.writes.port, self.predictor)
+        if len(self.trials) == 1:
+            early = {"event": event, "status": "unverified", "outcome_at": stamp(now_utc())}
+            observer = Client(arm.writes.port, self.observer)
+            assert observer.request("POST", f"{API}/{arm.name}/shadow-outcome", early)[0] == 404
+        status, receipt = client.request("POST", path, query)
+        assert status == 200 and receipt["decision"]["attempt"] == event and not receipt["replayed"], (status, receipt)
+        assert client.request("POST", path, query) == (200, {**receipt, "replayed": True})
+        return receipt["decision"]
+
+    def outcome(self, arm, result):
+        outcome = {key: value for key, value in result.items() if key in ("status", "policy_version", "outcome")}
+        outcome.update(event=result["attempt"], outcome_at=stamp(now_utc()))
+        client = Client(arm.writes.port, self.observer)
+        path = f"{API}/{arm.name}/shadow-outcome"
+        if len(self.trials) == 1:
+            assert client.request("POST", path, {**outcome, "policy_version": "incorrect-version"})[0] == 409
+            assert client.request("POST", f"{API}/mcp/shadow-outcome", outcome)[0] == 404
+        assert client.request("POST", path, outcome) == (201, {"replayed": False})
+        assert client.request("POST", path, outcome) == (200, {"replayed": True})
+
+    def report(self):
+        path = self.root / "traces.jsonl"
+        capture = dump(export(self.root / "shadow.sqlite3", path))
+        trace = path.read_bytes()
+        roster = encoding(({"schema": REGISTER_SCHEMA, **self.metadata}, *self.trials))
+        policy = dump(POLICY)
+        instant = datetime.now(timezone.utc)
+        approval = {"schema": COHORT_SCHEMA, "capture_sha256": digest(capture), "cohort_sha256": digest(roster),
+                    "policy_sha256": digest(policy), "approved_at": stamp(instant - timedelta(seconds=1)),
+                    "expires_at": stamp(instant + timedelta(minutes=1))}
+        deployment = {field: self.metadata[field] for field in ("capture", "comparison", "release_commit", "reference_sha256")}
+        deployment["policy_sha256"] = digest(policy)
+        signed = signatures_for(self.metadata["capture"], {"main": approval})
+        verified = admit(BytesIO(trace), policy, capture, dump(approval), signed["envelopes"]["main"], deployment,
+                         (signed["owner"], signed["reviewer"]), instant, cohort=BytesIO(roster), pseudonym_key=self.key)
+        metrics = evaluate(BytesIO(trace), POLICY)
+        assert verified["cohortVerified"] and verified["signedReviewVerified"] and not verified["passedAttestedFieldGate"]
+        assert verified["enrolled"] == metrics["cases"] == len(self.trials), (verified, metrics)
+        states = metrics["executionResponses"]
+        assert states["completed"] == metrics["labeled"] >= 24
+        assert states["policy_changed"] >= 12 and states["unverified"] == 2 and states.get("pending", 0) == 0
+        return {"executionResponses": states, "registered": verified["enrolled"], "labeled": metrics["labeled"],
+                "rates": metrics["rates"], "pooledBrier": metrics["pooledBrier"], "signedVerified": True,
+                "cohortVerified": True, "fieldEligible": verified["passedAttestedFieldGate"]}
+
+
+def exercise(arm, path, read, execute, capture=None):
     initial_plan = arm.ticket("probe")
 
     def forecast(envelope):
+        if capture is not None:
+            return capture.forecast(arm, envelope)
         status, result = arm.request("POST", "versioned-forecast", envelope)
         assert status == 200, (status, result)
         return result
@@ -220,6 +297,8 @@ def exercise(arm, path, read, execute):
         attempt = attempt_id(arm.name, index, "stable")
         result = execute_versioned(query, attempt, snapshot=read, forecast=forecast, execute=execute)
         assert result["status"] == "completed", result
+        if capture is not None:
+            capture.outcome(arm, result)
         comparison = result["forecast"]
         if baseline["status"] == "predicted":
             assert (comparison["status"], comparison["probability"]) == ("predicted", baseline["probability"])
@@ -250,6 +329,8 @@ def exercise(arm, path, read, execute):
 
         conflict = execute_versioned(arguments, attempt, snapshot=read, forecast=switch_after_forecast, execute=execute)
         assert conflict["status"] == "policy_changed" and "forecast" not in conflict and count(path, attempt) == 0
+        if capture is not None:
+            capture.outcome(arm, conflict)
         preserved_state += number % 2
 
     arm.activate_point(filled[0])
@@ -269,6 +350,8 @@ def exercise(arm, path, read, execute):
     else:
         raise AssertionError("An ambiguous transport error was not propagated.")
     assert len(committed) == count(path, attempt) == 1
+    if capture is not None:
+        capture.outcome(arm, {"attempt": attempt, "status": "unverified"})
     version, original = committed[0]
     select_profile(path, arm.kind, HELD_PROFILES[0])
     assert execute(request, version, attempt) == original and count(path, attempt) == 1
@@ -283,7 +366,7 @@ def exercise(arm, path, read, execute):
             "originalRevisionPreserved": arm.revision}
 
 
-def release(checkpoint, weights):
+def release(checkpoint, weights, capture_release=None):
     with TemporaryDirectory(prefix="rtm-versioned-370-") as directory:
         root = Path(directory)
         http_db, mcp_db = root / "http.sqlite3", root / "mcp.sqlite3"
@@ -303,15 +386,19 @@ def release(checkpoint, weights):
                 key.chmod(0o600)
             common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest),
                       "--versioned-execution-scope", "http", "--versioned-execution-scope", "mcp")
+            capture = VersionedCaptureTrial(root, capture_release, providers) if capture_release else None
+            if capture is not None:
+                common = (*common, "--shadow-config", str(capture.config))
             with serve(root, common, root / "ledger.sqlite3", *tokens, startup_timeout=150) as (_, reads, writes):
                 reports = {}
                 for name, (path, (tool, read, execute)) in providers.items():
                     arm = ScopeTrial(reads, writes, tool, cases[name], independent=True,
                                      prepare=lambda kind, profile: select_profile(path, kind, profile))
                     arm.run_plan()
-                    reports[name] = exercise(arm, path, read, execute)
+                    reports[name] = exercise(arm, path, read, execute, capture)
                 assert sum(r["completed"] for r in reports.values()) >= 24
-                return {"scopes": reports, "approvedCustomerCases": 0}
+                evidence = {"capture": capture.report()} if capture is not None else {}
+                return {"scopes": reports, "approvedCustomerCases": 0, **evidence}
 
 
 if __name__ == "__main__":
@@ -321,6 +408,9 @@ if __name__ == "__main__":
         parser = argparse.ArgumentParser()
         parser.add_argument("--checkpoint", type=Path, required=True)
         parser.add_argument("--weights", type=Path, required=True)
+        parser.add_argument("--versioned-shadow-release", help="Enable the R371 signed field capture with this release SHA")
         args = parser.parse_args()
         started = monotonic()
-        print(json.dumps({"run": 370, **release(args.checkpoint, args.weights), "seconds": monotonic() - started}, indent=2))
+        run = 371 if args.versioned_shadow_release else 370
+        print(json.dumps({"run": run, **release(args.checkpoint, args.weights, args.versioned_shadow_release),
+                          "seconds": monotonic() - started}, indent=2))
