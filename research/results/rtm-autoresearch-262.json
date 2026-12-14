@@ -1,0 +1,115 @@
+{
+  "run": 262,
+  "decision": "keep",
+  "mean_shift_brier_gain": 0.1279696546388966,
+  "recovered": true,
+  "journal_unchanged_after_restart": true,
+  "results": [
+    {
+      "kind": "shift",
+      "selected": "successor",
+      "rechecks": 4,
+      "fixed_past": {
+        "brier": 0.17720771571285163,
+        "covered": 10,
+        "queries": 10
+      },
+      "candidate": {
+        "brier": 0.005496161861042862,
+        "covered": 10,
+        "queries": 10
+      },
+      "held_out": 10,
+      "correction_restored": true
+    },
+    {
+      "kind": "shift",
+      "selected": "successor",
+      "rechecks": 4,
+      "fixed_past": {
+        "brier": 0.17494359751308755,
+        "covered": 10,
+        "queries": 10
+      },
+      "candidate": {
+        "brier": 0.005402738994505364,
+        "covered": 10,
+        "queries": 10
+      },
+      "held_out": 10,
+      "correction_restored": true
+    },
+    {
+      "kind": "shift",
+      "selected": "successor",
+      "rechecks": 4,
+      "fixed_past": {
+        "brier": 0.09125851592040975,
+        "covered": 10,
+        "queries": 10
+      },
+      "candidate": {
+        "brier": 0.005402738994505364,
+        "covered": 10,
+        "queries": 10
+      },
+      "held_out": 10,
+      "correction_restored": true
+    },
+    {
+      "kind": "shift",
+      "selected": "successor",
+      "rechecks": 4,
+      "fixed_past": {
+        "brier": 0.09017316825379645,
+        "covered": 10,
+        "queries": 10
+      },
+      "candidate": {
+        "brier": 0.005402738994505364,
+        "covered": 10,
+        "queries": 10
+      },
+      "held_out": 10,
+      "correction_restored": true
+    },
+    {
+      "kind": "transient",
+      "selected": "past",
+      "rechecks": 1,
+      "fixed_past": {
+        "brier": 0.005496161861042862,
+        "covered": 10,
+        "queries": 10
+      },
+      "candidate": {
+        "brier": 0.005496161861042862,
+        "covered": 10,
+        "queries": 10
+      },
+      "held_out": 10,
+      "correction_restored": null
+    },
+    {
+      "kind": "point-exception",
+      "selected": null,
+      "rechecks": 1,
+      "fixed_past": {
+        "brier": 0.005309316127967867,
+        "covered": 10,
+        "queries": 10
+      },
+      "candidate": {
+        "brier": 0.25,
+        "covered": 0,
+        "queries": 10
+      },
+      "held_out": 10,
+      "correction_restored": null
+    }
+  ],
+  "source_commit": "66d8ca5dce9c85f4bdf4f0aa0db9c7c2a0c489b6",
+  "runtime_release": "f328351b32c880142f023908df4d7bafe81f8bfb",
+  "label_execution": "Executed SQLite held-out requests after recording the Qwen forecasts.",
+  "earlier_replay_commit": "eaf43f7d21cb25355369e98da08d1c3dc40fde2d"
+}

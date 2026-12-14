@@ -2579,3 +2579,5 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 ## 시간에 따라 바뀌는 도구 조건
 
 [실행 261](../research/results/rtm-autoresearch-261.json)은 SQLite 24개 환경에서 실제 요청을 60번 재실행했다. 가용한 가설을 별도 시점에서 재구성하자 한계가 바뀐 12개 환경을 모두 채택했고, 미접촉 요청의 범위 평균 Brier는 누적 관측만 사용한 0.25에서 0.01620으로 줄었다. 일회성 이상 6개에서는 기존 관계를 복원했고, 한 입력에서만 지속한 예외 6개에서는 보류했다. 과거 근거를 보존해 이전 관계의 예측을 정확히 재현했다.
+
+[실행 262](../research/results/rtm-autoresearch-262.json)는 새 SQLite 환경 6개를 인증된 Qwen 제품 경로로 읽었다. 실제로 한계가 바뀐 네 환경에서 보류 요청 40개의 평균 Brier가 고정 과거 스코프 대비 0.12797 줄었다. 정정을 되돌린 뒤 예측이 복원됐으며, 정상 종료 후 재기동에서 이전·후속 스코프의 원장이 일치했다.
