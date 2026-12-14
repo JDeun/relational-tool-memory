@@ -1,0 +1,109 @@
+{
+  "run": 373,
+  "git": "git version 2.43.0",
+  "scopes": {
+    "git-deletion": {
+      "queries": 76,
+      "physicalInterventions": 3,
+      "roleWitnesses": [
+        "block-general",
+        "block-live"
+      ],
+      "structureOnly": {
+        "brier": 0.0057715135428786715,
+        "covered": 76,
+        "queries": 76
+      },
+      "standaloneLearned": {
+        "brier": 9.36873031221685e-11,
+        "covered": 76,
+        "queries": 76
+      },
+      "learnedErrors": 0,
+      "conditionalFallback": {
+        "brier": 0.0057715135428786715,
+        "covered": 76,
+        "queries": 76
+      },
+      "learnedFills": 0,
+      "restoredStateDriftRejected": 0,
+      "finalRevision": 23,
+      "measuredChannels": [
+        "block-general",
+        "block-live",
+        "block-rewrites"
+      ]
+    },
+    "git-denial": {
+      "queries": 76,
+      "physicalInterventions": 3,
+      "roleWitnesses": [
+        "block-general",
+        "block-live"
+      ],
+      "structureOnly": {
+        "brier": 0.005501021028711259,
+        "covered": 76,
+        "queries": 76
+      },
+      "standaloneLearned": {
+        "brier": 4.87915378912164e-11,
+        "covered": 76,
+        "queries": 76
+      },
+      "learnedErrors": 0,
+      "conditionalFallback": {
+        "brier": 0.005501021028711259,
+        "covered": 76,
+        "queries": 76
+      },
+      "learnedFills": 0,
+      "restoredStateDriftRejected": 0,
+      "finalRevision": 23,
+      "measuredChannels": [
+        "block-general",
+        "block-live",
+        "block-rewrites"
+      ]
+    },
+    "git-aliased": {
+      "queries": 32,
+      "physicalInterventions": 6,
+      "roleWitnesses": [
+        "block-live"
+      ],
+      "structureOnly": {
+        "brier": 0.005753070871458166,
+        "covered": 32,
+        "queries": 32
+      },
+      "standaloneLearned": {
+        "brier": 0.25,
+        "covered": 0,
+        "queries": 32
+      },
+      "learnedErrors": 0,
+      "conditionalFallback": {
+        "brier": 0.005753070871458166,
+        "covered": 32,
+        "queries": 32
+      },
+      "learnedFills": 0,
+      "restoredStateDriftRejected": 0,
+      "finalRevision": 19,
+      "measuredChannels": [
+        "block-general",
+        "block-live",
+        "block-rewrites"
+      ]
+    }
+  },
+  "gates": {
+    "git-deletion": true,
+    "git-denial": true,
+    "aliasedAbstained": true
+  },
+  "acceptedLimitedGeneralization": true,
+  "approvedCustomerCases": 0,
+  "seconds": 29.77062207600102
+}

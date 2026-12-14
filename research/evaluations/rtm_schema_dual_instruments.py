@@ -275,11 +275,11 @@ class ScopeTrial:
             self.record(f"observation-{index}", "observe", point=index, rejected=self.execute_point(index))
             self.touched.add(index)
 
-    def run_plan(self, *, permit_unmeasured=False):
+    def run_plan(self, *, permit_unmeasured=False, seeds=None):
         assert self.predict(0)["status"] == "abstained"
         assert self.request("POST", "hypothesis-forecast", self.query(0), reader=True)[0] == 401
         contrasting = 42 if self.kind == 1 else 30
-        for index in (0, 12, 24, 36, 6, contrasting):
+        for index in (0, 12, 24, 36, 6, contrasting) if seeds is None else seeds:
             self.observe(index)
         self.acquire(verify_stale=True)
         if self.measured.keys() != set(self.channels):
@@ -287,6 +287,8 @@ class ScopeTrial:
                 return
             raise AssertionError((self.name, sorted(self.measured), self.channels))
         assert self.predict(0)["status"] == "abstained"
+        target_coverage = 8 if seeds is None else len(
+            {(row["bad"], *(values[i] for values in self.measured.values())) for i, row in enumerate(self.rows)})
         for round_number in range(10):
             ticket = self.ticket("probe")
             if ticket is None:
@@ -307,7 +309,7 @@ class ScopeTrial:
                         and sum(values[other] != values[index] for values in self.measured.values()) == 1):
                     self.observe(other)
             coverage = {(self.rows[i]["bad"], *(values[i] for values in self.measured.values())) for i in self.touched}
-            if len(coverage) == 8 and self.predict(5)["status"] != "abstained":
+            if len(coverage) == target_coverage and self.predict(5)["status"] != "abstained":
                 return
 
     def holdout(self, prospective=None, *, permit_abstention=False):

@@ -1,0 +1,92 @@
+{
+  "run": 372,
+  "git": "git version 2.43.0",
+  "scopes": {
+    "git-deletion": {
+      "queries": 33,
+      "physicalInterventions": 3,
+      "roleWitnesses": [
+        "block-general",
+        "block-live"
+      ],
+      "structureOnly": {
+        "brier": 0.005784926394820857,
+        "covered": 33,
+        "queries": 33
+      },
+      "standaloneLearned": {
+        "brier": 9.499824617180242e-11,
+        "covered": 33,
+        "queries": 33
+      },
+      "learnedErrors": 0,
+      "conditionalFallback": {
+        "brier": 0.005784926394820857,
+        "covered": 33,
+        "queries": 33
+      },
+      "learnedFills": 0,
+      "restoredStateDriftRejected": 0,
+      "finalRevision": 17
+    },
+    "git-denial": {
+      "queries": 35,
+      "physicalInterventions": 3,
+      "roleWitnesses": [
+        "block-general",
+        "block-live"
+      ],
+      "structureOnly": {
+        "brier": 0.005496102982999124,
+        "covered": 35,
+        "queries": 35
+      },
+      "standaloneLearned": {
+        "brier": 4.806147365512927e-11,
+        "covered": 35,
+        "queries": 35
+      },
+      "learnedErrors": 0,
+      "conditionalFallback": {
+        "brier": 0.005496102982999124,
+        "covered": 35,
+        "queries": 35
+      },
+      "learnedFills": 0,
+      "restoredStateDriftRejected": 0,
+      "finalRevision": 15
+    },
+    "git-single-source": {
+      "queries": 33,
+      "physicalInterventions": 3,
+      "roleWitnesses": [],
+      "structureOnly": {
+        "brier": 0.005784926394820857,
+        "covered": 33,
+        "queries": 33
+      },
+      "standaloneLearned": {
+        "brier": 0.25,
+        "covered": 0,
+        "queries": 33
+      },
+      "learnedErrors": 0,
+      "conditionalFallback": {
+        "brier": 0.005784926394820857,
+        "covered": 33,
+        "queries": 33
+      },
+      "learnedFills": 0,
+      "restoredStateDriftRejected": 0,
+      "finalRevision": 17
+    }
+  },
+  "gates": {
+    "git-deletion": true,
+    "git-denial": true,
+    "singleSourceAbstained": true
+  },
+  "acceptedLimitedGeneralization": true,
+  "approvedCustomerCases": 0,
+  "seconds": 22.661222915165126
+}
