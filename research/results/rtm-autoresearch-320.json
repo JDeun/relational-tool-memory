@@ -1,0 +1,194 @@
+{
+  "run": 320,
+  "decision": "keep",
+  "seconds": 18.49331276025623,
+  "rows": [
+    {
+      "scope": "openapi-control",
+      "typed": false,
+      "measurements_acquired": [
+        "appearance",
+        "capacity"
+      ],
+      "interventions": [],
+      "old_plans_refused": 0,
+      "missing_readings_withheld": true,
+      "correct": 0,
+      "wrong": 0,
+      "withheld": 4,
+      "retained": [
+        {
+          "status": "abstained",
+          "revision": 6
+        },
+        {
+          "status": "abstained",
+          "revision": 6
+        },
+        {
+          "status": "abstained",
+          "revision": 6
+        },
+        {
+          "status": "abstained",
+          "revision": 6
+        }
+      ],
+      "actual_tool_outcomes": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "scope": "openapi-typed",
+      "typed": true,
+      "measurements_acquired": [
+        "appearance",
+        "capacity"
+      ],
+      "interventions": [
+        {
+          "request": [
+            12,
+            "east"
+          ],
+          "rejected": 0
+        }
+      ],
+      "old_plans_refused": 1,
+      "missing_readings_withheld": true,
+      "correct": 4,
+      "wrong": 0,
+      "withheld": 0,
+      "retained": [
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.929747272139683
+        },
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.929747272139683
+        }
+      ],
+      "actual_tool_outcomes": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "withdrawn_withheld": true
+    },
+    {
+      "scope": "mcp-control",
+      "typed": false,
+      "measurements_acquired": [
+        "appearance",
+        "capacity"
+      ],
+      "interventions": [],
+      "old_plans_refused": 0,
+      "missing_readings_withheld": true,
+      "correct": 0,
+      "wrong": 0,
+      "withheld": 4,
+      "retained": [
+        {
+          "status": "abstained",
+          "revision": 6
+        },
+        {
+          "status": "abstained",
+          "revision": 6
+        },
+        {
+          "status": "abstained",
+          "revision": 6
+        },
+        {
+          "status": "abstained",
+          "revision": 6
+        }
+      ],
+      "actual_tool_outcomes": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "scope": "mcp-typed",
+      "typed": true,
+      "measurements_acquired": [
+        "appearance",
+        "capacity"
+      ],
+      "interventions": [
+        {
+          "request": [
+            12,
+            "east"
+          ],
+          "rejected": 1
+        }
+      ],
+      "old_plans_refused": 1,
+      "missing_readings_withheld": true,
+      "correct": 4,
+      "wrong": 0,
+      "withheld": 0,
+      "retained": [
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.929747272139683
+        },
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.07661510593297752
+        },
+        {
+          "status": "predicted",
+          "revision": 7,
+          "probability": 0.929747272139683
+        }
+      ],
+      "actual_tool_outcomes": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "withdrawn_withheld": true
+    }
+  ],
+  "restored_responses": 16,
+  "audit": {
+    "mcp-control": 6,
+    "mcp-typed": 8,
+    "openapi-control": 6,
+    "openapi-typed": 8
+  },
+  "wrong_unit_refused": true,
+  "approved_customer_cases": 0
+}

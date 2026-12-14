@@ -73,3 +73,12 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/r
 요청의 소수 양은 처음부터 보이지만 도구의 프로필별 한계는 실행 결과가 서로 어긋날 때까지 모델에 주지 않는다. 운영자가 승인한 실제 읽기 계측은 아직 보이지 않는 용량과 무관한 계측 두 종류를 제공한다. 타입을 지정한 스코프에서 계측값과 요청값을 동일한 단위의 정수로 제공하고, 기존 스코프의 단위 미지정 정수 계측을 비교군으로 둔다. 계측 선택은 현재 순위 모델, 단위에 따른 후보 구분은 제품 가설 생성기가 수행한다. 원장은 기존의 승인된 실제 관측과 개입 기록을 사용한다.
 
 실제 OpenAPI와 MCP의 적어도 두 개 스코프에서 각 계측을 승인한 출처에서 읽고, 모델이 계획한 개입을 실제 도구에 적용한다. 단위 미지정 비교군은 같은 정보를 받은 뒤에도 모순된 근거에서 예측을 보류해야 한다. 단위 지정 후보는 각 도구의 미사용 입력 4건 중 최소 3건을 예측하고 오분류는 0건이어야 한다. 계측이 없는 요청, 잘못된 단위 선언, 오래된 개입 계획, 계측 철회를 검사한다. 백업 복원 뒤 응답과 두 원장을 감사한다. 고객 자료는 포함하지 않는다.
+
+[실행 320 결과](../research/results/rtm-autoresearch-320.json)는 두 도구에서 모두 기준을 통과했다. 단위를 넣은 범위는 SQLite 계측으로 불필요한 표시 설정을 먼저 읽은 뒤 용량을 찾았다. 각 범위에서 도구를 한 번 호출해 같은 경계에서 OpenAPI는 허용하고 MCP는 거절한다는 점을 구분했다. 이후 새 요청 8/8건을 맞혔고 비교군은 8/8건을 보류했다. 계측값이 없거나 철회된 요청을 보류했고, 이전 계획과 단위가 틀린 선언을 거부했다. 백업을 복원해 16개 응답을 일치시키고 네 원장을 감사했다. 비교 한계는 시험 실행기에서만 도구로 전달했고, 양쪽 범위의 읽기 계측은 같은 SQLite 정책을 읽었다. 고객 표본은 0건이다.
+
+GB10에서 검증한 소스는 `fe3f3c60117ae43b910021aaa94e280cfe1d86aa`이며 결과 SHA-256은 `933fc03dd1fe640888cca8f09daccf2d4d6f321a3482fe9f445dcc60ece05720`이다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/rtm_typed_instrument_release.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```
