@@ -144,10 +144,11 @@ def main():
     with closing(policy_source()) as source, http_tool() as http, mcp_tool() as mcp:
         def physical(_db, kind, profile, malformed, _defaults, _effects, marker):
             assert profile in PROFILES
-            _, world, *_ = marker.split("-", 2)
+            prefix = "new-observation-" if marker.startswith("new-observation-") else "untouched-"
+            world = int(marker.removeprefix(prefix).split("-", 1)[0])
             protocol = "openapi" if kind % 2 == 0 else "mcp"
             counts[protocol] += 1
-            request = {"world": int(world), "kind": kind, "profile": profile, "malformed": malformed, "marker": marker}
+            request = {"world": world, "kind": kind, "profile": profile, "malformed": malformed, "marker": marker}
             return (http if protocol == "openapi" else mcp)(request)
 
         rows = [evaluate(original, learning, earlier, source, world, split=SPLIT, execute_tool=physical) for world in range(24)]
