@@ -50,7 +50,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         fields = ("name", "schema", "points", "compound")
         optional = tuple(key for key in ("instrumentation", "categorical", "temporal_probe_points", "bounded_forecast",
                                          "decimal_measurements", "presence_paths", "optional_integer_paths",
-                                         "relation_projection", "hypothesis_prior")
+                                         "relation_projection", "hypothesis_prior", "bind_policy_version")
                          if key in entry)
         shape(entry, (*fields, *optional))
         name = identifier(entry["name"])
@@ -60,6 +60,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         require(type(categorical) is bool, "Expected a Boolean categorical setting.")
         bounded = entry.get("bounded_forecast", False)
         require(type(bounded) is bool, "Expected a Boolean bounded forecast setting.")
+        bind_version = entry.get("bind_policy_version", False)
+        require(type(bind_version) is bool, "Expected a Boolean policy version binding setting.")
         decimal_groups = entry.get("decimal_measurements")
         require("decimal_measurements" not in entry or isinstance(decimal_groups, list),
                 "Expected declared decimal measurement groups.")
@@ -90,9 +92,11 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
                 and ("hypothesis_prior" not in entry or isinstance(prior, dict)),
                 "Learned hypotheses require an approved relation projection and prior.")
         identities = tuple(request_identity(point["payload"], point["context"]) for point in entry["points"]) if prior else None
-        prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded, projection, prior, identities
+        prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded, projection, prior, identities, bind_version
     reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False)
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,
                                    instrumentation=instruments, temporal_probes=temporal, bounded_forecast=bounded,
-                                   relation_projection=projection, hypothesis_prior=prior, request_identities=identities))
-            for name, (schema, points, compound, instruments, temporal, bounded, projection, prior, identities) in prepared.items()}
+                                   relation_projection=projection, hypothesis_prior=prior, request_identities=identities,
+                                   bind_policy_version=bind_version))
+            for name, (schema, points, compound, instruments, temporal, bounded, projection, prior, identities, bind_version)
+            in prepared.items()}

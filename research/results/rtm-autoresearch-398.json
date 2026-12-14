@@ -1,0 +1,45 @@
+{
+  "run": 398,
+  "reproduced": true,
+  "results": {
+    "openapi": {
+      "initial": {
+        "attempts": 4,
+        "predicted": 4,
+        "wrong": 0,
+        "versions": [
+          "policy-2"
+        ]
+      },
+      "afterPolicyChange": {
+        "attempts": 4,
+        "predicted": 4,
+        "wrong": 2,
+        "versions": [
+          "policy-3"
+        ]
+      },
+      "initialProbes": 3
+    },
+    "mcp": {
+      "initial": {
+        "attempts": 4,
+        "predicted": 4,
+        "wrong": 0,
+        "versions": [
+          "policy-2"
+        ]
+      },
+      "afterPolicyChange": {
+        "attempts": 4,
+        "predicted": 4,
+        "wrong": 2,
+        "versions": [
+          "policy-3"
+        ]
+      },
+      "initialProbes": 3
+    }
+  },
+  "approvedCustomerCases": 0
+}

@@ -38,6 +38,9 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     versioned_scopes = frozenset(versioned_scopes)
     if versioned_scopes and (journal is None or not versioned_scopes <= cases.keys()):
         raise ValueError("Versioned forecasting requires approved journal scopes.")
+    bound_scopes = {name for name, (_, memory) in cases.items() if memory.bind_policy_version}
+    if not bound_scopes <= versioned_scopes:
+        raise ValueError("Policy-bound evidence requires an approved versioned journal scope.")
     has_decimal_scope = any(schema.accepts_decimals for schema, _ in cases.values())
     counters, lock = Counter(), Lock()
     for name, (schema, memory) in cases.items():
@@ -55,6 +58,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
             raise ValueError("Paired shadow capture requires a hypothesis prior in every capture scope.")
         if shadow.versioned and not shadow.scopes <= versioned_scopes:
             raise ValueError("A policy-version capture requires approved versioned execution scopes.")
+        if not shadow.versioned and bound_scopes & shadow.scopes:
+            raise ValueError("Policy-bound evidence requires a policy-version capture.")
     elif shadow_tokens:
         raise ValueError("Shadow credentials require capture storage.")
 
@@ -67,7 +72,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     def scope(request):
         return named_scope(request.path_params["scope"])
 
-    async def read_forecast(name, query, *, hypothesis=False, comparison=None):
+    async def read_forecast(name, query, *, hypothesis=False, comparison=None, policy_version=None):
         schema, memory = cases[name]
         require(isinstance(query, dict), "Expected a forecast object.")
         fields = ("payload", "context", "schema_sha256")
@@ -91,18 +96,20 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
             if comparison:
                 identity = request_identity(query["payload"], query["context"])
                 revision, candidate, reference = journal.paired_forecast(
-                    name, point, instruments, identity, fallback_only=comparison in FALLBACK_COMPARISONS)
+                    name, point, instruments, identity, fallback_only=comparison in FALLBACK_COMPARISONS,
+                    policy_version=policy_version)
                 return {"revision": revision, "status": candidate["status"] if candidate is not None else "abstained",
                         "probability": candidate["probability"] if candidate is not None else None,
                         "reference_probability": reference}
             if hypothesis:
                 identity = request_identity(query["payload"], query["context"])
-                revision, result = journal.hypothesis_forecast(name, point, instruments, identity)
+                revision, result = journal.hypothesis_forecast(name, point, instruments, identity,
+                                                               policy_version=policy_version)
                 return {"revision": revision, **(result or {"status": "abstained"})}
             if journal is None:
                 revision, probability = memory.forecast_measurement(point, instruments)
             else:
-                revision, probability = journal.forecast(name, point, instruments)
+                revision, probability = journal.forecast(name, point, instruments, policy_version=policy_version)
             if probability is None:
                 return {"status": "abstained", "revision": revision}
             return {"status": "predicted", "revision": revision, "probability": probability}
@@ -134,7 +141,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         require(valid_attempt(query["attempt"]) and valid_version(query["policy_version"]),
                 "Expected an attempt ID and an opaque tool policy version.")
         comparison = FALLBACK_COMPARISON if cases[name][1].hypothesis_slots is not None else None
-        result = await read_forecast(name, query["forecast"], comparison=comparison)
+        result = await read_forecast(name, query["forecast"], comparison=comparison, policy_version=query["policy_version"])
         return JSONResponse(versioned_decision(query["attempt"], query["policy_version"], result["revision"],
                                                 result["status"], result.get("probability")))
 
@@ -146,7 +153,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         if recorded is None:
             try:
                 comparison = None if shadow.external_reference else shadow.comparison
-                result = await read_forecast(name, attempt["forecast"], comparison=comparison)
+                result = await read_forecast(name, attempt["forecast"], comparison=comparison,
+                                             policy_version=attempt.get("policy_version"))
             except ServiceError:
                 result = None
             except BaseException:

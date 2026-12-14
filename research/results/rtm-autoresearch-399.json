@@ -1,0 +1,144 @@
+{
+  "run": 399,
+  "accepted": false,
+  "results": {
+    "openapi": {
+      "epochs": [
+        {
+          "capacity": 3,
+          "beforeActivation": null,
+          "afterLearning": {
+            "attempts": 4,
+            "predicted": 4,
+            "wrong": 0,
+            "versions": [
+              "policy-2"
+            ]
+          },
+          "abstainedInputs": [],
+          "realInterventions": 3
+        },
+        {
+          "capacity": 8,
+          "beforeActivation": {
+            "attempts": 4,
+            "predicted": 0,
+            "wrong": 0,
+            "versions": [
+              "policy-3"
+            ]
+          },
+          "afterLearning": {
+            "attempts": 4,
+            "predicted": 4,
+            "wrong": 0,
+            "versions": [
+              "policy-3"
+            ]
+          },
+          "abstainedInputs": [],
+          "realInterventions": 3
+        },
+        {
+          "capacity": 3,
+          "beforeActivation": {
+            "attempts": 4,
+            "predicted": 0,
+            "wrong": 0,
+            "versions": [
+              "policy-4"
+            ]
+          },
+          "afterLearning": {
+            "attempts": 4,
+            "predicted": 4,
+            "wrong": 0,
+            "versions": [
+              "policy-4"
+            ]
+          },
+          "abstainedInputs": [],
+          "realInterventions": 3
+        }
+      ],
+      "correctionRestored": true,
+      "retiredEvidenceRejected": true
+    },
+    "mcp": {
+      "epochs": [
+        {
+          "capacity": 3,
+          "beforeActivation": null,
+          "afterLearning": {
+            "attempts": 4,
+            "predicted": 4,
+            "wrong": 0,
+            "versions": [
+              "policy-2"
+            ]
+          },
+          "abstainedInputs": [],
+          "realInterventions": 3
+        },
+        {
+          "capacity": 8,
+          "beforeActivation": {
+            "attempts": 4,
+            "predicted": 0,
+            "wrong": 0,
+            "versions": [
+              "policy-3"
+            ]
+          },
+          "afterLearning": {
+            "attempts": 4,
+            "predicted": 3,
+            "wrong": 0,
+            "versions": [
+              "policy-3"
+            ]
+          },
+          "abstainedInputs": [
+            7
+          ],
+          "realInterventions": 3
+        },
+        {
+          "capacity": 3,
+          "beforeActivation": {
+            "attempts": 4,
+            "predicted": 0,
+            "wrong": 0,
+            "versions": [
+              "policy-4"
+            ]
+          },
+          "afterLearning": {
+            "attempts": 4,
+            "predicted": 4,
+            "wrong": 0,
+            "versions": [
+              "policy-4"
+            ]
+          },
+          "abstainedInputs": [],
+          "realInterventions": 3
+        }
+      ],
+      "correctionRestored": true,
+      "retiredEvidenceRejected": true
+    }
+  },
+  "restartReplayed": 8,
+  "ledgerAudit": {
+    "mcp": 21,
+    "openapi": 21
+  },
+  "capture": {
+    "comparison": "policy-version-external-reference-dispatch/1",
+    "registered": 40,
+    "labeled": 40,
+    "abstained": 17
+  },
+  "approvedCustomerCases": 0
+}

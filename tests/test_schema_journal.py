@@ -168,9 +168,66 @@ class VersionedForecastRoute(IsolatedAsyncioTestCase):
             with patch.object(journal, "paired_forecast",
                               return_value=(0, {"status": "tentative", "probability": 0.9}, None)) as paired:
                 predicted = await client.post(route, headers=writer, json=envelope)
-                paired.assert_called_once_with("approved", point, {}, request_identity(payload, {}), fallback_only=True)
+                paired.assert_called_once_with("approved", point, {}, request_identity(payload, {}), fallback_only=True,
+                                               policy_version="policy-7")
             self.assertEqual(predicted.json(), {"attempt": "a"*64, "policy_version": "policy-7", "revision": 0,
                                                "status": "tentative", "probability": 0.9})
+
+    async def test_policy_bound_scope_requires_versioned_capture_and_preserves_epochs_on_reopen(self):
+        root = Path(self.enterContext(TemporaryDirectory()))
+        schema = ToolSchema({"type": "integer"})
+        point = schema.measure(2, context={})
+        memory = SchemaRTM(FakeReader(), schema.digest, [point], scope="approved", bind_policy_version=True)
+        cases = {"approved": (schema, memory)}
+        path = root / "ledger.sqlite3"
+        journal = SchemaJournal(Ledger(path), cases)
+        settings = {"prewarm": False, "journal": journal, "executor_token": b"e"*32}
+        with self.assertRaisesRegex(ValueError, "approved versioned journal scope"):
+            schema_app(cases, b"r"*32, **settings)
+        settings["versioned_scopes"] = ["approved"]
+        metadata = {"capture": "a"*64, "reference_sha256": "b"*64, "release_commit": "c"*40,
+                    "source_kind": "fixture", "timeout_ms": 1000, "scopes": ["approved"]}
+        shadow = ShadowCapture(root / "shadow.sqlite3", metadata, b"k"*32)
+        with self.assertRaisesRegex(ValueError, "requires a policy-version capture"):
+            schema_app(cases, b"r"*32, **settings, shadow=shadow, shadow_tokens=(b"p"*32, b"o"*32))
+        app = schema_app(cases, b"r"*32, **settings)
+        writer = {"Authorization": "Bearer " + "e"*32}
+        reader = {"Authorization": "Bearer " + "r"*32}
+        prefix = "/v2/schema-memories/approved"
+        forecast = {"payload": 2, "context": {}, "schema_sha256": schema.digest}
+        common = {"schema_sha256": schema.digest, "source": "fixture"}
+        first = {**common, "type": "policy_epoch", "policy_version": "first", "event_id": "first", "expected_revision": 0}
+        old = {**common, "type": "observe", "policy_version": "first", "point": 0, "rejected": 0,
+               "event_id": "observed", "expected_revision": 1}
+        second = {**first, "event_id": "second", "expected_revision": 2, "policy_version": "second"}
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+            async def post(entry, headers=writer):
+                return await client.post(f"{prefix}/events", headers=headers, json=entry)
+
+            async def predict(version):
+                return (await client.post(f"{prefix}/versioned-forecast", headers=writer,
+                    json={"attempt": "e"*64, "policy_version": version, "forecast": forecast})).json()
+
+            self.assertEqual((await post(first, reader)).status_code, 401)
+            self.assertEqual((await post(first)).status_code, 201)
+            self.assertEqual((await post({key: value for key, value in old.items() if key != "policy_version"})).status_code, 409)
+            self.assertEqual((await post(old)).status_code, 201)
+            self.assertEqual((await predict("first"))["probability"], .1)
+            self.assertEqual((await predict("second"))["status"], "abstained")
+            self.assertEqual((await client.post(f"{prefix}/forecast", headers=reader, json=forecast)).json(),
+                             {"status": "abstained", "revision": 2})
+            self.assertEqual((await post(second)).status_code, 201)
+            self.assertEqual((await post({**old, "event_id": "late", "expected_revision": 3})).status_code, 409)
+            self.assertEqual((await post({**first, "event_id": "reused", "expected_revision": 3})).json()["error"],
+                             "policy_version_reused")
+            self.assertEqual((await post(old)).json(), {"revision": 2, "replayed": True})
+            self.assertEqual((await predict("first"))["status"], "abstained")
+            self.assertEqual((await post({**old, "event_id": "learned", "policy_version": "second", "rejected": 1,
+                                          "expected_revision": 3})).status_code, 201)
+        restarted = SchemaJournal(Ledger(path), cases, create=False)
+        self.assertEqual(restarted.forecast("approved", point, policy_version="second"), (4, .9))
+        self.assertEqual(restarted.forecast("approved", point, policy_version="first"), (4, None))
+        self.assertEqual(restarted.audit(), {"approved": 4})
 
 
 class LearnedRelationProvenance(TestCase):
