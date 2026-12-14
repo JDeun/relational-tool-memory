@@ -36,9 +36,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         raise ValueError("A workflow contract requires the local chat backend.")
     cases = dict(cases)
     versioned_scopes = frozenset(versioned_scopes)
-    if versioned_scopes and (journal is None or not versioned_scopes <= cases.keys()
-                             or any(cases[name][1].hypothesis_slots is None for name in versioned_scopes)):
-        raise ValueError("Versioned forecasting requires approved journal scopes with a hypothesis prior.")
+    if versioned_scopes and (journal is None or not versioned_scopes <= cases.keys()):
+        raise ValueError("Versioned forecasting requires approved journal scopes.")
     has_decimal_scope = any(schema.accepts_decimals for schema, _ in cases.values())
     counters, lock = Counter(), Lock()
     for name, (schema, memory) in cases.items():
@@ -133,9 +132,10 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         shape(query, ("attempt", "policy_version", "forecast"))
         require(valid_attempt(query["attempt"]) and valid_version(query["policy_version"]),
                 "Expected an attempt ID and an opaque tool policy version.")
-        result = await read_forecast(name, query["forecast"], comparison=FALLBACK_COMPARISON)
+        comparison = FALLBACK_COMPARISON if cases[name][1].hypothesis_slots is not None else None
+        result = await read_forecast(name, query["forecast"], comparison=comparison)
         return JSONResponse(versioned_decision(query["attempt"], query["policy_version"], result["revision"],
-                                                result["status"], result["probability"]))
+                                                result["status"], result.get("probability")))
 
     async def shadow_forecast(request):
         name = scope(request)

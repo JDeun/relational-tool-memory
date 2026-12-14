@@ -49,7 +49,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         require(isinstance(entry, dict), "Expected a scope declaration.")
         fields = ("name", "schema", "points", "compound")
         optional = tuple(key for key in ("instrumentation", "categorical", "temporal_probe_points", "bounded_forecast",
-                                         "decimal_measurements", "presence_paths", "relation_projection", "hypothesis_prior")
+                                         "decimal_measurements", "presence_paths", "optional_integer_paths",
+                                         "relation_projection", "hypothesis_prior")
                          if key in entry)
         shape(entry, (*fields, *optional))
         name = identifier(entry["name"])
@@ -65,8 +66,11 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         presence_paths = entry.get("presence_paths")
         require("presence_paths" not in entry or isinstance(presence_paths, list),
                 "Expected declared presence measurement paths.")
+        optional_integer_paths = entry.get("optional_integer_paths")
+        require("optional_integer_paths" not in entry or isinstance(optional_integer_paths, list),
+                "Expected declared optional integer measurement paths.")
         schema = ToolSchema(entry["schema"], categorical=categorical, decimal_groups=decimal_groups,
-                            presence_paths=presence_paths)
+                            presence_paths=presence_paths, optional_integer_paths=optional_integer_paths)
         require(isinstance(entry["points"], list) and 1 <= len(entry["points"]) <= 128,
                 "Expected between one and 128 approved points per scope.")
         points = []

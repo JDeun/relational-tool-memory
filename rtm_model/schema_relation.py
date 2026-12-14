@@ -7,7 +7,7 @@ from itertools import combinations
 from rtm_service.decimal_json import canonical_decimal_json
 from rtm_service.ledger import canonical
 
-from .discovery import GuardedTruthTable
+from .discovery import GuardedTruthTable, required_presence
 from .memory import CAPABILITIES
 
 
@@ -54,6 +54,8 @@ class RelationProjection:
         return sha256(canonical(binding).encode()).hexdigest()
 
     def validate(self, points, instruments):
+        if any(required_presence(key) is not None for key in (self.capability, self.input_state, *self.contexts)):
+            raise ValueError("Expected always-measured paths for learned relation projection.")
         measured = set(instruments)
         if self.automatic:
             if sum(key[0] == "instrument" for key in measured) < self.automatic_count or measured.intersection(self.contexts):

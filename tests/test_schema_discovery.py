@@ -1,11 +1,13 @@
 import json
 import unittest
+from decimal import Decimal
 
 from jsonschema import ValidationError
 from torch import nn
 
-from rtm_model.discovery import Discovery, Evidence, measurements
+from rtm_model.discovery import Discovery, Evidence, compare, measurements
 from rtm_model.schema_memory import SchemaRTM
+from rtm_model.schema_relation import RelationProjection
 from rtm_model.tool_schema import PRESENCE_DOMAIN, ToolSchema
 
 
@@ -198,3 +200,57 @@ class SchemaDiscoveryContract(unittest.TestCase):
         discovery.record("present", discovery.plan(), 1)
         self.assertEqual(discovery.agreements(), [0, 1])
         self.assertIsNone(discovery.forecast_new(schema.measure({"review": None}, context={})))
+
+    def test_optional_integers_compare_only_when_populated(self):
+        schema = ToolSchema({}, optional_integer_paths=[["limit"]])
+        key = ("optional_integer", "request", "limit")
+        guard = ("symbol", PRESENCE_DOMAIN, "request", "limit")
+        cap = ("value", "context", "cap")
+        missing, explicit_null, zero = [schema.measure(payload, context={"cap": -1})
+                                       for payload in ({}, {"limit": None}, {"limit": 0})]
+        self.assertEqual([row[guard] for row in (missing, explicit_null, zero)], [0, 1, 2])
+        self.assertEqual([row[key] for row in (missing, explicit_null, zero)], [0, 0, 0])
+        self.assertNotIn(("value", "request", "limit"), zero)
+        rule = compare(cap, "<", key)
+        self.assertEqual([rule.holds(row) for row in (missing, explicit_null, zero)], [False, False, True])
+        self.assertEqual(schema.measure({"limit": Decimal("0.0")}, context={"cap": -1}), zero)
+        for value in (False, 0.0, 0.01, "0", 2**53):
+            with self.subTest(value=value), self.assertRaises(ValidationError):
+                schema.measure({"limit": value}, context={})
+
+    def test_bounded_optional_integer_uses_populated_bounds_and_preserves_missing(self):
+        schema = ToolSchema({}, optional_integer_paths=[["value"]])
+        grid = [schema.measure(payload, context={}) for payload in ({}, {"value": 4}, {"value": 6})]
+        discovery = Discovery(grid, bounded_forecast=True)
+        discovery.observe("missing", Evidence(0, 0))
+        check = discovery.plan()
+        discovery.record("comparison", check, 1)
+        discovery.observe("confirmed", Evidence(3-check.point, 1))
+        self.assertEqual(discovery.forecast_new(schema.measure({}, context={})), 0)
+        self.assertIsNone(discovery.forecast_new(schema.measure({"value": 0}, context={})))
+        self.assertIsNone(discovery.forecast_new(schema.measure({"value": None}, context={})))
+
+    def test_optional_integer_coexists_with_a_separate_exact_decimal(self):
+        schema = ToolSchema({}, optional_integer_paths=[["limit"]],
+                            decimal_groups=[{"unit": "kg", "places": 1, "paths": [["weight"]]}])
+        features = schema.measure({"limit": Decimal("2.0"), "weight": Decimal("0.1")}, context={})
+        self.assertEqual(features[("optional_integer", "request", "limit")], 2)
+        self.assertEqual(features[("decimal", "kg", "1", "request", "weight")], 1)
+
+    def test_comparison_of_two_optional_integers_requires_both_values(self):
+        schema = ToolSchema({}, optional_integer_paths=[["floor"], ["ceiling"]])
+        rule = compare(("optional_integer", "request", "floor"), "<", ("optional_integer", "request", "ceiling"))
+        arguments = ({"floor": 0, "ceiling": 1}, {"ceiling": 1}, {"floor": -1, "ceiling": None},
+                     {"floor": 1, "ceiling": 0}, {})
+        self.assertEqual([rule.holds(schema.measure(payload, context={})) for payload in arguments],
+                         [True, False, False, False, False])
+
+    def test_optional_value_placeholder_cannot_be_a_learned_relation_input(self):
+        projection = RelationProjection.load({"capability": ["value", "request", "kind"],
+            "input": ["optional_integer", "request", "quantity"],
+            "contexts": [["value", "request", "override"], ["instrument", "policy"]]})
+        points = [{("value", "request", "kind"): 0, ("value", "request", "override"): 0,
+                   ("optional_integer", "request", "quantity"): 0,
+                   ("symbol", PRESENCE_DOMAIN, "request", "quantity"): 0}]
+        with self.assertRaisesRegex(ValueError, "always-measured"):
+            projection.validate(points, [("instrument", "policy")])

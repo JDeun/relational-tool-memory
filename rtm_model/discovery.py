@@ -1,12 +1,13 @@
 """Induce scoped comparisons and verify them with approved tool experiments."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import chain, combinations
 from operator import and_, eq, lt, or_, xor
 
 
 COMPARISONS = {"<": lt, "=": eq}
 CONNECTIVES = {"and": and_, "or": or_, "xor": xor}
+PRESENCE_DOMAIN = "rtm/json-field-presence/1"
 
 
 def categorical(field):
@@ -17,6 +18,12 @@ def decimal_domain(field):
     return field[1:3] if isinstance(field, tuple) and field[0] == "decimal" else None
 
 
+def required_presence(field):
+    if isinstance(field, tuple) and field[0] == "optional_integer":
+        return ("symbol", PRESENCE_DOMAIN, *field[1:])
+    return None
+
+
 def coordinate(field):
     if not isinstance(field, tuple):
         return field
@@ -24,7 +31,7 @@ def coordinate(field):
         return field[2:]
     if decimal_domain(field) is not None:
         return field[3:]
-    if field[0] in ("length", "value"):
+    if field[0] in ("length", "value", "optional_integer"):
         return field[1:]
     return field
 
@@ -55,6 +62,24 @@ class Condition:
     def holds(self, row):
         right = self.threshold if type(self.threshold) is int else row[self.threshold]
         return COMPARISONS[self.operator](row[self.name], right) != self.invert
+
+
+@dataclass(frozen=True)
+class PresentCondition(Condition):
+    guards: tuple[tuple[str, ...], ...] = ()
+
+    def holds(self, row):
+        if any(row[guard] != 2 for guard in self.guards):
+            return self.invert
+        return super().holds(row)
+
+
+def compare(left, operator, right):
+    operands = (left,) if type(right) is int else (left, right)
+    guards = tuple(guard for field in operands if (guard := required_presence(field)) is not None)
+    if guards:
+        return PresentCondition(left, operator, right, guards=guards)
+    return Condition(left, operator, right)
 
 
 @dataclass(frozen=True)
@@ -109,6 +134,9 @@ class Discovery:
         fields = sorted(set.intersection(*(set(point) for point in points)))
         if len(fields) > 16 or any(type(point[key]) is not int for point in points for key in fields):
             raise ValueError("Expected up to 16 complete integer measurements.")
+        optional = {key: guard for key in fields if (guard := required_presence(key)) is not None}
+        if not set(optional.values()) <= set(fields):
+            raise ValueError("Optional integer measurements require matching presence measurements.")
         self._rows = tuple(tuple(point[field] for field in fields) for point in points)
         read_only = set(read_only)
         self._near = tuple(tuple(j for j, other in enumerate(self._rows)
@@ -116,23 +144,25 @@ class Discovery:
                            for row in self._rows)
         self._grid_mask = (1 << len(points)) - 1
         self._hypotheses = {0: [None], self._grid_mask: [None]}
-        constants = {key: sorted({point[key] for point in points}) for key in fields}
+        constants = {key: sorted({point[key] for point in points if key not in optional or point[optional[key]] == 2})
+                     for key in fields}
         self._forecast_atoms = [] if bounded_forecast else None
         self._forecast_compound = compound
         if bounded_forecast:
-            self._bounds = {key: (values[0], values[-1]) for key, values in constants.items()}
+            self._bounds = {key: (values[0], values[-1]) if values else (0, 0) for key, values in constants.items()}
             self._levels = {key: frozenset(values) for key, values in constants.items()}
+            self._presence_columns = {key: (guard, fields.index(guard)) for key, guard in optional.items()}
         for left in fields:
             for right in constants[left]:
                 if not categorical(left):
-                    self._add(Condition(left, "<", right), points)
-                self._add(Condition(left, "=", right), points)
+                    self._add(compare(left, "<", right), points)
+                self._add(compare(left, "=", right), points)
         if relational:
             for left, right in combinations(fields, 2):
                 if not categorical(left) and not categorical(right) and decimal_domain(left) == decimal_domain(right):
-                    self._add(Condition(left, "<", right), points)
-                    self._add(Condition(right, "<", left), points)
-                    self._add(Condition(left, "=", right), points)
+                    self._add(compare(left, "<", right), points)
+                    self._add(compare(right, "<", left), points)
+                    self._add(compare(left, "=", right), points)
                 elif categorical(left) and categorical(right) and left[1] == right[1]:
                     self._add(Condition(left, "=", right), points)
         if compound:
@@ -158,7 +188,7 @@ class Discovery:
         if mask in (0, self._grid_mask):
             return
         self._hypotheses.setdefault(mask, []).append(condition)
-        inverse = Condition(condition.name, condition.operator, condition.threshold, True)
+        inverse = replace(condition, invert=True)
         self._hypotheses.setdefault(mask ^ self._grid_mask, []).append(inverse)
 
     def _compose(self):
@@ -240,9 +270,14 @@ class Discovery:
     def forecast_new(self, point):
         if self._forecast_atoms is None or self._bounds.keys() != point.keys():
             return None
-        if any(type(value) is not int or not self._bounds[key][0] <= value <= self._bounds[key][1]
-               or (categorical(key) and value not in self._levels[key]) for key, value in point.items()):
-            return None
+        for key, value in point.items():
+            if type(value) is not int or (categorical(key) and value not in self._levels[key]):
+                return None
+            if key in self._presence_columns and point[self._presence_columns[key][0]] != 2:
+                continue
+            low, high = self._bounds[key]
+            if not low <= value <= high:
+                return None
         positive, negative = self._outcome_masks()
         if (not positive or not negative or positive & negative
                 or not any(row.kind == "intervention" for row in self._events.values())):
@@ -256,10 +291,14 @@ class Discovery:
             atoms.update((joint, joint ^ full))
         for column, (field, levels) in enumerate(self._levels.items()):
             value = point[field]
+            guard, presence_column = self._presence_columns.get(field, (None, None))
+            if guard is not None and point[guard] != 2:
+                continue
             if value not in levels:
                 # The next observed threshold has the same grid mask and a true query bit.
                 # A threshold equal to the query adds the false bit possible within the gap.
-                mask = sum(1 << i for i, row in enumerate(self._rows) if row[column] < value)
+                mask = sum(1 << i for i, row in enumerate(self._rows)
+                           if (presence_column is None or row[presence_column] == 2) and row[column] < value)
                 atoms.update((mask, mask ^ full))
         # The extra bit prevents collapsing two expressions that only agree on the approved grid.
         candidates = atoms

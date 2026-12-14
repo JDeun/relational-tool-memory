@@ -7,40 +7,41 @@ from hashlib import sha256
 import json
 from urllib.parse import unquote
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, ValidationError
 from referencing import Registry
 
 from rtm_service.decimal_json import canonical_decimal_json, contains_decimal
 
-from .decimal_measurement import DecimalMeasurementError, ExactDecimalValidator, decimal_channels, decimal_measurements
-from .discovery import measurements
+from .decimal_measurement import (DecimalMeasurementError, ExactDecimalValidator, decimal_channels, decimal_measurements,
+                                  minor_units)
+from .discovery import PRESENCE_DOMAIN, measurements
 
 
-PRESENCE_DOMAIN = "rtm/json-field-presence/1"
+ABSENT = object()
 
 
-def declared_presence_paths(paths):
+def declared_argument_paths(paths, measurement):
     if (not isinstance(paths, list) or not 1 <= len(paths) <= 16
             or any(not isinstance(path, list) or not all(isinstance(part, str) for part in path) for path in paths)):
-        raise ValueError("Expected up to 16 presence paths expressed as JSON keys or array indices.")
+        raise ValueError(f"Expected up to 16 {measurement} paths expressed as JSON keys or array indices.")
     coordinates = tuple(sorted(tuple(path) for path in paths))
     if len(set(coordinates)) != len(coordinates):
-        raise ValueError("Presence measurement paths must be distinct.")
+        raise ValueError(f"{measurement.capitalize()} measurement paths must be distinct.")
     return coordinates
 
 
-def presence(value, path):
+def argument_at(value, path):
     for part in path:
         if isinstance(value, dict) and part in value:
             value = value[part]
         elif isinstance(value, list) and part.isascii() and part.isdecimal() and len(part) <= len(str(len(value))):
             index = int(part)
             if str(index) != part or index >= len(value):
-                return 0
+                return ABSENT
             value = value[index]
         else:
-            return 0
-    return 1 if value is None else 2
+            return ABSENT
+    return value
 
 
 def subschemas(schema):
@@ -151,9 +152,15 @@ def exact_schema_numbers(value):
 
 
 class ToolSchema:
-    def __init__(self, schema, *, categorical=False, decimal_groups=None, presence_paths=None):
-        self._presence_paths = () if presence_paths is None else declared_presence_paths(presence_paths)
+    def __init__(self, schema, *, categorical=False, decimal_groups=None, presence_paths=None,
+                 optional_integer_paths=None):
+        explicit_presence = () if presence_paths is None else declared_argument_paths(presence_paths, "presence")
+        self._optional_integers = (() if optional_integer_paths is None else
+                                   declared_argument_paths(optional_integer_paths, "optional integer"))
+        self._presence_paths = tuple(sorted(set(explicit_presence).union(self._optional_integers)))
         self._decimal_channels = {} if decimal_groups is None else decimal_channels(decimal_groups)
+        if self._decimal_channels.keys() & set(self._optional_integers):
+            raise ValueError("A path cannot be both a decimal and an optional integer measurement.")
         if self._decimal_channels:
             self.document = exact_schema_numbers(schema)
             binding = sorted((path, unit, places) for path, (unit, places) in self._decimal_channels.items())
@@ -174,6 +181,8 @@ class ToolSchema:
         self._categories = string_domains(self.document) if categorical else {}
         if self._presence_paths:
             encoded = canonical_decimal_json([PRESENCE_DOMAIN, encoded, self._presence_paths])
+        if self._optional_integers:
+            encoded = canonical_decimal_json(["rtm/optional-integer-schema/1", encoded, self._optional_integers])
         self.digest = sha256(encoded.encode()).hexdigest()
 
     @property
@@ -181,31 +190,34 @@ class ToolSchema:
         return bool(self._decimal_channels)
 
     @classmethod
-    def from_openapi(cls, document, path, method, *, categorical=False, decimal_groups=None, presence_paths=None):
+    def from_openapi(cls, document, path, method, *, categorical=False, decimal_groups=None, presence_paths=None,
+                     optional_integer_paths=None):
         if not document.get("openapi", "").startswith("3.1."):
             raise ValueError("Expected an OpenAPI 3.1 document.")
         body = document["paths"][path][method.lower()]["requestBody"]
         if "$ref" in body:
             body = pointer(document, body["$ref"])
         schema = body["content"]["application/json"]["schema"]
-        if not isinstance(schema, dict):
-            return cls(schema, categorical=categorical, decimal_groups=decimal_groups, presence_paths=presence_paths)
-        components = document.get("components", {}).get("schemas", {})
-        for component in components.values():
-            local_references(component)
-        schema = {**schema, "components": {"schemas": components}} if components else schema
-        return cls(schema, categorical=categorical, decimal_groups=decimal_groups, presence_paths=presence_paths)
+        if isinstance(schema, dict):
+            components = document.get("components", {}).get("schemas", {})
+            for component in components.values():
+                local_references(component)
+            if components:
+                schema = {**schema, "components": {"schemas": components}}
+        return cls(schema, categorical=categorical, decimal_groups=decimal_groups, presence_paths=presence_paths,
+                   optional_integer_paths=optional_integer_paths)
 
     @classmethod
-    def from_mcp(cls, tool, *, categorical=False, decimal_groups=None, presence_paths=None):
-        return cls(tool.input_schema, categorical=categorical, decimal_groups=decimal_groups, presence_paths=presence_paths)
+    def from_mcp(cls, tool, *, categorical=False, decimal_groups=None, presence_paths=None, optional_integer_paths=None):
+        return cls(tool.input_schema, categorical=categorical, decimal_groups=decimal_groups, presence_paths=presence_paths,
+                   optional_integer_paths=optional_integer_paths)
 
     def measure(self, payload, *, context):
         exact = {}
         if self._decimal_channels:
             if contains_decimal(context):
                 raise DecimalMeasurementError("Pre-execution context uses integer measurements.")
-            exact = decimal_measurements(payload, self._decimal_channels)
+            exact = decimal_measurements(payload, self._decimal_channels, optional_integers=self._optional_integers)
         self.validator.validate(payload)
         features = dict(measurements({"request": payload, "context": context}))
         for field, value in exact.items():
@@ -218,5 +230,17 @@ class ToolSchema:
             if isinstance(value, str) and value in codes:
                 features[("symbol", domain, "request", *path)] = codes[value]
         for path in self._presence_paths:
-            features[("symbol", PRESENCE_DOMAIN, "request", *path)] = presence(payload, path)
+            value = argument_at(payload, path)
+            state = 0 if value is ABSENT else 1 if value is None else 2
+            features[("symbol", PRESENCE_DOMAIN, "request", *path)] = state
+            if path in self._optional_integers:
+                features.pop(("value", "request", *path), None)
+                integer = 0
+                if state == 2:
+                    try:
+                        integer = minor_units(value, 0)
+                    except DecimalMeasurementError as exc:
+                        raise ValidationError("An optional integer requires a safe, exact integer when populated.",
+                                              path=path) from exc
+                features[("optional_integer", "request", *path)] = integer
         return features
