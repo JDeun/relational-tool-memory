@@ -17,6 +17,18 @@ PYTHONPATH="$PWD:$PWD/research/runtime" python research/evaluations/rtm_ci_indep
 
 사전 고정한 계산 단계가 성공했고 전체 작업은 계속 진행 중인 첫 시도에서, GitHub가 제공한 작업 시작 시각·실제로 끝난 계산 단계의 시각·커밋에 고정된 실행 계획만 수집한다. 동결 RTM, 같은 관계의 직접 계산, 최근 12개 기록 평균이 동일한 관측을 사용한다. 작업이 끝나기 전에 예측 파일의 SHA-256을 GitHub PR에 게시하고 서버가 찍은 PR 생성 시각을 실제 작업 종료 시각과 대조한다. 종료 뒤에만 실제 시간과 절대오차를 결합한다. 단일 전향 사례는 누수 차단 절차의 검증으로 보존하며 12건의 성능 판정에는 별도 독립 모집단을 요구한다.
 
+### 실행 419 결과
+
+GB10에서 동결 모델이 563.993초, 직접 계산이 564.023초, 최근 평균이 595.500초를 예측했다. 예측 해시를 게시한 GitHub PR의 생성 시각은 21:35:01 UTC였고 서버 기록에서 본문 수정은 없었다. 전체 작업은 4분 33초 뒤인 21:39:34 UTC에 완료했고 실제 소요 시간은 503초였다. 각 절대오차는 60.993초, 61.023초, 92.500초였다. 실제 종료 전에 예측과 해시가 등록됐음을 확인했다. [예측 등록 PR](https://github.com/JDeun/relational-tool-memory/pull/271) · [실제 공개 작업](https://github.com/JDeun/relational-tool-memory/actions/runs/49397826828/job/152039120672) · [채점 결과](../research/results/rtm-autoresearch-419.json)
+
+사후 채점기는 GitHub가 기록한 본문 생성·수정 시각을 확인한다. 종료 뒤 본문이 수정된 경우를 가정한 회귀 검사에서 기록을 거부했다. 추론 코드는 `504942c513678946ba565192c45f7e69eeb5831f`, 채점 코드는 `4c05f51cdbc1355cdf842f742e1b6e32cde8ec06`, 결과 SHA-256은 `b6ed7ad49e17aa49ea58220ff557778ac69277512ff4d03f75a5854e22565e43`이다. 공개 CI 한 건이며 승인 고객 표본은 0건이다. [GitHub PR 시각 필드](https://docs.github.com/en/graphql/reference/pulls)
+
+```sh
+python research/evaluations/rtm_ci_live_prediction.py --score-receipt 271 \
+  --input research/results/rtm-autoresearch-419-input.json \
+  --prediction research/results/rtm-autoresearch-419-prediction.json
+```
+
 ## 실행 420 사전 등록 · 추가 공개 CI 구간
 
 실행 291 이후인 2026-12-14 11:00∼21:00 UTC에 시작과 완료가 모두 포함된 최초 작업을 수집한다. 워크플로 실행의 생성 시각은 한 시간 앞부터 조회하고, 100건 이후 페이지까지 전체 목록과 고유 실행 수를 대조한다. 앞선 작업과 완료 전 예측 419는 제외한다. 실행 291의 동결 가중치·계획 해석·채점 규칙을 그대로 사용한다. 최근 기록 평균 대비 작업 및 커밋 균등 MAE 5% 개선, 직접 계산 대비 열화 5초 미만, 최소 12건·6커밋·90% 예측 반환율이 경로 유지 조건이다. 직접 계산 대비 실질 개선은 작업 평균 MAE 5초 개선과 커밋 부트스트랩 오차 차이 상한 −5초를 모두 요구한다. GitHub에서 보존한 완료 시각은 예측이 결정된 후 채점에만 사용한다. 공개 작업 기록의 후향 재생이며 고객 표본은 포함하지 않는다.

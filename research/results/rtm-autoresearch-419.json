@@ -1,0 +1,20 @@
+{
+  "run": 49397826828,
+  "job": 152039120672,
+  "head": "661fb2828709eff00dc251da5978d6b7cb1e1351",
+  "actualSeconds": 503,
+  "serverReceipt": {
+    "pullRequest": 271,
+    "createdAt": "2026-12-14T21:35:01Z",
+    "lastEditedAt": null,
+    "predictionSha256": "9b0c057a291c54af31594e0a44489c6e7194117583f4b635ca56aabcd216079e"
+  },
+  "jobCompletedAt": "2026-12-14T21:39:34Z",
+  "conclusion": "success",
+  "approvedCustomerCases": 0,
+  "absoluteErrors": {
+    "rtm": 60.99325105220544,
+    "direct": 61.02336448598135,
+    "recent": 92.5
+  }
+}
