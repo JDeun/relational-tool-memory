@@ -8,6 +8,8 @@ import httpx
 from anyio import Semaphore, WouldBlock, fail_after
 
 from .ledger import ServiceError
+from .api import unique_fields
+from .execution_summary import INSTRUCTION as EXECUTION_INSTRUCTION, INTENTS, INTENT_SCHEMA
 from .memory import require, shape
 from .verified_summary import INSTRUCTION, SCHEMA, checked_summary
 
@@ -147,6 +149,19 @@ class LocalChat:
 
     async def complete(self, messages):
         return await self._complete(messages, REPLY_TOKENS)
+
+    async def execution_intent(self, messages):
+        answer = await self._complete([{"role": "system", "content": EXECUTION_INSTRUCTION}, *messages],
+                                      32, schema=INTENT_SCHEMA)
+        if answer["finish_reason"] != "stop":
+            return None
+        try:
+            value = json.loads(answer["content"], object_pairs_hook=unique_fields)
+        except (ValueError, RecursionError):
+            return None
+        if isinstance(value, dict) and value.keys() == {"intent"} and value["intent"] in INTENTS:
+            return value["intent"]
+        return None
 
     async def verified_summary(self, messages):
         drafted = await self._complete([{"role": "system", "content": INSTRUCTION}, *messages],

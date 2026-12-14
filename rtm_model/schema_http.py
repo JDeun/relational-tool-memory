@@ -15,6 +15,7 @@ from starlette.routing import Route
 from rtm_service.api import Access, body, failure
 from rtm_service.chat import grounded_history, history
 from rtm_service.decimal_json import contains_decimal
+from rtm_service.execution_summary import MESSAGES as EXECUTION_LANGUAGES, execution_summary
 from rtm_service.ledger import ServiceError
 from rtm_service.memory import identifier, shape, require
 from rtm_service.shadow import FALLBACK_COMPARISON, FALLBACK_COMPARISONS
@@ -203,6 +204,20 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         answer = await chat_backend.workflow_summary(workflow)
         return JSONResponse({**answer, "contract_sha256": workflow_contract.digest})
 
+    async def summarize_execution(request):
+        query = await body(request)
+        shape(query, ("scope", "attempt", "language", "messages"))
+        language = query["language"]
+        require(isinstance(language, str) and language in EXECUTION_LANGUAGES, "Unsupported execution explanation language.")
+        name = named_scope(query["scope"])
+        messages = history(query["messages"])
+        evidence = await run_in_threadpool(shadow.execution_view, name, query["attempt"])
+        intent = await chat_backend.execution_intent(messages)
+        if intent in ("execution", "outcome", "forecast"):
+            # Follow updates received while the conversation model selected an intent.
+            evidence = await run_in_threadpool(shadow.execution_view, name, query["attempt"])
+        return JSONResponse(execution_summary(language, intent, evidence))
+
     async def chat_warmup(_request):
         await chat_backend.warmup()
         return JSONResponse({"ready": True})
@@ -262,6 +277,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         routes.extend((Route("/v2/chat", chat, methods=["POST"]), Route("/v2/chat/ready", chat_ready),
                        Route("/v2/chat/verified-summary", verified_summary, methods=["POST"]),
                        Route("/v2/chat/warmup", chat_warmup, methods=["POST"])))
+        if shadow is not None and shadow.dispatch_required:
+            routes.append(Route("/v2/chat/tool-execution", summarize_execution, methods=["POST"]))
     if workflow_contract is not None:
         routes.append(Route("/v2/chat/workflow-summary", workflow_summary, methods=["POST"]))
     role_routes = ()

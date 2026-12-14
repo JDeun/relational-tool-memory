@@ -620,6 +620,7 @@ class ProspectiveCapture(TestCase):
             with self.assertRaisesRegex(ServiceError, "requires a committed"):
                 capture.grant_dispatch("approved", grant)
             capture.finish(key, {"status": "tentative", "revision": 6, "probability": .8})
+            self.assertEqual(capture.execution_view("approved", grant["event"])["execution"], "not_dispatched")
         with patch("rtm_service.shadow.now_utc", return_value=first + timedelta(seconds=1)):
             with self.assertRaisesRegex(ServiceError, "follow its execution grant"):
                 capture.outcome("approved", report)
@@ -628,11 +629,14 @@ class ProspectiveCapture(TestCase):
         with patch("rtm_service.shadow.now_utc", return_value=dispatch_time):
             self.assertTrue(capture.grant_dispatch("approved", grant))
         restored = ShadowCapture(path, meta, b"k" * 32)
+        self.assertEqual(restored.execution_view("approved", grant["event"])["execution"], "awaiting_confirmation")
         with patch("rtm_service.shadow.now_utc", return_value=first + timedelta(seconds=1)):
             self.assertFalse(restored.grant_dispatch("approved", grant))
             with self.assertRaisesRegex(ServiceError, "follow its execution grant"):
                 restored.outcome("approved", {**report, "outcome_at": stamp(dispatch_time)})
             self.assertTrue(restored.outcome("approved", report))
+            view = restored.execution_view("approved", grant["event"])
+            self.assertEqual((view["execution"], view["outcome"]), ("completed", 1))
             target = self.folder / "dispatch.jsonl"
             export(path, target)
         row = json.loads(target.read_bytes().splitlines()[1])
