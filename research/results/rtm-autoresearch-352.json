@@ -1,0 +1,77 @@
+{
+  "run": 352,
+  "scopes": {
+    "openapi": {
+      "revision": 54,
+      "readChannels": [
+        "policy"
+      ],
+      "interventions": 9,
+      "sources": 3,
+      "held": 21,
+      "positives": 2,
+      "changed": 21,
+      "learnedBrier": 6.361424300522369e-11,
+      "structuralBrier": 0.005780881248997023,
+      "learnedWrong": 0,
+      "certifiedObservedPoints": 11,
+      "tentativeUnexecutedPoints": 21,
+      "unapprovedAliasesAbstained": 11
+    },
+    "mcp": {
+      "revision": 14,
+      "readChannels": [
+        "policy"
+      ],
+      "interventions": 9,
+      "sources": 3,
+      "held": 21,
+      "positives": 2,
+      "changed": 21,
+      "learnedBrier": 6.361424300522369e-11,
+      "structuralBrier": 0.005780881248997023,
+      "learnedWrong": 0,
+      "certifiedObservedPoints": 11,
+      "tentativeUnexecutedPoints": 21,
+      "unapprovedAliasesAbstained": 11
+    },
+    "same-source": {
+      "duplicateSourceAbstentions": 21,
+      "revision": 12
+    }
+  },
+  "audit": {
+    "active": {
+      "mcp": 14,
+      "openapi": 54,
+      "same-source": 12
+    },
+    "backup": {
+      "mcp": 14,
+      "openapi": 54,
+      "same-source": 12
+    }
+  },
+  "killRecoveryExact": true,
+  "backupRecoveryExact": true,
+  "traffic": {
+    "seconds": 180,
+    "scopes": {
+      "openapi": {
+        "requests": 97929,
+        "p95Ms": 5.450060125440359,
+        "p99Ms": 6.249381694942713
+      },
+      "mcp": {
+        "requests": 97929,
+        "p95Ms": 5.628162994980812,
+        "p99Ms": 6.415447220206261
+      }
+    },
+    "corrections": 40,
+    "mismatches": 0,
+    "finalRevision": 54
+  },
+  "seconds": 258.18506575515494,
+  "approvedCustomerCases": 0
+}

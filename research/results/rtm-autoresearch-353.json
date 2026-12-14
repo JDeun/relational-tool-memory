@@ -1,0 +1,74 @@
+{
+  "run": 353,
+  "scopes": {
+    "openapi": {
+      "revision": 14,
+      "readChannels": [
+        "policy"
+      ],
+      "interventions": 9,
+      "sources": 3,
+      "held": 21,
+      "positives": 2,
+      "changed": 21,
+      "learnedBrier": 3.201881956650816e-12,
+      "structuralBrier": 0.005780879168585711,
+      "learnedWrong": 0,
+      "certifiedObservedPoints": 11,
+      "tentativeUnexecutedPoints": 21,
+      "unapprovedAliasesAbstained": 11
+    },
+    "mcp": {
+      "revision": 14,
+      "readChannels": [
+        "policy"
+      ],
+      "interventions": 9,
+      "sources": 3,
+      "held": 21,
+      "positives": 2,
+      "changed": 21,
+      "learnedBrier": 3.201881956650816e-12,
+      "structuralBrier": 0.005780879168585711,
+      "learnedWrong": 0,
+      "certifiedObservedPoints": 11,
+      "tentativeUnexecutedPoints": 21,
+      "unapprovedAliasesAbstained": 11
+    },
+    "same-source": {
+      "duplicateSourceAbstentions": 21,
+      "revision": 12
+    }
+  },
+  "audit": {
+    "active": {
+      "mcp": 14,
+      "openapi": 14,
+      "same-source": 12
+    },
+    "backup": {
+      "mcp": 14,
+      "openapi": 14,
+      "same-source": 12
+    }
+  },
+  "killRecoveryExact": true,
+  "backupRecoveryExact": true,
+  "traffic": null,
+  "fieldFixture": {
+    "registered": 42,
+    "labeled": 42,
+    "tentative": 42,
+    "sourceKind": "fixture",
+    "eligible": false,
+    "pooledBrier": {
+      "rtm": 3.2018819566508165e-12,
+      "reference": 0.005780883586047619
+    },
+    "unregisteredDetected": 1,
+    "missingDetected": 1,
+    "tracesSha256": "f7e1b008797e903db71d8bc2a05a38b33c5e45ae960dda390305571d9c217753"
+  },
+  "seconds": 412.5871864166111,
+  "approvedCustomerCases": 0
+}

@@ -1,0 +1,84 @@
+{
+  "run": 357,
+  "scopes": {
+    "openapi": {
+      "revision": 20,
+      "readChannels": [
+        "policy",
+        "layout"
+      ],
+      "interventions": 9,
+      "sources": 3,
+      "held": 18,
+      "positives": 1,
+      "changed": 18,
+      "learnedBrier": 7.277081901009203e-11,
+      "structuralBrier": 0.005817961752382166,
+      "learnedWrong": 0,
+      "certifiedObservedPoints": 14,
+      "tentativeUnexecutedPoints": 18,
+      "firstHypothesisMs": 1973.2716958969831,
+      "unapprovedAliasesAbstained": 14,
+      "selectedInstrument": "policy",
+      "roleObservations": 3,
+      "roleReacquisitionExact": true
+    },
+    "mcp": {
+      "revision": 20,
+      "readChannels": [
+        "policy",
+        "layout"
+      ],
+      "interventions": 9,
+      "sources": 3,
+      "held": 18,
+      "positives": 1,
+      "changed": 18,
+      "learnedBrier": 7.277081901009203e-11,
+      "structuralBrier": 0.005817961752382166,
+      "learnedWrong": 0,
+      "certifiedObservedPoints": 14,
+      "tentativeUnexecutedPoints": 18,
+      "firstHypothesisMs": 405.80511512234807,
+      "unapprovedAliasesAbstained": 14,
+      "selectedInstrument": "policy",
+      "roleObservations": 3,
+      "roleReacquisitionExact": true
+    },
+    "same-source": {
+      "duplicateSourceAbstentions": 21,
+      "revision": 13
+    },
+    "correlated-http": {
+      "confoundedAbstentions": 21,
+      "revision": 13
+    },
+    "correlated-mcp": {
+      "confoundedAbstentions": 21,
+      "revision": 13
+    }
+  },
+  "audit": {
+    "active": {
+      "correlated-http": 13,
+      "correlated-mcp": 13,
+      "mcp": 20,
+      "openapi": 20,
+      "same-source": 13
+    },
+    "backup": {
+      "correlated-http": 13,
+      "correlated-mcp": 13,
+      "mcp": 20,
+      "openapi": 20,
+      "same-source": 13
+    }
+  },
+  "killRecoveryExact": true,
+  "backupRecoveryExact": true,
+  "traffic": null,
+  "fieldFixture": null,
+  "startupCalibration": null,
+  "seconds": 82.36635110201314,
+  "approvedCustomerCases": 0
+}
