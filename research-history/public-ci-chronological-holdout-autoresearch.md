@@ -63,3 +63,7 @@ python research/evaluations/rtm_ci_rolling_correction.py \
   --predictions research/results/rtm-autoresearch-420.json \
   --evidence research/results/rtm-autoresearch-420-evidence.json
 ```
+
+## 실행 422 사전 등록 · 운영 HTTP 경로 재현
+
+실행 419에서 이미 해시를 고정한 입력을 GB10의 기본 제품 기동 명령과 인증된 운영 예측 API에 넣는다. 24회 요청의 확률 판독에 따른 소요 시간 값, 관측 시각, 지원 단계 수가 사전 등록한 응답과 정확히 같고 로컬 p95는 500ms 이하이어야 한다. 토큰 누락과 잘못된 계측 시간이 거부되고, 완료된 작업에 대해서는 보류하는지 확인한다. 시험 프로세스를 한 차례 강제 종료한 뒤 재기동에서 같은 응답을 요구한다. 전향 등록이 끝난 입력을 다시 사용하는 제품 경로 재생으로 집계한다.
