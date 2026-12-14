@@ -19,6 +19,8 @@ from .memory import identifier, require, shape
 
 APP_ID = 0x52545331
 TRACE_SCHEMA = "rtm/paired-field-traces/1"
+PAIRED_TRACE_SCHEMA = "rtm/paired-field-traces/2"
+HYPOTHESIS_COMPARISON = "hypothesis-vs-structural/1"
 SHA256 = re.compile(r"[0-9a-f]{64}")
 SHA1 = re.compile(r"[0-9a-f]{40}")
 SOURCES = ("fixture", "public-replay", "customer-shadow")
@@ -48,7 +50,10 @@ def hex_value(value, pattern=SHA256):
 
 class ShadowCapture:
     def __init__(self, path, metadata, key):
-        shape(metadata, (*PUBLIC, "scopes", "timeout_ms"))
+        public = (*PUBLIC, "comparison") if isinstance(metadata, dict) and "comparison" in metadata else PUBLIC
+        shape(metadata, (*public, "scopes", "timeout_ms"))
+        self.comparison = metadata.get("comparison")
+        require("comparison" not in metadata or self.comparison == HYPOTHESIS_COMPARISON, "Unknown shadow comparison.")
         require(hex_value(metadata["capture"]) and hex_value(metadata["reference_sha256"])
                 and hex_value(metadata["release_commit"], SHA1), "Invalid capture, reference, or release digest.")
         require(metadata["source_kind"] in SOURCES, "Invalid shadow traffic source.")
@@ -60,7 +65,7 @@ class ShadowCapture:
         require(len(scopes) == len(self.scopes), "Repeated capture scope.")
         require(isinstance(key, bytes) and len(key) == 32, "Expected a 32-byte capture key.")
         self.path = Path(path).resolve()
-        self.metadata = {field: metadata[field] for field in PUBLIC}
+        self.metadata = {field: metadata[field] for field in public}
         self.key, self.timeout = key, timedelta(milliseconds=timeout)
         binding = self.digest("settings", {**metadata, "scopes": sorted(self.scopes)})
         with os.fdopen(os.open(self.path, os.O_CREAT | os.O_RDWR, 0o600), "rb") as handle:
@@ -76,13 +81,17 @@ class ShadowCapture:
                     started_at TEXT NOT NULL, deadline TEXT NOT NULL, reference_ppm INTEGER NOT NULL,
                     status TEXT NOT NULL DEFAULT 'pending', prediction_at TEXT, elapsed_ms REAL,
                     probability REAL, revision INTEGER, outcome INTEGER, outcome_at TEXT)""")
+                if self.comparison:
+                    db.execute("ALTER TABLE attempts ADD COLUMN candidate_status TEXT")
+                    db.execute("ALTER TABLE attempts ADD COLUMN reference_probability REAL")
                 db.execute("INSERT INTO binding VALUES (?, ?)", (canonical(self.metadata), binding))
                 db.execute(f"PRAGMA application_id={APP_ID}")
-                db.execute("PRAGMA user_version=1")
+                db.execute(f"PRAGMA user_version={2 if self.comparison else 1}")
             else:
                 require_capture(db)
                 stored = db.execute("SELECT metadata, digest FROM binding").fetchone()
-                require(stored == (canonical(self.metadata), binding), "The existing capture has a different binding.")
+                require(database_id[1] == (2 if self.comparison else 1)
+                        and stored == (canonical(self.metadata), binding), "The existing capture has a different binding.")
 
     def digest(self, purpose, *parts, exact_decimals=False):
         encode = canonical_decimal_json if exact_decimals else canonical
@@ -108,12 +117,15 @@ class ShadowCapture:
         return db.execute("SELECT * FROM attempts WHERE event=?", (event,)).fetchone()
 
     def reserve(self, scope, request, *, exact_decimals=False):
-        shape(request, ("event", "reference_sha256", "reference_ppm", "forecast"))
+        fields = ("event", "forecast") if self.comparison else ("event", "reference_sha256", "reference_ppm", "forecast")
+        shape(request, fields)
         event = self.event_key(scope, request["event"])
-        if request["reference_sha256"] != self.metadata["reference_sha256"]:
-            raise ServiceError(409, "shadow_reference_changed", "The supplied comparator is not registered for this capture.")
-        ppm = request["reference_ppm"]
-        require(type(ppm) is int and 0 <= ppm <= 1_000_000, "Expected a comparator probability in parts per million.")
+        ppm = 0
+        if not self.comparison:
+            if request["reference_sha256"] != self.metadata["reference_sha256"]:
+                raise ServiceError(409, "shadow_reference_changed", "The supplied comparator is not registered for this capture.")
+            ppm = request["reference_ppm"]
+            require(type(ppm) is int and 0 <= ppm <= 1_000_000, "Expected a comparator probability in parts per million.")
         purpose = "forecast-exact-decimal/1" if exact_decimals else "forecast"
         try:
             fingerprint = self.digest(purpose, scope, request, exact_decimals=exact_decimals)
@@ -138,12 +150,16 @@ class ShadowCapture:
         status = result["status"] if result is not None else "error"
         probability = result.get("probability") if result is not None else None
         revision = result.get("revision") if result is not None else None
+        candidate_status = status
+        reference = result.get("reference_probability") if self.comparison and result is not None else None
         if result is not None:
-            valid = ((status == "predicted" and type(probability) in (float, int)
-                      and isfinite(probability) and 0 <= probability <= 1)
-                     or (status == "abstained" and probability is None))
+            predicted = ("tentative", "certified") if self.comparison else ("predicted",)
+            valid = ((status in predicted and valid_probability(probability)) or (status == "abstained" and probability is None))
+            valid = valid and (reference is None or valid_probability(reference))
             if not valid or type(revision) is not int or not 0 <= revision < 2**63:
                 status, probability, revision = "error", None, None
+            elif status in predicted:
+                status = "predicted"
         with sqlite_connection(self.path, write=True) as db:
             current = now_utc()
             instant = stamp(current)
@@ -156,6 +172,9 @@ class ShadowCapture:
             basis = row["started_at"] if status == "error" else instant
             db.execute("""UPDATE attempts SET status=?, prediction_at=?, elapsed_ms=?, probability=?, revision=?
                           WHERE event=?""", (status, basis, max(0, elapsed), probability, revision, event))
+            if self.comparison and status != "error":
+                db.execute("UPDATE attempts SET candidate_status=?, reference_probability=? WHERE event=?",
+                           (candidate_status, reference, event))
             return receipt(self._row(db, event), replayed=False)
 
     def outcome(self, scope, body):
@@ -179,8 +198,22 @@ class ShadowCapture:
         return True
 
 
+def valid_probability(value):
+    return type(value) in (float, int) and 0 <= value <= 1 and isfinite(value)
+
+
+def pair_details(row):
+    candidate = row["candidate_status"] or "error"
+    reference = row["reference_probability"]
+    reference_status = "error" if candidate == "error" else "abstained" if reference is None else "predicted"
+    return {"candidate_status": candidate, "reference_status": reference_status, "revision": row["revision"]}
+
+
 def receipt(row, *, replayed):
-    return {"status": row["status"], "revision": row["revision"], "probability": row["probability"], "replayed": replayed}
+    value = {"status": row["status"], "revision": row["revision"], "probability": row["probability"], "replayed": replayed}
+    if "candidate_status" in row.keys():
+        value.update(pair=pair_details(row), reference_probability=row["reference_probability"])
+    return value
 
 
 def identity(db):
@@ -188,8 +221,10 @@ def identity(db):
 
 
 def require_capture(db):
-    if identity(db) != (APP_ID, 1):
+    app_id, version = identity(db)
+    if app_id != APP_ID or version not in (1, 2):
         raise RuntimeError("Expected an RTM shadow capture database.")
+    return version
 
 
 def export(path, output):
@@ -197,8 +232,11 @@ def export(path, output):
     with sqlite_connection(path, readonly=True) as db:
         db.row_factory = sqlite3.Row
         db.execute("BEGIN")
-        require_capture(db)
+        version = require_capture(db)
         metadata = json.loads(db.execute("SELECT metadata FROM binding").fetchone()[0])
+        paired = version == 2
+        if paired != ("comparison" in metadata) or (paired and metadata["comparison"] != HYPOTHESIS_COMPARISON):
+            raise RuntimeError("Expected a consistent comparison binding.")
         current = stamp(now_utc())
         counts = db.execute("""SELECT count(*), count(outcome), count(CASE WHEN status='pending' AND deadline>? THEN 1 END)
                               FROM attempts""", (current,)).fetchone()
@@ -213,17 +251,24 @@ def export(path, output):
                     handle.write(line)
                     digest.update(line)
 
-                emit({"schema": TRACE_SCHEMA, "source_kind": metadata["source_kind"],
-                      "release_commit": metadata["release_commit"]})
+                header = {"schema": PAIRED_TRACE_SCHEMA if paired else TRACE_SCHEMA,
+                          "source_kind": metadata["source_kind"], "release_commit": metadata["release_commit"]}
+                if paired:
+                    header["comparison"] = metadata["comparison"]
+                emit(header)
                 for row in db.execute("SELECT * FROM attempts ORDER BY started_at, event"):
                     expired = row["status"] == "pending"
                     elapsed = ((datetime.fromisoformat(row["deadline"]) - datetime.fromisoformat(
                         row["started_at"])).total_seconds() * 1000 if expired else row["elapsed_ms"])
-                    emit({"event": row["event"], "scope": row["scope"], "status": "error" if expired else row["status"],
-                          "prediction_at": row["started_at"] if expired else row["prediction_at"],
-                          "elapsed_ms": elapsed, "rtm_probability": row["probability"],
-                          "reference_probability": row["reference_ppm"] / 1_000_000,
-                          "outcome": row["outcome"], "outcome_at": row["outcome_at"]})
+                    record = {"event": row["event"], "scope": row["scope"], "status": "error" if expired else row["status"],
+                              "prediction_at": row["started_at"] if expired else row["prediction_at"],
+                              "elapsed_ms": elapsed, "rtm_probability": row["probability"],
+                              "reference_probability": (row["reference_probability"] if paired
+                                                        else row["reference_ppm"] / 1_000_000),
+                              "outcome": row["outcome"], "outcome_at": row["outcome_at"]}
+                    if paired:
+                        record["pair"] = pair_details(row)
+                    emit(record)
                 handle.flush()
                 os.fsync(handle.fileno())
                 os.link(staged, output)

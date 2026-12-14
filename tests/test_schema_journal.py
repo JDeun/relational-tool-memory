@@ -25,7 +25,7 @@ from rtm_model.tool_schema import ToolSchema
 from rtm_service.__main__ import open_schema_journal
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
-from rtm_service.shadow import ShadowCapture, export, stamp
+from rtm_service.shadow import HYPOTHESIS_COMPARISON, ShadowCapture, export, stamp
 from rtm_service.workflow_summary import WorkflowContract
 
 
@@ -408,6 +408,42 @@ class ProspectiveCapture(TestCase):
         row = json.loads(target.read_bytes().splitlines()[1])
         self.assertEqual((row["status"], row["prediction_at"], row["elapsed_ms"]), ("error", stamp(self.start), 1000))
 
+    def test_same_revision_pair_is_reserved_without_caller_supplied_reference(self):
+        target = self.folder / "pair.jsonl"
+        path = self.folder / "paired.sqlite"
+        metadata = {**self.meta, "comparison": HYPOTHESIS_COMPARISON}
+        capture = ShadowCapture(path, metadata, b"k" * 32)
+        attempt = {"event": self.request["event"], "forecast": self.request["forecast"]}
+        with patch("rtm_service.shadow.now_utc", return_value=self.start):
+            with self.assertRaises(ServiceError):
+                capture.reserve("approved", self.request)
+            identifier, _ = capture.reserve("approved", attempt)
+            incomplete, _ = capture.reserve("approved", {**attempt, "event": "f" * 64})
+        end = self.start + timedelta(milliseconds=200)
+        outcome = {"event": attempt["event"], "outcome": 1, "outcome_at": stamp(end)}
+        with patch("rtm_service.shadow.now_utc", return_value=end):
+            with self.assertRaisesRegex(ServiceError, "must follow"):
+                capture.outcome("approved", outcome)
+            result = {"status": "tentative", "probability": .8, "revision": 11, "reference_probability": None}
+            receipt = capture.finish(identifier, result)
+            self.assertEqual(receipt["pair"], {"candidate_status": "tentative", "reference_status": "abstained", "revision": 11})
+            self.assertEqual(receipt["status"], "predicted")
+            with self.assertRaisesRegex(ServiceError, "must follow"):
+                capture.outcome("approved", outcome)
+        with self.assertRaisesRegex(ServiceError, "different binding"):
+            ShadowCapture(path, self.meta, b"k" * 32)
+        restored = ShadowCapture(path, metadata, b"k" * 32)
+        with patch("rtm_service.shadow.now_utc", return_value=self.start + timedelta(seconds=2)):
+            self.assertTrue(restored.outcome("approved", {**outcome, "outcome_at": stamp(end + timedelta(milliseconds=1))}))
+            self.assertEqual(restored.reserve("approved", attempt)[1], {**receipt, "replayed": True})
+            self.assertEqual(restored.finish(incomplete, result)["pair"],
+                             {"candidate_status": "error", "reference_status": "error", "revision": None})
+            manifest = export(path, target)
+        header, *rows = map(json.loads, target.read_bytes().splitlines())
+        self.assertEqual(header["comparison"], manifest["comparison"])
+        self.assertEqual({row["pair"]["candidate_status"] for row in rows}, {"tentative", "error"})
+        self.assertTrue(all(row["reference_probability"] is None for row in rows))
+
 
 class CalibrationReader:
     prepare_schema_outcomes = PersistentRTM.prepare_schema_outcomes
@@ -641,6 +677,29 @@ class DurableSchemas(TestCase):
         restarted = self.journal(create=False)
         self.assertEqual(restarted.forecast("one", self.grid[0]), (2, 0.9))
         self.assertEqual(restarted.audit(), {"one": 2, "two": 0})
+
+    def test_paired_forecasts_keep_snapshot_if_writer_commits_between_models(self):
+        writer, reader = self.journal(), self.journal()
+        writer.append("one", self.event("observed", 0, point=0, rejected=0))
+        original = SchemaRTM.forecast_measurement
+
+        def structural(memory, point, instruments):
+            result = original(memory, point, instruments)
+            writer.append("one", self.event("corrected", 1, "correct", target="observed", rejected=1))
+            return result
+
+        def candidate(memory, point, instruments, identity, sources):
+            self.assertEqual(sources(("observed",)), {"observed": "unit"})
+            _, probability = original(memory, point, instruments)
+            return {"status": "certified", "probability": probability}
+
+        with (patch.object(SchemaRTM, "forecast_measurement", structural),
+              patch.object(SchemaRTM, "hypothesis_forecast", candidate),
+              patch.object(reader.ledger, "receipt_sources", wraps=reader.ledger.receipt_sources) as provenance):
+            result = reader.paired_forecast("one", self.grid[0], {}, "raw")
+            provenance.assert_called_once_with("one", 1, ("observed",))
+        self.assertEqual(result, (1, {"status": "certified", "probability": 0.1}, 0.1))
+        self.assertEqual(reader.forecast("one", self.grid[0]), (2, 0.9))
 
     def test_plan_binds_scope_and_database_revision(self):
         journal = self.journal()

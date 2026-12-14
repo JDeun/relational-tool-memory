@@ -132,6 +132,15 @@ class SchemaJournal:
             point, instruments, identity, lambda ids: self.ledger.receipt_sources(name, revision, ids))
         return revision, result
 
+    def paired_forecast(self, name, point, instruments, identity):
+        revision, memory, temporal = self._view(name)
+        if temporal is not None and not temporal.active():
+            return revision, None, None
+        _, reference = memory.forecast_measurement(point, instruments)
+        candidate = memory.hypothesis_forecast(
+            point, instruments, identity, lambda ids: self.ledger.receipt_sources(name, revision, ids))
+        return revision, candidate, reference
+
     def plan(self, name):
         revision, memory, temporal = self._view(name)
         if temporal is not None and not temporal.active():
