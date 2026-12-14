@@ -10,6 +10,7 @@ RTM은 관측에서 기억할 관계를 제안합니다. 실제 검사로 경쟁
 | --- | --- |
 | 내부 기억의 학습과 미경험 도구 | 모델이 학습한 방식으로 경험과 관계를 쓰고 정정합니다. 훈련에서 보지 못한 네 실제 도구 구현과 독립 환경 96개에서 검증했습니다. 기능을 기계가 읽을 수 있는 입력으로 제공합니다. [내부 쓰기와 전이](../research/results/rtm-autoresearch-207.json) · [활성 용량 대조](../research/results/rtm-autoresearch-211.json) |
 | 관계의 발견과 내부 기억 | 확인 가능한 이진 조건과 제한된 관계 문법에서 검증했습니다. 스키마 서비스가 처음 로그에 없던 조건을 확인하기 위해 사전 승인한 읽기 도구를 선택하며, 필요한 근거가 부족하면 보류합니다. [계측을 선택하는 제품 경로](schema-discovery.md#실행-중-읽기-계측-추가) |
+| 새 스키마에서의 읽기 예측 | 운영자가 허용한 범위 안의 새 조합을 예측합니다. 실제 OpenAPI·MCP의 새 조합 24건에서 오류 0건이었고, 가설이 충돌한 20건을 보류했습니다. 강제 종료 뒤 74개 응답과 여섯 원장의 리비전이 일치했습니다. [활성화 조건](schema-discovery.md#기존-관측-범위-안의-새-조합-예측) · [제품 검증](../research/results/rtm-autoresearch-297.json) |
 | 어댑터의 성능 | 동일 정보를 받은 베이스 Qwen과 학습한 텍스트 DoRA에 대한 개선을 확인한 과제가 있습니다. 직접 통계 계산도 함께 남겼으며, 어댑터의 범용 우위는 미확인입니다. [동일 정보 비교](../research/results/rtm-autoresearch-173.json) |
 | 단일 노드 배포 | Mac과 Linux ARM64에서 실제 체크포인트, 인증 API, 영속 원장, 백업과 복구를 검증했습니다. 서비스 토큰은 하나의 신뢰 경계를 전제로 합니다. [지원 범위와 운영 방법](rtm-service.md) |
 | 선택형 다국어 대화 | 로컬 Gemma로 공개 독해 네 언어 89/96, 실제 SQLite 예측을 연결한 응답 8/8건을 확인했습니다. 사실 확인 API는 별도 업무 문항에서 두 턴의 정정을 12/12건 맞혔습니다. 넓은 자유형 업무 대화의 품질은 후속 평가 대상입니다. [대화 경로 검증](commercial-readiness.md#선택형-대화-경로) |
@@ -83,7 +84,8 @@ Brier는 이진 확률과 실제 결과의 제곱 오차 평균이며 낮을수�
 - 후속 실험 201–206은 실행 출처 인증, 공유 오류 탐지, 제품 API 연결을 시험했다. 기록 오류 복구와 개입 계획 후보의 채택 판정도 남겼다. [출처와 잡음 조건의 후속 연구](autoresearch-cycle-v1.md#실행-출처-검증과-잡음-조건의-개입-비교)
 - 후속 실험 207–217은 학습 가능한 내부 쓰기, 새 도구 전이, 실제 Qwen과의 연결, 희소 개입에 맞춘 가중치와 자연어 기능 추출을 검증했다. [실행별 비교와 실패 기록](autoresearch-cycle-v1.md#학습형-내부-쓰기와-미경험-도구)
 - 후속 실험 218–224는 최초 로그에 없던 조건과 새 조합의 발견, OpenAPI·MCP 연동, 모델의 동시 요청과 복원을 검증했다. 당시 공개 CI 표본은 6건이었고 후속 독립 구간을 더 확보했다. [결과와 적용 범위](schema-discovery.md#운영-검증-범위)
-- 실제 공개 CI 작업 26건과 고유 커밋 17개로 시간 예측을 확인했다. 병합한 스키마 서비스에 10분간 32,548건의 통제 부하를 보내 SQLite 잠금, 강제 종료와 승인 증거의 복원을 검증했다. [운영 검증과 배포 범위](commercial-readiness.md)
+- 앞선 공개 CI 작업 26건에 이어 새 구간에서 29개 고유 커밋의 42개 작업을 재생했다. 동일 관계의 직접 계산과 차이는 약 0.01초였다. 스키마 서비스에는 10분간 32,548건의 통제 부하를 보내 SQLite 잠금, 강제 종료와 승인 증거의 복원을 검증했다. [공개 CI 후속 검증](../research/results/rtm-autoresearch-291.json) · [운영 검증과 배포 범위](commercial-readiness.md)
+- 새 조합의 가설 충돌을 보존하는 시험 294·296과 실제 영속 제품에서의 복원 시험 297을 보존했다. [실패·채택 기준과 재현 절차](../research-history/offgrid-real-transport-autoresearch.md)
 - 병렬 수학 탐색 [001](parallel-mathematical-pilot-v0.1.md), [002](parallel-mathematical-pilot-v0.2.md), [003](parallel-mathematical-pilot-v0.3.md), [004](parallel-mathematical-pilot-v0.4.md), [005](parallel-mathematical-pilot-v0.5.md), [006](parallel-mathematical-pilot-v0.6.md), [007](parallel-mathematical-pilot-v0.7.md), [008](parallel-mathematical-pilot-v0.8.md), [009](parallel-mathematical-pilot-v0.9.md), [010](parallel-mathematical-pilot-v0.10.md), [011](parallel-mathematical-pilot-v0.11.md), [012](m3-exit-gate.md#탐색-012의-관문-기여--단일-병합-게시), [013](parallel-mathematical-pilot-v0.13.md), [014](parallel-mathematical-pilot-v0.14.md), [015](parallel-mathematical-pilot-v0.15.md)
 - [근거 등록부](evidence-register.md), [선행연구 감사](prior-art-audit-v0.1.md), [ToolMaster 비교](toolmaster-audit.md), [관계 수정 선행연구](revision-prior-art-v0.1.md), [기능 전이 선행연구](transfer-prior-art-v0.1.md), [강화학습과 선행연구](related-work-and-rl.md), [당시 선행연구 기록](../research-history/prior-art-lineage.md)
 - [2026-12-11 정리 전 README의 주요 실험 목록](https://github.com/JDeun/relational-tool-memory/blob/b8a9e08aa9df54c1c68ab0bd19a7e700cf1ecdf0/README.md#현재-상태)

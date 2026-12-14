@@ -1,0 +1,64 @@
+{
+  "run": 297,
+  "decision": "keep",
+  "seconds": 15.334006536286324,
+  "scope_results": {
+    "openapi-active": {
+      "revision": 9,
+      "interventions": 2,
+      "off_grid_cases": 12,
+      "predictions": 12,
+      "wrong": 0
+    },
+    "openapi-default": {
+      "revision": 7,
+      "interventions": 2,
+      "off_grid_cases": 12,
+      "predictions": 0,
+      "wrong": 0
+    },
+    "openapi-alias": {
+      "revision": 6,
+      "interventions": 1,
+      "off_grid_cases": 10,
+      "predictions": 0,
+      "wrong": 0
+    },
+    "mcp-active": {
+      "revision": 9,
+      "interventions": 2,
+      "off_grid_cases": 12,
+      "predictions": 12,
+      "wrong": 0
+    },
+    "mcp-default": {
+      "revision": 7,
+      "interventions": 2,
+      "off_grid_cases": 12,
+      "predictions": 0,
+      "wrong": 0
+    },
+    "mcp-alias": {
+      "revision": 6,
+      "interventions": 1,
+      "off_grid_cases": 10,
+      "predictions": 0,
+      "wrong": 0
+    }
+  },
+  "p95_ms": 0.8247857913374901,
+  "force_restart_replayed": 74,
+  "ledger_audit": {
+    "mcp-active": 9,
+    "mcp-alias": 6,
+    "mcp-default": 7,
+    "openapi-active": 9,
+    "openapi-alias": 6,
+    "openapi-default": 7
+  },
+  "mcp_protocol": "2026-07-28",
+  "approved_customer_cases": 0,
+  "source_commit": "5344fc24f3cfeab7096a2bc9a73a75a2726d5d85",
+  "platform": "NVIDIA GB10 Linux ARM64, Qwen CPU",
+  "raw_stdout_sha256": "785df2559d564ef0ce14b2d2a9305f79d71b71629e721c06dd230fbecffce1c9"
+}

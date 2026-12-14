@@ -13,8 +13,8 @@ RTM은 도구 경험에서 관계를 학습하는 LLM 어댑터입니다. 개별
 | 자연어에서 기능 기술자 선택 | 로컬 Gemma가 영어·한국어의 알려진 기능 16건을 모두 고르고 모호하거나 무관한 설명 8건을 모두 보류했습니다. Qwen RTM을 통한 대상 구현의 실제 실행 결과는 16/16건을 맞혔습니다. [설명에서 실행 예측까지](research/results/rtm-autoresearch-217.json) |
 | 도구 관계의 발견과 정정 | 최초 원장에 없던 조건을 32/36건에서 계측했습니다. 새 라이브러리·HTTP·MCP·Flask 평가에서는 24개 일화의 관계를 모두 확인했습니다. [발견 실험](research/results/rtm-autoresearch-189.json) · [도구 전이 결과](docs/README.md#연구-성과) |
 | 베이스 모델과의 비교 | 독립 ZIP·TAR 평가에서 같은 정보를 준 Qwen 및 DoRA 텍스트 비교 중 가장 좋은 방식보다 Brier가 0.00969~0.09742 낮았고, 입력 토큰은 38.89~42.42% 적었습니다. [동일 정보 비교](research/results/rtm-autoresearch-173.json) |
-| 공개 운영 기록과 배포 | 후속 CI 재생에서 17개 커밋의 26개 작업을 채점했습니다. 평균절대오차는 RTM 35.20초, 동일 관계의 직접 계산 35.21초, 최근 기록 평균 87.35초였습니다. Linux ARM64에서 10분간 32,548건의 통제 요청과 강제 종료 복구를 검증했습니다. [후속 CI 재생](research/results/rtm-autoresearch-238.json) · [10분 부하](research/results/rtm-autoresearch-253.json) |
-| 새 조건과 도구 스키마 | 처음 로그에 없던 수치 조건을 24/24 환경에서 찾았습니다. HTTP와 MCP의 신규 스키마에서 실제 요청을 실행하고, 승인된 측정 범위 안에서 예측을 검증했습니다. [발견과 스키마 경로](docs/schema-discovery.md) |
+| 공개 운영 기록과 배포 | 새 공개 CI 구간의 29개 커밋에 속한 42개 작업을 재생했습니다. 평균절대오차는 RTM 39.97초, 동일 관계의 직접 계산 39.98초, 최근 기록 평균 98.19초였습니다. Linux ARM64에서 10분간 32,548건의 통제 요청과 강제 종료 복구를 검증했습니다. [공개 CI 재생](research/results/rtm-autoresearch-291.json) · [10분 부하](research/results/rtm-autoresearch-253.json) |
+| 새 조건과 도구 스키마 | 처음 로그에 없던 수치 조건을 24/24 환경에서 찾았습니다. 운영자가 활성화한 두 실제 OpenAPI·MCP 스코프에서 범위 안 새 조합 24건을 맞혔고, 가설이 충돌한 20건은 모두 보류했습니다. [발견과 스키마 경로](docs/schema-discovery.md) · [영속 서비스 검증](research/results/rtm-autoresearch-297.json) |
 
 승인된 스키마와 입력을 쓰는 Linux 단일 노드에서 배포 후보를 검증했습니다. GB10에서 두 서비스를 별도 원장으로 운영해 15분 동안 일반 예측 43,044건과 비교 수집을 처리했고, 한 서비스의 강제 종료 중에도 다른 서비스가 예측을 제공했습니다. 선택형 로컬 대화 API는 네 언어 공개 독해와 읽기 전용 RTM 예측 연결을 지원합니다. 실제 고객 트래픽과 장기 서비스 수준의 검증은 남아 있습니다. [배포 범위와 검증 결과](docs/commercial-readiness.md)
 
