@@ -5,9 +5,11 @@ from contextlib import closing
 from hashlib import file_digest
 import json
 from pathlib import Path
+import secrets
 from shutil import copyfile
+from socket import socket
 import sqlite3
-from subprocess import check_output
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
@@ -62,16 +64,31 @@ def legacy_paths(root, source, cases, witness):
     second_result = read_query(fork, cases, witness)
     assert first_result[0] == second_result[0] == revisions[SCOPE]
     assert first_result[1] is None and second_result[1] is not None
-    return accepted, divergent, minimum, shared, {
+    return accepted, divergent, shared, {
         "validAudits": revisions, "sameFinalEventSha256": last, "legacyAdmittedBoth": True,
         "originalForecast": first_result[1], "divergentForecast": second_result[1],
     }
 
 
-def anchored_paths(root, accepted, divergent, cases, manifest, shared, args):
-    command = (sys.executable, "-m", "rtm_service", "audit-schema", "--db", accepted, "--schema-manifest", manifest,
-               "--checkpoint", args.checkpoint, "--memory-weights", args.weights, "--with-prefixes")
-    export = json.loads(check_output(command, timeout=180))
+def forbid_listener(root, base, divergent, checkpoint):
+    viewer, executor = root / "viewer", root / "executor"
+    for path in (viewer, executor):
+        path.write_text(secrets.token_hex(24))
+        path.chmod(0o600)
+    with socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        port = str(listener.getsockname()[1])
+    result = subprocess.run((sys.executable, "-m", "rtm_service", "serve", "--db", divergent, *base,
+                             "--token-file", viewer, "--executor-token-file", executor, "--port", port,
+                             "--minimum-scope-revisions", checkpoint), capture_output=True, text=True, timeout=180)
+    assert result.returncode == 2 and f"Recovered evidence prefix differs for {SCOPE}." in result.stderr, result.stderr
+    assert "Uvicorn running" not in result.stderr
+
+
+def anchored_paths(root, accepted, divergent, cases, manifest, shared, witness, args):
+    base = ("--schema-manifest", manifest, "--checkpoint", args.checkpoint, "--memory-weights", args.weights)
+    command = (sys.executable, "-m", "rtm_service", "audit-schema", "--db", accepted, *base, "--with-prefixes")
+    export = json.loads(subprocess.check_output(command, timeout=180))
     checkpoint = root / "anchored.json"
     checkpoint.write_text(json.dumps(export))
     promoted = open_schema_journal(accepted, cases, checkpoint)
@@ -81,13 +98,17 @@ def anchored_paths(root, accepted, divergent, cases, manifest, shared, args):
         assert "prefix" in str(exc) and SCOPE in str(exc), str(exc)
     else:
         raise AssertionError("A valid fork opened with a different approved prefix.")
+    forbid_listener(root, base, divergent, checkpoint)
     revision = export[SCOPE]["revision"]
     retraction = {key: value for key, value in shared.items() if key not in {"point", "rejected"}}
     assert promoted.append(SCOPE, {**retraction, "expected_revision": revision, "event_id": "recovery-retraction",
                                    "type": "retract", "target": "site-recovery-contradiction"})[0] == revision+1
     reopened = open_schema_journal(accepted, cases, checkpoint)
     assert reopened.audit()[SCOPE] == revision+1
-    return {"checkpoint": export, "forkRejected": True, "legitimateContinuationRevision": revision+1}
+    restored_revision, probability = read_query(reopened, cases, witness)
+    assert restored_revision == revision+1 and probability is not None
+    return {"checkpoint": export, "forkRejectedBeforeListener": True, "legitimateContinuationRevision": revision+1,
+            "restoredForecast": probability}
 
 
 def main():
@@ -104,9 +125,9 @@ def main():
     cases = load_cases(manifest, args.checkpoint, args.weights)
     with TemporaryDirectory(prefix="rtm-recovery-forks-") as directory:
         root = Path(directory)
-        accepted, fork, _, shared, result = legacy_paths(root, args.evidence, cases, witness)
+        accepted, fork, shared, result = legacy_paths(root, args.evidence, cases, witness)
         if args.stage == "candidate":
-            result.update(anchored_paths(root, accepted, fork, cases, manifest, shared, args))
+            result.update(anchored_paths(root, accepted, fork, cases, manifest, shared, witness, args))
     print(json.dumps({"run": 417, "stage": args.stage, **result, "approvedCustomerCases": 0}, indent=2))
 
 
