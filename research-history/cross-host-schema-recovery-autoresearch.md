@@ -27,6 +27,8 @@ python research/evaluations/rtm_cross_host_schema_recovery.py restore \
 
 [실행 306 결과](../research/results/rtm-autoresearch-306.json)에서 GB10의 실제 두 백업을 사용했다. 이전 백업, 원장 누락, 하한 파일의 스코프 누락, 사건 해시 훼손 네 경우 모두 HTTP가 시작되기 전에 거부했다. 최신 원장의 24개 응답을 재현했고 모순 철회 뒤 다시 시작한 원장의 OpenAPI·MCP 리비전은 각각 9와 7이었다. 검증한 확률의 차이는 0이고, 로컬 회귀 35건을 별도로 통과했다.
 
+같은 제품 커밋과 GB10의 원본 백업으로 macOS ARM64에서도 검증 전체를 반복했다. 네 기동 실패 조건을 차단했고 기존 24개 예측 판정과 복구 후 두 범위의 리비전이 일치했다. GB10 응답과의 최대 확률 차이는 약 0.00000127이었다. 기동 거부 네 번과 성공 사례의 재시작·감사를 모두 포함한 현지 실행은 77.74초였다. [macOS 복제 결과를 포함한 실행 306](../research/results/rtm-autoresearch-306.json)
+
 ```sh
 PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/rtm_minimum_scope_recovery.py \
   --evidence "$source_evidence_path" --checkpoint "$rtm_checkpoint" \
