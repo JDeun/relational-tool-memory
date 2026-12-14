@@ -43,7 +43,7 @@ def execute(db, kind, profile, malformed, defaults, effects, identity):
     return native_result(descriptor(kind, a, b, malformed), bool(strict), identity, target=kind >= 2)
 
 
-def episode(model, db, number):
+def episode(model, db, number, *, diagnose=False):
     rng = Random(f"rtm/328/fresh-tool-policy/{number}")
     shared = number < 12
     defaults = [rng.randrange(2) for _ in range(4)]
@@ -102,8 +102,34 @@ def episode(model, db, number):
     labels = [execute(db, kind, profile, 1, defaults, effects, f"hold-{number}-{index}")
               for index, (kind, profile) in enumerate(TARGETS)]
     forecasts = {"schema": literal, "shared_exact": exact, "learned": learned, "learned_memory": bare}
+    if diagnose:
+        contrast = {(0, "queue", 1), (1, "batch", 1)}
+        sparse = [row for row, source in zip(native_observations, initial, strict=True)
+                  if (source[1:3] == ("plain", 1) or source[:3] in contrast)]
+        model.memory.replace_observations(sparse)
+        forecasts["sparse"] = model.predict(queries)
+        separate = [row for row, source in zip(native_observations, initial, strict=True) if source[1] != "mixed"]
+        model.memory.replace_observations(separate)
+        forecasts["without_joint"] = model.predict(queries)
+        target_rows = []
+        for kind, profile in product((2, 3), ("queue", "batch")):
+            actual = execute(db, kind, profile, 1, defaults, effects, f"target-contrast-{number}-{kind}-{profile}")
+            name = f"target-probe-{kind}-{profile}"
+            target_rows.append(Observation(name, name, descriptor(kind, *measures(db, profile), 1), actual, "intervention"))
+            by_request[kind, profile, 1] = actual
+        compound_queries = [descriptor(kind, *measures(db, "mixed"), 1) for kind in (2, 3)]
+        model.memory.replace_observations([*native_observations, *target_rows])
+        target_neural = model.predict(compound_queries)
+        target_exact = [neutral[by_request[kind, "plain", 1] ^ by_request[kind, "queue", 1] ^ by_request[kind, "batch", 1]]
+                        for kind in (2, 3)]
+        target_labels = labels[2::3]
+        target = {"interventions": len(target_rows), "labels": target_labels, "learned": target_neural, "direct": target_exact,
+                  "scores": {"learned": brier(target_neural, target_labels), "direct": brier(target_exact, target_labels)}}
+    else:
+        target = None
     return {"world": number, "shared_policy": shared, "interventions": len(probes), "revision_checked": revision_checked,
-            "labels": labels, "forecasts": forecasts, "scores": {key: brier(values, labels) for key, values in forecasts.items()}}
+            "labels": labels, "forecasts": forecasts, "scores": {key: brier(values, labels) for key, values in forecasts.items()},
+            **({"target_probes": target} if target is not None else {})}
 
 
 def main():
