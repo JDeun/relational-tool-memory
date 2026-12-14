@@ -1,0 +1,573 @@
+{
+  "run": 265,
+  "decision": "keep",
+  "durable_detected": 8,
+  "zero_false_changes": true,
+  "brier": {
+    "delayed": 0.13846153846153847,
+    "refined": 0.01971153846153846
+  },
+  "measured_refinement_calls": 20,
+  "cohorts": {
+    "durable": [
+      {
+        "first_tick": 7,
+        "delayed_tick": 12,
+        "final_state": "changed",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.2,
+          "covered": 2,
+          "queries": 10
+        },
+        "delayed": {
+          "brier": 0.2,
+          "covered": 2,
+          "queries": 10
+        },
+        "extra_probes": 3,
+        "refined": {
+          "brier": 0.025,
+          "covered": 9,
+          "queries": 10
+        }
+      },
+      {
+        "first_tick": 6,
+        "delayed_tick": 11,
+        "final_state": "changed",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.11538461538461539,
+          "covered": 7,
+          "queries": 13
+        },
+        "delayed": {
+          "brier": 0.07692307692307693,
+          "covered": 9,
+          "queries": 13
+        },
+        "extra_probes": 2,
+        "refined": {
+          "brier": 0.019230769230769232,
+          "covered": 12,
+          "queries": 13
+        }
+      },
+      {
+        "first_tick": 7,
+        "delayed_tick": 12,
+        "final_state": "changed",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.2,
+          "covered": 2,
+          "queries": 10
+        },
+        "delayed": {
+          "brier": 0.2,
+          "covered": 2,
+          "queries": 10
+        },
+        "extra_probes": 3,
+        "refined": {
+          "brier": 0.025,
+          "covered": 9,
+          "queries": 10
+        }
+      },
+      {
+        "first_tick": 6,
+        "delayed_tick": 11,
+        "final_state": "changed",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.11538461538461539,
+          "covered": 7,
+          "queries": 13
+        },
+        "delayed": {
+          "brier": 0.07692307692307693,
+          "covered": 9,
+          "queries": 13
+        },
+        "extra_probes": 2,
+        "refined": {
+          "brier": 0.019230769230769232,
+          "covered": 12,
+          "queries": 13
+        }
+      },
+      {
+        "first_tick": 7,
+        "delayed_tick": 12,
+        "final_state": "changed",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.2,
+          "covered": 2,
+          "queries": 10
+        },
+        "delayed": {
+          "brier": 0.2,
+          "covered": 2,
+          "queries": 10
+        },
+        "extra_probes": 3,
+        "refined": {
+          "brier": 0.025,
+          "covered": 9,
+          "queries": 10
+        }
+      },
+      {
+        "first_tick": 6,
+        "delayed_tick": 11,
+        "final_state": "changed",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.11538461538461539,
+          "covered": 7,
+          "queries": 13
+        },
+        "delayed": {
+          "brier": 0.07692307692307693,
+          "covered": 9,
+          "queries": 13
+        },
+        "extra_probes": 2,
+        "refined": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        }
+      },
+      {
+        "first_tick": 7,
+        "delayed_tick": 12,
+        "final_state": "changed",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.2,
+          "covered": 2,
+          "queries": 10
+        },
+        "delayed": {
+          "brier": 0.2,
+          "covered": 2,
+          "queries": 10
+        },
+        "extra_probes": 3,
+        "refined": {
+          "brier": 0.025,
+          "covered": 9,
+          "queries": 10
+        }
+      },
+      {
+        "first_tick": 6,
+        "delayed_tick": 11,
+        "final_state": "changed",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.11538461538461539,
+          "covered": 7,
+          "queries": 13
+        },
+        "delayed": {
+          "brier": 0.07692307692307693,
+          "covered": 9,
+          "queries": 13
+        },
+        "extra_probes": 2,
+        "refined": {
+          "brier": 0.019230769230769232,
+          "covered": 12,
+          "queries": 13
+        }
+      }
+    ],
+    "burst": [
+      {
+        "first_tick": 7,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.2,
+          "covered": 2,
+          "queries": 10
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        }
+      },
+      {
+        "first_tick": 6,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.11538461538461539,
+          "covered": 7,
+          "queries": 13
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        }
+      },
+      {
+        "first_tick": 7,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.2,
+          "covered": 2,
+          "queries": 10
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        }
+      },
+      {
+        "first_tick": 6,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.11538461538461539,
+          "covered": 7,
+          "queries": 13
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        }
+      },
+      {
+        "first_tick": 7,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.2,
+          "covered": 2,
+          "queries": 10
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        }
+      },
+      {
+        "first_tick": 6,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.11538461538461539,
+          "covered": 7,
+          "queries": 13
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        }
+      },
+      {
+        "first_tick": 7,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.2,
+          "covered": 2,
+          "queries": 10
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        }
+      },
+      {
+        "first_tick": 6,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 2,
+        "delayed_rechecks": 2,
+        "immediate": {
+          "brier": 0.11538461538461539,
+          "covered": 7,
+          "queries": 13
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        }
+      }
+    ],
+    "stable": [
+      {
+        "first_tick": null,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 0,
+        "delayed_rechecks": 0,
+        "immediate": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        }
+      },
+      {
+        "first_tick": null,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 0,
+        "delayed_rechecks": 0,
+        "immediate": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        }
+      },
+      {
+        "first_tick": null,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 0,
+        "delayed_rechecks": 0,
+        "immediate": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        }
+      },
+      {
+        "first_tick": null,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 0,
+        "delayed_rechecks": 0,
+        "immediate": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        }
+      },
+      {
+        "first_tick": null,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 0,
+        "delayed_rechecks": 0,
+        "immediate": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        }
+      },
+      {
+        "first_tick": null,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 0,
+        "delayed_rechecks": 0,
+        "immediate": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        }
+      },
+      {
+        "first_tick": null,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 0,
+        "delayed_rechecks": 0,
+        "immediate": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 10,
+          "queries": 10
+        }
+      },
+      {
+        "first_tick": null,
+        "delayed_tick": null,
+        "final_state": "past",
+        "initial_rechecks": 0,
+        "delayed_rechecks": 0,
+        "immediate": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        },
+        "delayed": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        },
+        "extra_probes": 0,
+        "refined": {
+          "brier": 0,
+          "covered": 13,
+          "queries": 13
+        }
+      }
+    ]
+  },
+  "source_commit": "169762f06f6d4bb80e8dac3e548e58234c8433cc",
+  "scope": "Independent controlled SQLite conditions; Qwen service integration pending."
+}
