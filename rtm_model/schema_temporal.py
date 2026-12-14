@@ -37,7 +37,11 @@ class TemporalWorkflow:
         if phase == "refining":
             check = self._projection().plan(self.memory.temporal_probes)
             if check is not None:
-                return {"kind": "refine", "point": check.point, "anchor": check.anchor}
+                step = {"kind": "refine", "point": check.point, "anchor": check.anchor}
+                measured = self.state.get("measurements", {})
+                if measured:
+                    step["measurements"] = {name: channel[check.point] for name, channel in measured.items()}
+                return step
         return None
 
     def observe(self, identity, point, rejected):
@@ -107,20 +111,38 @@ class TemporalWorkflow:
             self.state["phase"] = "unresolved"
 
     def _projection(self):
-        return self.memory.fresh_projection(self.state["records"])
+        return self.memory.fresh_projection(self.state["records"], measurements=self.state.get("measurements"))
 
     def _refine_or_activate(self):
         projection = self._projection()
         labels = {record["rejected"] for _, record in self.state["records"]}
         if labels != {0, 1} or not projection.has_hypotheses():
-            self.state["phase"] = "unresolved"
+            self.state["phase"] = "measuring" if projection.measurement_candidates() else "unresolved"
             return
         if self.state["refinements"] < REFINEMENT_BUDGET and projection.plan(self.memory.temporal_probes) is not None:
+            self.state["phase"] = "refining"
             return
         proof = [[identity, outcome] for _, outcome, *ids in self.state["witnesses"] for identity in ids]
         proof.extend(self.state["late"])
         self.memory.restore(projection.snapshot())
         self._active(advance=True, proof=proof)
+
+    def measurement_projection(self):
+        return self._projection() if self.state["phase"] == "measuring" else None
+
+    def measure(self, instrument, values):
+        projection = self.measurement_projection()
+        if projection is None:
+            raise ValueError("The temporal projection is not awaiting a new measurement.")
+        projection.measure(instrument, values)
+        self.state["measurements"] = projection.snapshot()["measured"]
+        self._refine_or_activate()
+
+    def unmeasure(self, instrument):
+        projection = self._projection()
+        projection.unmeasure(instrument)
+        self.state["measurements"] = projection.snapshot()["measured"]
+        self._refine_or_activate()
 
     def _active(self, *, advance=False, proof=None):
         state = initial(self.state["epoch"] + int(advance), self.state["proof"] if proof is None else proof)
