@@ -20,3 +20,9 @@ weights=research/models/rtm-persistent-sparse.safetensors
 python research/evaluations/rtm_decimal_measurement_trial.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_decimal_wire_trial.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 ```
+
+## 실행 310 · 원문 소수 정밀도를 사용하는 영속 스키마 서비스
+
+매니페스트가 업무 단위, 소수 자릿수, 계측할 요청 경로를 선언한 스코프에서 JSON 소수를 십진수 그대로 읽는다. 모델은 정확한 정수 단위만 받아 같은 업무 단위·정밀도의 채널을 비교하고, 관측값과 개입 기록은 기존 원장 형식으로 저장한다. 선언한 자릿수보다 정밀한 값, 안전 정수 범위를 넘긴 값, 선언 경로 밖의 소수는 거부한다. 스키마의 수치 경계와 `multipleOf`도 십진 값으로 검사한다. 섀도 수집에서 표기만 다른 동일 숫자를 재전송하면 같은 응답을 반환하고, 같은 ID의 다른 값은 충돌로 처리한다.
+
+308의 실제 OpenAPI·MCP 도구와 같은 승인 입력, 홀드아웃을 영속 API에 연결한다. 두 도구에서 각각 한 번 이상 실제 개입하고 새 조합 12건을 전부 맞혀야 한다. 기존 정수 스코프, 정확한 큰 값과 과도한 정밀도 대조, 선언이 다른 원장 재기동의 거부, 증거 철회 뒤 상태 복원, 섀도의 재전송과 이벤트 충돌을 확인한다. 두 도구에서 유효 예측 오류 0건, 두 범위의 복원 응답과 원장 감사 일치, 기존 서비스 회귀 및 제품 컨테이너 검사를 적용 기준으로 둔다. 고객 자료는 수집하지 않는다.
