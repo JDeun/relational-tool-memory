@@ -27,13 +27,16 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
     for entry in scopes:
         require(isinstance(entry, dict), "Expected a scope declaration.")
         fields = ("name", "schema", "points", "compound")
-        optional = tuple(key for key in ("instrumentation", "categorical", "temporal_probe_points") if key in entry)
+        optional = tuple(key for key in ("instrumentation", "categorical", "temporal_probe_points", "bounded_forecast")
+                         if key in entry)
         shape(entry, (*fields, *optional))
         name = identifier(entry["name"])
         require(name not in prepared, "Scope names must be unique.")
         require(type(entry["compound"]) is bool, "Expected a Boolean compound setting.")
         categorical = entry.get("categorical", False)
         require(type(categorical) is bool, "Expected a Boolean categorical setting.")
+        bounded = entry.get("bounded_forecast", False)
+        require(type(bounded) is bool, "Expected a Boolean bounded forecast setting.")
         schema = ToolSchema(entry["schema"], categorical=categorical)
         require(isinstance(entry["points"], list) and 1 <= len(entry["points"]) <= 128,
                 "Expected between one and 128 approved points per scope.")
@@ -46,8 +49,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         temporal = entry.get("temporal_probe_points")
         if "temporal_probe_points" in entry:
             require(isinstance(temporal, list), "Expected a temporal refinement point list.")
-        prepared[name] = schema, points, entry["compound"], instruments, temporal
+        prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded
     reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False)
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,
-                                   instrumentation=instruments, temporal_probes=temporal))
-            for name, (schema, points, compound, instruments, temporal) in prepared.items()}
+                                   instrumentation=instruments, temporal_probes=temporal, bounded_forecast=bounded))
+            for name, (schema, points, compound, instruments, temporal, bounded) in prepared.items()}
