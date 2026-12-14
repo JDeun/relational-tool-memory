@@ -1,0 +1,9 @@
+{
+  "run": 242,
+  "source": "e563efef649bf30ff1ef0255a26455ca8f5ebe22",
+  "device": "darwin-arm64",
+  "decision": "discard",
+  "status": "incomplete",
+  "reason": "Full-context recomputation exhausted the preregistered 420-second budget (SIGALRM).",
+  "completedVerdict": false
+}
