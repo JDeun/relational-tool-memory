@@ -1,0 +1,26 @@
+{
+  "run": 443,
+  "providers": {
+    "http": {
+      "oldPolicy": "policy-1",
+      "newPolicy": "policy-2",
+      "recoveredOutcome": 0,
+      "providerExecutions": 1,
+      "duplicateOperations": 0,
+      "newPolicyAbstained": true
+    },
+    "mcp": {
+      "oldPolicy": "policy-1",
+      "newPolicy": "policy-2",
+      "recoveredOutcome": 0,
+      "providerExecutions": 1,
+      "duplicateOperations": 0,
+      "newPolicyAbstained": true
+    }
+  },
+  "audit": {
+    "http": 3,
+    "mcp": 3
+  },
+  "approvedCustomerCases": 0
+}
