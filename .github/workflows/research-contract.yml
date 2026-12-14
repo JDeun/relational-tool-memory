@@ -13,6 +13,8 @@ on:
       - 'research/evaluations/rtm_persistent*.py'
       - 'research/evaluations/rtm_sparse*.py'
       - 'research/evaluations/rtm_schema*.py'
+      - 'research/evaluations/rtm_field*.py'
+      - 'research/evaluations/*field-receipt*.mjs'
       - 'research/evaluations/rtm_unlogged_conditions.py'
       - 'research/evaluations/rtm_composed_discovery.py'
       - 'tests/test_persistent_probes.py'
@@ -31,6 +33,8 @@ on:
       - 'research/evaluations/rtm_persistent*.py'
       - 'research/evaluations/rtm_sparse*.py'
       - 'research/evaluations/rtm_schema*.py'
+      - 'research/evaluations/rtm_field*.py'
+      - 'research/evaluations/*field-receipt*.mjs'
       - 'research/evaluations/rtm_unlogged_conditions.py'
       - 'research/evaluations/rtm_composed_discovery.py'
       - 'tests/test_persistent_probes.py'
@@ -56,6 +60,8 @@ jobs:
         run: node research/reference/integrated-memory-v0.1.mjs
       - name: Independent public API fixtures
         run: node --test research/reference/integrated-memory.test.mjs
+      - name: Check paired field capture and signed cohort evidence
+        run: PYTHONDONTWRITEBYTECODE=1 python3 research/evaluations/rtm_field_attestation_fixture.py
       - name: Exact arithmetic and mathematical witnesses
         run: node research/reference/math-contract-v0.2.mjs
       - name: Full-dimensional mathematical and gradient checks

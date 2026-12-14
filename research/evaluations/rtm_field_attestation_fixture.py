@@ -8,9 +8,11 @@ import json
 from pathlib import Path
 import subprocess
 
-from rtm_field_attestation import SCHEMA, admit
-from rtm_field_readiness import STAMP
+from rtm_field_attestation import COHORT_SCHEMA, SCHEMA, admit
+from rtm_field_cohort import SCHEMA as REGISTER_SCHEMA
+from rtm_field_readiness import COMPARISON, PAIRED_STAMP, STAMP
 from rtm_field_readiness_fixture import POLICY, fixture
+from rtm_field_trace_join import pseudonym
 
 
 SIGN = """
@@ -21,8 +23,11 @@ const input = JSON.parse(readFileSync(0, "utf8"));
 const owner = generateKeyPairSync("ed25519");
 const reviewer = generateKeyPairSync("ed25519");
 const key = pair => pair.publicKey.export({type:"spki",format:"pem"});
-const seal = (pair, role, data) => issueScopeReceipt({id:input.capture,
-  contract:"rtm/field-approval/"+role+"/1",bytes:Buffer.from(data,"base64")},true,pair.privateKey);
+const seal = (pair, role, data) => {
+  const bytes = Buffer.from(data,"base64");
+  const version = JSON.parse(bytes).schema.split("/").at(-1);
+  return issueScopeReceipt({id:input.capture,contract:"rtm/field-approval/"+role+"/"+version,bytes},true,pair.privateKey);
+};
 const envelopes = Object.fromEntries(Object.entries(input.statements).map(([label, data]) => [label,
   {data_owner:seal(owner,"data-owner",data),reviewer:seal(reviewer,"reviewer",data)}]));
 const sameKey = {data_owner:envelopes.main.data_owner,reviewer:seal(owner,"reviewer",input.statements.main)};
@@ -42,6 +47,62 @@ def encoding(rows):
     return b"\n".join(map(dump, rows)) + b"\n"
 
 
+def signatures_for(capture, statements):
+    return json.loads(subprocess.check_output(["node", "--input-type=module", "-e", SIGN],
+                      input=json.dumps({"capture": capture, "statements": {
+                          label: b64encode(dump(value)).decode() for label, value in statements.items()}}),
+                      text=True, cwd=Path(__file__).resolve().parents[2], timeout=10))
+
+
+def paired_review(now):
+    key = b"t" * 32
+    binding = {"capture": "e"*64, "release_commit": "a"*40, "source_kind": "fixture",
+               "reference_sha256": "c"*64, "comparison": COMPARISON}
+    registered, pairs = [], []
+    for index, sample in enumerate(fixture()):
+        scope, event = f"scope-{index // 12}", digest(f"pair-{index}".encode())
+        registered.append({"scope": scope, "event": event, "eligible_at": sample["prediction_at"]})
+        pairs.append({**sample, "event": pseudonym(key, binding["capture"], "event", scope, event),
+                      "scope": pseudonym(key, binding["capture"], "scope", scope), "reference_probability": None,
+                      "pair": {"candidate_status": "tentative", "reference_status": "abstained", "revision": 7}})
+    header = {"schema": PAIRED_STAMP, "source_kind": binding["source_kind"], "release_commit": binding["release_commit"],
+              "comparison": COMPARISON}
+    traces = encoding((header, *pairs))
+    register_header = {"schema": REGISTER_SCHEMA, **binding}
+    roster = encoding((register_header, *registered))
+    altered = encoding(({field: value for field, value in register_header.items() if field != "comparison"}, *registered))
+    capture = {**binding, "tracesSha256": digest(traces), "cases": len(pairs), "labeled": len(pairs)}
+    policy = dump(POLICY)
+    trust = {field: value for field, value in binding.items() if field != "source_kind"}
+    trust["policy_sha256"] = digest(policy)
+    statement = {"schema": COHORT_SCHEMA, "capture_sha256": digest(dump(capture)), "policy_sha256": digest(policy),
+                 "cohort_sha256": digest(roster), "approved_at": "2026-01-29T00:00:00Z", "expires_at": "2026-02-02T00:00:00Z"}
+    wrong_register = {**statement, "cohort_sha256": digest(altered)}
+    unsigned_cohort = {field: value for field, value in statement.items() if field != "cohort_sha256"}
+    unsigned_cohort["schema"] = SCHEMA
+    signed = signatures_for(capture["capture"], {"main": statement, "changed": wrong_register, "no_cohort": unsigned_cohort})
+    keys = signed["owner"], signed["reviewer"]
+
+    def attempt(approval, signatures, deployment, register):
+        return admit(BytesIO(traces), policy, dump(capture), dump(approval), signed["envelopes"][signatures],
+                     deployment, keys, now, cohort=BytesIO(register) if register is not None else None,
+                     pseudonym_key=key if register is not None else None)
+
+    valid = attempt(statement, "main", trust, roster)
+    assert valid["comparison"] == COMPARISON and valid["enrolled"] == 24
+    assert valid["cohortVerified"] and valid["passedMetricGates"] and not valid["passedAttestedFieldGate"]
+    negative = {"unsigned_register": (unsigned_cohort, "no_cohort", trust, None),
+                "missing_comparison_in_register": (wrong_register, "changed", trust, altered),
+                "wrong_trusted_comparison": (statement, "main", {**trust, "comparison": "changed"}, roster)}
+    for name, arguments in negative.items():
+        try:
+            attempt(*arguments)
+        except ValueError:
+            continue
+        raise AssertionError(f"Unexpectedly accepted {name}.")
+    return {"labeled": valid["cases"], "signedCohortVerified": valid["cohortVerified"], "rejected": list(negative)}
+
+
 def main():
     cases = fixture()
     metadata = {"schema": STAMP, "source_kind": "fixture", "release_commit": "a" * 40}
@@ -59,10 +120,7 @@ def main():
     failed_capture = {**capture, "tracesSha256": digest(traces_failed)}
     statements = {"main": statement, "relabel": {**statement, "capture_sha256": digest(dump(relabeled))},
                   "poor": {**statement, "capture_sha256": digest(dump(failed_capture))}}
-    signed = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", SIGN],
-                        input=json.dumps({"capture": capture["capture"], "statements": {
-                            label: b64encode(dump(value)).decode() for label, value in statements.items()}}),
-                        text=True, cwd=Path(__file__).resolve().parents[2], timeout=10))
+    signed = signatures_for(capture["capture"], statements)
     receipts = signed["envelopes"]["main"]
     keys = signed["owner"], signed["reviewer"]
 
@@ -97,7 +155,8 @@ def main():
         raise AssertionError(f"Unexpectedly accepted {name}.")
     print(json.dumps({"run": 275, "decision": "keep", "verified_independent_receipts": valid["signedReviewVerified"],
                       "healthy_fixture_passed_metrics": valid["passedMetricGates"], "approved_customer_cases": 0,
-                      "signed_bad_metrics_rejected": not poor["passedAttestedFieldGate"], "rejected_cases": list(failures)},
+                      "signed_bad_metrics_rejected": not poor["passedAttestedFieldGate"], "rejected_cases": list(failures),
+                      "pairedComparison": paired_review(now)},
                      indent=2))
 
 
