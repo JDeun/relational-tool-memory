@@ -12,16 +12,17 @@ from .discovery import Discovery, Evidence
 
 
 class SchemaRTM(nn.Module):
-    def __init__(self, reader, schema_digest, points):
+    def __init__(self, reader, schema_digest, points, *, compound=False):
         super().__init__()
         self.reader = reader
         self.schema_digest = schema_digest
+        self.compound = compound
         self._points = tuple(dict(point) for point in points)
         keys = [tuple(sorted(point.items())) for point in self._points]
         self._point_indices = {key: i for i, key in enumerate(keys)}
         self.grid_digest = sha256(json.dumps(keys,
                                              separators=(",", ":")).encode()).hexdigest()
-        self._discovery = Discovery(self._points)
+        self._discovery = Discovery(self._points, compound=self.compound)
         self._lock = RLock()
         self._decoder_scores = None
         self.register_buffer("agreements", torch.full((len(self._points),), -1, dtype=torch.int8), persistent=False)
@@ -53,15 +54,16 @@ class SchemaRTM(nn.Module):
         with self._lock:
             return {"schema": "rtm/discovered-scope/1", "scope": self.reader.scope, "schema_sha256": self.schema_digest,
                     "grid_sha256": self.grid_digest, "weights_sha256": self.reader.weights_digest,
+                    "compound": self.compound,
                     "revision": self._discovery.revision,
                     "evidence": [[key, asdict(record)] for key, record in self._discovery.evidence]}
 
     def restore(self, snapshot):
         binding = self.snapshot()
-        fields = ("schema", "scope", "schema_sha256", "grid_sha256", "weights_sha256")
+        fields = ("schema", "scope", "schema_sha256", "grid_sha256", "weights_sha256", "compound")
         if any(snapshot[key] != binding[key] for key in fields):
             raise ValueError("Snapshot schema, evidence grid, scope and model weights must match.")
-        restored = Discovery(self._points)
+        restored = Discovery(self._points, compound=self.compound)
         seen = set()
         for identity, fields in snapshot["evidence"]:
             if identity in seen:

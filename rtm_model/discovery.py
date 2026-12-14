@@ -2,10 +2,11 @@
 
 from dataclasses import dataclass
 from itertools import combinations
-from operator import eq, lt
+from operator import and_, eq, lt, or_, xor
 
 
 COMPARISONS = {"<": lt, "=": eq}
+CONNECTIVES = {"and": and_, "or": or_, "xor": xor}
 
 
 def measurements(value, path=()):
@@ -32,6 +33,16 @@ class Condition:
 
 
 @dataclass(frozen=True)
+class Compound:
+    left: Condition
+    connective: str
+    right: Condition
+
+    def holds(self, row):
+        return CONNECTIVES[self.connective](self.left.holds(row), self.right.holds(row))
+
+
+@dataclass(frozen=True)
 class Check:
     basis: int
     anchor: int
@@ -54,7 +65,7 @@ class Evidence:
 class Discovery:
     """One finite, authorized experiment grid. The supported grammar is numeric comparison."""
 
-    def __init__(self, points, *, relational=True):
+    def __init__(self, points, *, relational=True, compound=False):
         points = tuple(dict(point) for point in points)
         if not 1 <= len(points) <= 128:
             raise ValueError("Expected at most 128 approved points.")
@@ -77,6 +88,8 @@ class Discovery:
                 self._add(Condition(left, "<", right), points)
                 self._add(Condition(right, "<", left), points)
                 self._add(Condition(left, "=", right), points)
+        if compound:
+            self._compose()
         self._events = {}
         self._epoch = object()
         self.revision = 0
@@ -92,6 +105,17 @@ class Discovery:
         self._hypotheses.setdefault(mask, []).append(condition)
         inverse = Condition(condition.name, condition.operator, condition.threshold, True)
         self._hypotheses.setdefault(mask ^ self._grid_mask, []).append(inverse)
+
+    def _compose(self):
+        atoms = [(mask, terms[0]) for mask, terms in self._hypotheses.items() if terms[0] is not None]
+        if len(atoms) > 128:
+            raise ValueError("Compound discovery supports up to 128 distinct atomic comparisons.")
+        atomic_masks = {mask for mask, _ in atoms} | {0, self._grid_mask}
+        for (mask_a, atom_a), (mask_b, atom_b) in combinations(atoms, 2):
+            for connective, apply in CONNECTIVES.items():
+                mask = apply(mask_a, mask_b)
+                if mask not in atomic_masks:
+                    self._hypotheses.setdefault(mask, []).append(Compound(atom_a, connective, atom_b))
 
     def observe(self, identity, evidence):
         if not isinstance(identity, str) or not identity or evidence.point >= len(self._rows):

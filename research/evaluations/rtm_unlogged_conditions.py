@@ -18,13 +18,13 @@ def brier(forecasts, outcomes):
             "covered": sum(p is not None for p in forecasts), "queries": len(forecasts)}
 
 
-def run(points, initial, execute, *, relational=True):
-    memory = Discovery(points, relational=relational)
+def run(points, initial, execute, *, relational=True, compound=False, budget=CAP):
+    memory = Discovery(points, relational=relational, compound=compound)
     seen = set(initial)
     for index, outcome in initial.items():
         memory.observe(f"original-{index}", Evidence(index, outcome))
     last = None
-    for step in range(CAP):
+    for step in range(budget):
         check = memory.plan()
         if check is None:
             break
