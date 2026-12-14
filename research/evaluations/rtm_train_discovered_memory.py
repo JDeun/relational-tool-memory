@@ -24,7 +24,7 @@ STEPS = 600
 BATCH = 24
 SEED = 33119
 CONTROLS = ((0, 0), (1, 0), (0, 1), (1, 1))
-SUPPORT = tuple((kind, profile, malformed) for kind, profile, malformed in product(range(4), range(4), (0, 1)))
+SUPPORT = tuple((query[:4].index(1), CONTROLS.index(query[4:6]), query[6]) for query in QUERIES)
 
 
 def episode(split, index):
@@ -85,7 +85,7 @@ def fit(device, *, relational, labels, support):
     return theory.eval().cpu().requires_grad_(False), history
 
 
-def exact_probability(registered, start, origin, kind, a, b, *, sharing):
+def exact_probability(registered, start, origin, a, b, *, sharing):
     # This matched observer knows the family and the equal shared/different training mixture.
     valid = [flags for flags in CONTROLS if all(start ^ (i & flags[0]) ^ (j & flags[1]) == result
                                                for i, j, result in registered)]
@@ -115,7 +115,7 @@ def evaluate(model, learned, ablated, db, index):
         a, b = measures(db, PROFILES[profile])
         queries.append(descriptor(kind, a, b, 1))
         labels.append(execute(db, kind, PROFILES[profile], 1, defaults, effects, f"untouched-{index}-{kind}-{profile}"))
-        forecast = (target_evidence[kind], values[kind, 0, 0, 1], origin, kind, a, b)
+        forecast = (target_evidence[kind], values[kind, 0, 0, 1], origin, a, b)
         pooled.append(exact_probability(*forecast, sharing=True))
         separate.append(exact_probability(*forecast, sharing=False))
     estimates = {"pooled_exact": pooled, "separate_exact": separate}
