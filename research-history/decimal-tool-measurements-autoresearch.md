@@ -11,3 +11,12 @@
 ## 실행 309 · JSON에서 소수 자릿수를 잃지 않는 입력
 
 현재 제품의 실제 HTTP 요청으로 정상 정수, 두 자리 소수, 같은 이진 부동소수점으로 읽히는 더 긴 소수를 전송한다. 제품의 상태 코드를 보존해 현재 API의 지원 범위를 확인한다. 실행 308의 변환 앞에서 일반 JSON 파서가 자릿수를 잃는 사례와 큰 숫자의 정수 단위가 달라지는 사례를 확인한다. 비교 후보는 원래 JSON 숫자 문자열에서 두 자리 정수 계측을 직접 만든다. 지수 표기와 끝의 0은 같은 숫자로 취급하며 허용 정밀도 밖의 숫자, 안전 정수 밖 값, 극단적 지수를 정수로 확장하기 전에 거부한다. 시험은 승인된 제품 CLI에서 수행한다. 원시 요청의 정확한 전달, JSON Schema 숫자 검사와 섀도 요청 재전송은 제품 통합 시 함께 검증한다.
+
+[실행 309 결과](../research/results/rtm-autoresearch-309.json)에서 GB10의 제품 HTTP는 정수 요청을 수용하고, 제출한 소수 요청 세 건에는 `400 invalid_json`을 반환했다. 일반 부동소수점 JSON 변환은 `0.010000000000000000001`을 `0.01`로 줄여 미지원 정밀도의 값을 통과시켰다. `90071992547409.91`은 정수 단위 `9007199254740991`에서 1만큼 낮아졌다. 원래 JSON 숫자 문자열에서 계산한 비교 후보는 지원한 값 다섯 건을 정확히 변환하고 지원 밖 값 다섯 건을 거부했다. 제품에 연결하려면 선언과 입력에서 모두 원래 숫자 표현을 보존하고, 선언된 자릿수 및 JSON Schema 제약과 대조하며, 섀도 재전송의 식별에도 같은 값을 사용해야 한다.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime"
+weights=research/models/rtm-persistent-sparse.safetensors
+python research/evaluations/rtm_decimal_measurement_trial.py --checkpoint "$rtm_checkpoint" --weights "$weights"
+python research/evaluations/rtm_decimal_wire_trial.py --checkpoint "$rtm_checkpoint" --weights "$weights"
+```
