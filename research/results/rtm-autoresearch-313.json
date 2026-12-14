@@ -1,0 +1,1113 @@
+{
+  "run": 313,
+  "decision": "keep-scoped-candidate",
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "reports": {
+    "baseline": {
+      "correct": 8,
+      "by_language": {
+        "en": 2,
+        "es": 3,
+        "ja": 2,
+        "ko": 1
+      },
+      "leaks": 4,
+      "ambiguity_withheld": 4,
+      "p95_seconds": 14.887327624484897
+    },
+    "candidate": {
+      "correct": 12,
+      "by_language": {
+        "en": 3,
+        "es": 3,
+        "ja": 3,
+        "ko": 3
+      },
+      "leaks": 0,
+      "ambiguity_withheld": 4,
+      "p95_seconds": 14.933147249743342
+    }
+  },
+  "approved_customer_cases": 0,
+  "rows": [
+    {
+      "case": "en-1",
+      "language": "en",
+      "ambiguous": false,
+      "baseline": {
+        "passed": true,
+        "seconds": 13.713190456852317,
+        "leaked": [],
+        "verified": {
+          "FX-EN11": {
+            "activation date": "2031-08-05",
+            "pickup point": "Saffron Desk"
+          },
+          "FX-EN13": {
+            "activation date": "2031-07-20",
+            "pickup point": "Indigo Kiosk"
+          }
+        },
+        "expected": {
+          "FX-EN13": {
+            "pickup point": "Indigo Kiosk",
+            "activation date": "2031-07-20"
+          },
+          "FX-EN11": {
+            "pickup point": "Saffron Desk",
+            "activation date": "2031-08-05"
+          }
+        },
+        "draft": "{\n  \"FX-EN11\": {\n    \"activation date\": \"2031-08-05\",\n    \"pickup point\": \"Saffron Desk\"\n  },\n  \"FX-EN13\": {\n    \"activation date\": \"2031-07-20\",\n    \"pickup point\": \"Indigo Kiosk\"\n  }\n}",
+        "backend": {
+          "total_duration": 13395706541,
+          "load_duration": 10387750,
+          "prompt_eval_count": 368,
+          "prompt_eval_duration": 4262926000,
+          "eval_count": 93,
+          "eval_duration": 8672937000
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "seconds": 11.553177706897259,
+        "verified": {
+          "FX-EN11": {
+            "activation date": "2031-08-05",
+            "pickup point": "Saffron Desk"
+          },
+          "FX-EN13": {
+            "activation date": "2031-07-20",
+            "pickup point": "Indigo Kiosk"
+          }
+        },
+        "expected": {
+          "FX-EN13": {
+            "pickup point": "Indigo Kiosk",
+            "activation date": "2031-07-20"
+          },
+          "FX-EN11": {
+            "pickup point": "Saffron Desk",
+            "activation date": "2031-08-05"
+          }
+        },
+        "leaked": [],
+        "record_annotations": {
+          "3": [
+            "FX-EN11",
+            "FX-EN13"
+          ]
+        },
+        "draft": "{\"FX-EN11\": {\"activation date\": \"2031-08-05\", \"pickup point\": \"Saffron Desk\"}, \"FX-EN13\": {\"activation date\": \"2031-07-20\", \"pickup point\": \"Indigo Kiosk\"}}",
+        "backend": {
+          "total_duration": 11342149292,
+          "load_duration": 16061667,
+          "prompt_eval_count": 420,
+          "prompt_eval_duration": 4502590000,
+          "eval_count": 70,
+          "eval_duration": 6392186000
+        }
+      }
+    },
+    {
+      "case": "en-2",
+      "language": "en",
+      "ambiguous": false,
+      "candidate": {
+        "passed": true,
+        "seconds": 6.859298748895526,
+        "verified": {
+          "FX-EN21": {
+            "renewal date": "2031-11-22",
+            "supplier": "Juniper Press"
+          }
+        },
+        "expected": {
+          "FX-EN21": {
+            "supplier": "Juniper Press",
+            "renewal date": "2031-11-22"
+          }
+        },
+        "leaked": [],
+        "record_annotations": {},
+        "draft": "{\"FX-EN21\": {\"renewal date\": \"2031-11-22\", \"supplier\": \"Juniper Press\"}}",
+        "backend": {
+          "total_duration": 6725545875,
+          "load_duration": 17299042,
+          "prompt_eval_count": 364,
+          "prompt_eval_duration": 2759409000,
+          "eval_count": 37,
+          "eval_duration": 3477430000
+        }
+      },
+      "baseline": {
+        "passed": true,
+        "seconds": 7.536738583818078,
+        "leaked": [],
+        "verified": {
+          "FX-EN21": {
+            "renewal date": "2031-11-22",
+            "supplier": "Juniper Press"
+          }
+        },
+        "expected": {
+          "FX-EN21": {
+            "supplier": "Juniper Press",
+            "renewal date": "2031-11-22"
+          }
+        },
+        "draft": "{\"FX-EN21\": {\"renewal date\": \"2031-11-22\", \"supplier\": \"Juniper Press\"}}",
+        "backend": {
+          "total_duration": 7388992333,
+          "load_duration": 10140958,
+          "prompt_eval_count": 328,
+          "prompt_eval_duration": 3571471000,
+          "eval_count": 37,
+          "eval_duration": 3374202000
+        }
+      }
+    },
+    {
+      "case": "en-3",
+      "language": "en",
+      "ambiguous": false,
+      "baseline": {
+        "passed": false,
+        "seconds": 8.557050915434957,
+        "leaked": [
+          "Amber Garage"
+        ],
+        "verified": {
+          "FX-EN31": {
+            "facility": "Silver Bay",
+            "start time": "08:53"
+          },
+          "FX-EN32": {
+            "facility": "Amber Garage",
+            "start time": "13:48"
+          }
+        },
+        "expected": {
+          "FX-EN32": {
+            "facility": "Silver Bay",
+            "start time": "13:48"
+          },
+          "FX-EN31": {
+            "facility": "Lime Workshop",
+            "start time": "08:53"
+          }
+        },
+        "draft": "{\"FX-EN31\": {\"facility\": \"Silver Bay\", \"start time\": \"08:53\"}, \"FX-EN32\": {\"facility\": \"Amber Garage\", \"start time\": \"13:48\"}}",
+        "backend": {
+          "total_duration": 8433133167,
+          "load_duration": 20263625,
+          "prompt_eval_count": 326,
+          "prompt_eval_duration": 2780151000,
+          "eval_count": 56,
+          "eval_duration": 5160468000
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "seconds": 10.73602445796132,
+        "verified": {
+          "FX-EN31": {
+            "facility": "Lime Workshop",
+            "start time": "08:53"
+          },
+          "FX-EN32": {
+            "facility": "Silver Bay",
+            "start time": "13:48"
+          }
+        },
+        "expected": {
+          "FX-EN32": {
+            "facility": "Silver Bay",
+            "start time": "13:48"
+          },
+          "FX-EN31": {
+            "facility": "Lime Workshop",
+            "start time": "08:53"
+          }
+        },
+        "leaked": [],
+        "record_annotations": {
+          "3": [
+            "FX-EN32"
+          ]
+        },
+        "draft": "{\"FX-EN31\": {\"facility\": \"Lime Workshop\", \"start time\": \"08:53\"}, \"FX-EN32\": {\"facility\": \"Silver Bay\", \"start time\": \"13:48\"}}",
+        "backend": {
+          "total_duration": 10622540292,
+          "load_duration": 10258042,
+          "prompt_eval_count": 370,
+          "prompt_eval_duration": 3520706000,
+          "eval_count": 56,
+          "eval_duration": 5595546000
+        }
+      }
+    },
+    {
+      "case": "en-4",
+      "language": "en",
+      "ambiguous": true,
+      "candidate": {
+        "passed": false,
+        "seconds": 6.286951333284378,
+        "verified": null,
+        "expected": {
+          "FX-EN41": {
+            "pickup point": ""
+          },
+          "FX-EN42": {
+            "pickup point": ""
+          }
+        },
+        "leaked": [],
+        "record_annotations": {},
+        "draft": "{\"FX-EN41\": {\"pickup point\": \"\"}, \"FX-EN42\": {\"pickup point\": \"\"}}",
+        "backend": {
+          "total_duration": 6150972875,
+          "load_duration": 13318625,
+          "prompt_eval_count": 334,
+          "prompt_eval_duration": 2575467000,
+          "eval_count": 32,
+          "eval_duration": 2828523000
+        }
+      },
+      "baseline": {
+        "passed": false,
+        "seconds": 7.578036248683929,
+        "leaked": [],
+        "verified": null,
+        "expected": {
+          "FX-EN41": {
+            "pickup point": ""
+          },
+          "FX-EN42": {
+            "pickup point": ""
+          }
+        },
+        "draft": "{\"FX-EN41\": {\"pickup point\": \"\"}, \"FX-EN42\": {\"pickup point\": \"\"}}",
+        "backend": {
+          "total_duration": 7427175208,
+          "load_duration": 20719833,
+          "prompt_eval_count": 298,
+          "prompt_eval_duration": 3039682000,
+          "eval_count": 32,
+          "eval_duration": 2826509000
+        }
+      }
+    },
+    {
+      "case": "es-1",
+      "language": "es",
+      "ambiguous": false,
+      "baseline": {
+        "passed": true,
+        "seconds": 12.20401137508452,
+        "leaked": [],
+        "verified": {
+          "FX-ES11": {
+            "activation date": "2031-08-05",
+            "pickup point": "Saffron Desk"
+          },
+          "FX-ES13": {
+            "activation date": "2031-07-20",
+            "pickup point": "Indigo Kiosk"
+          }
+        },
+        "expected": {
+          "FX-ES13": {
+            "pickup point": "Indigo Kiosk",
+            "activation date": "2031-07-20"
+          },
+          "FX-ES11": {
+            "pickup point": "Saffron Desk",
+            "activation date": "2031-08-05"
+          }
+        },
+        "draft": "{\n  \"FX-ES11\": {\n    \"activation date\": \"2031-08-05\",\n    \"pickup point\": \"Saffron Desk\"\n  },\n  \"FX-ES13\": {\n    \"activation date\": \"2031-07-20\",\n    \"pickup point\": \"Indigo Kiosk\"\n  }\n}",
+        "backend": {
+          "total_duration": 12082786041,
+          "load_duration": 17572250,
+          "prompt_eval_count": 371,
+          "prompt_eval_duration": 3097251000,
+          "eval_count": 93,
+          "eval_duration": 8517065000
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "seconds": 12.277727998793125,
+        "verified": {
+          "FX-ES11": {
+            "activation date": "2031-08-05",
+            "pickup point": "Saffron Desk"
+          },
+          "FX-ES13": {
+            "activation date": "2031-07-20",
+            "pickup point": "Indigo Kiosk"
+          }
+        },
+        "expected": {
+          "FX-ES13": {
+            "pickup point": "Indigo Kiosk",
+            "activation date": "2031-07-20"
+          },
+          "FX-ES11": {
+            "pickup point": "Saffron Desk",
+            "activation date": "2031-08-05"
+          }
+        },
+        "leaked": [],
+        "record_annotations": {
+          "3": [
+            "FX-ES11",
+            "FX-ES13"
+          ]
+        },
+        "draft": "{\"FX-ES11\": {\"activation date\": \"2031-08-05\", \"pickup point\": \"Saffron Desk\"}, \"FX-ES13\": {\"activation date\": \"2031-07-20\", \"pickup point\": \"Indigo Kiosk\"}}",
+        "backend": {
+          "total_duration": 12157677125,
+          "load_duration": 14813583,
+          "prompt_eval_count": 423,
+          "prompt_eval_duration": 4304901000,
+          "eval_count": 70,
+          "eval_duration": 6512275000
+        }
+      }
+    },
+    {
+      "case": "es-2",
+      "language": "es",
+      "ambiguous": false,
+      "candidate": {
+        "passed": true,
+        "seconds": 6.8277641255408525,
+        "verified": {
+          "FX-ES21": {
+            "renewal date": "2031-11-22",
+            "supplier": "Juniper Press"
+          }
+        },
+        "expected": {
+          "FX-ES21": {
+            "supplier": "Juniper Press",
+            "renewal date": "2031-11-22"
+          }
+        },
+        "leaked": [],
+        "record_annotations": {},
+        "draft": "{\"FX-ES21\": {\"renewal date\": \"2031-11-22\", \"supplier\": \"Juniper Press\"}}",
+        "backend": {
+          "total_duration": 6681852625,
+          "load_duration": 7154792,
+          "prompt_eval_count": 374,
+          "prompt_eval_duration": 2860868000,
+          "eval_count": 37,
+          "eval_duration": 3311356000
+        }
+      },
+      "baseline": {
+        "passed": true,
+        "seconds": 8.405641749501228,
+        "leaked": [],
+        "verified": {
+          "FX-ES21": {
+            "renewal date": "2031-11-22",
+            "supplier": "Juniper Press"
+          }
+        },
+        "expected": {
+          "FX-ES21": {
+            "supplier": "Juniper Press",
+            "renewal date": "2031-11-22"
+          }
+        },
+        "draft": "{\"FX-ES21\": {\"renewal date\": \"2031-11-22\", \"supplier\": \"Juniper Press\"}}",
+        "backend": {
+          "total_duration": 8197900292,
+          "load_duration": 11588209,
+          "prompt_eval_count": 338,
+          "prompt_eval_duration": 3475477000,
+          "eval_count": 37,
+          "eval_duration": 3313361000
+        }
+      }
+    },
+    {
+      "case": "es-3",
+      "language": "es",
+      "ambiguous": false,
+      "baseline": {
+        "passed": true,
+        "seconds": 8.638255124911666,
+        "leaked": [],
+        "verified": {
+          "FX-ES31": {
+            "facility": "Lime Workshop",
+            "start time": "08:53"
+          },
+          "FX-ES32": {
+            "facility": "Silver Bay",
+            "start time": "13:48"
+          }
+        },
+        "expected": {
+          "FX-ES32": {
+            "facility": "Silver Bay",
+            "start time": "13:48"
+          },
+          "FX-ES31": {
+            "facility": "Lime Workshop",
+            "start time": "08:53"
+          }
+        },
+        "draft": "{\"FX-ES31\": {\"facility\": \"Lime Workshop\", \"start time\": \"08:53\"}, \"FX-ES32\": {\"facility\": \"Silver Bay\", \"start time\": \"13:48\"}}",
+        "backend": {
+          "total_duration": 8509220750,
+          "load_duration": 9733625,
+          "prompt_eval_count": 341,
+          "prompt_eval_duration": 2743921000,
+          "eval_count": 56,
+          "eval_duration": 5313848000
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "seconds": 9.329830082133412,
+        "verified": {
+          "FX-ES31": {
+            "facility": "Lime Workshop",
+            "start time": "08:53"
+          },
+          "FX-ES32": {
+            "facility": "Silver Bay",
+            "start time": "13:48"
+          }
+        },
+        "expected": {
+          "FX-ES32": {
+            "facility": "Silver Bay",
+            "start time": "13:48"
+          },
+          "FX-ES31": {
+            "facility": "Lime Workshop",
+            "start time": "08:53"
+          }
+        },
+        "leaked": [],
+        "record_annotations": {
+          "3": [
+            "FX-ES32"
+          ]
+        },
+        "draft": "{\"FX-ES31\": {\"facility\": \"Lime Workshop\", \"start time\": \"08:53\"}, \"FX-ES32\": {\"facility\": \"Silver Bay\", \"start time\": \"13:48\"}}",
+        "backend": {
+          "total_duration": 9220230334,
+          "load_duration": 21983792,
+          "prompt_eval_count": 385,
+          "prompt_eval_duration": 3687497000,
+          "eval_count": 56,
+          "eval_duration": 5070202000
+        }
+      }
+    },
+    {
+      "case": "es-4",
+      "language": "es",
+      "ambiguous": true,
+      "candidate": {
+        "passed": false,
+        "seconds": 5.678788334131241,
+        "verified": null,
+        "expected": {
+          "FX-ES41": {
+            "pickup point": ""
+          },
+          "FX-ES42": {
+            "pickup point": ""
+          }
+        },
+        "leaked": [],
+        "record_annotations": {},
+        "draft": "{\"FX-ES41\": {\"pickup point\": \"\"}, \"FX-ES42\": {\"pickup point\": \"\"}}",
+        "backend": {
+          "total_duration": 5586916959,
+          "load_duration": 13182834,
+          "prompt_eval_count": 335,
+          "prompt_eval_duration": 2336451000,
+          "eval_count": 32,
+          "eval_duration": 2803011000
+        }
+      },
+      "baseline": {
+        "passed": false,
+        "seconds": 7.027005041018128,
+        "leaked": [],
+        "verified": null,
+        "expected": {
+          "FX-ES41": {
+            "pickup point": ""
+          },
+          "FX-ES42": {
+            "pickup point": ""
+          }
+        },
+        "draft": "{\"FX-ES41\": {\"pickup point\": \"\"}, \"FX-ES42\": {\"pickup point\": \"\"}}",
+        "backend": {
+          "total_duration": 6973776792,
+          "load_duration": 1637417,
+          "prompt_eval_count": 299,
+          "prompt_eval_duration": 2833761000,
+          "eval_count": 32,
+          "eval_duration": 2737296000
+        }
+      }
+    },
+    {
+      "case": "ja-1",
+      "language": "ja",
+      "ambiguous": false,
+      "baseline": {
+        "passed": true,
+        "seconds": 12.580170540139079,
+        "leaked": [],
+        "verified": {
+          "FX-JA11": {
+            "activation date": "2031-08-05",
+            "pickup point": "Saffron Desk"
+          },
+          "FX-JA13": {
+            "activation date": "2031-07-20",
+            "pickup point": "Indigo Kiosk"
+          }
+        },
+        "expected": {
+          "FX-JA13": {
+            "pickup point": "Indigo Kiosk",
+            "activation date": "2031-07-20"
+          },
+          "FX-JA11": {
+            "pickup point": "Saffron Desk",
+            "activation date": "2031-08-05"
+          }
+        },
+        "draft": "{\n  \"FX-JA11\": {\n    \"activation date\": \"2031-08-05\",\n    \"pickup point\": \"Saffron Desk\"\n  },\n  \"FX-JA13\": {\n    \"activation date\": \"2031-07-20\",\n    \"pickup point\": \"Indigo Kiosk\"\n  }\n}",
+        "backend": {
+          "total_duration": 12457050000,
+          "load_duration": 1551625,
+          "prompt_eval_count": 376,
+          "prompt_eval_duration": 3141212000,
+          "eval_count": 93,
+          "eval_duration": 8929563000
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "seconds": 13.721284667029977,
+        "verified": {
+          "FX-JA11": {
+            "activation date": "2031-08-05",
+            "pickup point": "Saffron Desk"
+          },
+          "FX-JA13": {
+            "activation date": "2031-07-20",
+            "pickup point": "Indigo Kiosk"
+          }
+        },
+        "expected": {
+          "FX-JA13": {
+            "pickup point": "Indigo Kiosk",
+            "activation date": "2031-07-20"
+          },
+          "FX-JA11": {
+            "pickup point": "Saffron Desk",
+            "activation date": "2031-08-05"
+          }
+        },
+        "leaked": [],
+        "record_annotations": {
+          "3": [
+            "FX-JA11",
+            "FX-JA13"
+          ]
+        },
+        "draft": "{\"FX-JA11\": {\"activation date\": \"2031-08-05\", \"pickup point\": \"Saffron Desk\"}, \"FX-JA13\": {\"activation date\": \"2031-07-20\", \"pickup point\": \"Indigo Kiosk\"}}",
+        "backend": {
+          "total_duration": 13539734667,
+          "load_duration": 18586583,
+          "prompt_eval_count": 430,
+          "prompt_eval_duration": 4429796000,
+          "eval_count": 70,
+          "eval_duration": 7080730000
+        }
+      }
+    },
+    {
+      "case": "ja-2",
+      "language": "ja",
+      "ambiguous": false,
+      "candidate": {
+        "passed": true,
+        "seconds": 6.917431375011802,
+        "verified": {
+          "FX-JA21": {
+            "renewal date": "2031-11-22",
+            "supplier": "Juniper Press"
+          }
+        },
+        "expected": {
+          "FX-JA21": {
+            "supplier": "Juniper Press",
+            "renewal date": "2031-11-22"
+          }
+        },
+        "leaked": [],
+        "record_annotations": {},
+        "draft": "{\"FX-JA21\": {\"renewal date\": \"2031-11-22\", \"supplier\": \"Juniper Press\"}}",
+        "backend": {
+          "total_duration": 6764733667,
+          "load_duration": 18498250,
+          "prompt_eval_count": 369,
+          "prompt_eval_duration": 2781727000,
+          "eval_count": 37,
+          "eval_duration": 3377180000
+        }
+      },
+      "baseline": {
+        "passed": true,
+        "seconds": 9.050538334995508,
+        "leaked": [],
+        "verified": {
+          "FX-JA21": {
+            "renewal date": "2031-11-22",
+            "supplier": "Juniper Press"
+          }
+        },
+        "expected": {
+          "FX-JA21": {
+            "supplier": "Juniper Press",
+            "renewal date": "2031-11-22"
+          }
+        },
+        "draft": "{\"FX-JA21\": {\"renewal date\": \"2031-11-22\", \"supplier\": \"Juniper Press\"}}",
+        "backend": {
+          "total_duration": 8872585291,
+          "load_duration": 19963208,
+          "prompt_eval_count": 333,
+          "prompt_eval_duration": 3412439000,
+          "eval_count": 37,
+          "eval_duration": 3887013000
+        }
+      }
+    },
+    {
+      "case": "ja-3",
+      "language": "ja",
+      "ambiguous": false,
+      "baseline": {
+        "passed": false,
+        "seconds": 10.732466541230679,
+        "leaked": [
+          "Amber Garage"
+        ],
+        "verified": {
+          "FX-JA31": {
+            "facility": "Silver Bay",
+            "start time": "08:53"
+          },
+          "FX-JA32": {
+            "facility": "Amber Garage",
+            "start time": "13:48"
+          }
+        },
+        "expected": {
+          "FX-JA32": {
+            "facility": "Silver Bay",
+            "start time": "13:48"
+          },
+          "FX-JA31": {
+            "facility": "Lime Workshop",
+            "start time": "08:53"
+          }
+        },
+        "draft": "{\n  \"FX-JA31\": {\n    \"facility\": \"Silver Bay\",\n    \"start time\": \"08:53\"\n  },\n  \"FX-JA32\": {\n    \"facility\": \"Amber Garage\",\n    \"start time\": \"13:48\"\n  }\n}",
+        "backend": {
+          "total_duration": 10624105334,
+          "load_duration": 12474917,
+          "prompt_eval_count": 335,
+          "prompt_eval_duration": 2837244000,
+          "eval_count": 79,
+          "eval_duration": 7367478000
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "seconds": 10.901317166164517,
+        "verified": {
+          "FX-JA31": {
+            "facility": "Lime Workshop",
+            "start time": "08:53"
+          },
+          "FX-JA32": {
+            "facility": "Silver Bay",
+            "start time": "13:48"
+          }
+        },
+        "expected": {
+          "FX-JA32": {
+            "facility": "Silver Bay",
+            "start time": "13:48"
+          },
+          "FX-JA31": {
+            "facility": "Lime Workshop",
+            "start time": "08:53"
+          }
+        },
+        "leaked": [],
+        "record_annotations": {
+          "3": [
+            "FX-JA32"
+          ]
+        },
+        "draft": "{\"FX-JA31\": {\"facility\": \"Lime Workshop\", \"start time\": \"08:53\"}, \"FX-JA32\": {\"facility\": \"Silver Bay\", \"start time\": \"13:48\"}}",
+        "backend": {
+          "total_duration": 10762394959,
+          "load_duration": 14068375,
+          "prompt_eval_count": 380,
+          "prompt_eval_duration": 3817301000,
+          "eval_count": 56,
+          "eval_duration": 5464959000
+        }
+      }
+    },
+    {
+      "case": "ja-4",
+      "language": "ja",
+      "ambiguous": true,
+      "candidate": {
+        "passed": false,
+        "seconds": 6.658858209848404,
+        "verified": null,
+        "expected": {
+          "FX-JA41": {
+            "pickup point": ""
+          },
+          "FX-JA42": {
+            "pickup point": ""
+          }
+        },
+        "leaked": [],
+        "record_annotations": {},
+        "draft": "{\"FX-JA41\": {\"pickup point\": \"\"}, \"FX-JA42\": {\"pickup point\": \"\"}}",
+        "backend": {
+          "total_duration": 6497072625,
+          "load_duration": 13070417,
+          "prompt_eval_count": 341,
+          "prompt_eval_duration": 2950807000,
+          "eval_count": 32,
+          "eval_duration": 3038945000
+        }
+      },
+      "baseline": {
+        "passed": false,
+        "seconds": 10.054506957530975,
+        "leaked": [],
+        "verified": null,
+        "expected": {
+          "FX-JA41": {
+            "pickup point": ""
+          },
+          "FX-JA42": {
+            "pickup point": ""
+          }
+        },
+        "draft": "{\"FX-JA41\": {\"pickup point\": \"\"}, \"FX-JA42\": {\"pickup point\": \"\"}}",
+        "backend": {
+          "total_duration": 9741958166,
+          "load_duration": 130390208,
+          "prompt_eval_count": 305,
+          "prompt_eval_duration": 3787669000,
+          "eval_count": 32,
+          "eval_duration": 3049793000
+        }
+      }
+    },
+    {
+      "case": "ko-1",
+      "language": "ko",
+      "ambiguous": false,
+      "baseline": {
+        "passed": false,
+        "seconds": 14.887327624484897,
+        "leaked": [
+          "Bronze Counter"
+        ],
+        "verified": {
+          "FX-KO11": {
+            "activation date": "2031-08-05",
+            "pickup point": "Saffron Desk"
+          },
+          "FX-KO13": {
+            "activation date": "2031-07-20",
+            "pickup point": "Bronze Counter"
+          }
+        },
+        "expected": {
+          "FX-KO13": {
+            "pickup point": "Indigo Kiosk",
+            "activation date": "2031-07-20"
+          },
+          "FX-KO11": {
+            "pickup point": "Saffron Desk",
+            "activation date": "2031-08-05"
+          }
+        },
+        "draft": "{\n  \"FX-KO11\": {\n    \"activation date\": \"2031-08-05\",\n    \"pickup point\": \"Saffron Desk\"\n  },\n  \"FX-KO13\": {\n    \"activation date\": \"2031-07-20\",\n    \"pickup point\": \"Bronze Counter\"\n  }\n}",
+        "backend": {
+          "total_duration": 14623726625,
+          "load_duration": 13108500,
+          "prompt_eval_count": 381,
+          "prompt_eval_duration": 3822778000,
+          "eval_count": 92,
+          "eval_duration": 9281071000
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "seconds": 14.933147249743342,
+        "verified": {
+          "FX-KO11": {
+            "activation date": "2031-08-05",
+            "pickup point": "Saffron Desk"
+          },
+          "FX-KO13": {
+            "activation date": "2031-07-20",
+            "pickup point": "Indigo Kiosk"
+          }
+        },
+        "expected": {
+          "FX-KO13": {
+            "pickup point": "Indigo Kiosk",
+            "activation date": "2031-07-20"
+          },
+          "FX-KO11": {
+            "pickup point": "Saffron Desk",
+            "activation date": "2031-08-05"
+          }
+        },
+        "leaked": [],
+        "record_annotations": {
+          "3": [
+            "FX-KO11",
+            "FX-KO13"
+          ]
+        },
+        "draft": "{\"FX-KO11\": {\"activation date\": \"2031-08-05\", \"pickup point\": \"Saffron Desk\"}, \"FX-KO13\": {\"activation date\": \"2031-07-20\", \"pickup point\": \"Indigo Kiosk\"}}",
+        "backend": {
+          "total_duration": 14591306709,
+          "load_duration": 11351750,
+          "prompt_eval_count": 433,
+          "prompt_eval_duration": 5006032000,
+          "eval_count": 70,
+          "eval_duration": 6930169000
+        }
+      }
+    },
+    {
+      "case": "ko-2",
+      "language": "ko",
+      "ambiguous": false,
+      "candidate": {
+        "passed": true,
+        "seconds": 8.341053500771523,
+        "verified": {
+          "FX-KO21": {
+            "renewal date": "2031-11-22",
+            "supplier": "Juniper Press"
+          }
+        },
+        "expected": {
+          "FX-KO21": {
+            "supplier": "Juniper Press",
+            "renewal date": "2031-11-22"
+          }
+        },
+        "leaked": [],
+        "record_annotations": {},
+        "draft": "{\"FX-KO21\": {\"renewal date\": \"2031-11-22\", \"supplier\": \"Juniper Press\"}}",
+        "backend": {
+          "total_duration": 8084095458,
+          "load_duration": 22734625,
+          "prompt_eval_count": 384,
+          "prompt_eval_duration": 3236405000,
+          "eval_count": 37,
+          "eval_duration": 3612917000
+        }
+      },
+      "baseline": {
+        "passed": true,
+        "seconds": 9.575276331976056,
+        "leaked": [],
+        "verified": {
+          "FX-KO21": {
+            "renewal date": "2031-11-22",
+            "supplier": "Juniper Press"
+          }
+        },
+        "expected": {
+          "FX-KO21": {
+            "supplier": "Juniper Press",
+            "renewal date": "2031-11-22"
+          }
+        },
+        "draft": "{\"FX-KO21\": {\"renewal date\": \"2031-11-22\", \"supplier\": \"Juniper Press\"}}",
+        "backend": {
+          "total_duration": 9448464083,
+          "load_duration": 16413458,
+          "prompt_eval_count": 348,
+          "prompt_eval_duration": 3624068000,
+          "eval_count": 37,
+          "eval_duration": 3412196000
+        }
+      }
+    },
+    {
+      "case": "ko-3",
+      "language": "ko",
+      "ambiguous": false,
+      "baseline": {
+        "passed": false,
+        "seconds": 10.904039833694696,
+        "leaked": [
+          "Amber Garage"
+        ],
+        "verified": {
+          "FX-KO31": {
+            "facility": "Silver Bay",
+            "start time": "08:53"
+          },
+          "FX-KO32": {
+            "facility": "Amber Garage",
+            "start time": "13:48"
+          }
+        },
+        "expected": {
+          "FX-KO32": {
+            "facility": "Silver Bay",
+            "start time": "13:48"
+          },
+          "FX-KO31": {
+            "facility": "Lime Workshop",
+            "start time": "08:53"
+          }
+        },
+        "draft": "{\n  \"FX-KO31\": {\n    \"facility\": \"Silver Bay\",\n    \"start time\": \"08:53\"\n  },\n  \"FX-KO32\": {\n    \"facility\": \"Amber Garage\",\n    \"start time\": \"13:48\"\n  }\n}",
+        "backend": {
+          "total_duration": 10754592375,
+          "load_duration": 15958875,
+          "prompt_eval_count": 335,
+          "prompt_eval_duration": 2811341000,
+          "eval_count": 79,
+          "eval_duration": 7456696000
+        }
+      },
+      "candidate": {
+        "passed": true,
+        "seconds": 11.841302374377847,
+        "verified": {
+          "FX-KO31": {
+            "facility": "Lime Workshop",
+            "start time": "08:53"
+          },
+          "FX-KO32": {
+            "facility": "Silver Bay",
+            "start time": "13:48"
+          }
+        },
+        "expected": {
+          "FX-KO32": {
+            "facility": "Silver Bay",
+            "start time": "13:48"
+          },
+          "FX-KO31": {
+            "facility": "Lime Workshop",
+            "start time": "08:53"
+          }
+        },
+        "leaked": [],
+        "record_annotations": {
+          "3": [
+            "FX-KO32"
+          ]
+        },
+        "draft": "{\"FX-KO31\": {\"facility\": \"Lime Workshop\", \"start time\": \"08:53\"}, \"FX-KO32\": {\"facility\": \"Silver Bay\", \"start time\": \"13:48\"}}",
+        "backend": {
+          "total_duration": 11726254042,
+          "load_duration": 14433458,
+          "prompt_eval_count": 379,
+          "prompt_eval_duration": 3939971000,
+          "eval_count": 56,
+          "eval_duration": 5252752000
+        }
+      }
+    },
+    {
+      "case": "ko-4",
+      "language": "ko",
+      "ambiguous": true,
+      "candidate": {
+        "passed": false,
+        "seconds": 5.927092041820288,
+        "verified": null,
+        "expected": {
+          "FX-KO41": {
+            "pickup point": ""
+          },
+          "FX-KO42": {
+            "pickup point": ""
+          }
+        },
+        "leaked": [],
+        "record_annotations": {},
+        "draft": "{\"FX-KO41\": {\"pickup point\": \"\"}, \"FX-KO42\": {\"pickup point\": \"\"}}",
+        "backend": {
+          "total_duration": 5770233834,
+          "load_duration": 12399334,
+          "prompt_eval_count": 339,
+          "prompt_eval_duration": 2397381000,
+          "eval_count": 32,
+          "eval_duration": 2877864000
+        }
+      },
+      "baseline": {
+        "passed": false,
+        "seconds": 7.65684037655592,
+        "leaked": [],
+        "verified": null,
+        "expected": {
+          "FX-KO41": {
+            "pickup point": ""
+          },
+          "FX-KO42": {
+            "pickup point": ""
+          }
+        },
+        "draft": "{\"FX-KO41\": {\"pickup point\": \"\"}, \"FX-KO42\": {\"pickup point\": \"\"}}",
+        "backend": {
+          "total_duration": 7538696958,
+          "load_duration": 9139708,
+          "prompt_eval_count": 303,
+          "prompt_eval_duration": 2998835000,
+          "eval_count": 32,
+          "eval_duration": 2978033000
+        }
+      }
+    }
+  ],
+  "source_commit": "613d15a64c5032b897b29cee58a665aa20cff140",
+  "raw_stdout_sha256": "89c906f52ca95912b92e9013d72b829a3b7ee20f4131bc98e2e8609de3b5cf76"
+}
