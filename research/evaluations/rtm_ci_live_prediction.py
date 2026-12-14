@@ -96,8 +96,10 @@ def score(input_path, prediction_path, pr_number):
     assert job["run_id"] == observed["run"] and job["head_sha"] == observed["head"]
     assert job["status"] == "completed" and job["started_at"] == observed["jobStart"]
     content_time = review["lastEditedAt"] or review["createdAt"]
-    assert review["createdAt"] <= content_time < job["completed_at"]
-    assert observed["observedAt"] <= predicted["forecastTime"] <= content_time
+    created, registered, completed = map(datetime.fromisoformat, (review["createdAt"], content_time, job["completed_at"]))
+    captured, forecast_at = map(datetime.fromisoformat, (observed["observedAt"], predicted["forecastTime"]))
+    assert created <= registered < completed, "Prediction body is not demonstrably earlier than the outcome."
+    assert captured <= forecast_at <= registered
     actual = timestamp(job["completed_at"])-timestamp(job["started_at"])
     return {"run": observed["run"], "job": observed["job"], "head": observed["head"], "actualSeconds": actual,
             "serverReceipt": {"pullRequest": pr_number, "createdAt": review["createdAt"],
@@ -115,6 +117,10 @@ if __name__ == "__main__":
     parser.add_argument("--input", type=Path)
     parser.add_argument("--prediction", type=Path)
     args = parser.parse_args()
+    if not args.capture_run and args.input is None:
+        parser.error("--input is required for inference and scoring")
+    if args.score_receipt and args.prediction is None:
+        parser.error("--score-receipt requires --prediction")
     if args.capture_run:
         report = capture(args.capture_run)
     elif args.checkpoint:
