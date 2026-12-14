@@ -22,6 +22,8 @@ Mac은 `04fd1ea7ed4816ab577e11db636f0e14b7244f1b`, GB10은 문서만 더한 `2c8
 
 업그레이드 대조에서는 R438 코드로 만든 기존 SQLite 원장의 스냅샷을 보존하고 R439 코드로 원시 이벤트를 감사했다. 이전 형식을 사용한 두 스코프의 리비전은 각각 4로 일치했다. 기존 증거도 읽을 수 있으며, 새 스코프에서만 지점별 정책 근거를 활성화한다.
 
+GB10에서는 ARM64 배포 이미지 `sha256:018721c2b245c8af3c04cd35a56bb8a53b750247ae84c2a952c9096981d48f84`에 제품 커밋 `2c8fb5f380d87b5c09483ab4907ec2bac791638f`의 소스를 읽기 전용으로 연결했다. 네트워크를 격리한 이미지의 비루트 사용자에서 서비스·원장 시험 64건이 통과했다.
+
 ```sh
 PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
   python research/evaluations/rtm_instrument_version_race.py --checkpoint "$rtm_checkpoint" \
