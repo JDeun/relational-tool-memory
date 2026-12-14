@@ -2,7 +2,7 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing, contextmanager
+from contextlib import ExitStack, closing, contextmanager
 from copy import deepcopy
 from functools import partial
 from itertools import product
@@ -130,7 +130,7 @@ def mcp_tool(database, *, entrypoint=__file__):
                    lambda name: fetch("read_setting", {"name": name}), ("batch",))
 
 
-def declaration(name, source, capability, *, hypothesis=False):
+def declaration(name, source, capability, *, hypothesis=False, automatic=False):
     schema, _, _, path = source
     rows = [dict(profile=p, bad=b, override=o, batch=z, kind=capability)
             for p, b, o, z in product(("idle", "work"), range(2), range(2), range(4))]
@@ -142,7 +142,7 @@ def declaration(name, source, capability, *, hypothesis=False):
                                               "layout": "Read the unrelated display theme number for each profile."}},
              "points": [{"payload": row, "context": {}} for row in payloads],
              "relation_projection": {"capability": [*request, "kind"], "input": [*request, "bad"],
-                                     "contexts": [["instrument", "policy"], [*request, "override"]]}}
+                                     "contexts": [["instrument", "*" if automatic else "policy"], [*request, "override"]]}}
     if hypothesis:
         scope["hypothesis_prior"] = {"one-context": 0.1642387523747172, "conjunction": 0.6664069701177641,
                                      "exclusive": 0.16935427750751877}
@@ -150,7 +150,7 @@ def declaration(name, source, capability, *, hypothesis=False):
 
 
 def observe(read, write, name, transport, rows, payloads, *, independent=True, hypothesis=False, raw_binding=False,
-            paired=None):
+            paired=None, automatic=False):
     schema, execute, measure, _ = transport
     measurements = {}
     revision = 0
@@ -219,6 +219,20 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True, h
         evidence_sources.append(receipt["source"])
         used.add(point)
     assert interventions
+    role_observations = 0
+    if automatic and independent:
+        def matching_request(first, second):
+            return all(first[key] == second[key] for key in first if key != "profile")
+
+        for record in interventions:
+            point = record["point"]
+            options = [i for i, row in enumerate(rows) if i not in used and matching_request(rows[point], row)
+                       and sum(values[point] != values[i] for values in measurements.values()) == 1]
+            for i in options:
+                source = f"independent-role-observation-{i}"
+                append_event(f"role-{i}", "observe", source=source, point=i, rejected=execute(payloads[i]))
+                used.add(i)
+                role_observations += 1
     held = sorted(set(range(len(rows))) - used)
     controls = {i: forecast(i, "forecast") for i in held} if independent else {}
     if paired is not None and independent:
@@ -234,7 +248,23 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True, h
     if not independent:
         assert all(row["status"] == "abstained" for row in saved.values())
         return {"duplicateSourceAbstentions": len(held), "revision": revision}, {}
+    if name.startswith("correlated"):
+        assert not role_observations and all(row["status"] == "abstained" for row in saved.values())
+        return {"confoundedAbstentions": len(held), "revision": revision}, {}
     assert all(row["status"] == ("tentative" if hypothesis else "predicted") for row in saved.values()), (name, used, saved)
+    if automatic:
+        assert role_observations and all(row["instrument"] == "policy" for row in saved.values())
+        append_event("withdraw-role-channel", "unmeasure", instrument="layout")
+        values = measurements.pop("layout")
+        assert all(forecast(i)["status"] == "abstained" for i in held)
+        ticket = plan("instrument-plan")
+        assert ticket["instrument"] == "layout"
+        checked = measure("layout")
+        assert values == [checked[row["profile"]] for row in rows]
+        append_event("reacquire-role-channel", "measure", instrument="layout", values=values, plan_sha256=ticket["plan_sha256"])
+        measurements["layout"] = values
+        saved = {i: {**result, "revision": revision} for i, result in saved.items()}
+        assert {i: forecast(i) for i in held} == saved
     certified = 0
     if hypothesis:
         certified = sum(forecast(i)["status"] == "certified" for i in used)
@@ -278,6 +308,10 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True, h
         result["firstHypothesisMs"] = first_read_ms
     if raw_binding:
         result["unapprovedAliasesAbstained"] = aliases
+    if automatic:
+        result["selectedInstrument"] = saved[held[0]]["instrument"]
+        result["roleObservations"] = role_observations
+        result["roleReacquisitionExact"] = True
     bodies = {i: query(i, {key: channel[i] for key, channel in measurements.items()}) for i in held}
     return result, {i: (bodies[i], row) for i, row in expected.items()}
 
@@ -346,7 +380,7 @@ def sustained(client, database, cases, tools, forecasts, candidate, duration):
 
 
 def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, raw_binding=False,
-            capture_release=None, startup_calibration=False):
+            capture_release=None, startup_calibration=False, automatic=False):
     with TemporaryDirectory(prefix="rtm-relation-341-") as tmp:
         root = Path(tmp)
         policy = root / "policy.sqlite3"
@@ -354,10 +388,18 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
             db.execute("CREATE TABLE profile(name TEXT PRIMARY KEY, strict INTEGER, theme INTEGER)")
             db.executemany("INSERT INTO profile VALUES (?, ?, ?)", [("idle", 0, 7), ("work", 1, 7)])
         started = monotonic()
-        with http_tool(policy) as http, mcp_tool(policy) as mcp:
+        with ExitStack() as stack:
+            http, mcp = stack.enter_context(http_tool(policy)), stack.enter_context(mcp_tool(policy))
             tools = {"openapi": http, "mcp": mcp, "same-source": http}
-            cases = {name: declaration(name, source, capability, hypothesis=hypothesis)
-                     for (name, source), capability in zip(tools.items(), (0, 1, 0), strict=True)}
+            if automatic:
+                correlated = root / "correlated.sqlite3"
+                with closing(sqlite3.connect(correlated)) as db, db:
+                    db.execute("CREATE TABLE profile(name TEXT PRIMARY KEY, strict INTEGER, theme INTEGER)")
+                    db.executemany("INSERT INTO profile VALUES (?, ?, ?)", [("idle", 0, 0), ("work", 1, 1)])
+                tools["correlated-http"] = stack.enter_context(http_tool(correlated))
+                tools["correlated-mcp"] = stack.enter_context(mcp_tool(correlated))
+            cases = {name: declaration(name, source, index % 2, hypothesis=hypothesis, automatic=automatic)
+                     for index, (name, source) in enumerate(tools.items())}
             manifest = root / "scopes.json"
             manifest.write_text(json.dumps({"scopes": [case[0] for case in cases.values()]}))
             viewer, executor = secrets.token_hex(32), secrets.token_hex(32)
@@ -407,7 +449,7 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
                 for name, (_, rows, payloads) in cases.items():
                     results[name], forecasts[name] = observe(read, write, name, tools[name], rows, payloads,
                                                             independent=name != "same-source", hypothesis=hypothesis,
-                                                            raw_binding=raw_binding, paired=paired)
+                                                            raw_binding=raw_binding, paired=paired, automatic=automatic)
                 inspect(write, forecasts)
                 traffic = concurrent_reads(write, forecasts) if parallel else None
                 if soak:
@@ -433,7 +475,7 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
                 assert runtime_log.count("Hypothesis decoder calibration: computed") == 1
                 assert runtime_log.count("Hypothesis decoder calibration: restored") == 2
                 assert all(results[name]["firstHypothesisMs"] <= 10_000 for name in ("openapi", "mcp"))
-        return {"run": 355 if startup_calibration else 354 if raw_binding and soak == 900
+        return {"run": 357 if automatic else 355 if startup_calibration else 354 if raw_binding and soak == 900
                 else 353 if paired else 352 if raw_binding else 351 if soak
                 else 350 if parallel else 349 if hypothesis else 341,
                 "scopes": results, "audit": audits,
@@ -456,8 +498,9 @@ if __name__ == "__main__":
         parser.add_argument("--raw-binding", action="store_true")
         parser.add_argument("--capture-release")
         parser.add_argument("--startup-calibration", action="store_true")
+        parser.add_argument("--automatic", action="store_true")
         args = parser.parse_args()
         print(json.dumps(release(args.checkpoint, args.weights, hypothesis=args.hypothesis, parallel=args.parallel,
                                  soak=args.soak, raw_binding=args.raw_binding, capture_release=args.capture_release,
-                                 startup_calibration=args.startup_calibration),
+                                 startup_calibration=args.startup_calibration, automatic=args.automatic),
                          indent=2))
