@@ -116,7 +116,7 @@ def main():
         keys = create_tokens(directory)
         common = ("--checkpoint", args.checkpoint, "--schema-manifest", manifest, "--memory-weights", args.weights,
                   "--chat-model", MODEL, "--chat-digest", DIGEST, "--chat-port", str(port), "--chat-workflow-manifest", registered)
-        with serve(directory, common, database, *keys) as (_, read, write):
+        with serve(directory, common, database, *keys, startup_timeout=120) as (_, read, write):
             read.timeout = 50
             prep = prepare(read, write)
             rows, request, forecast, forecast_query, before = exercise(read, write, schema, database, digest, in_citation, release, arm)
@@ -127,7 +127,7 @@ def main():
             assert Ledger(database).get("sqlite-cap") == before
         offline.clear()
         arm.clear()
-        with serve(directory, common, database, *keys) as (_, read, _):
+        with serve(directory, common, database, *keys, startup_timeout=120) as (_, read, _):
             read.timeout = 50
             assert read.request("POST", f"{API}/sqlite-cap/forecast", forecast_query) == forecast
             assert read.request("POST", ROUTE, request) == (200, rows[0]["result"]["response"])
