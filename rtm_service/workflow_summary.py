@@ -1,0 +1,222 @@
+"""Select workflow fields from an operator contract and check literal citations."""
+
+from datetime import date, time
+from hashlib import sha256
+import json
+import re
+
+from .api import unique_fields
+from .ledger import ServiceError
+from .memory import require, shape
+
+
+IDENTIFIERS = re.compile(r"(?<![A-Za-z0-9_-])[A-Z][A-Z0-9]{1,15}[-_][A-Z0-9][A-Z0-9_-]{0,23}(?![A-Za-z0-9_-])")
+CONTRACT_NAME = re.compile(r"[A-Za-z][A-Za-z0-9 _-]{0,39}")
+DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+CLOCK = re.compile(r"[0-9]{2}:[0-9]{2}")
+CLAUSE_BREAK = re.compile(r"[.!?。！？;；\n]")
+MAX_RECORDS = 6
+MAX_FIELDS = 5
+MAX_SELECTED_FIELDS = 6
+CUES = {
+    "en": r"\b(?P<one>first)|\b(?P<two>second)|\b(?P<three>third)",
+    "es": r"\b(?P<one>primer(?:o|a)?)\b|\b(?P<two>segund[oa])\b|\b(?P<three>tercer(?:o|a)?)\b",
+    "ja": r"(?P<one>最初|一番目)|(?P<two>二番目)|(?P<three>三番目)",
+    "ko": r"(?P<one>첫(?:\s*번째)?)|(?P<two>두\s*번째)|(?P<three>세\s*번째)",
+}
+EN_SUFFIX = re.compile(r"\s+(?:item|record|shipment|stock|count|location)\b", re.IGNORECASE)
+ES_PRECEDING = re.compile(r"(?:\bel|\bla|\bdel|\bal)\s*$", re.IGNORECASE)
+ES_SUFFIX = re.compile(r"\s+(?:lote|registro|env[ií]o|cantidad|ubicaci[oó]n)\b", re.IGNORECASE)
+SLOT = {"one": 0, "two": 1, "three": 2}
+
+PLAN = (
+    "Select just the fields requested for each record in the user's request. Each record has a registered "
+    "record type with available field names and meanings. Output object keys using the supplied records, and arrays "
+    "of their exact field names. Use an empty list for records outside the request. Never include field values."
+)
+CITE = (
+    "For each selected record field, read the user history and first decide whether a current value exists. "
+    "The latest relevant user statement governs that field. A cancellation, withdrawal, unknown replacement or "
+    "pending confirmation removes an earlier value: use state unavailable even when the date or name appeared in "
+    "the original record. A suggested replacement is unavailable until the user confirms it. Different fields of "
+    "the same record are independent. Assistant statements are not evidence. Preserve other confirmed fields. "
+    "Only for state confirmed, provide the latest supporting user turn index and a value copied literally from it. "
+    "For unavailable fields use turn 0 and empty value. A bracketed [record ID] links an ordinal reference. "
+    "Each numbered slot names its record and field. In the output use s for state, t for turn, and v for the value."
+)
+
+
+def annotate(text, language, catalogue):
+    refs = []
+
+    def mark(match):
+        original, position = match[0], SLOT[match.lastgroup]
+        if position >= len(catalogue):
+            return original
+        if language == "en" and not EN_SUFFIX.match(text[match.end():]):
+            return original
+        if language == "es" and not (ES_PRECEDING.search(text[:match.start()]) or ES_SUFFIX.match(text[match.end():])):
+            return original
+        identity = catalogue[position]
+        refs.append(identity)
+        return f"{original} [record {identity}]"
+
+    return re.sub(CUES[language], mark, text, flags=re.IGNORECASE), refs
+
+
+def object_schema(properties):
+    return {"type": "object", "required": list(properties), "properties": properties, "additionalProperties": False}
+
+
+def prompt(instruction, data):
+    return [{"role": "system", "content": instruction}, {"role": "user", "content": json.dumps(data, ensure_ascii=False)}]
+
+
+def document(raw):
+    try:
+        return json.loads(raw, object_pairs_hook=unique_fields)
+    except (ValueError, TypeError, RecursionError):
+        return None
+
+
+def valid_value(value, kind):
+    if not isinstance(value, str) or not value.strip() or len(value) > 160:
+        return False
+    try:
+        if kind == "date" and DATE.fullmatch(value):
+            date.fromisoformat(value)
+            return True
+        if kind == "time" and CLOCK.fullmatch(value):
+            time.fromisoformat(value)
+            return True
+    except ValueError:
+        return False
+    return kind == "text"
+
+
+class WorkflowContract:
+    def __init__(self, raw):
+        require(len(raw) <= 64 * 1024, "Workflow manifest is too large.")
+        config = document(raw)
+        shape(config, ("schema", "types"))
+        require(config["schema"] == "rtm/workflow-summary/1", "Unsupported workflow manifest format.")
+        registered = config["types"]
+        require(isinstance(registered, dict) and 1 <= len(registered) <= 32, "Expected 1 to 32 workflow types.")
+        for kind, fields in registered.items():
+            require(CONTRACT_NAME.fullmatch(kind) and isinstance(fields, dict) and 1 <= len(fields) <= 8,
+                    "Expected a workflow type with 1 to 8 fields.")
+            for field, spec in fields.items():
+                require(CONTRACT_NAME.fullmatch(field), "Invalid workflow field name.")
+                shape(spec, ("format", "description"))
+                require(spec["format"] in ("text", "date", "time"), "Unsupported workflow field format.")
+                desc = spec["description"]
+                require(isinstance(desc, str) and desc.strip() and len(desc.encode("utf-8")) <= 256,
+                        "Expected a workflow field description of up to 256 UTF-8 bytes.")
+        self._types = registered
+        self.digest = sha256(raw).hexdigest()
+
+    @classmethod
+    def load(cls, path):
+        with path.open("rb") as file:
+            return cls(file.read(64 * 1024 + 1))
+
+    def request(self, digest, language, records, messages):
+        if digest != self.digest:
+            raise ServiceError(409, "workflow_contract_changed", "The configured workflow contract hash has changed.")
+        require(isinstance(language, str) and language in CUES, "Unsupported workflow language.")
+        require(isinstance(records, dict) and 1 <= len(records) <= MAX_RECORDS, "Expected 1 to 6 workflow records.")
+        require(all(IDENTIFIERS.fullmatch(identity) and isinstance(kind, str) and kind in self._types
+                    for identity, kind in records.items()), "Unknown workflow type or invalid record identifier.")
+        catalogue = tuple(dict.fromkeys(IDENTIFIERS.findall(messages[0]["content"])))
+        require(records.keys() == set(catalogue), "Initial user message must declare all workflow record identifiers.")
+        definitions = {name: {field: spec["description"] for field, spec in self._types[name].items()}
+                       for name in sorted(set(records.values()))}
+        require(len(json.dumps(definitions, ensure_ascii=False).encode("utf-8")) <= 2500,
+                "Workflow field definitions exceed the prompt limit.")
+        return WorkflowRequest(language, records, messages, catalogue, definitions,
+                               {record: self._types[kind] for record, kind in records.items()})
+
+
+class WorkflowRequest:
+    def __init__(self, language, records, messages, catalogue, definitions, fields):
+        self.records, self.fields = records, fields
+        self.request_text = messages[-1]["content"]
+        self.definitions = definitions
+        self.language, self.catalogue = language, catalogue
+        self.original, self.turns, self.bindings = {}, {}, {}
+        for number, row in enumerate(messages[:-1], start=1):
+            if row["role"] == "user":
+                text = row["content"]
+                annotated, aliases = annotate(text, language, catalogue) if number > 1 else (text, [])
+                self.original[number] = text
+                self.turns[number] = annotated
+                self.bindings[number] = set(IDENTIFIERS.findall(text)) | set(aliases)
+
+    def selection(self):
+        fields = {record: {"type": "array", "maxItems": MAX_FIELDS, "uniqueItems": True,
+                           "items": {"type": "string", "enum": list(self.fields[record])}} for record in self.records}
+        return prompt(PLAN, {"records": self.records, "field_definitions": self.definitions,
+                             "request": self.request_text}), object_schema(fields)
+
+    def accepted_plan(self, raw):
+        values = document(raw)
+        if not isinstance(values, dict) or values.keys() != self.records.keys():
+            return {}
+        plan = {}
+        for record, fields in values.items():
+            if (not isinstance(fields, list) or len(fields) > MAX_FIELDS or any(not isinstance(field, str) for field in fields)
+                    or len(set(fields)) != len(fields) or set(fields) - self.fields[record].keys()):
+                return {}
+            if fields:
+                plan[record] = fields
+        requested = set(IDENTIFIERS.findall(self.request_text))
+        if (requested and plan.keys() != requested) or sum(map(len, plan.values())) > MAX_SELECTED_FIELDS:
+            return {}
+        return plan
+
+    def citation(self, plan):
+        slots = self._slots(plan)
+        item = object_schema({"s": {"type": "string", "enum": ["confirmed", "unavailable"]},
+                              "t": {"type": "integer", "enum": [0, *self.turns]},
+                              "v": {"type": "string", "maxLength": 160}})
+        requested = {slot: {"record": record, "field": field} for slot, (record, field) in slots.items()}
+        return prompt(CITE, {"slots": requested, "request": self.request_text, "user_history": self.turns}), object_schema(dict.fromkeys(slots, item))
+
+    @staticmethod
+    def _slots(plan):
+        return {str(index): key for index, key in enumerate((record, field) for record, fields in plan.items() for field in fields)}
+
+    def _cited_literal(self, record, turn, value):
+        if type(turn) is not int or turn not in self.bindings or record not in self.bindings[turn]:
+            return False
+        text = self.original[turn]
+        if value not in text:
+            return False
+        if len(self.bindings[turn]) == 1:
+            return True
+        # A literal in a separate sentence naming another record cannot ground this field.
+        for match in re.finditer(re.escape(value), text):
+            start = max((mark.end() for mark in CLAUSE_BREAK.finditer(text, 0, match.start())), default=0)
+            next_break = CLAUSE_BREAK.search(text, match.end())
+            clause = text[start:next_break.start() if next_break else len(text)]
+            _, aliases = annotate(clause, self.language, self.catalogue) if turn > 1 else (clause, [])
+            cited = set(IDENTIFIERS.findall(clause)) | set(aliases)
+            if not cited or record in cited:
+                return True
+        return False
+
+    def verified_fields(self, raw, plan):
+        data = document(raw)
+        slots = self._slots(plan)
+        if not isinstance(data, dict) or data.keys() != slots.keys():
+            return None
+        result = {record: {} for record in plan}
+        for slot, (record, field) in slots.items():
+            entry = data[slot]
+            if not isinstance(entry, dict) or entry.keys() != {"s", "t", "v"} or entry["s"] != "confirmed":
+                return None
+            turn, value = entry["t"], entry["v"]
+            if not valid_value(value, self.fields[record][field]["format"]) or not self._cited_literal(record, turn, value):
+                return None
+            result[record][field] = {"value": value, "turn": turn}
+        return result

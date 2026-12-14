@@ -120,27 +120,30 @@ class LocalChat:
             if reply["model"] != self.model or reply["done"] is not True or not await self._is_loaded(client):
                 raise ServiceError(503, "chat_not_ready", "The pinned conversation model is not resident.")
 
-    async def _complete(self, messages, reply_tokens, *, schema=None):
+    async def _draft(self, client, messages, reply_tokens, *, schema=None):
         payload = {
             "model": self.model, "messages": messages, "stream": False, "think": False, "keep_alive": "2m",
             "options": {"seed": 47, "temperature": 0, "num_ctx": CONTEXT_TOKENS, "num_predict": reply_tokens},
         }
         if schema is not None:
             payload["format"] = schema
+        if not await self._is_loaded(client):
+            raise ServiceError(503, "chat_not_ready", "The pinned conversation model is not resident.")
+        answer = await self._request(client, "POST", "/api/chat", json=payload)
+        await self._verify_model(client)
+        message, reason = answer["message"], answer["done_reason"]
+        content, count = message["content"], answer["eval_count"]
+        if (answer["model"] != self.model or answer["done"] is not True or message["role"] != "assistant"
+                or message.get("tool_calls") or reason not in ("stop", "length")
+                or not isinstance(content, str) or not content.strip()
+                or type(count) is not int or not 1 <= count <= reply_tokens):
+            raise ValueError("Invalid response.")
+        content.encode("utf-8")
+        return {"model": self.model, "model_digest": self.digest, "content": content, "finish_reason": reason}
+
+    async def _complete(self, messages, reply_tokens, *, schema=None):
         async with self._inference(45) as client:
-            if not await self._is_loaded(client):
-                raise ServiceError(503, "chat_not_ready", "The pinned conversation model is not resident.")
-            answer = await self._request(client, "POST", "/api/chat", json=payload)
-            await self._verify_model(client)
-            message, reason = answer["message"], answer["done_reason"]
-            content, count = message["content"], answer["eval_count"]
-            if (answer["model"] != self.model or answer["done"] is not True or message["role"] != "assistant"
-                    or message.get("tool_calls") or reason not in ("stop", "length")
-                    or not isinstance(content, str) or not content.strip()
-                    or type(count) is not int or not 1 <= count <= reply_tokens):
-                raise ValueError("Invalid response.")
-            content.encode("utf-8")
-            return {"model": self.model, "model_digest": self.digest, "content": content, "finish_reason": reason}
+            return await self._draft(client, messages, reply_tokens, schema=schema)
 
     async def complete(self, messages):
         return await self._complete(messages, REPLY_TOKENS)
@@ -152,3 +155,18 @@ class LocalChat:
         if answer is None:
             return {"status": "abstained", "content": None, "reason": "unverified_summary"}
         return {**drafted, "status": "completed", "content": answer}
+
+    async def workflow_summary(self, workflow):
+        withheld = {"status": "abstained", "fields": None, "reason": "unverified_workflow_summary"}
+        async with self._inference(45) as client:
+            messages, schema = workflow.selection()
+            selected = await self._draft(client, messages, 128, schema=schema)
+            plan = workflow.accepted_plan(selected["content"]) if selected["finish_reason"] == "stop" else {}
+            if not plan:
+                return withheld
+            messages, schema = workflow.citation(plan)
+            cited = await self._draft(client, messages, 224, schema=schema)
+        fields = workflow.verified_fields(cited["content"], plan) if cited["finish_reason"] == "stop" else None
+        if fields is None:
+            return withheld
+        return {"status": "completed", "fields": fields, "model": self.model, "model_digest": self.digest}

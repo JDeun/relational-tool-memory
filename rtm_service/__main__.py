@@ -92,6 +92,7 @@ def main():
     serve.add_argument("--chat-model")
     serve.add_argument("--chat-digest")
     serve.add_argument("--chat-port", type=int, default=11434)
+    serve.add_argument("--chat-workflow-manifest", type=Path)
     serve.add_argument("--shadow-config", type=Path)
     backup = commands.add_parser("backup")
     backup.add_argument("--db", type=Path, required=True)
@@ -151,7 +152,7 @@ def main():
         parser.error("shadow capture requires the durable schema service")
     if args.minimum_scope_revisions and not all(schema):
         parser.error("minimum scope revisions require the durable schema service")
-    chat_backend = None
+    chat_backend = workflow_contract = None
     if args.chat_model is not None or args.chat_digest is not None:
         if not args.schema_manifest or not args.chat_model or not args.chat_digest:
             parser.error("chat requires schema mode and both --chat-model and --chat-digest")
@@ -161,6 +162,15 @@ def main():
             chat_backend = LocalChat(args.chat_model, args.chat_digest, args.chat_port)
         except ValueError as exc:
             parser.error(str(exc))
+    if args.chat_workflow_manifest:
+        if chat_backend is None:
+            parser.error("the workflow manifest requires configured local chat")
+        from .workflow_summary import WorkflowContract
+
+        try:
+            workflow_contract = WorkflowContract.load(args.chat_workflow_manifest)
+        except (OSError, ValueError, ServiceError) as exc:
+            parser.error(f"invalid chat workflow manifest: {exc}")
 
     import uvicorn
 
@@ -180,7 +190,7 @@ def main():
             if journal is None:
                 journal = open_schema_journal(args.db, cases, None)
             app = schema_app(cases, token, journal=journal, executor_token=executor,
-                             chat_backend=chat_backend, shadow=shadow, shadow_tokens=roles)
+                             chat_backend=chat_backend, workflow_contract=workflow_contract, shadow=shadow, shadow_tokens=roles)
         except ValueError as exc:
             parser.error(str(exc))
     else:
