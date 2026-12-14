@@ -1,18 +1,24 @@
 """Evaluate complete multilingual drafts over product HTTP and actual providers."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from hashlib import sha256
 import json
+from math import ceil
 from pathlib import Path
 import secrets
 from statistics import median
 import sys
 from tempfile import TemporaryDirectory
+from threading import Event
 from time import monotonic
 
+from rtm_grounded_conversations import backend_relay
 from rtm_multilingual_execution_status import DEFAULT_DIGEST, DEFAULT_MODEL
 from rtm_policy_bound_learning import Arm
 from rtm_schema_release import serve
+from rtm_service.ledger import Ledger
 from rtm_service.versioned_execution import execute_versioned
 from rtm_workflow_payload_transports import FIELDS, TOKENS, mcp, openapi, request_payload
 
@@ -224,8 +230,89 @@ def replay_previews(writer, arms, raw, expected_contract):
             "staleSchemaRejected": True, "approvedCustomerCases": 0, "previews": replays, "policyChanges": switches}
 
 
-def run(checkpoint, weights, model, digest, replay=None):
-    with TemporaryDirectory(prefix="rtm-workflow-pinned-payload-") as folder, openapi() as http, mcp() as stdio:
+def isolation_trial(writer, arms, contract_digest, database, offline, hold, entered, release):
+    draft_requests = {}
+    for language, label, _, records, messages, _ in cases():
+        if label in ("archive_reject", "mcp_accept"):
+            draft_requests[language, label] = {"language": language, "records": records, "messages": messages,
+                                               "contract_sha256": contract_digest}
+    before_count = count(arms)
+    ledger = Ledger(database)
+    before_ledger = {name: ledger.get(name) for name in arms}
+    operations, saved, busy, outages = [], {}, [], []
+    for name, label in (("openapi", "archive_reject"), ("mcp", "mcp_accept")):
+        code, draft = writer.request("POST", ROUTE, draft_requests["en", label])
+        assert code == 200 and draft["status"] == "bound" and draft["scope"] == name, draft
+        saved[name] = draft["forecast"]
+    assert count(arms) == before_count
+
+    def preview_all(phase, variant):
+        for name, query in saved.items():
+            arm = arms[name]
+            identity = sha256(f"{phase}/{variant}/{name}".encode()).hexdigest()
+            started = monotonic()
+            answer = arm.preview(writer, query, identity)
+            elapsed = monotonic() - started
+            expected = int(name == "openapi")
+            assert answer["status"] == "completed" and answer["outcome"] == expected, answer
+            assert int(answer["forecast"]["probability"] >= .5) == expected, answer
+            operations.append({"phase": phase, "variant": variant, "scope": name, "seconds": elapsed,
+                               "outcome": expected, "probability": answer["forecast"]["probability"]})
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for language in LANGUAGES:
+            entered.clear()
+            release.clear()
+            hold.set()
+            delayed = pool.submit(writer.request, "POST", ROUTE, draft_requests[language, "archive_reject"])
+            try:
+                assert entered.wait(10), "The chat relay did not receive the gated request."
+                others = [pool.submit(writer.request, "POST", ROUTE, draft_requests[language, "mcp_accept"])
+                          for _ in range(3)]
+                for future in others:
+                    code, rejected = future.result(timeout=5)
+                    assert (code, rejected["error"]) == (503, "chat_busy") and "forecast" not in rejected, rejected
+                    busy.append({"language": language, "status": code, "error": rejected["error"]})
+                preview_all("busy", language)
+            finally:
+                hold.clear()
+                release.set()
+            code, response = delayed.result(timeout=30)
+            assert code == 200 and response["forecast"] == saved["openapi"], response
+
+    offline.set()
+    for language in LANGUAGES:
+        code, denied = writer.request("POST", ROUTE, draft_requests[language, "mcp_accept"])
+        assert (code, denied["error"]) == (503, "chat_unavailable") and "forecast" not in denied, denied
+        outages.append({"language": language, "status": code, "error": denied["error"]})
+    preview_all("offline", "all")
+    offline.clear()
+    recovered = []
+    for language in LANGUAGES:
+        code, result = writer.request("POST", ROUTE, draft_requests[language, "mcp_accept"])
+        assert code == 200 and result["forecast"] == saved["mcp"], result
+        recovered.append(language)
+    assert count(arms) == {name: initial + 5 for name, initial in before_count.items()}
+    assert {name: ledger.get(name) for name in arms} == before_ledger
+    durations = sorted(row["seconds"] for row in operations if row["phase"] == "busy")
+    p95 = durations[ceil(.95*len(durations))-1]
+    return {"run": 435, "accepted": p95 <= .5, "busyDenials": busy, "outageDenials": outages,
+            "recoveredLanguages": recovered, "providerOperations": operations, "p95BusyProviderSeconds": p95,
+            "journalsUnchanged": True, "providerCallsFromChat": 0, "approvedCustomerCases": 0}
+
+
+def run(checkpoint, weights, model, digest, replay=None, *, isolation=False):
+    hold, entered, release = Event(), Event(), Event()
+
+    def gate(body):
+        if body.get("messages") and hold.is_set():
+            entered.set()
+            assert release.wait(20), "The test did not release the gated request."
+        return body
+
+    relay = backend_relay(transform=gate) if isolation else nullcontext((None, None))
+    with (TemporaryDirectory(prefix="rtm-workflow-pinned-payload-") as folder, openapi() as http, mcp() as stdio,
+          relay as (port, offline)):
         root = Path(folder)
         arms = {name: PayloadArm(name, *tool) for name, tool in (("openapi", http), ("mcp", stdio))}
         scopes, contract = root / "scopes.json", root / "workflow.json"
@@ -236,9 +323,12 @@ def run(checkpoint, weights, model, digest, replay=None):
         (root / "viewer").write_text(view_token)
         (root / "executor").write_text(write_token)
         chat = ("--chat-workflow-manifest", contract, "--chat-model", model, "--chat-digest", digest) if replay is None else ()
+        if isolation:
+            chat = (*chat, "--chat-port", str(port))
         options = ("--checkpoint", checkpoint, "--memory-weights", weights, "--schema-manifest", scopes, *chat,
                    *(part for name in arms for part in ("--versioned-execution-scope", name)))
-        with serve(root, options, root / "workflow.sqlite3", view_token, write_token, startup_timeout=180) as (_, reader, writer):
+        database = root / "workflow.sqlite3"
+        with serve(root, options, database, view_token, write_token, startup_timeout=180) as (_, reader, writer):
             writer.timeout = 90
             if replay is None:
                 assert writer.request("POST", "/v2/chat/warmup") == (200, {"ready": True})
@@ -251,6 +341,8 @@ def run(checkpoint, weights, model, digest, replay=None):
             if replay is not None:
                 return replay_previews(writer, arms, replay.read_bytes(), contract_digest)
             check_chat_fences(reader, writer, contract_digest)
+            if isolation:
+                return isolation_trial(writer, arms, contract_digest, database, offline, hold, entered, release)
             rows = assess(writer, arms, contract_digest)
     return {"run": 431, "accepted": all(row["correct"] for row in rows), "chatModel": model, "chatDigest": digest,
             "total": len(rows), "correct": sum(row["correct"] for row in rows),
@@ -267,6 +359,8 @@ if __name__ == "__main__":
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--digest", default=DEFAULT_DIGEST)
-    parser.add_argument("--replay", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--replay", type=Path)
+    mode.add_argument("--isolation", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(run(args.checkpoint, args.weights, args.model, args.digest, args.replay), indent=2))
+    print(json.dumps(run(args.checkpoint, args.weights, args.model, args.digest, args.replay, isolation=args.isolation), indent=2))

@@ -39,3 +39,7 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
   python research/evaluations/rtm_workflow_payload_release.py --checkpoint "$rtm_checkpoint" \
   --weights research/models/rtm-persistent-sparse.safetensors --replay research/results/rtm-autoresearch-431.json
 ```
+
+## R435 대화 포화와 백엔드 장애 격리 사전 등록
+
+실제 Gemma에 연결한 로컬 중계기에서 대화 요청 하나를 잠시 대기시킨다. 네 언어를 한 번씩 사용하며, 대기 중 들어오는 추가 요청 세 건은 각각 `chat_busy`를 반환해야 한다. 동시에 기존에 확인한 중첩 요청으로 두 공급자의 조건부 도구 동작을 실행한다. 8건의 지연 p95는 0.5초 이내여야 하고, 예측과 실제 결과가 모두 일치해야 한다. 중계기가 강제로 실패할 때는 새 초안 네 건을 내지 않고, 별도 승인한 두 도구 동작은 계속 수행해야 한다. 중계기를 복구한 뒤 같은 대화 초안을 재생한다. 원장 리비전, 공급자 횟수와 정상 결과를 비교해 실패한 대화가 동작이나 근거 기록을 남기지 않았는지 판정한다. 이 시험은 단일 노드의 통제 상황이다.
