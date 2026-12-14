@@ -10,10 +10,12 @@ from threading import RLock
 from rtm_service.ledger import ServiceError, canonical
 from rtm_service.memory import identifier, require, shape, text
 
+from .schema_temporal import TemporalWorkflow, initial
 
 EVENTS = {"observe": ("point", "rejected"), "probe": ("point", "rejected", "plan_sha256"),
           "correct": ("target", "rejected"), "retract": ("target",),
-          "measure": ("instrument", "values", "plan_sha256"), "unmeasure": ("instrument",)}
+          "measure": ("instrument", "values", "plan_sha256"), "unmeasure": ("instrument",),
+          "temporal_result": ("point", "rejected", "plan_sha256"), "temporal_reset": ()}
 
 
 def validate_event(event):
@@ -32,9 +34,9 @@ def validate_event(event):
         require(type(event["rejected"]) is int and event["rejected"] in (0, 1), "Expected an observed binary outcome.")
     if "instrument" in event:
         identifier(event["instrument"])
-    if event["type"] == "measure":
+    if event["type"] in ("measure", "temporal_result"):
         require(isinstance(event["plan_sha256"], str) and re.fullmatch("[a-f0-9]{64}", event["plan_sha256"]),
-                "Expected a SHA-256 measurement plan identifier.")
+                "Expected a SHA-256 plan identifier.")
     return event
 
 
@@ -43,6 +45,18 @@ def planned(name, state, revision, check):
         return None
     plan = {"anchor": check.anchor, "point": check.point, "schema_sha256": state["schema_sha256"]}
     binding = canonical([name, revision, state["grid_sha256"], state["weights_sha256"], plan])
+    return {**plan, "plan_sha256": sha256(binding.encode()).hexdigest()}
+
+
+def temporal_plan(workflow, revision):
+    step = workflow.plan()
+    if step is None:
+        return None
+    memory = workflow.memory
+    epoch = workflow.state["epoch"]
+    plan = {**step, "schema_sha256": memory.schema_digest, "epoch": epoch}
+    binding = canonical(["rtm/temporal-step/1", memory.scope, memory.grid_digest, memory.reader.weights_digest,
+                         revision, plan])
     return {**plan, "plan_sha256": sha256(binding.encode()).hexdigest()}
 
 
@@ -58,6 +72,8 @@ class SchemaJournal:
             if memory.scope != name:
                 raise ValueError("Durable scope must match the registered memory name.")
             snapshots[name] = memory.snapshot()
+            if memory.temporal_probes is not None:
+                snapshots[name]["temporal"] = initial()
         if create:
             self.ledger.create_snapshots(snapshots)
         elif any(self.ledger.initial(name) != snapshot for name, snapshot in snapshots.items()):
@@ -71,28 +87,50 @@ class SchemaJournal:
         for memory in self.templates.values():
             memory.prewarm()
 
-    def model_at(self, name):
+    def _view(self, name):
         revision, state = self.ledger.get(name)
         with self._lock:
             cached = self._cache.get(name)
             if cached is not None and cached[0] == revision:
-                return revision, cached[1]
+                return cached
             memory = self.templates[name].replay(state)
+            temporal = TemporalWorkflow(state["temporal"], memory) if "temporal" in state else None
+            view = (revision, memory, temporal)
             if cached is None or cached[0] < revision:
-                self._cache[name] = revision, memory
-            return revision, memory
+                self._cache[name] = view
+            return view
+
+    def model_at(self, name):
+        revision, memory, _ = self._view(name)
+        return revision, memory
 
     def forecast(self, name, point, instruments=None):
-        revision, memory = self.model_at(name)
+        revision, memory, temporal = self._view(name)
+        if temporal is not None and not temporal.active():
+            return revision, None
         _, probability = memory.forecast_measurement(point, instruments)
         return revision, probability
 
     def plan(self, name):
-        revision, memory = self.model_at(name)
+        revision, memory, temporal = self._view(name)
+        if temporal is not None and not temporal.active():
+            return {"revision": revision, "plan": None}
         return {"revision": revision, "plan": planned(name, memory.snapshot(), revision, memory.plan())}
 
+    def temporal_plan(self, name):
+        revision, _, temporal = self._view(name)
+        if temporal is None:
+            raise ServiceError(404, "temporal_unavailable", "This scope has no temporal workflow.")
+        phase = temporal.state["phase"]
+        if phase == "active" and not temporal.active():
+            phase = "invalidated"
+        return {"revision": revision, "epoch": temporal.state["epoch"], "phase": phase,
+                "plan": temporal_plan(temporal, revision)}
+
     def measurement_plan(self, name):
-        revision, memory = self.model_at(name)
+        revision, memory, temporal = self._view(name)
+        if temporal is not None and not temporal.active():
+            return {"revision": revision, "plan": None}
         candidates = memory.measurement_candidates()
         plan = None
         if candidates:
@@ -124,9 +162,26 @@ class SchemaJournal:
         name = state["scope"]
         memory = self.templates[name].replay(state)
         kind = event["type"]
+        temporal = TemporalWorkflow(state["temporal"], memory) if "temporal" in state else None
+        if kind in ("temporal_result", "temporal_reset") and temporal is None:
+            raise ServiceError(404, "temporal_unavailable", "This scope has no temporal workflow.")
+        if kind in ("probe", "measure", "unmeasure") and temporal is not None and not temporal.active():
+            raise ServiceError(409, "temporal_step_required", "Resolve the current temporal step before updating this scope.")
         try:
             if kind == "observe":
-                memory.observe(event["event_id"], event["point"], event["rejected"])
+                if event["point"] >= memory.point_count:
+                    raise ValueError("Unknown point.")
+                if temporal is None:
+                    memory.observe(event["event_id"], event["point"], event["rejected"])
+                else:
+                    temporal.observe(event["event_id"], event["point"], event["rejected"])
+            elif kind == "temporal_result":
+                plan = temporal_plan(temporal, revision)
+                if plan is None or plan["point"] != event["point"] or plan["plan_sha256"] != event["plan_sha256"]:
+                    raise ServiceError(409, "stale_temporal_plan", "This result does not match the current temporal step.")
+                temporal.result(event["event_id"], plan, event["rejected"])
+            elif kind == "temporal_reset":
+                temporal.reset()
             elif kind == "probe":
                 check = memory.plan()
                 plan = planned(name, state, revision, check)
@@ -134,16 +189,27 @@ class SchemaJournal:
                     raise ServiceError(409, "stale_probe", "The intervention is not the approved plan at this revision.")
                 memory.record(event["event_id"], check, event["rejected"])
             elif kind == "correct":
-                memory.correct(event["target"], event["rejected"])
+                if temporal is None:
+                    memory.correct(event["target"], event["rejected"])
+                else:
+                    temporal.amend(event["target"], event["rejected"])
             elif kind == "measure":
                 memory.measure(event["instrument"], event["values"])
             elif kind == "unmeasure":
                 memory.unmeasure(event["instrument"])
-            else:
+            elif temporal is None:
                 memory.retract(event["target"])
+            else:
+                temporal.amend(event["target"])
         except (KeyError, ValueError) as exc:
             raise ServiceError(422, "invalid_evidence", "The execution evidence cannot be applied.") from exc
         state.update(memory.snapshot())
 
     def audit(self):
-        return self.ledger.audit(self._apply, initialize=lambda state: self.templates[state["scope"]].replay(state).snapshot())
+        def initialize(state):
+            snapshot = self.templates[state["scope"]].replay(state).snapshot()
+            if "temporal_probe_points" in snapshot:
+                snapshot["temporal"] = initial()
+            return snapshot
+
+        return self.ledger.audit(self._apply, initialize=initialize)

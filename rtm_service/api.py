@@ -41,7 +41,8 @@ class Access:
             scheme, _, value = credentials[0].partition(b" ") if len(credentials) == 1 else (b"", b"", b"")
             expected = self.token
             if self.executor_token is not None and (
-                scope["path"].endswith(("/probe", "/instrument-plan", "/events")) or scope["path"] == "/v2/chat/warmup"
+                scope["path"].endswith(("/probe", "/instrument-plan", "/temporal-plan", "/events"))
+                or scope["path"] == "/v2/chat/warmup"
             ):
                 expected = self.executor_token
             if scheme.lower() != b"bearer" or not compare_digest(expected, value):

@@ -27,7 +27,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
     for entry in scopes:
         require(isinstance(entry, dict), "Expected a scope declaration.")
         fields = ("name", "schema", "points", "compound")
-        optional = tuple(key for key in ("instrumentation", "categorical") if key in entry)
+        optional = tuple(key for key in ("instrumentation", "categorical", "temporal_probe_points") if key in entry)
         shape(entry, (*fields, *optional))
         name = identifier(entry["name"])
         require(name not in prepared, "Scope names must be unique.")
@@ -43,8 +43,11 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
             require(isinstance(point["context"], dict), "Expected a context object.")
             points.append(schema.measure(point["payload"], context=point["context"]))
         instruments = instrument_catalog(entry["instrumentation"]) if "instrumentation" in entry else None
-        prepared[name] = schema, points, entry["compound"], instruments
+        temporal = entry.get("temporal_probe_points")
+        if "temporal_probe_points" in entry:
+            require(isinstance(temporal, list), "Expected a temporal refinement point list.")
+        prepared[name] = schema, points, entry["compound"], instruments, temporal
     reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False)
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,
-                                   instrumentation=instruments))
-            for name, (schema, points, compound, instruments) in prepared.items()}
+                                   instrumentation=instruments, temporal_probes=temporal))
+            for name, (schema, points, compound, instruments, temporal) in prepared.items()}
