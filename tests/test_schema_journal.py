@@ -40,41 +40,6 @@ class FakeReader(nn.Module):
 
 
 class LearnedRelationProvenance(TestCase):
-    def test_role_selection_abstains_on_confounded_and_competing_instruments(self):
-        first, second = ("instrument", "one"), ("instrument", "two")
-        zero = ({}, {first: 0, second: 0}, 0, "observation", "trusted-a")
-        orthogonal = ({}, {first: 1, second: 0}, 1, "intervention", "trusted-b")
-        coupled = ({}, {first: 1, second: 1}, 1, "intervention", "trusted-b")
-        competitor = ({}, {first: 0, second: 1}, 1, "intervention", "trusted-c")
-        candidates = {first, second}
-        self.assertEqual(select_relation_instrument([zero, orthogonal], candidates), first)
-        self.assertIsNone(select_relation_instrument([zero, coupled], candidates))
-        self.assertIsNone(select_relation_instrument([zero, orthogonal, competitor], candidates))
-        self.assertIsNone(select_relation_instrument([zero, orthogonal], candidates | {("instrument", "unmeasured")}))
-
-    def test_dynamic_projection_checks_other_channels_after_first_resolution(self):
-        schema = ToolSchema({"type": "object"})
-        raw = [{"profile": profile, "kind": 0, "bad": 1, "override": 0} for profile in ("idle", "work")]
-        points = [schema.measure(payload, context={}) for payload in raw]
-        projection = RelationProjection.load({"capability": ["value", "request", "kind"],
-                                              "input": ["value", "request", "bad"],
-                                              "contexts": [["instrument", "*"], ["value", "request", "override"]]})
-        memory = SchemaRTM(FakeReader(), schema.digest, points,
-                           instrumentation={"purpose": "check", "channels": {"one": "limit", "two": "theme"}},
-                           relation_projection=projection,
-                           hypothesis_prior={"one-context": .25, "conjunction": .50, "exclusive": .25},
-                           request_identities=[request_identity(payload, {}) for payload in raw])
-        memory.observe("first", 0, 0)
-        memory.observe("second", 1, 1)
-        memory.measure("one", [0, 1])
-        self.assertTrue(memory.has_hypotheses())
-        self.assertEqual(memory.measurement_candidates(), (("two", "theme"),))
-        memory.measure("two", [7, 7])
-        self.assertEqual(memory.measurement_candidates(), ())
-        restored = memory.replay(memory.snapshot())
-        restored.unmeasure("two")
-        self.assertEqual(restored.measurement_candidates(), (("two", "theme"),))
-
     def test_raw_request_aliases_are_separate_approved_points(self):
         schema = ToolSchema({"type": "object"})
         left = {"profile": "work", "kind": 0, "bad": 1, "override": 0}
@@ -146,6 +111,42 @@ class LearnedRelationProvenance(TestCase):
         self.assertTrue(supported_relation(rows, high))
         self.assertFalse(supported_relation(rows, (*high[:5], 1, high[-1])))
 
+
+class LearnedInstrumentSelection(TestCase):
+    def test_role_selection_abstains_on_confounded_and_competing_instruments(self):
+        first, second = ("instrument", "one"), ("instrument", "two")
+        zero = ({}, {first: 0, second: 0}, 0, "observation", "trusted-a")
+        orthogonal = ({}, {first: 1, second: 0}, 1, "intervention", "trusted-b")
+        coupled = ({}, {first: 1, second: 1}, 1, "intervention", "trusted-b")
+        competitor = ({}, {first: 0, second: 1}, 1, "intervention", "trusted-c")
+        candidates = {first, second}
+        self.assertEqual(select_relation_instrument([zero, orthogonal], candidates), first)
+        self.assertIsNone(select_relation_instrument([zero, coupled], candidates))
+        self.assertIsNone(select_relation_instrument([zero, orthogonal, competitor], candidates))
+        self.assertIsNone(select_relation_instrument([zero, orthogonal], candidates | {("instrument", "unmeasured")}))
+
+    def test_dynamic_projection_checks_other_channels_after_first_resolution(self):
+        schema = ToolSchema({"type": "object"})
+        raw = [{"profile": profile, "kind": 0, "bad": 1, "override": 0} for profile in ("idle", "work")]
+        points = [schema.measure(payload, context={}) for payload in raw]
+        projection = RelationProjection.load({"capability": ["value", "request", "kind"],
+                                              "input": ["value", "request", "bad"],
+                                              "contexts": [["instrument", "*"], ["value", "request", "override"]]})
+        memory = SchemaRTM(FakeReader(), schema.digest, points,
+                           instrumentation={"purpose": "check", "channels": {"one": "limit", "two": "theme"}},
+                           relation_projection=projection,
+                           hypothesis_prior={"one-context": .25, "conjunction": .50, "exclusive": .25},
+                           request_identities=[request_identity(payload, {}) for payload in raw])
+        memory.observe("first", 0, 0)
+        memory.observe("second", 1, 1)
+        memory.measure("one", [0, 1])
+        self.assertTrue(memory.has_hypotheses())
+        self.assertEqual(memory.measurement_candidates(), (("two", "theme"),))
+        memory.measure("two", [7, 7])
+        self.assertEqual(memory.measurement_candidates(), ())
+        restored = memory.replay(memory.snapshot())
+        restored.unmeasure("two")
+        self.assertEqual(restored.measurement_candidates(), (("two", "theme"),))
 
 class DecimalInstrumentRecovery(TestCase):
     def test_only_unit_matched_instrument_can_resolve_contradictory_decimal_rows(self):
