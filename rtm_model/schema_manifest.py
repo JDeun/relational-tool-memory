@@ -27,15 +27,13 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
     for entry in scopes:
         require(isinstance(entry, dict), "Expected a scope declaration.")
         fields = ("name", "schema", "points", "compound")
-        optional = tuple(key for key in ("instrumentation", "categorical", "probe_policy") if key in entry)
+        optional = tuple(key for key in ("instrumentation", "categorical") if key in entry)
         shape(entry, (*fields, *optional))
         name = identifier(entry["name"])
         require(name not in prepared, "Scope names must be unique.")
         require(type(entry["compound"]) is bool, "Expected a Boolean compound setting.")
         categorical = entry.get("categorical", False)
         require(type(categorical) is bool, "Expected a Boolean categorical setting.")
-        policy = entry.get("probe_policy", "hypotheses")
-        require(policy in ("hypotheses", "coverage"), "Unknown intervention policy.")
         schema = ToolSchema(entry["schema"], categorical=categorical)
         require(isinstance(entry["points"], list) and 1 <= len(entry["points"]) <= 128,
                 "Expected between one and 128 approved points per scope.")
@@ -45,8 +43,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
             require(isinstance(point["context"], dict), "Expected a context object.")
             points.append(schema.measure(point["payload"], context=point["context"]))
         instruments = instrument_catalog(entry["instrumentation"]) if "instrumentation" in entry else None
-        prepared[name] = schema, points, entry["compound"], instruments, policy
+        prepared[name] = schema, points, entry["compound"], instruments
     reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False)
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,
-                                   instrumentation=instruments, prefer_coverage=policy == "coverage"))
-            for name, (schema, points, compound, instruments, policy) in prepared.items()}
+                                   instrumentation=instruments))
+            for name, (schema, points, compound, instruments) in prepared.items()}

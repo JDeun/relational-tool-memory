@@ -85,14 +85,3 @@ class SchemaDiscoveryContract(unittest.TestCase):
         memory.observe("initial", Evidence(0, 0))
         check = memory.plan()
         self.assertEqual((check.anchor, check.point), (0, 1))
-
-    def test_probe_policy_is_part_of_the_snapshot_identity(self):
-        ordinary = SchemaRTM(Reader(), "digest-a", POINTS)
-        coverage = SchemaRTM(Reader(), "digest-a", POINTS, prefer_coverage=True)
-        for memory in (ordinary, coverage):
-            memory.observe("initial", 0, 0)
-        self.assertNotIn("probe_policy", ordinary.snapshot())
-        self.assertEqual(coverage.snapshot()["probe_policy"], "coverage")
-        with self.assertRaises(ValueError):
-            ordinary.restore(coverage.snapshot())
-        self.assertEqual(coverage.replay(coverage.snapshot()).snapshot(), coverage.snapshot())

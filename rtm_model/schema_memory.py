@@ -12,14 +12,12 @@ from .discovery import Discovery, Evidence
 
 
 class SchemaRTM(nn.Module):
-    def __init__(self, reader, schema_digest, points, *, compound=False, scope=None, instrumentation=None,
-                 prefer_coverage=False):
+    def __init__(self, reader, schema_digest, points, *, compound=False, scope=None, instrumentation=None):
         super().__init__()
         self.reader = reader
         self.scope = reader.scope if scope is None else scope
         self.schema_digest = schema_digest
         self.compound = compound
-        self.prefer_coverage = prefer_coverage
         self.instrumentation = instrumentation
         self._catalog_digest = (sha256(json.dumps(instrumentation, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
                                 if instrumentation is not None else None)
@@ -29,7 +27,7 @@ class SchemaRTM(nn.Module):
         self._point_indices = self._indices(self._measurements)
         self.grid_digest = sha256(json.dumps(self._point_keys,
                                              separators=(",", ":")).encode()).hexdigest()
-        self._discovery = Discovery(self._points, compound=self.compound, prefer_coverage=self.prefer_coverage)
+        self._discovery = Discovery(self._points, compound=self.compound)
         self._lock = RLock()
         self._decoder_scores = None
         self.register_buffer("agreements", torch.full((len(self._points),), -1, dtype=torch.int8), persistent=False)
@@ -50,7 +48,7 @@ class SchemaRTM(nn.Module):
         fields = {name: ("instrument", name) for name in channels}
         grid = [{**point, **{field: channels[name][i] for name, field in fields.items()}}
                 for i, point in enumerate(self._points)]
-        restored = Discovery(grid, compound=self.compound, read_only=fields.values(), prefer_coverage=self.prefer_coverage)
+        restored = Discovery(grid, compound=self.compound, read_only=fields.values())
         seen = set()
         for identity, record in evidence:
             if identity in seen:
@@ -133,16 +131,13 @@ class SchemaRTM(nn.Module):
                     "evidence": [[key, asdict(record)] for key, record in self._discovery.evidence]}
             if self.instrumentation is not None:
                 state.update(instrument_catalog_sha256=self._catalog_digest, measured=self._measurements.copy())
-            if self.prefer_coverage:
-                state["probe_policy"] = "coverage"
             return state
 
     def restore(self, snapshot):
         binding = self.snapshot()
         fields = ("schema", "scope", "schema_sha256", "grid_sha256", "weights_sha256", "compound")
         if (any(snapshot[key] != binding[key] for key in fields)
-                or snapshot.get("instrument_catalog_sha256") != self._catalog_digest
-                or snapshot.get("probe_policy") != binding.get("probe_policy")):
+                or snapshot.get("instrument_catalog_sha256") != self._catalog_digest):
             raise ValueError("Snapshot schema, evidence grid, scope and model weights must match.")
         channels = {name: self._validate_channel(name, values) for name, values in snapshot.get("measured", {}).items()}
         evidence = [(identity, Evidence(**value)) for identity, value in snapshot["evidence"]]
@@ -155,7 +150,7 @@ class SchemaRTM(nn.Module):
 
     def replay(self, snapshot):
         memory = SchemaRTM(self.reader, self.schema_digest, self._points, compound=self.compound, scope=self.scope,
-                           instrumentation=self.instrumentation, prefer_coverage=self.prefer_coverage)
+                           instrumentation=self.instrumentation)
         memory.restore(snapshot)
         return memory
 

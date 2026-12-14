@@ -1,7 +1,6 @@
 """Induce scoped comparisons and verify them with approved tool experiments."""
 
 from dataclasses import dataclass
-from functools import reduce
 from itertools import combinations
 from operator import and_, eq, lt, or_, xor
 
@@ -27,10 +26,6 @@ def coordinate(field):
 def single_change(fields, row, other, read_only):
     changed = {field for field, left, right in zip(fields, row, other, strict=True) if left != right}
     return not changed & read_only and len({coordinate(field) for field in changed}) == 1
-
-
-def ambiguities(masks, pending):
-    return ((reduce(or_, masks) ^ reduce(and_, masks)) & pending).bit_count()
 
 
 def measurements(value, path=()):
@@ -89,7 +84,7 @@ class Evidence:
 class Discovery:
     """One finite, authorized experiment grid. The supported grammar is numeric comparison."""
 
-    def __init__(self, points, *, relational=True, compound=False, read_only=(), prefer_coverage=False):
+    def __init__(self, points, *, relational=True, compound=False, read_only=()):
         points = tuple(dict(point) for point in points)
         if not 1 <= len(points) <= 128:
             raise ValueError("Expected at most 128 approved points.")
@@ -102,7 +97,6 @@ class Discovery:
                                  if single_change(fields, row, other, read_only))
                            for row in self._rows)
         self._grid_mask = (1 << len(points)) - 1
-        self._prefer_coverage = prefer_coverage
         self._hypotheses = {0: [None], self._grid_mask: [None]}
         constants = {key: sorted({point[key] for point in points}) for key in fields}
         for left in fields:
@@ -184,23 +178,17 @@ class Discovery:
     def plan(self):
         survivors = self.survivors()
         seen = {event.point for event in self._events.values()}
-        pending = self._grid_mask ^ sum(1 << point for point in seen)
         options = []
         for anchor in sorted(seen):
             for point in self._near[anchor]:
                 if point in seen:
                     continue
-                rejects = [mask for mask in survivors if mask & (1 << point)]
-                if not 0 < len(rejects) < len(survivors):
-                    continue
-                penalty = 0
-                if self._prefer_coverage:
-                    accepts = [mask for mask in survivors if not mask & (1 << point)]
-                    penalty = len(rejects) * ambiguities(rejects, pending) + len(accepts) * ambiguities(accepts, pending)
-                options.append((penalty, max(len(rejects), len(survivors) - len(rejects)), point, anchor))
+                ones = sum(bool(mask & (1 << point)) for mask in survivors)
+                if 0 < ones < len(survivors):
+                    options.append((max(ones, len(survivors) - ones), point, anchor))
         if not options:
             return None
-        _, _, point, anchor = min(options)
+        _, point, anchor = min(options)
         return Check(self.revision, anchor, point, self._epoch)
 
     def record(self, identity, check, rejected):
