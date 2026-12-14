@@ -73,3 +73,28 @@ def holdout():
             expected = (a, "" if ambiguous else old, b, other)
             forbidden = (old, new) if ambiguous else (new,)
             yield lang, ambiguous, (f"{lang}-rollback-{index+1}", {"messages": messages}, expected, forbidden), plan, {a: kind, b: kind}
+
+
+def extended_holdout():
+    yield from holdout()
+    scenarios = {
+        "en": ("{a} was due on 2036-09-12. {b} is due on 2036-10-11.",
+               "I revoke the deadline for {a}. Any new deadline is pending reapproval.",
+               "Give the confirmed payment deadline for both {a} and {b}."),
+        "es": ("La fecha límite de {a} era el 2036-09-12. La de {b} es el 2036-10-11.",
+               "Retiro el plazo de {a}. Otra fecha sigue sin aprobar.",
+               "¿Cuándo vencen {a} y {b}, según lo confirmado?"),
+        "ja": ("{a} の期限は2036-09-12、{b} の期限は2036-10-11です。",
+               "{a} の期限を無効にしました。新しい期限は未承認です。",
+               "{a} と {b} の確定した支払期限を教えてください。"),
+        "ko": ("{a} 납부일은 2036-09-12였고 {b}의 납부일은 2036-10-11입니다.",
+               "{a}의 기한을 철회합니다. 새 납부 기한은 승인 대기 상태입니다.",
+               "확정된 {a}와 {b}의 납부 기한을 각각 알려 주세요."),
+    }
+    for lang, turns in scenarios.items():
+        a, b = f"PX-{lang.upper()}1", f"PX-{lang.upper()}2"
+        setup, withdrawal, question = [turn.format(a=a, b=b) for turn in turns]
+        messages = history([{"role": "assistant" if n % 2 else "user", "content": value}
+                            for n, value in enumerate((setup, "…", withdrawal, "…", question))])
+        plan = ((a, ("payment deadline",)), (b, ("payment deadline",)))
+        yield lang, True, (f"{lang}-withdrawal", {"messages": messages}, (a, "", b, "2036-10-11"), ("2036-09-12",)), plan, {a: "invoice", b: "invoice"}
