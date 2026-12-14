@@ -235,6 +235,14 @@ python -m rtm_service export-shadow --db "$shadow_database" \
 
 `structural-with-hypothesis-on-abstention/1` 비교에서는 구조 판독이 확률을 제공하면 같은 확률을 후보에도 기록하고 `candidate_status`를 `structural`로 표시합니다. 구조 판독이 보류한 경우에만 근거가 있는 학습형 후보를 사용합니다. 이 비교 역시 새 캡처로 등록하고 같은 서명 절차를 거칩니다. [보류 보완 사전 등록](../research-history/structural-hypothesis-fallback-autoresearch.md)
 
+### 도구 정책 버전으로 실행을 제한하는 예측
+
+운영자가 서비스 실행 시 `--versioned-execution-scope <scope>`를 지정하면 실행기 권한으로 해당 범위의 `POST /v2/schema-memories/{scope}/versioned-forecast`를 호출할 수 있습니다. 요청은 64자리 16진수 시도 ID `attempt`, 도구의 불투명한 `policy_version`, 계측값을 포함한 `forecast` 객체로 구성됩니다. 응답은 시도 ID, 도구 정책 버전, RTM 원장 리비전과 판독을 연결합니다.
+
+Python의 `rtm_service.versioned_execution.execute_versioned`는 운영자가 연결한 세 콜백을 순서대로 호출합니다. `snapshot(query)`는 도구에서 같은 상태의 버전과 계측값을 읽고, `forecast(envelope)`는 위 실행기 경로를 호출합니다. `execute(query, policy_version, attempt)`는 실제 도구가 **실행 트랜잭션에서** 버전 일치 여부를 확인하는 경로를 호출합니다. 정책을 수정할 때마다 다른 버전을 부여하며 예전 설정으로 돌아올 때에도 새 버전을 발급해야 합니다. 성공 확인에는 같은 버전과 시도 ID, 관측 결과가 있어야 합니다. 실행 전 정책 충돌은 `policy_changed`로 반환하며, 응답 유실이나 완료 상태 불일치는 호출 환경에 오류로 전달합니다. 실행 여부가 불명확하다면 도구의 시도 ID 조회나 중복 방지 계약으로 확인합니다.
+
+GB10의 OpenAPI·MCP 통제 시험에서 총 74건의 상태 일치 실행과 12건의 실행 전 충돌을 확인했습니다. 이 경로를 사용할 수 있는 범위는 시스템이 해당 조건을 원자적으로 적용하는 승인 도구입니다. [조건부 실행 절차와 재현](../research-history/version-conditional-tool-execution-autoresearch.md)
+
 ### 채점 형식
 
 이진 도구 예측을 실제 고객 범위에서 평가할 때는 사전에 고정한 운영 정책과 가명 처리한 JSONL을 로컬에서 사용합니다. 첫 줄에 `schema: "rtm/paired-field-traces/1"`, `source_kind`, 정식 40자리 `release_commit`을 기록합니다. 출처는 `fixture`, `public-replay`, `customer-shadow`, `customer-production` 중 하나입니다. 이후 한 줄마다 하나의 실제 시도를 기록합니다.
