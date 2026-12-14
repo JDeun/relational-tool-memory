@@ -462,6 +462,15 @@ class ProspectiveCapture(TestCase):
                         "reference_ppm": 375_000, "forecast": {"payload": "private forecast content"}}
         self.start = datetime(2026, 1, 12, tzinfo=timezone.utc)
 
+    def test_capture_chooses_the_same_safe_journal_mode_as_the_evidence_ledger(self):
+        with sqlite3.connect(self.path) as db:
+            current = db.execute("PRAGMA journal_mode").fetchone()[0].upper()
+        self.assertEqual(current, safe_journal_mode(sqlite3.sqlite_version_info))
+        if current == "WAL":
+            with patch("rtm_service.shadow.safe_journal_mode", return_value="DELETE"):
+                with self.assertRaisesRegex(RuntimeError, "requires an SQLite build"):
+                    ShadowCapture(self.path, self.meta, b"k"*32)
+
     def test_finalize_then_record_outcome_without_raw_input(self):
         with patch("rtm_service.shadow.now_utc", return_value=self.start):
             key, prior = self.store.reserve("approved", self.request)

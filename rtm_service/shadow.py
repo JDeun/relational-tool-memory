@@ -15,7 +15,7 @@ from tempfile import NamedTemporaryFile
 from threading import Lock
 
 from .decimal_json import canonical_decimal_json
-from .ledger import ServiceError, canonical, sqlite_connection
+from .ledger import ServiceError, canonical, safe_journal_mode, sqlite_connection
 from .memory import identifier, require, shape
 from .versioned_execution import valid_version
 
@@ -57,6 +57,14 @@ def hex_value(value, pattern=SHA256):
     return isinstance(value, str) and pattern.fullmatch(value) is not None
 
 
+def capture_journal(db):
+    current = db.execute("PRAGMA journal_mode").fetchone()[0].upper()
+    allowed = safe_journal_mode(sqlite3.sqlite_version_info)
+    if current == "WAL" and allowed != "WAL":
+        raise RuntimeError("This WAL capture requires an SQLite build with the WAL reset fix.")
+    return current, allowed
+
+
 class ShadowCapture:
     def __init__(self, path, metadata, key):
         public = (*PUBLIC, "comparison") if isinstance(metadata, dict) and "comparison" in metadata else PUBLIC
@@ -84,6 +92,8 @@ class ShadowCapture:
         with os.fdopen(os.open(self.path, os.O_CREAT | os.O_RDWR, 0o600), "rb") as handle:
             mode = os.fstat(handle.fileno()).st_mode
             require(stat.S_ISREG(mode) and not stat.S_IMODE(mode) & 0o077, "Expected a private capture database file.")
+        with sqlite_connection(self.path, readonly=True) as db:
+            capture_journal(db)
         with self._write() as db:
             database_id = identity(db)
             if database_id == (0, 0) and not db.execute(
@@ -112,6 +122,12 @@ class ShadowCapture:
                 stored = db.execute("SELECT metadata, digest FROM binding").fetchone()
                 require(database_id[1] == storage_version
                         and stored == (canonical(self.metadata), binding), "The existing capture has a different binding.")
+        with self._writer, sqlite_connection(self.path) as db:
+            current, selected = capture_journal(db)
+            if current != selected:
+                actual = db.execute(f"PRAGMA journal_mode={selected}").fetchone()[0].upper()
+                if actual != selected:
+                    raise RuntimeError("SQLite could not enable the selected durable capture mode.")
 
     @contextmanager
     def _write(self):
@@ -331,6 +347,7 @@ def require_capture(db):
 def export(path, output):
     """Write a stable paired trace without exposing secrets or raw tool inputs."""
     with sqlite_connection(path, readonly=True) as db:
+        capture_journal(db)
         db.row_factory = sqlite3.Row
         db.execute("BEGIN")
         version = require_capture(db)
