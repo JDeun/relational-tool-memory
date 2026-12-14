@@ -88,9 +88,13 @@ class SchemaJournal:
 
     def prewarm(self):
         readers = {id(memory.reader): memory.reader for memory in self.templates.values()}
-        for reader in readers.values():
+        projected = {id(memory.reader) for memory in self.templates.values() if memory.hypothesis_slots is not None}
+        for identity, reader in readers.items():
             source = reader.prepare_schema_outcomes(self.ledger)
             logging.getLogger("uvicorn.error").info("Schema decoder calibration: %s", source)
+            if identity in projected:
+                source = reader.prepare_hypothesis_outcomes(self.ledger)
+                logging.getLogger("uvicorn.error").info("Hypothesis decoder calibration: %s", source)
         for memory in self.templates.values():
             memory.prewarm()
 

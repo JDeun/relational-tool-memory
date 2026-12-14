@@ -1,6 +1,7 @@
 from bisect import bisect_left
 from dataclasses import asdict
 from hashlib import file_digest, sha256
+from itertools import product
 from math import isfinite
 from pathlib import Path
 import platform
@@ -20,6 +21,10 @@ from .memory import CAPABILITIES, FEATURES, Observation, RelationMemory
 from .probes import validate_receipt
 
 
+HYPOTHESIS_KNOTS = tuple(index / 20 for index in range(21))
+HYPOTHESIS_CONTEXTS = tuple(product((0, 1), repeat=2))
+
+
 def valid_calibration(scores):
     return (isinstance(scores, (tuple, list)) and len(scores) == 2
             and all(type(value) in (float, int) for value in scores)
@@ -37,6 +42,12 @@ def schema_cache_key(model, weights, kind, *inputs):
 def complete_ranking(value, size):
     return (isinstance(value, list) and len(value) == size and all(type(index) is int for index in value)
             and sorted(value) == list(range(size)))
+
+
+def valid_hypothesis_anchors(scores):
+    return (isinstance(scores, (tuple, list)) and len(scores) == len(HYPOTHESIS_KNOTS)
+            and all(type(score) in (float, int) and 0 <= score <= 1 for score in scores)
+            and all(left < right for left, right in zip(scores, scores[1:])))
 
 
 class PersistentRTM(nn.Module):
@@ -148,14 +159,9 @@ class PersistentRTM(nn.Module):
     def decode_hypothesis_forecast(self, descriptor, probability):
         key = descriptor[CAPABILITIES:CAPABILITIES+2]
         with self._lock, self._inference():
-            knots = tuple(index / 20 for index in range(21))
             query = self.memory.key.weight.new_tensor((descriptor,))
             if key not in self._hypothesis_anchors:
-                anchors = self.read_qwen(query.expand(21, -1), query.new_tensor(knots)).tolist()
-                if any(not 0 <= score <= 1 for score in anchors) or any(
-                        left >= right for left, right in zip(anchors, anchors[1:])):
-                    raise ServiceError(503, "calibration_unavailable", "The hypothesis reader calibration is invalid.")
-                self._hypothesis_anchors[key] = anchors
+                self._hypothesis_anchors[key] = self._read_hypothesis_anchors(key)
             anchors = self._hypothesis_anchors[key]
             score = float(self.read_qwen(query, query.new_tensor((probability,)))[0])
             if not isfinite(score):
@@ -163,11 +169,34 @@ class PersistentRTM(nn.Module):
             index = bisect_left(anchors, score)
             if 0 < index < len(anchors):
                 fraction = (score - anchors[index - 1]) / (anchors[index] - anchors[index - 1])
-                return knots[index - 1] + fraction * (knots[index] - knots[index - 1])
+                return HYPOTHESIS_KNOTS[index - 1] + fraction * (HYPOTHESIS_KNOTS[index] - HYPOTHESIS_KNOTS[index - 1])
             endpoint = 0 if index == 0 else -1
             if abs(score - anchors[endpoint]) > 1e-4:
                 raise ServiceError(503, "calibration_unavailable", "The hypothesis reader exceeded its calibrated range.")
-            return knots[endpoint]
+            return HYPOTHESIS_KNOTS[endpoint]
+
+    def _read_hypothesis_anchors(self, context):
+        queries = self.memory.key.weight.new_zeros((len(HYPOTHESIS_KNOTS), FEATURES))
+        queries[:, CAPABILITIES:CAPABILITIES+2] = queries.new_tensor(context)
+        anchors = self.read_qwen(queries, queries.new_tensor(HYPOTHESIS_KNOTS)).tolist()
+        if not valid_hypothesis_anchors(anchors):
+            raise ServiceError(503, "calibration_unavailable", "The hypothesis reader calibration is invalid.")
+        return anchors
+
+    def prepare_hypothesis_outcomes(self, ledger):
+        key = schema_cache_key(self._schema_calibration_identity, self.weights_digest,
+                               "rtm/hypothesis-calibration/1", HYPOTHESIS_CONTEXTS, HYPOTHESIS_KNOTS)
+        with self._lock:
+            scores = ledger.read_calibration(key)
+            source = "restored"
+            if (not isinstance(scores, list) or len(scores) != len(HYPOTHESIS_CONTEXTS)
+                    or not all(valid_hypothesis_anchors(anchors) for anchors in scores)):
+                with self._inference():
+                    scores = [self._read_hypothesis_anchors(context) for context in HYPOTHESIS_CONTEXTS]
+                ledger.save_calibration(key, scores)
+                source = "computed"
+            self._hypothesis_anchors = dict(zip(HYPOTHESIS_CONTEXTS, scores, strict=True))
+            return source
 
     def decode_schema_outcomes(self):
         with self._lock:
