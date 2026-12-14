@@ -27,7 +27,7 @@ from werkzeug.wrappers import Request, Response
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.ledger import safe_journal_mode
 from rtm_service.shadow import DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON, VERSIONED_COMPARISON, export, now_utc, stamp
-from rtm_service.versioned_execution import execute_versioned, recover_versioned, valid_attempt, valid_version
+from rtm_service.versioned_execution import execute_versioned, recover_versioned, request_identity, valid_attempt, valid_version
 from rtm_field_attestation import COHORT_SCHEMA, admit
 from rtm_field_attestation_fixture import digest, dump, encoding, signatures_for
 from rtm_field_cohort import SCHEMA as REGISTER_SCHEMA
@@ -116,9 +116,11 @@ def preview(path, payload, *, mcp):
         return {"rejected": reject(db, payload, first, second, mcp=mcp)}
 
 
-def conditional(path, payload, policy_version, attempt, *, mcp):
+def conditional(path, payload, policy_version, attempt, *, mcp, evidence_scope=None):
     assert valid_version(policy_version) and valid_attempt(attempt)
-    binding = json.dumps({"payload": payload, "policy_version": policy_version}, sort_keys=True)
+    metadata = {} if evidence_scope is None else {
+        "scope": evidence_scope, "request_sha256": request_identity({"batch": payload} if mcp else payload, {})}
+    binding = json.dumps({"payload": payload, "policy_version": policy_version, **metadata}, sort_keys=True)
     with closing(sqlite3.connect(path)) as db:
         db.execute("BEGIN IMMEDIATE")
         saved = db.execute("SELECT request, receipt FROM executions WHERE attempt=?", (attempt,)).fetchone()
@@ -128,7 +130,7 @@ def conditional(path, payload, policy_version, attempt, *, mcp):
         if version != policy_version:
             return {"status": "policy_changed", "attempt": attempt, "policy_version": version}
         outcome = reject(db, payload, first, second, mcp=mcp)
-        receipt = {"status": "completed", "attempt": attempt, "policy_version": version, "outcome": outcome}
+        receipt = {"status": "completed", "attempt": attempt, "policy_version": version, "outcome": outcome, **metadata}
         db.execute("INSERT INTO executions VALUES (?, ?, ?)", (attempt, binding, json.dumps(receipt)))
         db.commit()
     return receipt
@@ -142,7 +144,7 @@ def lookup_attempt(path, attempt):
 
 
 @contextmanager
-def openapi_provider(path):
+def openapi_provider(path, *, evidence_scope=None):
     schema = ToolSchema.from_openapi(OPENAPI, PATH, "post")
 
     @Request.application
@@ -165,7 +167,8 @@ def openapi_provider(path):
         elif request.path == "/snapshot":
             result = snapshot(path, payload, HELD_OPEN_NAMES)
         else:
-            result = conditional(path, payload, body["policy_version"], body["attempt"], mcp=False)
+            result = conditional(path, payload, body["policy_version"], body["attempt"],
+                                 mcp=False, evidence_scope=evidence_scope)
         code = {"policy_changed": 412, "attempt_conflict": 409}.get(result.get("status"), 200)
         return Response(json.dumps(result), status=code, content_type="application/json")
 
@@ -193,7 +196,7 @@ def openapi_provider(path):
             worker.join()
 
 
-def serve_mcp_provider(path):
+def serve_mcp_provider(path, *, evidence_scope=None):
     server = MCPServer("Version-bound SQLite preview")
 
     @server.tool()
@@ -210,7 +213,7 @@ def serve_mcp_provider(path):
 
     @server.tool()
     def conditional_check(batch: Batch, policy_version: str, attempt: str) -> dict[str, object]:
-        return conditional(path, batch.model_dump(), policy_version, attempt, mcp=True)
+        return conditional(path, batch.model_dump(), policy_version, attempt, mcp=True, evidence_scope=evidence_scope)
 
     @server.tool()
     def read_attempt(attempt: str) -> dict[str, object]:
@@ -220,13 +223,15 @@ def serve_mcp_provider(path):
 
 
 @contextmanager
-def mcp_provider(path, *, provider_wal=False):
+def mcp_provider(path, *, provider_wal=False, evidence_scope=None):
     arguments = [__file__, "--stdio", str(path)]
     env = {"PYTHONPATH": os.environ["PYTHONPATH"], "PYTHONDONTWRITEBYTECODE": "1"}
     if provider_wal:
         arguments.append("--provider-wal")
         if "LD_LIBRARY_PATH" in os.environ:
             env["LD_LIBRARY_PATH"] = os.environ["LD_LIBRARY_PATH"]
+    if evidence_scope is not None:
+        arguments.extend(("--evidence-scope", evidence_scope))
     params = StdioServerParameters(command=sys.executable, args=arguments, env=env)
     with TemporaryFile(mode="w+") as log, start_blocking_portal() as portal:
         client = MCPClient(stdio_client(params, errlog=log))
@@ -548,10 +553,14 @@ def release(checkpoint, weights, capture_release=None, *, dispatch=False, load_d
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--stdio"]:
-        path = Path(sys.argv[2])
-        if sys.argv[3:] == ["--provider-wal"]:
-            require_provider_wal_runtime(path)
-        serve_mcp_provider(path)
+        parser = argparse.ArgumentParser()
+        parser.add_argument("path", type=Path)
+        parser.add_argument("--provider-wal", action="store_true")
+        parser.add_argument("--evidence-scope")
+        args = parser.parse_args(sys.argv[2:])
+        if args.provider_wal:
+            require_provider_wal_runtime(args.path)
+        serve_mcp_provider(args.path, evidence_scope=args.evidence_scope)
     else:
         parser = argparse.ArgumentParser()
         parser.add_argument("--checkpoint", type=Path, required=True)

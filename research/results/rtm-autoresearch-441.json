@@ -1,0 +1,55 @@
+{
+  "run": 441,
+  "manifest": [
+    {
+      "order": [
+        "guarded",
+        "legacy"
+      ],
+      "configured": {
+        "guarded": true,
+        "legacy": false
+      }
+    },
+    {
+      "order": [
+        "legacy",
+        "guarded"
+      ],
+      "configured": {
+        "legacy": false,
+        "guarded": true
+      }
+    }
+  ],
+  "providers": {
+    "openapi": {
+      "rejectedEntriesBeforeObservation": 6,
+      "wrongProviderRequestRejected": true,
+      "confirmedProbes": 1,
+      "recoveredByLookup": 1,
+      "providerExecutionsRepeated": 0,
+      "restoredAfterCorrection": 5,
+      "interruptedByPolicyChange": 1,
+      "retaggedOldReceiptRejected": true,
+      "revision": 9
+    },
+    "mcp": {
+      "rejectedEntriesBeforeObservation": 6,
+      "wrongProviderRequestRejected": true,
+      "confirmedProbes": 1,
+      "recoveredByLookup": 1,
+      "providerExecutionsRepeated": 0,
+      "restoredAfterCorrection": 5,
+      "interruptedByPolicyChange": 1,
+      "retaggedOldReceiptRejected": true,
+      "revision": 9
+    }
+  },
+  "audit": {
+    "mcp": 9,
+    "openapi": 9
+  },
+  "forecastsAfterRestart": 10,
+  "approvedCustomerCases": 0
+}

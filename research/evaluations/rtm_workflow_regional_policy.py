@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 
 from rtm_multilingual_execution_status import DEFAULT_DIGEST, DEFAULT_MODEL
 from rtm_schema_release import API, append, event, serve
-from rtm_service.versioned_execution import execute_versioned
+from rtm_service.versioned_execution import collect_versioned_measurement, execute_versioned
 from rtm_workflow_payload_release import COPY_FIELD, LANGUAGES, LANE_FIELD, ROUTE, manifest
 from rtm_workflow_payload_transports import FIELDS, REGIONAL_LIMITS, TOKENS, mcp, openapi, request_payload
 
@@ -31,8 +31,9 @@ def attempt(*parts):
 
 
 class RegionalArm:
-    def __init__(self, name, schema, hooks):
+    def __init__(self, name, schema, hooks, *, guarded=False):
         self.name, self.schema, self.hooks = name, schema, hooks
+        self.guarded = guarded
         self.route = f"{API}/{name}"
         self.points = tuple(product(SITES, TOKENS, GRID))
         self.payloads = [request_payload(name, count, lane, site=site) for site, lane, count in self.points]
@@ -42,9 +43,12 @@ class RegionalArm:
         self.evidence = []
 
     def manifest(self):
-        return {"name": self.name, "schema": self.schema.document, "compound": True, "categorical": True,
-                "bind_policy_version": True, "bounded_forecast": True, "instrumentation": CATALOG,
-                "points": [{"payload": item, "context": {}} for item in self.payloads]}
+        scope = {"name": self.name, "schema": self.schema.document, "compound": True, "categorical": True,
+                 "bind_policy_version": True, "bounded_forecast": True, "instrumentation": CATALOG,
+                 "points": [{"payload": item, "context": {}} for item in self.payloads]}
+        if self.guarded:
+            scope.update(require_versioned_measurements=True, require_execution_receipts=True)
+        return scope
 
     def query(self, payload):
         return {"payload": payload, "context": {}, "schema_sha256": self.schema.digest}
@@ -66,7 +70,8 @@ class RegionalArm:
     def preview(self, writer, query, label):
         result = execute_versioned(query, attempt(self.name, label), snapshot=self.snapshot,
             forecast=lambda envelope: self.forecast(writer, envelope),
-            execute=lambda body, version, receipt: self.hooks["execute"](body["payload"], version, receipt))
+            execute=lambda body, version, receipt: self.hooks["execute"](body["payload"], version, receipt),
+            evidence_scope=self.name if self.guarded else None)
         assert result["status"] == "completed" and result["policy_version"] == self.version, result
         return result
 
@@ -77,6 +82,9 @@ class RegionalArm:
 
     def collect(self, writer, point, kind, label, **details):
         execution = self.preview(writer, self.query(self.payloads[point]), label)
+        if self.guarded:
+            label = execution["attempt"]
+            details["receipt"] = {key: value for key, value in execution.items() if key != "forecast"}
         entry = self.record(writer, kind, label, point=point, rejected=execution["outcome"], **details)
         self.evidence.append({"kind": kind, "point": self.points[point], "outcome": execution["outcome"],
                               "attempt": execution["attempt"]})
@@ -103,9 +111,21 @@ class RegionalArm:
         while plan := self.plan(writer, "instrument-plan"):
             chosen = plan["instrument"]
             # Each reading goes through the approved provider transport. No label is added during measurement.
-            values = [self.hooks["measure"](site, chosen) for site, _, _ in self.points]
-            self.record(writer, "measure", f"{prefix}-measure-{chosen}", instrument=chosen,
-                        values=values, plan_sha256=plan["plan_sha256"])
+            if self.guarded:
+                def read(instrument, index):
+                    provider = self.hooks["snapshot"](self.payloads[index])
+                    return {"point": index, "policy_version": provider["policy_version"],
+                            "value": provider["measurements"][instrument]}
+
+                batch = collect_versioned_measurement({"revision": self.revision, "policy_version": self.version, "plan": plan},
+                                                       read=read)
+                assert batch.pop("status") == "completed"
+                del batch["policy_version"]
+                self.record(writer, "measure", f"{prefix}-measure-{chosen}", **batch)
+            else:
+                values = [self.hooks["measure"](site, chosen) for site, _, _ in self.points]
+                self.record(writer, "measure", f"{prefix}-measure-{chosen}", instrument=chosen,
+                            values=values, plan_sha256=plan["plan_sha256"])
             self.instruments.append(chosen)
         assert "capacity" in self.instruments, self.instruments
         probes = []
