@@ -152,19 +152,19 @@ def serve_mcp_provider(path):
     server = MCPServer("Version-bound SQLite preview")
 
     @server.tool()
-    def check(batch: Batch) -> dict:
+    def check(batch: Batch) -> dict[str, int]:
         return preview(path, batch.model_dump(), mcp=True)
 
     @server.tool()
-    def measure(kind: int, channel: str) -> dict:
+    def measure(kind: int, channel: str) -> dict[str, int]:
         return instrument(path, kind, HELD_MCP_NAMES.index(channel))
 
     @server.tool()
-    def read_policy(batch: Batch) -> dict:
+    def read_policy(batch: Batch) -> dict[str, object]:
         return snapshot(path, batch.model_dump(), HELD_MCP_NAMES)
 
     @server.tool()
-    def conditional_check(batch: Batch, policy_version: str, attempt: str) -> dict:
+    def conditional_check(batch: Batch, policy_version: str, attempt: str) -> dict[str, object]:
         return conditional(path, batch.model_dump(), policy_version, attempt, mcp=True)
 
     server.run(transport="stdio")
