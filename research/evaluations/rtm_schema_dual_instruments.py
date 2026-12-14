@@ -45,6 +45,7 @@ MCP_NAMES = ("blue", "amber")
 HELD_OPEN_NAMES = ("kappa", "echo")
 HELD_MCP_NAMES = ("olive", "saffron")
 HELD_PROFILES = ("équipe-est", "단지-서", "zona-norte", "区画-南")
+MATCHED_WIDTH_PROFILES = ("côté", "단지-서", "zona", "区画-南")
 
 
 class Batch(BaseModel):
@@ -421,10 +422,10 @@ class ProspectiveTrial:
                 "commercialEligible": report["eligiblePendingSourceVerification"], **gate}
 
 
-def release(checkpoint, weights, prospective_commit=None, *, fallback=False, held=False):
+def release(checkpoint, weights, prospective_commit=None, *, fallback=False, held=False, matched_width=False):
     with TemporaryDirectory(prefix="rtm-dual-361-") as temporary:
         root = Path(temporary)
-        profiles = HELD_PROFILES if held else PROFILES
+        profiles = MATCHED_WIDTH_PROFILES if matched_width else HELD_PROFILES if held else PROFILES
         control_db = root / "policy.sqlite3"
         with closing(sqlite3.connect(control_db)) as db:
             db.execute("CREATE TABLE settings(kind INTEGER, profile TEXT, gate_a INTEGER, gate_b INTEGER)")
@@ -484,8 +485,10 @@ def release(checkpoint, weights, prospective_commit=None, *, fallback=False, hel
                             assert writes.request("POST", f"{API}/{name}/hypothesis-forecast",
                                                   arms[name].query(index)) == (200, value)
             shadow_report = {"prospective": prospective.report()} if prospective else {}
+    diagnostic = {"profileWidths": list(map(len, profiles))} if matched_width else {}
     return {"scopes": {name: report for name, (report, _) in saved.items()}, "protocolDelta": deltas,
-            "audit": audits, "killRecoveryExact": True, "backupRecoveryExact": True, "approvedCustomerCases": 0, **shadow_report}
+            "audit": audits, "killRecoveryExact": True, "backupRecoveryExact": True, "approvedCustomerCases": 0,
+            **shadow_report, **diagnostic}
 
 
 if __name__ == "__main__":
@@ -498,11 +501,15 @@ if __name__ == "__main__":
         parser.add_argument("--prospective-commit", help="Full release SHA for R362 paired shadow capture")
         parser.add_argument("--fallback", action="store_true", help="Use the R363 fallback routing policy")
         parser.add_argument("--held", action="store_true", help="Use the separate R363 functional holdout batch")
+        parser.add_argument("--matched-profile-width", action="store_true", help="Use the R365 matched-width counterfactual")
         args = parser.parse_args()
         if args.fallback and not args.prospective_commit or args.held and not args.fallback:
             parser.error("Fallback requires a release commit and the held batch requires fallback mode.")
+        if args.matched_profile_width and not args.held:
+            parser.error("Matched widths modify the held batch only.")
         started = monotonic()
-        run_number = 363 if args.fallback else 362 if args.prospective_commit else 361
+        run_number = 365 if args.matched_profile_width else 363 if args.fallback else 362 if args.prospective_commit else 361
         print(json.dumps({"run": run_number, **release(args.checkpoint, args.weights, args.prospective_commit,
-                                                       fallback=args.fallback, held=args.held), "held": args.held,
+                                                       fallback=args.fallback, held=args.held,
+                                                       matched_width=args.matched_profile_width), "held": args.held,
                           "seconds": monotonic() - started}, indent=2))
