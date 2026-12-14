@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, closing, contextmanager
 from copy import deepcopy
 from functools import partial
+from functools import partial
 from itertools import product
 import json
 import os
@@ -130,7 +131,7 @@ def mcp_tool(database, *, entrypoint=__file__):
                    lambda name: fetch("read_setting", {"name": name}), ("batch",))
 
 
-def declaration(name, source, capability, *, hypothesis=False, automatic=False):
+def declaration(name, source, capability, *, hypothesis=False, automatic=False, expected_role="policy"):
     schema, _, _, path = source
     rows = [dict(profile=p, bad=b, override=o, batch=z, kind=capability)
             for p, b, o, z in product(("idle", "work"), range(2), range(2), range(4))]
@@ -146,11 +147,14 @@ def declaration(name, source, capability, *, hypothesis=False, automatic=False):
     if hypothesis:
         scope["hypothesis_prior"] = {"one-context": 0.1642387523747172, "conjunction": 0.6664069701177641,
                                      "exclusive": 0.16935427750751877}
+    if expected_role == "layout":
+        channels = scope["instrumentation"]["channels"]
+        channels["policy"], channels["layout"] = channels["layout"], channels["policy"]
     return scope, rows, payloads
 
 
 def observe(read, write, name, transport, rows, payloads, *, independent=True, hypothesis=False, raw_binding=False,
-            paired=None, automatic=False):
+            paired=None, automatic=False, expected_role="policy"):
     schema, execute, measure, _ = transport
     measurements = {}
     revision = 0
@@ -253,7 +257,7 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True, h
         return {"confoundedAbstentions": len(held), "revision": revision}, {}
     assert all(row["status"] == ("tentative" if hypothesis else "predicted") for row in saved.values()), (name, used, saved)
     if automatic:
-        assert role_observations and all(row["instrument"] == "policy" for row in saved.values())
+        assert role_observations and all(row["instrument"] == expected_role for row in saved.values())
         append_event("withdraw-role-channel", "unmeasure", instrument="layout")
         values = measurements.pop("layout")
         assert all(forecast(i)["status"] == "abstained" for i in held)
@@ -380,7 +384,7 @@ def sustained(client, database, cases, tools, forecasts, candidate, duration):
 
 
 def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, raw_binding=False,
-            capture_release=None, startup_calibration=False, automatic=False):
+            capture_release=None, startup_calibration=False, automatic=False, swapped_names=False):
     with TemporaryDirectory(prefix="rtm-relation-341-") as tmp:
         root = Path(tmp)
         policy = root / "policy.sqlite3"
@@ -398,7 +402,14 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
                     db.executemany("INSERT INTO profile VALUES (?, ?, ?)", [("idle", 0, 0), ("work", 1, 1)])
                 tools["correlated-http"] = stack.enter_context(http_tool(correlated))
                 tools["correlated-mcp"] = stack.enter_context(mcp_tool(correlated))
-            cases = {name: declaration(name, source, index % 2, hypothesis=hypothesis, automatic=automatic)
+            expected_roles = dict.fromkeys(tools, "policy")
+            if swapped_names:
+                for name in ("mcp", "correlated-mcp"):
+                    schema, execute, acquire, nested = tools[name]
+                    tools[name] = (schema, execute, partial(renamed_instrument, acquire), nested)
+                    expected_roles[name] = "layout"
+            cases = {name: declaration(name, source, index % 2, hypothesis=hypothesis, automatic=automatic,
+                                       expected_role=expected_roles[name])
                      for index, (name, source) in enumerate(tools.items())}
             manifest = root / "scopes.json"
             manifest.write_text(json.dumps({"scopes": [case[0] for case in cases.values()]}))
@@ -449,7 +460,8 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
                 for name, (_, rows, payloads) in cases.items():
                     results[name], forecasts[name] = observe(read, write, name, tools[name], rows, payloads,
                                                             independent=name != "same-source", hypothesis=hypothesis,
-                                                            raw_binding=raw_binding, paired=paired, automatic=automatic)
+                                                            raw_binding=raw_binding, paired=paired, automatic=automatic,
+                                                            expected_role=expected_roles[name])
                 inspect(write, forecasts)
                 traffic = concurrent_reads(write, forecasts) if parallel else None
                 if soak:
@@ -475,7 +487,8 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
                 assert runtime_log.count("Hypothesis decoder calibration: computed") == 1
                 assert runtime_log.count("Hypothesis decoder calibration: restored") == 2
                 assert all(results[name]["firstHypothesisMs"] <= 10_000 for name in ("openapi", "mcp"))
-        return {"run": 357 if automatic else 355 if startup_calibration else 354 if raw_binding and soak == 900
+        return {"run": 358 if swapped_names else 357 if automatic else 355 if startup_calibration
+                else 354 if raw_binding and soak == 900
                 else 353 if paired else 352 if raw_binding else 351 if soak
                 else 350 if parallel else 349 if hypothesis else 341,
                 "scopes": results, "audit": audits,
@@ -483,6 +496,10 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, ra
                 "traffic": traffic, "fieldFixture": paired.report() if paired else None,
                 "startupCalibration": startup if startup_calibration else None,
                 "seconds": monotonic() - started, "approvedCustomerCases": 0}
+
+
+def renamed_instrument(acquire, name):
+    return acquire({"policy": "layout", "layout": "policy"}[name])
 
 
 if __name__ == "__main__":
@@ -499,8 +516,10 @@ if __name__ == "__main__":
         parser.add_argument("--capture-release")
         parser.add_argument("--startup-calibration", action="store_true")
         parser.add_argument("--automatic", action="store_true")
+        parser.add_argument("--swapped-names", action="store_true")
         args = parser.parse_args()
         print(json.dumps(release(args.checkpoint, args.weights, hypothesis=args.hypothesis, parallel=args.parallel,
                                  soak=args.soak, raw_binding=args.raw_binding, capture_release=args.capture_release,
-                                 startup_calibration=args.startup_calibration, automatic=args.automatic),
+                                 startup_calibration=args.startup_calibration, automatic=args.automatic,
+                                 swapped_names=args.swapped_names),
                          indent=2))
