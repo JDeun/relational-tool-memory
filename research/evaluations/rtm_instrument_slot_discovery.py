@@ -40,9 +40,9 @@ def mcp_result(database, row):
     return {"rejected": 0}
 
 
-def choose(rows, channels):
+def witness_axes(rows, channels):
     if not rows or any(row["measured"].keys() != channels for row in rows):
-        return None
+        return ()
     candidates = set()
     for left, right in combinations(rows, 2):
         if (left["known"] != right["known"] or left["result"] == right["result"]
@@ -51,10 +51,17 @@ def choose(rows, channels):
         changed = {channel for channel in channels if left["measured"][channel] != right["measured"][channel]}
         if len(changed) == 1:
             candidates.update(changed)
-    return next(iter(candidates)) if len(candidates) == 1 else None
+    return tuple(sorted(candidates))
 
 
-def trial(transport, *, mode, relabel, target_axis):
+def choose(rows, channels, maximum_roles=1):
+    eligible = witness_axes(rows, channels)
+    if not eligible or len(eligible) > maximum_roles:
+        return None
+    return eligible if maximum_roles > 1 else eligible[0]
+
+
+def trial(transport, *, mode, relabel, target_axis, maximum_roles=1):
     _, execute, acquire, nesting = transport
     channels = {"sensor-1": "policy", "sensor-2": "layout"}
     if relabel:
@@ -77,14 +84,19 @@ def trial(transport, *, mode, relabel, target_axis):
     rows.extend({"known": (1, 0), "measured": {channel: values[profile] for channel, values in measured.items()},
                  "result": physical(profile, 0), "source": f"controlled-{profile}", "intervention": True}
                 for profile in profiles)
-    selected = choose(rows, channel_ids)
-    expected = next(name for name, real in channels.items() if real == ("policy", "layout")[target]) if mode == "orthogonal" else None
+    selected = choose(rows, channel_ids, maximum_roles)
+    expected = None
+    if mode == "orthogonal":
+        axis = next(name for name, real in channels.items() if real == ("policy", "layout")[target])
+        expected = (axis,) if maximum_roles > 1 else axis
+    elif mode == "mixed" and maximum_roles > 1:
+        expected = tuple(sorted(channel_ids))
     assert selected == expected, (mode, relabel, expected, selected)
-    assert choose([{**row, "source": "one source"} for row in rows], channel_ids) is None
+    assert choose([{**row, "source": "one source"} for row in rows], channel_ids, maximum_roles) is None
     removed = [{**row, "measured": {"sensor-1": row["measured"]["sensor-1"]}} for row in rows]
-    assert choose(removed, channel_ids) is None
+    assert choose(removed, channel_ids, maximum_roles) is None
     restored = json.loads(json.dumps(rows))
-    assert choose(restored, channel_ids) == selected
+    assert choose(restored, channel_ids, maximum_roles) == selected
     return {"mode": mode, "relabel": relabel, "targetAxis": target_axis, "selected": selected, "expected": expected,
             "interventions": len(profiles), "measurements": len(channels)}
 
