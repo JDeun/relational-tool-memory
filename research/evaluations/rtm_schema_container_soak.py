@@ -63,13 +63,15 @@ def volume_for(image, manifest, viewer, executor):
 
 
 @contextmanager
-def container(image, volume, checkpoint, viewer, executor):
+def container(image, volume, checkpoint, viewer, executor, *, checkpoint_volume=None):
     port, name = new_port(), "rtm-soak-" + secrets.token_hex(5)
     started = monotonic()
+    mount = (f"type=bind,src={checkpoint.resolve()},dst=/opt/model,readonly" if checkpoint_volume is None
+             else f"type=volume,src={checkpoint_volume},dst=/opt/model,readonly")
     docker("run", "-d", "--name", name, "--read-only", "--tmpfs", "/tmp", "--cap-drop", "ALL",
            "--security-opt", "no-new-privileges", "-p", f"127.0.0.1:{port}:8787",
            "--env", "HF_HOME=/tmp/hf", "--env", "XDG_CACHE_HOME=/tmp/rtm-cache",
-           "--mount", f"type=bind,src={checkpoint.resolve()},dst=/opt/model,readonly",
+           "--mount", mount,
            "-v", f"{volume}:{VOLUME}", image, "serve", *OPTIONS)
     try:
         client, writer = Client(port, viewer, timeout=10), Client(port, executor, timeout=10)
@@ -86,6 +88,7 @@ def container(image, volume, checkpoint, viewer, executor):
         startup = monotonic() - started
         configuration = json.loads(docker("inspect", name))[0]
         assert configuration["HostConfig"]["ReadonlyRootfs"] and "ALL" in configuration["HostConfig"]["CapDrop"]
+        assert any(mount["Destination"] == "/opt/model" and not mount["RW"] for mount in configuration["Mounts"])
         assert docker("exec", name, "id", "-u") == "10001"
         yield name, client, writer, startup
     except BaseException:
