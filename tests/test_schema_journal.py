@@ -1,4 +1,4 @@
-from contextlib import nullcontext
+from contextlib import closing, nullcontext
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -470,6 +470,15 @@ class ProspectiveCapture(TestCase):
             with patch("rtm_service.shadow.safe_journal_mode", return_value="DELETE"):
                 with self.assertRaisesRegex(RuntimeError, "requires an SQLite build"):
                     ShadowCapture(self.path, self.meta, b"k"*32)
+
+    def test_service_lifetime_holds_wal_without_leaving_writes_uncommitted(self):
+        wal = self.path.with_name(self.path.name + "-wal")
+        with self.store.service_lifetime():
+            event, _ = self.store.reserve("approved", self.request)
+            with closing(sqlite3.connect(self.path)) as db:
+                self.assertEqual(db.execute("SELECT event FROM attempts").fetchall(), [(event,)])
+            self.assertEqual(wal.exists(), self.store.journal_mode == "WAL")
+        self.assertFalse(wal.exists())
 
     def test_finalize_then_record_outcome_without_raw_input(self):
         with patch("rtm_service.shadow.now_utc", return_value=self.start):

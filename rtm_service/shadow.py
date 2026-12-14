@@ -128,6 +128,17 @@ class ShadowCapture:
                 actual = db.execute(f"PRAGMA journal_mode={selected}").fetchone()[0].upper()
                 if actual != selected:
                     raise RuntimeError("SQLite could not enable the selected durable capture mode.")
+        self.journal_mode = selected
+
+    @contextmanager
+    def service_lifetime(self):
+        if self.journal_mode != "WAL":
+            yield
+            return
+        # Keep WAL present without holding a read transaction or weakening commits.
+        with sqlite_connection(self.path) as db:
+            db.execute("SELECT 1 FROM binding").fetchall()
+            yield
 
     @contextmanager
     def _write(self):
