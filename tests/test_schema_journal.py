@@ -12,11 +12,14 @@ import httpx
 
 from torch import nn
 
+from rtm_model.hypothesis_slots import HypothesisSlots
+from rtm_model.memory import Observation
 from rtm_model.qwen import PersistentRTM
 from rtm_model.schema_http import schema_app
 from rtm_model.schema_journal import SchemaJournal
 from rtm_model.schema_manifest import instrument_catalog
 from rtm_model.schema_memory import SchemaRTM
+from rtm_model.schema_relation import RelationProjection, request_identity, supported_relation
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.__main__ import open_schema_journal
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode
@@ -34,6 +37,79 @@ class FakeReader(nn.Module):
 
     def prepare_instrument_ranking(self, ledger, purpose, descriptions):
         return sorted(range(len(descriptions)), key=lambda index: descriptions[index] != "limit")
+
+
+class LearnedRelationProvenance(TestCase):
+    def test_raw_request_aliases_are_separate_approved_points(self):
+        schema = ToolSchema({"type": "object"})
+        left = {"profile": "work", "kind": 0, "bad": 1, "override": 0}
+        right = {**left, "profile": "walk"}
+        other = {**left, "profile": "read"}
+        points = [schema.measure(payload, context={}) for payload in (left, right)]
+        self.assertEqual(*points)
+        projection = RelationProjection.load({"capability": ["value", "request", "kind"],
+                                              "input": ["value", "request", "bad"],
+                                              "contexts": [["instrument", "policy"], ["value", "request", "override"]]})
+        options = {"instrumentation": {"purpose": "validate", "channels": {"policy": "limit", "theme": "theme"}},
+                   "relation_projection": projection,
+                   "hypothesis_prior": {"one-context": .25, "conjunction": .50, "exclusive": .25}}
+        approved = tuple(request_identity(payload, {}) for payload in (left, right))
+        memory = SchemaRTM(FakeReader(), schema.digest, points, request_identities=approved, **options)
+        state = {**memory.snapshot(), "measured": {"policy": [1, 1]}, "revision": 1}
+        restored = memory.replay(state)
+        for point, identity in enumerate(approved):
+            self.assertEqual(restored._relation_point(points[point], {"policy": 1}, identity)[0], point)
+        self.assertEqual(restored._relation_point(points[0], {"policy": 1}, request_identity(other, {})), (None, None))
+        rebound = SchemaRTM(FakeReader(), schema.digest, points, request_identities=approved[::-1], **options)
+        with self.assertRaises(ValueError):
+            rebound.restore(state)
+
+    def test_restricted_hypotheses_cannot_certify_an_unobserved_cell(self):
+        slots = HypothesisSlots({"one-context": .25, "conjunction": .50, "exclusive": .25})
+        descriptors = [(1, 0, 0, 0, a, b, 1) for a in (0, 1) for b in (0, 1)]
+        records = [Observation(str(i), str(i), point, 0) for i, point in enumerate(descriptors)]
+        partial = slots.restore(records[:3])
+        self.assertEqual(slots.read(partial, descriptors[-1]), (1.0, None))
+        self.assertIsNone(slots.restore(records))
+        corrected = [*records[:3], Observation("3", "3", descriptors[-1], 1)]
+        repaired = slots.restore(corrected)
+        self.assertEqual(slots.read(repaired, descriptors[-1]), (1.0, 1))
+        self.assertIsNone(slots.restore([*corrected, records[-1]]))
+
+    def test_lookup_fences_scope_revision_and_receipt_content(self):
+        with TemporaryDirectory() as folder:
+            ledger = Ledger(Path(folder) / "relation.sqlite3")
+            ledger.create_snapshots({"first": {}, "second": {}})
+
+            def add(scope, identity, revision, source, kind="observe"):
+                return ledger.append(scope, {"event_id": identity, "expected_revision": revision,
+                                             "type": kind, "source": source}, lambda *_: None)
+
+            add("first", "bootstrap", 0, "bootstrap-worker")
+            add("second", "bootstrap", 0, "different-scope")
+            add("first", "check", 1, "executor-worker", "probe")
+            add("first", "corrected", 2, "reviewer", "correct")
+            expected = {"bootstrap": "bootstrap-worker", "check": "executor-worker"}
+            ids = ("bootstrap", "check", "corrected")
+            self.assertEqual(ledger.receipt_sources("first", 1, ids), {"bootstrap": "bootstrap-worker"})
+            self.assertEqual(ledger.receipt_sources("first", 3, ids), expected)
+            self.assertEqual(ledger.receipt_sources("second", 3, ids), {"bootstrap": "different-scope"})
+            with ledger.connect(write=True) as db:
+                db.execute("UPDATE events SET digest = 'changed' WHERE event_id = 'check'")
+            self.assertEqual(ledger.receipt_sources("first", 3, ids), {"bootstrap": "bootstrap-worker"})
+
+    def test_independent_contrast_is_local_to_the_requested_capability(self):
+        low = (1, 0, 0, 0, 0, 0, 1)
+        high = (1, 0, 0, 0, 1, 0, 1)
+        other_low = (0, 1, 0, 0, 0, 0, 1)
+        other_high = (0, 1, 0, 0, 1, 0, 1)
+        rows = [Observation("a", "shared", low, 0), Observation("b", "shared", high, 1, "intervention"),
+                Observation("c", "different", other_low, 0), Observation("d", "worker", other_high, 1, "intervention")]
+        self.assertFalse(supported_relation(rows, high))
+        self.assertTrue(supported_relation(rows, other_high))
+        rows.append(Observation("e", "another", high, 1, "intervention"))
+        self.assertTrue(supported_relation(rows, high))
+        self.assertFalse(supported_relation(rows, (*high[:5], 1, high[-1])))
 
 
 class DecimalInstrumentRecovery(TestCase):

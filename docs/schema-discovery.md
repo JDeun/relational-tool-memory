@@ -105,6 +105,23 @@ application = schema_app({"preview": (schema, memory)}, bearer_token_bytes)
 
 지속된 변화가 기존 입력만으로 설명되지 않으면 서비스가 새 시점의 후보에 한해 등록된 읽기 도구를 고릅니다. 실행기는 `instrument-plan`에 따라 실제 값을 읽고 `measure`로 반환합니다. 계측을 사용한 후속 개입에는 그 입력에서 실제로 읽은 `measurements`를 함께 보냅니다. 이전 시점의 값은 새 후보에 승계되지 않습니다. SQLite의 숨은 한계가 바뀐 네 범위에서 현재 입력만으로는 모두 예측을 보류했습니다. Qwen이 실제 한계를 읽는 도구를 네 번 모두 먼저 골랐고, 현재 계측을 반영한 예측은 미사용 요청 34개에서 범위 평균 Brier 0.02978이었습니다. [시점별 숨은 변수의 제품 검증 271](../research/results/rtm-autoresearch-271.json)
 
+### 실행기용 가설 판독
+
+승인된 실험 스코프에 관계 계측 경로와 학습한 가설 계열의 가중치를 함께 등록하면 실행기 토큰으로 POST /v2/schema-memories/{scope}/hypothesis-forecast를 읽을 수 있습니다. 요청의 JSON 형식은 forecast와 같습니다. 하나의 스코프는 한 기능을 다룹니다. 아래 선언 예시는 요청의 두 이진 값과 읽기 계측 채널 하나를 사용합니다. capability와 bad는 정수로 등록하고, override와 policy는 0 또는 1을 반환해야 합니다. hypothesis_prior에는 운영자가 측정 범위에 맞게 승인한 세 계열의 양수 가중치를 넣으며 합은 1이어야 합니다.
+
+    "relation_projection": {
+      "capability": ["value", "request", "kind"],
+      "input": ["value", "request", "bad"],
+      "contexts": [["instrument", "policy"], ["value", "request", "override"]]
+    },
+    "hypothesis_prior": {
+      "one-context": 0.1642387523747172,
+      "conjunction": 0.6664069701177641,
+      "exclusive": 0.16935427750751877
+    }
+
+응답은 원장 리비전과 함께 상태를 반환합니다. certified는 동일 승인점에 실제로 기록한 결과를 판독에서도 확인했다는 뜻입니다. 승인점은 원시 요청, 문맥, 계측값을 함께 확인하며 같은 길이의 다른 문자열도 서로 다른 요청으로 처리합니다. tentative는 개입과 계측에 맞는 가설의 가중치를 반영한 잠정 확률입니다. 그 확률에서 인과관계를 확정할 수 없습니다. 계측이 누락되거나 현재 기록이 서로 충돌하면 abstained를 반환합니다. 스코프에 이 기능을 승인하지 않은 경우에는 404를 반환합니다. 승인한 매니페스트와 초기 가중치에 결합된 원장을 사용하고 가중치가 바뀐 경우 새 스코프에서 승인 후 재평가합니다. [정책 분포 변화와 보호 규칙의 통제 시험](../research-history/schema-learned-projection-autoresearch.md)
+
 ## 운영 검증 범위
 
 인증된 로컬 HTTP 요청 320건에 네 읽기 작업자와 정정을 섞었습니다. 리비전 혼입은 0건, 캐시가 찬 요청의 p95는 4.52ms였고 디스크에서 복원한 응답은 같았습니다. 다른 실험에서 준비 중 Qwen 순전파를 한 번 실행해 두 범위에서 계산을 공유했습니다. 서버 준비에 약 4.12초가 걸렸으며, 준비 직후 범위별 첫 응답은 5.52ms와 1.36ms였습니다. [HTTP 운영 모형 221](../research/results/rtm-autoresearch-221.json) · [초기 계산 공유 224](../research/results/rtm-autoresearch-224.json)

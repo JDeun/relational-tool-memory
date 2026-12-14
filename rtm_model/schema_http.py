@@ -19,6 +19,7 @@ from rtm_service.ledger import ServiceError
 from rtm_service.memory import identifier, shape, require
 
 from .decimal_measurement import DecimalMeasurementError
+from .schema_relation import request_identity
 
 
 def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None, chat_backend=None,
@@ -55,7 +56,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     def scope(request):
         return named_scope(request.path_params["scope"])
 
-    async def read_forecast(name, query):
+    async def read_forecast(name, query, *, hypothesis=False):
         schema, memory = cases[name]
         require(isinstance(query, dict), "Expected a forecast object.")
         fields = ("payload", "context", "schema_sha256")
@@ -76,6 +77,10 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
                 raise ServiceError(422, "schema_violation", "Tool arguments did not match the registered declaration.") from exc
             except DecimalMeasurementError as exc:
                 raise ServiceError(422, "invalid_measurement", str(exc)) from exc
+            if hypothesis:
+                identity = request_identity(query["payload"], query["context"])
+                revision, result = journal.hypothesis_forecast(name, point, instruments, identity)
+                return {"revision": revision, **(result or {"status": "abstained"})}
             if journal is None:
                 revision, probability = memory.forecast_measurement(point, instruments)
             else:
@@ -89,6 +94,11 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     async def forecast(request):
         name = scope(request)
         return JSONResponse(await read_forecast(name, await body(request, exact_decimals=cases[name][0].accepts_decimals)))
+
+    async def hypothesis_forecast(request):
+        name = scope(request)
+        query = await body(request, exact_decimals=cases[name][0].accepts_decimals)
+        return JSONResponse(await read_forecast(name, query, hypothesis=True))
 
     async def shadow_forecast(request):
         name = scope(request)
@@ -201,6 +211,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     if journal is not None:
         routes.extend((Route(prefix + "/probe", probe), Route(prefix + "/instrument-plan", instrument_plan),
                        Route(prefix + "/temporal-plan", temporal_plan),
+                       Route(prefix + "/hypothesis-forecast", hypothesis_forecast, methods=["POST"]),
                        Route(prefix + "/events", events, methods=["POST"])))
     if chat_backend is not None:
         routes.extend((Route("/v2/chat", chat, methods=["POST"]), Route("/v2/chat/ready", chat_ready),

@@ -1,0 +1,80 @@
+"""Bind an approved schema and read-only measurements to learned relation descriptors."""
+
+from dataclasses import dataclass
+from hashlib import sha256
+
+from rtm_service.decimal_json import canonical_decimal_json
+from rtm_service.ledger import canonical
+
+from .memory import CAPABILITIES
+
+
+def request_identity(payload, context):
+    request = canonical_decimal_json(["rtm/hypothesis-request/1", payload, context])
+    return sha256(request.encode()).hexdigest()
+
+
+@dataclass(frozen=True)
+class RelationProjection:
+    capability: tuple
+    input_state: tuple
+    contexts: tuple
+
+    @classmethod
+    def load(cls, value):
+        if (not isinstance(value, dict) or value.keys() != {"capability", "input", "contexts"}
+                or not isinstance(value["contexts"], list) or len(value["contexts"]) != 2):
+            raise ValueError("Expected a capability, an input bit and two relation contexts.")
+        fields = (value["capability"], value["input"], *value["contexts"])
+        if any(not isinstance(key, list) or not key or any(not isinstance(part, str) or not part for part in key)
+               for key in fields):
+            raise ValueError("Expected relation measurement paths.")
+        keys = tuple(tuple(key) for key in fields)
+        if len(set(keys)) != 4:
+            raise ValueError("Relation measurement paths must be distinct.")
+        return cls(keys[0], keys[1], keys[2:])
+
+    @property
+    def digest(self):
+        binding = ["rtm/relation-projection/1", self.capability, self.input_state, self.contexts]
+        return sha256(canonical(binding).encode()).hexdigest()
+
+    def validate(self, points, instruments):
+        measured = set(instruments)
+        if not measured.intersection(self.contexts):
+            raise ValueError("At least one relation context must be a registered instrument.")
+        if self.capability in measured or self.input_state in measured:
+            raise ValueError("Capability and input state must be available before reading instruments.")
+        placeholder = dict.fromkeys(measured, 0)
+        if any(self.descriptor({**point, **placeholder}) is None for point in points):
+            raise ValueError("Relation paths must measure valid capability and binary fields at every approved point.")
+
+    def descriptor(self, fields):
+        capability = fields.get(self.capability)
+        bits = tuple(fields.get(key) for key in (*self.contexts, self.input_state))
+        if (type(capability) is not int or not 0 <= capability < CAPABILITIES
+                or any(type(bit) is not int or bit not in (0, 1) for bit in bits)):
+            return None
+        return (*(int(index == capability) for index in range(CAPABILITIES)), *bits)
+
+
+def supported_relation(rows, descriptor):
+    capability = descriptor[:CAPABILITIES]
+    same = [row for row in rows if row.descriptor[:CAPABILITIES] == capability]
+    observations = {row.group for row in same if row.kind == "observation"}
+    interventions = {row.group for row in same if row.kind == "intervention"}
+    if ({row.rejected for row in same} != {0, 1} or not observations or not interventions
+            or len(observations | interventions) < 2):
+        return False
+    groups = {(a, b): set() for a, b in ((0, 0), (0, 1), (1, 0), (1, 1))}
+    for row in same:
+        if row.descriptor[-1]:
+            groups[row.descriptor[CAPABILITIES:CAPABILITIES + 2]].add(row.group)
+
+    def independent(left, right):
+        return bool(left and right and len(left | right) > 1)
+
+    first = any(independent(groups[0, other], groups[1, other]) for other in (0, 1))
+    second = any(independent(groups[other, 0], groups[other, 1]) for other in (0, 1))
+    a, b = descriptor[CAPABILITIES:CAPABILITIES + 2]
+    return (first or second) and (not a or first) and (not b or second)
