@@ -80,6 +80,14 @@ application = schema_app({"preview": (schema, memory)}, bearer_token_bytes)
 
 실제 SQLite 도구의 요청 유형 12개에서 초기 관측으로 구분할 수 없던 조건을 개입으로 확인했습니다. 보류 216건 중 163건에서 확률을 반환했고, 보류를 0.5로 채점한 Brier는 길이 전용 대조 0.25에서 0.06576으로 줄었습니다. [범주형 조건 평가 245](../research/results/rtm-autoresearch-245.json)
 
+### 유니코드 문자열 길이
+
+스코프에 `"text_length_paths": [["submission", "text"]]`를 지정하면 해당 입력을 코드 포인트 수, 원문 UTF-8 바이트 수, UTF-16 코드 유닛 수, NFC 정규화 뒤 UTF-8 바이트 수로 측정합니다. 배열 안을 가리킬 때는 문자열로 된 0부터 시작하는 인덱스를 사용합니다. RTM은 이 측정값을 경쟁 가설에 사용합니다. 같은 경로의 문자열을 바꾸는 개입은 여러 길이가 동시에 달라져도 한 입력을 바꾼 것으로 계산합니다. [유니코드 인코딩 단위](https://unicode.org/faq/utf_bom.html) · [NFC 정규화](https://www.unicode.org/reports/tr15/)
+
+필드를 생략하거나 `null`을 명시하면 해당 길이는 수치 비교에 참여하지 않습니다. 값이 있다면 인코딩할 수 있는 문자열이어야 하며 빈 문자열의 길이는 0입니다. NFC는 계측에 사용합니다. 실행기는 원문을 공급자 도구에 전달합니다. 스키마 해시는 선택한 경로와 런타임의 유니코드 데이터 버전을 포함하므로 같은 범위를 재현하는 노드는 동일한 데이터 버전을 사용합니다. [실제 도구 검증](../research-history/unicode-text-limit-autoresearch.md)
+
+GB10에서 OpenAPI·SQLite와 MCP·JSON Schema의 네 제약을 검증했습니다. RTM은 처음 관측에 없던 한계를 읽고 실제 개입으로 길이 가설을 좁혔습니다. 도구마다 미사용 요청 24건씩 총 96건을 맞혔으며, 강제 재기동 뒤 192개 예측을 재현했습니다. [GB10 조건 발견과 복원](../research/results/rtm-autoresearch-411.json)
+
 ### 선택 필드의 생략과 null
 
 스코프 선언에 `"presence_paths": [["ticket", "review"], ["items", "0", "override"]]`를 지정하면 각 경로의 생략, 명시적 `null`, 값 있음 상태를 범주로 측정합니다. 입력 JSON을 검증한 뒤 상태를 읽으며, JSON 속성 이름과 0부터 시작하는 배열 인덱스 문자열을 사용합니다. 중간 경로에 값이 없거나 객체·배열을 더 따라갈 수 없으면 그 아래 필드는 생략 상태로 처리합니다. [JSON Schema의 null 정의](https://json-schema.org/understanding-json-schema/reference/null)

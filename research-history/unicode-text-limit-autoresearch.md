@@ -13,3 +13,17 @@ GB10에서 코드 포인트 수가 같은 두 요청을 두 OpenAPI 제약과 UT
 UTF-8 바이트와 UTF-16 코드 유닛의 정의 및 NFC의 합성 규칙은 유니코드 표준의 규약을 따른다. 각 입력에 적용할 제약은 실험 도구가 실제로 실행한 결과로 확인한다. [인코딩 단위](https://unicode.org/faq/utf_bom.html) · [Unicode NFC](https://www.unicode.org/reports/tr15/) · [SQLite 문자열 길이](https://www.sqlite.org/lang_corefunc.html#length)
 
 첫 후보 `09f1da7c382b74d79ce30a32b1d24505d36bff51`에서는 MCP 시험 실행기의 도구 이름 인자와 읽기 계측의 `name` 필드가 이름 충돌을 일으켰다. 도구 호출용 인자를 구분한 뒤 같은 시험을 반복한다.
+
+### 실행 411 결과
+
+RTM은 네 도구 모두에서 실제 한계를 읽는 계측을 먼저 골랐다. 도구별로 세 번씩 승인한 개입을 실제 실행했다. 한계 5와 9에서 관측하고 중간 한계 7로 바꿔 세 가지 인코딩 제약과 코드 포인트 제약 각각에서 미사용 요청 24건을 맞혔다. 코드 포인트 길이 대조는 같은 도구 결과를 받았으며 UTF-8·NFC UTF-8·UTF-16 세 범위의 72건을 보류했다. 코드 포인트 제약에서는 기존 길이 대조 역시 24건을 맞혔다. 평균 Brier는 범위 균등 가중에서 0.18356 낮았다. 충돌 철회 뒤 같은 확률을 복원했고, 강제 종료 뒤 192개 응답과 여덟 스코프의 원장 리비전을 확인했다. [실행 411](../research/results/rtm-autoresearch-411.json)
+
+GB10에서 실행한 코드는 `155f524f17339ec0811ef2eb97d6d3383b88ddbe`이고, 결과 SHA-256은 `a8797793ad464de657148f6644b98efaf3cb86a78639659d59b6afd5830426a2`이다. 로컬 스키마·권한·원장 회귀 78건도 통과했다. 승인 고객 표본은 0건이다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_schema_text_limits.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```
+
+실행 410은 체크포인트와 가중치 인자를 생략한다.

@@ -1,0 +1,100 @@
+{
+  "run": 411,
+  "accepted": true,
+  "scopes": {
+    "utf8-text": {
+      "heldOut": 24,
+      "covered": 24,
+      "correct": 24,
+      "brier": 0.005130118414587762,
+      "approvedProbes": 3,
+      "instruments": [
+        "limit"
+      ]
+    },
+    "utf8-length": {
+      "heldOut": 24,
+      "covered": 0,
+      "correct": 0,
+      "brier": 0.25,
+      "approvedProbes": 1,
+      "instruments": [
+        "limit"
+      ]
+    },
+    "normalized-text": {
+      "heldOut": 24,
+      "covered": 24,
+      "correct": 24,
+      "brier": 0.005246922000250963,
+      "approvedProbes": 3,
+      "instruments": [
+        "limit"
+      ]
+    },
+    "normalized-length": {
+      "heldOut": 24,
+      "covered": 0,
+      "correct": 0,
+      "brier": 0.25,
+      "approvedProbes": 1,
+      "instruments": [
+        "limit"
+      ]
+    },
+    "utf16-text": {
+      "heldOut": 24,
+      "covered": 24,
+      "correct": 24,
+      "brier": 0.005402660114468563,
+      "approvedProbes": 3,
+      "instruments": [
+        "limit"
+      ]
+    },
+    "utf16-length": {
+      "heldOut": 24,
+      "covered": 0,
+      "correct": 0,
+      "brier": 0.25,
+      "approvedProbes": 1,
+      "instruments": [
+        "limit"
+      ]
+    },
+    "codepoint-text": {
+      "heldOut": 24,
+      "covered": 24,
+      "correct": 24,
+      "brier": 0.005441594643022963,
+      "approvedProbes": 3,
+      "instruments": [
+        "limit"
+      ]
+    },
+    "codepoint-length": {
+      "heldOut": 24,
+      "covered": 24,
+      "correct": 24,
+      "brier": 0.005441594643022963,
+      "approvedProbes": 1,
+      "instruments": [
+        "limit"
+      ]
+    }
+  },
+  "balancedBrierGain": 0.1835550748676732,
+  "withdrawalRestored": true,
+  "restartReplayed": 192,
+  "ledgerAudit": {
+    "codepoint-length": 8,
+    "codepoint-text": 10,
+    "normalized-length": 8,
+    "normalized-text": 10,
+    "utf16-length": 8,
+    "utf16-text": 10,
+    "utf8-length": 8,
+    "utf8-text": 10
+  },
+  "approvedCustomerCases": 0
+}

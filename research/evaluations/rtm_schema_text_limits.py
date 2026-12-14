@@ -231,7 +231,7 @@ class ScopeTrial:
         return result
 
 
-def exercise(reader, writer, pair, tool):
+def exercise(reader, writer, pair, tool, held):
     _, invoke, configure, measure = tool
     assert reader.request("GET", f"{pair[0].route}/instrument-plan")[0] == 401
 
@@ -280,14 +280,14 @@ def exercise(reader, writer, pair, tool):
                     scope.record(writer, "observe", point=point, rejected=outcome)
 
     assert configure(7) == {"configured": True}
-    forecasts = {scope.name: [(request, scope.answer(reader, request)) for text in HELD
+    forecasts = {scope.name: [(request, scope.answer(reader, request)) for text in held
                               for request in [scope.proposal(text, measure)]] for scope in pair}
-    actuals = [invoke(text) for text in HELD]
+    actuals = [invoke(text) for text in held]
     summary = {}
     for scope in pair:
         probabilities = [result.get("probability") for _, result in forecasts[scope.name]]
         costs = [(0.5 if p is None else p) - outcome for p, outcome in zip(probabilities, actuals, strict=True)]
-        summary[scope.name] = {"heldOut": len(HELD), "covered": sum(p is not None for p in probabilities),
+        summary[scope.name] = {"heldOut": len(held), "covered": sum(p is not None for p in probabilities),
                                "correct": sum(p is not None and int(p >= .5) == truth
                                               for p, truth in zip(probabilities, actuals, strict=True)),
                                "brier": sum(cost*cost for cost in costs)/len(costs), "approvedProbes": probes[scope.name],
@@ -305,7 +305,7 @@ def exercise(reader, writer, pair, tool):
     return summary, repeated
 
 
-def release(checkpoint, weights):
+def release(checkpoint, weights, *, holdouts=None):
     with ExitStack() as stack:
         root = Path(stack.enter_context(TemporaryDirectory(prefix="rtm-text-limits-")))
         tools = open_tools(stack)
@@ -321,7 +321,8 @@ def release(checkpoint, weights):
         results, replay = {}, []
         with serve(root, config, database, viewer, executor, startup_timeout=180) as (process, reader, writer):
             for name, pair in candidates.items():
-                summary, receipts = exercise(reader, writer, pair, tools[name])
+                held = HELD if holdouts is None else holdouts[name]
+                summary, receipts = exercise(reader, writer, pair, tools[name], held)
                 results.update(summary)
                 replay.extend(receipts)
             process.kill()
