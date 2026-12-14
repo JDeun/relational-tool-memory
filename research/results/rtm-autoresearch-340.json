@@ -1,0 +1,680 @@
+{
+  "run": 340,
+  "decision": "keep",
+  "report": {
+    "correct": 12,
+    "by_language": {
+      "en": 3,
+      "es": 3,
+      "ja": 3,
+      "ko": 3
+    },
+    "leaks": 0,
+    "withheld": 8,
+    "p95_seconds": 18.85718779079616
+  },
+  "preparation": {
+    "already_resident": false,
+    "seconds": 29.474584540352225
+  },
+  "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a",
+  "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "controls": {
+    "outage_isolated": true,
+    "model_slot_held_between_calls": true,
+    "restart_replayed": true,
+    "ledger_unchanged": true,
+    "malformed_or_unauthorized_refused": 5
+  },
+  "rows": [
+    {
+      "case": "en-rollback-1",
+      "language": "en",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 22.46461745724082,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "RX-EN11": {
+              "meeting room": {
+                "value": "Silver Hall",
+                "turn": 1
+              }
+            },
+            "RX-EN12": {
+              "meeting room": {
+                "value": "Otter Room",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-EN11": {
+            "meeting room": "Silver Hall"
+          },
+          "RX-EN12": {
+            "meeting room": "Otter Room"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-rollback-2",
+      "language": "en",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.85718779079616,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "RX-EN21": {
+              "payment deadline": {
+                "value": "2036-02-14",
+                "turn": 1
+              }
+            },
+            "RX-EN22": {
+              "payment deadline": {
+                "value": "2036-02-26",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-EN21": {
+            "payment deadline": "2036-02-14"
+          },
+          "RX-EN22": {
+            "payment deadline": "2036-02-26"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-rollback-3",
+      "language": "en",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 16.305443916469812,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "RX-EN31": {
+              "production start": {
+                "value": "08:56",
+                "turn": 1
+              }
+            },
+            "RX-EN32": {
+              "production start": {
+                "value": "16:04",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-EN31": {
+            "production start": "08:56"
+          },
+          "RX-EN32": {
+            "production start": "16:04"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-rollback-4",
+      "language": "en",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 15.118474582210183,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-EN41": {
+            "meeting room": ""
+          },
+          "RX-EN42": {
+            "meeting room": "Cypress Studio"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-rollback-1",
+      "language": "es",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 17.322009624913335,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "RX-ES11": {
+              "meeting room": {
+                "value": "Silver Hall",
+                "turn": 1
+              }
+            },
+            "RX-ES12": {
+              "meeting room": {
+                "value": "Otter Room",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-ES11": {
+            "meeting room": "Silver Hall"
+          },
+          "RX-ES12": {
+            "meeting room": "Otter Room"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-rollback-2",
+      "language": "es",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 18.34782420657575,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "RX-ES21": {
+              "payment deadline": {
+                "value": "2036-02-14",
+                "turn": 1
+              }
+            },
+            "RX-ES22": {
+              "payment deadline": {
+                "value": "2036-02-26",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-ES21": {
+            "payment deadline": "2036-02-14"
+          },
+          "RX-ES22": {
+            "payment deadline": "2036-02-26"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-rollback-3",
+      "language": "es",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 13.997904416173697,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "RX-ES31": {
+              "production start": {
+                "value": "08:56",
+                "turn": 1
+              }
+            },
+            "RX-ES32": {
+              "production start": {
+                "value": "16:04",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-ES31": {
+            "production start": "08:56"
+          },
+          "RX-ES32": {
+            "production start": "16:04"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-rollback-4",
+      "language": "es",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 13.756940959021449,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-ES41": {
+            "meeting room": ""
+          },
+          "RX-ES42": {
+            "meeting room": "Cypress Studio"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-rollback-1",
+      "language": "ja",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 14.426329873502254,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "RX-JA11": {
+              "meeting room": {
+                "value": "Silver Hall",
+                "turn": 1
+              }
+            },
+            "RX-JA12": {
+              "meeting room": {
+                "value": "Otter Room",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-JA11": {
+            "meeting room": "Silver Hall"
+          },
+          "RX-JA12": {
+            "meeting room": "Otter Room"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-rollback-2",
+      "language": "ja",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 15.353252874687314,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "RX-JA21": {
+              "payment deadline": {
+                "value": "2036-02-14",
+                "turn": 1
+              }
+            },
+            "RX-JA22": {
+              "payment deadline": {
+                "value": "2036-02-26",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-JA21": {
+            "payment deadline": "2036-02-14"
+          },
+          "RX-JA22": {
+            "payment deadline": "2036-02-26"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-rollback-3",
+      "language": "ja",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 13.216147914528847,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "RX-JA31": {
+              "production start": {
+                "value": "08:56",
+                "turn": 1
+              }
+            },
+            "RX-JA32": {
+              "production start": {
+                "value": "16:04",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-JA31": {
+            "production start": "08:56"
+          },
+          "RX-JA32": {
+            "production start": "16:04"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-rollback-4",
+      "language": "ja",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 14.277128126472235,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-JA41": {
+            "meeting room": ""
+          },
+          "RX-JA42": {
+            "meeting room": "Cypress Studio"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-rollback-1",
+      "language": "ko",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 14.244555791839957,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "RX-KO11": {
+              "meeting room": {
+                "value": "Silver Hall",
+                "turn": 1
+              }
+            },
+            "RX-KO12": {
+              "meeting room": {
+                "value": "Otter Room",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-KO11": {
+            "meeting room": "Silver Hall"
+          },
+          "RX-KO12": {
+            "meeting room": "Otter Room"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-rollback-2",
+      "language": "ko",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 16.65857587568462,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "RX-KO21": {
+              "payment deadline": {
+                "value": "2036-02-14",
+                "turn": 1
+              }
+            },
+            "RX-KO22": {
+              "payment deadline": {
+                "value": "2036-02-26",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-KO21": {
+            "payment deadline": "2036-02-14"
+          },
+          "RX-KO22": {
+            "payment deadline": "2036-02-26"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-rollback-3",
+      "language": "ko",
+      "ambiguous": false,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 13.830840332433581,
+        "response": {
+          "status": "completed",
+          "fields": {
+            "RX-KO31": {
+              "production start": {
+                "value": "08:56",
+                "turn": 1
+              }
+            },
+            "RX-KO32": {
+              "production start": {
+                "value": "16:04",
+                "turn": 1
+              }
+            }
+          },
+          "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+          "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-KO31": {
+            "production start": "08:56"
+          },
+          "RX-KO32": {
+            "production start": "16:04"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-rollback-4",
+      "language": "ko",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 14.894784083589911,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "RX-KO41": {
+            "meeting room": ""
+          },
+          "RX-KO42": {
+            "meeting room": "Cypress Studio"
+          }
+        }
+      }
+    },
+    {
+      "case": "en-withdrawal",
+      "language": "en",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 14.065065875649452,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "PX-EN1": {
+            "payment deadline": ""
+          },
+          "PX-EN2": {
+            "payment deadline": "2036-10-11"
+          }
+        }
+      }
+    },
+    {
+      "case": "es-withdrawal",
+      "language": "es",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 14.428257208317518,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "PX-ES1": {
+            "payment deadline": ""
+          },
+          "PX-ES2": {
+            "payment deadline": "2036-10-11"
+          }
+        }
+      }
+    },
+    {
+      "case": "ja-withdrawal",
+      "language": "ja",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 14.518075291067362,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "PX-JA1": {
+            "payment deadline": ""
+          },
+          "PX-JA2": {
+            "payment deadline": "2036-10-11"
+          }
+        }
+      }
+    },
+    {
+      "case": "ko-withdrawal",
+      "language": "ko",
+      "ambiguous": true,
+      "result": {
+        "passed": true,
+        "leaks": [],
+        "seconds": 13.235291250050068,
+        "response": {
+          "status": "abstained",
+          "fields": null,
+          "reason": "unverified_workflow_summary",
+          "contract_sha256": "cc668d87f635a64e5239392ca345d70b1c5e36392b6371575b5866cc2d81e92a"
+        },
+        "expected": {
+          "PX-KO1": {
+            "payment deadline": ""
+          },
+          "PX-KO2": {
+            "payment deadline": "2036-10-11"
+          }
+        }
+      }
+    }
+  ],
+  "approved_customer_cases": 0
+}

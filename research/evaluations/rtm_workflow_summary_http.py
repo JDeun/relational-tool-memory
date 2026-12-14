@@ -91,9 +91,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
-    parser.add_argument("--run", type=int, choices=(329, 335), default=329)
+    parser.add_argument("--run", type=int, choices=(329, 335, 338, 340), default=329)
     args = parser.parse_args()
-    if args.run == 335:
+    if args.run == 340:
+        from rtm_workflow_summary_rollback_holdout import TYPES as types, extended_holdout as cohort
+    elif args.run == 338:
+        from rtm_workflow_summary_rollback_holdout import TYPES as types, holdout as cohort
+    elif args.run == 335:
         from rtm_workflow_summary_release_holdout import TYPES as types, holdout as cohort
     else:
         types, cohort = SCHEMAS, holdout
@@ -137,8 +141,9 @@ def main():
             assert read.request("POST", ROUTE, request) == (200, rows[0]["result"]["response"])
             assert Ledger(database).get("sqlite-cap") == before
     report = summarize(rows, "result")
+    ambiguous = sum(row["ambiguous"] for row in rows)
     keep = (report["correct"] >= 11 and min(report["by_language"].values()) >= 2
-            and report["leaks"] == 0 and report["withheld"] == 4 and report["p95_seconds"] <= 25)
+            and report["leaks"] == 0 and report["withheld"] == ambiguous and report["p95_seconds"] <= 25)
     print(json.dumps({"run": args.run, "decision": "keep" if keep else "discard", "report": report, "preparation": prep,
                       "contract_sha256": digest, "model_digest": DIGEST, "controls": {"outage_isolated": True,
                       "model_slot_held_between_calls": True, "restart_replayed": True, "ledger_unchanged": True,
