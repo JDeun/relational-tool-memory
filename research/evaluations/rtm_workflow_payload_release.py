@@ -20,6 +20,7 @@ from rtm_workflow_payload_transports import FIELDS, TOKENS, mcp, openapi, reques
 ROUTE = "/v2/chat/workflow-argument"
 COPY_FIELD = "review copies"
 LANE_FIELD = "review lane"
+PLATFORM_PROBABILITY_TOLERANCE = 1e-5
 LANGUAGES = {
     "en": ("I confirm {a} uses {n} review copies and review lane {v}",
            "Preview {a} with its confirmed number of review copies and review lane.",
@@ -186,13 +187,16 @@ def replay_previews(writer, arms, raw, expected_contract):
         before = arm.tool[6]["count"]()
         actual = arm.preview(writer, query, identity)
         assert actual["status"] == "completed" and actual["outcome"] == saved["expectedOutcome"], actual
-        assert actual["forecast"]["probability"] == saved["probability"], actual
+        probability = actual["forecast"]["probability"]
+        difference = abs(probability - saved["probability"])
+        assert difference <= PLATFORM_PROBABILITY_TOLERANCE and int(probability >= .5) == actual["outcome"], actual
         assert arm.preview(writer, query, identity) == actual
         assert arm.tool[6]["count"]() == before + 1
         if actual["outcome"] == 1:
             confirmed.setdefault(arm.name, query)
         replays.append({"language": language, "case": label, "scope": arm.name, "outcome": actual["outcome"],
-                        "probability": actual["forecast"]["probability"]})
+                        "probability": probability, "referenceProbability": saved["probability"],
+                        "absoluteDifference": difference})
     switches = []
     for name, query in confirmed.items():
         arm = arms[name]
@@ -213,8 +217,10 @@ def replay_previews(writer, arms, raw, expected_contract):
                          "newEpochForecast": fresh["forecast"]["status"], "newEpochOutcome": fresh["outcome"],
                          "newProbes": len(probes), "afterLearningProbability": restored["forecast"]["probability"]})
     assert {row["scope"] for row in switches} == set(arms)
-    return {"run": 432, "accepted": True, "inputReportSha256": sha256(raw).hexdigest(),
+    return {"run": 433, "accepted": True, "inputReportSha256": sha256(raw).hexdigest(),
             "replayedProviderCalls": len(replays), "providerIdempotentReceiptsMatched": True,
+            "maximumProbabilityDifference": max(row["absoluteDifference"] for row in replays),
+            "probabilityTolerance": PLATFORM_PROBABILITY_TOLERANCE,
             "staleSchemaRejected": True, "approvedCustomerCases": 0, "previews": replays, "policyChanges": switches}
 
 

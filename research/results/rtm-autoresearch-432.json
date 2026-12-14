@@ -1,0 +1,21 @@
+{
+  "run": 432,
+  "accepted": false,
+  "commit": "581e5c440bbc27cc0e5dbd872f9a213a194d3a9c",
+  "inputReportSha256": "d35d2b9925d2e432882397876d65586a61437a9a4498a691945a918e24c38b4a",
+  "device": "NVIDIA GB10",
+  "torchVersion": "2.15.0+cu132",
+  "cudaVersion": "13.2",
+  "cudaTensorCheck": true,
+  "approvedCustomerCases": 0,
+  "failedCriterion": "exact cross-platform forecast probability",
+  "firstCase": {
+    "language": "en",
+    "case": "archive_reject",
+    "scope": "openapi",
+    "expectedOutcome": 1,
+    "outcome": 1,
+    "referenceProbability": 0.9297459989622094,
+    "probability": 0.929747272139683
+  }
+}
