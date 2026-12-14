@@ -24,7 +24,7 @@ from rtm_model.schema_memory import SchemaRTM
 from rtm_model.schema_relation import RelationProjection, request_identity, select_relation_instruments, supported_relation
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.__main__ import open_schema_journal
-from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode, sqlite_connection
+from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode, sqlite_connection, sqlite_transaction
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
 from rtm_service.shadow import (DISPATCH_COMPARISON, FALLBACK_COMPARISON, HYPOTHESIS_COMPARISON, VERSIONED_COMPARISON,
                                 ShadowCapture, ShadowWriter, export, stamp)
@@ -549,6 +549,20 @@ class ProspectiveCapture(TestCase):
                 reply.result(5)
         with sqlite_connection(path, readonly=True) as db:
             self.assertEqual(db.execute("SELECT value FROM writes").fetchall(), [])
+
+    def test_reused_connection_rolls_back_a_commit_error_before_next_batch(self):
+        with sqlite_connection(self.folder / "reuse.sqlite") as db:
+            db.execute("CREATE TABLE parents (id INTEGER PRIMARY KEY)")
+            db.execute("CREATE TABLE children (parent REFERENCES parents(id) DEFERRABLE INITIALLY DEFERRED)")
+            with self.assertRaises(sqlite3.IntegrityError):
+                with sqlite_transaction(db):
+                    db.execute("INSERT INTO children VALUES (1)")
+            self.assertFalse(db.in_transaction)
+            self.assertEqual(db.execute("SELECT parent FROM children").fetchall(), [])
+            with sqlite_transaction(db):
+                db.execute("INSERT INTO parents VALUES (2)")
+                db.execute("INSERT INTO children VALUES (2)")
+            self.assertEqual(db.execute("SELECT parent FROM children").fetchall(), [(2,)])
 
     def test_finalize_then_record_outcome_without_raw_input(self):
         with patch("rtm_service.shadow.now_utc", return_value=self.start):
