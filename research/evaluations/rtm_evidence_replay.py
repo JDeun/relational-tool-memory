@@ -1,0 +1,148 @@
+import argparse
+from collections import defaultdict
+from functools import lru_cache
+from itertools import product
+import json
+from pathlib import Path
+from random import Random
+import signal
+from statistics import mean
+from time import monotonic
+
+import torch
+
+from rtm_generalization import BITS, TOOLS, invalid_utf8, reject, specimen
+from rtm_service.model import QwenRuntime, proposal, result
+
+from causal_relation_memory import CausalRelationMemory
+from learned_relation_proposals import consistent_hypotheses, table
+
+
+CONDITIONS = ("clean", "independent", "replay", "shared")
+
+
+def episodes():
+    for (tool, (op, _, _)), seed in product(TOOLS.items(), range(8)):
+        rng = Random(f"rtm/199/layout/{tool}/{seed}")
+        observed, truths, (anchor, *_) = table(7, 3, op, rng, lambda *_: 0)
+        points = sorted({bits for bits, _ in observed})
+        actual = truths[0]
+        source, = set(actual[1]) - {anchor}
+        allowed = [i for i in range(7) if i != anchor]
+
+        def read(bits, marker):
+            return reject(tool, specimen(tool, bits[source], bits[anchor], marker))
+
+        labels = [(bits, read(bits, f"held-{i}")) for i, bits in enumerate(BITS)]
+        for condition in CONDITIONS:
+            noise_rng = Random(f"rtm/199/record/{tool}/{seed}/{condition}")
+            replay_at = noise_rng.choice(points)
+            observations = []
+            for i, bits in enumerate(points):
+                for run in range(5):
+                    # Distinct specimen executions can still share an identified error source.
+                    group = 0 if condition == "shared" else run
+                    outcome = read(bits, f"observed-{i}-{run}")
+                    replayed = condition == "replay" and bits == replay_at and run == 0
+                    wrong = replayed or (condition == "independent" and noise_rng.random() < 0.12)
+                    observation = (bits, group, outcome ^ wrong)
+                    observations.extend([observation] * (8 if replayed else 1))
+            yield tool, condition, seed, actual, allowed, observations, labels, read
+
+    for seed in range(8):
+        fields = Random(f"rtm/199/outside/{seed}").sample(range(7), 3)
+
+        def read(bits, _marker):
+            return invalid_utf8(b" ".join(b"\xff" if bits[i] else b"ok" for i in fields))
+
+        observations = [(bits, run, read(bits, "observe")) for bits in BITS for run in range(5)]
+        labels = [(bits, read(bits, "held")) for bits in BITS]
+        yield "utf8", "outside", seed, None, list(range(7)), observations, labels, read
+
+
+def per_delivery(observations):
+    grouped = defaultdict(list)
+    for bits, _, outcome in observations:
+        grouped[bits].append(outcome)
+    return [(bits, int(2 * sum(rows) > len(rows))) for bits, rows in grouped.items() if 2 * sum(rows) != len(rows)]
+
+
+def evaluate(rows, proposer, forecast, actual, allowed, labels, read):
+    memory = CausalRelationMemory(rows, proposer)
+    checks = memory.confirm(lambda bits: read(bits, "intervention"), allowed, 2)
+    row = memory.read()
+    losses = []
+    for bits, outcome in labels:
+        point = row.point(bits) if row else None
+        p = forecast(point) if point is not None else 0.5
+        losses.append((p - outcome) ** 2)
+    recovered = None
+    if row:
+        memory.retract()
+        assert memory.read() is None
+        repaired = memory.confirm(lambda bits: read(bits, "reread"), allowed, 2)
+        recovered = memory.read() == row and repaired == checks
+        assert recovered
+    return {"correct": row is not None and row.rule == actual, "wrong": row is not None and row.rule != actual,
+            "relation": row.rule if row else None, "interventions": len(checks), "exactReread": recovered, "brier": mean(losses)}
+
+
+def summarize(rows):
+    return {"episodes": len(rows), "correct": sum(row["correct"] for row in rows), "wrong": sum(row["wrong"] for row in rows),
+            "abstained": sum(row["relation"] is None for row in rows), "restored": sum(row["exactReread"] is True for row in rows),
+            "calls": sum(row["interventions"] for row in rows), "brier": mean(row["brier"] for row in rows)}
+
+
+def run(runtime, candidate=None):
+    learned = proposal()
+    forecast = lru_cache(maxsize=None)(runtime.forecast)
+    traces = []
+    for tool, condition, seed, actual, allowed, observations, labels, read in episodes():
+        arms = {"baseline": ([(bits, outcome) for bits, _, outcome in observations], learned, forecast),
+                "deliveryMajority": (per_delivery(observations), learned, forecast)}
+        if candidate:
+            prepared = candidate(observations)
+            arms["quorum"] = (prepared, learned, forecast)
+            arms["direct"] = (prepared, consistent_hypotheses, lambda point: point[2])
+        results = {key: evaluate(rows, propose, predict, actual, allowed, labels, read)
+                   for key, (rows, propose, predict) in arms.items()}
+        traces.append({"tool": tool, "condition": condition, "seed": seed, "expected": actual, "arms": results})
+
+    summaries = {arm: {condition: summarize([row["arms"][arm] for row in traces if row["condition"] == condition])
+                       for condition in (*CONDITIONS, "outside")}
+                 for arm in traces[0]["arms"]}
+    primary = {arm: mean(row["arms"][arm]["brier"] for row in traces if row["condition"] in ("independent", "replay"))
+               for arm in summaries}
+    assert len(traces) == 104 and summaries["baseline"]["clean"]["correct"] == 24
+    decision = "baseline"
+    if candidate:
+        scores = summaries["quorum"]
+        passed = (primary["baseline"] - primary["quorum"] >= 0.05 and scores["clean"]["correct"] == 24
+                  and all(scores[key]["correct"] >= 12 for key in ("independent", "replay"))
+                  and not any(row["wrong"] for row in scores.values())
+                  and scores["shared"]["abstained"] == 24 and scores["outside"]["abstained"] == 8)
+        decision = "keep" if passed else "discard"
+    return {"decision": decision, "primaryBrier": primary, "summaries": summaries, "traces": traces}
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Run the preregistered evidence replay evaluation.")
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--candidate", action="store_true")
+    args = parser.parse_args()
+    candidate = None
+    if args.candidate:
+        from rtm_evidence_quorum import independent_majority
+
+        candidate = independent_majority
+    signal.alarm(300)
+    start = monotonic()
+    with torch.inference_mode():
+        runtime = QwenRuntime(args.checkpoint)
+        scores = run(runtime, candidate)
+    print(json.dumps({"run": 199, "model": runtime.identity, "weightsDigest": result(183)["weightsDigest"],
+                      "torch": torch.__version__, "seconds": monotonic() - start, **scores}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
