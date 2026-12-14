@@ -1,0 +1,189 @@
+"""Score paired, pseudonymous field observations without retaining request data."""
+
+import argparse
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from datetime import datetime
+from hashlib import sha256
+import json
+from math import ceil, isfinite
+from pathlib import Path
+import re
+from statistics import mean
+
+
+STAMP = "rtm/paired-field-traces/1"
+SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+SHA1 = re.compile(r"[0-9a-f]{40}\Z")
+KINDS = ("fixture", "public-replay", "customer-shadow", "customer-production")
+COUNTS = ("minimum_cases", "minimum_scopes", "minimum_labels_per_scope", "minimum_window_seconds")
+RATES = ("minimum_label_rate", "minimum_forecast_rate", "maximum_error_rate",
+         "minimum_brier_gain", "maximum_scope_brier_regression")
+LATENCY = ("maximum_p95_ms", "maximum_p99_ms")
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def decode(text):
+    def unique(fields):
+        result = dict(fields)
+        require(len(result) == len(fields), "Repeated JSON field.")
+        return result
+
+    return json.loads(text, object_pairs_hook=unique)
+
+
+def exact(obj, keys):
+    require(isinstance(obj, dict) and obj.keys() == set(keys), "Unexpected or missing fields.")
+
+
+def number(value, *, maximum=None):
+    finite = (type(value) is int and 0 <= value <= 2**53 - 1) or (type(value) is float and isfinite(value) and value >= 0)
+    return finite and (maximum is None or value <= maximum)
+
+
+def time_utc(value):
+    require(isinstance(value, str) and "T" in value and value.endswith("Z"), "Expected a UTC timestamp ending in Z.")
+    return datetime.fromisoformat(value)
+
+
+def policy_from(document):
+    exact(document, COUNTS + RATES + LATENCY)
+    for key in COUNTS:
+        value = document[key]
+        require(type(value) is int and value > 0, f"Expected a positive integer for {key}.")
+    for key in RATES:
+        require(number(document[key], maximum=1), f"Expected a rate in [0, 1] for {key}.")
+    for key in LATENCY:
+        require(number(document[key]) and document[key] > 0, f"Expected positive milliseconds for {key}.")
+    require(document["maximum_p95_ms"] <= document["maximum_p99_ms"], "p95 limit must not exceed p99 limit.")
+    return document
+
+
+def header_from(header):
+    exact(header, ("schema", "source_kind", "release_commit"))
+    require(header["schema"] == STAMP and header["source_kind"] in KINDS, "Unknown trace schema or source kind.")
+    commit = header["release_commit"]
+    require(isinstance(commit, str) and SHA1.fullmatch(commit), "Expected a full release commit identifier.")
+    return header
+
+
+def sample_from(sample):
+    exact(sample, ("event", "scope", "prediction_at", "outcome_at", "outcome", "status",
+                   "rtm_probability", "reference_probability", "elapsed_ms"))
+    for key in ("event", "scope"):
+        require(isinstance(sample[key], str) and SHA256.fullmatch(sample[key]), f"Expected a pseudonymous {key} identifier.")
+    require(number(sample["elapsed_ms"]), "Expected nonnegative response milliseconds.")
+    status = sample["status"]
+    require(status in ("predicted", "abstained", "error"), "Unknown forecast status.")
+    forecast, reference = sample["rtm_probability"], sample["reference_probability"]
+    require(number(forecast, maximum=1) if status == "predicted" else forecast is None,
+            "RTM probability does not match the forecast status.")
+    require(number(reference, maximum=1), "Expected a paired reference probability.")
+    started = time_utc(sample["prediction_at"])
+    outcome = sample["outcome"]
+    if outcome is None:
+        require(sample["outcome_at"] is None, "Unlabeled observation has an outcome timestamp.")
+    else:
+        require(type(outcome) is int and outcome in (0, 1), "Expected a binary outcome.")
+        require(started < time_utc(sample["outcome_at"]), "A forecast must precede the measured outcome.")
+    return started
+
+
+@dataclass
+class Scope:
+    cases: int = 0
+    labels: int = 0
+    rtm_error: float = 0.0
+    reference_error: float = 0.0
+
+    def add(self, sample):
+        self.cases += 1
+        truth = sample["outcome"]
+        if truth is not None:
+            self.labels += 1
+            forecast = sample["rtm_probability"]
+            reference = sample["reference_probability"]
+            self.rtm_error += ((0.5 if forecast is None else forecast) - truth)**2
+            self.reference_error += (reference - truth)**2
+
+    def paired(self):
+        return (self.rtm_error / self.labels, self.reference_error / self.labels)
+
+
+def evaluate(handle, policy):
+    digest = sha256()
+
+    def read(line):
+        digest.update(line)
+        return decode(line)
+
+    header = header_from(read(handle.readline()))
+    scopes, counts, seen, latencies = defaultdict(Scope), Counter(), set(), []
+    earliest = latest = None
+    for line_number, line in enumerate(handle, 2):
+        try:
+            sample = read(line)
+            instant = sample_from(sample)
+            require(sample["event"] not in seen, "Repeated pseudonymous event.")
+        except ValueError as exc:
+            raise ValueError(f"Trace line {line_number}: {exc}") from None
+        seen.add(sample["event"])
+        counts[sample["status"]] += 1
+        scopes[sample["scope"]].add(sample)
+        latencies.append(sample["elapsed_ms"])
+        earliest = instant if earliest is None else min(instant, earliest)
+        latest = instant if latest is None else max(instant, latest)
+    count = len(seen)
+    require(count > 0, "No observations.")
+    labels = sum(scope.labels for scope in scopes.values())
+    labeled = [scope for scope in scopes.values() if scope.labels]
+    latencies.sort()
+    p95, p99 = (latencies[ceil(count * p) - 1] for p in (0.95, 0.99))
+    window = (latest - earliest).total_seconds()
+    prevalence = {"labels": labels / count, "forecasts": counts["predicted"] / count, "errors": counts["error"] / count}
+    gates = {"count": count >= policy["minimum_cases"], "scopes": len(scopes) >= policy["minimum_scopes"],
+             "window": window >= policy["minimum_window_seconds"], "labelRate": prevalence["labels"] >= policy["minimum_label_rate"],
+             "forecastRate": prevalence["forecasts"] >= policy["minimum_forecast_rate"],
+             "errorRate": prevalence["errors"] <= policy["maximum_error_rate"],
+             "p95": p95 <= policy["maximum_p95_ms"], "p99": p99 <= policy["maximum_p99_ms"],
+             "scopeLabels": all(s.labels >= policy["minimum_labels_per_scope"] for s in scopes.values())}
+    pooled, balanced, worst = None, None, None
+    if labels:
+        pooled = (sum(s.rtm_error for s in labeled) / labels, sum(s.reference_error for s in labeled) / labels)
+        pair_scores = [s.paired() for s in labeled]
+        balanced = tuple(mean(values) for values in zip(*pair_scores, strict=True))
+        worst = max(rtm - reference for rtm, reference in pair_scores)
+    gain = policy["minimum_brier_gain"]
+    gates.update(pooledBrier=pooled is not None and pooled[1] - pooled[0] >= gain,
+                 scopeBalancedBrier=balanced is not None and balanced[1] - balanced[0] >= gain,
+                 worstScope=worst is not None and worst <= policy["maximum_scope_brier_regression"])
+    passed = all(gates.values())
+    return {"sourceKind": header["source_kind"], "releaseCommit": header["release_commit"], "cases": count,
+            "scopes": len(scopes), "labeled": labels, "windowSeconds": window, "responses": dict(counts),
+            "tracesSha256": digest.hexdigest(),
+            "p95Ms": p95, "p99Ms": p99, "rates": prevalence,
+            "pooledBrier": dict(zip(("rtm", "reference"), pooled, strict=True)) if pooled else None,
+            "scopeBalancedBrier": dict(zip(("rtm", "reference"), balanced, strict=True)) if balanced else None,
+            "worstScopeBrierRegression": worst, "gates": gates, "passedMetricGates": passed,
+            "eligiblePendingSourceVerification": passed and header["source_kind"].startswith("customer-")}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--traces", required=True, type=Path)
+    parser.add_argument("--policy", required=True, type=Path)
+    args = parser.parse_args()
+    raw_policy = args.policy.read_bytes()
+    policy = policy_from(decode(raw_policy))
+    with args.traces.open("rb") as traces:
+        report = evaluate(traces, policy)
+    report["policySha256"] = sha256(raw_policy).hexdigest()
+    print(json.dumps(report, indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
