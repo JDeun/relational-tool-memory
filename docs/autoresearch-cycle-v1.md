@@ -2483,3 +2483,18 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoint "$rtm_checkpoint" --run 203 --candidate
 PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoint "$rtm_checkpoint" --run 206 --candidate --lookahead
 ```
+
+## 학습형 내부 쓰기와 미경험 도구
+
+개념 v0.3 및 D-037을 기준으로 개별 경험과 관계 슬롯을 실제 모델 내부에 구현했다. 환경별 정책은 실험에서 통제했으며 결과는 실제 표준 라이브러리에서 실행했다. 훈련·개발에 제공한 JSON 문자열, INI, Base64, UTF-8과 동일한 기능을 다른 구현으로 수행하는 TOML, JSON 중복 키, hex, ASCII를 보류했다. 대상 구현의 이름과 결과를 실행 전 예측에 제공하지 않았다. [구조, 수식과 한계](persistent-rtm.md)
+
+| 실행 | 결과 | 판정 |
+| --- | --- | --- |
+| [207](../research/results/rtm-autoresearch-207.json) | 실제 대상 호출 3,072건에서 경험 전용 0.06779, 관계 쓰기 0.01040. 정정·철회·재생이 정확했다. | 채택 |
+| [208](../research/results/rtm-autoresearch-208.json) | 새 64건에서 동결 Qwen 0.26341, 기억 단독 0.01234, 내부 RTM 결합 0.01718. 같은 기억 확률을 프롬프트에 준 Qwen은 0.29547. 영어·한국어 단문 우회 로짓이 일치하고 실제 Qwen 출력에서 쓰기까지 미분이 전달됐다. | 채택 |
+| [210](../research/results/rtm-autoresearch-210.json) | 원인 확인 8/8, 실제 개입 16번, 정정 복원 통과. 두 개입 이후 미경험 도구 16건의 Brier가 0.25에서 0.28724로 상승했다. | 예측 기준 미달 |
+| [211](../research/results/rtm-autoresearch-211.json) | 같은 용량의 활성 개별 경험 쓰기 0.06183, 조건 대조 기반 쓰기 0.01244. 정책의 정확한 생성 규칙을 받은 계산은 0이었다. | 채택 |
+| [212](../research/results/rtm-autoresearch-212.json) | 희소 입력 증강으로 Brier 0.02594를 0.00000439까지 낮췄다. 사전에 등록한 절대 개선 0.03은 기준선의 최대 개선 범위를 초과했다. | 기준 미달. 조건부 실행 213도 생략 |
+| [214](../research/results/rtm-autoresearch-214.json) | 가중치를 고정하고 새 보류 분할에서 희소 Brier 0.02682에서 0.00000640으로 개선했다. 밀집 분할에서도 악화하지 않았다. | 새 절대 오차 기준 통과 |
+
+208에서 첫 실행은 관계 쌍에 기여하지 않는 관측을 정정하는 감사 절차 때문에 중단했다. 해당 절차를 실제 관계 쌍의 관측을 쓰도록 바로잡았다. 첫 208 수정 실행과 209는 모델 프로세스를 겹쳐 실행했을 때 로컬 420초 예산을 초과했다. 위의 208 결과는 같은 보류 규칙을 로컬 CPU의 단일 체크포인트 프로세스로 다시 실행한 경우다. 208의 베이스와 내부 결합은 정보가 다르며, 기억 확률을 문장으로 제공한 대조도 별도로 보존했다.

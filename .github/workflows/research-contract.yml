@@ -7,9 +7,11 @@ on:
       - 'research/autoresearch/**'
       - 'research/models/addressed.pt'
       - 'research/models/rtm-persistent-functional.safetensors'
+      - 'research/models/rtm-persistent-sparse.safetensors'
       - 'rtm_model/**'
       - 'research/evaluations/rtm_function*.py'
       - 'research/evaluations/rtm_persistent*.py'
+      - 'research/evaluations/rtm_sparse*.py'
       - '.github/workflows/research-contract.yml'
   pull_request:
     paths:
@@ -18,9 +20,11 @@ on:
       - 'research/autoresearch/**'
       - 'research/models/addressed.pt'
       - 'research/models/rtm-persistent-functional.safetensors'
+      - 'research/models/rtm-persistent-sparse.safetensors'
       - 'rtm_model/**'
       - 'research/evaluations/rtm_function*.py'
       - 'research/evaluations/rtm_persistent*.py'
+      - 'research/evaluations/rtm_sparse*.py'
       - '.github/workflows/research-contract.yml'
   workflow_dispatch:
 permissions:
@@ -247,13 +251,17 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}
         run: |
-          python -m pip install safetensors==0.8.0
+          python -m pip install numpy==2.5.5 safetensors==0.8.0
           python research/evaluations/rtm_persistent_transfer.py --output "$RUNNER_TEMP/rtm.safetensors" > "$RUNNER_TEMP/rtm-transfer.json"
           python research/evaluations/rtm_persistent_capacity.py > "$RUNNER_TEMP/rtm-capacity.json"
           jq -e '.decision == "keep" and .audit.exactCorrection' "$RUNNER_TEMP/rtm-transfer.json"
           jq -e '.decision == "keep"' "$RUNNER_TEMP/rtm-capacity.json"
           digest=$(jq -r '.artifactSha256' research/results/rtm-autoresearch-207.json)
           printf '%s  %s\n' "$digest" research/models/rtm-persistent-functional.safetensors | sha256sum -c -
+          digest=$(jq -r '.artifactSha256' research/results/rtm-autoresearch-214.json)
+          printf '%s  %s\n' "$digest" research/models/rtm-persistent-sparse.safetensors | sha256sum -c -
+          python research/evaluations/rtm_sparse_training.py --baseline research/models/rtm-persistent-functional.safetensors --audit research/models/rtm-persistent-sparse.safetensors > "$RUNNER_TEMP/rtm-sparse.json"
+          jq -e '.decision == "keep"' "$RUNNER_TEMP/rtm-sparse.json"
       - name: Refit the observed M4 comparison cohort and held-out families
         run: node research/reference/m4-pilot-cohort.mjs | PYTHONDONTWRITEBYTECODE=1 python research/runtime/m4-observed-controls.py --verify research/results/rtm-autoresearch-088.json
       - name: Run the equal-work M4 A and B pilot and replay its correction
