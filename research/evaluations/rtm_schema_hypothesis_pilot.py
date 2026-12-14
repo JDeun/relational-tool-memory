@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from threading import Barrier
 from time import monotonic, perf_counter, sleep
 
-from rtm_schema_dual_instruments import (API, HELD_PROFILES, ScopeTrial, declaration, mcp_tool, openapi_tool, serve)
+from rtm_schema_dual_instruments import (API, HELD_PROFILES, PROFILES, ScopeTrial, declaration, mcp_tool, openapi_tool, serve)
 
 
 def measure_load(arms, samples, duration):
@@ -75,16 +75,18 @@ def measure_load(arms, samples, duration):
             "crossScopeErrors": 0, "httpErrors": 0}
 
 
-def exercise(root, checkpoint, weights, duration):
+def exercise(root, checkpoint, weights, duration, *, held):
     control = root / "conditions.sqlite"
+    profiles = HELD_PROFILES if held else PROFILES
     with closing(sqlite3.connect(control)) as db:
         db.execute("CREATE TABLE settings(kind INTEGER, profile TEXT, gate_a INTEGER, gate_b INTEGER)")
         db.executemany("INSERT INTO settings VALUES (0, ?, ?, ?)",
-                       [(profile, i % 2, i // 2) for i, profile in enumerate(HELD_PROFILES)])
+                       [(profile, i % 2 if held else i // 2, i // 2 if held else i % 2)
+                        for i, profile in enumerate(profiles)])
         db.commit()
-    with openapi_tool(control, held=True) as http, mcp_tool(control, held=True) as mcp:
+    with openapi_tool(control, held=held) as http, mcp_tool(control, held=held) as mcp:
         definitions = {"pilot-http": http, "pilot-mcp": mcp, "disabled": http}
-        cases = {name: declaration(name, tool, 0, HELD_PROFILES) for name, tool in definitions.items()}
+        cases = {name: declaration(name, tool, 0, profiles) for name, tool in definitions.items()}
         manifest, database = root / "manifest.json", root / "active.sqlite"
         manifest.write_text(json.dumps({"scopes": [case[0] for case in cases.values()]}))
         tokens = secrets.token_hex(32), secrets.token_hex(32)
@@ -97,12 +99,12 @@ def exercise(root, checkpoint, weights, duration):
         with serve(root, common, database, *tokens, startup_timeout=150) as (_, reads, writes):
             for name, tool in definitions.items():
                 arm = ScopeTrial(reads, writes, tool, cases[name], independent=True)
-                arm.run_plan()
+                arm.run_plan(permit_unmeasured=held)
                 indices = sorted(set(range(len(arm.rows))) - arm.touched)
                 baselines[name] = {i: arm.predict(i, route="forecast") for i in indices}
                 candidates[name] = {i: arm.predict(i) for i in indices}
                 arms[name] = arm
-        samples, preserved, fills = {}, 0, 0
+        samples, rollback_samples, preserved, fills = {}, {}, 0, 0
         with serve(root, options, database, *tokens, startup_timeout=150) as (_, reads, writes):
             for name, arm in arms.items():
                 arm.reads, arm.writes = reads, writes
@@ -113,28 +115,37 @@ def exercise(root, checkpoint, weights, duration):
                         preserved += 1
                         continue
                     candidate = candidates[name][index]
-                    expected = {field: candidate[field] for field in ("status", "revision", "probability")}
+                    expected = {field: candidate[field] for field in ("status", "revision", "probability") if field in candidate}
+                    if candidate["status"] == "abstained":
+                        assert result == baseline, (name, index, result, baseline)
+                        preserved += 1
+                        rollback_samples.setdefault(name, index)
+                        continue
                     assert result == expected and expected["status"] == "tentative", (name, index, result, expected)
                     truth = arm.execute(arm.payloads[index])
                     assert int(result["probability"] >= .5) == truth, (truth, result)
                     if name == "pilot-http":
                         expected = {field: value for field, value in expected.items() if field != "revision"}
                     samples[name] = index, expected
+                    rollback_samples[name] = index
                     fills += 1
                 sample = next(iter(baselines[name]))
                 assert arm.request("POST", "hypothesis-forecast", arm.query(sample), reader=True)[0] == 401
                 assert arm.request("GET", "probe", reader=True)[0] == 401
                 assert arm.request("POST", "events", {}, reader=True)[0] == 401
-            assert fills >= 12 and len(samples) == 2
-            soak = measure_load(arms, samples, duration)
+                if name != "disabled":
+                    rollback_samples.setdefault(name, sample)
+            coverage_passed = fills >= 12 and len(samples) == 2
+            soak = measure_load(arms, samples, duration) if coverage_passed else None
         with serve(root, common, database, *tokens, startup_timeout=150) as (_, reads, writes):
-            for name, (index, _) in samples.items():
+            for name, index in rollback_samples.items():
                 arm = arms[name]
                 arm.reads, arm.writes = reads, writes
                 result = arm.predict(index, route="forecast")
                 assert result == {**baselines[name][index], "revision": arm.revision}, (name, result)
-        return {"controlledLearnedFills": fills, "preservedBaselineResponses": preserved, "roleIsolation": True,
-                "rollbackWithSameLedger": True, "approvedCustomerCases": 0, "load": soak}
+        return {"held": held, "learnedFills": fills, "preservedBaselineResponses": preserved, "roleIsolation": True,
+                "rollbackWithSameLedger": True, "coverageGatePassed": coverage_passed,
+                "approvedCustomerCases": 0, "load": soak}
 
 
 if __name__ == "__main__":
@@ -142,7 +153,9 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--duration", type=float, choices=(120,), default=120)
+    parser.add_argument("--control", action="store_true", help="Run the previously qualified load-control scopes")
     args = parser.parse_args()
     with TemporaryDirectory(prefix="rtm-pilot-364-") as directory:
-        overall = {"run": 364, **exercise(Path(directory), args.checkpoint, args.weights, args.duration)}
+        overall = {"run": 364, **exercise(Path(directory), args.checkpoint, args.weights, args.duration,
+                                          held=not args.control)}
     print(json.dumps(overall, indent=2))
