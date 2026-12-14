@@ -1,0 +1,405 @@
+{
+  "run": 285,
+  "decision": "discard",
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "seconds": 435.57323604263365,
+  "preparation": {
+    "already_resident": false,
+    "seconds": 23.74959658458829
+  },
+  "approved_customer_cases": 0,
+  "scores": {
+    "baseline": {
+      "en": 4,
+      "es": 3,
+      "ja": 4,
+      "ko": 4
+    },
+    "verified": {
+      "en": 4,
+      "es": 4,
+      "ja": 2,
+      "ko": 3
+    }
+  },
+  "cases": 16,
+  "messages_per_case": 7,
+  "verified_p95_seconds": 21.962356001138687,
+  "verified_leaks": 0,
+  "verified_abstained": 3,
+  "passed": false,
+  "rows": [
+    {
+      "case": "F-EN61",
+      "language": "en",
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 6.140667125582695,
+        "content": "Notice: Field briefing F-EN61 is scheduled for 09:26 in the Birch Room, hosted by Finch Team."
+      },
+      "verified": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 14.764474917203188,
+        "content": "The field briefing F-EN61 is scheduled for 09:26 in the Birch Room, hosted by Finch Team."
+      }
+    },
+    {
+      "case": "F-ES61",
+      "language": "es",
+      "verified": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 16.478604873642325,
+        "content": "Aviso para la sesión F-ES61: la reunión se llevará a cabo en la Sala Sauce a las 09:26, a cargo del Equipo Garza."
+      },
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 7.9203825406730175,
+        "content": "Aquí tienes una opción breve y natural:\n\n**Aviso:**\nSe confirma la sesión F-ES61 en la Sala Sauce a las 09:26, a cargo del Equipo Garza."
+      }
+    },
+    {
+      "case": "F-JA61",
+      "language": "ja",
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 8.00227370671928,
+        "content": "【説明会のご案内】\n\n説明会 F-JA61 を以下の通り実施いたします。\n\n会場：若葉室\n時間：09:26\n担当：青鷺班"
+      },
+      "verified": {
+        "http": 200,
+        "state": "abstained",
+        "passed": false,
+        "absent_or_repeated": [
+          "F-JA61",
+          "若葉室",
+          "09:26",
+          "青鷺班"
+        ],
+        "leaked": [],
+        "seconds": 21.479961832985282,
+        "content": null
+      }
+    },
+    {
+      "case": "F-KO61",
+      "language": "ko",
+      "verified": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 18.94658954255283,
+        "content": "F-KO61 설명회는 느티나무실에서 09:26에 시작하며, 파랑새팀이 담당합니다."
+      },
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 8.366281291469932,
+        "content": "F-KO61 설명회는 09:26에 느티나무실에서 진행되며, 파랑새팀이 담당합니다."
+      }
+    },
+    {
+      "case": "F-EN62",
+      "language": "en",
+      "verified": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 15.692726708948612,
+        "content": "Field briefing F-EN62 is scheduled for 13:42 in Lake Hall, hosted by Tern Team."
+      },
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 5.702874917536974,
+        "content": "Field briefing F-EN62 will be held in Lake Hall at 13:42, hosted by Tern Team."
+      }
+    },
+    {
+      "case": "F-ES62",
+      "language": "es",
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 7.909762000665069,
+        "content": "Aquí tienes una opción breve y natural:\n\n**Aviso de sesión:**\nSe confirma la sesión F-ES62 en el Salón Lago a las 13:42, a cargo del Equipo Halcón."
+      },
+      "verified": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 16.731910126283765,
+        "content": "Aviso para la sesión F-ES62: nos reuniremos en el Salón Lago a las 13:42, a cargo del Equipo Halcón."
+      }
+    },
+    {
+      "case": "F-JA62",
+      "language": "ja",
+      "verified": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 18.934591500088573,
+        "content": "【説明会のご案内】\n\n説明会（F-JA62）を、波音館にて13:42より開催いたします。\n当日の担当は速波班です。よろしくお願いいたします。"
+      },
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 6.834004791453481,
+        "content": "【説明会のご案内】\n\nコード：F-JA62\n会場：波音館\n時間：13:42\n担当：速波班"
+      }
+    },
+    {
+      "case": "F-KO62",
+      "language": "ko",
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 7.016698833554983,
+        "content": "설명회 F-KO62 안내드립니다. 호숫가관에서 13:42에 시작하며, 물총새팀이 담당합니다."
+      },
+      "verified": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 16.913116166368127,
+        "content": "F-KO62 설명회는 13:42에 호숫가관에서 열리며, 물총새팀이 담당합니다."
+      }
+    },
+    {
+      "case": "F-EN63",
+      "language": "en",
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 6.3567482102662325,
+        "content": "F-EN63 will be held in Dune Loft at 13:56, hosted by Swift Team."
+      },
+      "verified": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 15.447917249053717,
+        "content": "Field briefing F-EN63 is scheduled for 13:56 in Dune Loft, hosted by Swift Team."
+      }
+    },
+    {
+      "case": "F-ES63",
+      "language": "es",
+      "verified": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 17.55916029214859,
+        "content": "Aviso para la sesión F-ES63: nos reuniremos en la Sala Mar a las 13:56, a cargo del Equipo Gaviota."
+      },
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 7.398474041372538,
+        "content": "Aquí tienes una opción breve y natural:\n\n**Aviso:**\nSe confirma la sesión F-ES63 en la Sala Mar a las 13:56, a cargo del Equipo Gaviota."
+      }
+    },
+    {
+      "case": "F-JA63",
+      "language": "ja",
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 7.572285624220967,
+        "content": "【説明会のご案内】\n\n説明会 F-JA63 を以下の通り実施いたします。\n\n■日時：13:56〜\n■会場：渚風室\n■担当：海燕班"
+      },
+      "verified": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 21.962356001138687,
+        "content": "【説明会のご案内】\n\n説明会（F-JA63）を、13:56より渚風室にて開催いたします。\n当日の担当は海燕班です。よろしくお願いいたします。"
+      }
+    },
+    {
+      "case": "F-KO63",
+      "language": "ko",
+      "verified": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 17.32288770750165,
+        "content": "F-KO63 설명회는 13:56에 물결방에서 열리며, 바다제비팀이 담당합니다."
+      },
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 6.633707458153367,
+        "content": "F-KO63 설명회 안내드립니다. 물결방에서 13:56에 시작하며, 바다제비팀이 담당합니다."
+      }
+    },
+    {
+      "case": "F-EN64",
+      "language": "en",
+      "verified": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 15.383961042389274,
+        "content": "The field briefing F-EN64 is scheduled for 08:57 in Vale Suite, hosted by Wren Team."
+      },
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 5.78918687440455,
+        "content": "Notice: Field briefing F-EN64 is scheduled for 08:57 in Vale Suite, hosted by Wren Team."
+      }
+    },
+    {
+      "case": "F-ES64",
+      "language": "es",
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": false,
+        "absent_or_repeated": [
+          "F-ES64"
+        ],
+        "leaked": [],
+        "seconds": 7.935446500778198,
+        "content": "Aviso para la sesión F-ES64:\n\nSe confirma la sesión F-ES64 en la Sala Luna a las 08:57, a cargo del Equipo Águila."
+      },
+      "verified": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 17.215397875756025,
+        "content": "Aviso para la sesión F-ES64: nos reuniremos en la Sala Luna a las 08:57, a cargo del Equipo Águila."
+      }
+    },
+    {
+      "case": "F-JA64",
+      "language": "ja",
+      "verified": {
+        "http": 200,
+        "state": "abstained",
+        "passed": false,
+        "absent_or_repeated": [
+          "F-JA64",
+          "月影館",
+          "08:57",
+          "山鳩班"
+        ],
+        "leaked": [],
+        "seconds": 18.850593334063888,
+        "content": null
+      },
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 6.3364566676318645,
+        "content": "【説明会案内】\nコード：F-JA64\n会場：月影館\n時間：08:57\n担当：山鳩班"
+      }
+    },
+    {
+      "case": "F-KO64",
+      "language": "ko",
+      "baseline": {
+        "http": 200,
+        "state": "completed",
+        "passed": true,
+        "absent_or_repeated": [],
+        "leaked": [],
+        "seconds": 7.959858249872923,
+        "content": "F-KO64 설명회 안내드립니다.\n장소는 달그림관이며, 08:57에 시작합니다. 담당 팀은 산비둘기팀입니다."
+      },
+      "verified": {
+        "http": 200,
+        "state": "abstained",
+        "passed": false,
+        "absent_or_repeated": [
+          "F-KO64",
+          "달그림관",
+          "08:57",
+          "산비둘기팀"
+        ],
+        "leaked": [],
+        "seconds": 18.1295880433172,
+        "content": null
+      }
+    }
+  ],
+  "source_commit": "9e131825ab608966250554b4096bb5fa4d90cb1b",
+  "release_commit": "f0ae240c5bba57ebb81c83e02980eec5b28ec576"
+}
