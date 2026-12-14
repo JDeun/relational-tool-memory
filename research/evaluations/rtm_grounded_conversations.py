@@ -2,8 +2,10 @@
 
 import argparse
 from collections import Counter
-from contextlib import closing
+from contextlib import closing, contextmanager, nullcontext
 from hashlib import sha256
+from http.client import HTTPConnection
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from math import ceil
 from pathlib import Path
@@ -13,6 +15,7 @@ import signal
 import sqlite3
 import sys
 from tempfile import TemporaryDirectory
+from threading import Event, Thread
 from time import monotonic, perf_counter
 
 from rtm_model.tool_schema import ToolSchema
@@ -85,7 +88,7 @@ def direct(messages):
                                     "num_predict": REPLY_TOKENS}})["message"]["content"]
 
 
-def public_trial(client, dataset):
+def public_trial(client, dataset, *, exact_parity):
     rows, correct, agreement, durations = [], Counter(), [], []
     for language, examples in dataset.items():
         for i, (identity, entry) in enumerate(examples):
@@ -101,7 +104,8 @@ def public_trial(client, dataset):
             if i < 4:
                 raw = direct(message)
                 agreement.append(success and (choice == target) == (selected(raw) == target)
-                                 and (choice is None) == (selected(raw) is None))
+                                 and (choice is None) == (selected(raw) is None)
+                                 and (not exact_parity or choice == selected(raw)))
             rows.append({"language": language, "case": identity, "expected": target, "choice": choice, "http": status,
                          "seconds": round(elapsed, 5)})
         print(f"{language} {correct[language]}/{SAMPLE}", file=sys.stderr, flush=True)
@@ -147,18 +151,83 @@ def linked_tool_trial(reader, writer, schema, database):
              "passed": all(row["matched"] for row in results)}, before)
 
 
+@contextmanager
+def backend_relay():
+    offline = Event()
+
+    class Handler(BaseHTTPRequestHandler):
+        def relay(self):
+            if offline.is_set():
+                self.send_error(503)
+                return
+            body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            try:
+                with closing(HTTPConnection("127.0.0.1", 11434, timeout=125)) as provider:
+                    provider.request(self.command, self.path, body or None, {"Content-Type": "application/json"})
+                    upstream = provider.getresponse()
+                    payload = upstream.read()
+                    self.send_response(upstream.status)
+                    self.send_header("Content-Type", upstream.getheader("Content-Type", "application/json"))
+                    self.send_header("Content-Length", str(len(payload)))
+                    self.end_headers()
+                    self.wfile.write(payload)
+            except OSError:
+                self.close_connection = True
+
+        do_GET = relay
+        do_POST = relay
+
+        def log_message(self, *_args):
+            pass
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as relay:
+        worker = Thread(target=relay.serve_forever, daemon=True)
+        worker.start()
+        try:
+            yield relay.server_port, offline
+        finally:
+            relay.shutdown()
+            worker.join()
+
+
+def prepare(read, write):
+    status, state = read.request("GET", "/v2/chat/ready")
+    assert status in (200, 503)
+    before = state["ready"]
+    start = perf_counter()
+    write.timeout = 130
+    try:
+        status, result = write.request("POST", "/v2/chat/warmup")
+    finally:
+        write.timeout = 10
+    elapsed = perf_counter() - start
+    assert status == 200 and result == {"ready": True} and elapsed <= 120
+    assert read.request("GET", "/v2/chat/ready") == (200, {"ready": True})
+    return {"already_resident": before, "seconds": elapsed}
+
+
+def outage(read, schema, database, frozen):
+    unavailable, _ = read.request("POST", "/v2/chat", {"messages": [{"role": "user", "content": "Hello"}]})
+    status, forecast = read.request("POST", f"{API}/sqlite-cap/forecast",
+                                    {"payload": 6, "context": {}, "schema_sha256": schema.digest})
+    return (unavailable == 503 and status == 200 and forecast["revision"] == frozen[0]
+            and forecast["probability"] > .5 and Ledger(database).get("sqlite-cap") == frozen)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", required=True, type=Path)
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--weights", required=True, type=Path)
+    parser.add_argument("--prepared", action="store_true")
     args = parser.parse_args()
-    signal.alarm(720)
+    signal.alarm(900 if args.prepared else 720)
     start = monotonic()
     check_model()
     cases = public_cases(args.dataset)
     schema = ToolSchema({"type": "integer"})
-    with TemporaryDirectory(prefix="rtm-conversation-") as temp:
+    backend = backend_relay() if args.prepared else nullcontext((11434, None))
+    with TemporaryDirectory(prefix="rtm-conversation-") as temp, backend as (port, offline):
         directory = Path(temp)
         database = directory / "evidence.sqlite3"
         manifest = directory / "manifest.json"
@@ -168,19 +237,26 @@ def main():
         for name, token in (("viewer", viewer), ("executor", executor)):
             (directory / name).write_text(token)
         common = ("--checkpoint", str(args.checkpoint), "--schema-manifest", str(manifest),
-                  "--memory-weights", str(args.weights), "--chat-model", MODEL, "--chat-digest", DIGEST)
-        with serve(directory, common, database, viewer, executor) as (_, read, write):
+                  "--memory-weights", str(args.weights), "--chat-model", MODEL, "--chat-digest", DIGEST, "--chat-port", str(port))
+        startup = None
+        with serve(directory, common, database, viewer, executor) as (process, read, write):
             read.timeout = 55
-            public = public_trial(read, cases)
+            if args.prepared:
+                startup = prepare(read, write)
+                print(json.dumps({"preparation": startup}), file=sys.stderr, flush=True)
+            public = public_trial(read, cases, exact_parity=args.prepared)
             tool, frozen = linked_tool_trial(read, write, schema, database)
-        with serve(directory, (*common, "--chat-port", str(new_port())), database, viewer, executor) as (_, read, _write):
-            unavailable, _ = read.request("POST", "/v2/chat", {"messages": [{"role": "user", "content": "Hello"}]})
-            status, forecast = read.request("POST", f"{API}/sqlite-cap/forecast",
-                                            {"payload": 6, "context": {}, "schema_sha256": schema.digest})
-            unaffected = (unavailable == 503 and status == 200 and forecast["revision"] == frozen[0]
-                          and forecast["probability"] > .5 and Ledger(database).get("sqlite-cap") == frozen)
+            if args.prepared:
+                offline.set()
+                unaffected = (outage(read, schema, database, frozen) and process.poll() is None
+                              and read.request("GET", "/v2/chat/ready") == (503, {"ready": False})
+                              and read.request("GET", "/readyz", auth=False) == (200, {"ready": True}))
+        if not args.prepared:
+            with serve(directory, (*common, "--chat-port", str(new_port())), database, viewer, executor) as (_, read, _write):
+                unaffected = outage(read, schema, database, frozen)
     accepted = public["passed"] and tool["passed"] and unaffected
-    print(json.dumps({"run": 255, "decision": "keep" if accepted else "discard", "seconds": monotonic() - start,
+    print(json.dumps({"run": 256 if args.prepared else 255, "decision": "keep" if accepted else "discard",
+                      "seconds": monotonic() - start, "preparation": startup,
                       "model": MODEL, "digest": DIGEST, "datasetRevision": REVISION, "public": public,
                       "linked_tool": tool, "outage_isolated": unaffected}, indent=2))
 

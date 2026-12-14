@@ -15,7 +15,7 @@ from rtm_model.schema_journal import SchemaJournal
 from rtm_model.schema_memory import SchemaRTM
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode
-from rtm_service.chat import LocalChat
+from rtm_service.chat import CONTEXT_TOKENS, LocalChat
 
 
 class FakeReader(nn.Module):
@@ -118,26 +118,47 @@ class GroundedChat(IsolatedAsyncioTestCase):
             self.assertEqual((await client.post("/v2/schema-memories/one/forecast", json=self.forecast)).status_code, 200)
         self.assertEqual(self.journal.audit(), {"one": 1})
 
+    async def test_chat_readiness_is_separate_and_requires_executor_to_prepare(self):
+        self.backend.ready.return_value = False
+        async with self.client() as client:
+            self.assertEqual((await client.get("/v2/chat/ready")).status_code, 503)
+            self.assertEqual((await client.get("/readyz")).status_code, 200)
+            self.assertEqual((await client.post("/v2/chat/warmup")).status_code, 401)
+            token = {"Authorization": "Bearer " + self.exec_token.decode()}
+            self.assertEqual((await client.post("/v2/chat/warmup", headers=token)).status_code, 200)
+        self.backend.warmup.assert_awaited_once()
+        self.backend.complete.assert_not_awaited()
+
     async def test_local_backend_checks_identity_and_bounds(self):
         model, digest = "pinned:v1", "0" * 64
         configured = LocalChat(model, digest)
         manifest = {"models": [{"name": model, "digest": digest}]}
+        resident = {"models": [{"name": model, "digest": digest, "context_length": CONTEXT_TOKENS}]}
         result = {"model": model, "done": True, "done_reason": "stop", "eval_count": 1,
                   "message": {"role": "assistant", "content": "A"}}
-        configured._request = AsyncMock(side_effect=[manifest, result, manifest])
+        configured._request = AsyncMock(side_effect=[manifest, resident, result, manifest])
         self.assertEqual((await configured.complete(self.messages))["content"], "A")
-        req = configured._request.await_args_list[1].kwargs["json"]
+        req = configured._request.await_args_list[2].kwargs["json"]
         self.assertFalse(req["stream"])
         self.assertNotIn("tools", req)
         self.assertEqual(req["model"], model)
-        configured._request = AsyncMock(side_effect=[manifest, result, {"models": []}])
+        configured._request = AsyncMock(side_effect=[manifest, resident, result, {"models": []}])
         with self.assertRaises(ServiceError) as failure:
             await configured.complete(self.messages)
         self.assertEqual(failure.exception.code, "chat_model_mismatch")
-        configured._request = AsyncMock(side_effect=[manifest, {**result, "eval_count": 1000}, manifest])
+        configured._request = AsyncMock(side_effect=[manifest, resident, {**result, "eval_count": 1000}, manifest])
         with self.assertRaises(ServiceError) as failure:
             await configured.complete(self.messages)
         self.assertEqual(failure.exception.code, "chat_unavailable")
+        configured._request = AsyncMock(side_effect=[manifest, {"models": []}])
+        with self.assertRaises(ServiceError) as failure:
+            await configured.complete(self.messages)
+        self.assertEqual(failure.exception.code, "chat_not_ready")
+        configured._request = AsyncMock(side_effect=[manifest, result, resident])
+        await configured.warmup()
+        request = configured._request.await_args_list[1].kwargs["json"]
+        self.assertEqual(request["messages"], [])
+        self.assertEqual(request["options"]["num_ctx"], CONTEXT_TOKENS)
 
 
 class DurableSchemas(TestCase):

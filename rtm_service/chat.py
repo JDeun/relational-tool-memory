@@ -1,5 +1,6 @@
 """Operator-pinned local conversational inference with bounded inputs."""
 
+from contextlib import asynccontextmanager
 import json
 import re
 
@@ -72,32 +73,66 @@ class LocalChat:
         if not any(tag["name"] == self.model and tag["digest"] == self.digest for tag in tags["models"]):
             raise ServiceError(503, "chat_model_mismatch", "The configured conversation model is unavailable.")
 
-    async def complete(self, messages):
+    async def _is_loaded(self, client):
+        running = await self._request(client, "GET", "/api/ps")
+        return any(tag["name"] == self.model and tag["digest"] == self.digest
+                   and tag.get("context_length") == CONTEXT_TOKENS for tag in running["models"])
+
+    @asynccontextmanager
+    async def _client(self, timeout):
+        try:
+            with fail_after(timeout):
+                async with httpx.AsyncClient(base_url=self._url, trust_env=False, follow_redirects=False,
+                                             timeout=httpx.Timeout(timeout, connect=3)) as client:
+                    yield client
+        except (httpx.HTTPError, TimeoutError, ValueError, KeyError, TypeError, RecursionError) as exc:
+            raise ServiceError(503, "chat_unavailable", "Conversation inference did not return a valid response.") from exc
+
+    @asynccontextmanager
+    async def _inference(self, timeout):
         try:
             self._slot.acquire_nowait()
         except WouldBlock as exc:
             raise ServiceError(503, "chat_busy", "Conversation inference is busy.") from exc
         try:
-            with fail_after(45):
-                async with httpx.AsyncClient(base_url=self._url, trust_env=False, follow_redirects=False,
-                                             timeout=httpx.Timeout(45, connect=3)) as client:
-                    await self._verify_model(client)
-                    answer = await self._request(client, "POST", "/api/chat", json={
-                        "model": self.model, "messages": messages, "stream": False, "think": False,
-                        "keep_alive": "2m", "options": {"seed": 47, "temperature": 0, "num_ctx": CONTEXT_TOKENS,
-                                                        "num_predict": REPLY_TOKENS},
-                    })
-                    await self._verify_model(client)
-                message, reason = answer["message"], answer["done_reason"]
-                content, count = message["content"], answer["eval_count"]
-                if (answer["model"] != self.model or answer["done"] is not True or message["role"] != "assistant"
-                        or message.get("tool_calls") or reason not in ("stop", "length")
-                        or not isinstance(content, str) or not content.strip()
-                        or type(count) is not int or not 1 <= count <= REPLY_TOKENS):
-                    raise ValueError("Invalid response.")
-                content.encode("utf-8")
-            return {"model": self.model, "model_digest": self.digest, "content": content, "finish_reason": reason}
-        except (httpx.HTTPError, TimeoutError, ValueError, KeyError, TypeError, RecursionError) as exc:
-            raise ServiceError(503, "chat_unavailable", "Conversation inference did not return a valid response.") from exc
+            async with self._client(timeout) as client:
+                await self._verify_model(client)
+                yield client
         finally:
             self._slot.release()
+
+    async def ready(self):
+        try:
+            async with self._client(3) as client:
+                await self._verify_model(client)
+                return await self._is_loaded(client)
+        except ServiceError:
+            return False
+
+    async def warmup(self):
+        async with self._inference(120) as client:
+            reply = await self._request(client, "POST", "/api/chat", json={
+                "model": self.model, "messages": [], "stream": False, "keep_alive": "2m",
+                "options": {"num_ctx": CONTEXT_TOKENS},
+            })
+            if reply.get("model") != self.model or reply.get("done") is not True or not await self._is_loaded(client):
+                raise ServiceError(503, "chat_not_ready", "The pinned conversation model is not resident.")
+
+    async def complete(self, messages):
+        async with self._inference(45) as client:
+            if not await self._is_loaded(client):
+                raise ServiceError(503, "chat_not_ready", "The pinned conversation model is not resident.")
+            answer = await self._request(client, "POST", "/api/chat", json={
+                "model": self.model, "messages": messages, "stream": False, "think": False, "keep_alive": "2m",
+                "options": {"seed": 47, "temperature": 0, "num_ctx": CONTEXT_TOKENS, "num_predict": REPLY_TOKENS},
+            })
+            await self._verify_model(client)
+            message, reason = answer["message"], answer["done_reason"]
+            content, count = message["content"], answer["eval_count"]
+            if (answer["model"] != self.model or answer["done"] is not True or message["role"] != "assistant"
+                    or message.get("tool_calls") or reason not in ("stop", "length")
+                    or not isinstance(content, str) or not content.strip()
+                    or type(count) is not int or not 1 <= count <= REPLY_TOKENS):
+                raise ValueError("Invalid response.")
+            content.encode("utf-8")
+            return {"model": self.model, "model_digest": self.digest, "content": content, "finish_reason": reason}
