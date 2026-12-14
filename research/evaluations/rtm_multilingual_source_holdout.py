@@ -11,7 +11,7 @@ from time import monotonic
 from rtm_grounded_conversations import backend_relay
 from rtm_multilingual_revision_context import LANGUAGES, dialogue_service, score
 from rtm_service.verified_summary import INSTRUCTION
-from rtm_summary_source_diagnosis import CANDIDATE
+from rtm_summary_source_diagnosis import BASELINE, CANDIDATE
 from structured_causal_discovery import DIGEST, MODEL
 
 
@@ -107,9 +107,10 @@ def main():
     def transform(request):
         nonlocal relayed
         messages = request.get("messages")
-        if mode.is_set() and messages and messages[0] == {"role": "system", "content": INSTRUCTION}:
-            messages[0] = {"role": "system", "content": CANDIDATE}
-            relayed += 1
+        if messages and messages[0] == {"role": "system", "content": INSTRUCTION}:
+            candidate = mode.is_set()
+            messages[0] = {"role": "system", "content": CANDIDATE if candidate else BASELINE}
+            relayed += candidate
         return request
 
     with (backend_relay(transform=transform) as (port, _),

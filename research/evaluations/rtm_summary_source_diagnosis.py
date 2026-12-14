@@ -5,10 +5,17 @@ import json
 
 from rtm_multilingual_revision_context import history, normalized
 from rtm_service.chat import LocalChat, SUMMARY_TOKENS
-from rtm_service.verified_summary import INSTRUCTION, SCHEMA, checked_summary
+from rtm_service.verified_summary import SCHEMA, checked_summary
 from structured_causal_discovery import DIGEST, MODEL
 
 
+BASELINE = (
+    "Write the answer the latest user requested, in the requested language and format. Before writing, "
+    "copy every exact reference value needed for the answer into a_current, using the values as originally spelled "
+    "by the user. If the user corrected a value, place its previous spelling in b_superseded and the current "
+    "spelling in a_current. Use the previous user messages to keep other facts. In c_answer write the complete "
+    "requested answer with each current value exactly once and omit all superseded values. Do not add any values."
+)
 CANDIDATE = (
     "Answer the last user message in the requested language and format. Identify the one record that the user asks "
     "about. For each requested field of that record, use the latest value explicitly confirmed by the user. If only "
@@ -52,7 +59,7 @@ async def main():
     for language, index in CASES:
         code, payload, required, forbidden = history(language, index)
         arms = {}
-        for name, prompt in (("current", INSTRUCTION), ("candidate", CANDIDATE)):
+        for name, prompt in (("current", BASELINE), ("candidate", CANDIDATE)):
             arms[name] = await examine(backend, payload["messages"], prompt, required, forbidden)
         trials.append({"case": code, "language": language, **arms})
     recovered = sum(not row["current"]["correct"] and row["candidate"]["correct"] for row in trials[:3])
