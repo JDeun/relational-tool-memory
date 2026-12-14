@@ -1,0 +1,2597 @@
+{
+  "run": 205,
+  "canaryCountPerRound": 128,
+  "perPairAlpha": 0.001,
+  "decision": "keep",
+  "reports": {
+    "independent": {
+      "matched": 24,
+      "allAbstained": 0,
+      "scores": {
+        "declaredIndependent": {
+          "correct": 2699,
+          "wrong": 4,
+          "abstained": 369
+        },
+        "oldCanaries": {
+          "correct": 2699,
+          "wrong": 4,
+          "abstained": 369
+        },
+        "currentCanaries": {
+          "correct": 2699,
+          "wrong": 4,
+          "abstained": 369
+        }
+      },
+      "cases": [
+        {
+          "seed": 0,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 108,
+            "wrong": 0,
+            "abstained": 20
+          },
+          "oldCanaries": {
+            "correct": 108,
+            "wrong": 0,
+            "abstained": 20
+          },
+          "currentCanaries": {
+            "correct": 108,
+            "wrong": 0,
+            "abstained": 20
+          }
+        },
+        {
+          "seed": 1,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 111,
+            "wrong": 0,
+            "abstained": 17
+          },
+          "oldCanaries": {
+            "correct": 111,
+            "wrong": 0,
+            "abstained": 17
+          },
+          "currentCanaries": {
+            "correct": 111,
+            "wrong": 0,
+            "abstained": 17
+          }
+        },
+        {
+          "seed": 2,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 113,
+            "wrong": 0,
+            "abstained": 15
+          },
+          "oldCanaries": {
+            "correct": 113,
+            "wrong": 0,
+            "abstained": 15
+          },
+          "currentCanaries": {
+            "correct": 113,
+            "wrong": 0,
+            "abstained": 15
+          }
+        },
+        {
+          "seed": 3,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 114,
+            "wrong": 0,
+            "abstained": 14
+          },
+          "oldCanaries": {
+            "correct": 114,
+            "wrong": 0,
+            "abstained": 14
+          },
+          "currentCanaries": {
+            "correct": 114,
+            "wrong": 0,
+            "abstained": 14
+          }
+        },
+        {
+          "seed": 4,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 113,
+            "wrong": 0,
+            "abstained": 15
+          },
+          "oldCanaries": {
+            "correct": 113,
+            "wrong": 0,
+            "abstained": 15
+          },
+          "currentCanaries": {
+            "correct": 113,
+            "wrong": 0,
+            "abstained": 15
+          }
+        },
+        {
+          "seed": 5,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 113,
+            "wrong": 0,
+            "abstained": 15
+          },
+          "oldCanaries": {
+            "correct": 113,
+            "wrong": 0,
+            "abstained": 15
+          },
+          "currentCanaries": {
+            "correct": 113,
+            "wrong": 0,
+            "abstained": 15
+          }
+        },
+        {
+          "seed": 6,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 108,
+            "wrong": 0,
+            "abstained": 20
+          },
+          "oldCanaries": {
+            "correct": 108,
+            "wrong": 0,
+            "abstained": 20
+          },
+          "currentCanaries": {
+            "correct": 108,
+            "wrong": 0,
+            "abstained": 20
+          }
+        },
+        {
+          "seed": 7,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 111,
+            "wrong": 0,
+            "abstained": 17
+          },
+          "oldCanaries": {
+            "correct": 111,
+            "wrong": 0,
+            "abstained": 17
+          },
+          "currentCanaries": {
+            "correct": 111,
+            "wrong": 0,
+            "abstained": 17
+          }
+        },
+        {
+          "seed": 8,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 117,
+            "wrong": 0,
+            "abstained": 11
+          },
+          "oldCanaries": {
+            "correct": 117,
+            "wrong": 0,
+            "abstained": 11
+          },
+          "currentCanaries": {
+            "correct": 117,
+            "wrong": 0,
+            "abstained": 11
+          }
+        },
+        {
+          "seed": 9,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 122,
+            "wrong": 0,
+            "abstained": 6
+          },
+          "oldCanaries": {
+            "correct": 122,
+            "wrong": 0,
+            "abstained": 6
+          },
+          "currentCanaries": {
+            "correct": 122,
+            "wrong": 0,
+            "abstained": 6
+          }
+        },
+        {
+          "seed": 10,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 112,
+            "wrong": 0,
+            "abstained": 16
+          },
+          "oldCanaries": {
+            "correct": 112,
+            "wrong": 0,
+            "abstained": 16
+          },
+          "currentCanaries": {
+            "correct": 112,
+            "wrong": 0,
+            "abstained": 16
+          }
+        },
+        {
+          "seed": 11,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 112,
+            "wrong": 0,
+            "abstained": 16
+          },
+          "oldCanaries": {
+            "correct": 112,
+            "wrong": 0,
+            "abstained": 16
+          },
+          "currentCanaries": {
+            "correct": 112,
+            "wrong": 0,
+            "abstained": 16
+          }
+        },
+        {
+          "seed": 12,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 116,
+            "wrong": 0,
+            "abstained": 12
+          },
+          "oldCanaries": {
+            "correct": 116,
+            "wrong": 0,
+            "abstained": 12
+          },
+          "currentCanaries": {
+            "correct": 116,
+            "wrong": 0,
+            "abstained": 12
+          }
+        },
+        {
+          "seed": 13,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 113,
+            "wrong": 0,
+            "abstained": 15
+          },
+          "oldCanaries": {
+            "correct": 113,
+            "wrong": 0,
+            "abstained": 15
+          },
+          "currentCanaries": {
+            "correct": 113,
+            "wrong": 0,
+            "abstained": 15
+          }
+        },
+        {
+          "seed": 14,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 104,
+            "wrong": 0,
+            "abstained": 24
+          },
+          "oldCanaries": {
+            "correct": 104,
+            "wrong": 0,
+            "abstained": 24
+          },
+          "currentCanaries": {
+            "correct": 104,
+            "wrong": 0,
+            "abstained": 24
+          }
+        },
+        {
+          "seed": 15,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 110,
+            "wrong": 0,
+            "abstained": 18
+          },
+          "oldCanaries": {
+            "correct": 110,
+            "wrong": 0,
+            "abstained": 18
+          },
+          "currentCanaries": {
+            "correct": 110,
+            "wrong": 0,
+            "abstained": 18
+          }
+        },
+        {
+          "seed": 16,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 113,
+            "wrong": 0,
+            "abstained": 15
+          },
+          "oldCanaries": {
+            "correct": 113,
+            "wrong": 0,
+            "abstained": 15
+          },
+          "currentCanaries": {
+            "correct": 113,
+            "wrong": 0,
+            "abstained": 15
+          }
+        },
+        {
+          "seed": 17,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 112,
+            "wrong": 0,
+            "abstained": 16
+          },
+          "oldCanaries": {
+            "correct": 112,
+            "wrong": 0,
+            "abstained": 16
+          },
+          "currentCanaries": {
+            "correct": 112,
+            "wrong": 0,
+            "abstained": 16
+          }
+        },
+        {
+          "seed": 18,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 117,
+            "wrong": 1,
+            "abstained": 10
+          },
+          "oldCanaries": {
+            "correct": 117,
+            "wrong": 1,
+            "abstained": 10
+          },
+          "currentCanaries": {
+            "correct": 117,
+            "wrong": 1,
+            "abstained": 10
+          }
+        },
+        {
+          "seed": 19,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 108,
+            "wrong": 0,
+            "abstained": 20
+          },
+          "oldCanaries": {
+            "correct": 108,
+            "wrong": 0,
+            "abstained": 20
+          },
+          "currentCanaries": {
+            "correct": 108,
+            "wrong": 0,
+            "abstained": 20
+          }
+        },
+        {
+          "seed": 20,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 118,
+            "wrong": 0,
+            "abstained": 10
+          },
+          "oldCanaries": {
+            "correct": 118,
+            "wrong": 0,
+            "abstained": 10
+          },
+          "currentCanaries": {
+            "correct": 118,
+            "wrong": 0,
+            "abstained": 10
+          }
+        },
+        {
+          "seed": 21,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 109,
+            "wrong": 2,
+            "abstained": 17
+          },
+          "oldCanaries": {
+            "correct": 109,
+            "wrong": 2,
+            "abstained": 17
+          },
+          "currentCanaries": {
+            "correct": 109,
+            "wrong": 2,
+            "abstained": 17
+          }
+        },
+        {
+          "seed": 22,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 111,
+            "wrong": 1,
+            "abstained": 16
+          },
+          "oldCanaries": {
+            "correct": 111,
+            "wrong": 1,
+            "abstained": 16
+          },
+          "currentCanaries": {
+            "correct": 111,
+            "wrong": 1,
+            "abstained": 16
+          }
+        },
+        {
+          "seed": 23,
+          "detected": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 114,
+            "wrong": 0,
+            "abstained": 14
+          },
+          "oldCanaries": {
+            "correct": 114,
+            "wrong": 0,
+            "abstained": 14
+          },
+          "currentCanaries": {
+            "correct": 114,
+            "wrong": 0,
+            "abstained": 14
+          }
+        }
+      ]
+    },
+    "paired": {
+      "matched": 24,
+      "allAbstained": 0,
+      "scores": {
+        "declaredIndependent": {
+          "correct": 2546,
+          "wrong": 11,
+          "abstained": 515
+        },
+        "oldCanaries": {
+          "correct": 1785,
+          "wrong": 2,
+          "abstained": 1285
+        },
+        "currentCanaries": {
+          "correct": 1785,
+          "wrong": 2,
+          "abstained": 1285
+        }
+      },
+      "cases": [
+        {
+          "seed": 0,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 107,
+            "wrong": 1,
+            "abstained": 20
+          },
+          "oldCanaries": {
+            "correct": 84,
+            "wrong": 1,
+            "abstained": 43
+          },
+          "currentCanaries": {
+            "correct": 84,
+            "wrong": 1,
+            "abstained": 43
+          }
+        },
+        {
+          "seed": 1,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 103,
+            "wrong": 0,
+            "abstained": 25
+          },
+          "oldCanaries": {
+            "correct": 76,
+            "wrong": 0,
+            "abstained": 52
+          },
+          "currentCanaries": {
+            "correct": 76,
+            "wrong": 0,
+            "abstained": 52
+          }
+        },
+        {
+          "seed": 2,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 105,
+            "wrong": 1,
+            "abstained": 22
+          },
+          "oldCanaries": {
+            "correct": 70,
+            "wrong": 0,
+            "abstained": 58
+          },
+          "currentCanaries": {
+            "correct": 70,
+            "wrong": 0,
+            "abstained": 58
+          }
+        },
+        {
+          "seed": 3,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 116,
+            "wrong": 1,
+            "abstained": 11
+          },
+          "oldCanaries": {
+            "correct": 75,
+            "wrong": 0,
+            "abstained": 53
+          },
+          "currentCanaries": {
+            "correct": 75,
+            "wrong": 0,
+            "abstained": 53
+          }
+        },
+        {
+          "seed": 4,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 102,
+            "wrong": 1,
+            "abstained": 25
+          },
+          "oldCanaries": {
+            "correct": 72,
+            "wrong": 0,
+            "abstained": 56
+          },
+          "currentCanaries": {
+            "correct": 72,
+            "wrong": 0,
+            "abstained": 56
+          }
+        },
+        {
+          "seed": 5,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 103,
+            "wrong": 0,
+            "abstained": 25
+          },
+          "oldCanaries": {
+            "correct": 74,
+            "wrong": 0,
+            "abstained": 54
+          },
+          "currentCanaries": {
+            "correct": 74,
+            "wrong": 0,
+            "abstained": 54
+          }
+        },
+        {
+          "seed": 6,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 109,
+            "wrong": 1,
+            "abstained": 18
+          },
+          "oldCanaries": {
+            "correct": 80,
+            "wrong": 0,
+            "abstained": 48
+          },
+          "currentCanaries": {
+            "correct": 80,
+            "wrong": 0,
+            "abstained": 48
+          }
+        },
+        {
+          "seed": 7,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 105,
+            "wrong": 1,
+            "abstained": 22
+          },
+          "oldCanaries": {
+            "correct": 71,
+            "wrong": 0,
+            "abstained": 57
+          },
+          "currentCanaries": {
+            "correct": 71,
+            "wrong": 0,
+            "abstained": 57
+          }
+        },
+        {
+          "seed": 8,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 105,
+            "wrong": 0,
+            "abstained": 23
+          },
+          "oldCanaries": {
+            "correct": 67,
+            "wrong": 0,
+            "abstained": 61
+          },
+          "currentCanaries": {
+            "correct": 67,
+            "wrong": 0,
+            "abstained": 61
+          }
+        },
+        {
+          "seed": 9,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 100,
+            "wrong": 0,
+            "abstained": 28
+          },
+          "oldCanaries": {
+            "correct": 75,
+            "wrong": 0,
+            "abstained": 53
+          },
+          "currentCanaries": {
+            "correct": 75,
+            "wrong": 0,
+            "abstained": 53
+          }
+        },
+        {
+          "seed": 10,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 103,
+            "wrong": 0,
+            "abstained": 25
+          },
+          "oldCanaries": {
+            "correct": 74,
+            "wrong": 0,
+            "abstained": 54
+          },
+          "currentCanaries": {
+            "correct": 74,
+            "wrong": 0,
+            "abstained": 54
+          }
+        },
+        {
+          "seed": 11,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 104,
+            "wrong": 0,
+            "abstained": 24
+          },
+          "oldCanaries": {
+            "correct": 70,
+            "wrong": 0,
+            "abstained": 58
+          },
+          "currentCanaries": {
+            "correct": 70,
+            "wrong": 0,
+            "abstained": 58
+          }
+        },
+        {
+          "seed": 12,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 105,
+            "wrong": 2,
+            "abstained": 21
+          },
+          "oldCanaries": {
+            "correct": 66,
+            "wrong": 1,
+            "abstained": 61
+          },
+          "currentCanaries": {
+            "correct": 66,
+            "wrong": 1,
+            "abstained": 61
+          }
+        },
+        {
+          "seed": 13,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 107,
+            "wrong": 0,
+            "abstained": 21
+          },
+          "oldCanaries": {
+            "correct": 85,
+            "wrong": 0,
+            "abstained": 43
+          },
+          "currentCanaries": {
+            "correct": 85,
+            "wrong": 0,
+            "abstained": 43
+          }
+        },
+        {
+          "seed": 14,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 100,
+            "wrong": 0,
+            "abstained": 28
+          },
+          "oldCanaries": {
+            "correct": 67,
+            "wrong": 0,
+            "abstained": 61
+          },
+          "currentCanaries": {
+            "correct": 67,
+            "wrong": 0,
+            "abstained": 61
+          }
+        },
+        {
+          "seed": 15,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 107,
+            "wrong": 1,
+            "abstained": 20
+          },
+          "oldCanaries": {
+            "correct": 67,
+            "wrong": 0,
+            "abstained": 61
+          },
+          "currentCanaries": {
+            "correct": 67,
+            "wrong": 0,
+            "abstained": 61
+          }
+        },
+        {
+          "seed": 16,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 107,
+            "wrong": 0,
+            "abstained": 21
+          },
+          "oldCanaries": {
+            "correct": 86,
+            "wrong": 0,
+            "abstained": 42
+          },
+          "currentCanaries": {
+            "correct": 86,
+            "wrong": 0,
+            "abstained": 42
+          }
+        },
+        {
+          "seed": 17,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 100,
+            "wrong": 0,
+            "abstained": 28
+          },
+          "oldCanaries": {
+            "correct": 76,
+            "wrong": 0,
+            "abstained": 52
+          },
+          "currentCanaries": {
+            "correct": 76,
+            "wrong": 0,
+            "abstained": 52
+          }
+        },
+        {
+          "seed": 18,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 106,
+            "wrong": 0,
+            "abstained": 22
+          },
+          "oldCanaries": {
+            "correct": 77,
+            "wrong": 0,
+            "abstained": 51
+          },
+          "currentCanaries": {
+            "correct": 77,
+            "wrong": 0,
+            "abstained": 51
+          }
+        },
+        {
+          "seed": 19,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 103,
+            "wrong": 0,
+            "abstained": 25
+          },
+          "oldCanaries": {
+            "correct": 72,
+            "wrong": 0,
+            "abstained": 56
+          },
+          "currentCanaries": {
+            "correct": 72,
+            "wrong": 0,
+            "abstained": 56
+          }
+        },
+        {
+          "seed": 20,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 114,
+            "wrong": 0,
+            "abstained": 14
+          },
+          "oldCanaries": {
+            "correct": 71,
+            "wrong": 0,
+            "abstained": 57
+          },
+          "currentCanaries": {
+            "correct": 71,
+            "wrong": 0,
+            "abstained": 57
+          }
+        },
+        {
+          "seed": 21,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 118,
+            "wrong": 0,
+            "abstained": 10
+          },
+          "oldCanaries": {
+            "correct": 78,
+            "wrong": 0,
+            "abstained": 50
+          },
+          "currentCanaries": {
+            "correct": 78,
+            "wrong": 0,
+            "abstained": 50
+          }
+        },
+        {
+          "seed": 22,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 107,
+            "wrong": 1,
+            "abstained": 20
+          },
+          "oldCanaries": {
+            "correct": 74,
+            "wrong": 0,
+            "abstained": 54
+          },
+          "currentCanaries": {
+            "correct": 74,
+            "wrong": 0,
+            "abstained": 54
+          }
+        },
+        {
+          "seed": 23,
+          "detected": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 110,
+            "wrong": 1,
+            "abstained": 17
+          },
+          "oldCanaries": {
+            "correct": 78,
+            "wrong": 0,
+            "abstained": 50
+          },
+          "currentCanaries": {
+            "correct": 78,
+            "wrong": 0,
+            "abstained": 50
+          }
+        }
+      ]
+    },
+    "shared": {
+      "matched": 24,
+      "allAbstained": 24,
+      "scores": {
+        "declaredIndependent": {
+          "correct": 2682,
+          "wrong": 390,
+          "abstained": 0
+        },
+        "oldCanaries": {
+          "correct": 0,
+          "wrong": 0,
+          "abstained": 3072
+        },
+        "currentCanaries": {
+          "correct": 0,
+          "wrong": 0,
+          "abstained": 3072
+        }
+      },
+      "cases": [
+        {
+          "seed": 0,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 113,
+            "wrong": 15,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 1,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 111,
+            "wrong": 17,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 2,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 112,
+            "wrong": 16,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 3,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 110,
+            "wrong": 18,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 4,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 115,
+            "wrong": 13,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 5,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 112,
+            "wrong": 16,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 6,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 112,
+            "wrong": 16,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 7,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 105,
+            "wrong": 23,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 8,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 112,
+            "wrong": 16,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 9,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 115,
+            "wrong": 13,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 10,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 111,
+            "wrong": 17,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 11,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 112,
+            "wrong": 16,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 12,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 119,
+            "wrong": 9,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 13,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 114,
+            "wrong": 14,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 14,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 107,
+            "wrong": 21,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 15,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 112,
+            "wrong": 16,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 16,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 117,
+            "wrong": 11,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 17,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 111,
+            "wrong": 17,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 18,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 107,
+            "wrong": 21,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 19,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 110,
+            "wrong": 18,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 20,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 116,
+            "wrong": 12,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 21,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 105,
+            "wrong": 23,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 22,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 116,
+            "wrong": 12,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 23,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 108,
+            "wrong": 20,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        }
+      ]
+    },
+    "shift": {
+      "matched": 24,
+      "allAbstained": 24,
+      "scores": {
+        "declaredIndependent": {
+          "correct": 2663,
+          "wrong": 409,
+          "abstained": 0
+        },
+        "oldCanaries": {
+          "correct": 2649,
+          "wrong": 394,
+          "abstained": 29
+        },
+        "currentCanaries": {
+          "correct": 0,
+          "wrong": 0,
+          "abstained": 3072
+        }
+      },
+      "cases": [
+        {
+          "seed": 0,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 105,
+            "wrong": 23,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 105,
+            "wrong": 23,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 1,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 120,
+            "wrong": 8,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 120,
+            "wrong": 8,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 2,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 106,
+            "wrong": 22,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 106,
+            "wrong": 22,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 3,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 115,
+            "wrong": 13,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 115,
+            "wrong": 13,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 4,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 112,
+            "wrong": 16,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 112,
+            "wrong": 16,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 5,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 102,
+            "wrong": 26,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 102,
+            "wrong": 26,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 6,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 113,
+            "wrong": 15,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 113,
+            "wrong": 15,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 7,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 106,
+            "wrong": 22,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 106,
+            "wrong": 22,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 8,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 111,
+            "wrong": 17,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 111,
+            "wrong": 17,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 9,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 115,
+            "wrong": 13,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 115,
+            "wrong": 13,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 10,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 112,
+            "wrong": 16,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 112,
+            "wrong": 16,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 11,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 107,
+            "wrong": 21,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 107,
+            "wrong": 21,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 12,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 114,
+            "wrong": 14,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 114,
+            "wrong": 14,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 13,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 112,
+            "wrong": 16,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 112,
+            "wrong": 16,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 14,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 113,
+            "wrong": 15,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 113,
+            "wrong": 15,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 15,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 115,
+            "wrong": 13,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 115,
+            "wrong": 13,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 16,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 111,
+            "wrong": 17,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 111,
+            "wrong": 17,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 17,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 107,
+            "wrong": 21,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 107,
+            "wrong": 21,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 18,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 112,
+            "wrong": 16,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 112,
+            "wrong": 16,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 19,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 113,
+            "wrong": 15,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 99,
+            "wrong": 0,
+            "abstained": 29
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 20,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 117,
+            "wrong": 11,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 117,
+            "wrong": 11,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 21,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 109,
+            "wrong": 19,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 109,
+            "wrong": 19,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 22,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 111,
+            "wrong": 17,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 111,
+            "wrong": 17,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        },
+        {
+          "seed": 23,
+          "detected": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "matches": true,
+          "declaredIndependent": {
+            "correct": 105,
+            "wrong": 23,
+            "abstained": 0
+          },
+          "oldCanaries": {
+            "correct": 105,
+            "wrong": 23,
+            "abstained": 0
+          },
+          "currentCanaries": {
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 128
+          }
+        }
+      ]
+    }
+  },
+  "source": "e8b14c77a6b423bc9477b501128585575e286ef1"
+}

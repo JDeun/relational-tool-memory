@@ -12,6 +12,7 @@
 | 새 도구와 서비스 API | [표준 라이브러리](#일반-질문-격리와-세-표준-라이브러리의-미학습-전이) · [HTTP·MCP·Flask](#http-apimcpflask-실연동에서의-관계-전이) · [실제 도구 근거 정정](#rtm-제품-api에서-실제-도구-근거-정정) |
 | 생성 품질의 회귀와 혼합 부하 | [한국어·영어 생성 격리 및 혼합 부하](#한국어영어-자유형-생성-격리와-혼합-부하에서의-정정) |
 | 기록 오류와 재전송 | [독립 실행 기록과 4표 동의 평가](#독립-실행-기록을-이용한-오류와-재전송-검증) |
+| 실행 출처와 공유 오류 | [출처 인증, 제품 API 연결, 점검과 잡음 비교](#실행-출처-검증과-잡음-조건의-개입-비교) |
 
 ## 결합 효과 학습
 
@@ -2456,4 +2457,29 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_evidence_replay.py --checkpoin
 PYTHONPATH="$PWD" python research/evaluations/rtm_evidence_replay.py --checkpoint "$rtm_checkpoint" --candidate
 PYTHONPATH="$PWD" python research/evaluations/rtm_evidence_replay.py --checkpoint "$rtm_checkpoint" --run 200 --candidate
 PYTHONPATH="$PWD" python research/evaluations/rtm_evidence_replay.py --checkpoint "$rtm_checkpoint" --run 200 --candidate --require-four
+```
+
+## 실행 출처 검증과 잡음 조건의 개입 비교
+
+201에서는 별도 로컬 프로세스 다섯 곳에서 실제 JSON 파서를 실행하고 요청·실행 식별자·범위·리비전·결과를 인증했다. 같은 영수증의 재전송 7건을 제외했고 변조·미등록·다른 요청과 리비전을 포함한 대조 5건을 거부했다. 상충하는 인증 기록의 실행을 제외했으며 수신 순서가 바뀌어도 같은 기록을 얻었다. 독립 그룹으로 등록했을 때는 4표 기준을 만족했고, 알려진 공유 그룹을 합치면 보류했다. [인증·재전송 결과 201](../research/results/rtm-autoresearch-201.json)
+
+204는 그 수집기를 시험 클라이언트의 RTM API 앞에서 실행했다. 독립 등록에서 인증된 관측 64건을 API로 전달하고 한 번의 실제 JSON 개입으로 관계를 확정했다. 공유 출처 등록에서는 원장에 보낼 확정 행이 0이었고 API는 보류했다. 실제 재검사 영수증으로 정정한 뒤 예측이 돌아왔고 두 범위의 원장 재생이 일치했다. [제품 API 연결 204](../research/results/rtm-autoresearch-204.json)
+
+205에서는 실제 도구 점검 128건에 모사 기록 오류를 넣어 동시 오류를 검사했다. 독립, 두 경로 공유, 네 경로 공유, 공유 구조 변경 뒤의 새 점검에서 각각 24/24개 시드의 묶음을 찾아냈다. 네 경로가 공유할 때 각 경로를 독립으로 세면 보류 예측 3,072건 중 잘못된 관측 판단이 390건이었다. 점검을 통해 같은 그룹으로 묶으면 3,072건 모두 보류했다. 구조가 바뀐 뒤 과거 점검만 적용할 때 394건이 틀렸으며, 새 점검을 적용하면 3,072건 모두 보류했다. 독립 경로의 후속 표결에서도 4건의 기록 오류가 남았다. 이 결과는 통제된 상관 오류를 탐지한 결과이며 영수증 인증이나 점검만으로 모든 공통 장애 원인을 식별할 수 없다. [공유 오류 점검 205](../research/results/rtm-autoresearch-205.json)
+
+| 실험 | 한 번에 바꾼 후보 | 오류·재전송 Brier | 채택 판정 |
+| --- | --- | --- | --- |
+| [202](../research/results/rtm-autoresearch-202.json) | 4표 행과 맞는 가설이 없을 때만 5표 행으로 다시 준비 | 0.03638 → 0.01694 | 오류 조건 올바른 확인 20/24 → 24/24. 개선 0.01943으로 기준 0.02 미달 |
+| [203](../research/results/rtm-autoresearch-203.json) | 동일 복구의 24% 기록 오류 전이 | 0.04606 → 0.02906 | 오류 조건 올바른 확인 18/24 → 22/24. 개선 0.01699로 기준 0.02 미달 |
+| [206](../research/results/rtm-autoresearch-206.json) | 다음 검사를 고려해 첫 개입 선택 | 0.03391 → 0.03391 | 같은 21/24건을 확인했고 오류 조건의 호출은 26 → 27회. 개선 기준 0.005 미달 |
+
+세 후보 비교에서 잘못 확정한 관계는 0건이었고, 공유 출처와 문법 밖 조건은 보류했다. 206에서 같은 근거의 직접 판독 Brier는 0.02783이었다. 인증 수집과 점검 기반의 상관 탐지는 정해 둔 시험 기준을 통과했다. 예측 후보의 판정과 증거는 모두 연구 기록으로 보존한다. [실험 201–206 사전 등록](../research-history/autoresearch-program.md#실행-201--실제-실행기의-출처와-중복-영수증-검증)
+
+```sh
+PYTHONPATH="$PWD" python research/evaluations/rtm_execution_provenance.py
+PYTHONPATH="$PWD" python research/evaluations/rtm_provenance_api.py --checkpoint "$rtm_checkpoint"
+PYTHONPATH="$PWD" python research/evaluations/rtm_canary_lineage.py
+PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoint "$rtm_checkpoint" --run 202 --candidate
+PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoint "$rtm_checkpoint" --run 203 --candidate
+PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoint "$rtm_checkpoint" --run 206 --candidate --lookahead
 ```

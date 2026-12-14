@@ -1,0 +1,16 @@
+{
+  "run": 201,
+  "realTool": "Python json decoder",
+  "registeredProcesses": 5,
+  "independentGroups": 5,
+  "knownSharedGroups": 2,
+  "duplicateDeliveriesCollapsed": 7,
+  "rejectedTestReceipts": 5,
+  "equivocatingExecutionsExcluded": 1,
+  "independentConfirmed": true,
+  "knownSharedAbstained": true,
+  "orderIndependent": true,
+  "independenceRequiresCorrectRegistry": true,
+  "decision": "keep",
+  "source": "dd477bfb1596229d4212f7cb9b7cf49ca4d8c065"
+}

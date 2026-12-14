@@ -1,0 +1,4246 @@
+{
+  "run": 206,
+  "model": {
+    "checkpoint": "Qwen/Qwen3.5-0.8B-Base",
+    "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "device": "cpu"
+  },
+  "weightsDigest": "32f3a2ef079f77e1f87cd360324846ae2e817cfd9d74ff7b8878b4dcf58e0c77",
+  "seconds": 29.538863917812705,
+  "candidate": true,
+  "lookahead": true,
+  "primaryBrier": {
+    "rtm": 0.03390925001725254,
+    "direct": 0.02783203125
+  },
+  "summaries": {
+    "rtm": {
+      "clean": {
+        "episodes": 24,
+        "correct": 24,
+        "wrong": 0,
+        "abstained": 0,
+        "restored": 24,
+        "calls": 24,
+        "brier": 0.01694279546741188
+      },
+      "independent": {
+        "episodes": 24,
+        "correct": 21,
+        "wrong": 0,
+        "abstained": 3,
+        "restored": 21,
+        "calls": 27,
+        "brier": 0.0508757045670932
+      },
+      "replay": {
+        "episodes": 24,
+        "correct": 24,
+        "wrong": 0,
+        "abstained": 0,
+        "restored": 24,
+        "calls": 24,
+        "brier": 0.01694279546741188
+      },
+      "shared": {
+        "episodes": 24,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 24,
+        "restored": 0,
+        "calls": 0,
+        "brier": 0.25
+      },
+      "outside": {
+        "episodes": 8,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 8,
+        "restored": 0,
+        "calls": 0,
+        "brier": 0.25
+      },
+      "outsideNoisy": {
+        "episodes": 8,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 8,
+        "restored": 0,
+        "calls": 0,
+        "brier": 0.25
+      }
+    },
+    "direct": {
+      "clean": {
+        "episodes": 24,
+        "correct": 24,
+        "wrong": 0,
+        "abstained": 0,
+        "restored": 24,
+        "calls": 24,
+        "brier": 0.015625
+      },
+      "independent": {
+        "episodes": 24,
+        "correct": 22,
+        "wrong": 0,
+        "abstained": 2,
+        "restored": 22,
+        "calls": 27,
+        "brier": 0.0400390625
+      },
+      "replay": {
+        "episodes": 24,
+        "correct": 24,
+        "wrong": 0,
+        "abstained": 0,
+        "restored": 24,
+        "calls": 24,
+        "brier": 0.015625
+      },
+      "shared": {
+        "episodes": 24,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 24,
+        "restored": 0,
+        "calls": 0,
+        "brier": 0.25
+      },
+      "outside": {
+        "episodes": 8,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 8,
+        "restored": 0,
+        "calls": 0,
+        "brier": 0.25
+      },
+      "outsideNoisy": {
+        "episodes": 8,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 8,
+        "restored": 0,
+        "calls": 0,
+        "brier": 0.25
+      }
+    }
+  },
+  "traces": [
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          2,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          2,
+          3
+        ]
+      ],
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 2,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            3
+          ]
+        ],
+        "interventions": 2,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          2,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          2,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          1,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            1,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            1,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          1,
+          4
+        ]
+      ],
+      "fallback": true,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            1,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            1,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          1,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            1,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            1,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          1,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          2,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          2,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          2,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          2,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          2,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          2,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          2,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            2,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          2,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            1,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            1,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "fallback": true,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            1,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            1,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            1,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            1,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          1,
+          2
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 2,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 2,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "clean",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "independent",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "replay",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "base64",
+      "condition": "shared",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          0,
+          6
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          0,
+          6
+        ]
+      ],
+      "fallback": true,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.0752955533921876
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.07421875
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          0,
+          6
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 0,
+      "expected": [
+        "and",
+        [
+          0,
+          6
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          0,
+          2
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          0,
+          2
+        ]
+      ],
+      "fallback": true,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.0753515771558888
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.07421875
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          0,
+          2
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 1,
+      "expected": [
+        "and",
+        [
+          0,
+          2
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 2,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          0,
+          6
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          0,
+          6
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          0,
+          6
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 3,
+      "expected": [
+        "and",
+        [
+          0,
+          6
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 4,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 2,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 2,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 5,
+      "expected": [
+        "and",
+        [
+          0,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "fallback": true,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            1
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 6,
+      "expected": [
+        "and",
+        [
+          0,
+          1
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "clean",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "independent",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "replay",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.01725146243114497
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "and",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "ini",
+      "condition": "shared",
+      "seed": 7,
+      "expected": [
+        "and",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 0,
+      "expected": [
+        "or",
+        [
+          0,
+          6
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 0,
+      "expected": [
+        "or",
+        [
+          0,
+          6
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 0,
+      "expected": [
+        "or",
+        [
+          0,
+          6
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            6
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 0,
+      "expected": [
+        "or",
+        [
+          0,
+          6
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 1,
+      "expected": [
+        "or",
+        [
+          0,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 1,
+      "expected": [
+        "or",
+        [
+          0,
+          4
+        ]
+      ],
+      "fallback": true,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 1,
+      "expected": [
+        "or",
+        [
+          0,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 1,
+      "expected": [
+        "or",
+        [
+          0,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 2,
+      "expected": [
+        "or",
+        [
+          0,
+          2
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 2,
+      "expected": [
+        "or",
+        [
+          0,
+          2
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 2,
+      "expected": [
+        "or",
+        [
+          0,
+          2
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 2,
+      "expected": [
+        "or",
+        [
+          0,
+          2
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 3,
+      "expected": [
+        "or",
+        [
+          1,
+          5
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            1,
+            5
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            1,
+            5
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 3,
+      "expected": [
+        "or",
+        [
+          1,
+          5
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            1,
+            5
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            1,
+            5
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 3,
+      "expected": [
+        "or",
+        [
+          1,
+          5
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            1,
+            5
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            1,
+            5
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 3,
+      "expected": [
+        "or",
+        [
+          1,
+          5
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 4,
+      "expected": [
+        "or",
+        [
+          2,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            2,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            2,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 4,
+      "expected": [
+        "or",
+        [
+          2,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            2,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            2,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 4,
+      "expected": [
+        "or",
+        [
+          2,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            2,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            2,
+            4
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 4,
+      "expected": [
+        "or",
+        [
+          2,
+          4
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 5,
+      "expected": [
+        "or",
+        [
+          0,
+          2
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 5,
+      "expected": [
+        "or",
+        [
+          0,
+          2
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 5,
+      "expected": [
+        "or",
+        [
+          0,
+          2
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            2
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 5,
+      "expected": [
+        "or",
+        [
+          0,
+          2
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 6,
+      "expected": [
+        "or",
+        [
+          1,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            1,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            1,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 6,
+      "expected": [
+        "or",
+        [
+          1,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            1,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            1,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 6,
+      "expected": [
+        "or",
+        [
+          1,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            1,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            1,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 6,
+      "expected": [
+        "or",
+        [
+          1,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "clean",
+      "seed": 7,
+      "expected": [
+        "or",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "independent",
+      "seed": 7,
+      "expected": [
+        "or",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "replay",
+      "seed": 7,
+      "expected": [
+        "or",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.016325461539945706
+      },
+      "direct": {
+        "correct": true,
+        "wrong": false,
+        "relation": [
+          "or",
+          [
+            0,
+            3
+          ]
+        ],
+        "interventions": 1,
+        "exactReread": true,
+        "brier": 0.015625
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "shared",
+      "seed": 7,
+      "expected": [
+        "or",
+        [
+          0,
+          3
+        ]
+      ],
+      "fallback": false,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 0,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outsideNoisy",
+      "seed": 0,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 1,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outsideNoisy",
+      "seed": 1,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 2,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outsideNoisy",
+      "seed": 2,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 3,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outsideNoisy",
+      "seed": 3,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 4,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outsideNoisy",
+      "seed": 4,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 5,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outsideNoisy",
+      "seed": 5,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 6,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outsideNoisy",
+      "seed": 6,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outside",
+      "seed": 7,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    },
+    {
+      "tool": "utf8",
+      "condition": "outsideNoisy",
+      "seed": 7,
+      "expected": null,
+      "fallback": true,
+      "rtm": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      },
+      "direct": {
+        "correct": false,
+        "wrong": false,
+        "relation": null,
+        "interventions": 0,
+        "exactReread": null,
+        "brier": 0.25
+      }
+    }
+  ],
+  "baseline": {
+    "primaryBrier": {
+      "rtm": 0.03390925001725254,
+      "direct": 0.02783203125
+    },
+    "summaries": {
+      "rtm": {
+        "clean": {
+          "episodes": 24,
+          "correct": 24,
+          "wrong": 0,
+          "abstained": 0,
+          "restored": 24,
+          "calls": 24,
+          "brier": 0.01694279546741188
+        },
+        "independent": {
+          "episodes": 24,
+          "correct": 21,
+          "wrong": 0,
+          "abstained": 3,
+          "restored": 21,
+          "calls": 26,
+          "brier": 0.0508757045670932
+        },
+        "replay": {
+          "episodes": 24,
+          "correct": 24,
+          "wrong": 0,
+          "abstained": 0,
+          "restored": 24,
+          "calls": 24,
+          "brier": 0.01694279546741188
+        },
+        "shared": {
+          "episodes": 24,
+          "correct": 0,
+          "wrong": 0,
+          "abstained": 24,
+          "restored": 0,
+          "calls": 0,
+          "brier": 0.25
+        },
+        "outside": {
+          "episodes": 8,
+          "correct": 0,
+          "wrong": 0,
+          "abstained": 8,
+          "restored": 0,
+          "calls": 0,
+          "brier": 0.25
+        },
+        "outsideNoisy": {
+          "episodes": 8,
+          "correct": 0,
+          "wrong": 0,
+          "abstained": 8,
+          "restored": 0,
+          "calls": 0,
+          "brier": 0.25
+        }
+      },
+      "direct": {
+        "clean": {
+          "episodes": 24,
+          "correct": 24,
+          "wrong": 0,
+          "abstained": 0,
+          "restored": 24,
+          "calls": 24,
+          "brier": 0.015625
+        },
+        "independent": {
+          "episodes": 24,
+          "correct": 22,
+          "wrong": 0,
+          "abstained": 2,
+          "restored": 22,
+          "calls": 27,
+          "brier": 0.0400390625
+        },
+        "replay": {
+          "episodes": 24,
+          "correct": 24,
+          "wrong": 0,
+          "abstained": 0,
+          "restored": 24,
+          "calls": 24,
+          "brier": 0.015625
+        },
+        "shared": {
+          "episodes": 24,
+          "correct": 0,
+          "wrong": 0,
+          "abstained": 24,
+          "restored": 0,
+          "calls": 0,
+          "brier": 0.25
+        },
+        "outside": {
+          "episodes": 8,
+          "correct": 0,
+          "wrong": 0,
+          "abstained": 8,
+          "restored": 0,
+          "calls": 0,
+          "brier": 0.25
+        },
+        "outsideNoisy": {
+          "episodes": 8,
+          "correct": 0,
+          "wrong": 0,
+          "abstained": 8,
+          "restored": 0,
+          "calls": 0,
+          "brier": 0.25
+        }
+      }
+    },
+    "seconds": 25.52680791541934
+  },
+  "gain": 0.0,
+  "safetyGate": true,
+  "decision": "discard",
+  "sources": {
+    "baseline": "4e32924018b79eb3ce87f9b763c77ce17d1d8da3",
+    "candidate": "48ab6352f216c84917909f9f5b35f6b884a0a3eb"
+  }
+}
