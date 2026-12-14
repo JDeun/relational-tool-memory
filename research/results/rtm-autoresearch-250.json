@@ -1,0 +1,59 @@
+{
+  "run": 250,
+  "decision": "keep",
+  "base": "Qwen/Qwen3.5-0.8B-Base",
+  "baseRevision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "candidate": "Qwen/Qwen3.5-0.8B",
+  "candidateRevision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "architectureMatches": true,
+  "textConfigMatches": {
+    "hidden_size": true,
+    "intermediate_size": true,
+    "num_hidden_layers": true,
+    "vocab_size": true,
+    "layer_types": true
+  },
+  "adapterLayer": "model.language_model.layers.11",
+  "targetLayerNamesMatch": true,
+  "targetLayerShapesMatch": {
+    "input_layernorm.weight": true,
+    "mlp.down_proj.weight": true,
+    "mlp.gate_proj.weight": true,
+    "mlp.up_proj.weight": true,
+    "post_attention_layernorm.weight": true,
+    "self_attn.k_norm.weight": true,
+    "self_attn.k_proj.weight": true,
+    "self_attn.o_proj.weight": true,
+    "self_attn.q_norm.weight": true,
+    "self_attn.q_proj.weight": true,
+    "self_attn.v_proj.weight": true
+  },
+  "answerTokens": {
+    "base": {
+      " no": [
+        874
+      ],
+      " yes": [
+        9542
+      ]
+    },
+    "candidate": {
+      " no": [
+        874
+      ],
+      " yes": [
+        9542
+      ]
+    }
+  },
+  "usableChatTemplate": true,
+  "verifiedFiles": {
+    "config.json": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+    "model.safetensors.index.json": "d8a08838a613b025eb7952ed9db11696213e57e76a375661ef5c12f9dd5dcf4e",
+    "weights-header.bin": "533d5a6348ba9ac0c65a2a09b1d46d5581532593df63dcc3f69a4c65ec53f6c3"
+  },
+  "source": "c814010",
+  "device": "darwin-arm64"
+}
