@@ -229,6 +229,41 @@ class ScopeTrial:
                 roles.update(changed)
         return sorted(roles)
 
+    def verify_instrument_receipts(self, predictions):
+        fills = []
+        for index, prior in predictions.items():
+            baseline = self.predict(index, route="forecast")
+            if baseline["status"] != "abstained" or prior["status"] != "tentative":
+                continue
+            self.activate_point(index)
+            query = self.query(index)
+            assert self.request("POST", "instrument-receipt", query, reader=True)[0] == 401
+            status, receipt = self.request("POST", "instrument-receipt", query)
+            assert status == 200 and receipt["revision"] == self.revision
+            bound = {**query, "instrument_receipt": receipt}
+            expected = {field: prior[field] for field in ("status", "revision", "probability")}
+            assert self.request("POST", "forecast", bound, reader=True) == (200, expected)
+            wrong_state = {**bound, "measurements": bound["measurements"].copy()}
+            wrong_state["measurements"][self.channels[0]] ^= 1
+            assert self.request("POST", "forecast", wrong_state, reader=True)[1]["status"] in ("predicted", "abstained")
+            outcome = self.execute_point(index)
+            assert int(expected["probability"] >= .5) == outcome
+            fills.append((index, bound, expected))
+        assert fills, self.name
+        index, old, _ = fills[0]
+        channel = self.channels[0]
+        self.record("receipt-withdraw", "unmeasure", instrument=channel)
+        del self.measured[channel]
+        self.acquire()
+        current = self.query(index)
+        stale = self.request("POST", "forecast", old, reader=True)
+        assert stale == (200, {"status": "abstained", "revision": self.revision}), stale
+        status, receipt = self.request("POST", "instrument-receipt", current)
+        assert status == 200 and receipt["revision"] == self.revision
+        expected = {**fills[0][2], "revision": self.revision}
+        assert self.request("POST", "forecast", {**current, "instrument_receipt": receipt}, reader=True) == (200, expected)
+        return len(fills), current, receipt, expected
+
     def request(self, method, route, body=None, *, reader=False, alias=None):
         client = self.reads if reader else self.writes
         return client.request(method, f"{API}/{alias or self.name}/{route}", body)
@@ -463,7 +498,7 @@ class ProspectiveTrial:
 
 
 def release(checkpoint, weights, prospective_commit=None, *, fallback=False, held=False, matched_width=False,
-            controlled=False):
+            controlled=False, receipt_pilot=False):
     with TemporaryDirectory(prefix="rtm-dual-361-") as temporary:
         root = Path(temporary)
         profiles = MATCHED_WIDTH_PROFILES if matched_width else HELD_PROFILES if held else PROFILES
@@ -500,6 +535,10 @@ def release(checkpoint, weights, prospective_commit=None, *, fallback=False, hel
             comparison = FALLBACK_COMPARISON if fallback else HYPOTHESIS_COMPARISON
             prospective = ProspectiveTrial(root, cases, prospective_commit, comparison) if prospective_commit is not None else None
             live = (*common, "--shadow-config", str(prospective.config)) if prospective else common
+            pilot_scopes = ("http-exclusive", "mcp-exclusive") if receipt_pilot else ()
+            for name in pilot_scopes:
+                live = (*live, "--hypothesis-fallback-scope", name)
+            checked_receipts = {}
             saved, arms = {}, {}
             with serve(root, live, database, viewer, executor, startup_timeout=150) as (process, reads, writes):
                 for name, (tool, case) in cases.items():
@@ -509,6 +548,9 @@ def release(checkpoint, weights, prospective_commit=None, *, fallback=False, hel
                     report, predictions = arm.holdout(prospective, permit_abstention=fallback and held)
                     arms[name] = arm
                     saved[name] = (report, predictions)
+                    if name in pilot_scopes:
+                        checked_receipts[name] = arm.verify_instrument_receipts(predictions)
+                        saved[name] = report, {i: {**result, "revision": arm.revision} for i, result in predictions.items()}
                 assert arms["http-exclusive"].request("POST", "hypothesis-forecast", arms["http-exclusive"].query(6),
                                                       alias="mcp-exclusive")[0] == 409
                 run([sys.executable, "-m", "rtm_service", "backup", "--db", str(database), "--output", str(backup)],
@@ -528,9 +570,17 @@ def release(checkpoint, weights, prospective_commit=None, *, fallback=False, hel
                 command = [sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(source)]
                 audits[label] = json.loads(run(command, check=True, capture_output=True, text=True, timeout=60).stdout)
                 assert audits[label] == {name: arm.revision for name, arm in arms.items()}
-                with serve(root, live if label == "active" else common, source, viewer, executor, startup_timeout=150) as (_, _, writes):
+                with serve(root, live if label == "active" else common, source, viewer, executor, startup_timeout=150) as (_, reads, writes):
                     if prospective and label == "active":
                         prospective.verify(writes.port)
+                    if label == "active":
+                        for name, (_, query, old, expected) in checked_receipts.items():
+                            forecast = f"{API}/{name}/forecast"
+                            assert reads.request("POST", forecast, {**query, "instrument_receipt": old}) == (
+                                200, {"status": "abstained", "revision": expected["revision"]})
+                            status, current = writes.request("POST", f"{API}/{name}/instrument-receipt", query)
+                            assert status == 200
+                            assert reads.request("POST", forecast, {**query, "instrument_receipt": current}) == (200, expected)
                     for name, (_, expected) in saved.items():
                         for index, value in expected.items():
                             assert writes.request("POST", f"{API}/{name}/hypothesis-forecast",
@@ -543,6 +593,11 @@ def release(checkpoint, weights, prospective_commit=None, *, fallback=False, hel
         witnesses = all(len(pairs[f"{protocol}-{mode}"]) == 2 for protocol in ("http", "mcp") for mode in MODES[:2])
         diagnostic["bothRolesInHeldPolicies"] = witnesses
         diagnostic["acceptedInterventionTrial"] = bool(prospective and witnesses and shadow_report["prospective"]["accepted"])
+    if receipt_pilot:
+        fills = {name: result[0] for name, result in checked_receipts.items()}
+        diagnostic["verifiedReaderPilot"] = {"fills": fills, "oldRevisionRejected": True, "wrongStateRejected": True,
+                                             "oldProcessRejected": True, "readerIssuanceRejected": True,
+                                             "minimumFillsMet": sum(fills.values()) >= 12}
     return {"scopes": {name: report for name, (report, _) in saved.items()}, "protocolDelta": deltas,
             "audit": audits, "killRecoveryExact": True, "backupRecoveryExact": True, "approvedCustomerCases": 0,
             **shadow_report, **diagnostic}
@@ -560,6 +615,7 @@ if __name__ == "__main__":
         parser.add_argument("--held", action="store_true", help="Use the separate R363 functional holdout batch")
         parser.add_argument("--matched-profile-width", action="store_true", help="Use the R365 matched-width counterfactual")
         parser.add_argument("--fixed-payload-interventions", action="store_true", help="Use the R366 controlled-policy tools")
+        parser.add_argument("--receipt-bound-pilot", action="store_true", help="Validate executor receipts in R367")
         args = parser.parse_args()
         if args.fallback and not args.prospective_commit or args.held and not args.fallback:
             parser.error("Fallback requires a release commit and the held batch requires fallback mode.")
@@ -567,12 +623,17 @@ if __name__ == "__main__":
             parser.error("Matched widths modify the held batch only.")
         if args.fixed_payload_interventions and (not args.held or args.matched_profile_width):
             parser.error("Fixed-payload interventions replace the held tool assignment.")
+        if args.receipt_bound_pilot and not args.fixed_payload_interventions:
+            parser.error("The receipt pilot uses the fixed-payload intervention tools.")
         started = monotonic()
         run_number = 365 if args.matched_profile_width else 363 if args.fallback else 362 if args.prospective_commit else 361
         if args.fixed_payload_interventions:
             run_number = 366
+        if args.receipt_bound_pilot:
+            run_number = 367
         print(json.dumps({"run": run_number, **release(args.checkpoint, args.weights, args.prospective_commit,
                                                        fallback=args.fallback, held=args.held,
                                                        matched_width=args.matched_profile_width,
-                                                       controlled=args.fixed_payload_interventions), "held": args.held,
+                                                       controlled=args.fixed_payload_interventions,
+                                                       receipt_pilot=args.receipt_bound_pilot), "held": args.held,
                           "seconds": monotonic() - started}, indent=2))
