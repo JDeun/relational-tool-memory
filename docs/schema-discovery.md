@@ -132,6 +132,10 @@ GB10에서 OpenAPI·SQLite와 MCP·JSON Schema의 네 제약을 검증했습니�
 
 과거 버전의 근거는 사건 원장에 보존합니다. 새 버전을 등록하면 빈 관계 상태에서 학습을 시작합니다. `probe`와 `instrument-plan`의 `policy_version`은 활동할 수 있는 버전이며, 첫 버전 등록 전에는 `null`입니다. 확인한 정책이 현재 활성 버전과 다르거나 학습 근거가 부족하면 `/versioned-forecast`가 보류합니다. 일반 예측과 대화의 무버전 도구 예측도 보류합니다. 이 스코프의 비교 수집은 정책 버전을 묶는 섀도 형식에서 사용할 수 있습니다. 서버는 현재 버전과 다른 새 증거, 이미 사용한 버전으로의 전환, 다른 리비전의 개입 계획을 거부합니다. 예전 설정을 복원하는 공급자는 새 버전을 발행합니다. [구현 검증과 재현](../research-history/policy-bound-learning-autoresearch.md)
 
+읽기 계측을 여러 요청으로 수집하는 새 스코프에는 `require_versioned_measurements: true`를 함께 선언할 수 있습니다. 선언에는 등록 계측과 `bind_policy_version: true`가 필요합니다. 계획의 `sample_format`은 `versioned`가 되며, `measure` 이벤트는 `values` 대신 순서대로 배열한 `readings`를 받습니다. 각 읽기는 `point`, 공급자가 해당 값을 읽을 때 확인한 `policy_version`, 정수 `value`를 포함합니다. 모든 읽기가 승인 순서와 활성 버전을 충족할 때만 계측을 원장에 반영합니다. 기존 원장에 새 설정을 적용할 때는 새 스코프에서 근거를 수집합니다.
+
+실행기는 `collect_versioned_measurement(ticket, read=provider_read)`로 각 지점의 값을 모을 수 있습니다. `provider_read(instrument, point)`는 해당 지점과 버전 및 값을 원자적으로 읽어 반환합니다. 다른 버전을 만났을 때 수집기는 `policy_changed`와 새 버전을 반환하고 부분 수집을 폐기합니다. 실행기는 새 버전을 알린 뒤 새 증거와 계획으로 계측합니다. 수집기는 실행기가 신뢰하는 공급자의 응답을 검증합니다. [계측 중 정책 변경 검증](../research-history/versioned-instrument-samples-autoresearch.md)
+
 실제 Qwen에서 지속 변화가 있는 네 환경의 미사용 요청 31개를 채점했습니다. 범위 평균 Brier는 계속 과거 시점을 사용하는 0.17105에서 0.03714로 낮아졌고, 추가 개입은 총 12건이었습니다. 단기 장애와 안정 범위 8개는 같은 시점을 유지했고, 지연 재확인 결과가 갈린 범위는 보류했습니다. 조사 중 강제 종료, 확정 근거의 정정과 복원, 전체 사건 재생을 확인했습니다. [같은 스코프에서의 검증 266](../research/results/rtm-autoresearch-266.json)
 
 새 OpenAPI HTTP 도구와 MCP stdio 도구에서 서로 다른 한계의 변경을 두 번씩 적용했습니다. 네 변경 구간이 같은 스코프에서 각각의 새 시점으로 전환됐고 미사용 요청 28개의 범위 평균 Brier는 0.32577에서 0.04107로 줄었습니다. 도구 전송이 끊긴 두 경우는 계획을 유지했고, 전송이 다시 연결된 뒤에만 근거를 추가했습니다. [실제 도구 연동 268](../research/results/rtm-autoresearch-268.json)
