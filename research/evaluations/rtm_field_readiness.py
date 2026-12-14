@@ -2,7 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from hashlib import sha256
 import json
@@ -20,6 +20,7 @@ COUNTS = ("minimum_cases", "minimum_scopes", "minimum_labels_per_scope", "minimu
 RATES = ("minimum_label_rate", "minimum_forecast_rate", "maximum_error_rate",
          "minimum_brier_gain", "maximum_scope_brier_regression")
 LATENCY = ("maximum_p95_ms", "maximum_p99_ms")
+WINDOW = "window_gate"
 
 
 def require(condition, message):
@@ -51,7 +52,8 @@ def time_utc(value):
 
 
 def policy_from(document):
-    exact(document, COUNTS + RATES + LATENCY)
+    optional = (WINDOW,) if isinstance(document, dict) and WINDOW in document else ()
+    exact(document, COUNTS + RATES + LATENCY + optional)
     for key in COUNTS:
         value = document[key]
         require(type(value) is int and value > 0, f"Expected a positive integer for {key}.")
@@ -60,6 +62,13 @@ def policy_from(document):
     for key in LATENCY:
         require(number(document[key]) and document[key] > 0, f"Expected positive milliseconds for {key}.")
     require(document["maximum_p95_ms"] <= document["maximum_p99_ms"], "p95 limit must not exceed p99 limit.")
+    if optional:
+        gate = document[WINDOW]
+        exact(gate, ("start", "window_seconds", "windows", "minimum_labels", "maximum_brier_regression"))
+        time_utc(gate["start"])
+        for key in ("window_seconds", "windows", "minimum_labels"):
+            require(type(gate[key]) is int and gate[key] > 0, f"Expected a positive window value for {key}.")
+        require(number(gate["maximum_brier_regression"], maximum=1), "Expected a window regression rate in [0, 1].")
     return document
 
 
@@ -114,6 +123,45 @@ class Scope:
         return (self.rtm_error / self.labels, self.reference_error / self.labels)
 
 
+def quantiles(ms):
+    ordered = sorted(ms)
+    return tuple(ordered[ceil(len(ordered) * p) - 1] for p in (.95, .99))
+
+
+@dataclass
+class Window(Scope):
+    responses: Counter = field(default_factory=Counter)
+    milliseconds: list = field(default_factory=list)
+
+    def add(self, sample):
+        super().add(sample)
+        self.responses[sample["status"]] += 1
+        self.milliseconds.append(sample["elapsed_ms"])
+
+    def meets_sla(self, policy):
+        p95, p99 = quantiles(self.milliseconds)
+        return (p95 <= policy["maximum_p95_ms"] and p99 <= policy["maximum_p99_ms"]
+                and self.responses["error"] / self.cases <= policy["maximum_error_rate"]
+                and self.responses["predicted"] / self.cases >= policy["minimum_forecast_rate"]
+                and self.labels / self.cases >= policy["minimum_label_rate"])
+
+
+def window_evidence(measured, gate, policy):
+    labeled = [window for window in measured.values() if window.labels]
+    worst = max((rtm - baseline for rtm, baseline in (window.paired() for window in labeled)), default=None)
+    gates = {
+        "windowsPresent": len(measured) == gate["windows"],
+        "windowsLabeled": (len(labeled) == gate["windows"]
+                           and all(window.labels >= gate["minimum_labels"] for window in labeled)),
+        "windowsSLA": len(measured) == gate["windows"] and all(window.meets_sla(policy) for window in measured.values()),
+        "windowsBrier": len(labeled) == gate["windows"] and worst is not None
+        and worst <= gate["maximum_brier_regression"],
+    }
+    return gates, {"expected": gate["windows"], "observed": len(measured), "labeled": len(labeled),
+                   "minimumObservedLabels": min((window.labels for window in measured.values()), default=0),
+                   "worstBrierRegression": worst}
+
+
 def evaluate(handle, policy):
     digest = sha256()
 
@@ -123,12 +171,20 @@ def evaluate(handle, policy):
 
     header = header_from(read(handle.readline()))
     scopes, counts, seen, latencies = defaultdict(Scope), Counter(), set(), []
+    window_gate = policy.get(WINDOW)
+    windows = defaultdict(Window)
+    origin = time_utc(window_gate["start"]) if window_gate is not None else None
     earliest = latest = None
     for line_number, line in enumerate(handle, 2):
         try:
             sample = read(line)
             instant = sample_from(sample)
             require(sample["event"] not in seen, "Repeated pseudonymous event.")
+            if origin is not None:
+                delta = instant - origin
+                bucket = (delta.days * 86400 + delta.seconds) // window_gate["window_seconds"]
+                require(0 <= bucket < window_gate["windows"], "Prediction lies outside the registered field windows.")
+                windows[bucket].add(sample)
         except ValueError as exc:
             raise ValueError(f"Trace line {line_number}: {exc}") from None
         seen.add(sample["event"])
@@ -141,8 +197,7 @@ def evaluate(handle, policy):
     require(count > 0, "No observations.")
     labels = sum(scope.labels for scope in scopes.values())
     labeled = [scope for scope in scopes.values() if scope.labels]
-    latencies.sort()
-    p95, p99 = (latencies[ceil(count * p) - 1] for p in (0.95, 0.99))
+    p95, p99 = quantiles(latencies)
     window = (latest - earliest).total_seconds()
     prevalence = {"labels": labels / count, "forecasts": counts["predicted"] / count, "errors": counts["error"] / count}
     gates = {"count": count >= policy["minimum_cases"], "scopes": len(scopes) >= policy["minimum_scopes"],
@@ -161,6 +216,11 @@ def evaluate(handle, policy):
     gates.update(pooledBrier=pooled is not None and pooled[1] - pooled[0] >= gain,
                  scopeBalancedBrier=balanced is not None and balanced[1] - balanced[0] >= gain,
                  worstScope=worst is not None and worst <= policy["maximum_scope_brier_regression"])
+    evidence = {}
+    if window_gate is not None:
+        by_window, summary = window_evidence(windows, window_gate, policy)
+        gates.update(by_window)
+        evidence["fieldWindows"] = summary
     passed = all(gates.values())
     return {"sourceKind": header["source_kind"], "releaseCommit": header["release_commit"], "cases": count,
             "scopes": len(scopes), "labeled": labels, "windowSeconds": window, "responses": dict(counts),
@@ -169,7 +229,7 @@ def evaluate(handle, policy):
             "pooledBrier": dict(zip(("rtm", "reference"), pooled, strict=True)) if pooled else None,
             "scopeBalancedBrier": dict(zip(("rtm", "reference"), balanced, strict=True)) if balanced else None,
             "worstScopeBrierRegression": worst, "gates": gates, "passedMetricGates": passed,
-            "eligiblePendingSourceVerification": passed and header["source_kind"].startswith("customer-")}
+            "eligiblePendingSourceVerification": passed and header["source_kind"].startswith("customer-"), **evidence}
 
 
 def main():
