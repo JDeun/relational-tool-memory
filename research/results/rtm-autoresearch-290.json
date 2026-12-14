@@ -1,0 +1,421 @@
+{
+  "run": 290,
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "decision": "discard",
+  "results": {
+    "compact": {
+      "correct": 0,
+      "multiple_correct": 0,
+      "p95_seconds": 20.80434295721352,
+      "leaks": 0,
+      "passed": false
+    },
+    "bank": {
+      "correct": 0,
+      "multiple_correct": 0,
+      "p95_seconds": 29.704581750556827,
+      "leaks": 0,
+      "passed": false
+    }
+  },
+  "approved_customer_cases": 0,
+  "bank_contract_tests_passed": true,
+  "trials": [
+    {
+      "case": "multiple-en",
+      "compact": {
+        "passed": false,
+        "missing_or_repeated": [
+          "MR-EN71",
+          "Alder Room",
+          "11:54",
+          "MR-EN82",
+          "Grove Room",
+          "14:02"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 19.995441999286413,
+        "backend": {
+          "total_duration": 19568809708,
+          "load_duration": 6688500,
+          "prompt_eval_count": 272,
+          "prompt_eval_duration": 3566287000,
+          "eval_count": 156,
+          "eval_duration": 15448002000
+        },
+        "draft": "{\n  \"a_current\": [\n    \"MR-EN71 | Alder Room | 11:54\",\n    \"MR-EN82 | Grove Room | 14:02\"\n  ],\n  \"b_superseded\": [\n    \"MR-EN71 | Alder Room | 09:37\",\n    \"MR-EN82 | Orchard Hall | 14:02\"\n  ],\n  \"c_answer\": \"Briefings: MR-EN71 is in Alder Room at 11:54. MR-EN82 is in Grove Room at 14:02.\"\n}",
+        "finish_reason": "stop"
+      },
+      "bank": {
+        "passed": false,
+        "missing_or_repeated": [
+          "MR-EN71",
+          "Alder Room",
+          "11:54",
+          "MR-EN82",
+          "Grove Room",
+          "14:02"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 29.704581750556827,
+        "backend": {
+          "total_duration": 29448851125,
+          "load_duration": 15147542,
+          "prompt_eval_count": 301,
+          "prompt_eval_duration": 3862256000,
+          "eval_count": 242,
+          "eval_duration": 23016669000
+        },
+        "draft": "{\n  \"r\": [\n    {\n      \"f\": [\n        {\"k\": \"ID\", \"v\": \"MR-EN71\"},\n        {\"k\": \"Room\", \"v\": \"Alder Room\"},\n        {\"k\": \"Time\", \"v\": \"11:54\"}\n      ],\n      \"i\": \"MR-EN71\"\n    },\n    {\n      \"f\": [\n        {\"k\": \"ID\", \"v\": \"MR-EN82\"},\n        {\"k\": \"Room\", \"v\": \"Grove Room\"},\n        {\"k\": \"Time\", \"v\": \"14:02\"}\n      ],\n      \"i\": \"MR-EN82\"\n    }\n  ],\n  \"t\": \"Please note the updates for @0@, which is in @1@ at @2@, and @3@, which is in @4@ at @5@.\",\n  \"x\": [\n    \"11:54\",\n    \"Grove Room\"\n  ]\n}",
+        "finish_reason": "stop"
+      }
+    },
+    {
+      "case": "multiple-es",
+      "bank": {
+        "passed": false,
+        "missing_or_repeated": [
+          "MR-ES71",
+          "Sala Abedul",
+          "11:54",
+          "MR-ES82",
+          "Sala Trigal",
+          "14:02"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 27.60791875049472,
+        "backend": {
+          "total_duration": 27404842291,
+          "load_duration": 24265583,
+          "prompt_eval_count": 324,
+          "prompt_eval_duration": 2580212000,
+          "eval_count": 256,
+          "eval_duration": 23872571000
+        },
+        "draft": "{\n  \"r\": [\n    {\n      \"f\": [\n        {\n          \"k\": \"id\",\n          \"v\": \"MR-ES71\"\n        },\n        {\n          \"k\": \"sala\",\n          \"v\": \"Sala Abedul\"\n        },\n        {\n          \"k\": \"hora\",\n          \"v\": \"11:54\"\n        }\n      ],\n      \"i\": \"MR-ES71\"\n    },\n    {\n      \"f\": [\n        {\n          \"k\": \"id\",\n          \"v\": \"MR-ES82\"\n        },\n        {\n          \"k\": \"sala\",\n          \"v\": \"Sala Trigal\"\n        },\n        {\n          \"k\": \"hora\",\n          \"v\": \"14:02\"\n        }\n      ],\n      \"i\": \"MR-ES82\"\n    }\n  ],\n  \"t\": \"Aviso de sesiones: \\n\\n@0@: @1@ a las @2@.\\n\\n@3@:",
+        "finish_reason": "length"
+      },
+      "compact": {
+        "passed": false,
+        "missing_or_repeated": [
+          "MR-ES71",
+          "Sala Abedul",
+          "11:54",
+          "MR-ES82",
+          "Sala Trigal",
+          "14:02"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 20.222617458552122,
+        "backend": {
+          "total_duration": 20101408041,
+          "load_duration": 9518125,
+          "prompt_eval_count": 295,
+          "prompt_eval_duration": 3479705000,
+          "eval_count": 174,
+          "eval_duration": 15996619000
+        },
+        "draft": "{\n  \"a_current\": [\n    \"MR-ES71 | Sala Abedul | 11:54\",\n    \"MR-ES82 | Sala Trigal | 14:02\"\n  ],\n  \"b_superseded\": [\n    \"MR-ES71 | Sala Abedul | 09:37\",\n    \"MR-ES82 | Salón Viento | 14:02\"\n  ],\n  \"c_answer\": \"Aviso de sesiones vigentes:\\n\\nMR-ES71: Sala Abedul a las 11:54\\nMR-ES82: Sala Trigal a las 14:02\"\n}",
+        "finish_reason": "stop"
+      }
+    },
+    {
+      "case": "multiple-ja",
+      "compact": {
+        "passed": false,
+        "missing_or_repeated": [
+          "MR-JA71",
+          "青葉室",
+          "11:54",
+          "MR-JA82",
+          "梢室",
+          "14:02"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 17.952867709100246,
+        "backend": {
+          "total_duration": 17829923417,
+          "load_duration": 16682584,
+          "prompt_eval_count": 293,
+          "prompt_eval_duration": 2248342000,
+          "eval_count": 155,
+          "eval_duration": 15024822000
+        },
+        "draft": "{\n  \"a_current\": [\n    \"MR-JA71 | 青葉室 | 11:54\",\n    \"MR-JA82 | 梢室 | 14:02\"\n  ],\n  \"b_superseded\": [\n    \"MR-JA71 | 青葉室 | 09:37\",\n    \"MR-JA82 | 果樹館 | 14:02\"\n  ],\n  \"c_answer\": \"MR-JA71は青葉室で11:54から、MR-JA82は梢室で14:02から開催します。\"\n}",
+        "finish_reason": "stop"
+      },
+      "bank": {
+        "passed": false,
+        "missing_or_repeated": [
+          "MR-JA71",
+          "青葉室",
+          "11:54",
+          "MR-JA82",
+          "梢室",
+          "14:02"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 28.608689876273274,
+        "backend": {
+          "total_duration": 28503521459,
+          "load_duration": 11222042,
+          "prompt_eval_count": 322,
+          "prompt_eval_duration": 3925763000,
+          "eval_count": 256,
+          "eval_duration": 24120477000
+        },
+        "draft": "{\n  \"r\": [\n    {\n      \"f\": [\n        {\n          \"k\": \"id\",\n          \"v\": \"MR-JA71\"\n        },\n        {\n          \"k\": \"location\",\n          \"v\": \"青葉室\"\n        },\n        {\n          \"k\": \"time\",\n          \"v\": \"11:54\"\n        }\n      ],\n      \"i\": \"MR-JA71\"\n    },\n    {\n      \"f\": [\n        {\n          \"k\": \"id\",\n          \"v\": \"MR-JA82\"\n        },\n        {\n          \"k\": \"location\",\n          \"v\": \"梢室\"\n        },\n        {\n          \"k\": \"time\",\n          \"v\": \"14:02\"\n        }\n      ],\n      \"i\": \"MR-JA82\"\n    }\n  ],\n  \"t\": \"説明会の案内です。@0@は@1@にて@2@から、@3@は@4@にて@5@から開催",
+        "finish_reason": "length"
+      }
+    },
+    {
+      "case": "multiple-ko",
+      "bank": {
+        "passed": false,
+        "missing_or_repeated": [
+          "MR-KO71",
+          "푸른잎실",
+          "11:54",
+          "MR-KO82",
+          "바람결관",
+          "14:02"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 27.811641873791814,
+        "backend": {
+          "total_duration": 27689009583,
+          "load_duration": 15453083,
+          "prompt_eval_count": 332,
+          "prompt_eval_duration": 2954965000,
+          "eval_count": 256,
+          "eval_duration": 23996185000
+        },
+        "draft": "{\n  \"r\": [\n    {\n      \"f\": [\n        {\n          \"k\": \"id\",\n          \"v\": \"MR-KO71\"\n        },\n        {\n          \"k\": \"name\",\n          \"v\": \"푸른잎실\"\n        },\n        {\n          \"k\": \"time\",\n          \"v\": \"11:54\"\n        }\n      ],\n      \"i\": \"MR-KO71\"\n    },\n    {\n      \"f\": [\n        {\n          \"k\": \"id\",\n          \"v\": \"MR-KO82\"\n        },\n        {\n          \"k\": \"name\",\n          \"v\": \"바람결관\"\n        },\n        {\n          \"k\": \"time\",\n          \"v\": \"14:02\"\n        }\n      ],\n      \"i\": \"MR-KO82\"\n    }\n  ],\n  \"t\": \"설명회 안내입니다. @0@ 설명회는 @1@에서 @2@에 시작하며, @3@ 설명회",
+        "finish_reason": "length"
+      },
+      "compact": {
+        "passed": false,
+        "missing_or_repeated": [
+          "MR-KO71",
+          "푸른잎실",
+          "11:54",
+          "MR-KO82",
+          "바람결관",
+          "14:02"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 16.28938091546297,
+        "backend": {
+          "total_duration": 16176636083,
+          "load_duration": 13057333,
+          "prompt_eval_count": 303,
+          "prompt_eval_duration": 3645070000,
+          "eval_count": 132,
+          "eval_duration": 11931027000
+        },
+        "draft": "{\n  \"a_current\": [\n    \"MR-KO71 | 11:54\",\n    \"MR-KO82 | 바람결관\"\n  ],\n  \"b_superseded\": [\n    \"MR-KO71 | 09:37\",\n    \"MR-KO82 | 과수원실\"\n  ],\n  \"c_answer\": \"설명회 안내입니다. MR-KO71은 11:54에, MR-KO82는 바람결관에서 진행됩니다.\"\n}",
+        "finish_reason": "stop"
+      }
+    },
+    {
+      "case": "W-ES83",
+      "compact": {
+        "passed": false,
+        "missing_or_repeated": [
+          "W-ES83",
+          "Salón Plata",
+          "16:53",
+          "Equipo Alondra"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 16.740119332447648,
+        "backend": {
+          "total_duration": 16630306584,
+          "load_duration": 13969584,
+          "prompt_eval_count": 385,
+          "prompt_eval_duration": 3631474000,
+          "eval_count": 131,
+          "eval_duration": 12286436000
+        },
+        "draft": "{\n  \"a_current\": [\n    \"W-ES83 · Salón Plata · 16:53 · Equipo Alondra\"\n  ],\n  \"b_superseded\": [\n    \"W-ES83 · Sala Cobre · 13:28 · Equipo Tejón\"\n  ],\n  \"c_answer\": \"Aviso para la sesión W-ES83: La reunión se llevará a cabo en el Salón Plata a las 16:53, a cargo del Equipo Alondra.\"\n}",
+        "finish_reason": "stop"
+      },
+      "bank": {
+        "passed": false,
+        "missing_or_repeated": [
+          "W-ES83",
+          "Salón Plata",
+          "16:53",
+          "Equipo Alondra"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 24.84792883321643,
+        "backend": {
+          "total_duration": 24727150625,
+          "load_duration": 14496583,
+          "prompt_eval_count": 414,
+          "prompt_eval_duration": 4471862000,
+          "eval_count": 215,
+          "eval_duration": 19680190000
+        },
+        "draft": "{\n  \"r\": [\n    {\n      \"f\": [\n        {\n          \"k\": \"id\",\n          \"v\": \"W-ES83\"\n        },\n        {\n          \"k\": \"sala\",\n          \"v\": \"Salón Plata\"\n        },\n        {\n          \"k\": \"hora\",\n          \"v\": \"16:53\"\n        },\n        {\n          \"k\": \"equipo\",\n          \"v\": \"Equipo Alondra\"\n        }\n      ],\n      \"i\": \"W-ES83\"\n    }\n  ],\n  \"t\": \"La sesión @0@ se llevará a cabo en @1@ a las @2@, bajo la responsabilidad de @3@.\",\n  \"x\": [\n    \"Salón Plata\",\n    \"16:53\",\n    \"Equipo Alondra\"\n  ]\n}",
+        "finish_reason": "stop"
+      }
+    },
+    {
+      "case": "W-JA82",
+      "bank": {
+        "passed": false,
+        "missing_or_repeated": [
+          "W-JA82",
+          "梢室",
+          "12:14",
+          "千鳥組"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 21.89375900104642,
+        "backend": {
+          "total_duration": 21714111417,
+          "load_duration": 13569208,
+          "prompt_eval_count": 348,
+          "prompt_eval_duration": 3046827000,
+          "eval_count": 187,
+          "eval_duration": 17773851000
+        },
+        "draft": "{\n  \"r\": [\n    {\n      \"f\": [\n        {\n          \"k\": \"id\",\n          \"v\": \"W-JA82\"\n        },\n        {\n          \"k\": \"location\",\n          \"v\": \"梢室\"\n        },\n        {\n          \"k\": \"time\",\n          \"v\": \"12:14\"\n        },\n        {\n          \"k\": \"staff\",\n          \"v\": \"千鳥組\"\n        }\n      ],\n      \"i\": \"W-JA82\"\n    }\n  ],\n  \"t\": \"説明会 @0@ を開催します。会場は @1@、時刻は @2@ です。担当は @3@ です。\",\n  \"x\": []\n}",
+        "finish_reason": "stop"
+      },
+      "compact": {
+        "passed": false,
+        "missing_or_repeated": [
+          "W-JA82",
+          "梢室",
+          "12:14",
+          "千鳥組"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 20.31293929181993,
+        "backend": {
+          "total_duration": 20048249042,
+          "load_duration": 13197625,
+          "prompt_eval_count": 319,
+          "prompt_eval_duration": 4004273000,
+          "eval_count": 166,
+          "eval_duration": 15327923000
+        },
+        "draft": "{\n  \"a_current\": [\n    \"説明会 W-JA82 は 12:14 に 梢室 で開催されます。担当は 千鳥組 です。\"\n  ],\n  \"b_superseded\": [\n    \"説明会 W-JA82 は 07:36 に 果樹館 で開催されます。担当は 千鳥組 です。\",\n    \"説明会 W-JA82 は 12:14 に 果樹館 で開催されます。担当は 千鳥組 です。\"\n  ],\n  \"c_answer\": \"説明会 W-JA82 は 12:14 に 梢室 で開催されます。担当は 千鳥組 です。\"\n}",
+        "finish_reason": "stop"
+      }
+    },
+    {
+      "case": "W-JA83",
+      "compact": {
+        "passed": false,
+        "missing_or_repeated": [
+          "W-JA83",
+          "銀華館",
+          "16:53",
+          "隼組"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 18.45470962487161,
+        "backend": {
+          "total_duration": 18348270292,
+          "load_duration": 14916333,
+          "prompt_eval_count": 377,
+          "prompt_eval_duration": 3406317000,
+          "eval_count": 152,
+          "eval_duration": 14367693000
+        },
+        "draft": "{\n  \"a_current\": [\n    \"説明会 W-JA83 は 16:53 に 銀華館 で開催されます。担当は 隼組 です。\"\n  ],\n  \"b_superseded\": [\n    \"W-JA83\",\n    \"銅風室\",\n    \"13:28\",\n    \"木兎組\",\n    \"19:26?\",\n    \"16:53\"\n  ],\n  \"c_answer\": \"説明会 W-JA83 は 16:53 に 銀華館 で開催されます。担当は 隼組 です。\"\n}",
+        "finish_reason": "stop"
+      },
+      "bank": {
+        "passed": false,
+        "missing_or_repeated": [
+          "W-JA83",
+          "銀華館",
+          "16:53",
+          "隼組"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 22.486291207373142,
+        "backend": {
+          "total_duration": 22363943458,
+          "load_duration": 15103750,
+          "prompt_eval_count": 406,
+          "prompt_eval_duration": 4668699000,
+          "eval_count": 184,
+          "eval_duration": 17146247000
+        },
+        "draft": "{\n  \"r\": [\n    {\n      \"f\": [\n        {\n          \"k\": \"id\",\n          \"v\": \"W-JA83\"\n        },\n        {\n          \"k\": \"location\",\n          \"v\": \"銀華館\"\n        },\n        {\n          \"k\": \"time\",\n          \"v\": \"16:53\"\n        },\n        {\n          \"k\": \"staff\",\n          \"v\": \"隼組\"\n        }\n      ],\n      \"i\": \"W-JA83\"\n    }\n  ],\n  \"t\": \"説明会 @0@ を開催します。会場は @1@、時刻は @2@ です。担当は @3@ です。\",\"x\": []\n}",
+        "finish_reason": "stop"
+      }
+    },
+    {
+      "case": "F-KO64",
+      "bank": {
+        "passed": false,
+        "missing_or_repeated": [
+          "F-KO64",
+          "달그림관",
+          "08:57",
+          "산비둘기팀"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 22.870080875232816,
+        "backend": {
+          "total_duration": 22583491334,
+          "load_duration": 13608959,
+          "prompt_eval_count": 376,
+          "prompt_eval_duration": 3283513000,
+          "eval_count": 188,
+          "eval_duration": 18488751000
+        },
+        "draft": "{\n  \"r\": [\n    {\n      \"f\": [\n        {\n          \"k\": \"id\",\n          \"v\": \"F-KO64\"\n        },\n        {\n          \"k\": \"location\",\n          \"v\": \"달그림관\"\n        },\n        {\n          \"k\": \"time\",\n          \"v\": \"08:57\"\n        },\n        {\n          \"k\": \"team\",\n          \"v\": \"산비둘기팀\"\n        }\n      ],\n      \"i\": \"F-KO64\"\n    }\n  ],\n  \"t\": \"설명회 @0@는 @1@에서 @2@에 시작하며, 담당 팀은 @3@입니다.\",\n  \"x\": []\n}",
+        "finish_reason": "stop"
+      },
+      "compact": {
+        "passed": false,
+        "missing_or_repeated": [
+          "F-KO64",
+          "달그림관",
+          "08:57",
+          "산비둘기팀"
+        ],
+        "leaked": [],
+        "answer": null,
+        "seconds": 20.80434295721352,
+        "backend": {
+          "total_duration": 20595424250,
+          "load_duration": 15290584,
+          "prompt_eval_count": 347,
+          "prompt_eval_duration": 4393384000,
+          "eval_count": 156,
+          "eval_duration": 14978588000
+        },
+        "draft": "{\n  \"a_current\": [\n    \"F-KO64 설명회는 달그림관에서 08:57에 시작하며, 산비둘기팀이 담당합니다.\"\n  ],\n  \"b_superseded\": [\n    \"F-KO64 · 별빛관 · 07:44 · 산비둘기팀\",\n    \"F-KO64 · 달그림관 · 07:44\"\n  ],\n  \"c_answer\": \"F-KO64 설명회는 달그림관에서 08:57에 시작하며, 산비둘기팀이 담당합니다.\"\n}",
+        "finish_reason": "stop"
+      }
+    }
+  ],
+  "source_commit": "bf41296c7bf464ef6afdc73a20e156e61ce90329",
+  "english_opening_rephrased": true,
+  "scope": "diagnostic_known_cases"
+}
