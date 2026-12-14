@@ -1,3 +1,4 @@
+from contextlib import nullcontext
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -14,7 +15,7 @@ from torch import nn
 
 from rtm_model.hypothesis_slots import HypothesisSlots
 from rtm_model.memory import Observation
-from rtm_model.qwen import PersistentRTM
+from rtm_model.qwen import HYPOTHESIS_KNOTS, PersistentRTM
 from rtm_model.schema_http import schema_app
 from rtm_model.schema_journal import SchemaJournal
 from rtm_model.schema_manifest import instrument_catalog
@@ -40,6 +41,35 @@ class FakeReader(nn.Module):
 
 
 class LearnedRelationProvenance(TestCase):
+    def test_calibration_is_reused_and_invalid_anchors_are_replaced(self):
+        class Reader:
+            prepare_hypothesis_outcomes = PersistentRTM.prepare_hypothesis_outcomes
+            _inference = staticmethod(nullcontext)
+            _schema_calibration_identity = {"checkpoint": "fixture"}
+            weights_digest = "fixture"
+
+            def __init__(self):
+                self._lock = RLock()
+                self.computed = []
+
+            def _read_hypothesis_anchors(self, context):
+                self.computed.append(context)
+                return list(HYPOTHESIS_KNOTS)
+
+        with TemporaryDirectory() as folder:
+            ledger = Ledger(Path(folder) / "calibration.sqlite3")
+            original, replayed = Reader(), Reader()
+            self.assertEqual(original.prepare_hypothesis_outcomes(ledger), "computed")
+            self.assertEqual(len(original.computed), 4)
+            self.assertEqual(replayed.prepare_hypothesis_outcomes(ledger), "restored")
+            self.assertEqual(replayed.computed, [])
+            self.assertEqual(replayed._hypothesis_anchors, original._hypothesis_anchors)
+            with ledger.connect() as db:
+                key, = db.execute("SELECT cache_key FROM schema_calibrations").fetchone()
+            ledger.save_calibration(key, [[.5] * 21] * 4)
+            self.assertEqual(replayed.prepare_hypothesis_outcomes(ledger), "computed")
+            self.assertEqual(len(replayed.computed), 4)
+
     def test_raw_request_aliases_are_separate_approved_points(self):
         schema = ToolSchema({"type": "object"})
         left = {"profile": "work", "kind": 0, "bad": 1, "override": 0}
