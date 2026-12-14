@@ -6,7 +6,7 @@ from torch import nn
 
 from rtm_model.discovery import Discovery, Evidence, measurements
 from rtm_model.schema_memory import SchemaRTM
-from rtm_model.tool_schema import ToolSchema
+from rtm_model.tool_schema import PRESENCE_DOMAIN, ToolSchema
 
 
 POINTS = [dict(measurements({"args": {"pieces": ["part"] * size}, "quota": limit}))
@@ -170,3 +170,31 @@ class SchemaDiscoveryContract(unittest.TestCase):
         memory.observe("initial", Evidence(0, 0))
         check = memory.plan()
         self.assertEqual((check.anchor, check.point), (0, 1))
+
+    def test_declared_presence_is_schema_bound_and_distinguishes_nullable_paths(self):
+        document = {"type": "object"}
+        paths = [["options", "review"], ["items", "0", "review"]]
+        schema = ToolSchema(document, presence_paths=paths)
+        self.assertEqual(schema.digest, ToolSchema(document, presence_paths=list(reversed(paths))).digest)
+        self.assertNotEqual(schema.digest, ToolSchema(document).digest)
+        with self.assertRaises(ValueError):
+            ToolSchema(document, presence_paths=[paths[0], paths[0]])
+        with self.assertRaises(ValueError):
+            ToolSchema(document, presence_paths=["options.review"])
+
+        review = ("symbol", PRESENCE_DOMAIN, "request", "options", "review")
+        item = ("symbol", PRESENCE_DOMAIN, "request", "items", "0", "review")
+        for value, expected in (({}, 0), ({"review": None}, 1), ({"review": False}, 2)):
+            fields = schema.measure({"options": value, "items": [value]}, context={})
+            self.assertEqual((fields[review], fields[item]), (expected, expected))
+        fields = schema.measure({"options": None, "items": []}, context={})
+        self.assertEqual((fields[review], fields[item]), (0, 0))
+
+    def test_bounded_forecasts_do_not_interpolate_unseen_presence_states(self):
+        schema = ToolSchema({"type": "object"}, presence_paths=[["review"]])
+        grid = [schema.measure(payload, context={}) for payload in ({}, {"review": {}})]
+        discovery = Discovery(grid, bounded_forecast=True)
+        discovery.observe("missing", Evidence(0, 0))
+        discovery.record("present", discovery.plan(), 1)
+        self.assertEqual(discovery.agreements(), [0, 1])
+        self.assertIsNone(discovery.forecast_new(schema.measure({"review": None}, context={})))

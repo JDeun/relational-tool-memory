@@ -16,6 +16,33 @@ from .decimal_measurement import DecimalMeasurementError, ExactDecimalValidator,
 from .discovery import measurements
 
 
+PRESENCE_DOMAIN = "rtm/json-field-presence/1"
+
+
+def declared_presence_paths(paths):
+    if (not isinstance(paths, list) or not 1 <= len(paths) <= 16
+            or any(not isinstance(path, list) or not all(isinstance(part, str) for part in path) for path in paths)):
+        raise ValueError("Expected up to 16 presence paths expressed as JSON keys or array indices.")
+    coordinates = tuple(sorted(tuple(path) for path in paths))
+    if len(set(coordinates)) != len(coordinates):
+        raise ValueError("Presence measurement paths must be distinct.")
+    return coordinates
+
+
+def presence(value, path):
+    for part in path:
+        if isinstance(value, dict) and part in value:
+            value = value[part]
+        elif isinstance(value, list) and part.isascii() and part.isdecimal() and len(part) <= len(str(len(value))):
+            index = int(part)
+            if str(index) != part or index >= len(value):
+                return 0
+            value = value[index]
+        else:
+            return 0
+    return 1 if value is None else 2
+
+
 def subschemas(schema):
     for keyword in ("items", "contains", "additionalProperties", "unevaluatedProperties", "unevaluatedItems",
                     "propertyNames", "not", "if", "then", "else"):
@@ -124,7 +151,8 @@ def exact_schema_numbers(value):
 
 
 class ToolSchema:
-    def __init__(self, schema, *, categorical=False, decimal_groups=None):
+    def __init__(self, schema, *, categorical=False, decimal_groups=None, presence_paths=None):
+        self._presence_paths = () if presence_paths is None else declared_presence_paths(presence_paths)
         self._decimal_channels = {} if decimal_groups is None else decimal_channels(decimal_groups)
         if self._decimal_channels:
             self.document = exact_schema_numbers(schema)
@@ -144,6 +172,8 @@ class ToolSchema:
         validator.check_schema(validated_document)
         self.validator = validator(validated_document, registry=Registry())
         self._categories = string_domains(self.document) if categorical else {}
+        if self._presence_paths:
+            encoded = canonical_decimal_json([PRESENCE_DOMAIN, encoded, self._presence_paths])
         self.digest = sha256(encoded.encode()).hexdigest()
 
     @property
@@ -151,7 +181,7 @@ class ToolSchema:
         return bool(self._decimal_channels)
 
     @classmethod
-    def from_openapi(cls, document, path, method, *, categorical=False, decimal_groups=None):
+    def from_openapi(cls, document, path, method, *, categorical=False, decimal_groups=None, presence_paths=None):
         if not document.get("openapi", "").startswith("3.1."):
             raise ValueError("Expected an OpenAPI 3.1 document.")
         body = document["paths"][path][method.lower()]["requestBody"]
@@ -159,16 +189,16 @@ class ToolSchema:
             body = pointer(document, body["$ref"])
         schema = body["content"]["application/json"]["schema"]
         if not isinstance(schema, dict):
-            return cls(schema, categorical=categorical, decimal_groups=decimal_groups)
+            return cls(schema, categorical=categorical, decimal_groups=decimal_groups, presence_paths=presence_paths)
         components = document.get("components", {}).get("schemas", {})
         for component in components.values():
             local_references(component)
         schema = {**schema, "components": {"schemas": components}} if components else schema
-        return cls(schema, categorical=categorical, decimal_groups=decimal_groups)
+        return cls(schema, categorical=categorical, decimal_groups=decimal_groups, presence_paths=presence_paths)
 
     @classmethod
-    def from_mcp(cls, tool, *, categorical=False, decimal_groups=None):
-        return cls(tool.input_schema, categorical=categorical, decimal_groups=decimal_groups)
+    def from_mcp(cls, tool, *, categorical=False, decimal_groups=None, presence_paths=None):
+        return cls(tool.input_schema, categorical=categorical, decimal_groups=decimal_groups, presence_paths=presence_paths)
 
     def measure(self, payload, *, context):
         exact = {}
@@ -187,4 +217,6 @@ class ToolSchema:
                 value = value.get(part) if isinstance(value, dict) else None
             if isinstance(value, str) and value in codes:
                 features[("symbol", domain, "request", *path)] = codes[value]
+        for path in self._presence_paths:
+            features[("symbol", PRESENCE_DOMAIN, "request", *path)] = presence(payload, path)
         return features
