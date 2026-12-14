@@ -2553,3 +2553,6 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 | [247](../research/results/rtm-autoresearch-247.json) | 최악 조건에서 보류 요청을 줄이도록 선택한 후보는 보류 391건에서 응답률이 62.40%에서 56.01%로 떨어졌다. | 탈락 |
 | [248](../research/results/rtm-autoresearch-248.json) | 각 결과의 가설 비율을 가중한 후보는 보류 496건에서 응답률 57.06% → 70.16%, Brier 0.11306 → 0.08161이었다. | 독립 실험 채택 |
 | [249](../research/results/rtm-autoresearch-249.json) | 실제 서비스의 새 보류 490건에서 응답률 63.47% → 68.16%, Brier 0.09483 → 0.08336이었다. 정정, 재기동 및 정책 결합을 확인했다. | 제품 채택 기준 8%p 미달. 기존 개입 정책 유지 |
+| [250](../research/results/rtm-autoresearch-250.json) | 지시 학습 Qwen 후보의 어댑터 삽입 층 모양과 이진 판독 토큰 ID가 기존 백본과 일치했다. | 학습 후 품질 시험 진입 |
+| [251](../research/results/rtm-autoresearch-251.json) | 지시 학습 Qwen에 기존 보정을 이식하자 두 중립 조건을 모두 실패로 예측했다. Brier 0.49949, 대화 6/16이었다. | 탈락 |
+| [252](../research/results/rtm-autoresearch-252.json) | 같은 브리지의 중립 보정을 따로 적합하자 두 결과의 Brier는 0.00515로 감소했다. 새 실제 도구 보류 144건에서 0.11713, 다국어 답변은 Metal에서도 6/16이었다. | 탈락. 배포 백본 유지 |
