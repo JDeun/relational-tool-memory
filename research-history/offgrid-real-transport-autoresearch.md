@@ -12,3 +12,9 @@
 PYTHONPATH="$PWD:$PWD/research/runtime" python research/evaluations/rtm_offgrid_transport_holdout.py \
   --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
 ```
+
+## 실행 297 · 승인 범위를 보존하는 제품 읽기 경로
+
+범위 선언의 `bounded_forecast`가 참인 경우에만 기존 승인 입력을 구성한 각 수치 채널의 범위 안에서 새 조합을 읽는다. 승인 점의 합의, 개입 계획과 쓰기는 현재 계약을 사용한다. 새 조합을 예측하려면 실제 개입, 두 결과의 관측, 채널과 계측의 일치, 승인 격자에서 항등적이었던 식을 포함한 후보 전체의 합의를 요구한다. 설정은 원장 초기 스냅샷에 결합하며 과거 선언을 기본 구성으로 계속 불러올 수 있어야 한다.
+
+고정 Qwen 제품 CLI를 실제 OpenAPI·MCP에 연결한다. 각각 기존 승인 점의 확률, 새 조합의 범위 제한, 같은 관측을 설명하는 대리 채널이 충돌할 때의 보류, 승인점 인덱스 외 증거 거부를 확인한다. 모순 추가와 철회, 강제 종료 및 재기동 뒤 확률·리비전의 동일성, 두 원시 도구에서의 새 조합 오류 0건, 제품 회귀와 컨테이너 CI 통과를 적용 조건으로 고정한다. 운영자가 범위별 정책을 확인하며 이 시험에서 고객 표본은 0건이다.
