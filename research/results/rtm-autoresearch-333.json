@@ -1,0 +1,2394 @@
+{
+  "run": 333,
+  "decision": "discard",
+  "seconds": 3.3144539250060916,
+  "candidate_sha256": "47b8c50ca2c29449e501d069bf5f6ae95eb088d6eb17be5ddd61beb8c26c926d",
+  "reports": {
+    "all": {
+      "direct": 0.12044270833333333,
+      "learned": 0.13346354166666666
+    },
+    "shared": {
+      "direct": 0.041666666666666664,
+      "learned": 0.041666666666666664
+    },
+    "different": {
+      "direct": 0.19921875,
+      "learned": 0.22526041666666666
+    }
+  },
+  "different_actions": 17,
+  "interventions_per_arm": 64,
+  "heldout_per_arm": 192,
+  "approved_customer_cases": 0,
+  "rows": [
+    {
+      "world": 0,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "mixed",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": true,
+      "gold": [
+        1,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          0.25,
+          1.0
+        ],
+        "learned": [
+          1.0,
+          0.5,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.375,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 0,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "mixed",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "mixed",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "learned": [
+          0.5,
+          0.5,
+          0.0
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 1,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.25,
+          0.75
+        ],
+        "learned": [
+          1.0,
+          0.25,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 1,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.25,
+          0.75
+        ],
+        "learned": [
+          1.0,
+          0.25,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 2,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "learned": [
+          0.5,
+          0.0,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 2,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "learned": [
+          0.0,
+          0.5,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 3,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          1.0,
+          0.75
+        ],
+        "learned": [
+          0.25,
+          1.0,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 3,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.25,
+          0.25
+        ],
+        "learned": [
+          1.0,
+          0.25,
+          0.25
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 4,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "mixed",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": true,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "learned": [
+          0.0,
+          0.25,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.375
+      }
+    },
+    {
+      "world": 4,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "mixed",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "mixed",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "learned": [
+          0.5,
+          0.5,
+          0.0
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 5,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          1.0,
+          0.75
+        ],
+        "learned": [
+          0.25,
+          1.0,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 5,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          1.0,
+          0.75
+        ],
+        "learned": [
+          0.25,
+          1.0,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 6,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "learned": [
+          0.0,
+          0.5,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 6,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": true,
+      "gold": [
+        1,
+        0,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "learned": [
+          1.0,
+          0.5,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 7,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "mixed",
+          "outcome": 0
+        }
+      },
+      "different_action": true,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          1.0,
+          0.25
+        ],
+        "learned": [
+          0.25,
+          0.75,
+          0.0
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 7,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.25,
+          0.75
+        ],
+        "learned": [
+          1.0,
+          0.25,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 8,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "mixed",
+          "outcome": 0
+        }
+      },
+      "different_action": true,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "learned": [
+          0.75,
+          0.25,
+          0.0
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.375
+      }
+    },
+    {
+      "world": 8,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "learned": [
+          0.5,
+          0.0,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 9,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          1.0,
+          0.75
+        ],
+        "learned": [
+          0.25,
+          1.0,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 9,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          1.0,
+          0.75
+        ],
+        "learned": [
+          0.25,
+          1.0,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 10,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "mixed",
+          "outcome": 1
+        }
+      },
+      "different_action": true,
+      "gold": [
+        0,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "learned": [
+          0.5,
+          0.5,
+          1.0
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 10,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          1.0,
+          0.75
+        ],
+        "learned": [
+          0.25,
+          1.0,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.375,
+        "learned": 0.375
+      }
+    },
+    {
+      "world": 11,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "mixed",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 0
+        }
+      },
+      "different_action": true,
+      "gold": [
+        0,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          0.25,
+          1.0
+        ],
+        "learned": [
+          0.25,
+          0.0,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 11,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.75,
+          0.25
+        ],
+        "learned": [
+          1.0,
+          0.75,
+          0.25
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 12,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "mixed",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": true,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "learned": [
+          0.0,
+          0.25,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.375
+      }
+    },
+    {
+      "world": 12,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        0,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "learned": [
+          0.0,
+          0.5,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 13,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.75,
+          0.25
+        ],
+        "learned": [
+          1.0,
+          0.75,
+          0.25
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 13,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.75,
+          0.25
+        ],
+        "learned": [
+          1.0,
+          0.75,
+          0.25
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 14,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "learned": [
+          0.0,
+          0.5,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 14,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "mixed",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "mixed",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "learned": [
+          0.5,
+          0.5,
+          0.0
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 15,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": true,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          1.0,
+          0.25
+        ],
+        "learned": [
+          0.0,
+          0.75,
+          0.25
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 15,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.25,
+          0.75
+        ],
+        "learned": [
+          1.0,
+          0.25,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 16,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.75,
+          0.25
+        ],
+        "learned": [
+          1.0,
+          0.75,
+          0.25
+        ]
+      },
+      "brier": {
+        "direct": 0.375,
+        "learned": 0.375
+      }
+    },
+    {
+      "world": 16,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "learned": [
+          0.0,
+          0.5,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 17,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          1.0,
+          0.75
+        ],
+        "learned": [
+          0.25,
+          1.0,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 17,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.25,
+          0.25
+        ],
+        "learned": [
+          1.0,
+          0.25,
+          0.25
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 18,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "learned": [
+          0.0,
+          0.5,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 18,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "mixed",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "mixed",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "learned": [
+          0.5,
+          0.5,
+          0.0
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 19,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.75,
+          0.25
+        ],
+        "learned": [
+          1.0,
+          0.75,
+          0.25
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 19,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "mixed",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "mixed",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          0.25,
+          1.0
+        ],
+        "learned": [
+          0.25,
+          0.25,
+          1.0
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 20,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "mixed",
+          "outcome": 0
+        }
+      },
+      "different_action": true,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "learned": [
+          0.75,
+          0.25,
+          0.0
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.375
+      }
+    },
+    {
+      "world": 20,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "mixed",
+          "outcome": 0
+        }
+      },
+      "different_action": true,
+      "gold": [
+        1,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          1.0,
+          0.75
+        ],
+        "learned": [
+          0.5,
+          0.5,
+          0.0
+        ]
+      },
+      "brier": {
+        "direct": 0.375,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 21,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          1.0,
+          0.75
+        ],
+        "learned": [
+          0.25,
+          1.0,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 21,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.25,
+          0.25
+        ],
+        "learned": [
+          1.0,
+          0.25,
+          0.25
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 22,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.25,
+          0.75
+        ],
+        "learned": [
+          1.0,
+          0.25,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.375,
+        "learned": 0.375
+      }
+    },
+    {
+      "world": 22,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "learned": [
+          0.5,
+          0.0,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 23,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "mixed",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": true,
+      "gold": [
+        0,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          0.25,
+          1.0
+        ],
+        "learned": [
+          0.0,
+          0.25,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 23,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "mixed",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "mixed",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          0.25,
+          1.0
+        ],
+        "learned": [
+          0.25,
+          0.25,
+          1.0
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 24,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": true,
+      "gold": [
+        0,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "learned": [
+          0.0,
+          0.75,
+          0.25
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.375
+      }
+    },
+    {
+      "world": 24,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "learned": [
+          0.5,
+          0.0,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 25,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.25,
+          0.75
+        ],
+        "learned": [
+          1.0,
+          0.25,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 25,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          1.0,
+          0.25
+        ],
+        "learned": [
+          0.25,
+          1.0,
+          0.25
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 26,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": true,
+      "gold": [
+        0,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "learned": [
+          0.0,
+          0.75,
+          0.25
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.375
+      }
+    },
+    {
+      "world": 26,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "learned": [
+          0.0,
+          0.5,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 27,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "mixed",
+          "outcome": 0
+        }
+      },
+      "different_action": true,
+      "gold": [
+        1,
+        0,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.25,
+          0.25
+        ],
+        "learned": [
+          0.75,
+          0.25,
+          0.0
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 27,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          1.0,
+          0.75
+        ],
+        "learned": [
+          0.25,
+          1.0,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 28,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "learned": [
+          0.0,
+          0.5,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 28,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "learned": [
+          0.0,
+          0.5,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 29,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": true,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          1.0,
+          0.75
+        ],
+        "learned": [
+          0.0,
+          0.75,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 29,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.25,
+          0.25
+        ],
+        "learned": [
+          1.0,
+          0.25,
+          0.25
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 30,
+      "kind": 2,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "learned": [
+          0.0,
+          0.5,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 30,
+      "kind": 3,
+      "shared_policy": false,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 0
+        },
+        "learned": {
+          "profile": "batch",
+          "outcome": 0
+        }
+      },
+      "different_action": false,
+      "gold": [
+        0,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "learned": [
+          0.5,
+          0.0,
+          0.5
+        ]
+      },
+      "brier": {
+        "direct": 0.16666666666666666,
+        "learned": 0.16666666666666666
+      }
+    },
+    {
+      "world": 31,
+      "kind": 2,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "batch",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "mixed",
+          "outcome": 0
+        }
+      },
+      "different_action": true,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "posteriors": {
+        "direct": [
+          0.25,
+          1.0,
+          0.25
+        ],
+        "learned": [
+          0.25,
+          0.75,
+          0.0
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    },
+    {
+      "world": 31,
+      "kind": 3,
+      "shared_policy": true,
+      "tools_received": {
+        "direct": {
+          "profile": "queue",
+          "outcome": 1
+        },
+        "learned": {
+          "profile": "queue",
+          "outcome": 1
+        }
+      },
+      "different_action": false,
+      "gold": [
+        1,
+        0,
+        1
+      ],
+      "posteriors": {
+        "direct": [
+          1.0,
+          0.25,
+          0.75
+        ],
+        "learned": [
+          1.0,
+          0.25,
+          0.75
+        ]
+      },
+      "brier": {
+        "direct": 0.041666666666666664,
+        "learned": 0.041666666666666664
+      }
+    }
+  ]
+}
