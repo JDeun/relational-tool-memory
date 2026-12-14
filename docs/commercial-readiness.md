@@ -322,6 +322,12 @@ python research/evaluations/rtm_field_readiness.py \
 
 평가기는 사례별 정보 없이 집계와 입력 해시를 반환합니다. 가명 ID라도 실제 운영 자료와 개별 추적은 승인된 환경에 보관합니다. 고객 출처는 운영자가 확인하며, 지표만으로 출처를 증명할 수 없습니다. 정상 시험 자료가 모든 수치를 통과해도 고객 자료 적격 판정은 내리지 않습니다. [검증 254](../research/results/rtm-autoresearch-254.json)
 
+상용 채택 정책에는 `paired_utility_gate`를 사전 등록합니다. `minimum_paired_label_rate`는 두 예측과 실제 결과를 모두 확보한 비율의 하한이고, `minimum_paired_labels_per_scope`는 범위마다 필요한 공통 표본의 최소 수입니다. 비율을 전체와 각 범위에서 확인하고, 두 모델이 확률을 제공한 공통 표본에 기존의 Brier 개선과 범위별 열화 기준을 적용합니다.
+
+별도로 전체 등록에서 가능한 결과를 고려한 Brier 개선 범위를 계산합니다. 아직 결과가 없는 행에는 결과값 0과 1을 각각 넣어 두 예측의 손실 차이가 취할 수 있는 최솟값과 최댓값을 구합니다. 예측을 보류한 모델의 운영 점수에는 기존처럼 확률 0.5를 사용합니다. 공급자가 실행 전에 정책 충돌을 확인한 행은 전체 등록과 결과 확인율에 남기고, 비교할 실행 결과가 없으므로 Brier 계산의 분모에서 제외합니다. 보수적 하한에 기존 개선·열화 기준을 적용하고, 시간 구간을 등록한 경우 구간별로도 공통 표본 비율과 하한을 확인합니다. 이 범위는 수집한 자료의 미확인 결과에 대한 경계입니다. [보류·누락 대조와 수치 검증](../research-history/conservative-field-utility-autoresearch.md)
+
+GB10 통제 시험에서 새 정책에 서명하고 전체 168건의 전향 등록을 대조했습니다. 동일 버전의 결과와 두 예측이 있는 156건에서 Brier 개선 하한은 0.23982였습니다. 결과가 없었던 실행 전 정책 충돌 12건은 전체 등록에 남겼습니다. 고객 표본은 0건입니다. [정책과 실제 도구 채점 결과](../research/results/rtm-autoresearch-408.json)
+
 운영 기간 중 일시적인 열화를 따로 검출하려면 채점 정책에 `window_gate`를 추가합니다. UTC `start`, `window_seconds`, `windows`, `minimum_labels`, `maximum_brier_regression`을 평가 전에 고정합니다. 각 구간은 예측 시각부터 계산합니다. 실제 결과가 뒤늦게 도착해도 해당 예측의 구간에서 채점합니다. 모든 구간에서 최소 유효 결과 수와 지연·오류·보류·결과 확인율 기준을 지키고, 기준선 대비 Brier 열화가 구간별 한도를 넘지 않아야 합니다. 등록 기간 밖에 예측이 포함된 입력은 거부합니다.
 
 통제 자료 144건에서 정상 3개 구간을 통과했습니다. 전체 집계에서는 기준을 통과한 중간 공백, 한 구간의 표본 부족, 국소 지연·오류·예측 열화는 시간 구간 기준으로 각각 걸러냈습니다. [시간 구간 사전 등록](../research-history/field-window-autoresearch.md) · [평가 269](../research/results/rtm-autoresearch-269.json)
@@ -340,7 +346,7 @@ python research/evaluations/rtm_field_cohort.py --cohort "$local_attempt_registe
 
 ### 독립 검토 기록을 붙인 현장 판정
 
-데이터 소유권자와 평가 검토자가 동일한 자료와 정책을 확인했다면 선택적으로 서명 영수증을 보관할 수 있습니다. 승인서의 `schema`는 `rtm/field-approval/1`이며, 수집 내보내기 메타데이터와 채점 정책 원본의 SHA-256을 `capture_sha256`과 `policy_sha256`에 기록합니다. `approved_at`과 `expires_at`의 UTC 시각을 함께 기록합니다. 각 검토자는 자신의 키로 해당 역할(`data-owner` 또는 `reviewer`)의 영수증을 발행합니다.
+데이터 소유권자와 평가 검토자가 같은 자료와 정책을 검토한 뒤 각자의 서명 영수증을 발행합니다. 기존 보고서를 검토하는 `rtm/field-approval/1` 승인서는 수집 내보내기 메타데이터와 채점 정책 원본의 SHA-256을 `capture_sha256`과 `policy_sha256`에 기록합니다. `approved_at`과 `expires_at`의 UTC 시각을 함께 기록합니다. 각 검토자는 자신의 키로 해당 역할(`data-owner` 또는 `reviewer`)의 영수증을 발행합니다.
 
 ```sh
 node research/evaluations/issue-field-receipt.mjs "$role" \
@@ -355,7 +361,7 @@ python research/evaluations/rtm_field_attestation.py --traces "$paired_field_tra
   --receipts "$two_role_receipts" --trust "$trusted_deployment"
 ```
 
-두 검토자가 같은 전체 요청 목록까지 승인하는 경우 `rtm/field-approval/2` 형식을 사용합니다. 목록 원본의 SHA-256을 `cohort_sha256`에 기록하고, 각 검토자가 서명을 발행할 때 마지막 인수로 같은 목록을 전달합니다. 검증에는 목록과 해당 수집의 가명화 키를 함께 사용합니다.
+상용 채택 판정에는 고객 운영 자료, `paired_utility_gate`를 포함한 정책, 전체 전향 등록 목록을 함께 묶은 `rtm/field-approval/2` 승인이 필요합니다. 목록 원본의 SHA-256을 `cohort_sha256`에 기록하고, 각 검토자가 서명을 발행할 때 마지막 인수로 같은 목록을 전달합니다. 검증에는 목록과 해당 수집의 가명화 키를 함께 사용합니다. 기존 승인 형식과 정책도 원래 지표를 재현할 수 있습니다.
 
 ```sh
 node research/evaluations/issue-field-receipt.mjs "$role" \

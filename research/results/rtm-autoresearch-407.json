@@ -1,0 +1,162 @@
+{
+  "run": 407,
+  "accepted": true,
+  "admission": {
+    "selective_reference": {
+      "schema": "rtm/field-admission-result/2",
+      "releaseCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceKind": "fixture",
+      "cases": 40,
+      "tracesSha256": "d0b6ebaab816c2850ea6a3175df13b2359dc7fa0e0ca5d71eeaa6e6533f91560",
+      "policySha256": "559017419e2794e046634e6004a3991ebecc8043beae7ca118b75b76dd32c10e",
+      "approvalSha256": "0b3ec8d434bd79ac6b953495273702a86420c6bd49e4b67a09db2082e27a7df6",
+      "signedReviewVerified": true,
+      "passedMetricGates": false,
+      "passedAttestedFieldGate": false,
+      "cohortSha256": "59f6877b27f30e4abcb66dd5bd83777483a9d985ab3e2386e5ea1929b10be43c",
+      "cohortVerified": true,
+      "enrolled": 40,
+      "comparison": "policy-version-external-reference-dispatch/1",
+      "pairedUtility": {
+        "eligible": 40,
+        "excludedPolicyConflicts": 0,
+        "unresolvedLabels": 0,
+        "pairedLabels": 6,
+        "pairedLabelRate": 0.15,
+        "minimumScopePairedLabels": 3,
+        "minimumScopePairedLabelRate": 0.15,
+        "pooledPairedGain": -0.007499999999999996,
+        "scopeBalancedPairedGain": -0.007499999999999996,
+        "worstScopePairedGain": -0.007499999999999996,
+        "pooledGainBounds": {
+          "lower": 0.20287500000000008,
+          "upper": 0.20287500000000008
+        },
+        "scopeBalancedLowerGain": 0.20287500000000008,
+        "worstScopeLowerGain": 0.20287500000000008
+      }
+    },
+    "missing_outcomes": {
+      "schema": "rtm/field-admission-result/2",
+      "releaseCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceKind": "fixture",
+      "cases": 40,
+      "tracesSha256": "0f3ed1805795e703e01e2e23bd68e476af106e247d128d9164a28baae77b07da",
+      "policySha256": "559017419e2794e046634e6004a3991ebecc8043beae7ca118b75b76dd32c10e",
+      "approvalSha256": "032a4c37191c4fb420bfd9057f24efb02ef6df6f69caa3b887bfc1e6dbc24988",
+      "signedReviewVerified": true,
+      "passedMetricGates": false,
+      "passedAttestedFieldGate": false,
+      "cohortSha256": "59f6877b27f30e4abcb66dd5bd83777483a9d985ab3e2386e5ea1929b10be43c",
+      "cohortVerified": true,
+      "enrolled": 40,
+      "comparison": "policy-version-external-reference-dispatch/1",
+      "pairedUtility": {
+        "eligible": 40,
+        "excludedPolicyConflicts": 0,
+        "unresolvedLabels": 2,
+        "pairedLabels": 38,
+        "pairedLabelRate": 0.95,
+        "minimumScopePairedLabels": 19,
+        "minimumScopePairedLabelRate": 0.95,
+        "pooledPairedGain": 0.0348,
+        "scopeBalancedPairedGain": 0.0348,
+        "worstScopePairedGain": 0.0348,
+        "pooledGainBounds": {
+          "lower": -0.011940000000000001,
+          "upper": 0.07805999999999999
+        },
+        "scopeBalancedLowerGain": -0.011940000000000001,
+        "worstScopeLowerGain": -0.011940000000000001
+      }
+    },
+    "policy_conflicts": {
+      "schema": "rtm/field-admission-result/2",
+      "releaseCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceKind": "fixture",
+      "cases": 40,
+      "tracesSha256": "832689729924deae69864eefa980891ed8fe3e63346bd2bcd2a95bbb87afad89",
+      "policySha256": "559017419e2794e046634e6004a3991ebecc8043beae7ca118b75b76dd32c10e",
+      "approvalSha256": "ca20e2fe36b32a2c3f6ba78032d5732d90fd03c5718da376a0df03ac2319118d",
+      "signedReviewVerified": true,
+      "passedMetricGates": true,
+      "passedAttestedFieldGate": false,
+      "cohortSha256": "59f6877b27f30e4abcb66dd5bd83777483a9d985ab3e2386e5ea1929b10be43c",
+      "cohortVerified": true,
+      "enrolled": 40,
+      "comparison": "policy-version-external-reference-dispatch/1",
+      "pairedUtility": {
+        "eligible": 36,
+        "excludedPolicyConflicts": 4,
+        "unresolvedLabels": 0,
+        "pairedLabels": 36,
+        "pairedLabelRate": 1.0,
+        "minimumScopePairedLabels": 18,
+        "minimumScopePairedLabelRate": 1.0,
+        "pooledPairedGain": 0.19249999999999992,
+        "scopeBalancedPairedGain": 0.19249999999999992,
+        "worstScopePairedGain": 0.19249999999999992,
+        "pooledGainBounds": {
+          "lower": 0.19249999999999992,
+          "upper": 0.19249999999999992
+        },
+        "scopeBalancedLowerGain": 0.19249999999999992,
+        "worstScopeLowerGain": 0.19249999999999992
+      }
+    }
+  },
+  "window": {
+    "gates": {
+      "count": true,
+      "scopes": true,
+      "window": true,
+      "labelRate": true,
+      "forecastRate": true,
+      "errorRate": true,
+      "p95": true,
+      "p99": true,
+      "scopeLabels": true,
+      "pooledBrier": true,
+      "scopeBalancedBrier": true,
+      "worstScope": true,
+      "windowsPresent": true,
+      "windowsLabeled": true,
+      "windowsSLA": true,
+      "windowsBrier": true,
+      "pairedLabelRate": true,
+      "pairedScopeRate": true,
+      "pairedScopeLabels": true,
+      "pairedBrierGain": true,
+      "pairedWorstScope": true,
+      "boundedBrierGain": false,
+      "boundedWorstScope": false,
+      "windowsPairedRate": true,
+      "windowsBoundedBrier": false
+    },
+    "utility": {
+      "eligible": 40,
+      "excludedPolicyConflicts": 0,
+      "unresolvedLabels": 2,
+      "pairedLabels": 38,
+      "pairedLabelRate": 0.95,
+      "minimumScopePairedLabels": 18,
+      "minimumScopePairedLabelRate": 0.9,
+      "pooledPairedGain": 0.03479999999999999,
+      "scopeBalancedPairedGain": 0.03479999999999999,
+      "worstScopePairedGain": 0.03479999999999999,
+      "pooledGainBounds": {
+        "lower": -0.011940000000000003,
+        "upper": 0.07805999999999999
+      },
+      "scopeBalancedLowerGain": -0.011940000000000003,
+      "worstScopeLowerGain": -0.058679999999999996,
+      "worstWindowLowerGain": -0.058679999999999996,
+      "minimumWindowPairedLabelRate": 0.9
+    }
+  },
+  "scopeSkewRejected": true,
+  "simulatedSourceRequiresPairedPolicy": true,
+  "exactCompletionBoundsVerified": true,
+  "unsignedPolicyChangeRejected": true,
+  "approvedCustomerCases": 0
+}

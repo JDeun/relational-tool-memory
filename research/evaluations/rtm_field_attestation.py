@@ -10,7 +10,8 @@ from pathlib import Path
 import subprocess
 
 from rtm_field_cohort import reconcile
-from rtm_field_readiness import CAPTURE_FIELDS, COMPARISONS, SHA1, SHA256, decode, evaluate, exact, policy_from, require, time_utc
+from rtm_field_readiness import (CAPTURE_FIELDS, COMPARISONS, PAIRED_UTILITY, SHA1, SHA256, decode, evaluate,
+                                 exact, policy_from, require, time_utc)
 
 
 SCHEMA = "rtm/field-approval/1"
@@ -50,6 +51,7 @@ def admit(traces, policy_bytes, capture_bytes, statement, receipts, deployment, 
     require(schema in (SCHEMA, COHORT_SCHEMA), "Unexpected field approval format.")
     with_cohort = schema == COHORT_SCHEMA
     require(not comparison or with_cohort, "A paired comparison requires a signed upstream register.")
+    require(PAIRED_UTILITY not in policy or with_cohort, "A paired utility gate requires a signed upstream register.")
     require((cohort is not None, pseudonym_key is not None) == (with_cohort, with_cohort),
             "Cohort approval requires exactly the upstream register and its pseudonym key.")
     fields = ("schema", "capture_sha256", "policy_sha256", "approved_at", "expires_at")
@@ -77,6 +79,8 @@ def admit(traces, policy_bytes, capture_bytes, statement, receipts, deployment, 
     require(report.get("comparison") == capture.get("comparison"), "The verified trace uses a different comparison.")
     if comparison:
         coverage["comparison"] = capture["comparison"]
+    if PAIRED_UTILITY in policy:
+        coverage["pairedUtility"] = report["pairedUtility"]
     return {"schema": f"rtm/field-admission-result/{version}", "releaseCommit": report["releaseCommit"],
             "sourceKind": report["sourceKind"], "cases": report["cases"], "tracesSha256": report["tracesSha256"],
             "policySha256": policy_hash, "approvalSha256": sha256(statement).hexdigest(), "signedReviewVerified": True,
