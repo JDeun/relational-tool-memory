@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from copy import deepcopy
+from decimal import Decimal
 from hashlib import sha256
 import json
 from urllib.parse import unquote
@@ -9,28 +10,37 @@ from urllib.parse import unquote
 from jsonschema import Draft202012Validator
 from referencing import Registry
 
+from rtm_service.decimal_json import canonical_decimal_json, contains_decimal
+
+from .decimal_measurement import DecimalMeasurementError, ExactDecimalValidator, decimal_channels, decimal_measurements
 from .discovery import measurements
 
 
-def local_references(schema):
-    if not isinstance(schema, dict):
-        return
-    for keyword in ("$ref", "$dynamicRef", "$id"):
-        if keyword in schema and not (isinstance(schema[keyword], str) and schema[keyword].startswith("#")):
-            raise ValueError("Only document-local schema references and identifiers are supported.")
+def subschemas(schema):
     for keyword in ("items", "contains", "additionalProperties", "unevaluatedProperties", "unevaluatedItems",
                     "propertyNames", "not", "if", "then", "else"):
-        local_references(schema.get(keyword))
+        yield schema.get(keyword)
     for keyword in ("prefixItems", "allOf", "anyOf", "oneOf"):
         children = schema.get(keyword)
         if isinstance(children, list):
-            for child in children:
-                local_references(child)
+            yield from children
     for keyword in ("$defs", "properties", "patternProperties", "dependentSchemas"):
         children = schema.get(keyword)
         if isinstance(children, dict):
-            for child in children.values():
-                local_references(child)
+            yield from children.values()
+
+
+def check_references(schema):
+    for keyword in ("$ref", "$dynamicRef", "$id"):
+        if keyword in schema and not (isinstance(schema[keyword], str) and schema[keyword].startswith("#")):
+            raise ValueError("Only document-local schema references and identifiers are supported.")
+
+
+def local_references(schema):
+    if isinstance(schema, dict):
+        check_references(schema)
+        for child in subschemas(schema):
+            local_references(child)
 
 
 def pointer(document, ref):
@@ -38,8 +48,39 @@ def pointer(document, ref):
         raise ValueError("Expected a document-local JSON pointer.")
     value = document
     for item in unquote(ref[2:]).split("/"):
-        value = value[item.replace("~1", "/").replace("~0", "~")]
+        key = item.replace("~1", "/").replace("~0", "~")
+        value = value[int(key)] if isinstance(value, list) and key.isascii() and key.isdigit() else value[key]
     return value
+
+
+def decimal_validator_document(document):
+    """Keep one exact Draft 2020-12 validator when resolving local schemas."""
+    validated = deepcopy(document)
+    pending = [validated]
+    if isinstance(validated, dict) and isinstance(validated.get("components"), dict):
+        components = validated["components"].get("schemas")
+        if isinstance(components, dict):
+            pending.extend(components.values())
+    visited = set()
+    while pending:
+        schema = pending.pop()
+        if not isinstance(schema, dict) or id(schema) in visited:
+            continue
+        visited.add(id(schema))
+        if "$schema" in schema:
+            dialect = schema.pop("$schema")
+            if not isinstance(dialect, str) or dialect.removesuffix("#") != Draft202012Validator.META_SCHEMA["$id"]:
+                raise ValueError("Exact decimal measurements require JSON Schema Draft 2020-12.")
+        check_references(schema)
+        pending.extend(subschemas(schema))
+        for key in ("$ref", "$dynamicRef"):
+            reference = schema.get(key, "")
+            if reference.startswith("#/"):
+                try:
+                    pending.append(pointer(validated, reference))
+                except (KeyError, IndexError, TypeError, OverflowError) as exc:
+                    raise ValueError("A local decimal schema reference could not be resolved.") from exc
+    return validated
 
 
 def string_domains(document):
@@ -72,18 +113,45 @@ def string_domains(document):
     return encoded
 
 
+def exact_schema_numbers(value):
+    if type(value) is float:
+        return Decimal(str(value))
+    if isinstance(value, dict):
+        return {key: exact_schema_numbers(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [exact_schema_numbers(item) for item in value]
+    return value
+
+
 class ToolSchema:
-    def __init__(self, schema, *, categorical=False):
-        self.document = deepcopy(schema)
-        local_references(self.document)
-        Draft202012Validator.check_schema(self.document)
-        self.validator = Draft202012Validator(self.document, registry=Registry())
+    def __init__(self, schema, *, categorical=False, decimal_groups=None):
+        self._decimal_channels = {} if decimal_groups is None else decimal_channels(decimal_groups)
+        if self._decimal_channels:
+            self.document = exact_schema_numbers(schema)
+            binding = sorted((path, unit, places) for path, (unit, places) in self._decimal_channels.items())
+            self.decimal_keys = frozenset(("decimal", unit, str(places), "request", *path)
+                                          for path, unit, places in binding)
+            encoded = canonical_decimal_json(["rtm/decimal-schema/1", self.document, binding])
+            validator = ExactDecimalValidator
+            validated_document = decimal_validator_document(self.document)
+        else:
+            self.document = deepcopy(schema)
+            self.decimal_keys = frozenset()
+            encoded = json.dumps(self.document, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+            validator = Draft202012Validator
+            validated_document = self.document
+            local_references(validated_document)
+        validator.check_schema(validated_document)
+        self.validator = validator(validated_document, registry=Registry())
         self._categories = string_domains(self.document) if categorical else {}
-        encoded = json.dumps(self.document, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
         self.digest = sha256(encoded.encode()).hexdigest()
 
+    @property
+    def accepts_decimals(self):
+        return bool(self._decimal_channels)
+
     @classmethod
-    def from_openapi(cls, document, path, method, *, categorical=False):
+    def from_openapi(cls, document, path, method, *, categorical=False, decimal_groups=None):
         if not document.get("openapi", "").startswith("3.1."):
             raise ValueError("Expected an OpenAPI 3.1 document.")
         body = document["paths"][path][method.lower()]["requestBody"]
@@ -91,20 +159,28 @@ class ToolSchema:
             body = pointer(document, body["$ref"])
         schema = body["content"]["application/json"]["schema"]
         if not isinstance(schema, dict):
-            return cls(schema, categorical=categorical)
+            return cls(schema, categorical=categorical, decimal_groups=decimal_groups)
         components = document.get("components", {}).get("schemas", {})
         for component in components.values():
             local_references(component)
         schema = {**schema, "components": {"schemas": components}} if components else schema
-        return cls(schema, categorical=categorical)
+        return cls(schema, categorical=categorical, decimal_groups=decimal_groups)
 
     @classmethod
-    def from_mcp(cls, tool, *, categorical=False):
-        return cls(tool.input_schema, categorical=categorical)
+    def from_mcp(cls, tool, *, categorical=False, decimal_groups=None):
+        return cls(tool.input_schema, categorical=categorical, decimal_groups=decimal_groups)
 
     def measure(self, payload, *, context):
+        exact = {}
+        if self._decimal_channels:
+            if contains_decimal(context):
+                raise DecimalMeasurementError("Pre-execution context uses integer measurements.")
+            exact = decimal_measurements(payload, self._decimal_channels)
         self.validator.validate(payload)
         features = dict(measurements({"request": payload, "context": context}))
+        for field, value in exact.items():
+            features.pop(("value", *field[3:]), None)
+            features[field] = value
         for path, (domain, codes) in self._categories.items():
             value = payload
             for part in path:
