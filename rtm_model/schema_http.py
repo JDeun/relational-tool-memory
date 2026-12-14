@@ -22,12 +22,14 @@ from .decimal_measurement import DecimalMeasurementError
 
 
 def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None, chat_backend=None,
-               shadow=None, shadow_tokens=()):
+               workflow_contract=None, shadow=None, shadow_tokens=()):
     if not isinstance(token, bytes) or not re.fullmatch(rb"[A-Za-z0-9._~-]{32,256}", token):
         raise ValueError("Expected a 32 to 256 character service token.")
     if journal is not None and (not isinstance(executor_token, bytes) or executor_token == token
                                 or not re.fullmatch(rb"[A-Za-z0-9._~-]{32,256}", executor_token)):
         raise ValueError("Durable evidence requires a separate executor token.")
+    if workflow_contract is not None and chat_backend is None:
+        raise ValueError("A workflow contract requires the local chat backend.")
     cases = dict(cases)
     has_decimal_scope = any(schema.accepts_decimals for schema, _ in cases.values())
     counters, lock = Counter(), Lock()
@@ -141,6 +143,13 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         answer = await chat_backend.verified_summary(history(query["messages"]))
         return JSONResponse({**answer, "forecast": None})
 
+    async def workflow_summary(request):
+        query = await body(request)
+        shape(query, ("messages", "contract_sha256", "language", "records"))
+        workflow = workflow_contract.request(query["contract_sha256"], query["language"], query["records"], history(query["messages"]))
+        answer = await chat_backend.workflow_summary(workflow)
+        return JSONResponse({**answer, "contract_sha256": workflow_contract.digest})
+
     async def chat_warmup(_request):
         await chat_backend.warmup()
         return JSONResponse({"ready": True})
@@ -197,6 +206,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         routes.extend((Route("/v2/chat", chat, methods=["POST"]), Route("/v2/chat/ready", chat_ready),
                        Route("/v2/chat/verified-summary", verified_summary, methods=["POST"]),
                        Route("/v2/chat/warmup", chat_warmup, methods=["POST"])))
+    if workflow_contract is not None:
+        routes.append(Route("/v2/chat/workflow-summary", workflow_summary, methods=["POST"]))
     role_routes = ()
     if shadow is not None:
         routes.extend((Route(prefix + "/shadow-forecast", shadow_forecast, methods=["POST"]),

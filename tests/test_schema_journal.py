@@ -22,6 +22,7 @@ from rtm_service.__main__ import open_schema_journal
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
 from rtm_service.shadow import ShadowCapture, export, stamp
+from rtm_service.workflow_summary import WorkflowContract
 
 
 class FakeReader(nn.Module):
@@ -254,6 +255,25 @@ class CalibrationReader:
     def rank_instruments(self, purpose, descriptions):
         self.calls += 1
         return list(reversed(range(len(descriptions))))
+
+
+class WorkflowEvidence(TestCase):
+    def test_only_valid_cited_user_fields_are_returned(self):
+        contract = WorkflowContract(b'{"schema":"rtm/workflow-summary/1","types":{"visit":{"date":{"format":"date",'
+                                    b'"description":"Day of the visit."}}}}')
+        messages = [{"role": "user", "content": "SITE-1 is set for 2034-06-03. SITE-2 is set for 2034-06-11."},
+                    {"role": "assistant", "content": "SITE-1 could instead use 2034-09-09."},
+                    {"role": "user", "content": "First record moves to 2034-06-10. Second record moves to 2034-06-12."},
+                    {"role": "assistant", "content": "Acknowledged."}, {"role": "user", "content": "When is SITE-1?"}]
+        request = contract.request(contract.digest, "en", {"SITE-1": "visit", "SITE-2": "visit"}, messages)
+        plan = request.accepted_plan('{"SITE-1":["date"],"SITE-2":[]}')
+        self.assertEqual(plan, {"SITE-1": ["date"]})
+        self.assertEqual(request.accepted_plan('{"SITE-1":["date"],"SITE-2":["date"]}'), {})
+        for literal, source in (("2034-06-11", 1), ("2034-09-09", 2), ("2034-06-12", 3), ("2034-06-30", True)):
+            draft = {"SITE-1": {"date": {"state": "confirmed", "turn": source, "value": literal}}}
+            self.assertIsNone(request.verified_fields(json.dumps(draft), plan))
+        confirmed = {"SITE-1": {"date": {"state": "confirmed", "turn": 3, "value": "2034-06-10"}}}
+        self.assertEqual(request.verified_fields(json.dumps(confirmed), plan), {"SITE-1": {"date": {"turn": 3, "value": "2034-06-10"}}})
 
 
 class GroundedChat(IsolatedAsyncioTestCase):
