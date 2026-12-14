@@ -42,14 +42,15 @@ class SchemaJournal:
         self.templates = {name: memory for name, (_schema, memory) in cases.items()}
         self._cache = {}
         self._lock = RLock()
+        snapshots = {}
         for name, memory in self.templates.items():
             if memory.scope != name:
                 raise ValueError("Durable scope must match the registered memory name.")
-            initial = memory.snapshot()
-            if create:
-                self.ledger.create_snapshot(name, initial)
-            elif self.ledger.initial(name) != initial:
-                raise ValueError("The audited case does not match its initial binding.")
+            snapshots[name] = memory.snapshot()
+        if create:
+            self.ledger.create_snapshots(snapshots)
+        elif any(self.ledger.initial(name) != snapshot for name, snapshot in snapshots.items()):
+            raise ValueError("The audited case does not match its initial binding.")
 
     def model_at(self, name):
         revision, state = self.ledger.get(name)

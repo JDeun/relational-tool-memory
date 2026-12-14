@@ -188,15 +188,20 @@ def responses(read, cases, trained):
     return {name: {i: forecast(read, name, cases[name][0], cases[name][1], i) for i in trained[name][1]} for name in NAMES}
 
 
+def deployment_fixture(http, mcp):
+    cases = {NAMES[0]: (http[0], http_payload, http[1]), NAMES[1]: (mcp[0], mcp_payload, mcp[1])}
+    manifest = {"scopes": [{"name": name, "schema": schema.document, "compound": False,
+                            "points": [{"payload": payload(*point, "configuration"), "context": {}} for point in GRID]}
+                           for name, (schema, payload, _) in cases.items()]}
+    return cases, manifest
+
+
 def release(checkpoint, weights):
     with TemporaryDirectory(prefix="rtm-schema-release-") as tmp, http_endpoint() as http, mcp_endpoint() as mcp:
         directory = Path(tmp)
-        cases = {NAMES[0]: (http[0], http_payload, http[1]), NAMES[1]: (mcp[0], mcp_payload, mcp[1])}
+        cases, configuration = deployment_fixture(http, mcp)
         manifest = directory / "scopes.json"
-        manifest.write_text(json.dumps({"scopes": [{"name": name, "schema": schema.document, "compound": False,
-                                                       "points": [{"payload": payload(*point, "configuration"), "context": {}}
-                                                                  for point in GRID]}
-                                                      for name, (schema, payload, _) in cases.items()]}))
+        manifest.write_text(json.dumps(configuration))
         viewer, executor = secrets.token_hex(32), secrets.token_hex(32)
         for label, token in (("viewer", viewer), ("executor", executor)):
             target = directory / label

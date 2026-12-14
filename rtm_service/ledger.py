@@ -81,20 +81,23 @@ class Ledger:
 
     def create(self, name, fields, probe_fields):
         manifest = {"fields": fields, "probe_fields": probe_fields}
-        return self._create(name, manifest, {**manifest, "observations": {}, "probes": {}})
-
-    def create_snapshot(self, name, snapshot):
-        return self._create(name, snapshot, snapshot)
-
-    def _create(self, name, original, initial):
-        manifest, state = canonical(original), canonical(initial)
         with self.connect(write=True) as db:
-            row = db.execute("SELECT original, revision FROM memories WHERE name=?", (name,)).fetchone()
-            if row:
-                if row[0] != manifest:
-                    raise ServiceError(409, "schema_conflict", "Memory already has a different initial schema.")
-                return row[1], False
-            db.execute("INSERT INTO memories VALUES (?, ?, 0, ?)", (name, manifest, state))
+            return self._create(db, name, manifest, {**manifest, "observations": {}, "probes": {}})
+
+    def create_snapshots(self, snapshots):
+        with self.connect(write=True) as db:
+            for name, snapshot in snapshots.items():
+                self._create(db, name, snapshot, snapshot)
+
+    @staticmethod
+    def _create(db, name, original, initial):
+        manifest, state = canonical(original), canonical(initial)
+        row = db.execute("SELECT original, revision FROM memories WHERE name=?", (name,)).fetchone()
+        if row:
+            if row[0] != manifest:
+                raise ServiceError(409, "schema_conflict", "Memory already has a different initial schema.")
+            return row[1], False
+        db.execute("INSERT INTO memories VALUES (?, ?, 0, ?)", (name, manifest, state))
         return 0, True
 
     @staticmethod

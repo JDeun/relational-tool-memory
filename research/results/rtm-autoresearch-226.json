@@ -1,0 +1,43 @@
+{
+  "run": 226,
+  "seconds": 86.17150175012648,
+  "decision": "keep",
+  "traffic": {
+    "requests": 480,
+    "p50Ms": 2.9753968119621277,
+    "p95Ms": 8.47395695745945,
+    "requestsPerSecond": 1027.6291291331108,
+    "competingWriters": [
+      201,
+      409
+    ],
+    "revisionMismatches": 0,
+    "observedRevisions": 12
+  },
+  "scopes": [
+    "bundle",
+    "parcel"
+  ],
+  "acknowledgedRevisions": {
+    "bundle": 18,
+    "parcel": 6
+  },
+  "audit": {
+    "active": {
+      "bundle": 18,
+      "parcel": 6
+    },
+    "backup": {
+      "bundle": 18,
+      "parcel": 6
+    }
+  },
+  "sqliteVersion": "3.50.4",
+  "journalMode": "delete",
+  "killRecoveryExact": true,
+  "backupRecoveryExact": true,
+  "idempotentAfterRestart": true,
+  "crossRoleAndSchemaDenied": true,
+  "source": "12e6aef34d6dcd3da52052d73999af1ff734948a",
+  "device": "darwin-arm64-native-cli"
+}

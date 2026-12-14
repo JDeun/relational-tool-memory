@@ -81,3 +81,15 @@ class DurableSchemas(TestCase):
             self.assertEqual(connection.execute("PRAGMA journal_mode").fetchone()[0].upper(),
                              safe_journal_mode(sqlite3.sqlite_version_info))
             self.assertEqual(connection.execute("PRAGMA synchronous").fetchone(), (3,))
+
+    def test_scope_registration_rolls_back_if_one_manifest_conflicts(self):
+        journal = self.journal()
+        reader = FakeReader()
+        cases = {"new": (self.schema, SchemaRTM(reader, self.schema.digest, self.grid, scope="new")),
+                 "one": (self.schema, SchemaRTM(reader, self.schema.digest, self.grid[1:], scope="one"))}
+        with self.assertRaises(ServiceError) as raised:
+            SchemaJournal(journal.ledger, cases)
+        self.assertEqual(raised.exception.code, "schema_conflict")
+        with self.assertRaises(ServiceError) as absent:
+            journal.ledger.initial("new")
+        self.assertEqual(absent.exception.code, "unknown_memory")
