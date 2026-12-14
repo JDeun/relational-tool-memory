@@ -1,12 +1,14 @@
 """Run revision-bound learned reads against real OpenAPI and MCP tools."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, contextmanager
 from functools import partial
 from itertools import product
 import json
 import os
 from pathlib import Path
+from math import ceil
 import secrets
 import signal
 import sqlite3
@@ -247,7 +249,7 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True, h
     return result, {i: (bodies[i], row) for i, row in expected.items()}
 
 
-def release(checkpoint, weights, *, hypothesis=False):
+def release(checkpoint, weights, *, hypothesis=False, parallel=False):
     with TemporaryDirectory(prefix="rtm-relation-341-") as tmp:
         root = Path(tmp)
         policy = root / "policy.sqlite3"
@@ -275,12 +277,29 @@ def release(checkpoint, weights, *, hypothesis=False):
                     for query, expected in cases.values():
                         assert client.request("POST", f"{API}/{name}/{candidate}", query) == (200, expected)
 
+            def concurrent_reads(client, forecasts):
+                checks = [(name, query, expected) for name, scoped in forecasts.items()
+                          for query, expected in scoped.values()]
+
+                def measure(entry):
+                    name, query, expected = entry
+                    began = monotonic()
+                    actual = client.request("POST", f"{API}/{name}/{candidate}", query)
+                    assert actual == (200, expected)
+                    return (monotonic() - began) * 1000
+
+                with ThreadPoolExecutor(max_workers=8) as pool:
+                    latencies = sorted(pool.map(measure, checks * 4))
+                return {"requests": len(latencies), "workers": 8, "mismatches": 0,
+                        "p95Ms": latencies[ceil(.95 * len(latencies)) - 1]}
+
             with serve(root, common, database, viewer, executor, startup_timeout=120) as (process, read, write):
                 results, forecasts = {}, {}
                 for name, (_, rows, payloads) in cases.items():
                     results[name], forecasts[name] = observe(read, write, name, tools[name], rows, payloads,
                                                             independent=name != "same-source", hypothesis=hypothesis)
                 inspect(write, forecasts)
+                traffic = concurrent_reads(write, forecasts) if parallel else None
                 command = [sys.executable, "-m", "rtm_service", "backup", "--db", str(database), "--output", str(backup)]
                 run(command, check=True, capture_output=True, timeout=30)
                 process.kill()
@@ -292,9 +311,9 @@ def release(checkpoint, weights, *, hypothesis=False):
                 command = [sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(source)]
                 audits[label] = json.loads(run(command, check=True, capture_output=True, timeout=60).stdout)
                 assert audits[label] == {name: result["revision"] for name, result in results.items()}
-        return {"run": 349 if hypothesis else 341, "scopes": results, "audit": audits,
+        return {"run": 350 if parallel else 349 if hypothesis else 341, "scopes": results, "audit": audits,
                 "killRecoveryExact": True, "backupRecoveryExact": True,
-                "seconds": monotonic() - started, "approvedCustomerCases": 0}
+                "traffic": traffic, "seconds": monotonic() - started, "approvedCustomerCases": 0}
 
 
 if __name__ == "__main__":
@@ -305,5 +324,7 @@ if __name__ == "__main__":
         parser.add_argument("--checkpoint", type=Path, required=True)
         parser.add_argument("--weights", type=Path, required=True)
         parser.add_argument("--hypothesis", action="store_true")
+        parser.add_argument("--parallel", action="store_true")
         args = parser.parse_args()
-        print(json.dumps(release(args.checkpoint, args.weights, hypothesis=args.hypothesis), indent=2))
+        print(json.dumps(release(args.checkpoint, args.weights, hypothesis=args.hypothesis, parallel=args.parallel),
+                         indent=2))
