@@ -98,3 +98,13 @@ python research/evaluations/rtm_summary_separate_update.py
 315의 자유 필드 이름 대신 모든 업무에 동일하게 적용되는 13개 필드 레지스트리를 사용한다. 요청한 여섯 종류 외에 필요한 값이 아닌 일곱 후보도 함께 제공해 모델이 필드를 직접 선택하게 한다. 이름을 확정한 뒤 311의 순서 참조 및 동일 출처 확인을 적용한다. 레지스트리에서 선택할 수 있는 전체 필드를 알려주며 해당 요청의 정답 필드, 현재값 또는 정답 출처는 제공하지 않는다. 계획 스키마와 독립 검사에서 레지스트리 밖 이름을 거부한다.
 
 315와 같은 네 언어 자료를 재사용해 11/12 이상, 언어별 2/3 이상, 이전값 노출 0건, 모호한 요청 네 건의 보류와 p95 25초 이하를 요구한다. 독립 업무 유형, 레지스트리에 없는 필드와 임의 자유형 질의는 이 선별의 범위 밖에 있으며, 후속 평가가 필요하다.
+
+[실행 316 결과](../research/results/rtm-autoresearch-316.json)에서 후보는 업무·필드·값을 모두 맞힌 10/12건, 이전값 노출 0건, 모호한 사례 보류 4/4건, p95 20.30초를 기록했다. 스페인어 점검 요청은 시설을 활성일로, 한국어 출입증 요청은 수령처를 목적지로 분류했다. 해당 두 사례에서도 각 업무의 새 원문 값은 찾았으나, 값의 출처 검사만으로 잘못된 필드 선택은 해결되지 않았다. 사전 기준에 미달해 이 자동 선택 후보는 채택하지 않았다.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime"
+python research/evaluations/rtm_summary_record_anchors.py
+python research/evaluations/rtm_summary_anchor_fresh.py
+python research/evaluations/rtm_summary_autonomous_plan.py
+python research/evaluations/rtm_summary_autonomous_plan.py --registry
+```
