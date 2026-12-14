@@ -259,6 +259,10 @@ GB10의 OpenAPI·MCP 통제 시험에서 총 74건의 상태 일치 실행과 12
 
 수집 파일의 저널 방식은 런타임 SQLite 버전에 따라 선택합니다. WAL 결함이 수정된 버전에선 서비스가 동시 쓰기를 하나의 영속 커밋으로 처리할 수 있습니다. 각 요청은 별도 검증을 거치며, 실행권과 결과의 성공 응답은 커밋 이후에만 반환됩니다. 수정되지 않은 SQLite는 롤백 저널을 사용하며 기존 WAL 수집 파일은 열기를 거부합니다. 낮은 버전으로 이동할 때는 서비스를 정지하고 수정 버전으로 `PRAGMA journal_mode=DELETE` 전환과 수집 검증을 마친 뒤 시작합니다. [저널 선택과 비교 실험](../research-history/patched-wal-shadow-latency-autoresearch.md) · [그룹 커밋과 결과](../research-history/grouped-shadow-commit-autoresearch.md)
 
+GB10의 15분 통제 시험은 버전 조회, 전향 등록, RTM 예측, 실행권, OpenAPI·MCP 실제 동작과 결과 수집을 포함했습니다. 실제 완료 169,632건, 실행 전 정책 충돌 16,724건에서 결과 불일치는 0건이었습니다. 세 5분 구간이 각각 p95 40ms와 p99 80ms 기준을 통과했고, 두 건의 응답 유실은 강제 종료 뒤 공급자 조회로 복구했습니다. 전체 p95는 35.27ms, p99는 38.44ms였으며, 준비·복구 대조를 포함한 186,444건의 전체 등록과 두 서명이 일치했습니다. 이 구성에는 수정 SQLite와 두 도구의 전체 동기화 WAL을 사용했습니다. 승인 고객 표본은 0건입니다. [지속 시험과 재현 절차](../research-history/versioned-execution-sustained-windows-autoresearch.md)
+
+별도로 Mac의 Linux ARM64 배포 이미지에서 실제 Qwen 판독 3,509건을 확인했습니다. 예상 결과와 리비전 불일치는 0건이었고, 강제 종료 뒤 45.70초에 응답과 마지막 리비전을 복구했습니다. [배포 이미지 식별자](../research/results/rtm-autoresearch-384.json) · [실제 Qwen과 복구 결과](../research/results/rtm-autoresearch-386.json)
+
 ### 채점 형식
 
 이진 도구 예측을 실제 고객 범위에서 평가할 때는 사전에 고정한 운영 정책과 가명 처리한 JSONL을 로컬에서 사용합니다. 첫 줄에 `schema: "rtm/paired-field-traces/1"`, `source_kind`, 정식 40자리 `release_commit`을 기록합니다. 출처는 `fixture`, `public-replay`, `customer-shadow`, `customer-production` 중 하나입니다. 이후 한 줄마다 하나의 실제 시도를 기록합니다.

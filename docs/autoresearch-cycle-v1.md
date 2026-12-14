@@ -2622,3 +2622,5 @@ GB10에서 버전 조회, 독립 전향 등록, RTM 예측, 실행권, 도구의
 | [382](../research/results/rtm-autoresearch-382.json) | 두 실제 공급자의 전체 동기화 WAL | 41.00ms | 44.27ms | p95 미달 |
 | [383](../research/results/rtm-autoresearch-383.json) | 독립 목록 동기화 묶음 | 41.37ms | 44.79ms | p95 미달, 변경 기각 |
 | [385](../research/results/rtm-autoresearch-385.json) | 수집기의 전용 SQLite 연결 재사용 | 35.27ms | 38.44ms | 단기 기준 충족 |
+
+[실행 376](../research/results/rtm-autoresearch-376.json)의 세 5분 구간은 모두 동일 기준을 통과했다. 실제 OpenAPI·MCP 동작 169,632건과 실행 전 충돌 16,724건 중 결과 불일치는 0건이었다. 전체 p95는 35.27ms, p99는 38.44ms였고 강제 종료 뒤 두 공급자 결과를 재실행 없이 복구했다. [실행 386](../research/results/rtm-autoresearch-386.json)은 별도 Linux ARM64 배포 이미지에서 실제 Qwen 판독 3,509건과 이전 응답의 강제 종료 복구를 확인했다. 승인 고객 요청은 두 시험 모두 0건이다.
