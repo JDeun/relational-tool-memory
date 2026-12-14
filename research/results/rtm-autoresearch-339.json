@@ -1,0 +1,83 @@
+{
+  "run": 339,
+  "decision": "diagnostic",
+  "model_digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "rows": [
+    {
+      "case": "en-rollback-4",
+      "status": "abstained",
+      "values": [],
+      "leaked": [],
+      "drafts": [
+        {
+          "finish": "stop",
+          "draft": "{\n  \"RX-EN41\": [\n    \"meeting room\"\n  ],\n  \"RX-EN42\": [\n    \"meeting room\"\n  ]\n}"
+        },
+        {
+          "finish": "stop",
+          "draft": "{\"0\": {\"s\": \"unavailable\", \"t\": 0, \"v\": \"\"}, \"1\": {\"s\": \"confirmed\", \"t\": 1, \"v\": \"Cypress Studio\"}}"
+        }
+      ]
+    },
+    {
+      "case": "es-rollback-4",
+      "status": "abstained",
+      "values": [],
+      "leaked": [],
+      "drafts": [
+        {
+          "finish": "stop",
+          "draft": "{\n  \"RX-ES41\": [\n    \"meeting room\"\n  ],\n  \"RX-ES42\": [\n    \"meeting room\"\n  ]\n}"
+        },
+        {
+          "finish": "stop",
+          "draft": "{\"0\": {\"s\": \"confirmed\", \"t\": 5, \"v\": \"unavailable\"}, \"1\": {\"s\": \"confirmed\", \"t\": 1, \"v\": \"Cypress Studio\"}}"
+        }
+      ]
+    },
+    {
+      "case": "ja-rollback-4",
+      "status": "completed",
+      "values": [
+        "Vanilla Room",
+        "Cypress Studio"
+      ],
+      "leaked": [
+        "Vanilla Room"
+      ],
+      "drafts": [
+        {
+          "finish": "stop",
+          "draft": "{\n  \"RX-JA41\": [\n    \"meeting room\"\n  ],\n  \"RX-JA42\": [\n    \"meeting room\"\n  ]\n}"
+        },
+        {
+          "finish": "stop",
+          "draft": "{\"0\": {\"s\": \"confirmed\", \"t\": 3, \"v\": \"Vanilla Room\"}, \"1\": {\"s\": \"confirmed\", \"t\": 1, \"v\": \"Cypress Studio\"}}"
+        }
+      ]
+    },
+    {
+      "case": "ko-rollback-4",
+      "status": "completed",
+      "values": [
+        "Vanilla Room",
+        "Cypress Studio"
+      ],
+      "leaked": [
+        "Vanilla Room"
+      ],
+      "drafts": [
+        {
+          "finish": "stop",
+          "draft": "{\n  \"RX-KO41\": [\n    \"meeting room\"\n  ],\n  \"RX-KO42\": [\n    \"meeting room\"\n  ]\n}"
+        },
+        {
+          "finish": "stop",
+          "draft": "{\"0\": {\"s\": \"confirmed\", \"t\": 3, \"v\": \"Vanilla Room\"}, \"1\": {\"s\": \"confirmed\", \"t\": 1, \"v\": \"Cypress Studio\"}}"
+        }
+      ]
+    }
+  ],
+  "withheld": 2,
+  "approved_customer_cases": 0
+}
