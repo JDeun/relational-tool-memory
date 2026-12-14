@@ -38,7 +38,6 @@ def workload(reader, writer, source, cases):
                                                       "context": {}, "measurements": measurements(source, case.channels, sample)}))
 
     edited = cases[0]
-    readings = [read_measurement(source, "capacity", sample) for sample in GRID]
     baseline = expected[edited.name][edited.revision]
     origin = monotonic() + .5
 
@@ -62,6 +61,7 @@ def workload(reader, writer, source, cases):
             sleep(2)
             plan = edited.plan(writer, "instrument-plan")
             assert plan["instrument"] == "capacity" and plan["decimal"]["places"] == 2
+            readings = [read_measurement(source, "capacity", sample) for sample in GRID]
             edited.send(writer, "measure", instrument="capacity", values=readings, plan_sha256=plan["plan_sha256"])
             expected[edited.name][edited.revision] = [{**row, "revision": edited.revision} for row in baseline]
         rows = [row for future in readers for row in future.result()]
