@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import signal
+import sys
 from time import monotonic
 
 import torch
@@ -60,23 +61,28 @@ QUESTIONS = {
 }
 
 
-def greedy(forward, batch, eos_tokens):
+def greedy(forward, batch, eos_tokens, *, cached=False, steps=16):
     ids, mask = batch.input_ids, batch.attention_mask
-    start = ids.shape[1]
+    generated = []
+    cache = None
     with torch.inference_mode():
-        for _ in range(16):
-            logits = forward(input_ids=ids, attention_mask=mask, use_cache=False, logits_to_keep=1).logits
-            token = logits[:, -1].argmax(dim=-1, keepdim=True)
-            ids = torch.cat((ids, token), dim=1)
+        for _ in range(steps):
+            positions = (mask.cumsum(dim=1) - 1).clamp_min(0)[:, -ids.shape[1]:]
+            output = forward(input_ids=ids, attention_mask=mask, position_ids=positions, past_key_values=cache,
+                             use_cache=cached, logits_to_keep=1)
+            cache = output.past_key_values if cached else None
+            token = output.logits[:, -1].argmax(dim=-1, keepdim=True)
+            generated.append(token)
+            ids = token if cached else torch.cat((ids, token), dim=1)
             mask = torch.cat((mask, torch.ones_like(token)), dim=1)
     completions = []
-    for row in ids[:, start:].tolist():
+    for row in torch.cat(generated, dim=1).tolist():
         stop = next((i for i, token in enumerate(row) if token in eos_tokens), len(row))
         completions.append(row[:stop])
     return completions
 
 
-def evaluate(model):
+def evaluate(model, *, cached=False):
     world = World("commercial-multilingual-242", 0)
     eos = model.backbone.generation_config.eos_token_id
     eos_tokens = set(eos if isinstance(eos, list) else (eos,))
@@ -84,14 +90,18 @@ def evaluate(model):
         model.observe(record)
     related = [descriptor(kind, bit, bit, 1) for kind in range(4) for bit in (0, 1)]
     results = {}
+    cache_checks = {}
     for language, examples in QUESTIONS.items():
         batch = encode(model.tokenizer, [prompt for prompt, _ in examples])
-        original = greedy(model.backbone, batch, eos_tokens)
+        original = greedy(model.backbone, batch, eos_tokens, cached=cached)
+        if cached:
+            full = greedy(model.backbone, batch, eos_tokens, steps=2)
+            cache_checks[language] = full == [tokens[:2] for tokens in original]
         assert all(value is not None for value in model.predict(related))
         rank = model.rank_instruments("Predict when a tool rejects a request with too many files.",
                                       ["Read the current maximum accepted file count.", "Read the color of the report cover."])
         assert sorted(rank) == [0, 1]
-        compared = greedy(model, batch, eos_tokens)
+        compared = greedy(model, batch, eos_tokens, cached=cached)
         answers = model.tokenizer.batch_decode(compared, skip_special_tokens=True)
         records = []
         for plain, attached, decoded, (_, truth) in zip(original, compared, answers, examples, strict=True):
@@ -99,24 +109,28 @@ def evaluate(model):
             records.append({"sameTokens": plain == attached, "expected": truth, "decoded": decoded,
                             "correct": bool(first and int(first[0]) == truth)})
         results[language] = records
-    return results
+        print(f"Completed {language} ({sum(row['correct'] for row in records)}/{len(records)} correct).",
+              file=sys.stderr, flush=True)
+    return results, cache_checks
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
+    parser.add_argument("--cached", action="store_true")
     args = parser.parse_args()
     signal.alarm(420)
     began = monotonic()
     model = PersistentRTM.load(args.checkpoint, args.weights, scope="multilingual-isolation", warmup=False)
-    results = evaluate(model)
+    results, checks = evaluate(model, cached=args.cached)
     scores = {name: sum(row["correct"] for row in records) for name, records in results.items()}
     isolated = all(row["sameTokens"] for records in results.values() for row in records)
     quality = sum(scores.values()) >= 13 and min(scores.values()) >= 3
-    print(json.dumps({"run": 242, "seconds": monotonic() - began,
-                      "decision": "keep" if isolated and quality else "discard", "isolated": isolated,
+    print(json.dumps({"run": 244 if args.cached else 242, "seconds": monotonic() - began,
+                      "decision": "keep" if isolated and quality and all(checks.values()) else "discard", "isolated": isolated,
                       "qualityGate": quality, "correct": sum(scores.values()), "total": 16, "byLanguage": scores,
+                      "cacheMatchesFullRecompute": checks,
                       "fixtureSha256": sha256(json.dumps(QUESTIONS, ensure_ascii=False).encode()).hexdigest(),
                       "results": results}, ensure_ascii=False, indent=2))
 
