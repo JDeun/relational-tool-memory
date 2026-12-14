@@ -529,6 +529,11 @@ class RecoveryRevisions(TestCase):
         self.assertEqual(open_schema_journal(active, cases, minimum).audit(), revisions)
         with self.assertRaisesRegex(ValueError, "evidence prefix differs for tool"):
             open_schema_journal(fork, cases, minimum)
+        changed = ToolSchema({"type": "integer", "minimum": 0})
+        changed_case = {scope: (changed, SchemaRTM(FakeReader(), changed.digest,
+                                                   [changed.measure(1, context={})], scope=scope))}
+        with self.assertRaisesRegex(ValueError, "ledger audit failed"):
+            open_schema_journal(active, changed_case, minimum)
 
         journal.append(scope, {**shared, "event_id": "next", "expected_revision": 2})
         self.assertEqual(open_schema_journal(active, cases, minimum).audit(), {scope: 3})
