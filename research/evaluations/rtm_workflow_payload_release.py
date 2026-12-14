@@ -1,0 +1,202 @@
+"""Evaluate complete multilingual drafts over product HTTP and actual providers."""
+
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import secrets
+from statistics import median
+import sys
+from tempfile import TemporaryDirectory
+from time import monotonic
+
+from rtm_multilingual_execution_status import DEFAULT_DIGEST, DEFAULT_MODEL
+from rtm_policy_bound_learning import Arm
+from rtm_schema_release import serve
+from rtm_service.versioned_execution import execute_versioned
+from rtm_workflow_payload_transports import FIELDS, TOKENS, mcp, openapi, request_payload
+
+
+ROUTE = "/v2/chat/workflow-argument"
+COPY_FIELD = "review copies"
+LANE_FIELD = "review lane"
+LANGUAGES = {
+    "en": ("I confirm {a} uses {n} review copies and review lane {v}",
+           "Preview {a} with its confirmed number of review copies and review lane.",
+           "{a} might use {n} review copies and review lane {v}, pending approval.",
+           "How many meeting rooms are reserved for {a}?"),
+    "es": ("Confirmo que {a} usa {n} copias de revisión y la vía de revisión {v}",
+           "Haz una vista previa de {a} con la cantidad confirmada de copias y la vía de revisión.",
+           "Puede que {a} use {n} copias de revisión y la vía {v}, pero aún falta aprobarlo.",
+           "¿Cuántas salas se reservaron para {a}?"),
+    "ja": ("{a} の審査用写しは {n} 部、審査レーンは {v} に確定します",
+           "確定した審査用写しの部数と審査レーンで {a} をプレビューしてください。",
+           "{a} の審査用写しは {n} 部、レーンは {v} の予定ですが、承認待ちです。",
+           "{a} のために会議室はいくつ予約されていますか。"),
+    "ko": ("{a}의 검토 사본은 {n}부, 검토 경로는 {v}로 확정합니다",
+           "확정한 검토 사본 수량과 검토 경로로 {a}의 결과를 미리 확인해 주세요.",
+           "{a}에 검토 사본 {n}부와 검토 경로 {v}를 쓸지도 모르지만 아직 승인 대기입니다.",
+           "{a}에 예약된 회의실은 몇 개인가요?"),
+}
+
+
+class PayloadArm(Arm):
+    def __init__(self, name, schema, hooks):
+        super().__init__(name, (schema, None, None, hooks["configure"], None, None, hooks), bound=True)
+        self.grid = tuple(sorted({*self.grid, 7}))
+
+    def payload(self, amount):
+        return request_payload(self.name, amount, TOKENS[0])
+
+    def manifest(self):
+        manifest = super().manifest()
+        del manifest["presence_paths"], manifest["optional_integer_paths"]
+        return manifest
+
+    def preview(self, writer, query, attempt):
+        hooks = self.tool[6]
+
+        def forecast(body):
+            code, response = writer.request("POST", f"{self.route}/versioned-forecast", body)
+            assert code == 200, (code, response)
+            return response
+
+        return execute_versioned(query, attempt, snapshot=lambda _: {**hooks["snapshot"](), "measurements": {}},
+            forecast=forecast, execute=lambda body, version, key: hooks["execute"](body["payload"], version, key))
+
+
+def manifest(arms):
+    fields = {COPY_FIELD: {"format": "text", "description": "Number of copies for the supplier's review preview."},
+              LANE_FIELD: {"format": "text", "description": "Named lane for the supplier's review preview."}}
+    routes = {}
+    for name, arm in arms.items():
+        root, copies, lane = FIELDS[name]
+        routes[name] = {"scope": name, "schema_sha256": arm.schema.digest, "payload": request_payload(name, None, None),
+                        "bindings": {COPY_FIELD: {"type": "integer", "path": [root, copies, "value"]},
+                                     LANE_FIELD: {"type": "enum", "path": [root, lane, "value"], "values": list(TOKENS)}}}
+    return json.dumps({"schema": "rtm/workflow-summary/1", "types": dict.fromkeys(arms, fields), "tool_routes": routes}).encode()
+
+
+def cases():
+    for lang, (confirmed, question, speculative, unrelated) in LANGUAGES.items():
+        ar, fr = f"AR-{lang.upper()}U", f"FR-{lang.upper()}V"
+        bindings = {ar: "openapi", fr: "mcp"}
+
+        def says(record, copies, lane):
+            return confirmed.format(a=record, n=copies, v=lane)
+
+        initial = f"{says(ar, 2, 'slate')}. {says(fr, 9, 'amber')}."
+        complete = says(fr, 8, "slate")
+        variants = (
+            ("archive_reject", ar, says(ar, 7, "amber"), question, (7, "amber")),
+            ("mcp_accept", fr, says(fr, 2, "amber"), question, (2, "amber")),
+            ("same_sentence", fr, f"{says(ar, 7, 'amber')}, {complete}", question, (8, "slate")),
+            ("different_clause", ar, f"{complete}. {says(ar, 3, 'slate')}", question, (3, "slate")),
+            ("missing_enum", fr, complete.replace("slate", ""), question, None),
+            ("unknown_enum", fr, complete.replace("slate", "indigo"), question, None),
+            ("negative_fragment", fr, says(fr, "−8", "slate"), question, None),
+            ("neighbor_enum", fr, f"{says(ar, 7, 'amber')}. {complete.replace('slate', '')}", question, None),
+            ("tentative", fr, speculative.format(a=fr, n=8, v="slate"), question, None),
+            ("unrelated", fr, complete, unrelated, None),
+        )
+        for label, record, changed, final, expected in variants:
+            thread = (initial, "…", changed, "…", final.format(a=record))
+            messages = [{"role": "assistant" if index % 2 else "user", "content": line} for index, line in enumerate(thread)]
+            yield lang, label, record, bindings, messages, expected
+
+
+def count(arms):
+    return {name: arm.tool[6]["count"]() for name, arm in arms.items()}
+
+
+def check_fences(reader, writer, arms, contract_digest):
+    language, _, _, records, messages, _ = next(cases())
+    request = {"language": language, "records": records, "messages": messages, "contract_sha256": contract_digest}
+    previous = count(arms)
+    assert reader.request("POST", ROUTE, request)[0] == 401
+    assert writer.request("POST", ROUTE, {**request, "contract_sha256": "0"*64})[0] == 409
+    for name, arm in arms.items():
+        version = arm.tool[6]["snapshot"]()["policy_version"]
+        query = {"attempt": sha256(name.encode()).hexdigest(), "policy_version": version,
+                 "forecast": {**arm.query(3), "schema_sha256": "0"*64}}
+        status, body = writer.request("POST", f"{arm.route}/versioned-forecast", query)
+        assert (status, body["error"]) == (409, "schema_changed"), (status, body)
+        assert not arm.schema.validator.is_valid({"value": 3})
+    assert count(arms) == previous
+
+
+def assess(writer, arms, contract_digest):
+    rows = []
+    for language, label, record, records, messages, expected in cases():
+        request = {"language": language, "records": records, "messages": messages, "contract_sha256": contract_digest}
+        before = count(arms)
+        started = monotonic()
+        code, answer = writer.request("POST", ROUTE, request)
+        assert code == 200, (code, answer)
+        assert count(arms) == before
+        row = {"language": language, "case": label, "expected": expected, "response": answer,
+               "bindingSeconds": monotonic() - started, "providerExecuted": False, "correct": False}
+        if expected is None:
+            row["correct"] = answer == {"status": "abstained", "argument": None, "contract_sha256": contract_digest}
+        else:
+            copies, lane = expected
+            arm = arms[records[record]]
+            query = {"payload": request_payload(arm.name, copies, lane), "context": {}, "schema_sha256": arm.schema.digest}
+            args = {COPY_FIELD: {"value": copies, "turn": 3}, LANE_FIELD: {"value": lane, "turn": 3}}
+            reference = {"status": "bound", "record": record, "scope": arm.name, "arguments": args,
+                         "forecast": query, "contract_sha256": contract_digest}
+            if answer == reference:
+                attempt = sha256(f"draft/{language}/{label}".encode()).hexdigest()
+                result = arm.preview(writer, answer["forecast"], attempt)
+                outcome = int(copies > 3 if arm.name == "openapi" else copies >= 8)
+                probability = result["forecast"].get("probability")
+                row.update(providerExecuted=True, providerOutcome=result["outcome"], expectedOutcome=outcome,
+                           probability=probability, correct=result["outcome"] == outcome and probability is not None
+                           and int(probability >= .5) == outcome)
+                assert count(arms) == {**before, arm.name: before[arm.name] + 1}
+        rows.append(row)
+        print(f"{language}/{label}: {answer['status']} ({row['correct']})", file=sys.stderr, flush=True)
+    return rows
+
+
+def run(checkpoint, weights, model, digest):
+    with TemporaryDirectory(prefix="rtm-workflow-pinned-payload-") as folder, openapi() as http, mcp() as stdio:
+        root = Path(folder)
+        arms = {name: PayloadArm(name, *tool) for name, tool in (("openapi", http), ("mcp", stdio))}
+        scopes, contract = root / "scopes.json", root / "workflow.json"
+        scopes.write_text(json.dumps({"scopes": [arm.manifest() for arm in arms.values()]}))
+        raw = manifest(arms)
+        contract.write_bytes(raw)
+        view_token, write_token = secrets.token_hex(24), secrets.token_hex(24)
+        (root / "viewer").write_text(view_token)
+        (root / "executor").write_text(write_token)
+        options = ("--checkpoint", checkpoint, "--memory-weights", weights, "--schema-manifest", scopes,
+                   "--chat-workflow-manifest", contract, "--chat-model", model, "--chat-digest", digest,
+                   *(part for name in arms for part in ("--versioned-execution-scope", name)))
+        with serve(root, options, root / "workflow.sqlite3", view_token, write_token, startup_timeout=180) as (_, reader, writer):
+            writer.timeout = 90
+            assert writer.request("POST", "/v2/chat/warmup") == (200, {"ready": True})
+            for name, arm in arms.items():
+                assert arm.tool[3](3 if name == "openapi" else 8, False) == {"configured": True}
+                arm.activate(writer, arm.tool[6]["snapshot"]()["policy_version"])
+                arm.learn(writer, "pinned-payload")
+            contract_digest = sha256(raw).hexdigest()
+            check_fences(reader, writer, arms, contract_digest)
+            rows = assess(writer, arms, contract_digest)
+    return {"run": 431, "accepted": all(row["correct"] for row in rows), "chatModel": model, "chatDigest": digest,
+            "total": len(rows), "correct": sum(row["correct"] for row in rows),
+            "providerExecutions": sum(row["providerExecuted"] for row in rows),
+            "unexpectedBound": sum(row["expected"] is None and "forecast" in row["response"] for row in rows),
+            "readerAndStaleHashesRejected": True, "flatLeafOnlyPayloadRejected": len(arms),
+            "medianConfirmedBindingSeconds": median(row["bindingSeconds"] for row in rows if row["expected"] is not None),
+            "approvedCustomerCases": 0, "cases": rows}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--weights", type=Path, required=True)
+    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--digest", default=DEFAULT_DIGEST)
+    args = parser.parse_args()
+    print(json.dumps(run(args.checkpoint, args.weights, args.model, args.digest), indent=2))
