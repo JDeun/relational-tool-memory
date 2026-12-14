@@ -96,9 +96,9 @@ def seed_shadow(image, volume, release, predictor, observer):
            "--entrypoint", "python", image, "-c", SEED_SHADOW, input=data)
 
 
-def initialize(reader, writer, schema):
+def initialize(reader, writer, schema, *, limits=SCOPES):
     expected = {}
-    for scope, cap in SCOPES.items():
+    for scope, cap in limits.items():
         for i, point in enumerate((0, cap, cap+1, 49)):
             append(writer, scope, event(schema, f"seed-{i}", i, "observe",
                                         point=point, rejected=evaluate_tool(cap, point)))
@@ -110,8 +110,8 @@ def initialize(reader, writer, schema):
     return expected
 
 
-def read_traffic(reader, expected, start, index):
-    deadline, target = start+DURATION, start+index/48
+def read_traffic(reader, expected, start, index, *, duration=DURATION):
+    deadline, target = start+duration, start+index/48
     headers = {"Authorization": f"Bearer {reader.token}", "Content-Type": "application/json"}
     cases, count, rows = tuple(expected.values()), 0, []
     with closing(HTTPConnection(reader.host, reader.port, timeout=12)) as connection:
@@ -133,15 +133,15 @@ def read_traffic(reader, expected, start, index):
     return rows
 
 
-def put_label(observer, observe, scope, attempt):
+def put_label(observer, observe, scope, attempt, *, limits=SCOPES):
     point = attempt["forecast"]["payload"]["units"]
-    outcome_at, outcome = observe([SCOPES[scope], point])
+    outcome_at, outcome = observe([limits[scope], point])
     record = {"event": attempt["event"], "outcome_at": stamp(datetime.fromisoformat(outcome_at)), "outcome": outcome}
     status, body = observer.request("POST", f"{API}/{scope}/shadow-outcome", record)
     assert status == 201, (status, body)
 
 
-def write_forecast(predictor, observer, observe, schema, scope, sequence, *, lose_label=False):
+def write_forecast(predictor, observer, observe, schema, scope, sequence, *, lose_label=False, limits=SCOPES):
     value = request(schema, sequence, POINTS[sequence % len(POINTS)], 500_000)
     path = f"{API}/{scope}/shadow-forecast"
     status, result = predictor.request("POST", path, value)
@@ -150,7 +150,7 @@ def write_forecast(predictor, observer, observe, schema, scope, sequence, *, los
         status, result = predictor.request("POST", path, value)
     assert status == 200 and result["status"] == "predicted"
     if not lose_label:
-        put_label(observer, observe, scope, value)
+        put_label(observer, observe, scope, value, limits=limits)
     return scope, value, result
 
 
@@ -164,7 +164,7 @@ def poll_capture(predictor, observer, observe, schema, start):
     return last
 
 
-def lock_challenge(name, reader, predictor, observer, observe, schema, expected, start):
+def lock_challenge(name, reader, predictor, observer, observe, schema, expected, start, *, sequence=180):
     sleep(max(0, start+80-monotonic()))
     lock = subprocess.Popen(("docker", "exec", name, "python", "-c", LOCK, SHADOW), stdout=subprocess.PIPE, text=True)
     try:
@@ -172,7 +172,7 @@ def lock_challenge(name, reader, predictor, observer, observe, schema, expected,
         route, _, normal = expected["parcel-one", 14]
         assert reader.request("POST", route, forecast(schema, 14)) == (200, normal)
         path = f"{API}/parcel-one/shadow-forecast"
-        value = request(schema, 180, POINTS[0], 500_000)
+        value = request(schema, sequence, POINTS[0], 500_000)
         code, error = predictor.request("POST", path, value)
         assert code == 503 and error["error"] == "busy"
         assert lock.wait(timeout=15) == 0
