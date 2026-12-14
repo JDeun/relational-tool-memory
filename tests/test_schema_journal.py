@@ -463,7 +463,7 @@ class ProspectiveCapture(TestCase):
         self.start = datetime(2026, 1, 12, tzinfo=timezone.utc)
 
     def test_capture_chooses_the_same_safe_journal_mode_as_the_evidence_ledger(self):
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db:
             current = db.execute("PRAGMA journal_mode").fetchone()[0].upper()
         self.assertEqual(current, safe_journal_mode(sqlite3.sqlite_version_info))
         if current == "WAL":
