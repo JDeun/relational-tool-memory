@@ -36,3 +36,7 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
   --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors \
   --bound-release "$rtm_release_commit" --coverage-followup
 ```
+
+## 실행 401 사전 등록
+
+PR #260의 `568afd842847de2ea1de1da7ddab43717e50abce`를 실행 397의 수정 SQLite ARM64 이미지에 적용한다. GB10에서 UID 10001, 파일시스템 읽기 전용, 루프백 전용 네트워크와 별도 상태 볼륨으로 운영한다. 실행 400을 동일하게 재현하고 같은 이미지에서 기존 정책 등록을 요구하지 않는 실행 396도 다시 채점한다. 새 모드는 정책 활성화 전 보류 24건, 학습 뒤 정확 35건과 경계 보류 1건, 섀도 라벨 60건과 재기동 후 답변 12건을 재현해야 한다. 기존 모드는 같은 버전 실행 156건, 실행 전 정책 충돌 12건, 전체 등록 168건과 두 서명, 312개 응답 재생, 수치 기준 12개를 유지해야 한다.
