@@ -9,13 +9,13 @@ from threading import RLock
 
 from rtm_service.ledger import ServiceError, canonical
 from rtm_service.memory import identifier, require, shape, text
-from rtm_service.versioned_execution import valid_version
+from rtm_service.versioned_execution import valid_measurement_reading, valid_version
 
 from .schema_temporal import TemporalWorkflow, initial
 
 EVENTS = {"observe": ("point", "rejected"), "probe": ("point", "rejected", "plan_sha256"),
           "correct": ("target", "rejected"), "retract": ("target",),
-          "measure": ("instrument", "values", "plan_sha256"), "unmeasure": ("instrument",),
+          "measure": ("instrument", "plan_sha256"), "unmeasure": ("instrument",),
           "temporal_result": ("point", "rejected", "plan_sha256"), "temporal_reset": (), "policy_epoch": ()}
 
 
@@ -24,7 +24,8 @@ def validate_event(event):
             "Unknown schema evidence event type.")
     measured = event["type"] == "temporal_result" and "measurements" in event
     versioned = event["type"] == "policy_epoch" or "policy_version" in event
-    optional = (("measurements",) if measured else ()) + (("policy_version",) if versioned else ())
+    batch = (("readings",) if "readings" in event else ("values",)) if event["type"] == "measure" else ()
+    optional = (("measurements",) if measured else ()) + (("policy_version",) if versioned else ()) + batch
     shape(event, ("event_id", "expected_revision", "type", "schema_sha256", "source", *EVENTS[event["type"]], *optional))
     identifier(event["event_id"])
     text(event["source"])
@@ -43,6 +44,11 @@ def validate_event(event):
     if event["type"] in ("measure", "temporal_result"):
         require(isinstance(event["plan_sha256"], str) and re.fullmatch("[a-f0-9]{64}", event["plan_sha256"]),
                 "Expected a SHA-256 plan identifier.")
+    if "readings" in event:
+        readings = event["readings"]
+        require(isinstance(readings, list) and 1 <= len(readings) <= 128
+                and all(valid_measurement_reading(reading, index) for index, reading in enumerate(readings)),
+                "Expected ordered versioned readings with safe integer measurements.")
     if measured:
         values = event["measurements"]
         require(isinstance(values, dict) and len(values) <= 8, "Expected read-only measurements at probe time.")
@@ -199,6 +205,8 @@ class SchemaJournal:
             decimal = memory.instrumentation.get("decimal_channels", {}).get(instrument)
             if decimal is not None:
                 plan["decimal"] = dict(decimal)
+            if memory.require_versioned_measurements:
+                plan["sample_format"] = "versioned"
         return {"revision": revision, "plan": plan, **policy}
 
     def _measurement_ticket(self, state, revision, instrument):
@@ -275,10 +283,19 @@ class SchemaJournal:
                 else:
                     temporal.amend(event["target"], event["rejected"])
             elif kind == "measure":
-                if working_measurement:
-                    temporal.measure(event["instrument"], event["values"])
+                readings = event.get("readings")
+                if readings is None:
+                    if memory.require_versioned_measurements:
+                        raise ServiceError(409, "versioned_readings_required", "Every reading must carry its provider policy version.")
+                    values = event["values"]
                 else:
-                    memory.measure(event["instrument"], event["values"])
+                    if requested is None or any(reading["policy_version"] != requested for reading in readings):
+                        raise ServiceError(409, "measurement_policy_changed", "Readings must all match the active tool policy version.")
+                    values = [reading["value"] for reading in readings]
+                if working_measurement:
+                    temporal.measure(event["instrument"], values)
+                else:
+                    memory.measure(event["instrument"], values)
             elif kind == "unmeasure":
                 if working_measurement:
                     temporal.unmeasure(event["instrument"])

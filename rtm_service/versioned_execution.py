@@ -30,6 +30,37 @@ def _shape(value, fields):
     return isinstance(value, dict) and value.keys() == fields
 
 
+def valid_measurement_reading(reading, point):
+    return (_shape(reading, {"point", "policy_version", "value"}) and type(reading["point"]) is int
+            and reading["point"] == point and valid_version(reading["policy_version"])
+            and type(reading["value"]) is int and abs(reading["value"]) <= 2**53 - 1)
+
+
+def collect_versioned_measurement(ticket, *, read):
+    """Collect one approved instrument without combining different policy versions.
+
+    `read(instrument, point)` reads the value and policy version atomically from
+    the provider. A conflict returns no values, including earlier successful reads.
+    """
+    if not _shape(ticket, {"revision", "plan", "policy_version"}) or not valid_version(ticket["policy_version"]):
+        raise ValueError("Expected an instrument ticket bound to a tool policy version.")
+    plan = ticket["plan"]
+    if (not isinstance(plan, dict) or plan.get("sample_format") != "versioned"
+            or type(plan.get("point_count")) is not int or not 1 <= plan["point_count"] <= 128
+            or not isinstance(plan.get("instrument"), str) or not valid_attempt(plan.get("plan_sha256"))):
+        raise ValueError("Expected an approved versioned measurement plan.")
+    version = ticket["policy_version"]
+    readings = []
+    for point in range(plan["point_count"]):
+        reading = read(plan["instrument"], point)
+        _require(valid_measurement_reading(reading, point), "The provider did not confirm the point and policy for this reading.")
+        if reading["policy_version"] != version:
+            return {"status": "policy_changed", "policy_version": reading["policy_version"]}
+        readings.append(reading.copy())
+    return {"status": "completed", "policy_version": version, "instrument": plan["instrument"],
+            "plan_sha256": plan["plan_sha256"], "readings": readings}
+
+
 def _execution_evidence(result, version, attempt):
     common = {"attempt", "policy_version", "status"}
     _require(isinstance(result, dict), "The provider did not confirm the result of execution.")

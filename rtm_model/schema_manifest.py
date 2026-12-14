@@ -50,7 +50,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         fields = ("name", "schema", "points", "compound")
         optional = tuple(key for key in ("instrumentation", "categorical", "temporal_probe_points", "bounded_forecast",
                                          "decimal_measurements", "presence_paths", "optional_integer_paths", "text_length_paths",
-                                         "relation_projection", "hypothesis_prior", "bind_policy_version")
+                                         "relation_projection", "hypothesis_prior", "bind_policy_version",
+                                         "require_versioned_measurements")
                          if key in entry)
         shape(entry, (*fields, *optional))
         name = identifier(entry["name"])
@@ -62,6 +63,9 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         require(type(bounded) is bool, "Expected a Boolean bounded forecast setting.")
         bind_version = entry.get("bind_policy_version", False)
         require(type(bind_version) is bool, "Expected a Boolean policy version binding setting.")
+        versioned_measurements = entry.get("require_versioned_measurements", False)
+        require(type(versioned_measurements) is bool and (not versioned_measurements or (bind_version and "instrumentation" in entry)),
+                "Versioned measurements require a policy-bound scope with registered instruments.")
         decimal_groups = entry.get("decimal_measurements")
         require("decimal_measurements" not in entry or isinstance(decimal_groups, list),
                 "Expected declared decimal measurement groups.")
@@ -101,6 +105,6 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,
                                    instrumentation=instruments, temporal_probes=temporal, bounded_forecast=bounded,
                                    relation_projection=projection, hypothesis_prior=prior, request_identities=identities,
-                                   bind_policy_version=bind_version))
+                                   bind_policy_version=bind_version, require_versioned_measurements=versioned_measurements))
             for name, (schema, points, compound, instruments, temporal, bounded, projection, prior, identities, bind_version)
             in prepared.items()}
