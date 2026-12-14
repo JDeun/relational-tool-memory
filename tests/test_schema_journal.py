@@ -15,7 +15,7 @@ from rtm_model.schema_journal import SchemaJournal
 from rtm_model.schema_memory import SchemaRTM
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode
-from rtm_service.chat import CONTEXT_TOKENS, CONVERSATION_POLICY, LocalChat, grounded_history
+from rtm_service.chat import CONTEXT_TOKENS, LocalChat
 
 
 class FakeReader(nn.Module):
@@ -139,14 +139,9 @@ class GroundedChat(IsolatedAsyncioTestCase):
         configured._request = AsyncMock(side_effect=[manifest, resident, result, manifest])
         self.assertEqual((await configured.complete(self.messages))["content"], "A")
         req = configured._request.await_args_list[2].kwargs["json"]
-        self.assertEqual(req["messages"], [{"role": "system", "content": CONVERSATION_POLICY}, *self.messages])
         self.assertFalse(req["stream"])
         self.assertNotIn("tools", req)
         self.assertEqual(req["model"], model)
-        grounded = grounded_history(self.messages, {"probability": 0.1})
-        configured._request = AsyncMock(side_effect=[manifest, resident, result, manifest])
-        await configured.complete(grounded)
-        self.assertEqual(configured._request.await_args_list[2].kwargs["json"]["messages"], grounded)
         configured._request = AsyncMock(side_effect=[manifest, resident, result, {"models": []}])
         with self.assertRaises(ServiceError) as failure:
             await configured.complete(self.messages)

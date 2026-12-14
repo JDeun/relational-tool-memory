@@ -16,11 +16,6 @@ REPLY_TOKENS = 96
 MAX_MESSAGES = 11
 MAX_MESSAGE_BYTES = 3000
 MAX_BACKEND_BYTES = 256 * 1024
-CONVERSATION_POLICY = (
-    "Answer in the requested language and format. Preserve exact user-supplied names, identifiers and values "
-    "when they are part of the requested answer. When the user corrects a fact, use their latest value as current. "
-    "For a requested rewrite, write the full revised answer, keeping other relevant facts and omitting superseded values."
-)
 
 
 def history(value):
@@ -124,8 +119,6 @@ class LocalChat:
                 raise ServiceError(503, "chat_not_ready", "The pinned conversation model is not resident.")
 
     async def complete(self, messages):
-        if messages[0]["role"] == "user":
-            messages = [{"role": "system", "content": CONVERSATION_POLICY}, *messages]
         async with self._inference(45) as client:
             if not await self._is_loaded(client):
                 raise ServiceError(503, "chat_not_ready", "The pinned conversation model is not resident.")
