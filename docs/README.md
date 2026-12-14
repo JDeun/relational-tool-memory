@@ -1,6 +1,6 @@
 # RTM 연구 성과와 문서 목록
 
-RTM은 관측에서 기억할 관계를 제안하고, 실제 검사로 경쟁 설명을 구분하며, 확인한 관계를 동결 Qwen 내부에서 읽습니다. 관측과 개입 근거는 리비전 원장에 남고, 정정이나 철회가 들어오면 예측에 쓰는 관계를 다시 계산합니다. [원래 개념](concept-freeze-v0.3.md) · [현재 구조도](autonomous-relation-memory.md#구조) · [어댑터 결합 위치와 수식](observed-relation-design.md#데이터와-모델-경로)
+RTM은 관측에서 기억할 관계를 제안합니다. 실제 검사로 경쟁 설명을 가려내고, 확인된 관계는 동결 Qwen 내부에서 읽습니다. 관측과 개입 근거는 리비전 원장에 남습니다. 정정이나 철회가 들어오면 예측에 쓰는 관계를 다시 계산합니다. [원래 개념](concept-freeze-v0.3.md) · [현재 구조도](autonomous-relation-memory.md#구조) · [어댑터 결합 위치와 수식](observed-relation-design.md#데이터와-모델-경로)
 
 ## 완료 판정
 
