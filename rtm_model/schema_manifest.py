@@ -3,11 +3,19 @@
 import json
 
 from rtm_service.api import unique_fields
-from rtm_service.memory import identifier, require, shape
+from rtm_service.memory import identifier, require, shape, text
 
 from .qwen import PersistentRTM
 from .schema_memory import SchemaRTM
 from .tool_schema import ToolSchema
+
+
+def instrument_catalog(value):
+    shape(value, ("purpose", "channels"))
+    purpose = text(value["purpose"])
+    channels = value["channels"]
+    require(isinstance(channels, dict) and 2 <= len(channels) <= 8, "Expected 2 to 8 registered read-only instruments.")
+    return {"purpose": purpose, "channels": {identifier(name): text(description) for name, description in channels.items()}}
 
 
 def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
@@ -17,7 +25,9 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
     require(isinstance(scopes, list) and 1 <= len(scopes) <= 128, "Expected between one and 128 schema scopes.")
     prepared = {}
     for entry in scopes:
-        shape(entry, ("name", "schema", "points", "compound"))
+        require(isinstance(entry, dict), "Expected a scope declaration.")
+        fields = ("name", "schema", "points", "compound")
+        shape(entry, (*fields, "instrumentation") if "instrumentation" in entry else fields)
         name = identifier(entry["name"])
         require(name not in prepared, "Scope names must be unique.")
         require(type(entry["compound"]) is bool, "Expected a Boolean compound setting.")
@@ -29,7 +39,9 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
             shape(point, ("payload", "context"))
             require(isinstance(point["context"], dict), "Expected a context object.")
             points.append(schema.measure(point["payload"], context=point["context"]))
-        prepared[name] = schema, points, entry["compound"]
+        instruments = instrument_catalog(entry["instrumentation"]) if "instrumentation" in entry else None
+        prepared[name] = schema, points, entry["compound"], instruments
     reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False)
-    return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name))
-            for name, (schema, points, compound) in prepared.items()}
+    return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,
+                                   instrumentation=instruments))
+            for name, (schema, points, compound, instruments) in prepared.items()}

@@ -36,9 +36,12 @@ python -m rtm_service serve \
 | --- | --- |
 | 읽기 토큰으로 결과 예측 | `POST /v2/schema-memories/{scope}/forecast` |
 | 실행기 토큰으로 다음 계획 받기 | `GET /v2/schema-memories/{scope}/probe` |
+| 실행기 토큰으로 필요한 읽기 계측 제안 받기 | `GET /v2/schema-memories/{scope}/instrument-plan` |
 | 실행기 토큰으로 증거 추가, 정정, 철회 | `POST /v2/schema-memories/{scope}/events` |
 
 증거 이벤트는 `event_id`, `expected_revision`, `schema_sha256`, `source`, `type`을 공통으로 사용합니다. `observe`에는 승인 목록의 `point` 인덱스와 실제 결과 `rejected`를, `probe`에는 계획의 `plan_sha256`도 함께 보냅니다. `correct`는 이전 이벤트 ID인 `target`과 정정 값을, `retract`는 `target`을 받습니다. 모든 거절 결과는 0 또는 1로 기록합니다. 성공 응답 뒤 동일한 이벤트를 재전송하면 같은 리비전의 접수 결과를 받습니다. 다른 증거가 먼저 기록되면 새 리비전에서 증거를 검토합니다. 저장소 점유에 따른 `503`과 `Retry-After`를 받으면 같은 이벤트 ID로 다시 시도할 수 있습니다. [저널과 검증](../rtm_model/schema_journal.py)
+
+읽기 계측은 스코프에서 선택적으로 허용합니다. 새 값을 실행 증거에 합치려면 발급한 계획을 제출해야 합니다. 도구 자격증명과 실제 실행은 운영자가 승인한 실행기가 관리합니다. [계측 선언과 요청 계약](schema-discovery.md#실행-중-읽기-계측-추가)
 
 ## 복구와 운영 기준
 
@@ -71,6 +74,8 @@ python -m rtm_service audit-schema \
 | 최종 Linux 후보의 5분 부하 | OpenAPI·MCP 시험 도구에 연결된 두 범위에서 요청 16,223건을 처리했습니다. 평균 54.06건/초, p95 13.84ms, p99 18.97ms였으며 오류와 리비전 혼입은 0건이었습니다. 앱 프로세스 RSS는 부하 직전 6.49GiB, 종료 직후 5.52GiB였습니다. 저장소 잠금이 풀린 뒤 증거를 한 번만 커밋했고 강제 종료 뒤 51.29초에 기존 리비전과 예측을 복원했습니다. [236](../research/results/rtm-autoresearch-236.json) |
 | 최종 후보의 HTTPS·캐시 손상 | TLS 1.3, 인증서 신뢰, 역할 분리 및 413 응답을 다시 확인했습니다. 호환되지 않는 선언을 되돌리는 데 21.93초가 걸렸습니다. 손상된 내부 판독값을 실제 Qwen으로 다시 계산해 15.18초에 기존 리비전과 예측을 정확히 복원했습니다. [237](../research/results/rtm-autoresearch-237.json) |
 | 연결 과부하 뒤 복구 | 네이티브 CLI에서 연결 63개가 열린 상태로 들어온 새 쓰기에 세 번 모두 503을 반환했습니다. 연결을 해제하자 두 범위의 예측과 리비전이 매번 18ms 이내에 돌아왔고 같은 쓰기를 재전송해 한 번만 커밋했습니다. [239](../research/results/rtm-autoresearch-239.json) |
+| 읽기 계측으로 초기 관측의 모순 해소 | 네이티브 CLI가 SQLite·OpenAPI 범위 8개에서 관련 계측을 모두 선택해 16번의 실제 개입을 수행했습니다. 미접촉 입력 136건의 Brier는 0.25에서 0.00544로 감소했습니다. 조사한 설정이 확인되지 않으면 보류했고, 정정과 강제 종료 후에 예측을 복원했습니다. [240](../research/results/rtm-autoresearch-240.json) |
+| Linux의 계측과 복구 | 순위 재사용 후보는 같은 여덟 범위에서 결과를 재현했습니다. 63.52초에 강제 종료에서 복구했고, 같은 설명 목록의 새 계측 계획을 12.72ms에 발급했습니다. 승인 리비전·예측 및 별도 원장 감사를 확인했습니다. [시간 초과 241](../research/results/rtm-autoresearch-241.json) · [재검증 243](../research/results/rtm-autoresearch-243.json) |
 
 이 시험에 실제 고객 트래픽은 포함되지 않았습니다. 확인된 배포 범위는 승인된 입력과 연결 재사용을 전제로 한 Linux ARM64 단일 노드입니다. 표에 기록한 RSS는 프로세스의 두 시점 측정값입니다. 고객별 패턴에서의 예측 품질과 장기간의 운영 수준은 실제 현장 데이터가 필요합니다.
 
@@ -89,6 +94,8 @@ python research/evaluations/rtm_schema_release_tls.py --challenge-calibration \
   --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
 python research/evaluations/rtm_schema_overload.py \
   --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+python research/evaluations/rtm_schema_instrument_acquisition.py --require-ranking-reuse \
+  --image rtm:commercial-validation --checkpoint "$rtm_checkpoint"
 python research/evaluations/rtm_ci_readiness.py --followup \
   --checkpoint "$rtm_checkpoint" --evidence research/results/rtm-autoresearch-238-evidence.json
 ```

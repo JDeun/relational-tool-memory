@@ -1,0 +1,13 @@
+{
+  "run": 241,
+  "source": "647cb969d7898e2e704f329fba213fae5a77782f",
+  "evaluationSource": "5c9497972bcdd71c0d84e59a6fe8d5c027b8eaad",
+  "image": "sha256:cbe9fe4fd4d4e852309f4b2ce4c3142d08dd1d33ddc567b9c4eb075bf9eaac92",
+  "device": "linux-arm64",
+  "decision": "discard",
+  "reachedReadinessAfterForcedRestart": true,
+  "rejectedOutstandingPlanAfterRestart": true,
+  "phase": "issuing the first fresh measurement plan after restart",
+  "reason": "The measurement request reached its preregistered 45-second timeout.",
+  "completeEvaluationArchived": false
+}

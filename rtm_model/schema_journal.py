@@ -1,7 +1,10 @@
 """SQLite-backed evidence transactions for named schema scopes."""
 
 from hashlib import sha256
+import hmac
 import logging
+import re
+from secrets import token_bytes
 from threading import RLock
 
 from rtm_service.ledger import ServiceError, canonical
@@ -9,7 +12,8 @@ from rtm_service.memory import identifier, require, shape, text
 
 
 EVENTS = {"observe": ("point", "rejected"), "probe": ("point", "rejected", "plan_sha256"),
-          "correct": ("target", "rejected"), "retract": ("target",)}
+          "correct": ("target", "rejected"), "retract": ("target",),
+          "measure": ("instrument", "values", "plan_sha256"), "unmeasure": ("instrument",)}
 
 
 def validate_event(event):
@@ -26,6 +30,11 @@ def validate_event(event):
         require(type(event["point"]) is int and event["point"] >= 0, "Invalid approved point.")
     if "rejected" in event:
         require(type(event["rejected"]) is int and event["rejected"] in (0, 1), "Expected an observed binary outcome.")
+    if "instrument" in event:
+        identifier(event["instrument"])
+    if event["type"] == "measure":
+        require(isinstance(event["plan_sha256"], str) and re.fullmatch("[a-f0-9]{64}", event["plan_sha256"]),
+                "Expected a SHA-256 measurement plan identifier.")
     return event
 
 
@@ -42,6 +51,7 @@ class SchemaJournal:
         self.ledger = ledger
         self.templates = {name: memory for name, (_schema, memory) in cases.items()}
         self._cache = {}
+        self._measurement_key = token_bytes(32)
         self._lock = RLock()
         snapshots = {}
         for name, memory in self.templates.items():
@@ -72,17 +82,41 @@ class SchemaJournal:
                 self._cache[name] = revision, memory
             return revision, memory
 
-    def forecast(self, name, point):
+    def forecast(self, name, point, instruments=None):
         revision, memory = self.model_at(name)
-        _, probability = memory.forecast_measurement(point)
+        _, probability = memory.forecast_measurement(point, instruments)
         return revision, probability
 
     def plan(self, name):
         revision, memory = self.model_at(name)
         return {"revision": revision, "plan": planned(name, memory.snapshot(), revision, memory.plan())}
 
+    def measurement_plan(self, name):
+        revision, memory = self.model_at(name)
+        candidates = memory.measurement_candidates()
+        plan = None
+        if candidates:
+            names, descriptions = zip(*sorted(candidates, key=lambda item: item[1]), strict=True)
+            choice = memory.reader.prepare_instrument_ranking(self.ledger, memory.instrumentation["purpose"], descriptions)[0]
+            instrument = names[choice]
+            state = memory.snapshot()
+            plan = {"instrument": instrument, "point_count": memory.point_count, "schema_sha256": state["schema_sha256"],
+                    "plan_sha256": self._measurement_ticket(state, revision, instrument)}
+        return {"revision": revision, "plan": plan}
+
+    def _measurement_ticket(self, state, revision, instrument):
+        binding = canonical(["rtm/read-only-measurement/1", state["scope"], revision, state["schema_sha256"],
+                             state["grid_sha256"], state.get("instrument_catalog_sha256"), instrument])
+        return hmac.digest(self._measurement_key, binding.encode(), "sha256").hex()
+
     def append(self, name, event):
-        return self.ledger.append(name, validate_event(event), self._apply)
+        return self.ledger.append(name, validate_event(event), self._apply_live)
+
+    def _apply_live(self, state, event, revision):
+        if event["type"] == "measure" and not hmac.compare_digest(
+                self._measurement_ticket(state, revision, event["instrument"]), event["plan_sha256"]):
+            raise ServiceError(409, "stale_measurement", "The measurement does not match a plan from this process and revision.")
+        self._apply(state, event, revision)
 
     def _apply(self, state, event, revision):
         if event["schema_sha256"] != state["schema_sha256"]:
@@ -101,6 +135,10 @@ class SchemaJournal:
                 memory.record(event["event_id"], check, event["rejected"])
             elif kind == "correct":
                 memory.correct(event["target"], event["rejected"])
+            elif kind == "measure":
+                memory.measure(event["instrument"], event["values"])
+            elif kind == "unmeasure":
+                memory.unmeasure(event["instrument"])
             else:
                 memory.retract(event["target"])
         except (KeyError, ValueError) as exc:

@@ -2538,3 +2538,12 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 | [237](../research/results/rtm-autoresearch-237.json) | TLS 1.3에서 역할·인증서·본문 제한을 재검증했다. 손상된 판독 캐시를 다시 계산해 15.18초에 원래 확률, 리비전과 재전송 판정을 복원했다. | 채택 |
 | [238](../research/results/rtm-autoresearch-238.json) | 새 공개 CI 9건에서 RTM 38.88초, 직접 계산 38.90초, 최근 평균 84.61초였다. 누적 작업 26건, 고유 커밋 17개에서 작업별·커밋별 기준을 통과했다. | 채택 |
 | [239](../research/results/rtm-autoresearch-239.json) | 예측 연결 63개가 열린 상태로 세 차례 새 쓰기가 503을 받았다. 연결 해제 뒤 이전 예측은 매번 18ms 이내에 복구됐으며 재전송한 증거를 한 번만 반영했다. | 채택 |
+
+## 읽기 계측의 제품 통합과 일반 질의
+
+| 실행 | 결과 | 판정 |
+| --- | --- | --- |
+| [240](../research/results/rtm-autoresearch-240.json) | Qwen이 SQLite·OpenAPI의 관련 도구 8/8개를 선택하고 실제 개입 16건을 실행했다. 보류 결과 136건에서 Brier 0.25 → 0.00544, 교차 범위·리비전 계획 거부, 정정·복원·감사를 확인했다. | 채택 |
+| [241](../research/results/rtm-autoresearch-241.json) | Linux 재기동 후 최초 계측 선택이 45초를 초과했다. | 탈락 |
+| [242](../research/results/rtm-autoresearch-242.json) | 전체 입력을 매 토큰 다시 계산하는 다국어 시험이 420초 예산에 도달했다. | 품질 판정 미완료 |
+| [243](../research/results/rtm-autoresearch-243.json) | Linux에서 8개 범위와 136개 보류 결과를 재현했다. 63.52초에 재기동했으며 동일 계측 목록의 새 계획 발급은 12.72ms였다. 승인된 근거와 예측의 복원과 별도 감사를 확인했다. | 채택 |

@@ -1,0 +1,105 @@
+{
+  "run": 243,
+  "seconds": 315.26242649927735,
+  "decision": "keep",
+  "image": "sha256:c40ce3c0200ee562941e03c64daa2ec80db6a41ffa84b257ff77a237da439cd0",
+  "startupSeconds": 75.14936199970543,
+  "recoverySeconds": 63.51888304203749,
+  "checkpointBytes": 1759820315,
+  "stagingSeconds": 87.98088579252362,
+  "reissuedMeasurementSeconds": 0.012718375772237778,
+  "relevantSelections": 8,
+  "fixedFirstSelections": 2,
+  "scopesWithRealInterventions": 8,
+  "withheldCalls": 136,
+  "brier": {
+    "original": 0.25,
+    "withMeasurement": 0.005443884909408518
+  },
+  "exactCorrectionAndRestart": true,
+  "rejectedStaleAndForeignPlans": true,
+  "trials": [
+    {
+      "scope": "case-0",
+      "actualTool": "sqlite",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": true,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.005430143311095199,
+      "covered": 17
+    },
+    {
+      "scope": "case-1",
+      "actualTool": "sqlite",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": false,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.005430143311095199,
+      "covered": 17
+    },
+    {
+      "scope": "case-2",
+      "actualTool": "sqlite",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": false,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.005430143311095199,
+      "covered": 17
+    },
+    {
+      "scope": "case-3",
+      "actualTool": "sqlite",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": false,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.00548510970434847,
+      "covered": 17
+    },
+    {
+      "scope": "case-4",
+      "actualTool": "openapi-http",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": true,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.005430143311095199,
+      "covered": 17
+    },
+    {
+      "scope": "case-5",
+      "actualTool": "openapi-http",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": false,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.00548510970434847,
+      "covered": 17
+    },
+    {
+      "scope": "case-6",
+      "actualTool": "openapi-http",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": false,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.005430143311095199,
+      "covered": 17
+    },
+    {
+      "scope": "case-7",
+      "actualTool": "openapi-http",
+      "selectedRelevant": true,
+      "fixedFirstRelevant": false,
+      "interventions": 2,
+      "withheld": 17,
+      "brier": 0.005430143311095199,
+      "covered": 17
+    }
+  ],
+  "source": "68f16dc3ab2b0ee5e082c603661e7d9656f60acb",
+  "device": "linux-arm64"
+}
