@@ -1,0 +1,46 @@
+{
+  "run": 312,
+  "decision": "keep",
+  "checks": {
+    "312": {
+      "run": 312,
+      "rational_divisibility_cases": 52704,
+      "number_round_trips": 366,
+      "reference_exact_minor_units": 9007199254740991,
+      "original_dialect_preserved": true
+    },
+    "310-replay": {
+      "run": 310,
+      "decision": "keep",
+      "seconds": 21.072260295972228,
+      "tools": {
+        "openapi": {
+          "interventions": 2,
+          "correct": 12,
+          "contradiction_withheld": true
+        },
+        "mcp": {
+          "interventions": 2,
+          "correct": 12,
+          "contradiction_withheld": true
+        }
+      },
+      "wire_precision_controls_passed": true,
+      "shadow_exact_replay": true,
+      "policy_rebind_rejected": true,
+      "restart_cases": 24,
+      "ledger_audit": {
+        "mcp": 9,
+        "openapi": 9,
+        "ordinary": 0,
+        "precision": 2
+      },
+      "approved_customer_cases": 0
+    }
+  },
+  "approved_customer_cases": 0,
+  "local_regression_tests_passed": 38,
+  "source_commit": "a482a711f93fb456b42ac66694815a6f1a599f09",
+  "platform": "NVIDIA GB10 Linux ARM64, Qwen CPU",
+  "raw_stdout_sha256": "a498b1f92e8166e3d749b265c96c38488837245fa9c65b8ad2aefa499a091c6b"
+}

@@ -27,6 +27,30 @@ python research/evaluations/rtm_decimal_wire_trial.py --checkpoint "$rtm_checkpo
 
 308의 실제 OpenAPI·MCP 도구와 같은 승인 입력, 홀드아웃을 영속 API에 연결한다. 두 도구에서 각각 한 번 이상 실제 개입하고 새 조합 12건을 전부 맞혀야 한다. 기존 정수 스코프, 정확한 큰 값과 과도한 정밀도 대조, 선언이 다른 원장 재기동의 거부, 증거 철회 뒤 상태 복원, 섀도의 재전송과 이벤트 충돌을 확인한다. 두 도구에서 유효 예측 오류 0건, 두 범위의 복원 응답과 원장 감사 일치, 기존 서비스 회귀 및 제품 컨테이너 검사를 적용 기준으로 둔다. 고객 자료는 수집하지 않는다.
 
+[최초 제품 결과 310](../research/results/rtm-autoresearch-310.json)는 두 도구에서 각각 두 번 개입하고 각 홀드아웃 12건을 맞혔다. 정정, 백업 복원, 섀도 재전송도 통과했다. 이어진 내부 참조 대조에서 발견한 오류는 실행 312로 수정했다.
+
 ## 실행 312 · 내부 참조에서도 같은 십진 검증 사용
 
 310 후보의 실제 두 도구 검증은 통과했다. 추가 대조에서 Draft 2020-12를 `$ref`가 가리키는 하위 스키마에 명시하면 참조 검증기가 기본 구현으로 전환됐다. 이 경우 정상적인 큰 값과 작은 배수 제약의 검사가 `DivisionImpossible`로 실패했다. 검증용 문서에서 동일한 표준 버전 선언을 정규화하고, 원본 선언과 해시는 보존한다. 소수 모드에서 다른 표준 버전을 묵시적으로 적용하지 않는다. 참조 안의 문제 입력과 52,704개 수치 배수 판정을 Python의 정확한 유리수 대조로 확인하고, 310의 실제 도구·영속·섀도 검증을 수정한 커밋으로 다시 수행한다.
+
+[수정 검증 312](../research/results/rtm-autoresearch-312.json)에서 수치 배수 52,704건과 JSON 숫자 왕복 366건이 일치했고, 내부 참조로 검증한 가장 큰 시험 계측값은 `9007199254740991`이었다. 실제 제품의 새 조합은 두 도구에서 다시 24건 전부 맞췄다. 증거 철회와 백업 복원 뒤 24개 응답, 정밀도 대조, 새 선언을 사용한 기존 원장의 기동 거부, 섀도의 숫자 표기 동등성과 충돌 감지를 재검증했다. 승인된 고객 사례는 0건이다.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime"
+weights=research/models/rtm-persistent-sparse.safetensors
+python research/evaluations/rtm_decimal_schema_guard.py
+python research/evaluations/rtm_exact_decimal_release.py --checkpoint "$rtm_checkpoint" --weights "$weights"
+```
+
+## 실행 314 · 소수 스코프의 동시 읽기·정정·섀도 수집
+
+312의 제품 커밋에 소수값을 쓰는 두 도구를 연결한다. 12개 작업자가 120초 동안 이미 검증한 입력 24개를 교대로 읽는다. OpenAPI의 근거에 모순을 추가했다 철회하는 작업과, MCP의 읽기 결과를 같은 숫자의 다른 표기로 재전송해 실제 도구 결과를 붙이는 섀도 작업을 동시에 실행한다. 요청 수는 반복된 부하의 크기이며 독립 테스트 사례 수가 아니다.
+
+예측 요청 최소 1,500건, 모순 추가 및 철회 각 12회 이상, 리비전·판정 불일치 0건, p95 100ms 및 p99 250ms 이하를 요구한다. 실제 MCP를 호출한 섀도 비교 60건에서 재전송은 중복을 만들지 않아야 한다. 강제 종료 뒤 24개 응답과 두 원장을 재현하고, 가명화한 섀도 자료에는 원문 요청을 저장하지 않는다. 실제 고객 표본은 0건이다.
+
+[실행 314 결과](../research/results/rtm-autoresearch-314.json)에서 120초 동안 137,194개 읽기를 받았고, p95는 18.92ms, p99는 32.55ms였다. 모순 추가와 철회를 각각 214회 섞은 동안 예상한 예측이나 리비전과 어긋난 건은 0건이었다. 예상한 보류는 35,041건이었다. 실제 MCP 결과로 라벨링한 60건마다 표기 변형을 재전송해도 한 건씩만 수집됐다. 강제 종료와 재가동 뒤 24개 응답, 섀도 재전송, 두 범위의 리비전이 일치했다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/rtm_decimal_mixed_load.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors
+```
