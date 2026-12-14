@@ -341,7 +341,8 @@ def guarded_outcomes(reader, writer, name, control, schema, tool, held, payload_
                     assert tool[3](row[1], False) == {"configured": True}
             return reply
 
-        versioned = execute_versioned(request(row), attempt, snapshot=snapshot, forecast=forecast, execute=hooks["execute"])
+        versioned = execute_versioned(request(row), attempt, snapshot=snapshot, forecast=forecast,
+            execute=lambda query, version, identifier: hooks["execute"](query["payload"], version, identifier))
         return versioned
 
     envelope = {"forecast": request(held[0]), "attempt": "a"*64, "policy_version": "policy-1"}

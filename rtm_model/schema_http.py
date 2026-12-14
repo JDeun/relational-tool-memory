@@ -135,7 +135,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         comparison = FALLBACK_COMPARISON if cases[name][1].hypothesis_slots is not None else None
         result = await read_forecast(name, query["forecast"], comparison=comparison)
         return JSONResponse(versioned_decision(query["attempt"], query["policy_version"], result["revision"],
-                                                result["status"], result["probability"]))
+                                                result["status"], result.get("probability")))
 
     async def shadow_forecast(request):
         name = scope(request)
