@@ -101,6 +101,8 @@ application = schema_app({"preview": (schema, memory)}, bearer_token_bytes)
 
 격자 밖 읽기 전용 요청의 별도 연구에서는 승인 입력에서 같던 식을 새 입력에서 다시 비교했습니다. SQLite 환경에서 합의된 새 요청 280건은 모두 맞혔고, 두 채널이 충돌한 96건은 모두 보류했습니다. 승인 입력에서 같은 동작 중 첫 식만 고른 대조군은 28건을 잘못 예측했습니다. 실제 도구 서비스를 대상으로 한 후속 평가를 진행하며 현재 API의 승인 입력 밖 보류 행동은 유지됩니다. [연구 294](../research/results/rtm-autoresearch-294.json)
 
+별도 OpenAPI HTTP·MCP stdio 시험에서 승인 데이터의 채널 범위 안에 있는 새 조합 24건을 모두 맞혔고, 가설이 충돌한 20건은 모두 보류했습니다. 승인 범위를 벗어날 때 실제 SQLite 규칙을 바꾼 경우에는 가설이 합의해도 다섯 건을 틀렸습니다. 범위 밖 보류는 이 제어의 오분류를 막았습니다. [전송과 분포 변화 296](../research/results/rtm-autoresearch-296.json)
+
 ## 재현
 
 Python은 [고정 체크포인트와 CPU 런타임](rtm-service.md#모델과-시작)을 사용합니다. 스키마와 실제 전송 시험에는 `jsonschema==4.26.0`, `mcp==2.3.0`, `flask==3.1.3`이 추가로 필요합니다. 아래 명령은 로컬 도구 실행과 GitHub에 보존한 공개 CI 메타데이터의 재생에 사용합니다.
