@@ -130,6 +130,28 @@ Mac에서 고정 Gemma 모델로 공개 Belebele 문항 96개를 평가했습니
 
 초기 제품 지시는 미확정 복원의 일본어·한국어 대조에서 철회된 값을 반환했습니다. 문구만 바꾼 후보에서는 네 언어 모두 같은 오류가 발생했습니다. 제품에는 한 사용자 발언이 한 업무 기록에 연결되고 명시적인 철회와 승인 대기를 함께 표현할 때, 해당 기록의 철회 발언 이전 값을 인용하지 못하도록 검사하는 경로를 추가했습니다. 이후 발언에서 확정된 값은 새 출처에서 확인합니다. 개정한 HTTP는 확정값 12/12건, 미확정 보류 8/8건, 노출 0건, p95 18.86초로 통과했습니다. 여러 업무가 한 발언에 섞인 경우에는 문장 의미를 모델이 판단합니다. [초기 제품 지시 대조 339](../research/results/rtm-autoresearch-339.json) · [제품 검증 340](../research/results/rtm-autoresearch-340.json)
 
+### 업무에서 조건부 도구 입력으로 연결
+
+같은 업무 계약에 `tool_routes`를 추가하면 실행기 토큰으로 `POST /v2/chat/workflow-argument`를 사용할 수 있습니다. 요청 본문은 업무 필드 요약의 본문과 같으며, 질문에서 대상 기록 ID를 하나 명시합니다. 실행기는 업무 시스템에서 확인한 기록 유형을 보냅니다. 각 매핑은 등록한 업무 유형의 텍스트 필드 한 개를 정책 버전에 묶인 스코프에 연결합니다. 해당 스코프는 `--versioned-execution-scope`에도 지정합니다.
+
+```json
+{
+  "schema": "rtm/workflow-summary/1",
+  "types": {
+    "archive validation": {
+      "approval copies": {"format": "text", "description": "Number of approval copies to validate."}
+    }
+  },
+  "tool_routes": {
+    "archive validation": {"scope": "archive-preview", "field": "approval copies"}
+  }
+}
+```
+
+응답의 `status`가 `bound`이면 `record`, `scope`, `field`, `schema_sha256`, `argument`와 `contract_sha256`을 받습니다. `argument`의 `value`와 `turn`은 최신 사용자 발언에서 확인한 음이 아닌 정수와 그 출처입니다. 모델은 질문이 등록된 필드에 해당하고 해당 수량이 확인됐는지 판정합니다. 귀속이 모호하거나 관련 없는 질문이면 `status: "abstained"`와 `argument: null`을 반환합니다. 실행기는 확정 초안을 등록된 도구 입력 형식으로 변환한 뒤 공급자의 최신 스냅샷을 읽고 조건부 예측과 호출을 시작합니다. 이 HTTP 응답은 도구 호출 전 초안입니다. [실행 계약](#도구-정책-버전으로-실행을-제한하는-예측)
+
+새 업무 계약 두 개와 OpenAPI·MCP의 Mac HTTP 시험에서 네 언어의 요청 36건을 확인했습니다. 확정 입력 16건은 스코프·수량·출처가 일치했고 실제 도구 결과와 예측을 대조했습니다. 보류 20건은 공급자 호출이 0건이었습니다. [제품 시험 426](../research/results/rtm-autoresearch-426.json)
+
 재현에는 256의 고정 모델과 다이제스트, Qwen 체크포인트, 학습한 기억 가중치를 사용합니다. Belebele 원본의 `data/` 폴더에서 `eng_Latn.jsonl`, `spa_Latn.jsonl`, `jpn_Jpan.jsonl`, `kor_Hang.jsonl`을 받으면 평가기가 해시를 확인합니다. [고정 리비전의 Belebele 데이터](https://huggingface.co/datasets/facebook/belebele/tree/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data) · [고정 모델과 다이제스트](../research/results/rtm-autoresearch-256.json)
 
 ```sh
