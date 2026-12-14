@@ -1,0 +1,1827 @@
+{
+  "run": 436,
+  "accepted": true,
+  "providerOnlyDiagnostic": false,
+  "held": 24,
+  "draftsMatched": 24,
+  "correct": 24,
+  "abstained": 0,
+  "outOfRangeAbstained": 2,
+  "brier": {
+    "probability": 0.0054805913832866125,
+    "laneFrequency": 0.13847222222222222,
+    "capacityOnly": 0.4166666666666667,
+    "sameEvidenceRule": 0,
+    "direct": 0
+  },
+  "observedLaneEffects": [
+    {
+      "provider": "openapi",
+      "site": "north",
+      "copies": 6,
+      "outcomes": {
+        "amber": 1,
+        "slate": 0
+      }
+    },
+    {
+      "provider": "openapi",
+      "site": "north",
+      "copies": 9,
+      "outcomes": {
+        "amber": 1,
+        "slate": 0
+      }
+    },
+    {
+      "provider": "openapi",
+      "site": "north",
+      "copies": 11,
+      "outcomes": {
+        "amber": 1,
+        "slate": 0
+      }
+    },
+    {
+      "provider": "openapi",
+      "site": "south",
+      "copies": 9,
+      "outcomes": {
+        "amber": 1,
+        "slate": 0
+      }
+    },
+    {
+      "provider": "openapi",
+      "site": "south",
+      "copies": 11,
+      "outcomes": {
+        "amber": 1,
+        "slate": 0
+      }
+    },
+    {
+      "provider": "mcp",
+      "site": "north",
+      "copies": 6,
+      "outcomes": {
+        "amber": 0,
+        "slate": 1
+      }
+    },
+    {
+      "provider": "mcp",
+      "site": "north",
+      "copies": 9,
+      "outcomes": {
+        "amber": 0,
+        "slate": 1
+      }
+    },
+    {
+      "provider": "mcp",
+      "site": "north",
+      "copies": 11,
+      "outcomes": {
+        "amber": 0,
+        "slate": 1
+      }
+    },
+    {
+      "provider": "mcp",
+      "site": "south",
+      "copies": 9,
+      "outcomes": {
+        "amber": 0,
+        "slate": 1
+      }
+    },
+    {
+      "provider": "mcp",
+      "site": "south",
+      "copies": 11,
+      "outcomes": {
+        "amber": 0,
+        "slate": 1
+      }
+    }
+  ],
+  "providers": {
+    "openapi": {
+      "instruments": [
+        "capacity"
+      ],
+      "evidence": [
+        {
+          "kind": "observe",
+          "point": [
+            "north",
+            "amber",
+            5
+          ],
+          "outcome": 1,
+          "attempt": "01e881225127ebef458a89e0f58206c32d1d7fff538983f6913748f4d48ad986"
+        },
+        {
+          "kind": "observe",
+          "point": [
+            "south",
+            "amber",
+            5
+          ],
+          "outcome": 0,
+          "attempt": "62d25ba3ac0d6a7559907cab49f1add46ac0b3135e99d65b60433d8d841a90a3"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "south",
+            "amber",
+            8
+          ],
+          "outcome": 1,
+          "attempt": "cf49d1e9314b1a14c9b24fa6eed3b8c673c086a7c1c9b9e69ee3872dcbd3ba50"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "south",
+            "amber",
+            7
+          ],
+          "outcome": 0,
+          "attempt": "1260a1ffeaac13659ef8482e95b5b2ab3caaa21467c3cd0e57faafb823c0b2d6"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "amber",
+            1
+          ],
+          "outcome": 0,
+          "attempt": "e6d9960388afb23bc3c690015874c50979f5b5cd870c76df0f71ce943e82c205"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "amber",
+            3
+          ],
+          "outcome": 0,
+          "attempt": "d0136c111d27cae3ca401809f3ac46178a9531a691f851f6bb656e4135a24f00"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "amber",
+            4
+          ],
+          "outcome": 1,
+          "attempt": "b69254315c67e857b1da3bff0ae2237485061888aaeb3858a22a1179cb3386f6"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "amber",
+            10
+          ],
+          "outcome": 1,
+          "attempt": "302d81fbdf3dd49dae48f678b606d35fcf42012ffcd65c69cb81d38fc6741009"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "slate",
+            1
+          ],
+          "outcome": 0,
+          "attempt": "55de24b835872428a4f47c75e61307f8e0e006715d480b806bd669540c908a9a"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "slate",
+            7
+          ],
+          "outcome": 0,
+          "attempt": "cefbba834083024057d668248f342a9892b3bb15fb7b1d4d2ee4547c18d1c5e7"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "amber",
+            7
+          ],
+          "outcome": 1,
+          "attempt": "a08c8f1cea0206a1a97bd7b6963aaafd571f0d5d30f501e050917e311c7608b0"
+        },
+        {
+          "kind": "observe",
+          "point": [
+            "south",
+            "amber",
+            8
+          ],
+          "outcome": 1,
+          "attempt": "ac2016bd1f481850be6f4f121ef03d8c62fbd05244d35ab5f266f5950d14a08e"
+        }
+      ],
+      "probes": [
+        {
+          "anchor": [
+            "south",
+            "amber",
+            5
+          ],
+          "tested": [
+            "south",
+            "amber",
+            8
+          ],
+          "event": {
+            "event_id": "regional-probe-0",
+            "expected_revision": 4,
+            "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37",
+            "type": "probe",
+            "source": "controlled-read-only-tool-release-test",
+            "policy_version": "policy-1",
+            "point": 24,
+            "rejected": 1,
+            "plan_sha256": "64031dd02ee6bcd9600417e5e12ceee7341d69d4b38f1cda4f69cfbe542950a4"
+          }
+        },
+        {
+          "anchor": [
+            "south",
+            "amber",
+            5
+          ],
+          "tested": [
+            "south",
+            "amber",
+            7
+          ],
+          "event": {
+            "event_id": "regional-probe-1",
+            "expected_revision": 5,
+            "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37",
+            "type": "probe",
+            "source": "controlled-read-only-tool-release-test",
+            "policy_version": "policy-1",
+            "point": 23,
+            "rejected": 0,
+            "plan_sha256": "a81318d0f81edf7283ce52f9d70c7473b20070adfffbd81d5ba1c408b95ce5df"
+          }
+        },
+        {
+          "anchor": [
+            "north",
+            "amber",
+            5
+          ],
+          "tested": [
+            "north",
+            "amber",
+            1
+          ],
+          "event": {
+            "event_id": "regional-probe-2",
+            "expected_revision": 6,
+            "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37",
+            "type": "probe",
+            "source": "controlled-read-only-tool-release-test",
+            "policy_version": "policy-1",
+            "point": 0,
+            "rejected": 0,
+            "plan_sha256": "af8c6a38604bfa816819f04cfd0c1871e601ad48942c7fcd5e97e9ec88f4e47f"
+          }
+        },
+        {
+          "anchor": [
+            "north",
+            "amber",
+            1
+          ],
+          "tested": [
+            "north",
+            "amber",
+            3
+          ],
+          "event": {
+            "event_id": "regional-probe-3",
+            "expected_revision": 7,
+            "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37",
+            "type": "probe",
+            "source": "controlled-read-only-tool-release-test",
+            "policy_version": "policy-1",
+            "point": 2,
+            "rejected": 0,
+            "plan_sha256": "745629d7668df89bb3b7b2a61f71484224b411fe5ee716225a9b16644589f358"
+          }
+        },
+        {
+          "anchor": [
+            "north",
+            "amber",
+            1
+          ],
+          "tested": [
+            "north",
+            "amber",
+            4
+          ],
+          "event": {
+            "event_id": "regional-probe-4",
+            "expected_revision": 8,
+            "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37",
+            "type": "probe",
+            "source": "controlled-read-only-tool-release-test",
+            "policy_version": "policy-1",
+            "point": 3,
+            "rejected": 1,
+            "plan_sha256": "df97dcffc8b17148b11e20da1aa1083005f812a714b8a45434b3c3e4a9d37201"
+          }
+        },
+        {
+          "anchor": [
+            "north",
+            "amber",
+            1
+          ],
+          "tested": [
+            "north",
+            "amber",
+            10
+          ],
+          "event": {
+            "event_id": "regional-probe-5",
+            "expected_revision": 9,
+            "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37",
+            "type": "probe",
+            "source": "controlled-read-only-tool-release-test",
+            "policy_version": "policy-1",
+            "point": 7,
+            "rejected": 1,
+            "plan_sha256": "136917e0387b1ae9e7fc9a41c8ca7d9e2fab7a204d442aadfb8e66851a158de4"
+          }
+        },
+        {
+          "anchor": [
+            "north",
+            "amber",
+            1
+          ],
+          "tested": [
+            "north",
+            "slate",
+            1
+          ],
+          "event": {
+            "event_id": "regional-probe-6",
+            "expected_revision": 10,
+            "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37",
+            "type": "probe",
+            "source": "controlled-read-only-tool-release-test",
+            "policy_version": "policy-1",
+            "point": 9,
+            "rejected": 0,
+            "plan_sha256": "7320d7ff6dd671bfc30168504063059c3d705c966c2d61026d7cb96b418cbc0e"
+          }
+        },
+        {
+          "anchor": [
+            "north",
+            "slate",
+            1
+          ],
+          "tested": [
+            "north",
+            "slate",
+            7
+          ],
+          "event": {
+            "event_id": "regional-probe-7",
+            "expected_revision": 11,
+            "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37",
+            "type": "probe",
+            "source": "controlled-read-only-tool-release-test",
+            "policy_version": "policy-1",
+            "point": 14,
+            "rejected": 0,
+            "plan_sha256": "506e50dc2f83966ac0886c80379ab6d41c0b867c8fac22f60c04c53b93f42f15"
+          }
+        },
+        {
+          "anchor": [
+            "north",
+            "amber",
+            1
+          ],
+          "tested": [
+            "north",
+            "amber",
+            7
+          ],
+          "event": {
+            "event_id": "regional-probe-8",
+            "expected_revision": 12,
+            "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37",
+            "type": "probe",
+            "source": "controlled-read-only-tool-release-test",
+            "policy_version": "policy-1",
+            "point": 5,
+            "rejected": 1,
+            "plan_sha256": "cb2ac83a256e6dae15cbf8332a3d5bb879c80cc0871c0ea05b5a13382deba6a8"
+          }
+        }
+      ],
+      "correction": {
+        "evidence": "regional-probe-0",
+        "independentOutcome": 1,
+        "recheckedHeldQueries": 12,
+        "probabilitiesRestored": 12
+      }
+    },
+    "mcp": {
+      "instruments": [
+        "capacity"
+      ],
+      "evidence": [
+        {
+          "kind": "observe",
+          "point": [
+            "north",
+            "slate",
+            5
+          ],
+          "outcome": 1,
+          "attempt": "6616205e1de564ed27404d22ff073c246c3b2c44602d71de520b5010e18e7327"
+        },
+        {
+          "kind": "observe",
+          "point": [
+            "south",
+            "slate",
+            5
+          ],
+          "outcome": 0,
+          "attempt": "306eadb16020ea709eae5606e6b4cff44d1ba7de9e6d4831a1fbd24ee6c5206f"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "slate",
+            1
+          ],
+          "outcome": 0,
+          "attempt": "ccd0740c14bd3530f4b355de69bc51702db9ff530f1eb821641970a6ce8b9bc0"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "slate",
+            4
+          ],
+          "outcome": 1,
+          "attempt": "76baea53131c584ee4d5c5f6d1839198f58516711e946d09614743364d63182b"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "south",
+            "slate",
+            8
+          ],
+          "outcome": 1,
+          "attempt": "e7d9356db86e9ef8ea2ed97900b6e7d7db84b2aa300108cd23263fd54f63a7a0"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "amber",
+            1
+          ],
+          "outcome": 0,
+          "attempt": "779b6b1c487cf872e11b7a0708d89a7b143667208e289ab5f6265fa66e1ba066"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "amber",
+            7
+          ],
+          "outcome": 0,
+          "attempt": "34520c0fca3ece61aee0abc6008e1c772144069e69b07c6c83dde1fcd7f43707"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "amber",
+            4
+          ],
+          "outcome": 0,
+          "attempt": "90615b1b332b66ac11c481a749292b9c25abec2096c1a92f5a4c1e39e36d712c"
+        },
+        {
+          "kind": "observe",
+          "point": [
+            "north",
+            "slate",
+            1
+          ],
+          "outcome": 0,
+          "attempt": "70bfd7e6fcbebf7d68c329bbe1701947c2bf4326fe1dc3bd7d74aaab252b5ec5"
+        }
+      ],
+      "probes": [
+        {
+          "anchor": [
+            "north",
+            "slate",
+            5
+          ],
+          "tested": [
+            "north",
+            "slate",
+            1
+          ],
+          "event": {
+            "event_id": "regional-probe-0",
+            "expected_revision": 4,
+            "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2",
+            "type": "probe",
+            "source": "controlled-read-only-tool-release-test",
+            "policy_version": "policy-1",
+            "point": 9,
+            "rejected": 0,
+            "plan_sha256": "819c1287e7c435a633743564eee628e04d7ea6758f6edd43cbe26538d658d8d7"
+          }
+        },
+        {
+          "anchor": [
+            "north",
+            "slate",
+            1
+          ],
+          "tested": [
+            "north",
+            "slate",
+            4
+          ],
+          "event": {
+            "event_id": "regional-probe-1",
+            "expected_revision": 5,
+            "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2",
+            "type": "probe",
+            "source": "controlled-read-only-tool-release-test",
+            "policy_version": "policy-1",
+            "point": 12,
+            "rejected": 1,
+            "plan_sha256": "5ef5c364baea07ccf3f54ecae4ac6c59bf07befc88f1f2b72380b73e4b9752d1"
+          }
+        },
+        {
+          "anchor": [
+            "south",
+            "slate",
+            5
+          ],
+          "tested": [
+            "south",
+            "slate",
+            8
+          ],
+          "event": {
+            "event_id": "regional-probe-2",
+            "expected_revision": 6,
+            "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2",
+            "type": "probe",
+            "source": "controlled-read-only-tool-release-test",
+            "policy_version": "policy-1",
+            "point": 33,
+            "rejected": 1,
+            "plan_sha256": "1a3e64383d78ed60520f79dfcc5afd09a75b257d25ab3b32081efe597e83992a"
+          }
+        },
+        {
+          "anchor": [
+            "north",
+            "slate",
+            1
+          ],
+          "tested": [
+            "north",
+            "amber",
+            1
+          ],
+          "event": {
+            "event_id": "regional-probe-3",
+            "expected_revision": 7,
+            "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2",
+            "type": "probe",
+            "source": "controlled-read-only-tool-release-test",
+            "policy_version": "policy-1",
+            "point": 0,
+            "rejected": 0,
+            "plan_sha256": "d9ea8594a7dfd1026fd285bb3d344ec959234e08960a29bff8b6789f65713149"
+          }
+        },
+        {
+          "anchor": [
+            "north",
+            "amber",
+            1
+          ],
+          "tested": [
+            "north",
+            "amber",
+            7
+          ],
+          "event": {
+            "event_id": "regional-probe-4",
+            "expected_revision": 8,
+            "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2",
+            "type": "probe",
+            "source": "controlled-read-only-tool-release-test",
+            "policy_version": "policy-1",
+            "point": 5,
+            "rejected": 0,
+            "plan_sha256": "dddfcf76849300f3ed46ad6c79945e43675d1a00d9186d53c9f225bb982fef84"
+          }
+        },
+        {
+          "anchor": [
+            "north",
+            "amber",
+            1
+          ],
+          "tested": [
+            "north",
+            "amber",
+            4
+          ],
+          "event": {
+            "event_id": "regional-probe-5",
+            "expected_revision": 9,
+            "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2",
+            "type": "probe",
+            "source": "controlled-read-only-tool-release-test",
+            "policy_version": "policy-1",
+            "point": 3,
+            "rejected": 0,
+            "plan_sha256": "772eb7b4a8cefb79fde81fdaedbcddc872e0f33c57aeaae3f05217f6ca90906d"
+          }
+        }
+      ],
+      "correction": {
+        "evidence": "regional-probe-0",
+        "independentOutcome": 0,
+        "recheckedHeldQueries": 12,
+        "probabilitiesRestored": 12
+      }
+    }
+  },
+  "cases": [
+    {
+      "provider": "openapi",
+      "site": "north",
+      "lane": "amber",
+      "copies": 6,
+      "language": "en",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-OPENAPI0",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 6,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 6
+              },
+              "lane": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview",
+            "site": "north"
+          },
+          "context": {},
+          "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 1,
+      "probability": 0.9297459989622094,
+      "laneFrequency": 0.5833333333333334,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 1,
+      "direct": 1
+    },
+    {
+      "provider": "openapi",
+      "site": "north",
+      "lane": "amber",
+      "copies": 9,
+      "language": "es",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-OPENAPI1",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 9,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 9
+              },
+              "lane": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview",
+            "site": "north"
+          },
+          "context": {},
+          "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 1,
+      "probability": 0.9297459989622094,
+      "laneFrequency": 0.5833333333333334,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 1,
+      "direct": 1
+    },
+    {
+      "provider": "openapi",
+      "site": "north",
+      "lane": "amber",
+      "copies": 11,
+      "language": "ja",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-OPENAPI2",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 11,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 11
+              },
+              "lane": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview",
+            "site": "north"
+          },
+          "context": {},
+          "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 1,
+      "probability": 0.9297459989622094,
+      "laneFrequency": 0.5833333333333334,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 1,
+      "direct": 1
+    },
+    {
+      "provider": "openapi",
+      "site": "north",
+      "lane": "slate",
+      "copies": 6,
+      "language": "ko",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-OPENAPI3",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 6,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 6
+              },
+              "lane": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview",
+            "site": "north"
+          },
+          "context": {},
+          "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 0,
+      "probability": 0.07661496803623201,
+      "laneFrequency": 0.25,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 0,
+      "direct": 0
+    },
+    {
+      "provider": "openapi",
+      "site": "north",
+      "lane": "slate",
+      "copies": 9,
+      "language": "en",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-OPENAPI4",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 9,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 9
+              },
+              "lane": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview",
+            "site": "north"
+          },
+          "context": {},
+          "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 0,
+      "probability": 0.07661496803623201,
+      "laneFrequency": 0.25,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 0,
+      "direct": 0
+    },
+    {
+      "provider": "openapi",
+      "site": "north",
+      "lane": "slate",
+      "copies": 11,
+      "language": "es",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-OPENAPI5",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 11,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 11
+              },
+              "lane": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview",
+            "site": "north"
+          },
+          "context": {},
+          "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 0,
+      "probability": 0.07661496803623201,
+      "laneFrequency": 0.25,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 0,
+      "direct": 0
+    },
+    {
+      "provider": "openapi",
+      "site": "south",
+      "lane": "amber",
+      "copies": 6,
+      "language": "ja",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-OPENAPI6",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 6,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 6
+              },
+              "lane": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview",
+            "site": "south"
+          },
+          "context": {},
+          "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 0,
+      "probability": 0.07661496803623201,
+      "laneFrequency": 0.5833333333333334,
+      "capacityOnly": 0,
+      "sameEvidenceRule": 0,
+      "direct": 0
+    },
+    {
+      "provider": "openapi",
+      "site": "south",
+      "lane": "amber",
+      "copies": 9,
+      "language": "ko",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-OPENAPI7",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 9,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 9
+              },
+              "lane": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview",
+            "site": "south"
+          },
+          "context": {},
+          "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 1,
+      "probability": 0.9297459989622094,
+      "laneFrequency": 0.5833333333333334,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 1,
+      "direct": 1
+    },
+    {
+      "provider": "openapi",
+      "site": "south",
+      "lane": "amber",
+      "copies": 11,
+      "language": "en",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-OPENAPI8",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 11,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 11
+              },
+              "lane": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview",
+            "site": "south"
+          },
+          "context": {},
+          "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 1,
+      "probability": 0.9297459989622094,
+      "laneFrequency": 0.5833333333333334,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 1,
+      "direct": 1
+    },
+    {
+      "provider": "openapi",
+      "site": "south",
+      "lane": "slate",
+      "copies": 6,
+      "language": "es",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-OPENAPI9",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 6,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 6
+              },
+              "lane": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview",
+            "site": "south"
+          },
+          "context": {},
+          "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 0,
+      "probability": 0.07661496803623201,
+      "laneFrequency": 0.25,
+      "capacityOnly": 0,
+      "sameEvidenceRule": 0,
+      "direct": 0
+    },
+    {
+      "provider": "openapi",
+      "site": "south",
+      "lane": "slate",
+      "copies": 9,
+      "language": "ja",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-OPENAPI10",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 9,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 9
+              },
+              "lane": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview",
+            "site": "south"
+          },
+          "context": {},
+          "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 0,
+      "probability": 0.07661496803623201,
+      "laneFrequency": 0.25,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 0,
+      "direct": 0
+    },
+    {
+      "provider": "openapi",
+      "site": "south",
+      "lane": "slate",
+      "copies": 11,
+      "language": "ko",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-OPENAPI11",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 11,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 11
+              },
+              "lane": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview",
+            "site": "south"
+          },
+          "context": {},
+          "schema_sha256": "c9661e6a47ebc27ed667e6517c1377bd158145255583669d79a5d6f06e8afa37"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 0,
+      "probability": 0.07661496803623201,
+      "laneFrequency": 0.25,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 0,
+      "direct": 0
+    },
+    {
+      "provider": "mcp",
+      "site": "north",
+      "lane": "amber",
+      "copies": 6,
+      "language": "en",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-MCP0",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 6,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 6
+              },
+              "channel": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview",
+            "site": "north"
+          },
+          "context": {},
+          "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 0,
+      "probability": 0.07661496803623201,
+      "laneFrequency": 0.2,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 0,
+      "direct": 0
+    },
+    {
+      "provider": "mcp",
+      "site": "north",
+      "lane": "amber",
+      "copies": 9,
+      "language": "es",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-MCP1",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 9,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 9
+              },
+              "channel": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview",
+            "site": "north"
+          },
+          "context": {},
+          "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 0,
+      "probability": 0.07661496803623201,
+      "laneFrequency": 0.2,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 0,
+      "direct": 0
+    },
+    {
+      "provider": "mcp",
+      "site": "north",
+      "lane": "amber",
+      "copies": 11,
+      "language": "ja",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-MCP2",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 11,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 11
+              },
+              "channel": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview",
+            "site": "north"
+          },
+          "context": {},
+          "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 0,
+      "probability": 0.07661496803623201,
+      "laneFrequency": 0.2,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 0,
+      "direct": 0
+    },
+    {
+      "provider": "mcp",
+      "site": "north",
+      "lane": "slate",
+      "copies": 6,
+      "language": "ko",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-MCP3",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 6,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 6
+              },
+              "channel": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview",
+            "site": "north"
+          },
+          "context": {},
+          "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 1,
+      "probability": 0.9297459989622094,
+      "laneFrequency": 0.5,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 1,
+      "direct": 1
+    },
+    {
+      "provider": "mcp",
+      "site": "north",
+      "lane": "slate",
+      "copies": 9,
+      "language": "en",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-MCP4",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 9,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 9
+              },
+              "channel": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview",
+            "site": "north"
+          },
+          "context": {},
+          "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 1,
+      "probability": 0.9297459989622094,
+      "laneFrequency": 0.5,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 1,
+      "direct": 1
+    },
+    {
+      "provider": "mcp",
+      "site": "north",
+      "lane": "slate",
+      "copies": 11,
+      "language": "es",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-MCP5",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 11,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 11
+              },
+              "channel": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview",
+            "site": "north"
+          },
+          "context": {},
+          "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 1,
+      "probability": 0.9297459989622094,
+      "laneFrequency": 0.5,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 1,
+      "direct": 1
+    },
+    {
+      "provider": "mcp",
+      "site": "south",
+      "lane": "amber",
+      "copies": 6,
+      "language": "ja",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-MCP6",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 6,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 6
+              },
+              "channel": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview",
+            "site": "south"
+          },
+          "context": {},
+          "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 0,
+      "probability": 0.07661496803623201,
+      "laneFrequency": 0.2,
+      "capacityOnly": 0,
+      "sameEvidenceRule": 0,
+      "direct": 0
+    },
+    {
+      "provider": "mcp",
+      "site": "south",
+      "lane": "amber",
+      "copies": 9,
+      "language": "ko",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-MCP7",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 9,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 9
+              },
+              "channel": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview",
+            "site": "south"
+          },
+          "context": {},
+          "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 0,
+      "probability": 0.07661496803623201,
+      "laneFrequency": 0.2,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 0,
+      "direct": 0
+    },
+    {
+      "provider": "mcp",
+      "site": "south",
+      "lane": "amber",
+      "copies": 11,
+      "language": "en",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-MCP8",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 11,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 11
+              },
+              "channel": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview",
+            "site": "south"
+          },
+          "context": {},
+          "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 0,
+      "probability": 0.07661496803623201,
+      "laneFrequency": 0.2,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 0,
+      "direct": 0
+    },
+    {
+      "provider": "mcp",
+      "site": "south",
+      "lane": "slate",
+      "copies": 6,
+      "language": "es",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-MCP9",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 6,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 6
+              },
+              "channel": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview",
+            "site": "south"
+          },
+          "context": {},
+          "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 0,
+      "probability": 0.07661496803623201,
+      "laneFrequency": 0.5,
+      "capacityOnly": 0,
+      "sameEvidenceRule": 0,
+      "direct": 0
+    },
+    {
+      "provider": "mcp",
+      "site": "south",
+      "lane": "slate",
+      "copies": 9,
+      "language": "ja",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-MCP10",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 9,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 9
+              },
+              "channel": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview",
+            "site": "south"
+          },
+          "context": {},
+          "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 1,
+      "probability": 0.9297459989622094,
+      "laneFrequency": 0.5,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 1,
+      "direct": 1
+    },
+    {
+      "provider": "mcp",
+      "site": "south",
+      "lane": "slate",
+      "copies": 11,
+      "language": "ko",
+      "draftMatched": true,
+      "correct": true,
+      "draft": {
+        "status": "bound",
+        "record": "RV-MCP11",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 11,
+            "turn": 1
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 1
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 11
+              },
+              "channel": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview",
+            "site": "south"
+          },
+          "context": {},
+          "schema_sha256": "252e7ad4ddd3c1ac94fabaf5cb80b546fc517fcb6eec17d34b2152e325ea3ee2"
+        },
+        "contract_sha256": "4c37af596d2b8bb6d18a8ae10b7622e882f7c51876cf995e5e3360b512a9e09e"
+      },
+      "actual": 1,
+      "probability": 0.9297459989622094,
+      "laneFrequency": 0.5,
+      "capacityOnly": 1,
+      "sameEvidenceRule": 1,
+      "direct": 1
+    }
+  ],
+  "approvedCustomerCases": 0
+}

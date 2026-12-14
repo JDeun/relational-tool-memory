@@ -1,0 +1,483 @@
+{
+  "run": 437,
+  "accepted": true,
+  "inputReportSha256": "4579c6c6c2dfd8410f55f8cb9cdd855d8477f1bb469e3104502dc77148c52ede",
+  "replayedDrafts": 24,
+  "policyRacesBlocked": 2,
+  "changedOutcomes": 20,
+  "maximumProbabilityDifference": 1.2731774735597057e-06,
+  "exactRestartReplay": true,
+  "auditRevisions": {
+    "mcp": 21,
+    "openapi": 24
+  },
+  "providers": {
+    "openapi": {
+      "oldVersion": "policy-1",
+      "newVersion": "policy-2",
+      "oldForecasts": [
+        {
+          "probability": 0.929747272139683,
+          "referenceProbability": 0.9297459989622094,
+          "difference": 1.2731774735597057e-06
+        },
+        {
+          "probability": 0.929747272139683,
+          "referenceProbability": 0.9297459989622094,
+          "difference": 1.2731774735597057e-06
+        },
+        {
+          "probability": 0.929747272139683,
+          "referenceProbability": 0.9297459989622094,
+          "difference": 1.2731774735597057e-06
+        },
+        {
+          "probability": 0.07661510593297752,
+          "referenceProbability": 0.07661496803623201,
+          "difference": 1.3789674550845898e-07
+        },
+        {
+          "probability": 0.07661510593297752,
+          "referenceProbability": 0.07661496803623201,
+          "difference": 1.3789674550845898e-07
+        },
+        {
+          "probability": 0.07661510593297752,
+          "referenceProbability": 0.07661496803623201,
+          "difference": 1.3789674550845898e-07
+        },
+        {
+          "probability": 0.07661510593297752,
+          "referenceProbability": 0.07661496803623201,
+          "difference": 1.3789674550845898e-07
+        },
+        {
+          "probability": 0.929747272139683,
+          "referenceProbability": 0.9297459989622094,
+          "difference": 1.2731774735597057e-06
+        },
+        {
+          "probability": 0.929747272139683,
+          "referenceProbability": 0.9297459989622094,
+          "difference": 1.2731774735597057e-06
+        },
+        {
+          "probability": 0.07661510593297752,
+          "referenceProbability": 0.07661496803623201,
+          "difference": 1.3789674550845898e-07
+        },
+        {
+          "probability": 0.07661510593297752,
+          "referenceProbability": 0.07661496803623201,
+          "difference": 1.3789674550845898e-07
+        },
+        {
+          "probability": 0.07661510593297752,
+          "referenceProbability": 0.07661496803623201,
+          "difference": 1.3789674550845898e-07
+        }
+      ],
+      "conflict": "policy_changed",
+      "guardedForecasts": 12,
+      "changedOutcomes": 10,
+      "newInstruments": [
+        "capacity"
+      ],
+      "newEvidence": [
+        {
+          "kind": "observe",
+          "point": [
+            "north",
+            "amber",
+            5
+          ],
+          "outcome": 0,
+          "attempt": "d16079a54726892d10ab21ac41a23cfd0fac81881183605972c70b2b6f6434be"
+        },
+        {
+          "kind": "observe",
+          "point": [
+            "north",
+            "slate",
+            5
+          ],
+          "outcome": 1,
+          "attempt": "186b81cb64b237625be8b60e386c73c767364c52be27e81a8ce6a596442b582b"
+        },
+        {
+          "kind": "observe",
+          "point": [
+            "south",
+            "amber",
+            5
+          ],
+          "outcome": 0,
+          "attempt": "f737019c6a89ddb6ef82a09ef8d5e61ba4e1a7e71d57b340f2ec03aaa9a5ed93"
+        },
+        {
+          "kind": "observe",
+          "point": [
+            "south",
+            "slate",
+            5
+          ],
+          "outcome": 0,
+          "attempt": "7444a940967a9f05354c377488dc8edd48e2daf7e91d0a89fdd125854543d4e3"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "slate",
+            1
+          ],
+          "outcome": 0,
+          "attempt": "fe7e745e68ba260541294c46b6e0ea5d2087d6160d0c290cde06f68f73c107c7"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "slate",
+            3
+          ],
+          "outcome": 0,
+          "attempt": "86fc7c758b76e15e96ec5e7cee7e4b5bad95b2e28ca77a833c9f3e482a0ab397"
+        }
+      ],
+      "newProbeCount": 2,
+      "after": [
+        {
+          "site": "north",
+          "lane": "amber",
+          "copies": 6,
+          "before": 1,
+          "after": 0,
+          "probability": 0.07661510593297752
+        },
+        {
+          "site": "north",
+          "lane": "amber",
+          "copies": 9,
+          "before": 1,
+          "after": 0,
+          "probability": 0.07661510593297752
+        },
+        {
+          "site": "north",
+          "lane": "amber",
+          "copies": 11,
+          "before": 1,
+          "after": 0,
+          "probability": 0.07661510593297752
+        },
+        {
+          "site": "north",
+          "lane": "slate",
+          "copies": 6,
+          "before": 0,
+          "after": 1,
+          "probability": 0.929747272139683
+        },
+        {
+          "site": "north",
+          "lane": "slate",
+          "copies": 9,
+          "before": 0,
+          "after": 1,
+          "probability": 0.929747272139683
+        },
+        {
+          "site": "north",
+          "lane": "slate",
+          "copies": 11,
+          "before": 0,
+          "after": 1,
+          "probability": 0.929747272139683
+        },
+        {
+          "site": "south",
+          "lane": "amber",
+          "copies": 6,
+          "before": 0,
+          "after": 0,
+          "probability": 0.07661510593297752
+        },
+        {
+          "site": "south",
+          "lane": "amber",
+          "copies": 9,
+          "before": 1,
+          "after": 0,
+          "probability": 0.07661510593297752
+        },
+        {
+          "site": "south",
+          "lane": "amber",
+          "copies": 11,
+          "before": 1,
+          "after": 0,
+          "probability": 0.07661510593297752
+        },
+        {
+          "site": "south",
+          "lane": "slate",
+          "copies": 6,
+          "before": 0,
+          "after": 0,
+          "probability": 0.07661510593297752
+        },
+        {
+          "site": "south",
+          "lane": "slate",
+          "copies": 9,
+          "before": 0,
+          "after": 1,
+          "probability": 0.929747272139683
+        },
+        {
+          "site": "south",
+          "lane": "slate",
+          "copies": 11,
+          "before": 0,
+          "after": 1,
+          "probability": 0.929747272139683
+        }
+      ]
+    },
+    "mcp": {
+      "oldVersion": "policy-1",
+      "newVersion": "policy-2",
+      "oldForecasts": [
+        {
+          "probability": 0.07661510593297752,
+          "referenceProbability": 0.07661496803623201,
+          "difference": 1.3789674550845898e-07
+        },
+        {
+          "probability": 0.07661510593297752,
+          "referenceProbability": 0.07661496803623201,
+          "difference": 1.3789674550845898e-07
+        },
+        {
+          "probability": 0.07661510593297752,
+          "referenceProbability": 0.07661496803623201,
+          "difference": 1.3789674550845898e-07
+        },
+        {
+          "probability": 0.929747272139683,
+          "referenceProbability": 0.9297459989622094,
+          "difference": 1.2731774735597057e-06
+        },
+        {
+          "probability": 0.929747272139683,
+          "referenceProbability": 0.9297459989622094,
+          "difference": 1.2731774735597057e-06
+        },
+        {
+          "probability": 0.929747272139683,
+          "referenceProbability": 0.9297459989622094,
+          "difference": 1.2731774735597057e-06
+        },
+        {
+          "probability": 0.07661510593297752,
+          "referenceProbability": 0.07661496803623201,
+          "difference": 1.3789674550845898e-07
+        },
+        {
+          "probability": 0.07661510593297752,
+          "referenceProbability": 0.07661496803623201,
+          "difference": 1.3789674550845898e-07
+        },
+        {
+          "probability": 0.07661510593297752,
+          "referenceProbability": 0.07661496803623201,
+          "difference": 1.3789674550845898e-07
+        },
+        {
+          "probability": 0.07661510593297752,
+          "referenceProbability": 0.07661496803623201,
+          "difference": 1.3789674550845898e-07
+        },
+        {
+          "probability": 0.929747272139683,
+          "referenceProbability": 0.9297459989622094,
+          "difference": 1.2731774735597057e-06
+        },
+        {
+          "probability": 0.929747272139683,
+          "referenceProbability": 0.9297459989622094,
+          "difference": 1.2731774735597057e-06
+        }
+      ],
+      "conflict": "policy_changed",
+      "guardedForecasts": 12,
+      "changedOutcomes": 10,
+      "newInstruments": [
+        "capacity"
+      ],
+      "newEvidence": [
+        {
+          "kind": "observe",
+          "point": [
+            "north",
+            "amber",
+            5
+          ],
+          "outcome": 1,
+          "attempt": "d83d2a91c95d1ae76ad0ce2ac0580b7be60390aa7b440f333e6b2e56e4128183"
+        },
+        {
+          "kind": "observe",
+          "point": [
+            "north",
+            "slate",
+            5
+          ],
+          "outcome": 0,
+          "attempt": "c63f1386820c98b72fdea1311719e7ae918141f8ba95f1d4b8296a0bd3fb3a4e"
+        },
+        {
+          "kind": "observe",
+          "point": [
+            "south",
+            "amber",
+            5
+          ],
+          "outcome": 0,
+          "attempt": "c7785b2e89c59f2690174481d290f207c9f5548f90790974e22ac2eceff5c0ee"
+        },
+        {
+          "kind": "observe",
+          "point": [
+            "south",
+            "slate",
+            5
+          ],
+          "outcome": 0,
+          "attempt": "b2658fe159f61cfb22be94b494ab5187c67e9b23dbf85a5c83a17f2bc1c6c182"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "amber",
+            1
+          ],
+          "outcome": 0,
+          "attempt": "ed08103c88274b9ed13965e3cfad7cec8831fcac59dae6061f63b1dd34d123fc"
+        },
+        {
+          "kind": "probe",
+          "point": [
+            "north",
+            "amber",
+            4
+          ],
+          "outcome": 1,
+          "attempt": "c867559f15b13935ceb932e7d7e853e277710cd154831d8f4ddff08122b411fc"
+        }
+      ],
+      "newProbeCount": 2,
+      "after": [
+        {
+          "site": "north",
+          "lane": "amber",
+          "copies": 6,
+          "before": 0,
+          "after": 1,
+          "probability": 0.929747272139683
+        },
+        {
+          "site": "north",
+          "lane": "amber",
+          "copies": 9,
+          "before": 0,
+          "after": 1,
+          "probability": 0.929747272139683
+        },
+        {
+          "site": "north",
+          "lane": "amber",
+          "copies": 11,
+          "before": 0,
+          "after": 1,
+          "probability": 0.929747272139683
+        },
+        {
+          "site": "north",
+          "lane": "slate",
+          "copies": 6,
+          "before": 1,
+          "after": 0,
+          "probability": 0.07661510593297752
+        },
+        {
+          "site": "north",
+          "lane": "slate",
+          "copies": 9,
+          "before": 1,
+          "after": 0,
+          "probability": 0.07661510593297752
+        },
+        {
+          "site": "north",
+          "lane": "slate",
+          "copies": 11,
+          "before": 1,
+          "after": 0,
+          "probability": 0.07661510593297752
+        },
+        {
+          "site": "south",
+          "lane": "amber",
+          "copies": 6,
+          "before": 0,
+          "after": 0,
+          "probability": 0.07661510593297752
+        },
+        {
+          "site": "south",
+          "lane": "amber",
+          "copies": 9,
+          "before": 0,
+          "after": 1,
+          "probability": 0.929747272139683
+        },
+        {
+          "site": "south",
+          "lane": "amber",
+          "copies": 11,
+          "before": 0,
+          "after": 1,
+          "probability": 0.929747272139683
+        },
+        {
+          "site": "south",
+          "lane": "slate",
+          "copies": 6,
+          "before": 0,
+          "after": 0,
+          "probability": 0.07661510593297752
+        },
+        {
+          "site": "south",
+          "lane": "slate",
+          "copies": 9,
+          "before": 1,
+          "after": 0,
+          "probability": 0.07661510593297752
+        },
+        {
+          "site": "south",
+          "lane": "slate",
+          "copies": 11,
+          "before": 1,
+          "after": 0,
+          "probability": 0.07661510593297752
+        }
+      ]
+    }
+  },
+  "approvedCustomerCases": 0
+}
