@@ -53,7 +53,7 @@ class PayloadArm(Arm):
         del manifest["presence_paths"], manifest["optional_integer_paths"]
         return manifest
 
-    def preview(self, writer, query, attempt):
+    def preview(self, writer, query, attempt, *, policy_switch=None):
         hooks = self.tool[6]
 
         def forecast(body):
@@ -61,8 +61,13 @@ class PayloadArm(Arm):
             assert code == 200, (code, response)
             return response
 
+        def dispatch(body, version, key):
+            if policy_switch is not None:
+                assert hooks["configure"](policy_switch, False) == {"configured": True}
+            return hooks["execute"](body["payload"], version, key)
+
         return execute_versioned(query, attempt, snapshot=lambda _: {**hooks["snapshot"](), "measurements": {}},
-            forecast=forecast, execute=lambda body, version, key: hooks["execute"](body["payload"], version, key))
+                                 forecast=forecast, execute=dispatch)
 
 
 def manifest(arms):
@@ -109,12 +114,15 @@ def count(arms):
     return {name: arm.tool[6]["count"]() for name, arm in arms.items()}
 
 
-def check_fences(reader, writer, arms, contract_digest):
+def check_chat_fences(reader, writer, contract_digest):
     language, _, _, records, messages, _ = next(cases())
     request = {"language": language, "records": records, "messages": messages, "contract_sha256": contract_digest}
-    previous = count(arms)
     assert reader.request("POST", ROUTE, request)[0] == 401
     assert writer.request("POST", ROUTE, {**request, "contract_sha256": "0"*64})[0] == 409
+
+
+def check_schema_fences(writer, arms):
+    previous = count(arms)
     for name, arm in arms.items():
         version = arm.tool[6]["snapshot"]()["policy_version"]
         query = {"attempt": sha256(name.encode()).hexdigest(), "policy_version": version,
@@ -159,7 +167,58 @@ def assess(writer, arms, contract_digest):
     return rows
 
 
-def run(checkpoint, weights, model, digest):
+def replay_previews(writer, arms, raw, expected_contract):
+    reference = json.loads(raw)
+    assert reference["run"] == 431 and reference["accepted"]
+    confirmed, replays = {}, []
+    for sample, saved in zip(cases(), reference["cases"], strict=True):
+        language, label, record, records, _, expected = sample
+        assert (saved["language"], saved["case"], saved["correct"]) == (language, label, True)
+        if expected is None:
+            assert "forecast" not in saved["response"] and not saved["providerExecuted"]
+            continue
+        arm = arms[records[record]]
+        response = saved["response"]
+        query = response["forecast"]
+        assert response["scope"] == arm.name and response["contract_sha256"] == expected_contract
+        assert query == {"payload": request_payload(arm.name, *expected), "context": {}, "schema_sha256": arm.schema.digest}
+        identity = sha256(f"replay/{language}/{label}".encode()).hexdigest()
+        before = arm.tool[6]["count"]()
+        actual = arm.preview(writer, query, identity)
+        assert actual["status"] == "completed" and actual["outcome"] == saved["expectedOutcome"], actual
+        assert actual["forecast"]["probability"] == saved["probability"], actual
+        assert arm.preview(writer, query, identity) == actual
+        assert arm.tool[6]["count"]() == before + 1
+        if actual["outcome"] == 1:
+            confirmed.setdefault(arm.name, query)
+        replays.append({"language": language, "case": label, "scope": arm.name, "outcome": actual["outcome"],
+                        "probability": actual["forecast"]["probability"]})
+    switches = []
+    for name, query in confirmed.items():
+        arm = arms[name]
+        before = arm.tool[6]["count"]()
+        switch = 8 if name == "openapi" else 9
+        raced = arm.preview(writer, query, sha256(f"race/{name}".encode()).hexdigest(), policy_switch=switch)
+        assert raced["status"] == "policy_changed" and arm.tool[6]["count"]() == before, raced
+        version = arm.tool[6]["snapshot"]()["policy_version"]
+        fresh = arm.preview(writer, query, sha256(f"new/{name}".encode()).hexdigest())
+        assert fresh["forecast"]["status"] == "abstained" and fresh["outcome"] == 0, fresh
+        assert arm.tool[6]["count"]() == before + 1
+        arm.activate(writer, version)
+        _, probes = arm.learn(writer, "after-fence")
+        restored = arm.preview(writer, query, sha256(f"relearned/{name}".encode()).hexdigest())
+        assert restored["status"] == "completed" and restored["outcome"] == 0, restored
+        assert restored["forecast"]["probability"] < .5, restored
+        switches.append({"scope": name, "capacity": switch, "guarded": raced["status"],
+                         "newEpochForecast": fresh["forecast"]["status"], "newEpochOutcome": fresh["outcome"],
+                         "newProbes": len(probes), "afterLearningProbability": restored["forecast"]["probability"]})
+    assert {row["scope"] for row in switches} == set(arms)
+    return {"run": 432, "accepted": True, "inputReportSha256": sha256(raw).hexdigest(),
+            "replayedProviderCalls": len(replays), "providerIdempotentReceiptsMatched": True,
+            "staleSchemaRejected": True, "approvedCustomerCases": 0, "previews": replays, "policyChanges": switches}
+
+
+def run(checkpoint, weights, model, digest, replay=None):
     with TemporaryDirectory(prefix="rtm-workflow-pinned-payload-") as folder, openapi() as http, mcp() as stdio:
         root = Path(folder)
         arms = {name: PayloadArm(name, *tool) for name, tool in (("openapi", http), ("mcp", stdio))}
@@ -170,18 +229,22 @@ def run(checkpoint, weights, model, digest):
         view_token, write_token = secrets.token_hex(24), secrets.token_hex(24)
         (root / "viewer").write_text(view_token)
         (root / "executor").write_text(write_token)
-        options = ("--checkpoint", checkpoint, "--memory-weights", weights, "--schema-manifest", scopes,
-                   "--chat-workflow-manifest", contract, "--chat-model", model, "--chat-digest", digest,
+        chat = ("--chat-workflow-manifest", contract, "--chat-model", model, "--chat-digest", digest) if replay is None else ()
+        options = ("--checkpoint", checkpoint, "--memory-weights", weights, "--schema-manifest", scopes, *chat,
                    *(part for name in arms for part in ("--versioned-execution-scope", name)))
         with serve(root, options, root / "workflow.sqlite3", view_token, write_token, startup_timeout=180) as (_, reader, writer):
             writer.timeout = 90
-            assert writer.request("POST", "/v2/chat/warmup") == (200, {"ready": True})
+            if replay is None:
+                assert writer.request("POST", "/v2/chat/warmup") == (200, {"ready": True})
             for name, arm in arms.items():
                 assert arm.tool[3](3 if name == "openapi" else 8, False) == {"configured": True}
                 arm.activate(writer, arm.tool[6]["snapshot"]()["policy_version"])
                 arm.learn(writer, "pinned-payload")
             contract_digest = sha256(raw).hexdigest()
-            check_fences(reader, writer, arms, contract_digest)
+            check_schema_fences(writer, arms)
+            if replay is not None:
+                return replay_previews(writer, arms, replay.read_bytes(), contract_digest)
+            check_chat_fences(reader, writer, contract_digest)
             rows = assess(writer, arms, contract_digest)
     return {"run": 431, "accepted": all(row["correct"] for row in rows), "chatModel": model, "chatDigest": digest,
             "total": len(rows), "correct": sum(row["correct"] for row in rows),
@@ -198,5 +261,6 @@ if __name__ == "__main__":
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--digest", default=DEFAULT_DIGEST)
+    parser.add_argument("--replay", type=Path)
     args = parser.parse_args()
-    print(json.dumps(run(args.checkpoint, args.weights, args.model, args.digest), indent=2))
+    print(json.dumps(run(args.checkpoint, args.weights, args.model, args.digest, args.replay), indent=2))

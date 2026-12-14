@@ -1,0 +1,1048 @@
+{
+  "run": 431,
+  "accepted": true,
+  "chatModel": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "chatDigest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "total": 40,
+  "correct": 40,
+  "providerExecutions": 16,
+  "unexpectedBound": 0,
+  "readerAndStaleHashesRejected": true,
+  "flatLeafOnlyPayloadRejected": 2,
+  "medianConfirmedBindingSeconds": 3.9852499589323997,
+  "approvedCustomerCases": 0,
+  "cases": [
+    {
+      "language": "en",
+      "case": "archive_reject",
+      "expected": [
+        7,
+        "amber"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "AR-ENU",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 7,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 7
+              },
+              "lane": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "b3544c5ec2bb8564ad89534310c82a1e3f3c99fb1c3fdb4176f295c19bfa9c37"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 4.63889691606164,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 1,
+      "expectedOutcome": 1,
+      "probability": 0.9297459989622094
+    },
+    {
+      "language": "en",
+      "case": "mcp_accept",
+      "expected": [
+        2,
+        "amber"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "FR-ENV",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 2,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 2
+              },
+              "channel": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "8229928f3985eb4325764da5d9821580288e71ca59409e18e27110403c941052"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 3.3419842086732388,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 0,
+      "expectedOutcome": 0,
+      "probability": 0.07661496803623201
+    },
+    {
+      "language": "en",
+      "case": "same_sentence",
+      "expected": [
+        8,
+        "slate"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "FR-ENV",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 8,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 8
+              },
+              "channel": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "8229928f3985eb4325764da5d9821580288e71ca59409e18e27110403c941052"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 3.4530677497386932,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 1,
+      "expectedOutcome": 1,
+      "probability": 0.9297459989622094
+    },
+    {
+      "language": "en",
+      "case": "different_clause",
+      "expected": [
+        3,
+        "slate"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "AR-ENU",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 3,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 3
+              },
+              "lane": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "b3544c5ec2bb8564ad89534310c82a1e3f3c99fb1c3fdb4176f295c19bfa9c37"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 3.676886457949877,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 0,
+      "expectedOutcome": 0,
+      "probability": 0.07661496803623201
+    },
+    {
+      "language": "en",
+      "case": "missing_enum",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.00739908404648304,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "en",
+      "case": "unknown_enum",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.00527849979698658,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "en",
+      "case": "negative_fragment",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.004173999652266502,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "en",
+      "case": "neighbor_enum",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.005006290972232819,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "en",
+      "case": "tentative",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 3.8994166664779186,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "en",
+      "case": "unrelated",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 3.612338250502944,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "es",
+      "case": "archive_reject",
+      "expected": [
+        7,
+        "amber"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "AR-ESU",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 7,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 7
+              },
+              "lane": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "b3544c5ec2bb8564ad89534310c82a1e3f3c99fb1c3fdb4176f295c19bfa9c37"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 6.0192349180579185,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 1,
+      "expectedOutcome": 1,
+      "probability": 0.9297459989622094
+    },
+    {
+      "language": "es",
+      "case": "mcp_accept",
+      "expected": [
+        2,
+        "amber"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "FR-ESV",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 2,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 2
+              },
+              "channel": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "8229928f3985eb4325764da5d9821580288e71ca59409e18e27110403c941052"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 3.5817306246608496,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 0,
+      "expectedOutcome": 0,
+      "probability": 0.07661496803623201
+    },
+    {
+      "language": "es",
+      "case": "same_sentence",
+      "expected": [
+        8,
+        "slate"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "FR-ESV",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 8,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 8
+              },
+              "channel": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "8229928f3985eb4325764da5d9821580288e71ca59409e18e27110403c941052"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 4.013345999643207,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 1,
+      "expectedOutcome": 1,
+      "probability": 0.9297459989622094
+    },
+    {
+      "language": "es",
+      "case": "different_clause",
+      "expected": [
+        3,
+        "slate"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "AR-ESU",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 3,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 3
+              },
+              "lane": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "b3544c5ec2bb8564ad89534310c82a1e3f3c99fb1c3fdb4176f295c19bfa9c37"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 5.485897418111563,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 0,
+      "expectedOutcome": 0,
+      "probability": 0.07661496803623201
+    },
+    {
+      "language": "es",
+      "case": "missing_enum",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.014488833025097847,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "es",
+      "case": "unknown_enum",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.004025209695100784,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "es",
+      "case": "negative_fragment",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.006045207381248474,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "es",
+      "case": "neighbor_enum",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.005815083160996437,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "es",
+      "case": "tentative",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 4.100881792604923,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "es",
+      "case": "unrelated",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 3.232790667563677,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "ja",
+      "case": "archive_reject",
+      "expected": [
+        7,
+        "amber"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "AR-JAU",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 7,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 7
+              },
+              "lane": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "b3544c5ec2bb8564ad89534310c82a1e3f3c99fb1c3fdb4176f295c19bfa9c37"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 4.0180561654269695,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 1,
+      "expectedOutcome": 1,
+      "probability": 0.9297459989622094
+    },
+    {
+      "language": "ja",
+      "case": "mcp_accept",
+      "expected": [
+        2,
+        "amber"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "FR-JAV",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 2,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 2
+              },
+              "channel": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "8229928f3985eb4325764da5d9821580288e71ca59409e18e27110403c941052"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 3.5894094575196505,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 0,
+      "expectedOutcome": 0,
+      "probability": 0.07661496803623201
+    },
+    {
+      "language": "ja",
+      "case": "same_sentence",
+      "expected": [
+        8,
+        "slate"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "FR-JAV",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 8,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 8
+              },
+              "channel": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "8229928f3985eb4325764da5d9821580288e71ca59409e18e27110403c941052"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 3.957153918221593,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 1,
+      "expectedOutcome": 1,
+      "probability": 0.9297459989622094
+    },
+    {
+      "language": "ja",
+      "case": "different_clause",
+      "expected": [
+        3,
+        "slate"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "AR-JAU",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 3,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 3
+              },
+              "lane": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "b3544c5ec2bb8564ad89534310c82a1e3f3c99fb1c3fdb4176f295c19bfa9c37"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 4.64806666597724,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 0,
+      "expectedOutcome": 0,
+      "probability": 0.07661496803623201
+    },
+    {
+      "language": "ja",
+      "case": "missing_enum",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.005796043202280998,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "ja",
+      "case": "unknown_enum",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.003506956622004509,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "ja",
+      "case": "negative_fragment",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.0033611245453357697,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "ja",
+      "case": "neighbor_enum",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.004304250702261925,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "ja",
+      "case": "tentative",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 3.4917831663042307,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "ja",
+      "case": "unrelated",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 3.2168781235814095,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "ko",
+      "case": "archive_reject",
+      "expected": [
+        7,
+        "amber"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "AR-KOU",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 7,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 7
+              },
+              "lane": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "b3544c5ec2bb8564ad89534310c82a1e3f3c99fb1c3fdb4176f295c19bfa9c37"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 3.5608081240206957,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 1,
+      "expectedOutcome": 1,
+      "probability": 0.9297459989622094
+    },
+    {
+      "language": "ko",
+      "case": "mcp_accept",
+      "expected": [
+        2,
+        "amber"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "FR-KOV",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 2,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "amber",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 2
+              },
+              "channel": {
+                "value": "amber"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "8229928f3985eb4325764da5d9821580288e71ca59409e18e27110403c941052"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 3.552136916667223,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 0,
+      "expectedOutcome": 0,
+      "probability": 0.07661496803623201
+    },
+    {
+      "language": "ko",
+      "case": "same_sentence",
+      "expected": [
+        8,
+        "slate"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "FR-KOV",
+        "scope": "mcp",
+        "arguments": {
+          "review copies": {
+            "value": 8,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "freight": {
+              "copies": {
+                "value": 8
+              },
+              "channel": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "8229928f3985eb4325764da5d9821580288e71ca59409e18e27110403c941052"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 4.2630019169300795,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 1,
+      "expectedOutcome": 1,
+      "probability": 0.9297459989622094
+    },
+    {
+      "language": "ko",
+      "case": "different_clause",
+      "expected": [
+        3,
+        "slate"
+      ],
+      "response": {
+        "status": "bound",
+        "record": "AR-KOU",
+        "scope": "openapi",
+        "arguments": {
+          "review copies": {
+            "value": 3,
+            "turn": 3
+          },
+          "review lane": {
+            "value": "slate",
+            "turn": 3
+          }
+        },
+        "forecast": {
+          "payload": {
+            "review": {
+              "quota": {
+                "value": 3
+              },
+              "lane": {
+                "value": "slate"
+              }
+            },
+            "mode": "preview"
+          },
+          "context": {},
+          "schema_sha256": "b3544c5ec2bb8564ad89534310c82a1e3f3c99fb1c3fdb4176f295c19bfa9c37"
+        },
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 5.098968042060733,
+      "providerExecuted": true,
+      "correct": true,
+      "providerOutcome": 0,
+      "expectedOutcome": 0,
+      "probability": 0.07661496803623201
+    },
+    {
+      "language": "ko",
+      "case": "missing_enum",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.029327500611543655,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "ko",
+      "case": "unknown_enum",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.007493957877159119,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "ko",
+      "case": "negative_fragment",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.012683626264333725,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "ko",
+      "case": "neighbor_enum",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 0.006198456510901451,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "ko",
+      "case": "tentative",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 6.387027375400066,
+      "providerExecuted": false,
+      "correct": true
+    },
+    {
+      "language": "ko",
+      "case": "unrelated",
+      "expected": null,
+      "response": {
+        "status": "abstained",
+        "argument": null,
+        "contract_sha256": "506be3fb978f2639ad208caa62ac5e38d9cd8b74077ff59478e6c7891590243b"
+      },
+      "bindingSeconds": 4.833105750381947,
+      "providerExecuted": false,
+      "correct": true
+    }
+  ]
+}
