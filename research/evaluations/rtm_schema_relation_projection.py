@@ -16,8 +16,8 @@ from statistics import mean
 from subprocess import run
 import sys
 from tempfile import TemporaryDirectory, TemporaryFile
-from threading import Thread
-from time import monotonic
+from threading import Barrier, Thread
+from time import monotonic, sleep
 
 from anyio.from_thread import start_blocking_portal
 from mcp import Client as MCPClient, StdioServerParameters
@@ -28,6 +28,7 @@ from werkzeug.serving import make_server
 from werkzeug.wrappers import Request, Response
 
 from rtm_model.tool_schema import ToolSchema
+from rtm_service.ledger import Ledger
 from rtm_schema_release import API, append, event, serve
 from test_rtm_service import Client
 from tool_transports import QuietHandler
@@ -249,7 +250,70 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True, h
     return result, {i: (bodies[i], row) for i, row in expected.items()}
 
 
-def release(checkpoint, weights, *, hypothesis=False, parallel=False):
+def sustained(client, database, cases, tools, forecasts, candidate, duration):
+    focus = "openapi"
+    receipts = Ledger(database).history(focus, 0, 100)
+    intervention = next(row["event"] for row in reversed(receipts) if row["event"]["type"] == "probe")
+    known = forecasts[focus]
+    revision = next(iter(known.values()))[1]["revision"]
+    transport, _, _ = cases[focus]
+    tool = tools[focus]
+    actual = tool[1](transport["points"][intervention["point"]]["payload"])
+    assert actual == intervention["rejected"]
+    probes = {name: list(values.items())[:4] for name, values in forecasts.items() if values}
+    expected = {(name, reply["revision"], index): reply
+                for name, requests in probes.items() for index, (_, reply) in requests}
+    requests = [(name, index, query) for name, rows in probes.items() for index, (query, _) in rows]
+    barrier = Barrier(5, timeout=30)
+    ends = monotonic() + duration
+
+    def reader(offset):
+        checks = []
+        barrier.wait()
+        while monotonic() < ends:
+            name, index, query = requests[(offset + len(checks)) % len(requests)]
+            started = monotonic()
+            status, result = client.request("POST", f"{API}/{name}/{candidate}", query)
+            assert status == 200, (status, result)
+            checks.append((name, index, result, (monotonic() - started) * 1000))
+        return checks
+
+    def amend(rev, cycle, rejected):
+        receipt = event(tools[focus][0], f"soak-{cycle}", rev, "correct", source="reviewer",
+                        target=intervention["event_id"], rejected=rejected)
+        new = append(client, focus, receipt)["revision"]
+        for index, (query, _) in probes[focus]:
+            status, response = client.request("POST", f"{API}/{focus}/{candidate}", query)
+            assert status == 200 and response["revision"] == new
+            expected[(focus, new, index)] = response
+        return new
+
+    cycle = 0
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        running = [pool.submit(reader, i) for i in range(4)]
+        barrier.wait()
+        while monotonic() < ends - 2:
+            revision = amend(revision, cycle, (1 - actual) if cycle % 2 == 0 else actual)
+            cycle += 1
+            sleep(min(4, max(0, ends - monotonic())))
+        if cycle % 2:
+            revision = amend(revision, cycle, actual)
+            cycle += 1
+        readings = [row for worker in running for row in worker.result(timeout=20)]
+    assert cycle > 1 and readings
+    for name, index, result, _ in readings:
+        assert result == expected[(name, result["revision"], index)]
+    forecasts[focus] = {index: (query, {**reply, "revision": revision}) for index, (query, reply) in known.items()}
+    by_scope = {}
+    for name in probes:
+        values = sorted(latency for scope, _, _, latency in readings if scope == name)
+        by_scope[name] = {"requests": len(values), "p95Ms": values[ceil(.95 * len(values)) - 1],
+                          "p99Ms": values[ceil(.99 * len(values)) - 1]}
+    assert all(scope["p95Ms"] <= 50 for scope in by_scope.values()), by_scope
+    return {"seconds": duration, "scopes": by_scope, "corrections": cycle, "mismatches": 0, "finalRevision": revision}
+
+
+def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0):
     with TemporaryDirectory(prefix="rtm-relation-341-") as tmp:
         root = Path(tmp)
         policy = root / "policy.sqlite3"
@@ -300,6 +364,10 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False):
                                                             independent=name != "same-source", hypothesis=hypothesis)
                 inspect(write, forecasts)
                 traffic = concurrent_reads(write, forecasts) if parallel else None
+                if soak:
+                    traffic = sustained(write, database, cases, tools, forecasts, candidate, soak)
+                    results["openapi"]["revision"] = traffic["finalRevision"]
+                    inspect(write, forecasts)
                 command = [sys.executable, "-m", "rtm_service", "backup", "--db", str(database), "--output", str(backup)]
                 run(command, check=True, capture_output=True, timeout=30)
                 process.kill()
@@ -311,7 +379,7 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False):
                 command = [sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(source)]
                 audits[label] = json.loads(run(command, check=True, capture_output=True, timeout=60).stdout)
                 assert audits[label] == {name: result["revision"] for name, result in results.items()}
-        return {"run": 350 if parallel else 349 if hypothesis else 341, "scopes": results, "audit": audits,
+        return {"run": 351 if soak else 350 if parallel else 349 if hypothesis else 341, "scopes": results, "audit": audits,
                 "killRecoveryExact": True, "backupRecoveryExact": True,
                 "traffic": traffic, "seconds": monotonic() - started, "approvedCustomerCases": 0}
 
@@ -325,6 +393,8 @@ if __name__ == "__main__":
         parser.add_argument("--weights", type=Path, required=True)
         parser.add_argument("--hypothesis", action="store_true")
         parser.add_argument("--parallel", action="store_true")
+        parser.add_argument("--soak", default=0, type=int)
         args = parser.parse_args()
-        print(json.dumps(release(args.checkpoint, args.weights, hypothesis=args.hypothesis, parallel=args.parallel),
+        print(json.dumps(release(args.checkpoint, args.weights, hypothesis=args.hypothesis, parallel=args.parallel,
+                                 soak=args.soak),
                          indent=2))
