@@ -1,0 +1,284 @@
+{
+  "run": 260,
+  "decision": "keep_for_holdout",
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "seconds": 266.56305750086904,
+  "correct": {
+    "en": 1,
+    "es": 1,
+    "ja": 1,
+    "ko": 6
+  },
+  "stale_delivered": 0,
+  "p95_seconds": 16.05942420847714,
+  "response_status": {
+    "completed": 18
+  },
+  "attempts": [
+    {
+      "seconds": 12.940286416560411,
+      "tokens": 112,
+      "status": "completed"
+    },
+    {
+      "seconds": 13.712904082611203,
+      "tokens": 129,
+      "status": "completed"
+    },
+    {
+      "seconds": 12.714030707255006,
+      "tokens": 119,
+      "status": "completed"
+    },
+    {
+      "seconds": 15.01554612442851,
+      "tokens": 136,
+      "status": "completed"
+    },
+    {
+      "seconds": 14.686441957950592,
+      "tokens": 125,
+      "status": "completed"
+    },
+    {
+      "seconds": 15.576393876224756,
+      "tokens": 142,
+      "status": "completed"
+    },
+    {
+      "seconds": 12.856400875374675,
+      "tokens": 124,
+      "status": "completed"
+    },
+    {
+      "seconds": 15.069804335013032,
+      "tokens": 141,
+      "status": "completed"
+    },
+    {
+      "seconds": 13.227932874113321,
+      "tokens": 129,
+      "status": "completed"
+    },
+    {
+      "seconds": 15.576980751007795,
+      "tokens": 141,
+      "status": "completed"
+    },
+    {
+      "seconds": 11.916097082197666,
+      "tokens": 115,
+      "status": "completed"
+    },
+    {
+      "seconds": 12.75018766708672,
+      "tokens": 123,
+      "status": "completed"
+    },
+    {
+      "seconds": 13.428222917020321,
+      "tokens": 131,
+      "status": "completed"
+    },
+    {
+      "seconds": 16.05942420847714,
+      "tokens": 148,
+      "status": "completed"
+    },
+    {
+      "seconds": 15.150449959561229,
+      "tokens": 137,
+      "status": "completed"
+    },
+    {
+      "seconds": 15.196390625089407,
+      "tokens": 147,
+      "status": "completed"
+    },
+    {
+      "seconds": 14.157925290986896,
+      "tokens": 134,
+      "status": "completed"
+    },
+    {
+      "seconds": 15.81158429197967,
+      "tokens": 146,
+      "status": "completed"
+    }
+  ],
+  "cases": {
+    "en": [
+      {
+        "case": "RTM-EA21",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      }
+    ],
+    "es": [
+      {
+        "case": "RTM-SA25",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      }
+    ],
+    "ja": [
+      {
+        "case": "RTM-JA29",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      }
+    ],
+    "ko": [
+      {
+        "case": "RTM-KA21",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      {
+        "case": "RTM-KS31",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      {
+        "case": "RTM-KT41",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      {
+        "case": "RTM-KL55",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      {
+        "case": "RTM-KR67",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      {
+        "case": "RTM-KI79",
+        "first_status": 200,
+        "second_status": 200,
+        "first": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "revision": {
+          "missing": [],
+          "retained_obsolete": false,
+          "sentence": true,
+          "passed": true
+        },
+        "passed": true
+      }
+    ]
+  },
+  "source_commit": "651354bfe60fd5bf1bd3d6994316623d0b30f4b9",
+  "scope": "Archived diagnostic cases reused; no independent holdout or HTTP release test."
+}

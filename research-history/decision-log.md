@@ -129,3 +129,5 @@ Pilot 009/010의 Node 22 CI를 각각 21/22 verification steps success로 확인
 | D-064 | 선택형 대화 경로는 고정한 로컬 Gemma에서 일반 텍스트를 생성한다. 승인 예측을 명시한 요청에는 읽기 전용 RTM 확률과 리비전을 전달한다. 대화 모델 준비와 장애는 스키마 예측에서 독립적으로 처리한다. | [초기 검증 255](../research/results/rtm-autoresearch-255.json) · [공개 QA·실제 도구·장애 격리 256](../research/results/rtm-autoresearch-256.json) |
 | D-065 | 운영 예측과 뒤늦게 관측한 결과는 같은 수집의 독립 기록으로 받고 로컬에서 가명화해 결합한다. 보류·오류·미확인 결과를 평가 표본에 유지한다. | [현장 결합 계약 시험 259](../research/results/rtm-autoresearch-259.json) |
 | D-066 | 일반 대화의 사실 보존 지시 후보는 연구 기록에 남긴다. 새 표본에서 한국어 정정 기준을 채우지 못해 256의 제품 설정을 유지한다. | [기준 대화 257](../research/results/rtm-autoresearch-257.json) · [새 문항 비교 258](../research/results/rtm-autoresearch-258.json) |
+| D-067 | 현재값·폐기값 명시와 문장 검사를 조합한 후보는 기존 오류를 모두 고쳤다. 새 표본과 실제 제품 시험으로 진행한다. | [정정 진단 260](../research/results/rtm-autoresearch-260.json) |
+| D-068 | 시점 변경은 서로 다른 두 입력의 실제 재확인과 최신 관측의 일관성으로 검증한다. 이전 범위의 원장을 보존하고 검증된 후속 범위로 읽는 실행기를 후보로 채택한다. | [시점 변경 261](../research/results/rtm-autoresearch-261.json) · [Qwen 연결 262](../research/results/rtm-autoresearch-262.json) |

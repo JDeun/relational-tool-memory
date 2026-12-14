@@ -73,6 +73,12 @@ application = schema_app({"preview": (schema, memory)}, bearer_token_bytes)
 
 실제 SQLite 도구의 요청 유형 12개에서 초기 관측으로 구분할 수 없던 조건을 개입으로 확인했습니다. 보류 216건 중 163건에서 확률을 반환했고, 보류를 0.5로 채점한 Brier는 길이 전용 대조 0.25에서 0.06576으로 줄었습니다. [범주형 조건 평가 245](../research/results/rtm-autoresearch-245.json)
 
+### 운영 조건이 바뀌는 경우
+
+과거 상태와 충돌하는 출력을 실제로 재확인하고, 서로 다른 두 입력에서 그 충돌이 재현되며 최신 관측이 기존 가설 문법으로 설명될 때 새 상태를 제안하는 실행기를 시험했습니다. 이전 시점의 원장은 유지합니다. 한 번 발생하고 재현되지 않은 이상은 기존 관계를 유지했고, 한 입력에만 지속된 예외에서는 보류했습니다. 첫 불일치를 바로 채택한 대조는 일회성 이상과 단일 입력 예외 12개 모두에서 새 시점을 잘못 제안했습니다. [통제 실험 261](../research/results/rtm-autoresearch-261.json)
+
+인증된 Qwen 서비스에서는 검증된 새 근거를 승인된 후속 스코프에 기록했습니다. 별도로 고른 실제 SQLite 요청 60개를 채점했습니다. 정책이 바뀐 네 환경의 40개 요청에서 Brier는 고정 과거 스코프의 0.13340에서 0.00543으로 낮아졌습니다. 같은 도구를 사용한 나머지 두 환경은 각각 기존 스코프 유지와 보류를 확인했습니다. 후속 스코프의 관측을 정정하고 되돌렸으며 서비스 재기동 뒤 두 시점의 예측·리비전·원장을 정확히 복원했습니다. 반복 확인과 범위 선택은 시험 실행기에서 수행했습니다. [Qwen 서비스 재현 262](../research/results/rtm-autoresearch-262.json)
+
 ## 운영 검증 범위
 
 인증된 로컬 HTTP 요청 320건에 네 읽기 작업자와 정정을 섞었습니다. 리비전 혼입은 0건, 캐시가 찬 요청의 p95는 4.52ms였고 디스크에서 복원한 응답은 같았습니다. 다른 실험에서 준비 중 Qwen 순전파를 한 번 실행해 두 범위에서 계산을 공유했습니다. 서버 준비에 약 4.12초가 걸렸으며, 준비 직후 범위별 첫 응답은 5.52ms와 1.36ms였습니다. [HTTP 운영 모형 221](../research/results/rtm-autoresearch-221.json) · [초기 계산 공유 224](../research/results/rtm-autoresearch-224.json)
@@ -94,5 +100,7 @@ python research/evaluations/rtm_schema_transports.py
 python research/evaluations/rtm_schema_model_load.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_schema_http_load.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_schema_http_warmup.py --checkpoint "$rtm_checkpoint" --weights "$weights"
+python research/evaluations/rtm_temporal_confirmation.py
+python research/evaluations/rtm_temporal_product.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 python research/evaluations/rtm_operations_fresh_replay.py --checkpoint "$rtm_checkpoint" --evidence research/results/rtm-autoresearch-223-evidence.json
 ```
