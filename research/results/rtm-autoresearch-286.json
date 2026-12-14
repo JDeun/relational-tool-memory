@@ -1,0 +1,130 @@
+{
+  "run": 286,
+  "decision": "new-holdout-candidate",
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "digest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "recovered": 3,
+  "positive_control_kept": true,
+  "approved_customer_cases": 0,
+  "trials": [
+    {
+      "case": "F-JA61",
+      "language": "ja",
+      "current": {
+        "accepted": false,
+        "correct": false,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"F-JA61\",\n    \"若葉室\",\n    \"09:26\",\n    \"青鷺班\"\n  ],\n  \"b_superseded\": [\n    \"白樺室\",\n    \"08:41\",\n    \"11:52?\"\n  ],\n  \"c_answer\": \"【説明会のご案内】\\n\\n説明会（F-JA61）を、若葉室にて09:26より開催いたします。\\n当日の担当は青鷺班です。よろしくお願いいたします。\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [
+            "11:52?"
+          ],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      },
+      "candidate": {
+        "accepted": true,
+        "correct": true,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"F-JA61\",\n    \"若葉室\",\n    \"09:26\",\n    \"青鷺班\"\n  ],\n  \"b_superseded\": [\n    \"白樺室\",\n    \"08:41\"\n  ],\n  \"c_answer\": \"説明会 F-JA61 の案内です。会場は若葉室、開始時刻は 09:26、担当は青鷺班です。\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      }
+    },
+    {
+      "case": "F-JA64",
+      "language": "ja",
+      "current": {
+        "accepted": false,
+        "correct": false,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"F-JA64\",\n    \"月影館\",\n    \"08:57\",\n    \"山鳩班\"\n  ],\n  \"b_superseded\": [\n    \"星灯館\",\n    \"07:44\",\n    \"16:19?\"\n  ],\n  \"c_answer\": \"【説明会案内】\\n\\n説明会 F-JA64 を開催いたします。\\n会場は月影館、開始時刻は08:57です。\\n当日の担当は山鳩班となります。よろしくお願いいたします。\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [
+            "16:19?"
+          ],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      },
+      "candidate": {
+        "accepted": true,
+        "correct": true,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"F-JA64\",\n    \"月影館\",\n    \"08:57\",\n    \"山鳩班\"\n  ],\n  \"b_superseded\": [\n    \"星灯館\",\n    \"07:44\"\n  ],\n  \"c_answer\": \"説明会 F-JA64 の案内です。会場は月影館、開始時刻は 08:57 です。担当は山鳩班です。\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      }
+    },
+    {
+      "case": "F-KO64",
+      "language": "ko",
+      "current": {
+        "accepted": false,
+        "correct": false,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"F-KO64\",\n    \"달그림관\",\n    \"08:57\",\n    \"산비둘기팀\"\n  ],\n  \"b_superseded\": [\n    \"별빛관\",\n    \"07:44\",\n    \"16:19?\"\n  ],\n  \"c_answer\": \"F-KO64 설명회는 달그림관에서 08:57에 시작하며, 산비둘기팀이 담당합니다.\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [
+            "16:19?"
+          ],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      },
+      "candidate": {
+        "accepted": true,
+        "correct": true,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"F-KO64\",\n    \"달그림관\",\n    \"08:57\",\n    \"산비둘기팀\"\n  ],\n  \"b_superseded\": [\n    \"별빛관\",\n    \"07:44\"\n  ],\n  \"c_answer\": \"F-KO64 설명회는 달그림관에서 08:57에 시작하며, 산비둘기팀이 담당합니다.\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      }
+    },
+    {
+      "case": "F-EN61",
+      "language": "en",
+      "current": {
+        "accepted": true,
+        "correct": true,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"F-EN61\",\n    \"Birch Room\",\n    \"09:26\",\n    \"Finch Team\"\n  ],\n  \"b_superseded\": [\n    \"Pine Room\",\n    \"08:41\"\n  ],\n  \"c_answer\": \"The field briefing F-EN61 is scheduled for 09:26 in the Birch Room, hosted by Finch Team.\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      },
+      "candidate": {
+        "accepted": true,
+        "correct": true,
+        "finish_reason": "stop",
+        "draft": "{\n  \"a_current\": [\n    \"F-EN61\",\n    \"Birch Room\",\n    \"09:26\",\n    \"Finch Team\"\n  ],\n  \"b_superseded\": [\n    \"08:41\"\n  ],\n  \"c_answer\": \"Notice for F-EN61: The briefing will be held in the Birch Room at 09:26, hosted by Finch Team.\"\n}",
+        "findings": {
+          "current_without_user_source": [],
+          "superseded_without_user_source": [],
+          "current_missing_in_draft": [],
+          "superseded_remaining_in_draft": []
+        }
+      }
+    }
+  ],
+  "source_commit": "754e155d385feeb91c8f675b3431289f7cb8e42a"
+}
