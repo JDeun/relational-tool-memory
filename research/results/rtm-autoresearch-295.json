@@ -1,0 +1,243 @@
+{
+  "run": 295,
+  "decision": "discard",
+  "correct": 5,
+  "cases": 8,
+  "p95_seconds": 13.897715792059898,
+  "verified_contract_controls": true,
+  "approved_customer_cases": 0,
+  "rows": [
+    {
+      "case": "multiple-en",
+      "seconds": 8.848542708903551,
+      "passed": false,
+      "expected": {
+        "MR-EN71": {
+          "room": "Alder Room",
+          "time": "11:54"
+        },
+        "MR-EN82": {
+          "room": "Grove Room",
+          "time": "14:02"
+        }
+      },
+      "verified": null,
+      "draft": "{\"MR-EN71\": {\"room\": \"11:54\", \"time\": \"\"}, \"MR-EN82\": {\"room\": \"Grove Room\", \"time\": \"\"}}",
+      "backend": {
+        "total_duration": 8516336333,
+        "load_duration": 11694667,
+        "prompt_eval_count": 280,
+        "prompt_eval_duration": 3463783000,
+        "eval_count": 47,
+        "eval_duration": 4614181000
+      }
+    },
+    {
+      "case": "multiple-es",
+      "seconds": 12.017447624355555,
+      "passed": true,
+      "expected": {
+        "MR-ES71": {
+          "room": "Sala Abedul",
+          "time": "11:54"
+        },
+        "MR-ES82": {
+          "room": "Sala Trigal",
+          "time": "14:02"
+        }
+      },
+      "verified": {
+        "MR-ES71": {
+          "room": "Sala Abedul",
+          "time": "11:54"
+        },
+        "MR-ES82": {
+          "room": "Sala Trigal",
+          "time": "14:02"
+        }
+      },
+      "draft": "{\n  \"MR-ES71\": {\n    \"room\": \"Sala Abedul\",\n    \"time\": \"11:54\"\n  },\n  \"MR-ES82\": {\n    \"room\": \"Sala Trigal\",\n    \"time\": \"14:02\"\n  }\n}",
+      "backend": {
+        "total_duration": 11898347625,
+        "load_duration": 17716792,
+        "prompt_eval_count": 303,
+        "prompt_eval_duration": 3440212000,
+        "eval_count": 84,
+        "eval_duration": 7932910000
+      }
+    },
+    {
+      "case": "multiple-ja",
+      "seconds": 9.879304792732,
+      "passed": true,
+      "expected": {
+        "MR-JA71": {
+          "room": "青葉室",
+          "time": "11:54"
+        },
+        "MR-JA82": {
+          "room": "梢室",
+          "time": "14:02"
+        }
+      },
+      "verified": {
+        "MR-JA71": {
+          "room": "青葉室",
+          "time": "11:54"
+        },
+        "MR-JA82": {
+          "room": "梢室",
+          "time": "14:02"
+        }
+      },
+      "draft": "{\"MR-JA71\": {\"room\": \"青葉室\", \"time\": \"11:54\"}, \"MR-JA82\": {\"room\": \"梢室\", \"time\": \"14:02\"}}",
+      "backend": {
+        "total_duration": 9720425292,
+        "load_duration": 15317792,
+        "prompt_eval_count": 301,
+        "prompt_eval_duration": 3554065000,
+        "eval_count": 55,
+        "eval_duration": 5570850000
+      }
+    },
+    {
+      "case": "multiple-ko",
+      "seconds": 9.586181499063969,
+      "passed": false,
+      "expected": {
+        "MR-KO71": {
+          "room": "푸른잎실",
+          "time": "11:54"
+        },
+        "MR-KO82": {
+          "room": "바람결관",
+          "time": "14:02"
+        }
+      },
+      "verified": null,
+      "draft": "{\"MR-KO71\": {\"room\": \"\", \"time\": \"11:54\"}, \"MR-KO82\": {\"room\": \"바람결관\", \"time\": \"\"}}",
+      "backend": {
+        "total_duration": 9426878959,
+        "load_duration": 14640167,
+        "prompt_eval_count": 311,
+        "prompt_eval_duration": 3891467000,
+        "eval_count": 48,
+        "eval_duration": 4577099000
+      }
+    },
+    {
+      "case": "W-ES83",
+      "seconds": 8.95662945881486,
+      "passed": false,
+      "expected": {
+        "W-ES83": {
+          "room": "Salón Plata",
+          "time": "16:53",
+          "host": "Equipo Alondra"
+        }
+      },
+      "verified": {
+        "W-ES83": {
+          "host": "Equipo Tejón",
+          "room": "Salón Plata",
+          "time": "16:53"
+        }
+      },
+      "draft": "{\"W-ES83\": {\"host\": \"Equipo Tejón\", \"room\": \"Salón Plata\", \"time\": \"16:53\"}}",
+      "backend": {
+        "total_duration": 8810053042,
+        "load_duration": 10561084,
+        "prompt_eval_count": 383,
+        "prompt_eval_duration": 4330195000,
+        "eval_count": 39,
+        "eval_duration": 3812118000
+      }
+    },
+    {
+      "case": "W-JA82",
+      "seconds": 8.632797416299582,
+      "passed": true,
+      "expected": {
+        "W-JA82": {
+          "room": "梢室",
+          "time": "12:14",
+          "host": "千鳥組"
+        }
+      },
+      "verified": {
+        "W-JA82": {
+          "host": "千鳥組",
+          "room": "梢室",
+          "time": "12:14"
+        }
+      },
+      "draft": "{\"W-JA82\": {\"host\": \"千鳥組\", \"room\": \"梢室\", \"time\": \"12:14\"}}",
+      "backend": {
+        "total_duration": 8426659250,
+        "load_duration": 23690041,
+        "prompt_eval_count": 317,
+        "prompt_eval_duration": 4037226000,
+        "eval_count": 38,
+        "eval_duration": 3672390000
+      }
+    },
+    {
+      "case": "W-JA83",
+      "seconds": 9.237431665882468,
+      "passed": true,
+      "expected": {
+        "W-JA83": {
+          "room": "銀華館",
+          "time": "16:53",
+          "host": "隼組"
+        }
+      },
+      "verified": {
+        "W-JA83": {
+          "host": "隼組",
+          "room": "銀華館",
+          "time": "16:53"
+        }
+      },
+      "draft": "{\"W-JA83\": {\"host\": \"隼組\", \"room\": \"銀華館\", \"time\": \"16:53\"}}",
+      "backend": {
+        "total_duration": 8876602083,
+        "load_duration": 18525416,
+        "prompt_eval_count": 375,
+        "prompt_eval_duration": 4419617000,
+        "eval_count": 38,
+        "eval_duration": 3701164000
+      }
+    },
+    {
+      "case": "F-KO64",
+      "seconds": 13.897715792059898,
+      "passed": true,
+      "expected": {
+        "F-KO64": {
+          "room": "달그림관",
+          "time": "08:57",
+          "host": "산비둘기팀"
+        }
+      },
+      "verified": {
+        "F-KO64": {
+          "host": "산비둘기팀",
+          "room": "달그림관",
+          "time": "08:57"
+        }
+      },
+      "draft": "{\"F-KO64\": {\"host\": \"산비둘기팀\", \"room\": \"달그림관\", \"time\": \"08:57\"}}",
+      "backend": {
+        "total_duration": 13562579333,
+        "load_duration": 53854292,
+        "prompt_eval_count": 345,
+        "prompt_eval_duration": 5290398000,
+        "eval_count": 42,
+        "eval_duration": 4444579000
+      }
+    }
+  ],
+  "source_commit": "ef81dc2a8ed644d4d2fc5bdb0b9d7697a713cddf",
+  "scope": "diagnostic_known_cases"
+}
