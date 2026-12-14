@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import sqlite3
 from tempfile import TemporaryDirectory
 from threading import RLock
@@ -128,6 +129,37 @@ class GroundedChat(IsolatedAsyncioTestCase):
             self.assertEqual((await client.post("/v2/chat/warmup", headers=token)).status_code, 200)
         self.backend.warmup.assert_awaited_once()
         self.backend.complete.assert_not_awaited()
+
+    async def test_verified_summary_no_forecast_or_external_actions(self):
+        self.backend.verified_summary.return_value = {"status": "completed", "content": "Confirmed."}
+        async with self.client() as client:
+            self.assertEqual((await client.post("/v2/chat/verified-summary", json={"messages": self.messages})).json(),
+                             {"status": "completed", "content": "Confirmed.", "forecast": None})
+            extra = {"messages": self.messages, "tool_context": {"scope": "one", "forecast": self.forecast}}
+            self.assertEqual((await client.post("/v2/chat/verified-summary", json=extra)).status_code, 422)
+        self.backend.verified_summary.assert_awaited_once_with(self.messages)
+        self.backend.complete.assert_not_awaited()
+        self.assertEqual(self.journal.audit(), {"one": 1})
+
+    async def test_verified_summary_uses_only_validated_body(self):
+        model, digest = "pinned:v1", "0" * 64
+        backend = LocalChat(model, digest)
+        manifest = {"models": [{"name": model, "digest": digest}]}
+        resident = {"models": [{"name": model, "digest": digest, "context_length": CONTEXT_TOKENS}]}
+        messages = [{"role": "user", "content": "Move the 09:00 appointment to 11:00."}]
+        draft = {"a_current": ["11:00"], "b_superseded": ["09:00"], "c_answer": "Your appointment is at 11:00."}
+        for contents, expected in ((draft, "completed"), ({**draft, "c_answer": "Moved from 09:00 to 11:00."}, "abstained"),
+                                   ({**draft, "a_current": ["10:00"], "c_answer": "At 10:00."}, "abstained")):
+            response = {"model": model, "done": True, "done_reason": "stop", "eval_count": 101,
+                        "message": {"role": "assistant", "content": json.dumps(contents)}}
+            backend._request = AsyncMock(side_effect=[manifest, resident, response, manifest])
+            output = await backend.verified_summary(messages)
+            self.assertEqual(output["status"], expected)
+            self.assertEqual(output["content"], draft["c_answer"] if expected == "completed" else None)
+            request = backend._request.await_args_list[2].kwargs["json"]
+            self.assertEqual(request["messages"][1:], messages)
+            self.assertEqual(request["options"]["num_predict"], 256)
+            self.assertEqual(request["format"]["type"], "object")
 
     async def test_local_backend_checks_identity_and_bounds(self):
         model, digest = "pinned:v1", "0" * 64

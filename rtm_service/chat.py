@@ -9,10 +9,12 @@ from anyio import Semaphore, WouldBlock, fail_after
 
 from .ledger import ServiceError
 from .memory import require, shape
+from .verified_summary import INSTRUCTION, SCHEMA, checked_summary
 
 
 CONTEXT_TOKENS = 4096
 REPLY_TOKENS = 96
+SUMMARY_TOKENS = 256
 MAX_MESSAGES = 11
 MAX_MESSAGE_BYTES = 3000
 MAX_BACKEND_BYTES = 256 * 1024
@@ -118,21 +120,35 @@ class LocalChat:
             if reply["model"] != self.model or reply["done"] is not True or not await self._is_loaded(client):
                 raise ServiceError(503, "chat_not_ready", "The pinned conversation model is not resident.")
 
-    async def complete(self, messages):
+    async def _complete(self, messages, reply_tokens, *, schema=None):
+        payload = {
+            "model": self.model, "messages": messages, "stream": False, "think": False, "keep_alive": "2m",
+            "options": {"seed": 47, "temperature": 0, "num_ctx": CONTEXT_TOKENS, "num_predict": reply_tokens},
+        }
+        if schema is not None:
+            payload["format"] = schema
         async with self._inference(45) as client:
             if not await self._is_loaded(client):
                 raise ServiceError(503, "chat_not_ready", "The pinned conversation model is not resident.")
-            answer = await self._request(client, "POST", "/api/chat", json={
-                "model": self.model, "messages": messages, "stream": False, "think": False, "keep_alive": "2m",
-                "options": {"seed": 47, "temperature": 0, "num_ctx": CONTEXT_TOKENS, "num_predict": REPLY_TOKENS},
-            })
+            answer = await self._request(client, "POST", "/api/chat", json=payload)
             await self._verify_model(client)
             message, reason = answer["message"], answer["done_reason"]
             content, count = message["content"], answer["eval_count"]
             if (answer["model"] != self.model or answer["done"] is not True or message["role"] != "assistant"
                     or message.get("tool_calls") or reason not in ("stop", "length")
                     or not isinstance(content, str) or not content.strip()
-                    or type(count) is not int or not 1 <= count <= REPLY_TOKENS):
+                    or type(count) is not int or not 1 <= count <= reply_tokens):
                 raise ValueError("Invalid response.")
             content.encode("utf-8")
             return {"model": self.model, "model_digest": self.digest, "content": content, "finish_reason": reason}
+
+    async def complete(self, messages):
+        return await self._complete(messages, REPLY_TOKENS)
+
+    async def verified_summary(self, messages):
+        drafted = await self._complete([{"role": "system", "content": INSTRUCTION}, *messages],
+                                       SUMMARY_TOKENS, schema=SCHEMA)
+        answer = checked_summary(drafted["content"], messages)
+        if answer is None:
+            return {"status": "abstained", "content": None, "reason": "unverified_summary"}
+        return {**drafted, "status": "completed", "content": answer}

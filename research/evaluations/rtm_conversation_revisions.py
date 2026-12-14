@@ -72,14 +72,14 @@ def single(read, language, fixture):
     messages = [{"role": "user", "content": first.format(topic=topic, values=" | ".join(facts))}]
     status, answer = read.request("POST", "/v2/chat", {"messages": messages})
     first_text = answer["content"] if status == 200 and answer["forecast"] is None else ""
-    original = score(first_text, language, facts)
+    original = score(first_text or "", language, facts)
     if not first_text:
         return {"case": identity, "first_status": status, "first": original, "revision": None, "passed": False}
     messages.extend(({"role": "assistant", "content": first_text},
                      {"role": "user", "content": correction.format(topic=topic, old=before, new=after)}))
     status, answer = read.request("POST", "/v2/chat", {"messages": messages})
     second_text = answer["content"] if status == 200 and answer["forecast"] is None else ""
-    revised = score(second_text, language, (identity, after, second, third), obsolete=before)
+    revised = score(second_text or "", language, (identity, after, second, third), obsolete=before)
     return {"case": identity, "first_status": 200, "second_status": status,
             "first": original, "revision": revised, "passed": original["passed"] and revised["passed"]}
 
