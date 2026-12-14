@@ -3,6 +3,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, contextmanager
+from copy import deepcopy
 from functools import partial
 from itertools import product
 import json
@@ -148,7 +149,7 @@ def declaration(name, source, capability, *, hypothesis=False):
     return scope, rows, payloads
 
 
-def observe(read, write, name, transport, rows, payloads, *, independent=True, hypothesis=False):
+def observe(read, write, name, transport, rows, payloads, *, independent=True, hypothesis=False, raw_binding=False):
     schema, execute, measure, _ = transport
     measurements = {}
     revision = 0
@@ -222,6 +223,16 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True, h
     if hypothesis:
         certified = sum(forecast(i)["status"] == "certified" for i in used)
         assert certified == len(used), (name, used, certified)
+    aliases = 0
+    if raw_binding:
+        for i in used:
+            message = query(i, {key: channel[i] for key, channel in measurements.items()})
+            message["payload"] = deepcopy(message["payload"])
+            raw = message["payload"]
+            raw = raw["batch"] if isinstance(raw["batch"], dict) else raw
+            raw["profile"] = "twin"
+            assert fetch("POST", candidate, message) == (200, {"status": "abstained", "revision": revision})
+            aliases += 1
     assert all(forecast(i, missing=True)["status"] == "abstained" for i in held)
     controls = {i: forecast(i, "forecast") for i in held}
     actual = {i: execute(payloads[i]) for i in held}
@@ -246,6 +257,8 @@ def observe(read, write, name, transport, rows, payloads, *, independent=True, h
     if hypothesis:
         result["certifiedObservedPoints"] = certified
         result["tentativeUnexecutedPoints"] = len(held)
+    if raw_binding:
+        result["unapprovedAliasesAbstained"] = aliases
     bodies = {i: query(i, {key: channel[i] for key, channel in measurements.items()}) for i in held}
     return result, {i: (bodies[i], row) for i, row in expected.items()}
 
@@ -313,7 +326,7 @@ def sustained(client, database, cases, tools, forecasts, candidate, duration):
     return {"seconds": duration, "scopes": by_scope, "corrections": cycle, "mismatches": 0, "finalRevision": revision}
 
 
-def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0):
+def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0, raw_binding=False):
     with TemporaryDirectory(prefix="rtm-relation-341-") as tmp:
         root = Path(tmp)
         policy = root / "policy.sqlite3"
@@ -361,7 +374,8 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0):
                 results, forecasts = {}, {}
                 for name, (_, rows, payloads) in cases.items():
                     results[name], forecasts[name] = observe(read, write, name, tools[name], rows, payloads,
-                                                            independent=name != "same-source", hypothesis=hypothesis)
+                                                            independent=name != "same-source", hypothesis=hypothesis,
+                                                            raw_binding=raw_binding)
                 inspect(write, forecasts)
                 traffic = concurrent_reads(write, forecasts) if parallel else None
                 if soak:
@@ -379,7 +393,8 @@ def release(checkpoint, weights, *, hypothesis=False, parallel=False, soak=0):
                 command = [sys.executable, "-m", "rtm_service", "audit-schema", *common, "--db", str(source)]
                 audits[label] = json.loads(run(command, check=True, capture_output=True, timeout=60).stdout)
                 assert audits[label] == {name: result["revision"] for name, result in results.items()}
-        return {"run": 351 if soak else 350 if parallel else 349 if hypothesis else 341, "scopes": results, "audit": audits,
+        return {"run": 352 if raw_binding else 351 if soak else 350 if parallel else 349 if hypothesis else 341,
+                "scopes": results, "audit": audits,
                 "killRecoveryExact": True, "backupRecoveryExact": True,
                 "traffic": traffic, "seconds": monotonic() - started, "approvedCustomerCases": 0}
 
@@ -394,7 +409,8 @@ if __name__ == "__main__":
         parser.add_argument("--hypothesis", action="store_true")
         parser.add_argument("--parallel", action="store_true")
         parser.add_argument("--soak", default=0, type=int)
+        parser.add_argument("--raw-binding", action="store_true")
         args = parser.parse_args()
         print(json.dumps(release(args.checkpoint, args.weights, hypothesis=args.hypothesis, parallel=args.parallel,
-                                 soak=args.soak),
+                                 soak=args.soak, raw_binding=args.raw_binding),
                          indent=2))
