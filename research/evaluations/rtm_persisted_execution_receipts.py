@@ -90,11 +90,16 @@ def run(checkpoint, weights):
                 append(writer, name, entry)
                 assert writer.request("POST", f"{API}/{name}/events", entry) == (200, {"revision": 2, "replayed": True})
                 append(writer, name, event(tool[0], "epoch-next", 2, "policy_epoch", policy_version=new_version))
+                status, conflict = writer.request("POST", f"{API}/{name}/events",
+                    {**entry, "expected_revision": 3, "policy_version": new_version})
+                assert status == 409 and conflict["error"] == "event_conflict", (status, conflict)
+                assert writer.request("POST", f"{API}/{name}/events", entry) == (200, {"revision": 2, "replayed": True})
                 assert forecast(writer, name, {"attempt": attempt_id(name, "next-policy"), "policy_version": new_version,
                                                "forecast": query})["status"] == "abstained"
                 assert count(paths[name]) == 1
                 reports[name] = {"oldPolicy": old_version, "newPolicy": new_version, "recoveredOutcome": receipt["outcome"],
-                                 "providerExecutions": 1, "duplicateOperations": 0, "newPolicyAbstained": True}
+                                 "providerExecutions": 1, "duplicateOperations": 0, "newPolicyAbstained": True,
+                                 "retaggedReceiptRejected": True}
         process = subprocess.run((sys.executable, "-m", "rtm_service", "audit-schema", "--db", str(database), *common),
                                  capture_output=True, text=True, check=True, timeout=180)
         audit = json.loads(process.stdout)
