@@ -2558,3 +2558,10 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 | [252](../research/results/rtm-autoresearch-252.json) | 같은 브리지의 중립 보정을 따로 적합하자 두 결과의 Brier는 0.00515로 감소했다. 새 실제 도구 보류 144건에서 0.11713, 다국어 답변은 Metal에서도 6/16이었다. | 탈락. 배포 백본 유지 |
 | [253](../research/results/rtm-autoresearch-253.json) | 병합 버전의 10분 Linux 부하 32,548건, p95 7.63ms, p99 11.67ms, 오류·리비전 혼입 0건. 쓰기 잠금 해제와 강제 종료 후 42.40초 복구를 검증했다. | 채택 |
 | [254](../research/results/rtm-autoresearch-254.json) | 고객 자료용 오프라인 채점에서 오류·지연·범위별 성능 저하·결과 누락을 구분하고 중복 실행과 결과 확인 뒤 예측을 거부했다. 지표를 통과한 테스트 자료에는 고객 적격을 부여하지 않았다. | 현장 평가 도구 채택 |
+
+## 일반 대화와 RTM 예측을 연결한 제품 검증
+
+| 실행 | 결과 | 판정 |
+| --- | --- | --- |
+| [255](../research/results/rtm-autoresearch-255.json) | 실제 공개 문항 네 언어에서 89/96을 맞혔다. 첫 호출은 모델 준비 중 만료됐고, 대화 장애 검증 안에서 서비스 재시작이 시험 준비 제한을 넘겼다. | 종단 간 시험 미완료 |
+| [256](../research/results/rtm-autoresearch-256.json) | 대화 모델 준비 50.41초, 준비 후 공개 QA 89/96 및 p95 5.15초였다. 제품과 직접 호출은 16/16개에서 선택 답이 같았다. 실제 SQLite 근거를 연결한 네 언어 응답 8/8개가 맞았고, 실행 중 대화 모델이 차단돼도 RTM 예측과 원장은 유지됐다. | 단일 호스트 선택형 대화 경로 채택 |
