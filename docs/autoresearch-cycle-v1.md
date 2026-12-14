@@ -2556,3 +2556,5 @@ PYTHONPATH="$PWD" python research/evaluations/rtm_unanimity_replay.py --checkpoi
 | [250](../research/results/rtm-autoresearch-250.json) | 지시 학습 Qwen 후보의 어댑터 삽입 층 모양과 이진 판독 토큰 ID가 기존 백본과 일치했다. | 학습 후 품질 시험 진입 |
 | [251](../research/results/rtm-autoresearch-251.json) | 지시 학습 Qwen에 기존 보정을 이식하자 두 중립 조건을 모두 실패로 예측했다. Brier 0.49949, 대화 6/16이었다. | 탈락 |
 | [252](../research/results/rtm-autoresearch-252.json) | 같은 브리지의 중립 보정을 따로 적합하자 두 결과의 Brier는 0.00515로 감소했다. 새 실제 도구 보류 144건에서 0.11713, 다국어 답변은 Metal에서도 6/16이었다. | 탈락. 배포 백본 유지 |
+| [253](../research/results/rtm-autoresearch-253.json) | 병합 버전의 10분 Linux 부하 32,548건, p95 7.63ms, p99 11.67ms, 오류·리비전 혼입 0건. 쓰기 잠금 해제와 강제 종료 후 42.40초 복구를 검증했다. | 채택 |
+| [254](../research/results/rtm-autoresearch-254.json) | 고객 자료용 오프라인 채점에서 오류·지연·범위별 성능 저하·결과 누락을 구분하고 중복 실행과 결과 확인 뒤 예측을 거부했다. 지표를 통과한 테스트 자료에는 고객 적격을 부여하지 않았다. | 현장 평가 도구 채택 |
