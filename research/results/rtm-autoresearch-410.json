@@ -1,0 +1,43 @@
+{
+  "run": 410,
+  "reproduced": true,
+  "scopes": {
+    "utf8": {
+      "sameLegacyMeasurement": true,
+      "outcomes": [
+        0,
+        1
+      ]
+    },
+    "normalized": {
+      "sameLegacyMeasurement": true,
+      "outcomes": [
+        0,
+        1
+      ]
+    },
+    "utf16": {
+      "sameLegacyMeasurement": true,
+      "outcomes": [
+        0,
+        1
+      ]
+    },
+    "codepoint": {
+      "sameLegacyMeasurement": true,
+      "outcomes": [
+        0,
+        0
+      ]
+    }
+  },
+  "sameNfcLengthOutcomes": [
+    0,
+    1
+  ],
+  "sameRawByteLengthOutcomes": [
+    0,
+    1
+  ],
+  "approvedCustomerCases": 0
+}

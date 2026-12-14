@@ -5,6 +5,7 @@ from copy import deepcopy
 from decimal import Decimal
 from hashlib import sha256
 import json
+from unicodedata import normalize, unidata_version
 from urllib.parse import unquote
 
 from jsonschema import Draft202012Validator, ValidationError
@@ -153,14 +154,18 @@ def exact_schema_numbers(value):
 
 class ToolSchema:
     def __init__(self, schema, *, categorical=False, decimal_groups=None, presence_paths=None,
-                 optional_integer_paths=None):
+                 optional_integer_paths=None, text_length_paths=None):
         explicit_presence = () if presence_paths is None else declared_argument_paths(presence_paths, "presence")
         self._optional_integers = (() if optional_integer_paths is None else
                                    declared_argument_paths(optional_integer_paths, "optional integer"))
-        self._presence_paths = tuple(sorted(set(explicit_presence).union(self._optional_integers)))
+        self._text_lengths = (() if text_length_paths is None else
+                              declared_argument_paths(text_length_paths, "text length"))
+        self._presence_paths = tuple(sorted(set(explicit_presence).union(self._optional_integers, self._text_lengths)))
         self._decimal_channels = {} if decimal_groups is None else decimal_channels(decimal_groups)
         if self._decimal_channels.keys() & set(self._optional_integers):
             raise ValueError("A path cannot be both a decimal and an optional integer measurement.")
+        if set(self._text_lengths) & (self._decimal_channels.keys() | set(self._optional_integers)):
+            raise ValueError("A text length path cannot also measure a numeric value.")
         if self._decimal_channels:
             self.document = exact_schema_numbers(schema)
             binding = sorted((path, unit, places) for path, (unit, places) in self._decimal_channels.items())
@@ -183,6 +188,8 @@ class ToolSchema:
             encoded = canonical_decimal_json([PRESENCE_DOMAIN, encoded, self._presence_paths])
         if self._optional_integers:
             encoded = canonical_decimal_json(["rtm/optional-integer-schema/1", encoded, self._optional_integers])
+        if self._text_lengths:
+            encoded = canonical_decimal_json(["rtm/text-length-schema/1", encoded, self._text_lengths, unidata_version])
         self.digest = sha256(encoded.encode()).hexdigest()
 
     @property
@@ -191,7 +198,7 @@ class ToolSchema:
 
     @classmethod
     def from_openapi(cls, document, path, method, *, categorical=False, decimal_groups=None, presence_paths=None,
-                     optional_integer_paths=None):
+                     optional_integer_paths=None, text_length_paths=None):
         if not document.get("openapi", "").startswith("3.1."):
             raise ValueError("Expected an OpenAPI 3.1 document.")
         body = document["paths"][path][method.lower()]["requestBody"]
@@ -205,12 +212,13 @@ class ToolSchema:
             if components:
                 schema = {**schema, "components": {"schemas": components}}
         return cls(schema, categorical=categorical, decimal_groups=decimal_groups, presence_paths=presence_paths,
-                   optional_integer_paths=optional_integer_paths)
+                   optional_integer_paths=optional_integer_paths, text_length_paths=text_length_paths)
 
     @classmethod
-    def from_mcp(cls, tool, *, categorical=False, decimal_groups=None, presence_paths=None, optional_integer_paths=None):
+    def from_mcp(cls, tool, *, categorical=False, decimal_groups=None, presence_paths=None, optional_integer_paths=None,
+                 text_length_paths=None):
         return cls(tool.input_schema, categorical=categorical, decimal_groups=decimal_groups, presence_paths=presence_paths,
-                   optional_integer_paths=optional_integer_paths)
+                   optional_integer_paths=optional_integer_paths, text_length_paths=text_length_paths)
 
     def measure(self, payload, *, context):
         exact = {}
@@ -243,4 +251,19 @@ class ToolSchema:
                         raise ValidationError("An optional integer requires a safe, exact integer when populated.",
                                               path=path) from exc
                 features[("optional_integer", "request", *path)] = integer
+            if path in self._text_lengths:
+                features.pop(("length", "request", *path), None)
+                if state == 2 and not isinstance(value, str):
+                    raise ValidationError("A text length measurement requires a string when populated.", path=path)
+                text = value if state == 2 else ""
+                try:
+                    utf8 = text.encode("utf-8")
+                    utf16_units = len(text.encode("utf-16-le")) // 2
+                    normalized = normalize("NFC", text)
+                    normalized_bytes = len(utf8) if normalized == text else len(normalized.encode("utf-8"))
+                except UnicodeEncodeError as exc:
+                    raise ValidationError("Text length measurements require encodable Unicode.", path=path) from exc
+                widths = {"codepoints": len(text), "utf8_bytes": len(utf8), "utf16_units": utf16_units,
+                          "nfc_utf8_bytes": normalized_bytes}
+                features.update({("text_length", unit, "request", *path): length for unit, length in widths.items()})
         return features

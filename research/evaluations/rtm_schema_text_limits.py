@@ -6,9 +6,11 @@ from functools import partial
 import json
 import os
 from pathlib import Path
+import secrets
 import sqlite3
+import subprocess
 import sys
-from tempfile import TemporaryFile
+from tempfile import TemporaryDirectory, TemporaryFile
 from threading import Thread
 from unicodedata import normalize
 
@@ -23,6 +25,7 @@ from werkzeug.serving import make_server
 from werkzeug.wrappers import Request, Response
 
 from rtm_model.tool_schema import ToolSchema
+from rtm_schema_release import API, append, event, serve
 from tool_transports import QuietHandler
 
 
@@ -38,6 +41,12 @@ CATALOG = {"purpose": "Determine the enforced submission size limit under the cu
            "channels": {"limit": "Read the enforced maximum submission size under the current policy.",
                         "display": "Read the decorative heading size from the provider's settings display."}}
 NAMES = ("utf8", "normalized", "utf16", "codepoint")
+GRID = tuple((prefix + "a"*size, limit)
+             for limit in (5, 9)
+             for prefix in ("", "é", "한", "😀", "e\u0301", "한", "e\u0301"*3)
+             for size in range(9))
+HELD = tuple(prefix + "b"*size for prefix in ("ß", "東京", "𐐷", "a\u0308", "가", "n\u0303"*2)
+             for size in (2, 4, 6, 8))
 
 
 def payload(text):
@@ -188,10 +197,158 @@ def reproduce():
                 "approvedCustomerCases": 0}
 
 
+class ScopeTrial:
+    def __init__(self, name, schema, *, rich):
+        self.name, self.schema, self.rich = name, schema, rich
+        self.route = f"{API}/{name}"
+        self.revision = 0
+        self.channels = []
+
+    def declaration(self):
+        option = {"text_length_paths": [TEXT_PATH]} if self.rich else {}
+        return {"name": self.name, "schema": self.schema.document, "compound": False, "bounded_forecast": True,
+                "instrumentation": CATALOG, **option,
+                "points": [{"payload": payload(text), "context": {}} for text, _ in GRID]}
+
+    def record(self, writer, kind, **details):
+        identity = f"evidence-{self.revision}"
+        self.revision = append(writer, self.name, event(self.schema, identity, self.revision, kind, **details))["revision"]
+        return identity
+
+    def plan(self, writer, route):
+        status, reply = writer.request("GET", f"{self.route}/{route}")
+        assert status == 200 and reply["revision"] == self.revision, reply
+        return reply["plan"]
+
+    def proposal(self, text, measure):
+        inputs = {"payload": payload(text), "context": {}, "schema_sha256": self.schema.digest,
+                  "measurements": {name: measure(name) for name in self.channels}}
+        return f"{self.route}/forecast", inputs
+
+    def answer(self, reader, request):
+        status, result = reader.request("POST", *request)
+        assert status == 200 and result["revision"] == self.revision, (self.name, result)
+        return result
+
+
+def exercise(reader, writer, pair, tool):
+    _, invoke, configure, measure = tool
+    assert reader.request("GET", f"{pair[0].route}/instrument-plan")[0] == 401
+
+    def evidence(point, *, paused=False):
+        text, capacity = GRID[point]
+        assert configure(capacity, paused) == {"configured": True}
+        return invoke(text)
+
+    seeds = [GRID.index(("a"*amount, capacity)) for amount in (4, 7) for capacity in (5, 9)]
+    for point in seeds:
+        outcome = evidence(point)
+        for scope in pair:
+            scope.record(writer, "observe", point=point, rejected=outcome)
+    measured = {}
+    for scope in pair:
+        assert scope.answer(reader, scope.proposal("bbbb", measure))["status"] == "abstained"
+        for _ in CATALOG["channels"]:
+            plan = scope.plan(writer, "instrument-plan")
+            if plan is None:
+                break
+            channel = plan["instrument"]
+            if channel not in measured:
+                values = []
+                for _, capacity in GRID:
+                    assert configure(capacity) == {"configured": True}
+                    values.append(measure(channel))
+                measured[channel] = values
+            scope.record(writer, "measure", instrument=channel, values=measured[channel], plan_sha256=plan["plan_sha256"])
+            scope.channels.append(channel)
+        assert "limit" in scope.channels, scope.name
+
+    probes = dict.fromkeys((scope.name for scope in pair), 0)
+    for _ in range(16):
+        plans = {scope.name: scope.plan(writer, "probe") for scope in pair}
+        tested = {point: evidence(point) for point in sorted({plan["point"] for plan in plans.values() if plan})}
+        if not tested:
+            break
+        for scope in pair:
+            plan = plans[scope.name]
+            if plan is not None:
+                point = plan["point"]
+                scope.record(writer, "probe", point=point, rejected=tested[point], plan_sha256=plan["plan_sha256"])
+                probes[scope.name] += 1
+            for point, outcome in tested.items():
+                if plan is None or point != plan["point"]:
+                    scope.record(writer, "observe", point=point, rejected=outcome)
+
+    assert configure(7) == {"configured": True}
+    forecasts = {scope.name: [(request, scope.answer(reader, request)) for text in HELD
+                              for request in [scope.proposal(text, measure)]] for scope in pair}
+    actuals = [invoke(text) for text in HELD]
+    summary = {}
+    for scope in pair:
+        probabilities = [result.get("probability") for _, result in forecasts[scope.name]]
+        costs = [(0.5 if p is None else p) - outcome for p, outcome in zip(probabilities, actuals, strict=True)]
+        summary[scope.name] = {"heldOut": len(HELD), "covered": sum(p is not None for p in probabilities),
+                               "correct": sum(p is not None and int(p >= .5) == truth
+                                              for p, truth in zip(probabilities, actuals, strict=True)),
+                               "brier": sum(cost*cost for cost in costs)/len(costs), "approvedProbes": probes[scope.name],
+                               "instruments": scope.channels}
+    candidate = pair[0]
+    request, before = next(row for row in forecasts[candidate.name] if row[1]["status"] == "predicted")
+    contradiction = evidence(seeds[0], paused=True)
+    assert contradiction == 1
+    target = candidate.record(writer, "observe", point=seeds[0], rejected=contradiction)
+    assert candidate.answer(reader, request)["status"] == "abstained"
+    candidate.record(writer, "retract", target=target)
+    assert candidate.answer(reader, request) == {**before, "revision": candidate.revision}
+    repeated = [(scope, request, {**result, "revision": scope.revision}) for scope in pair
+                for request, result in forecasts[scope.name]]
+    return summary, repeated
+
+
+def release(checkpoint, weights):
+    with ExitStack() as stack:
+        root = Path(stack.enter_context(TemporaryDirectory(prefix="rtm-text-limits-")))
+        tools = open_tools(stack)
+        candidates = {name: (ScopeTrial(f"{name}-text", ToolSchema(tool[0].document, text_length_paths=[TEXT_PATH]), rich=True),
+                             ScopeTrial(f"{name}-length", tool[0], rich=False)) for name, tool in tools.items()}
+        manifest, database = root / "manifest.json", root / "journal.sqlite3"
+        scopes = [scope for pair in candidates.values() for scope in pair]
+        manifest.write_text(json.dumps({"scopes": [scope.declaration() for scope in scopes]}))
+        viewer, executor = secrets.token_hex(24), secrets.token_hex(24)
+        (root / "viewer").write_text(viewer)
+        (root / "executor").write_text(executor)
+        config = ("--checkpoint", checkpoint, "--memory-weights", weights, "--schema-manifest", manifest)
+        results, replay = {}, []
+        with serve(root, config, database, viewer, executor, startup_timeout=180) as (process, reader, writer):
+            for name, pair in candidates.items():
+                summary, receipts = exercise(reader, writer, pair, tools[name])
+                results.update(summary)
+                replay.extend(receipts)
+            process.kill()
+            assert process.wait(timeout=20) < 0
+        with serve(root, config, database, viewer, executor, startup_timeout=180) as (_, reader, _):
+            for scope, request, expected in replay:
+                assert scope.answer(reader, request) == expected
+        audit = json.loads(subprocess.check_output((sys.executable, "-m", "rtm_service", "audit-schema", "--db", database,
+                                                   *config), timeout=180))
+        assert audit == {scope.name: scope.revision for scope in scopes}
+    good = all(results[f"{name}-text"]["correct"] >= 12 and results[f"{name}-text"]["approvedProbes"] > 0
+               and results[f"{name}-text"]["covered"] == results[f"{name}-text"]["correct"] for name in NAMES)
+    gain = sum(results[f"{name}-length"]["brier"] - results[f"{name}-text"]["brier"] for name in NAMES)/len(NAMES)
+    accepted = good and gain > 0 and results["codepoint-text"]["brier"] <= results["codepoint-length"]["brier"] + 1e-12
+    return {"run": 411, "accepted": accepted, "scopes": results, "balancedBrierGain": gain,
+            "withdrawalRestored": True, "restartReplayed": len(replay), "ledgerAudit": audit, "approvedCustomerCases": 0}
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--stdio"]:
         mcp_service(sys.argv[2])
     else:
         parser = argparse.ArgumentParser()
-        parser.parse_args()
-        print(json.dumps(reproduce(), indent=2))
+        parser.add_argument("--checkpoint", type=Path)
+        parser.add_argument("--weights", type=Path)
+        args = parser.parse_args()
+        if (args.checkpoint is None) != (args.weights is None):
+            parser.error("--checkpoint and --weights must be supplied together")
+        result = release(args.checkpoint, args.weights) if args.checkpoint else reproduce()
+        print(json.dumps(result, indent=2))

@@ -19,15 +19,18 @@ def decimal_domain(field):
 
 
 def required_presence(field):
-    if isinstance(field, tuple) and field[0] == "optional_integer":
-        return ("symbol", PRESENCE_DOMAIN, *field[1:])
+    if isinstance(field, tuple):
+        if field[0] == "optional_integer":
+            return ("symbol", PRESENCE_DOMAIN, *field[1:])
+        if field[0] == "text_length":
+            return ("symbol", PRESENCE_DOMAIN, *field[2:])
     return None
 
 
 def coordinate(field):
     if not isinstance(field, tuple):
         return field
-    if categorical(field):
+    if categorical(field) or field[0] == "text_length":
         return field[2:]
     if decimal_domain(field) is not None:
         return field[3:]
@@ -136,7 +139,7 @@ class Discovery:
             raise ValueError("Expected up to 16 complete integer measurements.")
         optional = {key: guard for key in fields if (guard := required_presence(key)) is not None}
         if not set(optional.values()) <= set(fields):
-            raise ValueError("Optional integer measurements require matching presence measurements.")
+            raise ValueError("Guarded measurements require matching presence measurements.")
         self._rows = tuple(tuple(point[field] for field in fields) for point in points)
         read_only = set(read_only)
         self._near = tuple(tuple(j for j, other in enumerate(self._rows)
