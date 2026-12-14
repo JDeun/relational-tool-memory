@@ -1,0 +1,67 @@
+{
+  "run": 273,
+  "decision": "keep",
+  "seconds": 32.75355641543865,
+  "capture": {
+    "capture": "8c3173b87a6b9a1057e2de5d46841a6f6569e7a7d49883ca04835bc0b74875f4",
+    "cases": 39,
+    "labeled": 38,
+    "reference_sha256": "8baf959beea0b02aa0aa83bb5e9aaa07929e8ed996cd985d8b4d90bcd68010bc",
+    "release_commit": "9659f7576ca881390779b7ea1269592081cba28e",
+    "source_kind": "fixture",
+    "tracesSha256": "40584002e0f0f1fe53a15eacef522cbf81cfb0b366469754761092cc9585bf8c"
+  },
+  "field_metrics": {
+    "sourceKind": "fixture",
+    "releaseCommit": "9659f7576ca881390779b7ea1269592081cba28e",
+    "cases": 39,
+    "scopes": 3,
+    "labeled": 38,
+    "windowSeconds": 1.714724,
+    "responses": {
+      "predicted": 36,
+      "abstained": 1,
+      "error": 2
+    },
+    "tracesSha256": "40584002e0f0f1fe53a15eacef522cbf81cfb0b366469754761092cc9585bf8c",
+    "p95Ms": 3.6310000000000002,
+    "p99Ms": 3000.0,
+    "rates": {
+      "labels": 0.9743589743589743,
+      "forecasts": 0.9230769230769231,
+      "errors": 0.05128205128205128
+    },
+    "pooledBrier": {
+      "rtm": 0.01822710911766956,
+      "reference": 0.25
+    },
+    "scopeBalancedBrier": {
+      "rtm": 0.017005740534511062,
+      "reference": 0.25
+    },
+    "worstScopeBrierRegression": -0.20978825638547755,
+    "gates": {
+      "count": true,
+      "scopes": true,
+      "window": true,
+      "labelRate": true,
+      "forecastRate": true,
+      "errorRate": true,
+      "p95": true,
+      "p99": true,
+      "scopeLabels": true,
+      "pooledBrier": true,
+      "scopeBalancedBrier": true,
+      "worstScope": true
+    },
+    "passedMetricGates": true,
+    "eligiblePendingSourceVerification": false
+  },
+  "original_ledger_unchanged": true,
+  "pre_inference_crash_counted": true,
+  "post_inference_restart_exact": true,
+  "source_and_roles_isolated": true,
+  "raw_values_not_stored": true,
+  "runtime_commit": "9659f7576ca881390779b7ea1269592081cba28e",
+  "source_commit": "9659f7576ca881390779b7ea1269592081cba28e"
+}
