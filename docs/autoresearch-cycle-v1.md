@@ -2626,3 +2626,5 @@ GB10에서 버전 조회, 독립 전향 등록, RTM 예측, 실행권, 도구의
 [실행 376](../research/results/rtm-autoresearch-376.json)의 세 5분 구간은 모두 동일 기준을 통과했다. 실제 OpenAPI·MCP 동작 169,632건과 실행 전 충돌 16,724건 중 결과 불일치는 0건이었다. 전체 p95는 35.27ms, p99는 38.44ms였고 강제 종료 뒤 두 공급자 결과를 재실행 없이 복구했다. [실행 386](../research/results/rtm-autoresearch-386.json)은 별도 Linux ARM64 배포 이미지에서 실제 Qwen 판독 3,509건과 이전 응답의 강제 종료 복구를 확인했다. 승인 고객 요청은 두 시험 모두 0건이다.
 
 배포 이미지까지 동일한 GB10의 [120초 시험 387](../research/results/rtm-autoresearch-387.json)과 [900초 시험 388](../research/results/rtm-autoresearch-388.json)도 해당 기준을 통과했다. 900초 동안 실제 도구 동작 167,578건과 실행 전 정책 충돌 16,777건에서 결과 불일치는 0건이었다. [실행 389](../research/results/rtm-autoresearch-389.json)는 등록된 실행 시도에 관한 네 언어 질문 64건에서 61건의 의도를 맞혔고, 범위 밖 16건을 모두 보류했다. 잘못된 도구 사실은 0건이며 응답 종류를 오분류한 사례는 세 건이다.
+
+[실행 390](../research/results/rtm-autoresearch-390.json)의 독립 질문 32건에서는 의도 지시문을 수정해 29건에서 32건으로 개선했다. [실행 391](../research/results/rtm-autoresearch-391.json)은 같은 지시문을 실제 HTTP 경로에서 검증했다. 확장 질문 63/64건과 독립 질문 32/32건에서 응답 종류가 맞았고, 범위 밖 24건을 모두 보류했다. 원장 상태·결과·사전 확률의 허위 사실은 0건이었다.

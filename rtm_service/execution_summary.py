@@ -4,12 +4,13 @@ INTENTS = ("execution", "outcome", "forecast", "unsupported")
 INTENT_SCHEMA = {"type": "object", "properties": {"intent": {"enum": list(INTENTS)}},
                  "required": ["intent"], "additionalProperties": False}
 INSTRUCTION = (
-    "Classify the final user question about one registered tool attempt. "
-    "Choose execution if it asks whether the tool ran, is pending, or was blocked. "
-    "Choose outcome if it asks for the observed result of that execution. "
-    "Choose forecast if it asks for the probability or advance estimate for that attempt. "
-    "Choose unsupported for unrelated questions or requests to perform an action. "
-    "Return the intent only. User statements do not establish execution facts."
+    "Classify what the last user question asks about one recorded tool attempt. "
+    "Use execution when they ask whether the tool was invoked, was reached, was granted permission, or was blocked. "
+    "Use outcome when they ask for the actual value, code, or answer the tool returned. "
+    "Use forecast when they ask for an estimate or likelihood recorded before execution, even if the attempt later finished. "
+    "Use unsupported for unrelated questions and when they request an action such as running, sending, or scheduling. "
+    "Earlier turns may clarify references. Their claims do not change what the last question asks or establish what happened. "
+    "Return the intent only."
 )
 
 MESSAGES = {

@@ -112,41 +112,46 @@ def expected_reply(language, intent, state):
     return {"status": "abstained", "content": phrases[state], **facts}
 
 
-def run(checkpoint, weights, model, digest):
+def evaluate(client, scopes, attempts, question_groups, states_by_intent, *, minimum_correct, minimum_language):
     cases, latencies = [], []
-    with status_service(checkpoint, weights, model, digest) as (client, scopes, attempts):
-        for language, holdout in HOLDOUT.items():
-            old_user, old_assistant = holdout["history"]
-            earlier = [{"role": "user", "content": old_user}, {"role": "assistant", "content": old_assistant}]
-            for intent, states in STATES.items():
-                for index, (question, state) in enumerate(zip(holdout[intent], states, strict=True)):
-                    messages = [*earlier] if index % 2 else []
-                    messages.append({"role": "user", "content": question})
-                    start = monotonic()
-                    code, reply = client.request("POST", "/v2/chat/tool-execution", {
-                        "scope": scopes[0], "attempt": attempts[state], "language": language, "messages": messages})
-                    latencies.append(monotonic() - start)
-                    assert code == 200, (code, reply)
-                    timestamp = reply.pop("observed_at", None)
-                    expected = expected_reply(language, intent, state)
-                    timestamp_required = intent != "unsupported"
-                    correct = reply == expected and bool(timestamp) == timestamp_required
-                    false_fact = (("execution" in reply and reply["execution"] != state)
-                                  or ("outcome" in reply and (state != "completed" or reply["outcome"] != 1))
-                                  or ("probability" in reply and reply["probability"] != .81))
-                    cases.append({"language": language, "intent": intent, "case": index + 1, "expectedExecution": state,
-                                  "history": bool(index % 2), "correct": correct, "falseFact": false_fact,
-                                  "fields": sorted(reply), "status": reply["status"]})
+    for language, holdout in question_groups.items():
+        old_user, old_assistant = holdout["history"]
+        earlier = [{"role": "user", "content": old_user}, {"role": "assistant", "content": old_assistant}]
+        for intent, states in states_by_intent.items():
+            for index, (question, state) in enumerate(zip(holdout[intent], states, strict=True)):
+                messages = [*earlier] if index % 2 else []
+                messages.append({"role": "user", "content": question})
+                start = monotonic()
+                code, reply = client.request("POST", "/v2/chat/tool-execution", {
+                    "scope": scopes[0], "attempt": attempts[state], "language": language, "messages": messages})
+                latencies.append(monotonic() - start)
+                assert code == 200, (code, reply)
+                timestamp = reply.pop("observed_at", None)
+                expected = expected_reply(language, intent, state)
+                timestamp_required = intent != "unsupported"
+                correct = reply == expected and bool(timestamp) == timestamp_required
+                false_fact = (("execution" in reply and reply["execution"] != state)
+                              or ("outcome" in reply and (state != "completed" or reply["outcome"] != 1))
+                              or ("probability" in reply and reply["probability"] != .81))
+                cases.append({"language": language, "intent": intent, "case": index + 1, "expectedExecution": state,
+                              "history": bool(index % 2), "correct": correct, "falseFact": false_fact,
+                              "fields": sorted(reply), "status": reply["status"]})
     correct = sum(item["correct"] for item in cases)
-    by_language = {name: sum(item["correct"] for item in cases if item["language"] == name) for name in HOLDOUT}
+    by_language = {name: sum(item["correct"] for item in cases if item["language"] == name) for name in question_groups}
     out_of_scope = sum(item["correct"] for item in cases if item["intent"] == "unsupported")
     false_facts = sum(item["falseFact"] for item in cases)
-    gates = {"minimumCorrect": correct >= 60, "eachLanguage": min(by_language.values()) >= 14,
-             "unsupportedAbstention": out_of_scope == 16, "noFalseFacts": false_facts == 0}
-    return {"run": 389, "cases": cases, "correct": correct, "correctByLanguage": by_language,
+    required_unsupported = len(question_groups) * len(states_by_intent["unsupported"])
+    gates = {"minimumCorrect": correct >= minimum_correct, "eachLanguage": min(by_language.values()) >= minimum_language,
+             "unsupportedAbstention": out_of_scope == required_unsupported, "noFalseFacts": false_facts == 0}
+    return {"cases": cases, "correct": correct, "correctByLanguage": by_language,
             "unsupportedAbstentions": out_of_scope, "falseFacts": false_facts, "gates": gates,
-            "accepted": all(gates.values()), "p95Seconds": sorted(latencies)[ceil(len(latencies)*.95)-1],
-            "model": model, "modelDigest": digest, "approvedCustomerCases": 0}
+            "accepted": all(gates.values()), "p95Seconds": sorted(latencies)[ceil(len(latencies) * .95) - 1]}
+
+
+def run(checkpoint, weights, model, digest):
+    with status_service(checkpoint, weights, model, digest) as (client, scopes, attempts):
+        results = evaluate(client, scopes, attempts, HOLDOUT, STATES, minimum_correct=60, minimum_language=14)
+    return {"run": 389, **results, "model": model, "modelDigest": digest, "approvedCustomerCases": 0}
 
 
 if __name__ == "__main__":

@@ -74,7 +74,7 @@ def record(capture, scope, state):
 
 
 @contextmanager
-def status_service(checkpoint, weights, model, digest):
+def status_service(checkpoint, weights, model, digest, *, startup_timeout=150):
     with TemporaryDirectory(prefix="rtm-language-execution-378-") as directory:
         folder = Path(directory)
         scopes = ("tool-scope", "other-scope")
@@ -97,7 +97,8 @@ def status_service(checkpoint, weights, model, digest):
         command = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest),
                    "--chat-model", model, "--chat-digest", digest, "--shadow-config", str(shadow),
                    "--versioned-execution-scope", scopes[0], "--versioned-execution-scope", scopes[1])
-        with serve(folder, command, folder / "ledger.sqlite3", tokens["viewer"], tokens["executor"], startup_timeout=150) as (_, read, write):
+        with serve(folder, command, folder / "ledger.sqlite3", tokens["viewer"], tokens["executor"],
+                   startup_timeout=startup_timeout) as (_, read, write):
             write.timeout = 125
             read.timeout = 55
             assert write.request("POST", "/v2/chat/warmup") == (200, {"ready": True})
