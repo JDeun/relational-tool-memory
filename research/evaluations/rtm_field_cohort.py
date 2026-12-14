@@ -5,8 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from rtm_field_attestation import CAPTURE_FIELDS
-from rtm_field_readiness import SHA256, STAMP, decode, exact, header_from, require, sample_from, time_utc
+from rtm_field_readiness import CAPTURE_FIELDS, SHA256, STAMP, decode, exact, header_from, require, sample_from, time_utc
 from rtm_field_trace_join import MAX_LINE_BYTES, identity, pseudonym, row
 
 

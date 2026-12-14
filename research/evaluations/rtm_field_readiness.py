@@ -13,6 +13,7 @@ from statistics import mean
 
 
 STAMP = "rtm/paired-field-traces/1"
+CAPTURE_FIELDS = ("capture", "release_commit", "source_kind", "reference_sha256", "tracesSha256", "cases", "labeled")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 SHA1 = re.compile(r"[0-9a-f]{40}\Z")
 KINDS = ("fixture", "public-replay", "customer-shadow", "customer-production")
