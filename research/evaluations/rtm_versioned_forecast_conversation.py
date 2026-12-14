@@ -9,6 +9,7 @@ from statistics import quantiles
 from tempfile import TemporaryDirectory
 from time import monotonic
 
+from rtm_execution_intent_release import evaluate_release
 from rtm_multilingual_execution_status import DEFAULT_DIGEST, DEFAULT_MODEL, status_service
 from rtm_policy_bound_learning import Arm
 from rtm_schema_optional_arguments import mcp, openapi
@@ -199,21 +200,34 @@ def live(checkpoint, weights, model, digest):
             "retiredVersionsRejected": 2, "plainChatPreserved": True, "p95Seconds": quantiles(delays, n=20)[18]}
 
 
+def regression(*inputs):
+    result = evaluate_release(*inputs)
+    first, second = result["holdout"], result["independentQuestions"]
+    total = first["correct"] + second["correct"]
+    by_language = {key: value + second["correctByLanguage"][key] for key, value in first["correctByLanguage"].items()}
+    return {"run": 405, **result, "correct": total, "correctByLanguage": by_language,
+            "accepted": result["accepted"] and total >= 92 and min(by_language.values()) >= 22}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--digest", default=DEFAULT_DIGEST)
-    parser.add_argument("--candidate", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--candidate", action="store_true")
+    mode.add_argument("--regression", action="store_true")
     opts = parser.parse_args()
     inputs = (opts.checkpoint, opts.weights, opts.model, opts.digest)
-    old = historical(*inputs)
     model = {"model": opts.model, "modelDigest": opts.digest, "approvedCustomerCases": 0}
-    if opts.candidate:
+    if opts.regression:
+        print(json.dumps(regression(*inputs), indent=2))
+    elif opts.candidate:
+        old = historical(*inputs)
         current = live(*inputs)
         accepted = (old["correct"] == len(old["cases"]) and old["staleProbabilities"] == old["unexpectedOutcomes"] == 0
                     and current["correct"] == len(current["cases"]))
         print(json.dumps({"run": 404, "accepted": accepted, "history": old, "preview": current, **model}, indent=2))
     else:
-        print(json.dumps({"run": 403, **old, **model}, indent=2))
+        print(json.dumps({"run": 403, **historical(*inputs), **model}, indent=2))

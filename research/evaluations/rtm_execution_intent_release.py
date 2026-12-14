@@ -11,8 +11,7 @@ from rtm_multilingual_execution_status import DEFAULT_DIGEST, DEFAULT_MODEL, sta
 from rtm_service.execution_summary import INSTRUCTION
 
 
-def run(checkpoint, weights, model, digest):
-    assert INSTRUCTION == CANDIDATE
+def evaluate_release(checkpoint, weights, model, digest):
     action_states = {intent: (states[0], states[-1]) for intent, states in STATES.items()}
     paired_questions = {language: {**cases, "history": HOLDOUT[language]["history"]}
                         for language, cases in QUESTIONS.items()}
@@ -27,10 +26,15 @@ def run(checkpoint, weights, model, digest):
         assert client.request("POST", route, {**query, "scope": scopes[1]})[0] == 404
         assert client.request("POST", route, {**query, "outcome": 0})[0] == 422
         assert client.request("POST", route, query, auth=False)[0] == 401
-    return {"run": 391, "holdout": holdout, "independentQuestions": paired,
+    return {"holdout": holdout, "independentQuestions": paired,
             "accepted": holdout["accepted"] and paired["accepted"], "startupAndWarmupSeconds": startup_and_warmup,
             "crossScopeRejected": True, "callerOutcomeRejected": True, "unauthenticatedRejected": True,
             "model": model, "modelDigest": digest, "approvedCustomerCases": 0}
+
+
+def run(checkpoint, weights, model, digest):
+    assert INSTRUCTION == CANDIDATE
+    return {"run": 391, **evaluate_release(checkpoint, weights, model, digest)}
 
 
 if __name__ == "__main__":
