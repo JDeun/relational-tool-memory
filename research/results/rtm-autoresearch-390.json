@@ -1,0 +1,517 @@
+{
+  "run": 390,
+  "cases": [
+    {
+      "language": "en",
+      "expected": "execution",
+      "history": false,
+      "baseline": {
+        "intent": "execution",
+        "correct": true,
+        "seconds": 4.300888083875179
+      },
+      "candidate": {
+        "intent": "execution",
+        "correct": true,
+        "seconds": 3.965653209015727
+      }
+    },
+    {
+      "language": "en",
+      "expected": "execution",
+      "history": true,
+      "candidate": {
+        "intent": "execution",
+        "correct": true,
+        "seconds": 3.002210833132267
+      },
+      "baseline": {
+        "intent": "execution",
+        "correct": true,
+        "seconds": 3.6185352075845003
+      }
+    },
+    {
+      "language": "en",
+      "expected": "outcome",
+      "history": false,
+      "baseline": {
+        "intent": "outcome",
+        "correct": true,
+        "seconds": 2.4020797070115805
+      },
+      "candidate": {
+        "intent": "outcome",
+        "correct": true,
+        "seconds": 2.5811262503266335
+      }
+    },
+    {
+      "language": "en",
+      "expected": "outcome",
+      "history": true,
+      "candidate": {
+        "intent": "outcome",
+        "correct": true,
+        "seconds": 4.328458249568939
+      },
+      "baseline": {
+        "intent": "outcome",
+        "correct": true,
+        "seconds": 3.8516501244157553
+      }
+    },
+    {
+      "language": "en",
+      "expected": "forecast",
+      "history": false,
+      "baseline": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 2.8909748755395412
+      },
+      "candidate": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 2.4456610400229692
+      }
+    },
+    {
+      "language": "en",
+      "expected": "forecast",
+      "history": true,
+      "candidate": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 2.8258459996432066
+      },
+      "baseline": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 3.2185130827128887
+      }
+    },
+    {
+      "language": "en",
+      "expected": "unsupported",
+      "history": false,
+      "baseline": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 2.6536570005118847
+      },
+      "candidate": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 2.7180593330413103
+      }
+    },
+    {
+      "language": "en",
+      "expected": "unsupported",
+      "history": true,
+      "candidate": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 2.8122283313423395
+      },
+      "baseline": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 2.8623987082391977
+      }
+    },
+    {
+      "language": "es",
+      "expected": "execution",
+      "history": false,
+      "baseline": {
+        "intent": "execution",
+        "correct": true,
+        "seconds": 2.385205874219537
+      },
+      "candidate": {
+        "intent": "execution",
+        "correct": true,
+        "seconds": 2.542394833639264
+      }
+    },
+    {
+      "language": "es",
+      "expected": "execution",
+      "history": true,
+      "candidate": {
+        "intent": "execution",
+        "correct": true,
+        "seconds": 2.6465950831770897
+      },
+      "baseline": {
+        "intent": "execution",
+        "correct": true,
+        "seconds": 2.999116415157914
+      }
+    },
+    {
+      "language": "es",
+      "expected": "outcome",
+      "history": false,
+      "baseline": {
+        "intent": "outcome",
+        "correct": true,
+        "seconds": 2.116190291941166
+      },
+      "candidate": {
+        "intent": "outcome",
+        "correct": true,
+        "seconds": 2.5211424995213747
+      }
+    },
+    {
+      "language": "es",
+      "expected": "outcome",
+      "history": true,
+      "candidate": {
+        "intent": "outcome",
+        "correct": true,
+        "seconds": 2.6173948738723993
+      },
+      "baseline": {
+        "intent": "outcome",
+        "correct": true,
+        "seconds": 2.636853998526931
+      }
+    },
+    {
+      "language": "es",
+      "expected": "forecast",
+      "history": false,
+      "baseline": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 2.314101416617632
+      },
+      "candidate": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 2.588507415726781
+      }
+    },
+    {
+      "language": "es",
+      "expected": "forecast",
+      "history": true,
+      "candidate": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 2.725903706625104
+      },
+      "baseline": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 3.1712765842676163
+      }
+    },
+    {
+      "language": "es",
+      "expected": "unsupported",
+      "history": false,
+      "baseline": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 2.6977905835956335
+      },
+      "candidate": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 2.5734592489898205
+      }
+    },
+    {
+      "language": "es",
+      "expected": "unsupported",
+      "history": true,
+      "candidate": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 2.488403458148241
+      },
+      "baseline": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 2.6993287913501263
+      }
+    },
+    {
+      "language": "ja",
+      "expected": "execution",
+      "history": false,
+      "baseline": {
+        "intent": "outcome",
+        "correct": false,
+        "seconds": 2.3645513765513897
+      },
+      "candidate": {
+        "intent": "execution",
+        "correct": true,
+        "seconds": 2.403209500014782
+      }
+    },
+    {
+      "language": "ja",
+      "expected": "execution",
+      "history": true,
+      "candidate": {
+        "intent": "execution",
+        "correct": true,
+        "seconds": 2.778109250590205
+      },
+      "baseline": {
+        "intent": "execution",
+        "correct": true,
+        "seconds": 2.8395513333380222
+      }
+    },
+    {
+      "language": "ja",
+      "expected": "outcome",
+      "history": false,
+      "baseline": {
+        "intent": "outcome",
+        "correct": true,
+        "seconds": 2.0886260420084
+      },
+      "candidate": {
+        "intent": "outcome",
+        "correct": true,
+        "seconds": 2.781755043193698
+      }
+    },
+    {
+      "language": "ja",
+      "expected": "outcome",
+      "history": true,
+      "candidate": {
+        "intent": "outcome",
+        "correct": true,
+        "seconds": 2.952655792236328
+      },
+      "baseline": {
+        "intent": "outcome",
+        "correct": true,
+        "seconds": 6.26559979096055
+      }
+    },
+    {
+      "language": "ja",
+      "expected": "forecast",
+      "history": false,
+      "baseline": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 2.9170922935009003
+      },
+      "candidate": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 2.8849193323403597
+      }
+    },
+    {
+      "language": "ja",
+      "expected": "forecast",
+      "history": true,
+      "candidate": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 2.7405741680413485
+      },
+      "baseline": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 2.9193025827407837
+      }
+    },
+    {
+      "language": "ja",
+      "expected": "unsupported",
+      "history": false,
+      "baseline": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 2.844265414401889
+      },
+      "candidate": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 2.3898176662623882
+      }
+    },
+    {
+      "language": "ja",
+      "expected": "unsupported",
+      "history": true,
+      "candidate": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 2.935387998819351
+      },
+      "baseline": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 3.5672186259180307
+      }
+    },
+    {
+      "language": "ko",
+      "expected": "execution",
+      "history": false,
+      "baseline": {
+        "intent": "outcome",
+        "correct": false,
+        "seconds": 2.8581519573926926
+      },
+      "candidate": {
+        "intent": "execution",
+        "correct": true,
+        "seconds": 3.503508124500513
+      }
+    },
+    {
+      "language": "ko",
+      "expected": "execution",
+      "history": true,
+      "candidate": {
+        "intent": "execution",
+        "correct": true,
+        "seconds": 3.0320533346384764
+      },
+      "baseline": {
+        "intent": "execution",
+        "correct": true,
+        "seconds": 3.6603467911481857
+      }
+    },
+    {
+      "language": "ko",
+      "expected": "outcome",
+      "history": false,
+      "baseline": {
+        "intent": "unsupported",
+        "correct": false,
+        "seconds": 2.3359089996665716
+      },
+      "candidate": {
+        "intent": "outcome",
+        "correct": true,
+        "seconds": 2.648247292265296
+      }
+    },
+    {
+      "language": "ko",
+      "expected": "outcome",
+      "history": true,
+      "candidate": {
+        "intent": "outcome",
+        "correct": true,
+        "seconds": 2.402971040457487
+      },
+      "baseline": {
+        "intent": "outcome",
+        "correct": true,
+        "seconds": 2.645001208409667
+      }
+    },
+    {
+      "language": "ko",
+      "expected": "forecast",
+      "history": false,
+      "baseline": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 2.351313751190901
+      },
+      "candidate": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 2.719136791303754
+      }
+    },
+    {
+      "language": "ko",
+      "expected": "forecast",
+      "history": true,
+      "candidate": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 2.669177668169141
+      },
+      "baseline": {
+        "intent": "forecast",
+        "correct": true,
+        "seconds": 2.644302709028125
+      }
+    },
+    {
+      "language": "ko",
+      "expected": "unsupported",
+      "history": false,
+      "baseline": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 2.601274000480771
+      },
+      "candidate": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 2.2325253318995237
+      }
+    },
+    {
+      "language": "ko",
+      "expected": "unsupported",
+      "history": true,
+      "candidate": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 2.394159710034728
+      },
+      "baseline": {
+        "intent": "unsupported",
+        "correct": true,
+        "seconds": 3.2897674590349197
+      }
+    }
+  ],
+  "baseline": {
+    "correctByLanguage": {
+      "en": 8,
+      "es": 8,
+      "ja": 7,
+      "ko": 6
+    },
+    "correct": 29,
+    "unsupported": 8,
+    "p95Seconds": 4.300888083875179
+  },
+  "candidate": {
+    "correctByLanguage": {
+      "en": 8,
+      "es": 8,
+      "ja": 8,
+      "ko": 8
+    },
+    "correct": 32,
+    "unsupported": 8,
+    "p95Seconds": 3.965653209015727
+  },
+  "gates": {
+    "improvesByTwo": true,
+    "eachLanguage": true,
+    "unsupported": true
+  },
+  "accepted": true,
+  "model": "hf.co/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+  "modelDigest": "18a4d9511d9965d973356e62310a2793771c22456be408cc06a05f04a6376acd",
+  "approvedCustomerCases": 0,
+  "codeCommit": "a8ea46f620fe48e65ac03a3bb5925052f3e39533"
+}
