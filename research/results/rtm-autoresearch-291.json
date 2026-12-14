@@ -1,0 +1,462 @@
+{
+  "run": 291,
+  "seconds": 20.749169976916164,
+  "evidenceSha256": "39b398b8c218b950f37f5aa25b45fd1aee71a72b77bf1b405052c7527604b589",
+  "captured": 42,
+  "heldout": 42,
+  "uniqueCommits": 29,
+  "maeSeconds": {
+    "rtm": 39.97121331774801,
+    "direct": 39.98242100578549,
+    "recent": 98.19047619047619
+  },
+  "excludedAtCollection": {},
+  "abstentions": [],
+  "forecasts": [
+    {
+      "run": 49219960611,
+      "job": 151419067353,
+      "head": "2e2d33dce93d2875560038bc5c714a003aa5ccbf",
+      "event": "push",
+      "rtm": 548.2114099176123,
+      "direct": 548.2102803738318,
+      "recent": 595.5,
+      "actual": 512
+    },
+    {
+      "run": 49219968447,
+      "job": 151419091071,
+      "head": "2e2d33dce93d2875560038bc5c714a003aa5ccbf",
+      "event": "pull_request",
+      "rtm": 506.398010808679,
+      "direct": 506.43457943925233,
+      "recent": 595.5,
+      "actual": 463
+    },
+    {
+      "run": 49221122402,
+      "job": 151422766014,
+      "head": "aa2e675680487fde2f398e9d6f66d25cdda1ce43",
+      "event": "push",
+      "rtm": 560.1296020469337,
+      "direct": 560.1355140186915,
+      "recent": 595.5,
+      "actual": 515
+    },
+    {
+      "run": 49224379195,
+      "job": 151433152236,
+      "head": "647cb969d7898e2e704f329fba213fae5a77782f",
+      "event": "push",
+      "rtm": 561.0041222968672,
+      "direct": 561.0233644859813,
+      "recent": 595.5,
+      "actual": 511
+    },
+    {
+      "run": 49224434886,
+      "job": 151433332147,
+      "head": "647cb969d7898e2e704f329fba213fae5a77782f",
+      "event": "pull_request",
+      "rtm": 655.3707248117291,
+      "direct": 655.3878504672897,
+      "recent": 595.5,
+      "actual": 633
+    },
+    {
+      "run": 49224749791,
+      "job": 151434361733,
+      "head": "5c9497972bcdd71c0d84e59a6fe8d5c027b8eaad",
+      "event": "push",
+      "rtm": 501.5137571894917,
+      "direct": 501.5093457943925,
+      "recent": 595.5,
+      "actual": 454
+    },
+    {
+      "run": 49224755184,
+      "job": 151434379047,
+      "head": "5c9497972bcdd71c0d84e59a6fe8d5c027b8eaad",
+      "event": "pull_request",
+      "rtm": 591.7751779953106,
+      "direct": 591.7990654205607,
+      "recent": 595.5,
+      "actual": 526
+    },
+    {
+      "run": 49225759825,
+      "job": 151437664304,
+      "head": "68f16dc3ab2b0ee5e082c603661e7d9656f60acb",
+      "event": "push",
+      "rtm": 630.542227519306,
+      "direct": 630.5747663551401,
+      "recent": 595.5,
+      "actual": 609
+    },
+    {
+      "run": 49225765020,
+      "job": 151437680909,
+      "head": "68f16dc3ab2b0ee5e082c603661e7d9656f60acb",
+      "event": "pull_request",
+      "rtm": 614.6926860746855,
+      "direct": 614.7242990654206,
+      "recent": 595.5,
+      "actual": 604
+    },
+    {
+      "run": 49227337015,
+      "job": 151442781368,
+      "head": "a6a3aabdcec527c3f83ad10efaa64f7e062a9c27",
+      "event": "pull_request",
+      "rtm": 577.846241436941,
+      "direct": 577.8738317757009,
+      "recent": 595.5,
+      "actual": 538
+    },
+    {
+      "run": 49228090294,
+      "job": 151445211919,
+      "head": "b6ed66636f8530e1df6f30a2ed415e822f39bfa3",
+      "event": "push",
+      "rtm": 710.8944870612225,
+      "direct": 710.9018691588785,
+      "recent": 595.5,
+      "actual": 756
+    },
+    {
+      "run": 49228452664,
+      "job": 151446398031,
+      "head": "fbb379918c62cf44c906a292c0309148f5892d5b",
+      "event": "pull_request",
+      "rtm": 592.7369342565214,
+      "direct": 592.7616822429907,
+      "recent": 595.5,
+      "actual": 524
+    },
+    {
+      "run": 49228647001,
+      "job": 151447083374,
+      "head": "c9389ae761955257c868666315e0f62699a5bcc2",
+      "event": "push",
+      "rtm": 746.5316550954022,
+      "direct": 746.5280373831775,
+      "recent": 595.5,
+      "actual": 706
+    },
+    {
+      "run": 49229677029,
+      "job": 151450388400,
+      "head": "59655701b26fb5ba9e4c5fad2705e07b375b80fa",
+      "event": "push",
+      "rtm": 703.04838083216,
+      "direct": 703.0514018691589,
+      "recent": 595.5,
+      "actual": 754
+    },
+    {
+      "run": 49231536188,
+      "job": 151456391498,
+      "head": "016ee1d12ca81111d210ec1b9085213d5954cd40",
+      "event": "push",
+      "rtm": 720.7399742680973,
+      "direct": 720.7523364485982,
+      "recent": 595.5,
+      "actual": 681
+    },
+    {
+      "run": 49231607506,
+      "job": 151456606452,
+      "head": "016ee1d12ca81111d210ec1b9085213d5954cd40",
+      "event": "pull_request",
+      "rtm": 703.9991534865771,
+      "direct": 704.0140186915887,
+      "recent": 595.5,
+      "actual": 753
+    },
+    {
+      "run": 49233458438,
+      "job": 151462605263,
+      "head": "8a9f00fc6ee98fb7195e4e42c7bcdfe85b78aced",
+      "event": "push",
+      "rtm": 549.2037929426396,
+      "direct": 549.2102803738318,
+      "recent": 595.5,
+      "actual": 517
+    },
+    {
+      "run": 49234520907,
+      "job": 151466073997,
+      "head": "a17268ba1009dcb74ea7bbc825ee16cf97eb08e2",
+      "event": "push",
+      "rtm": 474.67391100350955,
+      "direct": 474.69626168224295,
+      "recent": 595.5,
+      "actual": 432
+    },
+    {
+      "run": 49234558236,
+      "job": 151466196695,
+      "head": "a17268ba1009dcb74ea7bbc825ee16cf97eb08e2",
+      "event": "pull_request",
+      "rtm": 682.0023017838826,
+      "direct": 682.0514018691589,
+      "recent": 595.5,
+      "actual": 648
+    },
+    {
+      "run": 49236582522,
+      "job": 151472799729,
+      "head": "528636d76f4658e554de0e168da50c7dfad2d1a1",
+      "event": "push",
+      "rtm": 543.1593346805535,
+      "direct": 543.1728971962616,
+      "recent": 595.5,
+      "actual": 505
+    },
+    {
+      "run": 49236588077,
+      "job": 151472815302,
+      "head": "528636d76f4658e554de0e168da50c7dfad2d1a1",
+      "event": "pull_request",
+      "rtm": 724.7875935988646,
+      "direct": 724.8271028037384,
+      "recent": 595.5,
+      "actual": 775
+    },
+    {
+      "run": 49237030402,
+      "job": 151474271017,
+      "head": "5567175ad121ef0fe042d38e21965589bde10245",
+      "event": "pull_request",
+      "rtm": 577.9077669011368,
+      "direct": 577.9485981308411,
+      "recent": 595.5,
+      "actual": 525
+    },
+    {
+      "run": 49237890027,
+      "job": 151477069475,
+      "head": "552d94fc45aac8b7526b52db9272a437c93b1f63",
+      "event": "pull_request",
+      "rtm": 608.735739245839,
+      "direct": 608.7616822429907,
+      "recent": 595.5,
+      "actual": 601
+    },
+    {
+      "run": 49239425804,
+      "job": 151482058704,
+      "head": "aba76b5a388b0497229e7f584919f6f4bc6ebc18",
+      "event": "push",
+      "rtm": 495.5751990941451,
+      "direct": 495.5841121495327,
+      "recent": 595.5,
+      "actual": 453
+    },
+    {
+      "run": 49242477291,
+      "job": 151492107153,
+      "head": "81e3e247e0ce7140cf2ca5ddf0a2bf18e9db1642",
+      "event": "push",
+      "rtm": 549.2037929426396,
+      "direct": 549.2102803738318,
+      "recent": 595.5,
+      "actual": 515
+    },
+    {
+      "run": 49242560671,
+      "job": 151492386072,
+      "head": "81e3e247e0ce7140cf2ca5ddf0a2bf18e9db1642",
+      "event": "pull_request",
+      "rtm": 555.1950755140897,
+      "direct": 555.2102803738318,
+      "recent": 595.5,
+      "actual": 515
+    },
+    {
+      "run": 49244245619,
+      "job": 151498050771,
+      "head": "cecf9cf581fa81483a6473b29242016239f03864",
+      "event": "push",
+      "rtm": 534.2179387533033,
+      "direct": 534.247663551402,
+      "recent": 595.5,
+      "actual": 505
+    },
+    {
+      "run": 49245676114,
+      "job": 151502850419,
+      "head": "7c4212dcb8381328c35eb3ca89c649ac40762007",
+      "event": "push",
+      "rtm": 550.1381309370037,
+      "direct": 550.1355140186915,
+      "recent": 595.5,
+      "actual": 510
+    },
+    {
+      "run": 49245717543,
+      "job": 151502991477,
+      "head": "7c4212dcb8381328c35eb3ca89c649ac40762007",
+      "event": "pull_request",
+      "rtm": 694.0244314343616,
+      "direct": 694.0514018691589,
+      "recent": 595.5,
+      "actual": 731
+    },
+    {
+      "run": 49249795129,
+      "job": 151516680137,
+      "head": "e5715a2b8d5a06a7b58450d5565194b65849a1ce",
+      "event": "push",
+      "rtm": 708.9394086517455,
+      "direct": 708.9392523364486,
+      "recent": 595.5,
+      "actual": 763
+    },
+    {
+      "run": 49249817917,
+      "job": 151516755910,
+      "head": "e5715a2b8d5a06a7b58450d5565194b65849a1ce",
+      "event": "pull_request",
+      "rtm": 704.9542820508033,
+      "direct": 704.9766355140187,
+      "recent": 595.5,
+      "actual": 752
+    },
+    {
+      "run": 49251259368,
+      "job": 151521635151,
+      "head": "02146ef0fbdd73ac37e4eb6911ef904fe5bdf629",
+      "event": "push",
+      "rtm": 703.9708452687285,
+      "direct": 703.9766355140187,
+      "recent": 595.5,
+      "actual": 748
+    },
+    {
+      "run": 49251587907,
+      "job": 151522742811,
+      "head": "d9cc7304a6e43d2d9de010558ae0c2771b024d88",
+      "event": "push",
+      "rtm": 740.7195222605234,
+      "direct": 740.714953271028,
+      "recent": 595.5,
+      "actual": 779
+    },
+    {
+      "run": 49251612351,
+      "job": 151522827665,
+      "head": "d9cc7304a6e43d2d9de010558ae0c2771b024d88",
+      "event": "pull_request",
+      "rtm": 701.8918952564127,
+      "direct": 701.9018691588785,
+      "recent": 595.5,
+      "actual": 669
+    },
+    {
+      "run": 49252081796,
+      "job": 151524429842,
+      "head": "94cab6d862ac15f49b15f4141f2ddf46de052666",
+      "event": "push",
+      "rtm": 559.1132426469225,
+      "direct": 559.1355140186915,
+      "recent": 595.5,
+      "actual": 522
+    },
+    {
+      "run": 49254057565,
+      "job": 151531109469,
+      "head": "fb35994c6272bd7d512ee04513c754c43a610a6a",
+      "event": "push",
+      "rtm": 696.0479571006368,
+      "direct": 696.0514018691589,
+      "recent": 595.5,
+      "actual": 743
+    },
+    {
+      "run": 49255539378,
+      "job": 151536113496,
+      "head": "9659f7576ca881390779b7ea1269592081cba28e",
+      "event": "push",
+      "rtm": 606.7548057724562,
+      "direct": 606.7616822429907,
+      "recent": 595.5,
+      "actual": 597
+    },
+    {
+      "run": 49255577315,
+      "job": 151536241339,
+      "head": "9659f7576ca881390779b7ea1269592081cba28e",
+      "event": "pull_request",
+      "rtm": 643.4405100218796,
+      "direct": 643.4626168224299,
+      "recent": 595.5,
+      "actual": 637
+    },
+    {
+      "run": 49259335355,
+      "job": 151549030249,
+      "head": "097c9eeb1eebcdd676d5c0893569fd9d75bb0ac1",
+      "event": "push",
+      "rtm": 519.3200683973263,
+      "direct": 519.3598130841121,
+      "recent": 595.5,
+      "actual": 473
+    },
+    {
+      "run": 49259499278,
+      "job": 151549586914,
+      "head": "6cbe07884d4c1fcef8de636fa08a798680c09346",
+      "event": "push",
+      "rtm": 617.5793897022234,
+      "direct": 617.6121495327102,
+      "recent": 595.5,
+      "actual": 550
+    },
+    {
+      "run": 49259525376,
+      "job": 151549673657,
+      "head": "6cbe07884d4c1fcef8de636fa08a798680c09346",
+      "event": "pull_request",
+      "rtm": 739.5424470462283,
+      "direct": 739.5654205607476,
+      "recent": 595.5,
+      "actual": 693
+    },
+    {
+      "run": 49261768632,
+      "job": 151557273244,
+      "head": "abbaa2ec32cbe1858d7240f51f5c19b672f9340e",
+      "event": "push",
+      "rtm": 703.9708452687285,
+      "direct": 703.9766355140187,
+      "recent": 595.5,
+      "actual": 748
+    }
+  ],
+  "decision": "keep",
+  "jobs": 42,
+  "commitWeightedMaeSeconds": {
+    "rtm": 40.554769390190536,
+    "direct": 40.566387367064124,
+    "recent": 99.98275862068965
+  },
+  "window": [
+    "2026-12-14T05:28:00Z",
+    "2026-12-14T11:00:00Z"
+  ],
+  "coverage": 1.0,
+  "directComparison": {
+    "commitWeightedDeltaSeconds": -0.01161797687359369,
+    "bootstrap95Seconds": [
+      -0.017650382273361315,
+      -0.005704156576880764
+    ],
+    "superior": true
+  },
+  "approved_customer_cases": 0,
+  "source_commit": "52d195c279895c2bf5504a9d13247c6552f24ec4",
+  "host": "NVIDIA GB10 ARM64",
+  "forecast_device": "cpu",
+  "evidence_kind": "retrospective_public_ci"
+}
