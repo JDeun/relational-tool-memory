@@ -1,0 +1,22 @@
+{
+  "run": 326,
+  "decision": "keep",
+  "release_commit": "fe3f3c60117ae43b910021aaa94e280cfe1d86aa",
+  "image": "sha256:75db503b87f6c333b6e23b5bc33ff2479e13e5be8fa1795872ef3a1223677389",
+  "load_seconds": 120,
+  "recovery_seconds": 3.60512038692832,
+  "attempts": 5760,
+  "withdrawal_cycles": 10,
+  "withdrawn_revisions_seen": 10,
+  "withheld_while_withdrawn": 490,
+  "isolated_predictions": 2880,
+  "mismatches": 0,
+  "p95_ms": 3.5103242844343185,
+  "p99_ms": 3.8182977586984634,
+  "audit": {
+    "mcp-typed": 7,
+    "openapi-typed": 27
+  },
+  "replayed_responses": 8,
+  "approved_customer_cases": 0
+}

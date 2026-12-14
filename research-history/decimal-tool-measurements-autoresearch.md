@@ -118,3 +118,16 @@ docker build --label "org.opencontainers.image.revision=$release" --tag rtm:type
 PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/rtm_typed_instrument_container.py \
   --checkpoint "$rtm_checkpoint" --image rtm:typed-instruments --release-commit "$release"
 ```
+
+## 실행 326 · 승인 계측의 철회와 재획득 중 동시 예측
+
+324의 동일 ARM64 이미지와 OpenAPI·MCP 스코프를 사용한다. 각 도구에 실제 개입을 기록한 뒤 12개 작업자가 120초 동안 초당 48번 보류 조합을 읽는다. OpenAPI에서 단위 지정 한계 계측을 열 번 철회하고 실제 읽기값으로 다시 연결한다. 예측의 리비전에 따라 정상 예측이나 보류를 기대하고, 변경하지 않는 MCP의 결과도 같은 방법으로 확인한다. 5,000회 이상 요청과 독립 범위의 정상 예측 2,000회 이상, 철회한 10개 리비전 모두의 보류 확인, 결과·리비전 오류 0건, p95 100ms·p99 250ms 이내, 강제 종료 뒤 90초 안에 복구와 두 원장 감사를 기준으로 둔다. 부하의 반복 요청을 별개의 도구 사례나 고객 표본으로 계산하지 않는다.
+
+[선행 실행](../research/results/rtm-autoresearch-326-pilot.json)은 최초에 SQLite에서 읽은 배열을 열 번의 재획득에 재사용했다. 매번 실제 계측을 다시 읽는 조건을 적용해 재실행했다. 선행 실행 커밋은 `5e5123205b4f63e348b7cde7bf05fc51ffcfb1b1`이고 결과 SHA-256은 `9e17c00c32914e3e51b5eda876d10885ab2bcec85ca9f03445e83b994bf7ceb7`이다.
+
+[실행 326 결과](../research/results/rtm-autoresearch-326.json)에서 5,760개 읽기 요청의 결과와 리비전 불일치는 0건이었다. OpenAPI의 계측 철회 리비전 10개에서 486건을 보류했다. 독립 MCP는 2,880건의 정상 예측을 계속 반환했다. p95는 3.45ms, p99는 3.71ms였다. 강제 종료 3.61초 뒤 서비스가 시작됐고 응답 8건과 두 원장의 감사 결과가 일치했다. 검증 러너의 커밋은 `76d99f380796f4636b1a72a8bf8e3c91d97863b2`이며 결과 SHA-256은 `8bd65365ba321cc4062a565cd608255f8fd489fe6893f8625e6c5935f0f5a961`이다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" python research/evaluations/rtm_typed_measurement_load.py \
+  --checkpoint "$rtm_checkpoint" --image rtm:typed-instruments --release-commit fe3f3c60117ae43b910021aaa94e280cfe1d86aa
+```
