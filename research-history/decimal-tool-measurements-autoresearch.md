@@ -41,3 +41,9 @@ weights=research/models/rtm-persistent-sparse.safetensors
 python research/evaluations/rtm_decimal_schema_guard.py
 python research/evaluations/rtm_exact_decimal_release.py --checkpoint "$rtm_checkpoint" --weights "$weights"
 ```
+
+## 실행 314 · 소수 스코프의 동시 읽기·정정·섀도 수집
+
+312의 제품 커밋에 소수값을 쓰는 두 도구를 연결한다. 12개 작업자가 120초 동안 이미 검증한 입력 24개를 교대로 읽는다. OpenAPI의 근거에 모순을 추가했다 철회하는 작업과, MCP의 읽기 결과를 같은 숫자의 다른 표기로 재전송해 실제 도구 결과를 붙이는 섀도 작업을 동시에 실행한다. 요청 수는 반복된 부하의 크기이며 독립 테스트 사례 수가 아니다.
+
+예측 요청 최소 1,500건, 모순 추가 및 철회 각 12회 이상, 리비전·판정 불일치 0건, p95 100ms 및 p99 250ms 이하를 요구한다. 실제 MCP를 호출한 섀도 비교 60건에서 재전송은 중복을 만들지 않아야 한다. 강제 종료 뒤 24개 응답과 두 원장을 재현하고, 가명화한 섀도 자료에는 원문 요청을 저장하지 않는다. 실제 고객 표본은 0건이다.
