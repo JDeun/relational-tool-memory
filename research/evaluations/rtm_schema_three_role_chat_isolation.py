@@ -29,6 +29,19 @@ from rtm_workflow_general_isolation import general_queries, sample
 from rtm_service.ledger import Ledger
 
 
+CONTEXT_CUTS = {"http": 7, "mcp": 8}
+
+
+def supplier_case(role, *, replicas, context_conditions):
+    case, schema = supplier.declaration(role, cube=True, replicas=replicas, context_condition=context_conditions)
+    if not context_conditions:
+        return case, schema
+    definition, rows, payloads = case
+    keep = [index for index, row in enumerate(rows) if row["bad"] or row["batch"] == 0]
+    definition["points"] = [definition["points"][index] for index in keep]
+    return (definition, [rows[index] for index in keep], [payloads[index] for index in keep]), schema
+
+
 def frozen_forecasts(arm):
     held = sorted(set(range(len(arm.rows))) - arm.touched)
     active = [point for point in held if arm.rows[point]["bad"]]
@@ -92,11 +105,11 @@ def conditional_chat(arm, result, points, *, context_conditions=False):
 
 
 def run(checkpoint, weights, dataset, release, *, request_conditions=False, context_conditions=False):
-    conditions = ({role: (mask, cut * 2, flip, list(supplier.CONTEXT_PATHS[role]))
-                   for role, (mask, cut, flip) in CONTEXT_TRIALS.items()}
+    conditions = ({role: (mask, CONTEXT_CUTS[role], flip, list(supplier.CONTEXT_PATHS[role]))
+                   for role, (mask, _, flip) in CONTEXT_TRIALS.items()}
                   if context_conditions else CONDITIONAL_TRIALS if request_conditions else {})
     trial_type = ContextTrial if context_conditions else AdaptiveTrial
-    replicas = 16 if context_conditions else 8 if request_conditions else 6
+    replicas = 15 if context_conditions else 8 if request_conditions else 6
     datasets = sample(dataset)
     check_model()
     with TemporaryDirectory(prefix="rtm-three-role-chat-") as folder, backend_relay() as (port, offline), ExitStack() as resources:
@@ -119,8 +132,7 @@ def run(checkpoint, weights, dataset, release, *, request_conditions=False, cont
             "mcp": resources.enter_context(grouped.mcp_tool(
                 supplier.__file__, arguments=mcp_args, structured=True)),
         }
-        cases = {role: supplier.declaration(role, cube=True, replicas=replicas,
-                                            context_condition=context_conditions) for role in ROLES}
+        cases = {role: supplier_case(role, replicas=replicas, context_conditions=context_conditions) for role in ROLES}
         for case, _ in cases.values():
             case[0].update(adaptive_joint_probes=True, require_complete_joint_grid=True, three_role_joint_readout=True)
             if conditions:
