@@ -191,11 +191,16 @@ def preflight():
 
 
 @torch.no_grad()
-def decide(models, raw, invariant, kind, panel, values):
+def candidate_beliefs(models, raw, invariant, kind, values):
     descriptors, outcomes = (torch.tensor([items], dtype=torch.float32) for items in records(kind, values))
     beliefs = {name: tuple(model(descriptors, outcomes).double().softmax(-1)[0].tolist()) for name, model in models.items()}
-    beliefs.update(raw=raw[values], contrast=invariant[contrasts(values)],
-                   oracle=law(values, RELIABILITY[panel], panel != 2))
+    beliefs.update(raw=raw[values], contrast=invariant[contrasts(values)])
+    return beliefs
+
+
+def decide(models, raw, invariant, kind, panel, values):
+    beliefs = candidate_beliefs(models, raw, invariant, kind, values)
+    beliefs["oracle"] = law(values, RELIABILITY[panel], panel != 2)
     plans = {name: choose(prior) for name, prior in beliefs.items()}
     plans.update(fixed=0, contrastAtRelation=plans["relation"], relationAtContrast=plans["contrast"])
     return beliefs, plans
