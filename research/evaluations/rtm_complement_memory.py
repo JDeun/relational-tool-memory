@@ -178,6 +178,8 @@ def summarize(rows):
     for baseline, candidate in (("free", "equivariant"), ("equivariantIndividual", "equivariant"),
                                 ("empirical", "equivariant"), ("qwenFree", "qwenEquivariant"),
                                 ("qwenFree", "qwenSymmetrized")):
+        if candidate not in rows[0]["predictions"]:
+            continue
         differences = []
         for row in rows:
             y = row["labels"][0]
@@ -192,11 +194,15 @@ def summarize(rows):
 def assess(folder, checkpoint, release, calls):
     training = json.loads((folder / "training.json").read_text())
     models = load_models(folder, training)
-    reader = PersistentRTM.load(checkpoint, FROZEN, scope="complement-holdout", warmup=False)
+    augment = None
+    if checkpoint is not None:
+        reader = PersistentRTM.load(checkpoint, FROZEN, scope="complement-holdout", warmup=False)
+        augment = partial(qwen_readouts, reader)
     rows, frozen = grouped.collect(models, torch.tensor(training["histogram"]), calls, HELD, CASES,
-                                  correction_arm="equivariant", augment_forecasts=partial(qwen_readouts, reader),
+                                  correction_arm="equivariant", augment_forecasts=augment,
                                   tool_names=current.TOOLS)
     return {"run": RUN, "release": release, "predictionSeal": frozen, "training": training,
+            **({"readout": "memory-only"} if augment is None else {}),
             "summary": summarize(rows), "rows": rows}
 
 
@@ -210,6 +216,7 @@ def main():
     stage.add_argument("--stdio", action="store_true")
     parser.add_argument("--weights", type=Path)
     parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--memory-only", action="store_true")
     parser.add_argument("--release")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
@@ -228,6 +235,8 @@ def main():
         assert replay == archived
         result = {"run": RUN, "verifiedPolicies": len(replay["rows"]), "predictionSeal": replay["predictionSeal"]}
     else:
+        if args.checkpoint is None and not args.memory_only:
+            parser.error("--evaluate requires --checkpoint or --memory-only")
         with (grouped.http_tool(native_provider, published=grouped.API, endpoint=grouped.ROUTE, structured=True) as http,
               grouped.mcp_tool(__file__, structured=True) as mcp):
             result = assess(args.weights, args.checkpoint, args.release, {"openapi": http, "mcp": mcp})
