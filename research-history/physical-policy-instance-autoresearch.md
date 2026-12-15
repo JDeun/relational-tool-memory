@@ -402,3 +402,52 @@ python research/evaluations/rtm_schema_joint_grid_challenge.py \
   --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
   --release "$(git rev-parse --short HEAD)" --three-role-readout
 ```
+
+## R631 세 역할 판독의 지속 부하와 장애 복구
+
+R630의 세 역할 OpenAPI·MCP 공급자를 GB10의 디스크 기반 원장에 등록한다. R622와 같은 요청률로 스코프마다 초당 학습형 조회 24회와 새 공급자 서명을 검증한 실행 결과 기록 2회를 15분 동안 예약한다. 60초 구간 15개 각각에서 예약된 조회와 기록의 90% 이상을 해당 구간에 완료하고, 예약 시각부터 응답까지 조회 p95 40ms와 p99 80ms를 넘지 않아야 한다. 늦게 시작하거나 끝난 요청은 실제 대기 시간을 포함해 집계한다. 응답과 예상값의 불일치, 리비전 역행, 실행 오류는 0건이어야 한다. 동일한 시험의 3분 실행은 Mac에서 기능과 실패 복구를 교차 확인하는 데 사용한다.
+
+부하가 끝나면 다른 스코프가 계속 읽는 동안 OpenAPI 공급자의 정책을 바꾼다. 이전 두 역할 비교에 사용한 방식을 재사용해 이전 정책 거부, 일시 보류, 새 실제 증거에 따른 세 역할 예측을 확인한다. 살아 있는 MCP 스코프의 같은 정책·예측·리비전은 전환 동안 일치해야 한다. 다음 실제 공급자 영수증을 원장에 제출하는 시점에 서비스를 강제 종료하고, 이미 받은 동일 영수증을 재실행 없이 재전송한다. 커밋 여부와 관계없이 이벤트는 정확히 한 번 기록돼야 한다. 두 스코프의 예측을 복원하고 전체 원장 감사를 통과해야 한다. GB10의 프로세스 종료부터 재시작 후 예측과 재전송 확인까지 90초 이내를 요구하고, 실제 저널 방식과 복구 시각을 보고한다.
+
+디스크 볼륨에 만든 작업 디렉터리를 `--workdir`에 지정합니다. Mac 교차 확인은 `--windows 3`을 사용합니다. `scheduledP95Ms`와 `scheduledP99Ms`는 응답을 받은 조회의 예약 시각부터 계산합니다. `readsOnTime`과 `writesOnTime`은 각 60초 구간에 배정된 요청이 그 구간 안에 끝났는지 집계합니다. 원장 상태 검증은 도구별 증거 서명, 정책 전환, 복원한 응답과 원장 이벤트의 일치 여부를 포함합니다.
+
+```bash
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_three_role_sustained_load.py \
+  --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+  --release "$(git rev-parse --short HEAD)" --workdir "$RTM_LOAD_WORKDIR"
+```
+
+### R631 결과
+
+| 장치 | 지속 시간 | 조회 | 서명된 기록 | 가장 높은 구간 p95·p99 | 구간 판정 |
+| --- | ---: | ---: | ---: | --- | --- |
+| GB10 NVMe ext4 | 15분 | 43,200 | 3,600 | 57.48·139.67ms | 19/30 통과 |
+| Mac | 3분 | 8,640 | 720 | 24.21·32.28ms | 6/6 통과 |
+
+두 장치에서 예약량을 구간 안에 모두 처리했고 응답·리비전 불일치와 읽기 실패가 0건이었습니다. GB10에서는 OpenAPI의 10∼15분, MCP의 11∼15분 구간이 조회 지연 기준에 미달했습니다. 두 장치 모두 `DELETE` 저널을 사용했습니다. GB10의 SQLite는 3.45.1이었고 Mac은 3.50.4였습니다.
+
+OpenAPI 정책 전환 동안 정상 MCP 예측을 GB10 98회, Mac 300회 확인했습니다. 두 장치에서 차단한 다음 영수증은 강제 종료 전에 커밋되지 않았고, 동일 영수증 재전송 뒤 각각 정확히 한 건이 기록됐습니다. 두 스코프의 예측 및 재전송 확인까지 GB10은 14.21초, Mac은 69.65초가 걸렸습니다. GB10의 최종 감사 리비전은 OpenAPI 1,832, MCP 1,817이었습니다. [30개 구간의 지연·복구와 감사](../research/results/rtm-autoresearch-631-three-role-sustained-load.json)
+
+후속 GB10 진단에서는 응답을 고정한 판독기와 반복 증거로 원장 상태 재구성과 출처 조회를 분리했습니다. 증거 16건에서 1,800건으로 늘었을 때 상태 재구성 중앙값은 0.93ms에서 4.09ms, 출처 조회는 0.12ms에서 6.33ms로 늘었습니다. 같은 리비전에서 다시 읽는 중앙값은 1,800건에서도 0.08ms 미만이었습니다. 이 진단은 증거가 쌓일 때 늘어나는 작업을 보여 줍니다. 실제 동시 부하의 꼬리 지연 전체를 이 값만으로 설명할 수 없습니다. [`rtm_schema_three_role_replay_cost.py`](../research/evaluations/rtm_schema_three_role_replay_cost.py)
+
+## R632 세 역할 스코프와 일반 다국어 질의의 격리
+
+Mac에서 R630의 실제 OpenAPI·MCP 세 역할 스코프를 함께 연다. 각 스코프에서 검사에 사용하지 않은 요청 12개를 실제 결과와 대조한 뒤 예측과 원장 리비전을 고정한다. 같은 프로세스의 일반 대화 API에 R428이 사용한 공개 Belebele 영어·스페인어·일본어·한국어 요청 32건을 보낸다. 동일 Gemma에 직접 보낸 답과 32건 모두 일치하고, 전체 24건 및 언어별 5건 이상을 맞히며, 대화 p95가 15초 이하여야 한다. 일반 대화 중 원장과 공급자 실행 건수는 바뀌지 않아야 한다. 시험용 대화 중계기만 끊어 대화가 503을 반환할 때 두 스코프의 예측 24개와 원장이 유지돼야 한다.
+
+첫 실행에서는 Gemma 준비 후 세 역할 스코프를 확정하는 중 계측 계획 요청이 시험 클라이언트의 10초 제한을 넘겼다. 확정 단계의 클라이언트 제한을 60초로 설정하고 완료 시간을 별도 기록한다. 공개 질의의 표본과 15초 p95 기준은 그대로 적용한다.
+
+60초로 재시도한 경우에도 Gemma를 먼저 준비한 상태에서 계측 계획 요청이 제한을 넘겼다. 세 역할 스코프의 실제 근거를 먼저 확보한 뒤 Gemma를 준비해, 준비가 끝난 제품의 일반 대화와 도구 예측 격리를 평가한다. 이 재실행은 두 모델을 동시에 준비하는 동안의 계측 지연과 구별한다.
+
+### R632 결과
+
+순차 준비에서 두 세 역할 스코프의 확정과 미사용 입력 대조에는 51.73초, 뒤이은 Gemma 준비에는 32.38초가 걸렸습니다. 공개 독해 32건의 답은 같은 Gemma를 직접 호출한 답과 모두 일치했고, R428에 기록된 답도 그대로 재현했습니다. 영어 8/8, 스페인어 6/8, 일본어 7/8, 한국어 8/8로 합계 29/32건을 맞혔고 대화 p95는 6.71초였습니다. 표본은 같은 문항을 다시 실행한 제품 회귀 시험입니다.
+
+대화 중 원장 리비전과 내용이 보존됐고 공급자 실행은 0건이었습니다. 대화 중계기를 끊으면 일반 대화에 503을 반환했고, 두 세 역할 스코프에서 비교한 예측 24건은 그대로 제공했습니다. [공개 문항별 결과와 격리](../research/results/rtm-autoresearch-632-three-role-chat-isolation.json)
+
+```bash
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations" \
+python research/evaluations/rtm_schema_three_role_chat_isolation.py \
+  --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+  --dataset "$BELEBELE_DIR" --release "$(git rev-parse --short HEAD)"
+```
