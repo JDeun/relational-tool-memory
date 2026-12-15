@@ -451,3 +451,9 @@ python research/evaluations/rtm_schema_three_role_chat_isolation.py \
   --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
   --dataset "$BELEBELE_DIR" --release "$(git rev-parse --short HEAD)"
 ```
+
+## R633 커밋한 상태와 검증된 출처 해석의 재사용
+
+R631에서 확인한 상태 재구성과 출처 해석을 줄인다. 기록 경로가 실제로 커밋한 모델 상태를 같은 리비전의 조회에 재사용한다. 커밋 실패·중복 재전송·다른 프로세스의 쓰기에서 이전 조회와 새 조회가 각각 올바른 리비전을 읽어야 한다. 출처를 읽을 때는 여전히 원장에서 범위·이벤트·리비전을 조회한다. 같은 내용과 다이제스트의 해석을 재사용하고 내용·다이제스트 변조나 누락은 보류해야 한다.
+
+GB10의 같은 디스크와 SQLite 구성에서 R631의 15분 부하를 다시 실행한다. 동일한 조회·서명 기록 예약량과 60초별 기준 p95 40ms, p99 80ms를 적용한다. 모든 구간이 통과하고 응답·리비전 불일치 0건, 정책 전환 중 다른 스코프의 예측 유지, 같은 서명 영수증의 한 번만 기록, 강제 종료 뒤 90초 이내 복구와 전체 원장 감사를 요구한다. Mac에서는 동일 코드로 3분 교차 확인을 진행한다. R631과 같은 활성 근거 수에서 재구성과 첫 조회 비용을 분리해 다시 측정한다.
