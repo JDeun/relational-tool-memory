@@ -100,7 +100,7 @@ def verify_receipt_binding(arm, result):
             "providerRejected": True, "journalRejected": True}
 
 
-def run(checkpoint, weights, release):
+def run(checkpoint, weights, release, *, contrast_first=False):
     with TemporaryDirectory(prefix="rtm-context-condition-") as folder, ExitStack() as resources:
         root = Path(folder)
         cases, adapters, signatures = {}, {}, {}
@@ -117,6 +117,8 @@ def run(checkpoint, weights, release):
             cases[role], schema = supplier.declaration(role, cube=True, replicas=8, context_condition=True)
             cases[role][0].update(adaptive_joint_probes=True, require_complete_joint_grid=True,
                                   three_role_joint_readout=True, discover_request_condition=True)
+            if contrast_first:
+                cases[role][0]["prioritize_condition_contrasts"] = True
             adapters[role], signatures[role] = supplier.provider_adapter(role, schema, tool, cube=True)
 
         viewer, executor = token_hex(24), token_hex(24)
@@ -144,7 +146,7 @@ def run(checkpoint, weights, release):
         audit = json.loads(subprocess.check_output([sys.executable, "-m", "rtm_service", "audit-schema",
                                                    "--db", ledger, *common], timeout=600))
         assert audit == {arm.name: arm.revision for arm in arms.values()}
-        return {"run": 643, "release": release, "suppliers": results, "auditedRevisions": audit,
+        return {"run": 645 if contrast_first else 643, "release": release, "suppliers": results, "auditedRevisions": audit,
                 "verifiedSignatures": {role: len(ids) for role, ids in signatures.items()}, "restoredAfterRestart": True}
 
 
@@ -153,5 +155,6 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--release", required=True)
+    parser.add_argument("--contrast-first", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(run(args.checkpoint, args.weights, args.release), indent=2, sort_keys=True))
+    print(json.dumps(run(args.checkpoint, args.weights, args.release, contrast_first=args.contrast_first), indent=2, sort_keys=True))

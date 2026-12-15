@@ -37,7 +37,7 @@ class SchemaRTM(nn.Module):
                  require_execution_receipts=False, require_correction_receipts=False, failure_codes=None, track_failure_transitions=False,
                  learned_memory_comparison=False, axis_memory=None, joint_hypothesis_readout=False, adaptive_joint_probes=False,
                  require_complete_joint_grid=False, three_role_joint_readout=False, discover_request_condition=False,
-                 condition_requests=None, _discovery_geometry=None):
+                 condition_requests=None, prioritize_condition_contrasts=False, _discovery_geometry=None):
         super().__init__()
         self.reader = reader
         self.scope = reader.scope if scope is None else scope
@@ -132,6 +132,9 @@ class SchemaRTM(nn.Module):
             raise ValueError("Request condition discovery requires three-role joint readout and registered raw requests.")
         self.discover_request_condition = discover_request_condition
         self._condition_requests = tuple(condition_requests or ())
+        if type(prioritize_condition_contrasts) is not bool or (prioritize_condition_contrasts and not discover_request_condition):
+            raise ValueError("Prioritizing condition contrasts requires request condition discovery.")
+        self.prioritize_condition_contrasts = prioritize_condition_contrasts
         if failure_codes is not None and (not require_execution_receipts or not isinstance(failure_codes, (list, tuple))
                 or not 1 <= len(failure_codes) <= 32 or not all(map(valid_failure_code, failure_codes))
                 or len(set(failure_codes)) != len(failure_codes)):
@@ -325,7 +328,8 @@ class SchemaRTM(nn.Module):
         with self._lock:
             if self.discover_request_condition:
                 grid = self._condition_grid()
-                check = grid.next_query(self._discovery, read_sources) if grid is not None else None
+                check = (grid.next_query(self._discovery, read_sources, prioritize_contrasts=self.prioritize_condition_contrasts)
+                         if grid is not None else None)
                 return check if allowed is None or (check is not None and check.point in allowed) else None
             if self.require_complete_joint_grid:
                 check = complete_grid_check(self._discovery, self._point_keys, self._joint_grid, read_sources,
@@ -441,6 +445,8 @@ class SchemaRTM(nn.Module):
                 state["three_role_joint_readout"] = True
             if self.discover_request_condition:
                 state["discover_request_condition"] = True
+            if self.prioritize_condition_contrasts:
+                state["prioritize_condition_contrasts"] = True
             if self.learned_memory_comparison:
                 state["learned_memory_comparison"] = True
             if self._axis_memory is not None:
@@ -468,6 +474,7 @@ class SchemaRTM(nn.Module):
                 or snapshot.get("require_complete_joint_grid", False) is not self.require_complete_joint_grid
                 or snapshot.get("three_role_joint_readout", False) is not self.three_role_joint_readout
                 or snapshot.get("discover_request_condition", False) is not self.discover_request_condition
+                or snapshot.get("prioritize_condition_contrasts", False) is not self.prioritize_condition_contrasts
                 or snapshot.get("learned_memory_comparison", False) is not self.learned_memory_comparison
                 or snapshot.get("learned_axis_memory_sha256") != binding.get("learned_axis_memory_sha256")
                 or snapshot.get("instrument_catalog_sha256") != self._catalog_digest):
@@ -504,6 +511,7 @@ class SchemaRTM(nn.Module):
                            three_role_joint_readout=self.three_role_joint_readout,
                            discover_request_condition=self.discover_request_condition,
                            condition_requests=self._condition_requests,
+                           prioritize_condition_contrasts=self.prioritize_condition_contrasts,
                            _discovery_geometry=self._discovery_geometry)
         memory.restore(snapshot)
         memory._decode_hypothesis = self._decode_hypothesis

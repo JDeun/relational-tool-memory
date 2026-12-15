@@ -58,11 +58,20 @@ def outcomes(state, profile, point):
     return tuple(supports)
 
 
-def distinguishing_point(state, profiles, observed):
-    scores = {point: min(outcomes(state, profiles[point], point)) for point in sorted(profiles.keys() - observed)}
-    if any(scores.values()):
-        return max(scores, key=scores.__getitem__)
-    return None
+def distinguishing_point(state, profiles, observed, *, prioritize_contrasts=False):
+    scores = {}
+    for point in sorted(profiles.keys() - observed):
+        profile = profiles[point]
+        spread = min(outcomes(state, profile, point))
+        if not spread:
+            continue
+        confirmed = [0, 0]
+        if prioritize_contrasts:
+            for candidate, tables, _ in state:
+                if (value := tables[candidate.partitions[point]].get(profile)) is not None:
+                    confirmed[value] += 1
+        scores[point] = (min(confirmed), spread)
+    return max(scores, key=scores.__getitem__) if scores else None
 
 
 def mask_field(payload, path):
@@ -113,10 +122,10 @@ class RequestConditionGrid:
         self.state = version_space((uniform, *candidate_partitions(requests)), self.profiles, observed)
         self.observed = observed
 
-    def next_query(self, discovery, read_sources):
+    def next_query(self, discovery, read_sources, *, prioritize_contrasts=False):
         if not self.state:
             return None
-        point = distinguishing_point(self.state, self.profiles, self.observed.keys())
+        point = distinguishing_point(self.state, self.profiles, self.observed.keys(), prioritize_contrasts=prioritize_contrasts)
         if point is not None:
             anchor = min(self.observed, key=lambda index: ((self.profiles[index] ^ self.profiles[point]).bit_count(), index))
             return discovery.joint_check(anchor, point)

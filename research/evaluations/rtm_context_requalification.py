@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from functools import partial
 from pathlib import Path
 
 import rtm_schema_joint_readout as supplier
@@ -11,24 +12,8 @@ from rtm_model.request_condition import (
     Candidate,
     candidate_partitions,
     distinguishing_point,
-    outcomes,
     version_space,
 )
-
-
-def contrast_first(state, profiles, observed):
-    scores = {}
-    for point in sorted(profiles.keys() - observed):
-        profile = profiles[point]
-        known = [0, 0]
-        for candidate, tables, _ in state:
-            value = tables[candidate.partitions[point]].get(profile)
-            if value is not None:
-                known[value] += 1
-        remaining = min(outcomes(state, profile, point))
-        if remaining:
-            scores[point] = (min(known), remaining)
-    return max(scores, key=scores.__getitem__) if scores else None
 
 
 def approved_grid(role):
@@ -65,7 +50,7 @@ def identify(select, candidates, profiles, initial, actuals):
 
 
 def compare(candidates, profiles, initial, actuals, field, cut):
-    methods = {"original": distinguishing_point, "contrastFirst": contrast_first}
+    methods = {"original": distinguishing_point, "contrastFirst": partial(distinguishing_point, prioritize_contrasts=True)}
     trials = {name: identify(select, candidates, profiles, initial, actuals) for name, select in methods.items()}
     assert all(trial["field"] == field and trial["threshold"] == cut for trial in trials.values())
     return trials
