@@ -1,0 +1,96 @@
+{
+  "developmentOnly": true,
+  "expectedBrier": {
+    "silentChange": {
+      "chronological": 0.14832639488710456,
+      "count": 0.14055607485668212,
+      "individual": 0.14833952813072357,
+      "noHistory": 0.13970297033136542,
+      "qwen": 0.14947341420470805,
+      "relational": 0.1501130447004909
+    },
+    "steadyRecent": {
+      "chronological": 0.11990462709451805,
+      "count": 0.13477800618858946,
+      "individual": 0.11990466166101615,
+      "noHistory": 0.13970297033136542,
+      "qwen": 0.12006301417518865,
+      "relational": 0.11991872273245605
+    }
+  },
+  "nativeDevelopment": {
+    "silentChange": {
+      "brier": {
+        "chronological": 0.14770889871469636,
+        "count": 0.1390081122784829,
+        "individual": 0.14772165504997006,
+        "noHistory": 0.13838472666819235,
+        "qwen": 0.14889347904508418,
+        "relational": 0.14960388428201282
+      },
+      "pairedInterval": [
+        -0.016086372281424496,
+        -0.0035330760792671367
+      ],
+      "qwenGainOverChronological": {
+        "mean": -0.0011845803303878024,
+        "pairedInterval": [
+          -0.0032758580325387833,
+          0.0007791011465388102
+        ]
+      },
+      "qwenGainOverCount": -0.009885366766601284,
+      "qwenGainOverNoHistory": {
+        "mean": -0.01050875237689184,
+        "pairedInterval": [
+          -0.017142613248843763,
+          -0.003782415886187018
+        ]
+      },
+      "sites": 1024
+    },
+    "steadyRecent": {
+      "brier": {
+        "chronological": 0.11315475328638563,
+        "count": 0.12817564619406832,
+        "individual": 0.1131565984974442,
+        "noHistory": 0.13431490231151424,
+        "qwen": 0.11303298810020986,
+        "relational": 0.11277308269244281
+      },
+      "pairedInterval": [
+        0.009402390651846582,
+        0.020816670261957215
+      ],
+      "qwenGainOverChronological": {
+        "mean": 0.00012176518617577786,
+        "pairedInterval": [
+          -0.00116342069232191,
+          0.0014919390976771702
+        ]
+      },
+      "qwenGainOverCount": 0.01514265809385846,
+      "qwenGainOverNoHistory": {
+        "mean": 0.021281914211304383,
+        "pairedInterval": [
+          0.015090694592938256,
+          0.02747976744537821
+        ]
+      },
+      "sites": 1024
+    }
+  },
+  "run": 539,
+  "training": {
+    "individual": {
+      "loss": 0.3090066611766815,
+      "parameters": 11945,
+      "steps": 800
+    },
+    "relational": {
+      "loss": 0.3088950514793396,
+      "parameters": 11945,
+      "steps": 800
+    }
+  }
+}
