@@ -388,6 +388,20 @@ class ConditionEvidence(unittest.TestCase):
         self.assertIsNotNone(grid.complete_tables())
         self.assertEqual(grid.qualify(self.independent), (None, None))
 
+    def test_context_condition_matches_the_rest_of_the_raw_request(self):
+        field = ("value", "context", "site", "depth")
+        points = [{ACTIVE: 1, field: point[QUANTITY]} for point in self.points]
+        requests = [{"payload": {"active": 1}, "context": {"site": {"depth": point[field]}}} for point in points]
+        grid = RequestConditionGrid(points, ACTIVE, self.columns, self.events, requests)
+        candidate, masks, _ = grid.qualify(self.independent)[0]
+        self.assertEqual((candidate.field, candidate.threshold, masks), (field, 2, (60, 188)))
+
+        confounded = [{**request, "payload": {"active": 1, "backend": "edge" if point < 16 else "core"}}
+                      for point, request in enumerate(requests)]
+        unpaired = RequestConditionGrid(points, ACTIVE, self.columns, self.events, confounded)
+        self.assertIsNotNone(unpaired.complete_tables())
+        self.assertEqual(unpaired.qualify(self.independent), (None, None))
+
     def test_comparison_preserves_a_qualified_conditional_reference(self):
         class ConditionalReader(Reader):
             def decode_joint_hypothesis_forecast(self, descriptor, masses):

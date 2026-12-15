@@ -670,6 +670,8 @@ class SchemaRTM(nn.Module):
         result = self._joint_table_forecast(index, measured, instruments, belief, roles[side])
         if result is not None and condition.field is not None:
             result["request_condition"] = {"path": list(condition.field[2:]), "operator": "<", "threshold": condition.threshold}
+            if condition.field[1] == "context":
+                result["request_condition"]["location"] = "context"
         return result
 
     def hypothesis_forecast(self, point, instruments, identity, read_sources):
