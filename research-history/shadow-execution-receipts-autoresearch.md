@@ -32,3 +32,7 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
 ```
 
 R446 uses revision `89bf904676b6d0a35d4e9a2665e8c2892eda9a47` with `--load-seconds 120 --load-window-seconds 60`. This initial load trial writes to the container's temporary filesystem. The disk-backed release rehearsal applies the same per-window acceptance conditions to a private Docker volume on the GB10, with 900 seconds total and three 300-second windows. The signed roster, source logs and all provider databases share that volume. Enforce the same isolation and read-only model mount. For the disk run, build the tested RTM sources into a derivative image of the pinned SQLite WAL image used in R388.
+
+## R446 two-minute result
+
+Both 60-second windows passed. The full pipeline completed 14,541 OpenAPI and 16,334 MCP executions and fenced 2,039 policy changes before execution. No outcomes disagreed with the provider's policy snapshot. End-to-end p95 was 26.99 ms and p99 was 29.49 ms. The signed cohort reconciled all 32,930 attempts, including recovery and negative controls. This run used a temporary filesystem inside the isolated GB10 ARM64 image. [R446 result](../research/results/rtm-autoresearch-446.json)
