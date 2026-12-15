@@ -1,0 +1,55 @@
+{
+  "evidenceRelease": "27b671f4cce80cb7c64756c319f0dce863490087",
+  "evidenceSeal": "0f7d122d9429b53d44efbe92da7a387be8badde6d5ecb236c8e5956bc7e86d21",
+  "run": 591,
+  "summary": {
+    "all": {
+      "baseRisk": 0.08099256789090484,
+      "bestDiagnosisGain": 0.010125795452340963,
+      "bestDiagnosisRisk": 0.07086677243856387,
+      "existingStagesGain": 0.04347412202770301,
+      "existingStagesPlusBestDiagnosisRisk": 0.020555052012871545,
+      "existingStagesRisk": 0.03751844586320183,
+      "fixedRisk": 0.07611508343309133,
+      "policies": 384,
+      "remainingDiagnosisGainFromExistingStages": 0.016963393850330282,
+      "selectedRisk": 0.07459447571745609
+    },
+    "alternateRoute": {
+      "baseRisk": 0.1459272040750822,
+      "bestDiagnosisGain": 0.016166571254768336,
+      "bestDiagnosisRisk": 0.12976063282031386,
+      "existingStagesGain": 0.07431170711767958,
+      "existingStagesPlusBestDiagnosisRisk": 0.037369915736036874,
+      "existingStagesRisk": 0.07161549695740262,
+      "fixedRisk": 0.1376206308088527,
+      "policies": 128,
+      "remainingDiagnosisGainFromExistingStages": 0.03424558122136574,
+      "selectedRisk": 0.13833435036176592
+    },
+    "defectGuard": {
+      "baseRisk": 0.03323215046844742,
+      "bestDiagnosisGain": 0.006357097757557467,
+      "bestDiagnosisRisk": 0.026875052710889955,
+      "existingStagesGain": 0.020767241399730223,
+      "existingStagesPlusBestDiagnosisRisk": 0.0093486818015379,
+      "existingStagesRisk": 0.012464909068717198,
+      "fixedRisk": 0.031162397710172884,
+      "policies": 128,
+      "remainingDiagnosisGainFromExistingStages": 0.0031162272671792987,
+      "selectedRisk": 0.026875052710889955
+    },
+    "retainedAdmission": {
+      "baseRisk": 0.0638183491291849,
+      "bestDiagnosisGain": 0.007853717344697066,
+      "bestDiagnosisRisk": 0.05596463178448783,
+      "existingStagesGain": 0.03534341756569924,
+      "existingStagesPlusBestDiagnosisRisk": 0.014946558501039865,
+      "existingStagesRisk": 0.02847493156348566,
+      "fixedRisk": 0.059562221780248385,
+      "policies": 128,
+      "remainingDiagnosisGainFromExistingStages": 0.013528373062445795,
+      "selectedRisk": 0.05857402407971238
+    }
+  }
+}
