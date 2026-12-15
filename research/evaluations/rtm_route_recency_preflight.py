@@ -155,8 +155,14 @@ def development(predictors, last_shift, namespace, label):
             row[name] = Fraction(3, 4) * (forecast - changed) ** 2
         rows.append(row)
     comparison = [row["count"] - row["qwen"] for row in rows]
+    chronological_comparison = [row["chronological"] - row["qwen"] for row in rows]
+    no_history_comparison = [row["noHistory"] - row["qwen"] for row in rows]
     return {"sites": len(rows), "brier": {name: mean(row[name] for row in rows) for name in predictors},
-            "qwenGainOverCount": mean(comparison), "pairedInterval": confidence_interval(comparison)}
+            "qwenGainOverCount": mean(comparison), "pairedInterval": confidence_interval(comparison),
+            "qwenGainOverChronological": {"mean": mean(chronological_comparison),
+                                          "pairedInterval": confidence_interval(chronological_comparison)},
+            "qwenGainOverNoHistory": {"mean": mean(no_history_comparison),
+                                      "pairedInterval": confidence_interval(no_history_comparison)}}
 
 
 def run(checkpoint, folder, device, *, robust=False):
