@@ -196,7 +196,7 @@ def preflight():
     return {"expectedBrier": results, "positiveLaneReliability": str(conservative_reliability(True)),
             "negativeLaneReliability": str(conservative_reliability(False)),
             "proposedLowerSensitivityReliability": str(conservative_reliability(True, sensitivity=Fraction(3, 4))),
-            "referenceActions": {str(bound): {name: (ACTIONS[first], sorted({ACTIONS[a] for a in follow.values()}))
+            "referenceActions": {str(bound): {name: [ACTIONS[first], sorted({ACTIONS[a] for a in follow.values()})]
                                               for name, (first, follow) in controls(bound)[0].items()}
                                  for bound in (True, False)}}
 
