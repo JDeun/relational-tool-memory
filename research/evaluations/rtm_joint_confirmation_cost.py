@@ -1,8 +1,10 @@
 """Exact intervention costs for identifying and confirming two-role policy tables."""
 
+import argparse
+import json
 from fractions import Fraction
 from functools import cache
-import json
+from itertools import combinations
 
 from rtm_model.hypothesis_slots import FAMILIES
 from rtm_model.joint_probes import PROFILES, SUPPORTED, contrasts, joint_policy
@@ -101,5 +103,52 @@ def result():
             "bothRolesMasks": sorted(SUPPORTED), "initialEvidence": {name: audit(initial) for name, initial in INITIAL.items()}}
 
 
+def three_candidate_result():
+    profiles = tuple(range(8))
+    full = (1 << len(profiles)) - 1
+    masses = {0: Fraction(1, 16), full: Fraction(1, 16)}
+    for left, right in combinations((4, 2, 1), 2):
+        for mask, weight in PRIOR.items():
+            cells = (2 * bool(profile & left) + bool(profile & right) for profile in profiles)
+            table = sum(((mask >> cell) & 1) << index for index, cell in enumerate(cells))
+            masses[table] = masses.get(table, 0) + weight / 3
+
+    supported = {table for table in masses if sum(contrasts(full, table, full, width=3)) == 2}
+    assert len(masses) == 38 and len(supported) == 30
+    adaptive = joint_policy(masses, width=3)
+
+    def fixed(known, values, witnessed):
+        remaining = {table for table in masses if table & known == values}
+        if (not remaining & supported or
+                (len(remaining) == 1 and sum(contrasts(known, values, witnessed, width=3)) == 2)):
+            return None, None
+        return None, next(point for point in profiles if not witnessed & (1 << point))
+
+    totals = {"adaptive": Fraction(0), "fixed": Fraction(0)}
+    worst = dict.fromkeys(totals, 0)
+    seeds = tuple((1 << left) | (1 << right) for left, right in combinations(profiles, 2))
+    for seed in seeds:
+        for table, weight in masses.items():
+            for name, select in (("adaptive", adaptive), ("fixed", fixed)):
+                actions, (known, values, witnessed) = simulate(select, seed, table)
+                remaining = {candidate for candidate in masses if candidate & known == values}
+                if table in supported:
+                    assert remaining == {table}
+                    assert contrasts(known, values, witnessed, width=3) == contrasts(full, table, full, width=3)
+                else:
+                    assert not remaining & supported
+                totals[name] += weight * len(actions)
+                worst[name] = max(worst[name], len(actions))
+    assert totals["adaptive"] < totals["fixed"]
+    total_mass = sum(masses.values()) * len(seeds)
+    return {"run": 628, "distinctTruthTables": len(masses), "twoRoleTruthTables": len(supported),
+            "initialProfilePairs": len(seeds), "terminalChecks": len(seeds) * len(masses),
+            "expectedInterventions": {name: encode(value / total_mass) for name, value in totals.items()},
+            "worstInterventions": worst}
+
+
 if __name__ == "__main__":
-    print(json.dumps(result(), sort_keys=True, indent=2))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--three-candidates", action="store_true")
+    args = parser.parse_args()
+    print(json.dumps(three_candidate_result() if args.three_candidates else result(), sort_keys=True, indent=2))

@@ -112,8 +112,11 @@ class SchemaRTM(nn.Module):
         self.require_correction_receipts = require_correction_receipts
         if type(adaptive_joint_probes) is not bool or (adaptive_joint_probes and not (
                 joint_hypothesis_readout and relation_projection is not None and relation_projection.automatic_count == 2
-                and len(self._instrument_fields) in (2, 3) and require_execution_receipts and require_versioned_measurements)):
-            raise ValueError("Adaptive joint probes require two automatic roles, two or three candidates and version-bound joint readout.")
+                and len(self._instrument_fields) in (2, 3)
+                and all(field[0] == "instrument" for field in self._instrument_fields.values())
+                and require_execution_receipts and require_versioned_measurements)):
+            raise ValueError("Adaptive joint probes require two automatic roles, two or three binary candidates "
+                             "and version-bound joint readout.")
         self.adaptive_joint_probes = adaptive_joint_probes
         if failure_codes is not None and (not require_execution_receipts or not isinstance(failure_codes, (list, tuple))
                 or not 1 <= len(failure_codes) <= 32 or not all(map(valid_failure_code, failure_codes))
