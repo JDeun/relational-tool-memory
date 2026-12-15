@@ -115,7 +115,7 @@ class Check:
     point: int
     epoch: object
     discriminating: bool = True
-    confirmation: str | None = None
+    confirmation: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -304,12 +304,12 @@ class Discovery:
 
     def confirm(self, candidates, changes_input):
         seen = {event.point for event in self._events.values()}
-        for point, instrument in candidates:
+        for point, instruments in candidates:
             if point in seen:
                 continue
             for anchor in self._near[point]:
                 if anchor in seen and changes_input(anchor, point):
-                    return Check(self.revision, anchor, point, self._epoch, discriminating=False, confirmation=instrument)
+                    return Check(self.revision, anchor, point, self._epoch, discriminating=False, confirmation=instruments)
         return None
 
     def record(self, identity, check, rejected):

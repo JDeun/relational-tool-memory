@@ -526,7 +526,7 @@ class LearnedInstrumentSelection(TestCase):
                               .fresh_projection(evidence, measurements=measured) for enabled in (False, True))
         self.assertIsNone(control.plan())
         check = candidate.plan()
-        self.assertEqual(check.confirmation, "two")
+        self.assertEqual(check.confirmation, ("two",))
         self.assertFalse(check.discriminating)
         self.assertEqual(inputs[check.point][:2], inputs[check.anchor][:2])
         self.assertNotEqual(inputs[check.point][2], inputs[check.anchor][2])
@@ -553,6 +553,17 @@ class LearnedInstrumentSelection(TestCase):
         self.assertIsNone(candidate.hypothesis_forecast(*query, separate))
         candidate.correct("confirmed-second", a & b & bad)
         self.assertEqual(candidate.hypothesis_forecast(*query, separate), result)
+
+        completed_without_either_contrast = [
+            [identity, {**record, "kind": "intervention" if record["point"] == 2 else "observation"}]
+            for identity, record in evidence
+        ]
+        joint = candidate.fresh_projection(completed_without_either_contrast, measurements=measured)
+        check = joint.plan()
+        self.assertEqual(check.confirmation, ("one", "two"))
+        self.assertEqual(check.point, 15)
+        joint.record("confirm-both", check, 1)
+        self.assertEqual(joint.hypothesis_forecast(*query, separate)["instruments"], ["one", "two"])
 
 
 class DecimalInstrumentRecovery(TestCase):

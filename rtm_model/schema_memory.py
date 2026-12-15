@@ -223,7 +223,7 @@ class SchemaRTM(nn.Module):
 
     def record(self, identity, check, rejected):
         with self._lock:
-            if check is not None and check.confirmation is not None:
+            if check is not None and check.confirmation:
                 if self.plan() != check:
                     raise ValueError("Role confirmation no longer matches the approved plan.")
                 self._discovery.observe(identity, Evidence(check.point, rejected, "intervention"))

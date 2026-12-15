@@ -207,17 +207,18 @@ def intervene(arm):
             break
         index = ticket["point"]
         assert arm.rows[index]["batch"] < 3
-        instrument = ticket.get("confirm_instrument")
-        if instrument is not None:
+        instruments = ticket.get("confirm_instruments", [])
+        if instruments:
             anchor = ticket["anchor"]
             assert ticket["discriminating"] is False and anchor in arm.touched
             assert arm.rows[anchor]["bad"] != arm.rows[index]["bad"]
             assert all(values[anchor] == values[index] for values in arm.measured.values())
+            assert set(instruments) <= arm.measured.keys()
         receipt = arm.record(f"intervention-{index}", "probe", point=index, rejected=arm.execute_point(index),
                              plan_sha256=ticket["plan_sha256"])
         arm.probes.append(receipt)
-        if instrument is not None:
-            confirmations.append((instrument, receipt))
+        if instruments:
+            confirmations.append((instruments, receipt))
         arm.touched.add(index)
         for other, row in enumerate(arm.rows):
             if (all(row[key] == arm.rows[index][key] for key in ("kind", "bad", "batch")) and
@@ -285,7 +286,7 @@ def collect(arm, candidate):
             assert all(arm.predict(index) == {**reply, "revision": arm.revision}
                        for index, reply in zip(held, learned, strict=True))
             restored = True
-        report.update(confirmations=[name for name, _ in confirmations], confirmationRestored=restored)
+        report.update(confirmations=[names for names, _ in confirmations], confirmationRestored=restored)
     return report, {index: {**reply, "revision": arm.revision} for index, reply in zip(held, learned, strict=True)}
 
 
@@ -335,13 +336,13 @@ def run(checkpoint, weights, commit, candidate):
              "noWrongLearned": all(r["scores"]["learned"]["wrong"] == 0 for rows in reports.values() for r in rows),
              "singleRoleControl": all(not r["scores"]["learned"]["covered"] for rows in reports.values() for r in rows[4:]),
              "atLeast12AdditionalCorrect": sum(r["additionalCorrect"] for r in positive) >= 12}
-    report = {"run": 463 if candidate else 462, "releaseCommit": commit, "accepted": all(gates.values()), "gates": gates,
+    report = {"run": 464 if candidate else 462, "releaseCommit": commit, "accepted": all(gates.values()), "gates": gates,
               "gainByTransport": gains, "providerReports": reports, "audit": audit, "approvedCustomerCases": 0}
     if candidate:
         confirmation_gates = {
             "recoveredAllTwoRoleForecasts": all(r["scores"]["learned"]["covered"] == 24 for r in positive),
             "noWrongLearned": gates["noWrongLearned"], "singleRoleControl": gates["singleRoleControl"],
-            "oneConfirmationAndRestoredInEachMissingScope": all(len(r["confirmations"]) == 1 and r["confirmationRestored"]
+            "oneConfirmationAndRestoredInEachMissingScope": all(r["confirmations"] == [r["measured"]] and r["confirmationRestored"]
                                                                 for rows in reports.values() for r in rows[2:4]),
             "noExtraProbesOnControls": all(not r["confirmations"] for rows in reports.values() for r in rows[:2] + rows[4:]),
             "structureStillExact": all(r["scores"]["structure"]["covered"] == 24 and r["scores"]["structure"]["wrong"] == 0
