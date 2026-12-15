@@ -1,0 +1,40 @@
+{
+  "accepted": false,
+  "forecastCommitmentVerified": true,
+  "forecastOnlyGainUpperBound": 0.007772984136434918,
+  "gain": 0.0006296669763941054,
+  "heldRequests": 480,
+  "scores": {
+    "all": {
+      "adjusted_rule": 0.17205587705473172,
+      "blended": 0.1714262100783376,
+      "factored_rule": 0.1773634714712992,
+      "pairs": 0.213516152937312
+    },
+    "anchor": {
+      "adjusted_rule": 0.18282166401771666,
+      "blended": 0.1817545994571674,
+      "factored_rule": 0.18947053416766463,
+      "pairs": 0.2059343909430913
+    },
+    "probe": {
+      "adjusted_rule": 0.1559071966102543,
+      "blended": 0.15593362601009295,
+      "factored_rule": 0.159202877426751,
+      "pairs": 0.22488879592864303
+    },
+    "shifted": {
+      "adjusted_rule": 0.23401156963115263,
+      "blended": 0.23204172611183715,
+      "factored_rule": 0.24952312399702656,
+      "pairs": 0.24014834925990317
+    },
+    "stable": {
+      "adjusted_rule": 0.11010018447831078,
+      "blended": 0.11081069404483808,
+      "factored_rule": 0.10520381894557179,
+      "pairs": 0.18688395661472082
+    }
+  },
+  "worstGroupRegression": 0.005606875099266287
+}

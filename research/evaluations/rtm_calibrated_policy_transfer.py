@@ -134,7 +134,11 @@ def verify(frozen, report):
     assert commitment == report["forecastCommitment"]
     scores = summarize(rows)
     assert all(report[key] == value for key, value in scores.items())
-    return {"forecastCommitmentVerified": True, "heldRequests": report["heldRequests"], **scores}
+    gain_upper = mean(mean(max(rule ** 2 - blend ** 2, (1 - rule) ** 2 - (1 - blend) ** 2)
+                           for rule, blend in zip(row["probabilities"]["adjusted_rule"],
+                                                  row["probabilities"]["blended"], strict=True)) for row in prospective)
+    return {"forecastCommitmentVerified": True, "heldRequests": report["heldRequests"],
+            "forecastOnlyGainUpperBound": gain_upper, **scores}
 
 
 if __name__ == "__main__":
