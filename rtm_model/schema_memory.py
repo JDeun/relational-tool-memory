@@ -32,7 +32,7 @@ class SchemaRTM(nn.Module):
                  temporal_probes=None, bounded_forecast=False, allow_probe_paths=False, relation_projection=None, hypothesis_prior=None,
                  request_identities=None, bind_policy_version=False, require_versioned_measurements=False,
                  confirm_instrument_roles=False,
-                 require_execution_receipts=False, failure_codes=None, track_failure_transitions=False,
+                 require_execution_receipts=False, require_correction_receipts=False, failure_codes=None, track_failure_transitions=False,
                  learned_memory_comparison=False,
                  _discovery_geometry=None):
         super().__init__()
@@ -90,6 +90,8 @@ class SchemaRTM(nn.Module):
         self._request_identities = tuple(request_identities or ())
         if type(require_execution_receipts) is not bool or (require_execution_receipts and not bind_policy_version):
             raise ValueError("Execution receipts require a policy-bound scope.")
+        if type(require_correction_receipts) is not bool or (require_correction_receipts and not require_execution_receipts):
+            raise ValueError("Correction receipts require execution receipts.")
         self._execution_binding = None
         if require_execution_receipts:
             if (len(self._request_identities) != self.point_count or not all(map(valid_attempt, self._request_identities))
@@ -98,6 +100,7 @@ class SchemaRTM(nn.Module):
             payload = ["rtm/execution-grid/1", self._request_identities]
             self._execution_binding = sha256(json.dumps(payload, separators=(",", ":")).encode()).hexdigest()
         self.require_execution_receipts = require_execution_receipts
+        self.require_correction_receipts = require_correction_receipts
         if failure_codes is not None and (not require_execution_receipts or not isinstance(failure_codes, (list, tuple))
                 or not 1 <= len(failure_codes) <= 32 or not all(map(valid_failure_code, failure_codes))
                 or len(set(failure_codes)) != len(failure_codes)):
@@ -356,6 +359,8 @@ class SchemaRTM(nn.Module):
                 state["require_versioned_measurements"] = True
             if self._execution_binding is not None:
                 state["execution_grid_sha256"] = self._execution_binding
+            if self.require_correction_receipts:
+                state["require_correction_receipts"] = True
             if self.failure_codes is not None:
                 state["failure_codes"] = list(self.failure_codes)
             if self.track_failure_transitions:
@@ -378,6 +383,7 @@ class SchemaRTM(nn.Module):
                 or snapshot.get("bind_policy_version", False) is not self.bind_policy_version
                 or snapshot.get("require_versioned_measurements", False) is not self.require_versioned_measurements
                 or snapshot.get("execution_grid_sha256") != self._execution_binding
+                or snapshot.get("require_correction_receipts", False) is not self.require_correction_receipts
                 or snapshot.get("failure_codes") != binding.get("failure_codes")
                 or snapshot.get("track_failure_transitions", False) is not self.track_failure_transitions
                 or snapshot.get("temporal_probe_points") != binding.get("temporal_probe_points")
@@ -407,6 +413,7 @@ class SchemaRTM(nn.Module):
                            bind_policy_version=self.bind_policy_version,
                            require_versioned_measurements=self.require_versioned_measurements,
                            require_execution_receipts=self.require_execution_receipts,
+                           require_correction_receipts=self.require_correction_receipts,
                            failure_codes=self.failure_codes,
                            track_failure_transitions=self.track_failure_transitions,
                            learned_memory_comparison=self.learned_memory_comparison,
