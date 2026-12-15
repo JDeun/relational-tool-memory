@@ -35,12 +35,16 @@ def instrument_catalog(value, decimal_keys=(), *, schema=None, point_count=None)
         catalog["decimal_channels"] = declared
     if "stage_diagnostics" in value:
         diagnostics = value["stage_diagnostics"]
-        shape(diagnostics, ("points", "channels"))
+        optional = ("atomic",) if isinstance(diagnostics, dict) and "atomic" in diagnostics else ()
+        shape(diagnostics, ("points", "channels", *optional))
         stage_channels, points = diagnostics["channels"], diagnostics["points"]
         require(isinstance(stage_channels, dict) and stage_channels and stage_channels.keys() <= channels.keys()
                 and not stage_channels.keys() & catalog.get("decimal_channels", {}).keys()
                 and all(map(valid_stage_projection, stage_channels.values())),
                 "Expected registered binary stage channels with an approved projection.")
+        atomic = diagnostics.get("atomic", False)
+        require(type(atomic) is bool and (not atomic or len(stage_channels) >= 2),
+                "Atomic stage diagnostics require at least two registered stage channels.")
         require(schema is not None and isinstance(points, list) and len(points) == point_count,
                 "Expected one approved diagnostic request per measurement point.")
         identities = []
@@ -51,6 +55,8 @@ def instrument_catalog(value, decimal_keys=(), *, schema=None, point_count=None)
             identities.append(request_identity(point["payload"], point["context"]))
         require(len(set(identities)) == point_count, "Expected distinct diagnostic request identities.")
         catalog["stage_diagnostics"] = {"channels": stage_channels, "request_sha256": identities}
+        if atomic:
+            catalog["stage_diagnostics"]["atomic"] = True
     return catalog
 
 

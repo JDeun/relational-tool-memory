@@ -9,7 +9,11 @@ from threading import RLock
 import torch
 from torch import nn
 
-from rtm_service.versioned_execution import valid_attempt, valid_failure_code, valid_stage_projection
+from rtm_service.versioned_execution import (
+    valid_attempt,
+    valid_failure_code,
+    valid_stage_projection,
+)
 
 from .discovery import Discovery, Evidence
 from .hypothesis_slots import HypothesisSlots
@@ -56,6 +60,7 @@ class SchemaRTM(nn.Module):
         if type(require_versioned_measurements) is not bool or (require_versioned_measurements
                 and (not bind_policy_version or instrumentation is None)):
             raise ValueError("Versioned measurements require a policy-bound scope with registered instruments.")
+        self.stage_group = frozenset()
         if self.instrumentation is not None and "stage_diagnostics" in self.instrumentation:
             diagnostics = self.instrumentation["stage_diagnostics"]
             channels, identities = diagnostics["channels"], diagnostics["request_sha256"]
@@ -64,6 +69,11 @@ class SchemaRTM(nn.Module):
                     or not all(map(valid_stage_projection, channels.values())) or len(identities) != self.point_count
                     or not all(map(valid_attempt, identities)) or len(set(identities)) != self.point_count):
                 raise ValueError("Stage measurements require a versioned scope and a distinct diagnostic request at every point.")
+            atomic = diagnostics.get("atomic", False)
+            if type(atomic) is not bool or (atomic and len(channels) < 2):
+                raise ValueError("Atomic stage diagnostics require at least two registered stage channels.")
+            if atomic:
+                self.stage_group = frozenset(channels)
         self.bounded_forecast = bounded_forecast
         self.allow_probe_paths = allow_probe_paths
         self.confirm_instrument_roles = confirm_instrument_roles
@@ -219,16 +229,23 @@ class SchemaRTM(nn.Module):
         return tuple(values)
 
     def measure(self, name, values):
+        self.measure_channels({name: values})
+
+    def measure_channels(self, updates):
         with self._lock:
-            if name not in dict(self.measurement_candidates()):
+            if updates.keys() & self.stage_group and updates.keys() != self.stage_group:
+                raise ValueError("Measurements from an atomic diagnostic must be applied together.")
+            if not updates or not updates.keys() <= dict(self.measurement_candidates()).keys():
                 raise ValueError("Current evidence does not require this measurement.")
-            self._set_measurements({**self._measurements, name: self._validate_channel(name, values)})
+            measured = {name: self._validate_channel(name, values) for name, values in updates.items()}
+            self._set_measurements({**self._measurements, **measured})
 
     def unmeasure(self, name):
         with self._lock:
             if name not in self._measurements:
                 raise ValueError("The instrument has no recorded measurements.")
-            self._set_measurements({key: values for key, values in self._measurements.items() if key != name})
+            removed = self.stage_group if name in self.stage_group else {name}
+            self._set_measurements({key: values for key, values in self._measurements.items() if key not in removed})
 
     def _set_measurements(self, channels):
         restored = self._reconstruct(channels, self._discovery.evidence, self._discovery.revision + 1)
@@ -356,6 +373,8 @@ class SchemaRTM(nn.Module):
                 or snapshot.get("instrument_catalog_sha256") != self._catalog_digest):
             raise ValueError("Snapshot schema, evidence grid, scope and model weights must match.")
         channels = {name: self._validate_channel(name, values) for name, values in snapshot.get("measured", {}).items()}
+        if channels.keys() & self.stage_group and not self.stage_group <= channels.keys():
+            raise ValueError("A snapshot must contain all channels from an atomic stage diagnostic together.")
         evidence = [(identity, Evidence(**value)) for identity, value in snapshot["evidence"]]
         restored = self._reconstruct(channels, evidence, snapshot["revision"])
         with self._lock:

@@ -170,11 +170,11 @@ class TemporalWorkflow:
     def measurement_projection(self):
         return self._projection() if self.state["phase"] == "measuring" else None
 
-    def measure(self, instrument, values):
+    def measure(self, updates):
         projection = self.measurement_projection()
         if projection is None:
             raise ValueError("The temporal projection is not awaiting a new measurement.")
-        projection.measure(instrument, values)
+        projection.measure_channels(updates)
         self.state["measurements"] = projection.snapshot()["measured"]
         self._refine_or_activate()
 
