@@ -44,14 +44,16 @@ def frozen_forecasts(arm):
 
 def boundaries(arm, result, cut, *, context_conditions=False):
     actuals = result["actuals"]
-    return next((low, high) for low, first in actuals.items() for high, second in actuals.items()
-                if arm.rows[low]["batch"] < cut <= arm.rows[high]["batch"] and first != second
-                and arm.rows[low]["profile"] == arm.rows[high]["profile"]
-                and (not context_conditions or arm.payloads[low] == arm.payloads[high]))
+    pairs = ((low, high) for low, first in actuals.items() for high, second in actuals.items()
+             if arm.rows[low]["batch"] < cut <= arm.rows[high]["batch"] and first != second
+             and arm.rows[low]["profile"] == arm.rows[high]["profile"]
+             and (not context_conditions or arm.payloads[low] == arm.payloads[high]))
+    points = next(pairs, None)
+    assert points is not None, (arm.name, cut, "No matching held request pair changes outcome at the boundary")
+    return points
 
 
-def conditional_chat(arm, result, cut, *, context_conditions=False):
-    points = boundaries(arm, result, cut, context_conditions=context_conditions)
+def conditional_chat(arm, result, points, *, context_conditions=False):
     rows = []
     for language, prompts in PREVIEWS.items():
         prior = HISTORY[language]["earlier"]
@@ -90,9 +92,11 @@ def conditional_chat(arm, result, cut, *, context_conditions=False):
 
 
 def run(checkpoint, weights, dataset, release, *, request_conditions=False, context_conditions=False):
-    conditions = ({role: (*trial, list(supplier.CONTEXT_PATHS[role])) for role, trial in CONTEXT_TRIALS.items()}
+    conditions = ({role: (mask, cut * 2, flip, list(supplier.CONTEXT_PATHS[role]))
+                   for role, (mask, cut, flip) in CONTEXT_TRIALS.items()}
                   if context_conditions else CONDITIONAL_TRIALS if request_conditions else {})
     trial_type = ContextTrial if context_conditions else AdaptiveTrial
+    replicas = 16 if context_conditions else 8 if request_conditions else 6
     datasets = sample(dataset)
     check_model()
     with TemporaryDirectory(prefix="rtm-three-role-chat-") as folder, backend_relay() as (port, offline), ExitStack() as resources:
@@ -115,7 +119,7 @@ def run(checkpoint, weights, dataset, release, *, request_conditions=False, cont
             "mcp": resources.enter_context(grouped.mcp_tool(
                 supplier.__file__, arguments=mcp_args, structured=True)),
         }
-        cases = {role: supplier.declaration(role, cube=True, replicas=8 if conditions else 6,
+        cases = {role: supplier.declaration(role, cube=True, replicas=replicas,
                                             context_condition=context_conditions) for role in ROLES}
         for case, _ in cases.values():
             case[0].update(adaptive_joint_probes=True, require_complete_joint_grid=True, three_role_joint_readout=True)
@@ -147,6 +151,8 @@ def run(checkpoint, weights, dataset, release, *, request_conditions=False, cont
                     seed_and_plan(arm, role)
                     qualified[role] = {"forecasts": frozen_forecasts(arm)}
             expected = {role: trial["forecasts"] for role, trial in qualified.items()}
+            pairs = {role: boundaries(arm, qualified[role], conditions[role][1], context_conditions=context_conditions)
+                     for role, arm in arms.items()} if conditions else {}
             qualification_seconds = monotonic() - started_qualification
             ledger = Ledger(database)
             snapshots = {role: ledger.get(arm.name) for role, arm in arms.items()}
@@ -156,7 +162,7 @@ def run(checkpoint, weights, dataset, release, *, request_conditions=False, cont
             scoped = {}
             if conditions:
                 for role, arm in arms.items():
-                    scoped[role], last_chat_query = conditional_chat(arm, qualified[role], conditions[role][1],
+                    scoped[role], last_chat_query = conditional_chat(arm, qualified[role], pairs[role],
                                                                     context_conditions=context_conditions)
             assert all(supplier.read_all(arm, expected[role]) == expected[role] for role, arm in arms.items())
             offline.set()
