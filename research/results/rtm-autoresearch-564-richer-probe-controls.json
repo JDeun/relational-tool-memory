@@ -1,0 +1,217 @@
+{
+  "callDeadline": 336,
+  "callHorizon": 896,
+  "protocols": {
+    "all": {
+      "expectedCallsPerSample": 9,
+      "klChangeToStablePerCall": 0.03234869153047732,
+      "likelihoodExpectation": {
+        "drift": 1.0,
+        "familiar": 0.9589177663440991
+      },
+      "passes": true,
+      "referenceDeadline": 37,
+      "referenceHorizon": 99,
+      "shifts": {
+        "224": {
+          "detected": 56401,
+          "eligibleAtShift": 65504,
+          "interval": [
+            0.8583612086923207,
+            0.863659223468191
+          ],
+          "rate": 0.8610313873961896,
+          "samplesBeforeShift": 24
+        },
+        "448": {
+          "detected": 55671,
+          "eligibleAtShift": 65421,
+          "interval": [
+            0.8482157719874506,
+            0.8536735864896856
+          ],
+          "rate": 0.8509652863759344,
+          "samplesBeforeShift": 49
+        }
+      },
+      "stable": {
+        "drift": {
+          "alarms": 267,
+          "interval": [
+            0.003614630299362341,
+            0.0045916980476267966
+          ],
+          "rate": 0.0040740966796875
+        },
+        "familiar": {
+          "alarms": 108,
+          "interval": [
+            0.0013652541607351006,
+            0.0019890636698751945
+          ],
+          "rate": 0.00164794921875
+        }
+      },
+      "stride": 12
+    },
+    "base": {
+      "expectedCallsPerSample": 7,
+      "klChangeToStablePerCall": 0.01857409558866552,
+      "likelihoodExpectation": {
+        "drift": 1.0,
+        "familiar": 0.8812085949366463
+      },
+      "passes": false,
+      "referenceDeadline": 48,
+      "referenceHorizon": 128,
+      "shifts": {
+        "224": {
+          "detected": 40485,
+          "eligibleAtShift": 65515,
+          "interval": [
+            0.6142226620921317,
+            0.6216636822919283
+          ],
+          "rate": 0.6179500877661604,
+          "samplesBeforeShift": 32
+        },
+        "448": {
+          "detected": 40658,
+          "eligibleAtShift": 65425,
+          "interval": [
+            0.6177208049921199,
+            0.6251537384919092
+          ],
+          "rate": 0.621444401987008,
+          "samplesBeforeShift": 64
+        }
+      },
+      "stable": {
+        "drift": {
+          "alarms": 336,
+          "interval": [
+            0.004608414767116865,
+            0.005703503049244222
+          ],
+          "rate": 0.005126953125
+        },
+        "familiar": {
+          "alarms": 0,
+          "interval": [
+            0.0,
+            5.8612574202025656e-05
+          ],
+          "rate": 0.0
+        }
+      },
+      "stride": 16
+    },
+    "extraIntervention": {
+      "expectedCallsPerSample": 8,
+      "klChangeToStablePerCall": 0.02873913956222304,
+      "likelihoodExpectation": {
+        "drift": 1.0,
+        "familiar": 0.9619703809297537
+      },
+      "passes": true,
+      "referenceDeadline": 42,
+      "referenceHorizon": 112,
+      "shifts": {
+        "224": {
+          "detected": 54646,
+          "eligibleAtShift": 65500,
+          "interval": [
+            0.8314230108842441,
+            0.837117933046961
+          ],
+          "rate": 0.8342900763358778,
+          "samplesBeforeShift": 28
+        },
+        "448": {
+          "detected": 54607,
+          "eligibleAtShift": 65409,
+          "interval": [
+            0.8319893194083382,
+            0.8376804124527449
+          ],
+          "rate": 0.8348545307220719,
+          "samplesBeforeShift": 56
+        }
+      },
+      "stable": {
+        "drift": {
+          "alarms": 336,
+          "interval": [
+            0.004608414767116865,
+            0.005703503049244222
+          ],
+          "rate": 0.005126953125
+        },
+        "familiar": {
+          "alarms": 116,
+          "interval": [
+            0.001476089657104769,
+            0.002122354488795028
+          ],
+          "rate": 0.00177001953125
+        }
+      },
+      "stride": 14
+    },
+    "extraReference": {
+      "expectedCallsPerSample": 8,
+      "klChangeToStablePerCall": 0.018006625982125834,
+      "likelihoodExpectation": {
+        "drift": 1.0,
+        "familiar": 0.863250361899611
+      },
+      "passes": false,
+      "referenceDeadline": 42,
+      "referenceHorizon": 112,
+      "shifts": {
+        "224": {
+          "detected": 39030,
+          "eligibleAtShift": 65519,
+          "interval": [
+            0.5919417957527326,
+            0.5994571076034607
+          ],
+          "rate": 0.5957050626535814,
+          "samplesBeforeShift": 28
+        },
+        "448": {
+          "detected": 39030,
+          "eligibleAtShift": 65422,
+          "interval": [
+            0.592823518124359,
+            0.6003417468261026
+          ],
+          "rate": 0.5965883036287487,
+          "samplesBeforeShift": 56
+        }
+      },
+      "stable": {
+        "drift": {
+          "alarms": 327,
+          "interval": [
+            0.004478418204442283,
+            0.005558857507218114
+          ],
+          "rate": 0.0049896240234375
+        },
+        "familiar": {
+          "alarms": 0,
+          "interval": [
+            0.0,
+            5.8612574202025656e-05
+          ],
+          "rate": 0.0
+        }
+      },
+      "stride": 14
+    }
+  },
+  "run": 564,
+  "seed": 56401,
+  "trialsPerPanel": 65536
+}
