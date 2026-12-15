@@ -1,15 +1,23 @@
 """SQLite-backed evidence transactions for named schema scopes."""
 
-from hashlib import sha256
 import hmac
 import logging
 import re
+from hashlib import sha256
 from secrets import token_bytes
 from threading import RLock
 
 from rtm_service.ledger import ServiceError, canonical
 from rtm_service.memory import identifier, require, shape, text
-from rtm_service.versioned_execution import valid_execution_receipt, valid_measurement_reading, valid_version
+from rtm_service.versioned_execution import (
+    STAGE_MEASUREMENT,
+    ToolProtocolError,
+    stage_measurement_value,
+    valid_execution_receipt,
+    valid_measurement_reading,
+    valid_stage_reading,
+    valid_version,
+)
 
 from .schema_temporal import TemporalWorkflow, initial
 
@@ -25,7 +33,10 @@ def validate_event(event):
             "Unknown schema evidence event type.")
     measured = event["type"] == "temporal_result" and "measurements" in event
     versioned = event["type"] == "policy_epoch" or "policy_version" in event
-    batch = (("readings",) if "readings" in event else ("values",)) if event["type"] == "measure" else ()
+    batch = ()
+    if event["type"] == "measure":
+        batch = tuple(name for name in ("stage_readings", "readings", "values") if name in event) or ("values",)
+        require(len(batch) == 1, "Expected a single measurement format.")
     receipt = ("receipt",) if event["type"] in EXECUTIONS and "receipt" in event else ()
     optional = (("measurements",) if measured else ()) + (("policy_version",) if versioned else ()) + batch + receipt
     shape(event, ("event_id", "expected_revision", "type", "schema_sha256", "source", *EVENTS[event["type"]], *optional))
@@ -53,6 +64,11 @@ def validate_event(event):
         require(isinstance(readings, list) and 1 <= len(readings) <= 128
                 and all(valid_measurement_reading(reading, index) for index, reading in enumerate(readings)),
                 "Expected ordered versioned readings with safe integer measurements.")
+    if "stage_readings" in event:
+        readings = event["stage_readings"]
+        require(isinstance(readings, list) and 1 <= len(readings) <= 128
+                and all(valid_stage_reading(reading, index) for index, reading in enumerate(readings)),
+                "Expected ordered diagnostic receipts with completed stage transitions.")
     if measured:
         values = event["measurements"]
         require(isinstance(values, dict) and len(values) <= 8, "Expected read-only measurements at probe time.")
@@ -214,7 +230,10 @@ class SchemaJournal:
             decimal = memory.instrumentation.get("decimal_channels", {}).get(instrument)
             if decimal is not None:
                 plan["decimal"] = dict(decimal)
-            if memory.require_versioned_measurements:
+            stage = memory.instrumentation.get("stage_diagnostics", {}).get("channels", {}).get(instrument)
+            if stage is not None:
+                plan.update(sample_format=STAGE_MEASUREMENT, stage=stage.copy())
+            elif memory.require_versioned_measurements:
                 plan["sample_format"] = "versioned"
         return {"revision": revision, "plan": plan, **policy}
 
@@ -231,6 +250,36 @@ class SchemaJournal:
                 self._measurement_ticket(state, revision, event["instrument"]), event["plan_sha256"]):
             raise ServiceError(409, "stale_measurement", "The measurement does not match a plan from this process and revision.")
         self._apply(state, event, revision)
+
+    def _measurement_values(self, name, memory, event, requested):
+        diagnostics = (memory.instrumentation or {}).get("stage_diagnostics", {})
+        settings = diagnostics.get("channels", {}).get(event["instrument"])
+        stages = event.get("stage_readings")
+        if settings is not None:
+            if stages is None:
+                raise ServiceError(409, "stage_readings_required", "This instrument requires completed stage transition receipts.")
+            identities = diagnostics["request_sha256"]
+            if len(stages) != len(identities):
+                raise ServiceError(409, "stage_receipt_conflict", "The readings do not cover the approved diagnostic grid.")
+            try:
+                values = [stage_measurement_value(reading, point, requested, scope=name, request_sha256=identity, settings=settings)
+                          for point, (reading, identity) in enumerate(zip(stages, identities, strict=True))]
+            except ToolProtocolError as exc:
+                raise ServiceError(409, "stage_receipt_conflict", str(exc)) from exc
+            attempts = {reading["receipt"]["attempt"] for reading in stages}
+            if len(attempts) != len(stages):
+                raise ServiceError(409, "stage_receipt_conflict", "A diagnostic attempt must identify one approved point.")
+            return values
+        if stages is not None:
+            raise ServiceError(409, "stage_readings_unavailable", "This instrument has no approved stage diagnostic.")
+        readings = event.get("readings")
+        if readings is None:
+            if memory.require_versioned_measurements:
+                raise ServiceError(409, "versioned_readings_required", "Every reading must carry its provider policy version.")
+            return event["values"]
+        if requested is None or any(reading["policy_version"] != requested for reading in readings):
+            raise ServiceError(409, "measurement_policy_changed", "Readings must all match the active tool policy version.")
+        return [reading["value"] for reading in readings]
 
     def _apply(self, state, event, revision):
         if event["schema_sha256"] != state["schema_sha256"]:
@@ -302,15 +351,7 @@ class SchemaJournal:
                 else:
                     temporal.amend(event["target"], event["rejected"])
             elif kind == "measure":
-                readings = event.get("readings")
-                if readings is None:
-                    if memory.require_versioned_measurements:
-                        raise ServiceError(409, "versioned_readings_required", "Every reading must carry its provider policy version.")
-                    values = event["values"]
-                else:
-                    if requested is None or any(reading["policy_version"] != requested for reading in readings):
-                        raise ServiceError(409, "measurement_policy_changed", "Readings must all match the active tool policy version.")
-                    values = [reading["value"] for reading in readings]
+                values = self._measurement_values(name, memory, event, requested)
                 if working_measurement:
                     temporal.measure(event["instrument"], values)
                 else:

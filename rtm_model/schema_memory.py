@@ -1,21 +1,25 @@
 """Revisioned schema discovery state connected to the trained Qwen reader."""
 
+import json
 from copy import deepcopy
 from dataclasses import asdict
 from functools import lru_cache
 from hashlib import sha256
-import json
 from threading import RLock
 
 import torch
 from torch import nn
 
-from rtm_service.versioned_execution import valid_attempt
+from rtm_service.versioned_execution import valid_attempt, valid_stage_projection
 
 from .discovery import Discovery, Evidence
 from .hypothesis_slots import HypothesisSlots
 from .memory import CAPABILITIES, Observation
-from .schema_relation import confirmation_candidates, select_relation_instruments, supported_relation
+from .schema_relation import (
+    confirmation_candidates,
+    select_relation_instruments,
+    supported_relation,
+)
 
 
 class SchemaRTM(nn.Module):
@@ -29,6 +33,7 @@ class SchemaRTM(nn.Module):
         self.scope = reader.scope if scope is None else scope
         self.schema_digest = schema_digest
         self.compound = compound
+        self._points = tuple(dict(point) for point in points)
         self.instrumentation = deepcopy(instrumentation)
         self._instrument_fields = {}
         if self.instrumentation is not None:
@@ -51,6 +56,14 @@ class SchemaRTM(nn.Module):
         if type(require_versioned_measurements) is not bool or (require_versioned_measurements
                 and (not bind_policy_version or instrumentation is None)):
             raise ValueError("Versioned measurements require a policy-bound scope with registered instruments.")
+        if self.instrumentation is not None and "stage_diagnostics" in self.instrumentation:
+            diagnostics = self.instrumentation["stage_diagnostics"]
+            channels, identities = diagnostics["channels"], diagnostics["request_sha256"]
+            if (not require_versioned_measurements or not channels or not channels.keys() <= self._instrument_fields.keys()
+                    or any(self._instrument_fields[name][0] != "instrument" for name in channels)
+                    or not all(map(valid_stage_projection, channels.values())) or len(identities) != self.point_count
+                    or not all(map(valid_attempt, identities)) or len(set(identities)) != self.point_count):
+                raise ValueError("Stage measurements require a versioned scope and a distinct diagnostic request at every point.")
         self.bounded_forecast = bounded_forecast
         self.allow_probe_paths = allow_probe_paths
         self.confirm_instrument_roles = confirm_instrument_roles
@@ -58,7 +71,6 @@ class SchemaRTM(nn.Module):
         self.require_versioned_measurements = require_versioned_measurements
         self._catalog_digest = (sha256(json.dumps(self.instrumentation, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
                                 if self.instrumentation is not None else None)
-        self._points = tuple(dict(point) for point in points)
         self.relation_projection = relation_projection
         self.hypothesis_prior = deepcopy(hypothesis_prior)
         self.hypothesis_slots = HypothesisSlots(self.hypothesis_prior) if self.hypothesis_prior is not None else None
@@ -167,6 +179,8 @@ class SchemaRTM(nn.Module):
                 or not isinstance(values, (tuple, list)) or len(values) != len(self._points)
                 or any(type(value) is not int or not -(2**53 - 1) <= value <= 2**53 - 1 for value in values)):
             raise ValueError("Expected a registered instrument with one integer measurement per approved point.")
+        if name in self.instrumentation.get("stage_diagnostics", {}).get("channels", {}) and any(v not in (0, 1) for v in values):
+            raise ValueError("Expected binary values for executed stage measurements.")
         return tuple(values)
 
     def measure(self, name, values):

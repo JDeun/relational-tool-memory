@@ -1,10 +1,11 @@
 """Load the operator-controlled schema and approved measurement grids."""
 
-from decimal import Decimal
 import json
+from decimal import Decimal
 
 from rtm_service.api import unique_fields
 from rtm_service.memory import identifier, require, shape, text
+from rtm_service.versioned_execution import valid_stage_projection
 
 from .discovery import decimal_domain
 from .qwen import PersistentRTM
@@ -13,9 +14,10 @@ from .schema_relation import RelationProjection, request_identity
 from .tool_schema import ToolSchema
 
 
-def instrument_catalog(value, decimal_keys=()):
+def instrument_catalog(value, decimal_keys=(), *, schema=None, point_count=None):
     core = ("purpose", "channels")
-    shape(value, (*core, "decimal_channels") if isinstance(value, dict) and "decimal_channels" in value else core)
+    optional = tuple(key for key in ("decimal_channels", "stage_diagnostics") if isinstance(value, dict) and key in value)
+    shape(value, (*core, *optional))
     purpose = text(value["purpose"])
     channels = value["channels"]
     require(isinstance(channels, dict) and 2 <= len(channels) <= 8, "Expected 2 to 8 registered read-only instruments.")
@@ -31,6 +33,24 @@ def instrument_catalog(value, decimal_keys=()):
             require(isinstance(unit, str) and type(places) is int and (unit, str(places)) in domains,
                     "Decimal instruments must share a declared request unit and precision.")
         catalog["decimal_channels"] = declared
+    if "stage_diagnostics" in value:
+        diagnostics = value["stage_diagnostics"]
+        shape(diagnostics, ("points", "channels"))
+        stage_channels, points = diagnostics["channels"], diagnostics["points"]
+        require(isinstance(stage_channels, dict) and stage_channels and stage_channels.keys() <= channels.keys()
+                and not stage_channels.keys() & catalog.get("decimal_channels", {}).keys()
+                and all(map(valid_stage_projection, stage_channels.values())),
+                "Expected registered binary stage channels with an approved projection.")
+        require(schema is not None and isinstance(points, list) and len(points) == point_count,
+                "Expected one approved diagnostic request per measurement point.")
+        identities = []
+        for point in points:
+            shape(point, ("payload", "context"))
+            require(isinstance(point["context"], dict), "Expected a diagnostic context object.")
+            schema.measure(point["payload"], context=point["context"])
+            identities.append(request_identity(point["payload"], point["context"]))
+        require(len(set(identities)) == point_count, "Expected distinct diagnostic request identities.")
+        catalog["stage_diagnostics"] = {"channels": stage_channels, "request_sha256": identities}
     return catalog
 
 
@@ -96,7 +116,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
             measurements = schema.measure(point["payload"], context=point["context"])
             require(schema.decimal_keys <= measurements.keys(), "Every approved point must measure the declared decimals.")
             points.append(measurements)
-        instruments = instrument_catalog(entry["instrumentation"], schema.decimal_keys) if "instrumentation" in entry else None
+        instruments = (instrument_catalog(entry["instrumentation"], schema.decimal_keys, schema=schema, point_count=len(points))
+                       if "instrumentation" in entry else None)
         temporal = entry.get("temporal_probe_points")
         if "temporal_probe_points" in entry:
             require(isinstance(temporal, list), "Expected a temporal refinement point list.")

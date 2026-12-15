@@ -30,7 +30,8 @@ from rtm_service.shadow import (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISO
                                 HYPOTHESIS_COMPARISON, RECEIPT_DISPATCH_COMPARISON, VERSIONED_COMPARISON,
                                 ShadowCapture, ShadowWriter, export, stamp)
 from rtm_service.versioned_execution import (
-    ToolProtocolError, collect_versioned_measurement, execute_versioned, recover_executed_stage, recover_versioned,
+    STAGE_MEASUREMENT, ToolProtocolError, collect_versioned_measurement, execute_versioned, recover_executed_stage,
+    recover_stage_transitions, recover_versioned, stage_measurement_value,
 )
 from rtm_service.workflow_summary import WorkflowContract, owned_integer
 
@@ -182,6 +183,32 @@ class VersionedToolExecution(TestCase):
                 recover(invalid)
         with self.assertRaises(ToolProtocolError):
             recover(valid, scope="another")
+
+    def test_transition_recovery_projects_only_an_executed_stage_in_the_bound_request(self):
+        identity = request_identity(self.query["payload"], self.query["context"])
+        receipt = {"status": "completed", "attempt": self.attempt, "policy_version": "policy-7", "outcome": 0,
+                   "scope": "quota", "request_sha256": identity}
+        packet = {"receipt": receipt, "executed_steps": ["start", "limit"],
+                  "executed_transitions": [["start", 0, 1], ["limit", 1, 1]]}
+        reading = recover_stage_transitions(self.attempt, "policy-7", 0, lookup=lambda _: packet, query=self.query,
+                                            evidence_scope="quota")
+        for projection, expected in (("before", 1), ("after", 1), ("changed", 0)):
+            self.assertEqual(stage_measurement_value(reading, 0, "policy-7", scope="quota", request_sha256=identity,
+                                                     settings={"stage": "limit", "projection": projection}), expected)
+        with self.assertRaises(ToolProtocolError):
+            stage_measurement_value(reading, 0, "policy-7", scope="quota", request_sha256=identity,
+                                    settings={"stage": "other", "projection": "after"})
+        with self.assertRaises(ToolProtocolError):
+            recover_stage_transitions("c" * 64, "policy-7", 0, lookup=lambda _: packet, query=self.query, evidence_scope="quota")
+        plan = {"instrument": "limit", "point_count": 2, "plan_sha256": "b" * 64, "sample_format": STAGE_MEASUREMENT}
+        ticket = {"revision": 3, "plan": plan, "policy_version": "policy-7"}
+        result = collect_versioned_measurement(ticket, read=lambda _, point: {**reading, "point": point})
+        self.assertEqual([item["point"] for item in result["stage_readings"]], [0, 1])
+        result["stage_readings"][0]["executed_transitions"][0][2] = 0
+        self.assertEqual(reading["executed_transitions"][0][2], 1)
+        packet["executed_transitions"].reverse()
+        with self.assertRaises(ToolProtocolError):
+            recover_stage_transitions(self.attempt, "policy-7", 0, lookup=lambda _: packet, query=self.query, evidence_scope="quota")
 
 
 class VersionedForecastRoute(IsolatedAsyncioTestCase):
