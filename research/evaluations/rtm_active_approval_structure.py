@@ -35,6 +35,9 @@ RUN = 607
 NAMESPACE = "rtm/607/active-approval-context"
 DECISION_RUN = 608
 DECISION_NAMESPACE = "rtm/608/approval-paired-predictive-risk"
+REPLICATION_RUN = 613
+REPLICATION_NAMESPACE = "rtm/613/approval-support-holdout"
+DECISION_NAMESPACES = (DECISION_NAMESPACE, REPLICATION_NAMESPACE)
 VERSION = "parser-v4"
 STRATEGIES = ("learnedActive", "learnedCycle", "learnedFixed", "directActive", "directCycle", "directFixed")
 DECISION_STRATEGIES = ("learnedRiskPair", "learnedInfoPair", "learnedRiskSingle", "directRiskPair", "directInfoPair", "directRiskSingle")
@@ -128,7 +131,7 @@ def provider(role, *, namespace=NAMESPACE, **request):
     evidence_scope = f"{role}-{expected}"
     control = request["strategy"]
     gate = request["gate"]
-    compiled = DECISION_STRATEGIES if namespace == DECISION_NAMESPACE else STRATEGIES
+    compiled = DECISION_STRATEGIES if namespace in DECISION_NAMESPACES else STRATEGIES
     if episode < CALIBRATION_CASES:
         if control not in compiled or gate not in local.catalog() or request["path"] != branch:
             raise ToolProtocolError("Calibration requires an approved approval condition, strategy and route.")
@@ -141,7 +144,7 @@ def provider(role, *, namespace=NAMESPACE, **request):
             phase != "preview" and request["path"] != -1):
         raise ToolProtocolError("Evaluation must use the sealed approval condition and a non-query preview.")
     case = policy_instance(episode, control)
-    if namespace == DECISION_NAMESPACE and request.get("policy_instance") != case:
+    if namespace in DECISION_NAMESPACES and request.get("policy_instance") != case:
         raise ToolProtocolError("The diagnostic does not match the policy instance registered for this check.")
     return routes.provider(role, case_world=lambda _: world(case, gate, namespace=namespace), namespace=namespace, stable_input=True,
                            evidence_scope=evidence_scope, parser_executor=local.parse, policy_version=VERSION, **request)
@@ -170,7 +173,7 @@ def capture(calls, episode, phase, point, sequence, *, path=-1, gate=0, strategy
     identity, role = scope(group, namespace), transport(episode)
     request = {"episode": episode, "scope_id": identity, "phase": phase, "profile": point, "sequence": sequence,
                "path": path, "gate": gate, "strategy": strategy}
-    if namespace == DECISION_NAMESPACE:
+    if namespace in DECISION_NAMESPACES:
         request["policy_instance"] = policy_instance(episode, strategy)
     packet = calls[role](request)
     evidence_scope = f"{role}-{identity}"
@@ -249,7 +252,7 @@ def learn(calls, source):
     return fitted(states, endpoints), rows
 
 
-def learn_risk(calls, source):
+def learn_risk(calls, source, namespace=DECISION_NAMESPACE):
     models = calibration_source(source)
     states, endpoints, rows = {}, {}, []
     gates = tuple(local.catalog())
@@ -264,7 +267,7 @@ def learn_risk(calls, source):
                 plans[key, count] = decision.actions(variants[key], gates, count)
                 validation = max(validation, decision.validate(prior_weights(), plans[key, count][1], grids[key]))
     for group, panel in enumerate(PANELS):
-        name = scope(group, DECISION_NAMESPACE)
+        name = scope(group, namespace)
         for branch in (0, 1):
             states[name, branch] = {}
             endpoints[name, branch] = []
@@ -286,7 +289,7 @@ def learn_risk(calls, source):
                     for index, point in enumerate(points):
                         episode = (group * 2 + branch) * PROBES + slot + index
                         read = partial(capture, calls, episode, path=branch, gate=gate, strategy=strategy,
-                                       namespace=DECISION_NAMESPACE)
+                                       namespace=namespace)
                         proof = read("approvalContext", point, 10)
                         check = read("preview", point, 20)
                         bit = check["values"]["parser"]
@@ -312,13 +315,14 @@ def probabilities(row, models, preview):
     return {arm: memory.probability(prior, state, row["query"]) for arm, prior in models.items()}
 
 
-def evaluate(calls, source, release, *, predictive=False):
+def evaluate(calls, source, release, *, namespace=NAMESPACE):
+    predictive = namespace in DECISION_NAMESPACES
     if predictive:
-        fits, evidence, validation = learn_risk(calls, source)
-        namespace, strategies = DECISION_NAMESPACE, DECISION_STRATEGIES
+        fits, evidence, validation = learn_risk(calls, source, namespace)
+        strategies = DECISION_STRATEGIES
     else:
         fits, evidence = learn(calls, source)
-        namespace, strategies = NAMESPACE, STRATEGIES
+        strategies = STRATEGIES
     capture_case = partial(capture, namespace=namespace)
     held_prefix = partial(local.prefix, case_world=partial(world, namespace=namespace), capture_case=capture_case, role_for=transport)
     held_outcome = partial(local.outcome, capture_case=capture_case)
@@ -363,6 +367,8 @@ def evaluate(calls, source, release, *, predictive=False):
               "summary": local.summarize(rows, panels=PANELS, arms=arms), "rows": rows}
     if predictive:
         result["riskIdentityMaximumError"] = validation
+    if namespace == REPLICATION_NAMESPACE:
+        result.update(run=REPLICATION_RUN, namespace=namespace)
     return result
 
 
@@ -372,28 +378,30 @@ def main():
     modes.add_argument("--evaluate", action="store_true")
     modes.add_argument("--audit", type=Path)
     modes.add_argument("--stdio", action="store_true")
-    parser.add_argument("--decision", action="store_true")
+    design = parser.add_mutually_exclusive_group()
+    design.add_argument("--decision", action="store_true")
+    design.add_argument("--replicate", action="store_true")
     parser.add_argument("--source", type=Path)
     parser.add_argument("--release")
     args = parser.parse_args()
     torch.set_num_threads(2)
-    namespace = DECISION_NAMESPACE if args.decision else NAMESPACE
+    namespace = REPLICATION_NAMESPACE if args.replicate else DECISION_NAMESPACE if args.decision else NAMESPACE
     if args.stdio:
         grouped.stdio(partial(provider, "mcp", namespace=namespace), name="Approval-conditional parser witness",
                       structured=True, payload_model=Request)
         return
     if args.audit:
         archive = stage.load_archive(args.audit)
-        predictive = archive["run"] == DECISION_RUN
-        namespace = DECISION_NAMESPACE if predictive else NAMESPACE
+        namespace = {RUN: NAMESPACE, DECISION_RUN: DECISION_NAMESPACE, REPLICATION_RUN: REPLICATION_NAMESPACE}[archive["run"]]
         calls = {role: (lambda request, role=role: provider(role, namespace=namespace, **request)) for role in stage.TRANSPORTS}
-        result = evaluate(calls, args.source, archive["release"], predictive=predictive)
+        result = evaluate(calls, args.source, archive["release"], namespace=namespace)
         assert json.loads(json.dumps(result)) == archive
         print(json.dumps({"rows": len(result["rows"]), "seal": result["forecastSeal"]}))
         return
+    arguments = {DECISION_NAMESPACE: ("--decision",), REPLICATION_NAMESPACE: ("--replicate",)}
     with (persistent_http_tool(publication=API, provider=partial(provider, "openapi", namespace=namespace), endpoint=routes.ROUTE) as http,
-          grouped.mcp_tool(__file__, arguments=("--decision",) if args.decision else (), structured=True) as mcp):
-        result = evaluate({"openapi": http, "mcp": mcp}, args.source, args.release, predictive=args.decision)
+          grouped.mcp_tool(__file__, arguments=arguments.get(namespace, ()), structured=True) as mcp):
+        result = evaluate({"openapi": http, "mcp": mcp}, args.source, args.release, namespace=namespace)
     with gzip.GzipFile(fileobj=sys.stdout.buffer, mode="wb", mtime=0) as handle:
         handle.write(json.dumps(result, sort_keys=True, separators=(",", ":")).encode())
 
