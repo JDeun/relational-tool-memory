@@ -99,12 +99,17 @@ def native_limit(db, use_json, fault, strict):
     return True
 
 
-def check_native(db, world, profile, faults, policy):
+def native_validators(db, world, profile, faults, policy):
     cell = PROFILES.index(profile)
-    syntax, maximum, first = policy
+    syntax, maximum, _ = policy
     use_json = bool(world // 2 % 2)
-    validators = {1: partial(native_syntax, use_json, bool(faults & 1), bool(syntax & (1 << cell))),
-                  2: partial(native_limit, db, use_json, bool(faults & 2), bool(maximum & (1 << cell)))}
+    return {1: partial(native_syntax, use_json, bool(faults & 1), bool(syntax & (1 << cell))),
+            2: partial(native_limit, db, use_json, bool(faults & 2), bool(maximum & (1 << cell)))}
+
+
+def check_native(db, world, profile, faults, policy):
+    first = policy[2]
+    validators = native_validators(db, world, profile, faults, policy)
     for stage in (first, 3 - first):
         if not validators[stage]():
             return stage
