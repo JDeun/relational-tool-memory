@@ -132,7 +132,11 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     async def hypothesis_forecast(request):
         name = scope(request)
         query = await body(request, exact_decimals=cases[name][0].accepts_decimals)
-        return JSONResponse(await read_forecast(name, query, hypothesis=True))
+        version = None
+        if name in bound_scopes and isinstance(query, dict) and "policy_version" in query:
+            version = query.pop("policy_version")
+            require(valid_version(version), "Expected an opaque tool policy version.")
+        return JSONResponse(await read_forecast(name, query, hypothesis=True, policy_version=version))
 
     def versioned_decision(attempt, policy_version, revision, status, probability):
         decision = {"attempt": attempt, "policy_version": policy_version, "revision": revision,
