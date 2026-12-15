@@ -1,0 +1,3907 @@
+{
+  "releaseCommit": "579f12b0fdccca819af80d480ba01adcebf2eda0",
+  "rows": [
+    {
+      "attached": true,
+      "bestOrdinary": 0.015281661502749231,
+      "bestRoleRead": 0.015745418392924024,
+      "conditionalBrier": 0.20246710607376028,
+      "excessBrier": {
+        "developmentEnumerated": 0.00197481843968556,
+        "events": 0.016516699090906282,
+        "factorized": 0.007715602740256134,
+        "frozen": 0.00019849897382370708,
+        "pairs": 0.005791529292038554,
+        "uniformEnumerated": 0.0002317626232849559
+      },
+      "fullRoleEvidence": 0.026001055618838857,
+      "oneMoreOrdinary": 0.04252669261683256,
+      "oneMoreRoleRead": 0.01794042275955349,
+      "plannedGain": 0.013490069331133126,
+      "replaceOrdinaryWithRoleGain": 0.0004637568901747903,
+      "world": 104000
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.02314394054516298,
+      "bestRoleRead": 0.013287794631229888,
+      "conditionalBrier": 0.22050938904130468,
+      "excessBrier": {
+        "developmentEnumerated": 0.0029926933576284826,
+        "events": 0.008005303123152608,
+        "factorized": 0.01733106769539918,
+        "frozen": 0.00033657514719712724,
+        "pairs": 0.017331066829531193,
+        "uniformEnumerated": 0.00036323592233868395
+      },
+      "fullRoleEvidence": 0.03235942638698369,
+      "oneMoreOrdinary": 0.07763434008838696,
+      "oneMoreRoleRead": 0.024536338716679464,
+      "plannedGain": 0.020119494711488325,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104001
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.017347490204706044,
+      "bestRoleRead": 0.013193532309745125,
+      "conditionalBrier": 0.20796772991779153,
+      "excessBrier": {
+        "developmentEnumerated": 0.0028833157519193783,
+        "events": 0.04466046809515155,
+        "factorized": 0.03219096162858636,
+        "frozen": 0.024594754001889943,
+        "pairs": 0.035217765610187905,
+        "uniformEnumerated": 0.0002476242222808907
+      },
+      "fullRoleEvidence": 0.027261846549951632,
+      "oneMoreOrdinary": 0.045505734598638256,
+      "oneMoreRoleRead": 0.019917422953218255,
+      "plannedGain": 0.016574416932576958,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104002
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.022924743433652254,
+      "bestRoleRead": 0.021466211475882933,
+      "conditionalBrier": 0.23533769597557488,
+      "excessBrier": {
+        "developmentEnumerated": 0.0007790873133303387,
+        "events": 0.01672400953274734,
+        "factorized": 0.012342230837437072,
+        "frozen": 0.02694239704610601,
+        "pairs": 0.012342231562462742,
+        "uniformEnumerated": 5.446645773328925e-05
+      },
+      "fullRoleEvidence": 0.054254027091090166,
+      "oneMoreOrdinary": 0.05502797361268197,
+      "oneMoreRoleRead": 0.0468577262177929,
+      "plannedGain": 0.02154397629034367,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104003
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.00038439551340771597,
+      "bestRoleRead": 0.024536338716679464,
+      "conditionalBrier": 0.2143462221410678,
+      "excessBrier": {
+        "developmentEnumerated": 0.003037118353550989,
+        "events": 0.027648203157065974,
+        "factorized": 0.013540369727304637,
+        "frozen": 0.004082498537821796,
+        "pairs": 0.009696740912004741,
+        "uniformEnumerated": 0.0003627671934854381
+      },
+      "fullRoleEvidence": 0.032586761239248585,
+      "oneMoreOrdinary": 0.0010081316930620199,
+      "oneMoreRoleRead": 0.0239563743105644,
+      "plannedGain": 0.00038439551340771597,
+      "replaceOrdinaryWithRoleGain": 0.02415194320327175,
+      "world": 104004
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.013305145875202517,
+      "bestRoleRead": 0.02415437762490116,
+      "conditionalBrier": 0.24386632111796,
+      "excessBrier": {
+        "developmentEnumerated": 0.01612577888034212,
+        "events": 0.0021896656723434907,
+        "factorized": 0.0035605218423588564,
+        "frozen": 0.03482342096801109,
+        "pairs": 0.0012416307375763104,
+        "uniformEnumerated": 0.002185269911705999
+      },
+      "fullRoleEvidence": 0.07217840445030925,
+      "oneMoreOrdinary": 0.009833221398778933,
+      "oneMoreRoleRead": 0.043770093358500545,
+      "plannedGain": 0.013305145875202517,
+      "replaceOrdinaryWithRoleGain": 0.010849231749698643,
+      "world": 104005
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.02314394054516298,
+      "bestRoleRead": 0.013287794631229888,
+      "conditionalBrier": 0.21991809453058042,
+      "excessBrier": {
+        "developmentEnumerated": 0.0032058078147493927,
+        "events": 0.04794240901334565,
+        "factorized": 0.01888334960711196,
+        "frozen": 0.010989056559754382,
+        "pairs": 0.018883351393251913,
+        "uniformEnumerated": 0.00029602370458747405
+      },
+      "fullRoleEvidence": 0.028749252273261458,
+      "oneMoreOrdinary": 0.07482306286807436,
+      "oneMoreRoleRead": 0.0222043054118185,
+      "plannedGain": 0.02314394054516298,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104006
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.009083333968925994,
+      "bestRoleRead": 0.019909682417994536,
+      "conditionalBrier": 0.24904915205403647,
+      "excessBrier": {
+        "developmentEnumerated": 0.02543987210038225,
+        "events": 0.0004955833914405479,
+        "factorized": 0.0012186737447230282,
+        "frozen": 0.0037416727731049665,
+        "pairs": 0.0019052579498939515,
+        "uniformEnumerated": 0.0028303329922598377
+      },
+      "fullRoleEvidence": 0.06783151142903646,
+      "oneMoreOrdinary": 0.0014273982186196917,
+      "oneMoreRoleRead": 0.044671618750767104,
+      "plannedGain": 0.009083333968925994,
+      "replaceOrdinaryWithRoleGain": 0.010826348449068544,
+      "world": 104007
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.01792767908344138,
+      "bestRoleRead": 0.016226142263385205,
+      "conditionalBrier": 0.2445706340474867,
+      "excessBrier": {
+        "developmentEnumerated": 0.013111092206694137,
+        "events": 0.015957597582266055,
+        "factorized": 0.016202101112648963,
+        "frozen": 0.018322569874039924,
+        "pairs": 0.021621577899243193,
+        "uniformEnumerated": 0.0013050563405067638
+      },
+      "fullRoleEvidence": 0.06703262097239099,
+      "oneMoreOrdinary": 0.047061213353232406,
+      "oneMoreRoleRead": 0.0411993605326031,
+      "plannedGain": 0.015982048625372676,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104008
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.022924743433652254,
+      "bestRoleRead": 0.021466211475882933,
+      "conditionalBrier": 0.14917067186709396,
+      "excessBrier": {
+        "developmentEnumerated": 0.0008442902109035273,
+        "events": 0.0869197991105056,
+        "factorized": 0.04820795837743329,
+        "frozen": 0.06706333096043866,
+        "pairs": 0.04820796032321412,
+        "uniformEnumerated": 6.711760312618902e-05
+      },
+      "fullRoleEvidence": 0.020101698815145893,
+      "oneMoreOrdinary": 0.002215851480985449,
+      "oneMoreRoleRead": 0.01566560033029741,
+      "plannedGain": 0.02154397629034367,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104009
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.012523616478279587,
+      "bestRoleRead": 0.01535058298173303,
+      "conditionalBrier": 0.20338415486548697,
+      "excessBrier": {
+        "developmentEnumerated": 0.001514279041363646,
+        "events": 0.03624841877177151,
+        "factorized": 0.003723407085459301,
+        "frozen": 0.007376277416029349,
+        "pairs": 0.002814517263996487,
+        "uniformEnumerated": 0.000189546318025053
+      },
+      "fullRoleEvidence": 0.026493634857936946,
+      "oneMoreOrdinary": 0.0010488679484504763,
+      "oneMoreRoleRead": 0.018349921499171147,
+      "plannedGain": 0.012523616478279587,
+      "replaceOrdinaryWithRoleGain": 0.0028269665034534423,
+      "world": 104010
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.022924743433652254,
+      "bestRoleRead": 0.021466211475882933,
+      "conditionalBrier": 0.23630463912534358,
+      "excessBrier": {
+        "developmentEnumerated": 6.989454871834095e-05,
+        "events": 0.020781802881935412,
+        "factorized": 0.01579094803633652,
+        "frozen": 0.05287988772268162,
+        "pairs": 0.01579094841262162,
+        "uniformEnumerated": 4.8863694972538415e-06
+      },
+      "fullRoleEvidence": 0.07306761520122125,
+      "oneMoreOrdinary": 0.05312368997072043,
+      "oneMoreRoleRead": 0.06673834029927624,
+      "plannedGain": 0.022924743433652254,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104011
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.07763434008838696,
+      "bestRoleRead": 0.024536338716679464,
+      "conditionalBrier": 0.20093560702442034,
+      "excessBrier": {
+        "developmentEnumerated": 0.020775686340049282,
+        "events": 0.04307596659771702,
+        "factorized": 0.04759387712911303,
+        "frozen": 0.08735808666745275,
+        "pairs": 0.047593878206799736,
+        "uniformEnumerated": 0.002838918882962913
+      },
+      "fullRoleEvidence": 0.09637100827442036,
+      "oneMoreOrdinary": 0.0004033044758669509,
+      "oneMoreRoleRead": 0.08550673470087762,
+      "plannedGain": 0.07763434008838696,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104012
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.01629940371979752,
+      "bestRoleRead": 0.022468772151498655,
+      "conditionalBrier": 0.24906527636651854,
+      "excessBrier": {
+        "developmentEnumerated": 0.012348445843221052,
+        "events": 0.003986349320850034,
+        "factorized": 0.003032731118511982,
+        "frozen": 0.023383204664832704,
+        "pairs": 0.0018467691678690059,
+        "uniformEnumerated": 0.0016733881419158762
+      },
+      "fullRoleEvidence": 0.08547999532839974,
+      "oneMoreOrdinary": 0.03715739604586451,
+      "oneMoreRoleRead": 0.06659125345848103,
+      "plannedGain": 0.01629940371979752,
+      "replaceOrdinaryWithRoleGain": 0.0061693684317011355,
+      "world": 104013
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.028119906923987206,
+      "bestRoleRead": 0.018437729061378805,
+      "conditionalBrier": 0.20433688142051518,
+      "excessBrier": {
+        "developmentEnumerated": 0.006446542247258675,
+        "events": 0.049911980687909974,
+        "factorized": 0.028690212904608228,
+        "frozen": 0.05203734337084263,
+        "pairs": 0.02869021524924805,
+        "uniformEnumerated": 0.0007824442531372062
+      },
+      "fullRoleEvidence": 0.02915694963039171,
+      "oneMoreOrdinary": 0.06283133883214004,
+      "oneMoreRoleRead": 0.020656337713257405,
+      "plannedGain": 0.028119906923987206,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104014
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.0156508996567207,
+      "bestRoleRead": 0.018990180159385504,
+      "conditionalBrier": 0.23155879826043305,
+      "excessBrier": {
+        "developmentEnumerated": 0.01026474019143907,
+        "events": 0.010287376585006482,
+        "factorized": 0.02760779930272512,
+        "frozen": 0.03534283420256783,
+        "pairs": 0.019733611866869373,
+        "uniformEnumerated": 0.0009175442102967883
+      },
+      "fullRoleEvidence": 0.0578090738091598,
+      "oneMoreOrdinary": 0.040135322470070484,
+      "oneMoreRoleRead": 0.03693574489101628,
+      "plannedGain": 0.012978920145963723,
+      "replaceOrdinaryWithRoleGain": 0.0033392805026648004,
+      "world": 104015
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104016
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104017
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104018
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104019
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104020
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104021
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104022
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104023
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.00890756547269771,
+      "bestRoleRead": 0.016695150994800144,
+      "conditionalBrier": 0.24949391870630505,
+      "excessBrier": {
+        "developmentEnumerated": 0.02064883588928435,
+        "events": 0.0005968851183450887,
+        "factorized": 0.00044833811839275676,
+        "frozen": 0.02117343565958976,
+        "pairs": 0.000604466816145572,
+        "uniformEnumerated": 0.0024852222645753235
+      },
+      "fullRoleEvidence": 0.07037260116374397,
+      "oneMoreOrdinary": 0.0012282737016033724,
+      "oneMoreRoleRead": 0.043947827942427915,
+      "plannedGain": 0.00890756547269771,
+      "replaceOrdinaryWithRoleGain": 0.007787585522102432,
+      "world": 104024
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.05502797361268197,
+      "bestRoleRead": 0.0468577262177929,
+      "conditionalBrier": 0.19751248200164817,
+      "excessBrier": {
+        "developmentEnumerated": 0.0009752436955694361,
+        "events": 0.04999435186589378,
+        "factorized": 0.053567433277489133,
+        "frozen": 0.08790159641443614,
+        "pairs": 0.053567428183704593,
+        "uniformEnumerated": 6.660627406778659e-05
+      },
+      "fullRoleEvidence": 0.09294788325164817,
+      "oneMoreOrdinary": 0.00681141600752558,
+      "oneMoreRoleRead": 0.08628182736255466,
+      "plannedGain": 0.05502797361268197,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104025
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.042604331281470224,
+      "bestRoleRead": 0.043770093358500545,
+      "conditionalBrier": 0.210656052234177,
+      "excessBrier": {
+        "developmentEnumerated": 0.019552538193063095,
+        "events": 0.04934033556522566,
+        "factorized": 0.03885984280260916,
+        "frozen": 0.03599424596428529,
+        "pairs": 0.04078018068656274,
+        "uniformEnumerated": 0.0029290712470057996
+      },
+      "fullRoleEvidence": 0.102717750014927,
+      "oneMoreOrdinary": 0.00670729225974083,
+      "oneMoreRoleRead": 0.07446633045656739,
+      "plannedGain": 0.042604331281470224,
+      "replaceOrdinaryWithRoleGain": 0.0011657620770303182,
+      "world": 104026
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.001474089890740774,
+      "bestRoleRead": 0.0468577262177929,
+      "conditionalBrier": 0.2427890677680387,
+      "excessBrier": {
+        "developmentEnumerated": 0.0038585752389054886,
+        "events": 0.008234694884043296,
+        "factorized": 0.01376241433494237,
+        "frozen": 0.06421624689246669,
+        "pairs": 0.00852302633023462,
+        "uniformEnumerated": 0.0002411871770477147
+      },
+      "fullRoleEvidence": 0.05113017204706448,
+      "oneMoreOrdinary": 0.0005950785207413568,
+      "oneMoreRoleRead": 0.0453594664766173,
+      "plannedGain": 0.001474089890740774,
+      "replaceOrdinaryWithRoleGain": 0.045383636327052126,
+      "world": 104027
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104028
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104029
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104030
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104031
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.013508791001071763,
+      "bestRoleRead": 0.019288055253191407,
+      "conditionalBrier": 0.24796285467161555,
+      "excessBrier": {
+        "developmentEnumerated": 0.020949189360848504,
+        "events": 0.00285575812062506,
+        "factorized": 0.005111237449673298,
+        "frozen": 0.060157795469884805,
+        "pairs": 0.007299566137493489,
+        "uniformEnumerated": 0.002622265514143683
+      },
+      "fullRoleEvidence": 0.0749059843659382,
+      "oneMoreOrdinary": 0.03898243357088904,
+      "oneMoreRoleRead": 0.05148548652083943,
+      "plannedGain": 0.013065248838779825,
+      "replaceOrdinaryWithRoleGain": 0.005779264252119644,
+      "world": 104032
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.014365856418163762,
+      "bestRoleRead": 0.018437729061378805,
+      "conditionalBrier": 0.22050938904130468,
+      "excessBrier": {
+        "developmentEnumerated": 0.002992693357628485,
+        "events": 0.0008450377888610424,
+        "factorized": 0.0038389985951041146,
+        "frozen": 0.004726211394060404,
+        "pairs": 0.0038389991425364883,
+        "uniformEnumerated": 0.0003632359223386839
+      },
+      "fullRoleEvidence": 0.03235942638698369,
+      "oneMoreOrdinary": 0.0002766297194171396,
+      "oneMoreRoleRead": 0.024536338716679464,
+      "plannedGain": 0.014365856418163762,
+      "replaceOrdinaryWithRoleGain": 0.004071872643215042,
+      "world": 104033
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.014790365806121308,
+      "bestRoleRead": 0.015412180504159156,
+      "conditionalBrier": 0.2041094494580605,
+      "excessBrier": {
+        "developmentEnumerated": 0.002572072221210487,
+        "events": 0.020599143403383778,
+        "factorized": 0.011188429988803046,
+        "frozen": 0.004906769671760004,
+        "pairs": 0.012257278159941137,
+        "uniformEnumerated": 0.0002690511463343136
+      },
+      "fullRoleEvidence": 0.026514118648613944,
+      "oneMoreOrdinary": 0.0006658206060936975,
+      "oneMoreRoleRead": 0.018263358671514216,
+      "plannedGain": 0.014790365806121308,
+      "replaceOrdinaryWithRoleGain": 0.000621814698037848,
+      "world": 104034
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.011073686444013462,
+      "bestRoleRead": 0.024536338716679464,
+      "conditionalBrier": 0.24725746117682104,
+      "excessBrier": {
+        "developmentEnumerated": 0.005800053261313156,
+        "events": 0.0070348110263654786,
+        "factorized": 0.00030741611120712004,
+        "frozen": 0.03322378427098961,
+        "pairs": 0.0024550573371637926,
+        "uniformEnumerated": 0.0006202088527384311
+      },
+      "fullRoleEvidence": 0.05874476609744772,
+      "oneMoreOrdinary": 0.005747987725530706,
+      "oneMoreRoleRead": 0.052820628128684884,
+      "plannedGain": 0.011073686444013462,
+      "replaceOrdinaryWithRoleGain": 0.013462652272666001,
+      "world": 104035
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104036
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104037
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104038
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104039
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104040
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104041
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104042
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104043
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104044
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104045
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104046
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104047
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104048
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104049
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104050
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104051
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104052
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104053
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104054
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104055
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.015697702282288367,
+      "bestRoleRead": 0.017389209051902065,
+      "conditionalBrier": 0.24820598958333334,
+      "excessBrier": {
+        "developmentEnumerated": 0.01612509753147928,
+        "events": 0.0015573921953138652,
+        "factorized": 0.003258459762400063,
+        "frozen": 0.03457092730282634,
+        "pairs": 0.0020244425836699813,
+        "uniformEnumerated": 0.0017940104166666668
+      },
+      "fullRoleEvidence": 0.06996640625,
+      "oneMoreOrdinary": 0.043391124864083336,
+      "oneMoreRoleRead": 0.04245824652777778,
+      "plannedGain": 0.012329132594984672,
+      "replaceOrdinaryWithRoleGain": 0.0016915067696137008,
+      "world": 104056
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.014365856418163762,
+      "bestRoleRead": 0.018437729061378805,
+      "conditionalBrier": 0.22050938904130468,
+      "excessBrier": {
+        "developmentEnumerated": 0.002992693357628485,
+        "events": 0.007069744614479708,
+        "factorized": 0.004810597251194882,
+        "frozen": 0.0044122506260352795,
+        "pairs": 0.004810596914626091,
+        "uniformEnumerated": 0.00036323592233868264
+      },
+      "fullRoleEvidence": 0.03235942638698369,
+      "oneMoreOrdinary": 0.0002766297194171396,
+      "oneMoreRoleRead": 0.024536338716679464,
+      "plannedGain": 0.014365856418163762,
+      "replaceOrdinaryWithRoleGain": 0.004071872643215042,
+      "world": 104057
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.017564100252911267,
+      "bestRoleRead": 0.02415437762490116,
+      "conditionalBrier": 0.24386632111796,
+      "excessBrier": {
+        "developmentEnumerated": 0.01612577888034212,
+        "events": 0.0027927525330365167,
+        "factorized": 0.009702043707183796,
+        "frozen": 0.045038121342455786,
+        "pairs": 0.006530140462100563,
+        "uniformEnumerated": 0.002185269911705999
+      },
+      "fullRoleEvidence": 0.07217840445030925,
+      "oneMoreOrdinary": 0.042604331281470224,
+      "oneMoreRoleRead": 0.043770093358500545,
+      "plannedGain": 0.013305145875202517,
+      "replaceOrdinaryWithRoleGain": 0.006590277371989893,
+      "world": 104058
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.047606416112133516,
+      "bestRoleRead": 0.0671101992440549,
+      "conditionalBrier": 0.19749057548628526,
+      "excessBrier": {
+        "developmentEnumerated": 0.02479106641436525,
+        "events": 0.07310194767026101,
+        "factorized": 0.10988930999984207,
+        "frozen": 0.21224151211256453,
+        "pairs": 0.10988932068307516,
+        "uniformEnumerated": 0.003387605368148926
+      },
+      "fullRoleEvidence": 0.09292597673628525,
+      "oneMoreOrdinary": 0.0005041903813266794,
+      "oneMoreRoleRead": 0.0818921033336495,
+      "plannedGain": 0.047606416112133516,
+      "replaceOrdinaryWithRoleGain": 0.019503783131921384,
+      "world": 104059
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.020119494711488325,
+      "bestRoleRead": 0.013287794631229888,
+      "conditionalBrier": 0.22050938904130468,
+      "excessBrier": {
+        "developmentEnumerated": 0.002992693357628485,
+        "events": 0.03256465811496175,
+        "factorized": 0.010232548328410467,
+        "frozen": 0.0030563175746722553,
+        "pairs": 0.010232549493571542,
+        "uniformEnumerated": 0.00036323592233868264
+      },
+      "fullRoleEvidence": 0.03235942638698369,
+      "oneMoreOrdinary": 0.00038439551340771597,
+      "oneMoreRoleRead": 0.024536338716679464,
+      "plannedGain": 0.020119494711488325,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104060
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.012523616478279587,
+      "bestRoleRead": 0.01535058298173303,
+      "conditionalBrier": 0.20338415486548697,
+      "excessBrier": {
+        "developmentEnumerated": 0.0015142790413636453,
+        "events": 0.020365210758596073,
+        "factorized": 0.008122671253983313,
+        "frozen": 0.0007455515725303054,
+        "pairs": 0.006946901936218801,
+        "uniformEnumerated": 0.00018954631802505265
+      },
+      "fullRoleEvidence": 0.026493634857936946,
+      "oneMoreOrdinary": 0.0010488679484504763,
+      "oneMoreRoleRead": 0.018349921499171147,
+      "plannedGain": 0.012523616478279587,
+      "replaceOrdinaryWithRoleGain": 0.0028269665034534423,
+      "world": 104061
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.02154397629034367,
+      "bestRoleRead": 0.021466211475882933,
+      "conditionalBrier": 0.23533769597557488,
+      "excessBrier": {
+        "developmentEnumerated": 0.0007790873133303366,
+        "events": 0.014044876826613463,
+        "factorized": 0.007118226718415284,
+        "frozen": 0.15991314702367534,
+        "pairs": 0.007118227411080038,
+        "uniformEnumerated": 5.4466457733289494e-05
+      },
+      "fullRoleEvidence": 0.054254027091090166,
+      "oneMoreOrdinary": 0.0004947333618391616,
+      "oneMoreRoleRead": 0.0468577262177929,
+      "plannedGain": 0.02154397629034367,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104062
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.011578953595583644,
+      "bestRoleRead": 0.016175403642819303,
+      "conditionalBrier": 0.24402439718203786,
+      "excessBrier": {
+        "developmentEnumerated": 0.013828546441333682,
+        "events": 0.00648774239791986,
+        "factorized": 0.012483373200463777,
+        "frozen": 0.11742638760231122,
+        "pairs": 0.008774879910524197,
+        "uniformEnumerated": 0.0013016464987622117
+      },
+      "fullRoleEvidence": 0.06412341508068967,
+      "oneMoreOrdinary": 0.001590757246039895,
+      "oneMoreRoleRead": 0.041334655008865885,
+      "plannedGain": 0.011578953595583644,
+      "replaceOrdinaryWithRoleGain": 0.00459645004723566,
+      "world": 104063
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104064
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104065
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104066
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104067
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.020119494711488325,
+      "bestRoleRead": 0.013287794631229888,
+      "conditionalBrier": 0.23533769597557488,
+      "excessBrier": {
+        "developmentEnumerated": 0.0007790873133303413,
+        "events": 0.012898811631261685,
+        "factorized": 0.007956622368075532,
+        "frozen": 0.09858240630711876,
+        "pairs": 0.007956624220199408,
+        "uniformEnumerated": 5.446645773328925e-05
+      },
+      "fullRoleEvidence": 0.054254027091090166,
+      "oneMoreOrdinary": 0.0033143724383395976,
+      "oneMoreRoleRead": 0.0468577262177929,
+      "plannedGain": 0.020119494711488325,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104068
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.00890756547269771,
+      "bestRoleRead": 0.016695150994800144,
+      "conditionalBrier": 0.20581177447488433,
+      "excessBrier": {
+        "developmentEnumerated": 0.001666959631313826,
+        "events": 0.03922829518603203,
+        "factorized": 0.006075796746027044,
+        "frozen": 0.0010116655242365933,
+        "pairs": 0.011178296625970165,
+        "uniformEnumerated": 0.0002006294791678441
+      },
+      "fullRoleEvidence": 0.02669045693232325,
+      "oneMoreOrdinary": 0.000832118780109118,
+      "oneMoreRoleRead": 0.019126664679670898,
+      "plannedGain": 0.00890756547269771,
+      "replaceOrdinaryWithRoleGain": 0.007787585522102432,
+      "world": 104069
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.02314394054516298,
+      "bestRoleRead": 0.013287794631229888,
+      "conditionalBrier": 0.22990389896484376,
+      "excessBrier": {
+        "developmentEnumerated": 0.02341431349477173,
+        "events": 0.021264454641960556,
+        "factorized": 0.033443890055832266,
+        "frozen": 0.1959874238946082,
+        "pairs": 0.0334438907800576,
+        "uniformEnumerated": 0.002604977875434026
+      },
+      "fullRoleEvidence": 0.05748910865234375,
+      "oneMoreOrdinary": 0.04931225118197299,
+      "oneMoreRoleRead": 0.05058757968002524,
+      "plannedGain": 0.02314394054516298,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104070
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.0012282737016033724,
+      "bestRoleRead": 0.043947827942427915,
+      "conditionalBrier": 0.24667849522571764,
+      "excessBrier": {
+        "developmentEnumerated": 0.020463209740972987,
+        "events": 0.0030673710842852395,
+        "factorized": 0.004459328280880153,
+        "frozen": 0.02432911760183097,
+        "pairs": 0.003160230658787907,
+        "uniformEnumerated": 0.0020643587858372066
+      },
+      "fullRoleEvidence": 0.065423157672975,
+      "oneMoreOrdinary": 0.002899276096829822,
+      "oneMoreRoleRead": 0.04052654375014729,
+      "plannedGain": 0.0012282737016033724,
+      "replaceOrdinaryWithRoleGain": 0.04271955424082454,
+      "world": 104071
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104072
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104073
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104074
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104075
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104076
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104077
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104078
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104079
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104080
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104081
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104082
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104083
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104084
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104085
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104086
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104087
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104088
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104089
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104090
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104091
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104092
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104093
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104094
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104095
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.022958634565376827,
+      "bestRoleRead": 0.0188658379595766,
+      "conditionalBrier": 0.1927519316229986,
+      "excessBrier": {
+        "developmentEnumerated": 0.0027300639694473276,
+        "events": 0.05890886758661001,
+        "factorized": 0.029928191506242482,
+        "frozen": 0.08309965367837199,
+        "pairs": 0.025251775717932978,
+        "uniformEnumerated": 0.000244034855455517
+      },
+      "fullRoleEvidence": 0.030311785281252012,
+      "oneMoreOrdinary": 0.0383157459750148,
+      "oneMoreRoleRead": 0.022844976822915603,
+      "plannedGain": 0.022958634565376827,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104096
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.020119494711488325,
+      "bestRoleRead": 0.013287794631229888,
+      "conditionalBrier": 0.22050938904130468,
+      "excessBrier": {
+        "developmentEnumerated": 0.002992693357628485,
+        "events": 0.0338515295118096,
+        "factorized": 0.0072405383748865276,
+        "frozen": 0.0051026386057988595,
+        "pairs": 0.00724053870974317,
+        "uniformEnumerated": 0.00036323592233868264
+      },
+      "fullRoleEvidence": 0.03235942638698369,
+      "oneMoreOrdinary": 0.00038439551340771597,
+      "oneMoreRoleRead": 0.024536338716679464,
+      "plannedGain": 0.020119494711488325,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104097
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.014790365806121308,
+      "bestRoleRead": 0.015412180504159156,
+      "conditionalBrier": 0.2041094494580605,
+      "excessBrier": {
+        "developmentEnumerated": 0.0025720722212104787,
+        "events": 0.0400771070840724,
+        "factorized": 0.007055746493623466,
+        "frozen": 0.003802978420189011,
+        "pairs": 0.005477440852922652,
+        "uniformEnumerated": 0.00026905114633431285
+      },
+      "fullRoleEvidence": 0.026514118648613944,
+      "oneMoreOrdinary": 0.0006658206060936975,
+      "oneMoreRoleRead": 0.018263358671514216,
+      "plannedGain": 0.014790365806121308,
+      "replaceOrdinaryWithRoleGain": 0.000621814698037848,
+      "world": 104098
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.07763434008838696,
+      "bestRoleRead": 0.024536338716679464,
+      "conditionalBrier": 0.10456459875,
+      "excessBrier": {
+        "developmentEnumerated": 4.81482486096809e-34,
+        "events": 0.15048122981465362,
+        "factorized": 0.10952722077140108,
+        "frozen": 0.10140770090653035,
+        "pairs": 0.10952722040444618,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.07763434008838696,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104099
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104100
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104101
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104102
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104103
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104104
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104105
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104106
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104107
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.05502797361268197,
+      "bestRoleRead": 0.0468577262177929,
+      "conditionalBrier": 0.14959438496372737,
+      "excessBrier": {
+        "developmentEnumerated": 0.004556119164717681,
+        "events": 0.08704004055892421,
+        "factorized": 0.09651926356948969,
+        "frozen": 0.27640504852225206,
+        "pairs": 0.0965192696362504,
+        "uniformEnumerated": 0.0003317056116537302
+      },
+      "fullRoleEvidence": 0.04502978621372737,
+      "oneMoreOrdinary": 0.0015494898180807646,
+      "oneMoreRoleRead": 0.034254405036019696,
+      "plannedGain": 0.05502797361268197,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104108
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.000832118780109118,
+      "bestRoleRead": 0.019126664679670898,
+      "conditionalBrier": 0.2099716238454214,
+      "excessBrier": {
+        "developmentEnumerated": 0.0018938519881355029,
+        "events": 0.041291610016894714,
+        "factorized": 0.005551872825334294,
+        "frozen": 0.0010917274828928514,
+        "pairs": 0.011017844762225792,
+        "uniformEnumerated": 0.00022793745623050346
+      },
+      "fullRoleEvidence": 0.03370325984476697,
+      "oneMoreOrdinary": 0.04224590047390758,
+      "oneMoreRoleRead": 0.024096338089726457,
+      "plannedGain": 0.0006280130712798281,
+      "replaceOrdinaryWithRoleGain": 0.018294545899561778,
+      "world": 104109
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.047606416112133516,
+      "bestRoleRead": 0.0671101992440549,
+      "conditionalBrier": 0.19749057548628526,
+      "excessBrier": {
+        "developmentEnumerated": 0.02479106641436525,
+        "events": 0.06470864195787196,
+        "factorized": 0.05389771485451077,
+        "frozen": 0.11370559033955527,
+        "pairs": 0.053897711210811695,
+        "uniformEnumerated": 0.0033876053681489164
+      },
+      "fullRoleEvidence": 0.09292597673628525,
+      "oneMoreOrdinary": 0.008830090314181499,
+      "oneMoreRoleRead": 0.0818921033336495,
+      "plannedGain": 0.047606416112133516,
+      "replaceOrdinaryWithRoleGain": 0.019503783131921384,
+      "world": 104110
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.012523616478279587,
+      "bestRoleRead": 0.01535058298173303,
+      "conditionalBrier": 0.24972674146091156,
+      "excessBrier": {
+        "developmentEnumerated": 0.016487822868775023,
+        "events": 0.0020758638832258916,
+        "factorized": 0.0010287364848497835,
+        "frozen": 0.03298956861520038,
+        "pairs": 0.0031130364570223367,
+        "uniformEnumerated": 0.002063824454845021
+      },
+      "fullRoleEvidence": 0.07283622145336154,
+      "oneMoreOrdinary": 0.0012030860494682094,
+      "oneMoreRoleRead": 0.04656470311310735,
+      "plannedGain": 0.012523616478279587,
+      "replaceOrdinaryWithRoleGain": 0.0028269665034534423,
+      "world": 104111
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.013508791001071763,
+      "bestRoleRead": 0.019288055253191407,
+      "conditionalBrier": 0.2089537946489655,
+      "excessBrier": {
+        "developmentEnumerated": 0.0031144710887417424,
+        "events": 0.030761590474386567,
+        "factorized": 0.005082193679786656,
+        "frozen": 0.0019142596212646122,
+        "pairs": 0.002237495274645991,
+        "uniformEnumerated": 0.0003898465945449936
+      },
+      "fullRoleEvidence": 0.03589692434328815,
+      "oneMoreOrdinary": 0.04168126018513985,
+      "oneMoreRoleRead": 0.026030661845253752,
+      "plannedGain": 0.013065248838779825,
+      "replaceOrdinaryWithRoleGain": 0.005779264252119644,
+      "world": 104112
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.020119494711488325,
+      "bestRoleRead": 0.013287794631229888,
+      "conditionalBrier": 0.22050938904130468,
+      "excessBrier": {
+        "developmentEnumerated": 0.0029926933576284805,
+        "events": 0.03701139333647797,
+        "factorized": 0.0074092435577229766,
+        "frozen": 0.005313740040395649,
+        "pairs": 0.007409240937760672,
+        "uniformEnumerated": 0.0003632359223386839
+      },
+      "fullRoleEvidence": 0.03235942638698369,
+      "oneMoreOrdinary": 0.011073686444013462,
+      "oneMoreRoleRead": 0.024536338716679464,
+      "plannedGain": 0.020119494711488325,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104113
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.012523616478279587,
+      "bestRoleRead": 0.01535058298173303,
+      "conditionalBrier": 0.20338415486548697,
+      "excessBrier": {
+        "developmentEnumerated": 0.0015142790413636453,
+        "events": 0.05613627509966419,
+        "factorized": 0.010741875849608895,
+        "frozen": 0.018082515431298737,
+        "pairs": 0.013271669003417476,
+        "uniformEnumerated": 0.00018954631802505265
+      },
+      "fullRoleEvidence": 0.026493634857936946,
+      "oneMoreOrdinary": 0.0010488679484504763,
+      "oneMoreRoleRead": 0.018349921499171147,
+      "plannedGain": 0.012523616478279587,
+      "replaceOrdinaryWithRoleGain": 0.0028269665034534423,
+      "world": 104114
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.031112630441573096,
+      "bestRoleRead": 0.0199113227558539,
+      "conditionalBrier": 0.2388848678682096,
+      "excessBrier": {
+        "developmentEnumerated": 0.02074689402821235,
+        "events": 0.018048603691081105,
+        "factorized": 0.01220383001209214,
+        "frozen": 0.029831166941176136,
+        "pairs": 0.012203827543241137,
+        "uniformEnumerated": 0.00336437459924741
+      },
+      "fullRoleEvidence": 0.07375672334240764,
+      "oneMoreOrdinary": 0.001886825848972289,
+      "oneMoreRoleRead": 0.0671101992440549,
+      "plannedGain": 0.031112630441573096,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104115
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104116
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104117
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104118
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104119
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.011786362874007398,
+      "bestRoleRead": 0.018900904508519105,
+      "conditionalBrier": 0.24457001195768105,
+      "excessBrier": {
+        "developmentEnumerated": 0.01814703909954929,
+        "events": 0.00921807885972842,
+        "factorized": 0.014065888259154663,
+        "frozen": 0.05108149010174195,
+        "pairs": 0.009585425373178334,
+        "uniformEnumerated": 0.0016221268487348383
+      },
+      "fullRoleEvidence": 0.0627914419438169,
+      "oneMoreOrdinary": 0.002671242728223329,
+      "oneMoreRoleRead": 0.04257582379229496,
+      "plannedGain": 0.011786362874007398,
+      "replaceOrdinaryWithRoleGain": 0.0071145416345117065,
+      "world": 104120
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.022924743433652254,
+      "bestRoleRead": 0.021466211475882933,
+      "conditionalBrier": 0.23533769597557488,
+      "excessBrier": {
+        "developmentEnumerated": 0.0007790873133303387,
+        "events": 0.016855452125224137,
+        "factorized": 0.011020987598385473,
+        "frozen": 0.037186553979039264,
+        "pairs": 0.011020987773570171,
+        "uniformEnumerated": 5.446645773328925e-05
+      },
+      "fullRoleEvidence": 0.054254027091090166,
+      "oneMoreOrdinary": 0.05502797361268197,
+      "oneMoreRoleRead": 0.0468577262177929,
+      "plannedGain": 0.02154397629034367,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104121
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.0006658206060936975,
+      "bestRoleRead": 0.018263358671514216,
+      "conditionalBrier": 0.20075534799508765,
+      "excessBrier": {
+        "developmentEnumerated": 0.00403013646605001,
+        "events": 0.04774419296583945,
+        "factorized": 0.010975975689395442,
+        "frozen": 0.006902506505661643,
+        "pairs": 0.013112217164693386,
+        "uniformEnumerated": 0.0004215716911573228
+      },
+      "fullRoleEvidence": 0.025244571125671317,
+      "oneMoreOrdinary": 0.04364153366901132,
+      "oneMoreRoleRead": 0.01832423820171843,
+      "plannedGain": 0.0003352783872805155,
+      "replaceOrdinaryWithRoleGain": 0.01759753806542052,
+      "world": 104122
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.031112630441573096,
+      "bestRoleRead": 0.0199113227558539,
+      "conditionalBrier": 0.14917067186709396,
+      "excessBrier": {
+        "developmentEnumerated": 0.0008442902109035241,
+        "events": 0.09633677746236194,
+        "factorized": 0.05281221765486871,
+        "frozen": 0.005466877484901487,
+        "pairs": 0.05281221827381846,
+        "uniformEnumerated": 6.711760312618902e-05
+      },
+      "fullRoleEvidence": 0.020101698815145893,
+      "oneMoreOrdinary": 0.00015712490942707132,
+      "oneMoreRoleRead": 0.01566560033029741,
+      "plannedGain": 0.031112630441573096,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104123
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.031112630441573096,
+      "bestRoleRead": 0.0199113227558539,
+      "conditionalBrier": 0.2388848678682096,
+      "excessBrier": {
+        "developmentEnumerated": 0.020746894028212347,
+        "events": 0.012467969797937836,
+        "factorized": 0.01456128561521289,
+        "frozen": 0.03140669007192574,
+        "pairs": 0.014561281188745296,
+        "uniformEnumerated": 0.0033643745992474093
+      },
+      "fullRoleEvidence": 0.07375672334240764,
+      "oneMoreOrdinary": 0.001886825848972289,
+      "oneMoreRoleRead": 0.0671101992440549,
+      "plannedGain": 0.031112630441573096,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104124
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.012149224621448627,
+      "bestRoleRead": 0.01128018799583126,
+      "conditionalBrier": 0.23155879826043305,
+      "excessBrier": {
+        "developmentEnumerated": 0.01026474019143907,
+        "events": 0.016367276906443205,
+        "factorized": 0.02020122912637293,
+        "frozen": 0.07571839944889534,
+        "pairs": 0.014084318490620121,
+        "uniformEnumerated": 0.0009175442102967868
+      },
+      "fullRoleEvidence": 0.0578090738091598,
+      "oneMoreOrdinary": 0.010754361681620098,
+      "oneMoreRoleRead": 0.03693574489101628,
+      "plannedGain": 0.010911163012549746,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104125
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.02314394054516298,
+      "bestRoleRead": 0.013287794631229888,
+      "conditionalBrier": 0.23533769597557488,
+      "excessBrier": {
+        "developmentEnumerated": 0.0007790873133303387,
+        "events": 0.007512294541641503,
+        "factorized": 0.008994904943151463,
+        "frozen": 0.02373182518034752,
+        "pairs": 0.008994903090867031,
+        "uniformEnumerated": 5.446645773328937e-05
+      },
+      "fullRoleEvidence": 0.054254027091090166,
+      "oneMoreOrdinary": 0.05502797361268197,
+      "oneMoreRoleRead": 0.0468577262177929,
+      "plannedGain": 0.020119494711488325,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104126
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.01638248615555787,
+      "bestRoleRead": 0.020636997622473754,
+      "conditionalBrier": 0.1842252063014376,
+      "excessBrier": {
+        "developmentEnumerated": 0.002749899492863489,
+        "events": 0.08161455345761033,
+        "factorized": 0.03224989037428814,
+        "frozen": 0.03576355058451668,
+        "pairs": 0.038244371753612026,
+        "uniformEnumerated": 0.0003726500695910991
+      },
+      "fullRoleEvidence": 0.02063992526331882,
+      "oneMoreOrdinary": 0.036350430843734106,
+      "oneMoreRoleRead": 0.013558302707836511,
+      "plannedGain": 0.01638248615555787,
+      "replaceOrdinaryWithRoleGain": 0.0042545114669158834,
+      "world": 104127
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104128
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104129
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104130
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104131
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.014365856418163762,
+      "bestRoleRead": 0.018437729061378805,
+      "conditionalBrier": 0.22050938904130468,
+      "excessBrier": {
+        "developmentEnumerated": 0.002992693357628485,
+        "events": 0.00637629853137247,
+        "factorized": 0.03401304012231219,
+        "frozen": 0.08382858255281803,
+        "pairs": 0.03401304089758192,
+        "uniformEnumerated": 0.00036323592233868395
+      },
+      "fullRoleEvidence": 0.03235942638698369,
+      "oneMoreOrdinary": 0.011073686444013462,
+      "oneMoreRoleRead": 0.024536338716679464,
+      "plannedGain": 0.014365856418163762,
+      "replaceOrdinaryWithRoleGain": 0.004071872643215042,
+      "world": 104132
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.013508791001071763,
+      "bestRoleRead": 0.019288055253191407,
+      "conditionalBrier": 0.24796285467161555,
+      "excessBrier": {
+        "developmentEnumerated": 0.020949189360848518,
+        "events": 0.004570816932673329,
+        "factorized": 0.005662711752076992,
+        "frozen": 0.08076886854239028,
+        "pairs": 0.005866595489976872,
+        "uniformEnumerated": 0.002622265514143687
+      },
+      "fullRoleEvidence": 0.0749059843659382,
+      "oneMoreOrdinary": 0.03898243357088904,
+      "oneMoreRoleRead": 0.05148548652083943,
+      "plannedGain": 0.013065248838779825,
+      "replaceOrdinaryWithRoleGain": 0.005779264252119644,
+      "world": 104133
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.014365856418163762,
+      "bestRoleRead": 0.018437729061378805,
+      "conditionalBrier": 0.22050938904130468,
+      "excessBrier": {
+        "developmentEnumerated": 0.0029926933576284865,
+        "events": 0.032096036166720396,
+        "factorized": 0.018201119351548705,
+        "frozen": 0.0028524371547623078,
+        "pairs": 0.018201122152914365,
+        "uniformEnumerated": 0.0003632359223386839
+      },
+      "fullRoleEvidence": 0.03235942638698369,
+      "oneMoreOrdinary": 0.0002766297194171396,
+      "oneMoreRoleRead": 0.024536338716679464,
+      "plannedGain": 0.014365856418163762,
+      "replaceOrdinaryWithRoleGain": 0.004071872643215042,
+      "world": 104134
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.012523616478279587,
+      "bestRoleRead": 0.01535058298173303,
+      "conditionalBrier": 0.20338415486548697,
+      "excessBrier": {
+        "developmentEnumerated": 0.00151427904136365,
+        "events": 0.05137283884381416,
+        "factorized": 0.016429213804448332,
+        "frozen": 0.0022933817308922653,
+        "pairs": 0.019672408504554244,
+        "uniformEnumerated": 0.00018954631802505311
+      },
+      "fullRoleEvidence": 0.026493634857936946,
+      "oneMoreOrdinary": 0.0010488679484504763,
+      "oneMoreRoleRead": 0.018349921499171147,
+      "plannedGain": 0.012523616478279587,
+      "replaceOrdinaryWithRoleGain": 0.0028269665034534423,
+      "world": 104135
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.001590757246039895,
+      "bestRoleRead": 0.041334655008865885,
+      "conditionalBrier": 0.24667849522571764,
+      "excessBrier": {
+        "developmentEnumerated": 0.020463209740972987,
+        "events": 0.0018911728711391237,
+        "factorized": 0.004112339326857453,
+        "frozen": 0.05927460915625647,
+        "pairs": 0.00250245503829641,
+        "uniformEnumerated": 0.0020643587858372066
+      },
+      "fullRoleEvidence": 0.065423157672975,
+      "oneMoreOrdinary": 0.002899276096829822,
+      "oneMoreRoleRead": 0.04052654375014729,
+      "plannedGain": 0.0011606902123866014,
+      "replaceOrdinaryWithRoleGain": 0.03974389776282599,
+      "world": 104136
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.022924743433652254,
+      "bestRoleRead": 0.021466211475882933,
+      "conditionalBrier": 0.23533769597557488,
+      "excessBrier": {
+        "developmentEnumerated": 0.0007790873133303417,
+        "events": 0.013382047104109595,
+        "factorized": 0.008153887662259114,
+        "frozen": 0.102451547997553,
+        "pairs": 0.008153886718739938,
+        "uniformEnumerated": 5.4466457733289494e-05
+      },
+      "fullRoleEvidence": 0.054254027091090166,
+      "oneMoreOrdinary": 0.05502797361268197,
+      "oneMoreRoleRead": 0.0468577262177929,
+      "plannedGain": 0.02154397629034367,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104137
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.014195178139314549,
+      "bestRoleRead": 0.01128018799583126,
+      "conditionalBrier": 0.23529865389881002,
+      "excessBrier": {
+        "developmentEnumerated": 0.01074035894258941,
+        "events": 0.009645771239689098,
+        "factorized": 0.013306000287866368,
+        "frozen": 0.11791226857739483,
+        "pairs": 0.007388135231309369,
+        "uniformEnumerated": 0.0011949270870535193
+      },
+      "fullRoleEvidence": 0.0708580259467991,
+      "oneMoreOrdinary": 0.0366373923998336,
+      "oneMoreRoleRead": 0.046937887057910216,
+      "plannedGain": 0.014195178139314549,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104138
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.031112630441573096,
+      "bestRoleRead": 0.0199113227558539,
+      "conditionalBrier": 0.2388848678682096,
+      "excessBrier": {
+        "developmentEnumerated": 0.020746894028212347,
+        "events": 0.015881676010589946,
+        "factorized": 0.008716694396893106,
+        "frozen": 0.028663166082856212,
+        "pairs": 0.008716693017101077,
+        "uniformEnumerated": 0.0033643745992474063
+      },
+      "fullRoleEvidence": 0.07375672334240764,
+      "oneMoreOrdinary": 0.001886825848972289,
+      "oneMoreRoleRead": 0.0671101992440549,
+      "plannedGain": 0.031112630441573096,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104139
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104140
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104141
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104142
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104143
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104144
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104145
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104146
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104147
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.014365856418163762,
+      "bestRoleRead": 0.018437729061378805,
+      "conditionalBrier": 0.22050938904130468,
+      "excessBrier": {
+        "developmentEnumerated": 0.0029926933576284865,
+        "events": 0.014241590014824975,
+        "factorized": 0.03464362897801803,
+        "frozen": 0.08568967772618691,
+        "pairs": 0.034643628253490655,
+        "uniformEnumerated": 0.0003632359223386839
+      },
+      "fullRoleEvidence": 0.03235942638698369,
+      "oneMoreOrdinary": 0.0002766297194171396,
+      "oneMoreRoleRead": 0.024536338716679464,
+      "plannedGain": 0.014365856418163762,
+      "replaceOrdinaryWithRoleGain": 0.004071872643215042,
+      "world": 104148
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.015329211551704722,
+      "bestRoleRead": 0.014008965544711992,
+      "conditionalBrier": 0.18074730642207326,
+      "excessBrier": {
+        "developmentEnumerated": 0.004115224436682199,
+        "events": 0.05896604887177249,
+        "factorized": 0.030550409883770304,
+        "frozen": 0.04283795974666334,
+        "pairs": 0.028516153906261,
+        "uniformEnumerated": 0.00048295842882836043
+      },
+      "fullRoleEvidence": 0.016685332269140485,
+      "oneMoreOrdinary": 0.034869063455483795,
+      "oneMoreRoleRead": 0.012898376729714804,
+      "plannedGain": 0.015329211551704722,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104149
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.028119906923987206,
+      "bestRoleRead": 0.018437729061378805,
+      "conditionalBrier": 0.22922903967017383,
+      "excessBrier": {
+        "developmentEnumerated": 0.005295689094088501,
+        "events": 0.013854959253954,
+        "factorized": 0.015670865913882382,
+        "frozen": 0.010134258031364819,
+        "pairs": 0.01567086438643969,
+        "uniformEnumerated": 0.0008587638154142544
+      },
+      "fullRoleEvidence": 0.06614261411229379,
+      "oneMoreOrdinary": 0.03562987629217412,
+      "oneMoreRoleRead": 0.05613677739199168,
+      "plannedGain": 0.028119906923987206,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104150
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.00890756547269771,
+      "bestRoleRead": 0.016695150994800144,
+      "conditionalBrier": 0.20581177447488433,
+      "excessBrier": {
+        "developmentEnumerated": 0.001666959631313826,
+        "events": 0.04030486452381482,
+        "factorized": 0.0038495493907684314,
+        "frozen": 0.0019279213945672298,
+        "pairs": 0.008842915766511458,
+        "uniformEnumerated": 0.0002006294791678441
+      },
+      "fullRoleEvidence": 0.02669045693232325,
+      "oneMoreOrdinary": 0.000832118780109118,
+      "oneMoreRoleRead": 0.019126664679670898,
+      "plannedGain": 0.00890756547269771,
+      "replaceOrdinaryWithRoleGain": 0.007787585522102432,
+      "world": 104151
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.017575874893707658,
+      "bestRoleRead": 0.013164630907567773,
+      "conditionalBrier": 0.24338979785388815,
+      "excessBrier": {
+        "developmentEnumerated": 0.011506860974554521,
+        "events": 0.003974030270343837,
+        "factorized": 0.006448575642781971,
+        "frozen": 0.08051972481104577,
+        "pairs": 0.00370417341250305,
+        "uniformEnumerated": 0.0012802048738735387
+      },
+      "fullRoleEvidence": 0.0705372344591689,
+      "oneMoreOrdinary": 0.043837333766925904,
+      "oneMoreRoleRead": 0.04538918514059251,
+      "plannedGain": 0.014525115607081024,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104152
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.02314394054516298,
+      "bestRoleRead": 0.013287794631229888,
+      "conditionalBrier": 0.23533769597557488,
+      "excessBrier": {
+        "developmentEnumerated": 0.0007790873133303417,
+        "events": 0.015079703339412859,
+        "factorized": 0.01057284970515097,
+        "frozen": 0.16484109848992345,
+        "pairs": 0.01057284977888847,
+        "uniformEnumerated": 5.446645773328836e-05
+      },
+      "fullRoleEvidence": 0.054254027091090166,
+      "oneMoreOrdinary": 0.05502797361268197,
+      "oneMoreRoleRead": 0.0468577262177929,
+      "plannedGain": 0.020119494711488325,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104153
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.01574134351410855,
+      "bestRoleRead": 0.019571098579941798,
+      "conditionalBrier": 0.24615546571339758,
+      "excessBrier": {
+        "developmentEnumerated": 0.017166622977042,
+        "events": 0.008187408738747858,
+        "factorized": 0.006339924714263361,
+        "frozen": 0.07595411942113744,
+        "pairs": 0.011156767022949472,
+        "uniformEnumerated": 0.0017087371370814691
+      },
+      "fullRoleEvidence": 0.06861745263830188,
+      "oneMoreOrdinary": 0.04254259898522621,
+      "oneMoreRoleRead": 0.042784192198513975,
+      "plannedGain": 0.01574134351410855,
+      "replaceOrdinaryWithRoleGain": 0.003829755065833249,
+      "world": 104154
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.02314394054516298,
+      "bestRoleRead": 0.013287794631229888,
+      "conditionalBrier": 0.21991809453058042,
+      "excessBrier": {
+        "developmentEnumerated": 0.0032058078147493914,
+        "events": 0.029794338307221564,
+        "factorized": 0.07592955025642628,
+        "frozen": 0.03558670890020245,
+        "pairs": 0.0759295535512056,
+        "uniformEnumerated": 0.00029602370458747405
+      },
+      "fullRoleEvidence": 0.028749252273261458,
+      "oneMoreOrdinary": 0.07482306286807436,
+      "oneMoreRoleRead": 0.0222043054118185,
+      "plannedGain": 0.02314394054516298,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104155
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.0002766297194171396,
+      "bestRoleRead": 0.024536338716679464,
+      "conditionalBrier": 0.21633282799855058,
+      "excessBrier": {
+        "developmentEnumerated": 0.0028865196634837095,
+        "events": 0.03539253345450072,
+        "factorized": 0.012774343139328622,
+        "frozen": 0.006093326064257301,
+        "pairs": 0.008687275900502698,
+        "uniformEnumerated": 0.0003853438199756422
+      },
+      "fullRoleEvidence": 0.032169075152748305,
+      "oneMoreOrdinary": 0.0010139954537995738,
+      "oneMoreRoleRead": 0.023840759574493723,
+      "plannedGain": 0.0001721651542728811,
+      "replaceOrdinaryWithRoleGain": 0.024259708997262323,
+      "world": 104156
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.04399614859709327,
+      "bestRoleRead": 0.018841489093691585,
+      "conditionalBrier": 0.10793830221925,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.14444990115535958,
+        "factorized": 0.08250660944984686,
+        "frozen": 0.0597865695472161,
+        "pairs": 0.08641186898305325,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.04399614859709327,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104157
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.020119494711488325,
+      "bestRoleRead": 0.013287794631229888,
+      "conditionalBrier": 0.22050938904130468,
+      "excessBrier": {
+        "developmentEnumerated": 0.0029926933576284844,
+        "events": 0.016539769260142057,
+        "factorized": 0.04305449739844301,
+        "frozen": 0.008872265450181382,
+        "pairs": 0.04305449177892451,
+        "uniformEnumerated": 0.0003632359223386839
+      },
+      "fullRoleEvidence": 0.03235942638698369,
+      "oneMoreOrdinary": 0.00038439551340771597,
+      "oneMoreRoleRead": 0.024536338716679464,
+      "plannedGain": 0.020119494711488325,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104158
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.04218392170336043,
+      "bestRoleRead": 0.02161242810883679,
+      "conditionalBrier": 0.10793830221925,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.1406955567379966,
+        "factorized": 0.07956165927500367,
+        "frozen": 0.053972842944714466,
+        "pairs": 0.08527595590271111,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.04218392170336043,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104159
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104160
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104161
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104162
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104163
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.014365856418163762,
+      "bestRoleRead": 0.018437729061378805,
+      "conditionalBrier": 0.22050938904130468,
+      "excessBrier": {
+        "developmentEnumerated": 0.002992693357628485,
+        "events": 0.0339221773011773,
+        "factorized": 0.016764504939855863,
+        "frozen": 0.016305936758754372,
+        "pairs": 0.01676450339244466,
+        "uniformEnumerated": 0.00036323592233868264
+      },
+      "fullRoleEvidence": 0.03235942638698369,
+      "oneMoreOrdinary": 0.0002766297194171396,
+      "oneMoreRoleRead": 0.024536338716679464,
+      "plannedGain": 0.014365856418163762,
+      "replaceOrdinaryWithRoleGain": 0.004071872643215042,
+      "world": 104164
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.01629940371979752,
+      "bestRoleRead": 0.022468772151498655,
+      "conditionalBrier": 0.1833866837941895,
+      "excessBrier": {
+        "developmentEnumerated": 0.0034590950748954984,
+        "events": 0.07226885578282344,
+        "factorized": 0.020307764541302977,
+        "frozen": 0.01001044363484104,
+        "pairs": 0.027416145693584734,
+        "uniformEnumerated": 0.00034895861398560727
+      },
+      "fullRoleEvidence": 0.019886075072817158,
+      "oneMoreOrdinary": 0.037188270815445804,
+      "oneMoreRoleRead": 0.014841408617120955,
+      "plannedGain": 0.01629940371979752,
+      "replaceOrdinaryWithRoleGain": 0.0061693684317011355,
+      "world": 104165
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.020119494711488325,
+      "bestRoleRead": 0.013287794631229888,
+      "conditionalBrier": 0.23533769597557488,
+      "excessBrier": {
+        "developmentEnumerated": 0.0007790873133303409,
+        "events": 0.013841912177669426,
+        "factorized": 0.006928500653257846,
+        "frozen": 0.14501473591554626,
+        "pairs": 0.006928502431756752,
+        "uniformEnumerated": 5.4466457733289494e-05
+      },
+      "fullRoleEvidence": 0.054254027091090166,
+      "oneMoreOrdinary": 0.001474089890740774,
+      "oneMoreRoleRead": 0.0468577262177929,
+      "plannedGain": 0.020119494711488325,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104166
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.011578953595583644,
+      "bestRoleRead": 0.016175403642819303,
+      "conditionalBrier": 0.24402439718203786,
+      "excessBrier": {
+        "developmentEnumerated": 0.013828546441333682,
+        "events": 0.010477154266935748,
+        "factorized": 0.0074469017067996,
+        "frozen": 0.11174232378802186,
+        "pairs": 0.01414687238110297,
+        "uniformEnumerated": 0.0013016464987622117
+      },
+      "fullRoleEvidence": 0.06412341508068967,
+      "oneMoreOrdinary": 0.001590757246039895,
+      "oneMoreRoleRead": 0.041334655008865885,
+      "plannedGain": 0.011578953595583644,
+      "replaceOrdinaryWithRoleGain": 0.00459645004723566,
+      "world": 104167
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.015038964917571843,
+      "bestRoleRead": 0.0198523493779383,
+      "conditionalBrier": 0.2099716238454214,
+      "excessBrier": {
+        "developmentEnumerated": 0.0018938519881355096,
+        "events": 0.027477328794664472,
+        "factorized": 0.013657059726463855,
+        "frozen": 0.0014755409181890758,
+        "pairs": 0.013181241053246286,
+        "uniformEnumerated": 0.00022793745623050435
+      },
+      "fullRoleEvidence": 0.03370325984476697,
+      "oneMoreOrdinary": 0.04224590047390758,
+      "oneMoreRoleRead": 0.024096338089726457,
+      "plannedGain": 0.00931889774644711,
+      "replaceOrdinaryWithRoleGain": 0.004813384460366459,
+      "world": 104168
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.031112630441573096,
+      "bestRoleRead": 0.0199113227558539,
+      "conditionalBrier": 0.2388848678682096,
+      "excessBrier": {
+        "developmentEnumerated": 0.02074689402821235,
+        "events": 0.008152815870005777,
+        "factorized": 0.008502205307311174,
+        "frozen": 0.017197240101077413,
+        "pairs": 0.008502204845324522,
+        "uniformEnumerated": 0.00336437459924741
+      },
+      "fullRoleEvidence": 0.07375672334240764,
+      "oneMoreOrdinary": 0.047606416112133516,
+      "oneMoreRoleRead": 0.0671101992440549,
+      "plannedGain": 0.031112630441573096,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104169
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.00890756547269771,
+      "bestRoleRead": 0.016695150994800144,
+      "conditionalBrier": 0.20581177447488433,
+      "excessBrier": {
+        "developmentEnumerated": 0.001666959631313826,
+        "events": 0.006208088293168657,
+        "factorized": 0.011758683772646078,
+        "frozen": 0.0029628888134486863,
+        "pairs": 0.01123536005739297,
+        "uniformEnumerated": 0.0002006294791678441
+      },
+      "fullRoleEvidence": 0.02669045693232325,
+      "oneMoreOrdinary": 0.000832118780109118,
+      "oneMoreRoleRead": 0.019126664679670898,
+      "plannedGain": 0.00890756547269771,
+      "replaceOrdinaryWithRoleGain": 0.007787585522102432,
+      "world": 104170
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.020119494711488325,
+      "bestRoleRead": 0.013287794631229888,
+      "conditionalBrier": 0.22050938904130468,
+      "excessBrier": {
+        "developmentEnumerated": 0.002992693357628485,
+        "events": 0.025712143354014335,
+        "factorized": 0.016475697916653466,
+        "frozen": 0.014458768295304002,
+        "pairs": 0.016475696690915913,
+        "uniformEnumerated": 0.0003632359223386839
+      },
+      "fullRoleEvidence": 0.03235942638698369,
+      "oneMoreOrdinary": 0.00038439551340771597,
+      "oneMoreRoleRead": 0.024536338716679464,
+      "plannedGain": 0.020119494711488325,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104171
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104172
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104173
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104174
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104175
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.015648454413301996,
+      "bestRoleRead": 0.01439530334695202,
+      "conditionalBrier": 0.24881802579264636,
+      "excessBrier": {
+        "developmentEnumerated": 0.018660203282161836,
+        "events": 0.00027107869767625624,
+        "factorized": 0.0004935351936131867,
+        "frozen": 0.05090882624031952,
+        "pairs": 7.078149404002453e-05,
+        "uniformEnumerated": 0.002528720074943801
+      },
+      "fullRoleEvidence": 0.07136369158038532,
+      "oneMoreOrdinary": 0.042893485527385325,
+      "oneMoreRoleRead": 0.04411413143040324,
+      "plannedGain": 0.014659488678591287,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104176
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.014365856418163762,
+      "bestRoleRead": 0.018437729061378805,
+      "conditionalBrier": 0.2388848678682096,
+      "excessBrier": {
+        "developmentEnumerated": 0.02074689402821235,
+        "events": 0.014719882069227084,
+        "factorized": 0.008244878335237413,
+        "frozen": 0.013384594180678635,
+        "pairs": 0.008244879047533208,
+        "uniformEnumerated": 0.00336437459924741
+      },
+      "fullRoleEvidence": 0.07375672334240764,
+      "oneMoreOrdinary": 0.0019641078864249635,
+      "oneMoreRoleRead": 0.0671101992440549,
+      "plannedGain": 0.014365856418163762,
+      "replaceOrdinaryWithRoleGain": 0.004071872643215042,
+      "world": 104177
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.01092314669376342,
+      "bestRoleRead": 0.01698206856419675,
+      "conditionalBrier": 0.2499423244683016,
+      "excessBrier": {
+        "developmentEnumerated": 0.014499308118978073,
+        "events": 0.004504608901929426,
+        "factorized": 0.001889361971462519,
+        "frozen": 0.050664421953475904,
+        "pairs": 0.00284019192979493,
+        "uniformEnumerated": 0.0019648602407405145
+      },
+      "fullRoleEvidence": 0.07562898674032974,
+      "oneMoreOrdinary": 0.0016727203531150209,
+      "oneMoreRoleRead": 0.05342125858534548,
+      "plannedGain": 0.01092314669376342,
+      "replaceOrdinaryWithRoleGain": 0.0060589218704333305,
+      "world": 104178
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.00038439551340771597,
+      "bestRoleRead": 0.024536338716679464,
+      "conditionalBrier": 0.2143462221410678,
+      "excessBrier": {
+        "developmentEnumerated": 0.0030371183535509868,
+        "events": 0.02491892783558,
+        "factorized": 0.017995746363489506,
+        "frozen": 0.013671455865120932,
+        "pairs": 0.013653837428385936,
+        "uniformEnumerated": 0.000362767193485438
+      },
+      "fullRoleEvidence": 0.032586761239248585,
+      "oneMoreOrdinary": 0.0010081316930620199,
+      "oneMoreRoleRead": 0.0239563743105644,
+      "plannedGain": 0.00038439551340771597,
+      "replaceOrdinaryWithRoleGain": 0.02415194320327175,
+      "world": 104179
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.028119906923987206,
+      "bestRoleRead": 0.018437729061378805,
+      "conditionalBrier": 0.20433688142051518,
+      "excessBrier": {
+        "developmentEnumerated": 0.006446542247258675,
+        "events": 0.04578699129435396,
+        "factorized": 0.049769614137677186,
+        "frozen": 0.11640862603204868,
+        "pairs": 0.049769616001726434,
+        "uniformEnumerated": 0.0007824442531372062
+      },
+      "fullRoleEvidence": 0.02915694963039171,
+      "oneMoreOrdinary": 0.06283133883214004,
+      "oneMoreRoleRead": 0.020656337713257405,
+      "plannedGain": 0.028119906923987206,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104180
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.012149224621448627,
+      "bestRoleRead": 0.01128018799583126,
+      "conditionalBrier": 0.23155879826043305,
+      "excessBrier": {
+        "developmentEnumerated": 0.010264740191439069,
+        "events": 0.010152734470163577,
+        "factorized": 0.02560249827127908,
+        "frozen": 0.0591319359336599,
+        "pairs": 0.01858721050751034,
+        "uniformEnumerated": 0.000917544210296786
+      },
+      "fullRoleEvidence": 0.0578090738091598,
+      "oneMoreOrdinary": 0.010754361681620098,
+      "oneMoreRoleRead": 0.03693574489101628,
+      "plannedGain": 0.010911163012549746,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104181
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.014365856418163762,
+      "bestRoleRead": 0.018437729061378805,
+      "conditionalBrier": 0.22050938904130468,
+      "excessBrier": {
+        "developmentEnumerated": 0.002992693357628477,
+        "events": 0.04147086746863256,
+        "factorized": 0.010456451433491137,
+        "frozen": 0.006362899551827083,
+        "pairs": 0.010456449437408716,
+        "uniformEnumerated": 0.00036323592233868264
+      },
+      "fullRoleEvidence": 0.03235942638698369,
+      "oneMoreOrdinary": 0.0002766297194171396,
+      "oneMoreRoleRead": 0.024536338716679464,
+      "plannedGain": 0.014365856418163762,
+      "replaceOrdinaryWithRoleGain": 0.004071872643215042,
+      "world": 104182
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.015117030204061568,
+      "bestRoleRead": 0.017479570566118385,
+      "conditionalBrier": 0.24572344958976952,
+      "excessBrier": {
+        "developmentEnumerated": 0.014760108244812182,
+        "events": 0.0021762834244605078,
+        "factorized": 0.0040219546930645965,
+        "frozen": 0.08232555090685917,
+        "pairs": 0.001292924873816899,
+        "uniformEnumerated": 0.0015439784351841805
+      },
+      "fullRoleEvidence": 0.0702126727203532,
+      "oneMoreOrdinary": 0.04237277544215105,
+      "oneMoreRoleRead": 0.046733238780836336,
+      "plannedGain": 0.015009964454120908,
+      "replaceOrdinaryWithRoleGain": 0.0023625403620568166,
+      "world": 104183
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104184
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104185
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104186
+    },
+    {
+      "attached": false,
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104187
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.02314394054516298,
+      "bestRoleRead": 0.013287794631229888,
+      "conditionalBrier": 0.21991809453058042,
+      "excessBrier": {
+        "developmentEnumerated": 0.0032058078147493996,
+        "events": 0.03450039837787619,
+        "factorized": 0.009291925728842246,
+        "frozen": 0.00814994645687497,
+        "pairs": 0.009291928066203804,
+        "uniformEnumerated": 0.00029602370458747405
+      },
+      "fullRoleEvidence": 0.028749252273261458,
+      "oneMoreOrdinary": 0.07482306286807436,
+      "oneMoreRoleRead": 0.0222043054118185,
+      "plannedGain": 0.02314394054516298,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104188
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.04669446422115841,
+      "bestRoleRead": 0.04572051979835279,
+      "conditionalBrier": 0.20577534499397307,
+      "excessBrier": {
+        "developmentEnumerated": 0.016442929770781496,
+        "events": 0.06973082434043744,
+        "factorized": 0.06002513105020643,
+        "frozen": 0.10370742381555705,
+        "pairs": 0.06241841686171606,
+        "uniformEnumerated": 0.0019297250124793142
+      },
+      "fullRoleEvidence": 0.09783704277472308,
+      "oneMoreOrdinary": 0.0010425959459554655,
+      "oneMoreRoleRead": 0.0629816735716961,
+      "plannedGain": 0.04669446422115841,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104189
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.028119906923987206,
+      "bestRoleRead": 0.018437729061378805,
+      "conditionalBrier": 0.22050938904130468,
+      "excessBrier": {
+        "developmentEnumerated": 0.002992693357628485,
+        "events": 0.021786911412994745,
+        "factorized": 0.0058472200860451,
+        "frozen": 0.006766481645636055,
+        "pairs": 0.005847218745617319,
+        "uniformEnumerated": 0.00036323592233868395
+      },
+      "fullRoleEvidence": 0.03235942638698369,
+      "oneMoreOrdinary": 0.07763434008838696,
+      "oneMoreRoleRead": 0.024536338716679464,
+      "plannedGain": 0.014365856418163762,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104190
+    },
+    {
+      "attached": true,
+      "bestOrdinary": 0.015648454413301996,
+      "bestRoleRead": 0.01439530334695202,
+      "conditionalBrier": 0.20407688067788676,
+      "excessBrier": {
+        "developmentEnumerated": 0.001661779989115153,
+        "events": 0.03737861464447053,
+        "factorized": 0.01917047523002816,
+        "frozen": 0.01061274725887577,
+        "pairs": 0.017392238555596438,
+        "uniformEnumerated": 0.00022519456809092826
+      },
+      "fullRoleEvidence": 0.026622546465625715,
+      "oneMoreOrdinary": 0.042893485527385325,
+      "oneMoreRoleRead": 0.01876224027687477,
+      "plannedGain": 0.014659488678591287,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "world": 104191
+    }
+  ],
+  "run": 506,
+  "sourceCommitment": "de9443bf8b9b0f7fb420fc0e5866dedcdd817bdcb58af40338651ab4b863e4d8",
+  "sourceRelease": "08579c51d635859b5b5577275a8ecd6cfdaada54",
+  "summary": {
+    "all": {
+      "bestOrdinary": 0.01006521683480541,
+      "bestRoleRead": 0.010373079758925688,
+      "conditionalBrier": 0.23400858540558644,
+      "excessBrier": {
+        "developmentEnumerated": 0.0039855514672119475,
+        "events": 0.01497896467489844,
+        "factorized": 0.01030461031245831,
+        "frozen": 0.023669874622184315,
+        "pairs": 0.01026656773936996,
+        "uniformEnumerated": 0.000487791658337514
+      },
+      "fullRoleEvidence": 0.024221530680790616,
+      "oneMoreOrdinary": 0.010638905754609494,
+      "oneMoreRoleRead": 0.01821300240634963,
+      "plannedGain": 0.00975848762144139,
+      "replaceOrdinaryWithRoleGain": 0.0024484688529586626,
+      "worlds": 192
+    },
+    "attached": {
+      "bestOrdinary": 0.02013043366961082,
+      "bestRoleRead": 0.020746159517851376,
+      "conditionalBrier": 0.2180171708111729,
+      "excessBrier": {
+        "developmentEnumerated": 0.007971102934423895,
+        "events": 0.02995792934979688,
+        "factorized": 0.02060922062491662,
+        "frozen": 0.04733974924436863,
+        "pairs": 0.02053313547873992,
+        "uniformEnumerated": 0.000975583316675028
+      },
+      "fullRoleEvidence": 0.04844306136158123,
+      "oneMoreOrdinary": 0.021277811509218987,
+      "oneMoreRoleRead": 0.03642600481269926,
+      "plannedGain": 0.01951697524288278,
+      "replaceOrdinaryWithRoleGain": 0.004896937705917325,
+      "worlds": 96
+    },
+    "detached": {
+      "bestOrdinary": 0.0,
+      "bestRoleRead": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "developmentEnumerated": 0.0,
+        "events": 0.0,
+        "factorized": 0.0,
+        "frozen": 0.0,
+        "pairs": 0.0,
+        "uniformEnumerated": 0.0
+      },
+      "fullRoleEvidence": 0.0,
+      "oneMoreOrdinary": 0.0,
+      "oneMoreRoleRead": 0.0,
+      "plannedGain": 0.0,
+      "replaceOrdinaryWithRoleGain": 0.0,
+      "worlds": 96
+    }
+  }
+}
