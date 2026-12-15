@@ -1,0 +1,60 @@
+{
+  "release": "bc57a0a",
+  "run": 610,
+  "scopeAudits": {
+    "mcp": 6,
+    "openapi": 6
+  },
+  "scopeResults": {
+    "mcp": {
+      "forecasts": [
+        {
+          "attempt": "0000000000000000000000000000000000000000000000000000000000000000",
+          "policy_version": "stable-provider-version",
+          "probability": 0.1,
+          "revision": 6,
+          "status": "predicted"
+        },
+        {
+          "attempt": "0000000000000000000000000000000000000000000000000000000000000001",
+          "policy_version": "stable-provider-version",
+          "probability": 0.9,
+          "revision": 6,
+          "status": "predicted"
+        }
+      ],
+      "httpConflict": "stage_receipt_conflict",
+      "instanceEqualityDuringChange": [
+        true,
+        false
+      ],
+      "revision": 6,
+      "unaffectedScopeMatched": true
+    },
+    "openapi": {
+      "forecasts": [
+        {
+          "attempt": "0000000000000000000000000000000000000000000000000000000000000000",
+          "policy_version": "stable-provider-version",
+          "probability": 0.1,
+          "revision": 6,
+          "status": "predicted"
+        },
+        {
+          "attempt": "0000000000000000000000000000000000000000000000000000000000000001",
+          "policy_version": "stable-provider-version",
+          "probability": 0.9,
+          "revision": 6,
+          "status": "predicted"
+        }
+      ],
+      "httpConflict": "stage_receipt_conflict",
+      "instanceEqualityDuringChange": [
+        true,
+        false
+      ],
+      "revision": 6,
+      "unaffectedScopeMatched": true
+    }
+  }
+}
