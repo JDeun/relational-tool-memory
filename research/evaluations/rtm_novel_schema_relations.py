@@ -200,15 +200,24 @@ def intervene(arm):
     for index in BOOTSTRAP:
         arm.observe(index)
     arm.acquire()
+    confirmations = []
     for _ in range(PROBE_BUDGET):
         ticket = arm.ticket("probe")
         if ticket is None:
             break
         index = ticket["point"]
         assert arm.rows[index]["batch"] < 3
+        instrument = ticket.get("confirm_instrument")
+        if instrument is not None:
+            anchor = ticket["anchor"]
+            assert ticket["discriminating"] is False and anchor in arm.touched
+            assert arm.rows[anchor]["bad"] != arm.rows[index]["bad"]
+            assert all(values[anchor] == values[index] for values in arm.measured.values())
         receipt = arm.record(f"intervention-{index}", "probe", point=index, rejected=arm.execute_point(index),
                              plan_sha256=ticket["plan_sha256"])
         arm.probes.append(receipt)
+        if instrument is not None:
+            confirmations.append((instrument, receipt))
         arm.touched.add(index)
         for other, row in enumerate(arm.rows):
             if (all(row[key] == arm.rows[index][key] for key in ("kind", "bad", "batch")) and
@@ -216,6 +225,7 @@ def intervene(arm):
                 arm.observe(other)
     assert len(arm.touched) <= len(BOOTSTRAP) + 3 * PROBE_BUDGET
     assert arm.touched == arm.actuals.keys()
+    return confirmations
 
 
 def reference(arm, indices):
@@ -239,9 +249,9 @@ def reference(arm, indices):
     return rules, frequency, len(compatible), len({descriptor(index) for index in indices})
 
 
-def collect(arm):
+def collect(arm, candidate):
     assert arm.predict(6)["status"] == "abstained"
-    intervene(arm)
+    confirmations = intervene(arm)
     held = [index for index, row in enumerate(arm.rows) if row["batch"] >= 3]
     assert arm.touched.isdisjoint(held) and len(held) == 24
     learned = [arm.predict(index) for index in held]
@@ -259,12 +269,27 @@ def collect(arm):
                      for p, q, label in zip(arms["learned"], arms["structure"], labels, strict=True))
     cases = [{"index": i, "label": y, **{name: scores[offset] for name, scores in arms.items()}}
              for offset, (i, y) in enumerate(zip(held, labels, strict=True))]
-    return {"policy": arm.kind, "forecastCommitment": registered, "evidenceExecutions": len(arm.touched),
-            "interventions": len(arm.probes), "measured": sorted(arm.measured), "ruleSurvivors": survivors,
-            "heldDescriptorCount": cells, "additionalCorrect": additional, "scores": paired, "pairs": cases}
+    report = {"policy": arm.kind, "forecastCommitment": registered, "evidenceExecutions": len(arm.touched),
+              "interventions": len(arm.probes), "measured": sorted(arm.measured), "ruleSurvivors": survivors,
+              "heldDescriptorCount": cells, "additionalCorrect": additional, "scores": paired, "pairs": cases}
+    if candidate:
+        restored = False
+        if confirmations:
+            _, receipt = confirmations[-1]
+            original = receipt["rejected"]
+            arm.record("misreported-confirmation", "correct", target=receipt["event_id"], rejected=1 - original)
+            assert all(arm.predict(index)["status"] == "abstained" for index in held)
+            checked = arm.execute_point(receipt["point"])
+            assert checked == original
+            arm.record("rechecked-confirmation", "correct", target=receipt["event_id"], rejected=checked)
+            assert all(arm.predict(index) == {**reply, "revision": arm.revision}
+                       for index, reply in zip(held, learned, strict=True))
+            restored = True
+        report.update(confirmations=[name for name, _ in confirmations], confirmationRestored=restored)
+    return report, {index: {**reply, "revision": arm.revision} for index, reply in zip(held, learned, strict=True)}
 
 
-def run(checkpoint, weights, commit):
+def run(checkpoint, weights, commit, candidate):
     with TemporaryDirectory(prefix="rtm-paired-novel-schemas-") as directory, ExitStack() as stack:
         root = Path(directory)
         policy = root / "policy.sqlite"
@@ -272,6 +297,9 @@ def run(checkpoint, weights, commit):
         tools = {name: stack.enter_context(factory(policy)) for name, factory in (("openapi", openapi_tool), ("mcp", mcp_tool))}
         cases = [(protocol, tool, declaration(protocol, mode, tool)) for protocol, tool in tools.items()
                  for mode in range(len(POLICIES[protocol]))]
+        if candidate:
+            for _, _, (definition, _, _) in cases:
+                definition["confirm_instrument_roles"] = True
         manifest, database = root / "scopes.json", root / "ledger.sqlite"
         manifest.write_text(json.dumps({"scopes": [case[0] for _, _, case in cases]}))
         viewer, executor = secrets.token_hex(24), secrets.token_hex(24)
@@ -279,12 +307,22 @@ def run(checkpoint, weights, commit):
             (root / name).write_text(token)
             (root / name).chmod(0o600)
         common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest))
-        reports, revisions = {name: [] for name in tools}, {}
-        with serve(root, common, database, viewer, executor, startup_timeout=180) as (_, read, write):
+        reports, revisions, saved = {name: [] for name in tools}, {}, []
+        with serve(root, common, database, viewer, executor, startup_timeout=180) as (process, read, write):
             for protocol, tool, case in cases:
                 arm = ScopeTrial(read, write, tool, case, independent=True)
-                reports[protocol].append(collect(arm))
+                row, forecasts = collect(arm, candidate)
+                reports[protocol].append(row)
+                saved.append((arm, forecasts))
                 revisions[arm.name] = arm.revision
+            if candidate:
+                process.kill()
+                assert process.wait(timeout=20) < 0
+        if candidate:
+            with serve(root, common, database, viewer, executor, startup_timeout=180) as (_, _, write):
+                for arm, forecasts in saved:
+                    arm.writes = write
+                    assert all(arm.predict(index) == reply for index, reply in forecasts.items())
         audit = json.loads(subprocess.check_output([sys.executable, "-m", "rtm_service", "audit-schema", "--db",
                                                     database, *common], timeout=180))
         assert audit == revisions
@@ -297,8 +335,21 @@ def run(checkpoint, weights, commit):
              "noWrongLearned": all(r["scores"]["learned"]["wrong"] == 0 for rows in reports.values() for r in rows),
              "singleRoleControl": all(not r["scores"]["learned"]["covered"] for rows in reports.values() for r in rows[4:]),
              "atLeast12AdditionalCorrect": sum(r["additionalCorrect"] for r in positive) >= 12}
-    return {"run": 462, "releaseCommit": commit, "accepted": all(gates.values()), "gates": gates,
-            "gainByTransport": gains, "providerReports": reports, "audit": audit, "approvedCustomerCases": 0}
+    report = {"run": 463 if candidate else 462, "releaseCommit": commit, "accepted": all(gates.values()), "gates": gates,
+              "gainByTransport": gains, "providerReports": reports, "audit": audit, "approvedCustomerCases": 0}
+    if candidate:
+        confirmation_gates = {
+            "recoveredAllTwoRoleForecasts": all(r["scores"]["learned"]["covered"] == 24 for r in positive),
+            "noWrongLearned": gates["noWrongLearned"], "singleRoleControl": gates["singleRoleControl"],
+            "oneConfirmationAndRestoredInEachMissingScope": all(len(r["confirmations"]) == 1 and r["confirmationRestored"]
+                                                                for rows in reports.values() for r in rows[2:4]),
+            "noExtraProbesOnControls": all(not r["confirmations"] for rows in reports.values() for r in rows[:2] + rows[4:]),
+            "structureStillExact": all(r["scores"]["structure"]["covered"] == 24 and r["scores"]["structure"]["wrong"] == 0
+                                       for rows in reports.values() for r in rows),
+        }
+        report.update(confirmationGates=confirmation_gates, restartExact=True,
+                      confirmationAccepted=all(confirmation_gates.values()))
+    return report
 
 
 if __name__ == "__main__":
@@ -307,10 +358,11 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--weights", type=Path)
     parser.add_argument("--release-commit")
+    parser.add_argument("--candidate", action="store_true")
     args = parser.parse_args()
     if args.stdio is not None:
         mcp_serve(args.stdio)
     else:
         if None in (args.checkpoint, args.weights, args.release_commit):
             parser.error("A checkpoint, memory weights and code commit are required.")
-        print(json.dumps(run(args.checkpoint, args.weights, args.release_commit), indent=2, sort_keys=True))
+        print(json.dumps(run(args.checkpoint, args.weights, args.release_commit, args.candidate), indent=2, sort_keys=True))

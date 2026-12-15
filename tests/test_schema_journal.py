@@ -502,6 +502,58 @@ class LearnedInstrumentSelection(TestCase):
         self.assertEqual(restored.forecast_measurement(unseen, {"one": 1, "two": 1})[1], .9)
         self.assertEqual(restored.forecast_measurement(unseen, {"one": 1, "two": 0})[1], .1)
 
+    def test_role_confirmation_checks_an_approved_request_and_keeps_independence_gate(self):
+        class Reader(FakeReader):
+            def decode_hypothesis_forecast(self, descriptor, probability):
+                return probability
+
+        schema = ToolSchema({"type": "object"})
+        inputs = [(a, b, bad, copy) for a in (0, 1) for b in (0, 1) for bad in (0, 1) for copy in (0, 1)]
+        raw = [{"profile": f"{a}{b}", "kind": 0, "bad": bad, "tag": f"x{copy}"} for a, b, bad, copy in inputs]
+        points = [schema.measure(row, context={}) for row in raw]
+        identities = [request_identity(row, {}) for row in raw]
+        measured = {"one": [a for a, _, _, _ in inputs], "two": [b for _, b, _, _ in inputs]}
+        projection = RelationProjection.load({"capability": ["value", "request", "kind"],
+                                              "input": ["value", "request", "bad"],
+                                              "contexts": [["instrument", "*"], ["instrument", "*"]]})
+        options = {"compound": True, "instrumentation": {"purpose": "check", "channels": {"one": "a", "two": "b"}},
+                   "relation_projection": projection, "request_identities": identities,
+                   "hypothesis_prior": {"one-context": .25, "conjunction": .50, "exclusive": .25}}
+        evidence = [[f"observed-{i}", {"point": i, "rejected": a & b & bad,
+                                      "kind": "intervention" if (a, b, bad) == (0, 1, 1) else "observation"}]
+                    for i, (a, b, bad, copy) in enumerate(inputs) if copy == 0]
+        control, candidate = (SchemaRTM(Reader(), schema.digest, points, confirm_instrument_roles=enabled, **options)
+                              .fresh_projection(evidence, measurements=measured) for enabled in (False, True))
+        self.assertIsNone(control.plan())
+        check = candidate.plan()
+        self.assertEqual(check.confirmation, "two")
+        self.assertFalse(check.discriminating)
+        self.assertEqual(inputs[check.point][:2], inputs[check.anchor][:2])
+        self.assertNotEqual(inputs[check.point][2], inputs[check.anchor][2])
+        self.assertIsNone(candidate.plan(allowed={check.anchor}))
+        replayed = candidate.replay(candidate.snapshot())
+        with self.assertRaisesRegex(ValueError, "no longer matches"):
+            replayed.record("wrong-epoch", check, 0)
+        a, b, bad, _ = inputs[check.point]
+        candidate.record("confirmed-second", check, a & b & bad)
+        self.assertIsNone(candidate.plan())
+        self.assertEqual(candidate.snapshot()["evidence"][-1][1]["kind"], "intervention")
+        query = (points[-1], {"one": 1, "two": 1}, identities[-1])
+
+        def shared(ids):
+            return dict.fromkeys(ids, "same-source")
+
+        def separate(ids):
+            return {identity: identity for identity in ids}
+
+        self.assertIsNone(candidate.hypothesis_forecast(*query, shared))
+        result = candidate.hypothesis_forecast(*query, separate)
+        self.assertEqual(result["instruments"], ["one", "two"])
+        candidate.correct("confirmed-second", 1 - (a & b & bad))
+        self.assertIsNone(candidate.hypothesis_forecast(*query, separate))
+        candidate.correct("confirmed-second", a & b & bad)
+        self.assertEqual(candidate.hypothesis_forecast(*query, separate), result)
+
 
 class DecimalInstrumentRecovery(TestCase):
     def test_only_unit_matched_instrument_can_resolve_contradictory_decimal_rows(self):

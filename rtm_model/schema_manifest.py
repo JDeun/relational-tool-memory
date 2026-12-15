@@ -49,7 +49,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         require(isinstance(entry, dict), "Expected a scope declaration.")
         fields = ("name", "schema", "points", "compound")
         optional = tuple(key for key in ("instrumentation", "categorical", "temporal_probe_points", "bounded_forecast",
-                                         "allow_probe_paths",
+                                         "allow_probe_paths", "confirm_instrument_roles",
                                          "decimal_measurements", "presence_paths", "optional_integer_paths", "text_length_paths",
                                          "relation_projection", "hypothesis_prior", "bind_policy_version",
                                          "require_versioned_measurements", "require_execution_receipts")
@@ -109,7 +109,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
                       if prior is not None or execution_receipts else None)
         prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded, projection, prior, identities, {
             "bind_policy_version": bind_version, "require_versioned_measurements": versioned_measurements,
-            "require_execution_receipts": execution_receipts, "allow_probe_paths": probe_paths}
+            "require_execution_receipts": execution_receipts, "allow_probe_paths": probe_paths,
+            "confirm_instrument_roles": entry.get("confirm_instrument_roles", False)}
     reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False)
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,
                                    instrumentation=instruments, temporal_probes=temporal, bounded_forecast=bounded,
