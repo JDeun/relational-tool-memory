@@ -127,7 +127,7 @@ def approval_packet(role, request, evidence_scope, namespace):
     return packet
 
 
-def provider(role, *, namespace=NAMESPACE, **request):
+def provider(role, *, namespace=NAMESPACE, parser_executor=local.parse, calibration_strategies=None, **request):
     episode, phase, point = (request[key] for key in ("episode", "phase", "profile"))
     group, branch, _, _ = coordinates(episode)
     expected = scope(group, namespace)
@@ -136,7 +136,8 @@ def provider(role, *, namespace=NAMESPACE, **request):
     evidence_scope = f"{role}-{expected}"
     control = request["strategy"]
     gate = request["gate"]
-    compiled = CALIBRATION_STRATEGIES.get(namespace, STRATEGIES)
+    paired = CALIBRATION_STRATEGIES.get(namespace) if calibration_strategies is None else calibration_strategies
+    compiled = STRATEGIES if paired is None else paired
     if episode < CALIBRATION_CASES:
         if control not in compiled or gate not in local.catalog() or request["path"] != branch:
             raise ToolProtocolError("Calibration requires an approved approval condition, strategy and route.")
@@ -149,10 +150,10 @@ def provider(role, *, namespace=NAMESPACE, **request):
             phase != "preview" and request["path"] != -1):
         raise ToolProtocolError("Evaluation must use the sealed approval condition and a non-query preview.")
     case = policy_instance(episode, control)
-    if namespace in CALIBRATION_STRATEGIES and request.get("policy_instance") != case:
+    if paired is not None and request.get("policy_instance") != case:
         raise ToolProtocolError("The diagnostic does not match the policy instance registered for this check.")
     return routes.provider(role, case_world=lambda _: world(case, gate, namespace=namespace), namespace=namespace, stable_input=True,
-                           evidence_scope=evidence_scope, parser_executor=local.parse, policy_version=VERSION, **request)
+                           evidence_scope=evidence_scope, parser_executor=parser_executor, policy_version=VERSION, **request)
 
 
 def observe_approval(role, request, packet, evidence_scope, namespace):
@@ -173,12 +174,13 @@ def policy_instance(episode, strategy):
     return episode
 
 
-def capture(calls, episode, phase, point, sequence, *, path=-1, gate=0, strategy="held", namespace=NAMESPACE):
+def capture(calls, episode, phase, point, sequence, *, path=-1, gate=0, strategy="held", namespace=NAMESPACE,
+            paired_calibration=False):
     group = coordinates(episode)[0]
     identity, role = scope(group, namespace), transport(episode)
     request = {"episode": episode, "scope_id": identity, "phase": phase, "profile": point, "sequence": sequence,
                "path": path, "gate": gate, "strategy": strategy}
-    if namespace in CALIBRATION_STRATEGIES:
+    if paired_calibration or namespace in CALIBRATION_STRATEGIES:
         request["policy_instance"] = policy_instance(episode, strategy)
     packet = calls[role](request)
     evidence_scope = f"{role}-{identity}"

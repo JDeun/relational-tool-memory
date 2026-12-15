@@ -1,0 +1,215 @@
+"""Apply a frozen learned parser memory to signed calls from held tools."""
+
+import argparse
+import gzip
+import json
+import struct
+import sys
+from decimal import Context, Decimal, Inexact
+from email.errors import MessageDefect
+from email.parser import BytesHeaderParser
+from email.policy import default
+from functools import partial
+from hashlib import sha256
+from ipaddress import ip_network
+from pathlib import Path
+
+import numpy as np
+import rtm_active_approval_structure as experiment
+import rtm_approval_coverage as coverage
+import rtm_grouped_memory_training as grouped
+import rtm_inferred_parser_support as inferred
+import rtm_joint_parser_qwen as qwen
+import rtm_learned_approval_support as support
+import rtm_learned_staged_policy as stage
+import rtm_route_local_forecast as local
+import torch
+from pydantic import BaseModel, ConfigDict
+from rtm_matched_route_revalidation import persistent_http_tool
+
+RUN = 648
+NAMESPACE = "rtm/648/frozen-memory-held-parsers"
+PATH = "/v1/inspect-envelope"
+PLANNER = coverage.FIXED
+TOOLS = ("email-headers", "ip-network", "decimal-scale", "binary-frame")
+PRIMARY = ("inferredDirect", "sameHistoryDirect", "resetDirect", "uniform")
+
+
+class Envelope(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    envelope: experiment.Request
+
+
+class Checkpoint(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    checkpoint: Envelope
+
+
+PUBLICATION = {"openapi": "3.1.0", "info": {"title": "Document intake witness", "version": "1"},
+               "paths": {PATH: {"post": {"requestBody": {"content": {"application/json": {
+                   "schema": Envelope.model_json_schema()}}}}}}}
+
+
+def parse(tool, strict, malformed, sequence):
+    if tool < 3:
+        return local.parse(tool, strict, malformed, sequence)
+    name = TOOLS[tool - 3]
+    try:
+        match name:
+            case "email-headers":
+                data = f"Subject: batch-{sequence}\n".encode() + (b"orphan\n" if malformed else b"") + b"\n"
+                BytesHeaderParser(policy=default.clone(raise_on_defect=strict)).parsebytes(data)
+            case "ip-network":
+                ip_network(f"10.{sequence % 256}.0.{int(malformed)}/24", strict=strict)
+            case "decimal-scale":
+                value = Decimal(f"{sequence}.00{int(malformed)}")
+                Context(prec=18, traps=[Inexact] if strict else []).quantize(value, Decimal(".01"))
+            case "binary-frame":
+                data = struct.pack(">I", sequence) + (b"x" if malformed else b"")
+                (struct.unpack if strict else struct.unpack_from)(">I", data)
+    except (MessageDefect, ValueError, Inexact, struct.error):
+        return 1
+    return 0
+
+
+def provider(role, *, envelope=None, checkpoint=None):
+    request = envelope if role == "openapi" else checkpoint["envelope"]
+    return experiment.provider(role, namespace=NAMESPACE, parser_executor=parse,
+                               calibration_strategies=(PLANNER,), **request)
+
+
+def scoped_models(observed, source, offered, prior):
+    fitted, _ = support.fit(observed, source)
+    for scope, observations in observed[PLANNER].items():
+        for name, models in offered.items():
+            posterior = support.posterior(models, prior, dict(enumerate(observations)))
+            for route, ready in enumerate(fitted[PLANNER][scope]):
+                ready[name] = np.einsum("h,hgm->gm", posterior, models[route])
+    return fitted
+
+
+def read_pending(calls, capture):
+    case_world = partial(experiment.world, namespace=NAMESPACE)
+    rows = []
+    for episode in range(experiment.CALIBRATION_CASES, experiment.END):
+        row = local.prefix(calls, episode, case_world=case_world, capture_case=capture, role_for=experiment.transport)
+        row["tool"] = TOOLS[case_world(episode).tool - 3]
+        rows.append(row)
+    return rows
+
+
+@torch.inference_mode()
+def qwen_readout(rows, fitted, numeric, capture, calls, args):
+    device = torch.device(args.device)
+    memory = qwen.JointParserMemory(fitted[PLANNER]).to(device)
+    model = qwen.PersistentRTM.load(args.checkpoint, args.weights, scope="r648-held-parser", threads=4,
+                                   warmup=False).to(device)
+    bridge = qwen.expanded_bridge(model.bridge)
+    original = qwen.general_logits(model, device)
+    anchors = qwen.calibration_anchors(model, device, args.batch)
+    reader = qwen.ReusedPrompts(model, device)
+    observed = torch.tensor([qwen.row_address(row, memory, (row["preview"],)) for row in rows], device=device)
+
+    def decode(entries):
+        relation = memory(entries)
+        pairs = qwen.contexts(entries)
+        odds = reader(model, bridge, qwen.vectors(relation, pairs[:, 1]), pairs, args.batch)
+        return np.asarray(qwen.score_odds(model, odds, pairs, anchors)), relation.cpu()
+
+    probabilities, relations = decode(observed)
+    learned = np.asarray([forecast[inferred.ESTIMATOR] for forecast in numeric])
+    tensor_delta = float(np.max(np.abs(relations[:, 1::2].sum(-1).numpy() - learned)))
+    assert tensor_delta < 1e-12
+    predicted = [row | {"qwenJoint": float(value)} for row, value in zip(numeric, probabilities, strict=True)]
+    seal = grouped.seal({"evidence": rows, "forecasts": predicted})
+    print(f"R648 sealed {len(predicted)} forecasts before executing held outcomes: {seal}", file=sys.stderr, flush=True)
+
+    indexes, repaired, withdrawn, outcomes = [], [], [], []
+    for index, row in enumerate(rows):
+        outcomes.append(local.outcome(calls, row, capture_case=capture))
+        episode = row["episode"]
+        if episode % 8 != (episode // 8) % 8:
+            continue
+        request = row["preview"]["request"]
+        repeat = capture(calls, episode, "preview", request["profile"], 80, path=request["path"])
+        assert repeat["request"] == request | {"sequence": 80} and repeat["values"] == row["preview"]["values"]
+        indexes.append(index)
+        repaired.append(qwen.row_address(row, memory, (repeat,)))
+        withdrawn.append(qwen.row_address(row, memory, ()))
+        row["replayedPreview"] = repeat
+    assert len(indexes) == 64 and seal == grouped.seal({"evidence": [
+        {key: value for key, value in row.items() if key != "replayedPreview"} for row in rows], "forecasts": predicted})
+    replayed, rerun = decode(torch.tensor(repaired, device=device))
+    canonical, same = decode(observed[indexes])
+    removed, _ = decode(torch.tensor(withdrawn, device=device))
+    for row, actual in zip(rows, outcomes, strict=True):
+        row["actual"] = actual
+    record = {"maximumLearnedProbabilityDelta": float(np.max(np.abs(probabilities - learned))),
+              "tensorMarginalDelta": tensor_delta, "replayedIdentical": int(np.count_nonzero(replayed == canonical)),
+              "withdrawalChanges": int(np.count_nonzero(np.abs(removed - canonical) >= .005)),
+              "replayedRelationMatches": torch.equal(rerun, same),
+              "generalLogitsUnchanged": torch.equal(original, qwen.general_logits(model, device)),
+              "prefixStatesUnchanged": reader.unchanged()}
+    return predicted, seal, record
+
+
+def run(calls, args):
+    # All arms share the same historical evidence and destination interventions.
+    source = experiment.calibration_source(args.source)
+    offered, prior, fit = inferred.candidates(stage.load_archive(args.history), source, same_history_direct=True)
+    capture = partial(experiment.capture, namespace=NAMESPACE, paired_calibration=True)
+    calibration = coverage.collect(calls, source, NAMESPACE, capture, strategies=(PLANNER,))
+    archive = {"run": RUN, "release": args.release, "namespace": NAMESPACE, "device": args.device,
+               "historySha256": sha256(args.history.read_bytes()).hexdigest(),
+               "sourceSha256": sha256(args.source.read_bytes()).hexdigest(),
+               "weightsSha256": sha256(args.weights.read_bytes()).hexdigest(),
+               "fit": fit, "calibration": calibration, "calibrationSeal": grouped.seal(calibration)}
+    evidence = support.verified_calibration(archive, NAMESPACE, (PLANNER,))
+    fitted = scoped_models(evidence, source, offered, prior)
+    rows = read_pending(calls, capture)
+    numeric = [support.forecast(row, row["preview"], fitted[PLANNER][row["effective"]["request"]["scope_id"]])
+               for row in rows]
+    predicted, seal, correction = qwen_readout(rows, fitted, numeric, capture, calls, args)
+    archive.update(rows=rows, forecasts=predicted, forecastSeal=seal, memory=correction)
+    truth, _ = support.confirm_outcomes(archive, NAMESPACE, {PLANNER: numeric}, fitted)
+    stats = support.summarize(rows, {PLANNER: predicted}, truth, challenger="qwenJoint")[PLANNER]
+    learned = np.array([values["qwenJoint"] for values in predicted])
+    direct = np.array([values["inferredDirect"] for values in predicted])
+    tools = np.array([row["tool"] for row in rows])
+    gain = (direct - truth)**2 - (learned - truth)**2
+    stats["toolGainVsSameStructureDirect"] = {tool: float(gain[tools == tool].mean()) for tool in TOOLS}
+    gates = {"sameEvidence": all(stats["pairedGains"][name]["interval"][0] > 0 for name in PRIMARY)
+             and stats["pairedGains"]["inferredDirect"]["overall"] >= .005,
+             "heldFamilies": all(stats["pairedGains"][name]["novel"] >= 0 for name in PRIMARY),
+             "tools": all(value >= -.01 for value in stats["toolGainVsSameStructureDirect"].values()),
+             "modelReplay": correction["maximumLearnedProbabilityDelta"] <= .02 and correction["replayedIdentical"] == 64
+             and correction["withdrawalChanges"] >= 12 and all(correction[key] for key in (
+                 "replayedRelationMatches", "generalLogitsUnchanged", "prefixStatesUnchanged"))}
+    archive.update(summary=stats, gates=gates, accepted=all(gates.values()),
+                   physicalCalls=4 * len(calibration) + 7 * len(rows) + 64)
+    return archive
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stdio", action="store_true")
+    parser.add_argument("--history", type=Path)
+    parser.add_argument("--source", type=Path)
+    parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--weights", type=Path)
+    parser.add_argument("--release")
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--batch", type=int, default=16)
+    args = parser.parse_args()
+    torch.set_num_threads(2)
+    if args.stdio:
+        grouped.stdio(partial(provider, "mcp"), name="Scheduled intake inspection", structured=True, payload_model=Checkpoint)
+    else:
+        if not all((args.history, args.source, args.checkpoint, args.weights, args.release)) or args.batch < 1:
+            parser.error("Evaluation requires history, source, checkpoint, weights, release and a positive batch size")
+        with (persistent_http_tool(publication=PUBLICATION, provider=partial(provider, "openapi"), endpoint=PATH) as http,
+              grouped.mcp_tool(__file__, structured=True) as mcp):
+            archive = run({"openapi": lambda request: http({"envelope": request}),
+                           "mcp": lambda request: mcp({"checkpoint": {"envelope": request}})}, args)
+        with gzip.GzipFile(fileobj=sys.stdout.buffer, mode="wb", mtime=0) as handle:
+            handle.write(json.dumps(archive, sort_keys=True, separators=(",", ":")).encode())
