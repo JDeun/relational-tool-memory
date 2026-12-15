@@ -207,7 +207,7 @@ def expected_loss(states, action, queries):
                for row in direct_predictions(child, queries)) for child in children.values())
 
 
-def prepare(tools, counts, world):
+def prepare(tools, counts, world, *, take_records=take):
     target = TARGETS[world // 4 % 2]
     seen = seed_points(world, target)
     queries = [(target, cell, JOINT) for cell in CELLS if (target, cell, JOINT) not in seen]
@@ -215,7 +215,7 @@ def prepare(tools, counts, world):
     rows, conditions, receipts = [], [[], [], [], []], []
     for index, item in enumerate(seen):
         marker = f"seed-{index}"
-        outcome, packet = take(tools, counts, world, item, marker)
+        outcome, packet = take_records(tools, counts, world, item, marker)
         tool, cell, faults = item
         rows.append(TypedObservation(marker, marker, feature(*item), outcome))
         conditions[tool].append((cell, faults, outcome))
@@ -329,10 +329,10 @@ def run(release, weights, *, loader=restore, held=None, run_id=508):
             "summary": summarize(rows), "rows": rows}
 
 
-def audit(artifact):
-    assert artifact["run"] in (508, 509)
+def audit(artifact, *, runs=(508, 509), check=checked, scored_fields=()):
+    assert artifact["run"] in runs
     rows = artifact["rows"]
-    scored = {"heldRecords", "labels", "family", "validator", "transport", "targetOrder"}
+    scored = {"heldRecords", "labels", "family", "validator", "transport", "targetOrder", *scored_fields}
     observed = {"interventionReceipt", "correctionIndex", "replayReceipt", "forecasts", "changedOnTypeCorrection"}
     for commitment, exclude in (("initialCommitment", observed | {"intervention"}), ("planCommitment", observed), ("forecastCommitment", set())):
         assert seal([{key: value for key, value in row.items() if key not in scored | exclude} for row in rows]) == artifact[commitment]
@@ -342,22 +342,22 @@ def audit(artifact):
         observed_outcomes = []
         physical = []
         for record in row["initialRecords"]:
-            observed_outcomes.append(checked(record["response"], payload(world, record["point"], record["marker"])))
+            observed_outcomes.append(check(record["response"], payload(world, record["point"], record["marker"])))
             physical.append(record["point"][0])
         assert row["intervention"] in row["approved"] and row["intervention"][2] in ISOLATED
         assert not {tuple(record["point"]) for record in row["initialRecords"]}.intersection(map(tuple, row["queries"]))
         assert row["intervention"] not in row["queries"]
-        probe = checked(row["interventionReceipt"], payload(world, row["intervention"], "isolate"))
+        probe = check(row["interventionReceipt"], payload(world, row["intervention"], "isolate"))
         physical.append(row["intervention"][0])
         corrected = row["correctionIndex"]
         origin = row["intervention"] if corrected is None else row["initialRecords"][corrected]["point"]
         marker = "recheck-isolate" if corrected is None else "recheck-class"
-        replay = checked(row["replayReceipt"], payload(world, origin, marker))
+        replay = check(row["replayReceipt"], payload(world, origin, marker))
         assert replay == (probe if corrected is None else observed_outcomes[corrected])
         assert not row["changedOnTypeCorrection"]["collapsed"]
         physical.append(origin[0])
         for index, (point, receipt, label) in enumerate(zip(row["queries"], row["heldRecords"], row["labels"], strict=True)):
-            assert checked(receipt, payload(world, point, f"held-{index}")) == label
+            assert check(receipt, payload(world, point, f"held-{index}")) == label
             outcomes[OUTCOMES[label]] += 1
             physical.append(point[0])
         counts.update(TRANSPORTS[(world + tool) % 2] for tool in physical)
