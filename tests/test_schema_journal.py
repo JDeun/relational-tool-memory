@@ -1680,7 +1680,8 @@ class DurableSchemas(TestCase):
         point = {"payload": 0, "context": {}}
         scope = {"schema": {"type": "integer"}, "compound": False, "points": [point], "bind_policy_version": True,
                  "instrumentation": {"purpose": "read limit", "channels": {"a": "limit", "b": "display"}}}
-        guarded = {**scope, "name": "guarded", "require_versioned_measurements": True, "require_execution_receipts": True}
+        guarded = {**scope, "name": "guarded", "require_versioned_measurements": True,
+                   "require_execution_receipts": True, "require_correction_receipts": True}
         legacy = {**scope, "name": "legacy"}
         manifest = self.path.with_suffix(".json")
         with patch("rtm_model.schema_manifest.PersistentRTM.load", return_value=FakeReader()):
@@ -1690,11 +1691,16 @@ class DurableSchemas(TestCase):
                 journal = SchemaJournal(Ledger(self.path), cases)
                 self.assertEqual(journal.templates["guarded"].execution_request_identity(0), request_identity(0, {}))
                 self.assertTrue(journal.ledger.initial("guarded")["require_versioned_measurements"])
+                self.assertTrue(journal.ledger.initial("guarded")["require_correction_receipts"])
                 self.assertNotIn("require_versioned_measurements", journal.ledger.initial("legacy"))
+                self.assertNotIn("require_correction_receipts", journal.ledger.initial("legacy"))
                 self.assertNotIn("execution_grid_sha256", journal.ledger.initial("legacy"))
                 self.assertEqual(journal.audit(), {"guarded": 0, "legacy": 0})
             manifest.write_text(json.dumps({"scopes": [{**guarded, "points": [point, point]}]}))
             with self.assertRaisesRegex(ValueError, "distinct raw identities"):
+                load_cases(manifest, None, None)
+            manifest.write_text(json.dumps({"scopes": [{**legacy, "require_correction_receipts": True}]}))
+            with self.assertRaisesRegex(ServiceError, "Correction receipts require execution receipts"):
                 load_cases(manifest, None, None)
 
     def test_approved_execution_receipt_cannot_move_to_another_point_or_event(self):
@@ -1748,6 +1754,34 @@ class DurableSchemas(TestCase):
         reopened.append("one", self.event("retraction", 3, "retract", target=execution, policy_version="first"))
         self.assertEqual(reopened.execution_outcome("one", 0, "first"), {"status": "abstained", "revision": 4})
         self.assertEqual(reopened.audit(), {"one": 4})
+
+    def test_opted_in_binary_correction_requires_a_new_receipt_for_the_target(self):
+        cases = {"one": (self.schema, SchemaRTM(FakeReader(), self.schema.digest, self.grid, scope="one",
+                 bind_policy_version=True, require_execution_receipts=True, require_correction_receipts=True,
+                 request_identities=[request_identity(point, {}) for point in range(len(self.grid))]))}
+        journal = SchemaJournal(Ledger(self.path), cases)
+        version = {"policy_version": "first"}
+        journal.append("one", self.event("epoch", 0, "policy_epoch", **version))
+        target, attempt = "a" * 64, "b" * 64
+        original = {"scope": "one", "attempt": target, "status": "completed", "outcome": 0,
+                    "request_sha256": request_identity(0, {}), **version}
+        journal.append("one", self.event(target, 1, point=0, rejected=0, receipt=original, **version))
+        receipt = {**original, "attempt": attempt, "outcome": 1}
+        correction = self.event(attempt, 2, "correct", target=target, rejected=1, **version)
+        before = journal.ledger.get("one")
+        for invalid, error in (({}, "execution_receipt_required"),
+                               ({"receipt": original}, "execution_receipt_conflict"),
+                               ({"receipt": {**receipt, "request_sha256": request_identity(1, {})}}, "execution_receipt_conflict"),
+                               ({"receipt": receipt, "target": "unknown"}, "execution_receipt_conflict")):
+            with self.assertRaises(ServiceError) as raised:
+                journal.append("one", {**correction, **invalid})
+            self.assertEqual(raised.exception.code, error)
+            self.assertEqual(journal.ledger.get("one"), before)
+        self.assertEqual(journal.append("one", {**correction, "receipt": receipt}), (3, True))
+        reopened = SchemaJournal(Ledger(self.path), cases, create=False)
+        self.assertEqual(reopened.append("one", {**correction, "receipt": receipt}), (3, False))
+        self.assertEqual(reopened.model_at("one")[1].agreed_outcome(0), 1)
+        self.assertEqual(reopened.audit(), {"one": 3})
 
     def test_failure_types_survive_pending_temporal_evidence_and_its_correction(self):
         cases = {"one": (self.schema, SchemaRTM(FakeReader(), self.schema.digest, self.grid, scope="one",

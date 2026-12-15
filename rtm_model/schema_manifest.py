@@ -78,7 +78,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
                                          "allow_probe_paths", "confirm_instrument_roles",
                                          "decimal_measurements", "presence_paths", "optional_integer_paths", "text_length_paths",
                                          "relation_projection", "hypothesis_prior", "bind_policy_version",
-                                         "require_versioned_measurements", "require_execution_receipts", "failure_codes",
+                                         "require_versioned_measurements", "require_execution_receipts", "require_correction_receipts", "failure_codes",
                                          "track_failure_transitions", "learned_memory_comparison")
                          if key in entry)
         shape(entry, (*fields, *optional))
@@ -99,6 +99,9 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         execution_receipts = entry.get("require_execution_receipts", False)
         require(type(execution_receipts) is bool and (not execution_receipts or bind_version),
                 "Execution receipts require a policy-bound scope.")
+        correction_receipts = entry.get("require_correction_receipts", False)
+        require(type(correction_receipts) is bool and (not correction_receipts or execution_receipts),
+                "Correction receipts require execution receipts.")
         failure_codes = entry.get("failure_codes")
         require("failure_codes" not in entry or isinstance(failure_codes, list), "Expected a list of approved failure codes.")
         decimal_groups = entry.get("decimal_measurements")
@@ -143,7 +146,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
                       if prior is not None or execution_receipts else None)
         prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded, projection, prior, identities, {
             "bind_policy_version": bind_version, "require_versioned_measurements": versioned_measurements,
-            "require_execution_receipts": execution_receipts, "allow_probe_paths": probe_paths,
+            "require_execution_receipts": execution_receipts, "require_correction_receipts": correction_receipts,
+            "allow_probe_paths": probe_paths,
             "confirm_instrument_roles": entry.get("confirm_instrument_roles", False), "failure_codes": failure_codes,
             "track_failure_transitions": failure_transitions,
             "learned_memory_comparison": entry.get("learned_memory_comparison", False)}

@@ -338,14 +338,14 @@ class SchemaJournal:
             return
         elif not versions or requested != versions[-1]:
             raise ServiceError(409, "evidence_policy_version_conflict", "Evidence must match the active policy version.")
-        typed_correction = kind == "correct" and memory.failure_codes is not None
+        receipt_correction = kind == "correct" and (memory.require_correction_receipts or memory.failure_codes is not None)
         failure_code = None
-        if memory.require_execution_receipts and (kind in EXECUTIONS or typed_correction):
+        if memory.require_execution_receipts and (kind in EXECUTIONS or receipt_correction):
             receipt = event.get("receipt")
             if receipt is None:
                 raise ServiceError(409, "execution_receipt_required", "This scope requires a completed provider receipt.")
             point = event.get("point")
-            if typed_correction:
+            if receipt_correction:
                 records = state["evidence"] + state.get("temporal", {}).get("records", [])
                 point = next((record["point"] for identity, record in records if identity == event["target"]), -1)
             if (not valid_execution_receipt(receipt) or receipt["scope"] != name or receipt["policy_version"] != requested
