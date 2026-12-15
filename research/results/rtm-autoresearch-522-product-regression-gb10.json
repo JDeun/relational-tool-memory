@@ -1,0 +1,793 @@
+{
+  "adoptForDecisions": false,
+  "audit": {
+    "http": 19,
+    "mcp": 16
+  },
+  "cohorts": {
+    "http": {
+      "abstainedOnContradiction": 20,
+      "brier": {
+        "learned": 0.45409742623771243,
+        "reference": 2.0977676080956894e-11
+      },
+      "commitment": "00a654066cc82c713a9a791f53ddf38752a2bfe7d5b55c6bc87dcf44c832eb2d",
+      "coverage": {
+        "learned": 20,
+        "reference": 20
+      },
+      "guards": {
+        "aliasAbstained": true,
+        "oldPolicyAbstained": true,
+        "readerRejected": true,
+        "wrongMeasurementAbstained": true
+      },
+      "held": 20,
+      "independentReexecutionRestored": 20,
+      "outcomes": {
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "19": 1,
+        "20": 1,
+        "21": 1,
+        "22": 1,
+        "23": 1,
+        "31": 1,
+        "32": 1,
+        "33": 1,
+        "34": 1,
+        "35": 1,
+        "43": 0,
+        "44": 0,
+        "45": 0,
+        "46": 0,
+        "47": 0
+      },
+      "predictions": {
+        "7": {
+          "attempt": "0b418f32a94944bb4cf23a99c33700635e99aa16bd7022a8117a7b4cfc3d935b",
+          "learned": {
+            "probability": 0.8186598015002099,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 2.8851683373497066e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "8": {
+          "attempt": "8ef7af505b088f936ce3326e277ca88a9c3693da44ac0a16ede7d2a3880b58fd",
+          "learned": {
+            "probability": 0.8186598015002099,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 2.8851683373497066e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "9": {
+          "attempt": "1bac4f13fd4577fe4caaaa91ea8b4f865192c9b99e66f9205989a0e93edfe66a",
+          "learned": {
+            "probability": 0.8186598015002099,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 2.8851683373497066e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "10": {
+          "attempt": "ac5883d7a9d15063f49b70644e5c8a7cf685fb91a68c583c493e6c10bca2c445",
+          "learned": {
+            "probability": 0.8186598015002099,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 2.8851683373497066e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "11": {
+          "attempt": "ebffcc6c83aad77a6eb98622e801e105277d6f082cd0744106b71994db8876f0",
+          "learned": {
+            "probability": 0.8186598015002099,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 2.8851683373497066e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "19": {
+          "attempt": "66ced77e1a4de9d9237154bfd750251d2a6d6bc73bff7a4f923d5599fb043bae",
+          "learned": {
+            "probability": 0.6435683739345193,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "20": {
+          "attempt": "4b36d0f9373b67cb3d2d68817d36bcd0a1e41b0e1624033457c80e36777cdc82",
+          "learned": {
+            "probability": 0.6435683739345193,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "21": {
+          "attempt": "cd7bf809a132653547caa85edb3e9be3892c68074230eefc5d9148c4ed019af1",
+          "learned": {
+            "probability": 0.6435683739345193,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "22": {
+          "attempt": "5dd61a8ad701bf7df2f531d08ee7619d25ef74198868b4f99bceb5982afae80e",
+          "learned": {
+            "probability": 0.6435683739345193,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "23": {
+          "attempt": "59d4b5f637a22638b4b380b56d44c557f42f72e6e892d3aeda2181f3e1cd1f88",
+          "learned": {
+            "probability": 0.6435683739345193,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "31": {
+          "attempt": "f1f49871a0194c1a65b453959d8f954913d50f086b08fdace4d90057f44dc917",
+          "learned": {
+            "probability": 0.45142055694339306,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "32": {
+          "attempt": "ff9175046f58887baf46cfd6305c50fc38ab9d35cc0d4cf93e9531b4c35a2b46",
+          "learned": {
+            "probability": 0.45142055694339306,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "33": {
+          "attempt": "b6abab04f24e20506ac106e3479660f2ffb7df2f20b8cb93405a36aa925bdb8c",
+          "learned": {
+            "probability": 0.45142055694339306,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "34": {
+          "attempt": "45b8162cebb8742ddd2fe4ed9241de86081fc4ee6852bf16b4a58e2b0602b3aa",
+          "learned": {
+            "probability": 0.45142055694339306,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "35": {
+          "attempt": "f7038ca8645ee511ec9998a19fd5a0c8f510ac441c6dfc9ea359f5a261fdc610",
+          "learned": {
+            "probability": 0.45142055694339306,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "43": {
+          "attempt": "b3db3634b9ced02d469203ea225d6c11da2696989000fa86035a288c4db19f9e",
+          "learned": {
+            "probability": 0.8474685392122276,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 7.606062751914829e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "44": {
+          "attempt": "8fbe150be1bcdbbe6f9d486e53dea46541a88f1aaf587ab22aed17fbea6a70e5",
+          "learned": {
+            "probability": 0.8474685392122276,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 7.606062751914829e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "45": {
+          "attempt": "2a30fafeb332b142e3ae5dd7c67a73850970df636a898a2469f8e07cd5b3c711",
+          "learned": {
+            "probability": 0.8474685392122276,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 7.606062751914829e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "46": {
+          "attempt": "ff5e177b6a48b8a708270699fa14bf990e8432ee34dfd337e0aca797660bc8da",
+          "learned": {
+            "probability": 0.8474685392122276,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 7.606062751914829e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "47": {
+          "attempt": "8d20a751bbcfbd93d994db090c1ba08641a76fe2931046fa22320dd108284baf",
+          "learned": {
+            "probability": 0.8474685392122276,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "echo",
+              "kappa"
+            ],
+            "probability": 7.606062751914829e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        }
+      }
+    },
+    "mcp": {
+      "abstainedOnContradiction": 20,
+      "brier": {
+        "learned": 0.5063634845782748,
+        "reference": 2.0977676080956894e-11
+      },
+      "commitment": "14825b8dedaef5529e42abf1c4e2ef64eaca0ba7541c3b5d5b043561867a7f93",
+      "coverage": {
+        "learned": 20,
+        "reference": 20
+      },
+      "guards": {
+        "aliasAbstained": true,
+        "oldPolicyAbstained": true,
+        "readerRejected": true,
+        "wrongMeasurementAbstained": true
+      },
+      "held": 20,
+      "independentReexecutionRestored": 20,
+      "outcomes": {
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "19": 1,
+        "20": 1,
+        "21": 1,
+        "22": 1,
+        "23": 1,
+        "31": 1,
+        "32": 1,
+        "33": 1,
+        "34": 1,
+        "35": 1,
+        "43": 0,
+        "44": 0,
+        "45": 0,
+        "46": 0,
+        "47": 0
+      },
+      "predictions": {
+        "7": {
+          "attempt": "bc309b540089f6e931f9a7c4eb4f3614c75db1b40495e3ed501ed20e69ac9e59",
+          "learned": {
+            "probability": 0.8105535148849287,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 2.8851683373497066e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "8": {
+          "attempt": "be9262e2ade622116d11b77d8c2cfa589d22166f9823803330d4d68537363b9c",
+          "learned": {
+            "probability": 0.8105535148849287,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 2.8851683373497066e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "9": {
+          "attempt": "11641ca4476b290920157d9b6609ce1ca870a72d4f04713e6b23b9c838c698e8",
+          "learned": {
+            "probability": 0.8105535148849287,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 2.8851683373497066e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "10": {
+          "attempt": "f3173c6609f7581758978edcaa7d6334ee199570b9a674927313c9b842af64eb",
+          "learned": {
+            "probability": 0.8105535148849287,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 2.8851683373497066e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "11": {
+          "attempt": "9a3737e5afc2e0f87fa0c69d4241b2bfc5ea1884d16983c5bf844206ba533832",
+          "learned": {
+            "probability": 0.8105535148849287,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 2.8851683373497066e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "19": {
+          "attempt": "3c3344ddf4c2cec6edaf00d4b325dbd2347aa1d79243d531c40ee39e7a0d3fcf",
+          "learned": {
+            "probability": 0.6082088400967468,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "20": {
+          "attempt": "66f7796d397874386009a6450361732c02a6a546a8b112ff9e1ccd47887756f9",
+          "learned": {
+            "probability": 0.6082088400967468,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "21": {
+          "attempt": "c3952492ef6fa20ee6c32424314fcf0b4e29892fa2d3ec06f05e6ad3f8971417",
+          "learned": {
+            "probability": 0.6082088400967468,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "22": {
+          "attempt": "b6d9cdbce6868ad545bed11a3e074a8b9df11b2ea30a09a62d3516a75ece1d10",
+          "learned": {
+            "probability": 0.6082088400967468,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "23": {
+          "attempt": "286e423947b4b094b67cf652da2a4601e6ede30d57669e3fa9b4ebed6e1fde1f",
+          "learned": {
+            "probability": 0.6082088400967468,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "31": {
+          "attempt": "71453cb91417c90cb30af32fe8cc3a0156de5f24d64201726aaba73c727eefeb",
+          "learned": {
+            "probability": 0.2777468776074743,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "32": {
+          "attempt": "dec48af61530e532869a0811e4cd1bfd1bbc41f07177cd5135a17f11ee992d8d",
+          "learned": {
+            "probability": 0.2777468776074743,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "33": {
+          "attempt": "be0f4f033cd61edd5acea7d2b05f0942f38228b25f96e8710f9173f0debea6e0",
+          "learned": {
+            "probability": 0.2777468776074743,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "34": {
+          "attempt": "9a4e6c414bf7927e8ba2ba02de67afb9b8138e8858004fac5c1899c283a096d6",
+          "learned": {
+            "probability": 0.2777468776074743,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "35": {
+          "attempt": "e0169048f6fb61788457525444bf48cf6a8bcce33e2537ad3421640e652fc0fe",
+          "learned": {
+            "probability": 0.2777468776074743,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 0.9999970222225232,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "43": {
+          "attempt": "2bebc0d8d17cb59e720935cb0ed67a0ebf4b1b064d08fcea48380ca5771dc940",
+          "learned": {
+            "probability": 0.832650618228737,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 7.606062751914829e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "44": {
+          "attempt": "3ff9a91a496fdc95cc111c5204a0f938929941b9997827e8d325f1598710cb5c",
+          "learned": {
+            "probability": 0.832650618228737,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 7.606062751914829e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "45": {
+          "attempt": "efb48603d820a71dafd97b89b07a89dcd778fd5fdfb89464e0210e3036196f51",
+          "learned": {
+            "probability": 0.832650618228737,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 7.606062751914829e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "46": {
+          "attempt": "4971d980b7b0bf59b85ece349f5428aca9b338eee13b5ccfc641d1bb0c91658f",
+          "learned": {
+            "probability": 0.832650618228737,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 7.606062751914829e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        },
+        "47": {
+          "attempt": "49ca6d3c5db44bf5113d5fec2ebe72b20406446a8fbde434ce9943b91626e451",
+          "learned": {
+            "probability": 0.832650618228737,
+            "status": "predicted"
+          },
+          "policy_version": "policy-1",
+          "reference": {
+            "instruments": [
+              "olive",
+              "saffron"
+            ],
+            "probability": 7.606062751914829e-06,
+            "status": "tentative"
+          },
+          "revision": 14
+        }
+      }
+    }
+  },
+  "comparisonPathAccepted": true,
+  "concurrentReads": 120,
+  "gain": -0.480230455387016,
+  "gainByProvider": {
+    "http": -0.45409742621673477,
+    "mcp": -0.5063634845572972
+  },
+  "releaseCommit": "938d04354c2a9d7ee7bc741672fafdd8fcde5a42",
+  "restartRestored": {
+    "newDiagnostics": 48,
+    "restoredHeldPredictions": 20,
+    "revision": 18
+  },
+  "rolloverAbstained": true,
+  "run": 521,
+  "siblingUnchanged": true
+}
