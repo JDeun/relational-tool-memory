@@ -1,0 +1,2842 @@
+{
+  "accepted": true,
+  "release": "8788a9a",
+  "run": 637,
+  "suppliers": {
+    "http": {
+      "accepted": true,
+      "candidates": 9,
+      "forecastDigest": "00e2de56a2000c058e7c9e841a4a8f8d2c517570958a6355bb60f15b500b1b3a",
+      "held": [
+        {
+          "forecast": 0,
+          "point": 9,
+          "profile": 0,
+          "receipt": {
+            "attempt": "cd8c4a521d559c224ffb56b3bc6b6e03f7be80b888bb9f01faf2f0743ffa280e",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "5dfb550b913f4e6392b19c70e13d7c29f4104711595900553eb5b2fb72a4ee0b",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 1,
+                "zone": "\uc11c\ud56d\ubb38"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 1
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 10,
+          "profile": 0,
+          "receipt": {
+            "attempt": "f03f287ce2947fe4c95e2a24734c4158b70f11edab96c90f100b0690cb43806b",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "5c46a5fe3008acb13fc35644b42c63cd76057dffa4726b187cfdd3c523f8ef6c",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 2,
+                "zone": "\uc11c\ud56d\ubb38"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 2
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 11,
+          "profile": 0,
+          "receipt": {
+            "attempt": "cda2c0185b9f1ac0fe9f54684dc58f4cdf0cbb9c116e0def7614246036db9ba9",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "e332b6d5586cffbcbbaf27411b0f96b877d70af920c927a053f1d00a6966e4a5",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 0,
+                "zone": "\uc11c\ud56d\ubb38"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 3
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 12,
+          "profile": 0,
+          "receipt": {
+            "attempt": "e3a54e1b9454ad1de2b4d35459a07bfc02fec6e3890cc1a3c42ed32a9e9488dc",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "9143b764e1b42dd7113cd8a0c0deec0d6ccf267bc32daf4c6b8584455374203f",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 1,
+                "zone": "\uc11c\ud56d\ubb38"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 4
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 13,
+          "profile": 0,
+          "receipt": {
+            "attempt": "8f84436d63fce9f8b43755cfab0889d9d8f38cc7c2cff7d229a8e60a73a7917e",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "997a4f26774796a9cc9a672f0d69be965b95131c5414f4c336c4b0c5b40dbdf1",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 2,
+                "zone": "\uc11c\ud56d\ubb38"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 5
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 14,
+          "profile": 0,
+          "receipt": {
+            "attempt": "ca501fe379bdc64e7aad0617f8d3def44a6b5b2c705103b5cf073b29294736e0",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "1c2bd927e9aca0bce5e4a57bbafa6dbafe218906a9838ff83e4bd7799c981d6f",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 0,
+                "zone": "\uc11c\ud56d\ubb38"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 6
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 25,
+          "profile": 1,
+          "receipt": {
+            "attempt": "91d036879a9e9add23ada8338ef7ff79c8d7bae4cab12d093a86bb245dfeba06",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "9317c446b5d2fe656d48907f7c3b94d8f9df0671d3748c01f39aa55eb5c7fede",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 2,
+                "zone": "\u00d6st"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 1
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 26,
+          "profile": 1,
+          "receipt": {
+            "attempt": "acb258abdd128dc44c8ba892bc57aca643421a2fcef7a2d6c54ad2094b2c8c32",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "066ccf902e887bd42197948e1b5093cce92f0fa1d87c053565b1c00b87edb866",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 0,
+                "zone": "\u00d6st"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 2
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 27,
+          "profile": 1,
+          "receipt": {
+            "attempt": "f2c74aa1e204cf6db96f3ac839dbc3432c72ac97e8aeed39e5e608e65a4788b7",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "8de096cdef9ed6e8621b1178f25bc1d64b100c03af5a6187947f870315abfaef",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 1,
+                "zone": "\u00d6st"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 3
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 28,
+          "profile": 1,
+          "receipt": {
+            "attempt": "4489f214602774d7ac93f683eb04a005a3b49ceff77638bdb801e2dc8ba2e29a",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "d4832ed3c0fe8dd625480cf037e3fb78519b3f523c453d93835833a89c6bcb3d",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 2,
+                "zone": "\u00d6st"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 4
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 29,
+          "profile": 1,
+          "receipt": {
+            "attempt": "92319db2478a743bc8c326c1576277e09ba23e866b4a6bc733dd0271a5d4025e",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "a13a79bc3f9eb44a3dc65d0f751bba02d935ebc051d559d490b1290ec7236295",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 0,
+                "zone": "\u00d6st"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 5
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 30,
+          "profile": 1,
+          "receipt": {
+            "attempt": "d90339ab288fee9a162aad601d895e91f070ed3f2e6c30004140310c77c54552",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "03d2a8a0454fe972b45d8f8c45d9276cb4f82de99b3aab8291556fd7bf71e461",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 1,
+                "zone": "\u00d6st"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 6
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 45,
+          "profile": 2,
+          "receipt": {
+            "attempt": "f195e4d387dcdac002a2f6de3e2ed6a9fc2d486b84f5b385b8cf2d4f63dc9f56",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "95954918183d69ca72f721b8e0ebe6080343c0f094bc38bf695d61c4c210401e",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 1,
+                "zone": "Sur"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 5
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 46,
+          "profile": 2,
+          "receipt": {
+            "attempt": "972e2be126350ee7cf900b2aefb065d11f11de20b252582855be43f06dd0edd3",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "03b037b4cfda9167fc311d72cfeb63469014747f316bf247adaa70ae13d15c19",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 2,
+                "zone": "Sur"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 6
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 57,
+          "profile": 3,
+          "receipt": {
+            "attempt": "c36ffbf34f939ec4914a67dce57eefbba843bafe0cfbce998c822e4a1e60a257",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "1c4560d2f82c22a8f8fb7bd01ab5346e00baeec221ca98222b1989bef5e5c569",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 1,
+                "zone": "\u5317\u533a\u95e8"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 1
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 58,
+          "profile": 3,
+          "receipt": {
+            "attempt": "5d21adbed6486068344e14a96eb7cf4f1972766ffc2c98dfe8f7ad52f92f498d",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "f07589a5ce62bc6eda05f1cb841c245a430ee29c497f8fbde555fad138d62b47",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 2,
+                "zone": "\u5317\u533a\u95e8"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 2
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 59,
+          "profile": 3,
+          "receipt": {
+            "attempt": "57862f60cc65addec62a6fcd4875f96df96fe73c006c501a16a7972b348ed11b",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "feb498c8095406950582dd9ac9d6b411a42316aecae77323fdf38d2febf3849a",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 0,
+                "zone": "\u5317\u533a\u95e8"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 3
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 61,
+          "profile": 3,
+          "receipt": {
+            "attempt": "169ed4fd7aa31c0e3fcbbfc8d4d23fa55163d1ac6feef98365c88556c1a1f197",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "73488e10cd5d739eb3d9c0442823c79b6e0b9213df41054486607818a45c8e65",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 2,
+                "zone": "\u5317\u533a\u95e8"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 5
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 62,
+          "profile": 3,
+          "receipt": {
+            "attempt": "ec8884a14e6a584739556e68c984ed33d129c7ae0ab351da323aeca1242c6e2e",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "ad3de277427f62d7737f39a5abfcf7019c34a4880fb4250c2442bfe2cc319cc2",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 0,
+                "zone": "\u5317\u533a\u95e8"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 6
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 63,
+          "profile": 3,
+          "receipt": {
+            "attempt": "7bc3a24a3e1f8a4b60c24aa213838948e908aa8e2f855655c28449f14cb8c923",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "cf325c96bb0b2b1306fe7fe073e9314ad7338d32202e1c39e8a16dbd6a07e864",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 1,
+                "zone": "\u5317\u533a\u95e8"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 7
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 73,
+          "profile": 4,
+          "receipt": {
+            "attempt": "90f96a9ad47f33667d8513d3fe3dc0243cf08730052d1870067e5530b271a9d0",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "9fb8ba8d17f3245ccb673aa9fbf3d81cff78e799817bdfb396dc462c594548ee",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 2,
+                "zone": "\uc12c\ud130\ubb38"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 1
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 74,
+          "profile": 4,
+          "receipt": {
+            "attempt": "456dc195ce3774d826f1ee38b79cc3f724d0200458c116c465b5c02cc4b966ca",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "8b0c60f2b94b4f095b1927c5fb310500f7b65b58bdce2d8094a9fd83b70f8d69",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 0,
+                "zone": "\uc12c\ud130\ubb38"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 2
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 75,
+          "profile": 4,
+          "receipt": {
+            "attempt": "963c3e89538ddf01c6785d8aa744d8ecfc06cf20a4c27407b07947fed85cd221",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "c3c8ab8f3063902728ec62b01d5dadeaf08f699ee138b92868a357afd0844dc2",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 1,
+                "zone": "\uc12c\ud130\ubb38"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 3
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 77,
+          "profile": 4,
+          "receipt": {
+            "attempt": "e3d271f77d53d305bd14f1ca8d987a8ab0a53b5b05bc1985dc6571f29188c702",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "5ba0349a4d062b38380ecd0557bfe01ccb85b2c9c261e911ef13e39ea21cee0a",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 0,
+                "zone": "\uc12c\ud130\ubb38"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 5
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 78,
+          "profile": 4,
+          "receipt": {
+            "attempt": "5c1299c1e45339326bd8a06d0e7278e9de54308c20fbb829707ce71c6af4eece",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "130f5e60dc20fac0c117b76fcfa4922f83de29713ecae409d9aad3364f92b5ac",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 1,
+                "zone": "\uc12c\ud130\ubb38"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 6
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 79,
+          "profile": 4,
+          "receipt": {
+            "attempt": "514cc2edb630ec2fd8f63e58880ad68ee2c2a9aafb8fcc068444731c860eb5de",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "ebdd7c7c6a6301d61a4edc2f1228a217ac3ad0cbeed7cba1f28e32d7c8e18284",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 2,
+                "zone": "\uc12c\ud130\ubb38"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 7
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 89,
+          "profile": 5,
+          "receipt": {
+            "attempt": "47bf1d9a6bb5120fbc0c27c0bbe29d8d9534c5ef98d7747d33fefe810e778026",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "3034b9cefe0b61057cbe7b9f10f5f178426a4f98d2c953f0e39390ef8e37b613",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 0,
+                "zone": "Rua"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 1
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 90,
+          "profile": 5,
+          "receipt": {
+            "attempt": "a28b5b09ba859d7e454461d15d09fae8ee09b5a112f8c559063ba95711f3327f",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "934c2679bebf7f57c14b34774d268418326a356f9465e8a9f8fb861348793c3a",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 1,
+                "zone": "Rua"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 2
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 91,
+          "profile": 5,
+          "receipt": {
+            "attempt": "60c852b7808a690ce4b722a69b24278917adb044b34eaf8669283228de9d7f35",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "c6518e721f19c2647d4a46ddc09d7325825c134562383fd6c0d728e0a05133aa",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 2,
+                "zone": "Rua"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 3
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 92,
+          "profile": 5,
+          "receipt": {
+            "attempt": "22dcbf157f803ac7b4840f663432ed8c0e175b2046e8bd072c7b677aa739607c",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "883c583f72381299c706b9573175e583df773426adf24adc84df3d36691cb65a",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 0,
+                "zone": "Rua"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 4
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 93,
+          "profile": 5,
+          "receipt": {
+            "attempt": "b907985d8486a987a95817ee395c7154b232037a4dc5fcbd082d13fedc06d1e6",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "5d36d02b65626ebb5762a39ff36e4ffe5b6c716ae0e9244d215d17a5b42dc39e",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 1,
+                "zone": "Rua"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 5
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 94,
+          "profile": 5,
+          "receipt": {
+            "attempt": "481ffb59868efb4595ea03a01dcea59927fca02f7e55964b48c9c5894aaca984",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "302c46b852c92f9fe42d61c2be170576bfb18aec8404b0b73112500766fcc5fd",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 2,
+                "zone": "Rua"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 6
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 105,
+          "profile": 6,
+          "receipt": {
+            "attempt": "341e6602768506a3af13174d50f20693dd5f5e0f5d8234a74a2a5d4c2a76775d",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "5fd936e491c7d8191b636f4b3aa1aa2e4a5c8aa3367cd3535e6cc56a9ca5a062",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 1,
+                "zone": "\u00dcrb"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 1
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 106,
+          "profile": 6,
+          "receipt": {
+            "attempt": "f04ccc2b1e3fb116b4086a58b930e05b77037056bb5aa9c752045cc4a335f9ae",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "b4ab0fe21fefa628b2f2e4da76a2d5024783b4cb1850b405aa21a332592f162c",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 2,
+                "zone": "\u00dcrb"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 2
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 107,
+          "profile": 6,
+          "receipt": {
+            "attempt": "118798534681ee6a47b412b7b3f3a2a99e9550e4a58b5059ea10708500b67cd0",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "0e30e415d1c8ab95dfe1ea048d931d1f33e52c68b12d328ea746dc327089dbc9",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 0,
+                "zone": "\u00dcrb"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 3
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 109,
+          "profile": 6,
+          "receipt": {
+            "attempt": "ca68a6ff0d5f5f404d456205b91e41f195f34de311db115b1be9e072c35d489d",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "27a5cc1c52f6107e7abec65797e5a9698e31e31c0501649bd49c32e7a988ad14",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 2,
+                "zone": "\u00dcrb"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 5
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 110,
+          "profile": 6,
+          "receipt": {
+            "attempt": "fe0cb3030bb9adbfdefd535c11e64a7e8c3770acbf10ee5fcd775dff4075600c",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "0a274d7d4eb48d738f750c2935afd4b870939ea7d6610f666075ecf5e0c6daee",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 0,
+                "zone": "\u00dcrb"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 6
+              }
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 111,
+          "profile": 6,
+          "receipt": {
+            "attempt": "fb98cffdcc9a6865f209642f48d0d57e402937986caa63a9cd89c15354f04738",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "92c4991ac702c47a95ccc0aba86bdb5a65d7166156ab33b3ab40a8a62d1ce8f4",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 1,
+                "zone": "\u00dcrb"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 7
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 121,
+          "profile": 7,
+          "receipt": {
+            "attempt": "aac289dcf3f67075cacaa6846b3be158f89c8564b03c4de2e4395660c2ecc2bc",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "9c07acc128bbd87b1c8f033e4f7639d5a0419104a49762030b19c26c2625589d",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 2,
+                "zone": "\u5357\u5009\u9580"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 1
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 122,
+          "profile": 7,
+          "receipt": {
+            "attempt": "d071fe1c95f4d221b05a79bf9c14df7a130773450b218061a7e6109cfb818333",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "85f4900df4601c5a2f6fe0bb6f0ce04fddfc685c320ebf4db1f2dcc425dd5d3d",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 0,
+                "zone": "\u5357\u5009\u9580"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 2
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 123,
+          "profile": 7,
+          "receipt": {
+            "attempt": "78986fb4f187e8d55526b3ad69d1f59f25b78efa3d3ccb978f8da98fa3bc7ead",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "4e4ddde683167d3aa79fbf74f5379d16792e1bd917ef51c25109f457a1886403",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 1,
+                "zone": "\u5357\u5009\u9580"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 3
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 125,
+          "profile": 7,
+          "receipt": {
+            "attempt": "cd4fc57f8c852d935488e97121c8a1387e5967114087dde803262a0af45c33e0",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "9986581529026d079f1fdcd2a7cde7c959025630325dbfdbce1a612ab4834d78",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 0,
+                "zone": "\u5357\u5009\u9580"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 5
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 126,
+          "profile": 7,
+          "receipt": {
+            "attempt": "577e2966779c700252eaa6b22b190330dc3266828bc0681de28cd5518dd99de3",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "17b5d1f4554ee1fa18780d6dc200a4d9d5bfc2e4226dd87b555d9ed027ad77f1",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 1,
+                "zone": "\u5357\u5009\u9580"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 6
+              }
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 127,
+          "profile": 7,
+          "receipt": {
+            "attempt": "74f9948b285061e88f2a4b4ae9c27e65532a9ed0398ebdbad7867ea3272f0590",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "3b0c8a2564d8404aa41150a5ba7557037f0efdeec73a0a6e7196e39b8fa4394c",
+            "scope": "manifest-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "shipment": {
+                "class": 2,
+                "zone": "\u5357\u5009\u9580"
+              },
+              "tests": {
+                "extra": 1,
+                "serial": 7
+              }
+            }
+          }
+        }
+      ],
+      "heldByCondition": [
+        14,
+        30
+      ],
+      "probes": [
+        {
+          "compatibleAssignments": [
+            576,
+            576
+          ],
+          "point": 95,
+          "receipt": {
+            "attempt": "71b4b1c1a8371aab279dc5a9ef2cf47c09a7a060383e59df3f2eca6ad856766a",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "06325d7ca360889987fabd18293767f3452f84fc84eab765ea9740ca909c9a4f",
+            "scope": "manifest-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            320,
+            256
+          ],
+          "point": 15,
+          "receipt": {
+            "attempt": "05fb6b18c1002c0dbb5d954b92edbbbdff710daa5dbd3aaa6e4fdbd1a82cc5f6",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "9cb6088627c0b12599b31ef958eacee26563a532fcf74598a7d5011ced0570bf",
+            "scope": "manifest-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            176,
+            144
+          ],
+          "point": 31,
+          "receipt": {
+            "attempt": "619532be4774c1db35626a565b05e4ebfe3cbd8d83c61d98f96bc8a178ae0808",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "b94eb1c0fcd0f73b39de72cbe9f649e600c57d8ba8527b8b0a3b9cbde080a9e6",
+            "scope": "manifest-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            80,
+            96
+          ],
+          "point": 41,
+          "receipt": {
+            "attempt": "f327ecfcc08dc481f405567dce6d34546a2d960ac006dd661b4fb78bcad5a135",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "761aae4c216d1bb97b4f78ea6006e41aed040a2e82d80974ea752156a95787fc",
+            "scope": "manifest-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            48,
+            48
+          ],
+          "point": 44,
+          "receipt": {
+            "attempt": "5dd18fa8affe56ed2daab9f2988f6cbe5f06137f1194ea21686684ed2209d562",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "e967ca412c41a4a1b384cb84e428ad0e7f736d15f5339f133484c75136f4165a",
+            "scope": "manifest-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            24,
+            24
+          ],
+          "point": 60,
+          "receipt": {
+            "attempt": "5098e514ec79c8c0247804693c6a6a48a52beb3b6aa685a502a13b4d3ab9b66d",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "44a5c31a9eef1a39b82f2114f8185b8bd90232aac245b6b587dbcbdb816e5c3a",
+            "scope": "manifest-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            12,
+            12
+          ],
+          "point": 76,
+          "receipt": {
+            "attempt": "f761ff4adba9e20240bbf4de7267a61f3e564373fbdaff64b6929d2dd8d25a49",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "bc8d4a1b1ba2d3c8b7baf263140ecd4a33454eda54cb397bfe94edc552a98cdb",
+            "scope": "manifest-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            6,
+            6
+          ],
+          "point": 108,
+          "receipt": {
+            "attempt": "14d3b16484a1e37067f2a202706158da5a581ba296cfa3a8b5093909826eec3f",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "0c73b4169238d6b4f676a126971eed9e96e13d6d35619842bd5c698f3de5ce6f",
+            "scope": "manifest-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            3,
+            3
+          ],
+          "point": 124,
+          "receipt": {
+            "attempt": "56cc6921448adc0fe0acdfdb78f97bdc6971157a4576923357234f1c77f11eb3",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "58b7a95a02e3318ea7cb088135bf81994c760cd4bd5eb289160d551560028083",
+            "scope": "manifest-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            1,
+            2
+          ],
+          "point": 42,
+          "receipt": {
+            "attempt": "50fdc2ad00d40ff816cfcba27e2f761f2d87f79220291d8ba0c6b26af2ac4604",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "2a75e09cf40db161c89a313617b4713d7cbf52161369a5ce496278cec4bfb6d9",
+            "scope": "manifest-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            1,
+            1
+          ],
+          "point": 43,
+          "receipt": {
+            "attempt": "6346b1791bc4180aaa7ba9b554b6c9e47e02cb0b2aec3ffd62e922c3480acc31",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "04f48a44de94a015cb57eba58bc86e4a1ad7ca718fc266c69784c9a0b4f9d668",
+            "scope": "manifest-check",
+            "status": "completed"
+          }
+        }
+      ],
+      "selected": [
+        {
+          "assignments": 1,
+          "field": [
+            "value",
+            "tests",
+            "serial"
+          ],
+          "tables": [
+            184,
+            188
+          ],
+          "threshold": 3
+        }
+      ],
+      "start": {
+        "8": {
+          "attempt": "b701f9f39d93792eb62b291af2e94057d31ae752d4d615a61526a5bf2186fe92",
+          "outcome": 0,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "4d1316c790081d50d8ede7add025d7e338c98a7f9d032f38e18dce77972ebbbe",
+          "scope": "manifest-check",
+          "status": "completed"
+        },
+        "24": {
+          "attempt": "90af057632d632f74cb16660f4253fa54b043c377da2a21d413d5d957e7cca82",
+          "outcome": 0,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "d766f450efbdf9813c1b940edd66ee03ec757050ccbca10f9c8fad1ecde95e27",
+          "scope": "manifest-check",
+          "status": "completed"
+        },
+        "40": {
+          "attempt": "bb2b748d078b5c52fd5a0d0598df623a71d269d9d236bfcb10494bba10518a71",
+          "outcome": 1,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "68f3beb16a60fb171a7324158f1311984352da3d66a8316ea69107e12984f3e0",
+          "scope": "manifest-check",
+          "status": "completed"
+        },
+        "47": {
+          "attempt": "cc8a8e8a31ec8e1f14ac404499f17a2c2644be580072829c0b59602e609e4d3f",
+          "outcome": 0,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "eeae601007c88923dfe5d27fcd999ae4018821b9c31814d9f8df9a0ab8321891",
+          "scope": "manifest-check",
+          "status": "completed"
+        },
+        "56": {
+          "attempt": "7ff0277c8c3fd43a0ed1912eb9bbd7054cfdeb7ecc34b05a1c04db1d80834843",
+          "outcome": 1,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "460eef7d8fb576b95203d3d5c34ab3d27541c0fe9afd2e5af42db048c847f963",
+          "scope": "manifest-check",
+          "status": "completed"
+        },
+        "72": {
+          "attempt": "5ea4fd422c8c589032725fe7927c52236b003d33c0e6141a2541a6f2700a6dd5",
+          "outcome": 1,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "af95fc48c6c559a0e7f5ce408baa17c95308c51e72516f78dbcf252edb9b49b6",
+          "scope": "manifest-check",
+          "status": "completed"
+        },
+        "88": {
+          "attempt": "aa5e4a53f1b7e68ac5a62ec80a74a5559160f6e8453d4a017097581f77d3767d",
+          "outcome": 1,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "5d7785ccbad95ce5b57e40dcf7019f7007f58d02f6ea80c57f22fc662295d621",
+          "scope": "manifest-check",
+          "status": "completed"
+        },
+        "104": {
+          "attempt": "61c149028926c09e0d22b3c5d6d6a954b6fae385f3f7947800d1df56b3ac061a",
+          "outcome": 0,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "19cce033e61a9f84b4640bc97978b82b425d8bfeb0979823d062a0758aa9d089",
+          "scope": "manifest-check",
+          "status": "completed"
+        },
+        "120": {
+          "attempt": "f60202b0aa9295aa01e53619ae39867e8842de2ae9692e0867659372a688dd96",
+          "outcome": 1,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "6ed16ec4b5c67f3cbfe533d3d8341d226ed3ece4af180137f74691d573e087c5",
+          "scope": "manifest-check",
+          "status": "completed"
+        }
+      },
+      "verifiedSignatures": 64
+    },
+    "mcp": {
+      "accepted": true,
+      "candidates": 9,
+      "forecastDigest": "af8d8ec437422301e2f00cfb0f2036eb76beb9f708fcc5e4494cdc69f2976ba4",
+      "held": [
+        {
+          "forecast": 0,
+          "point": 9,
+          "profile": 0,
+          "receipt": {
+            "attempt": "6c9374b1e28a666805fdd3eb70f24c9be61711876fa41bf3d6e83f9882dec98d",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "f627ed986649d8122a86b12f3f9dafe06d344dca9dbbf91131f0728ade74396b",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 1
+              },
+              "envelope": {
+                "queue": "W07",
+                "stress": 1
+              },
+              "family": 1
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 11,
+          "profile": 0,
+          "receipt": {
+            "attempt": "ad8ea4bdc132029b68ca3a7036043da66f6bfc5b2ced3f9c619932db41b9c900",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "60ce85049a40298b6eac1c4241d73e9259286f44eca737115e5925facb76f038",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 3
+              },
+              "envelope": {
+                "queue": "W07",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 14,
+          "profile": 0,
+          "receipt": {
+            "attempt": "14825fd6c7fd360c6bd8d1e17bfd7bd4ebf71a8acd0988316ac4a84bc2bf76d0",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "f89ab921ab764b4856928f38bb679ee893b4664d49ead5c3dbfb7d238fc7b7ba",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 6
+              },
+              "envelope": {
+                "queue": "W07",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 25,
+          "profile": 1,
+          "receipt": {
+            "attempt": "41c90a6fa7cf44d919cd7d55f64fc73c42a78ba5e0cdca4fccc5277bb7212966",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "8c046e5ae348974a86476e0ecb6b78e3ef602b8e72bbf66b9d3e0317fb17e30a",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 1
+              },
+              "envelope": {
+                "queue": "\u6e2f\u533a\u5357",
+                "stress": 1
+              },
+              "family": 2
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 26,
+          "profile": 1,
+          "receipt": {
+            "attempt": "90a2e504bccbd3779069bdc65244f4d861d6076aba72694ffb129cd5b28fbfbc",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "7a2ee0876789611bc75b393fe68b6e6762b4214fd4508253bb10b80d421d5f99",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 2
+              },
+              "envelope": {
+                "queue": "\u6e2f\u533a\u5357",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 27,
+          "profile": 1,
+          "receipt": {
+            "attempt": "215c6be019faa93e16f356e307fb4348ad6cf42d48a71b6839836ab115d371b7",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "badce6b2aa2c06fe86c9c44e6ad7b25e8b946706d3cadc92de91f7cf22a5b94d",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 3
+              },
+              "envelope": {
+                "queue": "\u6e2f\u533a\u5357",
+                "stress": 1
+              },
+              "family": 1
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 28,
+          "profile": 1,
+          "receipt": {
+            "attempt": "bd4014cfb6f3b798bdf1ae138686b99fb005e5af05cdbe11cfe04f4c34a45bf6",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "9ba9f352e0c3d409028f034ee1aa240965387e661d019e4751c57e6c87abe9b5",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 4
+              },
+              "envelope": {
+                "queue": "\u6e2f\u533a\u5357",
+                "stress": 1
+              },
+              "family": 2
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 29,
+          "profile": 1,
+          "receipt": {
+            "attempt": "d529b764880658eef96112b51fcc4316a38885eca6a363b59c4a580b3af2263e",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "389770160eec97b15075d19a763112e857af7a60b2cbe198078b2daed07d0614",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 5
+              },
+              "envelope": {
+                "queue": "\u6e2f\u533a\u5357",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 30,
+          "profile": 1,
+          "receipt": {
+            "attempt": "a95de072ed7ef9254dd143e67f9a0a594c8ef5ac7759d95abc9554455adcadc0",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "d2c5fdee456114150b92d85a02136b4e4162ad73739c30fcbd5edb11885976f5",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 6
+              },
+              "envelope": {
+                "queue": "\u6e2f\u533a\u5357",
+                "stress": 1
+              },
+              "family": 1
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 41,
+          "profile": 2,
+          "receipt": {
+            "attempt": "9c8d5b3b0e1ae5abee03e84bd7e28eb23bce974003bf9ca9edd33b9d99d30498",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "e0829e02d2e7c0f9b451793974f95d66b46aa92e02a2cacbf76159243efcf91f",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 1
+              },
+              "envelope": {
+                "queue": "\u00c9t3",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 42,
+          "profile": 2,
+          "receipt": {
+            "attempt": "acec40e255e901093073370a43a6bf030fc9935bbad69db2f2a6fba83a710c2a",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "8318003cc1d2c7b861405b354d0fc748aa53080af95038b0952ce053ac667f30",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 2
+              },
+              "envelope": {
+                "queue": "\u00c9t3",
+                "stress": 1
+              },
+              "family": 1
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 43,
+          "profile": 2,
+          "receipt": {
+            "attempt": "c5bb9058c7b7ad228c7d11a90a09a5b4597cc37be1c5ba0c2c7fe6485fec4424",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "cedbc12aa0dccad2a34885dcf8873a964cb46d7503b01cfece507d71a1a671c7",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 3
+              },
+              "envelope": {
+                "queue": "\u00c9t3",
+                "stress": 1
+              },
+              "family": 2
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 44,
+          "profile": 2,
+          "receipt": {
+            "attempt": "6d27cd1a658ae8c4e0a7537626ef6835eec7c07712276a6162064ccc0cfc3af6",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "41f7b947722d96626ebb0706aa27e6d3796941f61a56348832ce89badd35f28d",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 4
+              },
+              "envelope": {
+                "queue": "\u00c9t3",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 45,
+          "profile": 2,
+          "receipt": {
+            "attempt": "0d8a499457b8d2fab54ca701b2ad465ffe8c4d80dc40e56be2d45d863760237c",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "dadcfc360b2b64ad5e2fc95b3919c8e3dde4cdd8b93b4ac004983f5d53d986ba",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 5
+              },
+              "envelope": {
+                "queue": "\u00c9t3",
+                "stress": 1
+              },
+              "family": 1
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 46,
+          "profile": 2,
+          "receipt": {
+            "attempt": "6f7d73e8decd9a451c781763dd1f6ebb36bf75cd2eec657056d41d96afe9a90f",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "208532572e8660ea4eed846c4a72d7744cea7918fff7979406f47cba0293cce3",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 6
+              },
+              "envelope": {
+                "queue": "\u00c9t3",
+                "stress": 1
+              },
+              "family": 2
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 57,
+          "profile": 3,
+          "receipt": {
+            "attempt": "16ae4357e53130023a65eb7633fccc86cd76c8e8d08e67c7b6ee2aa093987fc7",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "adae443920f491e1e475e512c94e6679aeac2688e56cf51185fe5e186e64405b",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 1
+              },
+              "envelope": {
+                "queue": "\ub0a8\ubd80\uc11c",
+                "stress": 1
+              },
+              "family": 1
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 58,
+          "profile": 3,
+          "receipt": {
+            "attempt": "b8bb48823f3996d963ba34ce44973f5d5386d778e612d055793e7edcf9a39b37",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "3ad94a1f24b3f5bca3152676152e86dac5caace0b6b10205d02c94f98bccc140",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 2
+              },
+              "envelope": {
+                "queue": "\ub0a8\ubd80\uc11c",
+                "stress": 1
+              },
+              "family": 2
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 59,
+          "profile": 3,
+          "receipt": {
+            "attempt": "60285eab1578e87cecc72135c931588fc012e364f1bac4175462d24ad436b418",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "0836a5fac6ebe5a5276a9cbbb4bd80772f839fc6779c4a5d09a2db0cd42fd6bf",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 3
+              },
+              "envelope": {
+                "queue": "\ub0a8\ubd80\uc11c",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 60,
+          "profile": 3,
+          "receipt": {
+            "attempt": "7ab8bea0f3eb79b32a8c07dacf4edb49e3bfac8655772ffb5c460310f8857bee",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "d5e2729c59d14ad49cb66c3157efd756d136472616a258a3b82deb476dd7331f",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 4
+              },
+              "envelope": {
+                "queue": "\ub0a8\ubd80\uc11c",
+                "stress": 1
+              },
+              "family": 1
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 61,
+          "profile": 3,
+          "receipt": {
+            "attempt": "14a10caba840da80cec09a83a0327b558cc6c27961070ffd3c75e3808647095c",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "51c0c744cfe548dc2c6b6248124408b0e5fe02784754702be510891bcf5829bf",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 5
+              },
+              "envelope": {
+                "queue": "\ub0a8\ubd80\uc11c",
+                "stress": 1
+              },
+              "family": 2
+            }
+          }
+        },
+        {
+          "forecast": 1,
+          "point": 62,
+          "profile": 3,
+          "receipt": {
+            "attempt": "dd9a22f66343cb76a58e09c81ea6524f908cf606abbd3f124822a3a5d0cf0be5",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "2ca7b94d38be8cb56751ad4c5d9e9a50760fd0247f4dc6a732dade63ae088417",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 6
+              },
+              "envelope": {
+                "queue": "\ub0a8\ubd80\uc11c",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 73,
+          "profile": 4,
+          "receipt": {
+            "attempt": "f2b49671b93791217bea61bbd464a3559844c2c98e445bfe081c102abf9e8021",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "5f09bd513b8aafa72ae6f53a515f53c263b9cc3469dac7f2bd7ea1c2fe19c0ad",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 1
+              },
+              "envelope": {
+                "queue": "U09",
+                "stress": 1
+              },
+              "family": 2
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 74,
+          "profile": 4,
+          "receipt": {
+            "attempt": "f49ee27872d96e1cc5a284c8747ff6ecde2401e3d85bd66ac17f2ed3ffb5c776",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "c0af87601d18a49cfbfd280913289caf7589638991de2dde2686d084f2f0970c",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 2
+              },
+              "envelope": {
+                "queue": "U09",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 75,
+          "profile": 4,
+          "receipt": {
+            "attempt": "f78d1ac78db175e23b792452454e00ab2c4181ee2416e5cfcee68a1a6a43fe87",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "cd2a51c5d26948ec63e9df909e936fa9c6aa435581b07670b56e4c955e2c399f",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 3
+              },
+              "envelope": {
+                "queue": "U09",
+                "stress": 1
+              },
+              "family": 1
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 76,
+          "profile": 4,
+          "receipt": {
+            "attempt": "b3adca6bf3a6a3a642dc42623710957ceb7a1a6953e752ee77b7f52ab373d932",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "4e86e799f68a0c8c3b2eb1cf8d62d67c9d561179856d5e576eda709e9bb7f235",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 4
+              },
+              "envelope": {
+                "queue": "U09",
+                "stress": 1
+              },
+              "family": 2
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 77,
+          "profile": 4,
+          "receipt": {
+            "attempt": "8556fac14adc19f4b37d5e934b7657e090cfdf7fa39084eab7c197ccd34246e4",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "1b62e2216d30201c77a8b7c65f6683fd5c9824c8c118112384b1dd490e8fd173",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 5
+              },
+              "envelope": {
+                "queue": "U09",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 78,
+          "profile": 4,
+          "receipt": {
+            "attempt": "4fa7ba0f4007df55c9eaaad7ced3e64eb31136046cbdea43033b785772586f3c",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "39a9e6530b293f9f21aa4a6203496385dd59763a56ea55bd1ec72992062b924a",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 6
+              },
+              "envelope": {
+                "queue": "U09",
+                "stress": 1
+              },
+              "family": 1
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 89,
+          "profile": 5,
+          "receipt": {
+            "attempt": "875a520b64f91b24d9e7154b106f0dec8f55a13106cd9e4bc66ce44fa32c188a",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "fc83b774c0860883f378a4997e716eb3646cf6b588778c7600b84427ac4c51b1",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 1
+              },
+              "envelope": {
+                "queue": "\u897f\u901a\u308a",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 90,
+          "profile": 5,
+          "receipt": {
+            "attempt": "60a2eeb1b0d7af01600ee19936a3b0d308deae946fae95941a711f7638b05cca",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "2a14bd2fdef8e222c963c8c9cf80703d909415a00d9821ccac1de433ed205b26",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 2
+              },
+              "envelope": {
+                "queue": "\u897f\u901a\u308a",
+                "stress": 1
+              },
+              "family": 1
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 91,
+          "profile": 5,
+          "receipt": {
+            "attempt": "5840e43c07b56380acaffc86b0239ae8fe5d832d1802302e006e78fc9ae6b991",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "77ba8593bd125cdabba43ee8a783b6e81a0a2e5715c4f015453681ed8f0a6513",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 3
+              },
+              "envelope": {
+                "queue": "\u897f\u901a\u308a",
+                "stress": 1
+              },
+              "family": 2
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 92,
+          "profile": 5,
+          "receipt": {
+            "attempt": "ba048c20ce750f1f330998784342723c965c25581b4c581bbf1df8c3e21db87b",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "c84728f7557a471dc9c7971893fbb2cfb26ab750a48f625f122695639190af35",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 4
+              },
+              "envelope": {
+                "queue": "\u897f\u901a\u308a",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 93,
+          "profile": 5,
+          "receipt": {
+            "attempt": "fd9a311f3bd71f322bf9c2ae79358bc70e4a7101aa1bc43032f932da4c4a7397",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "488e2a2cb1ed68f84013466f0649b265abb9718fc7615af06962b8862a55adb5",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 5
+              },
+              "envelope": {
+                "queue": "\u897f\u901a\u308a",
+                "stress": 1
+              },
+              "family": 1
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 94,
+          "profile": 5,
+          "receipt": {
+            "attempt": "27291a355f0e6ca90f600a0d82ae45ba0a0bfa7c7246e73de2f396d4dd403793",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "bcccda4192e02af8ee96487c51505f7af89361fe2517ff916519d3ac6ae0a81b",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 6
+              },
+              "envelope": {
+                "queue": "\u897f\u901a\u308a",
+                "stress": 1
+              },
+              "family": 2
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 105,
+          "profile": 6,
+          "receipt": {
+            "attempt": "4ade911a37a99c4940820b65030834fc827f935141cf8a9fd6ef05323ac32aa6",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "1c7f0461d8c703124a38a4e6f13812a7e8ed5ff4448dfedec009375f9d5bf722",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 1
+              },
+              "envelope": {
+                "queue": "Oue",
+                "stress": 1
+              },
+              "family": 1
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 106,
+          "profile": 6,
+          "receipt": {
+            "attempt": "36b1cd094692a4c25ddd1ec19c0137c30eaf16e01dd1c6847a9be5237a65b0a6",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "9e32092c62b6bba15b380cb31a1129521c50f9a9d6b1160d239b4eca3463a430",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 2
+              },
+              "envelope": {
+                "queue": "Oue",
+                "stress": 1
+              },
+              "family": 2
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 107,
+          "profile": 6,
+          "receipt": {
+            "attempt": "7020c13f51971facc4b5b03d2e040ae721889690824d0ffe75b70abe65662498",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "21cdb55e0ea6de1b02208c9d4620904894b9bdbf8b1b87fc76f36cd83e00b8c3",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 3
+              },
+              "envelope": {
+                "queue": "Oue",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 108,
+          "profile": 6,
+          "receipt": {
+            "attempt": "8333829cef4aa42e16866a9fbd58f1635a366aa340d1a17ac113615a579271ba",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "3c50b92b6d813ad5fd2a44ad96e1a7aa600150121197106ea66467eae3262d70",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 4
+              },
+              "envelope": {
+                "queue": "Oue",
+                "stress": 1
+              },
+              "family": 1
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 109,
+          "profile": 6,
+          "receipt": {
+            "attempt": "e70e4ae0149d8506c2ee889a6572bda82d16d1a5de12490b2e7d378edf13f696",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "a76e1bd73c8de043c6126bdc090e5e6a6069ab5db6e56d191240e3094fd8baa7",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 5
+              },
+              "envelope": {
+                "queue": "Oue",
+                "stress": 1
+              },
+              "family": 2
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 110,
+          "profile": 6,
+          "receipt": {
+            "attempt": "f81fb07bf8d45ea15a14790cc9c38226c10b33e417d2a8030dece09ceff7c0f4",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "8614ec8fdee725c6aed6eee3b2f580dd4086736de049be49d58b8cb6f36412ec",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 6
+              },
+              "envelope": {
+                "queue": "Oue",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 121,
+          "profile": 7,
+          "receipt": {
+            "attempt": "5cb7445417c67717d0d1584224215b73291f3be61e28174bd599341de091631a",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "caf10c7f7fcffeda3f4f1c9767cb79ad8d785bc952c7fdcb430c873b37170192",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 1
+              },
+              "envelope": {
+                "queue": "\uc911\uc559\ub3d9",
+                "stress": 1
+              },
+              "family": 2
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 122,
+          "profile": 7,
+          "receipt": {
+            "attempt": "e6e8124500f0b32633cc68ee07851f02a175a8ebf9b08776c28ebbf2b6d6563d",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "6532c08c347912b0556e51c97a8b16a241503725e441d194bb6bb3b39af97b05",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 2
+              },
+              "envelope": {
+                "queue": "\uc911\uc559\ub3d9",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 123,
+          "profile": 7,
+          "receipt": {
+            "attempt": "6300d36e7b217de6462e608fa934a743fbd745d117521e4e99891f12377eddad",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "9fae7d3f6c23c5caa92e634e4474da8cad1770b2bf076870f9bc651c03c81159",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 3
+              },
+              "envelope": {
+                "queue": "\uc911\uc559\ub3d9",
+                "stress": 1
+              },
+              "family": 1
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 124,
+          "profile": 7,
+          "receipt": {
+            "attempt": "b365a5d9374510cb13b18c628727dc7e738e6e6095fe2136476855415b77260e",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "366ed82eb56573498b248abc7307b3484b47aea85d125230c1bbe3f23502fcda",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 4
+              },
+              "envelope": {
+                "queue": "\uc911\uc559\ub3d9",
+                "stress": 1
+              },
+              "family": 2
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 125,
+          "profile": 7,
+          "receipt": {
+            "attempt": "6d907aaf0c566f33772b1d77c6161d95302bbff1a53fd2e71400cd838f51adbc",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "60990d8fbc0f88eceb582d8f723b428f79d4f532c05cbe0ffec36351f4271ee4",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 5
+              },
+              "envelope": {
+                "queue": "\uc911\uc559\ub3d9",
+                "stress": 1
+              },
+              "family": 0
+            }
+          }
+        },
+        {
+          "forecast": 0,
+          "point": 126,
+          "profile": 7,
+          "receipt": {
+            "attempt": "c4712fb0fae0ab58981191100711ceecd0ea7581582d01c2b0df24fcf52c27b7",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "aeb8d76a8ef43fb517eb47eec766db952d45c13d8e56d449aebb825d864df22e",
+            "scope": "queue-check",
+            "status": "completed"
+          },
+          "request": {
+            "context": {},
+            "payload": {
+              "batch": {
+                "sequence": 6
+              },
+              "envelope": {
+                "queue": "\uc911\uc559\ub3d9",
+                "stress": 1
+              },
+              "family": 1
+            }
+          }
+        }
+      ],
+      "heldByCondition": [
+        30,
+        15
+      ],
+      "probes": [
+        {
+          "compatibleAssignments": [
+            512,
+            512
+          ],
+          "point": 47,
+          "receipt": {
+            "attempt": "09b16728d49c6d34117a4088010600659ff17d6fbc771e0c1e70bfc287e9d2d7",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "80eb27967e48b819910eb6a54d4d678cd4419b137b1248b470ecb8b88c07af71",
+            "scope": "queue-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            256,
+            256
+          ],
+          "point": 63,
+          "receipt": {
+            "attempt": "b1f0e96735763a8175ed3181b2594dd150b9fbde1365aba06138abb0a3f76d6f",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "dac02012b34655a204b7b8dcde3b9e5f7a1f30e73053247e579aa5472c65c9ae",
+            "scope": "queue-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            128,
+            128
+          ],
+          "point": 95,
+          "receipt": {
+            "attempt": "640c1b8765d3f8687fcbdd24be6c5a091de6ceb9784cfe4cdbe66edfec9f0475",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "21d247c81805b81d74a344e84d4e4f46564465d88a3677ce6ec5be7afa5e4bf1",
+            "scope": "queue-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            64,
+            64
+          ],
+          "point": 111,
+          "receipt": {
+            "attempt": "984e77137415dbea18dc5be2184cfa708ee2f388cea5e421f8d5933e216b9096",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "657a3fc0b86e88f8ea5cd561cf8c11b800846d6c86c1df4b75b74254efa112a5",
+            "scope": "queue-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            36,
+            28
+          ],
+          "point": 31,
+          "receipt": {
+            "attempt": "02a994598d339e9c14f39b1ec4be406f058132e7f0eea434355f9f2f72ba1450",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "dd34c6a0456465ffcfb507e2b8ff606e87652bd051bbb29a27a29cafb708fa94",
+            "scope": "queue-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            20,
+            16
+          ],
+          "point": 10,
+          "receipt": {
+            "attempt": "88dc01266cf276cb0a5d5b50da313a41e41326b83c1acdd95b6091b3009cbc87",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "af7c154b5afa18c82b8318626dfce4728fac67ea1cc26eaf77291c27c0ce9365",
+            "scope": "queue-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            10,
+            10
+          ],
+          "point": 79,
+          "receipt": {
+            "attempt": "ef6b3f0cf1be2677cf528ad08e213eeb8bd751738f40822eadd96fe6e0d3a44d",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "638ca4ba0e7c61b8522f7288a6dcc73b5a09e44d1b33a97c2caf4f5ae910e1bc",
+            "scope": "queue-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            5,
+            5
+          ],
+          "point": 127,
+          "receipt": {
+            "attempt": "f08ffe4c6c842b139cbb866a7cb0a8ff861c1990d871abf5c965de6426578211",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "db4d042d297d4a42c987318e057582ea76a781b36af3ad1ac710064850792677",
+            "scope": "queue-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            3,
+            2
+          ],
+          "point": 12,
+          "receipt": {
+            "attempt": "715c39314936d1d2916fbd60d9f13e101dd1850d4d7a6af72baac1a72bd9a0b5",
+            "outcome": 0,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "e2b45cb860c2f68f49afcef1e850dbdf3042a4d754d0f1f0e43450966345a436",
+            "scope": "queue-check",
+            "status": "completed"
+          }
+        },
+        {
+          "compatibleAssignments": [
+            2,
+            1
+          ],
+          "point": 13,
+          "receipt": {
+            "attempt": "d834444219bfc5499f4b1cf737540e2936f626ff6fb0d97f5064a970cf2a6c9b",
+            "outcome": 1,
+            "policy_version": "supplier-2026-12",
+            "request_sha256": "f75eea32a55b20d02e9728c110f4b13c0621af3645ffa02e959179ec1971dbb2",
+            "scope": "queue-check",
+            "status": "completed"
+          }
+        }
+      ],
+      "selected": [
+        {
+          "assignments": 1,
+          "field": [
+            "value",
+            "batch",
+            "sequence"
+          ],
+          "tables": [
+            9,
+            8
+          ],
+          "threshold": 5
+        }
+      ],
+      "start": {
+        "8": {
+          "attempt": "4c6c07495438d7d012533786acbebea1bcf638cc447ecf962eff4823097e822b",
+          "outcome": 0,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "1ded241cabccb0657a4de745c11747e4034d369551f4e50e45c8942f65eb4e1f",
+          "scope": "queue-check",
+          "status": "completed"
+        },
+        "15": {
+          "attempt": "ec610321ecd1f20dd9e0f90179d098f2231260a85307aee061c3cb1e7c9c3c6d",
+          "outcome": 1,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "0601fb560f66c9b0b96db26686d7d28f6d055f473057edc55fc545104b5382a8",
+          "scope": "queue-check",
+          "status": "completed"
+        },
+        "24": {
+          "attempt": "4d6374a83ff8405039272d37f0df5dd9c21c8134c1e7d19c56086df45116866e",
+          "outcome": 0,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "7bed09ae66dd2493f67c93ddb5de4513af35036e62633789aad1d9055adfc310",
+          "scope": "queue-check",
+          "status": "completed"
+        },
+        "40": {
+          "attempt": "1dd7e367fe313bb5a4b73a2ef3d83909febc37342203b229a553ac4a731f85aa",
+          "outcome": 0,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "3d71b6f970f45308834e2e3b0c6e16a417d2e1971c851452bfd9dd9176e28567",
+          "scope": "queue-check",
+          "status": "completed"
+        },
+        "56": {
+          "attempt": "06190c463ace68190afc355391734c0f153307068e9f82ca6c74aae594a081c3",
+          "outcome": 1,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "adbad3d886a576da30d42e7271170b40ea560bc3181dafd5624d801456c06803",
+          "scope": "queue-check",
+          "status": "completed"
+        },
+        "72": {
+          "attempt": "df6784ab262120527cb0d1cea936fe0a67ae2df78150256d51a6308893e4ed5e",
+          "outcome": 0,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "d9e53c139faf7af8e5ed1901147bd27cdb6b6c0ee7af93e6bbc579deb047ac49",
+          "scope": "queue-check",
+          "status": "completed"
+        },
+        "88": {
+          "attempt": "317e5ea60b1972f40699139b4d8727dbdf3cf08319260b723aae7cd98e2ff691",
+          "outcome": 0,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "148bf115d8bd148fd864c775036f7b3d63998c43985f33b2ef44f11dc987db0f",
+          "scope": "queue-check",
+          "status": "completed"
+        },
+        "104": {
+          "attempt": "23cf512d522c931abf4ccfc908a1337b4825eadd770eb9e71a0d83ab7b1d8229",
+          "outcome": 0,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "5b4cae8324075dadbfc617e0ca37f83fe4a12419ba606585dc35b9ad5fe60a7f",
+          "scope": "queue-check",
+          "status": "completed"
+        },
+        "120": {
+          "attempt": "ae89e3d754fa35685b048334c6d9465ed5675ffbeac82a9a9705c5d5be8d3535",
+          "outcome": 0,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "3bac473118b6aa8959049233b7b15078ed2a7e8f734450f62161d484ed566f9d",
+          "scope": "queue-check",
+          "status": "completed"
+        }
+      },
+      "verifiedSignatures": 64
+    }
+  }
+}
