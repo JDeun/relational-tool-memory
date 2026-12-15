@@ -23,12 +23,12 @@ MASKS = np.arange(16)
 
 
 def family_density(parents):
-    families = np.array([[local.family(gate, mask) for mask in MASKS] for gate in MASKS])
+    families = np.array([[local.family(gate, mask) for mask in MASKS] for gate in MASKS[1:]])
     average = np.mean(tuple(parents.values()), axis=0)
-    counts = np.bincount(families[1:].ravel())
-    mass = np.bincount(families[1:].ravel(), weights=average[1:].ravel(), minlength=len(counts))
+    counts = np.bincount(families.ravel())
+    mass = np.bincount(families.ravel(), weights=average[1:].ravel(), minlength=len(counts))
     ratios = np.divide(16 * mass, counts, out=np.zeros_like(mass), where=counts != 0)
-    return ratios[families]
+    return np.vstack((np.ones(16), ratios[families]))
 
 
 def normalize(values):
