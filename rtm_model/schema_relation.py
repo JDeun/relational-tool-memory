@@ -106,6 +106,39 @@ def select_relation_instruments(rows, fields, count):
     return tuple(sorted(candidates)) if len(candidates) == count else None
 
 
+def confirmation_candidates(points, measurements, evidence):
+    """Find measured contrasts still missing an actual intervention at either end."""
+    names = tuple(sorted(measurements))
+    binary = {name for name, values in measurements.items() if set(values) <= {0, 1}}
+    vectors = tuple(zip(*(measurements[name] for name in names), strict=True))
+    observed = {}
+    for _, event in evidence:
+        group = observed.setdefault(points[event.point], {})
+        vector = vectors[event.point]
+        _, intervened = group.get(vector, (event.rejected, False))
+        group[vector] = event.rejected, intervened or event.kind == "intervention"
+
+    checked, pending = set(), {}
+    for point, group in observed.items():
+        for (left, (value, checked_left)), (right, (other, checked_right)) in combinations(group.items(), 2):
+            if value == other:
+                continue
+            changed = [name for name, a, b in zip(names, left, right, strict=True) if a != b]
+            if len(changed) != 1 or changed[0] not in binary:
+                continue
+            name, = changed
+            if checked_left or checked_right:
+                checked.add(name)
+            else:
+                for vector in (left, right):
+                    pending.setdefault((point, vector), set()).add(name)
+    candidates = []
+    for index, key in enumerate(zip(points, vectors, strict=True)):
+        if instruments := tuple(sorted(pending.get(key, set()) - checked)):
+            candidates.append((index, instruments))
+    return sorted(candidates, key=lambda candidate: (-len(candidate[1]), candidate[0]))
+
+
 def supported_relation(rows, descriptor):
     capability = descriptor[:CAPABILITIES]
     same = [row for row in rows if row.descriptor[:CAPABILITIES] == capability]

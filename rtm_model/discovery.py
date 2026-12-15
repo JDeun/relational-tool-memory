@@ -115,6 +115,7 @@ class Check:
     point: int
     epoch: object
     discriminating: bool = True
+    confirmation: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -299,6 +300,16 @@ class Discovery:
                 if neighbor in remaining:
                     remaining.remove(neighbor)
                     frontier.append((neighbor, anchor, first))
+        return None
+
+    def confirm(self, candidates, changes_input):
+        seen = {event.point for event in self._events.values()}
+        for point, instruments in candidates:
+            if point in seen:
+                continue
+            for anchor in self._near[point]:
+                if anchor in seen and changes_input(anchor, point):
+                    return Check(self.revision, anchor, point, self._epoch, discriminating=False, confirmation=instruments)
         return None
 
     def record(self, identity, check, rejected):

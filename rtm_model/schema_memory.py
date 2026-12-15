@@ -15,13 +15,14 @@ from rtm_service.versioned_execution import valid_attempt
 from .discovery import Discovery, Evidence
 from .hypothesis_slots import HypothesisSlots
 from .memory import CAPABILITIES, Observation
-from .schema_relation import select_relation_instruments, supported_relation
+from .schema_relation import confirmation_candidates, select_relation_instruments, supported_relation
 
 
 class SchemaRTM(nn.Module):
     def __init__(self, reader, schema_digest, points, *, compound=False, scope=None, instrumentation=None,
                  temporal_probes=None, bounded_forecast=False, allow_probe_paths=False, relation_projection=None, hypothesis_prior=None,
                  request_identities=None, bind_policy_version=False, require_versioned_measurements=False,
+                 confirm_instrument_roles=False,
                  require_execution_receipts=False, _discovery_geometry=None):
         super().__init__()
         self.reader = reader
@@ -42,6 +43,9 @@ class SchemaRTM(nn.Module):
             raise ValueError("Expected a Boolean bounded forecast setting.")
         if type(allow_probe_paths) is not bool:
             raise ValueError("Expected a Boolean probe path setting.")
+        if type(confirm_instrument_roles) is not bool or (confirm_instrument_roles and
+                (relation_projection is None or relation_projection.automatic_count != 2)):
+            raise ValueError("Role confirmation requires two automatic instrument roles.")
         if type(bind_policy_version) is not bool:
             raise ValueError("Expected a Boolean policy version binding setting.")
         if type(require_versioned_measurements) is not bool or (require_versioned_measurements
@@ -49,6 +53,7 @@ class SchemaRTM(nn.Module):
             raise ValueError("Versioned measurements require a policy-bound scope with registered instruments.")
         self.bounded_forecast = bounded_forecast
         self.allow_probe_paths = allow_probe_paths
+        self.confirm_instrument_roles = confirm_instrument_roles
         self.bind_policy_version = bind_policy_version
         self.require_versioned_measurements = require_versioned_measurements
         self._catalog_digest = (sha256(json.dumps(self.instrumentation, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
@@ -190,7 +195,15 @@ class SchemaRTM(nn.Module):
 
     def plan(self, allowed=None):
         with self._lock:
-            return self._discovery.plan(allowed)
+            plan = self._discovery.plan(allowed)
+            if (plan is not None or not self.confirm_instrument_roles
+                    or self._measurements.keys() != self._instrument_fields.keys()
+                    or len(self._discovery.survivors()) != 1):
+                return plan
+            candidates = confirmation_candidates(self._point_keys, self._measurements, self._discovery.evidence)
+            available = ((point, name) for point, name in candidates if allowed is None or point in allowed)
+            state = self.relation_projection.input_state
+            return self._discovery.confirm(available, lambda anchor, point: self._points[anchor][state] != self._points[point][state])
 
     def agreed_outcome(self, point):
         with self._lock:
@@ -210,7 +223,12 @@ class SchemaRTM(nn.Module):
 
     def record(self, identity, check, rejected):
         with self._lock:
-            self._discovery.record(identity, check, rejected)
+            if check is not None and check.confirmation:
+                if self.plan() != check:
+                    raise ValueError("Role confirmation no longer matches the approved plan.")
+                self._discovery.observe(identity, Evidence(check.point, rejected, "intervention"))
+            else:
+                self._discovery.record(identity, check, rejected)
             self._publish()
 
     def correct(self, identity, rejected):
@@ -246,6 +264,8 @@ class SchemaRTM(nn.Module):
                 state["bounded_forecast"] = True
             if self.allow_probe_paths:
                 state["allow_probe_paths"] = True
+            if self.confirm_instrument_roles:
+                state["confirm_instrument_roles"] = True
             if self.bind_policy_version:
                 state["bind_policy_version"] = True
             if self.require_versioned_measurements:
@@ -264,6 +284,7 @@ class SchemaRTM(nn.Module):
         if (any(snapshot[key] != binding[key] for key in fields)
                 or snapshot.get("bounded_forecast", False) is not self.bounded_forecast
                 or snapshot.get("allow_probe_paths", False) is not self.allow_probe_paths
+                or snapshot.get("confirm_instrument_roles", False) is not self.confirm_instrument_roles
                 or snapshot.get("bind_policy_version", False) is not self.bind_policy_version
                 or snapshot.get("require_versioned_measurements", False) is not self.require_versioned_measurements
                 or snapshot.get("execution_grid_sha256") != self._execution_binding
@@ -287,6 +308,7 @@ class SchemaRTM(nn.Module):
                            bounded_forecast=self.bounded_forecast, allow_probe_paths=self.allow_probe_paths,
                            relation_projection=self.relation_projection,
                            hypothesis_prior=self.hypothesis_prior, request_identities=self._request_identities,
+                           confirm_instrument_roles=self.confirm_instrument_roles,
                            bind_policy_version=self.bind_policy_version,
                            require_versioned_measurements=self.require_versioned_measurements,
                            require_execution_receipts=self.require_execution_receipts,
