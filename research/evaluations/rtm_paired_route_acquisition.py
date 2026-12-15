@@ -68,8 +68,8 @@ def law(values, reliability, informative=True):
 
 
 @cache
-def case(split, index):
-    rng = Random(f"{NAMESPACE}/{split}/{index}")
+def case(split, index, *, namespace=NAMESPACE):
+    rng = Random(f"{namespace}/{split}/{index}")
     values = (rng.randrange(2), rng.randrange(2), rng.randrange(2))
     if split == "development":
         schedule = (.875, .875, .75, .5)
@@ -82,13 +82,14 @@ def case(split, index):
     return kind, values, target
 
 
-def provider(*, episode, first_option, second_option, malformed, sequence, compatibility_option=False):
+def provider(*, episode, first_option, second_option, malformed, sequence, compatibility_option=False,
+             namespace=NAMESPACE):
     point = 4 * compatibility_option + 2 * first_option + second_option
     assert point < 7
-    kind, values, mask = case("held", episode)
+    kind, values, mask = case("held", episode, namespace=namespace)
     reject = values[point] if point < 3 else third.bit(mask, PROFILES.index(point))
     outcome = signed.native(kind, bool(malformed and reject), episode * 256 + sequence)
-    receipt = sha256(f"{NAMESPACE}/{episode}/{point}/{int(malformed)}/{sequence}/{outcome}".encode()).hexdigest()
+    receipt = sha256(f"{namespace}/{episode}/{point}/{int(malformed)}/{sequence}/{outcome}".encode()).hexdigest()
     return {"rejected": outcome, "receipt": receipt}
 
 

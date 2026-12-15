@@ -10,6 +10,8 @@
 
 후속 통제 시험에서는 두 후보 개입의 실제 결과를 읽는 감시가 늦은 무통보 전환을 더 많이 감지했습니다. 실제 호출 336회 안에 두 전환 분할 각각 27/32개와 24/32개를 감지했고, 두 번째 분할에서 80% 검출 기준에 미달했습니다. [두 후보 개입의 실측 비교](../research-history/rolling-contrast-probes-autoresearch.md#r565-결과)
 
+참조 결과를 한 건 더 읽은 후속 128개 스코프 시험에서는 두 전환 분할에서 각각 38/48개와 44/48개를 감지했습니다. 첫 분할은 한 건 차이로 80% 기준에 미달했습니다. 별도 시험에서 실제 참조를 관계 판독에 반영하자 정보가 없는 스코프의 확률 오차는 줄었으며, 같은 참조를 읽은 직접 계산이 전체에서 더 정확했습니다. [후속 감시 실측](../research-history/rolling-contrast-probes-autoresearch.md#r566-결과) · [모델과 직접 판독의 비교](../research-history/rolling-contrast-probes-autoresearch.md#r569-결과)
+
 ## 서비스 시작
 
 Linux 이미지는 [고정 Dockerfile](../deploy/rtm/Dockerfile)과 [스키마 의존성 해시](../deploy/rtm/schema-requirements.lock)로 빌드합니다. 실행 계정은 UID `10001`이며 모델은 읽기 전용으로 마운트할 수 있습니다. 기존 1.0 경로와 스키마 경로는 각각의 SQLite 파일을 사용합니다. 읽기 토큰과 증거 기록 토큰을 별도 파일에 두고, 읽기 토큰은 예측 클라이언트에, 실행기 토큰은 실제 도구 결과를 기록할 수 있는 실행기에 부여합니다.

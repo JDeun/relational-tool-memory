@@ -1,0 +1,56 @@
+{
+  "baseline": {
+    "contrast": {
+      "brier": 0.22815962367996254,
+      "maximumPossibleImprovement": 0.0011092662852142665
+    },
+    "raw": {
+      "brier": 0.2286432630316389,
+      "maximumPossibleImprovement": 0.0015929056368906291
+    }
+  },
+  "blindAdaptiveOne": {
+    "brier": 0.22705035739474827,
+    "fraction": "535679/2359296"
+  },
+  "blindFixedOne": {
+    "brier": 0.23411178588867188,
+    "fraction": "61371/262144"
+  },
+  "blindTwo": {
+    "brier": 0.21822357177734375,
+    "fraction": "28603/131072"
+  },
+  "exactGainFromKnownRegime": 0.012136830223931206,
+  "referenceMeasurement": {
+    "8": {
+      "brier": 0.22145833321007502,
+      "expectedCallsWithEarlyScreen": 56,
+      "expectedCallsWithoutEarlyScreen": 64,
+      "gainOverBlind": 0.00559202418467323
+    },
+    "16": {
+      "brier": 0.21905806248833853,
+      "expectedCallsWithEarlyScreen": 112,
+      "expectedCallsWithoutEarlyScreen": 128,
+      "gainOverBlind": 0.007992294906409729
+    },
+    "32": {
+      "brier": 0.21699128687897237,
+      "expectedCallsWithEarlyScreen": 224,
+      "expectedCallsWithoutEarlyScreen": 256,
+      "gainOverBlind": 0.010059070515775896
+    },
+    "66": {
+      "brier": 0.21565395019615527,
+      "expectedCallsWithEarlyScreen": 462,
+      "expectedCallsWithoutEarlyScreen": 528,
+      "gainOverBlind": 0.011396407198592994
+    }
+  },
+  "regimeKnownOne": {
+    "brier": 0.21491352717081705,
+    "fraction": "1352119/6291456"
+  },
+  "run": 568
+}
