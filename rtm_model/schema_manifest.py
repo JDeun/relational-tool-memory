@@ -49,6 +49,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         require(isinstance(entry, dict), "Expected a scope declaration.")
         fields = ("name", "schema", "points", "compound")
         optional = tuple(key for key in ("instrumentation", "categorical", "temporal_probe_points", "bounded_forecast",
+                                         "allow_probe_paths",
                                          "decimal_measurements", "presence_paths", "optional_integer_paths", "text_length_paths",
                                          "relation_projection", "hypothesis_prior", "bind_policy_version",
                                          "require_versioned_measurements", "require_execution_receipts")
@@ -61,6 +62,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         require(type(categorical) is bool, "Expected a Boolean categorical setting.")
         bounded = entry.get("bounded_forecast", False)
         require(type(bounded) is bool, "Expected a Boolean bounded forecast setting.")
+        probe_paths = entry.get("allow_probe_paths", False)
+        require(type(probe_paths) is bool, "Expected a Boolean probe path setting.")
         bind_version = entry.get("bind_policy_version", False)
         require(type(bind_version) is bool, "Expected a Boolean policy version binding setting.")
         versioned_measurements = entry.get("require_versioned_measurements", False)
@@ -106,7 +109,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
                       if prior is not None or execution_receipts else None)
         prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded, projection, prior, identities, {
             "bind_policy_version": bind_version, "require_versioned_measurements": versioned_measurements,
-            "require_execution_receipts": execution_receipts}
+            "require_execution_receipts": execution_receipts, "allow_probe_paths": probe_paths}
     reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False)
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,
                                    instrumentation=instruments, temporal_probes=temporal, bounded_forecast=bounded,

@@ -1,5 +1,6 @@
 """Induce scoped comparisons and verify them with approved tool experiments."""
 
+from collections import deque
 from dataclasses import dataclass, replace
 from itertools import chain, combinations
 from operator import and_, eq, lt, or_, xor
@@ -112,6 +113,7 @@ class Check:
     anchor: int
     point: int
     epoch: object
+    discriminating: bool = True
 
 
 @dataclass(frozen=True)
@@ -130,7 +132,7 @@ class Discovery:
     """One finite, authorized experiment grid. The supported grammar is numeric comparison."""
 
     def __init__(self, points, *, relational=True, compound=False, read_only=(), bounded_forecast=False,
-                 guarded_rules=()):
+                 guarded_rules=(), allow_probe_paths=False):
         points = tuple(dict(point) for point in points)
         if not 1 <= len(points) <= 128:
             raise ValueError("Expected at most 128 approved points.")
@@ -145,6 +147,7 @@ class Discovery:
         self._near = tuple(tuple(j for j, other in enumerate(self._rows)
                                  if single_change(fields, row, other, read_only))
                            for row in self._rows)
+        self._allow_probe_paths = allow_probe_paths
         self._grid_mask = (1 << len(points)) - 1
         self._hypotheses = {0: [None], self._grid_mask: [None]}
         constants = {key: sorted({point[key] for point in points if key not in optional or point[optional[key]] == 2})
@@ -245,6 +248,8 @@ class Discovery:
 
     def plan(self, allowed=None):
         survivors = self.survivors()
+        if len(survivors) < 2:
+            return None
         seen = {event.point for event in self._events.values()}
         options = []
         for anchor in sorted(seen):
@@ -254,15 +259,44 @@ class Discovery:
                 ones = sum(bool(mask & (1 << point)) for mask in survivors)
                 if 0 < ones < len(survivors):
                     options.append((max(ones, len(survivors) - ones), point, anchor))
-        if not options:
+        if options:
+            _, point, anchor = min(options)
+            return Check(self.revision, anchor, point, self._epoch)
+        if self._allow_probe_paths and seen:
+            return self._path_probe(seen, survivors, allowed)
+        return None
+
+    def _path_probe(self, seen, survivors, allowed):
+        remaining = {point for point in range(len(self._rows)) if point not in seen
+                     and (allowed is None or point in allowed)}
+        any_rejection, all_reject = 0, self._grid_mask
+        for mask in survivors:
+            any_rejection |= mask
+            all_reject &= mask
+        disagreement = any_rejection ^ all_reject
+        if not any(disagreement & (1 << point) for point in remaining):
             return None
-        _, point, anchor = min(options)
-        return Check(self.revision, anchor, point, self._epoch)
+        frontier = deque()
+        for anchor in sorted(seen):
+            for point in self._near[anchor]:
+                if point in remaining:
+                    remaining.remove(point)
+                    frontier.append((point, anchor, point))
+        while frontier:
+            point, anchor, first = frontier.popleft()
+            if disagreement & (1 << point):
+                return Check(self.revision, anchor, first, self._epoch, discriminating=False)
+            for neighbor in self._near[point]:
+                if neighbor in remaining:
+                    remaining.remove(neighbor)
+                    frontier.append((neighbor, anchor, first))
+        return None
 
     def record(self, identity, check, rejected):
         if self.plan() != check or check is None:
             raise ValueError("Intervention no longer matches the evidence and experiment grid.")
-        self.observe(identity, Evidence(check.point, rejected, "intervention"))
+        kind = "intervention" if check.discriminating else "observation"
+        self.observe(identity, Evidence(check.point, rejected, kind))
 
     def forecast(self, point):
         if type(point) is not int or not 0 <= point < len(self._rows):

@@ -19,7 +19,7 @@ from .schema_relation import select_relation_instruments, supported_relation
 
 class SchemaRTM(nn.Module):
     def __init__(self, reader, schema_digest, points, *, compound=False, scope=None, instrumentation=None,
-                 temporal_probes=None, bounded_forecast=False, relation_projection=None, hypothesis_prior=None,
+                 temporal_probes=None, bounded_forecast=False, allow_probe_paths=False, relation_projection=None, hypothesis_prior=None,
                  request_identities=None, bind_policy_version=False, require_versioned_measurements=False,
                  require_execution_receipts=False):
         super().__init__()
@@ -39,12 +39,15 @@ class SchemaRTM(nn.Module):
                 self._instrument_fields[name] = field
         if type(bounded_forecast) is not bool:
             raise ValueError("Expected a Boolean bounded forecast setting.")
+        if type(allow_probe_paths) is not bool:
+            raise ValueError("Expected a Boolean probe path setting.")
         if type(bind_policy_version) is not bool:
             raise ValueError("Expected a Boolean policy version binding setting.")
         if type(require_versioned_measurements) is not bool or (require_versioned_measurements
                 and (not bind_policy_version or instrumentation is None)):
             raise ValueError("Versioned measurements require a policy-bound scope with registered instruments.")
         self.bounded_forecast = bounded_forecast
+        self.allow_probe_paths = allow_probe_paths
         self.bind_policy_version = bind_policy_version
         self.require_versioned_measurements = require_versioned_measurements
         self._catalog_digest = (sha256(json.dumps(self.instrumentation, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
@@ -90,7 +93,8 @@ class SchemaRTM(nn.Module):
         self._point_indices = self._indices(self._measurements)
         self.grid_digest = sha256(json.dumps(self._point_keys,
                                              separators=(",", ":")).encode()).hexdigest()
-        self._discovery = Discovery(self._points, compound=self.compound, bounded_forecast=self.bounded_forecast)
+        self._discovery = Discovery(self._points, compound=self.compound, bounded_forecast=self.bounded_forecast,
+                                    allow_probe_paths=self.allow_probe_paths)
         self._lock = RLock()
         self._decoder_scores = None
         self._hypothesis_view = None
@@ -120,7 +124,8 @@ class SchemaRTM(nn.Module):
                 for i, point in enumerate(self._points)]
         rules = () if self.relation_projection is None else self.relation_projection.guarded_rules(grid, fields.values())
         restored = Discovery(grid, compound=self.compound, read_only=fields.values(),
-                             bounded_forecast=self.bounded_forecast, guarded_rules=rules)
+                             bounded_forecast=self.bounded_forecast, guarded_rules=rules,
+                             allow_probe_paths=self.allow_probe_paths)
         seen = set()
         for identity, record in evidence:
             if identity in seen:
@@ -231,6 +236,8 @@ class SchemaRTM(nn.Module):
                 state["temporal_probe_points"] = list(self.temporal_probes)
             if self.bounded_forecast:
                 state["bounded_forecast"] = True
+            if self.allow_probe_paths:
+                state["allow_probe_paths"] = True
             if self.bind_policy_version:
                 state["bind_policy_version"] = True
             if self.require_versioned_measurements:
@@ -248,6 +255,7 @@ class SchemaRTM(nn.Module):
         fields = ("schema", "scope", "schema_sha256", "grid_sha256", "weights_sha256", "compound")
         if (any(snapshot[key] != binding[key] for key in fields)
                 or snapshot.get("bounded_forecast", False) is not self.bounded_forecast
+                or snapshot.get("allow_probe_paths", False) is not self.allow_probe_paths
                 or snapshot.get("bind_policy_version", False) is not self.bind_policy_version
                 or snapshot.get("require_versioned_measurements", False) is not self.require_versioned_measurements
                 or snapshot.get("execution_grid_sha256") != self._execution_binding
@@ -268,7 +276,8 @@ class SchemaRTM(nn.Module):
     def replay(self, snapshot):
         memory = SchemaRTM(self.reader, self.schema_digest, self._points, compound=self.compound, scope=self.scope,
                            instrumentation=self.instrumentation, temporal_probes=self.temporal_probes,
-                           bounded_forecast=self.bounded_forecast, relation_projection=self.relation_projection,
+                           bounded_forecast=self.bounded_forecast, allow_probe_paths=self.allow_probe_paths,
+                           relation_projection=self.relation_projection,
                            hypothesis_prior=self.hypothesis_prior, request_identities=self._request_identities,
                            bind_policy_version=self.bind_policy_version,
                            require_versioned_measurements=self.require_versioned_measurements,

@@ -11,6 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from rtm_model.discovery import Discovery, Evidence
+from rtm_model.qwen import PersistentRTM
 from rtm_schema_release import API, append, event, serve
 from rtm_schema_transports import http_endpoint, http_payload, mcp_endpoint, mcp_payload
 from rtm_unlogged_conditions import brier
@@ -83,19 +84,25 @@ def study(name, schema, execute, payloads, actions, seeds, read, write, candidat
         assert write.request("POST", f"{API}/{name}/events", entry) == (200, {"replayed": True, "revision": revision})
         track.append(entry)
         if step == 0:
+            assert plan["discriminating"] is False
             assert probabilities(read, name, schema, queries) == before
+        else:
+            assert "discriminating" not in plan
     assert len(track) == (BUDGET if candidate else 0), track
     forecast = probabilities(read, name, schema, queries)
     labels = [execute(payload) for payload in queries]
 
     if candidate:
         anchor = track[-1]
+        repeated = execute(arguments[anchor["point"]])
+        assert repeated == anchor["rejected"]
+        revision = append(write, name, event(schema, "independent-recheck", revision, "observe",
+                                           point=anchor["point"], rejected=repeated))["revision"]
+        assert probabilities(read, name, schema, queries) == forecast
         opposite = event(schema, "wrong-edit", revision, "correct", target=anchor["event_id"], rejected=1-anchor["rejected"])
         revision = append(write, name, opposite)["revision"]
         corrected = probabilities(read, name, schema, queries)
-        assert corrected != forecast and sum(a is not None and b is None for a, b in zip(forecast, corrected, strict=True))
-        repeated = execute(arguments[anchor["point"]])
-        assert repeated == anchor["rejected"]
+        assert corrected == [None] * len(queries) and corrected != forecast
         revision = append(write, name, event(schema, "verified-edit", revision, "correct",
                                            target=anchor["event_id"], rejected=repeated))["revision"]
         assert probabilities(read, name, schema, queries) == forecast
@@ -128,7 +135,6 @@ def run(checkpoint, weights, commit, candidate):
         (root / "executor").write_text(executor)
         common = ("--checkpoint", checkpoint, "--memory-weights", weights, "--schema-manifest", manifest)
         database = root / "ledger.sqlite3"
-        from rtm_model.qwen import PersistentRTM
         decoder = PersistentRTM.load(checkpoint, weights, scope="probe-path-score", warmup=False).decode_schema_outcomes()
         with serve(root, common, database, viewer, executor, startup_timeout=180) as (process, read, write):
             for name, (schema, execute, prepare, actions, seeds) in scopes.items():
