@@ -131,8 +131,8 @@ def read(model):
     return result
 
 
-def development(predictors, last_shift, label):
-    rng = Random(f"{NAMESPACE}/{label}")
+def development(predictors, last_shift, namespace, label):
+    rng = Random(f"{namespace}/{label}")
     rows = []
     for site in range(SAMPLES):
         old = rng.randrange(2)
@@ -159,14 +159,20 @@ def development(predictors, last_shift, label):
             "qwenGainOverCount": mean(comparison), "pairedInterval": confidence_interval(comparison)}
 
 
-def run(checkpoint, folder, device):
+def run(checkpoint, folder, device, *, robust=False):
     torch.set_num_threads(4)
     folder.mkdir(parents=True, exist_ok=True)
     constant, silent = tuple(population(Fraction(0))), tuple(population(Fraction(1, 2)))
     assert sum(r[-1] for r in constant) == sum(r[-1] for r in silent) == 1
-    predictors = {name: exact(constant, key) for name, key in (
+    if robust:
+        fraction = Fraction(3, 4)
+        training_population = tuple((*row[:-1], row[-1] * fraction) for row in constant)
+        training_population += tuple((*row[:-1], row[-1] * (1 - fraction)) for row in silent)
+    else:
+        training_population = constant
+    predictors = {name: exact(training_population, key) for name, key in (
         ("noHistory", present), ("count", count), ("chronological", chronological))}
-    ground, frequency = weights(constant)
+    ground, frequency = weights(training_population)
     log = {}
     for name, architecture in (("relational", RelationMemory), ("individual", IndependentWriter)):
         model, log[name] = fit(folder, name, architecture, ground, frequency, device=device)
@@ -177,11 +183,14 @@ def run(checkpoint, folder, device):
         query = torch.tensor([QUERY] * len(PATTERNS), device=reader.centers.device)
         values = torch.tensor([predictors["relational"][key] for key in PATTERNS], device=query.device)
         predictors["qwen"] = dict(zip(PATTERNS, reader.read_qwen(query, values).tolist(), strict=True))
-    result = {"run": 539, "developmentOnly": True, "training": log,
+    namespace, run_number = ("rtm/540/mixed-regime-development", 540) if robust else (NAMESPACE, 539)
+    result = {"run": run_number, "developmentOnly": True, "training": log,
               "expectedBrier": {"steadyRecent": {k: risk(constant, table) for k, table in predictors.items()},
                                 "silentChange": {k: risk(silent, table) for k, table in predictors.items()}},
-              "nativeDevelopment": {"steadyRecent": development(predictors, Fraction(0), "steady-recent"),
-                                    "silentChange": development(predictors, Fraction(1, 2), "silent-change")}}
+              "nativeDevelopment": {"steadyRecent": development(predictors, Fraction(0), namespace, "steady-recent"),
+                                    "silentChange": development(predictors, Fraction(1, 2), namespace, "silent-change")}}
+    if robust:
+        result["trainingMixture"] = {"steadyRecent": float(fraction), "silentChange": float(1 - fraction)}
     return result
 
 
@@ -190,5 +199,6 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--weights", required=True, type=Path)
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--robust", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(run(args.checkpoint, args.weights, args.device), indent=2, sort_keys=True))
+    print(json.dumps(run(args.checkpoint, args.weights, args.device, robust=args.robust), indent=2, sort_keys=True))
