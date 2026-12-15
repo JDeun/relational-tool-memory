@@ -189,11 +189,9 @@ def run(checkpoint, weights, release):
             main, unrelated = arms["http"], arms["mcp"]
             expected = qualified["http"][0]
             other = qualified["mcp"][0]
-            interventions = {record["event_id"]: record["point"] for record in main.probes}
-            for identity in interventions:
-                main.record(f"retract-{identity[:12]}", "retract", target=identity)
-            main.touched.difference_update(interventions.values())
-            main.probes.clear()
+            instrument = main.channels[0]
+            reading = main.measured.pop(instrument)
+            main.record("withdraw-supplier-instrument", "unmeasure", instrument=instrument)
             withdrawn = read_all(main, expected)
             assert all(reply["status"] == "abstained" for reply in withdrawn.values())
             assert read_all(unrelated, other) == other
@@ -202,8 +200,8 @@ def run(checkpoint, weights, release):
             for arm in arms.values():
                 arm.reads, arm.writes = read, write
             assert read_all(main, expected) == withdrawn and read_all(unrelated, other) == other
-            main.run_plan()
-            assert main.probes
+            main.acquire()
+            assert main.measured[instrument] == reading
             target = main.probes[-1]
             outcome = main.execute_point(target["point"])
             receipt = main.receipts[target["point"]]
