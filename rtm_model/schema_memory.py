@@ -37,7 +37,7 @@ class SchemaRTM(nn.Module):
                  require_execution_receipts=False, require_correction_receipts=False, failure_codes=None, track_failure_transitions=False,
                  learned_memory_comparison=False, axis_memory=None, joint_hypothesis_readout=False, adaptive_joint_probes=False,
                  require_complete_joint_grid=False, three_role_joint_readout=False, discover_request_condition=False,
-                 _discovery_geometry=None):
+                 condition_requests=None, _discovery_geometry=None):
         super().__init__()
         self.reader = reader
         self.scope = reader.scope if scope is None else scope
@@ -127,9 +127,11 @@ class SchemaRTM(nn.Module):
         if type(three_role_joint_readout) is not bool or (three_role_joint_readout and not require_complete_joint_grid):
             raise ValueError("Three-role joint readout requires complete verification of the approved instrument grid.")
         self.three_role_joint_readout = three_role_joint_readout
-        if type(discover_request_condition) is not bool or (discover_request_condition and not three_role_joint_readout):
-            raise ValueError("Request condition discovery requires three-role joint readout.")
+        if type(discover_request_condition) is not bool or (discover_request_condition and not (
+                three_role_joint_readout and condition_requests is not None and len(condition_requests) == self.point_count)):
+            raise ValueError("Request condition discovery requires three-role joint readout and registered raw requests.")
         self.discover_request_condition = discover_request_condition
+        self._condition_requests = tuple(condition_requests or ())
         if failure_codes is not None and (not require_execution_receipts or not isinstance(failure_codes, (list, tuple))
                 or not 1 <= len(failure_codes) <= 32 or not all(map(valid_failure_code, failure_codes))
                 or len(set(failure_codes)) != len(failure_codes)):
@@ -501,6 +503,7 @@ class SchemaRTM(nn.Module):
                            require_complete_joint_grid=self.require_complete_joint_grid,
                            three_role_joint_readout=self.three_role_joint_readout,
                            discover_request_condition=self.discover_request_condition,
+                           condition_requests=self._condition_requests,
                            _discovery_geometry=self._discovery_geometry)
         memory.restore(snapshot)
         memory._decode_hypothesis = self._decode_hypothesis
@@ -635,7 +638,7 @@ class SchemaRTM(nn.Module):
     def _condition_grid(self):
         if self._request_grid is None and self._measurements.keys() == self._instrument_fields.keys():
             self._request_grid = RequestConditionGrid(self._points, self.relation_projection.input_state,
-                                                      self._measurements, self._discovery.evidence)
+                                                      self._measurements, self._discovery.evidence, self._condition_requests)
         return self._request_grid
 
     def _joint_table_forecast(self, index, measured, selected, belief, roles):

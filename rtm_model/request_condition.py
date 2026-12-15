@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from itertools import combinations
 
+from rtm_service.versioned_execution import request_identity
+
 from .discovery import compare
 from .joint_probes import contrasts
 
@@ -63,9 +65,16 @@ def distinguishing_point(state, profiles, observed):
     return None
 
 
+def mask_field(payload, path):
+    if not path:
+        return None
+    return {key: mask_field(value, path[1:]) if key == path[0] else value for key, value in payload.items()}
+
+
 class RequestConditionGrid:
-    def __init__(self, points, input_state, columns, evidence):
+    def __init__(self, points, input_state, columns, evidence, requests):
         self.points = points
+        self.requests = requests
         self.names = tuple(sorted(columns))
         self.profiles = {}
         self.events = {}
@@ -140,8 +149,11 @@ class RequestConditionGrid:
 
         role_bits = [contrasts(255, mask, 255, width=3) for mask in masks]
         linked = {(side, 1 << bit): [] for side, bits in enumerate(role_bits) for bit, relevant in enumerate(bits) if relevant}
+        guards = {}
         if candidate.field is not None:
             linked[(2, 0)] = []
+            guards = {point: request_identity(mask_field(self.requests[point]["payload"], candidate.field[2:]),
+                                               self.requests[point]["context"]) for point in self.profiles}
         if not linked:
             groups = set().union(*origins.values())
             if interventions and len(groups) >= 2:
@@ -158,10 +170,8 @@ class RequestConditionGrid:
             left_row, right_row = self.points[left], self.points[right]
             if a == b and left_row == right_row and (a, first ^ second) in linked:
                 linked[(a, first ^ second)].append((left, right))
-            elif a != b and first == second and left_row.keys() == right_row.keys():
-                changed = {field for field in left_row if left_row[field] != right_row[field]}
-                if changed == {candidate.field}:
-                    linked[(2, 0)].append((left, right))
+            elif a != b and first == second and guards[left] == guards[right]:
+                linked[(2, 0)].append((left, right))
 
         if not all(linked.values()):
             return None, None

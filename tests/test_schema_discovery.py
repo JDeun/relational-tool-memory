@@ -337,6 +337,7 @@ QUANTITY = ("value", "request", "quantity")
 class ConditionEvidence(unittest.TestCase):
     def setUp(self):
         self.points = [{ACTIVE: 1, QUANTITY: level} for level in range(4) for _ in range(8)]
+        self.requests = [{"payload": {"quantity": point[QUANTITY], "active": 1}, "context": {}} for point in self.points]
         self.columns = {name: [point >> bit & 1 for point in range(len(self.points))]
                         for bit, name in enumerate(("c", "b", "a"))}
         self.events = [(str(point), Evidence(point, ((188 if point < 16 else 60) >> (point % 8)) & 1, "intervention"))
@@ -347,7 +348,7 @@ class ConditionEvidence(unittest.TestCase):
         return {identity: f"provider-{identity}" for identity in identities}
 
     def test_threshold_needs_independent_guard_and_role_evidence(self):
-        grid = RequestConditionGrid(self.points, ACTIVE, self.columns, self.events)
+        grid = RequestConditionGrid(self.points, ACTIVE, self.columns, self.events, self.requests)
         candidate, masks, roles = grid.qualify(self.independent)[0]
         self.assertEqual((candidate.field, candidate.threshold, masks), (QUANTITY, 2, (60, 188)))
         self.assertEqual(roles, (("a", "b"), ("a", "b", "c")))
@@ -364,18 +365,25 @@ class ConditionEvidence(unittest.TestCase):
     def test_withdrawal_makes_boundary_ambiguous_again(self):
         missing = 16 + 7
         remaining = [(identity, event) for identity, event in self.events if event.point != missing]
-        grid = RequestConditionGrid(self.points, ACTIVE, self.columns, remaining)
+        grid = RequestConditionGrid(self.points, ACTIVE, self.columns, remaining, self.requests)
         self.assertIsNone(grid.qualify(self.independent)[0])
         plan = grid.next_query(Discovery(self.points), self.independent)
         self.assertEqual(plan.point, missing)
-        repaired = RequestConditionGrid(self.points, ACTIVE, self.columns, remaining + [self.events[missing]])
+        repaired = RequestConditionGrid(self.points, ACTIVE, self.columns, remaining + [self.events[missing]], self.requests)
         self.assertEqual(repaired.qualify(self.independent)[0][0].threshold, 2)
 
     def test_uniform_evidence_does_not_invent_a_threshold(self):
         uniform = [(str(point), Evidence(point, (188 >> (point % 8)) & 1, "intervention"))
                    for point in range(len(self.points))]
-        grid = RequestConditionGrid(self.points, ACTIVE, self.columns, uniform)
+        grid = RequestConditionGrid(self.points, ACTIVE, self.columns, uniform, self.requests)
         candidate, masks, _ = grid.qualify(self.independent)[0]
         self.assertIsNone(candidate.field)
         self.assertEqual(masks, (188,))
         self.assertIsNone(grid.next_query(Discovery(self.points), self.independent))
+
+    def test_raw_confounder_cannot_support_a_threshold(self):
+        requests = [{**request, "context": {"hidden": "first" if point < 16 else "other"}}
+                    for point, request in enumerate(self.requests)]
+        grid = RequestConditionGrid(self.points, ACTIVE, self.columns, self.events, requests)
+        self.assertIsNotNone(grid.complete_tables())
+        self.assertEqual(grid.qualify(self.independent), (None, None))

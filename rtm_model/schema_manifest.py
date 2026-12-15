@@ -245,6 +245,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4, axis_memory_w
             "require_complete_joint_grid": entry.get("require_complete_joint_grid", False),
             "three_role_joint_readout": entry.get("three_role_joint_readout", False),
             "discover_request_condition": entry.get("discover_request_condition", False),
+            "condition_requests": entry["points"] if entry.get("discover_request_condition") is True else None,
             "learned_memory_comparison": entry.get("learned_memory_comparison", False),
             "axis_memory": axis_memory if use_axis_memory else None}
     joint_hypotheses = any(binding["joint_hypothesis_readout"] for *_, binding in prepared.values())
