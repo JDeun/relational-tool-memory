@@ -177,6 +177,21 @@ def likelihood(action):
     return one_hot(signature, 8).T[:, None, :]
 
 
+def audit_partition():
+    """Check that the full diagnostic refines the ordinary terminal outcome."""
+    for cell in CELLS:
+        instrument = likelihood(("full", cell, JOINT))
+        ordinary = likelihood(("native", cell, JOINT))
+        terminal = torch.zeros_like(ordinary)
+        assert (instrument.sum(dim=0) == 1).all()
+        for signature, branch in enumerate(instrument):
+            first = 1 + (signature >> 2)
+            result = next((stage for stage in (first, 3 - first) if signature & stage), 0)
+            terminal[result] += branch
+        assert torch.equal(terminal, ordinary)
+    return len(POLICIES) * len(CELLS)
+
+
 def observed_records(row, action, result, group):
     mode, cell, faults = action
     target = row["target"]
@@ -364,7 +379,27 @@ def audit(artifact, model):
             assert replay(world, point, f"held-{i}", packet) == label == policy_outcome(policies[tool], cell, faults)
     assert counts == artifact["physicalCalls"] and summary(rows) == artifact["summary"]
     assert artifact["heldRequests"] == sum(len(row["labels"]) for row in rows)
-    return {"worlds": len(rows), "heldRequests": artifact["heldRequests"], "physicalCalls": counts}
+    return {"worlds": len(rows), "heldRequests": artifact["heldRequests"], "physicalCalls": counts,
+            "verifiedStagePartitions": audit_partition()}
+
+
+def compare(mac, gb10):
+    for field in ("releaseCommit", "training", "planSeal", "physicalCalls"):
+        assert mac[field] == gb10[field]
+    difference = 0
+    direct = []
+    for left, right in zip(mac["rows"], gb10["rows"], strict=True):
+        probabilities = [row["forecasts"]["learnedCandidate"] for row in (left, right)]
+        for first, second in zip(*probabilities, strict=True):
+            difference = max(difference, *(abs(a - b) for a, b in zip(first, second, strict=True)))
+        evidence = [{**row, "forecasts": {key: value for key, value in row["forecasts"].items() if key != "learnedCandidate"}}
+                    for row in (left, right)]
+        assert evidence[0] == evidence[1]
+        withheld = {"labels", "heldRecords", "family", "validator", "transport"}
+        direct.append({key: value for key, value in evidence[0].items() if key not in withheld})
+    assert difference <= 2e-6
+    return {"directForecastSeal": seal(direct), "worlds": len(direct), "maxLearnedProbabilityDifference": difference,
+            "fullForecastSealsMatch": mac["forecastSeal"] == gb10["forecastSeal"], "verifiedStagePartitions": audit_partition()}
 
 
 if __name__ == "__main__":
@@ -376,10 +411,14 @@ if __name__ == "__main__":
         operation = parser.add_mutually_exclusive_group(required=True)
         operation.add_argument("--release-commit")
         operation.add_argument("--audit", type=Path)
+        operation.add_argument("--compare", type=Path, nargs=2, metavar=("MAC", "GB10"))
         parser.add_argument("--weights", type=Path, default=Path(__file__).resolve().parents[1] / "models")
         args = parser.parse_args()
         torch.set_num_threads(1)
-        memories, training = restore(args.weights)
-        model = memories["typed"]
-        result = audit(json.loads(args.audit.read_text()), model) if args.audit else run(args.release_commit, training, model)
+        if args.compare:
+            result = compare(*(json.loads(path.read_text()) for path in args.compare))
+        else:
+            memories, training = restore(args.weights)
+            model = memories["typed"]
+            result = audit(json.loads(args.audit.read_text()), model) if args.audit else run(args.release_commit, training, model)
         print(json.dumps(result, separators=(",", ":"), sort_keys=True))
