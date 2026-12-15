@@ -123,11 +123,19 @@ class Evidence:
     point: int
     rejected: int
     kind: str = "observation"
+    failure_code: str | None = None
 
     def __post_init__(self):
         if (type(self.point) is not int or self.point < 0 or type(self.rejected) is not int
-                or self.rejected not in (0, 1) or self.kind not in ("observation", "intervention")):
+                or self.rejected not in (0, 1) or self.kind not in ("observation", "intervention")
+                or (self.failure_code is not None and (self.rejected != 1 or not isinstance(self.failure_code, str)))):
             raise ValueError("Invalid execution evidence.")
+
+    def snapshot(self):
+        value = {"point": self.point, "rejected": self.rejected, "kind": self.kind}
+        if self.failure_code is not None:
+            value["failure_code"] = self.failure_code
+        return value
 
 
 class Discovery:
@@ -227,9 +235,9 @@ class Discovery:
             self._events[identity] = evidence
             self.revision += 1
 
-    def correct(self, identity, rejected):
+    def correct(self, identity, rejected, *, failure_code=None):
         event = self._events[identity]
-        new = Evidence(event.point, rejected, event.kind)
+        new = replace(event, rejected=rejected, failure_code=failure_code)
         if new != event:
             self._events[identity] = new
             self.revision += 1
@@ -312,11 +320,11 @@ class Discovery:
                     return Check(self.revision, anchor, point, self._epoch, discriminating=False, confirmation=instruments)
         return None
 
-    def record(self, identity, check, rejected):
+    def record(self, identity, check, rejected, *, failure_code=None):
         if self.plan() != check or check is None:
             raise ValueError("Intervention no longer matches the evidence and experiment grid.")
         kind = "intervention" if check.discriminating else "observation"
-        self.observe(identity, Evidence(check.point, rejected, kind))
+        self.observe(identity, Evidence(check.point, rejected, kind, failure_code))
 
     def forecast(self, point):
         if type(point) is not int or not 0 <= point < len(self._rows):

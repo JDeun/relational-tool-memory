@@ -331,6 +331,14 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         revision, committed = await run_in_threadpool(journal.append, name, event)
         return JSONResponse({"revision": revision, "replayed": not committed}, status_code=201 if committed else 200)
 
+    async def execution_outcome(request):
+        name, query = scope(request), await body(request)
+        shape(query, ("point", "policy_version"))
+        require(type(query["point"]) is int and query["point"] >= 0 and valid_version(query["policy_version"]),
+                "Expected an approved point and an opaque tool policy version.")
+        value = await run_in_threadpool(journal.execution_outcome, name, query["point"], query["policy_version"])
+        return JSONResponse(value)
+
     @asynccontextmanager
     async def ready(_app):
         if prewarm:
@@ -349,6 +357,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         routes.extend((Route(prefix + "/probe", probe), Route(prefix + "/instrument-plan", instrument_plan),
                        Route(prefix + "/temporal-plan", temporal_plan),
                        Route(prefix + "/hypothesis-forecast", hypothesis_forecast, methods=["POST"]),
+                       Route(prefix + "/execution-outcome", execution_outcome, methods=["POST"]),
                        Route(prefix + "/events", events, methods=["POST"])))
     if versioned_scopes:
         routes.append(Route(prefix + "/versioned-forecast", versioned_forecast, methods=["POST"]))

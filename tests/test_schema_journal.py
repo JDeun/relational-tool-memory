@@ -1630,6 +1630,40 @@ class DurableSchemas(TestCase):
         self.assertEqual(journal.append("one", entry), (2, False))
         self.assertEqual(journal.audit(), {"one": 2})
 
+    def test_failure_type_correction_is_scoped_to_a_fresh_execution_and_replays(self):
+        schema = self.schema
+        cases = {"one": (schema, SchemaRTM(FakeReader(), schema.digest, self.grid, scope="one",
+                 bind_policy_version=True, require_execution_receipts=True, failure_codes=["syntax", "limit"],
+                 request_identities=[request_identity(point, {}) for point in range(len(self.grid))]))}
+        journal = SchemaJournal(Ledger(self.path), cases)
+        journal.append("one", self.event("epoch", 0, "policy_epoch", policy_version="first"))
+        execution = "a" * 64
+        receipt = {"scope": "one", "attempt": execution, "status": "completed", "outcome": 1, "failure_code": "syntax",
+                   "policy_version": "first", "request_sha256": request_identity(0, {})}
+        observed = self.event(execution, 1, point=0, rejected=1, policy_version="first", receipt=receipt)
+        journal.append("one", observed)
+        self.assertEqual(journal.execution_outcome("one", 0, "first"),
+                         {"status": "observed", "revision": 2, "outcome": 1, "failure_code": "syntax"})
+        corrected = "b" * 64
+        correction = self.event(corrected, 2, "correct", target=execution, rejected=1, policy_version="first")
+        moved = {**receipt, "attempt": corrected, "request_sha256": request_identity(1, {})}
+        for supplied, code in (({}, "execution_receipt_required"), ({"receipt": receipt}, "execution_receipt_conflict"),
+                               ({"receipt": moved}, "execution_receipt_conflict"),
+                               ({"receipt": {**receipt, "attempt": corrected, "failure_code": "other"}},
+                                "execution_failure_code_conflict")):
+            with self.assertRaises(ServiceError) as raised:
+                journal.append("one", {**correction, **supplied})
+            self.assertEqual(raised.exception.code, code)
+        correction["receipt"] = {**receipt, "attempt": corrected, "failure_code": "limit"}
+        self.assertEqual(journal.append("one", correction), (3, True))
+        reopened = SchemaJournal(Ledger(self.path), cases, create=False)
+        self.assertEqual(reopened.append("one", correction), (3, False))
+        self.assertEqual(reopened.execution_outcome("one", 0, "first"),
+                         {"status": "observed", "revision": 3, "outcome": 1, "failure_code": "limit"})
+        reopened.append("one", self.event("retraction", 3, "retract", target=execution, policy_version="first"))
+        self.assertEqual(reopened.execution_outcome("one", 0, "first"), {"status": "abstained", "revision": 4})
+        self.assertEqual(reopened.audit(), {"one": 4})
+
     def test_cross_instance_reads_observe_commits_and_replay_after_restart(self):
         left, right = self.journal(), self.journal()
         first = self.event("observed", 0, point=0, rejected=0)

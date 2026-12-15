@@ -44,20 +44,20 @@ class TemporalWorkflow:
                 return step
         return None
 
-    def observe(self, identity, point, rejected):
+    def observe(self, identity, point, rejected, *, failure_code=None):
         phase = self.state["phase"]
         if phase == "active":
             if not self.active():
                 raise ServiceError(409, "temporal_proof_changed", "Correct the invalidated evidence or reset this epoch.")
             agreed = self.memory.agreed_outcome(point)
             if agreed is None or agreed == rejected:
-                self.memory.observe(identity, point, rejected)
+                self.memory.observe(identity, point, rejected, failure_code=failure_code)
                 return
             self.state.update(phase="seeking", records=[], witnesses=[], activity=[], late=[])
         elif phase not in ("seeking", "cooling"):
             raise ServiceError(409, "temporal_step_required", "Resolve the current temporal step before adding activity.")
 
-        self._add(identity, point, rejected)
+        self._add(identity, point, rejected, failure_code=failure_code)
         if self.state["phase"] == "unresolved":
             return
         witnesses = {witness[0] for witness in self.state["witnesses"]}
@@ -70,7 +70,7 @@ class TemporalWorkflow:
         elif point not in witnesses and self.memory.agreed_outcome(point) == 1 - rejected:
             self.state["phase"] = "early"
 
-    def result(self, identity, plan, rejected):
+    def result(self, identity, plan, rejected, *, failure_code=None):
         phase = self.state["phase"]
         point = plan["point"]
         if phase == "early":
@@ -82,19 +82,19 @@ class TemporalWorkflow:
                     self._active()
                     return
             else:
-                self._add(identity, point, rejected, "intervention")
+                self._add(identity, point, rejected, "intervention", failure_code=failure_code)
                 self.state["witnesses"].append([point, rejected, observed[0], identity])
             if self.state["phase"] != "unresolved":
                 self.state["phase"] = "cooling" if len(self.state["witnesses"]) == 2 else "seeking"
         elif phase == "late":
-            self._add(identity, point, rejected, "intervention")
+            self._add(identity, point, rejected, "intervention", failure_code=failure_code)
             if self.state["phase"] == "unresolved":
                 return
             self.state["late"].append([identity, rejected])
             if len(self.state["late"]) == 2:
                 self._confirm()
         else:
-            self._add(identity, point, rejected, "intervention")
+            self._add(identity, point, rejected, "intervention", failure_code=failure_code)
             if self.state["phase"] != "unresolved":
                 self.state["refinements"] += 1
                 self._refine_or_activate()
@@ -149,12 +149,12 @@ class TemporalWorkflow:
         self.state.clear()
         self.state.update(state)
 
-    def _add(self, identity, point, result, kind="observation"):
+    def _add(self, identity, point, result, kind="observation", *, failure_code=None):
         if len(self.state["records"]) == MAX_INVESTIGATION_RECORDS:
             self.state["phase"] = "unresolved"
             return
-        row = Evidence(point, result, kind)
-        self.state["records"].append([identity, {"point": row.point, "rejected": row.rejected, "kind": row.kind}])
+        row = Evidence(point, result, kind, failure_code)
+        self.state["records"].append([identity, row.snapshot()])
 
     def reset(self):
         if self.active():
@@ -162,18 +162,18 @@ class TemporalWorkflow:
         self.memory.restore(self.memory.fresh_projection([]).snapshot())
         self._active(advance=True, proof=[])
 
-    def amend(self, identity, rejected=None):
+    def amend(self, identity, rejected=None, *, failure_code=None):
         if self.state["phase"] != "active":
             for i, (candidate, row) in enumerate(self.state["records"]):
                 if identity == candidate:
                     if rejected is None:
                         del self.state["records"][i]
                     else:
-                        row["rejected"] = rejected
+                        self.state["records"][i][1] = Evidence(row["point"], rejected, row["kind"], failure_code).snapshot()
                     self.state["phase"] = "unresolved"
                     return
             self.state["phase"] = "unresolved"
         if rejected is None:
             self.memory.retract(identity)
         else:
-            self.memory.correct(identity, rejected)
+            self.memory.correct(identity, rejected, failure_code=failure_code)

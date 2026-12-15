@@ -72,7 +72,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
                                          "allow_probe_paths", "confirm_instrument_roles",
                                          "decimal_measurements", "presence_paths", "optional_integer_paths", "text_length_paths",
                                          "relation_projection", "hypothesis_prior", "bind_policy_version",
-                                         "require_versioned_measurements", "require_execution_receipts")
+                                         "require_versioned_measurements", "require_execution_receipts", "failure_codes")
                          if key in entry)
         shape(entry, (*fields, *optional))
         name = identifier(entry["name"])
@@ -92,6 +92,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         execution_receipts = entry.get("require_execution_receipts", False)
         require(type(execution_receipts) is bool and (not execution_receipts or bind_version),
                 "Execution receipts require a policy-bound scope.")
+        failure_codes = entry.get("failure_codes")
+        require("failure_codes" not in entry or isinstance(failure_codes, list), "Expected a list of approved failure codes.")
         decimal_groups = entry.get("decimal_measurements")
         require("decimal_measurements" not in entry or isinstance(decimal_groups, list),
                 "Expected declared decimal measurement groups.")
@@ -131,7 +133,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded, projection, prior, identities, {
             "bind_policy_version": bind_version, "require_versioned_measurements": versioned_measurements,
             "require_execution_receipts": execution_receipts, "allow_probe_paths": probe_paths,
-            "confirm_instrument_roles": entry.get("confirm_instrument_roles", False)}
+            "confirm_instrument_roles": entry.get("confirm_instrument_roles", False), "failure_codes": failure_codes}
     reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False)
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,
                                    instrumentation=instruments, temporal_probes=temporal, bounded_forecast=bounded,

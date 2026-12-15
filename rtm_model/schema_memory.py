@@ -2,7 +2,6 @@
 
 import json
 from copy import deepcopy
-from dataclasses import asdict
 from functools import lru_cache
 from hashlib import sha256
 from threading import RLock
@@ -10,7 +9,7 @@ from threading import RLock
 import torch
 from torch import nn
 
-from rtm_service.versioned_execution import valid_attempt, valid_stage_projection
+from rtm_service.versioned_execution import valid_attempt, valid_failure_code, valid_stage_projection
 
 from .discovery import Discovery, Evidence
 from .hypothesis_slots import HypothesisSlots
@@ -27,7 +26,7 @@ class SchemaRTM(nn.Module):
                  temporal_probes=None, bounded_forecast=False, allow_probe_paths=False, relation_projection=None, hypothesis_prior=None,
                  request_identities=None, bind_policy_version=False, require_versioned_measurements=False,
                  confirm_instrument_roles=False,
-                 require_execution_receipts=False, _discovery_geometry=None):
+                 require_execution_receipts=False, failure_codes=None, _discovery_geometry=None):
         super().__init__()
         self.reader = reader
         self.scope = reader.scope if scope is None else scope
@@ -85,6 +84,11 @@ class SchemaRTM(nn.Module):
             payload = ["rtm/execution-grid/1", self._request_identities]
             self._execution_binding = sha256(json.dumps(payload, separators=(",", ":")).encode()).hexdigest()
         self.require_execution_receipts = require_execution_receipts
+        if failure_codes is not None and (not require_execution_receipts or not isinstance(failure_codes, (list, tuple))
+                or not 1 <= len(failure_codes) <= 32 or not all(map(valid_failure_code, failure_codes))
+                or len(set(failure_codes)) != len(failure_codes)):
+            raise ValueError("Failure codes require an execution-receipt scope and 1 to 32 distinct codes.")
+        self.failure_codes = None if failure_codes is None else tuple(sorted(failure_codes))
         self._hypothesis_binding = None
         if relation_projection is not None and self.hypothesis_slots is None:
             raise ValueError("A relation projection requires a hypothesis prior.")
@@ -119,11 +123,36 @@ class SchemaRTM(nn.Module):
         self._decode_hypothesis = lru_cache(maxsize=256)(
             lambda descriptor, probability: reader.decode_hypothesis_forecast(descriptor, probability))
         self.register_buffer("agreements", torch.full((len(self._points),), -1, dtype=torch.int8), persistent=False)
+        if self.failure_codes is not None:
+            self._execution_codes = {code: index for index, code in enumerate((None, *self.failure_codes))}
+            self.register_buffer("execution_outcomes", torch.full((self.point_count,), -1, dtype=torch.int8), persistent=False)
 
     def _publish(self):
         self._hypothesis_view = None
         self.agreements.copy_(self.agreements.new_tensor([value if value is not None else -1
                                                           for value in self._discovery.agreements()]))
+        if self.failure_codes is not None:
+            observed = [-1] * self.point_count
+            for _, row in self._discovery.evidence:
+                index = self._execution_codes[row.failure_code]
+                previous = observed[row.point]
+                observed[row.point] = index if previous in (-1, index) else -2
+            self.execution_outcomes.copy_(self.execution_outcomes.new_tensor(observed))
+
+    def validate_failure_code(self, rejected, failure_code):
+        if failure_code is None and (not rejected or self.failure_codes is None):
+            return
+        if not rejected or self.failure_codes is None or failure_code not in self.failure_codes:
+            raise ValueError("The execution requires a failure code from the approved scope catalog.")
+
+    def execution_outcome(self, point):
+        with self._lock:
+            index = int(self.execution_outcomes[point])
+            if index < 0:
+                return None
+            if index == 0:
+                return {"outcome": 0}
+            return {"outcome": 1, "failure_code": self.failure_codes[index - 1]}
 
     @property
     def point_count(self):
@@ -153,6 +182,7 @@ class SchemaRTM(nn.Module):
             if identity in seen:
                 raise ValueError("Duplicate execution identity in a snapshot.")
             seen.add(identity)
+            self.validate_failure_code(record.rejected, record.failure_code)
             restored.observe(identity, record)
         if type(revision) is not int or revision < restored.revision:
             raise ValueError("Invalid snapshot revision.")
@@ -202,9 +232,10 @@ class SchemaRTM(nn.Module):
         self._point_indices = self._indices(channels)
         self._publish()
 
-    def observe(self, identity, point, rejected):
+    def observe(self, identity, point, rejected, *, failure_code=None):
         with self._lock:
-            self._discovery.observe(identity, Evidence(point, rejected))
+            self.validate_failure_code(rejected, failure_code)
+            self._discovery.observe(identity, Evidence(point, rejected, failure_code=failure_code))
             self._publish()
 
     def plan(self, allowed=None):
@@ -235,19 +266,21 @@ class SchemaRTM(nn.Module):
             state["measured"] = {} if measurements is None else measurements
         return self.replay(state)
 
-    def record(self, identity, check, rejected):
+    def record(self, identity, check, rejected, *, failure_code=None):
         with self._lock:
+            self.validate_failure_code(rejected, failure_code)
             if check is not None and check.confirmation:
                 if self.plan() != check:
                     raise ValueError("Role confirmation no longer matches the approved plan.")
-                self._discovery.observe(identity, Evidence(check.point, rejected, "intervention"))
+                self._discovery.observe(identity, Evidence(check.point, rejected, "intervention", failure_code))
             else:
-                self._discovery.record(identity, check, rejected)
+                self._discovery.record(identity, check, rejected, failure_code=failure_code)
             self._publish()
 
-    def correct(self, identity, rejected):
+    def correct(self, identity, rejected, *, failure_code=None):
         with self._lock:
-            self._discovery.correct(identity, rejected)
+            self.validate_failure_code(rejected, failure_code)
+            self._discovery.correct(identity, rejected, failure_code=failure_code)
             self._publish()
 
     def retract(self, identity):
@@ -269,7 +302,7 @@ class SchemaRTM(nn.Module):
                     "grid_sha256": self.grid_digest, "weights_sha256": self.reader.weights_digest,
                     "compound": self.compound,
                     "revision": self._discovery.revision,
-                    "evidence": [[key, asdict(record)] for key, record in self._discovery.evidence]}
+                    "evidence": [[key, record.snapshot()] for key, record in self._discovery.evidence]}
             if self.instrumentation is not None:
                 state.update(instrument_catalog_sha256=self._catalog_digest, measured=self._measurements.copy())
             if self.temporal_probes is not None:
@@ -286,6 +319,8 @@ class SchemaRTM(nn.Module):
                 state["require_versioned_measurements"] = True
             if self._execution_binding is not None:
                 state["execution_grid_sha256"] = self._execution_binding
+            if self.failure_codes is not None:
+                state["failure_codes"] = list(self.failure_codes)
             if self.relation_projection is not None:
                 state["relation_projection_sha256"] = self.relation_projection.digest
             if self._hypothesis_binding is not None:
@@ -302,6 +337,7 @@ class SchemaRTM(nn.Module):
                 or snapshot.get("bind_policy_version", False) is not self.bind_policy_version
                 or snapshot.get("require_versioned_measurements", False) is not self.require_versioned_measurements
                 or snapshot.get("execution_grid_sha256") != self._execution_binding
+                or snapshot.get("failure_codes") != binding.get("failure_codes")
                 or snapshot.get("temporal_probe_points") != binding.get("temporal_probe_points")
                 or snapshot.get("relation_projection_sha256") != binding.get("relation_projection_sha256")
                 or snapshot.get("hypothesis_prior_sha256") != self._hypothesis_binding
@@ -326,6 +362,7 @@ class SchemaRTM(nn.Module):
                            bind_policy_version=self.bind_policy_version,
                            require_versioned_measurements=self.require_versioned_measurements,
                            require_execution_receipts=self.require_execution_receipts,
+                           failure_codes=self.failure_codes,
                            _discovery_geometry=self._discovery_geometry)
         memory.restore(snapshot)
         memory._decode_hypothesis = self._decode_hypothesis
@@ -364,15 +401,15 @@ class SchemaRTM(nn.Module):
             for identity, record in batch:
                 if identity not in sources:
                     return None
-                distinct = witnesses.setdefault(record, {})
+                distinct = witnesses.setdefault((record.point, record.rejected, record.kind), {})
                 # Support checks distinguish a shared source from two independent sources.
                 if len(distinct) < 2:
                     distinct.setdefault(sources[identity], identity)
         records = []
-        for record, witnesses_by_source in witnesses.items():
-            point = self._points[record.point]
-            measured = {self._instrument_fields[name]: values[record.point] for name, values in self._measurements.items()}
-            records.extend((identity, point, measured, record.rejected, record.kind, source)
+        for (index, rejected, kind), witnesses_by_source in witnesses.items():
+            point = self._points[index]
+            measured = {self._instrument_fields[name]: values[index] for name, values in self._measurements.items()}
+            records.extend((identity, point, measured, rejected, kind, source)
                            for source, identity in witnesses_by_source.items())
         instruments = ()
         if self.relation_projection.automatic:
