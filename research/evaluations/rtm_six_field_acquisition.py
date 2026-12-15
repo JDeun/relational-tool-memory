@@ -26,6 +26,7 @@ import rtm_signed_route_transfer as signed
 RUN = 570
 NAMESPACE = "rtm/570/native-six-field"
 FIELD_NAMESPACE = "rtm/571/field-addressed-six-field"
+CONNECTED_NAMESPACE = "rtm/574/connected-six-field"
 SEED, UPDATES, TRAIN, PANEL = 57001, 800, 4096, 128
 INITIAL = tuple(range(4))
 PROBES = tuple(origin | (1 << index) for origin in INITIAL for index in range(2, FIELDS))
@@ -37,6 +38,7 @@ METHODS = ("relation", "individual", "direct", "fixed", "oracle")
 CROSS = {"directAtRelation": ("direct", "relation"), "relationAtDirect": ("relation", "direct")}
 FIELD_CROSS = {"relationAtField": ("relation", "field"), "fieldAtRelation": ("field", "relation"),
                "directAtField": ("direct", "field"), "fieldAtDirect": ("field", "direct")}
+CONNECTED_CROSS = {"directAtConnected": ("direct", "connected"), "connectedAtDirect": ("connected", "direct")}
 WEIGHTS = ((2, 4, 4, 3, 3), (1, 2, 2, 6, 5))
 FAMILIES = policies()
 FLAT = tuple(rule for family in FAMILIES for rule in family)
@@ -114,8 +116,7 @@ def take(call, episode, point, sequence, *, namespace=NAMESPACE):
     return {"point": point, "request": request, **output}
 
 
-def train(directory, device, release, *, fieldwise=False):
-    directory.mkdir(parents=True, exist_ok=True)
+def training_arrays():
     inputs, known, choices, target = [], [], [], []
     counts = Counter()
     for episode in range(TRAIN):
@@ -127,6 +128,12 @@ def train(directory, device, release, *, fieldwise=False):
         known.append([rule.outcome(point) for point in support])
         choices.append(list(probes))
         target.append([rule.outcome(point) for point in probes])
+    return inputs, known, choices, target, counts
+
+
+def train(directory, device, release, *, fieldwise=False):
+    directory.mkdir(parents=True, exist_ok=True)
+    inputs, known, choices, target, counts = training_arrays()
     x, q = POINTS[torch.tensor(inputs)].to(device), POINTS[torch.tensor(choices)].to(device)
     y, labels = (torch.tensor(value, dtype=torch.float32, device=device) for value in (known, target))
     report = {"run": 571 if fieldwise else RUN, "release": release, "seed": SEED, "updates": UPDATES, "examples": TRAIN,
@@ -248,14 +255,15 @@ def score(rows, methods, crossover):
         report[name] = {"policies": len(cohort), "brier": {arm: mean(values) for arm, values in losses.items()},
                         "relationOver": gains, "hiddenFields": sum(len(row["hiddenActiveFields"]) for row in cohort),
                         "witnessedHiddenFields": found}
-        if "field" in methods:
-            field_gains = {}
+        specialist = "field" if "field" in methods else "connected" if "connected" in methods else None
+        if specialist:
+            gains = {}
             for arm, values in losses.items():
-                if arm == "field":
+                if arm == specialist:
                     continue
-                delta = [p - q for p, q in zip(values, losses["field"], strict=True)]
-                field_gains[arm] = {"gain": mean(delta), "interval": grouped.confidence_interval(delta)}
-            report[name]["fieldOver"] = field_gains
+                delta = [p - q for p, q in zip(values, losses[specialist], strict=True)]
+                gains[arm] = {"gain": mean(delta), "interval": grouped.confidence_interval(delta)}
+            report[name][f"{specialist}Over"] = gains
     return report
 
 
@@ -269,11 +277,16 @@ def witnessed(support, initial):
                    if value != initial[point & 3][1]})
 
 
-def evaluate(models, metadata, calls, release, *, fieldwise=False):
+def evaluate(models, metadata, calls, release, *, fieldwise=False, connected=False):
     namespace = FIELD_NAMESPACE if fieldwise else NAMESPACE
     collect = partial(take, namespace=namespace)
     methods = (*METHODS, "field") if fieldwise else METHODS
     crossover = {**CROSS, **FIELD_CROSS} if fieldwise else CROSS
+    if connected:
+        namespace = CONNECTED_NAMESPACE
+        collect = partial(take, namespace=namespace)
+        methods = ("relation", "connected", "connectedIndividual", "direct", "fixed", "oracle")
+        crossover = {**CROSS, **CONNECTED_CROSS}
     readings = {**{method: (method, method) for method in methods}, **crossover}
     prior = distribution([count + .5 for count in metadata["familyCounts"]])
     oracle = [distribution(counts) for counts in WEIGHTS]
@@ -292,7 +305,8 @@ def evaluate(models, metadata, calls, release, *, fieldwise=False):
                 observed = evidence(records)
                 pending = tuple(point for point in PROBES if point not in {key for key, _ in observed})
                 if arm in models:
-                    plans[arm] = learned_plan(models[arm], observed, pending, queries, tolerance=1e-6 if fieldwise else 0.)
+                    plans[arm] = learned_plan(models[arm], observed, pending, queries,
+                                              tolerance=1e-6 if fieldwise or connected else 0.)
                 elif arm == "fixed":
                     plans[arm] = pending[0]
                 else:
@@ -315,6 +329,8 @@ def evaluate(models, metadata, calls, release, *, fieldwise=False):
                "hiddenActiveFields": active, "discoveries": discoveries}
         if episode % 8 == 0:
             pairs = (("relation", "correction"), ("field", "fieldCorrection")) if fieldwise else (("relation", "correction"),)
+            if connected:
+                pairs = (*pairs, ("connected", "connectedCorrection"))
             for index, (arm, key) in enumerate(pairs):
                 observed = supports[arm]
                 entry = observed[-1]
@@ -336,7 +352,7 @@ def evaluate(models, metadata, calls, release, *, fieldwise=False):
             case("held", episode, namespace=namespace)[1].outcome(point) for point in row["queries"]
         ]
     assert seal == grouped.seal([{key: value for key, value in row.items() if key != "outcomes"} for row in rows])
-    return {"run": 571 if fieldwise else RUN, "release": release, "training": metadata, "forecastSeal": seal,
+    return {"run": 574 if connected else 571 if fieldwise else RUN, "release": release, "training": metadata, "forecastSeal": seal,
             "summary": score(rows, methods, crossover), "rows": rows}
 
 
