@@ -13,6 +13,7 @@ import sys
 from tempfile import TemporaryFile
 from threading import Thread
 from time import monotonic
+from typing import Any
 
 from anyio.from_thread import start_blocking_portal
 from mcp import Client, StdioServerParameters
@@ -107,8 +108,8 @@ def stdio(resolve=actual, *, name="Read-only parser preview", structured=False):
     server = MCPServer(name)
 
     if structured:
-        @server.tool()
-        def preview(payload: Payload) -> dict:
+        @server.tool(structured_output=True)
+        def preview(payload: Payload) -> dict[str, Any]:
             return resolve(**payload.model_dump())
     else:
         @server.tool()
@@ -133,7 +134,8 @@ def mcp_tool(script=__file__, *, arguments=(), structured=False):
                 assert schema.validator.is_valid(wrapped)
                 reply = portal.call(partial(client.call_tool, tool.name, arguments=wrapped))
                 if structured:
-                    assert not reply.is_error and isinstance(reply.structured_content, dict)
+                    assert not reply.is_error, reply.content
+                    assert isinstance(reply.structured_content, dict)
                     return reply.structured_content
                 assert not reply.is_error and reply.structured_content["rejected"] in (0, 1)
                 return reply.structured_content["rejected"]
