@@ -10,8 +10,45 @@ R617의 학습 규칙과 R618의 동결 Qwen 판독을 유지한다. 학습에�
 
 모델과 수치 학습형의 확률 차이는 최대 0.02 이하여야 한다. 결정 전에 쓴 검사 근거를 철회한 64건 중 최소 12건에서 확률이 0.005 이상 달라져야 한다. 독립 서명으로 같은 검사를 재실행하면 64건의 내부 관계 배열과 판독이 복원되어야 한다. 일반 질의 네 건의 전체 어휘 로짓과 공통 접두사 상태는 정확히 보존돼야 한다. Mac CPU와 GB10 CUDA에서 같은 후보 조건을 실행한다. 이 판정은 승인 범위의 섀도 예측 효용을 평가하며, 제품의 확정 예측 정책은 이 실험에서 변경하지 않는다.
 
+### R648 결과
+
+장치마다 새 도구의 512개 결과를 별도로 채점하고 실제 호출 3,904건을 기록했습니다. 두 판독 모두 목적지 결과가 나오기 전에 봉인했습니다. GB10의 Qwen 관계 판독 Brier는 0.19340이었습니다. 같은 허용 구조의 직접 계산은 0.19560, 같은 과거 관측을 이용한 경험 빈도는 0.19367, 목적지 근거만 읽은 직접 계산은 0.24780, 균등 예측은 0.25000이었습니다.
+
+같은 구조의 직접 계산 대비 전체 Brier 개선은 0.00220이고 95% 구간은 [-0.00586, 0.01055]였습니다. 경험 빈도 대비 개선은 0.00027이고 구간은 [-0.00766, 0.00850]였습니다. 미학습 구조 256건에서 같은 구조의 직접 계산 대비 Brier 개선은 0.00827이었습니다. 이메일 헤더, IP 네트워크, 소수 자릿수의 평균 오차는 줄었고, 고정 이진 프레임은 0.01306 커져 허용 한도 0.01을 넘었습니다. 같은 근거의 주요 대조와 도구별 기준에 미달해 채택하지 않았습니다.
+
+Mac과 GB10에서 보류 결과를 포함한 모든 실제 서명 기록과 채택 판정이 일치했습니다. 장치 간 Qwen 확률 차이는 최대 0.0000457이었습니다. 두 장치에서 검사 근거를 철회한 64건 중 58건에서 확률이 0.005 이상 변했고, 같은 검사를 새로운 서명으로 재실행하자 64건 모두의 내부 관계 배열과 확률이 복원됐습니다. 검사 전후 일반 질의 네 건의 전체 로짓과 공통 접두사 상태는 정확히 일치했습니다. [GB10 봉인 기록](../research/results/rtm-autoresearch-648-gb10.json.gz) · [Mac 봉인 기록](../research/results/rtm-autoresearch-648-mac.json.gz)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_parser_memory_holdout.py \
+  --history research/results/rtm-autoresearch-604-calibration.json.gz \
+  --source research/models/r604/calibrator.json --checkpoint "$CHECKPOINT" \
+  --weights research/models/rtm-persistent-sparse.safetensors --device cuda \
+  --release "$(git rev-parse --short HEAD)" > /tmp/rtm-648.json.gz
+python research/evaluations/rtm_parser_memory_holdout.py --audit /tmp/rtm-648.json.gz \
+  --history research/results/rtm-autoresearch-604-calibration.json.gz \
+  --source research/models/r604/calibrator.json
+```
+
 ## R649 실제 검사로 학습형과 경험 빈도의 비중을 다시 추정
 
 R648에서는 학습형의 Brier 개선이 정책 구조에 따라 달랐다. 새 규칙은 같은 과거 서명을 사용한 학습형과 경험 빈도 직접 판독에 각각 사전 질량 1/2을 준다. 모형 종류와 정책 변화 가설을 함께 열거하고, 각 스코프에서 실제로 읽은 두 경로의 쌍 검사 우도로 동시에 갱신한다. 질의의 승인·검사 결과도 조건화에 사용한다. 과거 학습 데이터와 보류 환경의 실행 결과는 구분한다.
 
 R617과 R648의 기존 서명 기록에서 수치 판독을 진단한다. 채점에는 앞서 등록한 고정 검사 순서의 같은 조사 기록을 쓴다. 학습형 단독, 같은 과거 관측을 쓰는 경험 빈도 단독, 두 확률을 절반씩 평균하는 대조를 비교한다. 두 자료 모두에서 혼합의 전체 Brier가 두 단독 판독의 최솟값과 단순 평균 이하여야 새 네임스페이스의 실제 평가로 이동한다. 별도의 참고 비교로 같은 허용 구조의 균등 가중치를 셋째 모형으로 포함한다. 이전 자료로 후보를 비교하는 진단은 상용 채택 근거에 포함하지 않는다.
+
+### R649 결과
+
+| 서명 기록 | 학습형 | 같은 과거 관측의 직접 계산 | 두 확률의 단순 평균 | 실제 검사로 비중을 갱신한 혼합 |
+| --- | ---: | ---: | ---: | ---: |
+| R617 | 0.20222 | 0.20744 | 0.20276 | 0.20338 |
+| R648 | 0.19340 | 0.19367 | 0.19031 | 0.18865 |
+
+R648의 혼합은 단독 판독 두 방식과 단순 평균을 개선했습니다. 경험 빈도 대비 개선은 0.00502였고 95% 구간은 [-0.00058, 0.01084]였습니다. R617에서는 학습형과 단순 평균보다 오차가 높아 새 실제 시험으로 넘어가는 조건에 미달했습니다. 세 번째 모형을 넣은 참고 혼합도 R617에서는 Brier가 0.20416이었습니다. [모형별·정책 구조별 결과](../research/results/rtm-autoresearch-649-parser-evidence-mixture.json)
+
+```sh
+python research/evaluations/rtm_parser_evidence_mixture.py \
+  --history research/results/rtm-autoresearch-604-calibration.json.gz \
+  --source research/models/r604/calibrator.json \
+  --tape research/results/rtm-autoresearch-617-mac.json.gz \
+  --tape research/results/rtm-autoresearch-648-gb10.json.gz
+```
