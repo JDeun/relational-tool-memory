@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from dataclasses import asdict
+from functools import lru_cache
 from hashlib import sha256
 import json
 from threading import RLock
@@ -98,6 +99,8 @@ class SchemaRTM(nn.Module):
         self._lock = RLock()
         self._decoder_scores = None
         self._hypothesis_view = None
+        self._decode_hypothesis = lru_cache(maxsize=256)(
+            lambda descriptor, probability: reader.decode_hypothesis_forecast(descriptor, probability))
         self.register_buffer("agreements", torch.full((len(self._points),), -1, dtype=torch.int8), persistent=False)
 
     def _publish(self):
@@ -223,6 +226,9 @@ class SchemaRTM(nn.Module):
             if self._decoder_scores is None:
                 self._decoder_scores = self.reader.decode_schema_outcomes()
 
+    def clear_hypothesis_decoder_cache(self):
+        self._decode_hypothesis.cache_clear()
+
     def snapshot(self):
         with self._lock:
             state = {"schema": "rtm/discovered-scope/1", "scope": self.scope, "schema_sha256": self.schema_digest,
@@ -283,6 +289,7 @@ class SchemaRTM(nn.Module):
                            require_versioned_measurements=self.require_versioned_measurements,
                            require_execution_receipts=self.require_execution_receipts)
         memory.restore(snapshot)
+        memory._decode_hypothesis = self._decode_hypothesis
         return memory
 
     def forecast(self, points):
@@ -364,21 +371,19 @@ class SchemaRTM(nn.Module):
                 if projection is None:
                     return None
                 rows, selected = projection
-                self._hypothesis_view = rows, selected, self.hypothesis_slots.restore(rows), {}
-            rows, selected, belief, decoded = self._hypothesis_view
+                self._hypothesis_view = rows, selected, self.hypothesis_slots.restore(rows)
+            rows, selected, belief = self._hypothesis_view
             descriptor = self.relation_projection.descriptor(measured, selected)
             if descriptor is None or belief is None or not supported_relation(rows, descriptor):
                 return None
             probability, observed = self.hypothesis_slots.read(belief, descriptor)
             if not any(record.point == index for _, record in self._discovery.evidence):
                 observed = None
-            if descriptor not in decoded:
-                decoder = descriptor
-                if len(selected) == 2:
-                    a, b = sorted(descriptor[CAPABILITIES:CAPABILITIES + 2])
-                    decoder = (*descriptor[:CAPABILITIES], a, b, descriptor[-1])
-                decoded[descriptor] = self.reader.decode_hypothesis_forecast(decoder, probability)
-            calibrated = decoded[descriptor]
+            decoder_input = descriptor
+            if len(selected) == 2:
+                a, b = sorted(descriptor[CAPABILITIES:CAPABILITIES + 2])
+                decoder_input = (*descriptor[:CAPABILITIES], a, b, descriptor[-1])
+            calibrated = self._decode_hypothesis(decoder_input, probability)
             if observed is not None and int(calibrated >= .5) != observed:
                 return None
             result = {"status": "tentative" if observed is None else "certified", "probability": calibrated}

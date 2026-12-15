@@ -125,6 +125,7 @@ class SchemaJournal:
                 source = reader.prepare_hypothesis_outcomes(self.ledger)
                 logging.getLogger("uvicorn.error").info("Hypothesis decoder calibration: %s", source)
         for memory in self.templates.values():
+            memory.clear_hypothesis_decoder_cache()
             memory.prewarm()
 
     def _view(self, name):
