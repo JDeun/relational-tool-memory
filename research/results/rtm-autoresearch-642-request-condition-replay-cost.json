@@ -1,0 +1,94 @@
+{
+  "gb10": {
+    "fixture": "request-conditioned cubes with repeated observations and a fixed decoder",
+    "release": "6f14c4e",
+    "repeats": 32,
+    "rows": [
+      {
+        "conditionGridMedianMs": 0.17171679064631462,
+        "evidence": 32,
+        "firstForecastMedianMs": 0.9619374759495258,
+        "replayMedianMs": 1.0968961287289858,
+        "sameRevisionForecastMedianMs": 0.011871801689267159,
+        "snapshotBytes": 3600,
+        "sourceLookupMedianMs": 0.18563703633844852
+      },
+      {
+        "conditionGridMedianMs": 0.2021011896431446,
+        "evidence": 360,
+        "firstForecastMedianMs": 1.5996797010302544,
+        "replayMedianMs": 1.6063039656728506,
+        "sameRevisionForecastMedianMs": 0.025263521820306778,
+        "snapshotBytes": 23618,
+        "sourceLookupMedianMs": 0.7382056210190058
+      },
+      {
+        "conditionGridMedianMs": 0.27057179249823093,
+        "evidence": 1080,
+        "firstForecastMedianMs": 3.3970768563449383,
+        "replayMedianMs": 2.567386021837592,
+        "sameRevisionForecastMedianMs": 0.05412730388343334,
+        "snapshotBytes": 67789,
+        "sourceLookupMedianMs": 2.35160393640399
+      },
+      {
+        "conditionGridMedianMs": 0.34482707269489765,
+        "evidence": 1800,
+        "firstForecastMedianMs": 5.677283043041825,
+        "replayMedianMs": 3.5372183192521334,
+        "sameRevisionForecastMedianMs": 0.08134986273944378,
+        "snapshotBytes": 112598,
+        "sourceLookupMedianMs": 4.446078324690461
+      }
+    ],
+    "run": 642
+  },
+  "gb10SQLiteVersion": "3.51.3",
+  "mac": {
+    "fixture": "request-conditioned cubes with repeated observations and a fixed decoder",
+    "release": "6f14c4e",
+    "repeats": 32,
+    "rows": [
+      {
+        "conditionGridMedianMs": 0.26106275618076324,
+        "evidence": 32,
+        "firstForecastMedianMs": 1.550896093249321,
+        "replayMedianMs": 1.8356675282120705,
+        "sameRevisionForecastMedianMs": 0.022563152015209198,
+        "snapshotBytes": 3600,
+        "sourceLookupMedianMs": 0.20643603056669235
+      },
+      {
+        "conditionGridMedianMs": 0.308353453874588,
+        "evidence": 360,
+        "firstForecastMedianMs": 2.372395247220993,
+        "replayMedianMs": 2.425604499876499,
+        "sameRevisionForecastMedianMs": 0.04454422742128372,
+        "snapshotBytes": 23618,
+        "sourceLookupMedianMs": 0.9278729557991028
+      },
+      {
+        "conditionGridMedianMs": 0.41193701326847076,
+        "evidence": 1080,
+        "firstForecastMedianMs": 4.885373637080193,
+        "replayMedianMs": 4.016353748738766,
+        "sameRevisionForecastMedianMs": 0.09622983634471893,
+        "snapshotBytes": 67789,
+        "sourceLookupMedianMs": 3.208685666322708
+      },
+      {
+        "conditionGridMedianMs": 0.5135396495461464,
+        "evidence": 1800,
+        "firstForecastMedianMs": 8.275375701487064,
+        "replayMedianMs": 5.540563724935055,
+        "sameRevisionForecastMedianMs": 0.14429166913032532,
+        "snapshotBytes": 112598,
+        "sourceLookupMedianMs": 6.305503658950329
+      }
+    ],
+    "run": 642
+  },
+  "productLoadAcceptanceMeasured": false,
+  "repeatedIdenticalOutcomes": true,
+  "run": 642
+}
