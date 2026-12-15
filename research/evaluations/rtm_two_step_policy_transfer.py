@@ -9,7 +9,7 @@ from itertools import product
 from random import Random
 from statistics import mean
 
-from rtm_active_policy_transfer import CELLS, TARGET_NAMES, WORKLOADS, distribution
+from rtm_active_policy_transfer import CELLS, WORKLOADS, distribution
 from rtm_discovered_learned_memory import PROFILES, measures, policy_source
 from rtm_function_worlds import descriptor, native_result
 from rtm_policy_workload import expected_brier_gain
@@ -23,6 +23,7 @@ from rtm_sparse_policy_transfer import (
 
 ARMS = ("split", "greedy", "lookahead")
 BUDGET = 2
+TARGET_NAMES = {2: "hex", 3: "ascii"}
 
 
 def next_cells(approved, visited):
