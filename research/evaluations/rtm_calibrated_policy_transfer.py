@@ -115,11 +115,34 @@ def prospective(args, frozen):
             "rows": rows, **summarize(rows)}
 
 
+def verify(frozen, report):
+    assert frozen["run"] == report["run"] == 470
+    assert all(report[name] == value for name, value in frozen.items())
+    rows = report["rows"]
+    assert len({(row["group"], row["world"]) for row in rows}) == len(rows) == 2 * HELD_PER_GROUP
+    prospective = []
+    for row in rows:
+        expected = {key: value for key, value in row.items() if key != "labels"}
+        expected["probabilities"] = row["probabilities"].copy()
+        forecast(expected, frozen["calibration"])
+        assert expected["probabilities"] == row["probabilities"]
+        assert all(type(label) is int and label in (0, 1) for label in row["labels"])
+        assert len(row["inputs"]) == len(row["labels"])
+        prospective.append(expected)
+    assert sum(len(row["labels"]) for row in rows) == report["heldRequests"]
+    commitment = sha256(json.dumps([frozen, prospective], sort_keys=True).encode()).hexdigest()
+    assert commitment == report["forecastCommitment"]
+    scores = summarize(rows)
+    assert all(report[key] == value for key, value in scores.items())
+    return {"forecastCommitmentVerified": True, "heldRequests": report["heldRequests"], **scores}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--fit", type=Path)
     inputs.add_argument("--evaluate", type=Path)
+    inputs.add_argument("--verify", type=Path, nargs=2, metavar=("CALIBRATION", "RESULT"))
     parser.add_argument("--trained", type=Path)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--weights", type=Path)
@@ -127,6 +150,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.fit:
         result = fit_calibration(json.loads(args.fit.read_text()))
+    elif args.verify:
+        result = verify(*(json.loads(path.read_text()) for path in args.verify))
     else:
         if None in (args.trained, args.checkpoint, args.weights, args.release_commit):
             parser.error("Evaluation requires the fitted weights, frozen Qwen checkpoint and code commit.")
