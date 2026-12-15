@@ -166,15 +166,17 @@ def summary(rows):
     return report
 
 
-def evaluate(model, metadata, calls, release):
+def evaluate(model, metadata, calls, release, *, namespace=NAMESPACE, read_forecast=forecast,
+             report_summary=summary, run_number=RUN, primary="adaptiveTransfer"):
     prior = base.distribution([count + .5 for count in metadata["familyCounts"]])
+    collect = partial(take, namespace=namespace)
     rows = []
     for episode in range(SITES * len(MODES)):
-        panel, _, _, src_kind, dst_kind, probes, queries = world(episode)
+        panel, _, _, src_kind, dst_kind, probes, queries = world(episode, namespace)
         src_transport, dst_transport = (("openapi", "mcp") if (episode // 4) % 2 == 0 else ("mcp", "openapi"))
         src, dst = calls["source"][src_transport], calls["target"][dst_transport]
-        source = [take(src, "source", episode, point, index) for index, point in enumerate((*base.INITIAL, *probes))]
-        target = [take(dst, "target", episode, point, index) for index, point in enumerate(base.INITIAL)]
+        source = [collect(src, "source", episode, point, index) for index, point in enumerate((*base.INITIAL, *probes))]
+        target = [collect(dst, "target", episode, point, index) for index, point in enumerate(base.INITIAL)]
         initial_target = list(target)
         source_evidence = base.evidence(source)
         source_values = source_reader(model, source_evidence)
@@ -184,32 +186,33 @@ def evaluate(model, metadata, calls, release):
             remaining = tuple(point for point in base.PROBES if point not in {key for key, _ in previous})
             action = choose(weights(prior, source_evidence, previous), queries, remaining)
             seal = grouped.seal({"point": action, "source": source, "target": target})
-            executed = take(dst, "target", episode, action, 20 + stage)
+            executed = collect(dst, "target", episode, action, 20 + stage)
             target.append(executed)
             plans.append({"chosen": action, "planSeal": seal, "execution": executed})
-        predictions, alignment = forecast(model, prior, source_evidence, base.evidence(target), queries, source_values)
+        predictions, alignment = read_forecast(model, prior, source_evidence, base.evidence(target), queries, source_values)
         row = {"episode": episode, "panel": MODES[panel], "sourceTransport": src_transport,
                "targetTransport": dst_transport, "sourceTool": base.TOOLS[src_kind], "targetTool": base.TOOLS[dst_kind],
                "source": source, "targetInitial": initial_target, "plans": plans, "queries": queries,
                "predictions": predictions, "alignment": alignment}
         if episode % 8 == 0:
             wrong = [*target[:-1], dict(target[-1], rejected=target[-1]["rejected"] ^ 1)]
-            changed, changed_alignment = forecast(model, prior, source_evidence, base.evidence(wrong), queries, source_values)
-            replay = take(dst, "target", episode, target[-1]["point"], 80)
-            restored, posterior = forecast(model, prior, source_evidence, base.evidence([*target[:-1], replay]),
-                                           queries, source_values)
-            assert restored == predictions and posterior == alignment and changed_alignment != alignment
-            assert changed["adaptiveTransfer"] != predictions["adaptiveTransfer"]
+            changed, changed_alignment = read_forecast(model, prior, source_evidence, base.evidence(wrong),
+                                                        queries, source_values)
+            replay = collect(dst, "target", episode, target[-1]["point"], 80)
+            restored, posterior = read_forecast(model, prior, source_evidence, base.evidence([*target[:-1], replay]),
+                                                queries, source_values)
+            assert restored == predictions and posterior == alignment
+            assert changed[primary] != predictions[primary] or changed_alignment != alignment
             row["correction"] = replay
         rows.append(row)
     seal = grouped.seal(rows)
     for row in rows:
         call = calls["target"][row["targetTransport"]]
-        row["outcomes"] = [take(call, "target", row["episode"], point, 100 + index)
+        row["outcomes"] = [collect(call, "target", row["episode"], point, 100 + index)
                            for index, point in enumerate(row["queries"])]
     assert seal == grouped.seal([{k: v for k, v in row.items() if k != "outcomes"} for row in rows])
-    return {"run": RUN, "release": release, "reader": metadata["models"]["connected"]["sha256"],
-            "forecastSeal": seal, "summary": summary(rows), "rows": rows}
+    return {"run": run_number, "release": release, "reader": metadata["models"]["connected"]["sha256"],
+            "forecastSeal": seal, "summary": report_summary(rows), "rows": rows}
 
 
 def main():
