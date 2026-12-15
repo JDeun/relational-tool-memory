@@ -1,0 +1,84 @@
+{
+  "all": {
+    "budgetBrier": {
+      "optimal": [
+        "11719/333060",
+        "149/8190",
+        "149/8190",
+        "149/8190"
+      ],
+      "random": [
+        "11719/333060",
+        "1439/76860",
+        "149/8190",
+        "149/8190"
+      ]
+    },
+    "oneInspection": {
+      "learned": 0.0905548456254,
+      "mass": "1",
+      "missingEvidenceRegret": "529/452010",
+      "oppositeDecisionExample": {
+        "held": "1",
+        "heldMass": "1/228",
+        "query": 0,
+        "source": "0",
+        "sourceMass": "1/1320",
+        "state": [
+          9,
+          14,
+          8
+        ]
+      },
+      "oppositeDecisionHistories": 144,
+      "sharedEvidenceRegret": "12517/62244",
+      "sourceBayes": "17194/77805",
+      "supportedFraction": "4027/11115",
+      "targetBayes": "1439/76860",
+      "uniform": "1147/14820"
+    }
+  },
+  "heldWorlds": 92,
+  "masked": {
+    "budgetBrier": {
+      "optimal": [
+        "222661/1959076",
+        "2831/48174",
+        "2831/48174",
+        "2831/48174"
+      ],
+      "random": [
+        "222661/1959076",
+        "355433/5877228",
+        "2831/48174",
+        "2831/48174"
+      ]
+    },
+    "oneInspection": {
+      "learned": 0.2925071517369,
+      "mass": "1147/3705",
+      "missingEvidenceRegret": "529/139934",
+      "oppositeDecisionExample": {
+        "held": "1",
+        "heldMass": "1/228",
+        "query": 0,
+        "source": "0",
+        "sourceMass": "1/1320",
+        "state": [
+          9,
+          14,
+          8
+        ]
+      },
+      "oppositeDecisionHistories": 144,
+      "sharedEvidenceRegret": "62585/96348",
+      "sourceBayes": "17194/24087",
+      "supportedFraction": "949/1147",
+      "targetBayes": "355433/5877228",
+      "uniform": "1/4"
+    }
+  },
+  "priorSha256": "2dc2da18bf50705dc5e1f4d4afc8ee6a49c8a4a33ffffe97c183eeaca3f38432",
+  "run": 598,
+  "sourceWorlds": 164
+}
