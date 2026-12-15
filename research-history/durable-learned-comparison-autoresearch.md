@@ -25,6 +25,8 @@ Mac과 GB10에서 고정 체크포인트와 동결 관계 가중치, 실제 Open
 
 Mac의 보류 확률을 봉인한 리비전에서 실제 투영 관측을 전송별 12건 추출해 관계 기억만 따로 읽었다. Qwen에 입력하기 전에 나온 거절 확률은 0.98933∼1.00000이었고, Qwen을 거친 제품 확률은 0.92642∼0.93056이었다. 두 경우 모두 40건 중 20건을 맞혔다. 같은 관측을 GB10에서 재생했을 때도 두 전송에서 각각 10/20건을 맞혔다. 원장에 묶인 출처를 사후에 관측별 출처로 바꿔 본 민감도 검사에서는 내부 기억의 Brier가 OpenAPI 0.49819, MCP 0.60694였고 같은 기술자의 중복까지 제거하면 둘 다 약 0.73386이었다. 이 검사는 출처가 실제로 독립이라는 증거로 사용하지 않는다.
 
+같은 Mac 내부 상태의 판독에서 관계 슬롯만 0으로 바꿨을 때 거절 확률은 모든 입력에서 1로 포화했다. 경험의 값만 0으로 바꿨을 때는 0.09426∼0.29560이었다. 두 입력의 영향을 확인한 사후 민감도 검사이며, 어느 한 기억만 사용하면 새 입력의 정확도가 개선된다는 근거는 아직 없다.
+
 - [Mac 원본 결과](../research/results/rtm-autoresearch-521-mac.json) · [GB10 원본 결과](../research/results/rtm-autoresearch-521-gb10.json) · [동일 리비전 관측과 포화 진단](../research/results/rtm-autoresearch-521-diagnosis.json) · [GB10 진단 재생](../research/results/rtm-autoresearch-521-diagnosis-gb10.json) · [비교 경로 실행기](../research/evaluations/rtm_durable_learned_comparison.py)
 
 ```sh

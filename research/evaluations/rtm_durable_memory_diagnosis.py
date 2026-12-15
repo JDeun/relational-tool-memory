@@ -12,7 +12,7 @@ from statistics import mean
 import torch
 from safetensors.torch import load_file
 
-from rtm_model.memory import Observation, RelationMemory
+from rtm_model.memory import Observation, RelationMemory, State
 from rtm_model.schema_journal import SchemaJournal
 from rtm_model.schema_manifest import load_cases
 from rtm_service.ledger import Ledger
@@ -48,7 +48,7 @@ def extract(database, manifest, checkpoint, weights, sealed):
     return {"sourceRelease": sealed["releaseCommit"], "weightsSha256": digest, "cohorts": trials}
 
 
-def score(fixture, weights):
+def score(fixture, weights, *, ablate=True):
     with weights.open("rb") as file:
         assert file_digest(file, "sha256").hexdigest() == fixture["weightsSha256"]
     memory = RelationMemory().eval().requires_grad_(False)
@@ -58,7 +58,8 @@ def score(fixture, weights):
         evidence = [Observation(**{**row, "descriptor": tuple(row["descriptor"])}) for row in trial["observations"]]
         memory.restore(evidence, trial["revision"])
         queries = list(trial["queries"].values())
-        raw = memory.predict(tuple(tuple(query["descriptor"]) for query in queries))
+        descriptors = tuple(tuple(query["descriptor"]) for query in queries)
+        raw = memory.predict(descriptors)
         assert all(probability is not None for probability in raw)
         labels = [query["rejected"] for query in queries]
         served = [query["served"] for query in queries]
@@ -71,6 +72,21 @@ def score(fixture, weights):
             "rawCorrect": sum(int(p >= .5) == y for p, y in zip(raw, labels, strict=True)),
             "servedCorrect": sum(int(p >= .5) == y for p, y in zip(served, labels, strict=True)),
         }
+        if ablate:
+            state = State(*(getattr(memory, f"_state_{field}") for field in State._fields))
+            query = memory.key.weight.new_tensor(descriptors).unsqueeze(0)
+            variants = {
+                "withoutRelationSlots": state._replace(relations=torch.zeros_like(state.relations)),
+                "withoutExperienceValues": state._replace(values=torch.zeros_like(state.values)),
+            }
+            results[name]["diagnosticReadAblations"] = {}
+            for variant, masked in variants.items():
+                with torch.inference_mode():
+                    estimates = memory.read_state(masked, query)[0].sigmoid().tolist()
+                results[name]["diagnosticReadAblations"][variant] = {
+                    "range": [min(estimates), max(estimates)],
+                    "brier": mean((p - y)**2 for p, y in zip(estimates, labels, strict=True)),
+                }
     return results
 
 
@@ -88,7 +104,7 @@ def grouping_sensitivity(fixture, weights):
             for record in trial["observations"]:
                 record["group"] = record["identity"]
         name = "singletonByDescriptor" if deduplicate else "singletonByExecution"
-        results[name] = {scope: summary["rawBrier"] for scope, summary in score(variant, weights).items()}
+        results[name] = {scope: summary["rawBrier"] for scope, summary in score(variant, weights, ablate=False).items()}
     return results
 
 

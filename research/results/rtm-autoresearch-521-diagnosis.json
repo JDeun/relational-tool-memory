@@ -908,6 +908,22 @@
   "scores": {
     "http": {
       "cases": 20,
+      "diagnosticReadAblations": {
+        "withoutExperienceValues": {
+          "brier": 0.4145412071843423,
+          "range": [
+            0.09425918757915497,
+            0.2955987751483917
+          ]
+        },
+        "withoutRelationSlots": {
+          "brier": 0.5,
+          "range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
       "rawBrier": 0.4971737122884967,
       "rawCorrect": 10,
       "rawRange": [
@@ -923,6 +939,22 @@
     },
     "mcp": {
       "cases": 20,
+      "diagnosticReadAblations": {
+        "withoutExperienceValues": {
+          "brier": 0.4145412071843423,
+          "range": [
+            0.09425918757915497,
+            0.2955987751483917
+          ]
+        },
+        "withoutRelationSlots": {
+          "brier": 0.5,
+          "range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
       "rawBrier": 0.5000273874681094,
       "rawCorrect": 10,
       "rawRange": [
