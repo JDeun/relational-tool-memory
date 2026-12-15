@@ -241,6 +241,7 @@ def learned_plan(model, support, actions, queries, *, tolerance=0.):
 
 def score(rows, methods, crossover):
     report = {}
+    reference = "relation" if "relation" in methods else "connected"
     for name in ("all", *PANELS):
         cohort = [row for row in rows if name in ("all", row["panel"])]
         losses = {arm: [mean((value - label["rejected"]) ** 2 for value, label in
@@ -248,13 +249,13 @@ def score(rows, methods, crossover):
                         for row in cohort] for arm in (*methods, *crossover)}
         gains = {}
         for arm, values in losses.items():
-            if arm == "relation":
+            if arm == reference:
                 continue
-            delta = [p - q for p, q in zip(values, losses["relation"], strict=True)]
+            delta = [p - q for p, q in zip(values, losses[reference], strict=True)]
             gains[arm] = {"gain": mean(delta), "interval": grouped.confidence_interval(delta)}
         found = {arm: sum(len(row["discoveries"][arm]) for row in cohort) for arm in methods}
         report[name] = {"policies": len(cohort), "brier": {arm: mean(values) for arm, values in losses.items()},
-                        "relationOver": gains, "hiddenFields": sum(len(row["hiddenActiveFields"]) for row in cohort),
+                        f"{reference}Over": gains, "hiddenFields": sum(len(row["hiddenActiveFields"]) for row in cohort),
                         "witnessedHiddenFields": found}
         specialist = next((name for name in ("learnedPlan", "field", "connected") if name in methods), None)
         if specialist:
