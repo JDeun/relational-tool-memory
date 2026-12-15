@@ -84,9 +84,13 @@ def analyse(layouts, weights):
             "lowerBoundRecovered": pooled["unavoidableBrierGap"] - addressed["unavoidableBrierGap"]}
 
 
-def main():
+def trial_layouts():
     rng = Random(SEED)
-    layouts = [(INITIAL + tuple(rng.sample(PROBES, 3)), tuple(rng.sample(QUESTIONS, 10))) for _ in range(LAYOUTS)]
+    return [(INITIAL + tuple(rng.sample(PROBES, 3)), tuple(rng.sample(QUESTIONS, 10))) for _ in range(LAYOUTS)]
+
+
+def main():
+    layouts = trial_layouts()
     rows = {name: analyse(layouts, distribution(weights)) for name, weights in
             zip(("familiar", "compositionShift"), WEIGHTS, strict=True)}
     print(json.dumps({"run": RUN, "seed": SEED, "layouts": LAYOUTS, "panels": rows}, indent=2, sort_keys=True))
