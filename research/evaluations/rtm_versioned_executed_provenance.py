@@ -13,7 +13,7 @@ from statistics import mean
 from tempfile import TemporaryDirectory
 
 from rtm_learned_source_acquisition import seal
-from rtm_schema_dual_instruments import HELD_PROFILES, declaration
+from rtm_schema_dual_instruments import MATCHED_WIDTH_PROFILES, declaration
 from rtm_schema_release import event, serve
 from rtm_schema_versioned_execution import (
     attempt_id,
@@ -122,7 +122,8 @@ def holdout(arm):
     predicted = {index: arm.predict(index) for index in unseen}
     commitment = seal(predicted)
     actual = {index: arm.execute_point(index) for index in unseen}
-    assert all(item["status"] == "tentative" and item["instruments"] == sorted(arm.channels) for item in predicted.values())
+    assert all(item["status"] == "tentative" and item["instruments"] == sorted(arm.channels) for item in predicted.values()), (
+        arm.name, arm.policy, predicted[unseen[0]], len(arm.probes), sorted(arm.measured))
     assert all(int(predicted[index]["probability"] >= .5) == actual[index] for index in unseen)
     forged = arm.query(unseen[0])
     first = arm.channels[0]
@@ -186,7 +187,7 @@ def run(checkpoint, weights, commit):
         root = Path(directory)
         paths = {name: root / f"{name}.sqlite" for name in ("http", "mcp")}
         for path in paths.values():
-            initialize(path, HELD_PROFILES)
+            initialize(path, MATCHED_WIDTH_PROFILES)
         viewer, executor = secrets.token_hex(24), secrets.token_hex(24)
         (root / "viewer").write_text(viewer)
         (root / "executor").write_text(executor)
@@ -194,7 +195,7 @@ def run(checkpoint, weights, commit):
         common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest))
         options = (*common, *(piece for name in paths for piece in ("--versioned-execution-scope", name)))
         with providers(paths) as actual:
-            cases = {name: declaration(name, transport[0], 0, HELD_PROFILES) for name, transport in actual.items()}
+            cases = {name: declaration(name, transport[0], 0, MATCHED_WIDTH_PROFILES) for name, transport in actual.items()}
             for descriptor, _, _ in cases.values():
                 descriptor.update(bind_policy_version=True, require_versioned_measurements=True, require_execution_receipts=True)
             manifest.write_text(json.dumps({"scopes": [case[0] for case in cases.values()]}))
