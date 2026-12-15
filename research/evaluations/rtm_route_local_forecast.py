@@ -141,23 +141,23 @@ def capture(calls, episode, phase, point, sequence, *, path=-1):
     return routes.observe(role, request, calls[role](request), namespace=NAMESPACE, policy_version=version(episode))
 
 
-def prefix(calls, episode):
-    policy = world(episode)
-    collect = partial(capture, calls, episode)
+def prefix(calls, episode, *, case_world=world, capture_case=capture, role_for=transport):
+    policy = case_world(episode)
+    collect = partial(capture_case, calls, episode)
     initial = [collect("initial", point, point) for point in range(4)]
     assert initial[policy.query]["values"] == {"approval": 1}
     effective = collect("current", policy.query, 32)
     branch = effective["values"]["dispatch"]
     states, _ = routes.states(initial, (), include_pool=False)
     point = next((point for point in policy.choices if not states[branch][1] & (1 << point)), policy.choices[0])
-    return {"episode": episode, "panel": policy.panel, "tool": TOOLS[policy.tool], "transport": transport(episode),
+    return {"episode": episode, "panel": policy.panel, "tool": TOOLS[policy.tool], "transport": role_for(episode),
             "query": policy.query, "initial": initial, "effective": effective,
             "planSeal": grouped.seal({"initial": initial, "effective": effective, "point": point}),
             "preview": collect("preview", point, 40, path=branch)}
 
 
-def outcome(calls, row):
-    receipt = capture(calls, row["episode"], "outcome", row["query"], 100)
+def outcome(calls, row, *, capture_case=capture):
+    receipt = capture_case(calls, row["episode"], "outcome", row["query"], 100)
     assert receipt["values"]["dispatch"] == row["effective"]["values"]["dispatch"]
     return receipt
 
@@ -175,22 +175,26 @@ def observed_state(row, preview):
     return states[branch]
 
 
+def replay_row(row, prefix_case=prefix, outcome_case=outcome):
+    lookup = {tuple(sorted(entry["request"].items())): entry["packet"] for entry in
+              (*row["initial"], row["effective"], row["preview"], row["actual"])}
+
+    def read(request):
+        return lookup.pop(tuple(sorted(request.items())))
+
+    calls = {row["transport"]: read}
+    recovered = prefix_case(calls, row["episode"])
+    recovered["actual"] = outcome_case(calls, recovered)
+    assert recovered == row and not lookup
+
+
 def extract(archive):
     assert archive["run"] == RUN and archive["mode"] == "calibration"
     assert len(archive["rows"]) == CALIBRATION_CASES and archive["evidenceSeal"] == grouped.seal(archive["rows"])
     result = {(epoch, branch): [] for epoch in VERSIONS for branch in (0, 1)}
     for episode, row in enumerate(archive["rows"]):
         assert row["episode"] == episode
-        lookup = {tuple(sorted(entry["request"].items())): entry["packet"] for entry in
-                  (*row["initial"], row["effective"], row["preview"], row["actual"])}
-
-        def read(request, *, lookup=lookup):
-            return lookup.pop(tuple(sorted(request.items())))
-
-        calls = {transport(episode): read}
-        recovered = prefix(calls, episode)
-        recovered["actual"] = outcome(calls, recovered)
-        assert recovered == row and not lookup
+        replay_row(row)
         branch = row["effective"]["values"]["dispatch"]
         result[version(episode), branch].append((*observed_state(row, row["preview"]), row["query"],
                                                  row["actual"]["values"]["parser"]))
@@ -301,12 +305,12 @@ def correct(calls, row, models):
     return {"receipt": corrected, "incorrectState": assessment}
 
 
-def summarize(rows):
+def summarize(rows, *, panels=PANELS, arms=ARMS):
     report = {}
-    for panel in ("all", *PANELS, *TOOLS[3:]):
+    for panel in ("all", *panels, *TOOLS[3:]):
         selected = [row for row in rows if panel in ("all", row["panel"], row["tool"])]
-        losses = {arm: [(row["p"][arm] - row["actual"]["values"]["parser"]) ** 2 for row in selected] for arm in ARMS}
-        deltas = {arm: [a - b for a, b in zip(losses[arm], losses[ARMS[0]], strict=True)] for arm in ARMS[1:]}
+        losses = {arm: [(row["p"][arm] - row["actual"]["values"]["parser"]) ** 2 for row in selected] for arm in arms}
+        deltas = {arm: [a - b for a, b in zip(losses[arm], losses[arms[0]], strict=True)] for arm in arms[1:]}
         report[panel] = {"cases": len(selected), "brier": {arm: mean(data) for arm, data in losses.items()},
                          "gain": {arm: [mean(data), grouped.confidence_interval(data)] for arm, data in deltas.items()}}
     return report
