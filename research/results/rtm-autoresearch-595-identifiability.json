@@ -1,0 +1,56 @@
+{
+  "indistinguishableUntilPairedInspection": {
+    "brierRegretOnCoupledFromUsingUniform": 0.20250000000000007,
+    "parser1AfterParser0Rejects": {
+      "coupled": 0.9500000000000001,
+      "uniform": 0.5
+    },
+    "singleDiagnosticObservableMaxDifference": 0.0,
+    "twoDiagnosticObservableMaxDifference": 0.22500000000000003
+  },
+  "priorSha256": "3b011b4d7877f4811e9a131a22ce80a94896d5597e2d4b2931cbebc01b00036c",
+  "ranksBySkippedCells": {
+    "0": {
+      "0": 16,
+      "1": 16,
+      "2": 16,
+      "3": 16,
+      "4": 16
+    },
+    "1": {
+      "0": 8,
+      "1": 16,
+      "2": 16,
+      "3": 16,
+      "4": 16
+    },
+    "2": {
+      "0": 4,
+      "1": 12,
+      "2": 16,
+      "3": 16,
+      "4": 16
+    },
+    "3": {
+      "0": 2,
+      "1": 8,
+      "2": 14,
+      "3": 16,
+      "4": 16
+    },
+    "4": {
+      "0": 1,
+      "1": 5,
+      "2": 11,
+      "3": 15,
+      "4": 16
+    }
+  },
+  "run": 595,
+  "updateChecks": {
+    "conflictingWritesRejected": 512,
+    "maxBranchMarginalError": 2.220446049250313e-16,
+    "maxFieldRenamingError": 2.220446049250313e-16,
+    "policies": 256
+  }
+}
