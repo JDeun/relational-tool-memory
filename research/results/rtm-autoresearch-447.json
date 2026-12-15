@@ -1,0 +1,145 @@
+{
+  "run": 447,
+  "runtime": "GB10 Linux ARM64",
+  "imageId": "sha256:6a1ada30001f8c9d0ac266836cbbe344e56f8704ce1c6bc1c3fff4ba0e6620f9",
+  "baseImageId": "sha256:7bfe922bd09d646dd6e80c8fbe98aefbfa69c6ba1154604db8a0e5d95df111ee",
+  "stateStorage": "private Docker volume",
+  "containerNetworking": "loopback only",
+  "approvedCustomerCases": 0,
+  "cohortCases": 188684,
+  "comparison": "policy-version-external-reference-receipt-dispatch/1",
+  "confirmedOnceAfterProviderAndServiceRestart": 12,
+  "executionResponses": {
+    "completed": 172127,
+    "pending": 2,
+    "policy_changed": 16555
+  },
+  "fieldEligible": false,
+  "labeled": 172127,
+  "load": {
+    "accepted": true,
+    "durationSeconds": 900,
+    "gates": {
+      "allWindows": true,
+      "minimumConflicts": true,
+      "minimumExecutionsPerScope": true,
+      "noIncorrectOutcome": true,
+      "noOtherScopeConflicts": true,
+      "p95": true,
+      "p99": true
+    },
+    "latency": {
+      "admissionAndForecast": {
+        "p95Ms": 15.302211977541447,
+        "p99Ms": 17.106219194829464
+      },
+      "dispatchGrant": {
+        "p95Ms": 7.124630734324455,
+        "p99Ms": 8.141408208757639
+      },
+      "endToEnd": {
+        "p95Ms": 34.92991905659437,
+        "p99Ms": 38.29161776229739
+      },
+      "outcome": {
+        "p95Ms": 7.295683957636356,
+        "p99Ms": 8.351083844900131
+      },
+      "providerExecution": {
+        "p95Ms": 7.654371205717325,
+        "p99Ms": 10.282371658831835
+      },
+      "snapshot": {
+        "p95Ms": 3.4187580458819866,
+        "p99Ms": 4.115596879273653
+      }
+    },
+    "outcomes": {
+      "http": {
+        "completed": 81093,
+        "policy_changed": 16553
+      },
+      "mcp": {
+        "completed": 91022
+      }
+    },
+    "policyUpdates": 7288,
+    "storage": {
+      "providers": {
+        "http": "wal",
+        "mcp": "wal"
+      },
+      "rtm": "wal",
+      "sqlite": "3.51.3"
+    },
+    "unexpectedResults": 0,
+    "windowSeconds": 300,
+    "windows": {
+      "1": {
+        "accepted": true,
+        "outcomes": {
+          "http": {
+            "completed": 27066,
+            "policy_changed": 5517
+          },
+          "mcp": {
+            "completed": 30363
+          }
+        },
+        "p95Ms": 34.84187088906765,
+        "p99Ms": 38.08265505358577
+      },
+      "2": {
+        "accepted": true,
+        "outcomes": {
+          "http": {
+            "completed": 26906,
+            "policy_changed": 5529
+          },
+          "mcp": {
+            "completed": 30212
+          }
+        },
+        "p95Ms": 35.02262709662318,
+        "p99Ms": 38.361342158168554
+      },
+      "3": {
+        "accepted": true,
+        "outcomes": {
+          "http": {
+            "completed": 27121,
+            "policy_changed": 5507
+          },
+          "mcp": {
+            "completed": 30447
+          }
+        },
+        "p95Ms": 34.9257867783308,
+        "p99Ms": 38.383161183446646
+      }
+    }
+  },
+  "mismatchedReceiptFieldsRejected": {
+    "http": [
+      "attempt",
+      "outcome",
+      "policy_version",
+      "request_sha256",
+      "scope"
+    ],
+    "mcp": [
+      "attempt",
+      "outcome",
+      "policy_version",
+      "request_sha256",
+      "scope"
+    ]
+  },
+  "rawReceiptIdentifiersInCapture": false,
+  "releaseCommit": "89bf904676b6d0a35d4e9a2665e8c2892eda9a47",
+  "signedCohortVerified": true,
+  "wrongPayloadResponse": {
+    "http": 409,
+    "mcp": 409
+  }
+}

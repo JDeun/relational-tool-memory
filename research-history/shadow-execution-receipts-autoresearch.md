@@ -36,3 +36,15 @@ R446 uses revision `89bf904676b6d0a35d4e9a2665e8c2892eda9a47` with `--load-secon
 ## R446 two-minute result
 
 Both 60-second windows passed. The full pipeline completed 14,541 OpenAPI and 16,334 MCP executions and fenced 2,039 policy changes before execution. No outcomes disagreed with the provider's policy snapshot. End-to-end p95 was 26.99 ms and p99 was 29.49 ms. The signed cohort reconciled all 32,930 attempts, including recovery and negative controls. This run used a temporary filesystem inside the isolated GB10 ARM64 image. [R446 result](../research/results/rtm-autoresearch-446.json)
+
+## R447 disk-backed release result
+
+The isolated GB10 ARM64 image completed 172,115 provider executions and fenced 16,553 OpenAPI policy changes across three five-minute windows. All windows passed the preregistered gates. There were zero unexpected results and zero MCP policy conflicts. End-to-end p95 was 34.93 ms and p99 was 38.29 ms. The full register of 188,684 attempts reconciled with both signatures. Twelve previously completed receipts were recovered once each after restarting the providers and service. [R447 result](../research/results/rtm-autoresearch-447.json)
+
+| Window | OpenAPI completed | MCP completed | OpenAPI policy conflicts | p95 | p99 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0–5 min | 27,066 | 30,363 | 5,517 | 34.84 ms | 38.08 ms |
+| 5–10 min | 26,906 | 30,212 | 5,529 | 35.02 ms | 38.36 ms |
+| 10–15 min | 27,121 | 30,447 | 5,507 | 34.93 ms | 38.38 ms |
+
+Rebuild from the release commit and the pinned `rtm:release-385-wal` base. Copy the checkout's `rtm_service`, `rtm_model`, and `research/runtime` over the corresponding `/app` directories. Supply evaluation code and fixtures read-only. Set `TMPDIR` to a mounted Docker volume writable by UID 10001, and pass `--load-seconds 900 --load-window-seconds 300` to the receipt trial. The result records the built image, its base digest and the exact source revision. The separate equal-evidence forecast comparison recorded its failure to clear the Brier gain threshold. [R448 decision](receipt-backed-paired-utility-autoresearch.md#r448-result-and-decision)
