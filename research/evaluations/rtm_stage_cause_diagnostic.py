@@ -39,10 +39,10 @@ API = {"openapi": "3.1.0", "info": {"title": "Staged validation", "version": "1"
 
 
 @cache
-def world(episode):
+def world(episode, *, namespace=NAMESPACE):
     panel, site = divmod(episode, memory.PER_COHORT)
     name = memory.COHORTS[panel]
-    rng = Random(f"{NAMESPACE}/held/{episode}")
+    rng = Random(f"{namespace}/held/{episode}")
     word = rng.choice(memory.structure()[name]["held"])
     query = rng.randrange(4)
     possible = tuple(point for point in range(4) if point != query)
@@ -72,8 +72,10 @@ def take(call, episode, profile, phase, sequence):
     return {**request, **packet}
 
 
-def posterior(prior, ordinary, inspection=None):
+def posterior(prior, ordinary, inspection=None, *, stages=None):
     values = prior * (COMBINED == ordinary).all(axis=1)
+    if stages is not None:
+        values *= (APPROVAL == stages).all(axis=1)
     if inspection is not None:
         point, outcome = inspection
         values *= PARSER[:, point] == outcome
@@ -81,13 +83,13 @@ def posterior(prior, ordinary, inspection=None):
     return values / mass if mass else None
 
 
-def revised(prior, ordinary, inspection, query):
-    belief = posterior(prior, ordinary, inspection)
+def revised(prior, ordinary, inspection, query, *, stages=None):
+    belief = posterior(prior, ordinary, inspection, stages=stages)
     return float(belief @ PARSER[:, query]) if belief is not None else None
 
 
-def plan(prior, ordinary, query):
-    belief = posterior(prior, ordinary)
+def plan(prior, ordinary, query, *, stages=None):
+    belief = posterior(prior, ordinary, stages=stages)
     targets = PARSER[:, query]
     current = float(belief @ targets)
     before = current * (1 - current)
