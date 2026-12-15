@@ -1,0 +1,343 @@
+"""Train and evaluate active six-field relations with native held policy outcomes."""
+
+import argparse
+from collections import Counter
+from contextlib import closing
+from functools import cache
+import gzip
+from hashlib import sha256
+import json
+from pathlib import Path
+from random import Random
+import sqlite3
+from statistics import mean
+import sys
+
+import numpy as np
+from pydantic import BaseModel, ConfigDict, Field
+import torch
+from torch.nn.functional import binary_cross_entropy_with_logits
+
+import rtm_grouped_memory_training as grouped
+from rtm_matched_route_revalidation import persistent_http_tool
+from rtm_multi_field_memory import FIELDS, MultiFieldMemory, load_models, point_table, policies, save_model
+import rtm_signed_route_transfer as signed
+
+RUN = 570
+NAMESPACE = "rtm/570/native-six-field"
+SEED, UPDATES, TRAIN, PANEL = 57001, 800, 4096, 128
+INITIAL = tuple(range(4))
+PROBES = tuple(origin | (1 << index) for origin in INITIAL for index in range(2, FIELDS))
+QUESTIONS = tuple(point for point in range(1 << FIELDS) if (point >> 2).bit_count() >= 2)
+NAMES = ("modern_mode", "verify_order", "legacy_input", "extra_fields", "strict_layout", "fallback_allowed")
+PANELS = ("familiar", "compositionShift")
+TOOLS = ("sqlite-constraint", *signed.TOOLS[1:])
+METHODS = ("relation", "individual", "direct", "fixed", "oracle")
+CROSS = {"directAtRelation": ("direct", "relation"), "relationAtDirect": ("relation", "direct")}
+WEIGHTS = ((2, 4, 4, 3, 3), (1, 2, 2, 6, 5))
+FAMILIES = policies()
+FLAT = tuple(rule for family in FAMILIES for rule in family)
+TRUTH = np.array([[rule.outcome(point) for point in range(1 << FIELDS)] for rule in FLAT], dtype=np.float64)
+POINTS = torch.tensor(point_table(), dtype=torch.float32)
+ROUTE = "/v5/native-validate"
+
+
+class Probe(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    episode: int = Field(ge=0, lt=2 * PANEL)
+    modern_mode: bool
+    verify_order: bool
+    legacy_input: bool = False
+    extra_fields: bool = False
+    strict_layout: bool = False
+    fallback_allowed: bool = False
+    sequence: int = Field(ge=0, lt=256)
+
+
+API = {"openapi": "3.1.0", "info": {"title": "Six registered validation options", "version": "1"},
+       "paths": {ROUTE: {"post": {"requestBody": {"content": {"application/json": {
+           "schema": Probe.model_json_schema(),
+       }}}}}}}
+
+
+def distribution(counts):
+    weights = [count / len(family) for count, family in zip(counts, FAMILIES, strict=True) for _ in family]
+    return np.array(weights, dtype=np.float64) / sum(counts)
+
+
+@cache
+def case(split, episode):
+    rng = Random(f"{NAMESPACE}/{split}/{episode}")
+    weights = WEIGHTS[1 if split == "held" and episode >= PANEL else 0]
+    family = rng.choices(range(len(FAMILIES)), weights=weights, k=1)[0]
+    rule = rng.choice(FAMILIES[family])
+    queries = tuple(rng.sample(QUESTIONS, 10))
+    sampled = tuple(rng.sample(PROBES, 7))
+    return family, rule, queries, sampled
+
+
+def native(kind, rule, point, marker):
+    if kind:
+        return signed.native(kind, bool(rule.outcome(point)), marker)
+    options = tuple((point >> index) & 1 for index in range(FIELDS))
+    fields = ",".join(f"x{i} INTEGER" for i in range(FIELDS))
+    with closing(sqlite3.connect(":memory:")) as database:
+        database.execute(f"CREATE TABLE sample({fields}, CHECK({rule.sqlite_condition()}))")
+        try:
+            database.execute("INSERT INTO sample VALUES(?,?,?,?,?,?)", options)
+        except sqlite3.IntegrityError:
+            return 1
+    return 0
+
+
+def provider(*, episode, sequence, **options):
+    point = sum(int(options.get(field, False)) << index for index, field in enumerate(NAMES))
+    _, rule, _, _ = case("held", episode)
+    outcome = native(episode % len(TOOLS), rule, point, episode * 256 + sequence)
+    receipt = sha256(f"{NAMESPACE}/{episode}/{point}/{sequence}/{outcome}".encode()).hexdigest()
+    return {"rejected": outcome, "receipt": receipt}
+
+
+def take(call, episode, point, sequence):
+    request = {"episode": episode, "sequence": sequence}
+    for index, name in enumerate(NAMES):
+        value = bool((point >> index) & 1)
+        if index < 2 or value:
+            request[name] = value
+    output = call(request)
+    outcome = output["rejected"]
+    assert output.keys() == {"rejected", "receipt"} and type(outcome) is int and outcome in (0, 1)
+    assert output["receipt"] == sha256(f"{NAMESPACE}/{episode}/{point}/{sequence}/{outcome}".encode()).hexdigest()
+    return {"point": point, "request": request, **output}
+
+
+def train(directory, device, release):
+    directory.mkdir(parents=True, exist_ok=True)
+    inputs, known, choices, target = [], [], [], []
+    counts = Counter()
+    for episode in range(TRAIN):
+        family, rule, queries, sampled = case("training", episode)
+        counts[family] += 1
+        support = (*INITIAL, *sampled[:3])
+        probes = (*queries, *sampled[3:])
+        inputs.append(list(support))
+        known.append([rule.outcome(point) for point in support])
+        choices.append(list(probes))
+        target.append([rule.outcome(point) for point in probes])
+    x, q = POINTS[torch.tensor(inputs)].to(device), POINTS[torch.tensor(choices)].to(device)
+    y, labels = (torch.tensor(value, dtype=torch.float32, device=device) for value in (known, target))
+    report = {"run": RUN, "release": release, "seed": SEED, "updates": UPDATES, "examples": TRAIN,
+              "familyCounts": [counts[k] for k in range(len(FAMILIES))], "models": {}}
+    for method in METHODS[:2]:
+        torch.manual_seed(SEED)
+        samples = torch.Generator().manual_seed(SEED)
+        model = MultiFieldMemory(method == "relation").to(device)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=.003)
+        trace = []
+        for step in range(UPDATES):
+            selected = torch.randint(TRAIN, (32,), generator=samples).to(device)
+            size = 4 + step % 4
+            loss = binary_cross_entropy_with_logits(model(x[selected, :size], y[selected, :size], q[selected]),
+                                                    labels[selected])
+            optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            optimizer.step()
+            if step % 100 == 99:
+                trace.append(float(loss.detach()))
+        artifact = save_model(model, directory, method)
+        report["models"][method] = {"parameters": sum(value.numel() for value in model.parameters()),
+                                    "sha256": sha256(artifact.read_bytes()).hexdigest(), "lossEvery100": trace}
+    assert len({entry["parameters"] for entry in report["models"].values()}) == 1
+    (directory / "training.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+
+
+def evidence(rows):
+    return tuple((row["point"], row["rejected"]) for row in rows)
+
+
+def allowed(prior, support):
+    weights = prior.copy()
+    for point, outcome in support:
+        weights[TRUTH[:, point] != outcome] = 0.
+    total = weights.sum()
+    assert total > 0.
+    return weights / total
+
+
+def direct_predict(posterior, target):
+    return tuple(float(x) for x in posterior @ TRUTH[:, target])
+
+
+def direct_plan(prior, support, actions, queries):
+    weights = allowed(prior, support)
+    scores = {}
+    conditional = TRUTH[:, queries]
+    for action in actions:
+        residual = 0.
+        for observed in (0, 1):
+            branch = np.where(TRUTH[:, action] == observed, weights, 0.)
+            mass = branch.sum()
+            if mass:
+                p = branch @ conditional / mass
+                residual += mass * float(np.mean(p * (1 - p)))
+        scores[action] = residual
+    return min(actions, key=lambda action: (round(scores[action], 10), action))
+
+
+def tensor_rows(support):
+    return POINTS[[point for point, _ in support]], torch.tensor([label for _, label in support], dtype=torch.float32)
+
+
+@torch.no_grad()
+def neural_predict(model, support, target):
+    points, outcomes = tensor_rows(support)
+    return tuple(float(value) for value in model(points[None], outcomes[None], POINTS[list(target)][None])[0].sigmoid())
+
+
+@torch.no_grad()
+def learned_plan(model, support, actions, queries):
+    points, outcomes = tensor_rows(support)
+    before = model(points[None], outcomes[None], POINTS[list(actions) + list(queries)][None])[0].sigmoid().double()
+    replicated = len(actions) * 2
+    added = POINTS[list(actions)].repeat_interleave(2, dim=0)
+    x = torch.cat((points.expand(replicated, -1, -1), added.unsqueeze(1)), dim=1)
+    y = torch.cat((outcomes.expand(replicated, -1), torch.tensor((0., 1.) * len(actions)).unsqueeze(1)), dim=1)
+    predicted = model(x, y, POINTS[list(queries)].expand(replicated, -1, -1)).sigmoid().double()
+    lower, upper = predicted[::2], predicted[1::2]
+    p = before[:len(actions), None]
+    expected = p * upper * (1 - upper) + (1 - p) * lower * (1 - lower)
+    inconsistency = (p * upper + (1 - p) * lower - before[len(actions):]).square()
+    scores = (expected + inconsistency).mean(-1).tolist()
+    return min(zip(actions, scores, strict=True), key=lambda item: (round(item[1], 7), item[0]))[0]
+
+
+def score(rows):
+    report = {}
+    for name in ("all", *PANELS):
+        cohort = [row for row in rows if name in ("all", row["panel"])]
+        losses = {arm: [mean((value - label["rejected"]) ** 2 for value, label in
+                            zip(row["probabilities"][arm], row["outcomes"], strict=True))
+                        for row in cohort] for arm in (*METHODS, *CROSS)}
+        gains = {}
+        for arm, values in losses.items():
+            if arm == "relation":
+                continue
+            delta = [p - q for p, q in zip(values, losses["relation"], strict=True)]
+            gains[arm] = {"gain": mean(delta), "interval": grouped.confidence_interval(delta)}
+        found = {arm: sum(len(row["discoveries"][arm]) for row in cohort) for arm in METHODS}
+        report[name] = {"policies": len(cohort), "brier": {arm: mean(values) for arm, values in losses.items()},
+                        "relationOver": gains, "hiddenFields": sum(len(row["hiddenActiveFields"]) for row in cohort),
+                        "witnessedHiddenFields": found}
+    return report
+
+
+def active_fields(rule):
+    return sorted(index for index in range(2, FIELDS) if any(
+        rule.outcome(point) != rule.outcome(point ^ (1 << index)) for point in range(1 << FIELDS)))
+
+
+def witnessed(support, initial):
+    return sorted({(point >> 2).bit_length() + 1 for point, value in support[4:]
+                   if value != initial[point & 3][1]})
+
+
+def evaluate(models, metadata, calls, release):
+    prior = distribution([count + .5 for count in metadata["familyCounts"]])
+    oracle = [distribution(counts) for counts in WEIGHTS]
+    rows = []
+    for episode in range(PANEL * len(PANELS)):
+        panel = episode // PANEL
+        transport = ("openapi", "mcp")[(episode // len(TOOLS)) % 2]
+        call = calls[transport]
+        _, rule, queries, _ = case("held", episode)
+        initial = [take(call, episode, point, point) for point in INITIAL]
+        supports = {arm: list(initial) for arm in METHODS}
+        stages = []
+        for step in range(3):
+            plans = {}
+            for arm, records in supports.items():
+                observed = evidence(records)
+                pending = tuple(point for point in PROBES if point not in {key for key, _ in observed})
+                if arm in models:
+                    plans[arm] = learned_plan(models[arm], observed, pending, queries)
+                elif arm == "fixed":
+                    plans[arm] = pending[0]
+                else:
+                    plans[arm] = direct_plan(oracle[panel] if arm == "oracle" else prior, observed, pending, queries)
+            checkpoint = grouped.seal({"plan": plans, "prefix": {k: evidence(v) for k, v in supports.items()}})
+            receipts = {point: take(call, episode, point, 20 + step) for point in sorted(set(plans.values()))}
+            for arm, point in plans.items():
+                supports[arm].append(receipts[point])
+            stages.append({"steps": plans, "planSeal": checkpoint, "executions": list(receipts.values())})
+        predictions = {}
+        for arm, records in supports.items():
+            observed = evidence(records)
+            predictions[arm] = (neural_predict(models[arm], observed, queries) if arm in models else
+                                direct_predict(allowed(oracle[panel] if arm == "oracle" else prior, observed), queries))
+        predictions["directAtRelation"] = direct_predict(allowed(prior, evidence(supports["relation"])), queries)
+        predictions["relationAtDirect"] = neural_predict(models["relation"], evidence(supports["direct"]), queries)
+        discoveries = {arm: witnessed(evidence(records), evidence(initial)) for arm, records in supports.items()}
+        active = active_fields(rule)
+        assert all(set(fields) <= set(active) for fields in discoveries.values())
+        row = {"episode": episode, "panel": PANELS[panel], "tool": TOOLS[episode % len(TOOLS)], "transport": transport,
+               "queries": queries, "initial": initial, "stages": stages, "probabilities": predictions,
+               "hiddenActiveFields": active, "discoveries": discoveries}
+        if episode % 8 == 0:
+            observed = supports["relation"]
+            entry = observed[-1]
+            wrong = [*observed[:-1], dict(entry, rejected=entry["rejected"] ^ 1)]
+            alternate = neural_predict(models["relation"], evidence(wrong), queries)
+            corrected = take(call, episode, entry["point"], 88)
+            replay = neural_predict(models["relation"], evidence([*observed[:-1], corrected]), queries)
+            assert replay == predictions["relation"] and alternate != replay
+            row["correction"] = corrected
+        rows.append(row)
+    seal = grouped.seal(rows)
+    for row in rows:
+        call, episode = calls[row["transport"]], row["episode"]
+        row["outcomes"] = [take(call, episode, point, 100 + index) for index, point in enumerate(row["queries"])]
+        assert [label["rejected"] for label in row["outcomes"]] == [
+            case("held", episode)[1].outcome(point) for point in row["queries"]
+        ]
+    assert seal == grouped.seal([{key: value for key, value in row.items() if key != "outcomes"} for row in rows])
+    return {"run": RUN, "release": release, "training": metadata, "forecastSeal": seal,
+            "summary": score(rows), "rows": rows}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group(required=True)
+    for name in ("train", "evaluate", "stdio"):
+        mode.add_argument(f"--{name}", action="store_true")
+    mode.add_argument("--audit", type=Path)
+    parser.add_argument("--weights", type=Path)
+    parser.add_argument("--release")
+    parser.add_argument("--device", default="cpu")
+    args = parser.parse_args()
+    torch.set_num_threads(2)
+    if args.stdio:
+        grouped.stdio(provider, name="Six field native validation", structured=True, payload_model=Probe)
+        return
+    if args.train:
+        train(args.weights, args.device, args.release)
+        return
+    meta = json.loads((args.weights / "training.json").read_text())
+    for name, entry in meta["models"].items():
+        assert sha256((args.weights / f"{name}.safetensors").read_bytes()).hexdigest() == entry["sha256"]
+    models = load_models(args.weights)
+    if args.audit:
+        with gzip.open(args.audit, "rt", encoding="utf-8") as handle:
+            original = json.load(handle)
+        result = evaluate(models, meta, dict.fromkeys(("openapi", "mcp"), lambda req: provider(**req)), original["release"])
+        assert json.loads(json.dumps(result)) == original
+        print(json.dumps({"policies": len(result["rows"]), "forecastSeal": result["forecastSeal"]}, sort_keys=True))
+        return
+    with (persistent_http_tool(publication=API, provider=provider, endpoint=ROUTE) as http,
+          grouped.mcp_tool(__file__, structured=True) as mcp):
+        result = evaluate(models, meta, {"openapi": http, "mcp": mcp}, args.release)
+    with gzip.GzipFile(fileobj=sys.stdout.buffer, mode="wb", mtime=0) as handle:
+        handle.write(json.dumps(result, sort_keys=True, separators=(",", ":")).encode())
+
+
+if __name__ == "__main__":
+    main()

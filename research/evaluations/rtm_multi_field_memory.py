@@ -1,0 +1,117 @@
+"""Write query-independent experience and contrast memories for six approved fields."""
+
+from itertools import combinations
+from pathlib import Path
+
+from safetensors.torch import load_file, save_file
+import torch
+from torch import nn
+
+FIELDS = 6
+WIDTH = 32
+
+
+class MultiFieldMemory(nn.Module):
+    def __init__(self, paired):
+        super().__init__()
+        self.paired = paired
+        self.experience = nn.Sequential(nn.Linear(2, WIDTH), nn.GELU(), nn.Linear(WIDTH, WIDTH))
+        self.write = nn.Sequential(nn.Linear(4, 2 * WIDTH), nn.GELU(), nn.Linear(2 * WIDTH, WIDTH))
+        self.read = nn.Sequential(nn.Linear(2 * WIDTH, 2 * WIDTH), nn.GELU(), nn.Linear(2 * WIDTH, 1))
+
+    def state(self, observations, outcomes):
+        left, right = torch.triu_indices(observations.shape[1], observations.shape[1], 1, device=observations.device)
+        edges = (observations[:, left] != observations[:, right]).sum(-1) == 1
+        return observations, outcomes, left, right, edges
+
+    def forward(self, observations, outcomes, queries):
+        observations, outcomes, left, right, edges = self.state(observations, outcomes)
+        distance = (queries[:, :, None] != observations[:, None]).float().mean(-1)
+        labels = outcomes[:, None].expand_as(distance)
+        single = self.experience(torch.stack((distance, labels), dim=-1))
+        weights = (-4 * distance).exp()
+        experience = (weights.unsqueeze(-1) * single).sum(-2) / weights.sum(-1, keepdim=True)
+        if self.paired:
+            near_first = distance[..., left] < distance[..., right]
+            nearest = torch.where(near_first, distance[..., left], distance[..., right])
+            farthest = torch.where(near_first, distance[..., right], distance[..., left])
+            near_label = torch.where(near_first, labels[..., left], labels[..., right])
+            far_label = torch.where(near_first, labels[..., right], labels[..., left])
+            tokens = torch.stack((nearest, farthest, near_label, far_label), dim=-1)
+            mass = (-4 * nearest).exp() * edges[:, None]
+        else:
+            tokens = torch.stack((distance, distance, labels, labels), dim=-1)
+            mass = weights
+        slots = (self.write(tokens) * mass.unsqueeze(-1)).sum(-2) / (mass.sum(-1, keepdim=True) + .05)
+        return self.read(torch.cat((experience, slots), dim=-1)).squeeze(-1)
+
+
+class Policy:
+    def __init__(self, family, fields, flips, inverted=0):
+        self.family, self.fields, self.flips, self.inverted = family, fields, flips, inverted
+
+    def bits(self, point):
+        return tuple(((point >> index) & 1) ^ flip for index, flip in zip(self.fields, self.flips, strict=True))
+
+    def outcome(self, point):
+        inputs = self.bits(point)
+        if self.family == 0:
+            result = inputs[0]
+        elif self.family == 1:
+            result = inputs[0] & inputs[1]
+        elif self.family == 2:
+            result = sum(inputs) % 2
+        elif self.family == 3:
+            result = int(sum(inputs) >= 2)
+        else:
+            result = inputs[1] if inputs[0] else inputs[2]
+        return result ^ self.inverted
+
+    def sqlite_condition(self):
+        names = [f"(1-x{index})" if flip else f"x{index}" for index, flip in zip(self.fields, self.flips, strict=True)]
+        if self.family == 0:
+            result = names[0]
+        elif self.family == 1:
+            result = f"({names[0]} AND {names[1]})"
+        elif self.family == 2:
+            result = "(" + "+".join(names) + ")%2"
+        elif self.family == 3:
+            result = "(" + "+".join(names) + ">=2)"
+        else:
+            result = f"(CASE WHEN {names[0]} THEN {names[1]} ELSE {names[2]} END)"
+        return f"(({result}) = {self.inverted})"
+
+
+def policies():
+    # Enumerate parameterizations with their multiplicity within each family.
+    fields = tuple(range(FIELDS))
+    groups = [
+        [(index,) for index in fields],
+        list(combinations(fields, 2)),
+        [columns for size in (2, 3) for columns in combinations(fields, size)],
+        list(combinations(fields, 3)),
+        [(gate, *branches) for gate in fields for branches in combinations([i for i in fields if i != gate], 2)],
+    ]
+    return tuple(tuple(Policy(family, columns, tuple((flags >> i) & 1 for i in range(len(columns))), inverted)
+                       for columns in shape for flags in range(1 << len(columns))
+                       for inverted in ((0, 1) if family in (1, 2) else (0,)))
+                 for family, shape in enumerate(groups))
+
+
+def point_table():
+    return [[(point >> index) & 1 for index in range(FIELDS)] for point in range(1 << FIELDS)]
+
+
+def load_models(directory):
+    models = {}
+    for name in ("relation", "individual"):
+        model = MultiFieldMemory(name == "relation").eval()
+        model.load_state_dict(load_file(directory / f"{name}.safetensors"))
+        models[name] = model
+    return models
+
+
+def save_model(model, directory, name):
+    path = Path(directory) / f"{name}.safetensors"
+    save_file({key: value.detach().cpu() for key, value in model.state_dict().items()}, path)
+    return path
