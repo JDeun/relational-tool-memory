@@ -144,6 +144,8 @@ GB10에서 OpenAPI·SQLite와 MCP·JSON Schema의 네 제약을 검증했습니�
 
 이 채널의 계획은 `sample_format: "executed-stage"`를 반환합니다. 실행기는 정상 진단의 저장된 영수증을 `recover_stage_transitions`로 조회해 `collect_versioned_measurement`에 넘깁니다. `measure`에는 수집기가 만든 `stage_readings`를 보냅니다. 각 항목에는 지점, 완료 영수증, 순서대로 나열한 `executed_steps`, 그리고 최대 여덟 개의 `[stage, before, after]` 기록을 담은 `executed_transitions`가 포함됩니다. 원장은 활성 버전·스코프·승인 요청·단계 목록과 상태 연속성을 확인한 뒤 원본 기록을 남기고 이진 값을 계산합니다. 등록한 단계가 빠지거나 숫자만 제출하면 요청을 거부합니다. 같은 읽기 전용 진단 영수증은 동일 버전의 같은 지점에서 다른 등록 채널을 읽을 때 재사용할 수 있습니다. 공급자와 실행기는 기존 실행 영수증과 같은 신뢰 경계에 있습니다. [제품 경로 시험](../research-history/partial-source-transfer-autoresearch.md#r500-단계-직전직후-상태를-제품-원장에-연결)
 
+같은 단계 영수증을 사용한 후속 연구에서 도구가 실행한 정규화의 두 출력을 읽어 가능한 입력 대응을 여덟 개에서 두 개로 좁혔습니다. 한 번의 추가 호출을 조건에 따라 정규화 진단에 쓰는 방법의 예측 개선은 사전 채택 기준에 미달했습니다. [같은 호출 수로 비교한 R512](../research-history/typed-failure-memory-autoresearch.md#r512-실제-변환을-확인하는-읽기-개입)
+
 새 정책 스코프에서 공급자 완료 결과를 증거에 함께 보관하려면 `require_execution_receipts: true`를 선언합니다. 각 승인 지점의 원본 `payload`와 `context` 조합이 서로 달라야 합니다. 공급자는 완료한 요청에서 계산한 `request_identity(payload, context)`를 `request_sha256`으로, 승인된 서비스 스코프를 `scope`로 영수증에 반환합니다. 실행기는 `execute_versioned(..., evidence_scope=scope)` 또는 같은 원본 요청과 스코프를 넘긴 `recover_versioned`로 응답을 확인합니다.
 
 `observe`, `probe`, `temporal_result`에는 공급자가 반환한 완료 영수증을 `receipt`에 담고 그 `attempt`를 이벤트 ID로 제출합니다. 영수증에는 `attempt`, `policy_version`, `status`, `outcome`, `scope`, `request_sha256`가 들어갑니다. 원장은 요청, 스코프, 현재 정책과 결과가 일치할 때 기록합니다. 이후의 `correct`와 `retract`는 기존과 같이 실행 권한으로 기록하고 감사할 수 있습니다. 이 계약은 운영자가 등록한 공급자와 실행기를 신뢰합니다. [실행 증거 연결 검증](../research-history/execution-evidence-binding-autoresearch.md)
