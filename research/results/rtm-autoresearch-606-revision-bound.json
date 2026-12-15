@@ -1,0 +1,98 @@
+{
+  "attribution604": {
+    "knownStructures": {
+      "cases": 256,
+      "missingRegret": "0",
+      "overlapRegret": "0",
+      "sourceSupportRisk": "14262253917727115063507659/75607680394140689649254400",
+      "targetRisk": "14262253917727115063507659/75607680394140689649254400",
+      "unsupportedHistories": 0
+    },
+    "revisedUnseenStructures": {
+      "cases": 256,
+      "missingRegret": "7/9216",
+      "overlapRegret": "124982747278178985092259871/315032001642252873538560000",
+      "sourceSupportRisk": "4087596203450474553555839/8077743631852637783040000",
+      "targetRisk": "300697582753/2770332364800",
+      "unsupportedHistories": 11
+    },
+    "unseenStructures": {
+      "cases": 256,
+      "missingRegret": "0",
+      "overlapRegret": "30005049708112217169619283/75607680394140689649254400",
+      "sourceSupportRisk": "4277296915273208370195787/8400853377126743294361600",
+      "targetRisk": "9333117853/83109970944",
+      "unsupportedHistories": 5
+    }
+  },
+  "attribution605": {
+    "independent": {
+      "cases": 128,
+      "missingRegret": "0",
+      "overlapRegret": "122657/352800",
+      "sourceSupportRisk": "2723237/5644800",
+      "targetRisk": "69/512",
+      "unsupportedHistories": 3
+    },
+    "inverted": {
+      "cases": 128,
+      "missingRegret": "181/115200",
+      "overlapRegret": "37517072024123836529767/96438367849669247001600",
+      "sourceSupportRisk": "24609698004372908848933/48219183924834623500800",
+      "targetRisk": "248860186921/2077749273600",
+      "unsupportedHistories": 5
+    },
+    "rebound": {
+      "cases": 128,
+      "missingRegret": "1/1536",
+      "overlapRegret": "37954155172908135239383/96438367849669247001600",
+      "sourceSupportRisk": "7457699498334155102803/14836671976872191846400",
+      "targetRisk": "450636463133/4155498547200",
+      "unsupportedHistories": 5
+    },
+    "retained": {
+      "cases": 128,
+      "missingRegret": "103/57600",
+      "overlapRegret": "2341323119760585508962301/6300640032845057470771200",
+      "sourceSupportRisk": "143605661362105811358709/290798770746694960189440",
+      "targetRisk": "500499471223/4155498547200",
+      "unsupportedHistories": 8
+    }
+  },
+  "hypothesisCounts": {
+    "route0": {
+      "allApprovalStates": [
+        1,
+        49,
+        49,
+        49,
+        49
+      ],
+      "oneApprovalState": [
+        1,
+        3,
+        7,
+        7,
+        7
+      ]
+    },
+    "route1": {
+      "allApprovalStates": [
+        1,
+        49,
+        49,
+        49,
+        49
+      ],
+      "oneApprovalState": [
+        1,
+        3,
+        7,
+        7,
+        7
+      ]
+    }
+  },
+  "rejectedScopeOrVersion": 2,
+  "run": 606
+}
