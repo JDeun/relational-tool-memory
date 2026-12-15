@@ -29,6 +29,7 @@ NAMESPACE = "rtm/581/held-four-field-topology"
 SEED, EXAMPLES, UPDATES = 58101, 4800, 1200
 TRAIN_SHAPES = ("all_pairs_differ", "any_pair_both")
 HELD_SHAPES = ("exactly_one_pair_both", "switch_xor")
+NOVEL_SHAPES = ("xor_or_and", "switch_and")
 MODE_PRIOR = np.array((1 / 6, 1 / 6, 1 / 6, .5))
 NOISE = .02
 ARMS = ("trainedTarget", "trainedMixture", "trainedProtected", "frozenProtected", "kernelProtected",
@@ -48,7 +49,13 @@ class CompoundPolicy:
             return (a & b) | (c & d)
         if self.shape == HELD_SHAPES[0]:
             return (a & b) ^ (c & d)
-        return (b & ~a) | (a & (c ^ d))
+        if self.shape == HELD_SHAPES[1]:
+            return (b & ~a) | (a & (c ^ d))
+        if self.shape == NOVEL_SHAPES[0]:
+            return (a ^ b) | (c & d)
+        if self.shape == NOVEL_SHAPES[1]:
+            return (a & b & c) | (~a & d)
+        raise ValueError(self.shape)
 
     def outcome(self, point):
         values = [((point >> field) & 1) ^ flip for field, flip in zip(self.fields, self.flips, strict=True)]
@@ -62,6 +69,8 @@ class CompoundPolicy:
             TRAIN_SHAPES[1]: f"(({a} AND {b}) OR ({c} AND {d}))",
             HELD_SHAPES[0]: f"(({a} AND {b}) <> ({c} AND {d}))",
             HELD_SHAPES[1]: f"(CASE WHEN {a} THEN ({c} <> {d}) ELSE {b} END)",
+            NOVEL_SHAPES[0]: f"(({a} <> {b}) OR ({c} AND {d}))",
+            NOVEL_SHAPES[1]: f"(CASE WHEN {a} THEN ({b} AND {c}) ELSE {d} END)",
         }
         return f"({results[self.shape]} = {self.inverse})"
 
@@ -78,25 +87,26 @@ def catalogue(shape):
     return unique
 
 
-def catalogues():
+def catalogues(*, extra=()):
     tables = [{bytes(row.astype(np.uint8)) for row in base.TRUTH}]
-    for shape in (*TRAIN_SHAPES, *HELD_SHAPES):
+    shapes = (*TRAIN_SHAPES, *HELD_SHAPES, *extra)
+    for shape in shapes:
         group = set(catalogue(shape))
         assert all(group.isdisjoint(other) for other in tables)
         tables.append(group)
-    return dict(zip(("original", *TRAIN_SHAPES, *HELD_SHAPES), map(len, tables), strict=True))
+    return dict(zip(("original", *shapes), map(len, tables), strict=True))
 
 
-def held_shape(episode):
-    return HELD_SHAPES[(episode % study.SITES // len(base.TOOLS)) % len(HELD_SHAPES)]
+def held_shape(episode, shapes=HELD_SHAPES):
+    return shapes[(episode % study.SITES // len(base.TOOLS)) % len(shapes)]
 
 
 @cache
-def world(episode, namespace=NAMESPACE):
+def world(episode, namespace=NAMESPACE, *, shapes=HELD_SHAPES):
     panel, site = divmod(episode, study.SITES)
     rng = Random(f"{namespace}/held/{episode}")
-    target_shape = held_shape(episode)
-    source_shape = rng.choice(HELD_SHAPES) if panel == len(study.TABLES) else target_shape
+    target_shape = held_shape(episode, shapes)
+    source_shape = rng.choice(shapes) if panel == len(study.TABLES) else target_shape
     source = rng.choice(tuple(catalogue(source_shape).values()))
     target = rng.choice(tuple(catalogue(target_shape).values())) if panel == len(study.TABLES) else source
     src_kind = site % len(base.TOOLS)
@@ -104,15 +114,15 @@ def world(episode, namespace=NAMESPACE):
     return panel, source, target, src_kind, dst_kind, tuple(rng.sample(base.PROBES, 3)), tuple(rng.sample(base.QUESTIONS, 10))
 
 
-def provider(role, *, episode, sequence, **options):
+def provider(role, *, episode, sequence, namespace=NAMESPACE, shapes=HELD_SHAPES, **options):
     point = sum(int(options.get(field, False)) << index for index, field in enumerate(study.FIELDS[role]))
-    panel, source, target, src_kind, dst_kind, _, _ = world(episode)
+    panel, source, target, src_kind, dst_kind, _, _ = world(episode, namespace, shapes=shapes)
     if role == "source":
         result = base.native(src_kind, source, point, episode * 256 + sequence)
     else:
         mapped = int(study.TABLES[panel, point]) if panel < len(study.TABLES) else point
         result = base.native(dst_kind, target, mapped, episode * 256 + sequence)
-    return {"rejected": result, "receipt": study.receipt_hash(role, episode, point, sequence, result, NAMESPACE)}
+    return {"rejected": result, "receipt": study.receipt_hash(role, episode, point, sequence, result, namespace)}
 
 
 def training_data():
