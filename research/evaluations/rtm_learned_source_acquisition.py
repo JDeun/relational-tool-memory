@@ -6,7 +6,7 @@ import sys
 from collections import Counter, defaultdict
 from contextlib import closing
 from dataclasses import replace
-from functools import cache
+from functools import cache, partial
 from hashlib import sha256
 from itertools import product
 from pathlib import Path
@@ -43,29 +43,32 @@ TRAINING_COMMIT = "a063cc6582d46b9e8193585daefe3be16e67c791"
 CONTROLS = ("events", "empirical", "fewest_observed")
 
 
+def shift_targets(policies, axis):
+    changed = [table(policies[kind][0], tuple(value ^ (axis == i) for i, value in enumerate(effects(policies[kind]))))
+               for kind in TARGETS]
+    return (*policies[:2], *changed)
+
+
 def environment(number):
     shifted = number >= HELD_PER_GROUP
     group = "shifted" if shifted else "stable"
     policies, support = partial_world(f"transport-478-{group}", number, shifted=shifted)
     rng = Random(f"rtm/478/common-effect/{number}")
     if shifted and rng.random() < .4:
-        axis = rng.randrange(3)
-        changed = [table(policies[kind][0], tuple(value ^ (axis == i) for i, value in enumerate(effects(policies[kind]))))
-                   for kind in TARGETS]
-        policies = (*policies[:2], *changed)
+        policies = shift_targets(policies, rng.randrange(3))
     return policies, support
 
 
-def transport_label(world, kind, profile, malformed, marker):
-    policies, _ = environment(world)
+def transport_label(world, kind, profile, malformed, marker, *, scenario=environment):
+    policies, _ = scenario(world)
     with closing(policy_source()) as db:
         a, b = measures(db, profile)
     return int(native_result(descriptor(kind, a, b, malformed), bool(policies[kind][a + 2 * b]), marker, target=True))
 
 
 class HistoricalPolicies:
-    def __init__(self):
-        self.rules = RuleControls([partial_world("development", i) for i in range(DEVELOPMENT)])
+    def __init__(self, development):
+        self.rules = RuleControls(development)
 
     @cache
     def distribution(self, kind, left, right, anchor):
@@ -114,8 +117,7 @@ def memory_gain(memory, records, descriptors, states, actions):
     return gains, original
 
 
-def collect_plan(tools, counts, models, history, number):
-    _, support = environment(number)
+def collect_plan(tools, counts, models, history, number, support, run):
     visible = [{} for _ in range(4)]
     records = []
     for kind, cell, malformed in sorted(support):
@@ -128,7 +130,7 @@ def collect_plan(tools, counts, models, history, number):
     descriptors = [descriptor(kind, cell & 1, cell >> 1, 1) for kind, cell in (divmod(point, 4) for point in points)]
     actions = source_candidates(visible)
     if number % 3 == 0:
-        actions.remove(Random(f"rtm/478/approved/{number}").choice(actions))
+        actions.remove(Random(f"rtm/{run}/approved/{number}").choice(actions))
     states = history.posterior(visible)
     known_family = mixed_posterior(visible)
     scores = {"empirical": prior_gain(states, actions, points), "known_family": prior_gain(known_family, actions, points)}
@@ -166,18 +168,23 @@ def execute_plan(tools, counts, models, plan, records, descriptors, states):
                 rechecked = execute(tools, counts, number, kind, cell, 1, f"recheck-{number}")
                 assert rechecked == outcome and memory.correct(replace(receipt, rejected=rechecked)) == wrong + 1
                 assert torch.equal(memory._state_relations, saved) and memory.predict(descriptors) == forecast["native"]
+                if "frozen" in models:
+                    models["frozen"].replace_observations((*records, receipt))
+                    forecast["frozenMatched"] = models["frozen"].predict(descriptors)
         forecasts[name] = forecast
     return {**plan, "forecasts": forecasts}
 
 
 def case_losses(row, selected):
     methods = {name: value["common"] for name, value in row["forecasts"].items()}
-    methods.update({"no_read": row["before"]["common"], "pairs_native": row["forecasts"]["pairs"]["native"],
-                    "events_native": row["forecasts"]["events"]["native"]})
+    methods["no_read"] = row["before"]["common"]
+    methods.update({name + "_native": value["native"] for name, value in row["forecasts"].items() if "native" in value})
+    if "frozenMatched" in row["forecasts"]["pairs"]:
+        methods["frozen_matched"] = row["forecasts"]["pairs"]["frozenMatched"]
     return {name: mean((values[i] - row["labels"][i]) ** 2 for i in selected) for name, values in methods.items()}
 
 
-def summarize(rows):
+def summarize(rows, controls=CONTROLS):
     cohorts = defaultdict(list)
     for row in rows:
         all_losses = case_losses(row, range(len(row["points"])))
@@ -188,10 +195,10 @@ def summarize(rows):
             cohorts[f"target/{kind}"].append(losses)
             cohorts[TRANSPORTS[(row["world"] + kind) % 2]].append(losses)
     scores = {group: {name: mean(case[name] for case in cases) for name in cases[0]} for group, cases in cohorts.items()}
-    intervals = {name: confidence_interval([case[name] - case["pairs"] for case in cohorts["all"]]) for name in CONTROLS}
-    gates = {"sameBudgetGain": all(scores["all"][name] - scores["all"]["pairs"] >= .01 for name in CONTROLS),
+    intervals = {name: confidence_interval([case[name] - case["pairs"] for case in cohorts["all"]]) for name in controls}
+    gates = {"sameBudgetGain": all(scores["all"][name] - scores["all"]["pairs"] >= .01 for name in controls),
              "groupBound": all(values["pairs"] - values[name] <= .005 for group, values in scores.items()
-                               if group != "all" for name in CONTROLS),
+                               if group != "all" for name in controls),
              "pairedInterval": all(interval[0] > 0 for interval in intervals.values()),
              "internalReadout": scores["all"]["pairs"] - scores["all"]["pairs_native"] >= .01}
     return scores, intervals, gates
@@ -201,14 +208,13 @@ def seal(rows):
     return sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()
 
 
-def evaluate(weights, release):
-    torch.set_num_threads(1)
-    models, training = restore_training(weights, TRAINING_COMMIT, ARCHITECTURES)
-    history = HistoricalPolicies()
+def trial(models, history, scenario, script, run):
     counts = Counter()
-    with http_tool(transport_label, published=API, endpoint=ROUTE) as http, mcp_tool(__file__) as mcp:
+    label = partial(transport_label, scenario=scenario)
+    with http_tool(label, published=API, endpoint=ROUTE) as http, mcp_tool(script) as mcp:
         tools = dict(zip(TRANSPORTS, (http, mcp), strict=True))
-        plans = [collect_plan(tools, counts, models, history, number) for number in range(2 * HELD_PER_GROUP)]
+        plans = [collect_plan(tools, counts, models, history, number, scenario(number)[1], run)
+                 for number in range(2 * HELD_PER_GROUP)]
         decision = seal([plan for plan, _, _, _ in plans])
         rows = [execute_plan(tools, counts, models, *plan) for plan in plans]
         forecast = seal(rows)
@@ -216,11 +222,20 @@ def evaluate(weights, release):
             number = row["world"]
             row["labels"] = [execute(tools, counts, number, *divmod(point, 4), 1, f"held-{number}-{point}")
                              for point in row["points"]]
-    scores, intervals, gates = summarize(rows)
-    return {"run": 478, "releaseCommit": release, "weightSha256": training["weightSha256"], "worlds": len(rows),
+    return {"run": run, "worlds": len(rows),
             "decisionCommitment": decision, "forecastCommitment": forecast, "actualCalls": counts,
             "heldRequests": sum(len(row["labels"]) for row in rows), "probeCallsPerArm": len(rows), "correctionRechecks": len(rows),
-            "scores": scores, "pairedIntervals": intervals, "gates": gates, "accepted": all(gates.values()), "rows": rows}
+            "rows": rows}
+
+
+def evaluate(weights, release):
+    torch.set_num_threads(1)
+    models, training = restore_training(weights, TRAINING_COMMIT, ARCHITECTURES)
+    history = HistoricalPolicies([partial_world("development", i) for i in range(DEVELOPMENT)])
+    result = trial(models, history, environment, __file__, 478)
+    scores, intervals, gates = summarize(result["rows"])
+    return {**result, "releaseCommit": release, "weightSha256": training["weightSha256"], "scores": scores,
+            "pairedIntervals": intervals, "gates": gates, "accepted": all(gates.values())}
 
 
 if __name__ == "__main__":
