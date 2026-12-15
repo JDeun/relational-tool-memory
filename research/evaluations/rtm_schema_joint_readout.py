@@ -67,23 +67,41 @@ def signer(role):
     return Ed25519PrivateKey.from_private_bytes(key)
 
 
+def initialize_provider(database, *, mask=6):
+    with closing(sqlite3.connect(database)) as db, db:
+        db.execute("CREATE TABLE attempts(id TEXT PRIMARY KEY, request_sha TEXT, response TEXT)")
+        db.execute("CREATE TABLE checked(items INTEGER, maximum INTEGER, CHECK(items <= maximum))")
+        db.execute("CREATE TABLE policy(version TEXT NOT NULL, mask INTEGER NOT NULL)")
+        db.execute("INSERT INTO policy VALUES (?, ?)", (VERSION, mask))
+
+
+def signed_receipt(role, receipt):
+    return {"receipt": receipt, "signature": signer(role).sign(canonical(receipt).encode()).hex()}
+
+
 def provider(database, role, *, operation, payload, version=VERSION, attempt=""):
     assert Draft202012Validator(SCHEMAS[role]).is_valid(payload)
     label, bad = ((payload["shipment"]["zone"], payload["tests"]["extra"]) if role == "http" else
                   (payload["envelope"]["queue"], payload["envelope"]["stress"]))
     index = ALIASES[role].index(label)
-    tags = (index // 2, index % 2)
-    if operation == "snapshot":
-        return {"policy_version": VERSION, "measurements": dict(zip(CHANNELS[role], tags, strict=True))}
-    assert version == VERSION and len(attempt) == 64
     request_sha = request_identity(payload, {})
     with closing(sqlite3.connect(database)) as db, db:
+        if operation == "snapshot":
+            active, = db.execute("SELECT version FROM policy").fetchone()
+            tags = (index // 2, index % 2)
+            return {"policy_version": active, "measurements": dict(zip(CHANNELS[role], tags, strict=True))}
+        assert len(attempt) == 64
         db.execute("BEGIN IMMEDIATE")
         previous = db.execute("SELECT request_sha, response FROM attempts WHERE id = ?", (attempt,)).fetchone()
         if previous:
-            assert previous[0] == request_sha
-            return json.loads(previous[1])
-        maximum = 1 if tags[0] != tags[1] else 3
+            saved = json.loads(previous[1])
+            if previous[0] == request_sha and saved["receipt"]["policy_version"] == version:
+                return saved
+            return signed_receipt(role, {"status": "attempt_conflict"})
+        active, mask = db.execute("SELECT version, mask FROM policy").fetchone()
+        if version != active:
+            return signed_receipt(role, {"status": "policy_changed", "attempt": attempt, "policy_version": active})
+        maximum = 1 if mask & (1 << index) else 3
         if role == "http":
             validation = Draft202012Validator({"type": "array", "minItems": 4 - maximum})
             rejected = int(not validation.is_valid([0] * (3 - bad)))
@@ -96,7 +114,7 @@ def provider(database, role, *, operation, payload, version=VERSION, attempt="")
                 rejected = 0
         receipt = {"attempt": attempt, "request_sha256": request_sha, "status": "completed", "policy_version": version,
                    "outcome": rejected, "scope": SCOPES[role]}
-        signed = {"receipt": receipt, "signature": signer(role).sign(canonical(receipt).encode()).hex()}
+        signed = signed_receipt(role, receipt)
         db.execute("INSERT INTO attempts VALUES (?, ?, ?)", (attempt, request_sha, json.dumps(signed)))
         return signed
 
@@ -177,9 +195,7 @@ def run(checkpoint, weights, release, *, mixed_load=False):
         root = Path(folder)
         databases = {role: root / f"{role}.sqlite" for role in SCOPES}
         for db_path in databases.values():
-            with closing(sqlite3.connect(db_path)) as db, db:
-                db.execute("CREATE TABLE attempts(id TEXT PRIMARY KEY, request_sha TEXT, response TEXT)")
-                db.execute("CREATE TABLE checked(items INTEGER, maximum INTEGER, CHECK(items <= maximum))")
+            initialize_provider(db_path)
         endpoints = {"http": resources.enter_context(persistent_http_tool(publication=PROTOCOL_API, endpoint=ENDPOINT,
                                                                            provider=partial(provider, databases["http"], "http"))),
                      "mcp": resources.enter_context(grouped.mcp_tool(__file__, arguments=(str(databases["mcp"]),), structured=True))}
