@@ -34,6 +34,9 @@ class DirectionalMemory(RelationMemory):
         self.write[0] = nn.Linear(3*FEATURES+2, WIDTH*2)
         self.directional = directional
 
+    def address_weights(self, addresses, descriptors):
+        return addresses.softmax(dim=-1)
+
     def write_state(self, descriptors, outcomes, mass, groups):
         keys = self.key(descriptors).tanh()
         values = self.experience(torch.cat((descriptors, outcomes.unsqueeze(-1)), dim=-1))
@@ -48,7 +51,7 @@ class DirectionalMemory(RelationMemory):
         contrasts = ((delta[..., CAPABILITIES:CAPABILITIES+2] * pair_mass.unsqueeze(-1)).sum(dim=1) > 0)
         pairs = pair_features(first, second, outcomes[:, i], outcomes[:, j], directional=self.directional)
         addresses, content = self.write(pairs).split((SLOTS, WIDTH), dim=-1)
-        amounts = addresses.softmax(dim=-1) * pair_mass.unsqueeze(-1)
+        amounts = self.address_weights(addresses, first) * pair_mass.unsqueeze(-1)
         relations = amounts.transpose(1, 2) @ content / (amounts.sum(dim=1).unsqueeze(-1) + .05)
         return State(descriptors, mass, keys, values, relations, contrasts)
 

@@ -72,7 +72,7 @@ class EventMemory(DirectionalMemory):
         rows = torch.cat((descriptors, 2 * descriptors - 1, outcomes.unsqueeze(-1),
                           1 - outcomes.unsqueeze(-1), descriptors * signed), dim=-1)
         addresses, content = self.write(rows).split((SLOTS, WIDTH), dim=-1)
-        amount = addresses.softmax(dim=-1) * mass.unsqueeze(-1)
+        amount = self.address_weights(addresses, descriptors) * mass.unsqueeze(-1)
         pooled = amount.transpose(1, 2) @ content / (amount.sum(dim=1).unsqueeze(-1) + .05)
         return state._replace(relations=pooled)
 
