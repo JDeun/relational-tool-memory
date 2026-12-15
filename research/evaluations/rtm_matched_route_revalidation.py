@@ -82,6 +82,7 @@ def persistent_http_tool():
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
+        wbufsize = 4096
 
         def reply(self, value, status=200):
             body = json.dumps(value).encode()
