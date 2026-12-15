@@ -169,3 +169,49 @@ R526의 후속 판독 시험에서 실제 원장의 기술자 네 개를 따로 
 기존 `c21ef59`와 후보를 실제 Qwen·OpenAPI·MCP 환경의 같은 원장 사본에서 교대로 실행한다. 각 장치에서 전송별 미실행 요청 20건을 봉인하고 도구 실제 결과를 확인한다. 두 빌드에서 정상 근거의 재시작 직후 동시 읽기를 세 쌍, 한 스코프만 충돌한 상태의 재시작을 한 쌍, 첫 단독 요청을 한 쌍 잰다. 동시 읽기는 8개 작업자와 같은 요청 순서를 사용한다. 이어서 실제 재실행 영수증 정정, 이후 리비전의 확률 복원, 별도 스코프 유지와 독립 원장 감사를 확인한다.
 
 채택하려면 두 장치 모두 정상 상태의 재시작 동시 읽기 p95 중앙값이 기존보다 20% 이상 낮고, 충돌 상태 재시작에서 p95가 기존의 110%를 넘지 않아야 한다. 첫 단독 판독 지연은 기존의 2.5배 이내여야 한다. 같은 리비전의 기존 가설 판독, 상태와 분류, 승인 경계, 실제 정답과 보류 결과는 동일해야 한다. 두 빌드의 학습형 확률 차이는 장치별로 최대 0.00001을 허용하며, 한 빌드 안에서는 요청 순서와 증거 정정·재생 뒤의 예측이 정확히 일치해야 한다. 품질 기준은 이전과 같이 별도로 판정한다.
+
+### R527 결과
+
+기존 R526 제품과 [후보 `0fd490a`](https://github.com/JDeun/relational-tool-memory/pull/336)를 동일 원장 사본으로 교대 실행했다. 두 장치에서 전송별 20건의 실제 결과를 확인했다. 아래 단독 판독은 재시작 직후 두 전송의 첫 요청 중 오래 걸린 값이다. 정상 동시 조회는 세 차례 측정한 p95의 중앙값이며 충돌 동시 조회는 한 차례의 p95다. [Mac 원본](../research/results/rtm-autoresearch-527-mac.json) · [GB10 원본](../research/results/rtm-autoresearch-527-gb10.json)
+
+| 시험 | Mac 기존 → 후보 | GB10 기존 → 후보 |
+| --- | ---: | ---: |
+| 재시작 뒤 정상 동시 조회 | 17.17초 → 17.96초 | 3.28초 → 2.59초 |
+| 한 스코프만 충돌 중인 동시 조회 | 14.80초 → 12.77초 | 2.43초 → 1.86초 |
+| 첫 단독 판독 | 5.19초 → 7.25초 | 0.83초 → 0.98초 |
+
+GB10에서 정상 동시 조회는 20.9% 빨라졌고 Mac에서는 4.6% 느려졌다. 정상 동시 조회를 두 장치 모두에서 20% 개선하는 사전 기준에 미달해 후보를 채택하지 않았다. Mac 최초 실행은 동시 요청 중 30초 수집 제한에서 중단됐다. 기존과 후보 양쪽에 90초 수집 제한을 적용해 동일 교대 시험을 완료했다. 지연 통계와 채택 기준은 최초 등록한 계산을 사용했다.
+
+장치별 비교에서 기존 가설 판독·분류·보류가 일치했다. 두 빌드의 학습형 확률 최대 차이는 Mac 0.00000348, GB10 0.00000391로 허용 범위 안이었다. 두 장치의 실제 보류 결과와 분류도 일치했다. 충돌한 OpenAPI 스코프는 실제 재실행 영수증으로 정정한 뒤 미실행 입력 20건의 두 판독을 복원했다. 독립 원장 감사에서 최종 리비전은 두 장치 모두 OpenAPI 16, MCP 14였다. 학습형 Brier는 이전과 비슷한 약 0.434∼0.435였고 기존 가설 판독은 약 0이었다.
+
+GB10의 별도 120초 지속 부하에서는 8개 작업자가 비교 요청 104,313건을 처리했다. p95는 13.41ms였고 오류와 리비전별 판독 불일치는 0건이었다. 실제 충돌 리비전에서 보류 6,479건, 정정 이후의 새 리비전에서 39,279건을 확인했다. 강제 재시작 후 장치의 40개 예측과 원장 감사를 복원했다. 이 결과는 후보의 GB10 지속 운용과 복구를 확인한다. [원본 집계](../research/results/rtm-autoresearch-527-sustained-gb10.json) · [사전 기준](https://github.com/JDeun/relational-tool-memory/pull/336) · [지속 부하 실행기](../research/evaluations/rtm_batched_memory_sustained.py)
+
+#### 재현
+
+[고정 후보 `0fd490adec68c6e7c1196aed93c1108208d7dd6a`의 실행기](https://github.com/JDeun/relational-tool-memory/blob/0fd490adec68c6e7c1196aed93c1108208d7dd6a/research/evaluations/rtm_batched_memory_comparison.py)를 사용한다. `rtm_baseline`에는 `c21ef598f7517610da7f753bf7245a66de4bc94b`의 소스를 별도 경로에 준비한다. 체크포인트와 관계 가중치, GB10의 Linux ARM64 이미지는 R526과 같다. 후보 체크아웃에서 기존 연구용 환경과 후보 경로를 먼저 지정한다.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations${PYTHONPATH:+:$PYTHONPATH}"
+python research/evaluations/rtm_batched_memory_comparison.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors \
+  --base-checkout "$rtm_baseline" --release-commit 0fd490adec68c6e7c1196aed93c1108208d7dd6a
+```
+
+Mac에서 수집 제한만 늘리려면 같은 실행 환경에서 `trial_client`의 제한을 90초로 바꾸고 고정 실행기의 `run`을 호출한다. 아래 인자 순서는 기존 소스를 푼 경로와 체크포인트다.
+
+```sh
+python - "$rtm_baseline" "$rtm_checkpoint" <<'PY'
+import json
+import sys
+from pathlib import Path
+import rtm_batched_memory_comparison as trial
+from test_rtm_service import Client
+
+trial.trial_client = lambda port, token, *, timeout: Client(port, token, timeout=max(timeout, 90))
+result = trial.run(Path(sys.argv[2]), Path("research/models/rtm-persistent-sparse.safetensors").resolve(),
+                   Path(sys.argv[1]), "0fd490adec68c6e7c1196aed93c1108208d7dd6a")
+print(json.dumps({**result, "collectionDeadlineSeconds": 90}, sort_keys=True, indent=2))
+PY
+```
+
+별도 지속 부하에서는 후보 체크아웃을 작업 디렉터리와 `PYTHONPATH`에 두고, 이 문서와 함께 보관한 실행기의 절대 경로를 실행한다. `--checkpoint`, `--weights`, `--release-commit`은 위와 같이 지정한다.
