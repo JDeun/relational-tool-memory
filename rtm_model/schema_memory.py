@@ -294,13 +294,13 @@ class SchemaRTM(nn.Module):
             self._discovery.observe(identity, Evidence(point, rejected, failure_code=failure_code))
             self._publish()
 
-    def plan(self, allowed=None):
+    def plan(self, allowed=None, *, read_sources=None):
         with self._lock:
             if (self.adaptive_joint_probes and allowed is None
                     and self._measurements.keys() == self._instrument_fields.keys()):
                 inputs = [point[self.relation_projection.input_state] for point in self._points]
                 applicable, check = adaptive_check(self._discovery, self._point_keys, inputs,
-                                                  self._measurements, self.hypothesis_prior)
+                                                  self._measurements, self.hypothesis_prior, read_sources)
                 if applicable:
                     return check
             plan = self._discovery.plan(allowed)
@@ -329,11 +329,11 @@ class SchemaRTM(nn.Module):
             state["measured"] = {} if measurements is None else measurements
         return self.replay(state)
 
-    def record(self, identity, check, rejected, *, failure_code=None):
+    def record(self, identity, check, rejected, *, failure_code=None, read_sources=None):
         with self._lock:
             self.validate_failure_code(rejected, failure_code)
             if check is not None and (check.confirmation or check.joint_hypothesis):
-                if self.plan() != check:
+                if self.plan(read_sources=read_sources) != check:
                     raise ValueError("Intervention no longer matches the approved plan.")
                 self._discovery.observe(identity, Evidence(check.point, rejected, "intervention", failure_code))
             else:
