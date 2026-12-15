@@ -25,6 +25,7 @@ from rtm_executed_route_transfer import (
     capture,
     capture_native,
     direct_states,
+    filter_nominal,
     forecast,
     run_action,
 )
@@ -42,16 +43,16 @@ CONTROLS = ("flip", "flipSameEvidence", "ordinary")
 MODELS = Path(__file__).resolve().parents[1] / "models"
 
 
-def held_worlds():
+def held_worlds(start=START, seed="rtm/497/held-stage-semantics"):
     blocks = list(product(PRIOR, product((0, 1), repeat=2))) * 2
-    Random("rtm/497/held-stage-semantics").shuffle(blocks)
-    return {START + index * 8 + offset: block for index, block in enumerate(blocks) for offset in range(8)}
+    Random(seed).shuffle(blocks)
+    return {start + index * 8 + offset: block for index, block in enumerate(blocks) for offset in range(8)}
 
 
-def resolve(database, **arguments):
+def resolve(database, *, stage_details=False, **arguments):
     with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as db:
         value, = db.execute("SELECT forced_strict FROM semantics WHERE world = ?", (arguments["world"],)).fetchone()
-        return execute(db, arguments, stage_value=value)
+        return execute(db, arguments, stage_value=value, stage_details=stage_details)
 
 
 def replace_reached(bits, axes, value):
@@ -102,7 +103,7 @@ def plan(db, tools, counts, calibration, item):
     return {**row, "afterFirst": after}, traced, native, visible, records
 
 
-def learned(models, row, visible, records, action, value):
+def learned(models, row, visible, records, action, value, *, nominal_filters=None):
     kind, cell = divmod(action, 4)
     known = [observed.copy() for observed in visible]
     known[kind][cell] = value
@@ -114,7 +115,8 @@ def learned(models, row, visible, records, action, value):
         families = {}
         for family, transform in TRANSFORM.items():
             options = defaultdict(float)
-            add_scoped_states(options, nominal, known, (None,) * 8, retain_axes=True, transform=transform)
+            alternatives = nominal if nominal_filters is None else filter_nominal(nominal, nominal_filters[family])
+            add_scoped_states(options, alternatives, known, (None,) * 8, retain_axes=True, transform=transform)
             families[family] = [(bits, signature, mass) for (bits, signature), mass in options.items()]
         conditioned = branch(pool(families), first, result)
         outputs[name] = predictions(conditioned, row["queries"])
@@ -148,7 +150,7 @@ def finish(db, tools, counts, calibration, models, item):
     return {**row, "afterSecond": observed, "forecasts": estimates, "operatorPosterior": posterior, "changedOnCorrection": changed}
 
 
-def report(rows):
+def report(rows, *, candidate="mixed", controls=CONTROLS):
     groups = defaultdict(list)
     for row in rows:
         scores = {arm: mean((p - y)**2 for p, y in zip(forecast, row["labels"], strict=True))
@@ -164,7 +166,7 @@ def report(rows):
         return {"gains": gains, "intervals": intervals, "worstGroupRegression": worst,
                 "accepted": min(gains.values()) >= .01 and worst <= .005 and min(bounds[0] for bounds in intervals.values()) > 0}
 
-    return {"scores": scores, "candidate": compare("mixed", CONTROLS), "neural": compare("pairs", ("mixed", "events")),
+    return {"scores": scores, "candidate": compare(candidate, controls), "neural": compare("pairs", (candidate, "events")),
             "correctionsChanged": {name: sum(row["changedOnCorrection"][name] for row in rows)
                                    for name in rows[0]["changedOnCorrection"]}}
 
