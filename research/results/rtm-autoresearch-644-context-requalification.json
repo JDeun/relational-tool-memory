@@ -1,0 +1,198 @@
+{
+  "exactPolicySweep": {
+    "http": {
+      "policies": 40,
+      "totalCalls": {
+        "contrastFirst": {
+          "afterWithdrawal": 62,
+          "initial": 440
+        },
+        "original": {
+          "afterWithdrawal": 167,
+          "initial": 440
+        }
+      }
+    },
+    "mcp": {
+      "policies": 40,
+      "totalCalls": {
+        "contrastFirst": {
+          "afterWithdrawal": 62,
+          "initial": 440
+        },
+        "original": {
+          "afterWithdrawal": 167,
+          "initial": 440
+        }
+      }
+    }
+  },
+  "release": "ef25ee4",
+  "replay": {
+    "http": {
+      "afterWithdrawal": {
+        "contrastFirst": {
+          "field": [
+            "value",
+            "context",
+            "facility",
+            "queueDepth"
+          ],
+          "probes": [
+            110,
+            109
+          ],
+          "threshold": 5
+        },
+        "original": {
+          "field": [
+            "value",
+            "context",
+            "facility",
+            "queueDepth"
+          ],
+          "probes": [
+            110,
+            109
+          ],
+          "threshold": 5
+        }
+      },
+      "initial": {
+        "contrastFirst": {
+          "field": [
+            "value",
+            "context",
+            "facility",
+            "queueDepth"
+          ],
+          "probes": [
+            15,
+            31,
+            47,
+            63,
+            79,
+            95,
+            111,
+            107,
+            109,
+            108,
+            125
+          ],
+          "threshold": 5
+        },
+        "original": {
+          "field": [
+            "value",
+            "context",
+            "facility",
+            "queueDepth"
+          ],
+          "probes": [
+            15,
+            31,
+            47,
+            63,
+            79,
+            95,
+            111,
+            107,
+            109,
+            108,
+            125
+          ],
+          "threshold": 5
+        }
+      },
+      "recordedProductRecoveryCalls": 2,
+      "withdrawnPoint": 109
+    },
+    "mcp": {
+      "afterWithdrawal": {
+        "contrastFirst": {
+          "field": [
+            "value",
+            "context",
+            "worker",
+            "bufferUse"
+          ],
+          "probes": [
+            29,
+            28,
+            27
+          ],
+          "threshold": 3
+        },
+        "original": {
+          "field": [
+            "value",
+            "context",
+            "worker",
+            "bufferUse"
+          ],
+          "probes": [
+            29,
+            28,
+            44,
+            60,
+            76,
+            92,
+            108,
+            27
+          ],
+          "threshold": 3
+        }
+      },
+      "initial": {
+        "contrastFirst": {
+          "field": [
+            "value",
+            "context",
+            "worker",
+            "bufferUse"
+          ],
+          "probes": [
+            15,
+            31,
+            27,
+            25,
+            26,
+            43,
+            59,
+            75,
+            91,
+            107,
+            123
+          ],
+          "threshold": 3
+        },
+        "original": {
+          "field": [
+            "value",
+            "context",
+            "worker",
+            "bufferUse"
+          ],
+          "probes": [
+            15,
+            31,
+            27,
+            25,
+            26,
+            43,
+            59,
+            75,
+            91,
+            107,
+            123
+          ],
+          "threshold": 3
+        }
+      },
+      "recordedProductRecoveryCalls": 8,
+      "withdrawnPoint": 27
+    }
+  },
+  "run": 644,
+  "sourceRun": 643
+}
