@@ -245,9 +245,12 @@ class SchemaJournal:
             decimal = memory.instrumentation.get("decimal_channels", {}).get(instrument)
             if decimal is not None:
                 plan["decimal"] = dict(decimal)
-            stage = memory.instrumentation.get("stage_diagnostics", {}).get("channels", {}).get(instrument)
+            stage_channels = memory.instrumentation.get("stage_diagnostics", {}).get("channels", {})
+            stage = stage_channels.get(instrument)
             if stage is not None:
                 plan.update(sample_format=STAGE_MEASUREMENT, stage=stage.copy())
+                if instrument in memory.stage_group:
+                    plan["stage_group"] = {name: stage_channels[name].copy() for name in sorted(memory.stage_group)}
             elif memory.require_versioned_measurements:
                 plan["sample_format"] = "versioned"
         return {"revision": revision, "plan": plan, **policy}
@@ -268,17 +271,24 @@ class SchemaJournal:
 
     def _measurement_values(self, name, memory, event, requested):
         diagnostics = (memory.instrumentation or {}).get("stage_diagnostics", {})
-        settings = diagnostics.get("channels", {}).get(event["instrument"])
+        instrument = event["instrument"]
+        channels = diagnostics.get("channels", {})
         stages = event.get("stage_readings")
-        if settings is not None:
+        if instrument in channels:
             if stages is None:
                 raise ServiceError(409, "stage_readings_required", "This instrument requires completed stage transition receipts.")
             identities = diagnostics["request_sha256"]
             if len(stages) != len(identities):
                 raise ServiceError(409, "stage_receipt_conflict", "The readings do not cover the approved diagnostic grid.")
+            names = sorted(memory.stage_group) if instrument in memory.stage_group else (instrument,)
             try:
-                values = [stage_measurement_value(reading, point, requested, scope=name, request_sha256=identity, settings=settings)
-                          for point, (reading, identity) in enumerate(zip(stages, identities, strict=True))]
+                values = {
+                    channel: [
+                        stage_measurement_value(reading, point, requested, scope=name, request_sha256=identity,
+                                                settings=channels[channel])
+                        for point, (reading, identity) in enumerate(zip(stages, identities, strict=True))
+                    ] for channel in names
+                }
             except ToolProtocolError as exc:
                 raise ServiceError(409, "stage_receipt_conflict", str(exc)) from exc
             attempts = {reading["receipt"]["attempt"] for reading in stages}
@@ -291,10 +301,10 @@ class SchemaJournal:
         if readings is None:
             if memory.require_versioned_measurements:
                 raise ServiceError(409, "versioned_readings_required", "Every reading must carry its provider policy version.")
-            return event["values"]
+            return {instrument: event["values"]}
         if requested is None or any(reading["policy_version"] != requested for reading in readings):
             raise ServiceError(409, "measurement_policy_changed", "Readings must all match the active tool policy version.")
-        return [reading["value"] for reading in readings]
+        return {instrument: [reading["value"] for reading in readings]}
 
     def _apply(self, state, event, revision):
         if event["schema_sha256"] != state["schema_sha256"]:
@@ -377,11 +387,11 @@ class SchemaJournal:
                 else:
                     temporal.amend(event["target"], event["rejected"], failure_code=failure_code)
             elif kind == "measure":
-                values = self._measurement_values(name, memory, event, requested)
+                updates = self._measurement_values(name, memory, event, requested)
                 if working_measurement:
-                    temporal.measure(event["instrument"], values)
+                    temporal.measure(updates)
                 else:
-                    memory.measure(event["instrument"], values)
+                    memory.measure_channels(updates)
             elif kind == "unmeasure":
                 if working_measurement:
                     temporal.unmeasure(event["instrument"])

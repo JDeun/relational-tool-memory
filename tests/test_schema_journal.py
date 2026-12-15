@@ -470,6 +470,54 @@ class LearnedRelationProvenance(TestCase):
 
 
 class LearnedInstrumentSelection(TestCase):
+    def test_atomic_stage_diagnostic_admits_and_withdraws_the_entire_reading(self):
+        schema = ToolSchema({"type": "object"})
+        raw = [{"profile": profile, "bad": 1} for profile in ("site-a", "site-b")]
+        diagnostic = [{"payload": {**payload, "bad": 0}, "context": {}} for payload in raw]
+        settings = {"first": {"stage": "first", "projection": "after"},
+                    "second": {"stage": "second", "projection": "changed"}}
+        catalog = instrument_catalog({"purpose": "check", "channels": {"first": "limit", "second": "mode"},
+                                      "stage_diagnostics": {"points": diagnostic, "channels": settings, "atomic": True}},
+                                     schema=schema, point_count=2)
+        memory = SchemaRTM(FakeReader(), schema.digest, [schema.measure(payload, context={}) for payload in raw],
+                           scope="approved", instrumentation=catalog, bind_policy_version=True,
+                           require_versioned_measurements=True)
+        directory = Path(self.enterContext(TemporaryDirectory()))
+        ledger = Ledger(directory / "stages.sqlite3")
+        journal = SchemaJournal(ledger, {"approved": (schema, memory)})
+        policy = "policy-7"
+
+        def append(event_id, revision, kind, **fields):
+            return journal.append("approved", {"event_id": event_id, "expected_revision": revision, "type": kind,
+                                               "schema_sha256": schema.digest, "source": "fixture",
+                                               "policy_version": policy, **fields})
+
+        append("epoch", 0, "policy_epoch")
+        append("first-observation", 1, "observe", point=0, rejected=0)
+        append("second-observation", 2, "observe", point=1, rejected=1)
+        plan = journal.measurement_plan("approved")["plan"]
+        self.assertEqual(plan["stage_group"], settings)
+        readings = [
+            {"point": point,
+             "receipt": {"status": "completed", "scope": "approved", "outcome": 0, "policy_version": policy,
+                         "attempt": str(point + 1) * 64, "request_sha256": request_identity(**diagnostic[point])},
+             "executed_steps": ["first", "second"], "executed_transitions": [["first", 0, point], ["second", point, 1]]}
+            for point in range(2)
+        ]
+        batch = {"instrument": plan["instrument"], "plan_sha256": plan["plan_sha256"]}
+        incomplete = {**readings[0], "executed_steps": ["first"], "executed_transitions": [["first", 0, 0]]}
+        with self.assertRaisesRegex(ServiceError, "approved stage did not execute"):
+            append("incomplete", 3, "measure", stage_readings=[incomplete, readings[1]], **batch)
+        self.assertEqual(ledger.get("approved")[1]["measured"], {})
+        append("complete", 3, "measure", stage_readings=readings, **batch)
+        revision, state = ledger.get("approved")
+        self.assertEqual((revision, state["measured"]), (4, {"first": [0, 1], "second": [1, 0]}))
+        with self.assertRaisesRegex(ValueError, "atomic stage diagnostic"):
+            memory.replay({**state, "measured": {"first": [0, 1]}})
+        append("withdraw", 4, "unmeasure", instrument="second")
+        self.assertEqual(ledger.get("approved")[1]["measured"], {})
+        self.assertEqual(journal.audit(), {"approved": 5})
+
     def test_repeated_evidence_keeps_late_independent_witnesses_and_checks_all_sources(self):
         schema = ToolSchema({"type": "object"})
         raw = [{"profile": profile, "kind": 0, "bad": 1} for profile in ("site-a", "site-b", "site-c")]
