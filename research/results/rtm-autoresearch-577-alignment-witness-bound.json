@@ -1,0 +1,6976 @@
+{
+  "forecastSeal": "3b123907bc6ccff363d843393e3ccc7e2cd49bf9470ee92c3d1fe11594334c01",
+  "release": "abfefc704d13f4f385890381c1bf3276163a573f",
+  "rows": [
+    {
+      "before": 0.1847909365756101,
+      "best": {
+        "source": {
+          "gain": 0.01304156188400326,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.013425727859170605,
+          "point": 7
+        }
+      },
+      "chosen": "target",
+      "episode": 0,
+      "gain": 0.013425727859170605,
+      "gainIfModeKnown": 0.014736316095947166,
+      "panel": "retained"
+    },
+    {
+      "before": 0.1430857362506662,
+      "best": {
+        "source": {
+          "gain": 0.009400837667277263,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.009085027730145781,
+          "point": 17
+        }
+      },
+      "chosen": "source",
+      "episode": 1,
+      "gain": 0.009400837667277263,
+      "gainIfModeKnown": 0.003444760790829586,
+      "panel": "retained"
+    },
+    {
+      "before": 0.20802887083282587,
+      "best": {
+        "source": {
+          "gain": 0.013969724569214399,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.016732171885161233,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 2,
+      "gain": 0.016732171885161233,
+      "gainIfModeKnown": 0.007612438326187477,
+      "panel": "retained"
+    },
+    {
+      "before": 0.1796901231279947,
+      "best": {
+        "source": {
+          "gain": 0.015011395476793914,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.018505501141528144,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 3,
+      "gain": 0.018505501141528144,
+      "gainIfModeKnown": 0.00393377235147542,
+      "panel": "retained"
+    },
+    {
+      "before": 0.19848577989605515,
+      "best": {
+        "source": {
+          "gain": 0.03814987449529417,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.04357969850484989,
+          "point": 17
+        }
+      },
+      "chosen": "target",
+      "episode": 4,
+      "gain": 0.04357969850484989,
+      "gainIfModeKnown": 0.009875346211472666,
+      "panel": "retained"
+    },
+    {
+      "before": 0.003575306148213589,
+      "best": {
+        "source": {
+          "gain": 0.0011805637271832929,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.0017856696047281815,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 5,
+      "gain": 0.0017856696047281815,
+      "gainIfModeKnown": 0.0017775533392248453,
+      "panel": "retained"
+    },
+    {
+      "before": 0.12654589988983875,
+      "best": {
+        "source": {
+          "gain": 0.01802848096214744,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.016240099768168443,
+          "point": 4
+        }
+      },
+      "chosen": "source",
+      "episode": 6,
+      "gain": 0.01802848096214744,
+      "gainIfModeKnown": 0.005164817791266691,
+      "panel": "retained"
+    },
+    {
+      "before": 0.14944138587939287,
+      "best": {
+        "source": {
+          "gain": 0.01476297956394677,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.012344424883715503,
+          "point": 4
+        }
+      },
+      "chosen": "source",
+      "episode": 7,
+      "gain": 0.01476297956394677,
+      "gainIfModeKnown": 0.003127532373323332,
+      "panel": "retained"
+    },
+    {
+      "before": 0.15113217316994693,
+      "best": {
+        "source": {
+          "gain": 0.01592566201680572,
+          "point": 10
+        },
+        "target": {
+          "gain": 0.019531148873353738,
+          "point": 10
+        }
+      },
+      "chosen": "target",
+      "episode": 8,
+      "gain": 0.019531148873353738,
+      "gainIfModeKnown": 0.0060050860555398424,
+      "panel": "retained"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 9,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "retained"
+    },
+    {
+      "before": 0.12878683478669106,
+      "best": {
+        "source": {
+          "gain": 0.022523651306148654,
+          "point": 19
+        },
+        "target": {
+          "gain": 0.03030575050541185,
+          "point": 19
+        }
+      },
+      "chosen": "target",
+      "episode": 10,
+      "gain": 0.03030575050541185,
+      "gainIfModeKnown": 0.004937374344222713,
+      "panel": "retained"
+    },
+    {
+      "before": 0.14993288310785988,
+      "best": {
+        "source": {
+          "gain": 0.05944326325249025,
+          "point": 18
+        },
+        "target": {
+          "gain": 0.06192056337045382,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 11,
+      "gain": 0.06192056337045382,
+      "gainIfModeKnown": 0.010342501312740601,
+      "panel": "retained"
+    },
+    {
+      "before": 0.14371651521161605,
+      "best": {
+        "source": {
+          "gain": 0.052614110900283007,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.05433169004022546,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 12,
+      "gain": 0.05433169004022546,
+      "gainIfModeKnown": 0.0021708342848869963,
+      "panel": "retained"
+    },
+    {
+      "before": 0.19012870287576158,
+      "best": {
+        "source": {
+          "gain": 0.013056590928537087,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.013882054949521307,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 13,
+      "gain": 0.013882054949521307,
+      "gainIfModeKnown": 0.000584091509867205,
+      "panel": "retained"
+    },
+    {
+      "before": 0.1632006384935017,
+      "best": {
+        "source": {
+          "gain": 0.010659808567870268,
+          "point": 17
+        },
+        "target": {
+          "gain": 0.011916400472633985,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 14,
+      "gain": 0.011916400472633985,
+      "gainIfModeKnown": 0.0028569360555560307,
+      "panel": "retained"
+    },
+    {
+      "before": 0.15334640691463902,
+      "best": {
+        "source": {
+          "gain": 0.03733641317186372,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.04003643192910272,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 15,
+      "gain": 0.04003643192910272,
+      "gainIfModeKnown": 0.004036038090572602,
+      "panel": "retained"
+    },
+    {
+      "before": 0.0991586071689702,
+      "best": {
+        "source": {
+          "gain": 0.017264568804351642,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.018856791411405588,
+          "point": 35
+        }
+      },
+      "chosen": "target",
+      "episode": 16,
+      "gain": 0.018856791411405588,
+      "gainIfModeKnown": 0.0032735561695021124,
+      "panel": "retained"
+    },
+    {
+      "before": 0.18944509282876806,
+      "best": {
+        "source": {
+          "gain": 0.05013758371347103,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.0751482244096371,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 17,
+      "gain": 0.0751482244096371,
+      "gainIfModeKnown": 0.0007336295917423583,
+      "panel": "retained"
+    },
+    {
+      "before": 0.1288798746454159,
+      "best": {
+        "source": {
+          "gain": 0.028099484191003582,
+          "point": 10
+        },
+        "target": {
+          "gain": 0.05461520411865742,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 18,
+      "gain": 0.05461520411865742,
+      "gainIfModeKnown": 0.0033401413448684836,
+      "panel": "retained"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 19,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "retained"
+    },
+    {
+      "before": 0.1431114259031006,
+      "best": {
+        "source": {
+          "gain": 0.030219225405467242,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.03201880288221556,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 20,
+      "gain": 0.03201880288221556,
+      "gainIfModeKnown": 0.009261757425332794,
+      "panel": "retained"
+    },
+    {
+      "before": 0.17514961662874878,
+      "best": {
+        "source": {
+          "gain": 0.005893653271401746,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.014194707429113407,
+          "point": 9
+        }
+      },
+      "chosen": "target",
+      "episode": 21,
+      "gain": 0.014194707429113407,
+      "gainIfModeKnown": 0.011654535277312566,
+      "panel": "retained"
+    },
+    {
+      "before": 0.21406050329191487,
+      "best": {
+        "source": {
+          "gain": 0.05849512748151065,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.06716944361676681,
+          "point": 35
+        }
+      },
+      "chosen": "target",
+      "episode": 22,
+      "gain": 0.06716944361676681,
+      "gainIfModeKnown": 0.006792914862987552,
+      "panel": "retained"
+    },
+    {
+      "before": 0.14851840554815637,
+      "best": {
+        "source": {
+          "gain": 0.022906610639062977,
+          "point": 17
+        },
+        "target": {
+          "gain": 0.03316979026347995,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 23,
+      "gain": 0.03316979026347995,
+      "gainIfModeKnown": 0.0073322041606984625,
+      "panel": "retained"
+    },
+    {
+      "before": 0.12164467031583623,
+      "best": {
+        "source": {
+          "gain": 0.014820745532174034,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.015636725959796628,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 24,
+      "gain": 0.015636725959796628,
+      "gainIfModeKnown": 0.0022687325078197067,
+      "panel": "retained"
+    },
+    {
+      "before": 0.2022799711068874,
+      "best": {
+        "source": {
+          "gain": 0.02492653291033342,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.03239684084575882,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 25,
+      "gain": 0.03239684084575882,
+      "gainIfModeKnown": 0.03527721567014336,
+      "panel": "retained"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 26,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "retained"
+    },
+    {
+      "before": 0.21978801195625047,
+      "best": {
+        "source": {
+          "gain": 0.016034100336715002,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.030266203148935307,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 27,
+      "gain": 0.030266203148935307,
+      "gainIfModeKnown": 0.011315778130106036,
+      "panel": "retained"
+    },
+    {
+      "before": 7.771561172376095e-17,
+      "best": {
+        "source": {
+          "gain": 8.628166150854815e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 8.628166150854815e-33,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 28,
+      "gain": 8.628166150854815e-33,
+      "gainIfModeKnown": 8.628166150854815e-33,
+      "panel": "retained"
+    },
+    {
+      "before": 0.1259641391060904,
+      "best": {
+        "source": {
+          "gain": 0.01885367817515714,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.02271344365481036,
+          "point": 17
+        }
+      },
+      "chosen": "target",
+      "episode": 29,
+      "gain": 0.02271344365481036,
+      "gainIfModeKnown": 0.008825967499576657,
+      "panel": "retained"
+    },
+    {
+      "before": 0.022257069042320297,
+      "best": {
+        "source": {
+          "gain": 0.007080963111063504,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.013071829316152804,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 30,
+      "gain": 0.013071829316152804,
+      "gainIfModeKnown": 0.009620870084446443,
+      "panel": "retained"
+    },
+    {
+      "before": 0.14276345397102982,
+      "best": {
+        "source": {
+          "gain": 0.014485832833571223,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.021721604656316555,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 31,
+      "gain": 0.021721604656316555,
+      "gainIfModeKnown": 0.0017655578516321902,
+      "panel": "retained"
+    },
+    {
+      "before": 0.15234857589329662,
+      "best": {
+        "source": {
+          "gain": 0.01114516160550494,
+          "point": 9
+        },
+        "target": {
+          "gain": 0.013876025877979767,
+          "point": 9
+        }
+      },
+      "chosen": "target",
+      "episode": 32,
+      "gain": 0.013876025877979767,
+      "gainIfModeKnown": 0.00496138164114478,
+      "panel": "retained"
+    },
+    {
+      "before": 0.20889671567919513,
+      "best": {
+        "source": {
+          "gain": 0.03861352115984121,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.04019560909818294,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 33,
+      "gain": 0.04019560909818294,
+      "gainIfModeKnown": 0.006416356009984377,
+      "panel": "retained"
+    },
+    {
+      "before": 0.17585794128970283,
+      "best": {
+        "source": {
+          "gain": 0.01627784427973043,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.013158043861522563,
+          "point": 6
+        }
+      },
+      "chosen": "source",
+      "episode": 34,
+      "gain": 0.01627784427973043,
+      "gainIfModeKnown": 0.0012914690719542446,
+      "panel": "retained"
+    },
+    {
+      "before": 0.19085890204966421,
+      "best": {
+        "source": {
+          "gain": 0.009877591268089785,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.00705382076189237,
+          "point": 19
+        }
+      },
+      "chosen": "source",
+      "episode": 35,
+      "gain": 0.009877591268089785,
+      "gainIfModeKnown": 0.010329110769409303,
+      "panel": "retained"
+    },
+    {
+      "before": 0.15329531070072594,
+      "best": {
+        "source": {
+          "gain": 0.011078752363945964,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.01568674029093459,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 36,
+      "gain": 0.01568674029093459,
+      "gainIfModeKnown": 0.005884010308149825,
+      "panel": "retained"
+    },
+    {
+      "before": 0.18050971548206565,
+      "best": {
+        "source": {
+          "gain": 0.00859697590703178,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.015914239510951125,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 37,
+      "gain": 0.015914239510951125,
+      "gainIfModeKnown": 0.005616078364477737,
+      "panel": "retained"
+    },
+    {
+      "before": 0.12522920824253855,
+      "best": {
+        "source": {
+          "gain": 0.02428115187251505,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.014976851350297117,
+          "point": 16
+        }
+      },
+      "chosen": "source",
+      "episode": 38,
+      "gain": 0.02428115187251505,
+      "gainIfModeKnown": 0.0018364585833129444,
+      "panel": "retained"
+    },
+    {
+      "before": 0.1439857441823213,
+      "best": {
+        "source": {
+          "gain": 0.006181537752953035,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.10229701448615297,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 39,
+      "gain": 0.10229701448615297,
+      "gainIfModeKnown": 0.10194149455502748,
+      "panel": "retained"
+    },
+    {
+      "before": 0.18546098227041163,
+      "best": {
+        "source": {
+          "gain": 0.004718103946216093,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.010018142098079453,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 40,
+      "gain": 0.010018142098079453,
+      "gainIfModeKnown": 0.005099440181476904,
+      "panel": "retained"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 41,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "retained"
+    },
+    {
+      "before": 0.18697542185223742,
+      "best": {
+        "source": {
+          "gain": 0.028930808265855288,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.03186365341604368,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 42,
+      "gain": 0.03186365341604368,
+      "gainIfModeKnown": 0.008187309044781111,
+      "panel": "retained"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 43,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "retained"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 44,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "retained"
+    },
+    {
+      "before": 0.13755912886480842,
+      "best": {
+        "source": {
+          "gain": 0.023760090076219095,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.025537566680250902,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 45,
+      "gain": 0.025537566680250902,
+      "gainIfModeKnown": 0.0038732974107088796,
+      "panel": "retained"
+    },
+    {
+      "before": 0.1900579645807538,
+      "best": {
+        "source": {
+          "gain": 0.014838944200401688,
+          "point": 18
+        },
+        "target": {
+          "gain": 0.013580562974739243,
+          "point": 16
+        }
+      },
+      "chosen": "source",
+      "episode": 46,
+      "gain": 0.014838944200401688,
+      "gainIfModeKnown": 0.0012120805358786558,
+      "panel": "retained"
+    },
+    {
+      "before": 0.07530471032328398,
+      "best": {
+        "source": {
+          "gain": 0.02663726476962472,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.03658196569900773,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 47,
+      "gain": 0.03658196569900773,
+      "gainIfModeKnown": 0.03944322121431965,
+      "panel": "retained"
+    },
+    {
+      "before": 0.002392648503760209,
+      "best": {
+        "source": {
+          "gain": 0.00029127025925210583,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.0012589298472791533,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 48,
+      "gain": 0.0012589298472791533,
+      "gainIfModeKnown": 0.0011743349358700782,
+      "panel": "retained"
+    },
+    {
+      "before": 0.13955869080277242,
+      "best": {
+        "source": {
+          "gain": 0.04747226212481831,
+          "point": 17
+        },
+        "target": {
+          "gain": 0.05026901446148365,
+          "point": 17
+        }
+      },
+      "chosen": "target",
+      "episode": 49,
+      "gain": 0.05026901446148365,
+      "gainIfModeKnown": 0.004748237154820584,
+      "panel": "retained"
+    },
+    {
+      "before": 0.0006430686907864244,
+      "best": {
+        "source": {
+          "gain": 9.681178076199151e-05,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.0005463965557969669,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 50,
+      "gain": 0.0005463965557969669,
+      "gainIfModeKnown": 0.00013872491677167266,
+      "panel": "retained"
+    },
+    {
+      "before": 0.15475506998231542,
+      "best": {
+        "source": {
+          "gain": 0.060668666012474594,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.06302106792523648,
+          "point": 35
+        }
+      },
+      "chosen": "target",
+      "episode": 51,
+      "gain": 0.06302106792523648,
+      "gainIfModeKnown": 0.005128359519221857,
+      "panel": "retained"
+    },
+    {
+      "before": 0.1184925715333548,
+      "best": {
+        "source": {
+          "gain": 0.010067758077174147,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.00985133369571026,
+          "point": 33
+        }
+      },
+      "chosen": "source",
+      "episode": 52,
+      "gain": 0.010067758077174147,
+      "gainIfModeKnown": 0.0018658786344053703,
+      "panel": "retained"
+    },
+    {
+      "before": 0.18943929757591052,
+      "best": {
+        "source": {
+          "gain": 0.05507498920422584,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.060672517876966356,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 53,
+      "gain": 0.060672517876966356,
+      "gainIfModeKnown": 0.003888792081824655,
+      "panel": "retained"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 54,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "retained"
+    },
+    {
+      "before": 0.12857160267983941,
+      "best": {
+        "source": {
+          "gain": 0.0009174975700674947,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.12390170596835919,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 55,
+      "gain": 0.12390170596835919,
+      "gainIfModeKnown": 0.1236458176973746,
+      "panel": "retained"
+    },
+    {
+      "before": 0.2095782162437004,
+      "best": {
+        "source": {
+          "gain": 0.013834049624085853,
+          "point": 11
+        },
+        "target": {
+          "gain": 0.01775926192820155,
+          "point": 11
+        }
+      },
+      "chosen": "target",
+      "episode": 56,
+      "gain": 0.01775926192820155,
+      "gainIfModeKnown": 0.005121261819709884,
+      "panel": "retained"
+    },
+    {
+      "before": 0.14334950107730687,
+      "best": {
+        "source": {
+          "gain": 0.01357955707711898,
+          "point": 19
+        },
+        "target": {
+          "gain": 0.01686195667807331,
+          "point": 7
+        }
+      },
+      "chosen": "target",
+      "episode": 57,
+      "gain": 0.01686195667807331,
+      "gainIfModeKnown": 0.003523197952347624,
+      "panel": "retained"
+    },
+    {
+      "before": 0.1830063775718806,
+      "best": {
+        "source": {
+          "gain": 0.034041875671614714,
+          "point": 18
+        },
+        "target": {
+          "gain": 0.03876958285082611,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 58,
+      "gain": 0.03876958285082611,
+      "gainIfModeKnown": 0.009255922905857531,
+      "panel": "retained"
+    },
+    {
+      "before": 0.2129205890751083,
+      "best": {
+        "source": {
+          "gain": 0.009978182033714509,
+          "point": 11
+        },
+        "target": {
+          "gain": 0.019173389568635277,
+          "point": 9
+        }
+      },
+      "chosen": "target",
+      "episode": 59,
+      "gain": 0.019173389568635277,
+      "gainIfModeKnown": 0.014170067409833037,
+      "panel": "retained"
+    },
+    {
+      "before": 0.2054709932346071,
+      "best": {
+        "source": {
+          "gain": 0.01959990457134409,
+          "point": 11
+        },
+        "target": {
+          "gain": 0.02500681390011269,
+          "point": 11
+        }
+      },
+      "chosen": "target",
+      "episode": 60,
+      "gain": 0.02500681390011269,
+      "gainIfModeKnown": 0.0071603261495706855,
+      "panel": "retained"
+    },
+    {
+      "before": 0.06460222669709406,
+      "best": {
+        "source": {
+          "gain": 0.021714130447983388,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.030591043716064092,
+          "point": 10
+        }
+      },
+      "chosen": "target",
+      "episode": 61,
+      "gain": 0.030591043716064092,
+      "gainIfModeKnown": 0.032129537450878855,
+      "panel": "retained"
+    },
+    {
+      "before": 0.13686117192969133,
+      "best": {
+        "source": {
+          "gain": 0.022319885714694628,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.02772501515001342,
+          "point": 7
+        }
+      },
+      "chosen": "target",
+      "episode": 62,
+      "gain": 0.02772501515001342,
+      "gainIfModeKnown": 0.006708550115232047,
+      "panel": "retained"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 63,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "retained"
+    },
+    {
+      "before": 0.18068854492614012,
+      "best": {
+        "source": {
+          "gain": 0.015894460477984103,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.01497933043164211,
+          "point": 34
+        }
+      },
+      "chosen": "source",
+      "episode": 64,
+      "gain": 0.015894460477984103,
+      "gainIfModeKnown": 0.010608569842961647,
+      "panel": "retained"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 65,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "retained"
+    },
+    {
+      "before": 0.0866621750199323,
+      "best": {
+        "source": {
+          "gain": 0.04118909795631075,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.045292962585045025,
+          "point": 9
+        }
+      },
+      "chosen": "target",
+      "episode": 66,
+      "gain": 0.045292962585045025,
+      "gainIfModeKnown": 0.009905326500566088,
+      "panel": "retained"
+    },
+    {
+      "before": 0.12386064140250874,
+      "best": {
+        "source": {
+          "gain": 0.01830889565682603,
+          "point": 10
+        },
+        "target": {
+          "gain": 0.0195165674684469,
+          "point": 10
+        }
+      },
+      "chosen": "target",
+      "episode": 67,
+      "gain": 0.0195165674684469,
+      "gainIfModeKnown": 0.009822625239909483,
+      "panel": "retained"
+    },
+    {
+      "before": 0.210432857805338,
+      "best": {
+        "source": {
+          "gain": 0.012956645791711989,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.015940680960624443,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 68,
+      "gain": 0.015940680960624443,
+      "gainIfModeKnown": 0.008752851124615069,
+      "panel": "retained"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 69,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "retained"
+    },
+    {
+      "before": 0.1885471517986991,
+      "best": {
+        "source": {
+          "gain": 0.013499542900712891,
+          "point": 17
+        },
+        "target": {
+          "gain": 0.019878364947865323,
+          "point": 17
+        }
+      },
+      "chosen": "target",
+      "episode": 70,
+      "gain": 0.019878364947865323,
+      "gainIfModeKnown": 0.013252275461905959,
+      "panel": "retained"
+    },
+    {
+      "before": 0.08537161566205412,
+      "best": {
+        "source": {
+          "gain": 0.02194538426284108,
+          "point": 19
+        },
+        "target": {
+          "gain": 0.038126746559643446,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 71,
+      "gain": 0.038126746559643446,
+      "gainIfModeKnown": 0.00038615269357617464,
+      "panel": "retained"
+    },
+    {
+      "before": 0.13317781998551909,
+      "best": {
+        "source": {
+          "gain": 0.006277714755893397,
+          "point": 7
+        },
+        "target": {
+          "gain": 0.01332087867227373,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 72,
+      "gain": 0.01332087867227373,
+      "gainIfModeKnown": 0.0023246136099762975,
+      "panel": "retained"
+    },
+    {
+      "before": 0.2249531486640029,
+      "best": {
+        "source": {
+          "gain": 0.07434421757486867,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.07464349175173399,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 73,
+      "gain": 0.07464349175173399,
+      "gainIfModeKnown": 0.001666361495443906,
+      "panel": "retained"
+    },
+    {
+      "before": 0.19458236397063672,
+      "best": {
+        "source": {
+          "gain": 0.023187910763324028,
+          "point": 18
+        },
+        "target": {
+          "gain": 0.04533390918698986,
+          "point": 19
+        }
+      },
+      "chosen": "target",
+      "episode": 74,
+      "gain": 0.04533390918698986,
+      "gainIfModeKnown": 0.034401045731253736,
+      "panel": "retained"
+    },
+    {
+      "before": 0.23135245732155924,
+      "best": {
+        "source": {
+          "gain": 0.059126520342523164,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.05391305288971101,
+          "point": 6
+        }
+      },
+      "chosen": "source",
+      "episode": 75,
+      "gain": 0.059126520342523164,
+      "gainIfModeKnown": 0.03292297305268444,
+      "panel": "retained"
+    },
+    {
+      "before": 0.048969037317468836,
+      "best": {
+        "source": {
+          "gain": 0.02337180717411411,
+          "point": 10
+        },
+        "target": {
+          "gain": 0.024986479177934024,
+          "point": 10
+        }
+      },
+      "chosen": "target",
+      "episode": 76,
+      "gain": 0.024986479177934024,
+      "gainIfModeKnown": 2.0796207957344602e-32,
+      "panel": "retained"
+    },
+    {
+      "before": 0.16044158947076295,
+      "best": {
+        "source": {
+          "gain": 0.04107857285432072,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.04151401417445196,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 77,
+      "gain": 0.04151401417445196,
+      "gainIfModeKnown": 0.007375868578518926,
+      "panel": "retained"
+    },
+    {
+      "before": 0.1553329228718523,
+      "best": {
+        "source": {
+          "gain": 0.012252024609581084,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.011410660816506164,
+          "point": 32
+        }
+      },
+      "chosen": "source",
+      "episode": 78,
+      "gain": 0.012252024609581084,
+      "gainIfModeKnown": 0.004731659270992986,
+      "panel": "retained"
+    },
+    {
+      "before": 0.12118192677859832,
+      "best": {
+        "source": {
+          "gain": 0.0301439049600139,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.02059147918572272,
+          "point": 18
+        }
+      },
+      "chosen": "source",
+      "episode": 79,
+      "gain": 0.0301439049600139,
+      "gainIfModeKnown": 0.004073072039514801,
+      "panel": "retained"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 80,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "retained"
+    },
+    {
+      "before": 0.13754631441381018,
+      "best": {
+        "source": {
+          "gain": 0.013802217489464303,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.0338244022731626,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 81,
+      "gain": 0.0338244022731626,
+      "gainIfModeKnown": 0.0027928127047872862,
+      "panel": "retained"
+    },
+    {
+      "before": 0.15468839630791725,
+      "best": {
+        "source": {
+          "gain": 0.019885832785400077,
+          "point": 9
+        },
+        "target": {
+          "gain": 0.021845433270226207,
+          "point": 9
+        }
+      },
+      "chosen": "target",
+      "episode": 82,
+      "gain": 0.021845433270226207,
+      "gainIfModeKnown": 0.005114652053786257,
+      "panel": "retained"
+    },
+    {
+      "before": 0.13913898485230317,
+      "best": {
+        "source": {
+          "gain": 0.058783097835912956,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.06508058805977061,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 83,
+      "gain": 0.06508058805977061,
+      "gainIfModeKnown": 0.006081051195192031,
+      "panel": "retained"
+    },
+    {
+      "before": 0.1510093038861462,
+      "best": {
+        "source": {
+          "gain": 0.031754493779653864,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.0329619853688677,
+          "point": 35
+        }
+      },
+      "chosen": "target",
+      "episode": 84,
+      "gain": 0.0329619853688677,
+      "gainIfModeKnown": 0.004595555545383079,
+      "panel": "retained"
+    },
+    {
+      "before": 0.19789756857151647,
+      "best": {
+        "source": {
+          "gain": 0.025706995288932978,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.02923128089549656,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 85,
+      "gain": 0.02923128089549656,
+      "gainIfModeKnown": 0.002360347907827307,
+      "panel": "retained"
+    },
+    {
+      "before": 0.13294314435202995,
+      "best": {
+        "source": {
+          "gain": 0.029446736102988497,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.03021442776694594,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 86,
+      "gain": 0.03021442776694594,
+      "gainIfModeKnown": 0.005529795356706275,
+      "panel": "retained"
+    },
+    {
+      "before": 0.19873622921542125,
+      "best": {
+        "source": {
+          "gain": 0.010820372592669318,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.015982997250624905,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 87,
+      "gain": 0.015982997250624905,
+      "gainIfModeKnown": 0.0061117283756203546,
+      "panel": "retained"
+    },
+    {
+      "before": 0.01875,
+      "best": {
+        "source": {
+          "gain": 0.018651130893458524,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.018750000000000003,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 88,
+      "gain": 0.018750000000000003,
+      "gainIfModeKnown": 3.919603027839815e-36,
+      "panel": "retained"
+    },
+    {
+      "before": 0.21047707742050886,
+      "best": {
+        "source": {
+          "gain": 0.013111662375486874,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.023336676598601565,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 89,
+      "gain": 0.023336676598601565,
+      "gainIfModeKnown": 0.007150998290300727,
+      "panel": "retained"
+    },
+    {
+      "before": 0.15101043398987338,
+      "best": {
+        "source": {
+          "gain": 0.012710952923953486,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.013059124648709397,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 90,
+      "gain": 0.013059124648709397,
+      "gainIfModeKnown": 0.0031006211123565364,
+      "panel": "retained"
+    },
+    {
+      "before": 0.15748482851757412,
+      "best": {
+        "source": {
+          "gain": 0.0395277270320954,
+          "point": 11
+        },
+        "target": {
+          "gain": 0.04364033764775537,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 91,
+      "gain": 0.04364033764775537,
+      "gainIfModeKnown": 0.003293848688077084,
+      "panel": "retained"
+    },
+    {
+      "before": 0.12011437202056803,
+      "best": {
+        "source": {
+          "gain": 0.011115202627535126,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.015431880150601141,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 92,
+      "gain": 0.015431880150601141,
+      "gainIfModeKnown": 0.0024465141097603084,
+      "panel": "retained"
+    },
+    {
+      "before": 0.18252191398667988,
+      "best": {
+        "source": {
+          "gain": 0.007829500444291355,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.012636655772739069,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 93,
+      "gain": 0.012636655772739069,
+      "gainIfModeKnown": 0.005954470694743313,
+      "panel": "retained"
+    },
+    {
+      "before": 0.11586375701612006,
+      "best": {
+        "source": {
+          "gain": 0.012435844622924895,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.01954551519182797,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 94,
+      "gain": 0.01954551519182797,
+      "gainIfModeKnown": 0.0015625665844190924,
+      "panel": "retained"
+    },
+    {
+      "before": 1.951219437883168e-05,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 6
+        },
+        "target": {
+          "gain": 1.9512194378781705e-05,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 95,
+      "gain": 1.9512194378781705e-05,
+      "gainIfModeKnown": 4.8751920368613265e-06,
+      "panel": "retained"
+    },
+    {
+      "before": 0.13224182036440504,
+      "best": {
+        "source": {
+          "gain": 0.019290322087893226,
+          "point": 7
+        },
+        "target": {
+          "gain": 0.01609264997477518,
+          "point": 34
+        }
+      },
+      "chosen": "source",
+      "episode": 96,
+      "gain": 0.019290322087893226,
+      "gainIfModeKnown": 0.0020249180373987665,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.16046294100711614,
+      "best": {
+        "source": {
+          "gain": 0.04928443400725005,
+          "point": 9
+        },
+        "target": {
+          "gain": 0.0542911889736683,
+          "point": 9
+        }
+      },
+      "chosen": "target",
+      "episode": 97,
+      "gain": 0.0542911889736683,
+      "gainIfModeKnown": 0.003826070475255245,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.14087056549059457,
+      "best": {
+        "source": {
+          "gain": 0.025961272033011566,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.028074715736608497,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 98,
+      "gain": 0.028074715736608497,
+      "gainIfModeKnown": 0.012761478072640725,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.14770707875805472,
+      "best": {
+        "source": {
+          "gain": 0.01424106628093385,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.014943984933514547,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 99,
+      "gain": 0.014943984933514547,
+      "gainIfModeKnown": 0.001277702468857827,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.16582598173972124,
+      "best": {
+        "source": {
+          "gain": 0.042221848255532206,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.04660068441287818,
+          "point": 17
+        }
+      },
+      "chosen": "target",
+      "episode": 100,
+      "gain": 0.04660068441287818,
+      "gainIfModeKnown": 0.00018158595250032227,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 101,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.14354947327261225,
+      "best": {
+        "source": {
+          "gain": 0.028727179794419005,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.03098245959172569,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 102,
+      "gain": 0.03098245959172569,
+      "gainIfModeKnown": 0.0070493526260348984,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.13882153338495956,
+      "best": {
+        "source": {
+          "gain": 0.007853683881158076,
+          "point": 18
+        },
+        "target": {
+          "gain": 0.008509742102540319,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 103,
+      "gain": 0.008509742102540319,
+      "gainIfModeKnown": 0.004097433766413895,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.15145805424092684,
+      "best": {
+        "source": {
+          "gain": 0.018701381783807987,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.019071087757179292,
+          "point": 17
+        }
+      },
+      "chosen": "target",
+      "episode": 104,
+      "gain": 0.019071087757179292,
+      "gainIfModeKnown": 0.012844830718565535,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.00015584411374436327,
+      "best": {
+        "source": {
+          "gain": 9.70988999699338e-06,
+          "point": 17
+        },
+        "target": {
+          "gain": 0.0001558441137443217,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 105,
+      "gain": 0.0001558441137443217,
+      "gainIfModeKnown": 3.8900246800454704e-05,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.14920513823923673,
+      "best": {
+        "source": {
+          "gain": 0.002705006334945777,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.040930922380128194,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 106,
+      "gain": 0.040930922380128194,
+      "gainIfModeKnown": 0.04625612849640179,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.16214890577427948,
+      "best": {
+        "source": {
+          "gain": 0.01711864082837737,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.019707443649752014,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 107,
+      "gain": 0.019707443649752014,
+      "gainIfModeKnown": 0.00538361379099473,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 108,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.12211422520681547,
+      "best": {
+        "source": {
+          "gain": 0.007801758106169384,
+          "point": 18
+        },
+        "target": {
+          "gain": 0.011575505491101772,
+          "point": 7
+        }
+      },
+      "chosen": "target",
+      "episode": 109,
+      "gain": 0.011575505491101772,
+      "gainIfModeKnown": 0.00650244127022004,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.10690306252396578,
+      "best": {
+        "source": {
+          "gain": 0.09471772878613591,
+          "point": 17
+        },
+        "target": {
+          "gain": 0.09811126280504595,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 110,
+      "gain": 0.09811126280504595,
+      "gainIfModeKnown": 0.03581150418340433,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.1378562663529323,
+      "best": {
+        "source": {
+          "gain": 0.02785573064349129,
+          "point": 18
+        },
+        "target": {
+          "gain": 0.025045015496107048,
+          "point": 18
+        }
+      },
+      "chosen": "source",
+      "episode": 111,
+      "gain": 0.02785573064349129,
+      "gainIfModeKnown": 0.007570433415796153,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.18037548637918083,
+      "best": {
+        "source": {
+          "gain": 0.015601026390054645,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.020915026717116706,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 112,
+      "gain": 0.020915026717116706,
+      "gainIfModeKnown": 0.005607240445350378,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.20000998349234073,
+      "best": {
+        "source": {
+          "gain": 0.02241451875275184,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.025735542946561014,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 113,
+      "gain": 0.025735542946561014,
+      "gainIfModeKnown": 0.002021992422326568,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.16670997789536854,
+      "best": {
+        "source": {
+          "gain": 0.01547688117480948,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.01709950142059544,
+          "point": 35
+        }
+      },
+      "chosen": "target",
+      "episode": 114,
+      "gain": 0.01709950142059544,
+      "gainIfModeKnown": 0.004919919110665017,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.1839499188618158,
+      "best": {
+        "source": {
+          "gain": 0.012418685642761112,
+          "point": 17
+        },
+        "target": {
+          "gain": 0.02981394300032319,
+          "point": 7
+        }
+      },
+      "chosen": "target",
+      "episode": 115,
+      "gain": 0.02981394300032319,
+      "gainIfModeKnown": 0.034729881578464974,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.07842638051993125,
+      "best": {
+        "source": {
+          "gain": 0.016839724785968384,
+          "point": 10
+        },
+        "target": {
+          "gain": 0.023228943317561788,
+          "point": 11
+        }
+      },
+      "chosen": "target",
+      "episode": 116,
+      "gain": 0.023228943317561788,
+      "gainIfModeKnown": 0.017948800286874178,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.15614138386940357,
+      "best": {
+        "source": {
+          "gain": 0.04543226602276752,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.04701318173703836,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 117,
+      "gain": 0.04701318173703836,
+      "gainIfModeKnown": 0.0014161938973931063,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.12902173035689077,
+      "best": {
+        "source": {
+          "gain": 0.016702537004829494,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.01750939964892534,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 118,
+      "gain": 0.01750939964892534,
+      "gainIfModeKnown": 0.005505557657939462,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.16176197599706515,
+      "best": {
+        "source": {
+          "gain": 0.011745817906493183,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.015768617788336714,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 119,
+      "gain": 0.015768617788336714,
+      "gainIfModeKnown": 0.0033287953696407176,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.17006304140222397,
+      "best": {
+        "source": {
+          "gain": 0.02659222522463133,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.028271916136466704,
+          "point": 35
+        }
+      },
+      "chosen": "target",
+      "episode": 120,
+      "gain": 0.028271916136466704,
+      "gainIfModeKnown": 0.004397250252705136,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.17297246445585326,
+      "best": {
+        "source": {
+          "gain": 0.014356019914967634,
+          "point": 11
+        },
+        "target": {
+          "gain": 0.015281340500778805,
+          "point": 11
+        }
+      },
+      "chosen": "target",
+      "episode": 121,
+      "gain": 0.015281340500778805,
+      "gainIfModeKnown": 0.0124553926008709,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.14837185898881872,
+      "best": {
+        "source": {
+          "gain": 0.0254219406846561,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.026151535070058757,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 122,
+      "gain": 0.026151535070058757,
+      "gainIfModeKnown": 0.002247904590132655,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.1362251106437734,
+      "best": {
+        "source": {
+          "gain": 0.017391089144681137,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.022676771083947812,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 123,
+      "gain": 0.022676771083947812,
+      "gainIfModeKnown": 0.005040511055632504,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.1285525171307923,
+      "best": {
+        "source": {
+          "gain": 0.0010438011826749652,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.12332204927181648,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 124,
+      "gain": 0.12332204927181648,
+      "gainIfModeKnown": 0.12375310488034129,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.19312240952539408,
+      "best": {
+        "source": {
+          "gain": 0.028770894436505594,
+          "point": 7
+        },
+        "target": {
+          "gain": 0.026716572795429216,
+          "point": 7
+        }
+      },
+      "chosen": "source",
+      "episode": 125,
+      "gain": 0.028770894436505594,
+      "gainIfModeKnown": 0.025612970695009493,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.16174281566681206,
+      "best": {
+        "source": {
+          "gain": 0.04096257363932577,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.04192093713603255,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 126,
+      "gain": 0.04192093713603255,
+      "gainIfModeKnown": 0.004835521601905552,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.20991179283574612,
+      "best": {
+        "source": {
+          "gain": 0.007526929512023898,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.01761791307293312,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 127,
+      "gain": 0.01761791307293312,
+      "gainIfModeKnown": 0.007996963747769478,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.1020509869883778,
+      "best": {
+        "source": {
+          "gain": 0.007815242527558969,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.007301729037091766,
+          "point": 8
+        }
+      },
+      "chosen": "source",
+      "episode": 128,
+      "gain": 0.007815242527558969,
+      "gainIfModeKnown": 0.0031853233153312554,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.17424601445572857,
+      "best": {
+        "source": {
+          "gain": 0.005452222528439552,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.00470853406863902,
+          "point": 11
+        }
+      },
+      "chosen": "source",
+      "episode": 129,
+      "gain": 0.005452222528439552,
+      "gainIfModeKnown": 0.002902432914141407,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.2117779766496659,
+      "best": {
+        "source": {
+          "gain": 0.015332990284713731,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.021883614550760794,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 130,
+      "gain": 0.021883614550760794,
+      "gainIfModeKnown": 0.004733753339971435,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.17361628582671584,
+      "best": {
+        "source": {
+          "gain": 0.06606588858497262,
+          "point": 9
+        },
+        "target": {
+          "gain": 0.0696861527189039,
+          "point": 9
+        }
+      },
+      "chosen": "target",
+      "episode": 131,
+      "gain": 0.0696861527189039,
+      "gainIfModeKnown": 0.009199548770811231,
+      "panel": "swapped"
+    },
+    {
+      "before": 4.440892098500626e-17,
+      "best": {
+        "source": {
+          "gain": 4.9303806576313234e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 4.9303806576313234e-33,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 132,
+      "gain": 4.9303806576313234e-33,
+      "gainIfModeKnown": 4.9303806576313234e-33,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.10675155345709397,
+      "best": {
+        "source": {
+          "gain": 0.019948295528857764,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.02097910632251537,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 133,
+      "gain": 0.02097910632251537,
+      "gainIfModeKnown": 0.003361766298284047,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.1581078556585979,
+      "best": {
+        "source": {
+          "gain": 0.011018045893433932,
+          "point": 9
+        },
+        "target": {
+          "gain": 0.01600606519467763,
+          "point": 9
+        }
+      },
+      "chosen": "target",
+      "episode": 134,
+      "gain": 0.01600606519467763,
+      "gainIfModeKnown": 0.0012976800917405594,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.19604519332303277,
+      "best": {
+        "source": {
+          "gain": 0.12118375811414966,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.12919422638032863,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 135,
+      "gain": 0.12919422638032863,
+      "gainIfModeKnown": 0.034059726997939306,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.11965642897684876,
+      "best": {
+        "source": {
+          "gain": 0.07288129084741686,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.07460691295953181,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 136,
+      "gain": 0.07460691295953181,
+      "gainIfModeKnown": 0.03134684659662185,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.16903840749350083,
+      "best": {
+        "source": {
+          "gain": 0.0025110218155917543,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.012079092986849255,
+          "point": 35
+        }
+      },
+      "chosen": "target",
+      "episode": 137,
+      "gain": 0.012079092986849255,
+      "gainIfModeKnown": 0.0069283540666355455,
+      "panel": "swapped"
+    },
+    {
+      "before": 5.5511151231257815e-17,
+      "best": {
+        "source": {
+          "gain": 6.162975822039154e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 6.162975822039154e-33,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 138,
+      "gain": 6.162975822039154e-33,
+      "gainIfModeKnown": 6.162975822039154e-33,
+      "panel": "swapped"
+    },
+    {
+      "before": 5.5511151231257815e-17,
+      "best": {
+        "source": {
+          "gain": 6.162975822039154e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 6.162975822039154e-33,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 139,
+      "gain": 6.162975822039154e-33,
+      "gainIfModeKnown": 6.162975822039154e-33,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.02854913150132459,
+      "best": {
+        "source": {
+          "gain": 0.017709635061112835,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.018040416139301838,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 140,
+      "gain": 0.018040416139301838,
+      "gainIfModeKnown": 0.0015305997565891244,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.22198821145882816,
+      "best": {
+        "source": {
+          "gain": 0.018382755201831864,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.02940287316969212,
+          "point": 7
+        }
+      },
+      "chosen": "target",
+      "episode": 141,
+      "gain": 0.02940287316969212,
+      "gainIfModeKnown": 0.010717725949457527,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.21425285776590983,
+      "best": {
+        "source": {
+          "gain": 0.012792311356305828,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.028438875875438065,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 142,
+      "gain": 0.028438875875438065,
+      "gainIfModeKnown": 0.007175114305100707,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.12432752595176669,
+      "best": {
+        "source": {
+          "gain": 0.02488186869873814,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.02625863532138478,
+          "point": 19
+        }
+      },
+      "chosen": "target",
+      "episode": 143,
+      "gain": 0.02625863532138478,
+      "gainIfModeKnown": 0.0019964344104926634,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 144,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.16730751296394963,
+      "best": {
+        "source": {
+          "gain": 0.01798236499608333,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.028178960994924267,
+          "point": 19
+        }
+      },
+      "chosen": "target",
+      "episode": 145,
+      "gain": 0.028178960994924267,
+      "gainIfModeKnown": 0.004640868533202789,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.13432115146326667,
+      "best": {
+        "source": {
+          "gain": 0.007033420921495661,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.008755147911234874,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 146,
+      "gain": 0.008755147911234874,
+      "gainIfModeKnown": 0.003439548688156576,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.127090583721016,
+      "best": {
+        "source": {
+          "gain": 0.014557977678322587,
+          "point": 19
+        },
+        "target": {
+          "gain": 0.020331721265883507,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 147,
+      "gain": 0.020331721265883507,
+      "gainIfModeKnown": 0.025908742176721407,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.15630021654716314,
+      "best": {
+        "source": {
+          "gain": 0.008701999806168583,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.009098724174469419,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 148,
+      "gain": 0.009098724174469419,
+      "gainIfModeKnown": 0.0013350479681493522,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.19306400566915366,
+      "best": {
+        "source": {
+          "gain": 0.014018203116613288,
+          "point": 18
+        },
+        "target": {
+          "gain": 0.029854410971569382,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 149,
+      "gain": 0.029854410971569382,
+      "gainIfModeKnown": 0.008679754445454341,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.2003400317248309,
+      "best": {
+        "source": {
+          "gain": 0.011910917257424233,
+          "point": 11
+        },
+        "target": {
+          "gain": 0.0160906045748094,
+          "point": 11
+        }
+      },
+      "chosen": "target",
+      "episode": 150,
+      "gain": 0.0160906045748094,
+      "gainIfModeKnown": 0.013670795755540437,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.23142467386918136,
+      "best": {
+        "source": {
+          "gain": 0.05123494431511831,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.051943075723569446,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 151,
+      "gain": 0.051943075723569446,
+      "gainIfModeKnown": 0.008817574733699991,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.2107176863794117,
+      "best": {
+        "source": {
+          "gain": 0.02069415552464222,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.022784003075256538,
+          "point": 35
+        }
+      },
+      "chosen": "target",
+      "episode": 152,
+      "gain": 0.022784003075256538,
+      "gainIfModeKnown": 0.00518013324626984,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.21179673050548292,
+      "best": {
+        "source": {
+          "gain": 0.062456327680811316,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.08816050529793978,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 153,
+      "gain": 0.08816050529793978,
+      "gainIfModeKnown": 0.017266775397456132,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.16516272745639032,
+      "best": {
+        "source": {
+          "gain": 0.008280951459754007,
+          "point": 7
+        },
+        "target": {
+          "gain": 0.009222980883228777,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 154,
+      "gain": 0.009222980883228777,
+      "gainIfModeKnown": 0.005282312181688616,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.18151889842165503,
+      "best": {
+        "source": {
+          "gain": 0.008688542257426697,
+          "point": 19
+        },
+        "target": {
+          "gain": 0.011045139855319538,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 155,
+      "gain": 0.011045139855319538,
+      "gainIfModeKnown": 0.0017265774727784318,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 156,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.1266389289728957,
+      "best": {
+        "source": {
+          "gain": 0.024590051036481864,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.02144222633501259,
+          "point": 6
+        }
+      },
+      "chosen": "source",
+      "episode": 157,
+      "gain": 0.024590051036481864,
+      "gainIfModeKnown": 0.002567218472571564,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.22220609556794052,
+      "best": {
+        "source": {
+          "gain": 0.01882707415411909,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.026977724707051717,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 158,
+      "gain": 0.026977724707051717,
+      "gainIfModeKnown": 0.01520289366793,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.19878525829982308,
+      "best": {
+        "source": {
+          "gain": 0.03409843058242898,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.03578374641010509,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 159,
+      "gain": 0.03578374641010509,
+      "gainIfModeKnown": 0.02283357137170745,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 160,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.005249837326725923,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.002138637595636168,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 161,
+      "gain": 0.002138637595636168,
+      "gainIfModeKnown": 0.0015665083112223544,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.19300812676334975,
+      "best": {
+        "source": {
+          "gain": 0.02347237967885656,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.02922781069312619,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 162,
+      "gain": 0.02922781069312619,
+      "gainIfModeKnown": 0.006841629671897272,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.16122801072800683,
+      "best": {
+        "source": {
+          "gain": 0.01804494378266454,
+          "point": 19
+        },
+        "target": {
+          "gain": 0.018661434284259745,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 163,
+      "gain": 0.018661434284259745,
+      "gainIfModeKnown": 0.016366247932194534,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.13894654461246694,
+      "best": {
+        "source": {
+          "gain": 0.026801348518070256,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.016709595997852014,
+          "point": 4
+        }
+      },
+      "chosen": "source",
+      "episode": 164,
+      "gain": 0.026801348518070256,
+      "gainIfModeKnown": 0.0023886854978707357,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.12317534761515385,
+      "best": {
+        "source": {
+          "gain": 0.010832836775747503,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.013164036517288754,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 165,
+      "gain": 0.013164036517288754,
+      "gainIfModeKnown": 0.005997208591840467,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.17952086245418059,
+      "best": {
+        "source": {
+          "gain": 0.10672597086570507,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.11001108632088255,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 166,
+      "gain": 0.11001108632088255,
+      "gainIfModeKnown": 0.05236312273126044,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 167,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.15177994200224018,
+      "best": {
+        "source": {
+          "gain": 0.03393260838590899,
+          "point": 10
+        },
+        "target": {
+          "gain": 0.03587102041509441,
+          "point": 10
+        }
+      },
+      "chosen": "target",
+      "episode": 168,
+      "gain": 0.03587102041509441,
+      "gainIfModeKnown": 0.006706515402286547,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.1438402472694759,
+      "best": {
+        "source": {
+          "gain": 0.013474138843384045,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.013280802962049998,
+          "point": 10
+        }
+      },
+      "chosen": "source",
+      "episode": 169,
+      "gain": 0.013474138843384045,
+      "gainIfModeKnown": 0.0017061195395592856,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.15196468305373217,
+      "best": {
+        "source": {
+          "gain": 0.011644395696402222,
+          "point": 7
+        },
+        "target": {
+          "gain": 0.012892381270582443,
+          "point": 17
+        }
+      },
+      "chosen": "target",
+      "episode": 170,
+      "gain": 0.012892381270582443,
+      "gainIfModeKnown": 0.0045542970525768375,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.017414854239587045,
+      "best": {
+        "source": {
+          "gain": 0.006147835124391313,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.010595497488936121,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 171,
+      "gain": 0.010595497488936121,
+      "gainIfModeKnown": 0.008070896581104325,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.15446762610034423,
+      "best": {
+        "source": {
+          "gain": 0.07556492570292801,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.08002872214454497,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 172,
+      "gain": 0.08002872214454497,
+      "gainIfModeKnown": 0.03627403570433674,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 173,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.17841513010866575,
+      "best": {
+        "source": {
+          "gain": 0.013971990402317695,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.017397145278270725,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 174,
+      "gain": 0.017397145278270725,
+      "gainIfModeKnown": 0.0055512423153451645,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.12549698723198568,
+      "best": {
+        "source": {
+          "gain": 0.024186126203756642,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.026474541712459117,
+          "point": 35
+        }
+      },
+      "chosen": "target",
+      "episode": 175,
+      "gain": 0.026474541712459117,
+      "gainIfModeKnown": 0.0013942012581610712,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.20426377199057333,
+      "best": {
+        "source": {
+          "gain": 0.011050266318286768,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.012670645432528296,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 176,
+      "gain": 0.012670645432528296,
+      "gainIfModeKnown": 0.005578629713066834,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.1496464933041984,
+      "best": {
+        "source": {
+          "gain": 0.012133399163447484,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.014680128974062675,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 177,
+      "gain": 0.014680128974062675,
+      "gainIfModeKnown": 0.01407660179990644,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.19101017752787938,
+      "best": {
+        "source": {
+          "gain": 0.03028555572113604,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.03449146464600152,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 178,
+      "gain": 0.03449146464600152,
+      "gainIfModeKnown": 0.02217817625926674,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 179,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.14560585784623153,
+      "best": {
+        "source": {
+          "gain": 0.14078222446660776,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.1429294281025123,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 180,
+      "gain": 0.1429294281025123,
+      "gainIfModeKnown": 0.06434743087993941,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.19765057007760264,
+      "best": {
+        "source": {
+          "gain": 0.013513285004495184,
+          "point": 10
+        },
+        "target": {
+          "gain": 0.03212957357051503,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 181,
+      "gain": 0.03212957357051503,
+      "gainIfModeKnown": 0.010401629516433837,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.1390717890356496,
+      "best": {
+        "source": {
+          "gain": 0.01522078596124504,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.018901039878718325,
+          "point": 19
+        }
+      },
+      "chosen": "target",
+      "episode": 182,
+      "gain": 0.018901039878718325,
+      "gainIfModeKnown": 0.005425559167503587,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.03750000000000004,
+      "best": {
+        "source": {
+          "gain": 0.037086996693719995,
+          "point": 17
+        },
+        "target": {
+          "gain": 0.037500000000000006,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 183,
+      "gain": 0.037500000000000006,
+      "gainIfModeKnown": 0.0,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.09775093241008555,
+      "best": {
+        "source": {
+          "gain": 0.03307620533796951,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.04576788838862764,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 184,
+      "gain": 0.04576788838862764,
+      "gainIfModeKnown": 0.010165080505669388,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.14473996153449376,
+      "best": {
+        "source": {
+          "gain": 0.018530409316597645,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.024517667277780604,
+          "point": 7
+        }
+      },
+      "chosen": "target",
+      "episode": 185,
+      "gain": 0.024517667277780604,
+      "gainIfModeKnown": 0.008361870827936338,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.01163357529008113,
+      "best": {
+        "source": {
+          "gain": 0.00163803053174792,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.008539979467267686,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 186,
+      "gain": 0.008539979467267686,
+      "gainIfModeKnown": 0.006529334098932927,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.12905504693441475,
+      "best": {
+        "source": {
+          "gain": 0.040158356421665486,
+          "point": 10
+        },
+        "target": {
+          "gain": 0.04286971120393723,
+          "point": 10
+        }
+      },
+      "chosen": "target",
+      "episode": 187,
+      "gain": 0.04286971120393723,
+      "gainIfModeKnown": 0.0028486728254699567,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.20146443830598323,
+      "best": {
+        "source": {
+          "gain": 0.00832384720423135,
+          "point": 9
+        },
+        "target": {
+          "gain": 0.015927233920729353,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 188,
+      "gain": 0.015927233920729353,
+      "gainIfModeKnown": 0.008095018260818805,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.004014644615578827,
+      "best": {
+        "source": {
+          "gain": 0.00177084559077494,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.00267241720796477,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 189,
+      "gain": 0.00267241720796477,
+      "gainIfModeKnown": 0.002666330008837268,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.039288660174836024,
+      "best": {
+        "source": {
+          "gain": 0.03169092589883349,
+          "point": 18
+        },
+        "target": {
+          "gain": 0.0322828499334875,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 190,
+      "gain": 0.0322828499334875,
+      "gainIfModeKnown": 0.0027389679854752744,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.21174201857209174,
+      "best": {
+        "source": {
+          "gain": 0.030003297124437705,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.03469198861663719,
+          "point": 19
+        }
+      },
+      "chosen": "target",
+      "episode": 191,
+      "gain": 0.03469198861663719,
+      "gainIfModeKnown": 0.06447372608696408,
+      "panel": "swapped"
+    },
+    {
+      "before": 0.1726957579905928,
+      "best": {
+        "source": {
+          "gain": 0.015582325686413384,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.022298054489830743,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 192,
+      "gain": 0.022298054489830743,
+      "gainIfModeKnown": 0.013364619914310248,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.03883565345637565,
+      "best": {
+        "source": {
+          "gain": 0.00022811542253848798,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.036147467483217344,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 193,
+      "gain": 0.036147467483217344,
+      "gainIfModeKnown": 0.0003089647782081245,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 194,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.18147539600678475,
+      "best": {
+        "source": {
+          "gain": 0.02435806498436242,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.02329877848846173,
+          "point": 35
+        }
+      },
+      "chosen": "source",
+      "episode": 195,
+      "gain": 0.02435806498436242,
+      "gainIfModeKnown": 0.0005798692308211536,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.2032557237352482,
+      "best": {
+        "source": {
+          "gain": 0.013517185682761933,
+          "point": 11
+        },
+        "target": {
+          "gain": 0.024815043591693314,
+          "point": 10
+        }
+      },
+      "chosen": "target",
+      "episode": 196,
+      "gain": 0.024815043591693314,
+      "gainIfModeKnown": 0.025240726253405524,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.20489270699752762,
+      "best": {
+        "source": {
+          "gain": 0.028355382410487785,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.025839439924427984,
+          "point": 7
+        }
+      },
+      "chosen": "source",
+      "episode": 197,
+      "gain": 0.028355382410487785,
+      "gainIfModeKnown": 0.022068597179743434,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.16596346668273637,
+      "best": {
+        "source": {
+          "gain": 0.007088996837155703,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.007502221811658242,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 198,
+      "gain": 0.007502221811658242,
+      "gainIfModeKnown": 0.0018679755274216368,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.08126768640614378,
+      "best": {
+        "source": {
+          "gain": 0.008434477238389006,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.01432657806007718,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 199,
+      "gain": 0.01432657806007718,
+      "gainIfModeKnown": 0.012250446818984082,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.01938443672817511,
+      "best": {
+        "source": {
+          "gain": 0.011286848701296988,
+          "point": 7
+        },
+        "target": {
+          "gain": 0.011611827503821942,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 200,
+      "gain": 0.011611827503821942,
+      "gainIfModeKnown": 0.001971381954236623,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.1116129367894195,
+      "best": {
+        "source": {
+          "gain": 0.04875058385426628,
+          "point": 7
+        },
+        "target": {
+          "gain": 0.05393047824477175,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 201,
+      "gain": 0.05393047824477175,
+      "gainIfModeKnown": 0.05455210411585033,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.160067250528898,
+      "best": {
+        "source": {
+          "gain": 0.0205966457539984,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.01989809081918034,
+          "point": 32
+        }
+      },
+      "chosen": "source",
+      "episode": 202,
+      "gain": 0.0205966457539984,
+      "gainIfModeKnown": 0.003784616725947533,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.0006857508528833004,
+      "best": {
+        "source": {
+          "gain": 8.5762366824305e-05,
+          "point": 10
+        },
+        "target": {
+          "gain": 0.0005137212560185383,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 203,
+      "gain": 0.0005137212560185383,
+      "gainIfModeKnown": 0.00012965517929717287,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.19416376525166207,
+      "best": {
+        "source": {
+          "gain": 0.018039564402178472,
+          "point": 7
+        },
+        "target": {
+          "gain": 0.014719201484511595,
+          "point": 5
+        }
+      },
+      "chosen": "source",
+      "episode": 204,
+      "gain": 0.018039564402178472,
+      "gainIfModeKnown": 0.0026313921360415133,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.19116855314803183,
+      "best": {
+        "source": {
+          "gain": 0.05283412526733566,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.04968723683272949,
+          "point": 5
+        }
+      },
+      "chosen": "source",
+      "episode": 205,
+      "gain": 0.05283412526733566,
+      "gainIfModeKnown": 0.002681526954976494,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.12943652600104302,
+      "best": {
+        "source": {
+          "gain": 0.009711156743124009,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.010858815531646178,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 206,
+      "gain": 0.010858815531646178,
+      "gainIfModeKnown": 0.0055191013693174015,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.16093620305214568,
+      "best": {
+        "source": {
+          "gain": 0.01773982029986924,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.02535082139750648,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 207,
+      "gain": 0.02535082139750648,
+      "gainIfModeKnown": 0.003870008842878265,
+      "panel": "reflected"
+    },
+    {
+      "before": 3.330669073875469e-17,
+      "best": {
+        "source": {
+          "gain": 3.697785493223492e-33,
+          "point": 5
+        },
+        "target": {
+          "gain": 3.697785493223492e-33,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 208,
+      "gain": 3.697785493223492e-33,
+      "gainIfModeKnown": 3.697785493223492e-33,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.1724188941418955,
+      "best": {
+        "source": {
+          "gain": 0.02044582229514958,
+          "point": 10
+        },
+        "target": {
+          "gain": 0.03593048617265605,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 209,
+      "gain": 0.03593048617265605,
+      "gainIfModeKnown": 0.032124984979445825,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.11687710029088236,
+      "best": {
+        "source": {
+          "gain": 0.019413874556086928,
+          "point": 17
+        },
+        "target": {
+          "gain": 0.018632014352624748,
+          "point": 16
+        }
+      },
+      "chosen": "source",
+      "episode": 210,
+      "gain": 0.019413874556086928,
+      "gainIfModeKnown": 0.0010523403526508759,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.16398817522171455,
+      "best": {
+        "source": {
+          "gain": 0.03838439389903749,
+          "point": 17
+        },
+        "target": {
+          "gain": 0.025304669032353608,
+          "point": 16
+        }
+      },
+      "chosen": "source",
+      "episode": 211,
+      "gain": 0.03838439389903749,
+      "gainIfModeKnown": 1.0364817623918712e-32,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.0317330911940529,
+      "best": {
+        "source": {
+          "gain": 0.011400583255256821,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.020533527762746716,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 212,
+      "gain": 0.020533527762746716,
+      "gainIfModeKnown": 0.01551368883587659,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 213,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.1311332408677767,
+      "best": {
+        "source": {
+          "gain": 0.030254614551441517,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.054720544284928174,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 214,
+      "gain": 0.054720544284928174,
+      "gainIfModeKnown": 0.003187137256348364,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.1726138825134962,
+      "best": {
+        "source": {
+          "gain": 0.004309404504255727,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.007716733372666872,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 215,
+      "gain": 0.007716733372666872,
+      "gainIfModeKnown": 0.00446805937479028,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.06026138566978902,
+      "best": {
+        "source": {
+          "gain": 0.04439870841098273,
+          "point": 18
+        },
+        "target": {
+          "gain": 0.04605314451846794,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 216,
+      "gain": 0.04605314451846794,
+      "gainIfModeKnown": 0.014671651410961783,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.17194396735168477,
+      "best": {
+        "source": {
+          "gain": 0.022948940632080177,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.014921794402896354,
+          "point": 5
+        }
+      },
+      "chosen": "source",
+      "episode": 217,
+      "gain": 0.022948940632080177,
+      "gainIfModeKnown": 0.00755239304843216,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.11122180875976398,
+      "best": {
+        "source": {
+          "gain": 0.021308676352591514,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.02576438628745896,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 218,
+      "gain": 0.02576438628745896,
+      "gainIfModeKnown": 0.005468401310797228,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.11218847542118016,
+      "best": {
+        "source": {
+          "gain": 0.016823854899521817,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.018589465859348737,
+          "point": 35
+        }
+      },
+      "chosen": "target",
+      "episode": 219,
+      "gain": 0.018589465859348737,
+      "gainIfModeKnown": 0.0034965751881567793,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.12728069348370968,
+      "best": {
+        "source": {
+          "gain": 0.009392338844338481,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.01648347308088266,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 220,
+      "gain": 0.01648347308088266,
+      "gainIfModeKnown": 0.002670637964325757,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.02345413214753636,
+      "best": {
+        "source": {
+          "gain": 0.006024617341326664,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.011232313223152855,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 221,
+      "gain": 0.011232313223152855,
+      "gainIfModeKnown": 0.008602074416121184,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.15810494004692907,
+      "best": {
+        "source": {
+          "gain": 0.008868626189853242,
+          "point": 7
+        },
+        "target": {
+          "gain": 0.00397070189924012,
+          "point": 16
+        }
+      },
+      "chosen": "source",
+      "episode": 222,
+      "gain": 0.008868626189853242,
+      "gainIfModeKnown": 0.0026101458485698753,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.024145766713218626,
+      "best": {
+        "source": {
+          "gain": 0.007178289895221514,
+          "point": 18
+        },
+        "target": {
+          "gain": 0.013061621781530048,
+          "point": 10
+        }
+      },
+      "chosen": "target",
+      "episode": 223,
+      "gain": 0.013061621781530048,
+      "gainIfModeKnown": 0.00976807530937811,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.18978031768221099,
+      "best": {
+        "source": {
+          "gain": 0.03943894013415884,
+          "point": 19
+        },
+        "target": {
+          "gain": 0.014842168911855561,
+          "point": 17
+        }
+      },
+      "chosen": "source",
+      "episode": 224,
+      "gain": 0.03943894013415884,
+      "gainIfModeKnown": 0.012243863861458265,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.18146825647283196,
+      "best": {
+        "source": {
+          "gain": 0.025922293327992625,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.03838520610411237,
+          "point": 17
+        }
+      },
+      "chosen": "target",
+      "episode": 225,
+      "gain": 0.03838520610411237,
+      "gainIfModeKnown": 0.044388876301655264,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.0006715544610938163,
+      "best": {
+        "source": {
+          "gain": 6.865331943488065e-05,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.00045513263528059686,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 226,
+      "gain": 0.00045513263528059686,
+      "gainIfModeKnown": 0.00011512108464897247,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.1789551792917595,
+      "best": {
+        "source": {
+          "gain": 0.012791513027016227,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.016733733622495434,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 227,
+      "gain": 0.016733733622495434,
+      "gainIfModeKnown": 0.010230143970322588,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.20468251646396673,
+      "best": {
+        "source": {
+          "gain": 0.012818151041654695,
+          "point": 17
+        },
+        "target": {
+          "gain": 0.017917027725239495,
+          "point": 17
+        }
+      },
+      "chosen": "target",
+      "episode": 228,
+      "gain": 0.017917027725239495,
+      "gainIfModeKnown": 0.004902671968317842,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.10304838940868491,
+      "best": {
+        "source": {
+          "gain": 0.03687118712999004,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.037202797516609196,
+          "point": 19
+        }
+      },
+      "chosen": "target",
+      "episode": 229,
+      "gain": 0.037202797516609196,
+      "gainIfModeKnown": 0.007526568638669511,
+      "panel": "reflected"
+    },
+    {
+      "before": 7.771561172376095e-17,
+      "best": {
+        "source": {
+          "gain": 8.628166150854815e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 8.628166150854815e-33,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 230,
+      "gain": 8.628166150854815e-33,
+      "gainIfModeKnown": 8.628166150854815e-33,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.16067991176056448,
+      "best": {
+        "source": {
+          "gain": 0.021187280948909256,
+          "point": 10
+        },
+        "target": {
+          "gain": 0.02263476537843489,
+          "point": 19
+        }
+      },
+      "chosen": "target",
+      "episode": 231,
+      "gain": 0.02263476537843489,
+      "gainIfModeKnown": 0.00347863818863404,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.11031122032448326,
+      "best": {
+        "source": {
+          "gain": 0.029912289929695992,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.0533700338319683,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 232,
+      "gain": 0.0533700338319683,
+      "gainIfModeKnown": 0.0019896374696744385,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.11439509723542637,
+      "best": {
+        "source": {
+          "gain": 0.01605874874667458,
+          "point": 18
+        },
+        "target": {
+          "gain": 0.01721162728482493,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 233,
+      "gain": 0.01721162728482493,
+      "gainIfModeKnown": 0.003606792616778951,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.14518275270120987,
+      "best": {
+        "source": {
+          "gain": 0.023974743769036397,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.028216206272221843,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 234,
+      "gain": 0.028216206272221843,
+      "gainIfModeKnown": 0.005510552730230756,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.09437046031748042,
+      "best": {
+        "source": {
+          "gain": 3.4996441404641606e-20,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0003942828547308314,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 235,
+      "gain": 0.0003942828547308314,
+      "gainIfModeKnown": 0.00031647177088490997,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.13515446324444788,
+      "best": {
+        "source": {
+          "gain": 0.02314050673782434,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.024369631971668724,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 236,
+      "gain": 0.024369631971668724,
+      "gainIfModeKnown": 0.0031020819024528174,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 237,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.17337330365885853,
+      "best": {
+        "source": {
+          "gain": 0.016688520880446645,
+          "point": 10
+        },
+        "target": {
+          "gain": 0.020566928983957497,
+          "point": 10
+        }
+      },
+      "chosen": "target",
+      "episode": 238,
+      "gain": 0.020566928983957497,
+      "gainIfModeKnown": 0.011092224242979303,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.1917288495950269,
+      "best": {
+        "source": {
+          "gain": 0.022358557413135194,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.030836905619146964,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 239,
+      "gain": 0.030836905619146964,
+      "gainIfModeKnown": 0.03275519891833926,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.13496150343163635,
+      "best": {
+        "source": {
+          "gain": 0.03275402085507128,
+          "point": 18
+        },
+        "target": {
+          "gain": 0.019012589212418076,
+          "point": 7
+        }
+      },
+      "chosen": "source",
+      "episode": 240,
+      "gain": 0.03275402085507128,
+      "gainIfModeKnown": 0.0025337148575512573,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.18422318340802885,
+      "best": {
+        "source": {
+          "gain": 0.04158435906115818,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.02322475152019686,
+          "point": 5
+        }
+      },
+      "chosen": "source",
+      "episode": 241,
+      "gain": 0.04158435906115818,
+      "gainIfModeKnown": 0.0046028368647645125,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.21095891694331873,
+      "best": {
+        "source": {
+          "gain": 0.015679387619210408,
+          "point": 9
+        },
+        "target": {
+          "gain": 0.021856087615138745,
+          "point": 9
+        }
+      },
+      "chosen": "target",
+      "episode": 242,
+      "gain": 0.021856087615138745,
+      "gainIfModeKnown": 0.006586655224831926,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.0375,
+      "best": {
+        "source": {
+          "gain": 0.03732274575607359,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.03749999999999999,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 243,
+      "gain": 0.03749999999999999,
+      "gainIfModeKnown": 8.602964886675555e-33,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.09167036590989461,
+      "best": {
+        "source": {
+          "gain": 0.047658104991068206,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.049204510164895174,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 244,
+      "gain": 0.049204510164895174,
+      "gainIfModeKnown": 0.021280451545414966,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.16607141036967973,
+      "best": {
+        "source": {
+          "gain": 0.03652565913162833,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.032625475037009063,
+          "point": 17
+        }
+      },
+      "chosen": "source",
+      "episode": 245,
+      "gain": 0.03652565913162833,
+      "gainIfModeKnown": 0.0412922312683586,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.11766373043987824,
+      "best": {
+        "source": {
+          "gain": 0.01817478315127834,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.019035026894369554,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 246,
+      "gain": 0.019035026894369554,
+      "gainIfModeKnown": 0.004880325239692481,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.07802226723610234,
+      "best": {
+        "source": {
+          "gain": 0.04496126283575248,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.04606432654413744,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 247,
+      "gain": 0.04606432654413744,
+      "gainIfModeKnown": 0.008073355458257448,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.12458886202733852,
+      "best": {
+        "source": {
+          "gain": 0.022358073142347543,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.020983147922174587,
+          "point": 33
+        }
+      },
+      "chosen": "source",
+      "episode": 248,
+      "gain": 0.022358073142347543,
+      "gainIfModeKnown": 0.002318492823134934,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.14507359761421088,
+      "best": {
+        "source": {
+          "gain": 0.014597482433766896,
+          "point": 11
+        },
+        "target": {
+          "gain": 0.019591659876814202,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 249,
+      "gain": 0.019591659876814202,
+      "gainIfModeKnown": 0.00789492219109722,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.14613355434796257,
+      "best": {
+        "source": {
+          "gain": 0.0362323882423281,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.03074530274702835,
+          "point": 4
+        }
+      },
+      "chosen": "source",
+      "episode": 250,
+      "gain": 0.0362323882423281,
+      "gainIfModeKnown": 0.025013651898593364,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.19596735997534884,
+      "best": {
+        "source": {
+          "gain": 0.026501271819767865,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.023625983977422056,
+          "point": 33
+        }
+      },
+      "chosen": "source",
+      "episode": 251,
+      "gain": 0.026501271819767865,
+      "gainIfModeKnown": 0.017555700373611642,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.13234770650302702,
+      "best": {
+        "source": {
+          "gain": 0.02313520516981913,
+          "point": 10
+        },
+        "target": {
+          "gain": 0.024702786919756616,
+          "point": 10
+        }
+      },
+      "chosen": "target",
+      "episode": 252,
+      "gain": 0.024702786919756616,
+      "gainIfModeKnown": 0.003686764707922122,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.13509018822014088,
+      "best": {
+        "source": {
+          "gain": 0.0065108841319357165,
+          "point": 17
+        },
+        "target": {
+          "gain": 0.009662792966063791,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 253,
+      "gain": 0.009662792966063791,
+      "gainIfModeKnown": 0.007873669893303223,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.1793111502101284,
+      "best": {
+        "source": {
+          "gain": 0.01625491525735846,
+          "point": 9
+        },
+        "target": {
+          "gain": 0.01994370378947241,
+          "point": 9
+        }
+      },
+      "chosen": "target",
+      "episode": 254,
+      "gain": 0.01994370378947241,
+      "gainIfModeKnown": 0.011347726689602572,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.13144568682867183,
+      "best": {
+        "source": {
+          "gain": 0.018661303295169473,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.01964509418254107,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 255,
+      "gain": 0.01964509418254107,
+      "gainIfModeKnown": 0.0032316844860228768,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.12779573392861818,
+      "best": {
+        "source": {
+          "gain": 0.020394004814390555,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.01224177887768885,
+          "point": 8
+        }
+      },
+      "chosen": "source",
+      "episode": 256,
+      "gain": 0.020394004814390555,
+      "gainIfModeKnown": 0.009493236826534968,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.1553172862708404,
+      "best": {
+        "source": {
+          "gain": 0.017750866088291357,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.018955500477982563,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 257,
+      "gain": 0.018955500477982563,
+      "gainIfModeKnown": 0.007198896797696052,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.1490305563779578,
+      "best": {
+        "source": {
+          "gain": 0.020593393337428014,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.03446193902803986,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 258,
+      "gain": 0.03446193902803986,
+      "gainIfModeKnown": 0.0005771877287164098,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 259,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.14455384417877823,
+      "best": {
+        "source": {
+          "gain": 0.01592614832655989,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.031979621935694286,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 260,
+      "gain": 0.031979621935694286,
+      "gainIfModeKnown": 0.016490865041740126,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.08933191503365445,
+      "best": {
+        "source": {
+          "gain": 0.029614425816686225,
+          "point": 10
+        },
+        "target": {
+          "gain": 0.040383350185084904,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 261,
+      "gain": 0.040383350185084904,
+      "gainIfModeKnown": 0.03889489455706464,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.15878965532383113,
+      "best": {
+        "source": {
+          "gain": 0.038266342516577026,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.04223573762493595,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 262,
+      "gain": 0.04223573762493595,
+      "gainIfModeKnown": 0.023301405635158458,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 7.347606604794215e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 263,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.13221792995069137,
+      "best": {
+        "source": {
+          "gain": 0.003680530619853489,
+          "point": 7
+        },
+        "target": {
+          "gain": 0.004355725869702067,
+          "point": 7
+        }
+      },
+      "chosen": "target",
+      "episode": 264,
+      "gain": 0.004355725869702067,
+      "gainIfModeKnown": 0.003841858397959923,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.16158042595522298,
+      "best": {
+        "source": {
+          "gain": 0.011901844127658299,
+          "point": 7
+        },
+        "target": {
+          "gain": 0.017208913374293575,
+          "point": 19
+        }
+      },
+      "chosen": "target",
+      "episode": 265,
+      "gain": 0.017208913374293575,
+      "gainIfModeKnown": 0.003254048718864378,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 8.614945056734358e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 266,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.13058860291067614,
+      "best": {
+        "source": {
+          "gain": 0.017030808500271704,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.016900269004532172,
+          "point": 4
+        }
+      },
+      "chosen": "source",
+      "episode": 267,
+      "gain": 0.017030808500271704,
+      "gainIfModeKnown": 0.007981610327060218,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 268,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 6.1534752753895876e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 269,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.15617810276735242,
+      "best": {
+        "source": {
+          "gain": 0.05624778371026993,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.01678785271086307,
+          "point": 16
+        }
+      },
+      "chosen": "source",
+      "episode": 270,
+      "gain": 0.05624778371026993,
+      "gainIfModeKnown": 0.012481872402103663,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.1835138334746186,
+      "best": {
+        "source": {
+          "gain": 0.00838391020953583,
+          "point": 7
+        },
+        "target": {
+          "gain": 0.007748835781698271,
+          "point": 7
+        }
+      },
+      "chosen": "source",
+      "episode": 271,
+      "gain": 0.00838391020953583,
+      "gainIfModeKnown": 0.014025137950152696,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.11715696586671202,
+      "best": {
+        "source": {
+          "gain": 0.023636433949804907,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.026599194046700317,
+          "point": 35
+        }
+      },
+      "chosen": "target",
+      "episode": 272,
+      "gain": 0.026599194046700317,
+      "gainIfModeKnown": 0.004764738676943843,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.10759344998379147,
+      "best": {
+        "source": {
+          "gain": 0.027755847598136218,
+          "point": 17
+        },
+        "target": {
+          "gain": 0.03316510015993955,
+          "point": 17
+        }
+      },
+      "chosen": "target",
+      "episode": 273,
+      "gain": 0.03316510015993955,
+      "gainIfModeKnown": 0.0036555290882091004,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.16139025227170775,
+      "best": {
+        "source": {
+          "gain": 0.04148752636066509,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.04736956019469736,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 274,
+      "gain": 0.04736956019469736,
+      "gainIfModeKnown": 0.012664985453701974,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.16490080325133719,
+      "best": {
+        "source": {
+          "gain": 0.03218441612987707,
+          "point": 19
+        },
+        "target": {
+          "gain": 0.014342036956071565,
+          "point": 4
+        }
+      },
+      "chosen": "source",
+      "episode": 275,
+      "gain": 0.03218441612987707,
+      "gainIfModeKnown": 0.006068700525217833,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.15800484670373843,
+      "best": {
+        "source": {
+          "gain": 0.03418077405424616,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.013551897571526281,
+          "point": 18
+        }
+      },
+      "chosen": "source",
+      "episode": 276,
+      "gain": 0.03418077405424616,
+      "gainIfModeKnown": 0.0024023882276040932,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 277,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.1764799661759279,
+      "best": {
+        "source": {
+          "gain": 0.03697030381762881,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.014551313044525897,
+          "point": 4
+        }
+      },
+      "chosen": "source",
+      "episode": 278,
+      "gain": 0.03697030381762881,
+      "gainIfModeKnown": 0.001083852560623105,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.14359124888412214,
+      "best": {
+        "source": {
+          "gain": 0.030290149603256447,
+          "point": 18
+        },
+        "target": {
+          "gain": 0.033723242878775546,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 279,
+      "gain": 0.033723242878775546,
+      "gainIfModeKnown": 0.010625107224876439,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.18991860910565656,
+      "best": {
+        "source": {
+          "gain": 0.016242256680328315,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.029469562043562797,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 280,
+      "gain": 0.029469562043562797,
+      "gainIfModeKnown": 0.010743375040680769,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.1778357135825127,
+      "best": {
+        "source": {
+          "gain": 0.0064662991922688935,
+          "point": 19
+        },
+        "target": {
+          "gain": 0.017505894191575937,
+          "point": 19
+        }
+      },
+      "chosen": "target",
+      "episode": 281,
+      "gain": 0.017505894191575937,
+      "gainIfModeKnown": 0.0021235148277833613,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.13489779592036127,
+      "best": {
+        "source": {
+          "gain": 0.014196126498146815,
+          "point": 11
+        },
+        "target": {
+          "gain": 0.02396743770666025,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 282,
+      "gain": 0.02396743770666025,
+      "gainIfModeKnown": 0.0023140310775763536,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.19362091631142114,
+      "best": {
+        "source": {
+          "gain": 0.012591727983541592,
+          "point": 11
+        },
+        "target": {
+          "gain": 0.014970985432902107,
+          "point": 11
+        }
+      },
+      "chosen": "target",
+      "episode": 283,
+      "gain": 0.014970985432902107,
+      "gainIfModeKnown": 0.005114286716492867,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.1471739299892994,
+      "best": {
+        "source": {
+          "gain": 0.02517167585584777,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.014793273204356165,
+          "point": 6
+        }
+      },
+      "chosen": "source",
+      "episode": 284,
+      "gain": 0.02517167585584777,
+      "gainIfModeKnown": 0.003739183896465506,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 285,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.10890458392632549,
+      "best": {
+        "source": {
+          "gain": 0.01056353428960003,
+          "point": 18
+        },
+        "target": {
+          "gain": 0.015476369583270139,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 286,
+      "gain": 0.015476369583270139,
+      "gainIfModeKnown": 0.0041019812235091975,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.1382225933180809,
+      "best": {
+        "source": {
+          "gain": 0.021422521470562676,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.0225658353180957,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 287,
+      "gain": 0.0225658353180957,
+      "gainIfModeKnown": 0.002723153764324455,
+      "panel": "reflected"
+    },
+    {
+      "before": 0.2128238056345985,
+      "best": {
+        "source": {
+          "gain": 2.954309429117045e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.03607815391658946,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 288,
+      "gain": 0.03607815391658946,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.187588580261642,
+      "best": {
+        "source": {
+          "gain": 1.4174844390690052e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.060825463994046876,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 289,
+      "gain": 0.060825463994046876,
+      "gainIfModeKnown": 1.4174844390690052e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19533704211756342,
+      "best": {
+        "source": {
+          "gain": 1.6153737408547938e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.02099822078099422,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 290,
+      "gain": 0.02099822078099422,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20552483089601342,
+      "best": {
+        "source": {
+          "gain": 1.5661010819259743e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.02332205009495942,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 291,
+      "gain": 0.02332205009495942,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 292,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.16493518254391593,
+      "best": {
+        "source": {
+          "gain": 0.01637448014123779,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.02275245191103533,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 293,
+      "gain": 0.02275245191103533,
+      "gainIfModeKnown": 0.011185336202919963,
+      "panel": "independent"
+    },
+    {
+      "before": 0.22725553775313473,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.015730335741224444,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 294,
+      "gain": 0.015730335741224444,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.14530516442788702,
+      "best": {
+        "source": {
+          "gain": 0.007253307090762443,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.0110230519659168,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 295,
+      "gain": 0.0110230519659168,
+      "gainIfModeKnown": 0.005235713391519576,
+      "panel": "independent"
+    },
+    {
+      "before": 0.2010581950494717,
+      "best": {
+        "source": {
+          "gain": 5.380478490722156e-35,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.01866280276735752,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 296,
+      "gain": 0.01866280276735752,
+      "gainIfModeKnown": 5.3348259459526425e-33,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20982836136315605,
+      "best": {
+        "source": {
+          "gain": 2.724081751264615e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.07895815956909104,
+          "point": 9
+        }
+      },
+      "chosen": "target",
+      "episode": 297,
+      "gain": 0.07895815956909104,
+      "gainIfModeKnown": 1.1401505270772435e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20612485987194895,
+      "best": {
+        "source": {
+          "gain": 8.961338625688952e-33,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.061281532423030693,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 298,
+      "gain": 0.061281532423030693,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19947932412386574,
+      "best": {
+        "source": {
+          "gain": 5.41221331280893e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.028447803311093124,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 299,
+      "gain": 0.028447803311093124,
+      "gainIfModeKnown": 1.2634100435180263e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19398973669422354,
+      "best": {
+        "source": {
+          "gain": 2.557634966146249e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.03075806997991777,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 300,
+      "gain": 0.03075806997991777,
+      "gainIfModeKnown": 5.839419591382097e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.15221717854937822,
+      "best": {
+        "source": {
+          "gain": 0.009859617233721012,
+          "point": 35
+        },
+        "target": {
+          "gain": 0.01070261509608541,
+          "point": 35
+        }
+      },
+      "chosen": "target",
+      "episode": 301,
+      "gain": 0.01070261509608541,
+      "gainIfModeKnown": 0.0013765210614179967,
+      "panel": "independent"
+    },
+    {
+      "before": 0.06946925880039699,
+      "best": {
+        "source": {
+          "gain": 0.022799746194961654,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.026939613672671406,
+          "point": 19
+        }
+      },
+      "chosen": "target",
+      "episode": 302,
+      "gain": 0.026939613672671406,
+      "gainIfModeKnown": 0.03376080241630927,
+      "panel": "independent"
+    },
+    {
+      "before": 0.17933076317630597,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.033616920488151014,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 303,
+      "gain": 0.033616920488151014,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.1356878698224852,
+      "best": {
+        "source": {
+          "gain": 1.5734992764154058e-35,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.044534023668639046,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 304,
+      "gain": 0.044534023668639046,
+      "gainIfModeKnown": 6.162975822039154e-34,
+      "panel": "independent"
+    },
+    {
+      "before": 0.2011409240361502,
+      "best": {
+        "source": {
+          "gain": 1.9045916765559623e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.06158680932761649,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 305,
+      "gain": 0.06158680932761649,
+      "gainIfModeKnown": 1.1478542468547925e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20242581230456852,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.01903130019969289,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 306,
+      "gain": 0.01903130019969289,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20467869097205654,
+      "best": {
+        "source": {
+          "gain": 8.412887923898069e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0716221094271288,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 307,
+      "gain": 0.0716221094271288,
+      "gainIfModeKnown": 1.0173724931225573e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20139537234431634,
+      "best": {
+        "source": {
+          "gain": 8.376739523218757e-34,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.02337491477981729,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 308,
+      "gain": 0.02337491477981729,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.2123332187268861,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.057237534381934185,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 309,
+      "gain": 0.057237534381934185,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.2017463638937685,
+      "best": {
+        "source": {
+          "gain": 1.0133354476622073e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.06063896698781709,
+          "point": 9
+        }
+      },
+      "chosen": "target",
+      "episode": 310,
+      "gain": 0.06063896698781709,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.17374260355029586,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.06268491124260354,
+          "point": 7
+        }
+      },
+      "chosen": "target",
+      "episode": 311,
+      "gain": 0.06268491124260354,
+      "gainIfModeKnown": 3.081487911019577e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.1832356807820615,
+      "best": {
+        "source": {
+          "gain": 0.024551239870014334,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.03414684165421585,
+          "point": 7
+        }
+      },
+      "chosen": "target",
+      "episode": 312,
+      "gain": 0.03414684165421585,
+      "gainIfModeKnown": 0.025274537606369794,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19626011493704368,
+      "best": {
+        "source": {
+          "gain": 2.0047689399036654e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.07973395722627902,
+          "point": 17
+        }
+      },
+      "chosen": "target",
+      "episode": 313,
+      "gain": 0.07973395722627902,
+      "gainIfModeKnown": 6.010105132703417e-33,
+      "panel": "independent"
+    },
+    {
+      "before": 0.1953437653474234,
+      "best": {
+        "source": {
+          "gain": 2.3015402239653024e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.022680952009976517,
+          "point": 9
+        }
+      },
+      "chosen": "target",
+      "episode": 314,
+      "gain": 0.022680952009976517,
+      "gainIfModeKnown": 2.773339119917619e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.1263683431952663,
+      "best": {
+        "source": {
+          "gain": 2.101041589507184e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.03132026627218934,
+          "point": 7
+        }
+      },
+      "chosen": "target",
+      "episode": 315,
+      "gain": 0.03132026627218934,
+      "gainIfModeKnown": 2.8349688781380104e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.1853325296435836,
+      "best": {
+        "source": {
+          "gain": 1.0782643419237462e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.04955171377145938,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 316,
+      "gain": 0.04955171377145938,
+      "gainIfModeKnown": 9.706686919711667e-33,
+      "panel": "independent"
+    },
+    {
+      "before": 0.2016321190875375,
+      "best": {
+        "source": {
+          "gain": 1.9968041663406857e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.019827372136598326,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 317,
+      "gain": 0.019827372136598326,
+      "gainIfModeKnown": 2.8965986363584023e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.03750000000000005,
+      "best": {
+        "source": {
+          "gain": 3.8482022144068975e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0375,
+          "point": 10
+        }
+      },
+      "chosen": "target",
+      "episode": 318,
+      "gain": 0.0375,
+      "gainIfModeKnown": 5.546678239835239e-33,
+      "panel": "independent"
+    },
+    {
+      "before": 0.184,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.09066666666666667,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 319,
+      "gain": 0.09066666666666667,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.2171946501977317,
+      "best": {
+        "source": {
+          "gain": 0.014673468619427341,
+          "point": 11
+        },
+        "target": {
+          "gain": 0.018507500114706737,
+          "point": 11
+        }
+      },
+      "chosen": "target",
+      "episode": 320,
+      "gain": 0.018507500114706737,
+      "gainIfModeKnown": 0.013243382552663198,
+      "panel": "independent"
+    },
+    {
+      "before": 0.2159361709504438,
+      "best": {
+        "source": {
+          "gain": 1.6164603138001908e-32,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.04418549486871301,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 321,
+      "gain": 0.04418549486871301,
+      "gainIfModeKnown": 1.1170393677445967e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.168300399582201,
+      "best": {
+        "source": {
+          "gain": 0.027269413511865938,
+          "point": 11
+        },
+        "target": {
+          "gain": 0.023971660329634575,
+          "point": 34
+        }
+      },
+      "chosen": "source",
+      "episode": 322,
+      "gain": 0.027269413511865938,
+      "gainIfModeKnown": 0.029284341308724888,
+      "panel": "independent"
+    },
+    {
+      "before": 0.2290863418352171,
+      "best": {
+        "source": {
+          "gain": 6.825661394301429e-33,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.02901715958268806,
+          "point": 7
+        }
+      },
+      "chosen": "target",
+      "episode": 323,
+      "gain": 0.02901715958268806,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19856418398279396,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.02148250904901744,
+          "point": 35
+        }
+      },
+      "chosen": "target",
+      "episode": 324,
+      "gain": 0.02148250904901744,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19089427971742948,
+      "best": {
+        "source": {
+          "gain": 0.005006639103827223,
+          "point": 8
+        },
+        "target": {
+          "gain": 0.028789023175733074,
+          "point": 9
+        }
+      },
+      "chosen": "target",
+      "episode": 325,
+      "gain": 0.028789023175733074,
+      "gainIfModeKnown": 0.01912353468457676,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19290140455764623,
+      "best": {
+        "source": {
+          "gain": 6.6935290958471e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.04091610162213058,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 326,
+      "gain": 0.04091610162213058,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.1825146691043384,
+      "best": {
+        "source": {
+          "gain": 1.2324306661970887e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.029692424886832162,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 327,
+      "gain": 0.029692424886832162,
+      "gainIfModeKnown": 5.238529448733281e-33,
+      "panel": "independent"
+    },
+    {
+      "before": 0.17206433275234326,
+      "best": {
+        "source": {
+          "gain": 0.026208922193546737,
+          "point": 33
+        },
+        "target": {
+          "gain": 0.029911148587837853,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 328,
+      "gain": 0.029911148587837853,
+      "gainIfModeKnown": 0.029863159710186396,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19087952843060815,
+      "best": {
+        "source": {
+          "gain": 2.9359820135602595e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.04838479268860673,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 329,
+      "gain": 0.04838479268860673,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20994662256027463,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.023413516791324137,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 330,
+      "gain": 0.023413516791324137,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20697039542113535,
+      "best": {
+        "source": {
+          "gain": 1.2673502430004316e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0523688474161217,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 331,
+      "gain": 0.0523688474161217,
+      "gainIfModeKnown": 1.078520768856852e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.17609287872960294,
+      "best": {
+        "source": {
+          "gain": 1.1104116504322626e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.030887516071070445,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 332,
+      "gain": 0.030887516071070445,
+      "gainIfModeKnown": 8.088905766426389e-33,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19338302285930842,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.020411882756689065,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 333,
+      "gain": 0.020411882756689065,
+      "gainIfModeKnown": 1.465632687678686e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20660635141225964,
+      "best": {
+        "source": {
+          "gain": 8.700067535445272e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.06636545034555287,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 334,
+      "gain": 0.06636545034555287,
+      "gainIfModeKnown": 4.3140830754274074e-33,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20058943843248828,
+      "best": {
+        "source": {
+          "gain": 6.798532703686939e-33,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.02091139675368128,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 335,
+      "gain": 0.02091139675368128,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.152,
+      "best": {
+        "source": {
+          "gain": 4.545194668753876e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.07200000000000001,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 336,
+      "gain": 0.07200000000000001,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.18902985160872787,
+      "best": {
+        "source": {
+          "gain": 8.656042691859149e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.04738960220968934,
+          "point": 10
+        }
+      },
+      "chosen": "target",
+      "episode": 337,
+      "gain": 0.04738960220968934,
+      "gainIfModeKnown": 7.703719777548942e-33,
+      "panel": "independent"
+    },
+    {
+      "before": 0.18978882395234348,
+      "best": {
+        "source": {
+          "gain": 6.101346063818761e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.03272751337636685,
+          "point": 11
+        }
+      },
+      "chosen": "target",
+      "episode": 338,
+      "gain": 0.03272751337636685,
+      "gainIfModeKnown": 2.650079603476836e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.18009340348258762,
+      "best": {
+        "source": {
+          "gain": 0.013594028069790369,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.016135611136392947,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 339,
+      "gain": 0.016135611136392947,
+      "gainIfModeKnown": 0.00885363656570749,
+      "panel": "independent"
+    },
+    {
+      "before": 0.18140414698721752,
+      "best": {
+        "source": {
+          "gain": 0.00948597003521847,
+          "point": 11
+        },
+        "target": {
+          "gain": 0.01997018041210117,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 340,
+      "gain": 0.01997018041210117,
+      "gainIfModeKnown": 0.01891249941595521,
+      "panel": "independent"
+    },
+    {
+      "before": 0.13302514792899406,
+      "best": {
+        "source": {
+          "gain": 1.0501133021771402e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.04215976331360946,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 341,
+      "gain": 0.04215976331360946,
+      "gainIfModeKnown": 1.0501133021771402e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19320213843039935,
+      "best": {
+        "source": {
+          "gain": 1.672235074904367e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.013185908326828808,
+          "point": 35
+        }
+      },
+      "chosen": "target",
+      "episode": 342,
+      "gain": 0.013185908326828808,
+      "gainIfModeKnown": 1.3866996526141907e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.2062485830996593,
+      "best": {
+        "source": {
+          "gain": 2.3157541753067884e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.025540739541281436,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 343,
+      "gain": 0.025540739541281436,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.18291008578857929,
+      "best": {
+        "source": {
+          "gain": 5.691300438971496e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.029992947189262327,
+          "point": 17
+        }
+      },
+      "chosen": "target",
+      "episode": 344,
+      "gain": 0.029992947189262327,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.17777476235311315,
+      "best": {
+        "source": {
+          "gain": 9.532149518501578e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.021787275936294336,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 345,
+      "gain": 0.021787275936294336,
+      "gainIfModeKnown": 3.235803047813605e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.18531476456994048,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.07137441195306109,
+          "point": 10
+        }
+      },
+      "chosen": "target",
+      "episode": 346,
+      "gain": 0.07137441195306109,
+      "gainIfModeKnown": 8.0118685686509e-33,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20791066388028842,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.02635580352113525,
+          "point": 17
+        }
+      },
+      "chosen": "target",
+      "episode": 347,
+      "gain": 0.02635580352113525,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.14671092769305,
+      "best": {
+        "source": {
+          "gain": 0.036901642466717705,
+          "point": 17
+        },
+        "target": {
+          "gain": 0.013744629134730336,
+          "point": 17
+        }
+      },
+      "chosen": "source",
+      "episode": 348,
+      "gain": 0.036901642466717705,
+      "gainIfModeKnown": 0.00934700952756509,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19962731527244712,
+      "best": {
+        "source": {
+          "gain": 1.2325951644078308e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.07856245402992182,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 349,
+      "gain": 0.07856245402992182,
+      "gainIfModeKnown": 1.2325951644078308e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19596008476484922,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.034357764173589836,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 350,
+      "gain": 0.034357764173589836,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20148197003264925,
+      "best": {
+        "source": {
+          "gain": 7.014522267486693e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.04468238769996426,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 351,
+      "gain": 0.04468238769996426,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.12004437869822489,
+      "best": {
+        "source": {
+          "gain": 1.0522953398268983e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.03768860946745562,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 352,
+      "gain": 0.03768860946745562,
+      "gainIfModeKnown": 3.328006943901143e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.049384644385601986,
+      "best": {
+        "source": {
+          "gain": 0.031138242170844176,
+          "point": 9
+        },
+        "target": {
+          "gain": 0.04601111012842,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 353,
+      "gain": 0.04601111012842,
+      "gainIfModeKnown": 0.0326170582701069,
+      "panel": "independent"
+    },
+    {
+      "before": 0.21430119376859252,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.023787838365036548,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 354,
+      "gain": 0.023787838365036548,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.153530298122766,
+      "best": {
+        "source": {
+          "gain": 0.011011940040035565,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.031579323867595044,
+          "point": 9
+        }
+      },
+      "chosen": "target",
+      "episode": 355,
+      "gain": 0.031579323867595044,
+      "gainIfModeKnown": 0.03125630990310535,
+      "panel": "independent"
+    },
+    {
+      "before": 0.17177066188073495,
+      "best": {
+        "source": {
+          "gain": 0.015407546936808576,
+          "point": 34
+        },
+        "target": {
+          "gain": 0.017713014221440473,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 356,
+      "gain": 0.017713014221440473,
+      "gainIfModeKnown": 0.0027697355394002247,
+      "panel": "independent"
+    },
+    {
+      "before": 0.21845710594644677,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.023771677394518003,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 357,
+      "gain": 0.023771677394518003,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.1934350185423933,
+      "best": {
+        "source": {
+          "gain": 4.573809503845211e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.022660410173698454,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 358,
+      "gain": 0.022660410173698454,
+      "gainIfModeKnown": 2.087708059715763e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.1862531492696006,
+      "best": {
+        "source": {
+          "gain": 8.194088571985643e-33,
+          "point": 5
+        },
+        "target": {
+          "gain": 0.045435939943900765,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 359,
+      "gain": 0.045435939943900765,
+      "gainIfModeKnown": 7.85779417309992e-33,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19578512477963603,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 6
+        },
+        "target": {
+          "gain": 0.030329356520532307,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 360,
+      "gain": 0.030329356520532307,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.22351652066383138,
+      "best": {
+        "source": {
+          "gain": 7.087422195345026e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.06062533226238904,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 361,
+      "gain": 0.06062533226238904,
+      "gainIfModeKnown": 4.6222318665293654e-33,
+      "panel": "independent"
+    },
+    {
+      "before": 0.09942234449089431,
+      "best": {
+        "source": {
+          "gain": 0.024654107993867188,
+          "point": 16
+        },
+        "target": {
+          "gain": 0.04562216189953853,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 362,
+      "gain": 0.04562216189953853,
+      "gainIfModeKnown": 0.029352534585927813,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20364436129481378,
+      "best": {
+        "source": {
+          "gain": 5.687793106788472e-34,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.04349605669436883,
+          "point": 19
+        }
+      },
+      "chosen": "target",
+      "episode": 363,
+      "gain": 0.04349605669436883,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.08398668639053256,
+      "best": {
+        "source": {
+          "gain": 1.8296882545083515e-34,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0213905325443787,
+          "point": 10
+        }
+      },
+      "chosen": "target",
+      "episode": 364,
+      "gain": 0.0213905325443787,
+      "gainIfModeKnown": 2.5037089277034063e-34,
+      "panel": "independent"
+    },
+    {
+      "before": 0.21336879991051205,
+      "best": {
+        "source": {
+          "gain": 3.0814879110195775e-34,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.03035130314561377,
+          "point": 6
+        }
+      },
+      "chosen": "target",
+      "episode": 365,
+      "gain": 0.03035130314561377,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.2016361878316964,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.023865843133890983,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 366,
+      "gain": 0.023865843133890983,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.18570286475222492,
+      "best": {
+        "source": {
+          "gain": 0.0036908186608883863,
+          "point": 10
+        },
+        "target": {
+          "gain": 0.03137897407501845,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 367,
+      "gain": 0.03137897407501845,
+      "gainIfModeKnown": 0.014807217816962167,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20151403022051148,
+      "best": {
+        "source": {
+          "gain": 5.171098356303875e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.026398255773418818,
+          "point": 16
+        }
+      },
+      "chosen": "target",
+      "episode": 368,
+      "gain": 0.026398255773418818,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.15995659227246456,
+      "best": {
+        "source": {
+          "gain": 0.02816672635256344,
+          "point": 32
+        },
+        "target": {
+          "gain": 0.049774381876910766,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 369,
+      "gain": 0.049774381876910766,
+      "gainIfModeKnown": 0.03399713596286631,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19859914730800296,
+      "best": {
+        "source": {
+          "gain": 1.0497602150206691e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0412491957174682,
+          "point": 33
+        }
+      },
+      "chosen": "target",
+      "episode": 370,
+      "gain": 0.0412491957174682,
+      "gainIfModeKnown": 1.6331885928403757e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20746566139320688,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.02035790494293228,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 371,
+      "gain": 0.02035790494293228,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.1975765575834679,
+      "best": {
+        "source": {
+          "gain": 1.2019006559191596e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.018005172461827125,
+          "point": 32
+        }
+      },
+      "chosen": "target",
+      "episode": 372,
+      "gain": 0.018005172461827125,
+      "gainIfModeKnown": 1.2019006559191596e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.09352810650887577,
+      "best": {
+        "source": {
+          "gain": 3.17778440823894e-35,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.04203772189349113,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 373,
+      "gain": 0.04203772189349113,
+      "gainIfModeKnown": 2.9582283945787936e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.0,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.0,
+          "point": 4
+        }
+      },
+      "chosen": "target",
+      "episode": 374,
+      "gain": 0.0,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19160264596431215,
+      "best": {
+        "source": {
+          "gain": 3.1822288619567555e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.06652161005686019,
+          "point": 8
+        }
+      },
+      "chosen": "target",
+      "episode": 375,
+      "gain": 0.06652161005686019,
+      "gainIfModeKnown": 3.235562306570556e-33,
+      "panel": "independent"
+    },
+    {
+      "before": 0.19717478655228193,
+      "best": {
+        "source": {
+          "gain": 1.9680560253460383e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.022897072988611312,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 376,
+      "gain": 0.022897072988611312,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.1908614938947984,
+      "best": {
+        "source": {
+          "gain": 1.0014835710813624e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.03430594907278147,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 377,
+      "gain": 0.03430594907278147,
+      "gainIfModeKnown": 7.7037197775489426e-34,
+      "panel": "independent"
+    },
+    {
+      "before": 0.17508928630059975,
+      "best": {
+        "source": {
+          "gain": 0.041410812951802406,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.01410200230503907,
+          "point": 6
+        }
+      },
+      "chosen": "source",
+      "episode": 378,
+      "gain": 0.041410812951802406,
+      "gainIfModeKnown": 0.0007444643146372423,
+      "panel": "independent"
+    },
+    {
+      "before": 0.1921200934750223,
+      "best": {
+        "source": {
+          "gain": 7.558241059630964e-33,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.02033554645240597,
+          "point": 19
+        }
+      },
+      "chosen": "target",
+      "episode": 379,
+      "gain": 0.02033554645240597,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.1807528972731956,
+      "best": {
+        "source": {
+          "gain": 1.0596552553240531e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.026239108829074435,
+          "point": 5
+        }
+      },
+      "chosen": "target",
+      "episode": 380,
+      "gain": 0.026239108829074435,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.1896292947230873,
+      "best": {
+        "source": {
+          "gain": 6.317050217590131e-32,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.013012565933577356,
+          "point": 17
+        }
+      },
+      "chosen": "target",
+      "episode": 381,
+      "gain": 0.013012565933577356,
+      "gainIfModeKnown": 6.317050217590131e-32,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20459310585953477,
+      "best": {
+        "source": {
+          "gain": 0.0,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.028264345297558707,
+          "point": 18
+        }
+      },
+      "chosen": "target",
+      "episode": 382,
+      "gain": 0.028264345297558707,
+      "gainIfModeKnown": 0.0,
+      "panel": "independent"
+    },
+    {
+      "before": 0.20229175330120186,
+      "best": {
+        "source": {
+          "gain": 1.1132164628980197e-34,
+          "point": 4
+        },
+        "target": {
+          "gain": 0.06321633159504239,
+          "point": 34
+        }
+      },
+      "chosen": "target",
+      "episode": 383,
+      "gain": 0.06321633159504239,
+      "gainIfModeKnown": 7.087422195345026e-33,
+      "panel": "independent"
+    }
+  ],
+  "run": 577,
+  "summary": {
+    "all": {
+      "before": 0.1397668706425618,
+      "bestBoth": 0.02802967746162419,
+      "bestPerRole": {
+        "source": 0.016257007154358717,
+        "target": 0.02713958992280748
+      },
+      "modeKnown": 0.0077483083712230495,
+      "policies": 384,
+      "sourceSelections": 47
+    },
+    "independent": {
+      "before": 0.1787968058712154,
+      "bestBoth": 0.03585007529849109,
+      "bestPerRole": {
+        "source": 0.0038485278087281327,
+        "target": 0.03529003803639753
+      },
+      "modeKnown": 0.0036563013628846007,
+      "policies": 96,
+      "sourceSelections": 3
+    },
+    "reflected": {
+      "before": 0.11975654880206195,
+      "bestBoth": 0.02278221845931065,
+      "bestPerRole": {
+        "source": 0.019071402980513366,
+        "target": 0.020412328835788193
+      },
+      "modeKnown": 0.008136500230745426,
+      "policies": 96,
+      "sourceSelections": 24
+    },
+    "retained": {
+      "before": 0.12934007782732454,
+      "bestBoth": 0.025765911305103334,
+      "bestPerRole": {
+        "source": 0.01956329249383537,
+        "target": 0.025372496618315712
+      },
+      "modeKnown": 0.008366064670797315,
+      "policies": 96,
+      "sourceSelections": 12
+    },
+    "swapped": {
+      "before": 0.13117405006964522,
+      "bestBoth": 0.027720504783591688,
+      "bestPerRole": {
+        "source": 0.022544805334357997,
+        "target": 0.02748349620072848
+      },
+      "modeKnown": 0.010834367220464857,
+      "policies": 96,
+      "sourceSelections": 8
+    }
+  }
+}
