@@ -205,6 +205,9 @@ class Discovery:
     def evidence(self):
         return tuple(self._events.items())
 
+    def evidence_for(self, identities):
+        return tuple(self._events.get(identity) for identity in identities)
+
     def _add(self, condition, points):
         mask = sum(1 << i for i, point in enumerate(points) if condition.holds(point))
         if self._forecast_atoms is not None:

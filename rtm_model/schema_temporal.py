@@ -24,9 +24,9 @@ class TemporalWorkflow:
         proof = self.state["proof"]
         if not proof:
             return True
-        labels = {identity: self._response(evidence["rejected"], evidence.get("failure_code"))
-                  for identity, evidence in self.memory.snapshot()["evidence"]}
-        return all(labels.get(identity) == outcome for identity, outcome in proof)
+        records = self.memory.evidence_for(identity for identity, _ in proof)
+        return all(record is not None and self._response(record.rejected, record.failure_code) == outcome
+                   for record, (_, outcome) in zip(records, proof, strict=True))
 
     def _response(self, rejected, failure_code):
         if self.memory.track_failure_transitions and failure_code is not None:
