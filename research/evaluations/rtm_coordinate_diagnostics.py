@@ -72,11 +72,11 @@ API = {"openapi": "3.1.0", "info": {"title": "Executed input normalization", "ve
     "post": {"requestBody": {"content": {"application/json": {"schema": DiagnosticSample.model_json_schema()}}}}}}}
 
 
-def install(db, worlds):
+def install(db, worlds, *, split=SPLIT):
     db.execute("""CREATE TABLE policies (world INTEGER, tool INTEGER, syntax INTEGER, maximum INTEGER,
                 first INTEGER, coordinate_map TEXT NOT NULL, PRIMARY KEY (world, tool))""")
     for world, family in worlds.items():
-        policies, chart = generate(world, novel=family == "novelConditions", split=SPLIT)
+        policies, chart = generate(world, novel=family == "novelConditions", split=split)
         for tool, (syntax, limit, order) in enumerate(policies):
             mapping = MAPS[0]
             if tool in TARGETS:
