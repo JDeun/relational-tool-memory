@@ -1,0 +1,64 @@
+{
+  "archiveSeal": "f60b3eafe5e2387444eea9a3fc9b7d3c8273791c2691d4b21d02f02c328b4c3f",
+  "equivalence": {
+    "classDisagreements": 0,
+    "heldPolicies": 256,
+    "maxProbabilityDelta": 2.2351741790771484e-08,
+    "restoredPerArm": 256
+  },
+  "release": "352ca6addc263bc8f7f5b4a2975dbfdb9af04aab",
+  "run": 550,
+  "timings": {
+    "batched": {
+      "read": {
+        "meanMs": 3.3120780768229166,
+        "p95Ms": 3.886655,
+        "samples": 768
+      },
+      "write": {
+        "meanMs": 3.39365740625,
+        "p95Ms": 3.792877,
+        "samples": 192
+      },
+      "writeAndFourReads": {
+        "meanMs": 16.644689557291667,
+        "p95Ms": 18.297615,
+        "samples": 192
+      }
+    },
+    "batchedWrite": {
+      "read": {
+        "meanMs": 2.3128047838541663,
+        "p95Ms": 2.952852,
+        "samples": 768
+      },
+      "write": {
+        "meanMs": 3.4645908072916667,
+        "p95Ms": 4.009315,
+        "samples": 192
+      },
+      "writeAndFourReads": {
+        "meanMs": 12.717271557291665,
+        "p95Ms": 13.889505,
+        "samples": 192
+      }
+    },
+    "cachedSerial": {
+      "read": {
+        "meanMs": 2.3377333880208333,
+        "p95Ms": 2.752063,
+        "samples": 768
+      },
+      "write": {
+        "meanMs": 31.96798091666667,
+        "p95Ms": 36.604486,
+        "samples": 192
+      },
+      "writeAndFourReads": {
+        "meanMs": 41.32187203645834,
+        "p95Ms": 46.398855,
+        "samples": 192
+      }
+    }
+  }
+}

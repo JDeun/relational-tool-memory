@@ -139,19 +139,23 @@ def qwen_readouts(reader, rows):
                 row["predictions"]["qwenSymmetrized"][i] = paired
 
 
-def diagnose(source):
+def diagnose(source, folder=None):
     fixture = json.loads(source.read_text())
-    raw, adjusted = RelationMemory(), PolarRelation()
-    for model in (raw, adjusted):
-        model.load_state_dict(load_file(FROZEN), strict=True)
-        model.eval().requires_grad_(False)
+    if folder is None:
+        readers = {"raw": RelationMemory(), "rawSymmetrized": PolarRelation()}
+        for model in readers.values():
+            model.load_state_dict(load_file(FROZEN), strict=True)
+            model.eval().requires_grad_(False)
+    else:
+        records = json.loads((folder / "training.json").read_text())
+        readers = load_models(folder, records)
     report = {}
     for name, cohort in fixture["cohorts"].items():
         records = [Observation(**{**row, "descriptor": tuple(row["descriptor"])}) for row in cohort["observations"]]
         queries = tuple(cohort["queries"].values())
         descriptors = [tuple(row["descriptor"]) for row in queries]
         out = {}
-        for key, model in (("raw", raw), ("rawSymmetrized", adjusted)):
+        for key, model in readers.items():
             model.restore(records, cohort["revision"])
             predictions = model.predict(descriptors)
             labels = [row["rejected"] for row in queries]
@@ -216,7 +220,7 @@ def main():
     if args.train:
         result = train(args.weights, args.device)
     elif args.diagnose:
-        result = diagnose(args.diagnose)
+        result = diagnose(args.diagnose, args.weights)
     elif args.audit:
         archived = json.loads(args.audit.read_text())
         calls = dict.fromkeys(("openapi", "mcp"), lambda payload: native_provider(**payload))

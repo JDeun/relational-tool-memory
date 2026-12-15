@@ -1,0 +1,14 @@
+{
+  "gb10Seal": "f60b3eafe5e2387444eea9a3fc9b7d3c8273791c2691d4b21d02f02c328b4c3f",
+  "macSeal": "2d0aa7c3cbeef37ad7c3cd8ad59e8c73bf1fa8cbd40e3160b681003e7935dc74",
+  "matchingPhysicalLabels": 768,
+  "maxProbabilityDeltas": {
+    "empirical": 0,
+    "equivariant": 1.0460615158081055e-05,
+    "equivariantIndividual": 1.9669532775878906e-06,
+    "individualAxisAverage": 6.370246410369873e-07,
+    "oraclePrior": 0,
+    "relationAxisAverage": 2.073589712381363e-06
+  },
+  "run": 547
+}
