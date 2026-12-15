@@ -1,0 +1,22 @@
+{
+  "accepted": true,
+  "alteredPacketRejectedAfterRehash": true,
+  "audit": {
+    "http": 18,
+    "mcp": 16
+  },
+  "heldCoverage": {
+    "http": 20,
+    "mcp": 20
+  },
+  "newAttempts": 48,
+  "oldAttempts": 48,
+  "oldPlanRejected": true,
+  "oldValueAbstainedAfterRestart": true,
+  "providerReacquisitionRestored": true,
+  "releaseCommit": "faeb04ded0c87f96f1a375ff9bc7175956e76784",
+  "retriedOldEventDidNotReapply": true,
+  "run": 501,
+  "siblingPreserved": true,
+  "withdrawnChannel": "echo"
+}

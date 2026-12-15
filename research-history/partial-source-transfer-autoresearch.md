@@ -433,3 +433,17 @@ OpenAPI와 MCP 공급자가 같은 단계 이름들을 유지하고 내부 상�
 R500의 두 승인 스코프에서 보류 예측을 얻은 후 한 공급자의 단계 채널 하나를 철회한다. 이전 계측값을 계속 제출하거나 예전 기록을 재시도해도 철회된 채널이 활성화되지 않아야 한다. 서버를 철회 직후 강제 종료하고 두 공급자와 RTM을 재시작한다. 철회된 예측은 보류하고 다른 범위는 같은 결과를 제공해야 한다. 같은 정책에서 새 진단 실행을 다시 수집하면 활성 범위의 판독을 복원하고, 새 진단의 시도 ID가 이전 기록과 다름을 확인한다.
 
 실행한 원장의 복사본에서 첫 진단의 요청 해시를 다른 지점의 요청으로 바꾸고 사건의 외부 무결성 해시를 다시 계산한다. 일반 파일 무결성 검사 뒤 의미 검증에서 복사본을 거부해야 한다. 원본은 전체 감사와 재수집 뒤 예측 비교를 통과해야 한다.
+
+### R501 결과
+
+`faeb04d`에서 OpenAPI 채널을 철회한 뒤 Mac과 GB10 모두 재시작 후 미사용 예측 20건을 보류했다. 철회 전 사건을 다시 보내거나 기존 계획을 재사용해도 판독이 바뀌지 않았다. 공급자 진단 48건을 다시 실행해 각각 새 시도 ID를 얻었고, 그 결과를 기록하자 예측 20건이 복원됐다. MCP의 20개 예측과 원장은 유지됐다. 원본 감사 리비전은 OpenAPI 18, MCP 16이었다. SQLite 무결성 검사를 통과한 변조 복사본은 요청과 영수증이 일치하지 않아 의미 감사에서 거부됐다. 두 장비의 결과 파일은 바이트 단위로 일치했다. [철회·복구·감사 결과](../research/results/rtm-autoresearch-501-stage-reacquisition.json)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_schema_stage_transitions.py \
+  --release-commit "$(git rev-parse HEAD)" --checkpoint "$rtm_checkpoint" \
+  --weights research/models/rtm-persistent-sparse.safetensors
+python research/evaluations/rtm_stage_reacquisition.py \
+  --release-commit "$(git rev-parse HEAD)" --checkpoint "$rtm_checkpoint" \
+  --weights research/models/rtm-persistent-sparse.safetensors
+```
