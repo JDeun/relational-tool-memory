@@ -539,18 +539,21 @@ class LearnedRelationProvenance(TestCase):
         identities = [f"{point:064x}" for point in range(8)]
         projection = RelationProjection.load({"capability": ["kind"], "input": ["bad"],
                                               "contexts": [["instrument", "*"], ["instrument", "*"]]})
-        template = SchemaRTM(Reader(), "three-candidate", points, compound=True, relation_projection=projection,
-                             hypothesis_prior={"one-context": .25, "conjunction": .50, "exclusive": .25},
-                             request_identities=identities, instrumentation={"purpose": "check",
-                             "channels": dict.fromkeys(names, "read input condition")}, bind_policy_version=True,
-                             require_execution_receipts=True, require_versioned_measurements=True,
-                             joint_hypothesis_readout=True, adaptive_joint_probes=True)
+        options = {"compound": True, "relation_projection": projection,
+                   "hypothesis_prior": {"one-context": .25, "conjunction": .50, "exclusive": .25},
+                   "request_identities": identities, "instrumentation": {"purpose": "check",
+                   "channels": dict.fromkeys(names, "read input condition")}, "bind_policy_version": True,
+                   "require_execution_receipts": True, "require_versioned_measurements": True,
+                   "joint_hypothesis_readout": True, "adaptive_joint_probes": True}
 
         def read_sources(identities):
             return {identity: identity for identity in identities}
 
-        for mask, expected in ((0b00111100, ("dispatch", "limit")), (0b11110000, None)):
-            with self.subTest(expected=expected):
+        cases = ((False, 60, ("dispatch", "limit")), (False, 240, None),
+                 (True, 60, ("dispatch", "limit")), (True, 188, None))
+        for strict, mask, expected in cases:
+            with self.subTest(strict=strict, mask=mask):
+                template = SchemaRTM(Reader(), "three-candidate", points, require_complete_joint_grid=strict, **options)
                 evidence = [[f"seed-{index}", {"point": index, "rejected": (mask >> index) & 1, "kind": "observation"}]
                             for index in (0, 5)]
                 memory = template.fresh_projection(evidence, measurements=measurements)
@@ -558,14 +561,24 @@ class LearnedRelationProvenance(TestCase):
                 while (check := memory.plan(read_sources=read_sources)) is not None:
                     self.assertTrue(check.joint_hypothesis)
                     self.assertLess(probes, 8)
+                    if strict:
+                        self.assertEqual(memory.forecast([0], read_sources=read_sources)[1], [None])
+                        values = {name: column[0] for name, column in measurements.items()}
+                        self.assertIsNone(memory.hypothesis_forecast(points[0], values, identities[0], read_sources))
                     memory.record(f"probe-{probes}", check, (mask >> check.point) & 1, read_sources=read_sources)
                     probes += 1
                 self.assertGreater(probes, 0)
+                if strict:
+                    self.assertEqual(probes, 6)
+                    self.assertIs(memory.snapshot()["require_complete_joint_grid"], True)
+                    memory = template.replay(memory.snapshot())
                 for point, identity in enumerate(identities):
                     values = {name: column[point] for name, column in measurements.items()}
                     result = memory.hypothesis_forecast(points[point], values, identity, read_sources)
                     if expected is None:
                         self.assertIsNone(result)
+                        if strict:
+                            self.assertEqual(memory.forecast([point], read_sources=read_sources)[1], [None])
                     else:
                         self.assertEqual(tuple(result["instruments"]), expected)
                         self.assertEqual(result["probability"], (mask >> point) & 1)

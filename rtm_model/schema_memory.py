@@ -19,7 +19,7 @@ from rtm_service.versioned_execution import (
 
 from .discovery import Discovery, Evidence
 from .hypothesis_slots import HypothesisSlots
-from .joint_probes import adaptive_check
+from .joint_probes import adaptive_check, complete_grid_check, joint_evidence
 from .memory import CAPABILITIES, MAX_OBSERVATIONS, Observation
 from .schema_relation import (
     confirmation_candidates,
@@ -35,7 +35,7 @@ class SchemaRTM(nn.Module):
                  confirm_instrument_roles=False,
                  require_execution_receipts=False, require_correction_receipts=False, failure_codes=None, track_failure_transitions=False,
                  learned_memory_comparison=False, axis_memory=None, joint_hypothesis_readout=False, adaptive_joint_probes=False,
-                 _discovery_geometry=None):
+                 require_complete_joint_grid=False, _discovery_geometry=None):
         super().__init__()
         self.reader = reader
         self.scope = reader.scope if scope is None else scope
@@ -118,6 +118,10 @@ class SchemaRTM(nn.Module):
             raise ValueError("Adaptive joint probes require two automatic roles, two or three binary candidates "
                              "and version-bound joint readout.")
         self.adaptive_joint_probes = adaptive_joint_probes
+        if type(require_complete_joint_grid) is not bool or (require_complete_joint_grid and not (
+                adaptive_joint_probes and len(self._instrument_fields) == 3)):
+            raise ValueError("Complete joint verification requires adaptive probes and three instrument candidates.")
+        self.require_complete_joint_grid = require_complete_joint_grid
         if failure_codes is not None and (not require_execution_receipts or not isinstance(failure_codes, (list, tuple))
                 or not 1 <= len(failure_codes) <= 32 or not all(map(valid_failure_code, failure_codes))
                 or len(set(failure_codes)) != len(failure_codes)):
@@ -165,6 +169,7 @@ class SchemaRTM(nn.Module):
         self._lock = RLock()
         self._decoder_scores = None
         self._hypothesis_view = None
+        self._joint_grid = None
         self._learned_view = None
         self._learned_probabilities = {}
         if self.joint_hypothesis_readout:
@@ -181,6 +186,10 @@ class SchemaRTM(nn.Module):
         self._hypothesis_view = None
         self._learned_view = None
         self._learned_probabilities.clear()
+        if self.require_complete_joint_grid:
+            inputs = [point[self.relation_projection.input_state] for point in self._points]
+            self._joint_grid = (joint_evidence(self._discovery, self._point_keys, inputs, self._measurements)
+                                if self._measurements.keys() == self._instrument_fields.keys() else None)
         self.agreements.copy_(self.agreements.new_tensor([value if value is not None else -1
                                                           for value in self._discovery.agreements()]))
         if self.failure_codes is not None:
@@ -299,6 +308,9 @@ class SchemaRTM(nn.Module):
 
     def plan(self, allowed=None, *, read_sources=None):
         with self._lock:
+            if self.require_complete_joint_grid:
+                check = complete_grid_check(self._discovery, self._point_keys, self._joint_grid, read_sources)
+                return check if allowed is None or (check is not None and check.point in allowed) else None
             if (self.adaptive_joint_probes and allowed is None
                     and self._measurements.keys() == self._instrument_fields.keys()):
                 inputs = [point[self.relation_projection.input_state] for point in self._points]
@@ -403,6 +415,8 @@ class SchemaRTM(nn.Module):
                 state["joint_hypothesis_readout"] = True
             if self.adaptive_joint_probes:
                 state["adaptive_joint_probes"] = True
+            if self.require_complete_joint_grid:
+                state["require_complete_joint_grid"] = True
             if self.learned_memory_comparison:
                 state["learned_memory_comparison"] = True
             if self._axis_memory is not None:
@@ -427,6 +441,7 @@ class SchemaRTM(nn.Module):
                 or snapshot.get("hypothesis_prior_sha256") != self._hypothesis_binding
                 or snapshot.get("joint_hypothesis_readout", False) is not self.joint_hypothesis_readout
                 or snapshot.get("adaptive_joint_probes", False) is not self.adaptive_joint_probes
+                or snapshot.get("require_complete_joint_grid", False) is not self.require_complete_joint_grid
                 or snapshot.get("learned_memory_comparison", False) is not self.learned_memory_comparison
                 or snapshot.get("learned_axis_memory_sha256") != binding.get("learned_axis_memory_sha256")
                 or snapshot.get("instrument_catalog_sha256") != self._catalog_digest):
@@ -459,20 +474,25 @@ class SchemaRTM(nn.Module):
                            axis_memory=self._axis_memory,
                            joint_hypothesis_readout=self.joint_hypothesis_readout,
                            adaptive_joint_probes=self.adaptive_joint_probes,
+                           require_complete_joint_grid=self.require_complete_joint_grid,
                            _discovery_geometry=self._discovery_geometry)
         memory.restore(snapshot)
         memory._decode_hypothesis = self._decode_hypothesis
         return memory
 
-    def forecast(self, points):
+    def forecast(self, points, *, read_sources=None):
         with self._lock:
+            if self.require_complete_joint_grid and (read_sources is None or self._hypothesis_state(read_sources) is None):
+                return self._discovery.revision, [None for _ in points]
             selected = [int(self.agreements[i]) if type(i) is int and 0 <= i < len(self.agreements) else -1 for i in points]
             if self._decoder_scores is None and any(value >= 0 for value in selected):
                 self.prewarm()
             return self._discovery.revision, [None if value < 0 else self._decoder_scores[value] for value in selected]
 
-    def forecast_measurement(self, point, instruments=None):
+    def forecast_measurement(self, point, instruments=None, *, read_sources=None):
         with self._lock:
+            if self.require_complete_joint_grid and (read_sources is None or self._hypothesis_state(read_sources) is None):
+                return self._discovery.revision, None
             supplied = instruments or {}
             key = (tuple(sorted(point.items())), tuple(sorted(supplied.items())))
             index = self._point_indices.get(key)
@@ -482,7 +502,7 @@ class SchemaRTM(nn.Module):
                 if agreed is not None:
                     self.prewarm()
                     return self._discovery.revision, self._decoder_scores[agreed]
-            revision, (probability,) = self.forecast([index])
+            revision, (probability,) = self.forecast([index], read_sources=read_sources)
             return revision, probability
 
     def _relation_rows(self, read_sources):
@@ -533,18 +553,34 @@ class SchemaRTM(nn.Module):
         measured = {self._instrument_fields[name]: value for name, value in supplied.items()}
         return matches[0], {**point, **measured}
 
+    def _hypothesis_state(self, read_sources):
+        if self._hypothesis_view is None:
+            roles = ()
+            if self.require_complete_joint_grid:
+                roles = self._joint_grid.complete_roles() if self._joint_grid is not None else ()
+                if len(roles) != 2:
+                    return None
+            projection = self._relation_rows(read_sources)
+            if projection is None:
+                return None
+            rows, selected = projection
+            if roles and tuple(name[-1] for name in selected) != roles:
+                return None
+            belief = self.hypothesis_slots.restore(rows)
+            if self.require_complete_joint_grid and belief is None:
+                return None
+            self._hypothesis_view = rows, selected, belief
+        return self._hypothesis_view
+
     def hypothesis_forecast(self, point, instruments, identity, read_sources):
         with self._lock:
             index, measured = self._relation_point(point, instruments, identity)
             if measured is None:
                 return None
-            if self._hypothesis_view is None:
-                projection = self._relation_rows(read_sources)
-                if projection is None:
-                    return None
-                rows, selected = projection
-                self._hypothesis_view = rows, selected, self.hypothesis_slots.restore(rows)
-            rows, selected, belief = self._hypothesis_view
+            state = self._hypothesis_state(read_sources)
+            if state is None:
+                return None
+            rows, selected, belief = state
             descriptor = self.relation_projection.descriptor(measured, selected)
             if descriptor is None or belief is None or not supported_relation(rows, descriptor):
                 return None
