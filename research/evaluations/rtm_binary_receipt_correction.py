@@ -11,6 +11,7 @@ from contextlib import closing
 from pathlib import Path
 from statistics import mean
 from tempfile import TemporaryDirectory
+from time import monotonic
 
 from rtm_atomic_stage_evidence import AtomicTrial
 from rtm_durable_learned_comparison import (
@@ -25,8 +26,13 @@ from rtm_schema_release import event, serve
 from rtm_schema_stage_transitions import declare, providers
 from rtm_schema_versioned_execution import initialize
 from rtm_versioned_executed_provenance import flip_stage
+from test_rtm_service import Client
 
 from rtm_service.ledger import Ledger
+
+
+def trial_client(port, token, *, timeout):
+    return Client(port, token, timeout=max(timeout, 30))
 
 
 def flip_profile(path, profile):
@@ -75,18 +81,22 @@ def verify_isolation(changed, stable, reports):
 
     def read(item):
         arm, point = item
+        started = monotonic()
         code, result = comparison(arm, point)
+        elapsed = monotonic() - started
         assert code == 200 and result["revision"] == arm.revision
         if arm is changed:
             assert result["learned"] == result["reference"] == ABSTAINED
         else:
             assert result == {**reports[arm.name]["predictions"][point], "revision": arm.revision}
+        return elapsed
 
     with ThreadPoolExecutor(max_workers=8) as work:
-        list(work.map(read, options * 2))
+        elapsed = sorted(work.map(read, options * 2))
     assert stable.ledger.get(stable.name) == original
     return {"abstentions": 2 * len(reports[changed.name]["predictions"]),
-            "unaffectedReads": 2 * len(reports[stable.name]["predictions"])}
+            "unaffectedReads": 2 * len(reports[stable.name]["predictions"]),
+            "p95Seconds": elapsed[(95 * len(elapsed) + 99) // 100 - 1], "maxSeconds": elapsed[-1]}
 
 
 def correction(arm, sibling, report, stable_report):
@@ -141,7 +151,7 @@ def run(checkpoint, weights, release):
                 definition.update(learned_memory_comparison=True, require_correction_receipts=True)
                 definition["instrumentation"]["stage_diagnostics"]["atomic"] = True
             manifest.write_text(json.dumps({"scopes": [case[0] for case in cases.values()]}))
-            with serve(root, options, database, viewer, executor, startup_timeout=180) as (process, read, write):
+            with serve(root, options, database, viewer, executor, client_factory=trial_client, startup_timeout=180) as (process, read, write):
                 ledger = Ledger(database)
                 arms = {name: AtomicTrial(read, write, actual[name], cases[name], ledger) for name in paths}
                 reports = {name: baseline(arm) for name, arm in arms.items()}
@@ -154,7 +164,7 @@ def run(checkpoint, weights, release):
                 before_restart = {name: ledger.get(name) for name in paths}
                 process.kill()
                 assert process.wait(timeout=20) < 0
-            with serve(root, options, database, viewer, executor, startup_timeout=180) as (_, read, write):
+            with serve(root, options, database, viewer, executor, client_factory=trial_client, startup_timeout=180) as (_, read, write):
                 for name, arm in arms.items():
                     arm.reads, arm.writes = read, write
                     assert ledger.get(name) == before_restart[name]
