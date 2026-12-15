@@ -206,12 +206,69 @@ def run(release):
             "rows": rows}
 
 
+def audit(artifact):
+    assert artifact["run"] == 504
+    rows = artifact["rows"]
+    after_holdout = {"labels", "connection", "transport", "parser", "semantics"}
+    after_plan = {"afterSecond", "forecasts", "changedOnCorrection", "distinctSecondCalls"}
+    for name, excluded in (("decisionCommitment", after_plan | {"afterFirst"}),
+                           ("planCommitment", after_plan), ("forecastCommitment", set())):
+        assert seal([{key: val for key, val in row.items() if key not in after_holdout | excluded} for row in rows]) == artifact[name]
+    counts = Counter()
+    for row in rows:
+        world, target = row["world"], row["target"]
+        after = row["afterFirst"]
+        mapping = artifact["stageCalibration"][str(int(alternate(world)))]
+        initial = payload(world, target, 3, 0, f"trace-steps-challenge-first-{world}")
+        rejected, store = checked(after["receipt"], initial)
+        trace = validate_transitions(after["receipt"], mapping)
+        axes = sorted(mapping[step] for step in after["receipt"]["executed_steps"])
+        assert rejected == 0 and after["step"] == [int(store == row["sourceStore"]), axes]
+        challenges = {axis: 1 - before for axis, (before, _) in zip(axes, trace, strict=True)}
+        assert not set(row["queries"]).intersection(row["approvedNative"])
+        assert after["actions"]["native"][0] == "native"
+        assert after["actions"]["fixed"] == (["challenge", axes[0], challenges[axes[0]]] if axes else after["actions"]["native"])
+        receipts = {}
+        kinds = [record["descriptor"][:4].index(1) for record in row["initialRecords"]]
+        kinds.extend([target, *(point // 4 for point in row["queries"])])
+        for name in ("native", "fixed", "selected"):
+            action = tuple(after["actions"][name])
+            mode, index, bit = action
+            observed, receipt = row["afterSecond"][name]
+            if mode == "native":
+                assert index in row["approvedNative"] and observed in (0, 1) and not receipt
+            else:
+                assert mode == "challenge" and challenges[index] == bit
+                first_name = receipts.get(action, name)
+                request = {**payload(world, target, 3, 0, f"trace-steps-challenge-{first_name}-{world}"),
+                           "challenge": {"axis": index, "bit": bit}}
+                result, origin = checked(receipt, request)
+                transitions = validate_transitions(receipt, mapping)
+                assert result == 0 and origin == row["sourceStore"] and transitions[0][0] == bit
+                assert observed == [list(transition) for transition in transitions]
+                assert [mapping[step] for step, _, _ in receipt["executed_transitions"]] == [axis for axis in axes if axis >= index]
+            kind = index // 4 if mode == "native" else target
+            if action not in receipts:
+                kinds.append(kind)
+            if name == "selected":
+                kinds.append(kind)
+            receipts.setdefault(action, name)
+        assert len(receipts) == row["distinctSecondCalls"]
+        counts.update(TRANSPORTS[(world + kind) % 2] for kind in kinds)
+    assert counts == artifact["physicalTransportCalls"] and sum(len(row["labels"]) for row in rows) == artifact["heldRequests"]
+    return {"verifiedWorlds": len(rows), "verifiedHeldRequests": artifact["heldRequests"], "physicalTransportCalls": counts}
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--stdio"]:
         stdio(partial(resolve, Path(sys.argv[2]), allow_challenge=True), name="Approved stage diagnostic", structured=True,
               payload_model=ChallengePayload)
     else:
         parser = argparse.ArgumentParser()
-        parser.add_argument("--release-commit", required=True)
+        parser.add_argument("--release-commit")
+        parser.add_argument("--audit", type=Path)
         args = parser.parse_args()
-        print(json.dumps(run(args.release_commit), separators=(",", ":"), sort_keys=True))
+        if bool(args.audit) == bool(args.release_commit):
+            parser.error("Choose a release commit to run the trial or a result file to audit.")
+        result = audit(json.loads(args.audit.read_text())) if args.audit else run(args.release_commit)
+        print(json.dumps(result, separators=(",", ":"), sort_keys=True))

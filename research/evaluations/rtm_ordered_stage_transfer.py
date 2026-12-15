@@ -51,10 +51,10 @@ OPERATORS = ((0, 1), (1, 0), (0, 0), (1, 1))
 AXIS_PRIOR = {(0, 1): 1 / 6, (0, 2): 1 / 6, (1, 2): 1 / 6, (0, 1, 2): .5}
 
 
-def held_worlds():
+def held_worlds(start=START, seed="rtm/502/held-cohorts"):
     groups = list(product(("sharedEffect", "mixedEffects"), product((0, 1), repeat=2))) * 3
-    Random("rtm/502/held-cohorts").shuffle(groups)
-    return {START + block * 8 + offset: group for block, group in enumerate(groups) for offset in range(8)}
+    Random(seed).shuffle(groups)
+    return {start + block * 8 + offset: group for block, group in enumerate(groups) for offset in range(8)}
 
 
 def install_ordered(db, worlds):
