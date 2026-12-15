@@ -217,7 +217,9 @@ GB10에서 OpenAPI·SQLite와 MCP·JSON Schema의 네 제약을 검증했습니�
 
 결과표 확인이 끝났어도 서로 다른 출처의 대비가 빠졌으면 `/probe`가 남은 `confirm_instruments`를 담은 재확인 계획을 발급합니다. `independent_of_sources`가 있으면 실행기는 열거된 출처 그룹과 독립적으로 얻은 결과를 제출해야 합니다. 같은 출처의 영수증을 제출하면 `409 probe_source_conflict`를 반환합니다. 출처 그룹은 신뢰된 실행기의 `source` 기록에서 읽으며, 공급자 영수증은 해당 정책에서 어느 요청을 실행했는지 결합합니다. [공유 출처 대조와 재시작 시험](../research-history/physical-policy-instance-autoresearch.md#r627-출처가-겹친-두-계측의-확인-개입)
 
-세 후보를 등록한 새 적응 스코프에는 `"require_complete_joint_grid": true`를 지정할 수 있습니다. 현재 정책에서 같은 원시 측정값을 가진 승인 요청의 여덟 활성 조합을 실제 결과로 채웁니다. 여덟 조합에서 정확히 두 계측만 결과를 바꾸고 두 역할의 독립 근거가 확인되면 학습형·구조 예측을 제공합니다. 세 계측이 모두 결과를 바꾸거나 확인한 조합의 근거를 철회하면 예측을 보류합니다. 이 조건은 초기 스코프 선언과 원장에 결합됩니다. [세 역할 정책의 오답 재현과 복구](../research-history/physical-policy-instance-autoresearch.md#r629-세-역할-정책을-두-역할로-잘못-읽는지-확인)
+세 후보를 등록한 새 적응 스코프에는 `"require_complete_joint_grid": true`를 지정할 수 있습니다. 현재 정책에서 같은 원시 측정값을 가진 승인 요청의 여덟 활성 조합을 실제 결과로 채웁니다. 여덟 조합에서 정확히 두 계측만 결과를 바꾸고 두 역할의 독립 근거가 확인되면 학습형·구조 예측을 제공합니다. 기본 판독은 세 계측이 모두 결과를 바꾸거나 확인한 조합의 근거를 철회하면 예측을 보류합니다. 이 조건은 초기 스코프 선언과 원장에 결합됩니다. [세 역할 정책의 오답 재현과 복구](../research-history/physical-policy-instance-autoresearch.md#r629-세-역할-정책을-두-역할로-잘못-읽는지-확인)
+
+전체 조합 확인을 사용하는 새 스코프에 `"three_role_joint_readout": true`도 지정하면 성공적으로 확인한 세 역할을 학습형 예측 경로에서 읽을 수 있습니다. 같은 원시 측정값의 요청 묶음에서 여덟 실제 결과와 세 계측의 독립 대비가 필요합니다. 세 번째 계측값을 고정한 네 결과의 배열을 기존 동결 Qwen 브리지로 전달합니다. 응답의 `instruments`에 세 역할을 기록합니다. 일반 구조 예측은 세 역할 정책에서 보류합니다. [세 역할 판독·정책 전환·복구 시험](../research-history/physical-policy-instance-autoresearch.md#r630-세-역할의-전체-관계와-조건부-qwen-판독)
 
 정책 버전에 결합된 스코프의 학습형 판독에는 활성 `policy_version`을 예측 요청에 추가합니다. 서비스는 실제 원장 사건의 출처를 묶음으로 확인한 뒤 같은 승인점·결과·실행 유형별로 서로 다른 출처를 두 개까지 판독에 반영합니다. 반복 실행의 원본 사건과 정정 이력은 원장에 보관합니다. [누적 근거와 재시작 검증](../research-history/long-lived-hypothesis-evidence-autoresearch.md)
 

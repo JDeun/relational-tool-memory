@@ -549,11 +549,12 @@ class LearnedRelationProvenance(TestCase):
         def read_sources(identities):
             return {identity: identity for identity in identities}
 
-        cases = ((False, 60, ("dispatch", "limit")), (False, 240, None),
-                 (True, 60, ("dispatch", "limit")), (True, 188, None))
-        for strict, mask, expected in cases:
-            with self.subTest(strict=strict, mask=mask):
-                template = SchemaRTM(Reader(), "three-candidate", points, require_complete_joint_grid=strict, **options)
+        cases = ((False, False, 60, ("dispatch", "limit")), (False, False, 240, None),
+                 (True, False, 60, ("dispatch", "limit")), (True, False, 188, None), (True, True, 188, names))
+        for strict, triple, mask, expected in cases:
+            with self.subTest(strict=strict, triple=triple, mask=mask):
+                template = SchemaRTM(Reader(), "three-candidate", points, require_complete_joint_grid=strict,
+                                     three_role_joint_readout=triple, **options)
                 evidence = [[f"seed-{index}", {"point": index, "rejected": (mask >> index) & 1, "kind": "observation"}]
                             for index in (0, 5)]
                 memory = template.fresh_projection(evidence, measurements=measurements)
@@ -582,6 +583,19 @@ class LearnedRelationProvenance(TestCase):
                     else:
                         self.assertEqual(tuple(result["instruments"]), expected)
                         self.assertEqual(result["probability"], (mask >> point) & 1)
+                        if triple:
+                            self.assertEqual(memory.forecast([point], read_sources=read_sources)[1], [None])
+                if triple:
+                    shared = template.replay(memory.snapshot())
+
+                    def shared_sources(identities):
+                        return dict.fromkeys(identities, "shared-executor")
+
+                    first = {name: column[0] for name, column in measurements.items()}
+                    self.assertIsNone(shared.hypothesis_forecast(points[0], first, identities[0], shared_sources))
+                    check = shared.plan(read_sources=shared_sources)
+                    self.assertTrue(check.confirmation)
+                    self.assertEqual(check.independent_of_sources, ("shared-executor",))
 
     def test_adaptive_joint_probe_is_revision_bound_and_replays_in_one_cohort(self):
         class Reader(FakeReader):

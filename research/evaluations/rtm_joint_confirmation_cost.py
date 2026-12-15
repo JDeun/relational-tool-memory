@@ -4,9 +4,9 @@ import argparse
 import json
 from fractions import Fraction
 from functools import cache
-from itertools import combinations
+from itertools import combinations, product
 
-from rtm_model.hypothesis_slots import FAMILIES
+from rtm_model.hypothesis_slots import FAMILIES, ThreeRoleBelief
 from rtm_model.joint_probes import PROFILES, SUPPORTED, JointEvidence, contrasts, joint_policy
 
 RUN = 624
@@ -179,11 +179,38 @@ def complete_grid_result():
             "indistinguishableWithOneMissingProfile": aliases}
 
 
+def conditional_readout_result():
+    checked = 0
+    changes_if_third_varies = 0
+    for table in range(256):
+        belief = ThreeRoleBelief(table, frozenset({0}))
+        differs = False
+        for first, second, third, active in product((0, 1), repeat=4):
+            masses, outcome = belief.read_joint(first, second, third, active)
+            selected = 4 * first + 2 * second + third
+            order = (selected, *(profile for profile in range(third, 8, 2) if profile != selected))
+            expected = [(table >> profile) & 1 for profile in order]
+            expected[0] &= active
+            emitted = masses.index(1.)
+            assert sum(masses) == 1. and outcome == expected[0]
+            assert [(emitted >> index) & 1 for index in range(4)] == expected
+            if active and ((table >> (selected ^ 1)) & 1) != outcome:
+                differs = True
+            checked += 1
+        changes_if_third_varies += differs
+    assert checked == 4096 and changes_if_third_varies == 240
+    return {"run": 630, "binaryTruthTables": 256, "conditionalArraysChecked": checked,
+            "truthTablesAffectedByThirdRole": changes_if_third_varies}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     variants = parser.add_mutually_exclusive_group()
     variants.add_argument("--three-candidates", action="store_true")
     variants.add_argument("--complete-grid", action="store_true")
+    variants.add_argument("--conditional-readout", action="store_true")
     args = parser.parse_args()
-    run = complete_grid_result if args.complete_grid else three_candidate_result if args.three_candidates else result
+    reports = ((args.conditional_readout, conditional_readout_result), (args.complete_grid, complete_grid_result),
+               (args.three_candidates, three_candidate_result))
+    run = next((report for enabled, report in reports if enabled), result)
     print(json.dumps(run(), sort_keys=True, indent=2))
