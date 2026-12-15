@@ -378,6 +378,74 @@ class VersionedForecastRoute(IsolatedAsyncioTestCase):
 
 
 class LearnedRelationProvenance(TestCase):
+    def test_comparison_batches_by_input_bit_and_discards_probabilities_after_correction(self):
+        class Reader(FakeReader):
+            def __init__(self):
+                super().__init__()
+                self.batches = []
+                self.invalid = None
+
+            def decode_hypothesis_forecast(self, descriptor, probability):
+                return probability
+
+            def restore_projected_memory(self, rows, revision):
+                return revision
+
+            def predict_from_memory(self, revision, descriptors):
+                self.batches.append((revision, descriptors))
+                return [float("nan") if item == self.invalid else .1 + .2 * sum(item[4:]) for item in descriptors]
+
+        schema = ToolSchema({"type": "object"})
+        inputs = [(a, b, bad, tag) for a in (0, 1) for b in (0, 1) for bad in (0, 1) for tag in ("one", "two")]
+        payloads = [{"profile": f"{a}{b}", "kind": 0, "bad": bad, "tag": tag} for a, b, bad, tag in inputs]
+        points = [schema.measure(payload, context={}) for payload in payloads]
+        identities = [request_identity(payload, {}) for payload in payloads]
+        measured = {"one": [a for a, _, _, _ in inputs], "two": [b for _, b, _, _ in inputs]}
+        projection = RelationProjection.load({"capability": ["value", "request", "kind"],
+                                             "input": ["value", "request", "bad"],
+                                             "contexts": [["instrument", "*"], ["instrument", "*"]]})
+        evidence = [[f"observed-{i}", {"point": i, "rejected": a & b & bad,
+                                       "kind": "intervention" if (a, b, bad) == (1, 1, 1) else "observation"}]
+                    for i, (a, b, bad, tag) in enumerate(inputs) if tag == "one"]
+        reader = Reader()
+        memory = SchemaRTM(reader, schema.digest, points, compound=True, relation_projection=projection,
+                           instrumentation={"purpose": "check", "channels": {"one": "a", "two": "b"}},
+                           hypothesis_prior={"one-context": .25, "conjunction": .50, "exclusive": .25},
+                           request_identities=identities, bind_policy_version=True, require_execution_receipts=True,
+                           learned_memory_comparison=True).fresh_projection(evidence, measurements=measured)
+
+        def compare(index, identity=None):
+            a, b, _, _ = inputs[index]
+            return memory.memory_comparison(points[index], {"one": a, "two": b}, identity or identities[index],
+                                            lambda ids: dict(zip(ids, ids, strict=True)))
+
+        rejected = inputs.index((1, 1, 1, "two"))
+        accepted = inputs.index((0, 0, 1, "two"))
+        self.assertEqual(compare(rejected, "out-of-scope"), (None, None))
+        self.assertEqual(reader.batches, [])
+        reader.invalid = (1, 0, 0, 0, 0, 0, 1)
+        prior = compare(rejected)
+        self.assertIsNotNone(prior[0])
+        _, batch = reader.batches[0]
+        self.assertEqual(batch, tuple((1, 0, 0, 0, a, b, 1) for a in (0, 1) for b in (0, 1)))
+        self.assertEqual(compare(rejected), prior)
+        self.assertEqual(len(reader.batches), 1)
+        with self.assertRaises(ServiceError) as failure:
+            compare(accepted)
+        self.assertEqual(failure.exception.code, "comparison_unavailable")
+        reader.invalid = None
+        self.assertEqual(compare(accepted)[0]["status"], "predicted")
+        normal = inputs.index((1, 1, 0, "two"))
+        self.assertEqual(compare(normal)[0]["status"], "predicted")
+        self.assertTrue(all(descriptor[-1] == 0 for descriptor in reader.batches[-1][1]))
+        revision = reader.batches[0][0]
+        observed = inputs.index((1, 1, 1, "one"))
+        memory.correct(f"observed-{observed}", 0)
+        self.assertEqual(compare(rejected), (None, None))
+        memory.correct(f"observed-{observed}", 1)
+        self.assertEqual(compare(rejected), prior)
+        self.assertEqual(reader.batches[-1], (revision + 2, batch))
+
     def test_decoder_reuse_is_local_to_scope_and_does_not_reuse_a_changed_probability(self):
         class CountingReader(FakeReader):
             def __init__(self):

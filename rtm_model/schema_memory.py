@@ -523,6 +523,17 @@ class SchemaRTM(nn.Module):
                 result["instruments"] = [instrument[-1] for instrument in selected]
             return result
 
+    def _comparison_descriptors(self, input_bit, selected, rows):
+        descriptors = set()
+        for index, point in enumerate(self._points):
+            if point[self.relation_projection.input_state] != input_bit:
+                continue
+            fields = {**point, **{self._instrument_fields[name]: values[index] for name, values in self._measurements.items()}}
+            descriptor = self.relation_projection.descriptor(fields, selected)
+            if descriptor is not None:
+                descriptors.add(descriptor)
+        return tuple(descriptor for descriptor in sorted(descriptors) if supported_relation(rows, descriptor))
+
     def memory_comparison(self, point, instruments, identity, read_sources):
         with self._lock:
             reference = self.hypothesis_forecast(point, instruments, identity, read_sources)
@@ -536,10 +547,13 @@ class SchemaRTM(nn.Module):
             _, measured = self._relation_point(point, instruments, identity)
             descriptor = self.relation_projection.descriptor(measured, selected)
             if descriptor not in self._learned_probabilities:
-                probability, = self.reader.predict_from_memory(self._learned_view, (descriptor,))
-                if probability is not None and (not isfinite(probability) or not 0 <= probability <= 1):
+                descriptors = self._comparison_descriptors(descriptor[-1], selected, rows)
+                probabilities = self.reader.predict_from_memory(self._learned_view, descriptors)
+                valid = {item: value for item, value in zip(descriptors, probabilities, strict=True)
+                         if value is None or isfinite(value) and 0 <= value <= 1}
+                if descriptor not in valid:
                     raise ServiceError(503, "comparison_unavailable", "The learned memory returned an invalid probability.")
-                self._learned_probabilities[descriptor] = probability
+                self._learned_probabilities.update(valid)
             probability = self._learned_probabilities[descriptor]
             learned = {"status": "predicted", "probability": probability} if probability is not None else None
             return learned, reference

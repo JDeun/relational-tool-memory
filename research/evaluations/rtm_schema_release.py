@@ -32,12 +32,19 @@ def new_port():
 
 
 @contextmanager
-def serve(directory, common, database, viewer, executor, *, client_factory=Client, startup_timeout=40):
+def serve(directory, common, database, viewer, executor, *, client_factory=Client, startup_timeout=40, checkout=None):
     port = new_port()
     command = [sys.executable, "-m", "rtm_service", "serve", *common, "--db", str(database), "--port", str(port),
                "--token-file", str(directory / "viewer"), "--executor-token-file", str(directory / "executor")]
+    environment = None
+    if checkout is not None:
+        sources = (checkout, checkout / "tests", checkout / "research/runtime", checkout / "research/evaluations")
+        pythonpath = [str(source) for source in sources]
+        if existing := os.environ.get("PYTHONPATH"):
+            pythonpath.append(existing)
+        environment = {**os.environ, "PYTHONPATH": os.pathsep.join(pythonpath)}
     with (directory / "server.log").open("a") as output:
-        process = Popen(command, stdout=output, stderr=output)
+        process = Popen(command, stdout=output, stderr=output, cwd=checkout, env=environment)
         read, write = client_factory(port, viewer, timeout=10), client_factory(port, executor, timeout=10)
         try:
             deadline = monotonic() + startup_timeout
