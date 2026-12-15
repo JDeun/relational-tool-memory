@@ -194,7 +194,7 @@ def evaluate(path, calls, release):
         call = calls[transport]
 
         def collect(cell, sequence, call=call, episode=episode):
-            return grouped.take(call, NAMESPACE, episode, cell % 4, cell >= 4, sequence)
+            return grouped.take(call, NAMESPACE, episode, cell % 4, cell // 4, sequence)
 
         evidence = [collect(point, seq) for seq, point in enumerate((*initial, *intervention))]
         recorded = tuple((cell, packet["rejected"]) for cell, packet in zip((*initial, *intervention), evidence, strict=True))
@@ -215,7 +215,7 @@ def evaluate(path, calls, release):
         output.append(row)
     seal = grouped.seal(output)
     for row in output:
-        row["outcomes"] = [grouped.take(calls[row["transport"]], NAMESPACE, row["episode"], point % 4, point >= 4, 100+seq)
+        row["outcomes"] = [grouped.take(calls[row["transport"]], NAMESPACE, row["episode"], point % 4, point // 4, 100+seq)
                            for seq, point in enumerate(row["queries"])]
     assert seal == grouped.seal([{key: value for key, value in row.items() if key != "outcomes"} for row in output])
     return {"run": RUN, "release": release, "priorSha256": sha256(path.read_bytes()).hexdigest(),
