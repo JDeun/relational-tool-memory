@@ -1,0 +1,3622 @@
+{
+  "forecastRegret": {
+    "conditional_adapter": 0.004218485119521561,
+    "events": 0.044661722193728645,
+    "fixed_adapter": 0.004554965153475732,
+    "matched_direct": 0.004554965153475732,
+    "pairs": 0.02479752115366323,
+    "robust": 0.00533782661829324
+  },
+  "minimaxCases": 24,
+  "rows": [
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.010717995090184288,
+        "events": 0.03361587164100013,
+        "fixed_adapter": 0.010717995090184288,
+        "matched_direct": 0.010717995090184288,
+        "pairs": 0.04036847269663411,
+        "robust": 0.016645457846100244
+      },
+      "world": 70000
+    },
+    {
+      "conditionalBayesBrier": 0.21697196786535072,
+      "expectedOptimalSecondGain": 0.026222658587455903,
+      "expectedRecordedSecondGain": 0.018064789500898373,
+      "perfectDetachmentSignalGain": 0.01584078279839294,
+      "regret": {
+        "conditional_adapter": 0.0018595713023788981,
+        "events": 0.026398085257378346,
+        "fixed_adapter": 0.0024097661000878436,
+        "matched_direct": 0.0024097661000878436,
+        "pairs": 0.017219526806793756,
+        "robust": 0.000670445599459518
+      },
+      "world": 70001
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.05617606420126934,
+      "expectedRecordedSecondGain": 0.05617606420126934,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0028876541956707902,
+        "events": 0.02182757319789943,
+        "fixed_adapter": 0.0028876541956707902,
+        "matched_direct": 0.0028876541956707902,
+        "pairs": 0.003676760772542792,
+        "robust": 0.0037721526197944145
+      },
+      "world": 70002
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.08426409630190401,
+      "expectedRecordedSecondGain": 0.08426409630190401,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0035690960523122057,
+        "events": 0.023453901180490726,
+        "fixed_adapter": 0.0035690960523122057,
+        "matched_direct": 0.0035690960523122057,
+        "pairs": 0.008937702219871963,
+        "robust": 0.009802438852370716
+      },
+      "world": 70003
+    },
+    {
+      "conditionalBayesBrier": 0.19585361284715525,
+      "expectedOptimalSecondGain": 0.04418743768719676,
+      "expectedRecordedSecondGain": 0.04418743768719676,
+      "perfectDetachmentSignalGain": 0.014137437898915079,
+      "regret": {
+        "conditional_adapter": 0.00011651809783122185,
+        "events": 0.006406486181903353,
+        "fixed_adapter": 7.271211625119639e-05,
+        "matched_direct": 7.271211625119639e-05,
+        "pairs": 0.0016213048679451286,
+        "robust": 0.0005533745823263357
+      },
+      "world": 70004
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.05617606420126934,
+      "expectedRecordedSecondGain": 0.05617606420126934,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0048935053950015855,
+        "events": 0.05212962749677286,
+        "fixed_adapter": 0.0048935053950015855,
+        "matched_direct": 0.0048935053950015855,
+        "pairs": 0.012265905666144989,
+        "robust": 0.007003531951422008
+      },
+      "world": 70005
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.015417071049039475,
+      "expectedRecordedSecondGain": 0.015417071049039475,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.004289347347440242,
+        "events": 8.960769056263663e-06,
+        "fixed_adapter": 0.008417451596958662,
+        "matched_direct": 0.008417451596958662,
+        "pairs": 0.0018686297008581915,
+        "robust": 0.003784946739032612
+      },
+      "world": 70006
+    },
+    {
+      "conditionalBayesBrier": 0.20964780709828937,
+      "expectedOptimalSecondGain": 0.04348222084750323,
+      "expectedRecordedSecondGain": 0.04348222084750323,
+      "perfectDetachmentSignalGain": 0.01859548059986665,
+      "regret": {
+        "conditional_adapter": 0.00048432487776371426,
+        "events": 0.017257268753910027,
+        "fixed_adapter": 0.000595316855545594,
+        "matched_direct": 0.000595316855545594,
+        "pairs": 0.0013444687977881807,
+        "robust": 0.003825508929931859
+      },
+      "world": 70007
+    },
+    {
+      "conditionalBayesBrier": 0.2293792735070335,
+      "expectedOptimalSecondGain": 0.04418743768719676,
+      "expectedRecordedSecondGain": 0.029964475521083514,
+      "perfectDetachmentSignalGain": 0.009233195568475933,
+      "regret": {
+        "conditional_adapter": 0.0037037204844536007,
+        "events": 0.017960708663984054,
+        "fixed_adapter": 0.0025635705563266126,
+        "matched_direct": 0.0025635705563266126,
+        "pairs": 0.03568487775195117,
+        "robust": 0.005009918472236377
+      },
+      "world": 70008
+    },
+    {
+      "conditionalBayesBrier": 0.21133950662591244,
+      "expectedOptimalSecondGain": 0.01291862407594941,
+      "expectedRecordedSecondGain": 0.01291862407594941,
+      "perfectDetachmentSignalGain": 0.008450381065374329,
+      "regret": {
+        "conditional_adapter": 0.000671415376013085,
+        "events": 0.03676765698535789,
+        "fixed_adapter": 0.0006613842177325791,
+        "matched_direct": 0.0006613842177325791,
+        "pairs": 0.0010197612128411495,
+        "robust": 0.0035980105533627983
+      },
+      "world": 70009
+    },
+    {
+      "conditionalBayesBrier": 0.20979308689094894,
+      "expectedOptimalSecondGain": 0.03866049337408756,
+      "expectedRecordedSecondGain": 0.03866049337408756,
+      "perfectDetachmentSignalGain": 0.008788396307989303,
+      "regret": {
+        "conditional_adapter": 0.009155946730972364,
+        "events": 0.045624730824850336,
+        "fixed_adapter": 0.008561314501181461,
+        "matched_direct": 0.008561314501181461,
+        "pairs": 0.04078908165476331,
+        "robust": 0.009832385635274096
+      },
+      "world": 70010
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.01614609375,
+      "expectedRecordedSecondGain": 0.01614609375,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00012440822550967658,
+        "events": 0.05691422658792143,
+        "fixed_adapter": 0.00012440822550967658,
+        "matched_direct": 0.00012440822550967658,
+        "pairs": 0.022132648533895675,
+        "robust": 0.000796654743853759
+      },
+      "world": 70011
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0006905324191354295,
+        "events": 0.00020266246861207917,
+        "fixed_adapter": 0.0005592450547155537,
+        "matched_direct": 0.0005592450547155537,
+        "pairs": 0.0008856060002089736,
+        "robust": 0.0002295341272539915
+      },
+      "world": 70012
+    },
+    {
+      "conditionalBayesBrier": 0.21524172828383886,
+      "expectedOptimalSecondGain": 0.013747150995311007,
+      "expectedRecordedSecondGain": 0.007425255137300039,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00013098544903660108,
+        "events": 0.028510148066583727,
+        "fixed_adapter": 0.00013098544903660108,
+        "matched_direct": 0.00013098544903660108,
+        "pairs": 0.002192971001860218,
+        "robust": 0.0001281072445610145
+      },
+      "world": 70013
+    },
+    {
+      "conditionalBayesBrier": 0.2426081495507537,
+      "expectedOptimalSecondGain": 0.011501418372994641,
+      "expectedRecordedSecondGain": 0.011501418372994641,
+      "perfectDetachmentSignalGain": 0.02174073661543031,
+      "regret": {
+        "conditional_adapter": 0.015475850567773938,
+        "events": 0.014050808464700908,
+        "fixed_adapter": 0.015906078347429724,
+        "matched_direct": 0.015906078347429724,
+        "pairs": 0.011796640270655212,
+        "robust": 0.010841130983599925
+      },
+      "world": 70014
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00014998269352547406,
+        "events": 1.7046449365587373e-05,
+        "fixed_adapter": 0.0002481056808199785,
+        "matched_direct": 0.0002481056808199785,
+        "pairs": 5.870233409674677e-05,
+        "robust": 0.00010122904548224358
+      },
+      "world": 70015
+    },
+    {
+      "conditionalBayesBrier": 0.21126404837805615,
+      "expectedOptimalSecondGain": 0.016641760622781807,
+      "expectedRecordedSecondGain": 0.003472626705117924,
+      "perfectDetachmentSignalGain": 0.013097532247487354,
+      "regret": {
+        "conditional_adapter": 0.003314947935655152,
+        "events": 0.015180641581288434,
+        "fixed_adapter": 0.0049257162757284185,
+        "matched_direct": 0.0049257162757284185,
+        "pairs": 0.011083510208357544,
+        "robust": 0.0014970372660878875
+      },
+      "world": 70016
+    },
+    {
+      "conditionalBayesBrier": 0.21411979166666667,
+      "expectedOptimalSecondGain": 0.0322921875,
+      "expectedRecordedSecondGain": 0.0322921875,
+      "perfectDetachmentSignalGain": 0.011960069444444445,
+      "regret": {
+        "conditional_adapter": 0.005050388288211219,
+        "events": 0.06220462574353891,
+        "fixed_adapter": 0.005762922227032165,
+        "matched_direct": 0.005762922227032165,
+        "pairs": 0.09470661501712647,
+        "robust": 0.003308880953340256
+      },
+      "world": 70017
+    },
+    {
+      "conditionalBayesBrier": 0.21133950662591244,
+      "expectedOptimalSecondGain": 0.01291862407594941,
+      "expectedRecordedSecondGain": 0.01291862407594941,
+      "perfectDetachmentSignalGain": 0.008450381065374329,
+      "regret": {
+        "conditional_adapter": 0.0008097139089139443,
+        "events": 0.04663678078749299,
+        "fixed_adapter": 0.0004036780672393207,
+        "matched_direct": 0.0004036780672393207,
+        "pairs": 0.019165480929297367,
+        "robust": 0.0030357429344353656
+      },
+      "world": 70018
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.005296988055016741,
+        "events": 0.08593443406258935,
+        "fixed_adapter": 0.005296988055016741,
+        "matched_direct": 0.005296988055016741,
+        "pairs": 0.0079036021791047,
+        "robust": 0.010528788952235163
+      },
+      "world": 70019
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.01859548059986665,
+      "expectedRecordedSecondGain": 0.01859548059986665,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0016118868259807242,
+        "events": 0.035503284389861785,
+        "fixed_adapter": 0.0016118868259807242,
+        "matched_direct": 0.0016118868259807242,
+        "pairs": 0.006702099525030233,
+        "robust": 0.002892786718125027
+      },
+      "world": 70020
+    },
+    {
+      "conditionalBayesBrier": 0.22516490230890893,
+      "expectedOptimalSecondGain": 0.029289965986394557,
+      "expectedRecordedSecondGain": 0.01931283150136466,
+      "perfectDetachmentSignalGain": 0.008519759070700196,
+      "regret": {
+        "conditional_adapter": 0.015566831084434862,
+        "events": 0.030615637213931908,
+        "fixed_adapter": 0.014702971157531618,
+        "matched_direct": 0.014702971157531618,
+        "pairs": 0.03180563659637973,
+        "robust": 0.017237941174233128
+      },
+      "world": 70021
+    },
+    {
+      "conditionalBayesBrier": 0.14492352244090104,
+      "expectedOptimalSecondGain": 0.05273012931204303,
+      "expectedRecordedSecondGain": 0.05273012931204303,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0018639376231315034,
+        "events": 0.1305050072898108,
+        "fixed_adapter": 0.0018639376231315034,
+        "matched_direct": 0.0018639376231315034,
+        "pairs": 0.019531047053023495,
+        "robust": 0.0023153743701715963
+      },
+      "world": 70022
+    },
+    {
+      "conditionalBayesBrier": 0.20666572274024386,
+      "expectedOptimalSecondGain": 0.04240350128396982,
+      "expectedRecordedSecondGain": 0.03097269350527136,
+      "perfectDetachmentSignalGain": 0.011314432704897164,
+      "regret": {
+        "conditional_adapter": 0.015382777304505926,
+        "events": 0.03791540992568125,
+        "fixed_adapter": 0.01819173202190805,
+        "matched_direct": 0.01819173202190805,
+        "pairs": 0.04214262258159225,
+        "robust": 0.010768491210175405
+      },
+      "world": 70023
+    },
+    {
+      "conditionalBayesBrier": 0.2171121132772546,
+      "expectedOptimalSecondGain": 0.04773971073123152,
+      "expectedRecordedSecondGain": 0.03288788672274539,
+      "perfectDetachmentSignalGain": 0.011282293901456396,
+      "regret": {
+        "conditional_adapter": 0.004734710806111931,
+        "events": 0.03977467131283834,
+        "fixed_adapter": 0.0029826688962699124,
+        "matched_direct": 0.0029826688962699124,
+        "pairs": 0.060729078628043554,
+        "robust": 0.00782516404841757
+      },
+      "world": 70024
+    },
+    {
+      "conditionalBayesBrier": 0.21817352617917898,
+      "expectedOptimalSecondGain": 0.02898814723166882,
+      "expectedRecordedSecondGain": 0.02898814723166882,
+      "perfectDetachmentSignalGain": 0.010918172837331394,
+      "regret": {
+        "conditional_adapter": 0.012716170934234751,
+        "events": 0.026764632254257854,
+        "fixed_adapter": 0.012223737179077508,
+        "matched_direct": 0.012223737179077508,
+        "pairs": 0.019912173169136214,
+        "robust": 0.016707772454809824
+      },
+      "world": 70025
+    },
+    {
+      "conditionalBayesBrier": 0.20979308689094894,
+      "expectedOptimalSecondGain": 0.013655783721923965,
+      "expectedRecordedSecondGain": 0.013655783721923965,
+      "perfectDetachmentSignalGain": 0.008788396307989303,
+      "regret": {
+        "conditional_adapter": 0.016155219379148596,
+        "events": 0.033275547237039585,
+        "fixed_adapter": 0.016719053940605067,
+        "matched_direct": 0.016719053940605067,
+        "pairs": 0.012218430083529762,
+        "robust": 0.01582046513190343
+      },
+      "world": 70026
+    },
+    {
+      "conditionalBayesBrier": 0.22290281574865245,
+      "expectedOptimalSecondGain": 0.039333987881183856,
+      "expectedRecordedSecondGain": 0.027097184251347557,
+      "perfectDetachmentSignalGain": 0.01299625143949523,
+      "regret": {
+        "conditional_adapter": 0.00019200467922363883,
+        "events": 0.02657900485336172,
+        "fixed_adapter": 6.888715512528482e-05,
+        "matched_direct": 6.888715512528482e-05,
+        "pairs": 0.01847955089928561,
+        "robust": 0.001341690038872404
+      },
+      "world": 70027
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.01614609375,
+      "expectedRecordedSecondGain": 0.01614609375,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0026902127934400216,
+        "events": 2.4105792341996258e-05,
+        "fixed_adapter": 0.002340102686153056,
+        "matched_direct": 0.002340102686153056,
+        "pairs": 0.0031936205348869554,
+        "robust": 0.0010205787991169359
+      },
+      "world": 70028
+    },
+    {
+      "conditionalBayesBrier": 0.19910912485316162,
+      "expectedOptimalSecondGain": 0.012845678351028084,
+      "expectedRecordedSecondGain": 0.005294887519304141,
+      "perfectDetachmentSignalGain": 0.017207396499353638,
+      "regret": {
+        "conditional_adapter": 0.0022830021731818284,
+        "events": 0.05200250861741205,
+        "fixed_adapter": 0.0035983060463779444,
+        "matched_direct": 0.0035983060463779444,
+        "pairs": 0.014937067535972423,
+        "robust": 0.0004279945049056382
+      },
+      "world": 70029
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.011715986394557823,
+      "expectedRecordedSecondGain": 0.011715986394557823,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0014628664957129793,
+        "events": 0.00038062735421228274,
+        "fixed_adapter": 0.002271442627667539,
+        "matched_direct": 0.002271442627667539,
+        "pairs": 0.0006821105608556094,
+        "robust": 0.0010217339363327907
+      },
+      "world": 70030
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.016011489585734662,
+        "events": 0.07283726612930724,
+        "fixed_adapter": 0.016011489585734662,
+        "matched_direct": 0.016011489585734662,
+        "pairs": 0.02815078220121457,
+        "robust": 0.01842798169466076
+      },
+      "world": 70031
+    },
+    {
+      "conditionalBayesBrier": 0.194888,
+      "expectedOptimalSecondGain": 0.0003588020833333333,
+      "expectedRecordedSecondGain": 0.0003588020833333333,
+      "perfectDetachmentSignalGain": 0.013778,
+      "regret": {
+        "conditional_adapter": 0.000764170660473634,
+        "events": 0.01928253385881487,
+        "fixed_adapter": 0.0009637592990092751,
+        "matched_direct": 0.0009637592990092751,
+        "pairs": 0.0004932919973330994,
+        "robust": 0.00010960705702459663
+      },
+      "world": 70032
+    },
+    {
+      "conditionalBayesBrier": 0.22309853806552624,
+      "expectedOptimalSecondGain": 0.02898814723166882,
+      "expectedRecordedSecondGain": 0.02898814723166882,
+      "perfectDetachmentSignalGain": 0.012396987066577768,
+      "regret": {
+        "conditional_adapter": 0.0004463739408541855,
+        "events": 0.013952015762326539,
+        "fixed_adapter": 0.00030544072198673746,
+        "matched_direct": 0.00030544072198673746,
+        "pairs": 0.004632108632903817,
+        "robust": 0.0023691130547358503
+      },
+      "world": 70033
+    },
+    {
+      "conditionalBayesBrier": 0.19200817826126046,
+      "expectedOptimalSecondGain": 0.02899591086936977,
+      "expectedRecordedSecondGain": 0.02899591086936977,
+      "perfectDetachmentSignalGain": 0.015751477721075203,
+      "regret": {
+        "conditional_adapter": 0.004197611283975733,
+        "events": 0.05692945457114891,
+        "fixed_adapter": 0.0042565437243530764,
+        "matched_direct": 0.0042565437243530764,
+        "pairs": 0.015589650863561066,
+        "robust": 0.004286598105609885
+      },
+      "world": 70034
+    },
+    {
+      "conditionalBayesBrier": 0.21126404837805615,
+      "expectedOptimalSecondGain": 0.011923355846771235,
+      "expectedRecordedSecondGain": 0.003472626705117924,
+      "perfectDetachmentSignalGain": 0.013097532247487354,
+      "regret": {
+        "conditional_adapter": 0.0024005119404837292,
+        "events": 0.036485271830136445,
+        "fixed_adapter": 0.003482707098634706,
+        "matched_direct": 0.003482707098634706,
+        "pairs": 0.006077273996243863,
+        "robust": 0.0013391831776526607
+      },
+      "world": 70035
+    },
+    {
+      "conditionalBayesBrier": 0.20964780709828937,
+      "expectedOptimalSecondGain": 0.04035219290171063,
+      "expectedRecordedSecondGain": 0.04035219290171063,
+      "perfectDetachmentSignalGain": 0.01859548059986665,
+      "regret": {
+        "conditional_adapter": 0.0006906743065209088,
+        "events": 0.05822335787826336,
+        "fixed_adapter": 1.608670278777146e-05,
+        "matched_direct": 1.608670278777146e-05,
+        "pairs": 0.09330014539541723,
+        "robust": 0.0021385261675902077
+      },
+      "world": 70036
+    },
+    {
+      "conditionalBayesBrier": 0.15304306583333332,
+      "expectedOptimalSecondGain": 0.05693388429752066,
+      "expectedRecordedSecondGain": 0.05693388429752066,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.012753810006442334,
+        "events": 0.14554218237278402,
+        "fixed_adapter": 0.012753810006442334,
+        "matched_direct": 0.012753810006442334,
+        "pairs": 0.10228375506106394,
+        "robust": 0.014161288235214868
+      },
+      "world": 70037
+    },
+    {
+      "conditionalBayesBrier": 0.15622687730488755,
+      "expectedOptimalSecondGain": 0.015751477721075203,
+      "expectedRecordedSecondGain": 0.015751477721075203,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0001631240907824562,
+        "events": 0.10585034505994624,
+        "fixed_adapter": 0.0001631240907824562,
+        "matched_direct": 0.0001631240907824562,
+        "pairs": 0.030203677463523773,
+        "robust": 0.0003140031258502138
+      },
+      "world": 70038
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 3.06293454227541e-05,
+        "events": 0.05900639815405666,
+        "fixed_adapter": 3.06293454227541e-05,
+        "matched_direct": 3.06293454227541e-05,
+        "pairs": 0.003313751877942182,
+        "robust": 3.326619532789485e-05
+      },
+      "world": 70039
+    },
+    {
+      "conditionalBayesBrier": 0.22907035337552,
+      "expectedOptimalSecondGain": 0.04592905052380325,
+      "expectedRecordedSecondGain": 0.031145501576025393,
+      "perfectDetachmentSignalGain": 0.009371518531552728,
+      "regret": {
+        "conditional_adapter": 0.00550784913957815,
+        "events": 0.03222568512527297,
+        "fixed_adapter": 0.0051402323385742864,
+        "matched_direct": 0.0051402323385742864,
+        "pairs": 0.029123282783261192,
+        "robust": 0.006194084330325834
+      },
+      "world": 70040
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0005520312182790304,
+        "events": 8.429458595854331e-05,
+        "fixed_adapter": 0.0006888362135343915,
+        "matched_direct": 0.0006888362135343915,
+        "pairs": 0.0003989182482074492,
+        "robust": 0.000286944130784842
+      },
+      "world": 70041
+    },
+    {
+      "conditionalBayesBrier": 0.21411979166666667,
+      "expectedOptimalSecondGain": 0.03284121164021164,
+      "expectedRecordedSecondGain": 0.03284121164021164,
+      "perfectDetachmentSignalGain": 0.011960069444444445,
+      "regret": {
+        "conditional_adapter": 0.002291301791337211,
+        "events": 0.037264252895938176,
+        "fixed_adapter": 0.002583255501943525,
+        "matched_direct": 0.002583255501943525,
+        "pairs": 0.0001587121141956722,
+        "robust": 0.0006918439303568659
+      },
+      "world": 70042
+    },
+    {
+      "conditionalBayesBrier": 0.19885185987052015,
+      "expectedOptimalSecondGain": 0.013769938267102471,
+      "expectedRecordedSecondGain": 0.007654273825425196,
+      "perfectDetachmentSignalGain": 0.01389262771143022,
+      "regret": {
+        "conditional_adapter": 0.0018851335307394535,
+        "events": 0.05215651493875138,
+        "fixed_adapter": 0.004270509079462556,
+        "matched_direct": 0.004270509079462556,
+        "pairs": 0.05922197484475472,
+        "robust": 0.0010138259583378601
+      },
+      "world": 70043
+    },
+    {
+      "conditionalBayesBrier": 0.20650613369594534,
+      "expectedOptimalSecondGain": 0.04418743768719676,
+      "expectedRecordedSecondGain": 0.029964475521083514,
+      "perfectDetachmentSignalGain": 0.011813608290806401,
+      "regret": {
+        "conditional_adapter": 0.0011475308044415417,
+        "events": 0.04027804776366334,
+        "fixed_adapter": 0.0025688609786336898,
+        "matched_direct": 0.0025688609786336898,
+        "pairs": 0.031420644981738986,
+        "robust": 0.00039256326343688696
+      },
+      "world": 70044
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.011715986394557823,
+      "expectedRecordedSecondGain": 0.011715986394557823,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0016674877628156714,
+        "events": 1.2072469406776108e-05,
+        "fixed_adapter": 0.0009248942941448233,
+        "matched_direct": 0.0009248942941448233,
+        "pairs": 0.003254390040972548,
+        "robust": 0.00041352130583453063
+      },
+      "world": 70045
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0005303484662034136,
+        "events": 5.521720682371444e-06,
+        "fixed_adapter": 0.0005847715142604564,
+        "matched_direct": 0.0005847715142604564,
+        "pairs": 0.0005774915464525566,
+        "robust": 0.00024430581258174126
+      },
+      "world": 70046
+    },
+    {
+      "conditionalBayesBrier": 0.21172777777777776,
+      "expectedOptimalSecondGain": 0.03927548964715559,
+      "expectedRecordedSecondGain": 0.03927548964715559,
+      "perfectDetachmentSignalGain": 0.01913611111111111,
+      "regret": {
+        "conditional_adapter": 0.00011551056907079772,
+        "events": 0.02483917542809696,
+        "fixed_adapter": 3.587711682768149e-06,
+        "matched_direct": 3.587711682768149e-06,
+        "pairs": 0.015514076817946174,
+        "robust": 0.0014046850698911314
+      },
+      "world": 70047
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.003795518985805281,
+        "events": 5.582356992632675e-05,
+        "fixed_adapter": 0.0071413295299170435,
+        "matched_direct": 0.0071413295299170435,
+        "pairs": 0.0009990767437881084,
+        "robust": 0.0031422668147888804
+      },
+      "world": 70048
+    },
+    {
+      "conditionalBayesBrier": 0.2226020325679488,
+      "expectedOptimalSecondGain": 0.029458291791464506,
+      "expectedRecordedSecondGain": 0.024607583497115008,
+      "perfectDetachmentSignalGain": 0.00926389431345772,
+      "regret": {
+        "conditional_adapter": 0.00851855506254418,
+        "events": 0.027751025911185914,
+        "fixed_adapter": 0.01151514573300157,
+        "matched_direct": 0.01151514573300157,
+        "pairs": 0.030097027063416004,
+        "robust": 0.005288800134687046
+      },
+      "world": 70049
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0027917413481932914,
+        "events": 8.613928174778847e-06,
+        "fixed_adapter": 0.010781871788536398,
+        "matched_direct": 0.010781871788536398,
+        "pairs": 0.00032955657755722703,
+        "robust": 0.00484996364426372
+      },
+      "world": 70050
+    },
+    {
+      "conditionalBayesBrier": 0.24234025469375192,
+      "expectedOptimalSecondGain": 0.017573979591836736,
+      "expectedRecordedSecondGain": 0.0038098385778668324,
+      "perfectDetachmentSignalGain": 0.018022930132348416,
+      "regret": {
+        "conditional_adapter": 0.029625319275608745,
+        "events": 0.006926315139283744,
+        "fixed_adapter": 0.03220077008510225,
+        "matched_direct": 0.03220077008510225,
+        "pairs": 0.006484302961075657,
+        "robust": 0.024193028180786075
+      },
+      "world": 70051
+    },
+    {
+      "conditionalBayesBrier": 0.19200925993886866,
+      "expectedOptimalSecondGain": 0.019377936113924115,
+      "expectedRecordedSecondGain": 0.019377936113924115,
+      "perfectDetachmentSignalGain": 0.012675571598061493,
+      "regret": {
+        "conditional_adapter": 0.0006952312779909619,
+        "events": 0.05808816904840952,
+        "fixed_adapter": 0.0002302704182213582,
+        "matched_direct": 0.0002302704182213582,
+        "pairs": 0.02914598599788077,
+        "robust": 0.0035824236947143554
+      },
+      "world": 70052
+    },
+    {
+      "conditionalBayesBrier": 0.16112483011279585,
+      "expectedOptimalSecondGain": 0.036750993965627324,
+      "expectedRecordedSecondGain": 0.036750993965627324,
+      "perfectDetachmentSignalGain": 0.012141416651257396,
+      "regret": {
+        "conditional_adapter": 0.0011300499636576354,
+        "events": 0.04789648098128505,
+        "fixed_adapter": 0.0010299427011459257,
+        "matched_direct": 0.0010299427011459257,
+        "pairs": 0.01520912990169403,
+        "robust": 0.0012224681323949602
+      },
+      "world": 70053
+    },
+    {
+      "conditionalBayesBrier": 0.2088140987787932,
+      "expectedOptimalSecondGain": 0.030072166906904823,
+      "expectedRecordedSecondGain": 0.030072166906904823,
+      "perfectDetachmentSignalGain": 0.019753429842305426,
+      "regret": {
+        "conditional_adapter": 0.0046661542538831155,
+        "events": 0.03504902197968054,
+        "fixed_adapter": 0.004815598324017055,
+        "matched_direct": 0.004815598324017055,
+        "pairs": 0.014345689015975795,
+        "robust": 0.007255376264647076
+      },
+      "world": 70054
+    },
+    {
+      "conditionalBayesBrier": 0.21126404837805615,
+      "expectedOptimalSecondGain": 0.016641760622781807,
+      "expectedRecordedSecondGain": 0.003472626705117924,
+      "perfectDetachmentSignalGain": 0.013097532247487354,
+      "regret": {
+        "conditional_adapter": 0.004765443723830729,
+        "events": 0.04284919367282844,
+        "fixed_adapter": 0.007627053590009751,
+        "matched_direct": 0.007627053590009751,
+        "pairs": 0.03266853904610567,
+        "robust": 0.0025182754983243457
+      },
+      "world": 70055
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.07861791546771714,
+      "expectedRecordedSecondGain": 0.07861791546771714,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00045654838081265824,
+        "events": 0.09619912977837076,
+        "fixed_adapter": 0.00045654838081265824,
+        "matched_direct": 0.00045654838081265824,
+        "pairs": 0.008423023161020445,
+        "robust": 0.0006923723170092139
+      },
+      "world": 70056
+    },
+    {
+      "conditionalBayesBrier": 0.21411979166666667,
+      "expectedOptimalSecondGain": 0.0107640625,
+      "expectedRecordedSecondGain": 0.0035880208333333333,
+      "perfectDetachmentSignalGain": 0.011960069444444445,
+      "regret": {
+        "conditional_adapter": 0.002417386066967284,
+        "events": 0.04748685183111426,
+        "fixed_adapter": 0.0027915706903297657,
+        "matched_direct": 0.0027915706903297657,
+        "pairs": 0.0009033188493142932,
+        "robust": 0.0014502784565891325
+      },
+      "world": 70057
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.05617606420126934,
+      "expectedRecordedSecondGain": 0.05617606420126934,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.007091973773987916,
+        "events": 0.054457554141854964,
+        "fixed_adapter": 0.007091973773987916,
+        "matched_direct": 0.007091973773987916,
+        "pairs": 0.023081745419012065,
+        "robust": 0.0094204251331801
+      },
+      "world": 70058
+    },
+    {
+      "conditionalBayesBrier": 0.21473667508317407,
+      "expectedOptimalSecondGain": 0.031613806836824195,
+      "expectedRecordedSecondGain": 0.031613806836824195,
+      "perfectDetachmentSignalGain": 0.011923355846771235,
+      "regret": {
+        "conditional_adapter": 0.00014025222654523366,
+        "events": 0.045577336455667555,
+        "fixed_adapter": 0.0001845650537296518,
+        "matched_direct": 0.0001845650537296518,
+        "pairs": 0.00036930567384627896,
+        "robust": 0.0003268819876882463
+      },
+      "world": 70059
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.01849780670839516,
+        "events": 0.0335939468574857,
+        "fixed_adapter": 0.01849780670839516,
+        "matched_direct": 0.01849780670839516,
+        "pairs": 0.014815485654460883,
+        "robust": 0.020917528443814705
+      },
+      "world": 70060
+    },
+    {
+      "conditionalBayesBrier": 0.17751694278642804,
+      "expectedOptimalSecondGain": 0.037216338578579505,
+      "expectedRecordedSecondGain": 0.025419419790475184,
+      "perfectDetachmentSignalGain": 0.013587728296932573,
+      "regret": {
+        "conditional_adapter": 0.008864754998278816,
+        "events": 0.07298659028746698,
+        "fixed_adapter": 0.0065253150162546585,
+        "matched_direct": 0.0065253150162546585,
+        "pairs": 0.06950871476689742,
+        "robust": 0.016902968468341297
+      },
+      "world": 70061
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.005417525614859688,
+        "events": 1.2121111287010409e-05,
+        "fixed_adapter": 0.01574266422925737,
+        "matched_direct": 0.01574266422925737,
+        "pairs": 0.00023656441050302543,
+        "robust": 0.007407748576281193
+      },
+      "world": 70062
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.003987551396262166,
+        "events": 0.05230739228844947,
+        "fixed_adapter": 0.003987551396262166,
+        "matched_direct": 0.003987551396262166,
+        "pairs": 0.01803086309649127,
+        "robust": 0.006063012018912587
+      },
+      "world": 70063
+    },
+    {
+      "conditionalBayesBrier": 0.20650613369594534,
+      "expectedOptimalSecondGain": 0.04418743768719676,
+      "expectedRecordedSecondGain": 0.029964475521083514,
+      "perfectDetachmentSignalGain": 0.011813608290806401,
+      "regret": {
+        "conditional_adapter": 6.53470057193557e-05,
+        "events": 0.039358347246624945,
+        "fixed_adapter": 0.0002661632464822309,
+        "matched_direct": 0.0002661632464822309,
+        "pairs": 0.01084183114067909,
+        "robust": 0.00012021740363867043
+      },
+      "world": 70064
+    },
+    {
+      "conditionalBayesBrier": 0.15983317202353226,
+      "expectedOptimalSecondGain": 0.05273012931204303,
+      "expectedRecordedSecondGain": 0.05273012931204303,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00877010425613167,
+        "events": 0.02357583402983565,
+        "fixed_adapter": 0.00877010425613167,
+        "matched_direct": 0.00877010425613167,
+        "pairs": 0.038057408568682775,
+        "robust": 0.011902542436818903
+      },
+      "world": 70065
+    },
+    {
+      "conditionalBayesBrier": 0.16112483011279585,
+      "expectedOptimalSecondGain": 0.017250830902929372,
+      "expectedRecordedSecondGain": 0.011501418372994641,
+      "perfectDetachmentSignalGain": 0.012141416651257396,
+      "regret": {
+        "conditional_adapter": 0.0013355870174082485,
+        "events": 0.15092298947428015,
+        "fixed_adapter": 0.0010591018269849493,
+        "matched_direct": 0.0010591018269849493,
+        "pairs": 0.03932098415251063,
+        "robust": 0.0009900748878875858
+      },
+      "world": 70066
+    },
+    {
+      "conditionalBayesBrier": 0.19067709875,
+      "expectedOptimalSecondGain": 0.01201886968278625,
+      "expectedRecordedSecondGain": 0.01201886968278625,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0002656794633309393,
+        "events": 0.04708166627854749,
+        "fixed_adapter": 0.0002656794633309393,
+        "matched_direct": 0.0002656794633309393,
+        "pairs": 0.0028136288280371123,
+        "robust": 0.0014045537047524257
+      },
+      "world": 70067
+    },
+    {
+      "conditionalBayesBrier": 0.2293792735070335,
+      "expectedOptimalSecondGain": 0.029964475521083514,
+      "expectedRecordedSecondGain": 0.029964475521083514,
+      "perfectDetachmentSignalGain": 0.009233195568475933,
+      "regret": {
+        "conditional_adapter": 0.004510695101631446,
+        "events": 0.019740677864774236,
+        "fixed_adapter": 0.0033145308132053303,
+        "matched_direct": 0.0033145308132053303,
+        "pairs": 0.03504450434806707,
+        "robust": 0.005810812378711053
+      },
+      "world": 70068
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0027970844183105373,
+        "events": 0.0010881964120201457,
+        "fixed_adapter": 0.0040854262581414775,
+        "matched_direct": 0.0040854262581414775,
+        "pairs": 0.002283807250907968,
+        "robust": 0.0017486216837604722
+      },
+      "world": 70069
+    },
+    {
+      "conditionalBayesBrier": 0.15304306583333332,
+      "expectedOptimalSecondGain": 0.05693388429752066,
+      "expectedRecordedSecondGain": 0.05693388429752066,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0017478109636458606,
+        "events": 0.08630655400381516,
+        "fixed_adapter": 0.0017478109636458606,
+        "matched_direct": 0.0017478109636458606,
+        "pairs": 0.027237088382326573,
+        "robust": 0.0034101655573567265
+      },
+      "world": 70070
+    },
+    {
+      "conditionalBayesBrier": 0.19496925616292932,
+      "expectedOptimalSecondGain": 0.019377936113924115,
+      "expectedRecordedSecondGain": 0.011149274981296453,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.000458630063568395,
+        "events": 0.13563108688813216,
+        "fixed_adapter": 0.000458630063568395,
+        "matched_direct": 0.000458630063568395,
+        "pairs": 0.043983793013013424,
+        "robust": 0.0020566774232945975
+      },
+      "world": 70071
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.003578942409869474,
+        "events": 4.9368551419417735e-06,
+        "fixed_adapter": 0.006568813464935476,
+        "matched_direct": 0.006568813464935476,
+        "pairs": 0.0010656427668029056,
+        "robust": 0.0029680911619386196
+      },
+      "world": 70072
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.05617606420126934,
+      "expectedRecordedSecondGain": 0.05617606420126934,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.004828066387945472,
+        "events": 0.056860731668315234,
+        "fixed_adapter": 0.004828066387945472,
+        "matched_direct": 0.004828066387945472,
+        "pairs": 0.009516422799869844,
+        "robust": 0.006944957161281632
+      },
+      "world": 70073
+    },
+    {
+      "conditionalBayesBrier": 0.21411979166666667,
+      "expectedOptimalSecondGain": 0.03284121164021164,
+      "expectedRecordedSecondGain": 0.03284121164021164,
+      "perfectDetachmentSignalGain": 0.011960069444444445,
+      "regret": {
+        "conditional_adapter": 0.002672890886049989,
+        "events": 0.0488130626578628,
+        "fixed_adapter": 0.004193109559698753,
+        "matched_direct": 0.004193109559698753,
+        "pairs": 0.10491814658875193,
+        "robust": 0.0015908521411447214
+      },
+      "world": 70074
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0005093569974421091,
+        "events": 5.398183720012851e-06,
+        "fixed_adapter": 0.0006718736064815849,
+        "matched_direct": 0.0006718736064815849,
+        "pairs": 0.000439340258965632,
+        "robust": 0.00027897073026055593
+      },
+      "world": 70075
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0004338760995346984,
+        "events": 0.0001518337643062496,
+        "fixed_adapter": 0.0012661262391709717,
+        "matched_direct": 0.0012661262391709717,
+        "pairs": 1.7321258370711418e-06,
+        "robust": 0.0005339184955627577
+      },
+      "world": 70076
+    },
+    {
+      "conditionalBayesBrier": 0.21697196786535072,
+      "expectedOptimalSecondGain": 0.026222658587455903,
+      "expectedRecordedSecondGain": 0.018064789500898373,
+      "perfectDetachmentSignalGain": 0.01584078279839294,
+      "regret": {
+        "conditional_adapter": 0.001558097707746664,
+        "events": 0.030697804887479627,
+        "fixed_adapter": 0.0019388435568207544,
+        "matched_direct": 0.0019388435568207544,
+        "pairs": 0.008697988400155078,
+        "robust": 0.0017510046789309631
+      },
+      "world": 70077
+    },
+    {
+      "conditionalBayesBrier": 0.15304306583333332,
+      "expectedOptimalSecondGain": 0.05693388429752066,
+      "expectedRecordedSecondGain": 0.05693388429752066,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0007238527427960126,
+        "events": 0.0640688730057337,
+        "fixed_adapter": 0.0007238527427960126,
+        "matched_direct": 0.0007238527427960126,
+        "pairs": 0.012196444669291201,
+        "robust": 0.0010787317498326826
+      },
+      "world": 70078
+    },
+    {
+      "conditionalBayesBrier": 0.19885185987052015,
+      "expectedOptimalSecondGain": 0.013769938267102471,
+      "expectedRecordedSecondGain": 0.007654273825425196,
+      "perfectDetachmentSignalGain": 0.01389262771143022,
+      "regret": {
+        "conditional_adapter": 0.0018163833813301738,
+        "events": 0.0472869191222967,
+        "fixed_adapter": 0.0029168474603437364,
+        "matched_direct": 0.0029168474603437364,
+        "pairs": 0.01126745455697874,
+        "robust": 0.000538634011581034
+      },
+      "world": 70079
+    },
+    {
+      "conditionalBayesBrier": 0.18685839759190676,
+      "expectedOptimalSecondGain": 0.011923355846771235,
+      "expectedRecordedSecondGain": 0.011923355846771235,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00044284954398387735,
+        "events": 0.024237608124381915,
+        "fixed_adapter": 0.00044284954398387735,
+        "matched_direct": 0.00044284954398387735,
+        "pairs": 0.03133291706890093,
+        "robust": 9.72651898611959e-05
+      },
+      "world": 70080
+    },
+    {
+      "conditionalBayesBrier": 0.1933931098081825,
+      "expectedOptimalSecondGain": 0.037216338578579505,
+      "expectedRecordedSecondGain": 0.025419419790475184,
+      "perfectDetachmentSignalGain": 0.01483584023058733,
+      "regret": {
+        "conditional_adapter": 8.864064576653617e-05,
+        "events": 0.059665579850554644,
+        "fixed_adapter": 0.0003148936650034305,
+        "matched_direct": 0.0003148936650034305,
+        "pairs": 0.020997611836497333,
+        "robust": 0.0013160110630972988
+      },
+      "world": 70081
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.05617606420126934,
+      "expectedRecordedSecondGain": 0.05617606420126934,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0015401407269103632,
+        "events": 0.07230931213398285,
+        "fixed_adapter": 0.0015401407269103632,
+        "matched_direct": 0.0015401407269103632,
+        "pairs": 0.0030043127184374977,
+        "robust": 0.003284602891575879
+      },
+      "world": 70082
+    },
+    {
+      "conditionalBayesBrier": 0.20650613369594534,
+      "expectedOptimalSecondGain": 0.029964475521083514,
+      "expectedRecordedSecondGain": 0.029964475521083514,
+      "perfectDetachmentSignalGain": 0.011813608290806401,
+      "regret": {
+        "conditional_adapter": 0.00346813607387332,
+        "events": 0.023446572038339164,
+        "fixed_adapter": 0.003631786424613027,
+        "matched_direct": 0.003631786424613027,
+        "pairs": 0.0017601186188963682,
+        "robust": 0.006149042584469573
+      },
+      "world": 70083
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.01666242134579053,
+        "events": 0.06987661237225624,
+        "fixed_adapter": 0.01666242134579053,
+        "matched_direct": 0.01666242134579053,
+        "pairs": 0.019213948558417543,
+        "robust": 0.01899058744086087
+      },
+      "world": 70084
+    },
+    {
+      "conditionalBayesBrier": 0.20979308689094894,
+      "expectedOptimalSecondGain": 0.03866049337408756,
+      "expectedRecordedSecondGain": 0.03866049337408756,
+      "perfectDetachmentSignalGain": 0.008788396307989303,
+      "regret": {
+        "conditional_adapter": 0.014844512611796482,
+        "events": 0.051712801445269935,
+        "fixed_adapter": 0.014062845655193232,
+        "matched_direct": 0.014062845655193232,
+        "pairs": 0.05161852556420409,
+        "robust": 0.015687152287655177
+      },
+      "world": 70085
+    },
+    {
+      "conditionalBayesBrier": 0.1839293176417805,
+      "expectedOptimalSecondGain": 0.030072166906904823,
+      "expectedRecordedSecondGain": 0.030072166906904823,
+      "perfectDetachmentSignalGain": 0.017250830902929372,
+      "regret": {
+        "conditional_adapter": 0.0005794451095471831,
+        "events": 0.08059838611512057,
+        "fixed_adapter": 0.0007959872120409573,
+        "matched_direct": 0.0007959872120409573,
+        "pairs": 0.004058880061134449,
+        "robust": 0.000648490945333221
+      },
+      "world": 70086
+    },
+    {
+      "conditionalBayesBrier": 0.19585361284715525,
+      "expectedOptimalSecondGain": 0.04418743768719676,
+      "expectedRecordedSecondGain": 0.04418743768719676,
+      "perfectDetachmentSignalGain": 0.014137437898915079,
+      "regret": {
+        "conditional_adapter": 0.001036849453191569,
+        "events": 0.05127064036556737,
+        "fixed_adapter": 0.0013669299477404484,
+        "matched_direct": 0.0013669299477404484,
+        "pairs": 0.001407664538211439,
+        "robust": 4.2274504758168994e-05
+      },
+      "world": 70087
+    },
+    {
+      "conditionalBayesBrier": 0.22512548810573407,
+      "expectedOptimalSecondGain": 0.04348222084750323,
+      "expectedRecordedSecondGain": 0.029851072272113297,
+      "perfectDetachmentSignalGain": 0.011137882705950059,
+      "regret": {
+        "conditional_adapter": 0.0017398866288922878,
+        "events": 0.030653402438258762,
+        "fixed_adapter": 0.003919890581669222,
+        "matched_direct": 0.003919890581669222,
+        "pairs": 0.0487049204416034,
+        "robust": 0.00035668627839720193
+      },
+      "world": 70088
+    },
+    {
+      "conditionalBayesBrier": 0.14492352244090104,
+      "expectedOptimalSecondGain": 0.05273012931204303,
+      "expectedRecordedSecondGain": 0.05273012931204303,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0016581975838257188,
+        "events": 0.12602257503120698,
+        "fixed_adapter": 0.0016581975838257188,
+        "matched_direct": 0.0016581975838257188,
+        "pairs": 0.0824368801542135,
+        "robust": 0.0020562659621017726
+      },
+      "world": 70089
+    },
+    {
+      "conditionalBayesBrier": 0.14492352244090104,
+      "expectedOptimalSecondGain": 0.05273012931204303,
+      "expectedRecordedSecondGain": 0.05273012931204303,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0028620737809582565,
+        "events": 0.09977356490283384,
+        "fixed_adapter": 0.0028620737809582565,
+        "matched_direct": 0.0028620737809582565,
+        "pairs": 0.16040276984891227,
+        "robust": 0.00304491656418669
+      },
+      "world": 70090
+    },
+    {
+      "conditionalBayesBrier": 0.21126404837805615,
+      "expectedOptimalSecondGain": 0.016641760622781807,
+      "expectedRecordedSecondGain": 0.003472626705117924,
+      "perfectDetachmentSignalGain": 0.013097532247487354,
+      "regret": {
+        "conditional_adapter": 0.0010709079804109242,
+        "events": 0.04785896629629979,
+        "fixed_adapter": 0.001705663021073935,
+        "matched_direct": 0.001705663021073935,
+        "pairs": 0.008361003508380517,
+        "robust": 0.001354264172231407
+      },
+      "world": 70091
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.08426409630190401,
+      "expectedRecordedSecondGain": 0.08426409630190401,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0005499854532132838,
+        "events": 0.04626188662001043,
+        "fixed_adapter": 0.0005499854532132838,
+        "matched_direct": 0.0005499854532132838,
+        "pairs": 0.009917530004716828,
+        "robust": 0.0012871150932161721
+      },
+      "world": 70092
+    },
+    {
+      "conditionalBayesBrier": 0.1933384284880879,
+      "expectedOptimalSecondGain": 0.028313633786848074,
+      "expectedRecordedSecondGain": 0.019379657907943777,
+      "perfectDetachmentSignalGain": 0.01943793190803159,
+      "regret": {
+        "conditional_adapter": 0.01655612849228452,
+        "events": 0.05148208559572021,
+        "fixed_adapter": 0.015298587767918854,
+        "matched_direct": 0.015298587767918854,
+        "pairs": 0.04084089139473747,
+        "robust": 0.024435049720053274
+      },
+      "world": 70093
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.05617606420126934,
+      "expectedRecordedSecondGain": 0.05617606420126934,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.007511715901076966,
+        "events": 0.07274034210718755,
+        "fixed_adapter": 0.007511715901076966,
+        "matched_direct": 0.007511715901076966,
+        "pairs": 0.017686727768191343,
+        "robust": 0.012833642219519603
+      },
+      "world": 70094
+    },
+    {
+      "conditionalBayesBrier": 0.22512548810573407,
+      "expectedOptimalSecondGain": 0.029851072272113297,
+      "expectedRecordedSecondGain": 0.029851072272113297,
+      "perfectDetachmentSignalGain": 0.011137882705950059,
+      "regret": {
+        "conditional_adapter": 0.0019169609852875411,
+        "events": 0.03706186431509878,
+        "fixed_adapter": 0.003077854234088292,
+        "matched_direct": 0.003077854234088292,
+        "pairs": 0.010577216408854055,
+        "robust": 0.00013534306221805437
+      },
+      "world": 70095
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.08426409630190401,
+      "expectedRecordedSecondGain": 0.08426409630190401,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00391698065616466,
+        "events": 0.03471475009857826,
+        "fixed_adapter": 0.00391698065616466,
+        "matched_direct": 0.00391698065616466,
+        "pairs": 0.04462234975571798,
+        "robust": 0.010556755345791178
+      },
+      "world": 70096
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.05617606420126934,
+      "expectedRecordedSecondGain": 0.05617606420126934,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.005260957686366428,
+        "events": 0.04087178525620438,
+        "fixed_adapter": 0.005260957686366428,
+        "matched_direct": 0.005260957686366428,
+        "pairs": 0.012817742034172852,
+        "robust": 0.00741631428628671
+      },
+      "world": 70097
+    },
+    {
+      "conditionalBayesBrier": 0.20979308689094894,
+      "expectedOptimalSecondGain": 0.013655783721923965,
+      "expectedRecordedSecondGain": 0.013655783721923965,
+      "perfectDetachmentSignalGain": 0.008788396307989303,
+      "regret": {
+        "conditional_adapter": 0.018061171207599147,
+        "events": 0.04060923819539786,
+        "fixed_adapter": 0.017884992662957896,
+        "matched_direct": 0.017884992662957896,
+        "pairs": 0.041161734740049555,
+        "robust": 0.018470046993264433
+      },
+      "world": 70098
+    },
+    {
+      "conditionalBayesBrier": 0.20666572274024386,
+      "expectedOptimalSecondGain": 0.04240350128396982,
+      "expectedRecordedSecondGain": 0.03097269350527136,
+      "perfectDetachmentSignalGain": 0.011314432704897164,
+      "regret": {
+        "conditional_adapter": 0.004696250046672535,
+        "events": 0.047003343997275966,
+        "fixed_adapter": 0.005473937979302905,
+        "matched_direct": 0.005473937979302905,
+        "pairs": 0.03698521330897476,
+        "robust": 0.0033633089705185464
+      },
+      "world": 70099
+    },
+    {
+      "conditionalBayesBrier": 0.19585361284715525,
+      "expectedOptimalSecondGain": 0.04418743768719676,
+      "expectedRecordedSecondGain": 0.04418743768719676,
+      "perfectDetachmentSignalGain": 0.014137437898915079,
+      "regret": {
+        "conditional_adapter": 0.003367342795490255,
+        "events": 0.06813388005091278,
+        "fixed_adapter": 0.002191365144827902,
+        "matched_direct": 0.002191365144827902,
+        "pairs": 0.039639128692882934,
+        "robust": 0.004644091982703536
+      },
+      "world": 70100
+    },
+    {
+      "conditionalBayesBrier": 0.19897037037037038,
+      "expectedOptimalSecondGain": 0.029182569444444445,
+      "expectedRecordedSecondGain": 0.029182569444444445,
+      "perfectDetachmentSignalGain": 0.025514814814814813,
+      "regret": {
+        "conditional_adapter": 0.007206404600449979,
+        "events": 0.04505878103131641,
+        "fixed_adapter": 0.00717601362889934,
+        "matched_direct": 0.00717601362889934,
+        "pairs": 0.01490261139472757,
+        "robust": 0.012115372118815682
+      },
+      "world": 70101
+    },
+    {
+      "conditionalBayesBrier": 0.22370073278717986,
+      "expectedOptimalSecondGain": 0.029458291791464506,
+      "expectedRecordedSecondGain": 0.02350888327788395,
+      "perfectDetachmentSignalGain": 0.008892398043218985,
+      "regret": {
+        "conditional_adapter": 0.001981964294694177,
+        "events": 0.02498176935677524,
+        "fixed_adapter": 0.002316207562678481,
+        "matched_direct": 0.002316207562678481,
+        "pairs": 0.0006686085630770498,
+        "robust": 0.0006894006079720325
+      },
+      "world": 70102
+    },
+    {
+      "conditionalBayesBrier": 0.19885185987052015,
+      "expectedOptimalSecondGain": 0.013769938267102471,
+      "expectedRecordedSecondGain": 0.007654273825425196,
+      "perfectDetachmentSignalGain": 0.01389262771143022,
+      "regret": {
+        "conditional_adapter": 0.0010323037574548077,
+        "events": 0.04753988805264346,
+        "fixed_adapter": 0.0016294019467262273,
+        "matched_direct": 0.0016294019467262273,
+        "pairs": 0.0059809736845375374,
+        "robust": 0.00010576337930959923
+      },
+      "world": 70103
+    },
+    {
+      "conditionalBayesBrier": 0.22755513604937364,
+      "expectedOptimalSecondGain": 0.02896924725204699,
+      "expectedRecordedSecondGain": 0.02896924725204699,
+      "perfectDetachmentSignalGain": 0.010764922758094179,
+      "regret": {
+        "conditional_adapter": 2.640887040543088e-05,
+        "events": 0.00353947925104913,
+        "fixed_adapter": 5.623785586016659e-05,
+        "matched_direct": 5.623785586016659e-05,
+        "pairs": 0.004883978829269757,
+        "robust": 0.0012856838406963367
+      },
+      "world": 70104
+    },
+    {
+      "conditionalBayesBrier": 0.20979308689094894,
+      "expectedOptimalSecondGain": 0.03866049337408756,
+      "expectedRecordedSecondGain": 0.03866049337408756,
+      "perfectDetachmentSignalGain": 0.008788396307989303,
+      "regret": {
+        "conditional_adapter": 0.01316081395922415,
+        "events": 0.045983902975021265,
+        "fixed_adapter": 0.013500648215150964,
+        "matched_direct": 0.013500648215150964,
+        "pairs": 0.012374905614483544,
+        "robust": 0.014004159636910148
+      },
+      "world": 70105
+    },
+    {
+      "conditionalBayesBrier": 0.16835699756127118,
+      "expectedOptimalSecondGain": 0.015417071049039475,
+      "expectedRecordedSecondGain": 0.015417071049039475,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00020174000918662,
+        "events": 0.0801397578755862,
+        "fixed_adapter": 0.00020174000918662,
+        "matched_direct": 0.00020174000918662,
+        "pairs": 0.018684942344138044,
+        "robust": 0.0006325169181179073
+      },
+      "world": 70106
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.01886522200536396,
+      "expectedRecordedSecondGain": 0.01886522200536396,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00839514246904001,
+        "events": 0.07634495459337001,
+        "fixed_adapter": 0.00839514246904001,
+        "matched_direct": 0.00839514246904001,
+        "pairs": 0.015946554066471587,
+        "robust": 0.013121724308777788
+      },
+      "world": 70107
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.015396460529845963,
+        "events": 0.08034591131382625,
+        "fixed_adapter": 0.015396460529845963,
+        "matched_direct": 0.015396460529845963,
+        "pairs": 0.023867951140000402,
+        "robust": 0.017884983945439657
+      },
+      "world": 70108
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00015917701690116982,
+        "events": 0.00018894130421581322,
+        "fixed_adapter": 0.00046625851752410093,
+        "matched_direct": 0.00046625851752410093,
+        "pairs": 3.684677165581326e-05,
+        "robust": 0.00019167897316734313
+      },
+      "world": 70109
+    },
+    {
+      "conditionalBayesBrier": 0.2088140987787932,
+      "expectedOptimalSecondGain": 0.030072166906904823,
+      "expectedRecordedSecondGain": 0.030072166906904823,
+      "perfectDetachmentSignalGain": 0.019753429842305426,
+      "regret": {
+        "conditional_adapter": 0.008097722237012713,
+        "events": 0.040736044932078996,
+        "fixed_adapter": 0.00877210170386985,
+        "matched_direct": 0.00877210170386985,
+        "pairs": 0.020532692692592232,
+        "robust": 0.009681519092396463
+      },
+      "world": 70110
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.003291763845741452,
+        "events": 5.413502186909095e-06,
+        "fixed_adapter": 0.004761358593925789,
+        "matched_direct": 0.004761358593925789,
+        "pairs": 0.0017652441823161205,
+        "robust": 0.0020761907392590376
+      },
+      "world": 70111
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.07861791546771714,
+      "expectedRecordedSecondGain": 0.07861791546771714,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0018981361875760544,
+        "events": 0.1202415085771538,
+        "fixed_adapter": 0.0018981361875760544,
+        "matched_direct": 0.0018981361875760544,
+        "pairs": 0.005478903921338555,
+        "robust": 0.0023698672116216437
+      },
+      "world": 70112
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.02072117077528621,
+      "expectedRecordedSecondGain": 0.02072117077528621,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.005273998899035495,
+        "events": 0.08297625126917976,
+        "fixed_adapter": 0.005273998899035495,
+        "matched_direct": 0.005273998899035495,
+        "pairs": 0.12036115148767577,
+        "robust": 0.009105967350195273
+      },
+      "world": 70113
+    },
+    {
+      "conditionalBayesBrier": 0.2088140987787932,
+      "expectedOptimalSecondGain": 0.030072166906904823,
+      "expectedRecordedSecondGain": 0.030072166906904823,
+      "perfectDetachmentSignalGain": 0.019753429842305426,
+      "regret": {
+        "conditional_adapter": 0.004472886249065672,
+        "events": 0.036289302585585465,
+        "fixed_adapter": 0.004316504378351473,
+        "matched_direct": 0.004316504378351473,
+        "pairs": 0.01480127647610311,
+        "robust": 0.00777405373796877
+      },
+      "world": 70114
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.01614609375,
+      "expectedRecordedSecondGain": 0.01614609375,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0004025397919140551,
+        "events": 0.0780244117675387,
+        "fixed_adapter": 0.0004025397919140551,
+        "matched_direct": 0.0004025397919140551,
+        "pairs": 0.07163283281092028,
+        "robust": 0.0013090172017037754
+      },
+      "world": 70115
+    },
+    {
+      "conditionalBayesBrier": 0.197854037421875,
+      "expectedOptimalSecondGain": 0.003707681328125,
+      "expectedRecordedSecondGain": 0.003707681328125,
+      "perfectDetachmentSignalGain": 0.017381987526041667,
+      "regret": {
+        "conditional_adapter": 0.0019866296951497452,
+        "events": 0.08352693679307478,
+        "fixed_adapter": 0.002778557887068356,
+        "matched_direct": 0.002778557887068356,
+        "pairs": 0.0034648978219013363,
+        "robust": 0.0022284141517588257
+      },
+      "world": 70116
+    },
+    {
+      "conditionalBayesBrier": 0.1791735830462893,
+      "expectedOptimalSecondGain": 0.037216338578579505,
+      "expectedRecordedSecondGain": 0.037216338578579505,
+      "perfectDetachmentSignalGain": 0.01935148004199746,
+      "regret": {
+        "conditional_adapter": 0.0027790642255261073,
+        "events": 0.07388645416054684,
+        "fixed_adapter": 0.0022600657312949364,
+        "matched_direct": 0.0022600657312949364,
+        "pairs": 0.014030294572288202,
+        "robust": 0.00951137336860995
+      },
+      "world": 70117
+    },
+    {
+      "conditionalBayesBrier": 0.18470629274050354,
+      "expectedOptimalSecondGain": 0.015445429776055135,
+      "expectedRecordedSecondGain": 0.014465126820720906,
+      "perfectDetachmentSignalGain": 0.014271848581310705,
+      "regret": {
+        "conditional_adapter": 0.0036467144928621856,
+        "events": 0.049765763956086,
+        "fixed_adapter": 0.0025387375867878845,
+        "matched_direct": 0.0025387375867878845,
+        "pairs": 0.04992770384034737,
+        "robust": 0.008327310849234078
+      },
+      "world": 70118
+    },
+    {
+      "conditionalBayesBrier": 0.21126404837805615,
+      "expectedOptimalSecondGain": 0.031730409313783736,
+      "expectedRecordedSecondGain": 0.031730409313783736,
+      "perfectDetachmentSignalGain": 0.013097532247487354,
+      "regret": {
+        "conditional_adapter": 0.00323678581826538,
+        "events": 0.04811757974223758,
+        "fixed_adapter": 0.004897594130484901,
+        "matched_direct": 0.004897594130484901,
+        "pairs": 0.012382844253391886,
+        "robust": 0.0014741986063512562
+      },
+      "world": 70119
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.006168885932258638,
+        "events": 0.00028831052201283856,
+        "fixed_adapter": 0.009512567420714935,
+        "matched_direct": 0.009512567420714935,
+        "pairs": 0.002952207130312866,
+        "robust": 0.0044961391089221375
+      },
+      "world": 70120
+    },
+    {
+      "conditionalBayesBrier": 0.16112483011279585,
+      "expectedOptimalSecondGain": 0.017250830902929372,
+      "expectedRecordedSecondGain": 0.011501418372994641,
+      "perfectDetachmentSignalGain": 0.012141416651257396,
+      "regret": {
+        "conditional_adapter": 0.00017015765866119296,
+        "events": 0.04188276356537928,
+        "fixed_adapter": 0.000739285984007405,
+        "matched_direct": 0.000739285984007405,
+        "pairs": 0.02866062107828072,
+        "robust": 0.00015935192492450503
+      },
+      "world": 70121
+    },
+    {
+      "conditionalBayesBrier": 0.14492352244090104,
+      "expectedOptimalSecondGain": 0.017250830902929372,
+      "expectedRecordedSecondGain": 0.017250830902929372,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0009875049008294108,
+        "events": 0.10159983425597656,
+        "fixed_adapter": 0.0009875049008294108,
+        "matched_direct": 0.0009875049008294108,
+        "pairs": 0.04182262984200334,
+        "robust": 0.0011949962428041768
+      },
+      "world": 70122
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0038596973329182212,
+        "events": 6.411332081800115e-05,
+        "fixed_adapter": 0.0053222710435941265,
+        "matched_direct": 0.0053222710435941265,
+        "pairs": 0.002320510826564793,
+        "robust": 0.0025839821896892073
+      },
+      "world": 70123
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.001588030926378774,
+        "events": 0.010108871560676146,
+        "fixed_adapter": 0.001588030926378774,
+        "matched_direct": 0.001588030926378774,
+        "pairs": 0.0011770650076303787,
+        "robust": 0.0031099337727628486
+      },
+      "world": 70124
+    },
+    {
+      "conditionalBayesBrier": 0.1839293176417805,
+      "expectedOptimalSecondGain": 0.030072166906904823,
+      "expectedRecordedSecondGain": 0.030072166906904823,
+      "perfectDetachmentSignalGain": 0.017250830902929372,
+      "regret": {
+        "conditional_adapter": 2.487821628145746e-05,
+        "events": 0.05715863656976828,
+        "fixed_adapter": 0.0001493903605040094,
+        "matched_direct": 0.0001493903605040094,
+        "pairs": 0.008515618193883046,
+        "robust": 0.00040116795489916865
+      },
+      "world": 70125
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.006489595525938402,
+        "events": 8.185257942717568e-05,
+        "fixed_adapter": 0.009291978596546608,
+        "matched_direct": 0.009291978596546608,
+        "pairs": 0.0035829051436665456,
+        "robust": 0.004166979246893601
+      },
+      "world": 70126
+    },
+    {
+      "conditionalBayesBrier": 0.2293792735070335,
+      "expectedOptimalSecondGain": 0.04418743768719676,
+      "expectedRecordedSecondGain": 0.029964475521083514,
+      "perfectDetachmentSignalGain": 0.009233195568475933,
+      "regret": {
+        "conditional_adapter": 0.0017114418999922083,
+        "events": 0.020254827164099962,
+        "fixed_adapter": 0.0011021549118413088,
+        "matched_direct": 0.0011021549118413088,
+        "pairs": 0.02113691379116917,
+        "robust": 0.0032646229148602514
+      },
+      "world": 70127
+    },
+    {
+      "conditionalBayesBrier": 0.19200925993886866,
+      "expectedOptimalSecondGain": 0.019377936113924115,
+      "expectedRecordedSecondGain": 0.019377936113924115,
+      "perfectDetachmentSignalGain": 0.012675571598061493,
+      "regret": {
+        "conditional_adapter": 0.0004948679049114295,
+        "events": 0.02811265958615341,
+        "fixed_adapter": 0.0003347160079513721,
+        "matched_direct": 0.0003347160079513721,
+        "pairs": 0.005245432591269553,
+        "robust": 0.004319417216979549
+      },
+      "world": 70128
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.015417071049039475,
+      "expectedRecordedSecondGain": 0.015417071049039475,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.008713182163785197,
+        "events": 0.00027669950185428896,
+        "fixed_adapter": 0.011683618544753666,
+        "matched_direct": 0.011683618544753666,
+        "pairs": 0.007256398531714068,
+        "robust": 0.00533744727297248
+      },
+      "world": 70129
+    },
+    {
+      "conditionalBayesBrier": 0.16835699756127118,
+      "expectedOptimalSecondGain": 0.015417071049039475,
+      "expectedRecordedSecondGain": 0.015417071049039475,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0013919564938304463,
+        "events": 0.0678700562287249,
+        "fixed_adapter": 0.0013919564938304463,
+        "matched_direct": 0.0013919564938304463,
+        "pairs": 0.12327697675491316,
+        "robust": 0.002127790466207216
+      },
+      "world": 70130
+    },
+    {
+      "conditionalBayesBrier": 0.20523101945569133,
+      "expectedOptimalSecondGain": 0.0012106714540816327,
+      "expectedRecordedSecondGain": 0.0008340315647168367,
+      "perfectDetachmentSignalGain": 0.017907592217723468,
+      "regret": {
+        "conditional_adapter": 0.02923927540176751,
+        "events": 0.05273563692629671,
+        "fixed_adapter": 0.028555145213304184,
+        "matched_direct": 0.028555145213304184,
+        "pairs": 0.04811944010710897,
+        "robust": 0.030294425478761995
+      },
+      "world": 70131
+    },
+    {
+      "conditionalBayesBrier": 0.20964780709828937,
+      "expectedOptimalSecondGain": 0.04035219290171063,
+      "expectedRecordedSecondGain": 0.04035219290171063,
+      "perfectDetachmentSignalGain": 0.01859548059986665,
+      "regret": {
+        "conditional_adapter": 0.00021051375412429497,
+        "events": 0.022230508459968594,
+        "fixed_adapter": 9.795016209185748e-05,
+        "matched_direct": 9.795016209185748e-05,
+        "pairs": 0.020665392393018265,
+        "robust": 0.0018551291096885604
+      },
+      "world": 70132
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.05617606420126934,
+      "expectedRecordedSecondGain": 0.05617606420126934,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.007151078214934441,
+        "events": 0.016479940047738992,
+        "fixed_adapter": 0.007151078214934441,
+        "matched_direct": 0.007151078214934441,
+        "pairs": 0.02202115127877374,
+        "robust": 0.012404558952058003
+      },
+      "world": 70133
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00012975563452467638,
+        "events": 2.1921971878633543e-05,
+        "fixed_adapter": 0.0004302254094402398,
+        "matched_direct": 0.0004302254094402398,
+        "pairs": 7.552993682612283e-06,
+        "robust": 0.00017472834123401665
+      },
+      "world": 70134
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.08426409630190401,
+      "expectedRecordedSecondGain": 0.08426409630190401,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.007825023893659211,
+        "events": 0.09987066378302825,
+        "fixed_adapter": 0.007825023893659211,
+        "matched_direct": 0.007825023893659211,
+        "pairs": 0.048074635102687516,
+        "robust": 0.011151736712275956
+      },
+      "world": 70135
+    },
+    {
+      "conditionalBayesBrier": 0.19200925993886866,
+      "expectedOptimalSecondGain": 0.017573979591836736,
+      "expectedRecordedSecondGain": 0.0038098385778668324,
+      "perfectDetachmentSignalGain": 0.012675571598061493,
+      "regret": {
+        "conditional_adapter": 0.0046384922383778905,
+        "events": 0.06253991966524634,
+        "fixed_adapter": 0.0038939808567110736,
+        "matched_direct": 0.0038939808567110736,
+        "pairs": 0.019457302342547313,
+        "robust": 0.009764486521179965
+      },
+      "world": 70136
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.015417071049039475,
+      "expectedRecordedSecondGain": 0.015417071049039475,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.005048597226054691,
+        "events": 0.00015177944539626964,
+        "fixed_adapter": 0.011214507501478569,
+        "matched_direct": 0.011214507501478569,
+        "pairs": 0.0009181446095229499,
+        "robust": 0.005051027978000965
+      },
+      "world": 70137
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.05617606420126934,
+      "expectedRecordedSecondGain": 0.05617606420126934,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0013445473677506292,
+        "events": 0.04034976073068643,
+        "fixed_adapter": 0.0013445473677506292,
+        "matched_direct": 0.0013445473677506292,
+        "pairs": 0.004822155949947125,
+        "robust": 0.003007197952211628
+      },
+      "world": 70138
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.01594454571657714,
+        "events": 0.08900264563244033,
+        "fixed_adapter": 0.01594454571657714,
+        "matched_direct": 0.01594454571657714,
+        "pairs": 0.025087699378843104,
+        "robust": 0.018398381014758658
+      },
+      "world": 70139
+    },
+    {
+      "conditionalBayesBrier": 0.19200925993886866,
+      "expectedOptimalSecondGain": 0.019377936113924115,
+      "expectedRecordedSecondGain": 0.019377936113924115,
+      "perfectDetachmentSignalGain": 0.012675571598061493,
+      "regret": {
+        "conditional_adapter": 0.0012212835700647488,
+        "events": 0.04236090655863615,
+        "fixed_adapter": 0.0011821641340433791,
+        "matched_direct": 0.0011821641340433791,
+        "pairs": 0.0020393866541127403,
+        "robust": 0.005828276063187535
+      },
+      "world": 70140
+    },
+    {
+      "conditionalBayesBrier": 0.18470629274050354,
+      "expectedOptimalSecondGain": 0.026633213885408916,
+      "expectedRecordedSecondGain": 0.026633213885408916,
+      "perfectDetachmentSignalGain": 0.014271848581310705,
+      "regret": {
+        "conditional_adapter": 0.0037305257607167133,
+        "events": 0.04910616409019697,
+        "fixed_adapter": 0.0024326214222358095,
+        "matched_direct": 0.0024326214222358095,
+        "pairs": 0.04383817496915554,
+        "robust": 0.008294294495055182
+      },
+      "world": 70141
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00017506893708299574,
+        "events": 5.497114681638686e-05,
+        "fixed_adapter": 0.0012758225566146405,
+        "matched_direct": 0.0012758225566146405,
+        "pairs": 0.0002866213097262842,
+        "robust": 0.0005376048001733178
+      },
+      "world": 70142
+    },
+    {
+      "conditionalBayesBrier": 0.22512548810573407,
+      "expectedOptimalSecondGain": 0.04348222084750323,
+      "expectedRecordedSecondGain": 0.029851072272113297,
+      "perfectDetachmentSignalGain": 0.011137882705950059,
+      "regret": {
+        "conditional_adapter": 0.0004589761727381486,
+        "events": 0.024245983700363218,
+        "fixed_adapter": 0.001060713619106794,
+        "matched_direct": 0.001060713619106794,
+        "pairs": 0.015883978332582264,
+        "robust": 0.00015748071103806538
+      },
+      "world": 70143
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.014137437898915079,
+      "expectedRecordedSecondGain": 0.014137437898915079,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.002528325532098224,
+        "events": 4.134877125239307e-05,
+        "fixed_adapter": 0.004285753235908328,
+        "matched_direct": 0.004285753235908328,
+        "pairs": 0.000911538539854335,
+        "robust": 0.0019291279379004876
+      },
+      "world": 70144
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.011715986394557823,
+      "expectedRecordedSecondGain": 0.011715986394557823,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0030828483769847217,
+        "events": 0.04856663160757112,
+        "fixed_adapter": 0.0030828483769847217,
+        "matched_direct": 0.0030828483769847217,
+        "pairs": 0.01604802960225078,
+        "robust": 0.006318793749104469
+      },
+      "world": 70145
+    },
+    {
+      "conditionalBayesBrier": 0.1839293176417805,
+      "expectedOptimalSecondGain": 0.030072166906904823,
+      "expectedRecordedSecondGain": 0.030072166906904823,
+      "perfectDetachmentSignalGain": 0.017250830902929372,
+      "regret": {
+        "conditional_adapter": 3.026538980306392e-05,
+        "events": 0.04940090849584482,
+        "fixed_adapter": 7.959895062594766e-05,
+        "matched_direct": 7.959895062594766e-05,
+        "pairs": 0.005202890242789745,
+        "robust": 0.0007429463220116547
+      },
+      "world": 70146
+    },
+    {
+      "conditionalBayesBrier": 0.20650613369594534,
+      "expectedOptimalSecondGain": 0.04418743768719676,
+      "expectedRecordedSecondGain": 0.029964475521083514,
+      "perfectDetachmentSignalGain": 0.011813608290806401,
+      "regret": {
+        "conditional_adapter": 0.0017591590685369632,
+        "events": 0.02952625387242338,
+        "fixed_adapter": 0.0027046208145916615,
+        "matched_direct": 0.0027046208145916615,
+        "pairs": 0.00829151412236413,
+        "robust": 0.00048174116268112106
+      },
+      "world": 70147
+    },
+    {
+      "conditionalBayesBrier": 0.19585361284715525,
+      "expectedOptimalSecondGain": 0.054146387152844755,
+      "expectedRecordedSecondGain": 0.054146387152844755,
+      "perfectDetachmentSignalGain": 0.014137437898915079,
+      "regret": {
+        "conditional_adapter": 0.0010857147940676391,
+        "events": 0.050532548156026175,
+        "fixed_adapter": 0.00019730355129250299,
+        "matched_direct": 0.00019730355129250299,
+        "pairs": 0.1719002615826592,
+        "robust": 0.0010062483299642724
+      },
+      "world": 70148
+    },
+    {
+      "conditionalBayesBrier": 0.1839293176417805,
+      "expectedOptimalSecondGain": 0.030072166906904823,
+      "expectedRecordedSecondGain": 0.030072166906904823,
+      "perfectDetachmentSignalGain": 0.017250830902929372,
+      "regret": {
+        "conditional_adapter": 0.002416190267131831,
+        "events": 0.03384688790077788,
+        "fixed_adapter": 0.001190886991837695,
+        "matched_direct": 0.001190886991837695,
+        "pairs": 0.06755275453309613,
+        "robust": 0.00286507425476792
+      },
+      "world": 70149
+    },
+    {
+      "conditionalBayesBrier": 0.15304306583333332,
+      "expectedOptimalSecondGain": 0.05693388429752066,
+      "expectedRecordedSecondGain": 0.05693388429752066,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.001513440122948479,
+        "events": 0.0966511703727903,
+        "fixed_adapter": 0.001513440122948479,
+        "matched_direct": 0.001513440122948479,
+        "pairs": 0.03963795368837607,
+        "robust": 0.002181399035222191
+      },
+      "world": 70150
+    },
+    {
+      "conditionalBayesBrier": 0.21421989129819388,
+      "expectedOptimalSecondGain": 0.04348222084750323,
+      "expectedRecordedSecondGain": 0.029851072272113297,
+      "perfectDetachmentSignalGain": 0.012547049962497874,
+      "regret": {
+        "conditional_adapter": 0.007851158368550503,
+        "events": 0.03862511356367647,
+        "fixed_adapter": 0.006509502174411876,
+        "matched_direct": 0.006509502174411876,
+        "pairs": 0.03525960634664139,
+        "robust": 0.01243610310613101
+      },
+      "world": 70151
+    },
+    {
+      "conditionalBayesBrier": 0.20650613369594534,
+      "expectedOptimalSecondGain": 0.04418743768719676,
+      "expectedRecordedSecondGain": 0.029964475521083514,
+      "perfectDetachmentSignalGain": 0.011813608290806401,
+      "regret": {
+        "conditional_adapter": 0.00028731118491000257,
+        "events": 0.03724721243809643,
+        "fixed_adapter": 0.0003838736456665382,
+        "matched_direct": 0.0003838736456665382,
+        "pairs": 0.0005703626831139407,
+        "robust": 8.077434822313792e-05
+      },
+      "world": 70152
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.05617606420126934,
+      "expectedRecordedSecondGain": 0.05617606420126934,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.005054946235659911,
+        "events": 0.033073610139909164,
+        "fixed_adapter": 0.005054946235659911,
+        "matched_direct": 0.005054946235659911,
+        "pairs": 0.011561385576152288,
+        "robust": 0.009825514170261753
+      },
+      "world": 70153
+    },
+    {
+      "conditionalBayesBrier": 0.18470629274050354,
+      "expectedOptimalSecondGain": 0.026633213885408916,
+      "expectedRecordedSecondGain": 0.026633213885408916,
+      "perfectDetachmentSignalGain": 0.014271848581310705,
+      "regret": {
+        "conditional_adapter": 0.004207819084188121,
+        "events": 0.06558133761537266,
+        "fixed_adapter": 0.0030944198204653204,
+        "matched_direct": 0.0030944198204653204,
+        "pairs": 0.0329110095110611,
+        "robust": 0.009699422722864821
+      },
+      "world": 70154
+    },
+    {
+      "conditionalBayesBrier": 0.19067709875,
+      "expectedOptimalSecondGain": 0.01201886968278625,
+      "expectedRecordedSecondGain": 0.01201886968278625,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0005872877538144678,
+        "events": 0.039603472334050344,
+        "fixed_adapter": 0.0005872877538144678,
+        "matched_direct": 0.0005872877538144678,
+        "pairs": 0.06000120575235497,
+        "robust": 1.1357715387989263e-05
+      },
+      "world": 70155
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.015371601744651702,
+        "events": 0.0786060159744308,
+        "fixed_adapter": 0.015371601744651702,
+        "matched_direct": 0.015371601744651702,
+        "pairs": 0.027955359082823848,
+        "robust": 0.01768187534322859
+      },
+      "world": 70156
+    },
+    {
+      "conditionalBayesBrier": 0.16552542171915594,
+      "expectedOptimalSecondGain": 0.05671958320831782,
+      "expectedRecordedSecondGain": 0.05671958320831782,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.003213353212918533,
+        "events": 0.0694685220931868,
+        "fixed_adapter": 0.003213353212918533,
+        "matched_direct": 0.003213353212918533,
+        "pairs": 0.04775500791627819,
+        "robust": 0.00420217164999143
+      },
+      "world": 70157
+    },
+    {
+      "conditionalBayesBrier": 0.1933931098081825,
+      "expectedOptimalSecondGain": 0.015995591480278713,
+      "expectedRecordedSecondGain": 0.015995591480278713,
+      "perfectDetachmentSignalGain": 0.01483584023058733,
+      "regret": {
+        "conditional_adapter": 0.0017585735146778431,
+        "events": 0.05380827242537629,
+        "fixed_adapter": 0.001334199046116373,
+        "matched_direct": 0.001334199046116373,
+        "pairs": 0.018576552940446047,
+        "robust": 0.003281684149029751
+      },
+      "world": 70158
+    },
+    {
+      "conditionalBayesBrier": 0.2022602892687685,
+      "expectedOptimalSecondGain": 0.04348222084750323,
+      "expectedRecordedSecondGain": 0.04348222084750323,
+      "perfectDetachmentSignalGain": 0.01637725925599709,
+      "regret": {
+        "conditional_adapter": 0.016083644184124814,
+        "events": 0.06576468070635122,
+        "fixed_adapter": 0.014933709496468828,
+        "matched_direct": 0.014933709496468828,
+        "pairs": 0.03407788685817156,
+        "robust": 0.022364785162659842
+      },
+      "world": 70159
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 9.724254722877319e-05,
+        "events": 1.992241042636657e-05,
+        "fixed_adapter": 0.00017276384264837256,
+        "matched_direct": 0.00017276384264837256,
+        "pairs": 3.071854474770874e-05,
+        "robust": 7.324590164996818e-05
+      },
+      "world": 70160
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.004790892538721,
+        "events": 0.0004932683359985612,
+        "fixed_adapter": 0.010123918659538952,
+        "matched_direct": 0.010123918659538952,
+        "pairs": 0.0033662038619093784,
+        "robust": 0.004577770517015356
+      },
+      "world": 70161
+    },
+    {
+      "conditionalBayesBrier": 0.1839293176417805,
+      "expectedOptimalSecondGain": 0.03609759143522984,
+      "expectedRecordedSecondGain": 0.03609759143522984,
+      "perfectDetachmentSignalGain": 0.017250830902929372,
+      "regret": {
+        "conditional_adapter": 0.00031409297840045015,
+        "events": 0.05344413236220016,
+        "fixed_adapter": 0.0006216553001991572,
+        "matched_direct": 0.0006216553001991572,
+        "pairs": 0.01751860756069774,
+        "robust": 0.0006327156759006976
+      },
+      "world": 70162
+    },
+    {
+      "conditionalBayesBrier": 0.19200925993886866,
+      "expectedOptimalSecondGain": 0.017573979591836736,
+      "expectedRecordedSecondGain": 0.0038098385778668324,
+      "perfectDetachmentSignalGain": 0.012675571598061493,
+      "regret": {
+        "conditional_adapter": 0.0024416156119489627,
+        "events": 0.0543731693591892,
+        "fixed_adapter": 0.0018612362295823775,
+        "matched_direct": 0.0018612362295823775,
+        "pairs": 0.01637812244988359,
+        "robust": 0.0071700990619790106
+      },
+      "world": 70163
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.08426409630190401,
+      "expectedRecordedSecondGain": 0.08426409630190401,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.002031454806804081,
+        "events": 0.15840954599297144,
+        "fixed_adapter": 0.002031454806804081,
+        "matched_direct": 0.002031454806804081,
+        "pairs": 0.04334528247946193,
+        "robust": 0.0034682876428167296
+      },
+      "world": 70164
+    },
+    {
+      "conditionalBayesBrier": 0.1839293176417805,
+      "expectedOptimalSecondGain": 0.030072166906904823,
+      "expectedRecordedSecondGain": 0.030072166906904823,
+      "perfectDetachmentSignalGain": 0.017250830902929372,
+      "regret": {
+        "conditional_adapter": 0.0005205570610700141,
+        "events": 0.07582090191496522,
+        "fixed_adapter": 0.0011736767730905063,
+        "matched_direct": 0.0011736767730905063,
+        "pairs": 0.018824494848292232,
+        "robust": 0.000571901826748303
+      },
+      "world": 70165
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.002538609051103262,
+        "events": 2.4735931634400105e-06,
+        "fixed_adapter": 0.005557405881833705,
+        "matched_direct": 0.005557405881833705,
+        "pairs": 0.0006685866666529939,
+        "robust": 0.002432982088525684
+      },
+      "world": 70166
+    },
+    {
+      "conditionalBayesBrier": 0.2171121132772546,
+      "expectedOptimalSecondGain": 0.04773971073123152,
+      "expectedRecordedSecondGain": 0.03288788672274539,
+      "perfectDetachmentSignalGain": 0.011282293901456396,
+      "regret": {
+        "conditional_adapter": 0.003635989162161981,
+        "events": 0.031915822015181505,
+        "fixed_adapter": 0.003293296228455539,
+        "matched_direct": 0.003293296228455539,
+        "pairs": 0.009624752246617834,
+        "robust": 0.008566986711431525
+      },
+      "world": 70167
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.010557368130058158,
+        "events": 0.03651520389240625,
+        "fixed_adapter": 0.010557368130058158,
+        "matched_direct": 0.010557368130058158,
+        "pairs": 0.03769747085156432,
+        "robust": 0.01641461738299453
+      },
+      "world": 70168
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.012840774527433008,
+      "expectedRecordedSecondGain": 0.012840774527433008,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.002296752922879592,
+        "events": 0.02257631502916342,
+        "fixed_adapter": 0.002296752922879592,
+        "matched_direct": 0.002296752922879592,
+        "pairs": 0.004479386675196069,
+        "robust": 0.004513551253814315
+      },
+      "world": 70169
+    },
+    {
+      "conditionalBayesBrier": 0.15983317202353226,
+      "expectedOptimalSecondGain": 0.05273012931204303,
+      "expectedRecordedSecondGain": 0.05273012931204303,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0032419505913897106,
+        "events": 0.08315270694229929,
+        "fixed_adapter": 0.0032419505913897106,
+        "matched_direct": 0.0032419505913897106,
+        "pairs": 0.14714333115936015,
+        "robust": 0.005988680396127617
+      },
+      "world": 70170
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.000199100157801151,
+        "events": 6.656757576493239e-07,
+        "fixed_adapter": 0.00021346557191336557,
+        "matched_direct": 0.00021346557191336557,
+        "pairs": 0.0001809042823376975,
+        "robust": 9.039667758362816e-05
+      },
+      "world": 70171
+    },
+    {
+      "conditionalBayesBrier": 0.21066601211881614,
+      "expectedOptimalSecondGain": 0.04418743768719676,
+      "expectedRecordedSecondGain": 0.04418743768719676,
+      "perfectDetachmentSignalGain": 0.01886522200536396,
+      "regret": {
+        "conditional_adapter": 0.008201009666783806,
+        "events": 0.030029756191851567,
+        "fixed_adapter": 0.007919787692156987,
+        "matched_direct": 0.007919787692156987,
+        "pairs": 0.012145919405853956,
+        "robust": 0.012804606219695187
+      },
+      "world": 70172
+    },
+    {
+      "conditionalBayesBrier": 0.2129467227957609,
+      "expectedOptimalSecondGain": 0.03346525637090575,
+      "expectedRecordedSecondGain": 0.03346525637090575,
+      "perfectDetachmentSignalGain": 0.012351092401413027,
+      "regret": {
+        "conditional_adapter": 0.0034496075066255756,
+        "events": 0.04583255440481528,
+        "fixed_adapter": 0.004372982740210047,
+        "matched_direct": 0.004372982740210047,
+        "pairs": 0.008248280513995248,
+        "robust": 0.0018187465019233217
+      },
+      "world": 70173
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.011715986394557823,
+      "expectedRecordedSecondGain": 0.011715986394557823,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0014130443568586652,
+        "events": 0.0012316410979889365,
+        "fixed_adapter": 0.001928141395359734,
+        "matched_direct": 0.001928141395359734,
+        "pairs": 0.0011045870443527925,
+        "robust": 0.0008644259610752507
+      },
+      "world": 70174
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.005296988055016741,
+        "events": 0.08593443406258935,
+        "fixed_adapter": 0.005296988055016741,
+        "matched_direct": 0.005296988055016741,
+        "pairs": 0.0079036021791047,
+        "robust": 0.010528788952235163
+      },
+      "world": 70175
+    },
+    {
+      "conditionalBayesBrier": 0.20650613369594534,
+      "expectedOptimalSecondGain": 0.04418743768719676,
+      "expectedRecordedSecondGain": 0.029964475521083514,
+      "perfectDetachmentSignalGain": 0.011813608290806401,
+      "regret": {
+        "conditional_adapter": 0.000354144924104194,
+        "events": 0.038808335403908066,
+        "fixed_adapter": 0.0011701858596985843,
+        "matched_direct": 0.0011701858596985843,
+        "pairs": 0.040860615073749336,
+        "robust": 0.00012496512183736078
+      },
+      "world": 70176
+    },
+    {
+      "conditionalBayesBrier": 0.1791735830462893,
+      "expectedOptimalSecondGain": 0.018241781176987694,
+      "expectedRecordedSecondGain": 0.01745839851142763,
+      "perfectDetachmentSignalGain": 0.01935148004199746,
+      "regret": {
+        "conditional_adapter": 0.004790723968448639,
+        "events": 0.061932459686542714,
+        "fixed_adapter": 0.004889843691797761,
+        "matched_direct": 0.004889843691797761,
+        "pairs": 0.025951401571217784,
+        "robust": 0.011898571057852442
+      },
+      "world": 70177
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0019447831157241582,
+        "events": 3.5977309571031886e-05,
+        "fixed_adapter": 0.0036140348003128003,
+        "matched_direct": 0.0036140348003128003,
+        "pairs": 0.0007084382871728734,
+        "robust": 0.0015253471964320204
+      },
+      "world": 70178
+    },
+    {
+      "conditionalBayesBrier": 0.22512548810573407,
+      "expectedOptimalSecondGain": 0.04348222084750323,
+      "expectedRecordedSecondGain": 0.029851072272113297,
+      "perfectDetachmentSignalGain": 0.011137882705950059,
+      "regret": {
+        "conditional_adapter": 0.00246033341440655,
+        "events": 0.022111517746132056,
+        "fixed_adapter": 0.002515925027654031,
+        "matched_direct": 0.002515925027654031,
+        "pairs": 0.0018210498205965325,
+        "robust": 5.340920507867676e-05
+      },
+      "world": 70179
+    },
+    {
+      "conditionalBayesBrier": 0.22433908169452202,
+      "expectedOptimalSecondGain": 0.03927548964715559,
+      "expectedRecordedSecondGain": 0.02705049140868121,
+      "perfectDetachmentSignalGain": 0.012738424039056805,
+      "regret": {
+        "conditional_adapter": 0.00024304848122515832,
+        "events": 0.026992119477009278,
+        "fixed_adapter": 0.0009005161794449638,
+        "matched_direct": 0.0009005161794449638,
+        "pairs": 0.02761999306599935,
+        "robust": 2.431886193203892e-05
+      },
+      "world": 70180
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.05617606420126934,
+      "expectedRecordedSecondGain": 0.05617606420126934,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0011645926211296712,
+        "events": 0.0452532948879244,
+        "fixed_adapter": 0.0011645926211296712,
+        "matched_direct": 0.0011645926211296712,
+        "pairs": 0.0011739585696965342,
+        "robust": 0.0029765457262376635
+      },
+      "world": 70181
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.01370465999253124,
+      "expectedRecordedSecondGain": 0.013580718849617326,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.002693965748404923,
+        "events": 2.8700556353267282e-05,
+        "fixed_adapter": 0.0037310379486218863,
+        "matched_direct": 0.0037310379486218863,
+        "pairs": 0.0026147214144988475,
+        "robust": 0.0015868495453929148
+      },
+      "world": 70182
+    },
+    {
+      "conditionalBayesBrier": 0.22512548810573407,
+      "expectedOptimalSecondGain": 0.04348222084750323,
+      "expectedRecordedSecondGain": 0.029851072272113297,
+      "perfectDetachmentSignalGain": 0.011137882705950059,
+      "regret": {
+        "conditional_adapter": 0.00036758347205610324,
+        "events": 0.015753540978170878,
+        "fixed_adapter": 0.0008920904922272275,
+        "matched_direct": 0.0008920904922272275,
+        "pairs": 0.013900333942758613,
+        "robust": 0.00018450904153064724
+      },
+      "world": 70183
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00044074176300083306,
+        "events": 0.08354130732212144,
+        "fixed_adapter": 0.00044074176300083306,
+        "matched_direct": 0.00044074176300083306,
+        "pairs": 0.005644116945020649,
+        "robust": 0.0013469144748360147
+      },
+      "world": 70184
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.05617606420126934,
+      "expectedRecordedSecondGain": 0.05617606420126934,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.006343620048697971,
+        "events": 0.01132577489482065,
+        "fixed_adapter": 0.006343620048697971,
+        "matched_direct": 0.006343620048697971,
+        "pairs": 0.009507914041105618,
+        "robust": 0.0070648058110908095
+      },
+      "world": 70185
+    },
+    {
+      "conditionalBayesBrier": 0.16835699756127118,
+      "expectedOptimalSecondGain": 0.015417071049039475,
+      "expectedRecordedSecondGain": 0.015417071049039475,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0005298103141117992,
+        "events": 0.08669143290423596,
+        "fixed_adapter": 0.0005298103141117992,
+        "matched_direct": 0.0005298103141117992,
+        "pairs": 0.09644619348793257,
+        "robust": 0.000995024866307509
+      },
+      "world": 70186
+    },
+    {
+      "conditionalBayesBrier": 0.19585361284715525,
+      "expectedOptimalSecondGain": 0.04418743768719676,
+      "expectedRecordedSecondGain": 0.04418743768719676,
+      "perfectDetachmentSignalGain": 0.014137437898915079,
+      "regret": {
+        "conditional_adapter": 0.00043667660231400503,
+        "events": 0.07683293105480635,
+        "fixed_adapter": 1.4378715910428155e-05,
+        "matched_direct": 1.4378715910428155e-05,
+        "pairs": 0.05521938676832932,
+        "robust": 0.0009216679689466201
+      },
+      "world": 70187
+    },
+    {
+      "conditionalBayesBrier": 0.19496925616292932,
+      "expectedOptimalSecondGain": 0.011149274981296453,
+      "expectedRecordedSecondGain": 0.011149274981296453,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.004099733144586563,
+        "events": 0.04855242501788929,
+        "fixed_adapter": 0.004099733144586563,
+        "matched_direct": 0.004099733144586563,
+        "pairs": 0.016091532344049215,
+        "robust": 0.006684423900017792
+      },
+      "world": 70188
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.05617606420126934,
+      "expectedRecordedSecondGain": 0.05617606420126934,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.009407136263915244,
+        "events": 0.019426925239757833,
+        "fixed_adapter": 0.009407136263915244,
+        "matched_direct": 0.009407136263915244,
+        "pairs": 0.02309149527509374,
+        "robust": 0.014716184110716554
+      },
+      "world": 70189
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.039548600833333336,
+      "expectedRecordedSecondGain": 0.02072117077528621,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0001429348238208888,
+        "events": 0.04987239682269556,
+        "fixed_adapter": 0.0001429348238208888,
+        "matched_direct": 0.0001429348238208888,
+        "pairs": 0.0038664156287472116,
+        "robust": 0.001109776388816178
+      },
+      "world": 70190
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.0,
+      "expectedRecordedSecondGain": 0.0,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00036740380429856095,
+        "events": 2.236895456214497e-05,
+        "fixed_adapter": 0.0019561045398707585,
+        "matched_direct": 0.0019561045398707585,
+        "pairs": 0.0002132527827146155,
+        "robust": 0.0008268689040636011
+      },
+      "world": 70191
+    },
+    {
+      "conditionalBayesBrier": 0.20964780709828937,
+      "expectedOptimalSecondGain": 0.04348222084750323,
+      "expectedRecordedSecondGain": 0.04348222084750323,
+      "perfectDetachmentSignalGain": 0.01859548059986665,
+      "regret": {
+        "conditional_adapter": 0.00039809215523831895,
+        "events": 0.06082398281121446,
+        "fixed_adapter": 0.0001992696741430723,
+        "matched_direct": 0.0001992696741430723,
+        "pairs": 0.008781387463311427,
+        "robust": 0.0027082799081766264
+      },
+      "world": 70192
+    },
+    {
+      "conditionalBayesBrier": 0.22309853806552624,
+      "expectedOptimalSecondGain": 0.02898814723166882,
+      "expectedRecordedSecondGain": 0.02898814723166882,
+      "perfectDetachmentSignalGain": 0.012396987066577768,
+      "regret": {
+        "conditional_adapter": 0.00018950734145393796,
+        "events": 0.011004277599469934,
+        "fixed_adapter": 0.00015113771367401225,
+        "matched_direct": 0.00015113771367401225,
+        "pairs": 0.00117709219182328,
+        "robust": 0.0018933714378556218
+      },
+      "world": 70193
+    },
+    {
+      "conditionalBayesBrier": 0.21122605062576646,
+      "expectedOptimalSecondGain": 0.02963866993956461,
+      "expectedRecordedSecondGain": 0.007855634751442037,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.04543338621790427,
+        "events": 0.05312761801809802,
+        "fixed_adapter": 0.04543338621790427,
+        "matched_direct": 0.04543338621790427,
+        "pairs": 0.06846290672298437,
+        "robust": 0.04284932534098326
+      },
+      "world": 70194
+    },
+    {
+      "conditionalBayesBrier": 0.19200925993886866,
+      "expectedOptimalSecondGain": 0.017573979591836736,
+      "expectedRecordedSecondGain": 0.0038098385778668324,
+      "perfectDetachmentSignalGain": 0.012675571598061493,
+      "regret": {
+        "conditional_adapter": 0.0018730153038953468,
+        "events": 0.05965351213145943,
+        "fixed_adapter": 0.0017325379059815245,
+        "matched_direct": 0.0017325379059815245,
+        "pairs": 0.004220085527523429,
+        "robust": 0.006655782896027748
+      },
+      "world": 70195
+    },
+    {
+      "conditionalBayesBrier": 0.2171121132772546,
+      "expectedOptimalSecondGain": 0.04773971073123152,
+      "expectedRecordedSecondGain": 0.03288788672274539,
+      "perfectDetachmentSignalGain": 0.011282293901456396,
+      "regret": {
+        "conditional_adapter": 0.0026030709647198776,
+        "events": 0.03649483393867484,
+        "fixed_adapter": 0.0015730124137360102,
+        "matched_direct": 0.0015730124137360102,
+        "pairs": 0.03744806136342706,
+        "robust": 0.006110430768616782
+      },
+      "world": 70196
+    },
+    {
+      "conditionalBayesBrier": 0.2311893329554044,
+      "expectedOptimalSecondGain": 0.01745839851142763,
+      "expectedRecordedSecondGain": 0.01745839851142763,
+      "perfectDetachmentSignalGain": 0.027662745653817083,
+      "regret": {
+        "conditional_adapter": 0.01139387802838342,
+        "events": 0.0019229167113098181,
+        "fixed_adapter": 0.011878742820723043,
+        "matched_direct": 0.011878742820723043,
+        "pairs": 0.008454279128995528,
+        "robust": 0.0044564685088967935
+      },
+      "world": 70197
+    },
+    {
+      "conditionalBayesBrier": 0.15983317202353226,
+      "expectedOptimalSecondGain": 0.05273012931204303,
+      "expectedRecordedSecondGain": 0.05273012931204303,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00834635015026918,
+        "events": 0.09905302260196823,
+        "fixed_adapter": 0.00834635015026918,
+        "matched_direct": 0.00834635015026918,
+        "pairs": 0.016816324441303307,
+        "robust": 0.01235655343419131
+      },
+      "world": 70198
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.01886522200536396,
+      "expectedRecordedSecondGain": 0.01886522200536396,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0057932414313361805,
+        "events": 0.11002303379232167,
+        "fixed_adapter": 0.0057932414313361805,
+        "matched_direct": 0.0057932414313361805,
+        "pairs": 0.06536062407131066,
+        "robust": 0.010180719890425726
+      },
+      "world": 70199
+    },
+    {
+      "conditionalBayesBrier": 0.20650613369594534,
+      "expectedOptimalSecondGain": 0.04418743768719676,
+      "expectedRecordedSecondGain": 0.029964475521083514,
+      "perfectDetachmentSignalGain": 0.011813608290806401,
+      "regret": {
+        "conditional_adapter": 0.0026570883935735272,
+        "events": 0.033024763346076465,
+        "fixed_adapter": 0.0030384752660488623,
+        "matched_direct": 0.0030384752660488623,
+        "pairs": 0.00014286558927885149,
+        "robust": 0.0007022387861251724
+      },
+      "world": 70200
+    },
+    {
+      "conditionalBayesBrier": 0.15304306583333332,
+      "expectedOptimalSecondGain": 0.05693388429752066,
+      "expectedRecordedSecondGain": 0.05693388429752066,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0025175737991894533,
+        "events": 0.08982473199126423,
+        "fixed_adapter": 0.0025175737991894533,
+        "matched_direct": 0.0025175737991894533,
+        "pairs": 0.04171180218035905,
+        "robust": 0.004519541255750792
+      },
+      "world": 70201
+    },
+    {
+      "conditionalBayesBrier": 0.22370073278717986,
+      "expectedOptimalSecondGain": 0.011094507081854537,
+      "expectedRecordedSecondGain": 0.0027903839349361975,
+      "perfectDetachmentSignalGain": 0.008892398043218985,
+      "regret": {
+        "conditional_adapter": 0.004335965501608782,
+        "events": 0.02396885847609314,
+        "fixed_adapter": 0.005386369741677464,
+        "matched_direct": 0.005386369741677464,
+        "pairs": 0.001766094118326403,
+        "robust": 0.002032995467800336
+      },
+      "world": 70202
+    },
+    {
+      "conditionalBayesBrier": 0.19200925993886866,
+      "expectedOptimalSecondGain": 0.019377936113924115,
+      "expectedRecordedSecondGain": 0.019377936113924115,
+      "perfectDetachmentSignalGain": 0.012675571598061493,
+      "regret": {
+        "conditional_adapter": 0.006148273910314534,
+        "events": 0.060742251633703004,
+        "fixed_adapter": 0.0043857977264281775,
+        "matched_direct": 0.0043857977264281775,
+        "pairs": 0.053308435605635786,
+        "robust": 0.010376238991670018
+      },
+      "world": 70203
+    },
+    {
+      "conditionalBayesBrier": 0.19067709875,
+      "expectedOptimalSecondGain": 0.01201886968278625,
+      "expectedRecordedSecondGain": 0.01201886968278625,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0010614492517123802,
+        "events": 0.04247334545581738,
+        "fixed_adapter": 0.0010614492517123802,
+        "matched_direct": 0.0010614492517123802,
+        "pairs": 0.021198582856361677,
+        "robust": 0.002747286735676175
+      },
+      "world": 70204
+    },
+    {
+      "conditionalBayesBrier": 0.1839293176417805,
+      "expectedOptimalSecondGain": 0.030072166906904823,
+      "expectedRecordedSecondGain": 0.030072166906904823,
+      "perfectDetachmentSignalGain": 0.017250830902929372,
+      "regret": {
+        "conditional_adapter": 0.0004286905780554982,
+        "events": 0.08314101439154471,
+        "fixed_adapter": 0.00076717243284734,
+        "matched_direct": 0.00076717243284734,
+        "pairs": 0.005099327769790205,
+        "robust": 0.0001070804829188658
+      },
+      "world": 70205
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.011715986394557823,
+      "expectedRecordedSecondGain": 0.011715986394557823,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.003705609332993282,
+        "events": 0.07911701498570531,
+        "fixed_adapter": 0.003705609332993282,
+        "matched_direct": 0.003705609332993282,
+        "pairs": 0.007298541335734211,
+        "robust": 0.007000351049873991
+      },
+      "world": 70206
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0001621214622162004,
+        "events": 0.07918716189638149,
+        "fixed_adapter": 0.0001621214622162004,
+        "matched_direct": 0.0001621214622162004,
+        "pairs": 0.22038750938384755,
+        "robust": 7.088897442090383e-05
+      },
+      "world": 70207
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.07861791546771714,
+      "expectedRecordedSecondGain": 0.07861791546771714,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0001528616534865612,
+        "events": 0.019638837596799918,
+        "fixed_adapter": 0.0001528616534865612,
+        "matched_direct": 0.0001528616534865612,
+        "pairs": 0.02108536198615556,
+        "robust": 9.050036431531825e-05
+      },
+      "world": 70208
+    },
+    {
+      "conditionalBayesBrier": 0.2088140987787932,
+      "expectedOptimalSecondGain": 0.030072166906904823,
+      "expectedRecordedSecondGain": 0.030072166906904823,
+      "perfectDetachmentSignalGain": 0.019753429842305426,
+      "regret": {
+        "conditional_adapter": 0.009948368452170429,
+        "events": 0.020852932558174473,
+        "fixed_adapter": 0.009263385154829466,
+        "matched_direct": 0.009263385154829466,
+        "pairs": 0.027899282808112418,
+        "robust": 0.013372707683308853
+      },
+      "world": 70209
+    },
+    {
+      "conditionalBayesBrier": 0.2088140987787932,
+      "expectedOptimalSecondGain": 0.030072166906904823,
+      "expectedRecordedSecondGain": 0.030072166906904823,
+      "perfectDetachmentSignalGain": 0.019753429842305426,
+      "regret": {
+        "conditional_adapter": 0.006734273359581637,
+        "events": 0.048920277223412495,
+        "fixed_adapter": 0.0069878330650693975,
+        "matched_direct": 0.0069878330650693975,
+        "pairs": 0.02046259307453308,
+        "robust": 0.009560721684958147
+      },
+      "world": 70210
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0013010322427212935,
+        "events": 0.06987383161362447,
+        "fixed_adapter": 0.0013010322427212935,
+        "matched_direct": 0.0013010322427212935,
+        "pairs": 0.008265534486162825,
+        "robust": 0.001896178763721787
+      },
+      "world": 70211
+    },
+    {
+      "conditionalBayesBrier": 0.22512548810573407,
+      "expectedOptimalSecondGain": 0.04348222084750323,
+      "expectedRecordedSecondGain": 0.029851072272113297,
+      "perfectDetachmentSignalGain": 0.011137882705950059,
+      "regret": {
+        "conditional_adapter": 0.0003664526969310649,
+        "events": 0.11649645640099701,
+        "fixed_adapter": 0.0018548166433149272,
+        "matched_direct": 0.0018548166433149272,
+        "pairs": 0.08039044793350741,
+        "robust": 1.4793296351830722e-05
+      },
+      "world": 70212
+    },
+    {
+      "conditionalBayesBrier": 0.21411979166666667,
+      "expectedOptimalSecondGain": 0.0107640625,
+      "expectedRecordedSecondGain": 0.0035880208333333333,
+      "perfectDetachmentSignalGain": 0.011960069444444445,
+      "regret": {
+        "conditional_adapter": 0.0020508063978825425,
+        "events": 0.05800116755697314,
+        "fixed_adapter": 0.003904916228052824,
+        "matched_direct": 0.003904916228052824,
+        "pairs": 0.049291260027952574,
+        "robust": 0.0019278478449470055
+      },
+      "world": 70213
+    },
+    {
+      "conditionalBayesBrier": 0.1839293176417805,
+      "expectedOptimalSecondGain": 0.030072166906904823,
+      "expectedRecordedSecondGain": 0.030072166906904823,
+      "perfectDetachmentSignalGain": 0.017250830902929372,
+      "regret": {
+        "conditional_adapter": 0.00036927354014311186,
+        "events": 0.05172640832400871,
+        "fixed_adapter": 0.0003091636795013423,
+        "matched_direct": 0.0003091636795013423,
+        "pairs": 0.021878771385246198,
+        "robust": 0.0004420372747055353
+      },
+      "world": 70214
+    },
+    {
+      "conditionalBayesBrier": 0.19200925993886866,
+      "expectedOptimalSecondGain": 0.019377936113924115,
+      "expectedRecordedSecondGain": 0.019377936113924115,
+      "perfectDetachmentSignalGain": 0.012675571598061493,
+      "regret": {
+        "conditional_adapter": 0.005934903476949718,
+        "events": 0.04919286257919101,
+        "fixed_adapter": 0.0044248564781317725,
+        "matched_direct": 0.0044248564781317725,
+        "pairs": 0.043543950156433586,
+        "robust": 0.010451668999664395
+      },
+      "world": 70215
+    },
+    {
+      "conditionalBayesBrier": 0.19585361284715525,
+      "expectedOptimalSecondGain": 0.04418743768719676,
+      "expectedRecordedSecondGain": 0.04418743768719676,
+      "perfectDetachmentSignalGain": 0.014137437898915079,
+      "regret": {
+        "conditional_adapter": 0.0019040263729549162,
+        "events": 0.045465806629983146,
+        "fixed_adapter": 0.0010215627672096527,
+        "matched_direct": 0.0010215627672096527,
+        "pairs": 0.03642876642867908,
+        "robust": 0.0029984848588499864
+      },
+      "world": 70216
+    },
+    {
+      "conditionalBayesBrier": 0.25,
+      "expectedOptimalSecondGain": 0.037216338578579505,
+      "expectedRecordedSecondGain": 0.008788396307989303,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0004659616661599626,
+        "events": 0.0002036347127078146,
+        "fixed_adapter": 0.0007056830312270018,
+        "matched_direct": 0.0007056830312270018,
+        "pairs": 0.00022608599740449792,
+        "robust": 0.0002941393574313957
+      },
+      "world": 70217
+    },
+    {
+      "conditionalBayesBrier": 0.20290920870641593,
+      "expectedOptimalSecondGain": 0.02039259926150863,
+      "expectedRecordedSecondGain": 0.008892398043218985,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.003997275502337532,
+        "events": 0.03588901540677691,
+        "fixed_adapter": 0.003997275502337532,
+        "matched_direct": 0.003997275502337532,
+        "pairs": 0.007298912495031287,
+        "robust": 0.003070815538029637
+      },
+      "world": 70218
+    },
+    {
+      "conditionalBayesBrier": 0.19585361284715525,
+      "expectedOptimalSecondGain": 0.04418743768719676,
+      "expectedRecordedSecondGain": 0.04418743768719676,
+      "perfectDetachmentSignalGain": 0.014137437898915079,
+      "regret": {
+        "conditional_adapter": 0.0003610701730785217,
+        "events": 0.07019899364955492,
+        "fixed_adapter": 1.4579973726240755e-05,
+        "matched_direct": 1.4579973726240755e-05,
+        "pairs": 0.04397899021275752,
+        "robust": 0.0009218252170627513
+      },
+      "world": 70219
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0010631912653252776,
+        "events": 0.04913174321094156,
+        "fixed_adapter": 0.0010631912653252776,
+        "matched_direct": 0.0010631912653252776,
+        "pairs": 0.05126267102741054,
+        "robust": 0.0022494169706287516
+      },
+      "world": 70220
+    },
+    {
+      "conditionalBayesBrier": 0.23341699207048938,
+      "expectedOptimalSecondGain": 0.019900714848075533,
+      "expectedRecordedSecondGain": 0.019900714848075533,
+      "perfectDetachmentSignalGain": 0.007425255137300039,
+      "regret": {
+        "conditional_adapter": 0.0006923354305914373,
+        "events": 0.013695317676814476,
+        "fixed_adapter": 0.0011879649694711164,
+        "matched_direct": 0.0011879649694711164,
+        "pairs": 0.011557489342203908,
+        "robust": 0.00031643977631784926
+      },
+      "world": 70221
+    },
+    {
+      "conditionalBayesBrier": 0.1839293176417805,
+      "expectedOptimalSecondGain": 0.030072166906904823,
+      "expectedRecordedSecondGain": 0.030072166906904823,
+      "perfectDetachmentSignalGain": 0.017250830902929372,
+      "regret": {
+        "conditional_adapter": 5.893201809390524e-05,
+        "events": 0.061538478720804764,
+        "fixed_adapter": 0.00019134034765419937,
+        "matched_direct": 0.00019134034765419937,
+        "pairs": 0.009529093888144397,
+        "robust": 0.0006749071943739072
+      },
+      "world": 70222
+    },
+    {
+      "conditionalBayesBrier": 0.22433908169452202,
+      "expectedOptimalSecondGain": 0.03927548964715559,
+      "expectedRecordedSecondGain": 0.02705049140868121,
+      "perfectDetachmentSignalGain": 0.012738424039056805,
+      "regret": {
+        "conditional_adapter": 2.7215564304370072e-06,
+        "events": 0.08478939649758067,
+        "fixed_adapter": 0.00023584497379400135,
+        "matched_direct": 0.00023584497379400135,
+        "pairs": 0.04020776244792696,
+        "robust": 0.00024336349161737015
+      },
+      "world": 70223
+    },
+    {
+      "conditionalBayesBrier": 0.22149424859445918,
+      "expectedOptimalSecondGain": 0.03927548964715559,
+      "expectedRecordedSecondGain": 0.02705049140868121,
+      "perfectDetachmentSignalGain": 0.01322435174574509,
+      "regret": {
+        "conditional_adapter": 0.00019050621261882018,
+        "events": 0.03845017687994564,
+        "fixed_adapter": 0.00013324639452494015,
+        "matched_direct": 0.00013324639452494015,
+        "pairs": 0.02797719474124215,
+        "robust": 0.0011509981558756543
+      },
+      "world": 70224
+    },
+    {
+      "conditionalBayesBrier": 0.2088140987787932,
+      "expectedOptimalSecondGain": 0.030072166906904823,
+      "expectedRecordedSecondGain": 0.030072166906904823,
+      "perfectDetachmentSignalGain": 0.019753429842305426,
+      "regret": {
+        "conditional_adapter": 0.008012246862119201,
+        "events": 0.026506213375704364,
+        "fixed_adapter": 0.008164737240990922,
+        "matched_direct": 0.008164737240990922,
+        "pairs": 0.008846477490172963,
+        "robust": 0.010081944263434214
+      },
+      "world": 70225
+    },
+    {
+      "conditionalBayesBrier": 0.19259166666666666,
+      "expectedOptimalSecondGain": 0.05693388429752066,
+      "expectedRecordedSecondGain": 0.05693388429752066,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 1.3977906733251018e-05,
+        "events": 0.0475762684644792,
+        "fixed_adapter": 1.3977906733251018e-05,
+        "matched_direct": 1.3977906733251018e-05,
+        "pairs": 0.0041764857372499,
+        "robust": 5.573813620065576e-05
+      },
+      "world": 70226
+    },
+    {
+      "conditionalBayesBrier": 0.19067709875,
+      "expectedOptimalSecondGain": 0.01201886968278625,
+      "expectedRecordedSecondGain": 0.01201886968278625,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00017891666646873355,
+        "events": 0.06851460309601141,
+        "fixed_adapter": 0.00017891666646873355,
+        "matched_direct": 0.00017891666646873355,
+        "pairs": 0.05548786480923566,
+        "robust": 0.0011794674342497657
+      },
+      "world": 70227
+    },
+    {
+      "conditionalBayesBrier": 0.2022602892687685,
+      "expectedOptimalSecondGain": 0.04348222084750323,
+      "expectedRecordedSecondGain": 0.04348222084750323,
+      "perfectDetachmentSignalGain": 0.01637725925599709,
+      "regret": {
+        "conditional_adapter": 0.014324753359169173,
+        "events": 0.034309843710130475,
+        "fixed_adapter": 0.01407495770796312,
+        "matched_direct": 0.01407495770796312,
+        "pairs": 0.01766478736213858,
+        "robust": 0.021595555381354686
+      },
+      "world": 70228
+    },
+    {
+      "conditionalBayesBrier": 0.20979308689094894,
+      "expectedOptimalSecondGain": 0.03866049337408756,
+      "expectedRecordedSecondGain": 0.03866049337408756,
+      "perfectDetachmentSignalGain": 0.008788396307989303,
+      "regret": {
+        "conditional_adapter": 0.014530832433701455,
+        "events": 0.0165853668147281,
+        "fixed_adapter": 0.014649005055290628,
+        "matched_direct": 0.014649005055290628,
+        "pairs": 0.014516657562747863,
+        "robust": 0.015086829067233302
+      },
+      "world": 70229
+    },
+    {
+      "conditionalBayesBrier": 0.16112483011279585,
+      "expectedOptimalSecondGain": 0.017250830902929372,
+      "expectedRecordedSecondGain": 0.011501418372994641,
+      "perfectDetachmentSignalGain": 0.012141416651257396,
+      "regret": {
+        "conditional_adapter": 0.001041432376993577,
+        "events": 0.0817155810310483,
+        "fixed_adapter": 0.0006598186678967739,
+        "matched_direct": 0.0006598186678967739,
+        "pairs": 0.017391452207694284,
+        "robust": 0.0016319516838642302
+      },
+      "world": 70230
+    },
+    {
+      "conditionalBayesBrier": 0.19067709875,
+      "expectedOptimalSecondGain": 0.01201886968278625,
+      "expectedRecordedSecondGain": 0.01201886968278625,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0002426634293670527,
+        "events": 0.03317726950556241,
+        "fixed_adapter": 0.0002426634293670527,
+        "matched_direct": 0.0002426634293670527,
+        "pairs": 0.0030606701056335155,
+        "robust": 0.0013076173920940717
+      },
+      "world": 70231
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.085400826446281,
+      "expectedRecordedSecondGain": 0.085400826446281,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0018026730169640815,
+        "events": 0.07250351108801266,
+        "fixed_adapter": 0.0018026730169640815,
+        "matched_direct": 0.0018026730169640815,
+        "pairs": 0.061662360968722595,
+        "robust": 0.0033748027351076684
+      },
+      "world": 70232
+    },
+    {
+      "conditionalBayesBrier": 0.15304306583333332,
+      "expectedOptimalSecondGain": 0.05693388429752066,
+      "expectedRecordedSecondGain": 0.05693388429752066,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.0017834369219555583,
+        "events": 0.0904622120317756,
+        "fixed_adapter": 0.0017834369219555583,
+        "matched_direct": 0.0017834369219555583,
+        "pairs": 0.07406802723965511,
+        "robust": 0.003519858249842295
+      },
+      "world": 70233
+    },
+    {
+      "conditionalBayesBrier": 0.18954456925595364,
+      "expectedOptimalSecondGain": 0.02860091595931479,
+      "expectedRecordedSecondGain": 0.01233784300898905,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.02088710554112847,
+        "events": 0.05196856462294068,
+        "fixed_adapter": 0.02088710554112847,
+        "matched_direct": 0.02088710554112847,
+        "pairs": 0.030347328281045746,
+        "robust": 0.022495049207588283
+      },
+      "world": 70234
+    },
+    {
+      "conditionalBayesBrier": 0.1638875,
+      "expectedOptimalSecondGain": 0.08426409630190401,
+      "expectedRecordedSecondGain": 0.08426409630190401,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.01067274230687193,
+        "events": 0.07300653636115181,
+        "fixed_adapter": 0.01067274230687193,
+        "matched_direct": 0.01067274230687193,
+        "pairs": 0.0802212261560993,
+        "robust": 0.014015816094934404
+      },
+      "world": 70235
+    },
+    {
+      "conditionalBayesBrier": 0.20964780709828937,
+      "expectedOptimalSecondGain": 0.04035219290171063,
+      "expectedRecordedSecondGain": 0.04035219290171063,
+      "perfectDetachmentSignalGain": 0.01859548059986665,
+      "regret": {
+        "conditional_adapter": 0.00046385107174129236,
+        "events": 0.019104967919599227,
+        "fixed_adapter": 0.0003280743225220006,
+        "matched_direct": 0.0003280743225220006,
+        "pairs": 0.005049647606451051,
+        "robust": 0.0031231362678906006
+      },
+      "world": 70236
+    },
+    {
+      "conditionalBayesBrier": 0.2223764634222054,
+      "expectedOptimalSecondGain": 0.011094507081854537,
+      "expectedRecordedSecondGain": 0.0041146532999106495,
+      "perfectDetachmentSignalGain": 0.009340164523345596,
+      "regret": {
+        "conditional_adapter": 0.002114765279980879,
+        "events": 0.025262309739123977,
+        "fixed_adapter": 0.0034390039836404334,
+        "matched_direct": 0.0034390039836404334,
+        "pairs": 0.04102786109763052,
+        "robust": 0.0012711277961084133
+      },
+      "world": 70237
+    },
+    {
+      "conditionalBayesBrier": 0.15304306583333332,
+      "expectedOptimalSecondGain": 0.05693388429752066,
+      "expectedRecordedSecondGain": 0.05693388429752066,
+      "perfectDetachmentSignalGain": 0.0,
+      "regret": {
+        "conditional_adapter": 0.00010286109727123939,
+        "events": 0.08453750482259599,
+        "fixed_adapter": 0.00010286109727123939,
+        "matched_direct": 0.00010286109727123939,
+        "pairs": 0.021544942738490027,
+        "robust": 0.0008090371988761544
+      },
+      "world": 70238
+    },
+    {
+      "conditionalBayesBrier": 0.2127473534633634,
+      "expectedOptimalSecondGain": 0.011149274981296453,
+      "expectedRecordedSecondGain": 0.0007500385788371944,
+      "perfectDetachmentSignalGain": 0.012779638606050294,
+      "regret": {
+        "conditional_adapter": 0.012639304586464829,
+        "events": 0.025551660209139553,
+        "fixed_adapter": 0.011891305413047573,
+        "matched_direct": 0.011891305413047573,
+        "pairs": 0.024270413906564994,
+        "robust": 0.0167502185224311
+      },
+      "world": 70239
+    }
+  ],
+  "run": 490,
+  "sourceRun": 489,
+  "summary": {
+    "conditionalBayesBrier": 0.2009456757173753,
+    "expectedOptimalSecondGain": 0.03412716459743469,
+    "expectedRecordedSecondGain": 0.03122667982547947,
+    "perfectDetachmentSignalGain": 0.007154519478735063
+  },
+  "worlds": 240
+}
