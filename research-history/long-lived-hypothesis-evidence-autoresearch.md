@@ -51,3 +51,7 @@ R457을 Mac에서 같은 커밋과 공급자 프로필로 재현했다. 정책 �
 GB10의 같은 디스크 시험에서 판독 변환값과 승인 격자를 함께 재사용했다. 실제 기록 직후 첫 조회 p95는 OpenAPI 457.97ms에서 5.44ms, MCP 475.69ms에서 6.28ms로 줄었다. 공급자당 24번 측정했으며, 보류 예측과 정정·복원·재시작 결과, 원장 리비전 668이 대조와 같았다. 모델 계산에서 재사용하는 값은 해당 스코프의 동일 입력과 확률에 묶인다. 승인점별 계측값이 다르면 격자를 따로 만들며, 두 조회가 같은 격자를 써도 실제 증거와 개입 계획의 유효성은 별도 상태로 유지한다. [R460](../research/results/rtm-autoresearch-460.json)
 
 고정된 Qwen 체크포인트와 저장소의 Sparse RTM 가중치로 재현한다. R455는 제품 변경 전 커밋에서 `rtm_schema_long_lived_hypotheses.py`를 기본 모드로 실행한다. R456은 후보 커밋에서 `--candidate`를 사용한다. R457은 `rtm_schema_versioned_hypothesis_retention.py`, R459는 `rtm_relation_evidence_equivalence.py`를 실행한다. R458과 R460에는 같은 판독 시험기의 `--candidate --revision-reads 24`를 지정한다. R458의 기존 판독 커밋에는 동일한 시험기 파일을 적용한다. GB10은 읽기 전용 모델, 격리된 ARM64 이미지, 익명 디스크 볼륨의 수정 SQLite WAL을 사용한다.
+
+## R461 동시 부하 결과
+
+GB10의 격리 ARM64 이미지와 디스크 볼륨에서 3분 동안 학습형 예측 8,640건과 실제 영수증 기록 720건을 처리했다. 두 스코프의 60초 구간 여섯 개가 사전 기준을 전부 통과했다. 모든 구간의 p95는 15.40ms 이하, p99는 17.55ms 이하였다. 결과 및 리비전 불일치는 0건이었다. OpenAPI 관측을 잘못 정정하자 해당 스코프만 보류했고 MCP 응답은 같았다. 실제 공급자에서 결과를 재확인해 복원한 뒤 강제 종료와 재시작에서 두 스코프의 응답과 전체 원장이 일치했다. 감사 리비전은 OpenAPI 376, MCP 374였다. 같은 커밋에서 `rtm_hypothesis_retention_mixed_load.py`로 재현한다. [R461](../research/results/rtm-autoresearch-461.json)
