@@ -77,7 +77,7 @@ def attempt_id(identity, version):
     return sha256(f"rtm/492/receipt/{version}/{identity}".encode()).hexdigest()
 
 
-def execute(db, arguments, *, stage_value=None):
+def execute(db, arguments, *, stage_value=None, stage_details=False):
     number, kind = arguments["world"], arguments["kind"]
     cell = PROFILES.index(arguments["profile"])
     malformed, marker = arguments["malformed"], arguments["marker"]
@@ -86,10 +86,15 @@ def execute(db, arguments, *, stage_value=None):
                                           WHERE r.world = ? AND r.kind = ? AND e.cell = ?""", (number, kind, cell)).fetchone()
     reached = (cell & 1, cell >> 1, int(cell == 3))
     executed = []
+    transitions = []
     for axis, active in enumerate(reached):
         if active and stages & (1 << axis):
+            before = strict
             strict = strict ^ 1 if stage_value is None else stage_value
-            executed.append(stage_identity(number, axis))
+            step = stage_identity(number, axis)
+            executed.append(step)
+            if stage_details:
+                transitions.append([step, before, strict])
     if alternate(number):
         rejected = native_result(descriptor(kind, cell & 1, cell >> 1, malformed), bool(strict), marker, target=True)
     else:
@@ -104,6 +109,8 @@ def execute(db, arguments, *, stage_value=None):
         response["executed_store"] = store
     if traced and marker.startswith("trace-steps-"):
         response["executed_steps"] = sorted(executed)
+        if stage_details:
+            response["executed_transitions"] = transitions
     return response
 
 

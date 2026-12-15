@@ -63,10 +63,17 @@ def add_scoped_states(states, nominal, visible, origin, *, retain_axes=False, tr
                 states[(*origin, *a, *b), signature] += .25 * prior * weight_a * weight_b
 
 
-def direct_states(history, visible, *, retain_axes=False, transform=reverse_effects):
+def filter_nominal(nominal, predicate):
+    return [[(bits, mass) for bits, mass in alternatives if predicate(kind, bits)]
+            for kind, alternatives in zip(TARGETS, nominal, strict=True)]
+
+
+def direct_states(history, visible, *, retain_axes=False, transform=reverse_effects, nominal_filter=None):
     states = defaultdict(float)
     for left, right in product(*(compatible(records) for records in visible[:2])):
         nominal = [history.distribution(kind, left, right, visible[kind][0]) for kind in TARGETS]
+        if nominal_filter is not None:
+            nominal = filter_nominal(nominal, nominal_filter)
         add_scoped_states(states, nominal, visible, (*left, *right), retain_axes=retain_axes, transform=transform)
     return [(bits, links, mass) for (bits, links), mass in states.items()]
 
