@@ -1,16 +1,16 @@
 """Pair a scoped RTM forecast with a tool's own atomic version precondition."""
 
+import re
 from copy import deepcopy
 from hashlib import sha256
-import re
 
 from .decimal_json import canonical_decimal_json
-
 
 _VERSION = re.compile(r"[A-Za-z0-9._~-]{1,128}")
 _ATTEMPT = re.compile(r"[0-9a-f]{64}")
 _SCOPE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}")
 _REQUEST_FIELDS = {"payload", "context", "schema_sha256"}
+STAGE_MEASUREMENT = "executed-stage"
 
 
 def valid_version(value):
@@ -60,20 +60,60 @@ def valid_measurement_reading(reading, point):
             and type(reading["value"]) is int and abs(reading["value"]) <= 2**53 - 1)
 
 
+def valid_stage_projection(settings):
+    return (_shape(settings, {"stage", "projection"}) and valid_version(settings["stage"])
+            and settings["projection"] in ("before", "after", "changed"))
+
+
+def valid_stage_reading(reading, point):
+    if (not _shape(reading, {"point", "receipt", "executed_steps", "executed_transitions"})
+            or type(reading["point"]) is not int or reading["point"] != point
+            or not valid_execution_receipt(reading["receipt"]) or reading["receipt"]["outcome"] != 0):
+        return False
+    steps, transitions = reading["executed_steps"], reading["executed_transitions"]
+    if (not isinstance(steps, list) or len(steps) > 8 or not all(map(valid_version, steps))
+            or len(set(steps)) != len(steps) or not isinstance(transitions, list) or len(transitions) != len(steps)):
+        return False
+    previous = None
+    for step, transition in zip(steps, transitions, strict=True):
+        if not isinstance(transition, list) or len(transition) != 3:
+            return False
+        stage, before, after = transition
+        if (stage != step or type(before) is not int or type(after) is not int or before not in (0, 1) or after not in (0, 1)
+                or (previous is not None and before != previous)):
+            return False
+        previous = after
+    return True
+
+
+def stage_measurement_value(reading, point, policy_version, *, scope, request_sha256, settings):
+    """Project a validated diagnostic using the server's registered request and stage."""
+    _require(valid_stage_reading(reading, point), "The provider did not confirm a continuous diagnostic execution.")
+    receipt = reading["receipt"]
+    _require(receipt["scope"] == scope and receipt["request_sha256"] == request_sha256
+             and receipt["policy_version"] == policy_version, "The diagnostic receipt does not match the approved scope, request and version.")
+    for stage, before, after in reading["executed_transitions"]:
+        if stage == settings["stage"]:
+            return {"before": before, "after": after, "changed": before ^ after}[settings["projection"]]
+    raise ToolProtocolError("The approved stage did not execute in the diagnostic.")
+
+
 def collect_versioned_measurement(ticket, *, read):
     """Collect one approved instrument without combining different policy versions.
 
-    `read(instrument, point)` reads the value and policy version atomically from
-    the provider. A conflict returns no values, including earlier successful reads.
+    `read(instrument, point)` returns a versioned value or a receipt-bound stage
+    reading. A conflict discards all earlier reads.
     """
     if not _shape(ticket, {"revision", "plan", "policy_version"}) or not valid_version(ticket["policy_version"]):
         raise ValueError("Expected an instrument ticket bound to a tool policy version.")
     plan = ticket["plan"]
-    if (not isinstance(plan, dict) or plan.get("sample_format") != "versioned"
+    if (not isinstance(plan, dict) or plan.get("sample_format") not in ("versioned", STAGE_MEASUREMENT)
             or type(plan.get("point_count")) is not int or not 1 <= plan["point_count"] <= 128
             or not isinstance(plan.get("instrument"), str) or not valid_attempt(plan.get("plan_sha256"))):
         raise ValueError("Expected an approved versioned measurement plan.")
     version = ticket["policy_version"]
+    stage_readings = plan["sample_format"] == STAGE_MEASUREMENT
+    validate = valid_stage_reading if stage_readings else valid_measurement_reading
     readings = []
     for point in range(plan["point_count"]):
         reading = read(plan["instrument"], point)
@@ -82,12 +122,14 @@ def collect_versioned_measurement(ticket, *, read):
                      and valid_version(reading["policy_version"]) and reading["policy_version"] != version,
                      "The provider did not confirm the point and changed policy for this reading.")
             return {"status": "policy_changed", "policy_version": reading["policy_version"]}
-        _require(valid_measurement_reading(reading, point), "The provider did not confirm the point and policy for this reading.")
-        if reading["policy_version"] != version:
-            return {"status": "policy_changed", "policy_version": reading["policy_version"]}
-        readings.append(reading.copy())
+        _require(validate(reading, point), "The provider did not confirm the point and policy for this reading.")
+        observed = reading["receipt"]["policy_version"] if stage_readings else reading["policy_version"]
+        if observed != version:
+            return {"status": "policy_changed", "policy_version": observed}
+        readings.append(deepcopy(reading) if stage_readings else reading.copy())
+    field = "stage_readings" if stage_readings else "readings"
     return {"status": "completed", "policy_version": version, "instrument": plan["instrument"],
-            "plan_sha256": plan["plan_sha256"], "readings": readings}
+            "plan_sha256": plan["plan_sha256"], field: readings}
 
 
 def _execution_evidence(result, version, attempt, binding):
@@ -139,6 +181,19 @@ def recover_executed_stage(attempt, policy_version, point, instrument, *, lookup
     _require(isinstance(steps, list) and all(valid_version(step) for step in steps) and len(set(steps)) == len(steps),
              "The provider did not confirm a distinct list of executed stages.")
     return {"point": point, "policy_version": policy_version, "value": int(instrument in steps)}
+
+
+def recover_stage_transitions(attempt, policy_version, point, *, lookup, query, evidence_scope):
+    """Recover an approved diagnostic's complete transition chain without re-execution."""
+    if not valid_attempt(attempt) or not valid_version(policy_version) or type(point) is not int or not 0 <= point < 128:
+        raise ValueError("Expected an approved point, attempt and policy version.")
+    binding = execution_receipt_binding(query, evidence_scope)
+    packet = lookup(attempt)
+    _require(_shape(packet, {"receipt", "executed_steps", "executed_transitions"}), "The provider did not return completed stage evidence.")
+    reading = {"point": point, **packet}
+    _require(valid_stage_reading(reading, point), "The provider did not confirm a continuous diagnostic execution.")
+    _execution_evidence(reading["receipt"], policy_version, attempt, binding)
+    return deepcopy(reading)
 
 
 def execute_versioned(query, attempt, *, snapshot, forecast, execute, evidence_scope=None):

@@ -415,3 +415,9 @@ export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluatio
 python research/evaluations/rtm_stage_value_transfer.py --release-commit "$(git rev-parse HEAD)"
 python research/evaluations/rtm_stage_value_transfer.py --audit research/results/rtm-autoresearch-499-gb10.json
 ```
+
+## R500 단계 직전·직후 상태를 제품 원장에 연결
+
+버전이 고정된 스코프에서 운영자가 승인한 지점별 진단 요청과 단계 판독 방식을 등록한다. 실행기가 정상 진단의 완료 영수증과 실제 단계별 직전·직후 상태를 제출하면, 제품 원장이 각 항목의 요청·범위·버전·실행 ID 및 단계 순서를 확인한다. 같은 숫자만 따로 제출하거나 다른 지점의 영수증을 바꿔 넣으면 원장이 수락하지 않아야 한다. 승인된 단계가 없으면 그 지점의 계측을 거절한다. 원장은 단계 원문을 남기고, 등록된 판독 방식으로 기존 관계 기억에 이진 값을 반영한다.
+
+OpenAPI와 MCP 공급자가 같은 단계 이름들을 유지하고 내부 상태 변화만 다르게 하는 승인된 진단을 실행한다. 한 예측에 사용한 단계 기록에서 ID만 읽는 빈도 비교군을 계산한다. 제품의 학습형 판독을 실제 개입 뒤 구성하고 각 전송과 새 정책 버전에서 미사용 사례 12건 이상을 판독한다. 기록 없이 제출한 값, 다른 진단 요청, 잘못된 단계 목록과 혼합 버전을 거부해야 한다. 정책 전환에서 값 없는 충돌과 이전 계획·실행 근거를 차단하고, 다른 범위의 예측을 유지한다. 정정과 독립 재실행으로 예측을 되살리고, 공급자와 RTM을 다시 시작한 뒤 기록을 재생해 원장을 감사한다. 이 시험은 승인된 진단을 현재 모델에 연결하는 단계이며, 도구 전반의 어댑터 우위는 별도의 비교 과제다.
