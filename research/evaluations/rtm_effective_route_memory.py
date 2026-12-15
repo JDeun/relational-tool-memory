@@ -107,7 +107,8 @@ def resolve_route(policy, profile, *, published=False, preview=None):
         return row[0]
 
 
-def provider(role, *, case_world=world, namespace=NAMESPACE, stable_input=False, **request):
+def provider(role, *, case_world=world, namespace=NAMESPACE, stable_input=False, policy_version=None, evidence_scope=None,
+             parser_executor=experience.execute_parser, **request):
     policy = case_world(request["episode"])
     point, phase = request["profile"], request["phase"]
     previous, steps = 0, []
@@ -122,19 +123,20 @@ def provider(role, *, case_world=world, namespace=NAMESPACE, stable_input=False,
         if phase in ("initial", "inspection", "outcome", "preview"):
             strict = bool(policy.parsers[resolved] & (1 << point))
             identifier = request["episode"] * 256 + (point if stable_input else request["sequence"])
-            outcome = experience.execute_parser(policy.tool, strict, True, identifier)
+            outcome = parser_executor(policy.tool, strict, True, identifier)
             steps.append(["parser", resolved, outcome])
     digest, plan, version, scope = signed.context(role, request, namespace)
     packet = {"point": point, "executed_steps": [step[0] for step in steps], "executed_transitions": steps,
-              "receipt": {"attempt": plan, "scope": scope, "request_sha256": digest, "policy_version": version,
+              "receipt": {"attempt": plan, "scope": evidence_scope or scope, "request_sha256": digest,
+                          "policy_version": policy_version or version,
                           "outcome": 0, "status": "completed"}}
     packet["signature"] = signed.signer(role, namespace).sign(stage_signature_payload(packet, plan)).hex()
     return packet
 
 
-def observe(role, request, packet, *, namespace=NAMESPACE):
+def observe(role, request, packet, *, namespace=NAMESPACE, policy_version=None, evidence_scope=None):
     digest, plan, version, scope = signed.context(role, request, namespace)
-    stage_receipt(packet, request["profile"], version, scope=scope, request_sha256=digest)
+    stage_receipt(packet, request["profile"], policy_version or version, scope=evidence_scope or scope, request_sha256=digest)
     if packet["receipt"]["attempt"] != plan:
         raise ToolProtocolError("The route receipt belongs to a different diagnostic.")
     verify_stage_signatures((packet,), plan, signed.signer(role, namespace).public_key().public_bytes_raw().hex())
