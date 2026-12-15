@@ -154,6 +154,8 @@ GB10에서 OpenAPI·SQLite와 MCP·JSON Schema의 네 제약을 검증했습니�
 
 계획의 `sample_format`은 `adaptive-executed-stage`입니다. 실행기는 `collect_adaptive_measurement(ticket, scope=…, read=…)`를 호출합니다. `read(action, point, signature_binding)`에 첫 요청은 `witness`, 두 번째는 `common` 또는 `lane-0`부터 `lane-3`까지로 전달됩니다. 실행기는 요청마다 별도 시도를 등록하고 계획의 공급자 정책 버전으로 읽기 전용 진단을 합니다. 공급자는 지정된 식별자에 서명한 단계 영수증을 반환합니다. 실행기는 첫 영수증의 서명을 확인한 뒤 두 번째 요청에 첫 증거를 묶은 식별자를 사용합니다. 공급자가 정책 전환을 감지하면 모인 읽기를 폐기합니다. 완료 시 `measure`에 `adaptive_readings`를 제출하면 원장은 두 서명과 분기를 재검증해 계측 묶음을 한 리비전에 반영합니다. 프로세스가 교체되거나 리비전이 바뀌면 새 계획을 발급받습니다. [수집 함수](../rtm_service/adaptive_measurement.py) · [제품 평가 기준](../research-history/diagnostic-route-revalidation-autoresearch.md#r533-서명된-두-호출의-조건부-계측)
 
+같은 정책 버전 안에서 공급자가 검증 인스턴스를 여러 개 운용하면 `adaptive_route.require_same_policy_instance`를 `true`로 설정할 수 있습니다. 공급자는 두 읽기 객체에 실제 실행 상태를 식별하는 `policy_instance_sha256`을 소문자 16진수 64자로 넣고 `stage_signature_payload`로 그 값까지 서명합니다. 실행기는 첫 읽기의 인스턴스를 확인한 뒤 후속 검사를 실행합니다. 둘째 읽기의 인스턴스가 다르거나 누락되면 실행기와 원장이 그 쌍을 거부합니다. 한 쌍 안의 두 읽기가 같은 실행 상태를 가리켜야 하며 각 승인 지점은 별도의 인스턴스를 사용할 수 있습니다. [제품 근거 검증 R609](../research-history/active-approval-structure-autoresearch.md#r609-제품-원장에서-같은-정책-인스턴스의-검사-쌍-확인)
+
 두 읽기 묶음이 포함된 `measure` 요청에도 서비스의 HTTP 본문 한도 512KiB가 적용됩니다.
 
 공급자가 이전 진단을 알리는 동시에 현재 정책의 공용 계측을 첫 호출에서 실제 실행할 수 있으면 `adaptive_route.stale_fallback`을 선언할 수 있습니다. `common`은 첫 영수증의 현재 계측에 해당하는 단계 투영이고, `channel`은 그 값으로 채울 등록 채널명입니다. `lane`은 두 번째 호출에 사용할 승인된 0–3번 경로입니다. 첫 영수증이 이전 진단을 표시하면, 수집기는 현재 계측의 서명과 단계 값을 검증한 뒤 지정한 경로로 진행합니다. 원장은 `channel`만 첫 영수증으로 채우고 다른 채널은 두 번째 영수증에서 읽습니다. 현재 진단을 받으면 기존 분기와 두 번째 영수증의 투영 규칙을 적용합니다. [검증 계획](../research-history/diagnostic-route-revalidation-autoresearch.md#r538-이전-진단-표시에서-현재-계측을-두-번-사용하는-방식)

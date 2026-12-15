@@ -9,7 +9,10 @@ from secrets import token_bytes
 from threading import RLock
 
 from rtm_service.adaptive_measurement import (
-    ADAPTIVE_STAGE_MEASUREMENT, accept_challenge, resolve_challenge, valid_adaptive_reading,
+    ADAPTIVE_STAGE_MEASUREMENT,
+    accept_challenge,
+    resolve_challenge,
+    valid_adaptive_reading,
 )
 from rtm_service.ledger import ServiceError, canonical
 from rtm_service.memory import identifier, require, shape, text
@@ -308,7 +311,8 @@ class SchemaJournal:
         for point, pair in enumerate(pairs):
             first, second = pair["witness"], pair["challenge"]
             _, identity, digest, first_value = resolve_challenge(spec, plan, first, point, requested, name, key)
-            receipt = accept_challenge(second, point, requested, name, key, identity, digest)
+            instance = first["policy_instance_sha256"] if spec.get("require_same_policy_instance") else None
+            receipt = accept_challenge(second, point, requested, name, key, identity, digest, policy_instance=instance)
             pair_attempts = {first["receipt"]["attempt"], receipt["attempt"]}
             if len(pair_attempts) != 2 or attempts & pair_attempts:
                 raise ToolProtocolError("A signed attempt must identify just one planned read.")

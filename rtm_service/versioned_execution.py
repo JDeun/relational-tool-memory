@@ -14,6 +14,7 @@ _SIGNATURE = re.compile(r"[0-9a-f]{128}")
 _REQUEST_FIELDS = {"payload", "context", "schema_sha256"}
 _RECEIPT_FIELDS = {"attempt", "policy_version", "status", "outcome", "scope", "request_sha256"}
 _STAGE_FIELDS = {"receipt", "executed_steps", "executed_transitions"}
+_POLICY_INSTANCE = "policy_instance_sha256"
 STAGE_MEASUREMENT = "executed-stage"
 
 
@@ -74,9 +75,14 @@ def valid_stage_projection(settings):
             and settings["projection"] in ("before", "after", "changed"))
 
 
+def _stage_envelope(reading, fields):
+    signed = fields | {"signature"}
+    return (_shape(reading, fields) or _shape(reading, signed)
+            or (_shape(reading, signed | {_POLICY_INSTANCE}) and valid_attempt(reading[_POLICY_INSTANCE])))
+
+
 def valid_stage_reading(reading, point):
-    fields = {"point", *_STAGE_FIELDS}
-    if (not (_shape(reading, fields) or _shape(reading, fields | {"signature"}))
+    if (not _stage_envelope(reading, {"point", *_STAGE_FIELDS})
             or type(reading["point"]) is not int or reading["point"] != point
             or not valid_execution_receipt(reading["receipt"]) or reading["receipt"]["outcome"] != 0):
         return False
@@ -100,8 +106,12 @@ def valid_stage_reading(reading, point):
 
 def stage_signature_payload(packet, plan_sha256):
     """Return the bytes a provider signs for one planned diagnostic."""
-    return canonical_decimal_json(["rtm/provider-stage-diagnostic/1", plan_sha256, packet["receipt"],
-                                   packet["executed_steps"], packet["executed_transitions"]]).encode("ascii")
+    payload = ["rtm/provider-stage-diagnostic/1", plan_sha256, packet["receipt"],
+               packet["executed_steps"], packet["executed_transitions"]]
+    if _POLICY_INSTANCE in packet:
+        payload[0] = "rtm/provider-stage-diagnostic/2"
+        payload.append(packet[_POLICY_INSTANCE])
+    return canonical_decimal_json(payload).encode("ascii")
 
 
 def verify_stage_signatures(readings, plan_sha256, public_key):
@@ -233,7 +243,7 @@ def recover_stage_transitions(attempt, policy_version, point, *, lookup, query, 
         raise ValueError("Expected an approved point, attempt and policy version.")
     binding = execution_receipt_binding(query, evidence_scope)
     packet = lookup(attempt)
-    _require(_shape(packet, _STAGE_FIELDS) or _shape(packet, _STAGE_FIELDS | {"signature"}),
+    _require(_stage_envelope(packet, _STAGE_FIELDS),
              "The provider did not return completed stage evidence.")
     reading = {"point": point, **packet}
     _require(valid_stage_reading(reading, point), "The provider did not confirm a continuous diagnostic execution.")

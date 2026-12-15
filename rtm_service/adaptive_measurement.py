@@ -5,8 +5,13 @@ from hashlib import sha256
 
 from .decimal_json import canonical_decimal_json
 from .versioned_execution import (
-    ToolProtocolError, stage_measurement_value, stage_receipt, valid_attempt, valid_stage_reading,
-    valid_version, verify_stage_signatures,
+    ToolProtocolError,
+    stage_measurement_value,
+    stage_receipt,
+    valid_attempt,
+    valid_stage_reading,
+    valid_version,
+    verify_stage_signatures,
 )
 
 ADAPTIVE_STAGE_MEASUREMENT = "adaptive-executed-stage"
@@ -45,6 +50,8 @@ def resolve_challenge(spec, plan_sha256, witness, point, version, scope, public_
     binding = {"scope": scope, "request_sha256": spec["witness_requests"][point]}
     stage_receipt(witness, point, version, **binding)
     verify_stage_signatures([witness], plan_sha256, public_key)
+    if spec.get("require_same_policy_instance") and "policy_instance_sha256" not in witness:
+        raise ToolProtocolError("The witness requires a signed policy instance.")
     if "selective" in spec:
         branch, first_value = selective_branch(spec, witness)
     else:
@@ -64,9 +71,11 @@ def resolve_challenge(spec, plan_sha256, witness, point, version, scope, public_
     return ROUTE_CHALLENGES[branch], identity, digest, first_value
 
 
-def accept_challenge(reading, point, version, scope, public_key, identity, digest):
+def accept_challenge(reading, point, version, scope, public_key, identity, digest, *, policy_instance=None):
     receipt = stage_receipt(reading, point, version, scope=scope, request_sha256=identity)
     verify_stage_signatures([reading], digest, public_key)
+    if policy_instance is not None and reading.get("policy_instance_sha256") != policy_instance:
+        raise ToolProtocolError("The signed challenge must use the policy instance confirmed by the witness.")
     return receipt
 
 
@@ -102,7 +111,8 @@ def collect_adaptive_measurement(ticket, *, scope, read):
         challenge = read(action, point, digest)
         if changed := _conflict(challenge, point, version):
             return changed
-        receipt = accept_challenge(challenge, point, version, scope, key, identity, digest)
+        instance = witness["policy_instance_sha256"] if spec.get("require_same_policy_instance") else None
+        receipt = accept_challenge(challenge, point, version, scope, key, identity, digest, policy_instance=instance)
         pair_attempts = {witness["receipt"]["attempt"], receipt["attempt"]}
         if len(pair_attempts) != 2 or attempts & pair_attempts:
             raise ToolProtocolError("A signed attempt must identify just one planned read.")
