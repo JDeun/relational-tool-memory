@@ -1,0 +1,2343 @@
+{
+  "cohorts": {
+    "all": {
+      "excessBrier": {
+        "events": 0.05761965468036506,
+        "pairs": 0.038279651184925934,
+        "steps": 0.0008886765893978356
+      },
+      "expectedStageGain": 0.021445688259132623,
+      "sameEvidenceBayesBrier": 0.18911077680731933,
+      "worlds": 192
+    },
+    "attached": {
+      "excessBrier": {
+        "events": 0.10740751163718536,
+        "pairs": 0.071356242985493,
+        "steps": 0.0016565621860619847
+      },
+      "expectedStageGain": 0.03997642859954819,
+      "sameEvidenceBayesBrier": 0.1364977587087894,
+      "worlds": 103
+    },
+    "detached": {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "sameEvidenceBayesBrier": 0.25,
+      "worlds": 89
+    }
+  },
+  "rows": [
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90000
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90001
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90002
+    },
+    {
+      "excessBrier": {
+        "events": 0.13477899442099156,
+        "pairs": 0.06389859809368037,
+        "steps": 0.0020220118376259497
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90003
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90004
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90005
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90006
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90007
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90008
+    },
+    {
+      "excessBrier": {
+        "events": 0.10204967216890445,
+        "pairs": 0.02732579623813461,
+        "steps": 0.0001699534289769067
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.23183564453125,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90009
+    },
+    {
+      "excessBrier": {
+        "events": 0.126454433450354,
+        "pairs": 0.23105911011096006,
+        "steps": 0.0009065953529752591
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.22194849432291666,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90010
+    },
+    {
+      "excessBrier": {
+        "events": 0.05790676622895117,
+        "pairs": 0.03687077935387491,
+        "steps": 0.001952118159779437
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90011
+    },
+    {
+      "excessBrier": {
+        "events": 0.11158499036767865,
+        "pairs": 0.004789372025358949,
+        "steps": 1.993953766148849e-06
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90012
+    },
+    {
+      "excessBrier": {
+        "events": 0.05326687927701778,
+        "pairs": 0.03943158256702093,
+        "steps": 8.635170212312508e-05
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.23183564453125,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90013
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90014
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90015
+    },
+    {
+      "excessBrier": {
+        "events": 0.04193928572808912,
+        "pairs": 0.04576426282746048,
+        "steps": 0.0008707661267771063
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90016
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90017
+    },
+    {
+      "excessBrier": {
+        "events": 0.12263560838462878,
+        "pairs": 0.06363901672726976,
+        "steps": 0.001934184910809192
+      },
+      "expectedStageGain": 0.021352613147449205,
+      "routeOnlyConditionalBrier": 0.21394427981411587,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90018
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90019
+    },
+    {
+      "excessBrier": {
+        "events": 0.10123809652874247,
+        "pairs": 0.10834305989378464,
+        "steps": 0.00216568531168469
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90020
+    },
+    {
+      "excessBrier": {
+        "events": 0.12857527483295764,
+        "pairs": 0.012240917605214424,
+        "steps": 0.0023732503915115653
+      },
+      "expectedStageGain": 0.05930104063688908,
+      "routeOnlyConditionalBrier": 0.19448437397022242,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.12977667424866568,
+      "world": 90021
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90022
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90023
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90024
+    },
+    {
+      "excessBrier": {
+        "events": 0.05376581262977303,
+        "pairs": 0.023709874651417166,
+        "steps": 0.0005833320477988524
+      },
+      "expectedStageGain": 0.07848795572916667,
+      "routeOnlyConditionalBrier": 0.2136712890625,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13049105784971032,
+      "world": 90025
+    },
+    {
+      "excessBrier": {
+        "events": 0.12115812458635418,
+        "pairs": 0.03883538975497664,
+        "steps": 0.0035013281927788647
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.23183564453125,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90026
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90027
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90028
+    },
+    {
+      "excessBrier": {
+        "events": 0.13326981641181548,
+        "pairs": 0.049266681210026975,
+        "steps": 0.000317060220353783
+      },
+      "expectedStageGain": 0.03794842748943988,
+      "routeOnlyConditionalBrier": 0.23054009415610655,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90029
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90030
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90031
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90032
+    },
+    {
+      "excessBrier": {
+        "events": 0.06375112213697046,
+        "pairs": 0.011592058357457927,
+        "steps": 0.00026344296252683565
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.23183564453125,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90033
+    },
+    {
+      "excessBrier": {
+        "events": 0.10453433148046387,
+        "pairs": 0.013600511547437232,
+        "steps": 0.00029333470144354183
+      },
+      "expectedStageGain": 0.021352613147449205,
+      "routeOnlyConditionalBrier": 0.21394427981411587,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90034
+    },
+    {
+      "excessBrier": {
+        "events": 0.046164212969797606,
+        "pairs": 0.03931472245938384,
+        "steps": 0.0002838623885763813
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90035
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90036
+    },
+    {
+      "excessBrier": {
+        "events": 0.13491403734702706,
+        "pairs": 0.0616448849549407,
+        "steps": 0.0012690912002224345
+      },
+      "expectedStageGain": 0.05930104063688908,
+      "routeOnlyConditionalBrier": 0.19448437397022242,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10793830221925,
+      "world": 90037
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90038
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90039
+    },
+    {
+      "excessBrier": {
+        "events": 0.015647729502395062,
+        "pairs": 0.01753531055805899,
+        "steps": 0.0009661155442695371
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90040
+    },
+    {
+      "excessBrier": {
+        "events": 0.05765970910571889,
+        "pairs": 0.033430921389408466,
+        "steps": 0.0008926912667903181
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.23183564453125,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13049105784971032,
+      "world": 90041
+    },
+    {
+      "excessBrier": {
+        "events": 0.11960754679612623,
+        "pairs": 0.1961997181555216,
+        "steps": 0.00041711954675796467
+      },
+      "expectedStageGain": 0.03794842748943988,
+      "routeOnlyConditionalBrier": 0.23054009415610655,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90042
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90043
+    },
+    {
+      "excessBrier": {
+        "events": 0.05016979615936235,
+        "pairs": 0.01919222455645467,
+        "steps": 0.0006553655712627981
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90044
+    },
+    {
+      "excessBrier": {
+        "events": 0.11507730460471391,
+        "pairs": 0.21241944119842907,
+        "steps": 0.0005738585351451355
+      },
+      "expectedStageGain": 0.021352613147449205,
+      "routeOnlyConditionalBrier": 0.21394427981411587,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90045
+    },
+    {
+      "excessBrier": {
+        "events": 0.13185393677398483,
+        "pairs": 0.01247697929357432,
+        "steps": 0.0011298781359136713
+      },
+      "expectedStageGain": 0.021352613147449205,
+      "routeOnlyConditionalBrier": 0.21394427981411587,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90046
+    },
+    {
+      "excessBrier": {
+        "events": 0.06600753013069932,
+        "pairs": 0.00809393337732366,
+        "steps": 0.0016143641282659554
+      },
+      "expectedStageGain": 0.06698667218588555,
+      "routeOnlyConditionalBrier": 0.23087417218588555,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90047
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90048
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90049
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90050
+    },
+    {
+      "excessBrier": {
+        "events": 0.06765446600776061,
+        "pairs": 0.04584132269849,
+        "steps": 0.003073716617746159
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90051
+    },
+    {
+      "excessBrier": {
+        "events": 0.07978374791302612,
+        "pairs": 0.04699649263710222,
+        "steps": 0.00031833115051569326
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90052
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90053
+    },
+    {
+      "excessBrier": {
+        "events": 0.11924283459656176,
+        "pairs": 0.0570438946997444,
+        "steps": 0.0015049816559412807
+      },
+      "expectedStageGain": 0.05528281997101979,
+      "routeOnlyConditionalBrier": 0.24787448663768646,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90054
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90055
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90056
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90057
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90058
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90059
+    },
+    {
+      "excessBrier": {
+        "events": 0.09154848751731536,
+        "pairs": 0.01800705630884929,
+        "steps": 1.2780539471266172e-06
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90060
+    },
+    {
+      "excessBrier": {
+        "events": 0.13663058817125232,
+        "pairs": 0.11567238285185269,
+        "steps": 0.003986242209851171
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.22194849432291666,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90061
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90062
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90063
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90064
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90065
+    },
+    {
+      "excessBrier": {
+        "events": 0.0734218554170431,
+        "pairs": 0.10761962803882262,
+        "steps": 0.0019998307739488652
+      },
+      "expectedStageGain": 0.021352613147449205,
+      "routeOnlyConditionalBrier": 0.21394427981411587,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90066
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90067
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90068
+    },
+    {
+      "excessBrier": {
+        "events": 0.09963326073491272,
+        "pairs": 0.0532405220971533,
+        "steps": 0.0037242270455413676
+      },
+      "expectedStageGain": 0.05930104063688908,
+      "routeOnlyConditionalBrier": 0.19448437397022242,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10793830221925,
+      "world": 90069
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90070
+    },
+    {
+      "excessBrier": {
+        "events": 0.10396192534718396,
+        "pairs": 0.03425260637700604,
+        "steps": 0.0005144985399187694
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90071
+    },
+    {
+      "excessBrier": {
+        "events": 0.24200025730753924,
+        "pairs": 0.3366078315086453,
+        "steps": 0.0002870621664396947
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90072
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90073
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90074
+    },
+    {
+      "excessBrier": {
+        "events": 0.10270501899744494,
+        "pairs": 0.062064421816419864,
+        "steps": 8.37829498923265e-05
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90075
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90076
+    },
+    {
+      "excessBrier": {
+        "events": 0.16534455301380355,
+        "pairs": 0.03247862940535301,
+        "steps": 0.0005775737289551279
+      },
+      "expectedStageGain": 0.041234915341702996,
+      "routeOnlyConditionalBrier": 0.23382658200836967,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90077
+    },
+    {
+      "excessBrier": {
+        "events": 0.11815989436288592,
+        "pairs": 0.050559347032198707,
+        "steps": 0.0006231674213952937
+      },
+      "expectedStageGain": 0.05930104063688908,
+      "routeOnlyConditionalBrier": 0.19448437397022242,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90078
+    },
+    {
+      "excessBrier": {
+        "events": 0.12179825944820277,
+        "pairs": 0.17996489012094957,
+        "steps": 0.0008512963117283974
+      },
+      "expectedStageGain": 0.0555594647315586,
+      "routeOnlyConditionalBrier": 0.2194469647315586,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90079
+    },
+    {
+      "excessBrier": {
+        "events": 0.07655435657413596,
+        "pairs": 0.0009706861898528828,
+        "steps": 0.0003267625826762021
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90080
+    },
+    {
+      "excessBrier": {
+        "events": 0.12914781412261128,
+        "pairs": 0.04112152261511713,
+        "steps": 0.0005870259142906135
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.23183564453125,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90081
+    },
+    {
+      "excessBrier": {
+        "events": 0.12008695404561516,
+        "pairs": 0.03803633495316406,
+        "steps": 0.0008329869359740165
+      },
+      "expectedStageGain": 0.041234915341702996,
+      "routeOnlyConditionalBrier": 0.23382658200836967,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90082
+    },
+    {
+      "excessBrier": {
+        "events": 0.16116895250171923,
+        "pairs": 0.17274248703914583,
+        "steps": 0.0020409531549115643
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90083
+    },
+    {
+      "excessBrier": {
+        "events": 0.10914272849284846,
+        "pairs": 0.054732714416164334,
+        "steps": 0.0008167874341590137
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90084
+    },
+    {
+      "excessBrier": {
+        "events": 0.11087780927355416,
+        "pairs": 0.16267842785554398,
+        "steps": 0.0012100716757663457
+      },
+      "expectedStageGain": 0.021352613147449205,
+      "routeOnlyConditionalBrier": 0.21394427981411587,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90085
+    },
+    {
+      "excessBrier": {
+        "events": 0.14316278357323994,
+        "pairs": 0.021100435573982078,
+        "steps": 0.0018101231288402007
+      },
+      "expectedStageGain": 0.05930104063688908,
+      "routeOnlyConditionalBrier": 0.19448437397022242,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.12977667424866568,
+      "world": 90086
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90087
+    },
+    {
+      "excessBrier": {
+        "events": 0.10305656255223641,
+        "pairs": 0.2016285065846728,
+        "steps": 0.001053639712123928
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90088
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90089
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90090
+    },
+    {
+      "excessBrier": {
+        "events": 0.13684591345389088,
+        "pairs": 0.10048370742426055,
+        "steps": 3.2477774798501786e-05
+      },
+      "expectedStageGain": 0.06698667218588555,
+      "routeOnlyConditionalBrier": 0.23087417218588555,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90091
+    },
+    {
+      "excessBrier": {
+        "events": 0.0937399631131251,
+        "pairs": 0.07455337214523451,
+        "steps": 0.0038096741658642853
+      },
+      "expectedStageGain": 0.06698667218588555,
+      "routeOnlyConditionalBrier": 0.23087417218588555,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90092
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90093
+    },
+    {
+      "excessBrier": {
+        "events": 0.12234258151018991,
+        "pairs": 0.043704005649752097,
+        "steps": 0.0009500530323279258
+      },
+      "expectedStageGain": 0.03794842748943988,
+      "routeOnlyConditionalBrier": 0.23054009415610655,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90094
+    },
+    {
+      "excessBrier": {
+        "events": 0.10236029337803249,
+        "pairs": 0.05536643182333591,
+        "steps": 3.185104864346001e-05
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90095
+    },
+    {
+      "excessBrier": {
+        "events": 0.045121888922410175,
+        "pairs": 0.008151425606221166,
+        "steps": 5.417060309413402e-05
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90096
+    },
+    {
+      "excessBrier": {
+        "events": 0.05308866941679221,
+        "pairs": 0.014886766869633413,
+        "steps": 0.00046774637494990815
+      },
+      "expectedStageGain": 0.05528281997101979,
+      "routeOnlyConditionalBrier": 0.24787448663768646,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90097
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90098
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90099
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90100
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90101
+    },
+    {
+      "excessBrier": {
+        "events": 0.20335716983848368,
+        "pairs": 0.05276174908211541,
+        "steps": 0.0012906187076546427
+      },
+      "expectedStageGain": 0.05528281997101979,
+      "routeOnlyConditionalBrier": 0.24787448663768646,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90102
+    },
+    {
+      "excessBrier": {
+        "events": 0.13043916293448474,
+        "pairs": 0.014965713217108344,
+        "steps": 0.0034638833262299346
+      },
+      "expectedStageGain": 0.0555594647315586,
+      "routeOnlyConditionalBrier": 0.2194469647315586,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90103
+    },
+    {
+      "excessBrier": {
+        "events": 0.04268751936441258,
+        "pairs": 0.008265207673637254,
+        "steps": 0.002078056262770205
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90104
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90105
+    },
+    {
+      "excessBrier": {
+        "events": 0.10845633806737645,
+        "pairs": 0.019965926775738725,
+        "steps": 0.00041804504296049283
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.22194849432291666,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90106
+    },
+    {
+      "excessBrier": {
+        "events": 0.14785030923888404,
+        "pairs": 0.13220194593134843,
+        "steps": 0.002040953154911565
+      },
+      "expectedStageGain": 0.0555594647315586,
+      "routeOnlyConditionalBrier": 0.2194469647315586,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90107
+    },
+    {
+      "excessBrier": {
+        "events": 0.07847572694654043,
+        "pairs": 0.2579980810323561,
+        "steps": 0.0011615113476477245
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90108
+    },
+    {
+      "excessBrier": {
+        "events": 0.11870917811961468,
+        "pairs": 0.03489240266172276,
+        "steps": 0.0013917999768868464
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.22194849432291666,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90109
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90110
+    },
+    {
+      "excessBrier": {
+        "events": 0.14570265253405018,
+        "pairs": 0.12677029344330792,
+        "steps": 0.0004540893567531175
+      },
+      "expectedStageGain": 0.0555594647315586,
+      "routeOnlyConditionalBrier": 0.2194469647315586,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90111
+    },
+    {
+      "excessBrier": {
+        "events": 0.16194767244202515,
+        "pairs": 0.057682100136007636,
+        "steps": 0.00039905024399102646
+      },
+      "expectedStageGain": 0.0555594647315586,
+      "routeOnlyConditionalBrier": 0.2194469647315586,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90112
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90113
+    },
+    {
+      "excessBrier": {
+        "events": 0.11487539439347953,
+        "pairs": 0.023918455713430965,
+        "steps": 0.0009443888831853339
+      },
+      "expectedStageGain": 0.041234915341702996,
+      "routeOnlyConditionalBrier": 0.23382658200836967,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90114
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90115
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90116
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90117
+    },
+    {
+      "excessBrier": {
+        "events": 0.13783492976106923,
+        "pairs": 0.02535500385353628,
+        "steps": 0.018801825134194382
+      },
+      "expectedStageGain": 0.05930104063688908,
+      "routeOnlyConditionalBrier": 0.19448437397022242,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90118
+    },
+    {
+      "excessBrier": {
+        "events": 0.06592598768989674,
+        "pairs": 0.02390430100175521,
+        "steps": 0.014695024802055402
+      },
+      "expectedStageGain": 0.0555594647315586,
+      "routeOnlyConditionalBrier": 0.2194469647315586,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90119
+    },
+    {
+      "excessBrier": {
+        "events": 0.04917863994911959,
+        "pairs": 0.012077948677253062,
+        "steps": 0.0001660112200790097
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90120
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90121
+    },
+    {
+      "excessBrier": {
+        "events": 0.1236092522998608,
+        "pairs": 0.017895526309547147,
+        "steps": 0.0010716371607470937
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.23183564453125,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13049105784971032,
+      "world": 90122
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90123
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90124
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90125
+    },
+    {
+      "excessBrier": {
+        "events": 0.1759569091934406,
+        "pairs": 0.05648698109605822,
+        "steps": 0.014501938735497818
+      },
+      "expectedStageGain": 0.09651773531272279,
+      "routeOnlyConditionalBrier": 0.2317010686460561,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10793830221925,
+      "world": 90126
+    },
+    {
+      "excessBrier": {
+        "events": 0.14827838753485495,
+        "pairs": 0.049370140308505533,
+        "steps": 0.00012863148484150408
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90127
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90128
+    },
+    {
+      "excessBrier": {
+        "events": 0.13407499210899862,
+        "pairs": 0.17297075515075913,
+        "steps": 0.0004919661353455648
+      },
+      "expectedStageGain": 0.041234915341702996,
+      "routeOnlyConditionalBrier": 0.23382658200836967,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90129
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90130
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90131
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90132
+    },
+    {
+      "excessBrier": {
+        "events": 0.12056658688690967,
+        "pairs": 0.24674056662176724,
+        "steps": 0.0006576140749886694
+      },
+      "expectedStageGain": 0.021352613147449205,
+      "routeOnlyConditionalBrier": 0.21394427981411587,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90133
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90134
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90135
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90136
+    },
+    {
+      "excessBrier": {
+        "events": 0.1319422736969731,
+        "pairs": 0.16098053598414674,
+        "steps": 0.0013606168980838831
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.22194849432291666,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90137
+    },
+    {
+      "excessBrier": {
+        "events": 0.1064568489794684,
+        "pairs": 0.03409095815259096,
+        "steps": 0.001486704181012522
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.23183564453125,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13049105784971032,
+      "world": 90138
+    },
+    {
+      "excessBrier": {
+        "events": 0.10940226907442255,
+        "pairs": 0.06992978011371366,
+        "steps": 0.0009156400904093837
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90139
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90140
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90141
+    },
+    {
+      "excessBrier": {
+        "events": 0.06026083260677328,
+        "pairs": 0.017353593152869377,
+        "steps": 0.00043751548872910545
+      },
+      "expectedStageGain": 0.03794842748943988,
+      "routeOnlyConditionalBrier": 0.23054009415610655,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90142
+    },
+    {
+      "excessBrier": {
+        "events": 0.10510715816907586,
+        "pairs": 0.28484680490087594,
+        "steps": 0.0007803577707684114
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90143
+    },
+    {
+      "excessBrier": {
+        "events": 0.22806986151931818,
+        "pairs": 0.23357500445109394,
+        "steps": 6.319535734918223e-05
+      },
+      "expectedStageGain": 0.0555594647315586,
+      "routeOnlyConditionalBrier": 0.2194469647315586,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90144
+    },
+    {
+      "excessBrier": {
+        "events": 0.19024010125003302,
+        "pairs": 0.18818332046780933,
+        "steps": 0.0008412981966318587
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.22194849432291666,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90145
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90146
+    },
+    {
+      "excessBrier": {
+        "events": 0.11767710164725334,
+        "pairs": 0.008734401038870673,
+        "steps": 0.002649895575348702
+      },
+      "expectedStageGain": 0.0555594647315586,
+      "routeOnlyConditionalBrier": 0.2194469647315586,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90147
+    },
+    {
+      "excessBrier": {
+        "events": 0.05640709693657749,
+        "pairs": 0.1057320555784971,
+        "steps": 0.0010536397121239326
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90148
+    },
+    {
+      "excessBrier": {
+        "events": 0.1130481666355614,
+        "pairs": 0.04350705696966555,
+        "steps": 0.0009530966084358138
+      },
+      "expectedStageGain": 0.03794842748943988,
+      "routeOnlyConditionalBrier": 0.23054009415610655,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90149
+    },
+    {
+      "excessBrier": {
+        "events": 0.11889981040557963,
+        "pairs": 0.06061375268611118,
+        "steps": 0.0014690280996938875
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.23183564453125,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90150
+    },
+    {
+      "excessBrier": {
+        "events": 0.17689706282226733,
+        "pairs": 0.04982602469087563,
+        "steps": 0.0007766686962977048
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90151
+    },
+    {
+      "excessBrier": {
+        "events": 0.0997429751406835,
+        "pairs": 0.12294394194344474,
+        "steps": 0.005079935692424459
+      },
+      "expectedStageGain": 0.06698667218588555,
+      "routeOnlyConditionalBrier": 0.23087417218588555,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90152
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90153
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90154
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90155
+    },
+    {
+      "excessBrier": {
+        "events": 0.17629506530477562,
+        "pairs": 0.06142738479314996,
+        "steps": 0.00638196058282778
+      },
+      "expectedStageGain": 0.0555594647315586,
+      "routeOnlyConditionalBrier": 0.2194469647315586,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90156
+    },
+    {
+      "excessBrier": {
+        "events": 0.09461233987784957,
+        "pairs": 0.0694782765867495,
+        "steps": 0.0008181159880874557
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.22194849432291666,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90157
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90158
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90159
+    },
+    {
+      "excessBrier": {
+        "events": 0.1163458481094822,
+        "pairs": 0.0917084168210307,
+        "steps": 0.001647318243258975
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90160
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90161
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90162
+    },
+    {
+      "excessBrier": {
+        "events": 0.0764161056781836,
+        "pairs": 0.008691429825603812,
+        "steps": 0.0021518290827239744
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90163
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90164
+    },
+    {
+      "excessBrier": {
+        "events": 0.029507649202507917,
+        "pairs": 0.030180981930942367,
+        "steps": 0.0009039136686899669
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.23183564453125,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90165
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90166
+    },
+    {
+      "excessBrier": {
+        "events": 0.03831852161706915,
+        "pairs": 0.01550866310204995,
+        "steps": 0.0030634795903835056
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90167
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90168
+    },
+    {
+      "excessBrier": {
+        "events": 0.011052450887583061,
+        "pairs": 0.031590882989346,
+        "steps": 0.0016229200119031546
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.23183564453125,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90169
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90170
+    },
+    {
+      "excessBrier": {
+        "events": 0.08434597545990842,
+        "pairs": 0.09295636296981452,
+        "steps": 0.002870206726137107
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90171
+    },
+    {
+      "excessBrier": {
+        "events": 0.11654506240237728,
+        "pairs": 0.06909889640241751,
+        "steps": 1.1721658751891539e-05
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90172
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90173
+    },
+    {
+      "excessBrier": {
+        "events": 0.11785759290205061,
+        "pairs": 0.03748071502088493,
+        "steps": 0.0001438521400601565
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.23183564453125,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90174
+    },
+    {
+      "excessBrier": {
+        "events": 0.20946669321504602,
+        "pairs": 0.09957062713496909,
+        "steps": 0.0007042188067054536
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90175
+    },
+    {
+      "excessBrier": {
+        "events": 0.014115435013656906,
+        "pairs": 0.057550872077312167,
+        "steps": 0.003718686643292021
+      },
+      "expectedStageGain": 0.0555594647315586,
+      "routeOnlyConditionalBrier": 0.2194469647315586,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10456459875,
+      "world": 90176
+    },
+    {
+      "excessBrier": {
+        "events": 0.11425582009660235,
+        "pairs": 0.03140597965403661,
+        "steps": 0.00018765251582381905
+      },
+      "expectedStageGain": 0.039243977864583335,
+      "routeOnlyConditionalBrier": 0.23183564453125,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13049105784971032,
+      "world": 90177
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90178
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90179
+    },
+    {
+      "excessBrier": {
+        "events": 0.0585975376428349,
+        "pairs": 0.05407489417522901,
+        "steps": 0.001222408659846225
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90180
+    },
+    {
+      "excessBrier": {
+        "events": 0.1272676843743781,
+        "pairs": 0.10022351932064474,
+        "steps": 0.0015815540340270388
+      },
+      "expectedStageGain": 0.09651773531272279,
+      "routeOnlyConditionalBrier": 0.2317010686460561,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13491035649651165,
+      "world": 90181
+    },
+    {
+      "excessBrier": {
+        "events": 0.1822626920364535,
+        "pairs": 0.07947657286812232,
+        "steps": 0.0006453826303867036
+      },
+      "expectedStageGain": 0.05930104063688908,
+      "routeOnlyConditionalBrier": 0.19448437397022242,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10793830221925,
+      "world": 90182
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90183
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90184
+    },
+    {
+      "excessBrier": {
+        "events": 0.0901943899943953,
+        "pairs": 0.06053720123074429,
+        "steps": 0.0002143031654700502
+      },
+      "expectedStageGain": 0.09651773531272279,
+      "routeOnlyConditionalBrier": 0.2317010686460561,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.10793830221925,
+      "world": 90185
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90186
+    },
+    {
+      "excessBrier": {
+        "events": 0.1339318720077336,
+        "pairs": 0.0019994589297140674,
+        "steps": 0.00019980805142039496
+      },
+      "expectedStageGain": 0.058865966796875,
+      "routeOnlyConditionalBrier": 0.222753466796875,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90187
+    },
+    {
+      "excessBrier": {
+        "events": 0.037941506804854835,
+        "pairs": 0.06803857805903323,
+        "steps": 0.0006553655712627981
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90188
+    },
+    {
+      "excessBrier": {
+        "events": 0.1226271354009534,
+        "pairs": 0.0208526694726171,
+        "steps": 0.0017079672945723233
+      },
+      "expectedStageGain": 0.05528281997101979,
+      "routeOnlyConditionalBrier": 0.24787448663768646,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.13518333333333332,
+      "world": 90189
+    },
+    {
+      "excessBrier": {
+        "events": 0.0,
+        "pairs": 0.0,
+        "steps": 0.0
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 0,
+      "sameEvidenceBayesBrier": 0.25,
+      "world": 90190
+    },
+    {
+      "excessBrier": {
+        "events": 0.06634452062505501,
+        "pairs": 0.05211931807900881,
+        "steps": 0.0013345348983276268
+      },
+      "expectedStageGain": 0.0,
+      "routeOnlyConditionalBrier": 0.25,
+      "routeValue": 1,
+      "sameEvidenceBayesBrier": 0.1638875,
+      "world": 90191
+    }
+  ],
+  "run": 494,
+  "sourceRun": 493,
+  "worlds": 192
+}

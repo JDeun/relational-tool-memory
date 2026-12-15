@@ -13,6 +13,7 @@ import sys
 from tempfile import TemporaryFile
 from threading import Thread
 from time import monotonic
+from typing import Any
 
 from anyio.from_thread import start_blocking_portal
 from mcp import Client, StdioServerParameters
@@ -57,7 +58,7 @@ def actual(world, kind, profile, malformed, marker):
 
 
 @contextmanager
-def http_tool(resolve=actual, *, published=OPENAPI, endpoint=ENDPOINT):
+def http_tool(resolve=actual, *, published=OPENAPI, endpoint=ENDPOINT, structured=False):
     schema = ToolSchema.from_openapi(published, endpoint, "post")
 
     @Request.application
@@ -69,7 +70,10 @@ def http_tool(resolve=actual, *, published=OPENAPI, endpoint=ENDPOINT):
         body = request.get_json()
         if not schema.validator.is_valid(body):
             return Response(status=400)
-        return Response(status=422 if resolve(**body) else 200)
+        outcome = resolve(**body)
+        if structured:
+            return Response(json.dumps(outcome), content_type="application/json")
+        return Response(status=422 if outcome else 200)
 
     with make_server("127.0.0.1", 0, app, request_handler=QuietHandler) as server:
         thread = Thread(target=server.serve_forever, daemon=True)
@@ -83,7 +87,10 @@ def http_tool(resolve=actual, *, published=OPENAPI, endpoint=ENDPOINT):
 
         def execute(body):
             assert declared.validator.is_valid(body)
-            status, _ = call("POST", endpoint, body)
+            status, raw = call("POST", endpoint, body)
+            if structured:
+                assert status == 200
+                return json.loads(raw)
             assert status in (200, 422)
             return int(status == 422)
 
@@ -97,18 +104,23 @@ def http_tool(resolve=actual, *, published=OPENAPI, endpoint=ENDPOINT):
             thread.join()
 
 
-def stdio(resolve=actual, *, name="Read-only parser preview"):
+def stdio(resolve=actual, *, name="Read-only parser preview", structured=False):
     server = MCPServer(name)
 
-    @server.tool()
-    def preview(payload: Payload) -> dict[str, int]:
-        return {"rejected": resolve(**payload.model_dump())}
+    if structured:
+        @server.tool(structured_output=True)
+        def preview(payload: Payload) -> dict[str, Any]:
+            return resolve(**payload.model_dump())
+    else:
+        @server.tool()
+        def preview(payload: Payload) -> dict[str, int]:
+            return {"rejected": resolve(**payload.model_dump())}
 
     server.run(transport="stdio")
 
 
 @contextmanager
-def mcp_tool(script=__file__, *, arguments=()):
+def mcp_tool(script=__file__, *, arguments=(), structured=False):
     params = StdioServerParameters(command=sys.executable, args=[script, "--stdio", *arguments],
                                    env={"PYTHONPATH": os.environ["PYTHONPATH"], "PYTHONDONTWRITEBYTECODE": "1"})
     with TemporaryFile(mode="w+") as log, start_blocking_portal() as portal:
@@ -121,6 +133,10 @@ def mcp_tool(script=__file__, *, arguments=()):
                 wrapped = {"payload": body}
                 assert schema.validator.is_valid(wrapped)
                 reply = portal.call(partial(client.call_tool, tool.name, arguments=wrapped))
+                if structured:
+                    assert not reply.is_error, reply.content
+                    assert isinstance(reply.structured_content, dict)
+                    return reply.structured_content
                 assert not reply.is_error and reply.structured_content["rejected"] in (0, 1)
                 return reply.structured_content["rejected"]
 
