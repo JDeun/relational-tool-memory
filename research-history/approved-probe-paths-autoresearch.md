@@ -46,3 +46,7 @@ PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
   --weights research/models/rtm-persistent-sparse.safetensors \
   --release-commit "$(git rev-parse HEAD)" --candidate
 ```
+
+## R454 별도 무라벨 요청을 사용하는 두 단계 계획 사전 등록
+
+R453은 승인 격자의 미확정 지점을 줄이는 목표가 실제 새 요청의 손실과 다를 수 있음을 검사했다. 별도 seed로 만든 무라벨 요청 12개를 실행 없이 받아, 이 요청에서 가설들이 앞으로 합의하는지를 기준으로 두 번의 개입을 고른다. 같은 스코프의 보류 실행 18건을 미리 빼고 두 목록이 겹치지 않게 한다. 도구 실행, 원장에 쓸 초기 근거, 최종 판독과 호출 예산은 제품 계획과 같다. 두 전송별 전체 Brier 개선 0.025 이상, 희소도별 열화 0.005 이하, 합의 오분류 0건을 계속 적용한다.

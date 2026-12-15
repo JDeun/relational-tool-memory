@@ -71,7 +71,7 @@ def probe(layout, points, initial, execute, allow_paths, planner=None):
     return model, len(visited) - len(initial), paths
 
 
-def evaluate_provider(name, provider, payload, decoder, planner=None):
+def evaluate_provider(name, provider, payload, decoder, experiment):
     groups = {}
     with provider() as (schema, execute, protocol):
         for size in SIZES:
@@ -79,7 +79,7 @@ def evaluate_provider(name, provider, payload, decoder, planner=None):
                        "unchangedPredictions": 0, "withdrawnOrChanged": 0, "incorrect": 0}
             reference, candidate, outcomes = [], [], []
             for episode in range(EPISODES):
-                split = "451/independent-layout" if planner is None else "453/horizon-two"
+                split = {451: "451/independent-layout", 453: "453/horizon-two", 454: "454/unlabeled-workload"}[experiment]
                 rng = Random(f"rtm/{split}/{name}/{size}/{episode}")
                 layout = [*ANCHORS, *rng.sample([entry for entry in UNIVERSE if entry not in ANCHORS], size - 2)]
                 rng.shuffle(layout)
@@ -90,6 +90,14 @@ def evaluate_provider(name, provider, payload, decoder, planner=None):
                 queries = [payload(*entry, "held") for entry in held]
                 points = [schema.measure(body, context={}) for body in approved]
                 held_points = [schema.measure(body, context={}) for body in queries]
+                planner = None
+                if experiment == 453:
+                    from rtm_probe_lookahead import plan as planner
+                elif experiment == 454:
+                    from rtm_probe_workload import WorkloadPlanner
+                    workload = rng.sample([entry for entry in UNIVERSE if entry not in layout and entry not in held], 12)
+                    measured_workload = [schema.measure(payload(*entry, "workload"), context={}) for entry in workload]
+                    planner = WorkloadPlanner(points, measured_workload)
 
                 def perform(index):
                     return execute(approved[index])
@@ -126,22 +134,22 @@ def main():
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--release-commit", required=True)
-    parser.add_argument("--lookahead", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--lookahead", action="store_true")
+    mode.add_argument("--unlabeled-workload", action="store_true")
     args = parser.parse_args()
-    planner = None
-    if args.lookahead:
-        from rtm_probe_lookahead import plan as planner
+    experiment = 453 if args.lookahead else 454 if args.unlabeled_workload else 451
     decoder = PersistentRTM.load(args.checkpoint, args.weights, scope="probe-path-holdout",
                                  warmup=False).decode_schema_outcomes()
-    providers = {name: evaluate_provider(name, factory, payload, decoder, planner) for name, factory, payload in
+    providers = {name: evaluate_provider(name, factory, payload, decoder, experiment) for name, factory, payload in
                  (("openapi", http_endpoint, http_payload), ("mcp", mcp_endpoint, mcp_payload))}
     valid = all(group["incorrect"] == 0 and group["candidate"]["brier"] <= group["baseline"]["brier"] + .005
                 for provider in providers.values() for group in provider["groups"].values())
-    if planner is not None:
+    if experiment != 451:
         valid = valid and all(sum(group["baseline"]["brier"] - group["candidate"]["brier"]
                                   for group in provider["groups"].values()) / len(SIZES) >= .025
                               for provider in providers.values())
-    print(json.dumps({"run": 453 if planner is not None else 451, "releaseCommit": args.release_commit, "accepted": valid,
+    print(json.dumps({"run": experiment, "releaseCommit": args.release_commit, "accepted": valid,
                       "providers": providers, "approvedCustomerCases": 0}, indent=2, sort_keys=True))
 
 
