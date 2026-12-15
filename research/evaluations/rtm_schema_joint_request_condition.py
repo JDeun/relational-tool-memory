@@ -50,6 +50,7 @@ def evaluate(role, case, adapter, reported_profile):
         receipt = execute(requests[point], supplier.VERSION, attempt)
         assert receipt["status"] == "completed" and receipt["attempt"] == attempt
         assert receipt["request_sha256"] == request_identity(requests[point]["payload"], {})
+        assert receipt["policy_version"] == supplier.VERSION and receipt["scope"] == supplier.SCOPES[role]
         return receipt
 
     original = {point for point in profiles if rows[point]["batch"] == 0}
