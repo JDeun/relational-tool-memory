@@ -33,7 +33,7 @@ class SchemaRTM(nn.Module):
                  request_identities=None, bind_policy_version=False, require_versioned_measurements=False,
                  confirm_instrument_roles=False,
                  require_execution_receipts=False, require_correction_receipts=False, failure_codes=None, track_failure_transitions=False,
-                 learned_memory_comparison=False,
+                 learned_memory_comparison=False, axis_memory=None,
                  _discovery_geometry=None):
         super().__init__()
         self.reader = reader
@@ -125,7 +125,10 @@ class SchemaRTM(nn.Module):
         if type(learned_memory_comparison) is not bool or (learned_memory_comparison and (
                 self.hypothesis_slots is None or not require_execution_receipts)):
             raise ValueError("Learned memory comparison requires receipt-bound evidence and an approved relation prior.")
+        if axis_memory is not None and not learned_memory_comparison:
+            raise ValueError("Axis memory requires an approved learned memory comparison.")
         self.learned_memory_comparison = learned_memory_comparison
+        self._axis_memory = axis_memory
         if temporal_probes is not None:
             temporal_probes = tuple(temporal_probes)
             if (not temporal_probes or
@@ -375,6 +378,8 @@ class SchemaRTM(nn.Module):
                 state["hypothesis_prior_sha256"] = self._hypothesis_binding
             if self.learned_memory_comparison:
                 state["learned_memory_comparison"] = True
+            if self._axis_memory is not None:
+                state["learned_axis_memory_sha256"] = self._axis_memory.weights_digest
             return state
 
     def restore(self, snapshot):
@@ -394,6 +399,7 @@ class SchemaRTM(nn.Module):
                 or snapshot.get("relation_projection_sha256") != binding.get("relation_projection_sha256")
                 or snapshot.get("hypothesis_prior_sha256") != self._hypothesis_binding
                 or snapshot.get("learned_memory_comparison", False) is not self.learned_memory_comparison
+                or snapshot.get("learned_axis_memory_sha256") != binding.get("learned_axis_memory_sha256")
                 or snapshot.get("instrument_catalog_sha256") != self._catalog_digest):
             raise ValueError("Snapshot schema, evidence grid, scope and model weights must match.")
         channels = {name: self._validate_channel(name, values) for name, values in snapshot.get("measured", {}).items()}
@@ -421,6 +427,7 @@ class SchemaRTM(nn.Module):
                            failure_codes=self.failure_codes,
                            track_failure_transitions=self.track_failure_transitions,
                            learned_memory_comparison=self.learned_memory_comparison,
+                           axis_memory=self._axis_memory,
                            _discovery_geometry=self._discovery_geometry)
         memory.restore(snapshot)
         memory._decode_hypothesis = self._decode_hypothesis
@@ -536,7 +543,8 @@ class SchemaRTM(nn.Module):
             if len(rows) > MAX_OBSERVATIONS:
                 return None, reference
             if self._learned_view is None:
-                self._learned_view = self.reader.restore_projected_memory(rows, self._discovery.revision)
+                self._learned_view = (self._axis_memory.project(rows) if self._axis_memory is not None
+                                      else self.reader.restore_projected_memory(rows, self._discovery.revision))
             _, measured = self._relation_point(point, instruments, identity)
             descriptor = self.relation_projection.descriptor(measured, selected)
             if descriptor not in self._learned_probabilities:

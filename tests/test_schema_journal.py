@@ -14,11 +14,12 @@ from unittest.mock import AsyncMock, patch
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 import httpx
+from safetensors.torch import save_file
 
 from torch import nn
 
 from rtm_model.hypothesis_slots import HypothesisSlots
-from rtm_model.memory import Observation
+from rtm_model.memory import Observation, RelationMemory
 from rtm_model.qwen import HYPOTHESIS_KNOTS, PersistentRTM
 from rtm_model.schema_http import schema_app
 from rtm_model.schema_journal import SchemaJournal
@@ -1883,6 +1884,35 @@ class DurableSchemas(TestCase):
     def event(self, identity, revision, kind="observe", **fields):
         return {"event_id": identity, "expected_revision": revision, "schema_sha256": self.schema.digest,
                 "type": kind, "source": "unit", **fields}
+
+    def test_axis_comparison_binds_the_separate_weight_file_to_its_scope(self):
+        weights = self.path.with_suffix(".safetensors")
+        save_file(RelationMemory().state_dict(), weights)
+        digest = sha256(weights.read_bytes()).hexdigest()
+        scope = {"schema": {"type": "object"}, "compound": False, "bind_policy_version": True,
+                 "points": [{"payload": {"kind": 0, "bad": 1, "level": 0}, "context": {}}],
+                 "instrumentation": {"purpose": "validate", "channels": {"limit": "limit", "aux": "auxiliary"}},
+                 "require_execution_receipts": True, "learned_memory_comparison": True,
+                 "hypothesis_prior": {"one-context": .25, "conjunction": .5, "exclusive": .25},
+                 "relation_projection": {"capability": ["value", "request", "kind"],
+                                         "input": ["value", "request", "bad"],
+                                         "contexts": [["instrument", "limit"], ["value", "request", "level"]]}}
+        enabled = {**scope, "name": "axis", "learned_axis_memory_sha256": digest}
+        manifest = self.path.with_suffix(".json")
+        manifest.write_text(json.dumps({"scopes": [enabled, {**scope, "name": "legacy"}]}))
+        with patch("rtm_model.schema_manifest.PersistentRTM.load", return_value=FakeReader()):
+            with self.assertRaisesRegex(ServiceError, "Axis memory weights are required"):
+                load_cases(manifest, None, None)
+            cases = load_cases(manifest, None, None, axis_memory_weights=weights)
+            journal = SchemaJournal(Ledger(self.path), cases)
+            self.assertEqual(journal.ledger.initial("axis")["learned_axis_memory_sha256"], digest)
+            self.assertNotIn("learned_axis_memory_sha256", journal.ledger.initial("legacy"))
+            self.assertEqual(SchemaJournal(Ledger(self.path), cases, create=False).audit(), {"axis": 0, "legacy": 0})
+            with self.assertRaisesRegex(ValueError, "model weights must match"):
+                cases["axis"][1].restore({**journal.ledger.initial("axis"), "learned_axis_memory_sha256": "0" * 64})
+            manifest.write_text(json.dumps({"scopes": [{**enabled, "learned_axis_memory_sha256": "0" * 64}]}))
+            with self.assertRaisesRegex(ServiceError, "matching weights digest"):
+                load_cases(manifest, None, None, axis_memory_weights=weights)
 
     def test_mixed_scope_controls_are_persisted_independently_of_manifest_order(self):
         point = {"payload": 0, "context": {}}

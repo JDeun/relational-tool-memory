@@ -116,8 +116,7 @@ class RelationMemory(nn.Module):
     def forward(self, descriptors, outcomes, mass, groups, queries):
         return self.read_state(self.write_state(descriptors, outcomes, mass, groups), queries)
 
-    @torch.no_grad()
-    def replace_observations(self, observations):
+    def observation_batch(self, observations):
         rows = sorted(observations, key=lambda record: record.identity)
         if len({row.identity for row in rows}) != len(rows):
             raise ValueError("An observation identity may appear only once in a revision.")
@@ -130,6 +129,11 @@ class RelationMemory(nn.Module):
         outcomes = reference.new_tensor([[row.rejected for row in rows]])
         mass = reference.new_tensor([[1 / group_sizes[row.group] for row in rows]])
         group_tensor = torch.tensor([[groups[row.group] for row in rows]], dtype=torch.long, device=reference.device)
+        return rows, descriptors, outcomes, mass, group_tensor
+
+    @torch.no_grad()
+    def replace_observations(self, observations):
+        rows, descriptors, outcomes, mass, group_tensor = self.observation_batch(observations)
         state = self.write_state(descriptors, outcomes, mass, group_tensor)
         for name, tensor in zip(State._fields, state, strict=True):
             setattr(self, f"_state_{name}", tensor)

@@ -104,6 +104,7 @@ def main():
     serve.add_argument("--ssl-keyfile", type=Path)
     serve.add_argument("--schema-manifest", type=Path)
     serve.add_argument("--memory-weights", type=Path)
+    serve.add_argument("--axis-memory-weights", type=Path)
     serve.add_argument("--executor-token-file", type=Path)
     serve.add_argument("--minimum-scope-revisions", type=Path)
     serve.add_argument("--chat-model")
@@ -122,6 +123,7 @@ def main():
     audit_schema.add_argument("--schema-manifest", type=Path, required=True)
     audit_schema.add_argument("--checkpoint", type=Path, required=True)
     audit_schema.add_argument("--memory-weights", type=Path, required=True)
+    audit_schema.add_argument("--axis-memory-weights", type=Path)
     audit_schema.add_argument("--with-prefixes", action="store_true")
     export_shadow = commands.add_parser("export-shadow")
     export_shadow.add_argument("--db", type=Path, required=True)
@@ -155,7 +157,8 @@ def main():
         from rtm_model.schema_journal import SchemaJournal
         from rtm_model.schema_manifest import load_cases
 
-        cases = load_cases(args.schema_manifest, args.checkpoint, args.memory_weights)
+        cases = load_cases(args.schema_manifest, args.checkpoint, args.memory_weights,
+                           axis_memory_weights=args.axis_memory_weights)
         journal = SchemaJournal(Ledger(args.db), cases, create=False)
         result = journal.audit(prefix_revisions={})[1] if args.with_prefixes else journal.audit()
         print(json.dumps(result, sort_keys=True))
@@ -169,6 +172,8 @@ def main():
     schema = (args.schema_manifest, args.memory_weights, args.executor_token_file)
     if any(schema) and not all(schema):
         parser.error("schema service requires --schema-manifest, --memory-weights and --executor-token-file")
+    if args.axis_memory_weights and not all(schema):
+        parser.error("axis memory weights require the durable schema service")
     if args.shadow_config and not all(schema):
         parser.error("shadow capture requires the durable schema service")
     if args.versioned_execution_scope and not all(schema):
@@ -204,7 +209,8 @@ def main():
         executor = service_token(args.executor_token_file, parser)
         if executor == token:
             parser.error("the forecast and executor tokens must differ")
-        cases = load_cases(args.schema_manifest, args.checkpoint, args.memory_weights, threads=args.threads)
+        cases = load_cases(args.schema_manifest, args.checkpoint, args.memory_weights, threads=args.threads,
+                           axis_memory_weights=args.axis_memory_weights)
         try:
             journal = (open_schema_journal(args.db, cases, args.minimum_scope_revisions)
                        if args.minimum_scope_revisions else None)

@@ -9,13 +9,14 @@ import sys
 from contextlib import ExitStack, contextmanager
 from copy import deepcopy
 from functools import partial
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from rtm_atomic_stage_evidence import AtomicTrial, recover, withdraw
-from rtm_durable_learned_comparison import held_trial, same_predictions
+from rtm_durable_learned_comparison import held_trial, same_predictions, verify_guards
 from rtm_schema_dual_instruments import MATCHED_WIDTH_PROFILES
 from rtm_schema_release import event, serve
 from rtm_schema_stage_transitions import declare
@@ -88,7 +89,7 @@ def signing_keys(root, enabled):
     return paths, public
 
 
-def run_mode(root, checkpoint, weights, *, signed, adaptive_trial=None, verify_backup=False):
+def run_mode(root, checkpoint, weights, *, signed, adaptive_trial=None, verify_backup=False, axis_weights=None):
     adaptive = adaptive_trial is not None
     provider_mode = getattr(adaptive_trial, "fixture_mode", adaptive)
     reads_per_point = 2 if adaptive else 1
@@ -103,11 +104,17 @@ def run_mode(root, checkpoint, weights, *, signed, adaptive_trial=None, verify_b
     database, manifest = root / "ledger.sqlite", root / "scopes.json"
     common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights),
               "--schema-manifest", str(manifest))
+    axis_digest = None
+    if axis_weights is not None:
+        common = (*common, "--axis-memory-weights", str(axis_weights))
+        axis_digest = sha256(axis_weights.read_bytes()).hexdigest()
     options = (*common, *(arg for name in paths for arg in ("--versioned-execution-scope", name)))
     with providers(paths, keys, adaptive=provider_mode) as transports:
         cases = {name: declare(name, transport) for name, transport in transports.items()}
         for name, (definition, _, _) in cases.items():
             definition["learned_memory_comparison"] = True
+            if axis_digest is not None:
+                definition["learned_axis_memory_sha256"] = axis_digest
             diagnostics = definition["instrumentation"]["stage_diagnostics"]
             diagnostics["atomic"] = True
             if signed:
@@ -125,6 +132,9 @@ def run_mode(root, checkpoint, weights, *, signed, adaptive_trial=None, verify_b
                 assert len(arm.measurement_events) == 1 and arm.stage_calls == reads_per_point * len(arm.rows)
                 reports[name]["measured"] = arm.measured.copy()
                 reports[name]["diagnosticCalls"] = arm.stage_calls
+                if axis_digest is not None:
+                    assert ledger.initial(name)["learned_axis_memory_sha256"] == axis_digest
+                    reports[name]["guards"] = verify_guards(arm, next(iter(reports[name]["predictions"])))
             stable = ledger.get("mcp")
             withdrawn = withdraw(arms["http"], direct["http"])
             assert ledger.get("mcp") == stable and same_predictions(arms["mcp"], reports["mcp"]["predictions"])
