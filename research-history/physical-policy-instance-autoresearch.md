@@ -76,3 +76,28 @@ python research/evaluations/rtm_learned_approval_support.py \
 R614의 서명을 재검증하고 각 검사 전략에 실제로 제공한 쌍의 공동 우도만 사용한다. 먼저 R611처럼 생성 분포 여덟 개와 균등 초기 질량을 받은 판독기의 보류 조건부 확률을 계산한다. 같은 기록에서 실제 지원 집합만 추가 공개한 판독기와, 실제 변경 형식까지 공개한 생성 참조를 계산한다. 지원 집합을 알려주는 비교는 구조 불확실성을 없앴을 때, 같은 검사 기록이 얼마나 활용되는지 보여 준다. 이 자료는 진단에만 쓰며 제품 판독기나 사전 채택 기준에 포함하지 않는다.
 
 각 전략에 대해 실제 정답의 Brier와 생성 참조의 조건부 기대 Brier를 분리한다. 모든 전략의 검사 기록을 모으는 비용이 더 높은 진단도 수행한다. 서명된 범위·경로·정책 인스턴스·승인 상태가 같은 기록의 좌표는 중복 제거한 뒤 한 마스크로 합친다. 같은 좌표의 결과가 다르면 진단을 중단한다. 각 비교의 고유 정책·상태 수를 공개한다. 생성 참조의 기대 오차 `p(1-p)`와 판독의 추가 오차 `(q-p)^2`를 유리수로 더하고 직접 계산과의 일치를 확인한다. 학습형 예측의 추가 오차도 같은 보류 분모에서 기록한다.
+
+## R614–R615 결과
+
+맥과 GB10에서 각각 실제 OpenAPI·MCP 호출 4,672회를 실행했습니다. 두 장치의 검사 선택, 파서 결과, 서명 영수증과 64개 정정 재실행 기록이 일치했습니다. 새 정책 512건에서 네 전략과 12개 판독법의 24,576개 확률 판정이 일치했습니다. 장치 간 확률 차이는 최대 2.23×10⁻¹⁶이었으며, 0.5에서 10⁻¹² 이내는 동률로 처리했습니다. [Mac 물리 기록](../research/results/rtm-autoresearch-614-mac.json.gz) · [GB10 물리 기록](../research/results/rtm-autoresearch-614-gb10.json.gz) · [평가 요약](../research/results/rtm-autoresearch-614-coverage.json)
+
+| 승인 상태 검사 전략 | 실제 학습형 Brier | 같은 증거의 직접 지원 Brier | 생성 분포를 공개한 R615의 기대 Brier |
+| --- | ---: | ---: | ---: |
+| 반복을 허용한 위험 감소 | 0.24781 | 0.25027 | 0.23305 |
+| 서로 다른 네 상태의 위험 감소 | 0.24902 | 0.24852 | 0.16258 |
+| 서로 다른 네 상태의 구조 식별 | 0.24809 | 0.24563 | 0.15725 |
+| 시드를 고정한 네 상태 | 0.24705 | 0.24884 | 0.16151 |
+
+주 비교인 위험 감소 전략에서 상태를 넓힌 경우의 실제 학습형 오차 개선은 -0.00121이었고 95% 구간은 [-0.00296, 0.00053]이었습니다. 이전 전략은 16개 범위·경로 조합 중 3개에서 승인 상태 한 종류, 13개에서 두 종류를 확인했습니다. 나머지 전략은 16개 조합 모두에서 네 종류를 확인했습니다. 네 상태까지 넓힌 위험 감소 전략은 미학습 구조에서 오차가 0.00103 증가했고 사전 채택 기준에 모두 미달했습니다.
+
+R615에서 생성 분포 여덟 개를 공개한 정확 판독은 구조 식별 전략이 얻은 같은 검사로 기대 오차 0.15725를 기록했습니다. 그 상태에서 실제 지원 집합까지 공개하면 기대 오차는 0.15172였고, 전체 생성 법칙을 아는 참조 오차는 0.14783이었습니다. 네 전략의 512개 프로필 기록을 합쳤을 때 고유 정책·승인 상태는 208개, 고유 프로필은 434개였습니다. 중복을 제거해 한 정책의 결과를 합친 진단의 기대 오차는 0.15151이었습니다. Mac과 GB10의 분수 계산 보고서는 바이트 단위로 일치했습니다. 같은 비용에서 확보한 실제 검사에는 구조를 식별할 정보가 있었고, 학습형 판독의 후보 분포에서는 그 정보가 예측 개선으로 이어지지 않았습니다. 공개한 생성 분포는 통제 환경의 진단 기준으로만 사용했습니다. [기대 오차 분해와 중복 집계](../research/results/rtm-autoresearch-615-coverage-audit.json)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_approval_coverage.py --evaluate \
+  --source research/models/r604/calibrator.json --release d917e00 > /tmp/rtm-614-physical.json.gz
+python research/evaluations/rtm_approval_coverage.py --audit \
+  research/results/rtm-autoresearch-614-mac.json.gz --source research/models/r604/calibrator.json
+python research/evaluations/rtm_approval_coverage_audit.py \
+  --archive research/results/rtm-autoresearch-614-mac.json.gz
+```

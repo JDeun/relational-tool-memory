@@ -1,0 +1,955 @@
+{
+  "calibrationSeals": {
+    "gb10": "b545f962a19800505f2801a4fa405532de01ed69031c672fe0d849b1ea074910",
+    "mac": "c518f7fe2d8df7719c1c5c5311f1269b65013d0a0503dd3ae7336a0e31a7cf5c"
+  },
+  "forecastSeals": {
+    "gb10": "78b495b36f048cce9d4ed398356a86b09e7c78f1e69b51ee98833c84f0598192",
+    "mac": "9a11bc0ded1e871faf1909d59b62ca07dd3a12681d6181197173e60554207357"
+  },
+  "matchingProbabilityJudgments": 24576,
+  "maxPredictedProbabilityDifference": 2.220446049250313e-16,
+  "maxSelectionScoreDifference": 4.440892098500626e-16,
+  "release": "d917e00",
+  "run": 614,
+  "sameCorrectionReceipts": 64,
+  "sameHeldCases": 512,
+  "samePhysicalCalls": 4672,
+  "sourceSha256": "25acf49bbda2fbbc54d7d6f13f3a2beaf006e13e7e25e7ad558c12e17000167d",
+  "summary": {
+    "gates": {
+      "directAndUniform": false,
+      "novel": false,
+      "selectionEvidence": false
+    },
+    "policyImprovement": {
+      "diverseRiskPair": {
+        "distinctApprovalStates": {
+          "4": 16
+        },
+        "interval": [
+          -0.002963479804528607,
+          0.0005347629964738519
+        ],
+        "novelGain": -0.001030452432925081,
+        "overallGain": -0.0012078491532573096
+      },
+      "legacyRiskPair": {
+        "distinctApprovalStates": {
+          "1": 3,
+          "2": 13
+        },
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "novelGain": 0.0,
+        "overallGain": 0.0
+      },
+      "seededDiversePair": {
+        "distinctApprovalStates": {
+          "4": 16
+        },
+        "interval": [
+          -0.0008202033942951455,
+          0.002331846168343912
+        ],
+        "novelGain": 0.0017033716423131636,
+        "overallGain": 0.0007585872646409836
+      },
+      "supportInfoPair": {
+        "distinctApprovalStates": {
+          "4": 16
+        },
+        "interval": [
+          -0.0027560656638099235,
+          0.002158093315584626
+        ],
+        "novelGain": 0.0006075582687663744,
+        "overallGain": -0.00027601332311788713
+      }
+    },
+    "sameEvidence": {
+      "diverseRiskPair": {
+        "brier": {
+          "directExisting": 0.25475311784858523,
+          "directLegacy": 0.25642932275973895,
+          "directRouteLocal": 0.2489069540190654,
+          "directSplitPairs": 0.24898995679917854,
+          "directSupport": 0.24851743220463962,
+          "learnedExisting": 0.2514414292401456,
+          "learnedLegacy": 0.25163746176334423,
+          "learnedRouteLocal": 0.2486871051400576,
+          "learnedSplitPairs": 0.24777257085659418,
+          "learnedSupport": 0.24901832619546221,
+          "resetDirect": 0.24874652456842988,
+          "uniform": 0.25
+        },
+        "pairedGains": {
+          "directExisting": {
+            "interval": [
+              0.002485805447688203,
+              0.008994308349429986
+            ],
+            "novel": 0.025821444118466725,
+            "overall": 0.005734791653123057
+          },
+          "directLegacy": {
+            "interval": [
+              0.0038848595918688704,
+              0.010917219024231534
+            ],
+            "novel": 0.029825025135261644,
+            "overall": 0.007410996564276735
+          },
+          "directRouteLocal": {
+            "interval": [
+              -0.0025067379494599054,
+              0.0022602006200794934
+            ],
+            "novel": 0.005301758498855933,
+            "overall": -0.00011137217639680449
+          },
+          "directSplitPairs": {
+            "interval": [
+              -0.0023098389449379185,
+              0.0022617068779480216
+            ],
+            "novel": 0.005451212682060181,
+            "overall": -2.8369396283657675e-05
+          },
+          "directSupport": {
+            "interval": [
+              -0.002788088822060758,
+              0.0017681079481091217
+            ],
+            "novel": 0.004911310078745431,
+            "overall": -0.0005008939908226068
+          },
+          "learnedExisting": {
+            "interval": [
+              0.0004531226579439261,
+              0.004404116281609354
+            ],
+            "novel": 0.006294834533560811,
+            "overall": 0.0024231030446833684
+          },
+          "learnedLegacy": {
+            "interval": [
+              -4.8155193257655906e-05,
+              0.005367089094171955
+            ],
+            "novel": 0.008562570158550506,
+            "overall": 0.0026191355678820247
+          },
+          "learnedRouteLocal": {
+            "interval": [
+              -0.0014459228498595812,
+              0.000766522159026206
+            ],
+            "novel": 0.00031349333049254737,
+            "overall": -0.0003312210554046155
+          },
+          "learnedSplitPairs": {
+            "interval": [
+              -0.002237538812671253,
+              -0.00022347756891936063
+            ],
+            "novel": -0.001277200431986045,
+            "overall": -0.0012457553388680396
+          },
+          "resetDirect": {
+            "interval": [
+              -0.0032046280033528603,
+              0.0027035536959662573
+            ],
+            "novel": -0.0009115196930780047,
+            "overall": -0.0002718016270322993
+          },
+          "uniform": {
+            "interval": [
+              -0.0016384974092681084,
+              0.0036411142621687134
+            ],
+            "novel": -0.0007041754902565806,
+            "overall": 0.000981673804537795
+          }
+        },
+        "panelBrier": {
+          "familiar/independent": {
+            "directExisting": 0.2356408564662934,
+            "directLegacy": 0.23405200271986043,
+            "directRouteLocal": 0.24383792439805083,
+            "directSplitPairs": 0.24133615111423296,
+            "directSupport": 0.24452073965771798,
+            "learnedExisting": 0.25093082186631166,
+            "learnedLegacy": 0.2505994691445156,
+            "learnedRouteLocal": 0.25066524988457667,
+            "learnedSplitPairs": 0.24962097421149776,
+            "learnedSupport": 0.2522248290830551,
+            "resetDirect": 0.25165399160047563,
+            "uniform": 0.25
+          },
+          "familiar/inverted": {
+            "directExisting": 0.22649172704074855,
+            "directLegacy": 0.22113039735766044,
+            "directRouteLocal": 0.23396762684224118,
+            "directSplitPairs": 0.2413996527247303,
+            "directSupport": 0.23700512420182368,
+            "learnedExisting": 0.2547063935420041,
+            "learnedLegacy": 0.24448354436218572,
+            "learnedRouteLocal": 0.2471847424208289,
+            "learnedSplitPairs": 0.24910700910871553,
+            "learnedSupport": 0.25436769281236127,
+            "resetDirect": 0.24341500246972955,
+            "uniform": 0.25
+          },
+          "familiar/rebound": {
+            "directExisting": 0.24174152257156326,
+            "directLegacy": 0.24253597119654863,
+            "directRouteLocal": 0.24832034143076992,
+            "directSplitPairs": 0.24824287686053853,
+            "directSupport": 0.24759272221080403,
+            "learnedExisting": 0.23853614086638714,
+            "learnedLegacy": 0.23795258496417737,
+            "learnedRouteLocal": 0.24566397209827168,
+            "learnedSplitPairs": 0.2502202611602558,
+            "learnedSupport": 0.24597079529434746,
+            "resetDirect": 0.2489247797298774,
+            "uniform": 0.25
+          },
+          "familiar/retained": {
+            "directExisting": 0.22804835827518366,
+            "directLegacy": 0.23159940830176912,
+            "directRouteLocal": 0.2411060035250112,
+            "directSplitPairs": 0.23631942100465952,
+            "directSupport": 0.23655892929076305,
+            "learnedExisting": 0.23936203755119215,
+            "learnedLegacy": 0.24299711304064686,
+            "learnedRouteLocal": 0.24191220143378692,
+            "learnedSplitPairs": 0.23552442213920213,
+            "learnedSupport": 0.23676659041290748,
+            "resetDirect": 0.24680779955864235,
+            "uniform": 0.25
+          },
+          "novel/independent": {
+            "directExisting": 0.2821270355842662,
+            "directLegacy": 0.2856659580420431,
+            "directRouteLocal": 0.260494710051664,
+            "directSplitPairs": 0.25676429529281,
+            "directSupport": 0.2602934817410665,
+            "learnedExisting": 0.2669116638812177,
+            "learnedLegacy": 0.27342302838310717,
+            "learnedRouteLocal": 0.26008811770531626,
+            "learnedSplitPairs": 0.2552819469663785,
+            "learnedSupport": 0.25851143699550255,
+            "resetDirect": 0.2523336644025802,
+            "uniform": 0.25
+          },
+          "novel/inverted": {
+            "directExisting": 0.2669919083200154,
+            "directLegacy": 0.26972524582667645,
+            "directRouteLocal": 0.25194583531931986,
+            "directSplitPairs": 0.25364451040392155,
+            "directSupport": 0.2518393361496138,
+            "learnedExisting": 0.23881184936439465,
+            "learnedLegacy": 0.23732337817556368,
+            "learnedRouteLocal": 0.23929663254661646,
+            "learnedSplitPairs": 0.23548603743149948,
+            "learnedSupport": 0.2390878084685249,
+            "resetDirect": 0.24555541803990227,
+            "uniform": 0.25
+          },
+          "novel/rebound": {
+            "directExisting": 0.27868364286353364,
+            "directLegacy": 0.2865622480432114,
+            "directRouteLocal": 0.256374663473809,
+            "directSplitPairs": 0.25621026843058986,
+            "directSupport": 0.254736535005323,
+            "learnedExisting": 0.2655707979132735,
+            "learnedLegacy": 0.2692898450451473,
+            "learnedRouteLocal": 0.2552451086578327,
+            "learnedSplitPairs": 0.25615348792577003,
+            "learnedSupport": 0.25560238071643504,
+            "resetDirect": 0.25257897348806846,
+            "uniform": 0.25
+          },
+          "novel/retained": {
+            "directExisting": 0.2782998916670779,
+            "directLegacy": 0.28016335059014197,
+            "directRouteLocal": 0.2552085271116572,
+            "directSplitPairs": 0.25800247856194564,
+            "directSupport": 0.2555925893800048,
+            "learnedExisting": 0.2567017289363838,
+            "learnedLegacy": 0.25703073099141016,
+            "learnedRouteLocal": 0.24944081637323115,
+            "learnedSplitPairs": 0.25078642790943406,
+            "learnedSupport": 0.24961507578056386,
+            "resetDirect": 0.24870256725816337,
+            "uniform": 0.25
+          }
+        }
+      },
+      "legacyRiskPair": {
+        "brier": {
+          "directExisting": 0.2557975908892855,
+          "directLegacy": 0.2564149839769584,
+          "directRouteLocal": 0.24967142306975532,
+          "directSplitPairs": 0.24960629870805873,
+          "directSupport": 0.250268300478582,
+          "learnedExisting": 0.24948330580887676,
+          "learnedLegacy": 0.24993103495193977,
+          "learnedRouteLocal": 0.24712559759989072,
+          "learnedSplitPairs": 0.2469065329375866,
+          "learnedSupport": 0.24781047704220488,
+          "resetDirect": 0.2489030637227927,
+          "uniform": 0.25
+        },
+        "pairedGains": {
+          "directExisting": {
+            "interval": [
+              0.004069323282928795,
+              0.011895148173957816
+            ],
+            "novel": 0.028055926520242316,
+            "overall": 0.00798711384708059
+          },
+          "directLegacy": {
+            "interval": [
+              0.004207507899173352,
+              0.012883402374773157
+            ],
+            "novel": 0.030641332425262218,
+            "overall": 0.008604506934753505
+          },
+          "directRouteLocal": {
+            "interval": [
+              -0.001207892261993631,
+              0.005051057811783976
+            ],
+            "novel": 0.007283264157243257,
+            "overall": 0.001860946027550417
+          },
+          "directSplitPairs": {
+            "interval": [
+              -0.0011070738372074508,
+              0.0047501162055253775
+            ],
+            "novel": 0.008284921327981967,
+            "overall": 0.0017958216658538135
+          },
+          "directSupport": {
+            "interval": [
+              -0.00042322117790938145,
+              0.005400067854903789
+            ],
+            "novel": 0.00870500455911201,
+            "overall": 0.0024578234363771363
+          },
+          "learnedExisting": {
+            "interval": [
+              -0.00017633004804202813,
+              0.0035851828723823544
+            ],
+            "novel": 0.005744647788948641,
+            "overall": 0.001672828766671848
+          },
+          "learnedLegacy": {
+            "interval": [
+              -0.00047303709452079933,
+              0.004756298994451089
+            ],
+            "novel": 0.007676789591106183,
+            "overall": 0.002120557909734886
+          },
+          "learnedRouteLocal": {
+            "interval": [
+              -0.002216573389906242,
+              0.0008939967137212006
+            ],
+            "novel": -0.00036072178335916274,
+            "overall": -0.0006848794423141426
+          },
+          "learnedSplitPairs": {
+            "interval": [
+              -0.0016910809143952836,
+              -0.00010979721576962774
+            ],
+            "novel": -0.0011133334103367839,
+            "overall": -0.0009039441046182688
+          },
+          "resetDirect": {
+            "interval": [
+              -0.002706619807596224,
+              0.004901414480997866
+            ],
+            "novel": 0.00029931376399647096,
+            "overall": 0.0010925866805877949
+          },
+          "uniform": {
+            "interval": [
+              -0.0011001643586806707,
+              0.005519624713271472
+            ],
+            "novel": 0.00032627694266850046,
+            "overall": 0.0021895229577951047
+          }
+        },
+        "panelBrier": {
+          "familiar/independent": {
+            "directExisting": 0.23598503509209204,
+            "directLegacy": 0.23271304626067638,
+            "directRouteLocal": 0.2443242138847741,
+            "directSplitPairs": 0.24243839005471035,
+            "directSupport": 0.24645252723180022,
+            "learnedExisting": 0.249277830171317,
+            "learnedLegacy": 0.25040840617282606,
+            "learnedRouteLocal": 0.249961599207959,
+            "learnedSplitPairs": 0.2500381287504517,
+            "learnedSupport": 0.25098591128366865,
+            "resetDirect": 0.2500000442885487,
+            "uniform": 0.25
+          },
+          "familiar/inverted": {
+            "directExisting": 0.23281000604099075,
+            "directLegacy": 0.22756222135112694,
+            "directRouteLocal": 0.23886205677076838,
+            "directSplitPairs": 0.2436000014328798,
+            "directSupport": 0.24395037017061177,
+            "learnedExisting": 0.24966687743594568,
+            "learnedLegacy": 0.2403551432482972,
+            "learnedRouteLocal": 0.2424045084377779,
+            "learnedSplitPairs": 0.24971438443456842,
+            "learnedSupport": 0.2518701048291471,
+            "resetDirect": 0.2484490837644966,
+            "uniform": 0.25
+          },
+          "familiar/rebound": {
+            "directExisting": 0.24187595855472144,
+            "directLegacy": 0.24207803068394868,
+            "directRouteLocal": 0.2481555527473733,
+            "directSplitPairs": 0.24767719516003617,
+            "directSupport": 0.246237066413298,
+            "learnedExisting": 0.23807313430194404,
+            "learnedLegacy": 0.2412895954036258,
+            "learnedRouteLocal": 0.24910238028984052,
+            "learnedSplitPairs": 0.24870237521873667,
+            "learnedSupport": 0.24648188852413172,
+            "resetDirect": 0.2475,
+            "uniform": 0.25
+          },
+          "familiar/retained": {
+            "directExisting": 0.22479112911618435,
+            "directLegacy": 0.22770635158954033,
+            "directRouteLocal": 0.23820161229682765,
+            "directSplitPairs": 0.23130022547558945,
+            "directSupport": 0.23199152954717223,
+            "learnedExisting": 0.23717512117668674,
+            "learnedLegacy": 0.23799308419701848,
+            "learnedRouteLocal": 0.2382842877676593,
+            "learnedSplitPairs": 0.2325558165089573,
+            "learnedSupport": 0.2344510194713657,
+            "resetDirect": 0.2453832344439843,
+            "uniform": 0.25
+          },
+          "novel/independent": {
+            "directExisting": 0.28177274795224594,
+            "directLegacy": 0.2836714138006427,
+            "directRouteLocal": 0.2611275412316928,
+            "directSplitPairs": 0.26199850521374296,
+            "directSupport": 0.26710649312002344,
+            "learnedExisting": 0.26877095211462043,
+            "learnedLegacy": 0.26963325122759735,
+            "learnedRouteLocal": 0.2564065705700026,
+            "learnedSplitPairs": 0.25833848156852857,
+            "learnedSupport": 0.2608685092323622,
+            "resetDirect": 0.251608030038972,
+            "uniform": 0.25
+          },
+          "novel/inverted": {
+            "directExisting": 0.26752673850448216,
+            "directLegacy": 0.26900265853487165,
+            "directRouteLocal": 0.2512820838891068,
+            "directSplitPairs": 0.2527676809616868,
+            "directSupport": 0.2512183524333344,
+            "learnedExisting": 0.23653316680509598,
+            "learnedLegacy": 0.23716600434506344,
+            "learnedRouteLocal": 0.23922235522468416,
+            "learnedSplitPairs": 0.23645481691329145,
+            "learnedSupport": 0.2378438852344598,
+            "resetDirect": 0.2477603608687889,
+            "uniform": 0.25
+          },
+          "novel/rebound": {
+            "directExisting": 0.2853082486684182,
+            "directLegacy": 0.2926537484027977,
+            "directRouteLocal": 0.2612821579876776,
+            "directSplitPairs": 0.2624148855261921,
+            "directSupport": 0.26118931169948767,
+            "learnedExisting": 0.2608238490287869,
+            "learnedLegacy": 0.26760824868675337,
+            "learnedRouteLocal": 0.25494139598749344,
+            "learnedSplitPairs": 0.2519480752478488,
+            "learnedSupport": 0.2526216715083405,
+            "resetDirect": 0.25436403858418366,
+            "uniform": 0.25
+          },
+          "novel/retained": {
+            "directExisting": 0.27631086318514897,
+            "directLegacy": 0.27593240119206286,
+            "directRouteLocal": 0.2541361657498219,
+            "directSplitPairs": 0.2546535058396321,
+            "directSupport": 0.2540007532129286,
+            "learnedExisting": 0.25554551543661724,
+            "learnedLegacy": 0.2549945463343366,
+            "learnedRouteLocal": 0.24668168331370913,
+            "learnedSplitPairs": 0.24750018485831005,
+            "learnedSupport": 0.2473608262541635,
+            "resetDirect": 0.24615971779336734,
+            "uniform": 0.25
+          }
+        }
+      },
+      "seededDiversePair": {
+        "brier": {
+          "directExisting": 0.2560727317218541,
+          "directLegacy": 0.25738652764015313,
+          "directRouteLocal": 0.2492826505654439,
+          "directSplitPairs": 0.2505952988901746,
+          "directSupport": 0.2488417939638176,
+          "learnedExisting": 0.24922282740025836,
+          "learnedLegacy": 0.25125545860508713,
+          "learnedRouteLocal": 0.2474918265157515,
+          "learnedSplitPairs": 0.2467453642260118,
+          "learnedSupport": 0.24705188977756393,
+          "resetDirect": 0.24760538250591005,
+          "uniform": 0.25
+        },
+        "pairedGains": {
+          "directExisting": {
+            "interval": [
+              0.005428694425052156,
+              0.01266852602292
+            ],
+            "novel": 0.02956549992991141,
+            "overall": 0.009020841944290175
+          },
+          "directLegacy": {
+            "interval": [
+              0.006605865401946429,
+              0.014204406028413195
+            ],
+            "novel": 0.03249408340050438,
+            "overall": 0.010334637862589246
+          },
+          "directRouteLocal": {
+            "interval": [
+              -0.0003120857613284809,
+              0.004867043060238928
+            ],
+            "novel": 0.007911205768275135,
+            "overall": 0.0022307607878800156
+          },
+          "directSplitPairs": {
+            "interval": [
+              0.0009288369087401604,
+              0.006231957106165344
+            ],
+            "novel": 0.010429511950894227,
+            "overall": 0.003543409112610694
+          },
+          "directSupport": {
+            "interval": [
+              -0.0007590646616690323,
+              0.004425905835456266
+            ],
+            "novel": 0.007673496823511074,
+            "overall": 0.0017899041862536862
+          },
+          "learnedExisting": {
+            "interval": [
+              0.0002097236833725213,
+              0.004182205343359409
+            ],
+            "novel": 0.005118544939055818,
+            "overall": 0.002170937622694447
+          },
+          "learnedLegacy": {
+            "interval": [
+              0.00187229758134633,
+              0.0065501982035230544
+            ],
+            "novel": 0.007700058141885835,
+            "overall": 0.00420356882752322
+          },
+          "learnedRouteLocal": {
+            "interval": [
+              -0.0006457372244395184,
+              0.0015160821222072848
+            ],
+            "novel": 0.0006313657826847662,
+            "overall": 0.0004399367381875739
+          },
+          "learnedSplitPairs": {
+            "interval": [
+              -0.0009630655623151826,
+              0.00037277406539103046
+            ],
+            "novel": -0.0005917942267838763,
+            "overall": -0.0003065255515521361
+          },
+          "resetDirect": {
+            "interval": [
+              -0.0026474548384889103,
+              0.0036582468663305125
+            ],
+            "novel": -0.0011834357666252278,
+            "overall": 0.0005534927283461404
+          },
+          "uniform": {
+            "interval": [
+              -0.0001740409784580494,
+              0.006076307323475247
+            ],
+            "novel": 0.0020296485849816645,
+            "overall": 0.0029481102224360885
+          }
+        },
+        "panelBrier": {
+          "familiar/independent": {
+            "directExisting": 0.2342256424362696,
+            "directLegacy": 0.23167382172323125,
+            "directRouteLocal": 0.24224899461641364,
+            "directSplitPairs": 0.24253010911798592,
+            "directSupport": 0.24311525115848354,
+            "learnedExisting": 0.2537758034907765,
+            "learnedLegacy": 0.2539298451718604,
+            "learnedRouteLocal": 0.2510873265756517,
+            "learnedSplitPairs": 0.25079728844539134,
+            "learnedSupport": 0.2524416217323783,
+            "resetDirect": 0.24972941708174734,
+            "uniform": 0.25
+          },
+          "familiar/inverted": {
+            "directExisting": 0.22833273402517862,
+            "directLegacy": 0.22613176735750984,
+            "directRouteLocal": 0.23709548201194303,
+            "directSplitPairs": 0.2421288441301743,
+            "directSupport": 0.23748784049623578,
+            "learnedExisting": 0.24338167845000036,
+            "learnedLegacy": 0.2390320714908255,
+            "learnedRouteLocal": 0.24239943596217262,
+            "learnedSplitPairs": 0.24768274039053606,
+            "learnedSupport": 0.2469879463737496,
+            "resetDirect": 0.24553232588911952,
+            "uniform": 0.25
+          },
+          "familiar/rebound": {
+            "directExisting": 0.24603768744942725,
+            "directLegacy": 0.24616245253691132,
+            "directRouteLocal": 0.24925104046363938,
+            "directSplitPairs": 0.2494647078490277,
+            "directSupport": 0.24916332360133386,
+            "learnedExisting": 0.24679340142669953,
+            "learnedLegacy": 0.25086452718089636,
+            "learnedRouteLocal": 0.2515126466163772,
+            "learnedSplitPairs": 0.2523647541276558,
+            "learnedSupport": 0.2505678870255898,
+            "resetDirect": 0.248255390306362,
+            "uniform": 0.25
+          },
+          "familiar/retained": {
+            "directExisting": 0.22984238448423824,
+            "directLegacy": 0.23326644024148196,
+            "directRouteLocal": 0.2421394586983815,
+            "directSplitPairs": 0.2370392765605587,
+            "directSupport": 0.23839254350036995,
+            "learnedExisting": 0.23747615041829379,
+            "learnedLegacy": 0.24353558676949805,
+            "learnedRouteLocal": 0.24052833418099806,
+            "learnedSplitPairs": 0.2336039020915731,
+            "learnedSupport": 0.2345362574287202,
+            "resetDirect": 0.2501782641764791,
+            "uniform": 0.25
+          },
+          "novel/independent": {
+            "directExisting": 0.2790054967081508,
+            "directLegacy": 0.28392697623239366,
+            "directRouteLocal": 0.2573164750205992,
+            "directSplitPairs": 0.25674343709838593,
+            "directSupport": 0.25494637886317295,
+            "learnedExisting": 0.26650750332018514,
+            "learnedLegacy": 0.27338119980824444,
+            "learnedRouteLocal": 0.25862086528449724,
+            "learnedSplitPairs": 0.2555338092685336,
+            "learnedSupport": 0.25795113477859244,
+            "resetDirect": 0.24877039495663542,
+            "uniform": 0.25
+          },
+          "novel/inverted": {
+            "directExisting": 0.26874329946928277,
+            "directLegacy": 0.26938940255057264,
+            "directRouteLocal": 0.25140508037141385,
+            "directSplitPairs": 0.25351136036828664,
+            "directSupport": 0.2515386000681742,
+            "learnedExisting": 0.24010638380623917,
+            "learnedLegacy": 0.2388359049167988,
+            "learnedRouteLocal": 0.24060666358951077,
+            "learnedSplitPairs": 0.24005986567005316,
+            "learnedSupport": 0.24059457209532398,
+            "resetDirect": 0.24693619951032306,
+            "uniform": 0.25
+          },
+          "novel/rebound": {
+            "directExisting": 0.27997659725086554,
+            "directLegacy": 0.28187976241611956,
+            "directRouteLocal": 0.2537099106501661,
+            "directSplitPairs": 0.25956190666289136,
+            "directSupport": 0.2547480012938342,
+            "learnedExisting": 0.25320120527245726,
+            "learnedLegacy": 0.25312028411687065,
+            "learnedRouteLocal": 0.24586693570780574,
+            "learnedSplitPairs": 0.247248809900602,
+            "learnedSupport": 0.24708313259277193,
+            "resetDirect": 0.24347300643178343,
+            "uniform": 0.25
+          },
+          "novel/retained": {
+            "directExisting": 0.2824180119514198,
+            "directLegacy": 0.28666159806300495,
+            "directRouteLocal": 0.2610947626909948,
+            "directSplitPairs": 0.2637827493340863,
+            "directSupport": 0.2613424127289363,
+            "learnedExisting": 0.25254049301741505,
+            "learnedLegacy": 0.2573442493857028,
+            "learnedRouteLocal": 0.24931240420899867,
+            "learnedSplitPairs": 0.24667174391374913,
+            "learnedSupport": 0.24625256619338504,
+            "resetDirect": 0.24796806169483052,
+            "uniform": 0.25
+          }
+        }
+      },
+      "supportInfoPair": {
+        "brier": {
+          "directExisting": 0.2530286065276991,
+          "directLegacy": 0.2554811406247397,
+          "directRouteLocal": 0.24737906835496726,
+          "directSplitPairs": 0.24832588194949173,
+          "directSupport": 0.24563016675942817,
+          "learnedExisting": 0.25102868748218843,
+          "learnedLegacy": 0.25253777731043825,
+          "learnedRouteLocal": 0.24819741814395757,
+          "learnedSplitPairs": 0.24718948130920468,
+          "learnedSupport": 0.24808649036532276,
+          "resetDirect": 0.24743124326010515,
+          "uniform": 0.25
+        },
+        "pairedGains": {
+          "directExisting": {
+            "interval": [
+              0.0022090524401671215,
+              0.00765873701141086
+            ],
+            "novel": 0.023064177792522192,
+            "overall": 0.004942116162376341
+          },
+          "directLegacy": {
+            "interval": [
+              0.004270363007139019,
+              0.01057079403642832
+            ],
+            "novel": 0.02885397354210501,
+            "overall": 0.007394650259416912
+          },
+          "directRouteLocal": {
+            "interval": [
+              -0.0023034333678710623,
+              0.0008936856503565735
+            ],
+            "novel": 0.0035849161997061584,
+            "overall": -0.0007074220103555039
+          },
+          "directSplitPairs": {
+            "interval": [
+              -0.0014457159253492182,
+              0.0019543937676640517
+            ],
+            "novel": 0.006113525705740525,
+            "overall": 0.00023939158416896086
+          },
+          "directSupport": {
+            "interval": [
+              -0.004162373022496477,
+              -0.0007542896342744376
+            ],
+            "novel": 0.0006461630683125981,
+            "overall": -0.0024563236058945965
+          },
+          "learnedExisting": {
+            "interval": [
+              0.0010520794595721657,
+              0.004831614722073713
+            ],
+            "novel": 0.00608038020943333,
+            "overall": 0.0029421971168656297
+          },
+          "learnedLegacy": {
+            "interval": [
+              0.0015181652175343101,
+              0.007391189209750932
+            ],
+            "novel": 0.010261422334548832,
+            "overall": 0.004451286945115449
+          },
+          "learnedRouteLocal": {
+            "interval": [
+              -0.0008418952522385976,
+              0.0010418964589718404
+            ],
+            "novel": 0.0014885997693580763,
+            "overall": 0.00011092777863481713
+          },
+          "learnedSplitPairs": {
+            "interval": [
+              -0.0017726878302331839,
+              -1.9869229722672314e-05
+            ],
+            "novel": -0.0007076712070978724,
+            "overall": -0.0008970090561181048
+          },
+          "resetDirect": {
+            "interval": [
+              -0.00284719555965979,
+              0.0015549085529344608
+            ],
+            "novel": -0.002566091478857588,
+            "overall": -0.0006552471052176326
+          },
+          "uniform": {
+            "interval": [
+              -3.532595686302903e-05,
+              0.003931002498187221
+            ],
+            "novel": 0.0009338352114348753,
+            "overall": 0.0019135096346772178
+          }
+        },
+        "panelBrier": {
+          "familiar/independent": {
+            "directExisting": 0.23342131192793303,
+            "directLegacy": 0.23142918069301027,
+            "directRouteLocal": 0.24263276559582259,
+            "directSplitPairs": 0.24138807572312326,
+            "directSupport": 0.2432222867070204,
+            "learnedExisting": 0.25133226650294443,
+            "learnedLegacy": 0.250070277253471,
+            "learnedRouteLocal": 0.24886138055970208,
+            "learnedSplitPairs": 0.2510355611845572,
+            "learnedSupport": 0.2515689355715426,
+            "resetDirect": 0.2479562904245882,
+            "uniform": 0.25
+          },
+          "familiar/inverted": {
+            "directExisting": 0.22357528732479862,
+            "directLegacy": 0.22207597420401332,
+            "directRouteLocal": 0.23511158970589918,
+            "directSplitPairs": 0.23486299918115217,
+            "directSupport": 0.23363958033937846,
+            "learnedExisting": 0.24030030517276418,
+            "learnedLegacy": 0.2402802017107945,
+            "learnedRouteLocal": 0.24373109746998162,
+            "learnedSplitPairs": 0.24119366267320433,
+            "learnedSupport": 0.24464069377642975,
+            "resetDirect": 0.24909232425711622,
+            "uniform": 0.25
+          },
+          "familiar/rebound": {
+            "directExisting": 0.2481319579068211,
+            "directLegacy": 0.24825131120946775,
+            "directRouteLocal": 0.2504879103542659,
+            "directSplitPairs": 0.2502835640245434,
+            "directSupport": 0.25108215751497254,
+            "learnedExisting": 0.2511876476106599,
+            "learnedLegacy": 0.250389692469304,
+            "learnedRouteLocal": 0.2511046539179787,
+            "learnedSplitPairs": 0.25248946295388935,
+            "learnedSupport": 0.25247738551583065,
+            "resetDirect": 0.2491471064739363,
+            "uniform": 0.25
+          },
+          "familiar/retained": {
+            "directExisting": 0.230578924737691,
+            "directLegacy": 0.23041210556874564,
+            "directRouteLocal": 0.24019595723066545,
+            "directSplitPairs": 0.23935365468989253,
+            "directSupport": 0.23824799808654315,
+            "learnedExisting": 0.24482310057914494,
+            "learnedLegacy": 0.24225169855748058,
+            "learnedRouteLocal": 0.23966315497230556,
+            "learnedSplitPairs": 0.23936318933611747,
+            "learnedSupport": 0.23974024890451875,
+            "resetDirect": 0.2472539316863704,
+            "uniform": 0.25
+          },
+          "novel/independent": {
+            "directExisting": 0.2753176615519507,
+            "directLegacy": 0.2819499243593155,
+            "directRouteLocal": 0.2533684473554473,
+            "directSplitPairs": 0.25770203450295975,
+            "directSupport": 0.24991394300871583,
+            "learnedExisting": 0.26304018455962935,
+            "learnedLegacy": 0.26663914957238505,
+            "learnedRouteLocal": 0.2539298998950095,
+            "learnedSplitPairs": 0.2563320484328153,
+            "learnedSupport": 0.2541723307100502,
+            "resetDirect": 0.2482930598040186,
+            "uniform": 0.25
+          },
+          "novel/inverted": {
+            "directExisting": 0.2646951712833398,
+            "directLegacy": 0.2677458816927878,
+            "directRouteLocal": 0.24951715125177548,
+            "directSplitPairs": 0.2521255954244044,
+            "directSupport": 0.247714813685589,
+            "learnedExisting": 0.2395628018016596,
+            "learnedLegacy": 0.2408269607796366,
+            "learnedRouteLocal": 0.24105191211590377,
+            "learnedSplitPairs": 0.23728523565438736,
+            "learnedSupport": 0.24040540133977406,
+            "resetDirect": 0.2433700427893692,
+            "uniform": 0.25
+          },
+          "novel/rebound": {
+            "directExisting": 0.27696885864369725,
+            "directLegacy": 0.28317501711448534,
+            "directRouteLocal": 0.25458645528763624,
+            "directSplitPairs": 0.25621106033070484,
+            "directSupport": 0.25183000199332783,
+            "learnedExisting": 0.26189477872630956,
+            "learnedLegacy": 0.266376286272332,
+            "learnedRouteLocal": 0.2547291287931257,
+            "learnedSplitPairs": 0.2515095960120506,
+            "learnedSupport": 0.25279320350845436,
+            "resetDirect": 0.250964709323499,
+            "uniform": 0.25
+          },
+          "novel/retained": {
+            "directExisting": 0.2715396788453615,
+            "directLegacy": 0.27880973015609195,
+            "directRouteLocal": 0.2531322700582261,
+            "directSplitPairs": 0.25468007171915363,
+            "directSupport": 0.24939055273987817,
+            "learnedExisting": 0.2560884149043954,
+            "learnedLegacy": 0.2634679518681021,
+            "learnedRouteLocal": 0.2525081174276538,
+            "learnedSplitPairs": 0.24830709422661573,
+            "learnedSupport": 0.24889372359598189,
+            "resetDirect": 0.24337248132194328,
+            "uniform": 0.25
+          }
+        }
+      }
+    }
+  }
+}
