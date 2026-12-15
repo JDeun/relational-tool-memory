@@ -30,6 +30,8 @@ R467의 관계 모델은 새 입력의 확률을 요청마다 따로 계산했�
 
 GB10의 새 환경 96개에서 보류 요청 480건을 채점했다. 이전 관계 가중치를 같은 요청에 적용한 Brier는 0.23444였다. 결합 관계 판독은 0.19868, 같은 크기 12,624 파라미터의 개별 관측 결합 판독은 0.22830이었다. 직접 비교 중 효과별 규칙은 0.15673이었다. 정책 공유율이 낮아진 집단에서 학습형 0.21268은 경험적 규칙 0.21251에 근접했고, 공유율이 유지된 집단에서는 효과별 규칙이 학습형보다 0.08738 낮았다. 출처 정정의 실제 재확인 뒤 96개 환경에서 관계 상태와 원시 확률을 모두 복원했다. 직접 비교 대비 기준에 미달해 두 결합 가중치를 연구 기록으로 보존한다. [R468 결과](../research/results/rtm-autoresearch-468.json) · [관계 가중치](../research/models/rtm-transfer-468-pairs.safetensors) · [개별 관측 가중치](../research/models/rtm-transfer-468-events.safetensors)
 
+Mac에서 같은 CUDA 학습 가중치를 불러와 실제 도구와 동결 Qwen을 다시 실행했다. 480건의 라벨과 모든 대조의 이진 분류가 GB10과 같았다. 결합 관계 모델에서 최대 확률 차이는 판독 전 0.00000030, Qwen 판독 뒤 0.00003441이었다. Brier는 Mac 0.19867788과 GB10 0.19867766이었다. 정정 복원과 채택 판정도 양쪽에서 일치했다. [Mac 재현](../research/results/rtm-autoresearch-468-mac.json)
+
 `8e81e5c`의 `rtm_joint_policy_transfer.py`를 사용하고 `--previous`에 R467 관계 가중치를 지정한다. R467과 같은 방식으로 CUDA 학습과 고정 Qwen 판독을 분리한다. 저장한 가중치를 다시 읽을 때는 아래처럼 훈련 기록도 함께 준비한다. 결과의 SHA-256은 `82e7fccd15868f77ce4956118299ac88a605bb434c081a6a5b3e7f1c71b6b036`이다. [R467 훈련 기록](../research/models/rtm-transfer-467-training.json) · [R468 훈련 기록](../research/models/rtm-transfer-468-training.json)
 
 ```sh
