@@ -35,6 +35,7 @@ TRAIN = "rtm/522/training"
 HOLD = "rtm/522/native-held"
 STEPS = 1200
 BATCH = 32
+SCOPED_TRAIN_CASES = 1536
 FAMILIES = ((0, 15), (3, 5, 10, 12), (6, 9), (1, 2, 4, 7, 8, 11, 13, 14))
 TRAIN_WEIGHT = ((2, 2, 5, 3), (2, 5, 2, 3), (1, 3, 2, 6), (4, 3, 4, 1))
 TOOLS = ("xml", "ini", "base32", "utf16")
@@ -124,7 +125,7 @@ def take(call, split, world, cell, defect, sequence):
 def training():
     examples = []
     histogram = torch.zeros((len(TOOLS), 16), dtype=torch.int64)
-    for number in range(1536):
+    for number in range(SCOPED_TRAIN_CASES):
         kind, mask, hidden, _, _ = world_policy(TRAIN, number)
         histogram[kind, mask] += 1
         support = [row_for(kind, i, cell, defect, group, provenance, int(bool(defect and mask & (1 << cell))))
@@ -209,7 +210,7 @@ def forecast(models, histogram, support, world, split):
     return points, prediction
 
 
-def collect(models, histogram, tools, split, count):
+def collect(models, histogram, tools, split, count, *, correction_arm="grouped"):
     prepared = []
     for world in range(count):
         kind, mask, held, family, _ = world_policy(split, world, shifted=world >= 128)
@@ -236,7 +237,7 @@ def collect(models, histogram, tools, split, count):
         row["heldReceipts"] = held
         row["labels"] = [item["rejected"] for item in held]
         kind, _, hidden, *_ = world_policy(split, world, shifted=row["shifted"])
-        candidate = models["grouped"]
+        candidate = models[correction_arm]
         candidate.restore(support, 1)
         queries = [context(kind, *point) for point in row["points"]]
         saved = candidate.predict(queries)
@@ -247,7 +248,7 @@ def collect(models, histogram, tools, split, count):
         replay = take(call, split, world, hidden ^ 3, 1, 200)
         assert replay["rejected"] == item.rejected
         candidate.correct(replace(item, rejected=replay["rejected"]))
-        assert saved == row["predictions"]["grouped"] == candidate.predict(queries)
+        assert saved == row["predictions"][correction_arm] == candidate.predict(queries)
         assert all(torch.equal(value, getattr(candidate, f"_state_{key}")) for key, value in zip(State._fields, state, strict=True))
         row["correction"] = {"changed": changed, "execution": replay}
     assert frozen == seal([{key: value for key, value in row.items() if key not in {"labels", "correction", "heldReceipts"}} for row in rows])
@@ -281,11 +282,55 @@ def summarize(rows, legacy):
             "researchKeep": keep, "correctionsChanged": sum(row["correction"]["changed"] for row in rows)}
 
 
+def audit(result, models, histogram, *, split=HOLD, run=RUN, arm="grouped", summarize_result=summarize):
+    """Replay the frozen observations and verify each native receipt independently."""
+    rows = result["rows"]
+    assert result["run"] == run and [row["world"] for row in rows] == list(range(256))
+    assert result["predictionSeal"] == seal([
+        {key: value for key, value in row.items() if key not in {"labels", "correction", "heldReceipts"}} for row in rows
+    ])
+    calls = Counter()
+
+    def replay(world, cell, defect, sequence, expected):
+        actual = take(lambda value: resolve(split, **value), split, world, cell, defect, sequence)
+        assert actual == expected
+        calls[("openapi", "mcp")[world // len(TOOLS) % 2]] += 1
+        return actual["rejected"]
+
+    for row in rows:
+        world = row["world"]
+        kind, mask, hidden, family, _ = world_policy(split, world, shifted=world >= 128)
+        assert row["tool"] == TOOLS[kind] and row["family"] == family and row["shifted"] == (world >= 128)
+        support = []
+        for i, ((cell, defect, group, provenance), entry) in enumerate(zip(layout(split, world, hidden), row["support"], strict=True)):
+            rejected = replay(world, cell, defect, i, entry["execution"])
+            assert rejected == int(bool(defect and mask & (1 << cell)))
+            observation = row_for(kind, i, cell, defect, group, provenance, rejected)
+            assert tuple(entry["descriptor"]) == observation.descriptor and entry["source"] == observation.group
+            support.append(observation)
+        points, prediction = forecast(models, histogram, support, world, split)
+        assert list(points) == [tuple(point) for point in row["points"]] and prediction == row["predictions"]
+        for i, ((cell, defect), label, receipt) in enumerate(zip(points, row["labels"], row["heldReceipts"], strict=True)):
+            assert replay(world, cell, defect, 100 + i, receipt) == label
+        model = models[arm]
+        original = next(item for item in support if item.kind == "intervention")
+        queries = [context(kind, *point) for point in points]
+        model.correct(replace(original, rejected=1 - original.rejected))
+        assert (model.predict(queries) != prediction[arm]) == row["correction"]["changed"]
+        corrected = replay(world, hidden ^ 3, 1, 200, row["correction"]["execution"])
+        assert corrected == original.rejected
+        model.correct(replace(original, rejected=corrected))
+        assert model.predict(queries) == prediction[arm]
+    assert summarize_result(rows, result["legacy"]) == result["summary"]
+    return {"verifiedWorlds": len(rows), "heldRequests": len(rows) * len(rows[0]["points"]), "auditedExecutions": calls}
+
+
 def main():
     parser = argparse.ArgumentParser()
     stage = parser.add_mutually_exclusive_group(required=True)
     stage.add_argument("--train", action="store_true")
     stage.add_argument("--evaluate", action="store_true")
+    stage.add_argument("--audit", type=Path)
     parser.add_argument("--weights-dir", type=Path, required=True)
     parser.add_argument("--release", required=True)
     parser.add_argument("--device", default="cpu", choices=("cpu", "cuda"))
@@ -317,6 +362,11 @@ def main():
         model.load_state_dict(load_file(path), strict=True)
         models[name] = model.eval().requires_grad_(False)
     assert len({sum(p.numel() for p in m.parameters()) for m in models.values()}) == 1
+    if args.audit:
+        result = json.loads(args.audit.read_text())
+        assert result["release"] == args.release and result["training"] == log and result["frozenWeights"] == digest(frozen)
+        print(json.dumps(audit(result, models, torch.tensor(log["histogram"])), sort_keys=True))
+        return
     with (http_tool(partial(resolve, HOLD), published=API, endpoint=ROUTE, structured=True) as http,
           mcp_tool(__file__, arguments=(HOLD,), structured=True) as mcp):
         rows, frozen_predictions = collect(models, torch.tensor(log["histogram"]), {"openapi": http, "mcp": mcp}, HOLD, 256)
