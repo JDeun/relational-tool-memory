@@ -33,6 +33,7 @@ from rtm_model.probes import ProbePlan, ProbeStudy, validate_receipt
 CELLS = (1, 2, 3)
 ARMS = ("split", "direct", "events", "pairs")
 WORKLOADS = ((.45, .15, .40), (.15, .45, .40), (.15, .15, .70))
+TARGET_NAMES = {2: "base32", 3: "utf16"}
 
 
 def distribution(tables, mass):
@@ -205,7 +206,7 @@ def run(args):
             row["labels"] = [actual(db, policies, row["target"], cell, 1, f"{key}-{cell}") for cell in CELLS]
     groups = {"all": rows, "invariant": [row for row in rows if not row["sourceDisagreement"]]}
     groups.update({key: [row for row in rows if row["group"] == key] for key in ("stable", "shifted")})
-    groups.update({kind: [row for row in rows if row["target"] == kind] for kind in TARGETS})
+    groups.update({name: [row for row in rows if row["target"] == kind] for kind, name in TARGET_NAMES.items()})
     scores = {key: summarize(examples) for key, examples in groups.items() if examples}
 
     def meets_bar(candidate, comparisons):
@@ -213,7 +214,8 @@ def run(args):
             return scores[group][control]["weighted"] - scores[group][candidate]["weighted"]
 
         return (all(gain("all", control) >= .01 for control in comparisons)
-                and all(gain(g, control) >= -.015 for control, g in product(comparisons, ("stable", "shifted", *TARGETS))))
+                and all(gain(g, control) >= -.015 for control, g in
+                        product(comparisons, ("stable", "shifted", *TARGET_NAMES.values()))))
 
     return {"run": 471, "releaseCommit": args.release_commit, "weightSha256": manifest["weightSha256"],
             "actionGainChecks": verify_gains(), "forecastCommitment": commitment, "rows": rows, "scores": scores,
