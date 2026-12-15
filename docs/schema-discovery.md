@@ -219,6 +219,10 @@ GB10에서 OpenAPI·SQLite와 MCP·JSON Schema의 네 제약을 검증했습니�
 
 응답의 `learned`와 `reference`는 같은 원장 리비전에서 나옵니다. `reference`는 등록된 가설 판독입니다. `learned`는 그 판독에 사용한 승인 관측으로 경험 상태와 관계 슬롯을 쓰고 동결 Qwen을 거쳐 읽은 확률입니다. 활성 증거가 갱신되면 새 리비전의 상태를 원장 기록에서 다시 씁니다. 가설 판독이 보류하거나 정책 버전이나 입력 원문·계측이 현재 승인 내용과 일치하지 않으면 두 판독이 보류됩니다. 투영한 활성 기록이 256건보다 많으면 학습형 판독을 보류합니다. 이 경로는 실행기의 동일 근거 비교와 채택 평가에 사용합니다. [경로 비교와 복구 검증](../research-history/durable-learned-comparison-autoresearch.md)
 
+축 평균 관계 기억을 평가할 스코프에는 `learned_memory_comparison`과 함께 `learned_axis_memory_sha256`에 전용 가중치 파일의 SHA-256을 지정합니다. `serve`와 `audit-schema`에 `--axis-memory-weights`로 그 파일을 제공합니다. 예를 들어 R546의 `research/models/r546/equivariant.safetensors`는 `e0822457fa364ce206ef935044bb685a4a61031ce551083a0df980c21fcc9d53`입니다. 축 평균을 구성하지 않은 스코프에는 기존 `--memory-weights`를 적용합니다. 축 평균 설정과 가중치 해시는 스코프 원장의 초기 선언에 고정됩니다. 사용 중인 원장에 새 가중치를 평가할 때 별도 승인 스코프를 생성합니다. [제품 검증 계획](../research-history/durable-learned-comparison-autoresearch.md#r552-승인된-원장에서-읽는-축-평균-관계-기억)
+
+이 판독기는 같은 영수증을 두 결과 극성과 여덟 조건 표현에서 읽습니다. 관계 상태의 쓰기는 관측 쌍 수에 따라 묶음을 제한하고, 완성한 상태는 해당 리비전의 조회에서 재사용합니다. 표현별 확률을 평균한 뒤 동결 Qwen으로 읽습니다. 활성화 범위는 실행기의 학습형 비교 경로입니다. [내부 상태의 판독 비용과 복원](../research-history/durable-learned-comparison-autoresearch.md#r550-결과)
+
 ## 운영 검증 범위
 
 인증된 로컬 HTTP 요청 320건에 네 읽기 작업자와 정정을 섞었습니다. 리비전 혼입은 0건, 캐시가 찬 요청의 p95는 4.52ms였고 디스크에서 복원한 응답은 같았습니다. 다른 실험에서 준비 중 Qwen 순전파를 한 번 실행해 두 범위에서 계산을 공유했습니다. 서버 준비에 약 4.12초가 걸렸으며, 준비 직후 범위별 첫 응답은 5.52ms와 1.36ms였습니다. [HTTP 운영 모형 221](../research/results/rtm-autoresearch-221.json) · [초기 계산 공유 224](../research/results/rtm-autoresearch-224.json)

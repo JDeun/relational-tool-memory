@@ -8,6 +8,7 @@ from rtm_service.adaptive_measurement import ROUTE_CHALLENGES
 from rtm_service.memory import identifier, require, shape, text
 from rtm_service.versioned_execution import valid_attempt, valid_stage_projection
 
+from .axis_memory import AxisMemory
 from .discovery import decimal_domain
 from .qwen import PersistentRTM
 from .schema_memory import SchemaRTM
@@ -129,7 +130,7 @@ def instrument_catalog(value, decimal_keys=(), *, schema=None, point_count=None)
     return catalog
 
 
-def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
+def load_cases(manifest, checkpoint, memory_weights, *, threads=4, axis_memory_weights=None):
     raw = manifest.read_bytes()
     document = json.loads(raw, object_pairs_hook=unique_fields)
     shape(document, ("scopes",))
@@ -139,6 +140,10 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         exact = json.loads(raw, object_pairs_hook=unique_fields, parse_float=Decimal)["scopes"]
         scopes = [precise if isinstance(entry, dict) and "decimal_measurements" in entry else entry
                   for entry, precise in zip(scopes, exact, strict=True)]
+    has_axis_memory = any(isinstance(entry, dict) and "learned_axis_memory_sha256" in entry for entry in scopes)
+    require(has_axis_memory == (axis_memory_weights is not None),
+            "Axis memory weights are required exactly when an approved scope declares their digest.")
+    axis_memory = AxisMemory.load(axis_memory_weights) if has_axis_memory else None
     prepared = {}
     for entry in scopes:
         require(isinstance(entry, dict), "Expected a scope declaration.")
@@ -148,7 +153,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
                                          "decimal_measurements", "presence_paths", "optional_integer_paths", "text_length_paths",
                                          "relation_projection", "hypothesis_prior", "bind_policy_version",
                                          "require_versioned_measurements", "require_execution_receipts", "require_correction_receipts", "failure_codes",
-                                         "track_failure_transitions", "learned_memory_comparison")
+                                         "track_failure_transitions", "learned_memory_comparison", "learned_axis_memory_sha256")
                          if key in entry)
         shape(entry, (*fields, *optional))
         name = identifier(entry["name"])
@@ -211,6 +216,11 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         require(("relation_projection" in entry) == ("hypothesis_prior" in entry)
                 and ("hypothesis_prior" not in entry or isinstance(prior, dict)),
                 "Learned hypotheses require an approved relation projection and prior.")
+        use_axis_memory = "learned_axis_memory_sha256" in entry
+        if use_axis_memory:
+            require(entry.get("learned_memory_comparison") is True and
+                    entry["learned_axis_memory_sha256"] == axis_memory.weights_digest,
+                    "Axis memory requires an approved comparison and a matching weights digest.")
         identities = (tuple(request_identity(point["payload"], point["context"]) for point in entry["points"])
                       if prior is not None or execution_receipts else None)
         prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded, projection, prior, identities, {
@@ -219,7 +229,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
             "allow_probe_paths": probe_paths,
             "confirm_instrument_roles": entry.get("confirm_instrument_roles", False), "failure_codes": failure_codes,
             "track_failure_transitions": failure_transitions,
-            "learned_memory_comparison": entry.get("learned_memory_comparison", False)}
+            "learned_memory_comparison": entry.get("learned_memory_comparison", False),
+            "axis_memory": axis_memory if use_axis_memory else None}
     reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False)
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,
                                    instrumentation=instruments, temporal_probes=temporal, bounded_forecast=bounded,
