@@ -51,12 +51,9 @@ def counts(used):
     return tuple(point for point in base.PROBES if point not in {index for index, _ in used})
 
 
-def compare(prior, row):
-    source = base.evidence(row["source"])
-    target_rows = [*row["targetInitial"], *(plan["execution"] for plan in row["plans"])]
-    target = base.evidence(target_rows)
+def design(prior, source, target, queries):
     source_weights, joint = posterior(prior, source, target)
-    target_outcomes = study.RULES[:, row["queries"]]
+    target_outcomes = study.RULES[:, queries]
     split_by_mode = np.eye(len(study.MODES)).repeat(len(base.TRUTH), axis=1)
     revealed_mode = information(joint, target_outcomes, split_by_mode)
     scores = {}
@@ -74,8 +71,15 @@ def compare(prior, row):
                           key=lambda entry: (round(entry[1], 12), -entry[0]))
         best[role] = {"point": point, "gain": gain}
     chosen = max(study.ROLES, key=lambda role: (round(best[role]["gain"], 12), role))
-    return {"episode": row["episode"], "panel": row["panel"], "before": risk(joint, target_outcomes),
-            "best": best, "chosen": chosen, "gain": best[chosen]["gain"], "gainIfModeKnown": revealed_mode}
+    return {"before": risk(joint, target_outcomes), "best": best, "chosen": chosen,
+            "gain": best[chosen]["gain"], "gainIfModeKnown": revealed_mode}
+
+
+def compare(prior, row):
+    source = base.evidence(row["source"])
+    target_rows = [*row["targetInitial"], *(plan["execution"] for plan in row["plans"])]
+    target = base.evidence(target_rows)
+    return {"episode": row["episode"], "panel": row["panel"], **design(prior, source, target, row["queries"])}
 
 
 def describe(rows):

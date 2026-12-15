@@ -53,9 +53,9 @@ def publication(role):
 
 
 @cache
-def world(episode):
+def world(episode, namespace=NAMESPACE):
     panel, site = divmod(episode, SITES)
-    rng = Random(f"{NAMESPACE}/{episode}")
+    rng = Random(f"{namespace}/{episode}")
     source = rng.choice(base.FAMILIES[rng.choices(range(len(base.FAMILIES)), weights=base.WEIGHTS[0], k=1)[0]])
     target = rng.choice(base.FAMILIES[rng.choices(range(len(base.FAMILIES)), weights=base.WEIGHTS[0], k=1)[0]])
     source_kind = site % len(base.TOOLS)
@@ -63,23 +63,23 @@ def world(episode):
     return panel, source, target, source_kind, target_kind, tuple(rng.sample(base.PROBES, 3)), tuple(rng.sample(base.QUESTIONS, 10))
 
 
-def receipt_hash(role, episode, point, sequence, outcome):
-    return sha256(f"{NAMESPACE}/{role}/{episode}/{point}/{sequence}/{outcome}".encode()).hexdigest()
+def receipt_hash(role, episode, point, sequence, outcome, namespace=NAMESPACE):
+    return sha256(f"{namespace}/{role}/{episode}/{point}/{sequence}/{outcome}".encode()).hexdigest()
 
 
-def provider(role, *, episode, sequence, **options):
+def provider(role, *, episode, sequence, namespace=NAMESPACE, **options):
     point = sum(int(options.get(field, False)) << index for index, field in enumerate(FIELDS[role]))
-    panel, source, target, src_kind, dst_kind, _, _ = world(episode)
+    panel, source, target, src_kind, dst_kind, _, _ = world(episode, namespace)
     if role == "source":
         outcome = base.native(src_kind, source, point, episode * 256 + sequence)
     elif panel < len(TABLES):
         outcome = base.native(dst_kind, source, int(TABLES[panel, point]), episode * 256 + sequence)
     else:
         outcome = base.native(dst_kind, target, point, episode * 256 + sequence)
-    return {"rejected": outcome, "receipt": receipt_hash(role, episode, point, sequence, outcome)}
+    return {"rejected": outcome, "receipt": receipt_hash(role, episode, point, sequence, outcome, namespace)}
 
 
-def take(call, role, episode, point, sequence):
+def take(call, role, episode, point, sequence, *, namespace=NAMESPACE):
     request = {"episode": episode, "sequence": sequence}
     for index, name in enumerate(FIELDS[role]):
         value = bool((point >> index) & 1)
@@ -88,13 +88,13 @@ def take(call, role, episode, point, sequence):
     packet = call(request)
     outcome = packet["rejected"]
     assert set(packet) == {"rejected", "receipt"} and type(outcome) is int and outcome in (0, 1)
-    assert packet["receipt"] == receipt_hash(role, episode, point, sequence, outcome)
+    assert packet["receipt"] == receipt_hash(role, episode, point, sequence, outcome, namespace)
     return {"point": point, "request": request, **packet}
 
 
-def weights(prior, source, target):
+def weights(prior, source, target, *, mode_prior=PRIOR):
     source_weights = base.allowed(prior, source)
-    candidates = np.concatenate([amount * source_weights for amount in PRIOR[:-1]] + [PRIOR[-1] * prior])
+    candidates = np.concatenate([amount * source_weights for amount in mode_prior[:-1]] + [mode_prior[-1] * prior])
     for point, outcome in target:
         candidates[RULES[:, point] != outcome] = 0.
     total = candidates.sum()
@@ -124,7 +124,7 @@ def source_reader(model, observed):
     return predictions
 
 
-def forecast(model, prior, source, target, queries, source_values):
+def forecast(model, prior, source, target, queries, source_values, *, mode_prior=PRIOR):
     target_only = np.array(base.neural_predict(model, target, queries))
     mapped = source_values[TABLES]
     likelihoods = np.ones(len(MODES))
@@ -135,9 +135,9 @@ def forecast(model, prior, source, target, queries, source_values):
             independent = .5
         predictions = np.clip(np.r_[mapped[:, point], independent], .01, .99)
         likelihoods *= predictions if outcome else 1 - predictions
-    posterior = PRIOR * likelihoods
+    posterior = mode_prior * likelihoods
     posterior /= posterior.sum()
-    direct = weights(prior, source, target)
+    direct = weights(prior, source, target, mode_prior=mode_prior)
     scores = mapped[:, queries]
     transfer = posterior @ np.vstack((scores, target_only))
     exact = (direct @ RULES[:, queries]).tolist() if direct is not None else [.5] * len(queries)
