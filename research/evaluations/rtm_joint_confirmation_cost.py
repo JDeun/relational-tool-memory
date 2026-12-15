@@ -7,7 +7,7 @@ from functools import cache
 from itertools import combinations
 
 from rtm_model.hypothesis_slots import FAMILIES
-from rtm_model.joint_probes import PROFILES, SUPPORTED, contrasts, joint_policy
+from rtm_model.joint_probes import PROFILES, SUPPORTED, JointEvidence, contrasts, joint_policy
 
 RUN = 624
 PRIOR_FAMILY = {"one-context": Fraction(1, 4), "conjunction": Fraction(1, 2), "exclusive": Fraction(1, 4)}
@@ -147,8 +147,43 @@ def three_candidate_result():
             "worstInterventions": worst}
 
 
+def complete_grid_result():
+    names = ("first", "second", "third")
+    profiles = tuple(range(8))
+    full = (1 << len(profiles)) - 1
+    cohort = dict(zip(profiles, profiles, strict=True))
+    history = {profile: (point, True) for profile, point in cohort.items()}
+    counts = dict.fromkeys(range(4), 0)
+    aliases = 0
+    for table in range(full + 1):
+        expected = tuple(name for name, bit in zip(names, (4, 2, 1), strict=True)
+                         if any(((table >> profile) ^ (table >> (profile ^ bit))) & 1 for profile in profiles))
+        complete = JointEvidence(names, profiles, {"approved": cohort}, full, table, {"approved": history})
+        assert complete.complete_roles() == expected
+        counts[len(expected)] += 1
+        if len(expected) != 2:
+            continue
+        for missing in profiles:
+            missing_bit = 1 << missing
+            seen = full ^ missing_bit
+            observed = table & seen
+            seen_history = {profile: entry for profile, entry in history.items() if profile != missing}
+            partial = JointEvidence(names, profiles, {"approved": cohort}, seen, observed, {"approved": seen_history})
+            assert not partial.complete_roles()
+            rival = table ^ missing_bit
+            alternative = JointEvidence(names, profiles, {"approved": cohort}, full, rival, {"approved": history})
+            assert rival & seen == observed and alternative.complete_roles() == names
+            aliases += 1
+    assert counts == {0: 2, 1: 6, 2: 30, 3: 218} and aliases == 240
+    return {"run": 629, "binaryTruthTables": sum(counts.values()), "tablesByActiveRoleCount": counts,
+            "indistinguishableWithOneMissingProfile": aliases}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--three-candidates", action="store_true")
+    variants = parser.add_mutually_exclusive_group()
+    variants.add_argument("--three-candidates", action="store_true")
+    variants.add_argument("--complete-grid", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(three_candidate_result() if args.three_candidates else result(), sort_keys=True, indent=2))
+    run = complete_grid_result if args.complete_grid else three_candidate_result if args.three_candidates else result
+    print(json.dumps(run(), sort_keys=True, indent=2))
