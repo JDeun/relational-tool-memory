@@ -4,6 +4,7 @@ import argparse
 from contextlib import ExitStack, closing
 from fractions import Fraction
 from functools import partial
+from hashlib import sha256
 import json
 from pathlib import Path
 from secrets import token_hex
