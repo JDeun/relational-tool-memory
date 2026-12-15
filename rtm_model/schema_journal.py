@@ -147,7 +147,12 @@ class SchemaJournal:
             memory.prewarm()
 
     def _view(self, name):
-        revision, state = self.ledger.get(name)
+        with self._lock:
+            previous = self._cache.get(name)
+        known_revision = None if previous is None else previous[0]
+        revision, state = self.ledger.get(name, known_revision=known_revision)
+        if previous is not None and revision == known_revision:
+            return previous
         with self._lock:
             cached = self._cache.get(name)
             if cached is not None and cached[0] == revision:

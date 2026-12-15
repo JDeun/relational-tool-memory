@@ -1733,7 +1733,8 @@ class DurableSchemas(TestCase):
             late.append(record(journal, point, "limit", "temporal_result", plan_sha256=plan["plan_sha256"]))
         final = journal.temporal_plan("one")
         self.assertEqual((final["epoch"], final["phase"], final["plan"]), (2, "active", None))
-        self.assertEqual(journal.execution_outcome("one", 3, "first")["failure_code"], "limit")
+        with patch.object(SchemaRTM, "snapshot", side_effect=AssertionError("Proof lookup must not serialize the snapshot.")):
+            self.assertEqual(journal.execution_outcome("one", 3, "first")["failure_code"], "limit")
         self.assertEqual(journal.execution_outcome("one", 7, "first")["status"], "abstained")
         record(journal, 3, "syntax", "correct", target=late[0])
         self.assertEqual(journal.temporal_plan("one")["phase"], "invalidated")
@@ -1764,6 +1765,25 @@ class DurableSchemas(TestCase):
         restarted = self.journal(create=False)
         self.assertEqual(restarted.forecast("one", self.grid[0]), (2, 0.9))
         self.assertEqual(restarted.audit(), {"one": 2, "two": 0})
+
+    def test_warm_revision_read_uses_one_committed_snapshot_during_correction(self):
+        writer, reader = self.journal(), self.journal()
+        writer.append("one", self.event("observed", 0, point=0, rejected=0))
+        self.assertEqual(reader.forecast("one", self.grid[0]), (1, 0.1))
+        self.assertEqual(reader.ledger.get("one", known_revision=1), (1, None))
+        self.assertIsNotNone(reader.ledger.get("two", known_revision=1)[1])
+        original = reader.ledger.get
+
+        def committing_read(name, *, known_revision=None):
+            matched = original(name, known_revision=known_revision)
+            self.assertEqual(matched, (1, None))
+            writer.append("one", self.event("corrected", 1, "correct", target="observed", rejected=1))
+            return matched
+
+        with patch.object(reader.ledger, "get", side_effect=committing_read):
+            self.assertEqual(reader.forecast("one", self.grid[0]), (1, 0.1))
+        self.assertEqual(reader.forecast("one", self.grid[0]), (2, 0.9))
+        self.assertEqual(reader.forecast("two", self.grid[0]), (0, None))
 
     def test_paired_forecasts_keep_snapshot_if_writer_commits_between_models(self):
         writer, reader = self.journal(), self.journal()

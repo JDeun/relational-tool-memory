@@ -143,15 +143,17 @@ class Ledger:
         return 0, True
 
     @staticmethod
-    def read(db, name):
-        row = db.execute("SELECT revision, state FROM memories WHERE name=?", (name,)).fetchone()
+    def read(db, name, *, known_revision=None):
+        row = db.execute("SELECT revision, CASE WHEN revision=? THEN NULL ELSE state END FROM memories WHERE name=?",
+                         (known_revision, name)).fetchone()
         if row is None:
             raise ServiceError(404, "unknown_memory", "Memory does not exist.")
-        return row[0], json.loads(row[1])
+        revision, state = row
+        return revision, None if revision == known_revision else json.loads(state)
 
-    def get(self, name):
+    def get(self, name, *, known_revision=None):
         with self.connect() as db:
-            return self.read(db, name)
+            return self.read(db, name, known_revision=known_revision)
 
     def initial(self, name):
         with self.connect() as db:

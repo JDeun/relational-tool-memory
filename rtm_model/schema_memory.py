@@ -301,6 +301,10 @@ class SchemaRTM(nn.Module):
     def clear_hypothesis_decoder_cache(self):
         self._decode_hypothesis.cache_clear()
 
+    def evidence_for(self, identities):
+        with self._lock:
+            return self._discovery.evidence_for(identities)
+
     def snapshot(self):
         with self._lock:
             state = {"schema": "rtm/discovered-scope/1", "scope": self.scope, "schema_sha256": self.schema_digest,
