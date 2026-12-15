@@ -9,6 +9,7 @@ from math import ceil
 from pathlib import Path
 from secrets import token_hex
 from tempfile import TemporaryDirectory
+from time import monotonic
 
 import rtm_grouped_memory_training as grouped
 import rtm_schema_joint_readout as supplier
@@ -66,10 +67,13 @@ def run(checkpoint, weights, dataset, release):
         with serve(root, options, database, viewer, executor, startup_timeout=280) as (_, read, write):
             read.timeout = 60
             prepared = prepare(read, write)
+            write.timeout = 60
+            started_qualification = monotonic()
             arms = {role: AdaptiveTrial(read, write, clients[role][0], case) for role, (case, _) in cases.items()}
             for role, arm in arms.items():
                 seed_and_plan(arm, role)
             expected = {role: frozen_forecasts(arm) for role, arm in arms.items()}
+            qualification_seconds = monotonic() - started_qualification
             ledger = Ledger(database)
             snapshots = {role: ledger.get(arm.name) for role, arm in arms.items()}
             verified = {role: len(receipts) for role, (_, receipts) in clients.items()}
@@ -89,6 +93,7 @@ def run(checkpoint, weights, dataset, release):
             and len(correct) == 4 and min(correct.values()) >= 5 and p95 <= 15,
             "exactDirectAgreement": agreement, "rows": rows, "correctByLanguage": dict(correct), "p95Seconds": p95,
             "providerExecutionsFromChat": executions, "journalsUnchanged": True, "backendPrepared": prepared,
+            "scopeQualificationSeconds": qualification_seconds,
             "forecastsVerifiedDuringChatOutage": sum(len(forecasts) for forecasts in expected.values())}
 
 
