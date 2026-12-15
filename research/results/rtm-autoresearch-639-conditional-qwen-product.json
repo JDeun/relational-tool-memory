@@ -4962,6 +4962,13 @@
       "mcp": 69
     }
   },
+  "gb10WalReproduction": {
+    "journalMode": "wal",
+    "resultSha256": "cc7ce7902be0afd0311b7ef417271a690e227cdc44b37695cdec8798b078e20f",
+    "sameResultBytes": true,
+    "sqliteVersion": "3.51.3",
+    "synchronous": "EXTRA"
+  },
   "mac": {
     "auditedRevisions": {
       "manifest-check": 27,
