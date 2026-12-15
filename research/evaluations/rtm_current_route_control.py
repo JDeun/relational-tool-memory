@@ -8,6 +8,7 @@ from base64 import b64encode
 from binascii import a2b_base64
 from collections import defaultdict
 from copy import deepcopy
+from dataclasses import dataclass
 from fractions import Fraction
 from functools import cache
 from itertools import product
@@ -28,9 +29,6 @@ from rtm_service.versioned_execution import (
     ToolProtocolError, request_identity, stage_measurement_value, stage_signature_payload,
 )
 
-RUN = 541
-NAMESPACE = "rtm/541/route-positive-control-held"
-PER_GROUP = 1024
 REGIMES = {"steadyRecent": Fraction(0), "silentChange": Fraction(1, 2)}
 TOOLS = ("json-control-character", "base64-trailing-data", "percent-encoded-utf8", "idna-label-length")
 METHODS = {"chronological": ("repeat", (0, 1, 2)), "repeat": ("repeat", (0, 1, 2, 3)),
@@ -42,9 +40,28 @@ BIT = tuple(product((0, 1), repeat=6))
 HISTORIES = tuple(product((0, 1), repeat=4))
 
 
+@dataclass(frozen=True)
+class Trial:
+    run: int
+    namespace: str
+    per_group: int
+    all_tools_per_site: bool
+    candidate: str
+
+    @property
+    def methods(self):
+        if self.candidate == "selective":
+            return {"repeat": METHODS["repeat"], "selective": ("selective", (0, 1, 2, 3))}
+        return METHODS
+
+
+POSITIVE = Trial(541, "rtm/541/route-positive-control-held", 1024, True, "control")
+SELECTIVE = Trial(543, "rtm/543/first-witness-selected-diagnostic", 3072, False, "selective")
+
+
 class Preview(BaseModel):
-    episode: int = Field(ge=0, lt=len(REGIMES) * PER_GROUP * len(TOOLS))
-    op: Literal["history", "repeat", "control", "lane", "common", "verify"]
+    episode: int = Field(ge=0, lt=len(REGIMES) * max(POSITIVE.per_group, SELECTIVE.per_group) * len(TOOLS))
+    op: Literal["history", "repeat", "control", "selective", "lane", "common", "verify"]
     sample: int = Field(ge=0, lt=4)
 
 
@@ -66,6 +83,10 @@ def view(observed, indices):
     return tuple(observed[i] for i in indices)
 
 
+def extra_diagnostic(proof):
+    return "control" if proof else "repeat"
+
+
 def population(reset, extra):
     p = recency.bit_mass
     for old, recent, current, hit, proof, other in BIT:
@@ -73,7 +94,8 @@ def population(reset, extra):
         if not state_weight:
             continue
         proof_rate = recency.SENSITIVITY if hit else recency.FALSE_PROOF[current]
-        extra_rate = CONTROL_RATE[current] if extra == "control" else proof_rate
+        selected = extra_diagnostic(proof) if extra == "selective" else extra
+        extra_rate = CONTROL_RATE[current] if selected == "control" else proof_rate
         state_weight *= p(hit, recency.HIT[current]) * p(proof, proof_rate) * p(other, extra_rate)
         for history in HISTORIES:
             weight = state_weight
@@ -106,12 +128,12 @@ def expected_brier(data, table, indices):
     return float(loss * Fraction(3, 4))
 
 
-def controls():
+def controls(trial=POSITIVE):
     populations = {kind: {name: tuple(population(reset, kind)) for name, reset in REGIMES.items()}
-                   for kind in ("control", "repeat")}
+                   for kind in dict.fromkeys(kind for kind, _ in trial.methods.values())}
     tables = {}
     report = {name: {} for name in REGIMES}
-    for method, (kind, indices) in METHODS.items():
+    for method, (kind, indices) in trial.methods.items():
         panels = populations[kind]
         assert all(sum(row[-1] for row in panel) == 1 for panel in panels.values())
         tables[method] = calibrate(panels, indices)
@@ -137,10 +159,10 @@ def native(family, strict, marker):
 
 
 @cache
-def policy(site):
-    group, index = divmod(site, PER_GROUP)
+def policy(site, trial):
+    group, index = divmod(site, trial.per_group)
     name, reset = tuple(REGIMES.items())[group]
-    rng = Random(f"{NAMESPACE}/{name}/{index}")
+    rng = Random(f"{trial.namespace}/{name}/{index}")
     older = rng.randrange(2)
     recent = older ^ int(rng.random() < recency.SHIFT)
     current = recent ^ int(rng.random() < reset)
@@ -162,20 +184,22 @@ def scope(episode):
     return f"recency-{episode}"
 
 
-def provider_key(transport):
-    return signer(f"r541-{transport}")
+def provider_key(transport, trial=POSITIVE):
+    return signer(f"r{trial.run}-{transport}")
 
 
-def provider(transport, *, preview, attempt, binding):
+def provider(transport, *, preview, attempt, binding, trial=POSITIVE):
     episode, op, sample = (preview[name] for name in ("episode", "op", "sample"))
     site, family = divmod(episode, len(TOOLS))
-    history, hit, proof, repeated, positive, changed, noise = policy(site)
+    history, hit, proof, repeated, positive, changed, noise = policy(site, trial)
     marker = episode * 8 + sample * 2
     if op == "history":
         stages = [("history", native(family, history[sample], marker))]
-    elif op in ("repeat", "control"):
-        extra = repeated if op == "repeat" else positive
-        stages = [("proof", native(family, proof, marker)), (op, native(family, extra, marker + 1))]
+    elif op in ("repeat", "control", "selective"):
+        proof = native(family, proof, marker)
+        extra = extra_diagnostic(proof) if op == "selective" else op
+        outcome = repeated if extra == "repeat" else positive
+        stages = [("proof", proof), (extra, native(family, outcome, marker + 1))]
     elif op == "verify":
         stages = [("changed", native(family, changed, marker))]
     else:
@@ -185,7 +209,7 @@ def provider(transport, *, preview, attempt, binding):
                "scope": scope(episode), "request_sha256": request_identity(preview, {})}
     packet = {"receipt": receipt, "executed_steps": [name for name, _ in stages],
               "executed_transitions": span(stages)}
-    signature = provider_key(transport).sign(stage_signature_payload(packet, binding))
+    signature = provider_key(transport, trial).sign(stage_signature_payload(packet, binding))
     return {**packet, "signature": signature.hex()}
 
 
@@ -199,7 +223,7 @@ def checked(packet, request, binding, public):
 
 
 def read(call, request, binding, public, ordinal=0):
-    attempt = commitment(NAMESPACE, "attempt", binding, request_identity(request, {}), ordinal)
+    attempt = commitment(POSITIVE.namespace, "attempt", binding, request_identity(request, {}), ordinal)
     packet = {**call({"preview": request, "binding": binding, "attempt": attempt}), "point": 0}
     assert checked(packet, request, binding, public)["attempt"] == attempt
     return packet
@@ -210,8 +234,17 @@ def value(packet, request, stage):
                                    request_sha256=request_identity(request, {}), settings=projection(stage))
 
 
-def forecast(call, episode, public, tables):
-    root = commitment(NAMESPACE, scope(episode), CURRENT_VERSION)
+def first_evidence(witness, request, history):
+    proof = value(witness, request, "proof")
+    requested = request["op"]
+    extra = extra_diagnostic(proof) if requested == "selective" else requested
+    if witness["executed_steps"] != ["proof", extra]:
+        raise ToolProtocolError("The signed stages do not match the approved diagnostic branch.")
+    return key(history, proof, value(witness, request, extra))
+
+
+def forecast(call, episode, public, tables, trial):
+    root = commitment(trial.namespace, scope(episode), CURRENT_VERSION)
     records, bits = [], []
     for sample in range(4):
         request = preview(episode, "history", sample)
@@ -220,13 +253,13 @@ def forecast(call, episode, public, tables):
         bits.append(value(prior_read, request, "history"))
     history_root = commitment(root, *(record["signature"] for record in records))
     witnesses, evidence = {}, {}
-    for kind in ("repeat", "control"):
+    for kind in dict.fromkeys(kind for kind, _ in trial.methods.values()):
         request = preview(episode, kind)
         witness = read(call, request, commitment(history_root, kind), public)
         witnesses[kind] = witness
-        evidence[kind] = key(bits, value(witness, request, "proof"), value(witness, request, kind))
+        evidence[kind] = first_evidence(witness, request, bits)
     forecasts, selected, challenges = {}, {}, {}
-    for method, (kind, indices) in METHODS.items():
+    for method, (kind, indices) in trial.methods.items():
         estimate = tables[method][view(evidence[kind], indices)]
         action = "lane" if estimate > recency.POWER else "common"
         request = preview(episode, action)
@@ -235,78 +268,81 @@ def forecast(call, episode, public, tables):
         probable = prediction(estimate)
         forecasts[method] = float(probable if value(packet, request, "diagnosis") else 1 - probable)
         selected[method], challenges[method] = action, packet
-        if method == "control":
+        if method == trial.candidate:
             replay = request, binding
     return {"history": records, "witnesses": witnesses, "challenges": challenges,
             "forecasts": forecasts, "selected": selected}, replay
 
 
-def summary(blocks):
+def summary(blocks, trial):
     out = {}
     for index, name in enumerate(REGIMES):
-        sites = blocks[index * PER_GROUP:(index + 1) * PER_GROUP]
+        sites = blocks[index * trial.per_group:(index + 1) * trial.per_group]
         losses = [{method: mean(.75 * (row["forecasts"][method] - row["changed"]) ** 2 for row in site)
-                   for method in METHODS} for site in sites]
+                   for method in trial.methods} for site in sites]
         paired = {}
-        for method in ("chronological", "repeat", "currentOnly"):
-            delta = [loss[method] - loss["control"] for loss in losses]
+        for method in trial.methods.keys() - {trial.candidate}:
+            delta = [loss[method] - loss[trial.candidate] for loss in losses]
             paired[method] = {"gain": mean(delta), "interval": prior.confidence_interval(delta)}
         out[name] = {"sites": len(sites),
-                     "brier": {method: mean(loss[method] for loss in losses) for method in METHODS},
-                     "controlOver": paired}
+                     "brier": {method: mean(loss[method] for loss in losses) for method in trial.methods},
+                     f"{trial.candidate}Over": paired}
     return out
 
 
-def evaluate(connections, release):
+def evaluate(connections, release, trial=POSITIVE):
     counts, native_counts = dict.fromkeys(connections, 0), dict.fromkeys(connections, 0)
 
     def invoke(transport, outgoing):
         counts[transport] += 1
-        native_counts[transport] += 2 if outgoing["preview"]["op"] in ("repeat", "control") else 1
+        native_counts[transport] += 2 if outgoing["preview"]["op"] in ("repeat", "control", "selective") else 1
         return connections[transport](outgoing)
 
-    tables, expected = controls()
+    tables, expected = controls(trial)
     blocks, replays = [], []
-    for site in range(PER_GROUP * len(REGIMES)):
+    for site in range(trial.per_group * len(REGIMES)):
         episodes = []
-        for family, tool in enumerate(TOOLS):
+        families = range(len(TOOLS)) if trial.all_tools_per_site else ((site // 2) % len(TOOLS),)
+        for family in families:
+            tool = TOOLS[family]
             episode = site * len(TOOLS) + family
             transport = ("openapi", "mcp")[(site + family) % 2]
-            public = provider_key(transport).public_key().public_bytes_raw().hex()
-            predicted, replay = forecast(lambda request: invoke(transport, request), episode, public, tables)
+            public = provider_key(transport, trial).public_key().public_bytes_raw().hex()
+            predicted, replay = forecast(lambda request: invoke(transport, request), episode, public, tables, trial)
             episodes.append({**predicted, "episode": episode, "tool": tool, "transport": transport})
             replays.append(replay)
         blocks.append(episodes)
     frozen = seal(blocks)
     for row, (request, binding) in zip((row for site in blocks for row in site), replays, strict=True):
         episode, transport = row["episode"], row["transport"]
-        public = provider_key(transport).public_key().public_bytes_raw().hex()
+        public = provider_key(transport, trial).public_key().public_bytes_raw().hex()
 
         def call(outgoing):
             return invoke(transport, outgoing)
 
         replay = read(call, request, binding, public, ordinal=1)
-        prior_packet = row["challenges"]["control"]
+        prior_packet = row["challenges"][trial.candidate]
         assert prior_packet["receipt"]["attempt"] != replay["receipt"]["attempt"]
         assert value(prior_packet, request, "diagnosis") == value(replay, request, "diagnosis")
         verify = preview(episode, "verify")
-        label = read(call, verify, commitment(NAMESPACE, "label", frozen, episode), public)
+        label = read(call, verify, commitment(trial.namespace, "label", frozen, episode), public)
         row.update(replay=replay, label=label, changed=value(label, verify, "changed"))
     assert frozen == seal([[{k: v for k, v in row.items() if k not in ("replay", "label", "changed")}
                             for row in site] for site in blocks])
-    assert sum(counts.values()) == len(replays) * 12
-    assert sum(native_counts.values()) == len(replays) * 14
-    return {"run": RUN, "release": release, "calls": counts, "nativeCalls": native_counts,
-            "forecastSeal": frozen, "expectedBrier": expected, "summary": summary(blocks), "blocks": blocks}
+    assert sum(counts.values()) == len(replays) * (8 + len(trial.methods))
+    assert sum(native_counts.values()) == len(replays) * (10 + len(trial.methods))
+    return {"run": trial.run, "release": release, "calls": counts, "nativeCalls": native_counts,
+            "forecastSeal": frozen, "expectedBrier": expected, "summary": summary(blocks, trial), "blocks": blocks}
 
 
-def contract():
+def contract(trial=POSITIVE):
     for family in range(len(TOOLS)):
         assert [native(family, False, 12), native(family, True, 12)] == [0, 1]
-    public = provider_key("openapi").public_key().public_bytes_raw().hex()
-    request = preview(0, "control")
-    binding = commitment(NAMESPACE, "contract")
-    valid = read(lambda outgoing: provider("openapi", **outgoing), request, binding, public)
+    key = provider_key("openapi", trial)
+    public = key.public_key().public_bytes_raw().hex()
+    request = preview(0, trial.candidate)
+    binding = commitment(trial.namespace, "contract")
+    valid = read(lambda outgoing: provider("openapi", trial=trial, **outgoing), request, binding, public)
     edited = deepcopy(valid)
     edited["executed_transitions"][-1][-1] ^= 1
     for packet, expected, digest in ((edited, request, binding), (valid, preview(1, "control"), binding),
@@ -317,6 +353,18 @@ def contract():
         except ToolProtocolError:
             continue
         raise AssertionError("accepted a diagnostic with modified evidence or bindings")
+    if trial.candidate == "selective":
+        correct = first_evidence(valid, request, (0, 0, 0, 0))
+        wrong_role = "repeat" if extra_diagnostic(correct[2]) == "control" else "control"
+        wrong = deepcopy(valid)
+        wrong["executed_steps"][-1] = wrong["executed_transitions"][-1][0] = wrong_role
+        wrong["signature"] = key.sign(stage_signature_payload(wrong, binding)).hex()
+        checked(wrong, request, binding, public)
+        try:
+            first_evidence(wrong, request, (0, 0, 0, 0))
+        except ToolProtocolError:
+            return
+        raise AssertionError("accepted a validly signed but unauthorized diagnostic branch")
 
 
 def main():
@@ -327,25 +375,33 @@ def main():
     mode.add_argument("--audit")
     mode.add_argument("--stdio", action="store_true")
     parser.add_argument("--release")
+    parser.add_argument("--selective", action="store_true")
     args = parser.parse_args()
+    trial = SELECTIVE if args.selective else POSITIVE
     if args.preflight:
-        contract()
-        print(json.dumps(controls()[1], sort_keys=True))
+        contract(trial)
+        print(json.dumps(controls(trial)[1], sort_keys=True))
     elif args.stdio:
-        prior.stdio(lambda **request: provider("mcp", **request), structured=True, payload_model=Request)
+        prior.stdio(lambda **request: provider("mcp", trial=trial, **request), structured=True, payload_model=Request)
     elif args.audit:
         with gzip.open(args.audit, "rt", encoding="utf-8") as stream:
             archived = json.load(stream)
-        independent = {kind: lambda request, source=kind: provider(source, **request) for kind in ("openapi", "mcp")}
-        assert evaluate(independent, archived["release"]) == archived
+        assert archived["run"] == trial.run
+        independent = {kind: lambda request, source=kind: provider(source, trial=trial, **request)
+                       for kind in ("openapi", "mcp")}
+        assert evaluate(independent, archived["release"], trial) == archived
         print(json.dumps({k: archived[k] for k in ("calls", "nativeCalls", "forecastSeal", "summary")}, sort_keys=True))
     else:
         if not args.release:
             parser.error("--evaluate requires --release")
-        contract()
-        with matched.persistent_http_tool(publication=API, provider=lambda **request: provider("openapi", **request)) as http:
-            with prior.mcp_tool(__file__, structured=True) as mcp:
-                report = evaluate({"openapi": http, "mcp": mcp}, args.release)
+        contract(trial)
+        def resolve(**request):
+            return provider("openapi", trial=trial, **request)
+
+        arguments = ("--selective",) if args.selective else ()
+        with matched.persistent_http_tool(publication=API, provider=resolve) as http:
+            with prior.mcp_tool(__file__, arguments=arguments, structured=True) as mcp:
+                report = evaluate({"openapi": http, "mcp": mcp}, args.release, trial)
         with gzip.GzipFile(fileobj=sys.stdout.buffer, mode="wb", mtime=0) as compressed:
             encoder = json.JSONEncoder(sort_keys=True, separators=(",", ":"))
             for chunk in encoder.iterencode(report):
