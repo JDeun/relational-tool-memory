@@ -317,3 +317,15 @@ OpenAPI 2,188회와 MCP 2,151회에서 출처 연결 조합을 바꾼 192개 환
 ## R494 실제 적용 단계가 주는 정보의 수학적 검증
 
 R493의 최초 실제 기록에서 양립하는 출처 정책과 두 대상의 연결 조합 및 조건 변환 가설을 열거한다. 실제 보류 라벨과 생성기에 사용한 개별 환경의 참값은 읽지 않는다. 알려진 통제 분포의 조건 일치 확률과 단계별 가중치를 정수 질량으로 사용한다. 같은 첫 결과에서 저장소의 연결 여부만 알 때와 실제 변환 단계도 알 수 있을 때의 최적 기대 Brier 차이를 계산한다. 두 번째 실제 결과를 받은 뒤, 같은 근거를 사용하는 직접 판독과 두 신경망의 기대 Brier에서 조건부 최적값 대비 얼마를 줄일 수 있는지도 계산한다. 이 계산은 현재 파서 계열과 제공자 계약에서만 성립한다.
+
+### R494 결과
+
+경로만 읽었을 때와 비교해 그 실행에서 실제 적용한 단계를 함께 알 때의 최대 기대 Brier 개선은 전체 0.02145, 출처 연결이 확인된 집단 0.03998이었다. 출처에 연결되지 않은 집단의 기대 이득은 0이었다. 두 번째 실제 실행 뒤 조건부 최적 판독의 기대 Brier는 0.18911이었다. 같은 두 결과를 가진 판독의 기대 초과 오차는 직접 0.00089, 관계 신경망 0.03828, 개별 기록 신경망 0.05762였다. 이 생성 규칙과 실제 관측을 고정하면 직접 판독을 더 개선할 수 있는 여지는 기대 Brier 0.01보다 작다. 두 장비의 계산 차이는 최대 $3.47\times10^{-18}$였다. [실행 단계의 정보량](../research/results/rtm-autoresearch-494-stage-information.json)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_executed_route_audit.py \
+  research/results/rtm-autoresearch-492-gb10.json \
+  research/results/rtm-autoresearch-493-gb10.json
+python research/evaluations/rtm_executed_stage_information.py research/results/rtm-autoresearch-493-gb10.json
+```
