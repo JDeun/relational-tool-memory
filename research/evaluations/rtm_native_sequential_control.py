@@ -41,34 +41,42 @@ API = {
 
 
 @cache
-def case(episode):
+def case(episode, namespace=NAMESPACE):
     scope = episode // SCREEN_LIMIT
     replicate, panel = divmod(scope, len(trial.PANELS))
-    rng = Random(f"{NAMESPACE}/{episode}")
+    rng = Random(f"{namespace}/{episode}")
     initial = tuple(rng.randrange(2) for _ in range(3))
     policy = trial.law(initial, trial.RELIABILITY[panel], panel != 2)
     return replicate % len(signed.TOOLS), initial, rng.choices(range(16), weights=policy, k=1)[0]
 
 
-def provider(*, episode, first_option, second_option, malformed, sequence, compatibility_option=False):
+def provider(*, episode, first_option, second_option, malformed, sequence, compatibility_option=False,
+             namespace=NAMESPACE):
     point = 4 * compatibility_option + 2 * first_option + second_option
     assert point < 7
-    kind, initial, mask = case(episode)
+    kind, initial, mask = case(episode, namespace)
     rejected = initial[point] if point < 3 else third.bit(mask, trial.PROFILES.index(point))
     outcome = signed.native(kind, bool(malformed and rejected), episode * 256 + sequence)
-    receipt = sha256(f"{NAMESPACE}/{episode}/{point}/{int(malformed)}/{sequence}/{outcome}".encode()).hexdigest()
+    receipt = sha256(f"{namespace}/{episode}/{point}/{int(malformed)}/{sequence}/{outcome}".encode()).hexdigest()
     return {"rejected": outcome, "receipt": receipt}
 
 
-def reference(call, episode):
-    """Execute two counterbalanced approved checks when the initial contrasts differ."""
-    initial = [take(call, episode, point, True, point) for point in range(3)]
-    left, right = trial.contrasts(tuple(packet["rejected"] for packet in initial))
-    result = {"episode": episode, "initial": initial}
+def reference(call, episode, *, collect=take, screen_first=False):
+    """Execute two approved checks when the initial contrasts differ."""
+    initial = {}
+    order = (1, 2, 0) if screen_first else (0, 1, 2)
+    for point in order:
+        if screen_first and point == 0 and initial[1]["rejected"] == initial[2]["rejected"]:
+            break
+        initial[point] = collect(call, episode, point, True, point)
+    result = {"episode": episode, "initial": list(initial.values())}
+    if len(initial) < 3:
+        return result
+    left, right = trial.contrasts(tuple(initial[point]["rejected"] for point in range(3)))
     if left != right:
         action = 0 if left > right else 1
-        result["intervention"] = take(call, episode, trial.PROFILES[action], True, 10)
-        result["reference"] = take(call, episode, trial.PROFILES[2], True, 20)
+        result["intervention"] = collect(call, episode, trial.PROFILES[action], True, 10)
+        result["reference"] = collect(call, episode, trial.PROFILES[2], True, 20)
     return result
 
 
@@ -78,30 +86,32 @@ def decision(mode, labels, matches):
     return matches >= FIXED_MATCHES if labels == FIXED_LABELS else None
 
 
-def summary(decided, labels, matches, screened):
+def summary(decided, labels, matches, screened, calls):
     return {"approved": decided, "labels": labels, "matches": matches, "screened": screened,
-            "physicalCalls": 3 * screened + 2 * labels}
+            "physicalCalls": calls}
 
 
-def check_scope(call, scope):
-    screened, decisions, pending = [], {}, list(MODES)
-    matches, labels = 0, 0
+def check_scope(call, scope, *, observe=reference, modes=MODES):
+    screened, decisions, pending = [], {}, list(modes)
+    matches, labels, calls = 0, 0, 0
     for index in range(SCREEN_LIMIT):
-        row = reference(call, scope * SCREEN_LIMIT + index)
+        row = observe(call, scope * SCREEN_LIMIT + index)
         screened.append(row)
+        calls += len(row["initial"])
         if "reference" not in row:
             continue
         labels += 1
+        calls += 2
         matches += row["intervention"]["rejected"] == row["reference"]["rejected"]
         for mode in tuple(pending):
             result = decision(mode, labels, matches)
             if result is not None:
-                decisions[mode] = summary(result, labels, matches, len(screened))
+                decisions[mode] = summary(result, labels, matches, len(screened), calls)
                 pending.remove(mode)
         if not pending:
             break
     for mode in pending:
-        decisions[mode] = summary(False, labels, matches, len(screened))
+        decisions[mode] = summary(False, labels, matches, len(screened), calls)
     return screened, decisions
 
 
