@@ -387,3 +387,28 @@ class ConditionEvidence(unittest.TestCase):
         grid = RequestConditionGrid(self.points, ACTIVE, self.columns, self.events, requests)
         self.assertIsNotNone(grid.complete_tables())
         self.assertEqual(grid.qualify(self.independent), (None, None))
+
+    def test_comparison_preserves_a_qualified_conditional_reference(self):
+        class ConditionalReader(Reader):
+            def decode_joint_hypothesis_forecast(self, descriptor, masses):
+                return sum(masses[1::2])
+
+        points = [{**point, ("value", "request", "kind"): 0} for point in self.points]
+        projection = RelationProjection.load({"capability": ["value", "request", "kind"], "input": list(ACTIVE),
+                                             "contexts": [["instrument", "*"], ["instrument", "*"]]})
+        identities = [f"{point:064x}" for point in range(len(points))]
+        options = {"instrumentation": {"purpose": "test", "channels": dict.fromkeys(self.columns, "read")},
+                   "bind_policy_version": True, "require_versioned_measurements": True, "require_execution_receipts": True,
+                   "joint_hypothesis_readout": True, "adaptive_joint_probes": True, "require_complete_joint_grid": True,
+                   "three_role_joint_readout": True, "discover_request_condition": True, "condition_requests": self.requests,
+                   "learned_memory_comparison": True}
+        model = SchemaRTM(ConditionalReader(), "conditional", points, relation_projection=projection,
+                          hypothesis_prior={"one-context": .25, "conjunction": .5, "exclusive": .25},
+                          request_identities=identities, **options)
+        memory = model.fresh_projection([[identity, event.snapshot()] for identity, event in self.events],
+                                        measurements=self.columns)
+        readings = {name: column[7] for name, column in self.columns.items()}
+        learned, reference = memory.memory_comparison(points[7], readings, identities[7], self.independent)
+        self.assertIsNone(learned)
+        self.assertEqual(reference["request_condition"], {"path": ["quantity"], "operator": "<", "threshold": 2})
+        self.assertEqual(reference["probability"], 1.0)
