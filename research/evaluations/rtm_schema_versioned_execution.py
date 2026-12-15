@@ -42,13 +42,13 @@ from test_rtm_service import Client
 from tool_transports import QuietHandler
 
 
-def initialize(path):
+def initialize(path, profiles=HELD_PROFILES):
     with closing(sqlite3.connect(path)) as db:
         db.execute("CREATE TABLE settings(kind INTEGER, profile TEXT, gate_a INTEGER, gate_b INTEGER)")
         db.executemany("INSERT INTO settings VALUES (0, ?, ?, ?)",
-                       [(p, index % 2, index // 2) for index, p in enumerate(HELD_PROFILES)])
+                       [(p, index % 2, index // 2) for index, p in enumerate(profiles)])
         db.execute("CREATE TABLE active(kind INTEGER PRIMARY KEY, profile TEXT, version INTEGER NOT NULL)")
-        db.execute("INSERT INTO active VALUES (0, ?, 1)", (HELD_PROFILES[0],))
+        db.execute("INSERT INTO active VALUES (0, ?, 1)", (profiles[0],))
         db.execute("CREATE TABLE executions(attempt TEXT PRIMARY KEY, request TEXT NOT NULL, receipt TEXT NOT NULL)")
         db.commit()
 
@@ -84,17 +84,17 @@ def select_profile(path, kind, profile):
         db.commit()
 
 
-def active_policy(db, kind):
+def active_policy(db, kind, profile=None):
     row = db.execute("""SELECT active.version, settings.gate_a, settings.gate_b FROM active JOIN settings
-                         ON settings.kind = active.kind AND settings.profile = active.profile WHERE active.kind=?""",
-                     (kind,)).fetchone()
+                         ON settings.kind = active.kind AND settings.profile = coalesce(?, active.profile)
+                         WHERE active.kind=?""", (profile, kind)).fetchone()
     generation, first, second = row
     return f"policy-{generation}", first, second
 
 
-def snapshot(path, payload, channels):
+def snapshot(path, payload, channels, *, profile_routed=False):
     with closing(sqlite3.connect(path)) as db:
-        version, first, second = active_policy(db, payload["kind"])
+        version, first, second = active_policy(db, payload["kind"], payload["profile"] if profile_routed else None)
     return {"policy_version": version, "measurements": dict(zip(channels, (first, second), strict=True))}
 
 
@@ -111,13 +111,13 @@ def reject(db, payload, first, second, *, mcp):
     return 0
 
 
-def preview(path, payload, *, mcp):
+def preview(path, payload, *, mcp, profile_routed=False):
     with closing(sqlite3.connect(path)) as db:
-        _, first, second = active_policy(db, payload["kind"])
+        _, first, second = active_policy(db, payload["kind"], payload["profile"] if profile_routed else None)
         return {"rejected": reject(db, payload, first, second, mcp=mcp)}
 
 
-def conditional(path, payload, policy_version, attempt, *, mcp, evidence_scope=None):
+def conditional(path, payload, policy_version, attempt, *, mcp, evidence_scope=None, profile_routed=False):
     assert valid_version(policy_version) and valid_attempt(attempt)
     metadata = {} if evidence_scope is None else {
         "scope": evidence_scope, "request_sha256": request_identity({"batch": payload} if mcp else payload, {})}
@@ -127,7 +127,7 @@ def conditional(path, payload, policy_version, attempt, *, mcp, evidence_scope=N
         saved = db.execute("SELECT request, receipt FROM executions WHERE attempt=?", (attempt,)).fetchone()
         if saved is not None:
             return json.loads(saved[1]) if binding == saved[0] else {"status": "attempt_conflict"}
-        version, first, second = active_policy(db, payload["kind"])
+        version, first, second = active_policy(db, payload["kind"], payload["profile"] if profile_routed else None)
         if version != policy_version:
             return {"status": "policy_changed", "attempt": attempt, "policy_version": version}
         outcome = reject(db, payload, first, second, mcp=mcp)
@@ -145,7 +145,7 @@ def lookup_attempt(path, attempt):
 
 
 @contextmanager
-def openapi_provider(path, *, evidence_scope=None):
+def openapi_provider(path, *, evidence_scope=None, profile_routed=False):
     schema = ToolSchema.from_openapi(OPENAPI, PATH, "post")
 
     @Request.application
@@ -164,12 +164,12 @@ def openapi_provider(path, *, evidence_scope=None):
         if not schema.validator.is_valid(payload):
             return Response(status=422)
         if request.path == PATH:
-            result = preview(path, payload, mcp=False)
+            result = preview(path, payload, mcp=False, profile_routed=profile_routed)
         elif request.path == "/snapshot":
-            result = snapshot(path, payload, HELD_OPEN_NAMES)
+            result = snapshot(path, payload, HELD_OPEN_NAMES, profile_routed=profile_routed)
         else:
             result = conditional(path, payload, body["policy_version"], body["attempt"],
-                                 mcp=False, evidence_scope=evidence_scope)
+                                 mcp=False, evidence_scope=evidence_scope, profile_routed=profile_routed)
         code = {"policy_changed": 412, "attempt_conflict": 409}.get(result.get("status"), 200)
         return Response(json.dumps(result), status=code, content_type="application/json")
 
@@ -197,12 +197,12 @@ def openapi_provider(path, *, evidence_scope=None):
             worker.join()
 
 
-def serve_mcp_provider(path, *, evidence_scope=None):
+def serve_mcp_provider(path, *, evidence_scope=None, profile_routed=False):
     server = MCPServer("Version-bound SQLite preview")
 
     @server.tool()
     def check(batch: Batch) -> dict[str, int]:
-        return preview(path, batch.model_dump(), mcp=True)
+        return preview(path, batch.model_dump(), mcp=True, profile_routed=profile_routed)
 
     @server.tool()
     def measure(kind: int, channel: str) -> dict[str, int]:
@@ -210,11 +210,12 @@ def serve_mcp_provider(path, *, evidence_scope=None):
 
     @server.tool()
     def read_policy(batch: Batch) -> dict[str, object]:
-        return snapshot(path, batch.model_dump(), HELD_MCP_NAMES)
+        return snapshot(path, batch.model_dump(), HELD_MCP_NAMES, profile_routed=profile_routed)
 
     @server.tool()
     def conditional_check(batch: Batch, policy_version: str, attempt: str) -> dict[str, object]:
-        return conditional(path, batch.model_dump(), policy_version, attempt, mcp=True, evidence_scope=evidence_scope)
+        return conditional(path, batch.model_dump(), policy_version, attempt, mcp=True, evidence_scope=evidence_scope,
+                           profile_routed=profile_routed)
 
     @server.tool()
     def read_attempt(attempt: str) -> dict[str, object]:
@@ -224,7 +225,7 @@ def serve_mcp_provider(path, *, evidence_scope=None):
 
 
 @contextmanager
-def mcp_provider(path, *, provider_wal=False, evidence_scope=None):
+def mcp_provider(path, *, provider_wal=False, evidence_scope=None, profile_routed=False):
     arguments = [__file__, "--stdio", str(path)]
     env = {"PYTHONPATH": os.environ["PYTHONPATH"], "PYTHONDONTWRITEBYTECODE": "1"}
     if provider_wal:
@@ -233,6 +234,8 @@ def mcp_provider(path, *, provider_wal=False, evidence_scope=None):
             env["LD_LIBRARY_PATH"] = os.environ["LD_LIBRARY_PATH"]
     if evidence_scope is not None:
         arguments.extend(("--evidence-scope", evidence_scope))
+    if profile_routed:
+        arguments.append("--profile-routed")
     params = StdioServerParameters(command=sys.executable, args=arguments, env=env)
     with TemporaryFile(mode="w+") as log, start_blocking_portal() as portal:
         client = MCPClient(stdio_client(params, errlog=log))
@@ -566,10 +569,11 @@ if __name__ == "__main__":
         parser.add_argument("path", type=Path)
         parser.add_argument("--provider-wal", action="store_true")
         parser.add_argument("--evidence-scope")
+        parser.add_argument("--profile-routed", action="store_true")
         args = parser.parse_args(sys.argv[2:])
         if args.provider_wal:
             require_provider_wal_runtime(args.path)
-        serve_mcp_provider(args.path, evidence_scope=args.evidence_scope)
+        serve_mcp_provider(args.path, evidence_scope=args.evidence_scope, profile_routed=args.profile_routed)
     else:
         parser = argparse.ArgumentParser()
         parser.add_argument("--checkpoint", type=Path, required=True)

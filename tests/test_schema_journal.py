@@ -276,6 +276,33 @@ class VersionedForecastRoute(IsolatedAsyncioTestCase):
 
 
 class LearnedRelationProvenance(TestCase):
+    def test_decoder_reuse_is_local_to_scope_and_does_not_reuse_a_changed_probability(self):
+        class CountingReader(FakeReader):
+            def __init__(self):
+                super().__init__()
+                self.calls = []
+
+            def decode_hypothesis_forecast(self, descriptor, probability):
+                self.calls.append((descriptor, probability))
+                return probability
+
+        reader = CountingReader()
+        a = SchemaRTM(reader, "grid", [{"amount": 0}], scope="a")
+        b = SchemaRTM(reader, "grid", [{"amount": 0}], scope="b")
+        left = (1, 0, 0, 0, 0, 0, 1)
+        right = (1, 0, 0, 0, 1, 0, 1)
+        self.assertEqual(a._decode_hypothesis(left, .25), .25)
+        a.observe("new-result", 0, 0)
+        replay = a.replay(a.snapshot())
+        self.assertEqual(replay._decode_hypothesis(left, .25), .25)
+        self.assertEqual(reader.calls, [(left, .25)])
+        self.assertEqual(replay._decode_hypothesis(left, .75), .75)
+        self.assertEqual(replay._decode_hypothesis(right, .25), .25)
+        self.assertEqual(b._decode_hypothesis(left, .25), .25)
+        a.clear_hypothesis_decoder_cache()
+        self.assertEqual(replay._decode_hypothesis(left, .25), .25)
+        self.assertEqual(reader.calls, [(left, .25), (left, .75), (right, .25), (left, .25), (left, .25)])
+
     def test_calibration_is_reused_and_invalid_anchors_are_replaced(self):
         class Reader:
             prepare_hypothesis_outcomes = PersistentRTM.prepare_hypothesis_outcomes

@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from dataclasses import asdict
+from functools import lru_cache
 from hashlib import sha256
 import json
 from threading import RLock
@@ -21,7 +22,7 @@ class SchemaRTM(nn.Module):
     def __init__(self, reader, schema_digest, points, *, compound=False, scope=None, instrumentation=None,
                  temporal_probes=None, bounded_forecast=False, allow_probe_paths=False, relation_projection=None, hypothesis_prior=None,
                  request_identities=None, bind_policy_version=False, require_versioned_measurements=False,
-                 require_execution_receipts=False):
+                 require_execution_receipts=False, _discovery_geometry=None):
         super().__init__()
         self.reader = reader
         self.scope = reader.scope if scope is None else scope
@@ -93,11 +94,13 @@ class SchemaRTM(nn.Module):
         self._point_indices = self._indices(self._measurements)
         self.grid_digest = sha256(json.dumps(self._point_keys,
                                              separators=(",", ":")).encode()).hexdigest()
-        self._discovery = Discovery(self._points, compound=self.compound, bounded_forecast=self.bounded_forecast,
-                                    allow_probe_paths=self.allow_probe_paths)
+        self._discovery_geometry = _discovery_geometry or lru_cache(maxsize=4)(self._build_discovery_geometry)
+        self._discovery = self._discovery_geometry(()).fresh()
         self._lock = RLock()
         self._decoder_scores = None
         self._hypothesis_view = None
+        self._decode_hypothesis = lru_cache(maxsize=256)(
+            lambda descriptor, probability: reader.decode_hypothesis_forecast(descriptor, probability))
         self.register_buffer("agreements", torch.full((len(self._points),), -1, dtype=torch.int8), persistent=False)
 
     def _publish(self):
@@ -118,14 +121,16 @@ class SchemaRTM(nn.Module):
         return {(point, tuple((name, channel[i]) for name, channel in sorted(channels.items()))): i
                 for i, point in enumerate(self._point_keys)}
 
-    def _reconstruct(self, channels, evidence, revision):
-        fields = {name: self._instrument_fields[name] for name in channels}
-        grid = [{**point, **{field: channels[name][i] for name, field in fields.items()}}
+    def _build_discovery_geometry(self, channels):
+        measured = {self._instrument_fields[name]: values for name, values in channels}
+        grid = [{**point, **{field: values[i] for field, values in measured.items()}}
                 for i, point in enumerate(self._points)]
-        rules = () if self.relation_projection is None else self.relation_projection.guarded_rules(grid, fields.values())
-        restored = Discovery(grid, compound=self.compound, read_only=fields.values(),
-                             bounded_forecast=self.bounded_forecast, guarded_rules=rules,
-                             allow_probe_paths=self.allow_probe_paths)
+        rules = () if self.relation_projection is None else self.relation_projection.guarded_rules(grid, measured)
+        return Discovery(grid, compound=self.compound, read_only=measured, bounded_forecast=self.bounded_forecast,
+                         guarded_rules=rules, allow_probe_paths=self.allow_probe_paths)
+
+    def _reconstruct(self, channels, evidence, revision):
+        restored = self._discovery_geometry(tuple(sorted(channels.items()))).fresh()
         seen = set()
         for identity, record in evidence:
             if identity in seen:
@@ -223,6 +228,9 @@ class SchemaRTM(nn.Module):
             if self._decoder_scores is None:
                 self._decoder_scores = self.reader.decode_schema_outcomes()
 
+    def clear_hypothesis_decoder_cache(self):
+        self._decode_hypothesis.cache_clear()
+
     def snapshot(self):
         with self._lock:
             state = {"schema": "rtm/discovered-scope/1", "scope": self.scope, "schema_sha256": self.schema_digest,
@@ -281,8 +289,10 @@ class SchemaRTM(nn.Module):
                            hypothesis_prior=self.hypothesis_prior, request_identities=self._request_identities,
                            bind_policy_version=self.bind_policy_version,
                            require_versioned_measurements=self.require_versioned_measurements,
-                           require_execution_receipts=self.require_execution_receipts)
+                           require_execution_receipts=self.require_execution_receipts,
+                           _discovery_geometry=self._discovery_geometry)
         memory.restore(snapshot)
+        memory._decode_hypothesis = self._decode_hypothesis
         return memory
 
     def forecast(self, points):
@@ -364,21 +374,19 @@ class SchemaRTM(nn.Module):
                 if projection is None:
                     return None
                 rows, selected = projection
-                self._hypothesis_view = rows, selected, self.hypothesis_slots.restore(rows), {}
-            rows, selected, belief, decoded = self._hypothesis_view
+                self._hypothesis_view = rows, selected, self.hypothesis_slots.restore(rows)
+            rows, selected, belief = self._hypothesis_view
             descriptor = self.relation_projection.descriptor(measured, selected)
             if descriptor is None or belief is None or not supported_relation(rows, descriptor):
                 return None
             probability, observed = self.hypothesis_slots.read(belief, descriptor)
             if not any(record.point == index for _, record in self._discovery.evidence):
                 observed = None
-            if descriptor not in decoded:
-                decoder = descriptor
-                if len(selected) == 2:
-                    a, b = sorted(descriptor[CAPABILITIES:CAPABILITIES + 2])
-                    decoder = (*descriptor[:CAPABILITIES], a, b, descriptor[-1])
-                decoded[descriptor] = self.reader.decode_hypothesis_forecast(decoder, probability)
-            calibrated = decoded[descriptor]
+            decoder_input = descriptor
+            if len(selected) == 2:
+                a, b = sorted(descriptor[CAPABILITIES:CAPABILITIES + 2])
+                decoder_input = (*descriptor[:CAPABILITIES], a, b, descriptor[-1])
+            calibrated = self._decode_hypothesis(decoder_input, probability)
             if observed is not None and int(calibrated >= .5) != observed:
                 return None
             result = {"status": "tentative" if observed is None else "certified", "probability": calibrated}
