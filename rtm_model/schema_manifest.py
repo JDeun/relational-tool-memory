@@ -157,7 +157,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4, axis_memory_w
         optional = tuple(key for key in ("instrumentation", "categorical", "temporal_probe_points", "bounded_forecast",
                                          "allow_probe_paths", "confirm_instrument_roles",
                                          "decimal_measurements", "presence_paths", "optional_integer_paths", "text_length_paths",
-                                         "relation_projection", "hypothesis_prior", "joint_hypothesis_readout", "bind_policy_version",
+                                         "relation_projection", "hypothesis_prior", "joint_hypothesis_readout", "adaptive_joint_probes",
+                                         "bind_policy_version",
                                          "require_versioned_measurements", "require_execution_receipts", "require_correction_receipts", "failure_codes",
                                          "track_failure_transitions", "learned_memory_comparison", "learned_axis_memory_sha256")
                          if key in entry)
@@ -239,6 +240,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4, axis_memory_w
             "confirm_instrument_roles": entry.get("confirm_instrument_roles", False), "failure_codes": failure_codes,
             "track_failure_transitions": failure_transitions,
             "joint_hypothesis_readout": joint_readout,
+            "adaptive_joint_probes": entry.get("adaptive_joint_probes", False),
             "learned_memory_comparison": entry.get("learned_memory_comparison", False),
             "axis_memory": axis_memory if use_axis_memory else None}
     joint_hypotheses = any(binding["joint_hypothesis_readout"] for *_, binding in prepared.values())

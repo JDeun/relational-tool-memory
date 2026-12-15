@@ -19,6 +19,7 @@ from rtm_service.versioned_execution import (
 
 from .discovery import Discovery, Evidence
 from .hypothesis_slots import HypothesisSlots
+from .joint_probes import adaptive_check
 from .memory import CAPABILITIES, MAX_OBSERVATIONS, Observation
 from .schema_relation import (
     confirmation_candidates,
@@ -33,7 +34,7 @@ class SchemaRTM(nn.Module):
                  request_identities=None, bind_policy_version=False, require_versioned_measurements=False,
                  confirm_instrument_roles=False,
                  require_execution_receipts=False, require_correction_receipts=False, failure_codes=None, track_failure_transitions=False,
-                 learned_memory_comparison=False, axis_memory=None, joint_hypothesis_readout=False,
+                 learned_memory_comparison=False, axis_memory=None, joint_hypothesis_readout=False, adaptive_joint_probes=False,
                  _discovery_geometry=None):
         super().__init__()
         self.reader = reader
@@ -109,6 +110,11 @@ class SchemaRTM(nn.Module):
             self._execution_binding = sha256(json.dumps(payload, separators=(",", ":")).encode()).hexdigest()
         self.require_execution_receipts = require_execution_receipts
         self.require_correction_receipts = require_correction_receipts
+        if type(adaptive_joint_probes) is not bool or (adaptive_joint_probes and not (
+                joint_hypothesis_readout and relation_projection is not None and relation_projection.automatic_count == 2
+                and len(self._instrument_fields) == 2 and require_execution_receipts and require_versioned_measurements)):
+            raise ValueError("Adaptive joint probes require joint readout, two automatic instruments and version-bound receipts.")
+        self.adaptive_joint_probes = adaptive_joint_probes
         if failure_codes is not None and (not require_execution_receipts or not isinstance(failure_codes, (list, tuple))
                 or not 1 <= len(failure_codes) <= 32 or not all(map(valid_failure_code, failure_codes))
                 or len(set(failure_codes)) != len(failure_codes)):
@@ -290,6 +296,13 @@ class SchemaRTM(nn.Module):
 
     def plan(self, allowed=None):
         with self._lock:
+            if (self.adaptive_joint_probes and allowed is None
+                    and self._measurements.keys() == self._instrument_fields.keys()):
+                inputs = [point[self.relation_projection.input_state] for point in self._points]
+                applicable, check = adaptive_check(self._discovery, self._point_keys, inputs,
+                                                  self._measurements, self.hypothesis_prior)
+                if applicable:
+                    return check
             plan = self._discovery.plan(allowed)
             if (plan is not None or not self.confirm_instrument_roles
                     or self._measurements.keys() != self._instrument_fields.keys()
@@ -319,9 +332,9 @@ class SchemaRTM(nn.Module):
     def record(self, identity, check, rejected, *, failure_code=None):
         with self._lock:
             self.validate_failure_code(rejected, failure_code)
-            if check is not None and check.confirmation:
+            if check is not None and (check.confirmation or check.joint_hypothesis):
                 if self.plan() != check:
-                    raise ValueError("Role confirmation no longer matches the approved plan.")
+                    raise ValueError("Intervention no longer matches the approved plan.")
                 self._discovery.observe(identity, Evidence(check.point, rejected, "intervention", failure_code))
             else:
                 self._discovery.record(identity, check, rejected, failure_code=failure_code)
@@ -385,6 +398,8 @@ class SchemaRTM(nn.Module):
                 state["hypothesis_prior_sha256"] = self._hypothesis_binding
             if self.joint_hypothesis_readout:
                 state["joint_hypothesis_readout"] = True
+            if self.adaptive_joint_probes:
+                state["adaptive_joint_probes"] = True
             if self.learned_memory_comparison:
                 state["learned_memory_comparison"] = True
             if self._axis_memory is not None:
@@ -408,6 +423,7 @@ class SchemaRTM(nn.Module):
                 or snapshot.get("relation_projection_sha256") != binding.get("relation_projection_sha256")
                 or snapshot.get("hypothesis_prior_sha256") != self._hypothesis_binding
                 or snapshot.get("joint_hypothesis_readout", False) is not self.joint_hypothesis_readout
+                or snapshot.get("adaptive_joint_probes", False) is not self.adaptive_joint_probes
                 or snapshot.get("learned_memory_comparison", False) is not self.learned_memory_comparison
                 or snapshot.get("learned_axis_memory_sha256") != binding.get("learned_axis_memory_sha256")
                 or snapshot.get("instrument_catalog_sha256") != self._catalog_digest):
@@ -439,6 +455,7 @@ class SchemaRTM(nn.Module):
                            learned_memory_comparison=self.learned_memory_comparison,
                            axis_memory=self._axis_memory,
                            joint_hypothesis_readout=self.joint_hypothesis_readout,
+                           adaptive_joint_probes=self.adaptive_joint_probes,
                            _discovery_geometry=self._discovery_geometry)
         memory.restore(snapshot)
         memory._decode_hypothesis = self._decode_hypothesis

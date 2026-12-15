@@ -28,6 +28,37 @@ START_MASKS = {"http": 6, "mcp": 8}
 CHANGED_MASKS = {"http": 9, "mcp": 7}
 
 
+class AdaptiveTrial(supplier.SupplierTrial):
+    def evidence_source(self, identity, kind):
+        return identity if kind in ("observe", "probe") else super().evidence_source(identity, kind)
+
+    def run_plan(self, *, seeds):
+        assert self.predict(0)["status"] == "abstained"
+        for point in seeds:
+            self.observe(point)
+        self.acquire(verify_stale=True)
+        assert self.measured.keys() == set(self.channels)
+        for number in range(4):
+            plan = self.ticket("probe")
+            if plan is None:
+                break
+            assert plan["joint_hypothesis_probe"] is True
+            point = plan["point"]
+            outcome = self.execute_point(point)
+            receipt = self.record(f"joint-{number}", "probe", point=point, rejected=outcome, plan_sha256=plan["plan_sha256"])
+            self.probes.append(receipt)
+            self.touched.add(point)
+            assert self.request("POST", "events", receipt) == (200, {"revision": self.revision, "replayed": True})
+            if number == 0:
+                repeated = self.execute_point(point)
+                proof = self.receipts.pop(point)
+                stale = event(self.schema, proof["attempt"], self.revision, "probe", point=point, rejected=repeated,
+                              policy_version=self.policy, plan_sha256=plan["plan_sha256"], receipt=proof)
+                status, reject = self.request("POST", "events", stale)
+                assert status == 409 and reject["error"] == "stale_probe", (status, reject)
+        assert self.ticket("probe") is None
+
+
 def exact_control(ledger, arm, prior, points, revision):
     stored_revision, state = ledger.get(arm.name)
     assert stored_revision == revision == arm.revision
@@ -116,7 +147,7 @@ def roll(ledger, arm, database, prior, previous, role):
     return assess(ledger, arm, prior, last_seed)
 
 
-def run(checkpoint, weights, release):
+def run(checkpoint, weights, release, adaptive_probes=False):
     with TemporaryDirectory(prefix="rtm-joint-rollover-") as folder, ExitStack() as resources:
         root = Path(folder)
         databases = {role: root / f"{role}.sqlite" for role in START_MASKS}
@@ -128,6 +159,9 @@ def run(checkpoint, weights, release):
                      "mcp": resources.enter_context(grouped.mcp_tool(supplier.__file__,
                                                                     arguments=(str(databases["mcp"]),), structured=True))}
         cases = {role: supplier.declaration(role) for role in START_MASKS}
+        if adaptive_probes:
+            for case, _ in cases.values():
+                case[0]["adaptive_joint_probes"] = True
         clients = {role: supplier.provider_adapter(role, schema, endpoints[role]) for role, (_, schema) in cases.items()}
         priors = {role: config[0]["hypothesis_prior"] for role, (config, _) in cases.items()}
         viewer, executor = token_hex(24), token_hex(24)
@@ -138,8 +172,9 @@ def run(checkpoint, weights, release):
         common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest))
         options = (*common, *(item for scope in supplier.SCOPES.values() for item in ("--versioned-execution-scope", scope)))
         ledger = Ledger(database)
+        trial = AdaptiveTrial if adaptive_probes else supplier.SupplierTrial
         with serve(root, options, database, viewer, executor, startup_timeout=280) as (process, read, write):
-            arms = {role: supplier.SupplierTrial(read, write, clients[role][0], case) for role, (case, _) in cases.items()}
+            arms = {role: trial(read, write, clients[role][0], case) for role, (case, _) in cases.items()}
             initial = {role: assess(ledger, arm, priors[role], 30 if role == "http" else 42) for role, arm in arms.items()}
             current = dict(initial)
             rolled = {}
@@ -161,9 +196,10 @@ def run(checkpoint, weights, release):
         audit = json.loads(subprocess.check_output([sys.executable, "-m", "rtm_service", "audit-schema", "--db",
                                                     database, *common], timeout=280))
         assert audit == {arm.name: arm.revision for arm in arms.values()}
-        return {"run": RUN, "release": release, "initial": initial, "replacement": rolled, "auditedRevisions": audit,
+        return {"run": 626 if adaptive_probes else RUN, "release": release, "initial": initial, "replacement": rolled, "auditedRevisions": audit,
                 "verifiedSupplierSignatures": {role: len(evidence) for role, (_, evidence) in clients.items()},
-                "staleExecutionRejected": 2, "staleEvidenceRejected": 2, "scopesIsolated": 2, "restartRecovered": True}
+                "staleExecutionRejected": 2, "staleEvidenceRejected": 2, "scopesIsolated": 2, "restartRecovered": True,
+                **({"staleProbeBindingsRejected": 4} if adaptive_probes else {})}
 
 
 if __name__ == "__main__":
@@ -171,5 +207,6 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--release", required=True)
+    parser.add_argument("--adaptive-probes", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(run(args.checkpoint, args.weights, args.release), sort_keys=True, indent=2))
+    print(json.dumps(run(args.checkpoint, args.weights, args.release, args.adaptive_probes), sort_keys=True, indent=2))
