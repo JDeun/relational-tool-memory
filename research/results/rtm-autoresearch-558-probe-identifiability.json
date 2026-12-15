@@ -1,0 +1,42 @@
+{
+  "equalTranscriptMasses": {
+    "drift": 32,
+    "familiar": 32,
+    "uninformative": 32
+  },
+  "maximumNullRegret": 0.005,
+  "referenceAgreement": {
+    "drift": "757/1024",
+    "familiar": "855/1024",
+    "uninformative": "1/2"
+  },
+  "referenceControl": {
+    "expectedNativeCalls": 528,
+    "expectedScreenedPolicies": 132,
+    "labeledPolicies": 66,
+    "minimumAgreement": 43,
+    "passProbability": {
+      "drift": 0.9577883870082857,
+      "familiar": 0.9999211226620293,
+      "uninformative": 0.009328630177010503
+    }
+  },
+  "riskUnderSharedCap": {
+    "drift": {
+      "gainOverCappedFixed": 0.0029348705225926974,
+      "minimumAdaptiveBrier": 0.22646456635679832,
+      "minimumFixedBrier": 0.22939943687939102
+    },
+    "familiar": {
+      "gainOverCappedFixed": 0.007393905295128511,
+      "minimumAdaptiveBrier": 0.2190706610616698,
+      "minimumFixedBrier": 0.22646456635679832
+    },
+    "uninformative": {
+      "gainOverCappedFixed": 0.0,
+      "minimumAdaptiveBrier": 0.25,
+      "minimumFixedBrier": 0.25
+    }
+  },
+  "run": 558
+}
