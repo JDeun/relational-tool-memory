@@ -136,7 +136,6 @@ def general_logits(model, device):
     return model(**batch, use_cache=False, logits_to_keep=1).logits.cpu()
 
 
-@torch.inference_mode()
 def evaluate(archive, history, source, checkpoint, weights, device, batch):
     assert archive["run"] == coverage.REPLICATION_RUN
     started = monotonic()
@@ -144,6 +143,11 @@ def evaluate(archive, history, source, checkpoint, weights, device, batch):
     offered, prior, _ = inferred.candidates(stage.load_archive(history), source_models)
     fitted = inferred.fit_targets(archive, source_models, offered, prior)
     numeric_forecasts = inferred.predict(archive, fitted)
+    return measure(archive, fitted, numeric_forecasts, checkpoint, weights, device, batch, started)
+
+
+@torch.inference_mode()
+def measure(archive, fitted, numeric_forecasts, checkpoint, weights, device, batch, started):
     joint_memory = JointParserMemory(fitted[coverage.FIXED]).to(device)
     model = PersistentRTM.load(checkpoint, weights, scope="r618-signed-parser", threads=4, warmup=False).to(device)
     bridge = expanded_bridge(model.bridge)
@@ -217,7 +221,7 @@ if __name__ == "__main__":
     parser.add_argument("--device", choices=("cpu", "cuda"), required=True)
     parser.add_argument("--batch", type=int, default=16)
     args = parser.parse_args()
-    torch.set_num_threads(4)
+    torch.set_num_threads(1)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     result = evaluate(stage.load_archive(args.archive), args.history, args.source, args.checkpoint, args.weights,
