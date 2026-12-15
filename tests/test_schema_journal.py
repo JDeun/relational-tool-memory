@@ -1,5 +1,6 @@
 from concurrent.futures import Future
 from contextlib import closing, contextmanager, nullcontext
+from copy import deepcopy
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -556,6 +557,38 @@ class LearnedRelationProvenance(TestCase):
 
 
 class LearnedInstrumentSelection(TestCase):
+    def test_selective_manifest_rejects_ambiguous_roles_and_decisions(self):
+        schema = ToolSchema({"type": "integer"})
+
+        def stage(name):
+            return {"stage": name, "projection": "after"}
+
+        def point(value):
+            return {"payload": value, "context": {}}
+
+        settings = {"history": [stage(name) for name in ("old-one", "old-two", "recent-one", "recent-two")],
+                    "repeat": stage("repeat"), "control": stage("control"), "channel": "first",
+                    "route_when": [[0, 2, 1, 1]]}
+        adaptive = {"route_bits": [stage("high"), stage("low")], "witness": stage("proof"),
+                    "challenge_points": [[point(value) for value in range(1, 6)]], "selective": settings}
+        catalog = {"purpose": "check", "channels": {"first": "limit", "second": "mode"}, "stage_diagnostics": {
+            "points": [point(0)], "channels": {"first": stage("first"), "second": stage("second")},
+            "atomic": True, "signing_public_key": "a" * 64, "adaptive_route": adaptive}}
+        registered = instrument_catalog(catalog, schema=schema, point_count=1)
+        self.assertEqual(registered["stage_diagnostics"]["adaptive_route"]["selective"], settings)
+        for changes in ({"history": settings["history"][:-1]}, {"control": settings["repeat"]},
+                        {"repeat": {"stage": "repeat", "projection": "before"}}, {"channel": "other"},
+                        {"route_when": [[0, 3, 1, 0]]}, {"route_when": [[0, 1, True, 1]]},
+                        {"route_when": settings["route_when"] * 2}):
+            with self.subTest(changes=changes):
+                invalid = deepcopy(catalog)
+                invalid["stage_diagnostics"]["adaptive_route"]["selective"].update(changes)
+                with self.assertRaises(ServiceError):
+                    instrument_catalog(invalid, schema=schema, point_count=1)
+        adaptive["current"] = stage("current")
+        with self.assertRaises(ServiceError):
+            instrument_catalog(catalog, schema=schema, point_count=1)
+
     def test_atomic_stage_diagnostic_admits_and_withdraws_the_entire_reading(self):
         self.check_atomic_stage_diagnostic()
 

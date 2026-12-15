@@ -141,6 +141,29 @@ def mark_route_witness(payload, transitions, *, mcp):
         transitions.append([name, transitions[-1][2], bit])
 
 
+SELECTIVE_HISTORY = ("earlier-a", "earlier-b", "recent-a", "recent-b")
+
+
+def selective_fixture_bits(point):
+    return tuple(point >> shift & 1 for shift in (2, 3, 4, 5)), (point // 4 + point % 2) % 2
+
+
+def selective_witness(payload, extra, *, mcp):
+    from rtm_current_route_control import native
+    from rtm_signed_route_transfer import span
+
+    point = payload["batch"] - 1000
+    route = point % 4
+    history, proof = selective_fixture_bits(point)
+    names = ("route-high", "route-low", *SELECTIVE_HISTORY, "route-confirmed")
+    family = 2 if mcp else 0
+    first = [native(family, bit, point * 8 + offset)
+             for offset, bit in enumerate((route >> 1, route & 1, *history, proof))]
+    role = "positive-control" if first[-1] else "repeat-probe"
+    diagnostic = native(family + first[-1], extra, point * 8 + len(first))
+    return span([*zip(names, first, strict=True), (role, diagnostic)])
+
+
 def conditional(path, payload, policy_version, attempt, *, mcp, evidence_scope=None, profile_routed=False, trace_steps=False,
                 trace_transitions=False, stage_signer=None, plan_sha256=None, adaptive_stage=False):
     assert valid_version(policy_version) and valid_attempt(attempt)
@@ -154,7 +177,7 @@ def conditional(path, payload, policy_version, attempt, *, mcp, evidence_scope=N
         assert trace_transitions and valid_attempt(plan_sha256)
         trace["plan_sha256"] = plan_sha256
     if adaptive_stage:
-        trace["adaptive_stage"] = True
+        trace["adaptive_stage"] = adaptive_stage
     if trace_steps and payload["bad"]:
         raise ValueError("Only benign validation can be used as an executed-stage reading.")
     binding = json.dumps({"payload": payload, "policy_version": policy_version, **metadata, **trace}, sort_keys=True)
@@ -172,9 +195,15 @@ def conditional(path, payload, policy_version, attempt, *, mcp, evidence_scope=N
                 first ^= 1
         steps = [] if trace_steps else None
         transitions = [] if trace_transitions else None
-        outcome = reject(db, payload, first, second, mcp=mcp, executed_steps=steps, executed_transitions=transitions)
-        if adaptive_stage and 1000 <= payload["batch"] < 1128:
-            mark_route_witness(payload, transitions, mcp=mcp)
+        witness = adaptive_stage and 1000 <= payload["batch"] < 1128
+        if witness and adaptive_stage == "selective":
+            transitions = selective_witness(payload, first, mcp=mcp)
+            outcome = 0
+        else:
+            outcome = reject(db, payload, first, second, mcp=mcp, executed_steps=steps, executed_transitions=transitions)
+            if witness:
+                mark_route_witness(payload, transitions, mcp=mcp)
+        if witness:
             steps[:] = [transition[0] for transition in transitions]
         receipt = {"status": "completed", "attempt": attempt, "policy_version": version, "outcome": outcome, **metadata}
         if trace_steps:
@@ -325,7 +354,9 @@ def mcp_provider(path, *, provider_wal=False, evidence_scope=None, profile_route
         arguments.append("--stage-transitions")
     if stage_signing_key is not None:
         arguments.extend(("--stage-signing-key", str(stage_signing_key)))
-    if adaptive_stage:
+    if adaptive_stage == "selective":
+        arguments.append("--selective-stage")
+    elif adaptive_stage:
         arguments.append("--adaptive-stage")
     params = StdioServerParameters(command=sys.executable, args=arguments, env=env)
     with TemporaryFile(mode="w+") as log, start_blocking_portal() as portal:
@@ -672,13 +703,16 @@ if __name__ == "__main__":
         parser.add_argument("--stage-receipts", action="store_true")
         parser.add_argument("--stage-transitions", action="store_true")
         parser.add_argument("--stage-signing-key", type=Path)
-        parser.add_argument("--adaptive-stage", action="store_true")
+        stage_mode = parser.add_mutually_exclusive_group()
+        stage_mode.add_argument("--adaptive-stage", action="store_true")
+        stage_mode.add_argument("--selective-stage", action="store_true")
         args = parser.parse_args(sys.argv[2:])
         if args.provider_wal:
             require_provider_wal_runtime(args.path)
         serve_mcp_provider(args.path, evidence_scope=args.evidence_scope, profile_routed=args.profile_routed,
                            stage_receipts=args.stage_receipts, stage_transitions=args.stage_transitions,
-                           stage_signing_key=args.stage_signing_key, adaptive_stage=args.adaptive_stage)
+                           stage_signing_key=args.stage_signing_key,
+                           adaptive_stage="selective" if args.selective_stage else args.adaptive_stage)
     else:
         parser = argparse.ArgumentParser()
         parser.add_argument("--checkpoint", type=Path, required=True)

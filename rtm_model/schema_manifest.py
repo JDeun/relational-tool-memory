@@ -22,13 +22,36 @@ def diagnostic_identity(schema, point):
     return request_identity(point["payload"], point["context"])
 
 
+def selective_route_catalog(settings, ordered, channels):
+    shape(settings, ("history", "repeat", "control", "channel", "route_when"))
+    history = settings["history"]
+    require(isinstance(history, list) and len(history) == 4,
+            "A selective diagnostic needs two ordered results from each of two periods.")
+    projections = (*ordered, *history, settings["repeat"], settings["control"])
+    require(all(valid_stage_projection(setting) and setting["projection"] == "after" for setting in projections)
+            and len({setting["stage"] for setting in projections}) == len(projections),
+            "Selective diagnostic roles must read distinct signed stage outputs.")
+    require(isinstance(settings["channel"], str) and settings["channel"] in channels,
+            "A selective diagnostic must name a registered stage channel.")
+    table = settings["route_when"]
+    require(isinstance(table, list) and len(table) <= 36 and all(
+        isinstance(row, list) and len(row) == 4
+        and all(type(value) is int and 0 <= value <= limit for value, limit in zip(row, (2, 2, 1, 1), strict=True))
+        for row in table), "Route decisions must contain two period counts, a witness bit and a diagnostic bit.")
+    require(len({tuple(row) for row in table}) == len(table), "Selective route decisions must be distinct.")
+    return settings
+
+
 def adaptive_catalog(schema, adaptive, identities, channels):
-    optional = ("stale_fallback",) if isinstance(adaptive, dict) and "stale_fallback" in adaptive else ()
-    shape(adaptive, ("route_bits", "current", "witness", "challenge_points", *optional))
+    selective = isinstance(adaptive, dict) and "selective" in adaptive
+    mode = ("selective",) if selective else ("current",)
+    if not selective and isinstance(adaptive, dict) and "stale_fallback" in adaptive:
+        mode += ("stale_fallback",)
+    shape(adaptive, ("route_bits", "witness", "challenge_points", *mode))
     bits = adaptive["route_bits"]
     require(isinstance(bits, list) and len(bits) == 2
-            and all(map(valid_stage_projection, (*bits, adaptive["current"], adaptive["witness"]))),
-            "Expected two ordered route bits, current and witnessed stage projections.")
+            and all(map(valid_stage_projection, (*bits, adaptive["witness"]))),
+            "Expected two ordered route bits and a witnessed stage projection.")
     points = adaptive["challenge_points"]
     require(isinstance(points, list) and len(points) == len(identities)
             and all(isinstance(row, list) and len(row) == len(ROUTE_CHALLENGES) for row in points),
@@ -37,9 +60,14 @@ def adaptive_catalog(schema, adaptive, identities, channels):
     all_identities = [*identities, *(identity for row in choices for identity in row)]
     require(len(set(all_identities)) == len(all_identities),
             "Adaptive witness and challenge requests must each have a distinct identity.")
-    catalog = {"route_bits": bits, "current": adaptive["current"], "witness": adaptive["witness"],
+    catalog = {"route_bits": bits, "witness": adaptive["witness"],
                "witness_requests": identities, "challenge_requests": choices}
-    if optional:
+    if selective:
+        catalog["selective"] = selective_route_catalog(adaptive["selective"], (*bits, adaptive["witness"]), channels)
+    else:
+        require(valid_stage_projection(adaptive["current"]), "Expected a current stage projection.")
+        catalog["current"] = adaptive["current"]
+    if "stale_fallback" in adaptive:
         fallback = adaptive["stale_fallback"]
         shape(fallback, ("common", "channel", "lane"))
         require(valid_stage_projection(fallback["common"]) and isinstance(fallback["channel"], str)
