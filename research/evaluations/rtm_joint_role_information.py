@@ -31,12 +31,12 @@ def nominal(sources, role, kind, anchor, evidence):
     return result
 
 
-def conditional_states(visible, target, attached):
+def conditional_states(visible, target, attached, *, known_mixture=True):
     detached = [[(bits, NORMALIZER // 8) for bits in compatible(visible[kind])] for kind in TARGETS]
     for sources in product(*(compatible(records) for records in visible[:2])):
         for role in ALL:
             linked = [nominal(sources, role, kind, visible[kind][0], tuple(sorted(visible[kind].items()))) for kind in TARGETS]
-            role_mass = 1 if role in KNOWN else 2
+            role_mass = 1 if not known_mixture or role in KNOWN else 2
             for witness in (0, 1):
                 active = (attached, witness) if target == TARGETS[0] else (witness, attached)
                 first, second = [linked[i] if use_link else detached[i] for i, use_link in enumerate(active)]
