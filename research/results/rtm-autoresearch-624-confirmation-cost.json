@@ -1,0 +1,783 @@
+{
+  "bothRolesMasks": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    8,
+    9,
+    11,
+    13,
+    14
+  ],
+  "initialEvidence": {
+    "http": {
+      "expectedActions": {
+        "assumeKnownTable": {
+          "decimal": 1.5,
+          "denominator": 2,
+          "numerator": 3
+        },
+        "fixed": {
+          "decimal": 4.0,
+          "denominator": 1,
+          "numerator": 4
+        },
+        "identify": {
+          "decimal": 1.875,
+          "denominator": 8,
+          "numerator": 15
+        },
+        "joint": {
+          "decimal": 2.25,
+          "denominator": 4,
+          "numerator": 9
+        }
+      },
+      "initialKnownMask": 5,
+      "policies": {
+        "1": {
+          "actions": {
+            "assumeKnownTable": [
+              0,
+              1
+            ],
+            "fixed": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "identify": [
+              1,
+              3
+            ],
+            "joint": [
+              1,
+              3,
+              0
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 1
+        },
+        "2": {
+          "actions": {
+            "assumeKnownTable": [
+              1,
+              3
+            ],
+            "fixed": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "identify": [
+              1,
+              3
+            ],
+            "joint": [
+              1,
+              3
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 0
+        },
+        "3": {
+          "actions": {
+            "assumeKnownTable": [],
+            "fixed": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "identify": [
+              1,
+              3
+            ],
+            "joint": [
+              1,
+              3
+            ]
+          },
+          "bothRolesPresent": false,
+          "initialOutcomes": 1
+        },
+        "4": {
+          "actions": {
+            "assumeKnownTable": [
+              0,
+              3
+            ],
+            "fixed": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "identify": [
+              1,
+              3
+            ],
+            "joint": [
+              1,
+              3,
+              0
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 4
+        },
+        "5": {
+          "actions": {
+            "assumeKnownTable": [],
+            "fixed": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "identify": [
+              1,
+              3
+            ],
+            "joint": [
+              1,
+              3
+            ]
+          },
+          "bothRolesPresent": false,
+          "initialOutcomes": 5
+        },
+        "6": {
+          "actions": {
+            "assumeKnownTable": [
+              0,
+              1
+            ],
+            "fixed": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "identify": [
+              1,
+              3
+            ],
+            "joint": [
+              1,
+              3
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 4
+        },
+        "7": {
+          "actions": {
+            "assumeKnownTable": [
+              1,
+              3
+            ],
+            "fixed": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "identify": [
+              1
+            ],
+            "joint": [
+              1,
+              3
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 5
+        },
+        "8": {
+          "actions": {
+            "assumeKnownTable": [
+              1,
+              3
+            ],
+            "fixed": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "identify": [
+              1
+            ],
+            "joint": [
+              1,
+              3
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 0
+        },
+        "9": {
+          "actions": {
+            "assumeKnownTable": [
+              0,
+              1
+            ],
+            "fixed": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "identify": [
+              1,
+              3
+            ],
+            "joint": [
+              1,
+              3
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 1
+        },
+        "10": {
+          "actions": {
+            "assumeKnownTable": [],
+            "fixed": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "identify": [
+              1,
+              3
+            ],
+            "joint": [
+              1,
+              3
+            ]
+          },
+          "bothRolesPresent": false,
+          "initialOutcomes": 0
+        },
+        "11": {
+          "actions": {
+            "assumeKnownTable": [
+              0,
+              3
+            ],
+            "fixed": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "identify": [
+              1,
+              3
+            ],
+            "joint": [
+              1,
+              3,
+              0
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 1
+        },
+        "12": {
+          "actions": {
+            "assumeKnownTable": [],
+            "fixed": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "identify": [
+              1,
+              3
+            ],
+            "joint": [
+              1,
+              3
+            ]
+          },
+          "bothRolesPresent": false,
+          "initialOutcomes": 4
+        },
+        "13": {
+          "actions": {
+            "assumeKnownTable": [
+              1,
+              3
+            ],
+            "fixed": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "identify": [
+              1,
+              3
+            ],
+            "joint": [
+              1,
+              3
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 5
+        },
+        "14": {
+          "actions": {
+            "assumeKnownTable": [
+              0,
+              1
+            ],
+            "fixed": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "identify": [
+              1,
+              3
+            ],
+            "joint": [
+              1,
+              3,
+              0
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 4
+        }
+      },
+      "worstCaseActions": {
+        "assumeKnownTable": 2,
+        "fixed": 4,
+        "identify": 2,
+        "joint": 3
+      }
+    },
+    "mcp": {
+      "expectedActions": {
+        "assumeKnownTable": {
+          "decimal": 1.0,
+          "denominator": 1,
+          "numerator": 1
+        },
+        "fixed": {
+          "decimal": 3.0,
+          "denominator": 1,
+          "numerator": 3
+        },
+        "identify": {
+          "decimal": 1.875,
+          "denominator": 8,
+          "numerator": 15
+        },
+        "joint": {
+          "decimal": 2.0,
+          "denominator": 1,
+          "numerator": 2
+        }
+      },
+      "initialKnownMask": 9,
+      "policies": {
+        "1": {
+          "actions": {
+            "assumeKnownTable": [
+              1,
+              2
+            ],
+            "fixed": [
+              0,
+              1,
+              2
+            ],
+            "identify": [
+              1,
+              2
+            ],
+            "joint": [
+              1,
+              2
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 1
+        },
+        "2": {
+          "actions": {
+            "assumeKnownTable": [
+              1
+            ],
+            "fixed": [
+              0,
+              1,
+              2
+            ],
+            "identify": [
+              1,
+              2
+            ],
+            "joint": [
+              1,
+              2
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 0
+        },
+        "3": {
+          "actions": {
+            "assumeKnownTable": [],
+            "fixed": [
+              0,
+              1,
+              2
+            ],
+            "identify": [
+              1,
+              2
+            ],
+            "joint": [
+              1,
+              2
+            ]
+          },
+          "bothRolesPresent": false,
+          "initialOutcomes": 1
+        },
+        "4": {
+          "actions": {
+            "assumeKnownTable": [
+              2
+            ],
+            "fixed": [
+              0,
+              1,
+              2
+            ],
+            "identify": [
+              1
+            ],
+            "joint": [
+              1,
+              2
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 0
+        },
+        "5": {
+          "actions": {
+            "assumeKnownTable": [],
+            "fixed": [
+              0,
+              1,
+              2
+            ],
+            "identify": [
+              1,
+              2
+            ],
+            "joint": [
+              1,
+              2
+            ]
+          },
+          "bothRolesPresent": false,
+          "initialOutcomes": 1
+        },
+        "6": {
+          "actions": {
+            "assumeKnownTable": [
+              1
+            ],
+            "fixed": [
+              0,
+              1,
+              2
+            ],
+            "identify": [
+              1,
+              2
+            ],
+            "joint": [
+              1,
+              2
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 0
+        },
+        "7": {
+          "actions": {
+            "assumeKnownTable": [
+              1,
+              2
+            ],
+            "fixed": [
+              0,
+              1,
+              2
+            ],
+            "identify": [
+              1,
+              2
+            ],
+            "joint": [
+              1,
+              2
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 1
+        },
+        "8": {
+          "actions": {
+            "assumeKnownTable": [
+              1,
+              2
+            ],
+            "fixed": [
+              0,
+              1,
+              2
+            ],
+            "identify": [
+              1,
+              2
+            ],
+            "joint": [
+              1,
+              2
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 8
+        },
+        "9": {
+          "actions": {
+            "assumeKnownTable": [
+              1
+            ],
+            "fixed": [
+              0,
+              1,
+              2
+            ],
+            "identify": [
+              1,
+              2
+            ],
+            "joint": [
+              1,
+              2
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 9
+        },
+        "10": {
+          "actions": {
+            "assumeKnownTable": [],
+            "fixed": [
+              0,
+              1,
+              2
+            ],
+            "identify": [
+              1,
+              2
+            ],
+            "joint": [
+              1,
+              2
+            ]
+          },
+          "bothRolesPresent": false,
+          "initialOutcomes": 8
+        },
+        "11": {
+          "actions": {
+            "assumeKnownTable": [
+              2
+            ],
+            "fixed": [
+              0,
+              1,
+              2
+            ],
+            "identify": [
+              1
+            ],
+            "joint": [
+              1,
+              2
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 9
+        },
+        "12": {
+          "actions": {
+            "assumeKnownTable": [],
+            "fixed": [
+              0,
+              1,
+              2
+            ],
+            "identify": [
+              1,
+              2
+            ],
+            "joint": [
+              1,
+              2
+            ]
+          },
+          "bothRolesPresent": false,
+          "initialOutcomes": 8
+        },
+        "13": {
+          "actions": {
+            "assumeKnownTable": [
+              1
+            ],
+            "fixed": [
+              0,
+              1,
+              2
+            ],
+            "identify": [
+              1,
+              2
+            ],
+            "joint": [
+              1,
+              2
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 9
+        },
+        "14": {
+          "actions": {
+            "assumeKnownTable": [
+              1,
+              2
+            ],
+            "fixed": [
+              0,
+              1,
+              2
+            ],
+            "identify": [
+              1,
+              2
+            ],
+            "joint": [
+              1,
+              2
+            ]
+          },
+          "bothRolesPresent": true,
+          "initialOutcomes": 8
+        }
+      },
+      "worstCaseActions": {
+        "assumeKnownTable": 2,
+        "fixed": 3,
+        "identify": 2,
+        "joint": 2
+      }
+    }
+  },
+  "prior": {
+    "1": {
+      "decimal": 0.0625,
+      "denominator": 16,
+      "numerator": 1
+    },
+    "2": {
+      "decimal": 0.0625,
+      "denominator": 16,
+      "numerator": 1
+    },
+    "3": {
+      "decimal": 0.0625,
+      "denominator": 16,
+      "numerator": 1
+    },
+    "4": {
+      "decimal": 0.0625,
+      "denominator": 16,
+      "numerator": 1
+    },
+    "5": {
+      "decimal": 0.0625,
+      "denominator": 16,
+      "numerator": 1
+    },
+    "6": {
+      "decimal": 0.125,
+      "denominator": 8,
+      "numerator": 1
+    },
+    "7": {
+      "decimal": 0.0625,
+      "denominator": 16,
+      "numerator": 1
+    },
+    "8": {
+      "decimal": 0.0625,
+      "denominator": 16,
+      "numerator": 1
+    },
+    "9": {
+      "decimal": 0.125,
+      "denominator": 8,
+      "numerator": 1
+    },
+    "10": {
+      "decimal": 0.0625,
+      "denominator": 16,
+      "numerator": 1
+    },
+    "11": {
+      "decimal": 0.0625,
+      "denominator": 16,
+      "numerator": 1
+    },
+    "12": {
+      "decimal": 0.0625,
+      "denominator": 16,
+      "numerator": 1
+    },
+    "13": {
+      "decimal": 0.0625,
+      "denominator": 16,
+      "numerator": 1
+    },
+    "14": {
+      "decimal": 0.0625,
+      "denominator": 16,
+      "numerator": 1
+    }
+  },
+  "run": 624
+}
