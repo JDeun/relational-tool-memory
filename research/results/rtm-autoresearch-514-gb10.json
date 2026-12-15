@@ -1,0 +1,43 @@
+{
+  "accepted": true,
+  "architecture": "aarch64",
+  "checkpointFilesSha256": {
+    "config.json": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+    "model.safetensors-00001-of-00001.safetensors": "c2b1e5a17d9c1e27685d92ed9b382911ebb99955ecd89052d1721241adfbab6c",
+    "model.safetensors.index.json": "ce9a885efdf27d3664fdef5d512ad365216f1074051ef840c7cd8e5431495d0a",
+    "tokenizer.json": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+    "tokenizer_config.json": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de"
+  },
+  "checkpointRevision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "exactAudit": true,
+  "exactRecovery": true,
+  "exactReplay": true,
+  "journalAudit": {
+    "binary-stable-mcp-json": 17,
+    "typed-mixed-http-csv": 17,
+    "typed-persistent-http-json": 163,
+    "typed-transient-mcp-csv": 17
+  },
+  "memoryWeightsSha256": "132e4b65b4514ebb487a29b5b7728c34c8da636e04c8388b0014cb55ba34e8bc",
+  "recoverySeconds": 3.9307703762315214,
+  "releaseCommit": "022436118ea53b9154509483ec171164d3ceca6d",
+  "rssAfterKib": 5843856,
+  "rssBeforeKib": 6883156,
+  "run": 514,
+  "traffic": {
+    "errorRate": 0.0,
+    "errors": {},
+    "observedRevisions": 150,
+    "p95Ms": 2.296268939971924,
+    "p99Ms": 2.550615929067135,
+    "requests": 32541,
+    "requestsByEndpoint": {
+      "execution-outcome": 21694,
+      "versioned-forecast": 10847
+    },
+    "revisionMismatches": 0,
+    "seconds": 600.024713313207,
+    "typeProofInvalidations": 72,
+    "typeProofRestorations": 72
+  }
+}
