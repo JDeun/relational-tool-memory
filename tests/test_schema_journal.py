@@ -212,6 +212,43 @@ class VersionedToolExecution(TestCase):
 
 
 class VersionedForecastRoute(IsolatedAsyncioTestCase):
+    async def test_learned_comparison_requires_executor_and_an_opted_in_scope(self):
+        root = Path(self.enterContext(TemporaryDirectory()))
+        schema = ToolSchema({"type": "object"})
+        payload = {"kind": 0, "bad": 1, "context_bit": 0}
+        point = schema.measure(payload, context={})
+        instrument = {"purpose": "validate", "channels": {"first": "limit", "second": "mode"}}
+        projection = RelationProjection.load({"capability": ["value", "request", "kind"],
+                                              "input": ["value", "request", "bad"],
+                                              "contexts": [["instrument", "first"], ["value", "request", "context_bit"]]})
+        options = {"instrumentation": instrument, "relation_projection": projection,
+                   "hypothesis_prior": {"one-context": .25, "conjunction": .50, "exclusive": .25},
+                   "request_identities": [request_identity(payload, {})], "bind_policy_version": True,
+                   "require_execution_receipts": True}
+        cases = {name: (schema, SchemaRTM(FakeReader(), schema.digest, [point], scope=name,
+                                         learned_memory_comparison=enabled, **options))
+                 for name, enabled in (("enabled", True), ("disabled", False))}
+        journal = SchemaJournal(Ledger(root / "state.sqlite3"), cases)
+        app = schema_app(cases, b"v"*32, prewarm=False, journal=journal, executor_token=b"e"*32, versioned_scopes=cases)
+        reader, writer = ({"Authorization": "Bearer " + token * 32} for token in ("v", "e"))
+        query = {"attempt": "a"*64, "policy_version": "policy-7",
+                 "forecast": {"payload": payload, "context": {}, "schema_sha256": schema.digest}}
+        route = "/v2/schema-memories/enabled/learned-memory-comparison"
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+            self.assertEqual((await client.post(route, headers=reader, json=query)).status_code, 401)
+            self.assertEqual((await client.post(route.replace("/enabled/", "/disabled/"), headers=writer, json=query)).status_code,
+                             404)
+            valid = await client.post(route, headers=writer, json=query)
+            self.assertEqual(valid.json(), {"attempt": query["attempt"], "policy_version": "policy-7", "revision": 0,
+                                            "learned": {"status": "abstained"}, "reference": {"status": "abstained"}})
+            learned = {"status": "predicted", "probability": .3}
+            reference = {"status": "tentative", "probability": .4}
+            with patch.object(journal, "memory_comparison", return_value=(7, learned, reference)) as paired:
+                valid = await client.post(route, headers=writer, json=query)
+            self.assertEqual(valid.json(), {"attempt": query["attempt"], "policy_version": "policy-7", "revision": 7,
+                                            "learned": learned, "reference": reference})
+            paired.assert_called_once_with("enabled", point, {}, request_identity(payload, {}), policy_version="policy-7")
+
     async def test_opted_in_structural_scope_binds_the_existing_forecast(self):
         root = Path(self.enterContext(TemporaryDirectory()))
         schema = ToolSchema({"type": "object"}, optional_integer_paths=[["quantity"]])

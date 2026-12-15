@@ -79,7 +79,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
                                          "decimal_measurements", "presence_paths", "optional_integer_paths", "text_length_paths",
                                          "relation_projection", "hypothesis_prior", "bind_policy_version",
                                          "require_versioned_measurements", "require_execution_receipts", "failure_codes",
-                                         "track_failure_transitions")
+                                         "track_failure_transitions", "learned_memory_comparison")
                          if key in entry)
         shape(entry, (*fields, *optional))
         name = identifier(entry["name"])
@@ -145,7 +145,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
             "bind_policy_version": bind_version, "require_versioned_measurements": versioned_measurements,
             "require_execution_receipts": execution_receipts, "allow_probe_paths": probe_paths,
             "confirm_instrument_roles": entry.get("confirm_instrument_roles", False), "failure_codes": failure_codes,
-            "track_failure_transitions": failure_transitions}
+            "track_failure_transitions": failure_transitions,
+            "learned_memory_comparison": entry.get("learned_memory_comparison", False)}
     reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False)
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,
                                    instrumentation=instruments, temporal_probes=temporal, bounded_forecast=bounded,

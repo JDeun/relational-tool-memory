@@ -10,6 +10,7 @@ FEATURES = 7
 CAPABILITIES = 4
 WIDTH = 32
 SLOTS = 8
+MAX_OBSERVATIONS = 256
 
 
 @dataclass(frozen=True)
@@ -120,7 +121,7 @@ class RelationMemory(nn.Module):
         rows = sorted(observations, key=lambda record: record.identity)
         if len({row.identity for row in rows}) != len(rows):
             raise ValueError("An observation identity may appear only once in a revision.")
-        if len(rows) > 256:
+        if len(rows) > MAX_OBSERVATIONS:
             raise ValueError("The relation memory supports up to 256 active observations.")
         reference = self.key.weight
         groups = {name: i for i, name in enumerate(sorted({row.group for row in rows}))}

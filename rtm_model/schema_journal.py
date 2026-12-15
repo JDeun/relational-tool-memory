@@ -208,6 +208,16 @@ class SchemaJournal:
             point, instruments, identity, lambda ids: self.ledger.receipt_sources(name, revision, ids))
         return revision, candidate, reference
 
+    def memory_comparison(self, name, point, instruments, identity, *, policy_version):
+        revision, memory, temporal, policy = self._view(name)
+        if not memory.learned_memory_comparison:
+            raise ServiceError(404, "comparison_unavailable", "This scope has no approved learned memory comparison.")
+        if not may_forecast(temporal, policy, policy_version):
+            return revision, None, None
+        learned, reference = memory.memory_comparison(
+            point, instruments, identity, lambda ids: self.ledger.receipt_sources(name, revision, ids))
+        return revision, learned, reference
+
     def plan(self, name):
         revision, memory, temporal, policy = self._view(name)
         plan = None
