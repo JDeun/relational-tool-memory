@@ -113,3 +113,5 @@ OpenAPI·MCP 후속 시험에서는 읽기 후보마다 가능한 결과를 관�
 관계 유지·효과 반전·관계 단절을 함께 고려하자 같은 실제 실행을 읽은 Brier가 0.27047에서 0.23559로 낮아졌습니다. 새 도구로 바꾼 시험에서 학습형 관계 혼합은 0.23310, 같은 근거의 직접 혼합은 0.23628이었습니다. 유지 집단에서 학습형 혼합의 오차가 커져 배포 기준에 미달했습니다. [경쟁 가설의 실제 개입](../research-history/partial-source-transfer-autoresearch.md#r480-결과) · [학습형 경쟁 가설 판독](../research-history/partial-source-transfer-autoresearch.md#r481-결과)
 
 처음에 기록하지 않은 설정을 실제 계측하고, 첫 결과에 따라 두 번째 실행을 고른 계획은 통제 평가에서 가장 강한 같은 예산 비교의 Brier 0.18163을 0.16553으로 개선했습니다. 물리 설정을 뒤집고 복원해 연결된 도구의 응답만 그 설정을 따르는 것도 확인했습니다. 고정한 계획을 새 파서 구현과 미학습 결합 반전이 들어간 평가에 적용했을 때는 같은 예산 최선 비교보다 오차가 커졌습니다. [설정 계측과 물리 개입](../research-history/partial-source-transfer-autoresearch.md#r483-결과) · [두 단계 계획과 독립 재검증](../research-history/partial-source-transfer-autoresearch.md#r484-결과)
+
+단일 조건의 실제 계측 변화에서 두세 조건의 조합을 유도하자, 새 보류 720건의 Brier가 가장 강한 동일 예산 비교 0.21985에서 0.20481로 낮아졌습니다. 조합을 물리적으로 적용한 336건의 계측은 모두 일치했습니다. 대상이 출처와 연결된 경우에만 실제 파서 결과가 바뀌었습니다. 관계가 단절된 집단의 정확도와 같은 근거를 받은 신경망 자체 판독은 배포 기준에 미달했습니다. [조건 조합과 독립 재검증](../research-history/partial-source-transfer-autoresearch.md#r486-결과) · [설정 변경과 롤백](../research-history/partial-source-transfer-autoresearch.md#r487-결과)

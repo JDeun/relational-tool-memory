@@ -75,6 +75,8 @@ def install(db, numbers, *, family_of=true_family):
         elif group == "composed":
             axes = rng.sample(range(3), 2)
             switches = [int(axis in axes) for axis in range(3)]
+        elif group == "triple":
+            switches = [1, 1, 1]
         else:
             switches = [int(group == f"reverse/{axis}") for axis in range(3)]
         db.execute("INSERT INTO routes VALUES (?, ?, ?, ?, ?, ?)", (number, group != "independent", *switches, rng.randrange(2)))
