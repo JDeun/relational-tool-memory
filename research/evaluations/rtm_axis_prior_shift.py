@@ -54,11 +54,11 @@ def native_provider(*, episode, profile, malformed, sequence):
     return {"rejected": rejected, "receipt": receipt}
 
 
-def observe(call, episode):
-    kind, _, hidden, _ = world(episode)
+def observe(call, episode, *, namespace=NAMESPACE, world_policy=world):
+    kind, _, hidden, _ = world_policy(episode)
     support, captured = [], []
-    for i, (point, defect, group, role) in enumerate(grouped.layout(NAMESPACE, episode, hidden)):
-        packet = grouped.take(call, NAMESPACE, episode, point, defect, i)
+    for i, (point, defect, group, role) in enumerate(grouped.layout(namespace, episode, hidden)):
+        packet = grouped.take(call, namespace, episode, point, defect, i)
         row = grouped.row_for(kind, i, point, defect, group, role, packet["rejected"])
         support.append(row)
         captured.append({"execution": packet, "descriptor": row.descriptor, "role": role, "source": group})
