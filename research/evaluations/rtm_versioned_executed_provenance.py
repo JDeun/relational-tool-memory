@@ -96,6 +96,7 @@ class ExecutedStageTrial(BoundTrial):
             ticket = {"revision": self.revision, "policy_version": self.policy, "plan": plan}
             packet = collect_versioned_measurement(ticket, read=self.read_stage)
             assert packet.pop("status") == "completed"
+            assert packet.pop("policy_version") == self.policy
             recorded = self.record(f"stage-measurement-{instrument}-{self.revision}", "measure", **packet)
             if verify_stale:
                 response = self.request("POST", "events", {**recorded, "expected_revision": self.revision, "event_id": f"stale-{self.revision}"})
