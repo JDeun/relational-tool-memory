@@ -206,3 +206,20 @@ Mac과 GB10에서 새 스코프 48개에 두 순서로 장치별 실제 호출 1
 두 장치의 네 네이티브 검증기에서 정상과 신뢰도 저하 스코프 각각 16개, 두 전환 시점 스코프 각각 32개를 실행한다. 같은 실제 호출 예산으로 R564 기본 감시와 유효 정책에서 경쟁 개입까지 확인하는 감시를 비교한다. 예산 224·448회에 도달한 다음 정책부터 제공자가 무정보가 된다. 고정 예산 896회 안에서만 요청하며, 112회마다 새로 시작하는 역우도비 여덟 항의 평균이 100에 닿으면 즉시 그 스코프의 추가 비교 요청을 중단한다. 감시기는 실제 거절 결과만 읽고 공급자의 상태 이름과 전환 시점은 알 수 없다.
 
 전환 336회 이내 경보가 두 분할에서 각각 80% 이상이고, 안정 분할의 오탐은 각각 1/16 이하여야 한다. 시작 전에 발생한 오탐은 전환 경보에서 제외해 집계한다. 조기 스크리닝과 미완료 정책에 대해 실제 호출을 과소 집계해서는 안 된다. 각 장치의 판정, 호출 수와 영수증이 같고 독립 재생을 통과해야 한다. 이 판정은 감시 후보의 실측이며 이전에 전달한 학습형 확률의 위험 한도를 인증하지 않는다.
+
+### R565 결과
+
+장치별 스코프 96개에서 두 감시 방식의 실제 요청 132,084건을 처리했다. 전환 뒤 336회 내 경보는 224회 이후 전환에서 기존 방식 23/32건, 경쟁 개입 추가 방식 27/32건이었다. 448회 이후 전환에서는 각각 17/32건과 24/32건이었다. 새 방식은 안정 스코프 32개에서 오탐이 없었고 기존 방식은 신뢰도 저하 스코프에서 두 건의 오탐이 있었다. 새 방식은 두 시점 모두 더 많이 감지했고 두 번째 시점의 75%가 사전에 정한 80% 기준에 미달했다. 이 결과에는 경보 전에 이미 전달할 수 있었던 업무 예측의 손실이 포함되지 않는다.
+
+최초 Mac 실행은 요청마다 새 연결을 열던 OpenAPI 시험 실행기에서 로컬 주소 할당에 실패했다. 기존 HTTP/1.1 실행기로 연결을 재사용해 사전 등록된 입력과 전환 시점을 그대로 실행했다. 이전 OpenAPI 경로와 이번 경로는 각각 연결을 유지한 채 두 요청을 처리했다. 연결을 매번 연 GB10의 최초 완주 결과도 실행 커밋을 제외한 모든 필드와 봉인이 수정 후 Mac 원본과 같았다. [감시 재현 실행기](../research/evaluations/rtm_native_probe_surveillance.py)
+
+최종 실행 소스 `476df2b5676e5be62332b014c1cd7f695b886d8a`에서 두 장치의 압축 원본까지 일치했고 각 장치에서 96개 스코프의 독립 재생이 같은 판정 봉인을 만들었다. [Mac 원본](../research/results/rtm-autoresearch-565-mac.json.gz) · [GB10 원본](../research/results/rtm-autoresearch-565-gb10.json.gz)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_native_sequential_control.py --audit research/results/rtm-autoresearch-561-mac.json.gz
+python research/evaluations/rtm_early_probe_screen.py --audit research/results/rtm-autoresearch-563-mac.json.gz
+python research/evaluations/rtm_probe_change_monitor.py
+python research/evaluations/rtm_richer_probe_controls.py
+python research/evaluations/rtm_native_probe_surveillance.py --audit research/results/rtm-autoresearch-565-mac.json.gz
+```
