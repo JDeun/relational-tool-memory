@@ -27,10 +27,11 @@ RUN = 531
 
 
 @contextmanager
-def providers(paths, keys):
+def providers(paths, keys, *, adaptive=False):
     with ExitStack() as stack:
         yield {name: stack.enter_context(factory(paths[name], evidence_scope=name, profile_routed=True,
-                                                 stage_receipts=True, stage_transitions=True, stage_signing_key=keys.get(name)))
+                                                 stage_receipts=True, stage_transitions=True, stage_signing_key=keys.get(name),
+                                                 adaptive_stage=adaptive))
                for name, factory in (("http", openapi_provider), ("mcp", mcp_provider))}
 
 
@@ -87,7 +88,9 @@ def signing_keys(root, enabled):
     return paths, public
 
 
-def run_mode(root, checkpoint, weights, *, signed):
+def run_mode(root, checkpoint, weights, *, signed, adaptive_trial=None):
+    adaptive = adaptive_trial is not None
+    reads_per_point = 2 if adaptive else 1
     root.mkdir()
     paths = {name: root / f"{name}.sqlite" for name in ("http", "mcp")}
     for path in paths.values():
@@ -100,7 +103,7 @@ def run_mode(root, checkpoint, weights, *, signed):
     common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights),
               "--schema-manifest", str(manifest))
     options = (*common, *(arg for name in paths for arg in ("--versioned-execution-scope", name)))
-    with providers(paths, keys) as transports:
+    with providers(paths, keys, adaptive=adaptive) as transports:
         cases = {name: declare(name, transport) for name, transport in transports.items()}
         for name, (definition, _, _) in cases.items():
             definition["learned_memory_comparison"] = True
@@ -108,15 +111,17 @@ def run_mode(root, checkpoint, weights, *, signed):
             diagnostics["atomic"] = True
             if signed:
                 diagnostics["signing_public_key"] = public[name]
+            if adaptive:
+                adaptive_trial.configure(definition)
         manifest.write_text(json.dumps({"scopes": [case[0] for case in cases.values()]}))
         with serve(root, options, database, viewer, executor, startup_timeout=180) as (process, read, write):
             ledger = Ledger(database)
-            trial = SignedTrial if signed else AtomicTrial
+            trial = adaptive_trial if adaptive else (SignedTrial if signed else AtomicTrial)
             arms = {name: trial(read, write, transports[name], cases[name], ledger) for name in paths}
             reports = {name: held_trial(arm) for name, arm in arms.items()}
             direct = {name: {point: arms[name].predict(point) for point in report["predictions"]} for name, report in reports.items()}
             for name, arm in arms.items():
-                assert len(arm.measurement_events) == 1 and arm.stage_calls == len(arm.rows)
+                assert len(arm.measurement_events) == 1 and arm.stage_calls == reads_per_point * len(arm.rows)
                 reports[name]["measured"] = arm.measured.copy()
                 reports[name]["diagnosticCalls"] = arm.stage_calls
             stable = ledger.get("mcp")
@@ -125,13 +130,15 @@ def run_mode(root, checkpoint, weights, *, signed):
             process.kill()
             assert process.wait(timeout=20) < 0
 
-    with providers(paths, keys) as reopened, serve(root, options, database, viewer, executor, startup_timeout=180) as (_, read, write):
+    with providers(paths, keys, adaptive=adaptive) as reopened, serve(
+            root, options, database, viewer, executor, startup_timeout=180) as (_, read, write):
         for arm in arms.values():
             arm.reads, arm.writes = read, write
         assert ledger.get("mcp") == stable and same_predictions(arms["mcp"], reports["mcp"]["predictions"])
         if signed:
             arms["http"].reject_retired_readings()
-        reports["http"]["recovery"] = recover(arms["http"], reopened["http"], direct["http"], withdrawn)
+        reports["http"]["recovery"] = recover(arms["http"], reopened["http"], direct["http"], withdrawn,
+                                               reads_per_point=reads_per_point)
         assert same_predictions(arms["http"], reports["http"]["predictions"])
 
         # Retain the other scope while exercising the second transport's withdrawal.
@@ -139,9 +146,16 @@ def run_mode(root, checkpoint, weights, *, signed):
         withdrawn = withdraw(arms["mcp"], direct["mcp"])
         if signed:
             arms["mcp"].reject_retired_readings()
-        reports["mcp"]["recovery"] = recover(arms["mcp"], reopened["mcp"], direct["mcp"], withdrawn)
+        reports["mcp"]["recovery"] = recover(arms["mcp"], reopened["mcp"], direct["mcp"], withdrawn,
+                                              reads_per_point=reads_per_point)
         assert ledger.get("http") == stable and same_predictions(arms["http"], reports["http"]["predictions"])
         assert same_predictions(arms["mcp"], reports["mcp"]["predictions"])
+        if adaptive:
+            for name, arm in arms.items():
+                reports[name]["challengeCounts"] = arm.challenge_counts
+            stable = ledger.get("mcp")
+            reports["http"]["policyRace"] = arms["http"].check_policy_race(paths["http"])
+            assert ledger.get("mcp") == stable and same_predictions(arms["mcp"], reports["mcp"]["predictions"])
         for name, arm in arms.items():
             reports[name]["rejectedPackets"] = arm.rejected_packets
 

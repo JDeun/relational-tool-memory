@@ -122,12 +122,18 @@ def verify_stage_signatures(readings, plan_sha256, public_key):
             raise ToolProtocolError("The provider signature does not match this diagnostic and plan.") from exc
 
 
-def stage_measurement_value(reading, point, policy_version, *, scope, request_sha256, settings):
-    """Project a validated diagnostic using the server's registered request and stage."""
+def stage_receipt(reading, point, policy_version, *, scope, request_sha256):
+    """Check a completed diagnostic against the registered request and policy."""
     _require(valid_stage_reading(reading, point), "The provider did not confirm a continuous diagnostic execution.")
     receipt = reading["receipt"]
     _require(receipt["scope"] == scope and receipt["request_sha256"] == request_sha256
              and receipt["policy_version"] == policy_version, "The diagnostic receipt does not match the approved scope, request and version.")
+    return receipt
+
+
+def stage_measurement_value(reading, point, policy_version, *, scope, request_sha256, settings):
+    """Project a validated diagnostic using the server's registered request and stage."""
+    stage_receipt(reading, point, policy_version, scope=scope, request_sha256=request_sha256)
     for stage, before, after in reading["executed_transitions"]:
         if stage == settings["stage"]:
             return {"before": before, "after": after, "changed": before ^ after}[settings["projection"]]

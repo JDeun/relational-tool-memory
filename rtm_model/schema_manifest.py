@@ -4,6 +4,7 @@ import json
 from decimal import Decimal
 
 from rtm_service.api import unique_fields
+from rtm_service.adaptive_measurement import ROUTE_CHALLENGES
 from rtm_service.memory import identifier, require, shape, text
 from rtm_service.versioned_execution import valid_attempt, valid_stage_projection
 
@@ -12,6 +13,31 @@ from .qwen import PersistentRTM
 from .schema_memory import SchemaRTM
 from .schema_relation import RelationProjection, request_identity
 from .tool_schema import ToolSchema
+
+
+def diagnostic_identity(schema, point):
+    shape(point, ("payload", "context"))
+    require(isinstance(point["context"], dict), "Expected a diagnostic context object.")
+    schema.measure(point["payload"], context=point["context"])
+    return request_identity(point["payload"], point["context"])
+
+
+def adaptive_catalog(schema, adaptive, identities):
+    shape(adaptive, ("route_bits", "current", "witness", "challenge_points"))
+    bits = adaptive["route_bits"]
+    require(isinstance(bits, list) and len(bits) == 2
+            and all(map(valid_stage_projection, (*bits, adaptive["current"], adaptive["witness"]))),
+            "Expected two ordered route bits, current and witnessed stage projections.")
+    points = adaptive["challenge_points"]
+    require(isinstance(points, list) and len(points) == len(identities)
+            and all(isinstance(row, list) and len(row) == len(ROUTE_CHALLENGES) for row in points),
+            "Expected a common request and four route challenges at each point.")
+    choices = [[diagnostic_identity(schema, point) for point in row] for row in points]
+    all_identities = [*identities, *(identity for row in choices for identity in row)]
+    require(len(set(all_identities)) == len(all_identities),
+            "Adaptive witness and challenge requests must each have a distinct identity.")
+    return {"route_bits": bits, "current": adaptive["current"], "witness": adaptive["witness"],
+            "witness_requests": identities, "challenge_requests": choices}
 
 
 def instrument_catalog(value, decimal_keys=(), *, schema=None, point_count=None):
@@ -35,7 +61,8 @@ def instrument_catalog(value, decimal_keys=(), *, schema=None, point_count=None)
         catalog["decimal_channels"] = declared
     if "stage_diagnostics" in value:
         diagnostics = value["stage_diagnostics"]
-        optional = tuple(key for key in ("atomic", "signing_public_key") if isinstance(diagnostics, dict) and key in diagnostics)
+        optional = tuple(key for key in ("atomic", "signing_public_key", "adaptive_route")
+                         if isinstance(diagnostics, dict) and key in diagnostics)
         shape(diagnostics, ("points", "channels", *optional))
         stage_channels, points = diagnostics["channels"], diagnostics["points"]
         require(isinstance(stage_channels, dict) and stage_channels and stage_channels.keys() <= channels.keys()
@@ -50,18 +77,16 @@ def instrument_catalog(value, decimal_keys=(), *, schema=None, point_count=None)
                     "A stage signing key must be a 32-byte public key for an atomic diagnostic.")
         require(schema is not None and isinstance(points, list) and len(points) == point_count,
                 "Expected one approved diagnostic request per measurement point.")
-        identities = []
-        for point in points:
-            shape(point, ("payload", "context"))
-            require(isinstance(point["context"], dict), "Expected a diagnostic context object.")
-            schema.measure(point["payload"], context=point["context"])
-            identities.append(request_identity(point["payload"], point["context"]))
+        identities = [diagnostic_identity(schema, point) for point in points]
         require(len(set(identities)) == point_count, "Expected distinct diagnostic request identities.")
         catalog["stage_diagnostics"] = {"channels": stage_channels, "request_sha256": identities}
         if atomic:
             catalog["stage_diagnostics"]["atomic"] = True
         if "signing_public_key" in diagnostics:
             catalog["stage_diagnostics"]["signing_public_key"] = diagnostics["signing_public_key"]
+        if "adaptive_route" in diagnostics:
+            require("signing_public_key" in diagnostics, "An adaptive route requires a signed atomic diagnostic.")
+            catalog["stage_diagnostics"]["adaptive_route"] = adaptive_catalog(schema, diagnostics["adaptive_route"], identities)
     return catalog
 
 

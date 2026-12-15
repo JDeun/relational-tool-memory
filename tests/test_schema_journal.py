@@ -26,6 +26,7 @@ from rtm_model.schema_memory import SchemaRTM
 from rtm_model.schema_relation import RelationProjection, request_identity, select_relation_instruments, supported_relation
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.__main__ import open_schema_journal
+from rtm_service.adaptive_measurement import ADAPTIVE_STAGE_MEASUREMENT, collect_adaptive_measurement
 from rtm_service.ledger import Ledger, ServiceError, canonical, safe_journal_mode, sqlite_connection, sqlite_transaction
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
 from rtm_service.shadow import (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON, FALLBACK_COMPARISON,
@@ -211,6 +212,52 @@ class VersionedToolExecution(TestCase):
         packet["executed_transitions"].reverse()
         with self.assertRaises(ToolProtocolError):
             recover_stage_transitions(self.attempt, "policy-7", 0, lookup=lambda _: packet, query=self.query, evidence_scope="quota")
+
+    def test_adaptive_read_authenticates_first_call_and_discards_partial_results(self):
+        signer = Ed25519PrivateKey.generate()
+        stages = ("high", "low", "current", "witness")
+        high, low, current, witness = ({"stage": name, "projection": "after"} for name in stages)
+        spec = {"route_bits": [high, low], "current": current, "witness": witness,
+                "witness_requests": ["a" * 64], "challenge_requests": [[char * 64 for char in "bcdef"]]}
+        plan = {"sample_format": ADAPTIVE_STAGE_MEASUREMENT, "point_count": 1, "instrument": "sample",
+                "plan_sha256": "9" * 64, "signing_public_key": signer.public_key().public_bytes_raw().hex(),
+                "adaptive_route": spec}
+        ticket = {"revision": 4, "plan": plan, "policy_version": "policy-1"}
+
+        def reading(identity, attempt, binding, steps, states):
+            result = {"point": 0, "receipt": {"scope": "quota", "attempt": attempt, "policy_version": "policy-1",
+                                                "status": "completed", "outcome": 0, "request_sha256": identity},
+                      "executed_steps": list(steps),
+                      "executed_transitions": [[name, before, after]
+                                               for name, before, after in zip(steps, states[:-1], states[1:], strict=True)]}
+            return {**result, "signature": signer.sign(stage_signature_payload(result, binding)).hex()}
+
+        for case, expected in (("valid", ["witness", "lane-2"]), ("invalidFirst", ["witness"]),
+                               ("policyChanged", ["witness", "lane-2"]), ("duplicateAttempt", ["witness", "lane-2"])):
+            called = []
+
+            def read(action, _, binding):
+                called.append(action)
+                if action == "witness":
+                    result = reading("a" * 64, "0" * 64, binding, stages, (0, 1, 0, 1, 1))
+                    if case == "invalidFirst":
+                        result["executed_transitions"][-1][2] = 0
+                    return result
+                if case == "policyChanged":
+                    return {"point": 0, "policy_version": "policy-2", "status": "policy_changed"}
+                return reading("e" * 64, ("0" if case == "duplicateAttempt" else "1") * 64, binding, ("result",), (0, 1))
+
+            with self.subTest(case=case):
+                if case in ("invalidFirst", "duplicateAttempt"):
+                    with self.assertRaises(ToolProtocolError):
+                        collect_adaptive_measurement(ticket, scope="quota", read=read)
+                else:
+                    packet = collect_adaptive_measurement(ticket, scope="quota", read=read)
+                    if case == "policyChanged":
+                        self.assertEqual(packet, {"policy_version": "policy-2", "status": "policy_changed"})
+                    else:
+                        self.assertEqual(len(packet["adaptive_readings"]), 1)
+                self.assertEqual(called, expected)
 
 
 class VersionedForecastRoute(IsolatedAsyncioTestCase):

@@ -128,8 +128,21 @@ def preview(path, payload, *, mcp, profile_routed=False):
         return {"rejected": reject(db, payload, first, second, mcp=mcp)}
 
 
+def mark_route_witness(payload, transitions, *, mcp):
+    """Encode the active route in a native parser and record the report and proof."""
+    from rtm_route_execution_witness import read_native_marker
+
+    point = payload["batch"] - 1000
+    route, mode = point % 4, point // 4 % 4
+    reported = (route + 1) % 4 if mode == 1 else route
+    marker = read_native_marker("csv" if mcp else "ini", 0 if mode == 3 else 1 << route)
+    bits = (reported >> 1, reported & 1, int(mode != 2), int(bool(marker & (1 << reported))))
+    for name, bit in zip(("route-high", "route-low", "diagnostic-current", "route-confirmed"), bits, strict=True):
+        transitions.append([name, transitions[-1][2], bit])
+
+
 def conditional(path, payload, policy_version, attempt, *, mcp, evidence_scope=None, profile_routed=False, trace_steps=False,
-                trace_transitions=False, stage_signer=None, plan_sha256=None):
+                trace_transitions=False, stage_signer=None, plan_sha256=None, adaptive_stage=False):
     assert valid_version(policy_version) and valid_attempt(attempt)
     metadata = {} if evidence_scope is None else {
         "scope": evidence_scope, "request_sha256": request_identity({"batch": payload} if mcp else payload, {})}
@@ -140,6 +153,8 @@ def conditional(path, payload, policy_version, attempt, *, mcp, evidence_scope=N
     if stage_signer is not None:
         assert trace_transitions and valid_attempt(plan_sha256)
         trace["plan_sha256"] = plan_sha256
+    if adaptive_stage:
+        trace["adaptive_stage"] = True
     if trace_steps and payload["bad"]:
         raise ValueError("Only benign validation can be used as an executed-stage reading.")
     binding = json.dumps({"payload": payload, "policy_version": policy_version, **metadata, **trace}, sort_keys=True)
@@ -151,9 +166,16 @@ def conditional(path, payload, policy_version, attempt, *, mcp, evidence_scope=N
         version, first, second = active_policy(db, payload["kind"], payload["profile"] if profile_routed else None)
         if version != policy_version:
             return {"status": "policy_changed", "attempt": attempt, "policy_version": version}
+        if adaptive_stage and payload["batch"] >= 2000:
+            branch, point = divmod(payload["batch"] - 2000, 256)
+            if branch != 0 and branch - 1 != point % 4:
+                first ^= 1
         steps = [] if trace_steps else None
         transitions = [] if trace_transitions else None
         outcome = reject(db, payload, first, second, mcp=mcp, executed_steps=steps, executed_transitions=transitions)
+        if adaptive_stage and 1000 <= payload["batch"] < 1128:
+            mark_route_witness(payload, transitions, mcp=mcp)
+            steps[:] = [transition[0] for transition in transitions]
         receipt = {"status": "completed", "attempt": attempt, "policy_version": version, "outcome": outcome, **metadata}
         if trace_steps:
             receipt = {"receipt": receipt, "executed_steps": steps}
@@ -183,7 +205,7 @@ def stage_signer_for(key_path):
 
 @contextmanager
 def openapi_provider(path, *, evidence_scope=None, profile_routed=False, stage_receipts=False, stage_transitions=False,
-                     stage_signing_key=None):
+                     stage_signing_key=None, adaptive_stage=False):
     schema = ToolSchema.from_openapi(OPENAPI, PATH, "post")
     signer = stage_signer_for(stage_signing_key)
 
@@ -212,7 +234,8 @@ def openapi_provider(path, *, evidence_scope=None, profile_routed=False, stage_r
             result = conditional(path, payload, body["policy_version"], body["attempt"],
                                  mcp=False, evidence_scope=evidence_scope, profile_routed=profile_routed,
                                  trace_steps=diagnostic, trace_transitions=stage_transitions and diagnostic,
-                                 stage_signer=signer if diagnostic else None, plan_sha256=body.get("plan_sha256"))
+                                 stage_signer=signer if diagnostic else None, plan_sha256=body.get("plan_sha256"),
+                                 adaptive_stage=diagnostic and adaptive_stage)
         code = {"policy_changed": 412, "attempt_conflict": 409}.get(result.get("status"), 200)
         return Response(json.dumps(result), status=code, content_type="application/json")
 
@@ -248,7 +271,7 @@ def openapi_provider(path, *, evidence_scope=None, profile_routed=False, stage_r
 
 
 def serve_mcp_provider(path, *, evidence_scope=None, profile_routed=False, stage_receipts=False, stage_transitions=False,
-                       stage_signing_key=None):
+                       stage_signing_key=None, adaptive_stage=False):
     server = MCPServer("Version-bound SQLite preview")
     signer = stage_signer_for(stage_signing_key)
 
@@ -278,14 +301,14 @@ def serve_mcp_provider(path, *, evidence_scope=None, profile_routed=False, stage
         def conditional_stages(batch: Batch, policy_version: str, attempt: str, plan_sha256: str | None = None) -> dict[str, object]:
             return conditional(path, batch.model_dump(), policy_version, attempt, mcp=True, evidence_scope=evidence_scope,
                                profile_routed=profile_routed, trace_steps=True, trace_transitions=stage_transitions,
-                               stage_signer=signer, plan_sha256=plan_sha256)
+                               stage_signer=signer, plan_sha256=plan_sha256, adaptive_stage=adaptive_stage)
 
     server.run(transport="stdio")
 
 
 @contextmanager
 def mcp_provider(path, *, provider_wal=False, evidence_scope=None, profile_routed=False, stage_receipts=False,
-                 stage_transitions=False, stage_signing_key=None):
+                 stage_transitions=False, stage_signing_key=None, adaptive_stage=False):
     arguments = [__file__, "--stdio", str(path)]
     env = {"PYTHONPATH": os.environ["PYTHONPATH"], "PYTHONDONTWRITEBYTECODE": "1"}
     if provider_wal:
@@ -302,6 +325,8 @@ def mcp_provider(path, *, provider_wal=False, evidence_scope=None, profile_route
         arguments.append("--stage-transitions")
     if stage_signing_key is not None:
         arguments.extend(("--stage-signing-key", str(stage_signing_key)))
+    if adaptive_stage:
+        arguments.append("--adaptive-stage")
     params = StdioServerParameters(command=sys.executable, args=arguments, env=env)
     with TemporaryFile(mode="w+") as log, start_blocking_portal() as portal:
         client = MCPClient(stdio_client(params, errlog=log))
@@ -647,12 +672,13 @@ if __name__ == "__main__":
         parser.add_argument("--stage-receipts", action="store_true")
         parser.add_argument("--stage-transitions", action="store_true")
         parser.add_argument("--stage-signing-key", type=Path)
+        parser.add_argument("--adaptive-stage", action="store_true")
         args = parser.parse_args(sys.argv[2:])
         if args.provider_wal:
             require_provider_wal_runtime(args.path)
         serve_mcp_provider(args.path, evidence_scope=args.evidence_scope, profile_routed=args.profile_routed,
                            stage_receipts=args.stage_receipts, stage_transitions=args.stage_transitions,
-                           stage_signing_key=args.stage_signing_key)
+                           stage_signing_key=args.stage_signing_key, adaptive_stage=args.adaptive_stage)
     else:
         parser = argparse.ArgumentParser()
         parser.add_argument("--checkpoint", type=Path, required=True)
