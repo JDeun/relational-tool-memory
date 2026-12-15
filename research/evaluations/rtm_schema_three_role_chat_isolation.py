@@ -66,7 +66,6 @@ def run(checkpoint, weights, dataset, release):
                    *(part for scope in supplier.SCOPES.values() for part in ("--versioned-execution-scope", scope)))
         with serve(root, options, database, viewer, executor, startup_timeout=280) as (_, read, write):
             read.timeout = 60
-            prepared = prepare(read, write)
             write.timeout = 60
             started_qualification = monotonic()
             arms = {role: AdaptiveTrial(read, write, clients[role][0], case) for role, (case, _) in cases.items()}
@@ -77,6 +76,7 @@ def run(checkpoint, weights, dataset, release):
             ledger = Ledger(database)
             snapshots = {role: ledger.get(arm.name) for role, arm in arms.items()}
             verified = {role: len(receipts) for role, (_, receipts) in clients.items()}
+            prepared = prepare(read, write)
             rows = general_queries(read, datasets)
             assert all(supplier.read_all(arm, expected[role]) == expected[role] for role, arm in arms.items())
             offline.set()
