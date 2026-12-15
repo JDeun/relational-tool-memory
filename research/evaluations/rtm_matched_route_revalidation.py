@@ -77,8 +77,8 @@ def strategy_for(anchor):
 
 
 @contextmanager
-def persistent_http_tool(*, publication=API, provider=resolve):
-    schema = ToolSchema.from_openapi(publication, prior.ROUTE, "post")
+def persistent_http_tool(*, publication=API, provider=resolve, endpoint=prior.ROUTE):
+    schema = ToolSchema.from_openapi(publication, endpoint, "post")
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -99,7 +99,7 @@ def persistent_http_tool(*, publication=API, provider=resolve):
                 self.reply({}, 404)
 
         def do_POST(self):
-            if self.path != prior.ROUTE:
+            if self.path != endpoint:
                 self.reply({}, 404)
                 return
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -119,11 +119,11 @@ def persistent_http_tool(*, publication=API, provider=resolve):
                 connection.request("GET", "/openapi.json")
                 response = connection.getresponse()
                 assert response.status == 200
-                declared = ToolSchema.from_openapi(json.loads(response.read()), prior.ROUTE, "post")
+                declared = ToolSchema.from_openapi(json.loads(response.read()), endpoint, "post")
 
                 def execute(body):
                     assert declared.validator.is_valid(body)
-                    connection.request("POST", prior.ROUTE, json.dumps(body), {"Content-Type": "application/json"})
+                    connection.request("POST", endpoint, json.dumps(body), {"Content-Type": "application/json"})
                     result = connection.getresponse()
                     assert result.status == 200
                     return json.loads(result.read())

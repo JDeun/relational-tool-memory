@@ -13,6 +13,7 @@ import sys
 from pydantic import Field
 
 import rtm_grouped_memory_training as grouped
+from rtm_matched_route_revalidation import persistent_http_tool
 import rtm_paired_route_acquisition as trial
 import rtm_richer_probe_controls as math_control
 import rtm_signed_route_transfer as signed
@@ -173,7 +174,7 @@ def main():
         assert json.loads(json.dumps(result)) == original
         print(json.dumps({"verifiedScopes": len(result["scopes"]), "seal": result["seal"]}, sort_keys=True))
         return
-    with (grouped.http_tool(provider, published=API, endpoint=third.ROUTE, structured=True) as http,
+    with (persistent_http_tool(publication=API, provider=provider, endpoint=third.ROUTE) as http,
           grouped.mcp_tool(__file__, structured=True) as mcp):
         result = evaluate({"openapi": http, "mcp": mcp}, args.release)
     with gzip.GzipFile(fileobj=sys.stdout.buffer, mode="wb", mtime=0) as stream:
