@@ -1,6 +1,21 @@
 {
   "accepted": true,
-  "release": "8788a9a",
+  "crossHostReproduction": {
+    "byteIdentical": true,
+    "gb10RawSha256": "d4ae2433958e0222deef93307c0345eefbecc19b7bcc077310e106fc9747a6dc",
+    "macRawSha256": "d4ae2433958e0222deef93307c0345eefbecc19b7bcc077310e106fc9747a6dc"
+  },
+  "previousProductMacRegression": {
+    "auditedRevisions": {
+      "manifest-check": 34,
+      "queue-check": 34
+    },
+    "fixtureRelease": "8788a9a",
+    "identicalExceptRelease": true,
+    "restoredAfterRestart": true,
+    "run": 630
+  },
+  "release": "e603742",
   "run": 637,
   "suppliers": {
     "http": {
@@ -1340,11 +1355,19 @@
         }
       ],
       "start": {
-        "8": {
-          "attempt": "b701f9f39d93792eb62b291af2e94057d31ae752d4d615a61526a5bf2186fe92",
+        "104": {
+          "attempt": "61c149028926c09e0d22b3c5d6d6a954b6fae385f3f7947800d1df56b3ac061a",
           "outcome": 0,
           "policy_version": "supplier-2026-12",
-          "request_sha256": "4d1316c790081d50d8ede7add025d7e338c98a7f9d032f38e18dce77972ebbbe",
+          "request_sha256": "19cce033e61a9f84b4640bc97978b82b425d8bfeb0979823d062a0758aa9d089",
+          "scope": "manifest-check",
+          "status": "completed"
+        },
+        "120": {
+          "attempt": "f60202b0aa9295aa01e53619ae39867e8842de2ae9692e0867659372a688dd96",
+          "outcome": 1,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "6ed16ec4b5c67f3cbfe533d3d8341d226ed3ece4af180137f74691d573e087c5",
           "scope": "manifest-check",
           "status": "completed"
         },
@@ -1388,27 +1411,19 @@
           "scope": "manifest-check",
           "status": "completed"
         },
+        "8": {
+          "attempt": "b701f9f39d93792eb62b291af2e94057d31ae752d4d615a61526a5bf2186fe92",
+          "outcome": 0,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "4d1316c790081d50d8ede7add025d7e338c98a7f9d032f38e18dce77972ebbbe",
+          "scope": "manifest-check",
+          "status": "completed"
+        },
         "88": {
           "attempt": "aa5e4a53f1b7e68ac5a62ec80a74a5559160f6e8453d4a017097581f77d3767d",
           "outcome": 1,
           "policy_version": "supplier-2026-12",
           "request_sha256": "5d7785ccbad95ce5b57e40dcf7019f7007f58d02f6ea80c57f22fc662295d621",
-          "scope": "manifest-check",
-          "status": "completed"
-        },
-        "104": {
-          "attempt": "61c149028926c09e0d22b3c5d6d6a954b6fae385f3f7947800d1df56b3ac061a",
-          "outcome": 0,
-          "policy_version": "supplier-2026-12",
-          "request_sha256": "19cce033e61a9f84b4640bc97978b82b425d8bfeb0979823d062a0758aa9d089",
-          "scope": "manifest-check",
-          "status": "completed"
-        },
-        "120": {
-          "attempt": "f60202b0aa9295aa01e53619ae39867e8842de2ae9692e0867659372a688dd96",
-          "outcome": 1,
-          "policy_version": "supplier-2026-12",
-          "request_sha256": "6ed16ec4b5c67f3cbfe533d3d8341d226ed3ece4af180137f74691d573e087c5",
           "scope": "manifest-check",
           "status": "completed"
         }
@@ -2763,11 +2778,19 @@
         }
       ],
       "start": {
-        "8": {
-          "attempt": "4c6c07495438d7d012533786acbebea1bcf638cc447ecf962eff4823097e822b",
+        "104": {
+          "attempt": "23cf512d522c931abf4ccfc908a1337b4825eadd770eb9e71a0d83ab7b1d8229",
           "outcome": 0,
           "policy_version": "supplier-2026-12",
-          "request_sha256": "1ded241cabccb0657a4de745c11747e4034d369551f4e50e45c8942f65eb4e1f",
+          "request_sha256": "5b4cae8324075dadbfc617e0ca37f83fe4a12419ba606585dc35b9ad5fe60a7f",
+          "scope": "queue-check",
+          "status": "completed"
+        },
+        "120": {
+          "attempt": "ae89e3d754fa35685b048334c6d9465ed5675ffbeac82a9a9705c5d5be8d3535",
+          "outcome": 0,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "3bac473118b6aa8959049233b7b15078ed2a7e8f734450f62161d484ed566f9d",
           "scope": "queue-check",
           "status": "completed"
         },
@@ -2811,27 +2834,19 @@
           "scope": "queue-check",
           "status": "completed"
         },
+        "8": {
+          "attempt": "4c6c07495438d7d012533786acbebea1bcf638cc447ecf962eff4823097e822b",
+          "outcome": 0,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "1ded241cabccb0657a4de745c11747e4034d369551f4e50e45c8942f65eb4e1f",
+          "scope": "queue-check",
+          "status": "completed"
+        },
         "88": {
           "attempt": "317e5ea60b1972f40699139b4d8727dbdf3cf08319260b723aae7cd98e2ff691",
           "outcome": 0,
           "policy_version": "supplier-2026-12",
           "request_sha256": "148bf115d8bd148fd864c775036f7b3d63998c43985f33b2ef44f11dc987db0f",
-          "scope": "queue-check",
-          "status": "completed"
-        },
-        "104": {
-          "attempt": "23cf512d522c931abf4ccfc908a1337b4825eadd770eb9e71a0d83ab7b1d8229",
-          "outcome": 0,
-          "policy_version": "supplier-2026-12",
-          "request_sha256": "5b4cae8324075dadbfc617e0ca37f83fe4a12419ba606585dc35b9ad5fe60a7f",
-          "scope": "queue-check",
-          "status": "completed"
-        },
-        "120": {
-          "attempt": "ae89e3d754fa35685b048334c6d9465ed5675ffbeac82a9a9705c5d5be8d3535",
-          "outcome": 0,
-          "policy_version": "supplier-2026-12",
-          "request_sha256": "3bac473118b6aa8959049233b7b15078ed2a7e8f734450f62161d484ed566f9d",
           "scope": "queue-check",
           "status": "completed"
         }
