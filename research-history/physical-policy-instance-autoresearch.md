@@ -438,3 +438,16 @@ Mac에서 R630의 실제 OpenAPI·MCP 세 역할 스코프를 함께 연다. 각
 첫 실행에서는 Gemma 준비 후 세 역할 스코프를 확정하는 중 계측 계획 요청이 시험 클라이언트의 10초 제한을 넘겼다. 확정 단계의 클라이언트 제한을 60초로 설정하고 완료 시간을 별도 기록한다. 공개 질의의 표본과 15초 p95 기준은 그대로 적용한다.
 
 60초로 재시도한 경우에도 Gemma를 먼저 준비한 상태에서 계측 계획 요청이 제한을 넘겼다. 세 역할 스코프의 실제 근거를 먼저 확보한 뒤 Gemma를 준비해, 준비가 끝난 제품의 일반 대화와 도구 예측 격리를 평가한다. 이 재실행은 두 모델을 동시에 준비하는 동안의 계측 지연과 구별한다.
+
+### R632 결과
+
+순차 준비에서 두 세 역할 스코프의 확정과 미사용 입력 대조에는 51.73초, 뒤이은 Gemma 준비에는 32.38초가 걸렸습니다. 공개 독해 32건의 답은 같은 Gemma를 직접 호출한 답과 모두 일치했고, R428에 기록된 답도 그대로 재현했습니다. 영어 8/8, 스페인어 6/8, 일본어 7/8, 한국어 8/8로 합계 29/32건을 맞혔고 대화 p95는 6.71초였습니다. 표본은 같은 문항을 다시 실행한 제품 회귀 시험입니다.
+
+대화 중 원장 리비전과 내용이 보존됐고 공급자 실행은 0건이었습니다. 대화 중계기를 끊으면 일반 대화에 503을 반환했고, 두 세 역할 스코프에서 비교한 예측 24건은 그대로 제공했습니다. [공개 문항별 결과와 격리](../research/results/rtm-autoresearch-632-three-role-chat-isolation.json)
+
+```bash
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations" \
+python research/evaluations/rtm_schema_three_role_chat_isolation.py \
+  --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+  --dataset "$BELEBELE_DIR" --release "$(git rev-parse --short HEAD)"
+```

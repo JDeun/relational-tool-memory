@@ -192,6 +192,8 @@ GB10에서 같은 초안 16건을 공급자에 재생했습니다. 기존 격자
 
 업무 입력 경로를 켠 상태에서 공개 다국어 독해 32건의 선택지는 직접 Gemma와 모두 일치했고, 정답은 29건이었습니다. 일반 대화 중 두 공급자의 호출과 원장 변경은 0건이었으며, 대화 백엔드 연결을 시험용으로 끊어도 두 도구의 예측이 유지됐습니다. [공개 다국어 독해와 격리 428](../research/results/rtm-autoresearch-428.json)
 
+세 역할 OpenAPI·MCP 스코프의 실제 실행 근거를 먼저 확보하고 Gemma를 준비한 Mac 시험에서도 같은 공개 독해 32건의 선택이 직접 Gemma와 모두 일치했습니다. 정답은 29건이고 대화 p95는 6.71초였습니다. 일반 대화로 생긴 실행이나 원장 변경은 0건이었고, 대화 중계기가 503을 반환하는 동안에도 두 스코프의 세 역할 예측 24건을 유지했습니다. Gemma를 먼저 준비한 상태에서 계측 계획 요청이 60초 제한을 넘긴 시도는 별도로 기록했습니다. [세 역할과 일반 대화의 격리](../research-history/physical-policy-instance-autoresearch.md#r632-결과)
+
 재현에는 256의 고정 모델과 다이제스트, Qwen 체크포인트, 학습한 기억 가중치를 사용합니다. Belebele 원본의 `data/` 폴더에서 `eng_Latn.jsonl`, `spa_Latn.jsonl`, `jpn_Jpan.jsonl`, `kor_Hang.jsonl`을 받으면 평가기가 해시를 확인합니다. [고정 리비전의 Belebele 데이터](https://huggingface.co/datasets/facebook/belebele/tree/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data) · [고정 모델과 다이제스트](../research/results/rtm-autoresearch-256.json)
 
 ```sh
