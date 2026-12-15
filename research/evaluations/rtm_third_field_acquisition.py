@@ -111,7 +111,7 @@ def provider(*, episode, first_option, second_option, malformed, sequence, compa
     return {"rejected": rejected, "receipt": receipt}
 
 
-def take(call, episode, point, malformed, sequence):
+def take(call, episode, point, malformed, sequence, *, namespace=NAMESPACE):
     request = {"episode": episode, "first_option": bool(bit(point, 1)), "second_option": bool(bit(point, 0)),
                "malformed": bool(malformed), "sequence": sequence}
     if bit(point, 2):
@@ -120,7 +120,7 @@ def take(call, episode, point, malformed, sequence):
     rejected = response["rejected"]
     assert set(response) == {"rejected", "receipt"} and type(rejected) is int and rejected in (0, 1)
     assert response["receipt"] == sha256(
-        f"{NAMESPACE}/{episode}/{point}/{int(malformed)}/{sequence}/{rejected}".encode()).hexdigest()
+        f"{namespace}/{episode}/{point}/{int(malformed)}/{sequence}/{rejected}".encode()).hexdigest()
     return {"request": request, "point": point, **response}
 
 
