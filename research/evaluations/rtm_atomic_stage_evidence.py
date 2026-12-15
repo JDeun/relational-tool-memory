@@ -123,7 +123,7 @@ def withdraw(arm, points):
     return saved
 
 
-def recover(arm, transport, predictions, saved):
+def recover(arm, transport, predictions, saved, *, reads_per_point=1):
     assert arm.ledger.get(arm.name) == saved
     assert all(arm.predict(point)["status"] == "abstained" for point in predictions)
     arm.provider_snapshot = transport[1]
@@ -132,8 +132,13 @@ def recover(arm, transport, predictions, saved):
     arm.stage_packets.clear()
     prior_calls = arm.stage_calls
     arm.acquire(verify_stale=True)
-    old, new = [{row["receipt"]["attempt"] for row in event["stage_readings"]} for event in arm.measurement_events]
-    assert not old & new and arm.stage_calls - prior_calls == len(arm.rows)
+    def attempts(event):
+        if "adaptive_readings" in event:
+            return {reading["receipt"]["attempt"] for pair in event["adaptive_readings"] for reading in pair.values()}
+        return {reading["receipt"]["attempt"] for reading in event["stage_readings"]}
+
+    old, new = map(attempts, arm.measurement_events)
+    assert not old & new and arm.stage_calls - prior_calls == reads_per_point * len(arm.rows)
     assert without_revision({point: arm.predict(point) for point in predictions}) == without_revision(predictions)
     return {"newDiagnostics": len(new), "restoredHeldPredictions": len(predictions), "revision": arm.revision}
 

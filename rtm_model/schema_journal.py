@@ -3,10 +3,14 @@
 import hmac
 import logging
 import re
+from copy import deepcopy
 from hashlib import sha256
 from secrets import token_bytes
 from threading import RLock
 
+from rtm_service.adaptive_measurement import (
+    ADAPTIVE_STAGE_MEASUREMENT, accept_challenge, next_challenge, valid_adaptive_reading,
+)
 from rtm_service.ledger import ServiceError, canonical
 from rtm_service.memory import identifier, require, shape, text
 from rtm_service.versioned_execution import (
@@ -36,7 +40,7 @@ def validate_event(event):
     versioned = event["type"] == "policy_epoch" or "policy_version" in event
     batch = ()
     if event["type"] == "measure":
-        batch = tuple(name for name in ("stage_readings", "readings", "values") if name in event) or ("values",)
+        batch = tuple(name for name in ("adaptive_readings", "stage_readings", "readings", "values") if name in event) or ("values",)
         require(len(batch) == 1, "Expected a single measurement format.")
     receipt = ("receipt",) if event["type"] in (*EXECUTIONS, "correct") and "receipt" in event else ()
     optional = (("measurements",) if measured else ()) + (("policy_version",) if versioned else ()) + batch + receipt
@@ -70,6 +74,11 @@ def validate_event(event):
         require(isinstance(readings, list) and 1 <= len(readings) <= 128
                 and all(valid_stage_reading(reading, index) for index, reading in enumerate(readings)),
                 "Expected ordered diagnostic receipts with completed stage transitions.")
+    if "adaptive_readings" in event:
+        readings = event["adaptive_readings"]
+        require(isinstance(readings, list) and 1 <= len(readings) <= 128
+                and all(valid_adaptive_reading(reading, index) for index, reading in enumerate(readings)),
+                "Expected an ordered pair of signed diagnostics at each point.")
     if measured:
         values = event["measurements"]
         require(isinstance(values, dict) and len(values) <= 8, "Expected read-only measurements at probe time.")
@@ -265,6 +274,9 @@ class SchemaJournal:
                     plan["stage_group"] = {name: stage_channels[name].copy() for name in sorted(memory.stage_group)}
                 if "signing_public_key" in diagnostics:
                     plan["stage_signature_required"] = True
+                if "adaptive_route" in diagnostics:
+                    plan.update(sample_format=ADAPTIVE_STAGE_MEASUREMENT, signing_public_key=diagnostics["signing_public_key"],
+                                adaptive_route=deepcopy(diagnostics["adaptive_route"]))
             elif memory.require_versioned_measurements:
                 plan["sample_format"] = "versioned"
         return {"revision": revision, "plan": plan, **policy}
@@ -283,11 +295,41 @@ class SchemaJournal:
             raise ServiceError(409, "stale_measurement", "The measurement does not match a plan from this process and revision.")
         self._apply(state, event, revision)
 
+    def _adaptive_measurements(self, name, diagnostics, event, requested):
+        spec = diagnostics["adaptive_route"]
+        pairs = event.get("adaptive_readings")
+        if pairs is None:
+            raise ServiceError(409, "adaptive_readings_required", "This instrument requires both signed route readings.")
+        if len(pairs) != len(spec["witness_requests"]):
+            raise ServiceError(409, "stage_receipt_conflict", "The readings do not cover the approved diagnostic grid.")
+        key, plan = diagnostics["signing_public_key"], event["plan_sha256"]
+        values = {channel: [] for channel in sorted(diagnostics["channels"])}
+        attempts = set()
+        for point, pair in enumerate(pairs):
+            first, second = pair["witness"], pair["challenge"]
+            _, identity, digest = next_challenge(spec, plan, first, point, requested, name, key)
+            receipt = accept_challenge(second, point, requested, name, key, identity, digest)
+            pair_attempts = {first["receipt"]["attempt"], receipt["attempt"]}
+            if len(pair_attempts) != 2 or attempts & pair_attempts:
+                raise ToolProtocolError("A signed attempt must identify just one planned read.")
+            attempts.update(pair_attempts)
+            for channel, settings in diagnostics["channels"].items():
+                values[channel].append(stage_measurement_value(second, point, requested, scope=name,
+                                                               request_sha256=identity, settings=settings))
+        return values
+
     def _measurement_values(self, name, memory, event, requested):
         diagnostics = (memory.instrumentation or {}).get("stage_diagnostics", {})
         instrument = event["instrument"]
         channels = diagnostics.get("channels", {})
         stages = event.get("stage_readings")
+        if instrument in channels and "adaptive_route" in diagnostics:
+            try:
+                return self._adaptive_measurements(name, diagnostics, event, requested)
+            except ToolProtocolError as exc:
+                raise ServiceError(409, "stage_receipt_conflict", str(exc)) from exc
+        if "adaptive_readings" in event:
+            raise ServiceError(409, "adaptive_readings_unavailable", "This instrument has no adaptive route diagnostic.")
         if instrument in channels:
             if stages is None:
                 raise ServiceError(409, "stage_readings_required", "This instrument requires completed stage transition receipts.")

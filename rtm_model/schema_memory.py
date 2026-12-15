@@ -77,6 +77,8 @@ class SchemaRTM(nn.Module):
                 raise ValueError("Atomic stage diagnostics require at least two registered stage channels.")
             if "signing_public_key" in diagnostics and (not atomic or not valid_attempt(diagnostics["signing_public_key"])):
                 raise ValueError("A stage signing key must be a 32-byte public key for an atomic diagnostic.")
+            if "adaptive_route" in diagnostics and "signing_public_key" not in diagnostics:
+                raise ValueError("An adaptive route requires a signed atomic diagnostic.")
             if atomic:
                 self.stage_group = frozenset(channels)
         self.bounded_forecast = bounded_forecast
