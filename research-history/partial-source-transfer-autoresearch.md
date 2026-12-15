@@ -421,3 +421,29 @@ python research/evaluations/rtm_stage_value_transfer.py --audit research/results
 버전이 고정된 스코프에서 운영자가 승인한 지점별 진단 요청과 단계 판독 방식을 등록한다. 실행기가 정상 진단의 완료 영수증과 실제 단계별 직전·직후 상태를 제출하면, 제품 원장이 각 항목의 요청·범위·버전·실행 ID 및 단계 순서를 확인한다. 같은 숫자만 따로 제출하거나 다른 지점의 영수증을 바꿔 넣으면 원장이 수락하지 않아야 한다. 승인된 단계가 없으면 그 지점의 계측을 거절한다. 원장은 단계 원문을 남기고, 등록된 판독 방식으로 기존 관계 기억에 이진 값을 반영한다.
 
 OpenAPI와 MCP 공급자가 같은 단계 이름들을 유지하고 내부 상태 변화만 다르게 하는 승인된 진단을 실행한다. 한 예측에 사용한 단계 기록에서 ID만 읽는 빈도 비교군을 계산한다. 제품의 학습형 판독을 실제 개입 뒤 구성하고 각 전송과 새 정책 버전에서 미사용 사례 12건 이상을 판독한다. 기록 없이 제출한 값, 다른 진단 요청, 잘못된 단계 목록과 혼합 버전을 거부해야 한다. 정책 전환에서 값 없는 충돌과 이전 계획·실행 근거를 차단하고, 다른 범위의 예측을 유지한다. 정정과 독립 재실행으로 예측을 되살리고, 공급자와 RTM을 다시 시작한 뒤 기록을 재생해 원장을 감사한다. 이 시험은 승인된 진단을 현재 모델에 연결하는 단계이며, 도구 전반의 어댑터 우위는 별도의 비교 과제다.
+
+### R500 결과
+
+`039b7dc`의 실제 RTM CLI를 Mac과 GB10에서 실행했다. OpenAPI·MCP 최초 버전과 전환한 OpenAPI에서 보류 요청을 집단마다 20건 모두 맞혔다. 각 집단의 실제 개입은 두 건이었다. 학습형 판독의 Brier는 Mac에서 $2.91\times10^{-11}$, GB10에서 $2.10\times10^{-11}$이었다. 같은 실제 개입과 초기 기록을 보고 단계 이름과 요청 프로필로 빈도를 추정한 비교군은 각 집단에서 0.06250이었다. 두 장비의 최대 확률 차이는 $7.61\times10^{-6}$이었다.
+
+공급자 둘 다 숫자만 제출한 계측, 다른 요청·범위·버전, 중복 실행 ID, 누락 지점·단계와 끊어진 상태 체인의 여덟 유형을 거부했다. 정책 변경 중 수집분을 버렸고 뒤섞은 버전과 이전 계획도 거부했다. OpenAPI에서 실제 진단을 98회, MCP에서 48회 요청했다. 같은 버전의 두 채널에서 저장된 영수증을 재사용했다. 정정 후 독립 개입으로 세 집단의 예측을 복원했다. 공급자와 서비스 재시작 뒤 같은 판독과 원본 단계 기록을 확인했고, 원장 감사 리비전은 OpenAPI 35, MCP 16이었다. 기존 계측을 사용한 R496 GB10 결과도 새 커밋 식별자 외에는 동일하게 재현했다. [Mac 결과](../research/results/rtm-autoresearch-500-mac.json) · [GB10 결과](../research/results/rtm-autoresearch-500-gb10.json)
+
+## R501 계측 철회와 독립 재수집 및 사건 감사
+
+R500의 두 승인 스코프에서 보류 예측을 얻은 후 한 공급자의 단계 채널 하나를 철회한다. 이전 계측값을 계속 제출하거나 예전 기록을 재시도해도 철회된 채널이 활성화되지 않아야 한다. 서버를 철회 직후 강제 종료하고 두 공급자와 RTM을 재시작한다. 철회된 예측은 보류하고 다른 범위는 같은 결과를 제공해야 한다. 같은 정책에서 새 진단 실행을 다시 수집하면 활성 범위의 판독을 복원하고, 새 진단의 시도 ID가 이전 기록과 다름을 확인한다.
+
+실행한 원장의 복사본에서 첫 진단의 요청 해시를 다른 지점의 요청으로 바꾸고 사건의 외부 무결성 해시를 다시 계산한다. 일반 파일 무결성 검사 뒤 의미 검증에서 복사본을 거부해야 한다. 원본은 전체 감사와 재수집 뒤 예측 비교를 통과해야 한다.
+
+### R501 결과
+
+`faeb04d`에서 OpenAPI 채널을 철회한 뒤 Mac과 GB10 모두 재시작 후 미사용 예측 20건을 보류했다. 철회 전 사건을 다시 보내거나 기존 계획을 재사용해도 판독이 바뀌지 않았다. 공급자 진단 48건을 다시 실행해 각각 새 시도 ID를 얻었고, 그 결과를 기록하자 예측 20건이 복원됐다. MCP의 20개 예측과 원장은 유지됐다. 원본 감사 리비전은 OpenAPI 18, MCP 16이었다. SQLite 무결성 검사를 통과한 변조 복사본은 요청과 영수증이 일치하지 않아 의미 감사에서 거부됐다. 두 장비의 결과 파일은 바이트 단위로 일치했다. [철회·복구·감사 결과](../research/results/rtm-autoresearch-501-stage-reacquisition.json)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_schema_stage_transitions.py \
+  --release-commit "$(git rev-parse HEAD)" --checkpoint "$rtm_checkpoint" \
+  --weights research/models/rtm-persistent-sparse.safetensors
+python research/evaluations/rtm_stage_reacquisition.py \
+  --release-commit "$(git rev-parse HEAD)" --checkpoint "$rtm_checkpoint" \
+  --weights research/models/rtm-persistent-sparse.safetensors
+```
