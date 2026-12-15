@@ -1,0 +1,114 @@
+{
+  "auditedRevisions": {
+    "manifest-check": 377,
+    "queue-check": 374
+  },
+  "coldRestarts": 2,
+  "isolatedForecasts": 37,
+  "mixedLoad": {
+    "accepted": true,
+    "completedUTC": "2026-12-15T19:34:33.127929+00:00",
+    "journalMode": "delete",
+    "scopes": {
+      "http": {
+        "mismatches": 0,
+        "windows": [
+          {
+            "accepted": true,
+            "p95Ms": 11.509058997035027,
+            "p99Ms": 13.4887071326375,
+            "reads": 1440,
+            "writes": 120
+          },
+          {
+            "accepted": true,
+            "p95Ms": 11.850455310195684,
+            "p99Ms": 14.100882224738598,
+            "reads": 1440,
+            "writes": 120
+          },
+          {
+            "accepted": true,
+            "p95Ms": 16.021848190575838,
+            "p99Ms": 19.195749890059233,
+            "reads": 1440,
+            "writes": 120
+          }
+        ]
+      },
+      "mcp": {
+        "mismatches": 0,
+        "windows": [
+          {
+            "accepted": true,
+            "p95Ms": 11.046641040593386,
+            "p99Ms": 12.739192694425583,
+            "reads": 1440,
+            "writes": 120
+          },
+          {
+            "accepted": true,
+            "p95Ms": 12.091387994587421,
+            "p99Ms": 14.470702968537807,
+            "reads": 1440,
+            "writes": 120
+          },
+          {
+            "accepted": true,
+            "p95Ms": 15.824918169528246,
+            "p99Ms": 18.824792001396418,
+            "reads": 1440,
+            "writes": 120
+          }
+        ]
+      }
+    },
+    "sqlite": "3.45.1",
+    "startedUTC": "2026-12-15T19:31:32.953012+00:00",
+    "windowSeconds": 60,
+    "windows": 3
+  },
+  "release": "0676aa3",
+  "restoredAfterRestart": true,
+  "restoredForecasts": 37,
+  "run": 622,
+  "schemaDigests": {
+    "http": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a",
+    "mcp": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+  },
+  "suppliers": {
+    "http": {
+      "held": 37,
+      "interventions": 2,
+      "joint": {
+        "brier": 7.13942957796516e-11,
+        "covered": 37,
+        "queries": 37
+      },
+      "structural": {
+        "brier": 0.25,
+        "covered": 0,
+        "queries": 37
+      }
+    },
+    "mcp": {
+      "held": 37,
+      "interventions": 2,
+      "joint": {
+        "brier": 7.13942957796516e-11,
+        "covered": 37,
+        "queries": 37
+      },
+      "structural": {
+        "brier": 0.25,
+        "covered": 0,
+        "queries": 37
+      }
+    }
+  },
+  "verifiedSupplierSignatures": {
+    "http": 409,
+    "mcp": 408
+  },
+  "withdrawnForecasts": 37
+}
