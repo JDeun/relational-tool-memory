@@ -5,7 +5,6 @@ from functools import cache, lru_cache
 
 from .hypothesis_slots import FAMILIES
 
-
 PROFILES = tuple(range(4))
 
 
