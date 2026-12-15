@@ -1,0 +1,10 @@
+{
+  "bruteForceCases": 24,
+  "cases": 256,
+  "maxBranchError": 2.7755575615628914e-17,
+  "maxBruteForceError": 2.4424906541753444e-15,
+  "maxOutcomeComplementError": 3.3306690738754696e-16,
+  "maxRenamedMassError": 2.7755575615628914e-17,
+  "priorSha256": "e9dec92a509146d593166df70ee7fc6f3f420e3fb5afcc6613e2fd41b24a669a",
+  "run": 584
+}
