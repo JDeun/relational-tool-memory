@@ -1,0 +1,140 @@
+{
+  "approvedCustomerCases": 0,
+  "cases": [
+    {
+      "contradiction": false,
+      "events": 257,
+      "matchedDescriptors": 32,
+      "mode": "fixed",
+      "rolesIdentified": true,
+      "witnesses": 117
+    },
+    {
+      "contradiction": false,
+      "events": 257,
+      "matchedDescriptors": 32,
+      "mode": "one-auto",
+      "rolesIdentified": true,
+      "witnesses": 111
+    },
+    {
+      "contradiction": false,
+      "events": 257,
+      "matchedDescriptors": 32,
+      "mode": "two-auto",
+      "rolesIdentified": true,
+      "witnesses": 117
+    },
+    {
+      "events": 257,
+      "matchedDescriptors": 0,
+      "mode": "coupled",
+      "rolesIdentified": false
+    },
+    {
+      "events": 257,
+      "matchedDescriptors": 0,
+      "mode": "shared-source",
+      "rolesIdentified": false
+    },
+    {
+      "contradiction": true,
+      "events": 257,
+      "matchedDescriptors": 32,
+      "mode": "late-contradiction",
+      "rolesIdentified": true,
+      "witnesses": 117
+    },
+    {
+      "contradiction": false,
+      "events": 1025,
+      "matchedDescriptors": 32,
+      "mode": "fixed",
+      "rolesIdentified": true,
+      "witnesses": 128
+    },
+    {
+      "contradiction": false,
+      "events": 1025,
+      "matchedDescriptors": 32,
+      "mode": "one-auto",
+      "rolesIdentified": true,
+      "witnesses": 128
+    },
+    {
+      "contradiction": false,
+      "events": 1025,
+      "matchedDescriptors": 32,
+      "mode": "two-auto",
+      "rolesIdentified": true,
+      "witnesses": 128
+    },
+    {
+      "events": 1025,
+      "matchedDescriptors": 0,
+      "mode": "coupled",
+      "rolesIdentified": false
+    },
+    {
+      "events": 1025,
+      "matchedDescriptors": 0,
+      "mode": "shared-source",
+      "rolesIdentified": false
+    },
+    {
+      "contradiction": true,
+      "events": 1025,
+      "matchedDescriptors": 32,
+      "mode": "late-contradiction",
+      "rolesIdentified": true,
+      "witnesses": 129
+    },
+    {
+      "contradiction": false,
+      "events": 2049,
+      "matchedDescriptors": 32,
+      "mode": "fixed",
+      "rolesIdentified": true,
+      "witnesses": 128
+    },
+    {
+      "contradiction": false,
+      "events": 2049,
+      "matchedDescriptors": 32,
+      "mode": "one-auto",
+      "rolesIdentified": true,
+      "witnesses": 128
+    },
+    {
+      "contradiction": false,
+      "events": 2049,
+      "matchedDescriptors": 32,
+      "mode": "two-auto",
+      "rolesIdentified": true,
+      "witnesses": 128
+    },
+    {
+      "events": 2049,
+      "matchedDescriptors": 0,
+      "mode": "coupled",
+      "rolesIdentified": false
+    },
+    {
+      "events": 2049,
+      "matchedDescriptors": 0,
+      "mode": "shared-source",
+      "rolesIdentified": false
+    },
+    {
+      "contradiction": true,
+      "events": 2049,
+      "matchedDescriptors": 32,
+      "mode": "late-contradiction",
+      "rolesIdentified": true,
+      "witnesses": 129
+    }
+  ],
+  "equivalent": true,
+  "releaseCommit": "32da3a293dd3c52b038adbecb93c09cdfc605838",
+  "run": 459
+}

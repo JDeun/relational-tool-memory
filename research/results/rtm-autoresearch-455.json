@@ -1,0 +1,59 @@
+{
+  "accepted": false,
+  "approvedCustomerCases": 0,
+  "audit": {
+    "http": 259,
+    "mcp": 259
+  },
+  "releaseCommit": "75496b9c9d79554e60dc8a752c62941b15c658bd",
+  "restartExact": true,
+  "run": 455,
+  "scopes": {
+    "http": {
+      "checkpoints": {
+        "256": {
+          "covered": 37,
+          "firstForecastMs": 3032.6025392860174,
+          "matchesBeforeRepeats": true
+        },
+        "257": {
+          "covered": 0,
+          "firstForecastMs": 13.210957869887352,
+          "matchesBeforeRepeats": false
+        }
+      },
+      "correctedMostRecentAndRestored": false,
+      "held": {
+        "brier": 0.25,
+        "covered": 0,
+        "queries": 37
+      },
+      "incorrect": 0,
+      "initialEvidence": 11,
+      "p95Ms": 1.2694168835878372
+    },
+    "mcp": {
+      "checkpoints": {
+        "256": {
+          "covered": 37,
+          "firstForecastMs": 2317.401956766844,
+          "matchesBeforeRepeats": true
+        },
+        "257": {
+          "covered": 0,
+          "firstForecastMs": 13.745207339525223,
+          "matchesBeforeRepeats": false
+        }
+      },
+      "correctedMostRecentAndRestored": false,
+      "held": {
+        "brier": 0.25,
+        "covered": 0,
+        "queries": 37
+      },
+      "incorrect": 0,
+      "initialEvidence": 11,
+      "p95Ms": 1.4925003051757812
+    }
+  }
+}
