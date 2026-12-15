@@ -191,3 +191,16 @@ R483의 계측과 실제 도구 실행을 동일 비용의 행동으로 제공�
 ## R485 새 실행기와 결합 반전으로 재검증
 
 R484의 채널 결합 보정값과 계획 규칙을 동결한다. 새 환경에서는 TOML·JSON·16진 디코딩·ASCII를 OpenAPI HTTP와 MCP stdio로 실제 호출한다. 같은 종류의 연결·조건 계측이 있는 제공자를 사용한다. 실제 관계 유지 48개, 한 항 반전 96개, 두 항 동시 반전 48개, 별도 정책 48개로 보류 환경 240개를 준비한다. 이중 반전은 R484의 가설 집합과 보정 자료에 없다. 모든 방법은 R484의 가설을 그대로 쓰고 계열명이나 설정 값을 계획 단계에서 받지 않는다. 최초 기록과 승인된 실행·계측을 같은 방식으로 제공한다. 모든 비교군, 호출 예산, 성공 기준, 독립 재확인 및 봉인 순서를 R484와 동일하게 유지하며 이중 반전은 별도 집단으로 검증한다.
+
+### R485 결과
+
+새 환경 240개에서 OpenAPI 2,243회, MCP 2,282회를 호출했다. 보류 600건의 Brier는 적응형 계획 0.21286, 계측 뒤 도구 실행 0.21198, 두 계측 0.21212, 두 도구 실행 0.22362였다. 두 도구 실행 대비 개선은 0.01076이었지만 가장 강한 같은 비용 비교에는 0.00089 뒤졌다. 이중 반전 집단에서 적응형 계획은 0.25080, 두 계측은 0.21538였다. 관계가 단절된 집단도 0.28281과 0.25106으로 차이가 났다. 평균·집단·구간 채택 기준에 미달했다. 독립 재실행 뒤 240개의 확률을 복원했다. 두 장비에서 승인 입력, 선택, 실제 실행 결과, 예측과 결론이 같았으며 쌍체 구간 계산의 마지막 자릿수만 달랐다.
+
+`fb2069e`에서 `rtm_measured_relation_followup.py`에 `--frozen-calibration research/results/rtm-autoresearch-484-followup.json`을 준다. 보고서는 보정 파일의 SHA-256을 포함한다. 아래 명령은 가설별 실제 읽기 범위와 실행 예산, 두 시험의 봉인, 32개의 독립 분수 계산을 재검증한다. [R485 결과](../research/results/rtm-autoresearch-485-alternate-parser.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations" \
+  python research/evaluations/rtm_measured_relation_audit.py \
+  research/results/rtm-autoresearch-484-followup.json \
+  research/results/rtm-autoresearch-485-alternate-parser.json
+```
