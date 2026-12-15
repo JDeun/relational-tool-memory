@@ -15,6 +15,7 @@ import transformers
 
 from rtm_service.ledger import ServiceError, canonical
 from rtm_service.model import QwenRuntime
+from qwen_bridge import HYPOTHESIS_MASS, joint_hypothesis_bridge, joint_hypothesis_vectors
 from qwen_joint_triple_readout import QUESTIONS
 from qwen_physical_lora import encode
 
@@ -54,13 +55,14 @@ def valid_hypothesis_anchors(scores):
 class PersistentRTM(nn.Module):
     """A frozen Qwen backbone with an owned, revisable neural memory."""
 
-    def __init__(self, runtime, memory, weights_digest, scope):
+    def __init__(self, runtime, memory, weights_digest, scope, *, joint_hypotheses=False):
         super().__init__()
         if not isinstance(scope, str) or not scope.strip():
             raise ValueError("A non-empty environment scope is required.")
         self.memory = memory
         self.backbone = runtime.model
         self.bridge = runtime.bridge
+        self.joint_bridge = joint_hypothesis_bridge(self.bridge) if joint_hypotheses else None
         self.tokenizer = runtime.tokenizer
         self._inference = runtime.inference
         self.rank_instruments = runtime.instruments
@@ -76,13 +78,14 @@ class PersistentRTM(nn.Module):
         self.register_buffer("slopes", torch.tensor(runtime.slopes, dtype=torch.float64))
 
     @classmethod
-    def load(cls, checkpoint, memory_weights, *, scope, threads=4, warmup=True):
+    def load(cls, checkpoint, memory_weights, *, scope, threads=4, warmup=True, joint_hypotheses=False):
         memory_weights = Path(memory_weights)
         memory = RelationMemory().eval().requires_grad_(False)
         memory.load_state_dict(load_file(memory_weights), strict=True)
         with memory_weights.open("rb") as file:
             weights_digest = file_digest(file, "sha256").hexdigest()
-        return cls(QwenRuntime(Path(checkpoint), threads, warmup=warmup), memory, weights_digest, scope).eval()
+        return cls(QwenRuntime(Path(checkpoint), threads, warmup=warmup), memory, weights_digest, scope,
+                   joint_hypotheses=joint_hypotheses).eval()
 
     def observe(self, observation):
         with self._lock:
@@ -135,17 +138,20 @@ class PersistentRTM(nn.Module):
             return self.backbone(input_ids, **kwargs)
 
     def read_qwen(self, queries, probabilities):
+        cue = queries[:, CAPABILITIES + 1].long()
+        vectors = probabilities.new_zeros((len(probabilities), 64))
+        vectors[:, 0], vectors[:, 1:5] = cue, 0.5
+        vectors[:, 32] = (1 - probabilities) * (HYPOTHESIS_MASS / 2)
+        vectors[:, 33] = probabilities * (HYPOTHESIS_MASS / 2)
+        vectors[:, 57] = HYPOTHESIS_MASS
+        return self._read_bridged(queries, vectors, self.bridge)
+
+    def _read_bridged(self, queries, vectors, bridge):
         a, b = queries[:, CAPABILITIES:CAPABILITIES+2].long().unbind(dim=1)
         prompts = [QUESTIONS[0].format(a=left, cue=right) for left, right in zip(a.tolist(), b.tolist(), strict=True)]
-        batch = encode(self.tokenizer, prompts).to(probabilities.device)
-        total = 16 / 16.25
-        vectors = probabilities.new_zeros((len(probabilities), 64))
-        vectors[:, 0], vectors[:, 1:5] = b, 0.5
-        vectors[:, 32] = (1 - probabilities) * (total / 2)
-        vectors[:, 33] = probabilities * (total / 2)
-        vectors[:, 57] = total
-        logits = self.bridge.logits(self.backbone, batch.input_ids, vectors, attention_mask=batch.attention_mask,
-                                   position_ids=batch.position_ids)
+        batch = encode(self.tokenizer, prompts).to(vectors.device)
+        logits = bridge.logits(self.backbone, batch.input_ids, vectors, attention_mask=batch.attention_mask,
+                               position_ids=batch.position_ids)
         odds = (logits[:, self.answer_ids[1]] - logits[:, self.answer_ids[0]]).double()
         return ((odds - self.centers[a, b]) * self.slopes[a, b]).sigmoid()
 
@@ -170,20 +176,31 @@ class PersistentRTM(nn.Module):
         key = descriptor[CAPABILITIES:CAPABILITIES+2]
         with self._lock, self._inference():
             query = self.memory.key.weight.new_tensor((descriptor,))
-            if key not in self._hypothesis_anchors:
-                self._hypothesis_anchors[key] = self._read_hypothesis_anchors(key)
-            anchors = self._hypothesis_anchors[key]
             score = float(self.read_qwen(query, query.new_tensor((probability,)))[0])
-            if not isfinite(score):
-                raise ServiceError(503, "calibration_unavailable", "The hypothesis reader returned an invalid probability.")
-            index = bisect_left(anchors, score)
-            if 0 < index < len(anchors):
-                fraction = (score - anchors[index - 1]) / (anchors[index] - anchors[index - 1])
-                return HYPOTHESIS_KNOTS[index - 1] + fraction * (HYPOTHESIS_KNOTS[index] - HYPOTHESIS_KNOTS[index - 1])
-            endpoint = 0 if index == 0 else -1
-            if abs(score - anchors[endpoint]) > 1e-4:
-                raise ServiceError(503, "calibration_unavailable", "The hypothesis reader exceeded its calibrated range.")
-            return HYPOTHESIS_KNOTS[endpoint]
+            return self._calibrate_hypothesis(key, score)
+
+    def decode_joint_hypothesis_forecast(self, descriptor, masses):
+        key = descriptor[CAPABILITIES:CAPABILITIES+2]
+        with self._lock, self._inference():
+            query = self.memory.key.weight.new_tensor((descriptor,))
+            vectors = joint_hypothesis_vectors(query.new_tensor((masses,)), query[:, CAPABILITIES + 1])
+            score = float(self._read_bridged(query, vectors, self.joint_bridge)[0])
+            return self._calibrate_hypothesis(key, score)
+
+    def _calibrate_hypothesis(self, key, score):
+        if not isfinite(score):
+            raise ServiceError(503, "calibration_unavailable", "The hypothesis reader returned an invalid probability.")
+        if key not in self._hypothesis_anchors:
+            self._hypothesis_anchors[key] = self._read_hypothesis_anchors(key)
+        anchors = self._hypothesis_anchors[key]
+        index = bisect_left(anchors, score)
+        if 0 < index < len(anchors):
+            fraction = (score - anchors[index - 1]) / (anchors[index] - anchors[index - 1])
+            return HYPOTHESIS_KNOTS[index - 1] + fraction * (HYPOTHESIS_KNOTS[index] - HYPOTHESIS_KNOTS[index - 1])
+        endpoint = 0 if index == 0 else -1
+        if abs(score - anchors[endpoint]) > 1e-4:
+            raise ServiceError(503, "calibration_unavailable", "The hypothesis reader exceeded its calibrated range.")
+        return HYPOTHESIS_KNOTS[endpoint]
 
     def _read_hypothesis_anchors(self, context):
         queries = self.memory.key.weight.new_zeros((len(HYPOTHESIS_KNOTS), FEATURES))

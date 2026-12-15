@@ -1,3 +1,4 @@
+from copy import deepcopy
 import math
 
 import torch
@@ -10,6 +11,8 @@ REVISION = "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
 LAYER = 13
 LAYER_PATH = f"model.layers.{LAYER}"
 PROJECTION_CAP = 1 / 8
+HYPOTHESIS_MASS = 16 / 16.25
+HYPOTHESIS_MASKS = slice(16, 32)
 
 
 def load_checkpoint(*, device="cpu", dtype=torch.float32):
@@ -60,6 +63,27 @@ class QwenBridge(nn.Module):
         with model.get_submodule(self.layer_path).register_forward_hook(inject):
             return model(input_ids, attention_mask=attention_mask, position_ids=position_ids,
                          use_cache=False, logits_to_keep=1).logits[:, -1]
+
+
+def joint_hypothesis_bridge(original):
+    bridge = deepcopy(original)
+    hidden_size = original.projection.shape[0]
+    columns = slice(hidden_size + HYPOTHESIS_MASKS.start, hidden_size + HYPOTHESIS_MASKS.stop)
+    previous = slice(hidden_size + 32, hidden_size + 34)
+    with torch.no_grad():
+        # The target is bit zero, so even and odd masks use the two calibrated outcome columns.
+        bridge.projection[:, HYPOTHESIS_MASKS] = original.projection[:, 32:34].repeat(1, 8) * (HYPOTHESIS_MASS / 2)
+        bridge.projection[:, 32:34] = 0
+        bridge.gate.weight[:, columns] = original.gate.weight[:, previous].repeat(1, 8) * (HYPOTHESIS_MASS / 2)
+        bridge.gate.weight[:, previous] = 0
+    return bridge.eval().requires_grad_(False)
+
+
+def joint_hypothesis_vectors(distributions, cue):
+    vectors = distributions.new_zeros((len(distributions), 64), dtype=torch.float32)
+    vectors[:, 0], vectors[:, 1:5], vectors[:, 57] = cue, .5, HYPOTHESIS_MASS
+    vectors[:, HYPOTHESIS_MASKS] = distributions
+    return vectors
 
 
 def fit_memory_bridge(model, prefix, answer_ids, memory, labels, batch_size, *, full_vocab=False, layer_path=LAYER_PATH):

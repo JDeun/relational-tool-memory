@@ -2,7 +2,6 @@
 
 import argparse
 import json
-from copy import deepcopy
 from pathlib import Path
 from time import monotonic
 
@@ -16,6 +15,8 @@ import rtm_learned_staged_policy as stage
 import torch
 from qwen_joint_triple_readout import QUESTIONS
 from qwen_joint_pair_prefix import branch_cache, cache_tensors
+from qwen_bridge import HYPOTHESIS_MASS as TOTAL, HYPOTHESIS_MASKS as RELATION
+from qwen_bridge import joint_hypothesis_bridge as expanded_bridge, joint_hypothesis_vectors as vectors
 from qwen_physical_lora import encode
 from rtm_approval_support_audit import verified_parser
 
@@ -24,8 +25,6 @@ from rtm_model.qwen import HYPOTHESIS_CONTEXTS, HYPOTHESIS_KNOTS, PersistentRTM,
 from qwen35_checkpoint import MODEL, REVISION
 
 RUN = 618
-TOTAL = 16 / 16.25
-RELATION = slice(16, 32)
 TEXT_CONTROLS = ("The capital city of South Korea is", "Complete the series 2, 4, 6, 8,",
                  "대한민국의 수도는", "Un gato doméstico normalmente tiene cuatro")
 
@@ -51,20 +50,6 @@ class JointParserMemory(torch.nn.Module):
         total = weights.sum(dim=-1, keepdim=True)
         assert torch.all(total > 0)
         return (weights / total).gather(1, self.addresses[query])
-
-
-def expanded_bridge(original):
-    bridge = deepcopy(original)
-    hidden_size = original.projection.shape[0]
-    columns = slice(hidden_size + RELATION.start, hidden_size + RELATION.stop)
-    old = slice(hidden_size + 32, hidden_size + 34)
-    with torch.no_grad():
-        # The query is bit zero, so even and odd masks select the two calibrated memory columns.
-        bridge.projection[:, RELATION] = original.projection[:, 32:34].repeat(1, 8) * (TOTAL / 2)
-        bridge.projection[:, 32:34] = 0
-        bridge.gate.weight[:, columns] = original.gate.weight[:, old].repeat(1, 8) * (TOTAL / 2)
-        bridge.gate.weight[:, old] = 0
-    return bridge.eval().requires_grad_(False)
 
 
 def address_rows(archive, module):
@@ -94,13 +79,6 @@ def address_rows(archive, module):
 
 def contexts(rows):
     return torch.stack((rows[:, 1], rows[:, 5] % 2), dim=1)
-
-
-def vectors(joint, cue):
-    state = torch.zeros((len(joint), 64), device=joint.device, dtype=torch.float32)
-    state[:, 0], state[:, 1:5], state[:, 57] = cue, .5, TOTAL
-    state[:, RELATION] = joint
-    return state
 
 
 def scalar_vectors(joint, cue):
