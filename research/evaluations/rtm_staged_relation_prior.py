@@ -75,17 +75,20 @@ def best_inspection(prior, state, query, choices):
 
 
 class ConditionalRelationPrior(nn.Module):
-    def __init__(self, features):
+    def __init__(self, features, base):
         super().__init__()
         self.register_buffer("geometry", torch.tensor(features, dtype=torch.float64), persistent=False)
+        self.register_buffer("offset", None if base is None else torch.tensor(np.log(base), dtype=torch.float64),
+                             persistent=False)
         self.coefficients = nn.Parameter(torch.zeros(features.shape[-1], dtype=torch.float64))
 
     def forward(self):
-        return torch.log_softmax(self.geometry @ self.coefficients, dim=-1)
+        logits = self.geometry @ self.coefficients
+        return torch.log_softmax(logits if self.offset is None else logits + self.offset, dim=-1)
 
 
-def fit(features, states):
-    model = ConditionalRelationPrior(features)
+def fit(features, states, *, base=None):
+    model = ConditionalRelationPrior(features, base)
     counts = Counter(states)
     keys, mass = zip(*counts.items(), strict=True)
     approval, known, rejected = zip(*keys, strict=True)
@@ -129,7 +132,9 @@ def frequency_em(states):
     return {"probabilities": prior.tolist(), "updates": EM_UPDATES, "lastChange": last_change}
 
 
-def distribution(feature_map, record):
+def distribution(feature_map, record, *, base=None):
     logits = feature_map @ np.array(record["coefficients"])
+    if base is not None:
+        logits += np.log(base)
     values = np.exp(logits - logits.max(axis=-1, keepdims=True))
     return values / values.sum(axis=-1, keepdims=True)
