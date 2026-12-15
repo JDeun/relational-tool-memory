@@ -148,13 +148,15 @@ def run(checkpoint, weights, release, *, strict, three_role_readout=False, condi
         for role, database in databases.items():
             supplier.initialize_provider(database, mask=CHALLENGE[role])
         mcp_args = (str(databases["mcp"]), "--cube")
+        condition = None
         if condition_challenge:
-            mcp_args += ("--condition-challenge",)
+            condition = (supplier.CONDITION_BOUNDARY, 7)
+            mcp_args += ("--request-condition", *map(str, condition))
         endpoints = {
             "http": resources.enter_context(persistent_http_tool(
                 publication=supplier.PROTOCOL_API, endpoint=supplier.ENDPOINT,
                 provider=partial(supplier.provider, databases["http"], "http", cube=True,
-                                 condition_challenge=condition_challenge))),
+                                 request_condition=condition))),
             "mcp": resources.enter_context(grouped.mcp_tool(supplier.__file__, arguments=mcp_args, structured=True)),
         }
         cases = {role: supplier.declaration(role, cube=True) for role in ROLES}
