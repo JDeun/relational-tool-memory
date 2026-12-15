@@ -2522,7 +2522,8 @@ class DurableSchemas(TestCase):
         self.assertEqual(journal.append("one", first), (1, True))
         with patch.object(SchemaRTM, "replay", side_effect=AssertionError("Committed view was rebuilt")):
             self.assertEqual(journal.forecast("one", self.grid[0]), (1, 0.1))
-            _, committed = journal.model_at("one")
+            older_view = journal._view("one")
+            _, committed, _, _ = older_view
 
         def fail_materialization(value):
             if "evidence" in value:
@@ -2537,7 +2538,9 @@ class DurableSchemas(TestCase):
         self.assertEqual(revision, 1)
         self.assertIs(observed, committed)
         self.assertEqual(journal.append("one", correction), (2, True))
-        self.assertEqual(journal.forecast("one", self.grid[0]), (2, 0.9))
+        journal._remember_view("one", older_view)
+        with patch.object(SchemaRTM, "replay", side_effect=AssertionError("A delayed writer replaced the latest view")):
+            self.assertEqual(journal.forecast("one", self.grid[0]), (2, 0.9))
         self.assertEqual(journal.audit(), {"one": 2, "two": 0})
 
     def test_paired_forecasts_keep_snapshot_if_writer_commits_between_models(self):
