@@ -1,5 +1,6 @@
-"""Adaptive verification over approved binary instrument profiles."""
+"""Verification over approved binary instrument profiles."""
 
+from dataclasses import dataclass
 from fractions import Fraction
 from functools import cache, lru_cache
 from itertools import combinations
@@ -127,15 +128,32 @@ def _independent_check(discovery, point_keys, profiles, groups, histories, value
     return discovery.joint_check(anchor, point, confirmation=needed, independent_of_sources=excluded)
 
 
-def adaptive_check(discovery, point_keys, inputs, measurements, family_prior, read_sources=None):
-    """Return applicability and, if needed, a check in one complete approved cohort."""
-    names = sorted(measurements)
+@dataclass
+class JointEvidence:
+    names: tuple[str, ...]
+    profiles: tuple[int, ...]
+    groups: dict
+    known: int
+    values: int
+    histories: dict
+
+    def complete_roles(self):
+        width = len(self.names)
+        size = 1 << width
+        if not any(len(history) == size for history in self.histories.values()):
+            return ()
+        full = (1 << size) - 1
+        roles = contrasts(full, self.values, full, width=width)
+        return tuple(name for name, active in zip(self.names, reversed(roles), strict=True) if active)
+
+
+def joint_evidence(discovery, point_keys, inputs, measurements):
+    names = tuple(sorted(measurements))
     columns = tuple(measurements[name] for name in names)
     width = len(columns)
     if width not in (2, 3) or any(not set(column) <= {0, 1} for column in columns):
-        return False, None
+        return None
     profiles = tuple(sum(bit << index for index, bit in enumerate(reversed(row))) for row in zip(*columns, strict=True))
-    profile_count = 1 << width
     groups = {}
     for index, key in enumerate(point_keys):
         if inputs[index]:
@@ -147,13 +165,13 @@ def adaptive_check(discovery, point_keys, inputs, measurements, family_prior, re
         index = evidence.point
         if not inputs[index]:
             if evidence.rejected:
-                return False, None
+                return None
             continue
         profile = profiles[index]
         bit = 1 << profile
         result = evidence.rejected << profile
         if known & bit and values & bit != result:
-            return False, None
+            return None
         known |= bit
         values |= result
         history = histories.setdefault(point_keys[index], {})
@@ -161,15 +179,50 @@ def adaptive_check(discovery, point_keys, inputs, measurements, family_prior, re
         intervened = evidence.kind == "intervention" or (previous is not None and previous[1])
         anchor = index if previous is None else min(index, previous[0])
         history[profile] = (anchor, intervened)
+    return JointEvidence(names, profiles, groups, known, values, histories)
+
+
+def complete_grid_check(discovery, point_keys, grid, read_sources):
+    """Fill one approved cohort before accepting the fitted pair."""
+    if grid is None:
+        return None
+    size = 1 << len(grid.names)
+    options = []
+    for key, history in grid.histories.items():
+        cohort = grid.groups[key]
+        if len(cohort) != size:
+            continue
+        if len(history) == size:
+            if len(grid.complete_roles()) != 2 or read_sources is None:
+                return None
+            return _independent_check(discovery, point_keys, grid.profiles, grid.groups, grid.histories,
+                                      grid.values, grid.names, read_sources)
+        for profile in cohort.keys() - history.keys():
+            distance, anchor = min(((profile ^ other).bit_count(), choice[0]) for other, choice in history.items())
+            options.append((-len(history), distance, cohort[profile], anchor))
+    if not options:
+        return None
+    _, _, point, anchor = min(options)
+    return discovery.joint_check(anchor, point)
+
+
+def adaptive_check(discovery, point_keys, inputs, measurements, family_prior, read_sources=None):
+    """Return applicability and, if needed, a check in one complete approved cohort."""
+    grid = joint_evidence(discovery, point_keys, inputs, measurements)
+    if grid is None:
+        return False, None
+    width = len(grid.names)
+    profile_count = 1 << width
+    values = grid.values
 
     prior = {mask: mass for mask, mass in _lifted_prior(tuple(sorted(family_prior.items())), width).items()
-             if mask & known == values}
+             if mask & grid.known == values}
     if not prior:
         return False, None
     choose = joint_policy(prior, width=width)
     candidates = []
-    for key, history in histories.items():
-        cohort = groups[key]
+    for key, history in grid.histories.items():
+        cohort = grid.groups[key]
         if len(cohort) != profile_count:
             continue
         observed = sum(1 << profile for profile in history)
@@ -179,8 +232,8 @@ def adaptive_check(discovery, point_keys, inputs, measurements, family_prior, re
             full = (1 << profile_count) - 1
             supported = any(sum(contrasts(full, mask, full, width=width)) == 2 for mask in prior)
             recovery = (None if read_sources is None or not supported else
-                        _independent_check(discovery, point_keys, profiles, groups, histories, values,
-                                           names, read_sources))
+                        _independent_check(discovery, point_keys, grid.profiles, grid.groups, grid.histories,
+                                           values, grid.names, read_sources))
             return True, recovery
         natural_anchor = min(history, key=lambda profile: ((profile ^ target).bit_count(), history[profile][0]))
         candidates.append((cost, -witnessed.bit_count(), -observed.bit_count(), cohort[target], history[natural_anchor][0]))

@@ -187,11 +187,17 @@ class SchemaJournal:
         revision, memory, _, _ = self._view(name)
         return revision, memory
 
+    def _structural_forecast(self, name, revision, memory, point, instruments):
+        if memory.require_complete_joint_grid:
+            return memory.forecast_measurement(point, instruments,
+                                               read_sources=lambda ids: self.ledger.receipt_sources(name, revision, ids))
+        return memory.forecast_measurement(point, instruments)
+
     def forecast(self, name, point, instruments=None, *, policy_version=None):
         revision, memory, temporal, policy = self._view(name)
         if not may_forecast(temporal, policy, policy_version):
             return revision, None
-        _, probability = memory.forecast_measurement(point, instruments)
+        _, probability = self._structural_forecast(name, revision, memory, point, instruments)
         return revision, probability
 
     def execution_outcome(self, name, point, policy_version):
@@ -218,7 +224,7 @@ class SchemaJournal:
         revision, memory, temporal, policy = self._view(name)
         if not may_forecast(temporal, policy, policy_version):
             return revision, None, None
-        _, reference = memory.forecast_measurement(point, instruments)
+        _, reference = self._structural_forecast(name, revision, memory, point, instruments)
         if fallback_only and reference is not None:
             return revision, {"status": "structural", "probability": reference}, reference
         candidate = memory.hypothesis_forecast(
