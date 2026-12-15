@@ -15,6 +15,7 @@ import torch
 from rtm_discovered_learned_memory import PROFILES, measures, policy_source
 from rtm_function_worlds import descriptor
 from rtm_joint_policy_transfer import JointEvents, JointPairs
+from rtm_policy_workload import expected_brier_gain
 from rtm_sparse_policy_transfer import (
     DEVELOPMENT,
     HELD_PER_GROUP,
@@ -43,16 +44,7 @@ def distribution(tables, mass):
 
 
 def intervention_gain(policies, action, demand):
-    probability = sum(mass * bits[action] for bits, mass in policies)
-    if probability <= 0 or probability >= 1:
-        return 0
-    variance = probability * (1 - probability)
-    gain = 0
-    for query, weight in zip(CELLS, demand, strict=True):
-        marginal = sum(mass * bits[query] for bits, mass in policies)
-        joint = sum(mass * bits[query] * bits[action] for bits, mass in policies)
-        gain += weight * (joint - probability * marginal) ** 2 / variance
-    return gain
+    return expected_brier_gain(policies, action, (0, *demand))
 
 
 def permitted(approved):
