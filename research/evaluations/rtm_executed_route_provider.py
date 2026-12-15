@@ -77,7 +77,7 @@ def attempt_id(identity, version):
     return sha256(f"rtm/492/receipt/{version}/{identity}".encode()).hexdigest()
 
 
-def execute(db, arguments):
+def execute(db, arguments, *, stage_value=None):
     number, kind = arguments["world"], arguments["kind"]
     cell = PROFILES.index(arguments["profile"])
     malformed, marker = arguments["malformed"], arguments["marker"]
@@ -88,7 +88,7 @@ def execute(db, arguments):
     executed = []
     for axis, active in enumerate(reached):
         if active and stages & (1 << axis):
-            strict ^= 1
+            strict = strict ^ 1 if stage_value is None else stage_value
             executed.append(stage_identity(number, axis))
     if alternate(number):
         rejected = native_result(descriptor(kind, cell & 1, cell >> 1, malformed), bool(strict), marker, target=True)

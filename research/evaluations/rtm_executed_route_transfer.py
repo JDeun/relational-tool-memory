@@ -49,10 +49,10 @@ def capture_native(tools, counts, number, kind, cell, malformed, marker, version
     return checked(tools[transport](arguments), arguments, version)
 
 
-def add_scoped_states(states, nominal, visible, origin, *, retain_axes=False):
+def add_scoped_states(states, nominal, visible, origin, *, retain_axes=False, transform=reverse_effects):
     detached = [[(bits, .125) for bits in compatible(visible[kind])] for kind in TARGETS]
     by_transform = {axes: [[(variant, mass) for bits, mass in alternatives
-                           if fits(variant := reverse_effects(bits, axes), visible[kind])]
+                           if fits(variant := transform(bits, axes), visible[kind])]
                           for kind, alternatives in zip(TARGETS, nominal, strict=True)] for axes, _ in TRANSFORMS}
     for links in product((0, 1), repeat=2):
         transforms = TRANSFORMS if any(links) else (((), 1.),)
@@ -63,11 +63,11 @@ def add_scoped_states(states, nominal, visible, origin, *, retain_axes=False):
                 states[(*origin, *a, *b), signature] += .25 * prior * weight_a * weight_b
 
 
-def direct_states(history, visible, *, retain_axes=False):
+def direct_states(history, visible, *, retain_axes=False, transform=reverse_effects):
     states = defaultdict(float)
     for left, right in product(*(compatible(records) for records in visible[:2])):
         nominal = [history.distribution(kind, left, right, visible[kind][0]) for kind in TARGETS]
-        add_scoped_states(states, nominal, visible, (*left, *right), retain_axes=retain_axes)
+        add_scoped_states(states, nominal, visible, (*left, *right), retain_axes=retain_axes, transform=transform)
     return [(bits, links, mass) for (bits, links), mass in states.items()]
 
 
@@ -109,7 +109,7 @@ def best(states, actions, queries, *, following=()):
     return actions[index], values[index]
 
 
-def capture(tools, counts, history, number, *, with_stages=False):
+def capture(tools, counts, history, number, *, with_stages=False, target_pair=None):
     shared = set()
     visible = [{} for _ in range(4)]
     observations = []
@@ -126,7 +126,7 @@ def capture(tools, counts, history, number, *, with_stages=False):
             visible[kind][cell] = rejected
         observations.append(observation(marker, kind, cell, malformed, rejected))
     assert len(shared) == 1
-    witness, target = witnessed_target(number)
+    witness, target = witnessed_target(number) if target_pair is None else target_pair
     queries = [4 * target + cell for cell in CELLS if cell not in visible[target]]
     witness_calls = [4 * witness + cell for cell in next_cells(CELLS, set(visible[witness]))]
     native = sorted([*source_candidates(visible), *witness_calls])
