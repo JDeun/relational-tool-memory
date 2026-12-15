@@ -1,0 +1,4436 @@
+{
+  "gb10": {
+    "auditedRevisions": {
+      "manifest-check": 29,
+      "queue-check": 37
+    },
+    "initial": {
+      "http": {
+        "brier": {
+          "direct": {
+            "brier": 0.0,
+            "covered": 37,
+            "queries": 37
+          },
+          "joint": {
+            "brier": 7.13942957796516e-11,
+            "covered": 37,
+            "queries": 37
+          },
+          "structural": {
+            "brier": 0.25,
+            "covered": 0,
+            "queries": 37
+          }
+        },
+        "forecasts": {
+          "10": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "11": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "14": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "15": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "16": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "17": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "19": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "2": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "20": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "21": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "22": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "23": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "25": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "26": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "27": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "28": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "29": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "3": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "31": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "32": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "33": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "34": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "35": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "38": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "39": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "4": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "40": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "41": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "43": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "44": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "45": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "46": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "47": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "5": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "7": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "8": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "9": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          }
+        },
+        "held": 37,
+        "interventions": 2,
+        "matchedDecisions": 37,
+        "maximumExactControlDelta": 1.5732138529759364e-05,
+        "outcomes": {
+          "10": 0,
+          "11": 0,
+          "14": 0,
+          "15": 0,
+          "16": 0,
+          "17": 0,
+          "19": 1,
+          "2": 0,
+          "20": 1,
+          "21": 1,
+          "22": 1,
+          "23": 1,
+          "25": 0,
+          "26": 0,
+          "27": 0,
+          "28": 0,
+          "29": 0,
+          "3": 0,
+          "31": 1,
+          "32": 1,
+          "33": 1,
+          "34": 1,
+          "35": 1,
+          "38": 0,
+          "39": 0,
+          "4": 0,
+          "40": 0,
+          "41": 0,
+          "43": 0,
+          "44": 0,
+          "45": 0,
+          "46": 0,
+          "47": 0,
+          "5": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0
+        },
+        "predictionsBeforeOutcome": {
+          "10": [
+            0.0,
+            0.0,
+            null
+          ],
+          "11": [
+            0.0,
+            0.0,
+            null
+          ],
+          "14": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "15": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "16": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "17": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "19": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "2": [
+            0.0,
+            0.0,
+            null
+          ],
+          "20": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "21": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "22": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "23": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "25": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "26": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "27": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "28": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "29": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "3": [
+            0.0,
+            0.0,
+            null
+          ],
+          "31": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "32": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "33": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "34": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "35": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "38": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "39": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "4": [
+            0.0,
+            0.0,
+            null
+          ],
+          "40": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "41": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "43": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "44": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "45": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "46": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "47": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "5": [
+            0.0,
+            0.0,
+            null
+          ],
+          "7": [
+            0.0,
+            0.0,
+            null
+          ],
+          "8": [
+            0.0,
+            0.0,
+            null
+          ],
+          "9": [
+            0.0,
+            0.0,
+            null
+          ]
+        },
+        "sealedPredictionDigest": "587755aac664fb8fc47cac79b70aa78401c64a77ed2e6c8516933a22c9a91cac",
+        "survivingMasks": 1
+      },
+      "mcp": {
+        "brier": {
+          "direct": {
+            "brier": 0.0,
+            "covered": 34,
+            "queries": 34
+          },
+          "joint": {
+            "brier": 1.2033992971005217e-10,
+            "covered": 34,
+            "queries": 34
+          },
+          "structural": {
+            "brier": 0.25,
+            "covered": 0,
+            "queries": 34
+          }
+        },
+        "forecasts": {
+          "10": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "11": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "14": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "15": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "16": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "17": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "2": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "20": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "21": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "22": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "23": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "26": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "27": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "28": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "29": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "3": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "32": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "33": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "34": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "35": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "37": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "38": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "39": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "4": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "40": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "41": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "43": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999950794258342,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "44": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999950794258342,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "45": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999950794258342,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "46": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999950794258342,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "47": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999950794258342,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "5": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "8": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "9": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 17,
+            "status": "tentative"
+          }
+        },
+        "held": 34,
+        "interventions": 4,
+        "matchedDecisions": 34,
+        "maximumExactControlDelta": 1.5732138529759364e-05,
+        "outcomes": {
+          "10": 0,
+          "11": 0,
+          "14": 0,
+          "15": 0,
+          "16": 0,
+          "17": 0,
+          "2": 0,
+          "20": 0,
+          "21": 0,
+          "22": 0,
+          "23": 0,
+          "26": 0,
+          "27": 0,
+          "28": 0,
+          "29": 0,
+          "3": 0,
+          "32": 0,
+          "33": 0,
+          "34": 0,
+          "35": 0,
+          "37": 0,
+          "38": 0,
+          "39": 0,
+          "4": 0,
+          "40": 0,
+          "41": 0,
+          "43": 1,
+          "44": 1,
+          "45": 1,
+          "46": 1,
+          "47": 1,
+          "5": 0,
+          "8": 0,
+          "9": 0
+        },
+        "predictionsBeforeOutcome": {
+          "10": [
+            0.0,
+            0.0,
+            null
+          ],
+          "11": [
+            0.0,
+            0.0,
+            null
+          ],
+          "14": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "15": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "16": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "17": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "2": [
+            0.0,
+            0.0,
+            null
+          ],
+          "20": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "21": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "22": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "23": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "26": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "27": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "28": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "29": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "3": [
+            0.0,
+            0.0,
+            null
+          ],
+          "32": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "33": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "34": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "35": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "37": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "38": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "39": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "4": [
+            0.0,
+            0.0,
+            null
+          ],
+          "40": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "41": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "43": [
+            0.9999950794258342,
+            1.0,
+            null
+          ],
+          "44": [
+            0.9999950794258342,
+            1.0,
+            null
+          ],
+          "45": [
+            0.9999950794258342,
+            1.0,
+            null
+          ],
+          "46": [
+            0.9999950794258342,
+            1.0,
+            null
+          ],
+          "47": [
+            0.9999950794258342,
+            1.0,
+            null
+          ],
+          "5": [
+            0.0,
+            0.0,
+            null
+          ],
+          "8": [
+            0.0,
+            0.0,
+            null
+          ],
+          "9": [
+            0.0,
+            0.0,
+            null
+          ]
+        },
+        "sealedPredictionDigest": "e3027b5b07966d1bf786a0d730673c03acc0da5dd886a725b1e75fef92a26b6a",
+        "survivingMasks": 1
+      }
+    },
+    "release": "097bf6f",
+    "replacement": {
+      "http": {
+        "brier": {
+          "direct": {
+            "brier": 0.0,
+            "covered": 36,
+            "queries": 36
+          },
+          "joint": {
+            "brier": 1.283439965911858e-10,
+            "covered": 36,
+            "queries": 36
+          },
+          "structural": {
+            "brier": 0.25,
+            "covered": 0,
+            "queries": 36
+          }
+        },
+        "changedOnCommonHoldout": 17,
+        "forecasts": {
+          "1": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "11": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.999997003135434,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "13": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "14": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "15": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "17": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "18": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "19": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "2": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "20": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "21": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "23": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "25": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "26": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "27": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "29": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "3": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "31": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "32": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "33": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "34": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "35": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "37": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "38": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "39": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "4": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "41": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "42": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999950794258342,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "43": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999950794258342,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "44": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999950794258342,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "45": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999950794258342,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "47": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999950794258342,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "5": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "7": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.999997003135434,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "8": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.999997003135434,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "9": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.999997003135434,
+            "revision": 29,
+            "status": "tentative"
+          }
+        },
+        "held": 36,
+        "interventions": 2,
+        "matchedDecisions": 36,
+        "maximumExactControlDelta": 1.5732138529759364e-05,
+        "outcomes": {
+          "1": 0,
+          "11": 1,
+          "13": 0,
+          "14": 0,
+          "15": 0,
+          "17": 0,
+          "18": 0,
+          "19": 0,
+          "2": 0,
+          "20": 0,
+          "21": 0,
+          "23": 0,
+          "25": 0,
+          "26": 0,
+          "27": 0,
+          "29": 0,
+          "3": 0,
+          "31": 0,
+          "32": 0,
+          "33": 0,
+          "34": 0,
+          "35": 0,
+          "37": 0,
+          "38": 0,
+          "39": 0,
+          "4": 0,
+          "41": 0,
+          "42": 1,
+          "43": 1,
+          "44": 1,
+          "45": 1,
+          "47": 1,
+          "5": 0,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "predictionsBeforeOutcome": {
+          "1": [
+            0.0,
+            0.0,
+            null
+          ],
+          "11": [
+            0.999997003135434,
+            1.0,
+            null
+          ],
+          "13": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "14": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "15": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "17": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "18": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "19": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "2": [
+            0.0,
+            0.0,
+            null
+          ],
+          "20": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "21": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "23": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "25": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "26": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "27": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "29": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "3": [
+            0.0,
+            0.0,
+            null
+          ],
+          "31": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "32": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "33": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "34": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "35": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "37": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "38": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "39": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "4": [
+            0.0,
+            0.0,
+            null
+          ],
+          "41": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "42": [
+            0.9999950794258342,
+            1.0,
+            null
+          ],
+          "43": [
+            0.9999950794258342,
+            1.0,
+            null
+          ],
+          "44": [
+            0.9999950794258342,
+            1.0,
+            null
+          ],
+          "45": [
+            0.9999950794258342,
+            1.0,
+            null
+          ],
+          "47": [
+            0.9999950794258342,
+            1.0,
+            null
+          ],
+          "5": [
+            0.0,
+            0.0,
+            null
+          ],
+          "7": [
+            0.999997003135434,
+            1.0,
+            null
+          ],
+          "8": [
+            0.999997003135434,
+            1.0,
+            null
+          ],
+          "9": [
+            0.999997003135434,
+            1.0,
+            null
+          ]
+        },
+        "sealedPredictionDigest": "ad91e3386c112c6c0382f21324a034dac1546ba3ee79e481009b227f6e25a90f",
+        "survivingMasks": 1
+      },
+      "mcp": {
+        "brier": {
+          "direct": {
+            "brier": 0.0,
+            "covered": 31,
+            "queries": 31
+          },
+          "joint": {
+            "brier": 6.785399691642038e-11,
+            "covered": 31,
+            "queries": 31
+          },
+          "structural": {
+            "brier": 0.25,
+            "covered": 0,
+            "queries": 31
+          }
+        },
+        "changedOnCommonHoldout": 14,
+        "forecasts": {
+          "1": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "10": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.999997003135434,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "13": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "14": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "15": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "16": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "19": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "2": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "20": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "21": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "22": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "25": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "26": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "27": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.5732138529759364e-05,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "3": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "31": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "32": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "33": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "34": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999937135279009,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "37": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "38": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "39": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "41": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "43": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "44": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "45": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "46": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "47": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.448753672917253e-06,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "7": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.999997003135434,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "8": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.999997003135434,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "9": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.999997003135434,
+            "revision": 37,
+            "status": "tentative"
+          }
+        },
+        "held": 31,
+        "interventions": 5,
+        "matchedDecisions": 31,
+        "maximumExactControlDelta": 1.5732138529759364e-05,
+        "outcomes": {
+          "1": 0,
+          "10": 1,
+          "13": 0,
+          "14": 0,
+          "15": 0,
+          "16": 0,
+          "19": 1,
+          "2": 0,
+          "20": 1,
+          "21": 1,
+          "22": 1,
+          "25": 0,
+          "26": 0,
+          "27": 0,
+          "3": 0,
+          "31": 1,
+          "32": 1,
+          "33": 1,
+          "34": 1,
+          "37": 0,
+          "38": 0,
+          "39": 0,
+          "41": 0,
+          "43": 0,
+          "44": 0,
+          "45": 0,
+          "46": 0,
+          "47": 0,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "predictionsBeforeOutcome": {
+          "1": [
+            0.0,
+            0.0,
+            null
+          ],
+          "10": [
+            0.999997003135434,
+            1.0,
+            null
+          ],
+          "13": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "14": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "15": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "16": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "19": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "2": [
+            0.0,
+            0.0,
+            null
+          ],
+          "20": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "21": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "22": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "25": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "26": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "27": [
+            1.5732138529759364e-05,
+            0.0,
+            null
+          ],
+          "3": [
+            0.0,
+            0.0,
+            null
+          ],
+          "31": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "32": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "33": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "34": [
+            0.9999937135279009,
+            1.0,
+            null
+          ],
+          "37": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "38": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "39": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "41": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "43": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "44": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "45": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "46": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "47": [
+            1.448753672917253e-06,
+            0.0,
+            null
+          ],
+          "7": [
+            0.999997003135434,
+            1.0,
+            null
+          ],
+          "8": [
+            0.999997003135434,
+            1.0,
+            null
+          ],
+          "9": [
+            0.999997003135434,
+            1.0,
+            null
+          ]
+        },
+        "sealedPredictionDigest": "bf7cfd7271ccee87887d7716aeb28e7f562a37a6adb662c8f59776d1ea6445da",
+        "survivingMasks": 1
+      }
+    },
+    "restartRecovered": true,
+    "run": 623,
+    "scopesIsolated": 2,
+    "staleEvidenceRejected": 2,
+    "staleExecutionRejected": 2,
+    "verifiedSupplierSignatures": {
+      "http": 97,
+      "mcp": 97
+    }
+  },
+  "mac": {
+    "auditedRevisions": {
+      "manifest-check": 29,
+      "queue-check": 37
+    },
+    "initial": {
+      "http": {
+        "brier": {
+          "direct": {
+            "brier": 0.0,
+            "covered": 37,
+            "queries": 37
+          },
+          "joint": {
+            "brier": 9.82305405394644e-12,
+            "covered": 37,
+            "queries": 37
+          },
+          "structural": {
+            "brier": 0.25,
+            "covered": 0,
+            "queries": 37
+          }
+        },
+        "forecasts": {
+          "10": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 3.606397203426891e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "11": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 3.606397203426891e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "14": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "15": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "16": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "17": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "19": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999950361497515,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "2": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 3.606397203426891e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "20": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999950361497515,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "21": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999950361497515,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "22": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999950361497515,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "23": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999950361497515,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "25": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "26": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "27": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "28": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "29": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "3": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 3.606397203426891e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "31": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999950361497515,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "32": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999950361497515,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "33": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999950361497515,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "34": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999950361497515,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "35": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999950361497515,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "38": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "39": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "4": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 3.606397203426891e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "40": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "41": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "43": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "44": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "45": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "46": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "47": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "5": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 3.606397203426891e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "7": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 3.606397203426891e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "8": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 3.606397203426891e-06,
+            "revision": 14,
+            "status": "tentative"
+          },
+          "9": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 3.606397203426891e-06,
+            "revision": 14,
+            "status": "tentative"
+          }
+        },
+        "held": 37,
+        "interventions": 2,
+        "matchedDecisions": 37,
+        "maximumExactControlDelta": 4.963850248507207e-06,
+        "outcomes": {
+          "10": 0,
+          "11": 0,
+          "14": 0,
+          "15": 0,
+          "16": 0,
+          "17": 0,
+          "19": 1,
+          "2": 0,
+          "20": 1,
+          "21": 1,
+          "22": 1,
+          "23": 1,
+          "25": 0,
+          "26": 0,
+          "27": 0,
+          "28": 0,
+          "29": 0,
+          "3": 0,
+          "31": 1,
+          "32": 1,
+          "33": 1,
+          "34": 1,
+          "35": 1,
+          "38": 0,
+          "39": 0,
+          "4": 0,
+          "40": 0,
+          "41": 0,
+          "43": 0,
+          "44": 0,
+          "45": 0,
+          "46": 0,
+          "47": 0,
+          "5": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0
+        },
+        "predictionsBeforeOutcome": {
+          "10": [
+            3.606397203426891e-06,
+            0.0,
+            null
+          ],
+          "11": [
+            3.606397203426891e-06,
+            0.0,
+            null
+          ],
+          "14": [
+            0.0,
+            0.0,
+            null
+          ],
+          "15": [
+            0.0,
+            0.0,
+            null
+          ],
+          "16": [
+            0.0,
+            0.0,
+            null
+          ],
+          "17": [
+            0.0,
+            0.0,
+            null
+          ],
+          "19": [
+            0.9999950361497515,
+            1.0,
+            null
+          ],
+          "2": [
+            3.606397203426891e-06,
+            0.0,
+            null
+          ],
+          "20": [
+            0.9999950361497515,
+            1.0,
+            null
+          ],
+          "21": [
+            0.9999950361497515,
+            1.0,
+            null
+          ],
+          "22": [
+            0.9999950361497515,
+            1.0,
+            null
+          ],
+          "23": [
+            0.9999950361497515,
+            1.0,
+            null
+          ],
+          "25": [
+            0.0,
+            0.0,
+            null
+          ],
+          "26": [
+            0.0,
+            0.0,
+            null
+          ],
+          "27": [
+            0.0,
+            0.0,
+            null
+          ],
+          "28": [
+            0.0,
+            0.0,
+            null
+          ],
+          "29": [
+            0.0,
+            0.0,
+            null
+          ],
+          "3": [
+            3.606397203426891e-06,
+            0.0,
+            null
+          ],
+          "31": [
+            0.9999950361497515,
+            1.0,
+            null
+          ],
+          "32": [
+            0.9999950361497515,
+            1.0,
+            null
+          ],
+          "33": [
+            0.9999950361497515,
+            1.0,
+            null
+          ],
+          "34": [
+            0.9999950361497515,
+            1.0,
+            null
+          ],
+          "35": [
+            0.9999950361497515,
+            1.0,
+            null
+          ],
+          "38": [
+            0.0,
+            0.0,
+            null
+          ],
+          "39": [
+            0.0,
+            0.0,
+            null
+          ],
+          "4": [
+            3.606397203426891e-06,
+            0.0,
+            null
+          ],
+          "40": [
+            0.0,
+            0.0,
+            null
+          ],
+          "41": [
+            0.0,
+            0.0,
+            null
+          ],
+          "43": [
+            0.0,
+            0.0,
+            null
+          ],
+          "44": [
+            0.0,
+            0.0,
+            null
+          ],
+          "45": [
+            0.0,
+            0.0,
+            null
+          ],
+          "46": [
+            0.0,
+            0.0,
+            null
+          ],
+          "47": [
+            0.0,
+            0.0,
+            null
+          ],
+          "5": [
+            3.606397203426891e-06,
+            0.0,
+            null
+          ],
+          "7": [
+            3.606397203426891e-06,
+            0.0,
+            null
+          ],
+          "8": [
+            3.606397203426891e-06,
+            0.0,
+            null
+          ],
+          "9": [
+            3.606397203426891e-06,
+            0.0,
+            null
+          ]
+        },
+        "sealedPredictionDigest": "7b837ebe69b4008436036de3063d10cdc2ad98079d3225ebdcb5d8001eda69df",
+        "survivingMasks": 1
+      },
+      "mcp": {
+        "brier": {
+          "direct": {
+            "brier": 0.0,
+            "covered": 34,
+            "queries": 34
+          },
+          "joint": {
+            "brier": 2.7308883626784817e-12,
+            "covered": 34,
+            "queries": 34
+          },
+          "structural": {
+            "brier": 0.25,
+            "covered": 0,
+            "queries": 34
+          }
+        },
+        "forecasts": {
+          "10": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 3.24575480445965e-06,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "11": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 3.24575480445965e-06,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "14": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "15": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "16": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "17": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "2": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 3.24575480445965e-06,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "20": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "21": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "22": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "23": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "26": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "27": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "28": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "29": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "3": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 3.24575480445965e-06,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "32": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "33": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "34": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "35": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 7.318986578450075e-07,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "37": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "38": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "39": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "4": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 3.24575480445965e-06,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "40": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "41": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "43": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "44": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "45": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "46": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "47": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 1.0,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "5": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 3.24575480445965e-06,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "8": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 3.24575480445965e-06,
+            "revision": 17,
+            "status": "tentative"
+          },
+          "9": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 3.24575480445965e-06,
+            "revision": 17,
+            "status": "tentative"
+          }
+        },
+        "held": 34,
+        "interventions": 4,
+        "matchedDecisions": 34,
+        "maximumExactControlDelta": 3.24575480445965e-06,
+        "outcomes": {
+          "10": 0,
+          "11": 0,
+          "14": 0,
+          "15": 0,
+          "16": 0,
+          "17": 0,
+          "2": 0,
+          "20": 0,
+          "21": 0,
+          "22": 0,
+          "23": 0,
+          "26": 0,
+          "27": 0,
+          "28": 0,
+          "29": 0,
+          "3": 0,
+          "32": 0,
+          "33": 0,
+          "34": 0,
+          "35": 0,
+          "37": 0,
+          "38": 0,
+          "39": 0,
+          "4": 0,
+          "40": 0,
+          "41": 0,
+          "43": 1,
+          "44": 1,
+          "45": 1,
+          "46": 1,
+          "47": 1,
+          "5": 0,
+          "8": 0,
+          "9": 0
+        },
+        "predictionsBeforeOutcome": {
+          "10": [
+            3.24575480445965e-06,
+            0.0,
+            null
+          ],
+          "11": [
+            3.24575480445965e-06,
+            0.0,
+            null
+          ],
+          "14": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "15": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "16": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "17": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "2": [
+            3.24575480445965e-06,
+            0.0,
+            null
+          ],
+          "20": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "21": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "22": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "23": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "26": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "27": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "28": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "29": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "3": [
+            3.24575480445965e-06,
+            0.0,
+            null
+          ],
+          "32": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "33": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "34": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "35": [
+            7.318986578450075e-07,
+            0.0,
+            null
+          ],
+          "37": [
+            0.0,
+            0.0,
+            null
+          ],
+          "38": [
+            0.0,
+            0.0,
+            null
+          ],
+          "39": [
+            0.0,
+            0.0,
+            null
+          ],
+          "4": [
+            3.24575480445965e-06,
+            0.0,
+            null
+          ],
+          "40": [
+            0.0,
+            0.0,
+            null
+          ],
+          "41": [
+            0.0,
+            0.0,
+            null
+          ],
+          "43": [
+            1.0,
+            1.0,
+            null
+          ],
+          "44": [
+            1.0,
+            1.0,
+            null
+          ],
+          "45": [
+            1.0,
+            1.0,
+            null
+          ],
+          "46": [
+            1.0,
+            1.0,
+            null
+          ],
+          "47": [
+            1.0,
+            1.0,
+            null
+          ],
+          "5": [
+            3.24575480445965e-06,
+            0.0,
+            null
+          ],
+          "8": [
+            3.24575480445965e-06,
+            0.0,
+            null
+          ],
+          "9": [
+            3.24575480445965e-06,
+            0.0,
+            null
+          ]
+        },
+        "sealedPredictionDigest": "005ba251205c4e677d17a366b0aeaf4a1ac2e545dfae84d789344952f5c37276",
+        "survivingMasks": 1
+      }
+    },
+    "release": "097bf6f",
+    "replacement": {
+      "http": {
+        "brier": {
+          "direct": {
+            "brier": 0.0,
+            "covered": 36,
+            "queries": 36
+          },
+          "joint": {
+            "brier": 1.742358913195208e-11,
+            "covered": 36,
+            "queries": 36
+          },
+          "structural": {
+            "brier": 0.25,
+            "covered": 0,
+            "queries": 36
+          }
+        },
+        "changedOnCommonHoldout": 17,
+        "forecasts": {
+          "1": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 3.24575480445965e-06,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "11": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999880148572443,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "13": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "14": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "15": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "17": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "18": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "19": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "2": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 3.24575480445965e-06,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "20": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "21": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "23": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "25": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "26": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "27": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "29": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "3": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 3.24575480445965e-06,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "31": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "32": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "33": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "34": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "35": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "37": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "38": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "39": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "4": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 3.24575480445965e-06,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "41": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "42": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "43": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "44": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "45": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "47": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 1.0,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "5": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 3.24575480445965e-06,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "7": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999880148572443,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "8": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999880148572443,
+            "revision": 29,
+            "status": "tentative"
+          },
+          "9": {
+            "instruments": [
+              "clearance",
+              "inspection-band"
+            ],
+            "probability": 0.9999880148572443,
+            "revision": 29,
+            "status": "tentative"
+          }
+        },
+        "held": 36,
+        "interventions": 2,
+        "matchedDecisions": 36,
+        "maximumExactControlDelta": 1.1985142755688294e-05,
+        "outcomes": {
+          "1": 0,
+          "11": 1,
+          "13": 0,
+          "14": 0,
+          "15": 0,
+          "17": 0,
+          "18": 0,
+          "19": 0,
+          "2": 0,
+          "20": 0,
+          "21": 0,
+          "23": 0,
+          "25": 0,
+          "26": 0,
+          "27": 0,
+          "29": 0,
+          "3": 0,
+          "31": 0,
+          "32": 0,
+          "33": 0,
+          "34": 0,
+          "35": 0,
+          "37": 0,
+          "38": 0,
+          "39": 0,
+          "4": 0,
+          "41": 0,
+          "42": 1,
+          "43": 1,
+          "44": 1,
+          "45": 1,
+          "47": 1,
+          "5": 0,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "predictionsBeforeOutcome": {
+          "1": [
+            3.24575480445965e-06,
+            0.0,
+            null
+          ],
+          "11": [
+            0.9999880148572443,
+            1.0,
+            null
+          ],
+          "13": [
+            0.0,
+            0.0,
+            null
+          ],
+          "14": [
+            0.0,
+            0.0,
+            null
+          ],
+          "15": [
+            0.0,
+            0.0,
+            null
+          ],
+          "17": [
+            0.0,
+            0.0,
+            null
+          ],
+          "18": [
+            0.0,
+            0.0,
+            null
+          ],
+          "19": [
+            0.0,
+            0.0,
+            null
+          ],
+          "2": [
+            3.24575480445965e-06,
+            0.0,
+            null
+          ],
+          "20": [
+            0.0,
+            0.0,
+            null
+          ],
+          "21": [
+            0.0,
+            0.0,
+            null
+          ],
+          "23": [
+            0.0,
+            0.0,
+            null
+          ],
+          "25": [
+            0.0,
+            0.0,
+            null
+          ],
+          "26": [
+            0.0,
+            0.0,
+            null
+          ],
+          "27": [
+            0.0,
+            0.0,
+            null
+          ],
+          "29": [
+            0.0,
+            0.0,
+            null
+          ],
+          "3": [
+            3.24575480445965e-06,
+            0.0,
+            null
+          ],
+          "31": [
+            0.0,
+            0.0,
+            null
+          ],
+          "32": [
+            0.0,
+            0.0,
+            null
+          ],
+          "33": [
+            0.0,
+            0.0,
+            null
+          ],
+          "34": [
+            0.0,
+            0.0,
+            null
+          ],
+          "35": [
+            0.0,
+            0.0,
+            null
+          ],
+          "37": [
+            0.0,
+            0.0,
+            null
+          ],
+          "38": [
+            0.0,
+            0.0,
+            null
+          ],
+          "39": [
+            0.0,
+            0.0,
+            null
+          ],
+          "4": [
+            3.24575480445965e-06,
+            0.0,
+            null
+          ],
+          "41": [
+            0.0,
+            0.0,
+            null
+          ],
+          "42": [
+            1.0,
+            1.0,
+            null
+          ],
+          "43": [
+            1.0,
+            1.0,
+            null
+          ],
+          "44": [
+            1.0,
+            1.0,
+            null
+          ],
+          "45": [
+            1.0,
+            1.0,
+            null
+          ],
+          "47": [
+            1.0,
+            1.0,
+            null
+          ],
+          "5": [
+            3.24575480445965e-06,
+            0.0,
+            null
+          ],
+          "7": [
+            0.9999880148572443,
+            1.0,
+            null
+          ],
+          "8": [
+            0.9999880148572443,
+            1.0,
+            null
+          ],
+          "9": [
+            0.9999880148572443,
+            1.0,
+            null
+          ]
+        },
+        "sealedPredictionDigest": "e9c2962b0b0ff71d452699e08feeddfca9eeb6f6d5826703b40dfdfa09c0797f",
+        "survivingMasks": 1
+      },
+      "mcp": {
+        "brier": {
+          "direct": {
+            "brier": 0.0,
+            "covered": 31,
+            "queries": 31
+          },
+          "joint": {
+            "brier": 1.0552733998976034e-11,
+            "covered": 31,
+            "queries": 31
+          },
+          "structural": {
+            "brier": 0.25,
+            "covered": 0,
+            "queries": 31
+          }
+        },
+        "changedOnCommonHoldout": 14,
+        "forecasts": {
+          "1": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 3.606397203426891e-06,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "10": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999960050327311,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "13": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "14": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "15": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "16": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "19": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999947052219395,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "2": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 3.606397203426891e-06,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "20": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999947052219395,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "21": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999947052219395,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "22": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999947052219395,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "25": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "26": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "27": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "3": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 3.606397203426891e-06,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "31": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999947052219395,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "32": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999947052219395,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "33": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999947052219395,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "34": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999947052219395,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "37": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "38": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "39": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "41": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "43": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "44": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "45": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "46": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "47": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.0,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "7": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999960050327311,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "8": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999960050327311,
+            "revision": 37,
+            "status": "tentative"
+          },
+          "9": {
+            "instruments": [
+              "holding-lane",
+              "review-mode"
+            ],
+            "probability": 0.9999960050327311,
+            "revision": 37,
+            "status": "tentative"
+          }
+        },
+        "held": 31,
+        "interventions": 5,
+        "matchedDecisions": 31,
+        "maximumExactControlDelta": 5.294778060549454e-06,
+        "outcomes": {
+          "1": 0,
+          "10": 1,
+          "13": 0,
+          "14": 0,
+          "15": 0,
+          "16": 0,
+          "19": 1,
+          "2": 0,
+          "20": 1,
+          "21": 1,
+          "22": 1,
+          "25": 0,
+          "26": 0,
+          "27": 0,
+          "3": 0,
+          "31": 1,
+          "32": 1,
+          "33": 1,
+          "34": 1,
+          "37": 0,
+          "38": 0,
+          "39": 0,
+          "41": 0,
+          "43": 0,
+          "44": 0,
+          "45": 0,
+          "46": 0,
+          "47": 0,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "predictionsBeforeOutcome": {
+          "1": [
+            3.606397203426891e-06,
+            0.0,
+            null
+          ],
+          "10": [
+            0.9999960050327311,
+            1.0,
+            null
+          ],
+          "13": [
+            0.0,
+            0.0,
+            null
+          ],
+          "14": [
+            0.0,
+            0.0,
+            null
+          ],
+          "15": [
+            0.0,
+            0.0,
+            null
+          ],
+          "16": [
+            0.0,
+            0.0,
+            null
+          ],
+          "19": [
+            0.9999947052219395,
+            1.0,
+            null
+          ],
+          "2": [
+            3.606397203426891e-06,
+            0.0,
+            null
+          ],
+          "20": [
+            0.9999947052219395,
+            1.0,
+            null
+          ],
+          "21": [
+            0.9999947052219395,
+            1.0,
+            null
+          ],
+          "22": [
+            0.9999947052219395,
+            1.0,
+            null
+          ],
+          "25": [
+            0.0,
+            0.0,
+            null
+          ],
+          "26": [
+            0.0,
+            0.0,
+            null
+          ],
+          "27": [
+            0.0,
+            0.0,
+            null
+          ],
+          "3": [
+            3.606397203426891e-06,
+            0.0,
+            null
+          ],
+          "31": [
+            0.9999947052219395,
+            1.0,
+            null
+          ],
+          "32": [
+            0.9999947052219395,
+            1.0,
+            null
+          ],
+          "33": [
+            0.9999947052219395,
+            1.0,
+            null
+          ],
+          "34": [
+            0.9999947052219395,
+            1.0,
+            null
+          ],
+          "37": [
+            0.0,
+            0.0,
+            null
+          ],
+          "38": [
+            0.0,
+            0.0,
+            null
+          ],
+          "39": [
+            0.0,
+            0.0,
+            null
+          ],
+          "41": [
+            0.0,
+            0.0,
+            null
+          ],
+          "43": [
+            0.0,
+            0.0,
+            null
+          ],
+          "44": [
+            0.0,
+            0.0,
+            null
+          ],
+          "45": [
+            0.0,
+            0.0,
+            null
+          ],
+          "46": [
+            0.0,
+            0.0,
+            null
+          ],
+          "47": [
+            0.0,
+            0.0,
+            null
+          ],
+          "7": [
+            0.9999960050327311,
+            1.0,
+            null
+          ],
+          "8": [
+            0.9999960050327311,
+            1.0,
+            null
+          ],
+          "9": [
+            0.9999960050327311,
+            1.0,
+            null
+          ]
+        },
+        "sealedPredictionDigest": "13befcba5caf2634eeec7754fa7db057bd19cd386da5a85027089678f85974d7",
+        "survivingMasks": 1
+      }
+    },
+    "restartRecovered": true,
+    "run": 623,
+    "scopesIsolated": 2,
+    "staleEvidenceRejected": 2,
+    "staleExecutionRejected": 2,
+    "verifiedSupplierSignatures": {
+      "http": 97,
+      "mcp": 97
+    }
+  },
+  "maximumCrossDeviceProbabilityDifference": 1.5732138529759364e-05,
+  "run": 623
+}
