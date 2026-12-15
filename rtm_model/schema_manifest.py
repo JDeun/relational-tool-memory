@@ -5,7 +5,7 @@ from decimal import Decimal
 
 from rtm_service.api import unique_fields
 from rtm_service.memory import identifier, require, shape, text
-from rtm_service.versioned_execution import valid_stage_projection
+from rtm_service.versioned_execution import valid_attempt, valid_stage_projection
 
 from .discovery import decimal_domain
 from .qwen import PersistentRTM
@@ -35,7 +35,7 @@ def instrument_catalog(value, decimal_keys=(), *, schema=None, point_count=None)
         catalog["decimal_channels"] = declared
     if "stage_diagnostics" in value:
         diagnostics = value["stage_diagnostics"]
-        optional = ("atomic",) if isinstance(diagnostics, dict) and "atomic" in diagnostics else ()
+        optional = tuple(key for key in ("atomic", "signing_public_key") if isinstance(diagnostics, dict) and key in diagnostics)
         shape(diagnostics, ("points", "channels", *optional))
         stage_channels, points = diagnostics["channels"], diagnostics["points"]
         require(isinstance(stage_channels, dict) and stage_channels and stage_channels.keys() <= channels.keys()
@@ -45,6 +45,9 @@ def instrument_catalog(value, decimal_keys=(), *, schema=None, point_count=None)
         atomic = diagnostics.get("atomic", False)
         require(type(atomic) is bool and (not atomic or len(stage_channels) >= 2),
                 "Atomic stage diagnostics require at least two registered stage channels.")
+        if "signing_public_key" in diagnostics:
+            require(atomic and valid_attempt(diagnostics["signing_public_key"]),
+                    "A stage signing key must be a 32-byte public key for an atomic diagnostic.")
         require(schema is not None and isinstance(points, list) and len(points) == point_count,
                 "Expected one approved diagnostic request per measurement point.")
         identities = []
@@ -57,6 +60,8 @@ def instrument_catalog(value, decimal_keys=(), *, schema=None, point_count=None)
         catalog["stage_diagnostics"] = {"channels": stage_channels, "request_sha256": identities}
         if atomic:
             catalog["stage_diagnostics"]["atomic"] = True
+        if "signing_public_key" in diagnostics:
+            catalog["stage_diagnostics"]["signing_public_key"] = diagnostics["signing_public_key"]
     return catalog
 
 

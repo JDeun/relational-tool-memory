@@ -75,6 +75,8 @@ class SchemaRTM(nn.Module):
             atomic = diagnostics.get("atomic", False)
             if type(atomic) is not bool or (atomic and len(channels) < 2):
                 raise ValueError("Atomic stage diagnostics require at least two registered stage channels.")
+            if "signing_public_key" in diagnostics and (not atomic or not valid_attempt(diagnostics["signing_public_key"])):
+                raise ValueError("A stage signing key must be a 32-byte public key for an atomic diagnostic.")
             if atomic:
                 self.stage_group = frozenset(channels)
         self.bounded_forecast = bounded_forecast
