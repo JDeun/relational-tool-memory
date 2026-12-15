@@ -11,7 +11,7 @@ import subprocess
 from rtm_field_attestation import COHORT_SCHEMA, SCHEMA, admit
 from rtm_field_cohort import SCHEMA as REGISTER_SCHEMA
 from rtm_field_readiness import (COMPARISON, DISPATCH_COMPARISON, DISPATCH_COMPARISONS, EXTERNAL_COMPARISONS,
-                                 EXTERNAL_DISPATCH_COMPARISON, RECEIPT_DISPATCH_COMPARISON,
+                                 EXTERNAL_DISPATCH_COMPARISON, PAIRED_UTILITY, RECEIPT_DISPATCH_COMPARISON,
                                  FALLBACK_COMPARISON, PAIRED_STAMP, STAMP, VERSIONED_COMPARISON,
                                  VERSIONED_COMPARISONS, evaluate, sample_from)
 from rtm_field_readiness_fixture import POLICY, fixture
@@ -98,7 +98,9 @@ def paired_review(now, comparison=COMPARISON):
     roster = encoding((register_header, *registered))
     altered = encoding(({field: value for field, value in register_header.items() if field != "comparison"}, *registered))
     capture = {**binding, "tracesSha256": digest(traces), "cases": len(pairs), "labeled": 24}
-    policy = dump(POLICY)
+    gate = {PAIRED_UTILITY: {"minimum_paired_label_rate": .9, "minimum_paired_labels_per_scope": 12}}
+    scoring = {**POLICY, **gate} if comparison == RECEIPT_DISPATCH_COMPARISON else POLICY
+    policy = dump(scoring)
     trust = {field: value for field, value in binding.items() if field != "source_kind"}
     trust["policy_sha256"] = digest(policy)
     statement = {"schema": COHORT_SCHEMA, "capture_sha256": digest(dump(capture)), "policy_sha256": digest(policy),
@@ -138,7 +140,7 @@ def paired_review(now, comparison=COMPARISON):
         raise AssertionError("Fallback accepted an overwritten structural forecast.")
     report = {"labeled": capture["labeled"], "signedCohortVerified": valid["cohortVerified"], "rejected": list(negative)}
     if comparison in VERSIONED_COMPARISONS:
-        evidence = evaluate(BytesIO(traces), POLICY)
+        evidence = evaluate(BytesIO(traces), scoring)
         assert evidence["executionResponses"] == {"completed": 24, "policy_changed": 1, "unverified": 1}
         assert evidence["rates"]["errors"] == 1 / 26
         altered = {**pairs[0], "execution": {**pairs[0]["execution"], "reported_version": "a"*64}}
@@ -158,6 +160,7 @@ def paired_review(now, comparison=COMPARISON):
         else:
             raise AssertionError("An outcome without a dispatch grant was accepted.")
     if comparison == RECEIPT_DISPATCH_COMPARISON:
+        assert valid["pairedUtility"] == evidence["pairedUtility"]
         for value in (False, 1, None):
             altered = {**pairs[0], "execution": {**pairs[0]["execution"], "receipt_verified": value}}
             try:
