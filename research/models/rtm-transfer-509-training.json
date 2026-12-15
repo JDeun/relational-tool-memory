@@ -1,0 +1,59 @@
+{
+  "batchSize": 32,
+  "developmentWorlds": 3072,
+  "factors": 9,
+  "knownGates": [
+    0,
+    15,
+    10,
+    12,
+    8,
+    14,
+    6,
+    7
+  ],
+  "loss": {
+    "collapsed": [
+      4.104162693023682,
+      3.7937026023864746,
+      3.840731382369995,
+      3.721580982208252,
+      3.901870012283325
+    ],
+    "events": [
+      3.626675605773926,
+      3.5615196228027344,
+      3.336716413497925,
+      3.193070411682129,
+      3.305506467819214
+    ],
+    "typed": [
+      3.6267940998077393,
+      3.4537525177001953,
+      3.2658562660217285,
+      2.99678111076355,
+      3.2561874389648438
+    ]
+  },
+  "observedOutcomes": [
+    "accepted",
+    "syntax",
+    "limit"
+  ],
+  "parameters": {
+    "collapsed": 14313,
+    "events": 14313,
+    "typed": 14313
+  },
+  "policies": 200,
+  "releaseCommit": "92207eec343cd8e14391b23700c29a340f375470",
+  "run": 509,
+  "seed": 60508,
+  "trainingDevice": "cuda",
+  "updates": 800,
+  "weightSha256": {
+    "collapsed": "348bfb638c1010093cd7a73355a4c8614b480a0588d05bdf7fc9ed907e0dacc8",
+    "events": "64f0200901b4aa3e4fc52d8f0b191eb5f6585f950891755ff861ecad633f0d59",
+    "typed": "603c677576090efd9d604d5df9b025e525de6d580e8da7c4887acbd752ed9fb8"
+  }
+}
