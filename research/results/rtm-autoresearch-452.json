@@ -1,0 +1,73 @@
+{
+  "approvedCustomerCases": 0,
+  "audit": {
+    "http": 7,
+    "mcp": 7
+  },
+  "fieldScores": {
+    "fieldEligible": false,
+    "gates": {
+      "boundedBrierGain": true,
+      "boundedWorstScope": true,
+      "count": true,
+      "errorRate": true,
+      "forecastRate": true,
+      "labelRate": true,
+      "p95": true,
+      "p99": true,
+      "pairedBrierGain": true,
+      "pairedLabelRate": true,
+      "pairedScopeLabels": true,
+      "pairedScopeRate": true,
+      "pairedWorstScope": true,
+      "pooledBrier": true,
+      "scopeBalancedBrier": true,
+      "scopeLabels": true,
+      "scopes": true,
+      "window": false,
+      "worstScope": true
+    },
+    "labeled": 24,
+    "pairedUtility": {
+      "eligible": 24,
+      "excludedPolicyConflicts": 0,
+      "minimumScopePairedLabelRate": 1.0,
+      "minimumScopePairedLabels": 12,
+      "pairedLabelRate": 1.0,
+      "pairedLabels": 24,
+      "pooledGainBounds": {
+        "lower": 0.24467511339427583,
+        "upper": 0.24467511339427583
+      },
+      "pooledPairedGain": 0.24467511339427583,
+      "scopeBalancedLowerGain": 0.24467511339427583,
+      "scopeBalancedPairedGain": 0.24467511339427583,
+      "unresolvedLabels": 0,
+      "worstScopeLowerGain": 0.24467511339427583,
+      "worstScopePairedGain": 0.24467511339427583
+    },
+    "pooledBrier": {
+      "reference": 0.25,
+      "rtm": 0.005324886605724117
+    },
+    "signedCohortVerified": true
+  },
+  "providers": {
+    "http": {
+      "policyRaceFenced": true,
+      "predictions": 12,
+      "recoveredExactlyOnce": true,
+      "retaggedEvidenceRejected": true,
+      "revision": 7
+    },
+    "mcp": {
+      "policyRaceFenced": true,
+      "predictions": 12,
+      "recoveredExactlyOnce": true,
+      "retaggedEvidenceRejected": true,
+      "revision": 7
+    }
+  },
+  "releaseCommit": "f626883838a59e032bcd0b6c7f7ffd571975025c",
+  "run": 452
+}

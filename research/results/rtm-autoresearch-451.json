@@ -1,0 +1,144 @@
+{
+  "accepted": true,
+  "approvedCustomerCases": 0,
+  "providers": {
+    "mcp": {
+      "groups": {
+        "8": {
+          "baseline": {
+            "brier": 0.17102033357460786,
+            "covered": 93,
+            "queries": 288
+          },
+          "callCounts": [
+            21,
+            22
+          ],
+          "candidate": {
+            "brier": 0.17102033357460786,
+            "covered": 93,
+            "queries": 288
+          },
+          "episodes": 16,
+          "incorrect": 0,
+          "newPredictions": 0,
+          "pathEpisodes": 1,
+          "unchangedPredictions": 93
+        },
+        "16": {
+          "baseline": {
+            "brier": 0.06735431447281498,
+            "covered": 215,
+            "queries": 288
+          },
+          "callCounts": [
+            32,
+            32
+          ],
+          "candidate": {
+            "brier": 0.06735431447281498,
+            "covered": 215,
+            "queries": 288
+          },
+          "episodes": 16,
+          "incorrect": 0,
+          "newPredictions": 0,
+          "pathEpisodes": 0,
+          "unchangedPredictions": 215
+        },
+        "32": {
+          "baseline": {
+            "brier": 0.10304745531617748,
+            "covered": 173,
+            "queries": 288
+          },
+          "callCounts": [
+            32,
+            32
+          ],
+          "candidate": {
+            "brier": 0.10304745531617748,
+            "covered": 173,
+            "queries": 288
+          },
+          "episodes": 16,
+          "incorrect": 0,
+          "newPredictions": 0,
+          "pathEpisodes": 0,
+          "unchangedPredictions": 173
+        }
+      },
+      "protocol": "2026-07-28"
+    },
+    "openapi": {
+      "groups": {
+        "8": {
+          "baseline": {
+            "brier": 0.1846252895447981,
+            "covered": 77,
+            "queries": 288
+          },
+          "callCounts": [
+            19,
+            20
+          ],
+          "candidate": {
+            "brier": 0.1846252895447981,
+            "covered": 77,
+            "queries": 288
+          },
+          "episodes": 16,
+          "incorrect": 0,
+          "newPredictions": 0,
+          "pathEpisodes": 1,
+          "unchangedPredictions": 77
+        },
+        "16": {
+          "baseline": {
+            "brier": 0.10905253884863547,
+            "covered": 166,
+            "queries": 288
+          },
+          "callCounts": [
+            30,
+            32
+          ],
+          "candidate": {
+            "brier": 0.10905253884863547,
+            "covered": 166,
+            "queries": 288
+          },
+          "episodes": 16,
+          "incorrect": 0,
+          "newPredictions": 0,
+          "pathEpisodes": 2,
+          "unchangedPredictions": 166
+        },
+        "32": {
+          "baseline": {
+            "brier": 0.09798736139008775,
+            "covered": 179,
+            "queries": 288
+          },
+          "callCounts": [
+            32,
+            32
+          ],
+          "candidate": {
+            "brier": 0.09798736139008775,
+            "covered": 179,
+            "queries": 288
+          },
+          "episodes": 16,
+          "incorrect": 0,
+          "newPredictions": 0,
+          "pathEpisodes": 0,
+          "unchangedPredictions": 179
+        }
+      },
+      "protocol": null
+    }
+  },
+  "releaseCommit": "ae7fde000fbfe3245963a467c9860ba772cf29dd",
+  "run": 451
+}

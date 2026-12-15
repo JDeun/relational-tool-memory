@@ -26,3 +26,23 @@
 R451에서 성긴 승인 목록 외에는 경로 탐색만으로 보류 예측이 늘지 않았다. 이번에는 직접 가설을 나눌 수 있는 후보들 사이에서도, 다음 승인 개입까지 고려하면 미확정 입력을 더 많이 줄일 수 있는지 시험한다. 첫 개입 결과 0·1 각각에서 한 번 더 실행할 수 있는 입력을 검토하고, 두 방향에서 가장 많이 남는 미확정 승인 지점 수가 최소가 되는 요청을 선택한다. 보류 지점이나 정답으로 계획을 고르지 않는다.
 
 R451과 별개 seed로 전송별 격자 48개를 새로 생성하고 같은 초기 증거와 두 번의 실제 호출 예산을 준다. 비교군은 경로 기능을 포함한 현재 계획이다. 후보의 전체 Brier 오차가 각 공급자에서 0.025 이상 낮고 각 희소도 집단의 Brier 열화가 0.005 이내이며 합의 오분류가 0건이어야 제품 후보로 남긴다. 같은 근거를 기존 판독에 넣었을 때 예측이 일치해야 한다. 미달 시 탐색 규칙과 결과만 보존한다.
+
+## R449–R452 결과와 채택 범위
+
+Mac에서 기존 계획기는 두 도구의 네 스코프 모두에서 다음 개입을 제안하지 않았으며, 미사용 조합 112건의 예측을 모두 보류했다. 같은 초기 실행을 받은 번호 순서 대조는 승인 요청 두 개씩을 실행한 뒤 36건을 예측했다. [R449](../research/results/rtm-autoresearch-449.json)
+
+R450은 각 스코프에서 합의 중간 입력 하나와 가설을 나누는 입력 하나를 실행했다. 후보는 같은 두 번의 호출 예산으로 112건 중 78건을 정확히 예측하고 34건을 보류했다. 번호 순서 대조와의 전체 Brier 오차는 0.17136에서 0.07969로 낮아졌다. 잘못된 정정을 만들면 보류했고, 독립 재확인 결과로 복원한 뒤 강제 종료에서도 응답이 일치했다. 맥과 GB10의 계획 순서·예측 여부·판정·감사는 같았고, 스코프별 Brier 차이는 0.000001 미만이었다. [Mac](../research/results/rtm-autoresearch-450.json) · [GB10](../research/results/rtm-autoresearch-450-gb10.json)
+
+R451의 별도 순서·밀도 표본 96개와 보류 요청 1,728건에서 후보의 새 예측은 0건이었다. 양쪽이 반환한 예측 903건과 Brier는 동일했고, 오분류는 0건이었다. 후보는 네 격자에서 중간 실행을 한 번씩 더 사용했다. 같은 실행 근거를 기존 판독에 다시 넣자 후보와 예측이 모두 일치했다. 성긴 승인 목록에서 가설을 가르는 입력에 도달할 길이 있는 경우에 실행기를 활성화하는 근거다. [R451](../research/results/rtm-autoresearch-451.json)
+
+R452에서 OpenAPI와 MCP는 최종 개입을 영속 저장했다. RTM과 두 공급자를 다시 시작한 뒤 각 영수증을 읽기 전용 조회로 회수해 기존 계획에 한 번씩 반영했다. 두 원장을 리비전 7까지 감사하고, 사전에 등록한 미사용 입력 24건의 예측과 영수증을 모두 확인했다. 호출 직전에 일어난 정책 변경은 각각 실행 전에 차단됐고 이전 영수증을 새 버전에 붙인 제출도 거부됐다. [Mac](../research/results/rtm-autoresearch-452.json) · [GB10](../research/results/rtm-autoresearch-452-gb10.json)
+
+고정 원본 Qwen 체크포인트와 저장소의 Sparse RTM 가중치로 재현한다. 아래 평가기의 `--release-commit`에는 각 결과의 커밋을 넣는다. R449는 `rtm_schema_probe_paths.py`의 기본 모드, R450은 같은 평가기의 `--candidate` 모드를 사용한다. R451·R452는 각각 `rtm_probe_paths_held.py`, `rtm_probe_path_receipts.py`를 실행한다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_schema_probe_paths.py \
+  --checkpoint "$checkpoint" \
+  --weights research/models/rtm-persistent-sparse.safetensors \
+  --release-commit "$(git rev-parse HEAD)" --candidate
+```

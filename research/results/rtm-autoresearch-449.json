@@ -1,0 +1,82 @@
+{
+  "accepted": false,
+  "approvedCustomerCases": 0,
+  "audited": {
+    "mcp-0": 3,
+    "mcp-1": 3,
+    "openapi-0": 3,
+    "openapi-1": 3
+  },
+  "releaseCommit": "a11281e0be1f7d0b11dc6898cf7ec1d19815fd56",
+  "run": 449,
+  "scopes": {
+    "mcp-0": {
+      "correctionRestored": false,
+      "fixedOrder": {
+        "brier": 0.18001497235571134,
+        "covered": 8,
+        "probes": 2,
+        "queries": 28
+      },
+      "holdout": {
+        "brier": 0.25,
+        "covered": 0,
+        "misclassified": 0,
+        "queries": 28
+      },
+      "probes": [],
+      "revision": 3
+    },
+    "mcp-1": {
+      "correctionRestored": false,
+      "fixedOrder": {
+        "brier": 0.16271056597413583,
+        "covered": 10,
+        "probes": 2,
+        "queries": 28
+      },
+      "holdout": {
+        "brier": 0.25,
+        "covered": 0,
+        "misclassified": 0,
+        "queries": 28
+      },
+      "probes": [],
+      "revision": 3
+    },
+    "openapi-0": {
+      "correctionRestored": false,
+      "fixedOrder": {
+        "brier": 0.18001497235571134,
+        "covered": 8,
+        "probes": 2,
+        "queries": 28
+      },
+      "holdout": {
+        "brier": 0.25,
+        "covered": 0,
+        "misclassified": 0,
+        "queries": 28
+      },
+      "probes": [],
+      "revision": 3
+    },
+    "openapi-1": {
+      "correctionRestored": false,
+      "fixedOrder": {
+        "brier": 0.16271056597413583,
+        "covered": 10,
+        "probes": 2,
+        "queries": 28
+      },
+      "holdout": {
+        "brier": 0.25,
+        "covered": 0,
+        "misclassified": 0,
+        "queries": 28
+      },
+      "probes": [],
+      "revision": 3
+    }
+  }
+}
