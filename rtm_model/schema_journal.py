@@ -17,6 +17,7 @@ from rtm_service.versioned_execution import (
     valid_measurement_reading,
     valid_stage_reading,
     valid_version,
+    verify_stage_signatures,
 )
 
 from .schema_temporal import TemporalWorkflow, initial
@@ -255,12 +256,15 @@ class SchemaJournal:
             decimal = memory.instrumentation.get("decimal_channels", {}).get(instrument)
             if decimal is not None:
                 plan["decimal"] = dict(decimal)
-            stage_channels = memory.instrumentation.get("stage_diagnostics", {}).get("channels", {})
+            diagnostics = memory.instrumentation.get("stage_diagnostics", {})
+            stage_channels = diagnostics.get("channels", {})
             stage = stage_channels.get(instrument)
             if stage is not None:
                 plan.update(sample_format=STAGE_MEASUREMENT, stage=stage.copy())
                 if instrument in memory.stage_group:
                     plan["stage_group"] = {name: stage_channels[name].copy() for name in sorted(memory.stage_group)}
+                if "signing_public_key" in diagnostics:
+                    plan["stage_signature_required"] = True
             elif memory.require_versioned_measurements:
                 plan["sample_format"] = "versioned"
         return {"revision": revision, "plan": plan, **policy}
@@ -292,6 +296,7 @@ class SchemaJournal:
                 raise ServiceError(409, "stage_receipt_conflict", "The readings do not cover the approved diagnostic grid.")
             names = sorted(memory.stage_group) if instrument in memory.stage_group else (instrument,)
             try:
+                verify_stage_signatures(stages, event["plan_sha256"], diagnostics.get("signing_public_key"))
                 values = {
                     channel: [
                         stage_measurement_value(reading, point, requested, scope=name, request_sha256=identity,

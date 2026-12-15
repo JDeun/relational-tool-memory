@@ -146,6 +146,8 @@ GB10에서 OpenAPI·SQLite와 MCP·JSON Schema의 네 제약을 검증했습니�
 
 둘 이상의 단계 채널을 같은 진단에서 읽어야 할 때는 새 스코프의 `stage_diagnostics`에 `"atomic": true`를 지정합니다. 계획의 `stage_group`에는 그 진단에서 확인해야 하는 채널과 판독 단계가 포함됩니다. 실행기는 승인된 지점마다 한 영수증을 가져와 기존 형식으로 `measure` 한 건을 제출합니다. 원장은 각 영수증에서 묶음의 모든 채널을 계산해 한 리비전에 반영합니다. 한 단계라도 빠지면 제출 전체를 거절합니다. `unmeasure`에서 묶음의 어느 채널을 지정하든 같은 리비전에서 전체 묶음을 철회합니다. [동시 조회·철회·복구 시험](../research-history/sequential-intervention-autoresearch.md#r519-같은-진단-영수증의-단계-근거를-한-리비전으로-반영)
 
+공급자가 진단 단계에 서명할 수 있으면, 새 스코프의 원자적 `stage_diagnostics`에 32바이트 Ed25519 공개키를 소문자 16진수 `signing_public_key`로 등록합니다. 계획에 `stage_signature_required: true`가 나오면 실행기는 계획의 `plan_sha256`을 공급자의 읽기 전용 진단에 전달합니다. 공급자는 실제 실행 뒤 `stage_signature_payload(packet, plan_sha256)`가 반환한 바이트에 서명하고, 64바이트 서명을 소문자 16진수 `signature`에 넣어 완료 영수증과 함께 보관합니다. 실행기는 저장된 영수증을 조회해 서명까지 그대로 제출합니다. 원장은 각 서명으로 완료 영수증의 범위·요청·시도·버전, 실행 단계와 상태값, 승인 계획을 대조합니다. 철회한 뒤에는 새 계획의 실제 실행 영수증이 필요합니다. 독립 감사에도 같은 매니페스트 공개키를 사용합니다. 키를 교체하려면 새 스코프를 등록합니다. [서명 형식](../rtm_service/versioned_execution.py) · [제품 평가 기준](../research-history/diagnostic-route-revalidation-autoresearch.md#r531-제품-원장에서-실행-표식과-승인-계획의-결합)
+
 같은 단계 영수증을 사용한 후속 연구에서 도구가 실행한 정규화의 두 출력을 읽어 가능한 입력 대응을 여덟 개에서 두 개로 좁혔습니다. 한 번의 추가 호출을 조건에 따라 정규화 진단에 쓰는 방법의 예측 개선은 사전 채택 기준에 미달했습니다. [같은 호출 수로 비교한 R512](../research-history/typed-failure-memory-autoresearch.md#r512-실제-변환을-확인하는-읽기-개입)
 
 새 정책 스코프에서 공급자 완료 결과를 증거에 함께 보관하려면 `require_execution_receipts: true`를 선언합니다. 각 승인 지점의 원본 `payload`와 `context` 조합이 서로 달라야 합니다. 공급자는 완료한 요청에서 계산한 `request_identity(payload, context)`를 `request_sha256`으로, 승인된 서비스 스코프를 `scope`로 영수증에 반환합니다. 실행기는 `execute_versioned(..., evidence_scope=scope)` 또는 같은 원본 요청과 스코프를 넘긴 `recover_versioned`로 응답을 확인합니다.

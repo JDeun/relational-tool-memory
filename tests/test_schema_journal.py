@@ -10,6 +10,7 @@ from threading import Event, RLock
 from unittest import IsolatedAsyncioTestCase, TestCase
 from unittest.mock import AsyncMock, patch
 
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 import httpx
 
 from torch import nn
@@ -31,7 +32,7 @@ from rtm_service.shadow import (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISO
                                 ShadowCapture, ShadowWriter, export, stamp)
 from rtm_service.versioned_execution import (
     STAGE_MEASUREMENT, ToolProtocolError, collect_versioned_measurement, execute_versioned, recover_executed_stage,
-    recover_stage_transitions, recover_versioned, stage_measurement_value,
+    recover_stage_transitions, recover_versioned, stage_measurement_value, stage_signature_payload,
 )
 from rtm_service.workflow_summary import WorkflowContract, owned_integer
 
@@ -508,13 +509,22 @@ class LearnedRelationProvenance(TestCase):
 
 class LearnedInstrumentSelection(TestCase):
     def test_atomic_stage_diagnostic_admits_and_withdraws_the_entire_reading(self):
+        self.check_atomic_stage_diagnostic()
+
+    def test_signed_stage_diagnostic_binds_content_and_plan_through_replay(self):
+        self.check_atomic_stage_diagnostic(signer=Ed25519PrivateKey.generate())
+
+    def check_atomic_stage_diagnostic(self, *, signer=None):
         schema = ToolSchema({"type": "object"})
         raw = [{"profile": profile, "bad": 1} for profile in ("site-a", "site-b")]
         diagnostic = [{"payload": {**payload, "bad": 0}, "context": {}} for payload in raw]
         settings = {"first": {"stage": "first", "projection": "after"},
                     "second": {"stage": "second", "projection": "changed"}}
+        stage = {"points": diagnostic, "channels": settings, "atomic": True}
+        if signer is not None:
+            stage["signing_public_key"] = signer.public_key().public_bytes_raw().hex()
         catalog = instrument_catalog({"purpose": "check", "channels": {"first": "limit", "second": "mode"},
-                                      "stage_diagnostics": {"points": diagnostic, "channels": settings, "atomic": True}},
+                                      "stage_diagnostics": stage},
                                      schema=schema, point_count=2)
         memory = SchemaRTM(FakeReader(), schema.digest, [schema.measure(payload, context={}) for payload in raw],
                            scope="approved", instrumentation=catalog, bind_policy_version=True,
@@ -534,6 +544,7 @@ class LearnedInstrumentSelection(TestCase):
         append("second-observation", 2, "observe", point=1, rejected=1)
         plan = journal.measurement_plan("approved")["plan"]
         self.assertEqual(plan["stage_group"], settings)
+        self.assertEqual(plan.get("stage_signature_required", False), signer is not None)
         readings = [
             {"point": point,
              "receipt": {"status": "completed", "scope": "approved", "outcome": 0, "policy_version": policy,
@@ -543,6 +554,17 @@ class LearnedInstrumentSelection(TestCase):
         ]
         batch = {"instrument": plan["instrument"], "plan_sha256": plan["plan_sha256"]}
         incomplete = {**readings[0], "executed_steps": ["first"], "executed_transitions": [["first", 0, 0]]}
+        if signer is not None:
+            readings = [{**reading, "signature": signer.sign(stage_signature_payload(reading, plan["plan_sha256"])).hex()}
+                        for reading in readings]
+            incomplete["signature"] = signer.sign(stage_signature_payload(incomplete, plan["plan_sha256"])).hex()
+            first = readings[0]
+            changed = {**first, "executed_transitions": [["first", 1, 0], ["second", 0, 1]]}
+            absent = {field: value for field, value in first.items() if field != "signature"}
+            wrong = Ed25519PrivateKey.generate().sign(stage_signature_payload(first, plan["plan_sha256"])).hex()
+            for label, rejected in (("changed", changed), ("absent", absent), ("wrong-key", {**first, "signature": wrong})):
+                with self.subTest(label=label), self.assertRaisesRegex(ServiceError, "signature"):
+                    append(label, 3, "measure", stage_readings=[rejected, readings[1]], **batch)
         with self.assertRaisesRegex(ServiceError, "approved stage did not execute"):
             append("incomplete", 3, "measure", stage_readings=[incomplete, readings[1]], **batch)
         self.assertEqual(ledger.get("approved")[1]["measured"], {})
@@ -554,6 +576,19 @@ class LearnedInstrumentSelection(TestCase):
         append("withdraw", 4, "unmeasure", instrument="second")
         self.assertEqual(ledger.get("approved")[1]["measured"], {})
         self.assertEqual(journal.audit(), {"approved": 5})
+        if signer is not None:
+            journal = SchemaJournal(ledger, {"approved": (schema, memory)}, create=False)
+            fresh = journal.measurement_plan("approved")["plan"]
+            new_batch = {"instrument": fresh["instrument"], "plan_sha256": fresh["plan_sha256"]}
+            with self.assertRaisesRegex(ServiceError, "signature"):
+                append("reused-signature", 5, "measure", stage_readings=readings, **new_batch)
+            restored = [{**row, "receipt": {**row["receipt"], "attempt": str(point + 3) * 64}}
+                        for point, row in enumerate(readings)]
+            for row in restored:
+                row["signature"] = signer.sign(stage_signature_payload(row, fresh["plan_sha256"])).hex()
+            append("independent-readings", 5, "measure", stage_readings=restored, **new_batch)
+            self.assertEqual(ledger.get("approved")[1]["measured"], state["measured"])
+            self.assertEqual(journal.audit(), {"approved": 6})
 
     def test_repeated_evidence_keeps_late_independent_witnesses_and_checks_all_sources(self):
         schema = ToolSchema({"type": "object"})

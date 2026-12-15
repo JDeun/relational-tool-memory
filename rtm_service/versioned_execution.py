@@ -10,8 +10,10 @@ _VERSION = re.compile(r"[A-Za-z0-9._~-]{1,128}")
 _ATTEMPT = re.compile(r"[0-9a-f]{64}")
 _SCOPE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}")
 _FAILURE_CODE = re.compile(r"[a-z][a-z0-9_-]{0,47}")
+_SIGNATURE = re.compile(r"[0-9a-f]{128}")
 _REQUEST_FIELDS = {"payload", "context", "schema_sha256"}
 _RECEIPT_FIELDS = {"attempt", "policy_version", "status", "outcome", "scope", "request_sha256"}
+_STAGE_FIELDS = {"receipt", "executed_steps", "executed_transitions"}
 STAGE_MEASUREMENT = "executed-stage"
 
 
@@ -73,9 +75,12 @@ def valid_stage_projection(settings):
 
 
 def valid_stage_reading(reading, point):
-    if (not _shape(reading, {"point", "receipt", "executed_steps", "executed_transitions"})
+    fields = {"point", *_STAGE_FIELDS}
+    if (not (_shape(reading, fields) or _shape(reading, fields | {"signature"}))
             or type(reading["point"]) is not int or reading["point"] != point
             or not valid_execution_receipt(reading["receipt"]) or reading["receipt"]["outcome"] != 0):
+        return False
+    if "signature" in reading and (not isinstance(reading["signature"], str) or not _SIGNATURE.fullmatch(reading["signature"])):
         return False
     steps, transitions = reading["executed_steps"], reading["executed_transitions"]
     if (not isinstance(steps, list) or len(steps) > 8 or not all(map(valid_version, steps))
@@ -91,6 +96,30 @@ def valid_stage_reading(reading, point):
             return False
         previous = after
     return True
+
+
+def stage_signature_payload(packet, plan_sha256):
+    """Return the bytes a provider signs for one planned diagnostic."""
+    return canonical_decimal_json(["rtm/provider-stage-diagnostic/1", plan_sha256, packet["receipt"],
+                                   packet["executed_steps"], packet["executed_transitions"]]).encode("ascii")
+
+
+def verify_stage_signatures(readings, plan_sha256, public_key):
+    """Verify every reading against the manifest key before projecting its values."""
+    if public_key is None:
+        _require(all("signature" not in reading for reading in readings),
+                 "This diagnostic has no registered provider signing key.")
+        return
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+    key = Ed25519PublicKey.from_public_bytes(bytes.fromhex(public_key))
+    for reading in readings:
+        _require("signature" in reading, "This diagnostic requires a provider signature.")
+        try:
+            key.verify(bytes.fromhex(reading["signature"]), stage_signature_payload(reading, plan_sha256))
+        except InvalidSignature as exc:
+            raise ToolProtocolError("The provider signature does not match this diagnostic and plan.") from exc
 
 
 def stage_measurement_value(reading, point, policy_version, *, scope, request_sha256, settings):
@@ -133,6 +162,8 @@ def collect_versioned_measurement(ticket, *, read):
         observed = reading["receipt"]["policy_version"] if stage_readings else reading["policy_version"]
         if observed != version:
             return {"status": "policy_changed", "policy_version": observed}
+        if stage_readings and plan.get("stage_signature_required"):
+            _require("signature" in reading, "This diagnostic requires a provider signature.")
         readings.append(deepcopy(reading) if stage_readings else reading.copy())
     field = "stage_readings" if stage_readings else "readings"
     return {"status": "completed", "policy_version": version, "instrument": plan["instrument"],
@@ -196,7 +227,8 @@ def recover_stage_transitions(attempt, policy_version, point, *, lookup, query, 
         raise ValueError("Expected an approved point, attempt and policy version.")
     binding = execution_receipt_binding(query, evidence_scope)
     packet = lookup(attempt)
-    _require(_shape(packet, {"receipt", "executed_steps", "executed_transitions"}), "The provider did not return completed stage evidence.")
+    _require(_shape(packet, _STAGE_FIELDS) or _shape(packet, _STAGE_FIELDS | {"signature"}),
+             "The provider did not return completed stage evidence.")
     reading = {"point": point, **packet}
     _require(valid_stage_reading(reading, point), "The provider did not confirm a continuous diagnostic execution.")
     _execution_evidence(reading["receipt"], policy_version, attempt, binding)
