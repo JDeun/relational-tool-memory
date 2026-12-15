@@ -294,11 +294,12 @@ def summarize(rows):
             "changedOnTypeCorrection": {name: sum(row["changedOnTypeCorrection"][name] for row in rows) for name in rows[0]["changedOnTypeCorrection"]}}
 
 
-def run(release, weights):
+def run(release, weights, *, loader=restore, held=None, run_id=508):
     torch.set_num_threads(1)
-    held = held_worlds()
+    if held is None:
+        held = held_worlds()
     counts = Counter()
-    models, metadata = restore(weights)
+    models, metadata = loader(weights)
     with TemporaryDirectory(prefix="rtm-typed-failures-") as directory:
         database = Path(directory) / "policy.sqlite"
         with closing(sqlite3.connect(database)) as db:
@@ -322,14 +323,14 @@ def run(release, weights):
                     order, = db.execute("SELECT first FROM policies WHERE world=? AND tool=?", (world, tool)).fetchone()
                     row["targetOrder"] = f"first-{OUTCOMES[order]}"
     assert sum(counts.values()) == sum(len(row["initialRecords"]) + len(row["heldRecords"]) + 2 for row in rows)
-    return {"run": 508, "releaseCommit": release, "weights": metadata, "worlds": len(rows),
+    return {"run": run_id, "releaseCommit": release, "weights": metadata, "worlds": len(rows),
             "heldRequests": sum(len(row["labels"]) for row in rows), "physicalCalls": counts,
             "initialCommitment": first, "planCommitment": plans, "forecastCommitment": sealed,
             "summary": summarize(rows), "rows": rows}
 
 
 def audit(artifact):
-    assert artifact["run"] == 508
+    assert artifact["run"] in (508, 509)
     rows = artifact["rows"]
     scored = {"heldRecords", "labels", "family", "validator", "transport", "targetOrder"}
     observed = {"interventionReceipt", "correctionIndex", "replayReceipt", "forecasts", "changedOnTypeCorrection"}
