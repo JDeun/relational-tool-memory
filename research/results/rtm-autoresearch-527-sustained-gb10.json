@@ -1,0 +1,55 @@
+{
+  "audit": {
+    "http": 16,
+    "mcp": 14
+  },
+  "load": {
+    "accepted": true,
+    "conflictAbstentions": 6479,
+    "correctedReads": 39279,
+    "correction": {
+      "event": {
+        "event_id": "934890551fac4a26d0c75e2a49e1335f3ab538a026f2aaf6229bab06287f4bd9",
+        "expected_revision": 15,
+        "policy_version": "policy-1",
+        "receipt": {
+          "attempt": "934890551fac4a26d0c75e2a49e1335f3ab538a026f2aaf6229bab06287f4bd9",
+          "outcome": 0,
+          "policy_version": "policy-1",
+          "request_sha256": "0f5d0d8e1ac09f64d2c9ae00deb5c367784a3d97bfc5d8a5da6aff43f8d8fb47",
+          "scope": "http",
+          "status": "completed"
+        },
+        "rejected": 0,
+        "schema_sha256": "337a94671f97c9e64cb77ebdbb7d45ba8359c925d2a1a004b4c5cf2f467792fe",
+        "source": "correct",
+        "target": "bb3012cccca37653626fad0028db7fe63b2325c042076be398cf8a960de2a2d9",
+        "type": "correct"
+      },
+      "guards": {
+        "missing": "execution_receipt_required",
+        "usedAttempt": "event_conflict",
+        "wrongInput": "execution_receipt_conflict",
+        "wrongOutcome": "execution_receipt_conflict",
+        "wrongScope": "execution_receipt_conflict"
+      },
+      "restored": 20
+    },
+    "counts": {
+      "http/14": 6442,
+      "http/15": 6479,
+      "http/16": 39279,
+      "mcp/14": 52113
+    },
+    "errors": 0,
+    "maxSeconds": 0.6437165071256459,
+    "mismatches": 0,
+    "p95Seconds": 0.01340504502877593,
+    "requests": 104313,
+    "seconds": 120,
+    "workers": 8
+  },
+  "release": "0fd490adec68c6e7c1196aed93c1108208d7dd6a",
+  "restoredAfterRestart": 40,
+  "run": 527
+}
