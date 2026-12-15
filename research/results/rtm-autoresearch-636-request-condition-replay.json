@@ -1,0 +1,732 @@
+{
+  "accepted": true,
+  "exactAssignmentCountChecks": 1280,
+  "run": 636,
+  "sourceRun": 635,
+  "suppliers": {
+    "http": {
+      "adaptive": {
+        "abstained": 0,
+        "incorrect": [],
+        "predictions": {
+          "33": 1,
+          "35": 1,
+          "44": 1,
+          "45": 1,
+          "47": 1,
+          "56": 1,
+          "57": 1,
+          "59": 1,
+          "68": 1,
+          "69": 1,
+          "71": 1,
+          "80": 0,
+          "81": 0,
+          "83": 0,
+          "95": 0
+        },
+        "probes": [
+          {
+            "compatibleAssignments": [
+              192,
+              192
+            ],
+            "point": 10,
+            "receipt": {
+              "attempt": "cde542b567a5a6d4487b7cdcb28e0f2b03837d63a718221340c5f379cbc99d6f",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "778881f7bae5f161b7f26177e98ecbce73e72d9f8774edd376f12cb1bc51d40b",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              96,
+              96
+            ],
+            "point": 22,
+            "receipt": {
+              "attempt": "41b3e05d354d343e90cdd60b3a7d919843ad6263aab843b4f79c68dd67f6a1a6",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "20f21443e7dfd4e440430ad03815ee247d192c7d2ca4e21be1056c45c3fa2d5a",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              48,
+              48
+            ],
+            "point": 34,
+            "receipt": {
+              "attempt": "2b25ed3a96fc5f24b0ce5342894b4f373966bb1e32701cda666ce3b957533d06",
+              "outcome": 1,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "e967ca412c41a4a1b384cb84e428ad0e7f736d15f5339f133484c75136f4165a",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              24,
+              24
+            ],
+            "point": 46,
+            "receipt": {
+              "attempt": "8aa4ce939a45c8f7e6f4ff5384497be515f58e7630abf4df1d8f0080dd3c7510",
+              "outcome": 1,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "699994cb26651dacda32dd35331d101179547e2eb180512d707fa1ec854ef0c2",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              12,
+              12
+            ],
+            "point": 58,
+            "receipt": {
+              "attempt": "be20adc311725d1d71c0de380bb102c661148b1e0538d03dbd5373a668d8ebd9",
+              "outcome": 1,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "b92e510cbc2cbac81e8ab0433d7fbfa333356cc65cd8cde4ea6a31733b53f839",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              6,
+              6
+            ],
+            "point": 70,
+            "receipt": {
+              "attempt": "8162404011f7b973c3e537ee74718b72d7492c6f95994c4e12f907ba036c348e",
+              "outcome": 1,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "883c583f72381299c706b9573175e583df773426adf24adc84df3d36691cb65a",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              3,
+              3
+            ],
+            "point": 82,
+            "receipt": {
+              "attempt": "abab801f6dc3133e9bbe8c517e2a559a173fd979280e007f7cf3a7f78278cdc2",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "6ec48b0b881bab4f6d71be2f70c792af364f5214d3be20bb982cda9f2ec18015",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              1,
+              2
+            ],
+            "point": 92,
+            "receipt": {
+              "attempt": "4dde82f25c30b390172a21f1c6e7303719e05d667e7222368e67c47dc20354d0",
+              "outcome": 1,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "85f4900df4601c5a2f6fe0bb6f0ce04fddfc685c320ebf4db1f2dcc425dd5d3d",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              1,
+              1
+            ],
+            "point": 93,
+            "receipt": {
+              "attempt": "ac0507a95837300957653b45a86ff2118f9ad577ff6df80aaaa79ef748f2ba0c",
+              "outcome": 1,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "ace6a77f524d068b398de35e01a8df9b58bfcbfc8368fe18c6e1bd86a1dd4bd9",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          }
+        ]
+      },
+      "candidateCount": 4,
+      "fixed": {
+        "abstained": 14,
+        "incorrect": [],
+        "predictions": {
+          "33": null,
+          "35": null,
+          "44": null,
+          "45": null,
+          "47": null,
+          "56": null,
+          "57": null,
+          "59": null,
+          "68": null,
+          "69": null,
+          "71": null,
+          "80": null,
+          "81": null,
+          "83": null,
+          "95": 0
+        },
+        "probes": [
+          {
+            "compatibleAssignments": [
+              320,
+              64
+            ],
+            "point": 8,
+            "receipt": {
+              "attempt": "545c93d6fcac99ca16d2453c5fc5783d638b162d78a462f8402263651819487c",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "ff348b35873eef43a049fb286089f7313e5d88476a8513d52c0daee3fc70be91",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              256,
+              64
+            ],
+            "point": 9,
+            "receipt": {
+              "attempt": "cb163e15b964206cff0fc108185b22c35180c23974c80252b7d5f4a85e44d2e9",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "e332b6d5586cffbcbbaf27411b0f96b877d70af920c927a053f1d00a6966e4a5",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              192,
+              64
+            ],
+            "point": 10,
+            "receipt": {
+              "attempt": "cde542b567a5a6d4487b7cdcb28e0f2b03837d63a718221340c5f379cbc99d6f",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "778881f7bae5f161b7f26177e98ecbce73e72d9f8774edd376f12cb1bc51d40b",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              192,
+              0
+            ],
+            "point": 11,
+            "receipt": {
+              "attempt": "5fde2bfb77fce250906a1e8f5fae31cff3e71a0eee54b231760742957a447863",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "08b9b759c67f3057a110221bfb0beddf5267bf7b54710d165f06568385a02663",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              160,
+              32
+            ],
+            "point": 20,
+            "receipt": {
+              "attempt": "419a6d0c41e5d5cebb254e69c70039e4ae37c931b446b2eda1d7abf5018179cd",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "066ccf902e887bd42197948e1b5093cce92f0fa1d87c053565b1c00b87edb866",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              128,
+              32
+            ],
+            "point": 21,
+            "receipt": {
+              "attempt": "9de0677502aafbff24d22347d215da75e2e86590cf69a76807b864a93a85ef3d",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "b7c42c60ca9f309db7252a1c27ff8b056aa3a43be7d6df1bc0eb10eabf156cab",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              96,
+              32
+            ],
+            "point": 22,
+            "receipt": {
+              "attempt": "41b3e05d354d343e90cdd60b3a7d919843ad6263aab843b4f79c68dd67f6a1a6",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "20f21443e7dfd4e440430ad03815ee247d192c7d2ca4e21be1056c45c3fa2d5a",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              96,
+              0
+            ],
+            "point": 23,
+            "receipt": {
+              "attempt": "83981a6db67eff5b6d6ffd68b3491a15aa90cbaf6dd8c8104f0cc11dd33c8bbd",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "a13a79bc3f9eb44a3dc65d0f751bba02d935ebc051d559d490b1290ec7236295",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              16,
+              80
+            ],
+            "point": 32,
+            "receipt": {
+              "attempt": "5c6b67eb2107d131e03759938efdabd530012cd7a629dd77ba1bedb796f400ac",
+              "outcome": 1,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "37cf39afd32ef557172bd6e5945e2388bfaffa46a30f50e8d155c5de6f0aedb6",
+              "scope": "manifest-check",
+              "status": "completed"
+            }
+          }
+        ]
+      },
+      "heldActual": {
+        "33": 1,
+        "35": 1,
+        "44": 1,
+        "45": 1,
+        "47": 1,
+        "56": 1,
+        "57": 1,
+        "59": 1,
+        "68": 1,
+        "69": 1,
+        "71": 1,
+        "80": 0,
+        "81": 0,
+        "83": 0,
+        "95": 0
+      },
+      "initial": {
+        "7": 0,
+        "19": 0,
+        "31": 1,
+        "43": 1,
+        "55": 1,
+        "67": 1,
+        "79": 0,
+        "91": 1,
+        "94": 0
+      },
+      "selected": [
+        {
+          "assignments": 1,
+          "field": [
+            "value",
+            "tests",
+            "serial"
+          ],
+          "tables": [
+            60,
+            188
+          ],
+          "threshold": 4
+        }
+      ]
+    },
+    "mcp": {
+      "adaptive": {
+        "abstained": 0,
+        "incorrect": [],
+        "predictions": {
+          "33": 0,
+          "35": 0,
+          "44": 1,
+          "45": 1,
+          "47": 1,
+          "56": 0,
+          "57": 0,
+          "59": 0,
+          "68": 0,
+          "69": 0,
+          "71": 0,
+          "80": 0,
+          "81": 0,
+          "83": 0,
+          "95": 1
+        },
+        "probes": [
+          {
+            "compatibleAssignments": [
+              192,
+              192
+            ],
+            "point": 10,
+            "receipt": {
+              "attempt": "70ab45b49c57cb886608c44fac27b6e903f2391bdcefc640b4e7fd4b90f290ed",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "f5b6dc1bf3a70b13a20e6b8af778def9e717b6046385f00f87a6ef6254bb4087",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              96,
+              96
+            ],
+            "point": 22,
+            "receipt": {
+              "attempt": "6262ec6268c0724f6558730290bd0c6dc760072e4489a0270a2232e277e353f0",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "03cc70be7ffb01b6d3355a375875bd9808e230ead50182008dd0cbff5c8c3b34",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              48,
+              48
+            ],
+            "point": 34,
+            "receipt": {
+              "attempt": "9239a6201e3e8d5a2eec46405cc1d1f2ab8e981facf44048742c6c0c7f6b8249",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "41f7b947722d96626ebb0706aa27e6d3796941f61a56348832ce89badd35f28d",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              24,
+              24
+            ],
+            "point": 46,
+            "receipt": {
+              "attempt": "6bbd92ac0f825c8cd7a2bba97b880a321476f63e79d103434bb02228fdc903ac",
+              "outcome": 1,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "f214fb5bcd038296c62fd2248d6e99da0272a5ae212ffdf1597d06adddde7851",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              12,
+              12
+            ],
+            "point": 58,
+            "receipt": {
+              "attempt": "f8f200d6ad66fb84c9ea9ced1269a178f5ebd41df2a9ea0be35b2f6588b972e1",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "6f1002f4d27f10fef0943784fbe6b6f04c317a573d815783449d6ec64beb6908",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              6,
+              6
+            ],
+            "point": 70,
+            "receipt": {
+              "attempt": "090102c24a8d434ef9476b3fac6cd5e786236bcb77b33fa78f4051765035c21b",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "c84728f7557a471dc9c7971893fbb2cfb26ab750a48f625f122695639190af35",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              3,
+              3
+            ],
+            "point": 82,
+            "receipt": {
+              "attempt": "17da97d276c687596a0a3f2297f5a19c1036bc04ac389014414629f12cbe2439",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "db09a32b325a2b39720eb3b6ce98bd2f63e7b95178c8977110be3128ca2d55f0",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              2,
+              1
+            ],
+            "point": 92,
+            "receipt": {
+              "attempt": "81f528c2959c18381a9b1c77f4443c3e94b4d73e05ca35a21de2a351f8456728",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "6532c08c347912b0556e51c97a8b16a241503725e441d194bb6bb3b39af97b05",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              1,
+              1
+            ],
+            "point": 93,
+            "receipt": {
+              "attempt": "1b1bb28b2e3785b17548f180b0730a814e278dc45dc1ef63f221570986644a53",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "e75950ed305834bb626da8847d605c08b28d2dc2f4bfc367d1e06674f3595037",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          }
+        ]
+      },
+      "candidateCount": 4,
+      "fixed": {
+        "abstained": 14,
+        "incorrect": [],
+        "predictions": {
+          "33": null,
+          "35": null,
+          "44": null,
+          "45": null,
+          "47": null,
+          "56": null,
+          "57": null,
+          "59": null,
+          "68": null,
+          "69": null,
+          "71": null,
+          "80": null,
+          "81": null,
+          "83": null,
+          "95": 1
+        },
+        "probes": [
+          {
+            "compatibleAssignments": [
+              320,
+              64
+            ],
+            "point": 8,
+            "receipt": {
+              "attempt": "417662be6f622500ede518ff40ccb834348e4dd591c78a6e1fbccf3ccbed3f92",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "c8bd02f5351d51f41957bae4a466a8c83f8e0fe5f85664232447a4e8c0dc257d",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              256,
+              64
+            ],
+            "point": 9,
+            "receipt": {
+              "attempt": "51c991fd42b2e31402df46399e64f630a7b7889cf6edec675737a67909857819",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "60ce85049a40298b6eac1c4241d73e9259286f44eca737115e5925facb76f038",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              192,
+              64
+            ],
+            "point": 10,
+            "receipt": {
+              "attempt": "70ab45b49c57cb886608c44fac27b6e903f2391bdcefc640b4e7fd4b90f290ed",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "f5b6dc1bf3a70b13a20e6b8af778def9e717b6046385f00f87a6ef6254bb4087",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              192,
+              0
+            ],
+            "point": 11,
+            "receipt": {
+              "attempt": "888d26dd5680f5c58c7968b0458256fe79266adb0233f734b485b977287610b3",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "65f19204050f73fa958bbf3ab7c18bdfa5dbc2c31334baec1b477a0464ca944d",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              160,
+              32
+            ],
+            "point": 20,
+            "receipt": {
+              "attempt": "1acae810168dcc078c1637ef0fd2d4a1c813d0962f1e24fbd5573e4e331bb31b",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "7a2ee0876789611bc75b393fe68b6e6762b4214fd4508253bb10b80d421d5f99",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              128,
+              32
+            ],
+            "point": 21,
+            "receipt": {
+              "attempt": "b8548ab8b3d55361e2b05850337861f18a084a644cef2365a9f1c3a55d3907dc",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "3495db32afb6adbe10fb71ae6ea01d2646f6667555c9d8c4c20b62ef91f99981",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              96,
+              32
+            ],
+            "point": 22,
+            "receipt": {
+              "attempt": "6262ec6268c0724f6558730290bd0c6dc760072e4489a0270a2232e277e353f0",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "03cc70be7ffb01b6d3355a375875bd9808e230ead50182008dd0cbff5c8c3b34",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              96,
+              0
+            ],
+            "point": 23,
+            "receipt": {
+              "attempt": "460e42e420966cb129aa994ad6cdbc3617dcf0f061b276e21ec64a31e0dd07d5",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "389770160eec97b15075d19a763112e857af7a60b2cbe198078b2daed07d0614",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          },
+          {
+            "compatibleAssignments": [
+              80,
+              16
+            ],
+            "point": 32,
+            "receipt": {
+              "attempt": "40db90a3a53173c37a39063f59c744667cd96941cac439a4ee8f81012c2499ac",
+              "outcome": 0,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "a34b40d6d8cabe4102f8119ad8e95dabedc69c4a4cbedcec157f459a0da28a6b",
+              "scope": "queue-check",
+              "status": "completed"
+            }
+          }
+        ]
+      },
+      "heldActual": {
+        "33": 0,
+        "35": 0,
+        "44": 1,
+        "45": 1,
+        "47": 1,
+        "56": 0,
+        "57": 0,
+        "59": 0,
+        "68": 0,
+        "69": 0,
+        "71": 0,
+        "80": 0,
+        "81": 0,
+        "83": 0,
+        "95": 1
+      },
+      "initial": {
+        "7": 0,
+        "19": 0,
+        "31": 0,
+        "43": 1,
+        "55": 0,
+        "67": 0,
+        "79": 0,
+        "91": 0,
+        "94": 1
+      },
+      "selected": [
+        {
+          "assignments": 1,
+          "field": [
+            "value",
+            "batch",
+            "sequence"
+          ],
+          "tables": [
+            136,
+            8
+          ],
+          "threshold": 4
+        }
+      ]
+    }
+  }
+}
