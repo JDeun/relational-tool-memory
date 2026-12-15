@@ -248,11 +248,77 @@ def run(release):
             "forecastCommitment": sealed_forecasts, "summary": report(rows, candidate="full", controls=("ordinary", "single")), "rows": rows}
 
 
+def audit(artifact):
+    assert artifact["run"] == 507
+    rows = artifact["rows"]
+    after_holdout = {"labels", "connection", "transport", "parser", "semantics"}
+    after_third = {"afterThird", "forecasts", "changedOnCorrection", "distinctThirdCalls"}
+    after_second = after_third | {"afterSecond", "afterSecondPlan"}
+    unsealed = {"initialCommitment": after_second | {"afterFirst"}, "secondPlanCommitment": after_second,
+                "thirdPlanCommitment": after_third, "forecastCommitment": set()}
+    for key, later in unsealed.items():
+        assert seal([{field: value for field, value in row.items() if field not in after_holdout | later} for row in rows]) == artifact[key]
+    counts = Counter()
+    for row in rows:
+        world, target = row["world"], row["target"]
+        scope = row["afterFirst"]
+        expected = payload(world, target, 0, 0, f"trace-role-first-{world}")
+        rejected, store = checked(scope["receipt"], expected)
+        assert rejected == 0 and scope["attached"] == int(store == row["sourceStore"])
+        second = scope["following"]
+        choices = row["approvedNative"]
+        assert second in choices and not set(choices).intersection(row["queries"])
+        kinds = [record["descriptor"][:4].index(1) for record in row["initialRecords"]]
+        kinds.extend([target, second // 4, *(point // 4 for point in row["queries"])])
+        called = {}
+        for name in ("ordinary", "single", "full"):
+            mode, requested = row["afterSecondPlan"][name]
+            observed, receipt = row["afterThird"][name]
+            action = (mode, requested)
+            kind = requested // 4 if mode == "native" else target
+            if mode == "native":
+                assert requested in choices and requested != second and observed in (0, 1) and not receipt
+            else:
+                assert scope["attached"] and mode == "role"
+                key = called.get(action, name)
+                diagnostic = {**payload(world, target, 3, 0, f"trace-role-read-{key}-{world}"), "read_roles": requested}
+                rejected, origin = checked(receipt, diagnostic)
+                axis_order = [0, 1, 2] if requested == "all" else [requested]
+                assert rejected == 0 and origin == store and [axis for axis, _ in receipt["executed_roles"]] == axis_order
+                assert observed == [source for _, source in receipt["executed_roles"]]
+            if action not in called:
+                kinds.append(kind)
+            if name == "full":
+                kinds.append(kind)
+            called.setdefault(action, name)
+        if scope["attached"]:
+            single_axis = row["afterSecondPlan"]["single"][1]
+            assert row["afterThird"]["single"][0] == [row["afterThird"]["full"][0][single_axis]]
+        else:
+            assert len(called) == 1
+        assert len(called) == row["distinctThirdCalls"]
+        counts.update(TRANSPORTS[(world + kind) % 2] for kind in kinds)
+    assert counts == artifact["physicalTransportCalls"] and sum(len(row["labels"]) for row in rows) == artifact["heldRequests"]
+    other_profiles = []
+    for row in rows:
+        indices = [index for index, point in enumerate(row["queries"]) if point % 4 != 3]
+        assert indices
+        other_profiles.append({**row, "labels": [row["labels"][i] for i in indices], "forecasts": {
+            name: [forecast[i] for i in indices] for name, forecast in row["forecasts"].items()}})
+    return {"verifiedWorlds": len(rows), "verifiedHeldRequests": artifact["heldRequests"], "physicalTransportCalls": counts,
+            "otherProfiles": {"heldRequests": sum(len(row["labels"]) for row in other_profiles),
+                              **report(other_profiles, candidate="full", controls=("ordinary", "single"))}}
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--stdio"]:
         stdio(partial(resolve, Path(sys.argv[2])), name="Executed role lineage diagnostic", structured=True, payload_model=RolePayload)
     else:
         parser = argparse.ArgumentParser()
-        parser.add_argument("--release-commit", required=True)
+        parser.add_argument("--release-commit")
+        parser.add_argument("--audit", type=Path)
         args = parser.parse_args()
-        print(json.dumps(run(args.release_commit), separators=(",", ":"), sort_keys=True))
+        if bool(args.audit) == bool(args.release_commit):
+            parser.error("Choose a release commit to run the trial or a result file to audit.")
+        result = audit(json.loads(args.audit.read_text())) if args.audit else run(args.release_commit)
+        print(json.dumps(result, separators=(",", ":"), sort_keys=True))
