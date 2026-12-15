@@ -138,6 +138,8 @@ GB10에서 OpenAPI·SQLite와 MCP·JSON Schema의 네 제약을 검증했습니�
 
 실행기는 `collect_versioned_measurement(ticket, read=provider_read)`로 각 지점의 값을 모을 수 있습니다. `provider_read(instrument, point)`는 해당 지점과 버전 및 값을 원자적으로 읽어 반환합니다. 다른 버전을 만났을 때 수집기는 `policy_changed`와 새 버전을 반환하고 부분 수집을 폐기합니다. 실행기는 새 버전을 알린 뒤 새 증거와 계획으로 계측합니다. 수집기는 실행기가 신뢰하는 공급자의 응답을 검증합니다. [계측 중 정책 변경 검증](../research-history/versioned-instrument-samples-autoresearch.md)
 
+공급자가 정상 미리보기의 완료 영수증과 실제 실행한 단계 목록을 함께 보관하는 경우, 실행기는 `recover_executed_stage(attempt, policy_version, point, instrument, lookup=…, query=…, evidence_scope=…)`로 버전형 읽기를 만들 수 있습니다. `query`는 해당 계측 지점에서 실행기로 승인한 진단 요청입니다. 함수는 신뢰할 수 있는 공급자의 완료 영수증이 그 요청·범위·시도·버전과 일치하고 실행 결과가 성공일 때만 단계의 유무를 반환합니다. 공급자가 버전 전환을 감지해 실행 전에 중단하면 수집 콜백은 `point`, `policy_version`, `status: "policy_changed"`를 반환할 수 있습니다. 수집기는 새 버전으로 다시 계획해야 함을 반환하고 부분 계측을 폐기합니다. [실행 단계의 제품 경로 검증](../research-history/partial-source-transfer-autoresearch.md#r496-실행-단계의-확인변환을-공용-실행기로-편입)
+
 새 정책 스코프에서 공급자 완료 결과를 증거에 함께 보관하려면 `require_execution_receipts: true`를 선언합니다. 각 승인 지점의 원본 `payload`와 `context` 조합이 서로 달라야 합니다. 공급자는 완료한 요청에서 계산한 `request_identity(payload, context)`를 `request_sha256`으로, 승인된 서비스 스코프를 `scope`로 영수증에 반환합니다. 실행기는 `execute_versioned(..., evidence_scope=scope)` 또는 같은 원본 요청과 스코프를 넘긴 `recover_versioned`로 응답을 확인합니다.
 
 `observe`, `probe`, `temporal_result`에는 공급자가 반환한 완료 영수증을 `receipt`에 담고 그 `attempt`를 이벤트 ID로 제출합니다. 영수증에는 `attempt`, `policy_version`, `status`, `outcome`, `scope`, `request_sha256`가 들어갑니다. 원장은 요청, 스코프, 현재 정책과 결과가 일치할 때 기록합니다. 이후의 `correct`와 `retract`는 기존과 같이 실행 권한으로 기록하고 감사할 수 있습니다. 이 계약은 운영자가 등록한 공급자와 실행기를 신뢰합니다. [실행 증거 연결 검증](../research-history/execution-evidence-binding-autoresearch.md)

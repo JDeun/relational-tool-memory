@@ -27,6 +27,7 @@ from rtm_service.ledger import Ledger
 from rtm_service.versioned_execution import (
     ToolProtocolError,
     collect_versioned_measurement,
+    recover_executed_stage,
     recover_versioned,
 )
 
@@ -53,6 +54,7 @@ class ExecutedStageTrial(BoundTrial):
         self.execute_stage = transport[4]
         self.stage_calls = 0
         self.bindings_checked = 0
+        self.version_conflicts = 0
         super().__init__(reader, writer, (transport[0], self.stage_snapshot, transport[2], transport[3]), case)
 
     def stage_snapshot(self, query):
@@ -60,35 +62,36 @@ class ExecutedStageTrial(BoundTrial):
         index = self.payloads.index(query["payload"])
         return {"policy_version": version, "measurements": {key: values[index] for key, values in self.measured.items()}}
 
-    def read_stage(self, instrument, index):
+    def read_stage(self, instrument, index, *, required_version=None):
         probe = self.query(index)
         probe.pop("measurements")
         probe = deepcopy(probe)
         body = probe["payload"]["batch"] if self.nesting else probe["payload"]
         body["bad"] = 0
-        version = self.provider_snapshot(probe)["policy_version"]
+        version = required_version if required_version is not None else self.provider_snapshot(probe)["policy_version"]
         self.stage_calls += 1
         attempt = attempt_id(self.name, "executed-stage", self.stage_calls, version, index)
         executed = self.execute_stage(probe, version, attempt)
         if executed.get("status") == "policy_changed":
-            return {"point": index, "policy_version": executed["policy_version"], "value": 0}
+            conflict = recover_versioned(attempt, version, lookup=lambda _: executed, query=probe, evidence_scope=self.name)
+            assert conflict["status"] == "policy_changed" and self.lookup(attempt) is None
+            self.version_conflicts += 1
+            return {"point": index, "policy_version": conflict["policy_version"], "status": "policy_changed"}
         stored = self.lookup(attempt)
-        assert executed == stored and set(stored) == {"receipt", "executed_steps"}
-        receipt = recover_versioned(attempt, version, lookup=lambda _: stored["receipt"], query=probe, evidence_scope=self.name)
-        assert receipt["status"] == "completed" and receipt["outcome"] == 0
-        stages = stored["executed_steps"]
-        assert len(stages) == len(set(stages)) and set(stages) <= set(self.channels)
+        assert executed == stored
+        confirmed = recover_executed_stage(attempt, version, index, instrument, lookup=lambda _: stored,
+                                          query=probe, evidence_scope=self.name)
         if self.stage_calls == 1:
             altered = deepcopy(probe)
             changed = altered["payload"]["batch"] if self.nesting else altered["payload"]
             changed["bad"] = 1
             for query, scope in ((altered, self.name), (probe, "other-scope")):
                 try:
-                    recover_versioned(attempt, version, lookup=lambda _: stored["receipt"], query=query, evidence_scope=scope)
+                    recover_executed_stage(attempt, version, index, instrument, lookup=lambda _: stored, query=query, evidence_scope=scope)
                 except ToolProtocolError:
                     self.bindings_checked += 1
             assert self.bindings_checked == 2
-        return {"point": index, "policy_version": version, "value": int(instrument in stages)}
+        return confirmed
 
     def acquire(self, *, verify_stale=False):
         while plan := self.ticket("instrument-plan"):
@@ -161,14 +164,16 @@ def interrupt_measurement(arm, path, ledger):
     def race(instrument, index):
         if index == 1:
             flip_stage(path)
-        result = arm.read_stage(instrument, index)
+        result = arm.read_stage(instrument, index, required_version=arm.policy)
         collected.append(result)
         return result
 
     ticket = {"revision": arm.revision, "policy_version": arm.policy, "plan": plan}
     result = collect_versioned_measurement(ticket, read=race)
     assert result["status"] == "policy_changed" and "readings" not in result and len(collected) == 2
-    mixed = [*collected, *(arm.read_stage(plan["instrument"], i) for i in range(2, plan["point_count"]))]
+    assert collected[-1] == {"point": 1, "policy_version": result["policy_version"], "status": "policy_changed"}
+    assert arm.version_conflicts == 1
+    mixed = [collected[0], *(arm.read_stage(plan["instrument"], i) for i in range(1, plan["point_count"]))]
     body = event(arm.schema, "mixed-executed-stage-readings", arm.revision, "measure", instrument=plan["instrument"],
                  plan_sha256=plan["plan_sha256"], readings=mixed, policy_version=arm.policy)
     status, response = arm.request("POST", "events", body)
@@ -179,7 +184,7 @@ def interrupt_measurement(arm, path, ledger):
     assert status == 409
     return {"previousVersion": previous, "interruptedVersion": ticket["policy_version"], "readingsBeforeDiscard": len(collected),
             "currentVersion": arm.policy, "partialReadingsExcluded": True, "mixedReadingRejected": True,
-            "priorExecutionRejected": True, "oldPlanRejected": True}
+            "priorExecutionRejected": True, "oldPlanRejected": True, "valuelessPreExecutionConflict": True}
 
 
 def run(checkpoint, weights, commit):
@@ -217,7 +222,7 @@ def run(checkpoint, weights, commit):
                 assert {index: arm.predict(index) for index in retained[name]} == retained[name]
         audited = json.loads(subprocess.check_output([sys.executable, "-m", "rtm_service", "audit-schema", "--db", database, *common], timeout=180))
         assert audited == {name: arm.revision for name, arm in arms.items()}
-        return {"run": 495, "releaseCommit": commit, "accepted": True, "initial": {name: case[0] for name, case in observations.items()},
+        return {"run": 496, "releaseCommit": commit, "accepted": True, "initial": {name: case[0] for name, case in observations.items()},
                 "afterSwitch": fresh, "race": race, "isolatedScopePreserved": True, "restartEqual": True, "audit": audited,
                 "stageCalls": {name: arm.stage_calls for name, arm in arms.items()},
                 "invalidBindingsRejected": {name: arm.bindings_checked for name, arm in arms.items()}}
