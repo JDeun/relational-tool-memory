@@ -12,9 +12,10 @@ WIDTH = 32
 
 
 class MultiFieldMemory(nn.Module):
-    def __init__(self, paired):
+    def __init__(self, paired, *, field_addressed=False):
         super().__init__()
         self.paired = paired
+        self.field_addressed = field_addressed
         self.experience = nn.Sequential(nn.Linear(2, WIDTH), nn.GELU(), nn.Linear(WIDTH, WIDTH))
         self.write = nn.Sequential(nn.Linear(4, 2 * WIDTH), nn.GELU(), nn.Linear(2 * WIDTH, WIDTH))
         self.read = nn.Sequential(nn.Linear(2 * WIDTH, 2 * WIDTH), nn.GELU(), nn.Linear(2 * WIDTH, 1))
@@ -42,7 +43,15 @@ class MultiFieldMemory(nn.Module):
         else:
             tokens = torch.stack((distance, distance, labels, labels), dim=-1)
             mass = weights
-        slots = (self.write(tokens) * mass.unsqueeze(-1)).sum(-2) / (mass.sum(-1, keepdim=True) + .05)
+        written = self.write(tokens) * mass.unsqueeze(-1)
+        if self.field_addressed:
+            field = (observations[:, left] != observations[:, right]).to(written)
+            field_mass = torch.einsum("bqp,bpd->bqd", mass, field)
+            field_slots = torch.einsum("bqpw,bpd->bqdw", written, field) / (field_mass[..., None] + .05)
+            present = (field_mass > 0).sum(-1, keepdim=True).clamp_min(1)
+            slots = field_slots.tanh().sum(-2) / present
+        else:
+            slots = written.sum(-2) / (mass.sum(-1, keepdim=True) + .05)
         return self.read(torch.cat((experience, slots), dim=-1)).squeeze(-1)
 
 
@@ -102,10 +111,10 @@ def point_table():
     return [[(point >> index) & 1 for index in range(FIELDS)] for point in range(1 << FIELDS)]
 
 
-def load_models(directory):
+def load_models(directory, names=("relation", "individual")):
     models = {}
-    for name in ("relation", "individual"):
-        model = MultiFieldMemory(name == "relation").eval()
+    for name in names:
+        model = MultiFieldMemory(name != "individual", field_addressed=name == "field").eval()
         model.load_state_dict(load_file(directory / f"{name}.safetensors"))
         models[name] = model
     return models
