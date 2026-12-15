@@ -77,6 +77,9 @@ class EventMemory(DirectionalMemory):
         return state._replace(relations=pooled)
 
 
+ARCHITECTURES = (DirectionalMemory, EventMemory)
+
+
 class RuleControls:
     def __init__(self, training):
         self.whole = defaultdict(Counter)
@@ -132,13 +135,13 @@ def sha256_file(path):
         return file_digest(file, "sha256").hexdigest()
 
 
-def train(device, training, output, commit):
+def train(device, training, output, commit, architectures, fit_model):
     labels = torch.tensor([[policies[kind][cell] * malformed for kind, cell, malformed in SUPPORT]
                            for policies, _ in training], dtype=torch.float32, device=device)
     observed = torch.tensor([[request in support for request in SUPPORT] for _, support in training], device=device)
     arms, logs = {}, {}
-    for name, architecture in zip(TRAINED, (DirectionalMemory, EventMemory), strict=True):
-        arms[name], logs[name] = fit(device, relational=True, labels=labels, support=observed, architecture=architecture)
+    for name, architecture in zip(TRAINED, architectures, strict=True):
+        arms[name], logs[name] = fit_model(device, relational=True, labels=labels, support=observed, architecture=architecture)
         save_file(arms[name].state_dict(), output / f"{name}.safetensors")
     counts = {name: sum(p.numel() for p in model.parameters()) for name, model in arms.items()}
     assert len(set(counts.values())) == 1
@@ -149,11 +152,11 @@ def train(device, training, output, commit):
     return arms, metadata
 
 
-def restore_training(output, commit):
+def restore_training(output, commit, architectures):
     metadata = json.loads((output / "training.json").read_text())
     assert metadata["releaseCommit"] == commit
     arms = {}
-    for name, architecture in zip(TRAINED, (DirectionalMemory, EventMemory), strict=True):
+    for name, architecture in zip(TRAINED, architectures, strict=True):
         path = output / f"{name}.safetensors"
         assert sha256_file(path) == metadata["weightSha256"][name]
         arms[name] = architecture(relational=True).eval().requires_grad_(False)
@@ -161,9 +164,9 @@ def restore_training(output, commit):
     return arms, metadata
 
 
-def prepare(db, arms, rules, index, *, shifted):
+def prepare(db, arms, rules, index, *, shifted, split="physical"):
     group = "shifted" if shifted else "stable"
-    policies, support = world(f"physical-{group}", index, shifted=shifted)
+    policies, support = world(f"{split}-{group}", index, shifted=shifted)
     marked = f"{group}-{index}"
     items, observed = [], {}
     for kind, cell, malformed in sorted(support):
@@ -216,9 +219,9 @@ def decode(model, prepared, arms):
         assert offset == len(answers)
 
 
-def evaluate(model, arms, rules):
+def evaluate(model, arms, rules, split):
     with closing(policy_source()) as db:
-        prepared = [prepare(db, arms, rules, index, shifted=shifted)
+        prepared = [prepare(db, arms, rules, index, shifted=shifted, split=split)
                     for shifted, index in product((False, True), range(HELD_PER_GROUP))]
         decode(model, prepared, arms)
         scores = [row for row, _, _ in prepared]
@@ -253,15 +256,15 @@ def report_scores(rows):
             "accepted": all(gates.values())}
 
 
-def run(args):
+def run(args, *, run_id=467, architectures=ARCHITECTURES, fit_model=fit, split="physical"):
     torch.set_num_threads(4)
     device = torch.device(args.device)
     development = [world("development", index) for index in range(DEVELOPMENT)]
     if args.use_trained:
-        arms, metadata = restore_training(args.out, args.release_commit)
+        arms, metadata = restore_training(args.out, args.release_commit, architectures)
     else:
         args.out.mkdir(parents=True, exist_ok=True)
-        arms, metadata = train(device, development, args.out, args.release_commit)
+        arms, metadata = train(device, development, args.out, args.release_commit, architectures, fit_model)
     if args.train_only:
         return metadata
     if args.checkpoint is None or args.weights is None or args.previous is None:
@@ -270,13 +273,13 @@ def run(args):
     earlier.load_state_dict(load_file(args.previous), strict=True)
     arms["previous"] = earlier
     reader = PersistentRTM.load(args.checkpoint, args.weights, scope="sparse-transfer-467", warmup=False)
-    rows, digest = evaluate(reader, arms, RuleControls(development))
-    return {"run": 467, **metadata, "heldWorlds": len(rows), "heldRequests": sum(len(row["labels"]) for row in rows),
+    rows, digest = evaluate(reader, arms, RuleControls(development), split)
+    return {"run": run_id, **metadata, "heldWorlds": len(rows), "heldRequests": sum(len(row["labels"]) for row in rows),
             "actualSupportExecutions": sum(row["support"] for row in rows), "forecastCommitment": digest,
             "exactReplay": True, "rows": rows, **report_scores(rows)}
 
 
-if __name__ == "__main__":
+def arguments():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--weights", type=Path)
@@ -287,4 +290,8 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--train-only", action="store_true")
     mode.add_argument("--use-trained", action="store_true")
-    print(json.dumps(run(parser.parse_args()), indent=2, sort_keys=True))
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    print(json.dumps(run(arguments()), indent=2, sort_keys=True))
