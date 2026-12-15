@@ -1,0 +1,233 @@
+{
+  "layouts": 40,
+  "panels": {
+    "compositionShift": {
+      "fieldAddressed": {
+        "aliasedRepresentations": 338,
+        "concreteAlias": {
+          "classSize": 12,
+          "left": {
+            "observed": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "probability": 0.21739130434782608,
+            "query": 37,
+            "support": [
+              0,
+              1,
+              2,
+              3,
+              19,
+              17,
+              7
+            ]
+          },
+          "right": {
+            "observed": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "probability": 1.0,
+            "query": 36,
+            "support": [
+              0,
+              1,
+              2,
+              3,
+              10,
+              8,
+              5
+            ]
+          }
+        },
+        "enumeratedMass": 400.0,
+        "largestPairDifference": 0.782608695652174,
+        "massWithDifferentProbabilities": 0.1479737215909091,
+        "representations": 8902,
+        "unavoidableBrierGap": 9.69127933836413e-05
+      },
+      "lowerBoundRecovered": 0.0010551197522899525,
+      "pooled": {
+        "aliasedRepresentations": 894,
+        "concreteAlias": {
+          "classSize": 5,
+          "left": {
+            "observed": [
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            "probability": 0.0,
+            "query": 24,
+            "support": [
+              0,
+              1,
+              2,
+              3,
+              9,
+              11,
+              33
+            ]
+          },
+          "right": {
+            "observed": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "probability": 1.0,
+            "query": 37,
+            "support": [
+              0,
+              1,
+              2,
+              3,
+              19,
+              17,
+              7
+            ]
+          }
+        },
+        "enumeratedMass": 400.0,
+        "largestPairDifference": 1.0,
+        "massWithDifferentProbabilities": 0.34418572443181816,
+        "representations": 7962,
+        "unavoidableBrierGap": 0.0011520325456735939
+      }
+    },
+    "familiar": {
+      "fieldAddressed": {
+        "aliasedRepresentations": 338,
+        "concreteAlias": {
+          "classSize": 12,
+          "left": {
+            "observed": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "probability": 0.25,
+            "query": 37,
+            "support": [
+              0,
+              1,
+              2,
+              3,
+              19,
+              17,
+              7
+            ]
+          },
+          "right": {
+            "observed": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "probability": 1.0,
+            "query": 36,
+            "support": [
+              0,
+              1,
+              2,
+              3,
+              10,
+              8,
+              5
+            ]
+          }
+        },
+        "enumeratedMass": 400.0,
+        "largestPairDifference": 0.75,
+        "massWithDifferentProbabilities": 0.14446437026515155,
+        "representations": 8902,
+        "unavoidableBrierGap": 4.370564315733849e-05
+      },
+      "lowerBoundRecovered": 0.001275050109436887,
+      "pooled": {
+        "aliasedRepresentations": 894,
+        "concreteAlias": {
+          "classSize": 5,
+          "left": {
+            "observed": [
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            "probability": 0.0,
+            "query": 24,
+            "support": [
+              0,
+              1,
+              2,
+              3,
+              9,
+              11,
+              33
+            ]
+          },
+          "right": {
+            "observed": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "probability": 1.0,
+            "query": 37,
+            "support": [
+              0,
+              1,
+              2,
+              3,
+              19,
+              17,
+              7
+            ]
+          }
+        },
+        "enumeratedMass": 400.0,
+        "largestPairDifference": 1.0,
+        "massWithDifferentProbabilities": 0.3469280894886364,
+        "representations": 7962,
+        "unavoidableBrierGap": 0.0013187557525942257
+      }
+    }
+  },
+  "run": 572,
+  "seed": 57201
+}

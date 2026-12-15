@@ -1,0 +1,46 @@
+{
+  "nativeRecovery": [
+    {
+      "replayed": {
+        "relation": {
+          "restoredQueries": 320
+        }
+      },
+      "run": 570,
+      "source": "c2aeba4871162eb3b17c3c0de201d15db4b67d01"
+    },
+    {
+      "replayed": {
+        "field": {
+          "restoredQueries": 320
+        },
+        "relation": {
+          "restoredQueries": 320
+        }
+      },
+      "run": 571,
+      "source": "35885cb75ee5c762707feaca91c8d3e512826a30"
+    }
+  ],
+  "panels": {
+    "compositionShift": {
+      "aliasedRepresentations": 0,
+      "concreteAlias": null,
+      "enumeratedMass": 400.0,
+      "largestPairDifference": 0.0,
+      "massWithDifferentProbabilities": 0.0,
+      "representations": 10062,
+      "unavoidableBrierGap": 1.9713048603426168e-17
+    },
+    "familiar": {
+      "aliasedRepresentations": 0,
+      "concreteAlias": null,
+      "enumeratedMass": 400.0,
+      "largestPairDifference": 0.0,
+      "massWithDifferentProbabilities": 0.0,
+      "representations": 10062,
+      "unavoidableBrierGap": 2.145575112976611e-17
+    }
+  },
+  "run": 573
+}
