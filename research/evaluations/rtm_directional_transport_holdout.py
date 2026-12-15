@@ -57,19 +57,19 @@ def actual(world, kind, profile, malformed, marker):
 
 
 @contextmanager
-def http_tool():
-    schema = ToolSchema.from_openapi(OPENAPI, ENDPOINT, "post")
+def http_tool(resolve=actual, *, published=OPENAPI, endpoint=ENDPOINT):
+    schema = ToolSchema.from_openapi(published, endpoint, "post")
 
     @Request.application
     def app(request):
         if request.method == "GET" and request.path == "/openapi.json":
-            return Response(json.dumps(OPENAPI), content_type="application/json")
-        if request.method != "POST" or request.path != ENDPOINT:
+            return Response(json.dumps(published), content_type="application/json")
+        if request.method != "POST" or request.path != endpoint:
             return Response(status=404)
         body = request.get_json()
         if not schema.validator.is_valid(body):
             return Response(status=400)
-        return Response(status=422 if actual(**body) else 200)
+        return Response(status=422 if resolve(**body) else 200)
 
     with make_server("127.0.0.1", 0, app, request_handler=QuietHandler) as server:
         thread = Thread(target=server.serve_forever, daemon=True)
@@ -83,33 +83,33 @@ def http_tool():
 
         def execute(body):
             assert declared.validator.is_valid(body)
-            status, _ = call("POST", ENDPOINT, body)
+            status, _ = call("POST", endpoint, body)
             assert status in (200, 422)
             return int(status == 422)
 
         try:
             status, raw = call("GET", "/openapi.json")
             assert status == 200
-            declared = ToolSchema.from_openapi(json.loads(raw), ENDPOINT, "post")
+            declared = ToolSchema.from_openapi(json.loads(raw), endpoint, "post")
             yield execute
         finally:
             server.shutdown()
             thread.join()
 
 
-def stdio():
-    server = MCPServer("Read-only parser preview")
+def stdio(resolve=actual, *, name="Read-only parser preview"):
+    server = MCPServer(name)
 
     @server.tool()
     def preview(payload: Payload) -> dict[str, int]:
-        return {"rejected": actual(**payload.model_dump())}
+        return {"rejected": resolve(**payload.model_dump())}
 
     server.run(transport="stdio")
 
 
 @contextmanager
-def mcp_tool():
-    params = StdioServerParameters(command=sys.executable, args=[__file__, "--stdio"],
+def mcp_tool(script=__file__):
+    params = StdioServerParameters(command=sys.executable, args=[script, "--stdio"],
                                    env={"PYTHONPATH": os.environ["PYTHONPATH"], "PYTHONDONTWRITEBYTECODE": "1"})
     with TemporaryFile(mode="w+") as log, start_blocking_portal() as portal:
         client = Client(stdio_client(params, errlog=log))
