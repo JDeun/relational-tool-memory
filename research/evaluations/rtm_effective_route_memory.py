@@ -107,7 +107,7 @@ def resolve_route(policy, profile, *, published=False, preview=None):
         return row[0]
 
 
-def provider(role, *, case_world=world, namespace=NAMESPACE, **request):
+def provider(role, *, case_world=world, namespace=NAMESPACE, stable_input=False, **request):
     policy = case_world(request["episode"])
     point, phase = request["profile"], request["phase"]
     previous, steps = 0, []
@@ -121,7 +121,8 @@ def provider(role, *, case_world=world, namespace=NAMESPACE, **request):
         steps.append([dispatch, previous, resolved])
         if phase in ("initial", "inspection", "outcome", "preview"):
             strict = bool(policy.parsers[resolved] & (1 << point))
-            outcome = experience.execute_parser(policy.tool, strict, True, request["episode"] * 256 + request["sequence"])
+            identifier = request["episode"] * 256 + (point if stable_input else request["sequence"])
+            outcome = experience.execute_parser(policy.tool, strict, True, identifier)
             steps.append(["parser", resolved, outcome])
     digest, plan, version, scope = signed.context(role, request, namespace)
     packet = {"point": point, "executed_steps": [step[0] for step in steps], "executed_transitions": steps,

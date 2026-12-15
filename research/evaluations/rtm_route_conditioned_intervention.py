@@ -42,7 +42,7 @@ def provider(role, **request):
     preview = request["phase"] == "preview"
     if preview != (request["path"] in (0, 1)) or (preview and request["profile"] == world(request["episode"]).query):
         raise ToolProtocolError("The preview must be an approved non-target profile on a declared diagnostic route.")
-    return routes.provider(role, case_world=world, namespace=NAMESPACE, **request)
+    return routes.provider(role, case_world=world, namespace=NAMESPACE, stable_input=True, **request)
 
 
 def capture(calls, episode, phase, point, sequence, *, path=-1):
