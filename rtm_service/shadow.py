@@ -19,7 +19,7 @@ from threading import Condition, Lock, Thread
 from .decimal_json import canonical_decimal_json
 from .ledger import ServiceError, canonical, safe_journal_mode, sqlite_connection, sqlite_transaction
 from .memory import identifier, require, shape
-from .versioned_execution import valid_version
+from .versioned_execution import request_identity, valid_execution_receipt, valid_version
 
 
 APP_ID = 0x52545331
@@ -30,10 +30,12 @@ FALLBACK_COMPARISON = "structural-with-hypothesis-on-abstention/1"
 VERSIONED_COMPARISON = "policy-version-fallback/1"
 DISPATCH_COMPARISON = "policy-version-dispatch/1"
 EXTERNAL_DISPATCH_COMPARISON = "policy-version-external-reference-dispatch/1"
-DISPATCH_COMPARISONS = (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON)
+RECEIPT_DISPATCH_COMPARISON = "policy-version-external-reference-receipt-dispatch/1"
+EXTERNAL_COMPARISONS = (EXTERNAL_DISPATCH_COMPARISON, RECEIPT_DISPATCH_COMPARISON)
+DISPATCH_COMPARISONS = (DISPATCH_COMPARISON, *EXTERNAL_COMPARISONS)
 VERSIONED_COMPARISONS = (VERSIONED_COMPARISON, *DISPATCH_COMPARISONS)
 FALLBACK_COMPARISONS = (FALLBACK_COMPARISON, VERSIONED_COMPARISON, DISPATCH_COMPARISON)
-COMPARISONS = (HYPOTHESIS_COMPARISON, *FALLBACK_COMPARISONS, EXTERNAL_DISPATCH_COMPARISON)
+COMPARISONS = (HYPOTHESIS_COMPARISON, *FALLBACK_COMPARISONS, *EXTERNAL_COMPARISONS)
 SHA256 = re.compile(r"[0-9a-f]{64}")
 SHA1 = re.compile(r"[0-9a-f]{40}")
 SOURCES = ("fixture", "public-replay", "customer-shadow")
@@ -130,9 +132,11 @@ class ShadowCapture:
         self.comparison = metadata.get("comparison")
         require("comparison" not in metadata or self.comparison in COMPARISONS, "Unknown shadow comparison.")
         self.versioned = self.comparison in VERSIONED_COMPARISONS
-        self.external_reference = self.comparison == EXTERNAL_DISPATCH_COMPARISON
+        self.external_reference = self.comparison in EXTERNAL_COMPARISONS
         self.dispatch_required = self.comparison in DISPATCH_COMPARISONS
-        storage_version = 4 if self.dispatch_required else 3 if self.versioned else 2 if self.comparison else 1
+        self.receipt_required = self.comparison == RECEIPT_DISPATCH_COMPARISON
+        storage_version = 5 if self.receipt_required else 4 if self.dispatch_required else (
+            3 if self.versioned else 2 if self.comparison else 1)
         require(hex_value(metadata["capture"]) and hex_value(metadata["reference_sha256"])
                 and hex_value(metadata["release_commit"], SHA1), "Invalid capture, reference, or release digest.")
         require(metadata["source_kind"] in SOURCES, "Invalid shadow traffic source.")
@@ -174,6 +178,9 @@ class ShadowCapture:
                     db.execute("ALTER TABLE attempts ADD COLUMN execution_at TEXT")
                 if self.dispatch_required:
                     db.execute("ALTER TABLE attempts ADD COLUMN dispatch_at TEXT")
+                if self.receipt_required:
+                    db.execute("ALTER TABLE attempts ADD COLUMN expected_request TEXT")
+                    db.execute("ALTER TABLE attempts ADD COLUMN receipt_verified INTEGER NOT NULL DEFAULT 0")
                 db.execute("INSERT INTO binding VALUES (?, ?)", (canonical(self.metadata), binding))
                 db.execute(f"PRAGMA application_id={APP_ID}")
                 db.execute(f"PRAGMA user_version={storage_version}")
@@ -267,8 +274,16 @@ class ShadowCapture:
             else:
                 require(type(ppm) is int and 0 <= ppm <= 1_000_000, "Expected a comparator probability in parts per million.")
         purpose = "forecast-exact-decimal/1" if exact_decimals else "forecast"
+        expected_request = None
+        if self.receipt_required:
+            forecast = request["forecast"]
+            require(isinstance(forecast, dict) and "payload" in forecast and isinstance(forecast.get("context"), dict),
+                    "Receipt-bound forecasting requires a payload and context.")
         try:
             fingerprint = self.digest(purpose, scope, request, exact_decimals=exact_decimals)
+            if self.receipt_required:
+                raw_identity = request_identity(forecast["payload"], forecast["context"])
+                expected_request = self.digest("tool-request/1", event, raw_identity)
         except (ValueError, RecursionError) as exc:
             raise ServiceError(422, "invalid_input", "Forecast input cannot be encoded for shadow replay.") from exc
 
@@ -285,7 +300,10 @@ class ShadowCapture:
             db.execute("""INSERT INTO attempts(event, scope, fingerprint, started_at, deadline, reference_ppm)
                           VALUES (?, ?, ?, ?, ?, ?)""",
                        (event, self.digest("scope", scope), fingerprint, stamp(current), stamp(current + self.timeout), ppm))
-            if self.versioned:
+            if self.receipt_required:
+                db.execute("UPDATE attempts SET expected_policy=?, expected_request=? WHERE event=?",
+                           (self.digest("tool-policy/1", event, version), expected_request, event))
+            elif self.versioned:
                 db.execute("UPDATE attempts SET expected_policy=? WHERE event=?",
                            (self.digest("tool-policy/1", event, version), event))
             return event, None
@@ -401,10 +419,13 @@ class ShadowCapture:
         status = body.get("status")
         require(status in ("completed", "policy_changed", "unverified"), "Unknown execution status.")
         fields = ("event", "outcome_at", "status")
+        verify_receipt = self.receipt_required and status == "completed"
         if status != "unverified":
             fields = (*fields, "policy_version")
         if status == "completed":
             fields = (*fields, "outcome")
+        if verify_receipt:
+            fields = (*fields, "receipt")
         shape(body, fields)
         event = self.event_key(scope, body["event"])
         seen = time_from(body["outcome_at"])
@@ -412,11 +433,20 @@ class ShadowCapture:
         require(status != "completed" or type(label) is int and label in (0, 1), "Expected an observed binary outcome.")
         require(status == "unverified" or valid_version(version), "Expected an opaque tool policy version.")
         reported = self.digest("tool-policy/1", event, version) if version is not None else None
+        if verify_receipt:
+            evidence = body["receipt"]
+            require(valid_execution_receipt(evidence), "Expected a complete provider execution receipt.")
+            if (evidence["scope"], evidence["attempt"], evidence["policy_version"], evidence["outcome"]) != (
+                    scope, body["event"], version, label):
+                raise ServiceError(409, "shadow_execution_receipt_conflict", "The receipt differs from the execution report.")
+            reported_request = self.digest("tool-request/1", event, evidence["request_sha256"])
 
         def write(db):
             row = self._row(db, event)
             if row is None:
                 raise ServiceError(404, "shadow_attempt_missing", "This event has no recorded forecast attempt.")
+            if verify_receipt and not hmac.compare_digest(row["expected_request"] or "", reported_request):
+                raise ServiceError(409, "shadow_execution_receipt_conflict", "The receipt differs from the forecast request.")
             current = stamp(now_utc())
             row = self._expired(db, event, row, current)
             if row["execution_at"] is not None:
@@ -435,6 +465,8 @@ class ShadowCapture:
             db.execute("""UPDATE attempts SET execution_status=?, reported_policy=?, execution_at=?, outcome=?, outcome_at=?
                           WHERE event=?""",
                        (status, reported, seen, label, seen if status == "completed" else None, event))
+            if verify_receipt:
+                db.execute("UPDATE attempts SET receipt_verified=1 WHERE event=?", (event,))
             return True
 
         return self._commit(write)
@@ -473,7 +505,7 @@ def identity(db):
 
 def require_capture(db):
     app_id, version = identity(db)
-    if app_id != APP_ID or version not in (1, 2, 3, 4):
+    if app_id != APP_ID or version not in (1, 2, 3, 4, 5):
         raise RuntimeError("Expected an RTM shadow capture database.")
     return version
 
@@ -488,14 +520,17 @@ def export(path, output):
         metadata = json.loads(db.execute("SELECT metadata FROM binding").fetchone()[0])
         paired = version >= 2
         versioned = version >= 3
-        dispatch = version == 4
+        dispatch = version >= 4
+        receipt_bound = version == 5
         if paired != ("comparison" in metadata) or (paired and metadata["comparison"] not in COMPARISONS):
             raise RuntimeError("Expected a consistent comparison binding.")
         if versioned != (metadata.get("comparison") in VERSIONED_COMPARISONS):
             raise RuntimeError("Expected a consistent policy-version binding.")
         if dispatch != (metadata.get("comparison") in DISPATCH_COMPARISONS):
             raise RuntimeError("Expected a consistent execution-grant binding.")
-        external = metadata.get("comparison") == EXTERNAL_DISPATCH_COMPARISON
+        if receipt_bound != (metadata.get("comparison") == RECEIPT_DISPATCH_COMPARISON):
+            raise RuntimeError("Expected a consistent execution-receipt binding.")
+        external = metadata.get("comparison") in EXTERNAL_COMPARISONS
         current = stamp(now_utc())
         counts = db.execute("""SELECT count(*), count(outcome), count(CASE WHEN status='pending' AND deadline>? THEN 1 END)
                               FROM attempts""", (current,)).fetchone()
@@ -532,6 +567,11 @@ def export(path, output):
                                                "reported_version": row["reported_policy"], "reported_at": row["execution_at"]}
                     if dispatch:
                         record["execution"]["dispatch_at"] = row["dispatch_at"]
+                    if receipt_bound:
+                        verified = row["receipt_verified"]
+                        if verified not in (0, 1) or verified != (row["execution_status"] == "completed"):
+                            raise RuntimeError("Capture contains inconsistent execution receipt evidence.")
+                        record["execution"]["receipt_verified"] = bool(verified)
                     emit(record)
                 handle.flush()
                 os.fsync(handle.fileno())

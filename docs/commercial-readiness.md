@@ -341,6 +341,8 @@ GB10에서 독립 비교 예측 168건을 등록했습니다. 두 도구의 같�
 
 동일한 비교를 격리된 GB10 ARM64 이미지와 수정 SQLite WAL로 재검증했습니다. 156건의 결과와 12건의 차단, 등록 목록과 서명, 강제 종료 뒤 두 공급자의 읽기 전용 복구를 재현했습니다. 확정 예측의 p95는 6.47ms였습니다. [ARM64 컨테이너 재검증](../research/results/rtm-autoresearch-397.json)
 
+운영 원장에서 `require_execution_receipts`를 사용하는 범위는 `policy-version-external-reference-receipt-dispatch/1`로 새 섀도 수집 파일을 설정합니다. `completed` 보고에는 등록된 공급자가 반환하거나 읽기 전용 조회로 복구한 `receipt`를 포함합니다. 보고와 영수증의 범위, 시도, 정책, 결과가 일치하고 영수증의 `request_sha256`이 예약 당시 요청 본문과 문맥에 대응할 때 결과가 확정됩니다. 공급자 영수증과 원본 요청 해시는 저장하지 않으며, 내보내기에는 실행의 `receipt_verified` 여부를 포함합니다. 서명 검증의 배포 설정과 사전 등록 목록에도 새 비교 형식을 지정합니다. 관측자 토큰은 등록된 공급자의 실행 결과를 전달하는 실행기에 부여합니다. [실행 영수증 실험](../research-history/shadow-execution-receipts-autoresearch.md)
+
 수집 파일의 저널 방식은 런타임 SQLite 버전에 따라 선택합니다. WAL 결함이 수정된 버전에선 서비스가 동시 쓰기를 하나의 영속 커밋으로 처리할 수 있습니다. 각 요청은 별도 검증을 거치며, 실행권과 결과의 성공 응답은 커밋 이후에만 반환됩니다. 수정되지 않은 SQLite는 롤백 저널을 사용하며 기존 WAL 수집 파일은 열기를 거부합니다. 낮은 버전으로 이동할 때는 서비스를 정지하고 수정 버전으로 `PRAGMA journal_mode=DELETE` 전환과 수집 검증을 마친 뒤 시작합니다. [저널 선택과 비교 실험](../research-history/patched-wal-shadow-latency-autoresearch.md) · [그룹 커밋과 결과](../research-history/grouped-shadow-commit-autoresearch.md)
 
 GB10의 15분 통제 시험은 버전 조회, 전향 등록, RTM 예측, 실행권, OpenAPI·MCP 실제 동작과 결과 수집을 포함했습니다. 실제 완료 169,632건, 실행 전 정책 충돌 16,724건에서 결과 불일치는 0건이었습니다. 세 5분 구간이 각각 p95 40ms와 p99 80ms 기준을 통과했고, 두 건의 응답 유실은 강제 종료 뒤 공급자 조회로 복구했습니다. 전체 p95는 35.27ms, p99는 38.44ms였으며, 준비·복구 대조를 포함한 186,444건의 전체 등록과 두 서명이 일치했습니다. 이 구성에는 수정 SQLite와 두 도구의 전체 동기화 WAL을 사용했습니다. 승인 고객 표본은 0건입니다. [지속 시험과 재현 절차](../research-history/versioned-execution-sustained-windows-autoresearch.md)

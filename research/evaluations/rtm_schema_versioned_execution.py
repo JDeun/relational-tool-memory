@@ -263,7 +263,7 @@ def attempt_id(*parts):
 
 
 class VersionedCaptureTrial:
-    def __init__(self, root, release_commit, scopes, *, dispatch=False, external_reference=None):
+    def __init__(self, root, release_commit, scopes, *, dispatch=False, external_reference=None, comparison=None):
         self.root, self.trials = root, 0
         self._register_lock = Lock()
         self.dispatch_required = dispatch or external_reference is not None
@@ -271,9 +271,10 @@ class VersionedCaptureTrial:
         self.recoveries = {}
         self.key = secrets.token_bytes(32)
         self.predictor, self.observer = secrets.token_hex(32), secrets.token_hex(32)
-        comparison = DISPATCH_COMPARISON if dispatch else VERSIONED_COMPARISON
-        if self.external_reference is not None:
-            comparison = EXTERNAL_DISPATCH_COMPARISON
+        if comparison is None:
+            comparison = DISPATCH_COMPARISON if dispatch else VERSIONED_COMPARISON
+            if self.external_reference is not None:
+                comparison = EXTERNAL_DISPATCH_COMPARISON
         self.metadata = {"capture": secrets.token_hex(32), "reference_sha256": external_reference or "a"*64,
                          "release_commit": release_commit, "comparison": comparison, "source_kind": "fixture"}
         for name, data in (("capture-key", self.key), ("predictor", self.predictor.encode()), ("observer", self.observer.encode())):

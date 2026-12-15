@@ -67,6 +67,8 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
             raise ValueError("A policy-version capture requires approved versioned execution scopes.")
         if not shadow.versioned and bound_scopes & shadow.scopes:
             raise ValueError("Policy-bound evidence requires a policy-version capture.")
+        if not shadow.receipt_required and any(cases[name][1].require_execution_receipts for name in shadow.scopes):
+            raise ValueError("Execution-receipt scopes require a receipt-bound capture.")
     elif shadow_tokens:
         raise ValueError("Shadow credentials require capture storage.")
 
