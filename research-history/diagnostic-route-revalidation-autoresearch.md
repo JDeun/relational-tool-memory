@@ -213,3 +213,35 @@ IPv4 네트워크 검사, 바이너리 필드 직렬화, 메일 헤더 파싱, U
 비교군은 공용 검사 뒤 고정 경로, 첫 진단 뒤 항상 공용 검사, 서명형 제품 수집기의 적응 분기다. 각 방식은 실제 진단 두 번을 쓴다. 별도 초기 관측과 채점 요청은 전 방식에 공통이다. 정상 정책에서 적응형 Brier가 두 대조보다 각각 0.01 이상 낮고, 두 95% 정책 단위 쌍체 구간의 하한이 모두 양수여야 한다. 각 장애 집단에서 고정 대조보다 오차가 0.005 넘게 커지면 채택을 보류한다. 보류 결과를 요청하기 전 전 방식의 예측을 봉인하고, 다시 서명한 진단으로 정정 뒤 확률을 복원한다.
 
 같은 적응 근거를 직접 세는 대조와 학습형 관계 쓰기, 같은 용량의 개별 경험 쓰기에 함께 제공한다. 학습기는 독립 개발 정책에서 관측된 진단 종류와 값만 읽는다. 동결 Qwen을 지난 학습형 판독도 첫 보류 호출 전에 기록한다. 실제 생성 분포의 정확 사후확률은 이 정보로 달성 가능한 기대 오차의 하한으로 사용한다. 같은 근거를 쓴 직접 계산 대비 Brier 0.01 개선과 쌍체 구간 하한 양수를 학습형 판독의 추가 효용 기준으로 유지한다. 수집 정책과 모델 판독은 별도로 판정한다.
+
+### R537 결과
+
+Mac과 GB10에서 각각 독립 정책 1,280개를 네 네이티브 검증기에서 실행했다. 세 수집 방식에 각 두 건의 진단을 배정했다. 초기 관측·보류 요청과 정정 재실행을 포함해 장치마다 OpenAPI 38,400회, MCP 38,400회를 실제 호출했다. 5,120개 환경의 서명 기록과 정정 재실행이 장치 간 일치했다. 장치 간 Qwen 판독 확률의 최대 차이는 0.00001510이었다.
+
+| 보류 정책 | 적응형 Brier | 공용 검사 뒤 고정 경로 | 첫 진단 뒤 항상 공용 |
+| --- | ---: | ---: | ---: |
+| 정상 640개 | 0.10260 | 0.12213 | 0.12598 |
+| 같은 버전의 경로 불일치 256개 | 0.13023 | 0.14048 | 0.14648 |
+| 레거시 오탐 256개 | 0.14055 | 0.14161 | 0.14355 |
+| 이전 진단 표시 128개 | 0.14648 | 0.14221 | 0.14648 |
+| 전체 1,280개 | 0.12011 | 0.13170 | 0.13564 |
+
+정상에서 적응형은 고정 대조보다 Brier를 0.01952, 항상 공용 대조보다 0.02337 낮췄다. 95% 정책 단위 쌍체 구간은 각각 [0.00667, 0.03317], [0.01035, 0.03699]였다. 이전 진단 표시 집단은 고정 대조보다 0.00428 높아 사전 점추정 허용 한도 0.005 안이었다. 개선 구간 [−0.01269, 0.00400]은 이 표본에서 장애 시 비열화를 통계적으로 확정하기에 넓다. 수집 정책은 새 검증기 통제 시험의 사전 기준을 통과했다. 별도 실제 재실행으로 5,120개 환경 모두에서 정정 뒤 내부 상태와 확률을 복원했다.
+
+같은 서명 근거에서 Mac의 내부 관계 판독은 0.11691, 개별 경험 판독은 0.11686, 직접 빈도 계산은 0.11684, 동결 Qwen을 거친 관계 판독은 0.11696이었다. Qwen 판독의 직접 대조 대비 개선 구간은 [−0.00087, 0.00061]이었다. 학습형 추가 효용은 채택 기준에 미달했다. 이 생성 분포의 기대 Brier 하한 0.119952와 개발 빈도 계산의 기대 Brier 0.120018 사이의 차이는 약 0.00006584다. 같은 관측에서 빈도 계산 대비 기대 Brier 0.01 개선은 이 시험의 정보량으로 달성할 수 없다. 다른 분포에서의 효용은 그 분포의 새 보류 시험이 필요하다. [Mac 서명 원본](../research/results/rtm-autoresearch-537-mac.json.gz) · [GB10 예측 차이와 재구성 봉인](../research/results/rtm-autoresearch-537-device-comparison.json)
+
+### R537 재현
+
+장치에서 사용한 고정 소스는 `a46eb083cf2aeee5e1a31ab73ff1e5d681c31815`이다. R531과 같은 Qwen 체크포인트와 Transformers 5.14.0을 사용했다. 비교군은 각각 11,945개 파라미터이며 GB10의 PyTorch 2.15.0+cu132에서 독립 개발 정책 8,192개로 각각 800회 갱신했다. 보류 평가에서는 두 장치에서 같은 가중치를 사용했다. 보관 실행기로 Mac의 네이티브 호출 76,800건, 서명, 예측 봉인과 정정 상태를 다시 확인했다. GB10 기록의 중복 증거는 Mac 원본에서 공유하고, 판독 확률 차이만 보관해 GB10의 전체 예측 봉인을 정확히 재구성했다. 장치 간 재채점의 부동소수점 집계에는 $10^{-12}$ 허용치를 적용했다. [가중치와 학습 기록](../research/models/r537)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_signed_route_transfer.py --train --device cuda --weights "$rtm_weights"
+python research/evaluations/rtm_signed_route_transfer.py --evaluate --weights "$rtm_weights" \
+  --checkpoint "$rtm_checkpoint" --release a46eb083cf2aeee5e1a31ab73ff1e5d681c31815 > rtm-537.json.gz
+python research/evaluations/rtm_audit_signed_route_transfer.py \
+  --archive research/results/rtm-autoresearch-537-mac.json.gz \
+  --weights research/models/r537 --checkpoint "$rtm_checkpoint"
+python research/evaluations/rtm_audit_signed_route_transfer.py --verify-comparison \
+  research/results/rtm-autoresearch-537-mac.json.gz research/results/rtm-autoresearch-537-device-comparison.json
+```
