@@ -2,61 +2,16 @@
 
 import argparse
 import json
-from dataclasses import dataclass
 from pathlib import Path
 
-from rtm_model.discovery import compare, measurements
-
-PROFILE_COUNT = 8
-
-
-@dataclass(frozen=True)
-class Candidate:
-    field: tuple[str, ...]
-    threshold: int
-    partitions: dict[int, int]
-
-    def consistent_tables(self, profiles, evidence):
-        tables = ({}, {})
-        for point, outcome in evidence.items():
-            seen = tables[self.partitions[point]]
-            cell = profiles[point]
-            if seen.setdefault(cell, outcome) != outcome:
-                return None
-        return tables
-
-
-def candidate_partitions(requests):
-    fields = set.intersection(*(set(row) for row in requests.values()))
-    for field in sorted(fields):
-        values = sorted({row[field] for row in requests.values()})
-        for threshold in values[1:]:
-            condition = compare(field, "<", threshold)
-            partitions = {point: int(condition.holds(row)) for point, row in requests.items()}
-            yield Candidate(field, threshold, partitions)
-
-
-def version_space(candidates, profiles, evidence):
-    state = []
-    for candidate in candidates:
-        if (tables := candidate.consistent_tables(profiles, evidence)) is not None:
-            count = 1 << (2 * PROFILE_COUNT - sum(map(len, tables)))
-            state.append((candidate, tables, count))
-    if not state:
-        raise ValueError("The evidence does not fit a single request threshold with two outcome tables.")
-    return state
-
-
-def outcomes(state, profile, point):
-    supports = [0, 0]
-    for candidate, tables, count in state:
-        value = tables[candidate.partitions[point]].get(profile)
-        if value is None:
-            supports[0] += count // 2
-            supports[1] += count // 2
-        else:
-            supports[value] += count
-    return tuple(supports)
+from rtm_model.discovery import measurements
+from rtm_model.request_condition import (
+    PROFILE_COUNT,
+    candidate_partitions,
+    distinguishing_point,
+    outcomes,
+    version_space,
+)
 
 
 def decide(supports):
@@ -69,16 +24,16 @@ def replay(candidates, profiles, initial, observe, *, budget=None):
     actions = []
     while budget is None or len(actions) < budget:
         state = version_space(candidates, profiles, evidence)
-        available = sorted(profiles.keys() - evidence.keys())
+        if not state:
+            raise ValueError("The evidence does not fit a single request threshold with two outcome tables.")
         if budget is None:
-            split = {point: min(outcomes(state, profiles[point], point)) for point in available}
-            if not split or not any(split.values()):
+            point = distinguishing_point(state, profiles, evidence.keys())
+            if point is None:
                 break
-            point = max(available, key=split.__getitem__)
         else:
-            if not available:
+            point = min(profiles.keys() - evidence.keys(), default=None)
+            if point is None:
                 break
-            point = available[0]
         receipt = observe(point)
         evidence[point] = receipt["outcome"]
         actions.append({"point": point, "compatibleAssignments": outcomes(state, profiles[point], point),
