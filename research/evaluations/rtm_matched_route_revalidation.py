@@ -4,13 +4,19 @@ import argparse
 import gzip
 import json
 from collections import defaultdict
+from contextlib import closing, contextmanager
 from fractions import Fraction
 from functools import lru_cache
+from http.client import HTTPConnection
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from statistics import mean
+from threading import Thread
 
 import rtm_diagnostic_route_revalidation as prior
 from pydantic import Field
 from rtm_source_reading_plan import confidence_interval
+
+from rtm_model.tool_schema import ToolSchema
 
 RUN = 529
 NOMINAL = 1024
@@ -68,6 +74,63 @@ def strategy_for(anchor):
     plans, table = prior.default_strategy(anchor)
     selected = "adaptive" if anchor["diagnosticEpoch"] == ACTIVE_EPOCH else "greedy"
     return {**plans, "versionGuard": plans[selected]}, table
+
+
+@contextmanager
+def persistent_http_tool():
+    schema = ToolSchema.from_openapi(API, prior.ROUTE, "post")
+
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def reply(self, value, status=200):
+            body = json.dumps(value).encode()
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self):
+            if self.path == "/openapi.json":
+                self.reply(API)
+            else:
+                self.reply({}, 404)
+
+        def do_POST(self):
+            if self.path != prior.ROUTE:
+                self.reply({}, 404)
+                return
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            if not schema.validator.is_valid(body):
+                self.reply({}, 400)
+                return
+            self.reply(resolve(**body))
+
+        def log_message(self, *_):
+            pass
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            with closing(HTTPConnection("127.0.0.1", server.server_port, timeout=5)) as connection:
+                connection.request("GET", "/openapi.json")
+                response = connection.getresponse()
+                assert response.status == 200
+                declared = ToolSchema.from_openapi(json.loads(response.read()), prior.ROUTE, "post")
+
+                def execute(body):
+                    assert declared.validator.is_valid(body)
+                    connection.request("POST", prior.ROUTE, json.dumps(body), {"Content-Type": "application/json"})
+                    result = connection.getresponse()
+                    assert result.status == 200
+                    return json.loads(result.read())
+
+                yield execute
+        finally:
+            server.shutdown()
+            worker.join()
 
 
 def structural(value):
@@ -197,8 +260,7 @@ def main():
         assert result == archived
         print(json.dumps({"auditedSites": result["independentSites"], "seals": result["seal"]}, sort_keys=True))
     else:
-        with (prior.http_tool(resolve, published=API, endpoint=prior.ROUTE, structured=True) as http,
-              prior.mcp_tool(__file__, structured=True) as mcp):
+        with persistent_http_tool() as http, prior.mcp_tool(__file__, structured=True) as mcp:
             result = capture({"openapi": http, "mcp": mcp}, args.release)
         print(json.dumps(result, sort_keys=True, separators=(",", ":")))
 
