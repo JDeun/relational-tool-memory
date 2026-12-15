@@ -23,6 +23,21 @@ class Belief:
     observations: dict[int, int]
 
 
+@dataclass(frozen=True)
+class ThreeRoleBelief:
+    table: int
+    capabilities: frozenset[int]
+
+    def read_joint(self, first, second, third, active):
+        """Read one conditional slice with the query outcome in the low bit."""
+        query = 2 * first + second
+        cells = (query, *(other for other in range(4) if other != query))
+        outputs = [(self.table >> (2 * cell + third)) & 1 for cell in cells]
+        outputs[0] &= active
+        joint = sum(output << index for index, output in enumerate(outputs))
+        return tuple(float(index == joint) for index in range(16)), outputs[0]
+
+
 class HypothesisSlots(nn.Module):
     def __init__(self, prior):
         super().__init__()

@@ -182,8 +182,8 @@ def joint_evidence(discovery, point_keys, inputs, measurements):
     return JointEvidence(names, profiles, groups, known, values, histories)
 
 
-def complete_grid_check(discovery, point_keys, grid, read_sources):
-    """Fill one approved cohort before accepting the fitted pair."""
+def complete_grid_check(discovery, point_keys, grid, read_sources, *, three_roles=False):
+    """Fill one approved cohort before accepting the fitted roles."""
     if grid is None:
         return None
     size = 1 << len(grid.names)
@@ -193,7 +193,8 @@ def complete_grid_check(discovery, point_keys, grid, read_sources):
         if len(cohort) != size:
             continue
         if len(history) == size:
-            if len(grid.complete_roles()) != 2 or read_sources is None:
+            count = len(grid.complete_roles())
+            if read_sources is None or (count != 2 and not (three_roles and count == 3)):
                 return None
             return _independent_check(discovery, point_keys, grid.profiles, grid.groups, grid.histories,
                                       grid.values, grid.names, read_sources)
