@@ -668,3 +668,14 @@ R643에서 기록한 실제 결과를 사용해 초기 상태와 경계 근거�
 R644의 개입 순서를 새 스코프에서 선택할 수 있게 하고 선언과 스냅샷에 결합한다. 기존 원장의 계획은 기존 선택기로 감사한다. R643과 같은 두 공급자를 새 원장에 열어 동일한 처음 관측과 미사용 입력을 평가하고, 경계를 구분하는 근거를 철회한 뒤 서비스가 새로 요청한 실제 검사 수를 비교한다.
 
 두 공급자의 초기 실제 검사 총합은 R643의 27건 이하여야 한다. 철회 후 실제 복구 검사 합계는 기존 10건에서 5건 이하가 되어야 한다. 같은 경계와 미사용 요청의 예측을 확인하고, 동일한 실행 문맥에 결합된 새 영수증으로 정정·복구하고 강제 종료 뒤 같은 확률·원장 내용을 재현한다. Mac과 GB10에서 각각 확인한다.
+
+### R645 결과
+
+Mac과 GB10에서 모두 초기 검사 수는 총 27건이었습니다. 철회 뒤 복구 검사는 OpenAPI 2건과 MCP 3건으로 기존 합계 10건에서 5건으로 줄었습니다. 각 장치에서 R643과 같은 미사용 요청 69건의 예측과 두 경계를 재현했습니다. 현재 근거의 확률·조건·계측 역할을 복원하고, 새 실제 기록을 얻은 요청의 상태를 `certified`로 확인했습니다. 강제 종료 후 두 스코프를 복원했고 감사 리비전은 OpenAPI 28과 MCP 30이었습니다. GB10에서 옵션 없이 반복한 R643도 릴리스 식별자를 제외한 기록이 일치했습니다. [두 장치의 실제 복구와 기존 순서 회귀](../research/results/rtm-autoresearch-645-context-contrast-recovery.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations" \
+python research/evaluations/rtm_schema_context_condition.py --contrast-first \
+  --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+  --release "$(git rev-parse --short HEAD)"
+```

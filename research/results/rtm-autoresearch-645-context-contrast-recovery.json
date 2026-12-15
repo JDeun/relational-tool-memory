@@ -1,0 +1,3013 @@
+{
+  "defaultGb10IdenticalExceptRelease": true,
+  "gb10": {
+    "accepted": true,
+    "auditedRevisions": {
+      "manifest-check": 28,
+      "queue-check": 30
+    },
+    "initialCalls": 27,
+    "plansByScope": {
+      "http": {
+        "correction": {
+          "forecasts": {
+            "105": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 1.448753672917253e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "106": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 1.448753672917253e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "110": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999950794258342,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "certified"
+            },
+            "121": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950794258342,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "122": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950794258342,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "123": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950794258342,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "124": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950794258342,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "126": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999950794258342,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "127": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999950794258342,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "41": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "42": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "43": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "44": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "45": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "46": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "57": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "58": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "59": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "60": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "61": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "62": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "73": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "74": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "75": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "76": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "77": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "78": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "89": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "90": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "91": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "92": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "93": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "94": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            }
+          },
+          "peerForecastsUnchanged": 36,
+          "promotedHeldPoints": [
+            110
+          ],
+          "recovery": [
+            {
+              "event": {
+                "event_id": "24281fc7ee68b094c94900abb331ad9770422b3533724dc5468e8296a478f1b2",
+                "expected_revision": 26,
+                "plan_sha256": "8bf53e6d47c11ea62844c4f4c8ae60fa2f573cff0770088ab269cc5d0ae9f874",
+                "point": 110,
+                "policy_version": "supplier-2026-12",
+                "receipt": {
+                  "attempt": "24281fc7ee68b094c94900abb331ad9770422b3533724dc5468e8296a478f1b2",
+                  "outcome": 1,
+                  "policy_version": "supplier-2026-12",
+                  "request_sha256": "bad97cc0da11a4af5667ac3e14d5eac58e5384b6312194e8d113cf2c23d85d22",
+                  "scope": "manifest-check",
+                  "status": "completed"
+                },
+                "rejected": 1,
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a",
+                "source": "24281fc7ee68b094c94900abb331ad9770422b3533724dc5468e8296a478f1b2",
+                "type": "probe"
+              },
+              "plan": {
+                "anchor": 104,
+                "discriminating": false,
+                "joint_hypothesis_probe": true,
+                "plan_sha256": "8bf53e6d47c11ea62844c4f4c8ae60fa2f573cff0770088ab269cc5d0ae9f874",
+                "point": 110,
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "event": {
+                "event_id": "f190351d2d8842ab4ceb8ba932bdd8c535aa088027547cbcb17ed5d62cf6967b",
+                "expected_revision": 27,
+                "plan_sha256": "d7843455132940b5b9bc9973faecca1a34b6bcb1ca94ee1aff96a35491476d0f",
+                "point": 109,
+                "policy_version": "supplier-2026-12",
+                "receipt": {
+                  "attempt": "f190351d2d8842ab4ceb8ba932bdd8c535aa088027547cbcb17ed5d62cf6967b",
+                  "outcome": 1,
+                  "policy_version": "supplier-2026-12",
+                  "request_sha256": "a0a03376979ee28e529b170aee49a592b937d77240ccb170bf3a85f1126348b2",
+                  "scope": "manifest-check",
+                  "status": "completed"
+                },
+                "rejected": 1,
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a",
+                "source": "f190351d2d8842ab4ceb8ba932bdd8c535aa088027547cbcb17ed5d62cf6967b",
+                "type": "probe"
+              },
+              "plan": {
+                "anchor": 104,
+                "discriminating": false,
+                "joint_hypothesis_probe": true,
+                "plan_sha256": "d7843455132940b5b9bc9973faecca1a34b6bcb1ca94ee1aff96a35491476d0f",
+                "point": 109,
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            }
+          ],
+          "target": {
+            "event_id": "cde542b567a5a6d4487b7cdcb28e0f2b03837d63a718221340c5f379cbc99d6f",
+            "expected_revision": 20,
+            "plan_sha256": "06fed72b742a05f9529af3ba71f4679d5820776b70c2f728f6f85f7b8e470170",
+            "point": 109,
+            "policy_version": "supplier-2026-12",
+            "receipt": {
+              "attempt": "cde542b567a5a6d4487b7cdcb28e0f2b03837d63a718221340c5f379cbc99d6f",
+              "outcome": 1,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "a0a03376979ee28e529b170aee49a592b937d77240ccb170bf3a85f1126348b2",
+              "scope": "manifest-check",
+              "status": "completed"
+            },
+            "rejected": 1,
+            "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a",
+            "source": "cde542b567a5a6d4487b7cdcb28e0f2b03837d63a718221340c5f379cbc99d6f",
+            "type": "probe"
+          },
+          "withheld": 33
+        },
+        "forecastDigest": "024f4e5118888bcbababe950f187da2ae2edb1cb99ffd68e8a77c90f030ef301",
+        "heldCorrect": 33,
+        "initialCalls": 13,
+        "recoveryCalls": 2,
+        "recoveryCallsBefore": 2
+      },
+      "mcp": {
+        "correction": {
+          "forecasts": {
+            "105": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 1.5732138529759364e-05,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "106": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 1.5732138529759364e-05,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "108": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.5732138529759364e-05,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "109": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.5732138529759364e-05,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "110": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.5732138529759364e-05,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "111": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.5732138529759364e-05,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "121": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 1.448753672917253e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "122": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 1.448753672917253e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "124": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.448753672917253e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "125": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.448753672917253e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "126": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.448753672917253e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "127": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.448753672917253e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "41": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "42": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "44": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "45": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "46": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "47": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "57": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "58": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "60": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "61": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "62": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "63": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.9999937135279009,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "73": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 1.5732138529759364e-05,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "74": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 1.5732138529759364e-05,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "76": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.5732138529759364e-05,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "77": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.5732138529759364e-05,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "78": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.5732138529759364e-05,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "79": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.5732138529759364e-05,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "89": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 1.448753672917253e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "90": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 1.448753672917253e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "92": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.448753672917253e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "93": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.448753672917253e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "94": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.448753672917253e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "95": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 1.448753672917253e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            }
+          },
+          "peerForecastsUnchanged": 33,
+          "recovery": [
+            {
+              "event": {
+                "event_id": "e2b06e05b75bb24af0b89d83f51d0f030e9bcf9f7c64d9564a3c82d8a5290c5b",
+                "expected_revision": 27,
+                "plan_sha256": "efe123a0eb8546164ee2777aa4a6321fdd797aa27cce78ad3b5a92dc5145b555",
+                "point": 29,
+                "policy_version": "supplier-2026-12",
+                "receipt": {
+                  "attempt": "e2b06e05b75bb24af0b89d83f51d0f030e9bcf9f7c64d9564a3c82d8a5290c5b",
+                  "outcome": 1,
+                  "policy_version": "supplier-2026-12",
+                  "request_sha256": "d5ce3629a40390f57ab9da840fb97c63503c6a59670b9431e08592b41aa67dea",
+                  "scope": "queue-check",
+                  "status": "completed"
+                },
+                "rejected": 1,
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc",
+                "source": "e2b06e05b75bb24af0b89d83f51d0f030e9bcf9f7c64d9564a3c82d8a5290c5b",
+                "type": "probe"
+              },
+              "plan": {
+                "anchor": 24,
+                "discriminating": false,
+                "joint_hypothesis_probe": true,
+                "plan_sha256": "efe123a0eb8546164ee2777aa4a6321fdd797aa27cce78ad3b5a92dc5145b555",
+                "point": 29,
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "event": {
+                "event_id": "b3e12e520a30867f90ff94e97f98feb5d90979ce242d708fc751f30631d6bde5",
+                "expected_revision": 28,
+                "plan_sha256": "aac4d5730d5847f39a760ac61c56816e1a288301f9697c433f4fcd938c11cece",
+                "point": 28,
+                "policy_version": "supplier-2026-12",
+                "receipt": {
+                  "attempt": "b3e12e520a30867f90ff94e97f98feb5d90979ce242d708fc751f30631d6bde5",
+                  "outcome": 1,
+                  "policy_version": "supplier-2026-12",
+                  "request_sha256": "d4d922f86573d695bf7a27522794edea15d3b3d7a04b8c0197027ed8ebaf95fb",
+                  "scope": "queue-check",
+                  "status": "completed"
+                },
+                "rejected": 1,
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc",
+                "source": "b3e12e520a30867f90ff94e97f98feb5d90979ce242d708fc751f30631d6bde5",
+                "type": "probe"
+              },
+              "plan": {
+                "anchor": 24,
+                "discriminating": false,
+                "joint_hypothesis_probe": true,
+                "plan_sha256": "aac4d5730d5847f39a760ac61c56816e1a288301f9697c433f4fcd938c11cece",
+                "point": 28,
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "event": {
+                "event_id": "fb12f439732442d83e5ff27a25aab08f6a2dd78570e5e8f83ec32c7ae3ae03af",
+                "expected_revision": 29,
+                "plan_sha256": "87f36bc50bc87c713018fb191af0d8acd5e853a637ab53f883427b6443335e3a",
+                "point": 27,
+                "policy_version": "supplier-2026-12",
+                "receipt": {
+                  "attempt": "fb12f439732442d83e5ff27a25aab08f6a2dd78570e5e8f83ec32c7ae3ae03af",
+                  "outcome": 1,
+                  "policy_version": "supplier-2026-12",
+                  "request_sha256": "6c6aeea3863e4b21fcc619a5f38cbcfecf558058c4e552ae8318481144a06196",
+                  "scope": "queue-check",
+                  "status": "completed"
+                },
+                "rejected": 1,
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc",
+                "source": "fb12f439732442d83e5ff27a25aab08f6a2dd78570e5e8f83ec32c7ae3ae03af",
+                "type": "probe"
+              },
+              "plan": {
+                "anchor": 24,
+                "discriminating": false,
+                "joint_hypothesis_probe": true,
+                "plan_sha256": "87f36bc50bc87c713018fb191af0d8acd5e853a637ab53f883427b6443335e3a",
+                "point": 27,
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            }
+          ],
+          "target": {
+            "event_id": "f653bbd6dfb4b5127a854db9ce66b66c5b0db58b0683bbbd3803f95c2e170717",
+            "expected_revision": 14,
+            "plan_sha256": "c05cf10c162055aed4edfd02c6e8de6e2fcef6737d8d1928e2f2e2bbc3a3b2c3",
+            "point": 27,
+            "policy_version": "supplier-2026-12",
+            "receipt": {
+              "attempt": "f653bbd6dfb4b5127a854db9ce66b66c5b0db58b0683bbbd3803f95c2e170717",
+              "outcome": 1,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "6c6aeea3863e4b21fcc619a5f38cbcfecf558058c4e552ae8318481144a06196",
+              "scope": "queue-check",
+              "status": "completed"
+            },
+            "rejected": 1,
+            "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc",
+            "source": "f653bbd6dfb4b5127a854db9ce66b66c5b0db58b0683bbbd3803f95c2e170717",
+            "type": "probe"
+          },
+          "withheld": 36
+        },
+        "forecastDigest": "28ee37ecc99d143a54d488bab6f01b284865cd2223239da831ea490e3cfba243",
+        "heldCorrect": 36,
+        "initialCalls": 14,
+        "recoveryCalls": 3,
+        "recoveryCallsBefore": 8
+      }
+    },
+    "recoveryCalls": 5
+  },
+  "initialAndHeldPredictionsIdenticalToBaseline": true,
+  "mac": {
+    "accepted": true,
+    "auditedRevisions": {
+      "manifest-check": 28,
+      "queue-check": 30
+    },
+    "initialCalls": 27,
+    "plansByScope": {
+      "http": {
+        "correction": {
+          "forecasts": {
+            "105": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "106": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "110": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 1.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "certified"
+            },
+            "121": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 1.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "122": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 1.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "123": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 1.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "124": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 1.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "126": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 1.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "127": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 1.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "41": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "42": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "43": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "44": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "45": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "46": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "57": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "58": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "59": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "60": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "61": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "62": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "73": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "74": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "75": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "76": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "77": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "78": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "89": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "90": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "91": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "92": {
+              "instruments": [
+                "clearance",
+                "inspection-band",
+                "queue-window"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "93": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            },
+            "94": {
+              "instruments": [
+                "clearance",
+                "inspection-band"
+              ],
+              "probability": 0.9999950361497515,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "facility",
+                  "queueDepth"
+                ],
+                "threshold": 5
+              },
+              "revision": 28,
+              "status": "tentative"
+            }
+          },
+          "peerForecastsUnchanged": 36,
+          "promotedHeldPoints": [
+            110
+          ],
+          "recovery": [
+            {
+              "event": {
+                "event_id": "24281fc7ee68b094c94900abb331ad9770422b3533724dc5468e8296a478f1b2",
+                "expected_revision": 26,
+                "plan_sha256": "8bf53e6d47c11ea62844c4f4c8ae60fa2f573cff0770088ab269cc5d0ae9f874",
+                "point": 110,
+                "policy_version": "supplier-2026-12",
+                "receipt": {
+                  "attempt": "24281fc7ee68b094c94900abb331ad9770422b3533724dc5468e8296a478f1b2",
+                  "outcome": 1,
+                  "policy_version": "supplier-2026-12",
+                  "request_sha256": "bad97cc0da11a4af5667ac3e14d5eac58e5384b6312194e8d113cf2c23d85d22",
+                  "scope": "manifest-check",
+                  "status": "completed"
+                },
+                "rejected": 1,
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a",
+                "source": "24281fc7ee68b094c94900abb331ad9770422b3533724dc5468e8296a478f1b2",
+                "type": "probe"
+              },
+              "plan": {
+                "anchor": 104,
+                "discriminating": false,
+                "joint_hypothesis_probe": true,
+                "plan_sha256": "8bf53e6d47c11ea62844c4f4c8ae60fa2f573cff0770088ab269cc5d0ae9f874",
+                "point": 110,
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "event": {
+                "event_id": "f190351d2d8842ab4ceb8ba932bdd8c535aa088027547cbcb17ed5d62cf6967b",
+                "expected_revision": 27,
+                "plan_sha256": "d7843455132940b5b9bc9973faecca1a34b6bcb1ca94ee1aff96a35491476d0f",
+                "point": 109,
+                "policy_version": "supplier-2026-12",
+                "receipt": {
+                  "attempt": "f190351d2d8842ab4ceb8ba932bdd8c535aa088027547cbcb17ed5d62cf6967b",
+                  "outcome": 1,
+                  "policy_version": "supplier-2026-12",
+                  "request_sha256": "a0a03376979ee28e529b170aee49a592b937d77240ccb170bf3a85f1126348b2",
+                  "scope": "manifest-check",
+                  "status": "completed"
+                },
+                "rejected": 1,
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a",
+                "source": "f190351d2d8842ab4ceb8ba932bdd8c535aa088027547cbcb17ed5d62cf6967b",
+                "type": "probe"
+              },
+              "plan": {
+                "anchor": 104,
+                "discriminating": false,
+                "joint_hypothesis_probe": true,
+                "plan_sha256": "d7843455132940b5b9bc9973faecca1a34b6bcb1ca94ee1aff96a35491476d0f",
+                "point": 109,
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            }
+          ],
+          "target": {
+            "event_id": "cde542b567a5a6d4487b7cdcb28e0f2b03837d63a718221340c5f379cbc99d6f",
+            "expected_revision": 20,
+            "plan_sha256": "06fed72b742a05f9529af3ba71f4679d5820776b70c2f728f6f85f7b8e470170",
+            "point": 109,
+            "policy_version": "supplier-2026-12",
+            "receipt": {
+              "attempt": "cde542b567a5a6d4487b7cdcb28e0f2b03837d63a718221340c5f379cbc99d6f",
+              "outcome": 1,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "a0a03376979ee28e529b170aee49a592b937d77240ccb170bf3a85f1126348b2",
+              "scope": "manifest-check",
+              "status": "completed"
+            },
+            "rejected": 1,
+            "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a",
+            "source": "cde542b567a5a6d4487b7cdcb28e0f2b03837d63a718221340c5f379cbc99d6f",
+            "type": "probe"
+          },
+          "withheld": 33
+        },
+        "forecastDigest": "0b5536c8fe142e1b97af6737fc7f203740c9565a7103f733636b5595d382ce0d",
+        "heldCorrect": 33,
+        "initialCalls": 13,
+        "recoveryCalls": 2,
+        "recoveryCallsBefore": 2
+      },
+      "mcp": {
+        "correction": {
+          "forecasts": {
+            "105": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "106": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "108": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "109": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "110": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "111": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "121": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "122": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "124": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "125": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "126": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "127": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "41": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 3.24575480445965e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "42": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 3.24575480445965e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "44": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 3.24575480445965e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "45": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 3.24575480445965e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "46": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 3.24575480445965e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "47": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 3.24575480445965e-06,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "57": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 0.9999927196433523,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "58": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 0.9999927196433523,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "60": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.9999927196433523,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "61": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.9999927196433523,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "62": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.9999927196433523,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "63": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.9999927196433523,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "73": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 7.318986578450075e-07,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "74": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 7.318986578450075e-07,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "76": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "77": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "78": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "79": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "89": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "90": {
+              "instruments": [
+                "audit-route",
+                "holding-lane",
+                "review-mode"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "92": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "93": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "94": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            },
+            "95": {
+              "instruments": [
+                "audit-route",
+                "holding-lane"
+              ],
+              "probability": 0.0,
+              "request_condition": {
+                "location": "context",
+                "operator": "<",
+                "path": [
+                  "worker",
+                  "bufferUse"
+                ],
+                "threshold": 3
+              },
+              "revision": 30,
+              "status": "tentative"
+            }
+          },
+          "peerForecastsUnchanged": 33,
+          "recovery": [
+            {
+              "event": {
+                "event_id": "e2b06e05b75bb24af0b89d83f51d0f030e9bcf9f7c64d9564a3c82d8a5290c5b",
+                "expected_revision": 27,
+                "plan_sha256": "efe123a0eb8546164ee2777aa4a6321fdd797aa27cce78ad3b5a92dc5145b555",
+                "point": 29,
+                "policy_version": "supplier-2026-12",
+                "receipt": {
+                  "attempt": "e2b06e05b75bb24af0b89d83f51d0f030e9bcf9f7c64d9564a3c82d8a5290c5b",
+                  "outcome": 1,
+                  "policy_version": "supplier-2026-12",
+                  "request_sha256": "d5ce3629a40390f57ab9da840fb97c63503c6a59670b9431e08592b41aa67dea",
+                  "scope": "queue-check",
+                  "status": "completed"
+                },
+                "rejected": 1,
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc",
+                "source": "e2b06e05b75bb24af0b89d83f51d0f030e9bcf9f7c64d9564a3c82d8a5290c5b",
+                "type": "probe"
+              },
+              "plan": {
+                "anchor": 24,
+                "discriminating": false,
+                "joint_hypothesis_probe": true,
+                "plan_sha256": "efe123a0eb8546164ee2777aa4a6321fdd797aa27cce78ad3b5a92dc5145b555",
+                "point": 29,
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "event": {
+                "event_id": "b3e12e520a30867f90ff94e97f98feb5d90979ce242d708fc751f30631d6bde5",
+                "expected_revision": 28,
+                "plan_sha256": "aac4d5730d5847f39a760ac61c56816e1a288301f9697c433f4fcd938c11cece",
+                "point": 28,
+                "policy_version": "supplier-2026-12",
+                "receipt": {
+                  "attempt": "b3e12e520a30867f90ff94e97f98feb5d90979ce242d708fc751f30631d6bde5",
+                  "outcome": 1,
+                  "policy_version": "supplier-2026-12",
+                  "request_sha256": "d4d922f86573d695bf7a27522794edea15d3b3d7a04b8c0197027ed8ebaf95fb",
+                  "scope": "queue-check",
+                  "status": "completed"
+                },
+                "rejected": 1,
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc",
+                "source": "b3e12e520a30867f90ff94e97f98feb5d90979ce242d708fc751f30631d6bde5",
+                "type": "probe"
+              },
+              "plan": {
+                "anchor": 24,
+                "discriminating": false,
+                "joint_hypothesis_probe": true,
+                "plan_sha256": "aac4d5730d5847f39a760ac61c56816e1a288301f9697c433f4fcd938c11cece",
+                "point": 28,
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "event": {
+                "event_id": "fb12f439732442d83e5ff27a25aab08f6a2dd78570e5e8f83ec32c7ae3ae03af",
+                "expected_revision": 29,
+                "plan_sha256": "87f36bc50bc87c713018fb191af0d8acd5e853a637ab53f883427b6443335e3a",
+                "point": 27,
+                "policy_version": "supplier-2026-12",
+                "receipt": {
+                  "attempt": "fb12f439732442d83e5ff27a25aab08f6a2dd78570e5e8f83ec32c7ae3ae03af",
+                  "outcome": 1,
+                  "policy_version": "supplier-2026-12",
+                  "request_sha256": "6c6aeea3863e4b21fcc619a5f38cbcfecf558058c4e552ae8318481144a06196",
+                  "scope": "queue-check",
+                  "status": "completed"
+                },
+                "rejected": 1,
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc",
+                "source": "fb12f439732442d83e5ff27a25aab08f6a2dd78570e5e8f83ec32c7ae3ae03af",
+                "type": "probe"
+              },
+              "plan": {
+                "anchor": 24,
+                "discriminating": false,
+                "joint_hypothesis_probe": true,
+                "plan_sha256": "87f36bc50bc87c713018fb191af0d8acd5e853a637ab53f883427b6443335e3a",
+                "point": 27,
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            }
+          ],
+          "target": {
+            "event_id": "f653bbd6dfb4b5127a854db9ce66b66c5b0db58b0683bbbd3803f95c2e170717",
+            "expected_revision": 14,
+            "plan_sha256": "c05cf10c162055aed4edfd02c6e8de6e2fcef6737d8d1928e2f2e2bbc3a3b2c3",
+            "point": 27,
+            "policy_version": "supplier-2026-12",
+            "receipt": {
+              "attempt": "f653bbd6dfb4b5127a854db9ce66b66c5b0db58b0683bbbd3803f95c2e170717",
+              "outcome": 1,
+              "policy_version": "supplier-2026-12",
+              "request_sha256": "6c6aeea3863e4b21fcc619a5f38cbcfecf558058c4e552ae8318481144a06196",
+              "scope": "queue-check",
+              "status": "completed"
+            },
+            "rejected": 1,
+            "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc",
+            "source": "f653bbd6dfb4b5127a854db9ce66b66c5b0db58b0683bbbd3803f95c2e170717",
+            "type": "probe"
+          },
+          "withheld": 36
+        },
+        "forecastDigest": "7eee24762aca99b5a86d3f9c7276be3fa269b8d16745c6eb5a171fe5f4a7b651",
+        "heldCorrect": 36,
+        "initialCalls": 14,
+        "recoveryCalls": 3,
+        "recoveryCallsBefore": 8
+      }
+    },
+    "recoveryCalls": 5
+  },
+  "previousRun": 643,
+  "release": "43b9f1c",
+  "run": 645
+}
