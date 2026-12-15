@@ -53,8 +53,22 @@ def transformed(memory, points):
 
 
 class BatchedAxis:
-    def __init__(self, memory):
+    def __init__(self, memory, *, pair_limit=None):
         self.memory = memory
+        self.pair_limit = pair_limit
+
+    def write_views(self, descriptors, outcomes, mass, groups):
+        rows = descriptors.shape[1]
+        pairs = max(1, rows * (rows - 1) // 2)
+        views = len(descriptors)
+        size = views if self.pair_limit is None else min(views, max(1, self.pair_limit // pairs))
+        self.batch_sizes = tuple(min(size, views - start) for start in range(0, views, size))
+        if size == views:
+            return self.memory.write_state(descriptors, outcomes, mass, groups)
+        pieces = [self.memory.write_state(descriptors[start:start + size], outcomes[start:start + size],
+                                          mass[start:start + size], groups[start:start + size])
+                  for start in range(0, views, size)]
+        return State(*(torch.cat(field) for field in zip(*pieces, strict=True)))
 
     def restore(self, observations, revision):
         ordered = sorted(observations, key=lambda row: row.identity)
@@ -66,7 +80,7 @@ class BatchedAxis:
         opposite = torch.where(x[..., -1].bool(), 1 - y, y)
         groups = torch.tensor([sources[row.group] for row in ordered], device=x.device).expand(views * 2, -1)
         mass = x.new_tensor([1 / group_sizes[row.group] for row in ordered]).expand(views * 2, -1)
-        self.state = self.memory.write_state(torch.cat((x, x)), torch.cat((y, opposite)), mass, groups)
+        self.state = self.write_views(torch.cat((x, x)), torch.cat((y, opposite)), mass, groups)
 
     def predict(self, points):
         inputs = transformed(self.memory, points)
