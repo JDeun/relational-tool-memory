@@ -536,3 +536,9 @@ OpenAPI는 두 결과표 188과 184를, MCP는 8과 9를 각각 유일하게 식
 PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations" \
 python research/evaluations/rtm_schema_joint_request_condition.py --release "$(git rev-parse --short HEAD)"
 ```
+
+## R638 수정 SQLite를 사용한 관계 원장 지연 대조
+
+R634의 후반 지연을 조사한다. GB10 기존 시스템 라이브러리는 그대로 두고 R379에서 사용한 별도 SQLite 3.51.3을 시험 프로세스와 자식 프로세스에 불러온다. 제품 코드가 선택한 WAL을 쓰고 전체 동기화 설정을 유지한다. R634와 같은 제품 코드와 모델, NVMe ext4, 요청 일정에서 새 원장을 사용한다. 변경 요인은 SQLite 런타임과 그에 따라 제품이 선택하는 저널 방식이다.
+
+15분의 모든 60초 구간에 동일한 요청량과 p95 40ms, p99 80ms 기준을 적용한다. 조회·서명 기록의 불일치, 정책 전환 중 다른 스코프의 예측, 중단한 기록의 정확히 한 번 복구, 90초 이내 재시작과 전체 원장 감사를 R634와 같이 확인한다. 통과 여부와 별개로 두 런타임에서 나타난 각 분의 예약 응답 지연을 비교한다.
