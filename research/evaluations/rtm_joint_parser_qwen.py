@@ -15,6 +15,7 @@ import rtm_learned_approval_support as support
 import rtm_learned_staged_policy as stage
 import torch
 from qwen_joint_triple_readout import QUESTIONS
+from qwen_joint_pair_prefix import branch_cache, cache_tensors
 from qwen_physical_lora import encode
 from rtm_approval_support_audit import verified_parser
 
@@ -58,6 +59,7 @@ def expanded_bridge(original):
     columns = slice(hidden_size + RELATION.start, hidden_size + RELATION.stop)
     old = slice(hidden_size + 32, hidden_size + 34)
     with torch.no_grad():
+        # The query is bit zero, so even and odd masks select the two calibrated memory columns.
         bridge.projection[:, RELATION] = original.projection[:, 32:34].repeat(1, 8) * (TOTAL / 2)
         bridge.projection[:, 32:34] = 0
         bridge.gate.weight[:, columns] = original.gate.weight[:, old].repeat(1, 8) * (TOTAL / 2)
@@ -120,6 +122,47 @@ def model_log_odds(model, bridge, state, pairs, batch):
     return torch.cat(output)
 
 
+class ReusedPrompts:
+    def __init__(self, model, device):
+        self.model = model
+        self.stems = {}
+        self.snapshot = {}
+        for a, b in HYPOTHESIS_CONTEXTS:
+            prompt = QUESTIONS[0].format(a=a, cue=b)
+            tokens = encode(model.tokenizer, [prompt]).input_ids.to(device)
+            result = model.backbone(tokens[:, :-1], use_cache=True, logits_to_keep=1)
+            self.stems[a, b] = (tokens, result.past_key_values)
+            self.snapshot[a, b] = tuple(tensor.clone() for tensor in cache_tensors(result.past_key_values))
+
+    def __call__(self, model, bridge, state, pairs, batch):
+        assert model is self.model
+        result = torch.empty(len(state), device=state.device, dtype=torch.float64)
+        layer = model.backbone.get_submodule(bridge.layer_path)
+        for key, (tokens, original) in self.stems.items():
+            matching = ((pairs[:, 0] == key[0]) & (pairs[:, 1] == key[1])).nonzero().flatten()
+            for indices in matching.split(batch):
+                if not len(indices):
+                    continue
+                copies = branch_cache(original)
+                copies.reorder_cache(indices.new_zeros(len(indices)))
+                memory = state[indices]
+
+                def inject(_layer, _args, hidden):
+                    final = hidden[:, -1]
+                    residual = bridge(final.to(bridge.projection.dtype), memory)
+                    return torch.cat((hidden[:, :-1], (final + residual.to(final.dtype)).unsqueeze(1)), dim=1)
+
+                with layer.register_forward_hook(inject):
+                    last = tokens[:, -1:].expand(len(indices), -1)
+                    logits = model.backbone(last, past_key_values=copies, use_cache=True, logits_to_keep=1).logits[:, -1]
+                result[indices] = (logits[:, model.answer_ids[1]] - logits[:, model.answer_ids[0]]).double()
+        return result
+
+    def unchanged(self):
+        return all(torch.equal(before, current) for key, (_, cache) in self.stems.items()
+                   for before, current in zip(self.snapshot[key], cache_tensors(cache), strict=True))
+
+
 def score_odds(model, odds, pairs, anchors):
     left, right = pairs.T
     calibrated = ((odds - model.centers[left, right]) * model.slopes[left, right]).sigmoid().tolist()
@@ -136,18 +179,18 @@ def general_logits(model, device):
     return model(**batch, use_cache=False, logits_to_keep=1).logits.cpu()
 
 
-def evaluate(archive, history, source, checkpoint, weights, device, batch):
+def evaluate(archive, history, source, checkpoint, weights, device, batch, reuse_prompts):
     assert archive["run"] == coverage.REPLICATION_RUN
     started = monotonic()
     source_models = coverage.experiment.calibration_source(source)
     offered, prior, _ = inferred.candidates(stage.load_archive(history), source_models)
     fitted = inferred.fit_targets(archive, source_models, offered, prior)
     numeric_forecasts = inferred.predict(archive, fitted)
-    return measure(archive, fitted, numeric_forecasts, checkpoint, weights, device, batch, started)
+    return measure(archive, fitted, numeric_forecasts, checkpoint, weights, device, batch, started, reuse_prompts)
 
 
 @torch.inference_mode()
-def measure(archive, fitted, numeric_forecasts, checkpoint, weights, device, batch, started):
+def measure(archive, fitted, numeric_forecasts, checkpoint, weights, device, batch, started, reuse_prompts):
     joint_memory = JointParserMemory(fitted[coverage.FIXED]).to(device)
     model = PersistentRTM.load(checkpoint, weights, scope="r618-signed-parser", threads=4, warmup=False).to(device)
     bridge = expanded_bridge(model.bridge)
@@ -171,15 +214,33 @@ def measure(archive, fitted, numeric_forecasts, checkpoint, weights, device, bat
         assert valid_hypothesis_anchors(scores)
         anchors[pair] = scores
     general_before = general_logits(model, device)
-    odds = model_log_odds(model, bridge, vectors(all_memory, pairs[:, 1]), pairs, batch)
+    readout = ReusedPrompts(model, device) if reuse_prompts else model_log_odds
+    odds = readout(model, bridge, vectors(all_memory, pairs[:, 1]), pairs, batch)
     forecasts = np.array(score_odds(model, odds, pairs, anchors))
     selected = pairs[indexes]
     new = vectors(repair_memory, selected[:, 1])
-    restored = model_log_odds(model, bridge, new, selected, batch)
-    reference = model_log_odds(model, model.bridge, scalar_vectors(repair_memory, selected[:, 1]), selected, batch)
-    intermediate = model_log_odds(model, bridge, vectors(withdrawal_memory, selected[:, 1]), selected, batch)
+    if reuse_prompts and device.type == "cuda":
+        torch.cuda.synchronize(device)
+    cache_started = monotonic()
+    restored = readout(model, bridge, new, selected, batch)
+    if reuse_prompts and device.type == "cuda":
+        torch.cuda.synchronize(device)
+    cached_seconds = monotonic() - cache_started
+    reference = readout(model, model.bridge, scalar_vectors(repair_memory, selected[:, 1]), selected, batch)
+    intermediate = readout(model, bridge, vectors(withdrawal_memory, selected[:, 1]), selected, batch)
     # Check exact correction with the same row positions and batching as the re-execution.
-    canonical = model_log_odds(model, bridge, vectors(all_memory[indexes], selected[:, 1]), selected, batch)
+    canonical = readout(model, bridge, vectors(all_memory[indexes], selected[:, 1]), selected, batch)
+    cache_report = None
+    if reuse_prompts:
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
+        full_started = monotonic()
+        uncached = model_log_odds(model, bridge, new, selected, batch)
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
+        full_seconds = monotonic() - full_started
+        cache_report = {"cases": len(indexes), "uncachedSeconds": full_seconds, "cachedSeconds": cached_seconds,
+                        "maximumLogOddsDelta": float((uncached - restored).abs().max()), "prefixesUnchanged": readout.unchanged()}
     restored_p = np.array(score_odds(model, restored, selected, anchors))
     canonical_p = np.array(score_odds(model, canonical, selected, anchors))
     removed_p = np.array(score_odds(model, intermediate, selected, anchors))
@@ -205,10 +266,15 @@ def measure(archive, fitted, numeric_forecasts, checkpoint, weights, device, bat
              "jointMatchesScalarOdds": measured["scalarVsJointMaxLogOdds"] <= .0002,
              "correctionReplay": restored_exact == 64 and changes >= 12,
              "generalQueries": measured["exactGeneralLogits"], "frozen": measured["backboneAndBridgesFrozen"]}
-    return {"run": RUN, "model": MODEL, "revision": REVISION, "device": str(device), "sourceRun": archive["run"],
+    result = {"run": RUN, "model": MODEL, "revision": REVISION, "device": str(device), "sourceRun": archive["run"],
             "physicalSeal": archive["forecastSeal"], "matchedPolicyCases": len(truth), "batch": batch,
             "timingSeconds": monotonic() - started, "brier": brier, "measurements": measured, "gates": gates,
             "forecasts": forecasts.tolist(), "correctionForecasts": restored_p.tolist(), "forecastSeal": source_seal}
+    if cache_report is not None:
+        gates.update(prefixesUnchanged=cache_report["prefixesUnchanged"],
+                     reusedMatchesFull=cache_report["maximumLogOddsDelta"] <= .0002)
+        result.update(run=620, prefixReuse=cache_report)
+    return result
 
 
 if __name__ == "__main__":
@@ -220,10 +286,11 @@ if __name__ == "__main__":
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), required=True)
     parser.add_argument("--batch", type=int, default=16)
+    parser.add_argument("--reuse-prompts", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(1)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     result = evaluate(stage.load_archive(args.archive), args.history, args.source, args.checkpoint, args.weights,
-                      torch.device(args.device), args.batch)
+                      torch.device(args.device), args.batch, args.reuse_prompts)
     print(json.dumps(result, sort_keys=True, indent=2))
