@@ -1691,6 +1691,62 @@ class DurableSchemas(TestCase):
         self.assertEqual([row["failure_code"] for _, row in state["temporal"]["records"]], ["limit", "limit"])
         self.assertEqual(SchemaJournal(Ledger(self.path), cases, create=False).audit(), {"one": 5})
 
+    def test_type_only_transition_and_its_proof_are_receipt_bound(self):
+        grid = [self.schema.measure(point, context={}) for point in range(8)]
+        memory = SchemaRTM(FakeReader(), self.schema.digest, grid, scope="one", bind_policy_version=True,
+                           require_execution_receipts=True, failure_codes=["syntax", "limit"], temporal_probes=(3, 4),
+                           request_identities=[request_identity(point, {}) for point in range(len(grid))],
+                           track_failure_transitions=True)
+        cases = {"one": (self.schema, memory)}
+        journal = SchemaJournal(Ledger(self.path), cases)
+        journal.append("one", self.event("epoch", 0, "policy_epoch", policy_version="first"))
+
+        def record(journal, point, failure=None, kind="observe", **fields):
+            revision = journal.ledger.get("one")[0]
+            identity = f"{revision:064x}"
+            if kind != "correct":
+                fields["point"] = point
+            receipt = {"scope": "one", "attempt": identity, "status": "completed", "outcome": int(failure is not None),
+                       "policy_version": "first", "request_sha256": request_identity(point, {})}
+            if failure is not None:
+                receipt["failure_code"] = failure
+            journal.append("one", self.event(identity, revision, kind, rejected=receipt["outcome"],
+                                             policy_version="first", receipt=receipt, **fields))
+            return identity
+
+        record(journal, 0)
+        for point in (3, 4, 7):
+            record(journal, point, "syntax")
+        for point in (3, 4):
+            record(journal, point, "limit")
+            plan = journal.temporal_plan("one")["plan"]
+            self.assertEqual((plan["kind"], plan["point"]), ("recheck", point))
+            self.assertEqual(journal.execution_outcome("one", 7, "first")["status"], "abstained")
+            record(journal, point, "limit", "temporal_result", plan_sha256=plan["plan_sha256"])
+        for point in (0, 1, 2, 5, 6):
+            record(journal, point, "limit" if point >= 3 else None)
+        journal = SchemaJournal(Ledger(self.path), cases, create=False)
+        late = []
+        for point in (3, 4):
+            plan = journal.temporal_plan("one")["plan"]
+            self.assertEqual((plan["kind"], plan["point"]), ("confirm", point))
+            late.append(record(journal, point, "limit", "temporal_result", plan_sha256=plan["plan_sha256"]))
+        final = journal.temporal_plan("one")
+        self.assertEqual((final["epoch"], final["phase"], final["plan"]), (2, "active", None))
+        self.assertEqual(journal.execution_outcome("one", 3, "first")["failure_code"], "limit")
+        self.assertEqual(journal.execution_outcome("one", 7, "first")["status"], "abstained")
+        record(journal, 3, "syntax", "correct", target=late[0])
+        self.assertEqual(journal.temporal_plan("one")["phase"], "invalidated")
+        self.assertEqual(journal.execution_outcome("one", 3, "first")["status"], "abstained")
+        record(journal, 3, "limit", "correct", target=late[0])
+        self.assertEqual(journal.execution_outcome("one", 3, "first")["failure_code"], "limit")
+        self.assertEqual(journal.audit(), {"one": final["revision"] + 2})
+        legacy = {"one": (self.schema, SchemaRTM(FakeReader(), self.schema.digest, grid, scope="one",
+                  bind_policy_version=True, require_execution_receipts=True, failure_codes=["syntax", "limit"],
+                  temporal_probes=(3, 4), request_identities=[request_identity(point, {}) for point in range(len(grid))]))}
+        with self.assertRaisesRegex(ValueError, "initial binding"):
+            SchemaJournal(Ledger(self.path), legacy, create=False)
+
     def test_cross_instance_reads_observe_commits_and_replay_after_restart(self):
         left, right = self.journal(), self.journal()
         first = self.event("observed", 0, point=0, rejected=0)

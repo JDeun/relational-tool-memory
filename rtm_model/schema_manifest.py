@@ -72,7 +72,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
                                          "allow_probe_paths", "confirm_instrument_roles",
                                          "decimal_measurements", "presence_paths", "optional_integer_paths", "text_length_paths",
                                          "relation_projection", "hypothesis_prior", "bind_policy_version",
-                                         "require_versioned_measurements", "require_execution_receipts", "failure_codes")
+                                         "require_versioned_measurements", "require_execution_receipts", "failure_codes",
+                                         "track_failure_transitions")
                          if key in entry)
         shape(entry, (*fields, *optional))
         name = identifier(entry["name"])
@@ -123,6 +124,10 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         temporal = entry.get("temporal_probe_points")
         if "temporal_probe_points" in entry:
             require(isinstance(temporal, list), "Expected a temporal refinement point list.")
+        failure_transitions = entry.get("track_failure_transitions", False)
+        require(type(failure_transitions) is bool and
+                (not failure_transitions or bool(temporal) and bool(failure_codes) and execution_receipts),
+                "Failure transitions require temporal probes and a receipt-bound failure catalog.")
         projection = RelationProjection.load(entry["relation_projection"]) if "relation_projection" in entry else None
         prior = entry.get("hypothesis_prior")
         require(("relation_projection" in entry) == ("hypothesis_prior" in entry)
@@ -133,7 +138,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4):
         prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded, projection, prior, identities, {
             "bind_policy_version": bind_version, "require_versioned_measurements": versioned_measurements,
             "require_execution_receipts": execution_receipts, "allow_probe_paths": probe_paths,
-            "confirm_instrument_roles": entry.get("confirm_instrument_roles", False), "failure_codes": failure_codes}
+            "confirm_instrument_roles": entry.get("confirm_instrument_roles", False), "failure_codes": failure_codes,
+            "track_failure_transitions": failure_transitions}
     reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False)
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,
                                    instrumentation=instruments, temporal_probes=temporal, bounded_forecast=bounded,

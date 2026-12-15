@@ -4,7 +4,6 @@ from rtm_service.ledger import ServiceError
 
 from .discovery import Evidence
 
-
 ACTIVITY_GAP = 5
 REFINEMENT_BUDGET = 4
 MAX_INVESTIGATION_RECORDS = 128
@@ -25,8 +24,25 @@ class TemporalWorkflow:
         proof = self.state["proof"]
         if not proof:
             return True
-        labels = {identity: evidence["rejected"] for identity, evidence in self.memory.snapshot()["evidence"]}
+        labels = {identity: self._response(evidence["rejected"], evidence.get("failure_code"))
+                  for identity, evidence in self.memory.snapshot()["evidence"]}
         return all(labels.get(identity) == outcome for identity, outcome in proof)
+
+    def _response(self, rejected, failure_code):
+        if self.memory.track_failure_transitions and failure_code is not None:
+            return failure_code
+        return rejected
+
+    def _previous(self, point):
+        if self.memory.track_failure_transitions:
+            observed = self.memory.execution_outcome(point)
+            if observed is not None:
+                return self._response(observed["outcome"], observed.get("failure_code"))
+        return self.memory.agreed_outcome(point)
+
+    @staticmethod
+    def _matches_previous(previous, observed):
+        return previous == observed or (previous == 1 and isinstance(observed, str))
 
     def plan(self):
         phase = self.state["phase"]
@@ -46,11 +62,13 @@ class TemporalWorkflow:
 
     def observe(self, identity, point, rejected, *, failure_code=None):
         phase = self.state["phase"]
+        observed = self._response(rejected, failure_code)
+        previous = self._previous(point) if phase in ("active", "seeking") else None
+        changed = previous is not None and not self._matches_previous(previous, observed)
         if phase == "active":
             if not self.active():
                 raise ServiceError(409, "temporal_proof_changed", "Correct the invalidated evidence or reset this epoch.")
-            agreed = self.memory.agreed_outcome(point)
-            if agreed is None or agreed == rejected:
+            if not changed:
                 self.memory.observe(identity, point, rejected, failure_code=failure_code)
                 return
             self.state.update(phase="seeking", records=[], witnesses=[], activity=[], late=[])
@@ -67,30 +85,39 @@ class TemporalWorkflow:
                 activity.append(point)
             if len(activity) >= ACTIVITY_GAP:
                 self.state["phase"] = "late"
-        elif point not in witnesses and self.memory.agreed_outcome(point) == 1 - rejected:
+        elif point not in witnesses and changed:
             self.state["phase"] = "early"
 
     def result(self, identity, plan, rejected, *, failure_code=None):
         phase = self.state["phase"]
         point = plan["point"]
+        response = self._response(rejected, failure_code)
         if phase == "early":
             observed = self.state["records"][-1]
-            first = observed[1]["rejected"]
-            if rejected != first:
+            first = self._response(observed[1]["rejected"], observed[1].get("failure_code"))
+            previous = self._previous(point) if self.memory.track_failure_transitions else None
+            if response != first:
+                if self.memory.track_failure_transitions and not self._matches_previous(previous, response):
+                    self._add(identity, point, rejected, "intervention", failure_code=failure_code)
+                    self.state["phase"] = "unresolved"
+                    return
                 self.state["records"].pop()
                 if not self.state["witnesses"]:
                     self._active()
                     return
             else:
                 self._add(identity, point, rejected, "intervention", failure_code=failure_code)
-                self.state["witnesses"].append([point, rejected, observed[0], identity])
+                witness = [point, response, observed[0], identity]
+                if self.memory.track_failure_transitions:
+                    witness.append(previous)
+                self.state["witnesses"].append(witness)
             if self.state["phase"] != "unresolved":
                 self.state["phase"] = "cooling" if len(self.state["witnesses"]) == 2 else "seeking"
         elif phase == "late":
             self._add(identity, point, rejected, "intervention", failure_code=failure_code)
             if self.state["phase"] == "unresolved":
                 return
-            self.state["late"].append([identity, rejected])
+            self.state["late"].append([identity, response])
             if len(self.state["late"]) == 2:
                 self._confirm()
         else:
@@ -100,9 +127,11 @@ class TemporalWorkflow:
                 self._refine_or_activate()
 
     def _confirm(self):
-        expected = [row[1] for row in self.state["witnesses"]]
+        witnesses = self.state["witnesses"]
+        expected = [row[1] for row in witnesses]
         observed = [row[1] for row in self.state["late"]]
-        if observed == [1 - value for value in expected]:
+        previous = [row[4] for row in witnesses] if self.memory.track_failure_transitions else [1 - value for value in expected]
+        if all(self._matches_previous(prior, value) for prior, value in zip(previous, observed, strict=True)):
             self._active()
         elif observed == expected:
             self.state.update(phase="refining", refinements=0)
@@ -114,6 +143,9 @@ class TemporalWorkflow:
         return self.memory.fresh_projection(self.state["records"], measurements=self.state.get("measurements"))
 
     def _refine_or_activate(self):
+        if self.memory.track_failure_transitions and not self._consistent_responses():
+            self.state["phase"] = "unresolved"
+            return
         projection = self._projection()
         labels = {record["rejected"] for _, record in self.state["records"]}
         if labels != {0, 1} or not projection.has_hypotheses():
@@ -122,10 +154,18 @@ class TemporalWorkflow:
         if self.state["refinements"] < REFINEMENT_BUDGET and projection.plan(self.memory.temporal_probes) is not None:
             self.state["phase"] = "refining"
             return
-        proof = [[identity, outcome] for _, outcome, *ids in self.state["witnesses"] for identity in ids]
+        proof = [[identity, row[1]] for row in self.state["witnesses"] for identity in row[2:4]]
         proof.extend(self.state["late"])
         self.memory.restore(projection.snapshot())
         self._active(advance=True, proof=proof)
+
+    def _consistent_responses(self):
+        responses = {}
+        for _, record in self.state["records"]:
+            value = self._response(record["rejected"], record.get("failure_code"))
+            if responses.setdefault(record["point"], value) != value:
+                return False
+        return True
 
     def measurement_projection(self):
         return self._projection() if self.state["phase"] == "measuring" else None

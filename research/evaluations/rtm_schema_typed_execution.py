@@ -48,17 +48,17 @@ PROVIDER_API = {"openapi": "3.1.0", "info": {"title": "Native read-only validati
 SCHEMA = ToolSchema(Sample.model_json_schema())
 
 
-def provider_db(path):
+def provider_db(path, *, scopes=SCOPES, faults=FAULTS):
     with closing(sqlite3.connect(path)) as db, db:
         db.execute("CREATE TABLE policy (scope TEXT PRIMARY KEY, version TEXT NOT NULL)")
         db.execute("CREATE TABLE samples (scope TEXT, sample INTEGER, defects INTEGER, PRIMARY KEY (scope, sample))")
         db.execute("CREATE TABLE executions (attempt TEXT PRIMARY KEY, scope TEXT, receipt TEXT NOT NULL)")
-        for scope in SCOPES:
+        for scope in scopes:
             db.execute("INSERT INTO policy VALUES (?, ?)", (scope, VERSION))
-            db.executemany("INSERT INTO samples VALUES (?, ?, ?)", [(scope, i, defects) for i, defects in enumerate(FAULTS)])
+            db.executemany("INSERT INTO samples VALUES (?, ?, ?)", [(scope, i, defects) for i, defects in enumerate(faults)])
 
 
-def execute(path, *, operation, scope, sample, version, attempt):
+def execute(path, *, operation, scope, sample, version, attempt, scopes=SCOPES):
     with closing(sqlite3.connect(path)) as db, db:
         db.execute("BEGIN IMMEDIATE" if operation == "execute" else "BEGIN")
         found = db.execute("SELECT receipt FROM executions WHERE attempt=? AND scope=?", (attempt, scope)).fetchone()
@@ -73,7 +73,7 @@ def execute(path, *, operation, scope, sample, version, attempt):
             assert (receipt["request_sha256"], receipt["policy_version"]) == (request, current)
             return {"receipt": receipt}
         defects, = db.execute("SELECT defects FROM samples WHERE scope=? AND sample=?", (scope, sample)).fetchone()
-        world = SCOPES[scope][1]
+        world = scopes[scope][1]
         label = check_native(db, world, PROFILES[0], defects, (15, 15, 1 + world // 2))
         receipt = {"attempt": attempt, "request_sha256": request, "scope": scope, "policy_version": current,
                    "status": "completed", "outcome": int(label != 0)}
@@ -98,8 +98,8 @@ def query(point):
     return {"payload": {"sample": point}, "context": {}, "schema_sha256": SCHEMA.digest}
 
 
-def actual(tools, scope, point, purpose, *, lookup=False):
-    provider, _ = SCOPES[scope]
+def actual(tools, scope, point, purpose, *, lookup=False, scopes=SCOPES):
+    provider, _ = scopes[scope]
     attempt = token(scope, purpose)
     args = {"scope": scope, "sample": point, "version": VERSION, "attempt": attempt}
     packet = tools[provider]({"operation": "execute", **args})

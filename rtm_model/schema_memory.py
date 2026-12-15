@@ -26,7 +26,8 @@ class SchemaRTM(nn.Module):
                  temporal_probes=None, bounded_forecast=False, allow_probe_paths=False, relation_projection=None, hypothesis_prior=None,
                  request_identities=None, bind_policy_version=False, require_versioned_measurements=False,
                  confirm_instrument_roles=False,
-                 require_execution_receipts=False, failure_codes=None, _discovery_geometry=None):
+                 require_execution_receipts=False, failure_codes=None, track_failure_transitions=False,
+                 _discovery_geometry=None):
         super().__init__()
         self.reader = reader
         self.scope = reader.scope if scope is None else scope
@@ -108,6 +109,10 @@ class SchemaRTM(nn.Module):
                     or len(set(temporal_probes)) != len(temporal_probes)):
                 raise ValueError("Invalid temporal refinement points.")
         self.temporal_probes = temporal_probes
+        if (type(track_failure_transitions) is not bool or
+                track_failure_transitions and (temporal_probes is None or self.failure_codes is None)):
+            raise ValueError("Failure transitions require temporal probes and an approved failure catalog.")
+        self.track_failure_transitions = track_failure_transitions
         self._point_keys = tuple(tuple(sorted(point.items())) for point in self._points)
         if temporal_probes is not None and len(set(self._point_keys)) != len(self._point_keys):
             raise ValueError("Temporal scopes require distinct measured points.")
@@ -321,6 +326,8 @@ class SchemaRTM(nn.Module):
                 state["execution_grid_sha256"] = self._execution_binding
             if self.failure_codes is not None:
                 state["failure_codes"] = list(self.failure_codes)
+            if self.track_failure_transitions:
+                state["track_failure_transitions"] = True
             if self.relation_projection is not None:
                 state["relation_projection_sha256"] = self.relation_projection.digest
             if self._hypothesis_binding is not None:
@@ -338,6 +345,7 @@ class SchemaRTM(nn.Module):
                 or snapshot.get("require_versioned_measurements", False) is not self.require_versioned_measurements
                 or snapshot.get("execution_grid_sha256") != self._execution_binding
                 or snapshot.get("failure_codes") != binding.get("failure_codes")
+                or snapshot.get("track_failure_transitions", False) is not self.track_failure_transitions
                 or snapshot.get("temporal_probe_points") != binding.get("temporal_probe_points")
                 or snapshot.get("relation_projection_sha256") != binding.get("relation_projection_sha256")
                 or snapshot.get("hypothesis_prior_sha256") != self._hypothesis_binding
@@ -363,6 +371,7 @@ class SchemaRTM(nn.Module):
                            require_versioned_measurements=self.require_versioned_measurements,
                            require_execution_receipts=self.require_execution_receipts,
                            failure_codes=self.failure_codes,
+                           track_failure_transitions=self.track_failure_transitions,
                            _discovery_geometry=self._discovery_geometry)
         memory.restore(snapshot)
         memory._decode_hypothesis = self._decode_hypothesis
