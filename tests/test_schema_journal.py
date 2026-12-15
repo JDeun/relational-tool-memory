@@ -27,7 +27,8 @@ from rtm_service.__main__ import open_schema_journal
 from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode, sqlite_connection, sqlite_transaction
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
 from rtm_service.shadow import (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON, FALLBACK_COMPARISON,
-                                HYPOTHESIS_COMPARISON, VERSIONED_COMPARISON, ShadowCapture, ShadowWriter, export, stamp)
+                                HYPOTHESIS_COMPARISON, RECEIPT_DISPATCH_COMPARISON, VERSIONED_COMPARISON,
+                                ShadowCapture, ShadowWriter, export, stamp)
 from rtm_service.versioned_execution import ToolProtocolError, collect_versioned_measurement, execute_versioned, recover_versioned
 from rtm_service.workflow_summary import WorkflowContract, owned_integer
 
@@ -929,6 +930,43 @@ class ProspectiveCapture(TestCase):
             export(path, target)
         _, *rows = map(json.loads, target.read_bytes().splitlines())
         self.assertEqual({row["status"]: row["reference_probability"] for row in rows}, {"error": .375, "predicted": None})
+
+    def test_receipt_bound_capture_requires_original_request_after_reopen_and_replay(self):
+        metadata = {**self.meta, "comparison": RECEIPT_DISPATCH_COMPARISON}
+        path = self.folder / "receipt-bound.sqlite"
+        capture = ShadowCapture(path, metadata, b"k" * 32)
+        attempt = self.request["event"]
+        payload, context = self.request["forecast"]["payload"], {"region": "private-context"}
+        version = "private-policy"
+        forecast = {**self.request, "forecast": {"payload": payload, "context": context},
+                    "policy_version": version, "reference_policy_version": version}
+        grant = {"event": attempt, "policy_version": version}
+        with patch("rtm_service.shadow.now_utc", return_value=self.start):
+            key, _ = capture.reserve("approved", forecast, exact_decimals=True)
+            capture.finish(key, {"status": "predicted", "revision": 1, "probability": .7})
+            self.assertTrue(capture.grant_dispatch("approved", grant))
+        capture = ShadowCapture(path, metadata, b"k" * 32)
+        evidence = {"scope": "approved", "attempt": attempt, "policy_version": version, "status": "completed",
+                    "outcome": 1, "request_sha256": request_identity(payload, context)}
+        report = {**grant, "outcome_at": stamp(self.start + timedelta(milliseconds=100)), "status": "completed", "outcome": 1}
+        wrong = {**report, "receipt": {**evidence, "request_sha256": request_identity(payload, {})}}
+        with patch("rtm_service.shadow.now_utc", return_value=self.start + timedelta(seconds=1)):
+            with self.assertRaisesRegex(ServiceError, "Unexpected or missing fields"):
+                capture.outcome("approved", report)
+            with self.assertRaisesRegex(ServiceError, "differs from the forecast request"):
+                capture.outcome("approved", wrong)
+            self.assertEqual(capture.execution_view("approved", attempt)["execution"], "awaiting_confirmation")
+            self.assertTrue(capture.outcome("approved", {**report, "receipt": evidence}))
+            self.assertFalse(capture.outcome("approved", {**report, "receipt": evidence}))
+            with self.assertRaisesRegex(ServiceError, "differs from the forecast request"):
+                capture.outcome("approved", wrong)
+            target = self.folder / "receipt-bound.jsonl"
+            self.assertEqual(export(path, target)["labeled"], 1)
+        _, row = map(json.loads, target.read_bytes().splitlines())
+        self.assertIs(row["execution"]["receipt_verified"], True)
+        for private in (payload, context["region"], version, evidence["request_sha256"], attempt):
+            self.assertNotIn(private.encode(), target.read_bytes())
+            self.assertNotIn(private.encode(), path.read_bytes())
 
 
 class CalibrationReader:
