@@ -1,0 +1,3530 @@
+{
+  "releaseCommit": "f9b83ae34adb3a9c77af4f5b89e9dc7ef71dc2ae",
+  "rows": [
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100000
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100001
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100002
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100003
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100004
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100005
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100006
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100007
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.013527286874048096,
+      "conditionalBrier": 0.026456380105490018,
+      "excessBrier": {
+        "events": 0.054795296840129994,
+        "ordered": 0.0004651763482018602,
+        "pairs": 0.008854586265050259,
+        "shared": 0.00045810411072298794
+      },
+      "extraCallGain": 0.00012114325163583075,
+      "operatorEvidenceGain": 0.00120334503783231,
+      "planWasOptimal": true,
+      "plannedGain": 0.013527286874048096,
+      "sharedSupported": true,
+      "witnessLineageGain": 4.2904899966406395e-07,
+      "world": 100008
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.012533063159672194,
+      "conditionalBrier": 0.003773686928471263,
+      "excessBrier": {
+        "events": 0.1120269453588183,
+        "ordered": 1.413728740472716e-06,
+        "pairs": 0.019410488088638184,
+        "shared": 3.681166796123766e-06
+      },
+      "extraCallGain": 3.146392141749361e-09,
+      "operatorEvidenceGain": 3.6149541659590803e-06,
+      "planWasOptimal": true,
+      "plannedGain": 0.012533063159672194,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100009
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0006242549535777778,
+      "conditionalBrier": 0.04234359681995692,
+      "excessBrier": {
+        "events": 0.0020848383876974686,
+        "ordered": 5.9483931459758e-05,
+        "pairs": 0.0010244195691147704,
+        "shared": 0.006173601305084339
+      },
+      "extraCallGain": 0.0003516275782016046,
+      "operatorEvidenceGain": 0.03550420288056298,
+      "planWasOptimal": true,
+      "plannedGain": 0.0006242549535777778,
+      "sharedSupported": true,
+      "witnessLineageGain": 9.004743912165626e-05,
+      "world": 100010
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0037376116071428573,
+      "conditionalBrier": 0.11895,
+      "excessBrier": {
+        "events": 0.062100042242183566,
+        "ordered": 0.0021497171367219855,
+        "pairs": 0.002717305764873549,
+        "shared": 0.03695173901510979
+      },
+      "extraCallGain": 0.004570032800267844,
+      "operatorEvidenceGain": 0.093025,
+      "planWasOptimal": true,
+      "plannedGain": 0.0037376116071428573,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.002325625,
+      "world": 100011
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.020067361527188327,
+      "conditionalBrier": 0.1233008949394827,
+      "excessBrier": {
+        "events": 0.034690529174320105,
+        "ordered": 0.00020466221057764575,
+        "pairs": 0.017354609126430824,
+        "shared": 0.00025461728545739373
+      },
+      "extraCallGain": 0.02192688376531664,
+      "operatorEvidenceGain": 0.10452839711528775,
+      "planWasOptimal": true,
+      "plannedGain": 0.020067361527188327,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100012
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.029959774857463164,
+      "conditionalBrier": 0.09033266926529067,
+      "excessBrier": {
+        "events": 0.0007611670178033386,
+        "ordered": 1.7780171292300205e-05,
+        "pairs": 0.004249904468063079,
+        "shared": 0.00012965607161393944
+      },
+      "extraCallGain": 0.009896851984980828,
+      "operatorEvidenceGain": 0.06255616064765318,
+      "planWasOptimal": true,
+      "plannedGain": 0.029959774857463164,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.013116195057841312,
+      "world": 100013
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 3.2254464285714285e-05,
+      "conditionalBrier": 0.02984296875,
+      "excessBrier": {
+        "events": 0.046193963668681386,
+        "ordered": 0.001068025155395062,
+        "pairs": 0.08097034638892806,
+        "shared": 0.0009121108816703836
+      },
+      "extraCallGain": 0.008922463909571318,
+      "operatorEvidenceGain": 0.00067734375,
+      "planWasOptimal": false,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100014
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.035979875578703704,
+      "conditionalBrier": 0.09269147858796296,
+      "excessBrier": {
+        "events": 0.005475828603160493,
+        "ordered": 0.0022264789124588624,
+        "pairs": 0.03503432549589024,
+        "shared": 0.018241756279296396
+      },
+      "extraCallGain": 0.003538764751244889,
+      "operatorEvidenceGain": 0.05272377025462963,
+      "planWasOptimal": true,
+      "plannedGain": 0.035979875578703704,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0010991927488021237,
+      "world": 100015
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100016
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100017
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100018
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100019
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 4.09467486045469e-06,
+      "conditionalBrier": 0.012424875,
+      "excessBrier": {
+        "events": 0.002453158798200937,
+        "ordered": 7.272401000737368e-05,
+        "pairs": 1.1540181430041189e-07,
+        "shared": 0.00032512499999999995
+      },
+      "extraCallGain": 5.692608006851532e-05,
+      "operatorEvidenceGain": 0.000758625,
+      "planWasOptimal": false,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100020
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.010720336154079921,
+      "conditionalBrier": 0.1366494661702678,
+      "excessBrier": {
+        "events": 0.12529062284228773,
+        "ordered": 0.00024122198333556688,
+        "pairs": 0.06195684446210475,
+        "shared": 5.347941305036092e-05
+      },
+      "extraCallGain": 0.007617665289982828,
+      "operatorEvidenceGain": 0.0962918719840731,
+      "planWasOptimal": true,
+      "plannedGain": 0.010720336154079921,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.034435687750944605,
+      "world": 100021
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.00033982069468940513,
+      "conditionalBrier": 0.050867271183684316,
+      "excessBrier": {
+        "events": 0.04381422807745047,
+        "ordered": 0.0017287450399541158,
+        "pairs": 0.001324939612687127,
+        "shared": 0.0024009384177178872
+      },
+      "extraCallGain": 0.01229787284970945,
+      "operatorEvidenceGain": 0.005765672983688953,
+      "planWasOptimal": true,
+      "plannedGain": 0.00033982069468940513,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100022
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.04935322190511567,
+      "conditionalBrier": 0.06547606716676325,
+      "excessBrier": {
+        "events": 0.014941136686117238,
+        "ordered": 0.0005353052672547501,
+        "pairs": 0.06613476792901023,
+        "shared": 0.0005063694874557217
+      },
+      "extraCallGain": 0.009100657739450204,
+      "operatorEvidenceGain": 0.019128169460174246,
+      "planWasOptimal": true,
+      "plannedGain": 0.04935322190511567,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0022178437788984372,
+      "world": 100023
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.03760445880638058,
+      "conditionalBrier": 0.042839568766463484,
+      "excessBrier": {
+        "events": 0.1552815249620625,
+        "ordered": 0.0008200088635158324,
+        "pairs": 0.025350892192677738,
+        "shared": 0.0021383023128083703
+      },
+      "extraCallGain": 3.5746750399637806e-05,
+      "operatorEvidenceGain": 0.0007351280292534436,
+      "planWasOptimal": true,
+      "plannedGain": 0.03760445880638058,
+      "sharedSupported": true,
+      "witnessLineageGain": 1.1641776506095207e-07,
+      "world": 100024
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.002568366554802017,
+      "conditionalBrier": 0.07920162758017002,
+      "excessBrier": {
+        "events": 0.009234635442368055,
+        "ordered": 0.00034415162056450734,
+        "pairs": 0.0027728220683770942,
+        "shared": 0.007720441355854429
+      },
+      "extraCallGain": 0.012783895625152393,
+      "operatorEvidenceGain": 0.046858354277417726,
+      "planWasOptimal": true,
+      "plannedGain": 0.002568366554802017,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.036020457318751455,
+      "world": 100025
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.017894168966460053,
+      "conditionalBrier": 0.10968930344308715,
+      "excessBrier": {
+        "events": 0.036850486677608936,
+        "ordered": 0.0015590836406789168,
+        "pairs": 0.04063339182064771,
+        "shared": 0.0023793700420643494
+      },
+      "extraCallGain": 0.0044775371403013315,
+      "operatorEvidenceGain": 0.061857850274214816,
+      "planWasOptimal": true,
+      "plannedGain": 0.017894168966460053,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.004779550433204061,
+      "world": 100026
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.006560677883995159,
+      "conditionalBrier": 0.10594080600650937,
+      "excessBrier": {
+        "events": 0.013358871493157818,
+        "ordered": 0.0004336564906636797,
+        "pairs": 0.0036113989162542964,
+        "shared": 0.046439539226915495
+      },
+      "extraCallGain": 0.007207353573763905,
+      "operatorEvidenceGain": 0.09298847666166826,
+      "planWasOptimal": true,
+      "plannedGain": 0.006560677883995159,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.05111080404495582,
+      "world": 100027
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100028
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100029
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100030
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100031
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.006378703703703703,
+      "conditionalBrier": 0.09658333333333333,
+      "excessBrier": {
+        "events": 0.05054798646056969,
+        "ordered": 0.002729884799742146,
+        "pairs": 0.1647875505002662,
+        "shared": 0.031352074757321664
+      },
+      "extraCallGain": 0.0063188070784191055,
+      "operatorEvidenceGain": 0.062016666666666664,
+      "planWasOptimal": true,
+      "plannedGain": 0.006378703703703703,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100032
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.005315714285714286,
+      "conditionalBrier": 0.098088,
+      "excessBrier": {
+        "events": 0.03686789663721551,
+        "ordered": 0.0026616425633518024,
+        "pairs": 0.00035019813475680996,
+        "shared": 0.022169123392796083
+      },
+      "extraCallGain": 0.0037866661038602114,
+      "operatorEvidenceGain": 0.066978,
+      "planWasOptimal": true,
+      "plannedGain": 0.005315714285714286,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.011163,
+      "world": 100033
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.014352083333333333,
+      "conditionalBrier": 0.1557279118151327,
+      "excessBrier": {
+        "events": 0.04899722939452416,
+        "ordered": 0.00038310618692121714,
+        "pairs": 0.006163836947923723,
+        "shared": 0.0942720881848673
+      },
+      "extraCallGain": 0.01338891810606005,
+      "operatorEvidenceGain": 0.12360934131904915,
+      "planWasOptimal": true,
+      "plannedGain": 0.014352083333333333,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.017407823695028257,
+      "world": 100034
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.05690326110225051,
+      "conditionalBrier": 0.09528061325819309,
+      "excessBrier": {
+        "events": 0.04261162913534547,
+        "ordered": 0.0012008734529845952,
+        "pairs": 0.0002653940905031826,
+        "shared": 0.004528186370289526
+      },
+      "extraCallGain": 0.00039500700623736415,
+      "operatorEvidenceGain": 0.06366908419126588,
+      "planWasOptimal": true,
+      "plannedGain": 0.05690326110225051,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100035
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100036
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100037
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100038
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100039
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.03134369999341009,
+      "conditionalBrier": 0.045545698609529915,
+      "excessBrier": {
+        "events": 0.058007023780184463,
+        "ordered": 0.00021447089486133415,
+        "pairs": 0.01083532959731636,
+        "shared": 0.20445430139047008
+      },
+      "extraCallGain": 0.00879186434202125,
+      "operatorEvidenceGain": 0.0004646281134463616,
+      "planWasOptimal": true,
+      "plannedGain": 0.03134369999341009,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.00015022428402947734,
+      "world": 100040
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.021528125,
+      "conditionalBrier": 0.124096875,
+      "excessBrier": {
+        "events": 0.018632440333474002,
+        "ordered": 0.0003096635463709729,
+        "pairs": 0.009259264267835125,
+        "shared": 0.125903125
+      },
+      "extraCallGain": 0.021944189837425097,
+      "operatorEvidenceGain": 0.104653125,
+      "planWasOptimal": true,
+      "plannedGain": 0.021528125,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.0,
+      "world": 100041
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.05648135307225048,
+      "conditionalBrier": 0.04655776881049051,
+      "excessBrier": {
+        "events": 0.07206963325933366,
+        "ordered": 0.0013350959850131254,
+        "pairs": 0.037414642093173675,
+        "shared": 0.2034422311895095
+      },
+      "extraCallGain": 0.00841342404675965,
+      "operatorEvidenceGain": 0.0017829083688860703,
+      "planWasOptimal": true,
+      "plannedGain": 0.05648135307225048,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.00011086555848743215,
+      "world": 100042
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.003965539515365031,
+      "conditionalBrier": 0.0021298158382793172,
+      "excessBrier": {
+        "events": 0.039002770967574756,
+        "ordered": 5.62642957631677e-07,
+        "pairs": 0.010387767829137735,
+        "shared": 0.24787018416172069
+      },
+      "extraCallGain": 2.0902940769709777e-08,
+      "operatorEvidenceGain": 9.150352732583922e-06,
+      "planWasOptimal": true,
+      "plannedGain": 0.003965539515365031,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.0,
+      "world": 100043
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100044
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100045
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100046
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100047
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100048
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100049
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100050
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100051
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100052
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100053
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100054
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100055
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.03134369999341009,
+      "conditionalBrier": 0.1557279118151327,
+      "excessBrier": {
+        "events": 0.039057416795211665,
+        "ordered": 0.0006124013252087361,
+        "pairs": 0.0588126638813093,
+        "shared": 0.0942720881848673
+      },
+      "extraCallGain": 0.004726649735802011,
+      "operatorEvidenceGain": 0.12360934131904915,
+      "planWasOptimal": true,
+      "plannedGain": 0.03134369999341009,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.017407823695028257,
+      "world": 100056
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0009775761556784837,
+      "conditionalBrier": 0.060510543926839015,
+      "excessBrier": {
+        "events": 0.027184771940983347,
+        "ordered": 0.0006940743366394306,
+        "pairs": 0.00010257895694670735,
+        "shared": 0.18948945607316098
+      },
+      "extraCallGain": 0.015095776735518417,
+      "operatorEvidenceGain": 0.010031334892180192,
+      "planWasOptimal": true,
+      "plannedGain": 0.0009775761556784837,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.0,
+      "world": 100057
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0037683295772807483,
+      "conditionalBrier": 0.02656155633254533,
+      "excessBrier": {
+        "events": 0.012845341171459834,
+        "ordered": 0.0001275388729592665,
+        "pairs": 0.0026948016327271243,
+        "shared": 0.0001182426479725093
+      },
+      "extraCallGain": 0.002720603237169505,
+      "operatorEvidenceGain": 0.0012035267442091389,
+      "planWasOptimal": true,
+      "plannedGain": 0.0037683295772807483,
+      "sharedSupported": true,
+      "witnessLineageGain": 3.3416316319989597e-07,
+      "world": 100058
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.002855170664230751,
+      "conditionalBrier": 0.0031609906407472055,
+      "excessBrier": {
+        "events": 0.02577857792920148,
+        "ordered": 6.317335600152765e-05,
+        "pairs": 0.015145447350296114,
+        "shared": 0.2468390093592528
+      },
+      "extraCallGain": 4.244121283090253e-06,
+      "operatorEvidenceGain": 2.4512623201578398e-05,
+      "planWasOptimal": true,
+      "plannedGain": 0.002855170664230751,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.0,
+      "world": 100059
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.0388875,
+      "excessBrier": {
+        "events": 0.11226601321076891,
+        "ordered": 0.0013087266237369946,
+        "pairs": 0.0020224094906755668,
+        "shared": 0.0014533998009408266
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100060
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.014352083333333333,
+      "conditionalBrier": 0.039489583333333335,
+      "excessBrier": {
+        "events": 0.12277535211436741,
+        "ordered": 0.000123185848045089,
+        "pairs": 0.006470934999972475,
+        "shared": 0.000123185848045089
+      },
+      "extraCallGain": 0.0008731859905199098,
+      "operatorEvidenceGain": 0.0006020833333333334,
+      "planWasOptimal": true,
+      "plannedGain": 0.014352083333333333,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100061
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 6.020833333333333e-05,
+      "conditionalBrier": 0.016422,
+      "excessBrier": {
+        "events": 0.014577206232948283,
+        "ordered": 4.0213045195666175e-05,
+        "pairs": 0.0018190847393597504,
+        "shared": 0.23357799999999998
+      },
+      "extraCallGain": 0.00012328370189143928,
+      "operatorEvidenceGain": 0.000867,
+      "planWasOptimal": true,
+      "plannedGain": 6.020833333333333e-05,
+      "sharedSupported": false,
+      "witnessLineageGain": 2.4083333333333334e-05,
+      "world": 100062
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.02528831491865759,
+      "conditionalBrier": 0.0659136649450236,
+      "excessBrier": {
+        "events": 0.00571504285793527,
+        "ordered": 0.000546931683951829,
+        "pairs": 0.0021666601716852025,
+        "shared": 0.1840863350549764
+      },
+      "extraCallGain": 0.005755769402196844,
+      "operatorEvidenceGain": 0.04775683614824671,
+      "planWasOptimal": true,
+      "plannedGain": 0.02528831491865759,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.010883756511213497,
+      "world": 100063
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.035979875578703704,
+      "conditionalBrier": 0.040816478587962966,
+      "excessBrier": {
+        "events": 0.06558663652850891,
+        "ordered": 0.0010166888225993209,
+        "pairs": 0.04861944387902589,
+        "shared": 0.0029454087539315483
+      },
+      "extraCallGain": 0.0005743130324509133,
+      "operatorEvidenceGain": 0.0008487702546296297,
+      "planWasOptimal": true,
+      "plannedGain": 0.035979875578703704,
+      "sharedSupported": true,
+      "witnessLineageGain": 1.0906035515410515e-05,
+      "world": 100064
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.002692445003853732,
+      "conditionalBrier": 0.007402054028023965,
+      "excessBrier": {
+        "events": 0.0005007269639871407,
+        "ordered": 5.599158007429484e-06,
+        "pairs": 8.298512828449596e-06,
+        "shared": 0.00011295058878120557
+      },
+      "extraCallGain": 7.235537421347941e-05,
+      "operatorEvidenceGain": 0.0005258248036472334,
+      "planWasOptimal": true,
+      "plannedGain": 0.002692445003853732,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100065
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.05740833333333333,
+      "conditionalBrier": 0.036873,
+      "excessBrier": {
+        "events": 0.06569011285328506,
+        "ordered": 0.00031683330547270993,
+        "pairs": 0.006847122059081781,
+        "shared": 0.00031683330547270993
+      },
+      "extraCallGain": 0.00016282098348048026,
+      "operatorEvidenceGain": 0.000578,
+      "planWasOptimal": true,
+      "plannedGain": 0.05740833333333333,
+      "sharedSupported": true,
+      "witnessLineageGain": 1.6055555555555557e-05,
+      "world": 100066
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.012533063159672194,
+      "conditionalBrier": 0.05231137929745421,
+      "excessBrier": {
+        "events": 0.07459455259541176,
+        "ordered": 2.446893505695566e-05,
+        "pairs": 0.010678676947830834,
+        "shared": 0.004063291570759131
+      },
+      "extraCallGain": 0.0044507960314779235,
+      "operatorEvidenceGain": 0.04854130732314891,
+      "planWasOptimal": true,
+      "plannedGain": 0.012533063159672194,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100067
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.021528125,
+      "conditionalBrier": 0.124096875,
+      "excessBrier": {
+        "events": 0.018122295819020324,
+        "ordered": 0.0004304959348005297,
+        "pairs": 0.05266626787327502,
+        "shared": 0.0004304959348005281
+      },
+      "extraCallGain": 0.021581413730642988,
+      "operatorEvidenceGain": 0.104653125,
+      "planWasOptimal": true,
+      "plannedGain": 0.021528125,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100068
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.013527286874048096,
+      "conditionalBrier": 0.10821894692090653,
+      "excessBrier": {
+        "events": 0.06155338134800012,
+        "ordered": 0.0005105339603776712,
+        "pairs": 0.02718692445881193,
+        "shared": 0.0005105339603776706
+      },
+      "extraCallGain": 0.007026952808894284,
+      "operatorEvidenceGain": 0.06970942719534907,
+      "planWasOptimal": true,
+      "plannedGain": 0.013527286874048096,
+      "sharedSupported": true,
+      "witnessLineageGain": 3.097796587515935e-05,
+      "world": 100069
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.04843828125,
+      "conditionalBrier": 0.10765546875,
+      "excessBrier": {
+        "events": 0.02954028119751552,
+        "ordered": 0.00431468918106434,
+        "pairs": 0.015724248245407725,
+        "shared": 0.030931649161393106
+      },
+      "extraCallGain": 0.00013132154738092894,
+      "operatorEvidenceGain": 0.07848984375,
+      "planWasOptimal": true,
+      "plannedGain": 0.04843828125,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100070
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.01679586869747305,
+      "conditionalBrier": 0.09495191643642392,
+      "excessBrier": {
+        "events": 1.4247512861456564e-06,
+        "ordered": 6.467356902895267e-06,
+        "pairs": 0.001453708596682868,
+        "shared": 0.00019648056690805714
+      },
+      "extraCallGain": 0.011907038149369628,
+      "operatorEvidenceGain": 0.08520422398368267,
+      "planWasOptimal": true,
+      "plannedGain": 0.01679586869747305,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.029716296224194555,
+      "world": 100071
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.04935322190511567,
+      "conditionalBrier": 0.07999544025523955,
+      "excessBrier": {
+        "events": 0.0630993978237654,
+        "ordered": 0.00018496845663385807,
+        "pairs": 0.025359391273837226,
+        "shared": 0.0037100217599100034
+      },
+      "extraCallGain": 0.0009213866633509914,
+      "operatorEvidenceGain": 0.03364754254865055,
+      "planWasOptimal": true,
+      "plannedGain": 0.04935322190511567,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0003540918420946393,
+      "world": 100072
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.006560677883995159,
+      "conditionalBrier": 0.10594080600650937,
+      "excessBrier": {
+        "events": 0.01615063557189489,
+        "ordered": 0.00013679463624689225,
+        "pairs": 0.0003961888645026976,
+        "shared": 0.046439539226915495
+      },
+      "extraCallGain": 0.007207353573763905,
+      "operatorEvidenceGain": 0.09298847666166826,
+      "planWasOptimal": true,
+      "plannedGain": 0.006560677883995159,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.05111080404495582,
+      "world": 100073
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.04147752083333334,
+      "conditionalBrier": 0.0458925625,
+      "excessBrier": {
+        "events": 0.10015562278444161,
+        "ordered": 0.001682688383663023,
+        "pairs": 0.05302732210502759,
+        "shared": 0.0024069703889018808
+      },
+      "extraCallGain": 0.000934572206630803,
+      "operatorEvidenceGain": 0.0005238125,
+      "planWasOptimal": true,
+      "plannedGain": 0.04147752083333334,
+      "sharedSupported": true,
+      "witnessLineageGain": 2.268455387205387e-05,
+      "world": 100074
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.00035053988038425684,
+      "conditionalBrier": 0.007124928501574408,
+      "excessBrier": {
+        "events": 0.01937576273127447,
+        "ordered": 1.2105715322173664e-06,
+        "pairs": 0.0014724498705308991,
+        "shared": 2.8906440930218933e-05
+      },
+      "extraCallGain": 0.00022855865398543223,
+      "operatorEvidenceGain": 0.00039768246405378726,
+      "planWasOptimal": true,
+      "plannedGain": 0.00035053988038425684,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100075
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100076
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100077
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100078
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100079
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100080
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100081
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100082
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100083
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.009385175861885432,
+      "conditionalBrier": 0.003846905574857441,
+      "excessBrier": {
+        "events": 0.028427734240813192,
+        "ordered": 1.0895487285354028e-07,
+        "pairs": 0.02236398733380794,
+        "shared": 7.918773065794167e-07
+      },
+      "extraCallGain": 8.960644364098702e-07,
+      "operatorEvidenceGain": 9.519994261935024e-06,
+      "planWasOptimal": true,
+      "plannedGain": 0.009385175861885432,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100084
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.01668888009938627,
+      "conditionalBrier": 0.09767073036418997,
+      "excessBrier": {
+        "events": 0.03633979796806985,
+        "ordered": 0.00127432566711909,
+        "pairs": 0.02442993261516135,
+        "shared": 0.0012767519665482893
+      },
+      "extraCallGain": 1.0121308773586074e-05,
+      "operatorEvidenceGain": 0.06994040522338096,
+      "planWasOptimal": true,
+      "plannedGain": 0.01668888009938627,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.005063860117086749,
+      "world": 100085
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.009329071302977084,
+      "conditionalBrier": 0.1233008949394827,
+      "excessBrier": {
+        "events": 0.04187374726615177,
+        "ordered": 3.017161875852297e-05,
+        "pairs": 0.00423930200963731,
+        "shared": 5.612416147399724e-05
+      },
+      "extraCallGain": 0.006992999183080019,
+      "operatorEvidenceGain": 0.10452839711528775,
+      "planWasOptimal": true,
+      "plannedGain": 0.009329071302977084,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100086
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.007340143365774189,
+      "conditionalBrier": 0.008509813949489213,
+      "excessBrier": {
+        "events": 0.14619468557831805,
+        "ordered": 0.0003397706004014354,
+        "pairs": 0.08030159485583879,
+        "shared": 0.0003397706004014374
+      },
+      "extraCallGain": 8.50715633948839e-08,
+      "operatorEvidenceGain": 2.3442052164898998e-05,
+      "planWasOptimal": true,
+      "plannedGain": 0.007340143365774189,
+      "sharedSupported": true,
+      "witnessLineageGain": 1.7030550718089014e-06,
+      "world": 100087
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100088
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100089
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100090
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100091
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0861125,
+      "conditionalBrier": 0.0388875,
+      "excessBrier": {
+        "events": 0.053116451550249105,
+        "ordered": 0.003083693235105222,
+        "pairs": 0.009407754975184446,
+        "shared": 0.003083693235105222
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0861125,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100092
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.003762187564990066,
+      "conditionalBrier": 0.07717060398443835,
+      "excessBrier": {
+        "events": 0.02699436557245748,
+        "ordered": 0.00028220551255916286,
+        "pairs": 0.012998236480143673,
+        "shared": 0.17282939601556166
+      },
+      "extraCallGain": 0.005073430960510062,
+      "operatorEvidenceGain": 0.056934183121128995,
+      "planWasOptimal": true,
+      "plannedGain": 0.003762187564990066,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.012384009412169897,
+      "world": 100093
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.011420682656923004,
+      "conditionalBrier": 0.0062815003561610995,
+      "excessBrier": {
+        "events": 0.06813964852489793,
+        "ordered": 5.027406902634286e-08,
+        "pairs": 0.005847317659699974,
+        "shared": 0.2437184996438389
+      },
+      "extraCallGain": 1.7921062901355762e-06,
+      "operatorEvidenceGain": 8.544321069845713e-06,
+      "planWasOptimal": true,
+      "plannedGain": 0.011420682656923004,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.0,
+      "world": 100094
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 1.399103831040292e-07,
+      "conditionalBrier": 0.044593196242246044,
+      "excessBrier": {
+        "events": 0.10198952286720148,
+        "ordered": 0.001341658657230741,
+        "pairs": 0.017347333027938925,
+        "shared": 0.0017819037558498374
+      },
+      "extraCallGain": 0.008478289814473757,
+      "operatorEvidenceGain": 0.0005051722901502385,
+      "planWasOptimal": false,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 2.4467033995880494e-05,
+      "world": 100095
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100096
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100097
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100098
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100099
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100100
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100101
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100102
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100103
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100104
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100105
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100106
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100107
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.009329071302977084,
+      "conditionalBrier": 0.1233008949394827,
+      "excessBrier": {
+        "events": 0.025707211813105584,
+        "ordered": 6.879953778860047e-05,
+        "pairs": 0.019328225238363986,
+        "shared": 0.00020494729997105733
+      },
+      "extraCallGain": 0.006992999183080019,
+      "operatorEvidenceGain": 0.10452839711528775,
+      "planWasOptimal": true,
+      "plannedGain": 0.009329071302977084,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100108
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 1.1954567367883882e-05,
+      "conditionalBrier": 0.16658060219694307,
+      "excessBrier": {
+        "events": 0.00429236631982012,
+        "ordered": 0.0001342045000884624,
+        "pairs": 0.009055449214887351,
+        "shared": 0.00023361728254170307
+      },
+      "extraCallGain": 0.003253484659038965,
+      "operatorEvidenceGain": 0.13885027705613406,
+      "planWasOptimal": false,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.008084975810187644,
+      "world": 100109
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.0388875,
+      "excessBrier": {
+        "events": 0.03355743429159757,
+        "ordered": 0.00012872512441523994,
+        "pairs": 0.0010059281913296944,
+        "shared": 8.9708725556715e-05
+      },
+      "extraCallGain": 0.00033982069468940513,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100110
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.014352083333333333,
+      "conditionalBrier": 0.024512583333333334,
+      "excessBrier": {
+        "events": 0.02932060807088488,
+        "ordered": 0.00021093671952651826,
+        "pairs": 0.002483320844183821,
+        "shared": 0.22548741666666666
+      },
+      "extraCallGain": 8.299597950178772e-05,
+      "operatorEvidenceGain": 0.0011800833333333333,
+      "planWasOptimal": true,
+      "plannedGain": 0.014352083333333333,
+      "sharedSupported": false,
+      "witnessLineageGain": 1.6055555555555557e-05,
+      "world": 100111
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.000934572206630803,
+      "conditionalBrier": 0.028203792148210026,
+      "excessBrier": {
+        "events": 0.11433053562208624,
+        "ordered": 9.461693746158653e-05,
+        "pairs": 0.14606872414522679,
+        "shared": 0.000178214525171051
+      },
+      "extraCallGain": 0.004582905113050424,
+      "operatorEvidenceGain": 0.00018300545968471144,
+      "planWasOptimal": true,
+      "plannedGain": 0.000934572206630803,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.00035344117956220134,
+      "world": 100112
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.011420682656923004,
+      "conditionalBrier": 0.0062815003561610995,
+      "excessBrier": {
+        "events": 0.1627594968222984,
+        "ordered": 3.363343712436988e-06,
+        "pairs": 0.011182978164234463,
+        "shared": 0.2437184996438389
+      },
+      "extraCallGain": 1.9525275202278773e-08,
+      "operatorEvidenceGain": 8.544321069845713e-06,
+      "planWasOptimal": true,
+      "plannedGain": 0.011420682656923004,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.0,
+      "world": 100113
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.00938271360225238,
+      "conditionalBrier": 0.043414331774130746,
+      "excessBrier": {
+        "events": 0.07444172506191292,
+        "ordered": 0.0015530309937537286,
+        "pairs": 0.0789803750574323,
+        "shared": 0.0015044422794959083
+      },
+      "extraCallGain": 0.0005990125569802353,
+      "operatorEvidenceGain": 0.0005452786563478391,
+      "planWasOptimal": true,
+      "plannedGain": 0.00938271360225238,
+      "sharedSupported": true,
+      "witnessLineageGain": 2.1862557305626033e-07,
+      "world": 100114
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.021528125,
+      "conditionalBrier": 0.124096875,
+      "excessBrier": {
+        "events": 0.0076072633380225504,
+        "ordered": 0.0006810627607523043,
+        "pairs": 0.0015791469120319732,
+        "shared": 0.125903125
+      },
+      "extraCallGain": 0.003965539515365031,
+      "operatorEvidenceGain": 0.104653125,
+      "planWasOptimal": true,
+      "plannedGain": 0.021528125,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.0,
+      "world": 100115
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.021944189837425097,
+      "conditionalBrier": 0.09540903097665752,
+      "excessBrier": {
+        "events": 7.888620412797897e-05,
+        "ordered": 2.2900529815837658e-07,
+        "pairs": 0.001687647550719972,
+        "shared": 0.15459096902334246
+      },
+      "extraCallGain": 0.0025247796213389547,
+      "operatorEvidenceGain": 0.08449814968169349,
+      "planWasOptimal": true,
+      "plannedGain": 0.021944189837425097,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.018576014118254845,
+      "world": 100116
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.014352083333333333,
+      "conditionalBrier": 0.16007925,
+      "excessBrier": {
+        "events": 0.01165325814029576,
+        "ordered": 0.00018759530873912,
+        "pairs": 0.0020029610562255474,
+        "shared": 0.08992075
+      },
+      "extraCallGain": 0.002846918333600701,
+      "operatorEvidenceGain": 0.13674675,
+      "planWasOptimal": true,
+      "plannedGain": 0.014352083333333333,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.0018605,
+      "world": 100117
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.021528125,
+      "conditionalBrier": 0.124096875,
+      "excessBrier": {
+        "events": 0.08594853106425344,
+        "ordered": 5.764271539348169e-07,
+        "pairs": 0.027828997271262604,
+        "shared": 0.125903125
+      },
+      "extraCallGain": 0.021944189837425097,
+      "operatorEvidenceGain": 0.104653125,
+      "planWasOptimal": true,
+      "plannedGain": 0.021528125,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.0,
+      "world": 100118
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.047521183125,
+      "conditionalBrier": 0.03510185185185185,
+      "excessBrier": {
+        "events": 0.01792829471335797,
+        "ordered": 0.0005906349730160057,
+        "pairs": 0.015310304646665501,
+        "shared": 0.0008534677592823397
+      },
+      "extraCallGain": 0.0063188070784191055,
+      "operatorEvidenceGain": 0.0005351851851851852,
+      "planWasOptimal": true,
+      "plannedGain": 0.047521183125,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100119
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100120
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100121
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100122
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100123
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100124
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100125
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100126
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100127
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100128
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100129
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100130
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100131
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100132
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100133
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100134
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100135
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.014352083333333333,
+      "conditionalBrier": 0.09091258333333334,
+      "excessBrier": {
+        "events": 0.021427235632692974,
+        "ordered": 4.6444414321660996e-05,
+        "pairs": 0.0011447965738634503,
+        "shared": 0.15908741666666668
+      },
+      "extraCallGain": 0.002846918333600701,
+      "operatorEvidenceGain": 0.06758008333333333,
+      "planWasOptimal": true,
+      "plannedGain": 0.014352083333333333,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.0018605,
+      "world": 100136
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.012533063159672194,
+      "conditionalBrier": 0.003773686928471263,
+      "excessBrier": {
+        "events": 0.14515438888785268,
+        "ordered": 2.0321258031792084e-07,
+        "pairs": 0.04117036620185453,
+        "shared": 9.339873015220766e-09
+      },
+      "extraCallGain": 3.3145839168926466e-07,
+      "operatorEvidenceGain": 3.6149541659590803e-06,
+      "planWasOptimal": true,
+      "plannedGain": 0.012533063159672194,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100137
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.01668888009938627,
+      "conditionalBrier": 0.09688313596770654,
+      "excessBrier": {
+        "events": 0.030644530017709184,
+        "ordered": 0.0015805259573238553,
+        "pairs": 0.008004489106532254,
+        "shared": 0.15311686403229346
+      },
+      "extraCallGain": 0.00020553898152134828,
+      "operatorEvidenceGain": 0.06994264057600147,
+      "planWasOptimal": true,
+      "plannedGain": 0.01668888009938627,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.00503756185096307,
+      "world": 100138
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 1.1332654660661252e-06,
+      "conditionalBrier": 0.02984296875,
+      "excessBrier": {
+        "events": 0.0731184158377826,
+        "ordered": 0.00027130474663127833,
+        "pairs": 0.022635681810966323,
+        "shared": 0.0008283579755437965
+      },
+      "extraCallGain": 1.1332654660661252e-06,
+      "operatorEvidenceGain": 0.00067734375,
+      "planWasOptimal": false,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100139
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100140
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100141
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100142
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100143
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100144
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100145
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100146
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100147
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.020067361527188327,
+      "conditionalBrier": 0.01967454646005503,
+      "excessBrier": {
+        "events": 0.008160249824869549,
+        "ordered": 4.4991032641856296e-05,
+        "pairs": 0.015502442251032426,
+        "shared": 4.815833262004826e-05
+      },
+      "extraCallGain": 0.00018922241357390514,
+      "operatorEvidenceGain": 0.0009020486358600783,
+      "planWasOptimal": true,
+      "plannedGain": 0.020067361527188327,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100148
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.05740833333333333,
+      "conditionalBrier": 0.10882349639288608,
+      "excessBrier": {
+        "events": 0.0991328444856009,
+        "ordered": 0.005155011905081365,
+        "pairs": 0.028427494672794377,
+        "shared": 0.0959006336341794
+      },
+      "extraCallGain": 0.007639269799084999,
+      "operatorEvidenceGain": 0.0677084860409192,
+      "planWasOptimal": true,
+      "plannedGain": 0.05740833333333333,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.029188817303859162,
+      "world": 100149
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0010240110079119367,
+      "conditionalBrier": 0.08840775623268698,
+      "excessBrier": {
+        "events": 0.024390820007985238,
+        "ordered": 0.00035515214129009135,
+        "pairs": 0.00047201642275094874,
+        "shared": 0.013309033892789753
+      },
+      "extraCallGain": 0.0033885480057783044,
+      "operatorEvidenceGain": 0.05566038781163435,
+      "planWasOptimal": true,
+      "plannedGain": 0.0010240110079119367,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0008245983379501385,
+      "world": 100150
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.013527286874048096,
+      "conditionalBrier": 0.03911109112092477,
+      "excessBrier": {
+        "events": 0.02786143053161066,
+        "ordered": 0.00011756158341010981,
+        "pairs": 0.021584134321875555,
+        "shared": 0.00011756158341010973
+      },
+      "extraCallGain": 0.007026952808894284,
+      "operatorEvidenceGain": 0.0006015713953673111,
+      "planWasOptimal": true,
+      "plannedGain": 0.013527286874048096,
+      "sharedSupported": true,
+      "witnessLineageGain": 2.6733053055991675e-07,
+      "world": 100151
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.003874362759094661,
+      "conditionalBrier": 0.11582906629505507,
+      "excessBrier": {
+        "events": 0.009255301085364277,
+        "ordered": 0.0001455705584904371,
+        "pairs": 0.001845147207892774,
+        "shared": 0.03340719052408047
+      },
+      "extraCallGain": 0.0012990507498075454,
+      "operatorEvidenceGain": 0.10314398446542855,
+      "planWasOptimal": true,
+      "plannedGain": 0.003874362759094661,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.026489652645339284,
+      "world": 100152
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.05690326110225051,
+      "conditionalBrier": 0.03216097411847476,
+      "excessBrier": {
+        "events": 0.05283302127478366,
+        "ordered": 0.000749409791243432,
+        "pairs": 0.16018303997346675,
+        "shared": 0.0018854722072800772
+      },
+      "extraCallGain": 7.414508851780195e-07,
+      "operatorEvidenceGain": 0.0005494450515475481,
+      "planWasOptimal": true,
+      "plannedGain": 0.05690326110225051,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100153
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.01668888009938627,
+      "conditionalBrier": 0.09783843311286823,
+      "excessBrier": {
+        "events": 0.037370528050485845,
+        "ordered": 0.0005390191712582365,
+        "pairs": 0.001798873249175026,
+        "shared": 0.00042642739404878704
+      },
+      "extraCallGain": 5.9893746625445655e-06,
+      "operatorEvidenceGain": 0.07010810797205921,
+      "planWasOptimal": true,
+      "plannedGain": 0.01668888009938627,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.003090886603224941,
+      "world": 100154
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0020762988415331807,
+      "conditionalBrier": 0.043519529085872574,
+      "excessBrier": {
+        "events": 0.001711278850077469,
+        "ordered": 0.00011846459536853229,
+        "pairs": 0.0006019272103871559,
+        "shared": 0.004638365650969529
+      },
+      "extraCallGain": 0.0006407393208392627,
+      "operatorEvidenceGain": 0.039426108033240995,
+      "planWasOptimal": true,
+      "plannedGain": 0.0020762988415331807,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.000452867457138579,
+      "world": 100155
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100156
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100157
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100158
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100159
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100160
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100161
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100162
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100163
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100164
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100165
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100166
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100167
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100168
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100169
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100170
+    },
+    {
+      "attached": false,
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100171
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.00024439403891962094,
+      "conditionalBrier": 0.012187821911451345,
+      "excessBrier": {
+        "events": 0.007690367023823818,
+        "ordered": 1.0410058872808508e-05,
+        "pairs": 0.002757794285284219,
+        "shared": 0.23781217808854865
+      },
+      "extraCallGain": 0.0009469186313769305,
+      "operatorEvidenceGain": 0.0006751509421814053,
+      "planWasOptimal": true,
+      "plannedGain": 0.00024439403891962094,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.0,
+      "world": 100172
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 4.666985707894839e-05,
+      "conditionalBrier": 0.051341598540505365,
+      "excessBrier": {
+        "events": 0.004436883451530604,
+        "ordered": 0.00012274696761644847,
+        "pairs": 0.0006437615276435707,
+        "shared": 0.008992587997623511
+      },
+      "extraCallGain": 5.139211759559703e-06,
+      "operatorEvidenceGain": 0.04131310281972323,
+      "planWasOptimal": true,
+      "plannedGain": 4.666985707894839e-05,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.000144430637157458,
+      "world": 100173
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.021944189837425097,
+      "conditionalBrier": 0.10949499272269904,
+      "excessBrier": {
+        "events": 0.0771117616985545,
+        "ordered": 1.0969630608337998e-05,
+        "pairs": 0.004319632605113465,
+        "shared": 0.14050500727730095
+      },
+      "extraCallGain": 0.0068125544775496935,
+      "operatorEvidenceGain": 0.08076088697857371,
+      "planWasOptimal": true,
+      "plannedGain": 0.021944189837425097,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.026111735542542387,
+      "world": 100174
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.006043474142747398,
+      "conditionalBrier": 0.10925721533035876,
+      "excessBrier": {
+        "events": 0.06148798468874911,
+        "ordered": 0.0022724854029736647,
+        "pairs": 0.0074402476746275705,
+        "shared": 0.05070021189941775
+      },
+      "extraCallGain": 0.008288053793310834,
+      "operatorEvidenceGain": 0.06911365912880836,
+      "planWasOptimal": true,
+      "plannedGain": 0.006043474142747398,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0015984217257075898,
+      "world": 100175
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.014352083333333333,
+      "conditionalBrier": 0.16203125,
+      "excessBrier": {
+        "events": 0.023151130821991165,
+        "ordered": 0.00011453817248131046,
+        "pairs": 0.009354152074804214,
+        "shared": 0.08796875
+      },
+      "extraCallGain": 0.003242161041281917,
+      "operatorEvidenceGain": 0.13178541666666665,
+      "planWasOptimal": true,
+      "plannedGain": 0.014352083333333333,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.015504166666666666,
+      "world": 100176
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0861125,
+      "conditionalBrier": 0.0388875,
+      "excessBrier": {
+        "events": 0.06451358654626348,
+        "ordered": 0.001465842130337178,
+        "pairs": 0.2079977013447728,
+        "shared": 0.001469421310361182
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0861125,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100177
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.020564475636541187,
+      "conditionalBrier": 0.09275833389863002,
+      "excessBrier": {
+        "events": 0.04958394625593316,
+        "ordered": 0.0005459417478276085,
+        "pairs": 0.010108883209231994,
+        "shared": 0.004007190805231026
+      },
+      "extraCallGain": 0.0037776461653323723,
+      "operatorEvidenceGain": 0.07151183124477994,
+      "planWasOptimal": true,
+      "plannedGain": 0.020564475636541187,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0061385503812323335,
+      "world": 100178
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.037699620588111354,
+      "conditionalBrier": 0.026539048657977377,
+      "excessBrier": {
+        "events": 0.05267797047698909,
+        "ordered": 0.0009748522850196932,
+        "pairs": 7.883794024854804e-05,
+        "shared": 0.003077238887662891
+      },
+      "extraCallGain": 1.6287836522061648e-06,
+      "operatorEvidenceGain": 0.0008087151774120041,
+      "planWasOptimal": true,
+      "plannedGain": 0.037699620588111354,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100179
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0038383656471469643,
+      "conditionalBrier": 0.1192798364688868,
+      "excessBrier": {
+        "events": 0.0138238250368118,
+        "ordered": 2.1588975435328156e-05,
+        "pairs": 0.004878480189902799,
+        "shared": 0.13072016353111318
+      },
+      "extraCallGain": 0.0051757983396052845,
+      "operatorEvidenceGain": 0.10586730045709286,
+      "planWasOptimal": true,
+      "plannedGain": 0.0038383656471469643,
+      "sharedSupported": false,
+      "witnessLineageGain": 0.0013022717408972579,
+      "world": 100180
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.014352083333333333,
+      "conditionalBrier": 0.09367925,
+      "excessBrier": {
+        "events": 0.02051689294703611,
+        "ordered": 9.592148126075227e-05,
+        "pairs": 0.017589766173400773,
+        "shared": 0.15632074999999998
+      },
+      "extraCallGain": 0.021083236356847494,
+      "operatorEvidenceGain": 0.07034675,
+      "planWasOptimal": true,
+      "plannedGain": 0.014352083333333333,
+      "sharedSupported": false,
+      "witnessLineageGain": 1.6055555555555557e-05,
+      "world": 100181
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.01152273286847039,
+      "conditionalBrier": 0.12385395848064433,
+      "excessBrier": {
+        "events": 0.007937255145810049,
+        "ordered": 0.00516835880060616,
+        "pairs": 0.00024959780187734166,
+        "shared": 0.01244937934424164
+      },
+      "extraCallGain": 0.009992743347390762,
+      "operatorEvidenceGain": 0.06666561747562956,
+      "planWasOptimal": false,
+      "plannedGain": 0.011220466067266184,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100182
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.04251601624116801,
+      "conditionalBrier": 0.09867206786063998,
+      "excessBrier": {
+        "events": 0.0852604555455387,
+        "ordered": 0.0004848805527323631,
+        "pairs": 0.12145312957268097,
+        "shared": 0.005416561482767682
+      },
+      "extraCallGain": 0.009100657739450204,
+      "operatorEvidenceGain": 0.05232417015405097,
+      "planWasOptimal": true,
+      "plannedGain": 0.04251601624116801,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.002549930487638023,
+      "world": 100183
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0022781357423090243,
+      "conditionalBrier": 0.0702585580245391,
+      "excessBrier": {
+        "events": 0.008661995454281451,
+        "ordered": 0.0016315950043734827,
+        "pairs": 0.003117036393833462,
+        "shared": 0.020912777006381236
+      },
+      "extraCallGain": 0.0002951448497259819,
+      "operatorEvidenceGain": 0.0558107224479658,
+      "planWasOptimal": true,
+      "plannedGain": 0.0022781357423090243,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.00029028477321800023,
+      "world": 100184
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0861125,
+      "conditionalBrier": 0.0388875,
+      "excessBrier": {
+        "events": 0.062079277032132146,
+        "ordered": 0.00092341354223421,
+        "pairs": 0.16039013977183994,
+        "shared": 0.0009234135422342097
+      },
+      "extraCallGain": 0.015862158061460123,
+      "operatorEvidenceGain": 0.0,
+      "planWasOptimal": true,
+      "plannedGain": 0.0861125,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100185
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.03134369999341009,
+      "conditionalBrier": 0.03624770338593328,
+      "excessBrier": {
+        "events": 0.055457561650896055,
+        "ordered": 0.001026660935263041,
+        "pairs": 0.0019016575636297147,
+        "shared": 0.0015126015940487845
+      },
+      "extraCallGain": 1.5753505314091006e-05,
+      "operatorEvidenceGain": 0.001032347641807952,
+      "planWasOptimal": true,
+      "plannedGain": 0.03134369999341009,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.00018778035503684665,
+      "world": 100186
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.05690326110225051,
+      "conditionalBrier": 0.03216097411847476,
+      "excessBrier": {
+        "events": 0.04180811414015808,
+        "ordered": 0.00011898785915319748,
+        "pairs": 0.03756807865575461,
+        "shared": 0.0005534451467116724
+      },
+      "extraCallGain": 3.4087916869001237e-06,
+      "operatorEvidenceGain": 0.0005494450515475481,
+      "planWasOptimal": true,
+      "plannedGain": 0.05690326110225051,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100187
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0009775761556784837,
+      "conditionalBrier": 0.060510543926839015,
+      "excessBrier": {
+        "events": 0.06506199495983232,
+        "ordered": 6.761812125038929e-06,
+        "pairs": 0.10595784076301207,
+        "shared": 6.7618121250390305e-06
+      },
+      "extraCallGain": 0.015095776735518417,
+      "operatorEvidenceGain": 0.010031334892180192,
+      "planWasOptimal": true,
+      "plannedGain": 0.0009775761556784837,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100188
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0036802307433493426,
+      "conditionalBrier": 0.08597961508541671,
+      "excessBrier": {
+        "events": 0.05050458700899416,
+        "ordered": 3.6569039933753354e-05,
+        "pairs": 0.03688264362749635,
+        "shared": 3.6818917443290696e-05
+      },
+      "extraCallGain": 0.00030401546278044703,
+      "operatorEvidenceGain": 0.08008206655131475,
+      "planWasOptimal": true,
+      "plannedGain": 0.0036802307433493426,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.005817250945210308,
+      "world": 100189
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.0058297987688985505,
+      "conditionalBrier": 0.09069778851379329,
+      "excessBrier": {
+        "events": 0.006877508807830498,
+        "ordered": 0.003287296162255812,
+        "pairs": 0.005615109866034262,
+        "shared": 0.028339981270379393
+      },
+      "extraCallGain": 0.0001452339410432221,
+      "operatorEvidenceGain": 0.0805795780821386,
+      "planWasOptimal": true,
+      "plannedGain": 0.0058297987688985505,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0,
+      "world": 100190
+    },
+    {
+      "attached": true,
+      "bestAvailableGain": 0.035602142116092785,
+      "conditionalBrier": 0.07266428518538044,
+      "excessBrier": {
+        "events": 0.0527842422319511,
+        "ordered": 0.00010042437482665775,
+        "pairs": 0.012000380518058578,
+        "shared": 0.011596068617868632
+      },
+      "extraCallGain": 0.00483255035698973,
+      "operatorEvidenceGain": 0.0467740427465436,
+      "planWasOptimal": true,
+      "plannedGain": 0.035602142116092785,
+      "sharedSupported": true,
+      "witnessLineageGain": 0.0002463885501030446,
+      "world": 100191
+    }
+  ],
+  "run": 503,
+  "sourceCommitment": "ceee51c122571f51ac01fde1f7480ad1c0188dbb06cb014a4b6f42817785d6b8",
+  "sourceRelease": "b813dbf4bb3f42a6f5b6588584bc367af4136211",
+  "summary": {
+    "all": {
+      "bestAvailableGain": 0.009565198965212292,
+      "conditionalBrier": 0.15976634181017924,
+      "excessBrier": {
+        "events": 0.02278046557241345,
+        "ordered": 0.0003669806384089691,
+        "pairs": 0.012972211264339091,
+        "shared": 0.02530674457642739
+      },
+      "extraCallGain": 0.0023576917786544797,
+      "operatorEvidenceGain": 0.021607599501416018,
+      "optimalPlans": 186,
+      "plannedGain": 0.009563366446027045,
+      "witnessLineageGain": 0.0023792882307242694,
+      "worlds": 192
+    },
+    "attached": {
+      "bestAvailableGain": 0.019130397930424585,
+      "conditionalBrier": 0.06953268362035848,
+      "excessBrier": {
+        "events": 0.0455609311448269,
+        "ordered": 0.0007339612768179382,
+        "pairs": 0.025944422528678183,
+        "shared": 0.05061348915285478
+      },
+      "extraCallGain": 0.0047153835573089595,
+      "operatorEvidenceGain": 0.043215199002832036,
+      "optimalPlans": 90,
+      "plannedGain": 0.01912673289205409,
+      "witnessLineageGain": 0.004758576461448539,
+      "worlds": 96
+    },
+    "detached": {
+      "bestAvailableGain": 0.0,
+      "conditionalBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "ordered": 0.0,
+        "pairs": 0.0,
+        "shared": 0.0
+      },
+      "extraCallGain": 0.0,
+      "operatorEvidenceGain": 0.0,
+      "optimalPlans": 96,
+      "plannedGain": 0.0,
+      "witnessLineageGain": 0.0,
+      "worlds": 96
+    },
+    "unsupportedByShared": {
+      "bestAvailableGain": 0.015771040399418998,
+      "conditionalBrier": 0.07912761083248014,
+      "excessBrier": {
+        "events": 0.037435596576289164,
+        "ordered": 0.00029784444180944744,
+        "pairs": 0.010630679711295476,
+        "shared": 0.17087238916751987
+      },
+      "extraCallGain": 0.006199877318919559,
+      "operatorEvidenceGain": 0.057137956474757466,
+      "optimalPlans": 25,
+      "plannedGain": 0.015771040399418998,
+      "witnessLineageGain": 0.005146137900789019,
+      "worlds": 25
+    }
+  }
+}
