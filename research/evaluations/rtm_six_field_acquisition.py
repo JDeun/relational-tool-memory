@@ -327,8 +327,8 @@ def evaluate(models, metadata, calls, release, *, fieldwise=False, connected=Fal
                 supports[arm].append(receipts[point])
             stages.append({"steps": plans, "planSeal": checkpoint, "executions": list(receipts.values())})
         predictions = {}
-        for name, (reader, planner) in readings.items():
-            observed = evidence(supports[planner])
+        for name, (reader, source_arm) in readings.items():
+            observed = evidence(supports[source_arm])
             predictions[name] = (neural_predict(models[reader], observed, queries) if reader in models else
                                  direct_predict(allowed(oracle[panel] if reader == "oracle" else prior, observed), queries))
         discoveries = {arm: witnessed(evidence(records), evidence(initial)) for arm, records in supports.items()}
