@@ -48,6 +48,8 @@ def adaptive_catalog(schema, adaptive, identities, channels):
     mode = ("selective",) if selective else ("current",)
     if not selective and isinstance(adaptive, dict) and "stale_fallback" in adaptive:
         mode += ("stale_fallback",)
+    if isinstance(adaptive, dict) and "require_same_policy_instance" in adaptive:
+        mode += ("require_same_policy_instance",)
     shape(adaptive, ("route_bits", "witness", "challenge_points", *mode))
     bits = adaptive["route_bits"]
     require(isinstance(bits, list) and len(bits) == 2
@@ -63,6 +65,10 @@ def adaptive_catalog(schema, adaptive, identities, channels):
             "Adaptive witness and challenge requests must each have a distinct identity.")
     catalog = {"route_bits": bits, "witness": adaptive["witness"],
                "witness_requests": identities, "challenge_requests": choices}
+    bind_instance = adaptive.get("require_same_policy_instance", False)
+    require(type(bind_instance) is bool, "Expected a Boolean policy instance requirement.")
+    if bind_instance:
+        catalog["require_same_policy_instance"] = True
     if selective:
         catalog["selective"] = selective_route_catalog(adaptive["selective"], (*bits, adaptive["witness"]), channels)
     else:

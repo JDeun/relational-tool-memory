@@ -226,31 +226,43 @@ class VersionedToolExecution(TestCase):
                 "adaptive_route": spec}
         ticket = {"revision": 4, "plan": plan, "policy_version": "policy-1"}
 
-        def reading(identity, attempt, binding, steps, states):
+        def reading(identity, attempt, binding, steps, states, *, instance=None):
             result = {"point": 0, "receipt": {"scope": "quota", "attempt": attempt, "policy_version": "policy-1",
                                                 "status": "completed", "outcome": 0, "request_sha256": identity},
                       "executed_steps": list(steps),
                       "executed_transitions": [[name, before, after]
                                                for name, before, after in zip(steps, states[:-1], states[1:], strict=True)]}
+            if instance is not None:
+                result["policy_instance_sha256"] = instance
             return {**result, "signature": signer.sign(stage_signature_payload(result, binding)).hex()}
 
-        for case, expected in (("valid", ["witness", "lane-2"]), ("invalidFirst", ["witness"]),
-                               ("policyChanged", ["witness", "lane-2"]), ("duplicateAttempt", ["witness", "lane-2"])):
+        instance_cases = {"sameInstance", "missingFirstInstance", "missingSecondInstance", "differentInstance", "tamperedInstance"}
+        cases = ("valid", "invalidFirst", "policyChanged", "duplicateAttempt", "sameInstance", "missingFirstInstance",
+                 "missingSecondInstance", "differentInstance", "tamperedInstance")
+        for case in cases:
+            enabled = case in instance_cases
+            spec["require_same_policy_instance"] = enabled
             called = []
 
             def read(action, _, binding):
                 called.append(action)
                 if action == "witness":
-                    result = reading("a" * 64, "0" * 64, binding, stages, (0, 1, 0, 1, 1))
+                    instance = "2" * 64 if enabled and case != "missingFirstInstance" else None
+                    result = reading("a" * 64, "0" * 64, binding, stages, (0, 1, 0, 1, 1), instance=instance)
                     if case == "invalidFirst":
                         result["executed_transitions"][-1][2] = 0
                     return result
                 if case == "policyChanged":
                     return {"point": 0, "policy_version": "policy-2", "status": "policy_changed"}
-                return reading("e" * 64, ("0" if case == "duplicateAttempt" else "1") * 64, binding, ("result",), (0, 1))
+                instance = ("3" if case == "differentInstance" else "2") * 64 if enabled and case != "missingSecondInstance" else None
+                result = reading("e" * 64, ("0" if case == "duplicateAttempt" else "1") * 64, binding,
+                                 ("result",), (0, 1), instance=instance)
+                if case == "tamperedInstance":
+                    result["policy_instance_sha256"] = "3" * 64
+                return result
 
             with self.subTest(case=case):
-                if case in ("invalidFirst", "duplicateAttempt"):
+                if case not in ("valid", "policyChanged", "sameInstance"):
                     with self.assertRaises(ToolProtocolError):
                         collect_adaptive_measurement(ticket, scope="quota", read=read)
                 else:
@@ -259,6 +271,7 @@ class VersionedToolExecution(TestCase):
                         self.assertEqual(packet, {"policy_version": "policy-2", "status": "policy_changed"})
                     else:
                         self.assertEqual(len(packet["adaptive_readings"]), 1)
+                expected = ["witness"] if case in ("invalidFirst", "missingFirstInstance") else ["witness", "lane-2"]
                 self.assertEqual(called, expected)
 
 
@@ -778,6 +791,7 @@ class LearnedInstrumentSelection(TestCase):
             "points": [{"payload": {"point": point, "read": "witness"}, "context": {}} for point in range(2)],
             "channels": settings, "atomic": True, "signing_public_key": signer.public_key().public_bytes_raw().hex(),
             "adaptive_route": {"route_bits": [projection("high"), projection("low")], "current": projection("current"),
+                               "require_same_policy_instance": True,
                                "witness": projection("confirmed"),
                                "challenge_points": [[{"payload": {"point": point, "read": lane}, "context": {}}
                                                      for lane in range(5)] for point in range(2)],
@@ -806,6 +820,7 @@ class LearnedInstrumentSelection(TestCase):
 
         called = []
         missing = True
+        other_instance = False
 
         def provider(action, point, binding):
             called.append((action, point))
@@ -826,13 +841,24 @@ class LearnedInstrumentSelection(TestCase):
                 "attempt": f"{len(called):064x}", "outcome": 0,
             }, "executed_steps": steps, "executed_transitions": [
                 [name, before, after] for name, before, after in zip(steps, [0, *bits[:-1]], bits, strict=True)
-            ]}
+            ], "policy_instance_sha256": f"{point + (2 if other_instance and action != 'witness' else 0):064x}"}
             return {**packet, "signature": signer.sign(stage_signature_payload(packet, binding)).hex()}
 
         with self.assertRaisesRegex(ToolProtocolError, "approved stage did not execute"):
             collect_adaptive_measurement(ticket, scope="approved", read=provider)
         self.assertEqual(called, [("witness", 0)])
         missing = False
+        other_instance = True
+        with self.assertRaisesRegex(ToolProtocolError, "policy instance confirmed by the witness"):
+            collect_adaptive_measurement(ticket, scope="approved", read=provider)
+        old_collector_ticket = deepcopy(ticket)
+        del old_collector_ticket["plan"]["adaptive_route"]["require_same_policy_instance"]
+        invalid = collect_adaptive_measurement(old_collector_ticket, scope="approved", read=provider)
+        del invalid["status"], invalid["policy_version"]
+        with self.assertRaisesRegex(ServiceError, "policy instance confirmed by the witness"):
+            append("different-instance", 3, "measure", **invalid)
+        self.assertEqual(ledger.get("approved")[1]["measured"], {})
+        other_instance = False
         called.clear()
         evidence = collect_adaptive_measurement(ticket, scope="approved", read=provider)
         self.assertEqual(called, [("witness", 0), ("lane-2", 0), ("witness", 1), ("common", 1)])
