@@ -407,6 +407,8 @@ R553에서는 일정 허용·거절 정책이 섞이면 기존 가설 판독이 
 
 같은 과거 근거로 두 분포를 정확히 열거한 직접 판독은 지속 집단에서 0.23595, 전체에서 0.24210이었다. 전체에서 혼합 판독의 Brier가 0.00801 높았으며 차이의 95% 구간은 [0.00247, 0.01373]이었다. 고정 혼합 사전으로 같은 두 판독을 비교한 대조가 없어, 이 시험의 이득을 과거 관측만의 기여로 귀속할 수 없다. 사전 등록한 개발 기준을 통과했으며 업무 결정 채택은 보류한다.
 
+같은 Mac 보류 표본의 사후 진단에서 현재 근거를 읽기 전의 두 분포 비중을 50%씩 고정해 다시 계산했다. 과거 근거를 적용한 혼합 판독의 전체 Brier는 이 고정 대조보다 0.00237 높았으며 차이의 95% 구간 [−0.00066, 0.00553]은 0을 포함했다. 무통보 반전에서 과거 근거를 적용한 정확 직접 판독은 고정 대조보다 0.00568 높았다. 현재 근거와 두 판독을 조합하는 효과는 관찰됐고, 과거 관측을 추가하는 이점은 확인하지 못했다. [고정 비중 진단](../research/results/rtm-autoresearch-554-fixed-prior-retrospective.json)
+
 두 장치의 과거·현재 영수증, 응답 여부, 결과와 분류가 일치했다. 혼합 판독의 최대 확률 차이는 $1.66\times10^{-6}$였으며 각 장치에서 자기 기록의 576개 정책과 예측 봉인을 독립적으로 재현했다. 실행 소스는 `e72fa648ef047309def32776ace74dc989f46423`다. [Mac 결과](../research/results/rtm-autoresearch-554-mac.json.gz) · [GB10 결과](../research/results/rtm-autoresearch-554-gb10.json.gz) · [실행기](../research/evaluations/rtm_axis_history_prior.py)
 
 ```sh
@@ -416,5 +418,8 @@ python research/evaluations/rtm_axis_prior_shift.py \
   --weights research/models/r546/equivariant.safetensors --training research/models/r546/training.json
 python research/evaluations/rtm_axis_history_prior.py \
   --audit research/results/rtm-autoresearch-554-mac.json.gz \
+  --weights research/models/r546/equivariant.safetensors --training research/models/r546/training.json
+python research/evaluations/rtm_axis_history_prior.py \
+  --fixed-prior-audit research/results/rtm-autoresearch-554-mac.json.gz \
   --weights research/models/r546/equivariant.safetensors --training research/models/r546/training.json
 ```

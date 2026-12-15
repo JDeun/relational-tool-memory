@@ -69,10 +69,9 @@ def prior_after_history(history):
     return .125 + .75 * shifted / (shifted + ordinary)
 
 
-def forecast(memory, model, empirical, episode, rows, history):
+def forecast(memory, model, empirical, episode, rows, before):
     kind, _, hidden, _ = world(episode)
     descriptor = grouped.context(kind, hidden, 1)
-    before = prior_after_history(history)
     belief = model.restore(rows)
     if belief is None or not supported_relation(rows, descriptor):
         return dict.fromkeys(METHODS), before, None
@@ -91,6 +90,11 @@ def forecast(memory, model, empirical, episode, rows, history):
     return dict(zip(METHODS, (registered, direct, axis, blend, exact), strict=True)), before, after
 
 
+def loss(row, method):
+    probability = row["predictions"][method]
+    return ((.5 if probability is None else probability) - row["outcome"]["rejected"]) ** 2
+
+
 def summary(rows):
     subsets = {"all": rows, "persisting": [row for row in rows if row["panel"] != "reversed"]}
     subsets.update({panel: [row for row in rows if row["panel"] == panel] for panel in PANELS})
@@ -100,10 +104,6 @@ def summary(rows):
         scores = {arm: grouped.score([row["predictions"][arm] for row in cohort], outcomes) for arm in METHODS}
         pairs = {}
         for arm in ("empirical", "axis", "historyExact"):
-            def loss(row, method):
-                p = row["predictions"][method]
-                return ((.5 if p is None else p) - row["outcome"]["rejected"]) ** 2
-
             delta = [loss(row, arm) - loss(row, "historyBlend") for row in cohort]
             pairs[arm] = {"gain": mean(delta), "interval": grouped.confidence_interval(delta)}
         summary[panel] = {"scores": scores, "historyBlendOver": pairs,
@@ -111,7 +111,7 @@ def summary(rows):
     return summary
 
 
-def evaluate(weights, training, calls, release):
+def evaluate(weights, training, calls, release, *, fixed_prior=None):
     memory = AxisMemory.load(weights)
     log = json.loads(training.read_text())
     assert memory.weights_digest == log["runs"]["equivariant"]["sha256"]
@@ -125,7 +125,8 @@ def evaluate(weights, training, calls, release):
         history = [[grouped.take(call, NAMESPACE, episode, point, 1, 1000 + 2 * index + side)
                     for side, point in enumerate(pair)] for index, pair in enumerate(PAIRS)]
         support, observed = prior.observe(call, episode, namespace=NAMESPACE, world_policy=world)
-        predictions, history_prior, current_prior = forecast(memory, hypotheses, empirical, episode, support, history)
+        before = prior_after_history(history) if fixed_prior is None else fixed_prior
+        predictions, history_prior, current_prior = forecast(memory, hypotheses, empirical, episode, support, before)
         result.append({"episode": episode, "panel": PANELS[episode // PER_PANEL], "tool": signed.TOOLS[kind],
                        "transport": transport, "query": hidden, "history": history, "observations": observed,
                        "historyPrior": history_prior, "currentPrior": current_prior, "predictions": predictions})
@@ -139,11 +140,29 @@ def evaluate(weights, training, calls, release):
             "summary": summary(result), "rows": result}
 
 
+def compare_fixed_prior(archived, fixed):
+    ignored = {"historyPrior", "currentPrior", "predictions"}
+    paired = list(zip(archived["rows"], fixed["rows"], strict=True))
+    for adaptive, baseline in paired:
+        assert {key: value for key, value in adaptive.items() if key not in ignored} == {
+            key: value for key, value in baseline.items() if key not in ignored
+        }
+    scores = {}
+    for panel in ("all", *PANELS):
+        cohort = [(adaptive, baseline) for adaptive, baseline in paired if panel in ("all", adaptive["panel"])]
+        scores[panel] = {}
+        for method in ("historyBlend", "historyExact"):
+            delta = [loss(baseline, method) - loss(adaptive, method) for adaptive, baseline in cohort]
+            scores[panel][method] = {"gain": mean(delta), "interval": grouped.confidence_interval(delta)}
+    return {"run": RUN, "pairedPolicies": len(paired), "fixedShiftPrior": .5, "gainFromHistory": scores}
+
+
 def main():
     parser = argparse.ArgumentParser()
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--evaluate", action="store_true")
     modes.add_argument("--audit", type=Path)
+    modes.add_argument("--fixed-prior-audit", type=Path)
     modes.add_argument("--stdio", action="store_true")
     parser.add_argument("--weights", type=Path)
     parser.add_argument("--training", type=Path)
@@ -153,14 +172,18 @@ def main():
     if args.stdio:
         grouped.stdio(native_provider, name="Read-only validation with earlier policy evidence",
                       structured=True, payload_model=grouped.Probe)
-    elif args.audit:
-        with gzip.open(args.audit, "rt", encoding="utf-8") as stream:
+    elif args.audit or args.fixed_prior_audit:
+        with gzip.open(args.audit or args.fixed_prior_audit, "rt", encoding="utf-8") as stream:
             archived = json.load(stream)
         calls = dict.fromkeys(("openapi", "mcp"), lambda request: native_provider(**request))
         result = evaluate(args.weights, args.training, calls, archived["release"])
         assert json.loads(json.dumps(result)) == archived
-        print(json.dumps({"run": RUN, "verifiedPolicies": len(result["rows"]), "forecastSeal": result["forecastSeal"]},
-                         sort_keys=True))
+        if args.fixed_prior_audit:
+            fixed = evaluate(args.weights, args.training, calls, archived["release"], fixed_prior=.5)
+            print(json.dumps(compare_fixed_prior(result, fixed), indent=2, sort_keys=True))
+        else:
+            print(json.dumps({"run": RUN, "verifiedPolicies": len(result["rows"]), "forecastSeal": result["forecastSeal"]},
+                             sort_keys=True))
     else:
         with (grouped.http_tool(native_provider, published=grouped.API, endpoint=grouped.ROUTE, structured=True) as http,
               grouped.mcp_tool(__file__, structured=True) as mcp):
