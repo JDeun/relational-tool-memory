@@ -9,3 +9,32 @@ Mac과 GB10에서 고정 체크포인트와 동결 관계 가중치, 실제 Open
 계측 묶음 철회나 모순 정정 이후 두 판독이 보류되는지 확인한다. 실제 공급자를 다시 실행해 올바른 결과를 복원한다. 원장을 재기동하고 독립 감사했을 때 같은 리비전의 두 결과가 정확히 재현되고 다른 스코프의 판독이 유지돼야 한다. 동일 요청을 여러 작업자가 동시에 보내도 다른 스코프의 상태가 나타나면 실패다.
 
 이 실험의 제품 채택은 위 불변조건을 만족하는 실행기용 비교 기능에 적용한다. 학습형 예측을 업무 결정에 채택하려면 같은 근거의 기존 판독보다 Brier 0.01 이상 개선하고, 두 공급자 각각의 Brier가 0.005 넘게 열화하지 않아야 한다. 이 통제 시험은 경로 연결과 도구별 비교를 검증하며 광범위한 우위는 독립 도구에 대한 후속 검증으로 판정한다.
+
+### R521 결과
+
+`beb07da`의 실제 Qwen 서비스를 Mac과 GB10에서 각각 실행했다. 실제 OpenAPI·MCP의 보류 요청은 전송별 20건, 장치별 40건이었다. 두 판독 모두 40건에 확률을 제공했다. 기존 가설 판독은 장치별 40/40건, 학습한 내부 기억은 20/40건을 맞혔다. 확률값의 장치 간 최대 차이는 학습형 $3.44\times10^{-6}$, 기존 판독 $7.61\times10^{-6}$이었다.
+
+| GB10 보류 Brier | OpenAPI | MCP |
+| --- | ---: | ---: |
+| 기존 가설 판독 | 0.000000000021 | 0.000000000021 |
+| 학습형 관계 기억 | 0.43408 | 0.43513 |
+
+모순을 기록하면 두 판독이 각각 모든 보류 요청에서 보류했고, 독립 실행 결과로 정정한 뒤 40건의 두 예측을 모두 복원했다. 한 스코프의 계측을 함께 철회한 동안 동시 조회 120건을 장치마다 수행했다. 철회된 스코프는 보류를 반환했고 다른 스코프는 같은 예측을 유지했다. 강제 종료 뒤 보류가 유지됐고 새 진단 48건을 수집한 뒤 첫 스코프의 20개 예측이 복원됐다. 예전 정책과 아직 관측이 없는 새 정책은 모두 보류했다. 승인 밖 입력·다른 계측값과 조회 전용 토큰도 차단됐다. 독립 원장 감사 최종 리비전은 두 장치에서 OpenAPI 19, MCP 16이었다.
+
+장치별로 비교 기능의 채택 기준을 통과했다. 학습형 확률은 두 전송에서 모두 기존 판독보다 오차가 커 업무 결정용 채택 기준에 미달했다. 이 보류 표본에서 기존 판독의 Brier가 약 0이므로 완벽한 예측기도 0.01의 개선을 낼 수 없다. 이 사례에서는 제품 경로의 정합성과 학습형 판독의 열화를 식별했고, 추가 이득은 개선 여유가 있는 독립 표본에서 확인해야 한다.
+
+Mac의 보류 확률을 봉인한 리비전에서 실제 투영 관측을 전송별 12건 추출해 관계 기억만 따로 읽었다. Qwen에 입력하기 전에 나온 거절 확률은 0.98933∼1.00000이었고, Qwen을 거친 제품 확률은 0.92642∼0.93056이었다. 두 경우 모두 40건 중 20건을 맞혔다. 같은 관측을 GB10에서 재생했을 때도 두 전송에서 각각 10/20건을 맞혔다. 원장에 묶인 출처를 사후에 관측별 출처로 바꿔 본 민감도 검사에서는 내부 기억의 Brier가 OpenAPI 0.49819, MCP 0.60694였고 같은 기술자의 중복까지 제거하면 둘 다 약 0.73386이었다. 이 검사는 출처가 실제로 독립이라는 증거로 사용하지 않는다.
+
+같은 Mac 내부 상태의 판독에서 관계 슬롯만 0으로 바꿨을 때 거절 확률은 모든 입력에서 1로 포화했다. 경험의 값만 0으로 바꿨을 때는 0.09426∼0.29560이었다. 두 입력의 영향을 확인한 사후 민감도 검사이며, 어느 한 기억만 사용하면 새 입력의 정확도가 개선된다는 근거는 아직 없다.
+
+- [Mac 원본 결과](../research/results/rtm-autoresearch-521-mac.json) · [GB10 원본 결과](../research/results/rtm-autoresearch-521-gb10.json) · [동일 리비전 관측과 포화 진단](../research/results/rtm-autoresearch-521-diagnosis.json) · [GB10 진단 재생](../research/results/rtm-autoresearch-521-diagnosis-gb10.json) · [비교 경로 실행기](../research/evaluations/rtm_durable_learned_comparison.py)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_durable_learned_comparison.py \
+  --checkpoint "$rtm_checkpoint" --weights research/models/rtm-persistent-sparse.safetensors \
+  --release-commit "$(git rev-parse HEAD)"
+python research/evaluations/rtm_durable_memory_diagnosis.py \
+  --fixture research/results/rtm-autoresearch-521-diagnosis.json \
+  --weights research/models/rtm-persistent-sparse.safetensors
+```

@@ -1,0 +1,974 @@
+{
+  "cohorts": {
+    "http": {
+      "observations": [
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "group": "observe",
+          "identity": "016bdd69c54c8cc42323eeea753b215429f8fc5d0448f1c01ef4f02e45f6c7a9",
+          "kind": "observation",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "group": "observe",
+          "identity": "427c2f9efed4e4604d54bd6973ab87c6edc205cc8066b6e39fdaa3f624c9fc28",
+          "kind": "observation",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "group": "observe",
+          "identity": "070f4bd79ab61dbc66de36ab5140c1ed97ba1b9b06babcb8a3087c6f8b714115",
+          "kind": "observation",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "group": "observe",
+          "identity": "aaf2c52baf202ec7574215606938f70cf2a88dbe44f1c9f6701d2e7c72815f09",
+          "kind": "observation",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "group": "observe",
+          "identity": "b8e1eea47cb1106f5fa0ad81ecae345458db7455a29f7612987dcf701bec92a6",
+          "kind": "observation",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "group": "observe",
+          "identity": "8c71a532bcff0b1be6195eae84f806c306ca29b0ddca01cf07b39377f4c48084",
+          "kind": "observation",
+          "rejected": 1
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "group": "probe",
+          "identity": "23dc2dd50afd96f2e6768aab43cd4747f172b6f9db18bed506ad69f26881e7a0",
+          "kind": "intervention",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "group": "observe",
+          "identity": "237ad13657192bdb5cd53ab6ced6a3870b283f41332f0e68679f45f9af003343",
+          "kind": "observation",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "group": "observe",
+          "identity": "d107bc2c7d79738beddfb4708c277a2df3b495ae141efabf4320eb66d644c6d8",
+          "kind": "observation",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "group": "probe",
+          "identity": "1ddc282f2995b865059d5d6d783a0cbc8602680421f0f3b37122477997c40030",
+          "kind": "intervention",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "group": "observe",
+          "identity": "51c449a22ca7aba697748670830aa5e7a94ba13dd2958a52d6e8c47d26c33da1",
+          "kind": "observation",
+          "rejected": 1
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "group": "observe",
+          "identity": "fe928db274bd9895294ac1e9a20b5759a5d6f3119480824b46b62bfd83f72c46",
+          "kind": "observation",
+          "rejected": 0
+        }
+      ],
+      "queries": {
+        "10": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9297481633512231
+        },
+        "11": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9297481633512231
+        },
+        "19": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9305623148900158
+        },
+        "20": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9305623148900158
+        },
+        "21": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9305623148900158
+        },
+        "22": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9305623148900158
+        },
+        "23": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9305623148900158
+        },
+        "31": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9301486121999085
+        },
+        "32": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9301486121999085
+        },
+        "33": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9301486121999085
+        },
+        "34": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9301486121999085
+        },
+        "35": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9301486121999085
+        },
+        "43": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9285515074033525
+        },
+        "44": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9285515074033525
+        },
+        "45": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9285515074033525
+        },
+        "46": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9285515074033525
+        },
+        "47": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9285515074033525
+        },
+        "7": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9297481633512231
+        },
+        "8": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9297481633512231
+        },
+        "9": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9297481633512231
+        }
+      },
+      "revision": 14
+    },
+    "mcp": {
+      "observations": [
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "group": "observe",
+          "identity": "db1a55e042c09170a49cab6aee640ea5be480c8a9b00790cb57f30a65df28552",
+          "kind": "observation",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "group": "observe",
+          "identity": "4beb0c526043d291e1fb85070942412ff99e6b69b2ac3cda67bd4c5a9c6dd13b",
+          "kind": "observation",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "group": "observe",
+          "identity": "ccb8b22959989c990b41b09436588b4bb0687d61536595da28ee7344df1212f6",
+          "kind": "observation",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "group": "observe",
+          "identity": "d213574faaecacdc3dbb4a6fc7a005df763946b5a6cfbddd6d2228fd8078c457",
+          "kind": "observation",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "group": "observe",
+          "identity": "2037a4cadd8a5a5be8118b6fbd9a814260c08983ce124b8f4f97237961c01f05",
+          "kind": "observation",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "group": "observe",
+          "identity": "e3b58983618d7c6ec3dd6e9e787cb75b7d6a96e0194546fc74aea0fd12e7ea3b",
+          "kind": "observation",
+          "rejected": 1
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "group": "probe",
+          "identity": "3cdc689a338cf6c0769bd700b93461201e3fdf166ffbeaabf82311808516e476",
+          "kind": "intervention",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "group": "observe",
+          "identity": "986b784a8f0ec86fd93330aad872deabfefba23992b5eef0ecd212d1c3724385",
+          "kind": "observation",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "group": "observe",
+          "identity": "a37dce488f54e04a4f7f5356a31cfbf3a12f3624cff538dfa2b00e83cd6dfd2c",
+          "kind": "observation",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "group": "probe",
+          "identity": "1e4633db1c05d1eb1b3ba38321cddb18fd0f1c4e78c1e8c7da64ac28af2b8468",
+          "kind": "intervention",
+          "rejected": 0
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "group": "observe",
+          "identity": "bbab984d709eaf6563715f22c0162a1b976815a73ff67b9d58157afd46e9bc53",
+          "kind": "observation",
+          "rejected": 1
+        },
+        {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "group": "observe",
+          "identity": "d4af45c50a3ab00de194d50bf5312880c25a4da1797c77670c43dd1e1fc4e2fb",
+          "kind": "observation",
+          "rejected": 0
+        }
+      ],
+      "queries": {
+        "10": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9297496911181194
+        },
+        "11": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9297496911181194
+        },
+        "19": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9264150469998002
+        },
+        "20": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9264150469998002
+        },
+        "21": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9264150469998002
+        },
+        "22": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9264150469998002
+        },
+        "23": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9264150469998002
+        },
+        "31": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9305623148900158
+        },
+        "32": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9305623148900158
+        },
+        "33": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9305623148900158
+        },
+        "34": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9305623148900158
+        },
+        "35": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "rejected": 1,
+          "served": 0.9305623148900158
+        },
+        "43": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9305115636012008
+        },
+        "44": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9305115636012008
+        },
+        "45": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9305115636012008
+        },
+        "46": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9305115636012008
+        },
+        "47": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9305115636012008
+        },
+        "7": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9297496911181194
+        },
+        "8": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9297496911181194
+        },
+        "9": {
+          "descriptor": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "rejected": 0,
+          "served": 0.9297496911181194
+        }
+      },
+      "revision": 14
+    }
+  },
+  "groupingSensitivity": {
+    "singletonByDescriptor": {
+      "http": 0.7338632881245872,
+      "mcp": 0.7338633635635242
+    },
+    "singletonByExecution": {
+      "http": 0.49818881074959653,
+      "mcp": 0.6069431370588265
+    }
+  },
+  "scores": {
+    "http": {
+      "cases": 20,
+      "diagnosticReadAblations": {
+        "withoutExperienceValues": {
+          "brier": 0.4145412071843423,
+          "range": [
+            0.09425918757915497,
+            0.2955987751483917
+          ]
+        },
+        "withoutRelationSlots": {
+          "brier": 0.5,
+          "range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "rawBrier": 0.4971737122884967,
+      "rawCorrect": 10,
+      "rawRange": [
+        0.9943317174911499,
+        1.0
+      ],
+      "servedBrier": 0.4340850894117607,
+      "servedCorrect": 10,
+      "servedRange": [
+        0.9285515074033525,
+        0.9305623148900158
+      ]
+    },
+    "mcp": {
+      "cases": 20,
+      "diagnosticReadAblations": {
+        "withoutExperienceValues": {
+          "brier": 0.4145412071843423,
+          "range": [
+            0.09425918757915497,
+            0.2955987751483917
+          ]
+        },
+        "withoutRelationSlots": {
+          "brier": 0.5,
+          "range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "rawBrier": 0.5000273874681094,
+      "rawCorrect": 10,
+      "rawRange": [
+        0.9893303513526917,
+        1.0
+      ],
+      "servedBrier": 0.4351306488878163,
+      "servedCorrect": 10,
+      "servedRange": [
+        0.9264150469998002,
+        0.9305623148900158
+      ]
+    }
+  },
+  "sourceRelease": "beb07da0c0c1d9a08e0f99837feb4dfb56d1d7c4",
+  "weightsSha256": "132e4b65b4514ebb487a29b5b7728c34c8da636e04c8388b0014cb55ba34e8bc"
+}
