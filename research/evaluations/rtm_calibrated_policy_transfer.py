@@ -123,13 +123,14 @@ if __name__ == "__main__":
     parser.add_argument("--trained", type=Path)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--weights", type=Path)
+    parser.add_argument("--release-commit")
     args = parser.parse_args()
     if args.fit:
         result = fit_calibration(json.loads(args.fit.read_text()))
     else:
-        if None in (args.trained, args.checkpoint, args.weights):
-            parser.error("Evaluation requires the fitted weights and frozen Qwen checkpoint.")
+        if None in (args.trained, args.checkpoint, args.weights, args.release_commit):
+            parser.error("Evaluation requires the fitted weights, frozen Qwen checkpoint and code commit.")
         frozen = json.loads(args.evaluate.read_text())
         assert frozen["run"] == 470 and frozen["hasLearnedContribution"]
-        result = prospective(args, frozen)
+        result = {**prospective(args, frozen), "releaseCommit": args.release_commit}
     print(json.dumps(result, indent=2, sort_keys=True))

@@ -1,0 +1,18 @@
+{
+  "calibration": {
+    "anchor": {
+      "calibrationRequests": 288,
+      "directScale": 0.897903270287473,
+      "memoryWeight": 0.05366313201738517
+    },
+    "probe": {
+      "calibrationRequests": 192,
+      "directScale": 0.7377873861990127,
+      "memoryWeight": 0.002468822782740669
+    }
+  },
+  "hasLearnedContribution": true,
+  "run": 470,
+  "sourceForecastCommitment": "d28eed1b47fc9ee8f7dd51fee4012ce929d0fd73ca205acbc74f36f02b09cab4",
+  "trainingCommit": "8e81e5cc5e5093598bccc359442b6c30bddbf9bb"
+}
