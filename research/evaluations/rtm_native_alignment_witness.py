@@ -81,9 +81,10 @@ def evaluate(model, metadata, calls, release):
             target.append(take(read["target"], "target", episode, point, 20 + stage))
         src, dst = base.evidence(source), base.evidence(target)
         plan = bound.design(prior, src, dst, queries)
-        commitment = grouped.seal({"episode": episode, "before": [source, target], "plan": plan})
-        receipts = {role: take(read[role], role, episode, plan["best"][role]["point"], 60)
-                    for role in study.ROLES}
+        selected = {role: plan["best"][role]["point"] for role in study.ROLES}
+        commitment = grouped.seal({"episode": episode, "before": [source, target],
+                                   "points": selected, "chosen": plan["chosen"]})
+        receipts = {role: take(read[role], role, episode, point, 60) for role, point in selected.items()}
         choices = {"sourceExtra": ("source", receipts["source"]), "targetExtra": ("target", receipts["target"]),
                    "chosenExtra": (plan["chosen"], receipts[plan["chosen"]])}
         predictions, before, after = interpret(model, prior, src, dst, queries, choices)
