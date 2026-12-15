@@ -31,7 +31,7 @@ RUN = 621
 VERSION = "supplier-2026-12"
 ENDPOINT = "/check"
 CHANNELS = {"http": ("inspection-band", "clearance"), "mcp": ("holding-lane", "review-mode")}
-ALIASES = {"http": ("서부", "Öst", "centro", "北区"), "mcp": ("west-7", "港区", "étage-3", "남부")}
+ALIASES = {"http": ("서항문", "Öst", "Sur", "北区门"), "mcp": ("W07", "港区南", "Ét3", "남부서")}
 SCOPES = {"http": "manifest-check", "mcp": "queue-check"}
 PATHS = {"http": (("shipment", "class"), ("tests", "extra")),
          "mcp": (("family",), ("envelope", "stress"))}
