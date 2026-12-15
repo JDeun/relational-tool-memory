@@ -224,7 +224,7 @@ def kernel(support, queries):
     return (.25 + weights @ values) / (.5 + weights.sum(axis=1))
 
 
-def transfer(read, source, target, queries):
+def transfer_components(read, source, target, queries):
     likelihood = MODE_PRIOR.copy()
     variant_predictions = []
     mappings = (*study.TABLES, POINTS)
@@ -247,9 +247,13 @@ def transfer(read, source, target, queries):
             points = tuple(int(mapping[point]) for point in queries)
             predicted = read(tuple(sorted(known.items())), points)
             variant_predictions.append([known.get(point, estimate) for point, estimate in zip(points, predicted, strict=True)])
-    likelihood /= likelihood.sum()
-    target_only = np.asarray(variant_predictions[-1])
-    mixture = likelihood @ np.array(variant_predictions)
+    return likelihood / likelihood.sum(), np.array(variant_predictions)
+
+
+def transfer(read, source, target, queries):
+    likelihood, variants = transfer_components(read, source, target, queries)
+    target_only = variants[-1]
+    mixture = likelihood @ variants
     protected = mixture if round(float(likelihood[-1]), 6) <= 1 / 3 else target_only
     return target_only, mixture, protected, likelihood
 
