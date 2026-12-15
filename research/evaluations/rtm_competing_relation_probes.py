@@ -65,19 +65,25 @@ def fits(bits, observed):
     return all(bits[cell] == outcome for cell, outcome in observed.items())
 
 
+def conditioned_families(learned, visible, origin):
+    states = []
+    independent = [[(bits, 1 / 8) for bits in compatible(visible[kind])] for kind in TARGETS]
+    choices = {"persistent": learned, "independent": independent}
+    choices.update({f"reverse/{axis}": [[(reverse_effect(bits, axis), mass) for bits, mass in values]
+                                       for values in learned] for axis in range(3)})
+    for family, target_options in choices.items():
+        first, second = [[(bits, mass) for bits, mass in options if fits(bits, visible[kind])]
+                         for kind, options in zip(TARGETS, target_options, strict=True)]
+        states.extend(((*origin, *a, *b), weight_a * weight_b * PRIORS[family], family)
+                      for (a, weight_a), (b, weight_b) in product(first, second))
+    return states
+
+
 def competing_states(history, visible):
     states = []
     for left, right in product(*(compatible(records) for records in visible[:2])):
         learned = [history.distribution(kind, left, right, visible[kind][0]) for kind in TARGETS]
-        independent = [[(bits, 1 / 8) for bits in compatible(visible[kind])] for kind in TARGETS]
-        choices = {"persistent": learned, "independent": independent}
-        choices.update({f"reverse/{axis}": [[(reverse_effect(bits, axis), mass) for bits, mass in values]
-                                           for values in learned] for axis in range(3)})
-        for family, target_options in choices.items():
-            first, second = [[(bits, mass) for bits, mass in options if fits(bits, visible[kind])]
-                             for kind, options in zip(TARGETS, target_options, strict=True)]
-            states.extend(((*left, *right, *a, *b), weight_a * weight_b * PRIORS[family], family)
-                          for (a, weight_a), (b, weight_b) in product(first, second))
+        states.extend(conditioned_families(learned, visible, (*left, *right)))
     return states
 
 

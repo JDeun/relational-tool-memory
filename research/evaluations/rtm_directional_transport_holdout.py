@@ -108,8 +108,8 @@ def stdio(resolve=actual, *, name="Read-only parser preview"):
 
 
 @contextmanager
-def mcp_tool(script=__file__):
-    params = StdioServerParameters(command=sys.executable, args=[script, "--stdio"],
+def mcp_tool(script=__file__, *, arguments=()):
+    params = StdioServerParameters(command=sys.executable, args=[script, "--stdio", *arguments],
                                    env={"PYTHONPATH": os.environ["PYTHONPATH"], "PYTHONDONTWRITEBYTECODE": "1"})
     with TemporaryFile(mode="w+") as log, start_blocking_portal() as portal:
         client = Client(stdio_client(params, errlog=log))
