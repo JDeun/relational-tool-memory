@@ -104,13 +104,13 @@ def http_tool(resolve=actual, *, published=OPENAPI, endpoint=ENDPOINT, structure
             thread.join()
 
 
-def stdio(resolve=actual, *, name="Read-only parser preview", structured=False):
+def stdio(resolve=actual, *, name="Read-only parser preview", structured=False, payload_model=Payload):
     server = MCPServer(name)
 
     if structured:
         @server.tool(structured_output=True)
-        def preview(payload: Payload) -> dict[str, Any]:
-            return resolve(**payload.model_dump())
+        def preview(payload: payload_model) -> dict[str, Any]:
+            return resolve(**payload.model_dump(exclude_unset=True))
     else:
         @server.tool()
         def preview(payload: Payload) -> dict[str, int]:

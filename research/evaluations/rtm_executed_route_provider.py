@@ -77,7 +77,7 @@ def attempt_id(identity, version):
     return sha256(f"rtm/492/receipt/{version}/{identity}".encode()).hexdigest()
 
 
-def execute(db, arguments, *, stage_value=None, stage_details=False, apply_stage=None, validate=None):
+def execute(db, arguments, *, stage_value=None, stage_details=False, apply_stage=None, validate=None, challenge=None):
     number, kind = arguments["world"], arguments["kind"]
     cell = PROFILES.index(arguments["profile"])
     malformed, marker = arguments["malformed"], arguments["marker"]
@@ -85,10 +85,16 @@ def execute(db, arguments, *, stage_value=None, stage_details=False, apply_stage
                                           JOIN entries AS e ON e.world = r.world AND e.kind = r.kind AND e.store = r.executed
                                           WHERE r.world = ? AND r.kind = ? AND e.cell = ?""", (number, kind, cell)).fetchone()
     reached = (cell & 1, cell >> 1, int(cell == 3))
+    start = 0
+    if challenge is not None:
+        start, strict = challenge["axis"], challenge["bit"]
+        if (not stage_details or kind not in TARGETS or malformed or cell != 3 or start not in range(3)
+                or strict not in (0, 1) or not stages & (1 << start) or not marker.startswith("trace-steps-challenge-")):
+            raise ValueError("A stage challenge requires a benign, approved suffix diagnostic.")
     executed = []
     transitions = []
     for axis, active in enumerate(reached):
-        if active and stages & (1 << axis):
+        if axis >= start and active and stages & (1 << axis):
             before = strict
             if apply_stage is not None:
                 strict = apply_stage(axis, strict)
