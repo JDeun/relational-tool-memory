@@ -77,8 +77,8 @@ def strategy_for(anchor):
 
 
 @contextmanager
-def persistent_http_tool():
-    schema = ToolSchema.from_openapi(API, prior.ROUTE, "post")
+def persistent_http_tool(*, publication=API, provider=resolve):
+    schema = ToolSchema.from_openapi(publication, prior.ROUTE, "post")
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -94,7 +94,7 @@ def persistent_http_tool():
 
         def do_GET(self):
             if self.path == "/openapi.json":
-                self.reply(API)
+                self.reply(publication)
             else:
                 self.reply({}, 404)
 
@@ -106,7 +106,7 @@ def persistent_http_tool():
             if not schema.validator.is_valid(body):
                 self.reply({}, 400)
                 return
-            self.reply(resolve(**body))
+            self.reply(provider(**body))
 
         def log_message(self, *_):
             pass
@@ -152,8 +152,8 @@ def decisions(row, method):
     return tuple(arm[key] for key in ("first", "second", "forecast"))
 
 
-def paired(sites, control):
-    shifts = [mean(probability_loss(row, control) - probability_loss(row, "versionGuard") for row in site) for site in sites]
+def paired(sites, control, *, candidate="versionGuard"):
+    shifts = [mean(probability_loss(row, control) - probability_loss(row, candidate) for row in site) for site in sites]
     return {"gain": mean(shifts), "interval": confidence_interval(shifts), "independentSites": len(shifts)}
 
 

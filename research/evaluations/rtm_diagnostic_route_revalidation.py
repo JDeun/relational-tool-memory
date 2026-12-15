@@ -231,7 +231,8 @@ def default_strategy(anchor):
 
 
 def capture(calls, count=WORLDS, *, namespace=HELD, world_for=world, transport_for=default_transport,
-            strategy_for=default_strategy, summarize_rows=None, correction_arm="adaptive"):
+            strategy_for=default_strategy, summarize_rows=None, correction_arm="adaptive",
+            actions=ACTIONS, read_receipt=reading):
     rows = []
     contexts = []
     take = partial(execute, namespace=namespace)
@@ -250,16 +251,16 @@ def capture(calls, count=WORLDS, *, namespace=HELD, world_for=world, transport_f
     for row, (call, plans, _) in zip(rows, contexts, strict=True):
         for index, (name, arm) in enumerate(row["arms"].items()):
             first = arm["first"]
-            receipt = take(call, row["world"], 2, ACTIONS[first], 0, 10 + index)
-            arm.update(firstReceipt=receipt, second=plans[name][1][reading(receipt, first)])
+            receipt = take(call, row["world"], 2, actions[first], 0, 10 + index)
+            arm.update(firstReceipt=receipt, second=plans[name][1][read_receipt(receipt, first)])
     second_seal = seal(rows)
 
     for row, (call, _, table) in zip(rows, contexts, strict=True):
         earlier = [receipt["rejected"] for receipt in row["ancient"]]
         for index, arm in enumerate(row["arms"].values()):
             first, second_action = arm["first"], arm["second"]
-            receipt = take(call, row["world"], 2, ACTIONS[second_action], 0, 20 + index)
-            flag = table[first, reading(arm["firstReceipt"], first), second_action, reading(receipt, second_action)]
+            receipt = take(call, row["world"], 2, actions[second_action], 0, 20 + index)
+            flag = table[first, read_receipt(arm["firstReceipt"], first), second_action, read_receipt(receipt, second_action)]
             arm.update(secondReceipt=receipt, forecast=predictions(flag, earlier))
     forecast_seal = seal(rows)
 
@@ -268,16 +269,15 @@ def capture(calls, count=WORLDS, *, namespace=HELD, world_for=world, transport_f
         row["held"] = [take(call, episode, 2, "validate", point, 100 + point) for point in range(4)]
         arm = row["arms"][correction_arm]
         first, next_action = arm["first"], arm["second"]
-        first_observation = reading(arm["firstReceipt"], first)
-        correct = reading(arm["secondReceipt"], next_action)
-        probes = ((first, first_observation, next_action, outcome) for outcome in range(4) if outcome != correct)
-        alternative = next(probe for probe in probes if probe in table)
+        first_observation = read_receipt(arm["firstReceipt"], first)
+        correct = read_receipt(arm["secondReceipt"], next_action)
+        alternative = min(key for key in table if key[:3] == (first, first_observation, next_action) and key[3] != correct)
         earlier = [receipt["rejected"] for receipt in row["ancient"]]
         false_flag = table[alternative]
         false_forecast = predictions(false_flag, earlier)
-        replay = take(call, episode, 2, ACTIONS[next_action], 0, 200)
-        assert reading(replay, next_action) == correct and replay["receipt"] != arm["secondReceipt"]["receipt"]
-        restored = table[first, first_observation, next_action, reading(replay, next_action)]
+        replay = take(call, episode, 2, actions[next_action], 0, 200)
+        assert read_receipt(replay, next_action) == correct and replay["receipt"] != arm["secondReceipt"]["receipt"]
+        restored = table[first, first_observation, next_action, read_receipt(replay, next_action)]
         assert predictions(restored, earlier) == arm["forecast"]
         row.update(group=world_for(episode)[0], correction={"changed": false_forecast != arm["forecast"], "replay": replay})
     summarize_rows = summarize if summarize_rows is None else summarize_rows

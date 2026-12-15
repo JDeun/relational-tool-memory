@@ -1,0 +1,74 @@
+{
+    "expectedBrier": {
+        "imperfect": {
+            "fixed": 0.13688423645320197,
+            "greedy": 0.13688423645320197,
+            "versionGuard": 0.12982177734375,
+            "witness": 0.11235244862122788
+        },
+        "legacyAlias": {
+            "fixed": 0.13688423645320197,
+            "greedy": 0.13688423645320197,
+            "versionGuard": 0.19903564453125,
+            "witness": 0.1398866714969758
+        },
+        "linked": {
+            "fixed": 0.13688423645320197,
+            "greedy": 0.13688423645320197,
+            "versionGuard": 0.10675048828125,
+            "witness": 0.10565547566011967
+        },
+        "markedStale": {
+            "fixed": 0.13688423645320197,
+            "greedy": 0.13688423645320197,
+            "versionGuard": 0.13688423645320197,
+            "witness": 0.13688423645320197
+        },
+        "unbound": {
+            "fixed": 0.0,
+            "greedy": 0.0,
+            "versionGuard": 0.0,
+            "witness": 0.0
+        },
+        "unmarkedStale": {
+            "fixed": 0.13688423645320197,
+            "greedy": 0.13688423645320197,
+            "versionGuard": 0.19903564453125,
+            "witness": 0.13244336750455254
+        }
+    },
+    "negativeLaneReliability": "47/88",
+    "positiveLaneReliability": "187/248",
+    "proposedLowerSensitivityReliability": "83/112",
+    "referenceActions": {
+        "False": {
+            "fixed": [
+                "common",
+                [
+                    "common-peer"
+                ]
+            ],
+            "greedy": [
+                "common",
+                [
+                    "common-peer",
+                    "trace"
+                ]
+            ]
+        },
+        "True": {
+            "fixed": [
+                "common",
+                [
+                    "lane-0"
+                ]
+            ],
+            "greedy": [
+                "common",
+                [
+                    "lane-0"
+                ]
+            ]
+        }
+    }
+}
