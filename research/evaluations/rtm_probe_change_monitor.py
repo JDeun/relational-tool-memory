@@ -20,21 +20,26 @@ MISS = HORIZON + 1
 
 
 def monitor(events):
-    trials, horizon = events.shape
-    assert horizon == HORIZON
     good = float(ACTIVE_REFERENCE)
     log_step = np.where(events, log(.5 / good), log(.5 / (1 - good)))
+    return first_crossing(log_step, STRIDE)
+
+
+def first_crossing(log_step, stride):
+    trials, horizon = log_step.shape
+    starts = len(range(0, horizon, stride))
+    missed = horizon + 1
     log_threshold = log(float(APPROVAL_ODDS))
-    log_mixture_threshold = log_threshold + log(len(STARTS))
-    components = np.zeros((trials, len(STARTS)))
-    cumulative, mixture = np.full(trials, MISS), np.full(trials, MISS)
-    for index in range(HORIZON):
-        active = index // STRIDE + 1
+    log_mixture_threshold = log_threshold + log(starts)
+    components = np.zeros((trials, starts))
+    cumulative, mixture = np.full(trials, missed), np.full(trials, missed)
+    for index in range(horizon):
+        active = index // stride + 1
         components[:, :active] += log_step[:, index, None]
         crossed_cumulative = components[:, 0] >= log_threshold
         crossed_mixture = np.logaddexp.reduce(components, axis=1) >= log_mixture_threshold
-        cumulative[(cumulative == MISS) & crossed_cumulative] = index + 1
-        mixture[(mixture == MISS) & crossed_mixture] = index + 1
+        cumulative[(cumulative == missed) & crossed_cumulative] = index + 1
+        mixture[(mixture == missed) & crossed_mixture] = index + 1
     return {"cumulative": cumulative, "mixture": mixture}
 
 
