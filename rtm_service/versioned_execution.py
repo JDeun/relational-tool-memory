@@ -9,7 +9,9 @@ from .decimal_json import canonical_decimal_json
 _VERSION = re.compile(r"[A-Za-z0-9._~-]{1,128}")
 _ATTEMPT = re.compile(r"[0-9a-f]{64}")
 _SCOPE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}")
+_FAILURE_CODE = re.compile(r"[a-z][a-z0-9_-]{0,47}")
 _REQUEST_FIELDS = {"payload", "context", "schema_sha256"}
+_RECEIPT_FIELDS = {"attempt", "policy_version", "status", "outcome", "scope", "request_sha256"}
 STAGE_MEASUREMENT = "executed-stage"
 
 
@@ -19,6 +21,10 @@ def valid_version(value):
 
 def valid_attempt(value):
     return isinstance(value, str) and _ATTEMPT.fullmatch(value) is not None
+
+
+def valid_failure_code(value):
+    return isinstance(value, str) and _FAILURE_CODE.fullmatch(value) is not None
 
 
 class ToolProtocolError(RuntimeError):
@@ -46,12 +52,13 @@ def execution_receipt_binding(query, scope):
 
 
 def valid_execution_receipt(receipt):
-    return (_shape(receipt, {"attempt", "policy_version", "status", "outcome", "scope", "request_sha256"})
+    return ((_shape(receipt, _RECEIPT_FIELDS) or _shape(receipt, _RECEIPT_FIELDS | {"failure_code"}))
             and receipt["status"] == "completed"
             and valid_attempt(receipt["attempt"]) and valid_attempt(receipt["request_sha256"])
             and valid_version(receipt["policy_version"])
             and isinstance(receipt["scope"], str) and _SCOPE.fullmatch(receipt["scope"]) is not None
-            and type(receipt["outcome"]) is int and receipt["outcome"] in (0, 1))
+            and type(receipt["outcome"]) is int and receipt["outcome"] in (0, 1)
+            and ("failure_code" not in receipt or receipt["outcome"] == 1 and valid_failure_code(receipt["failure_code"])))
 
 
 def valid_measurement_reading(reading, point):

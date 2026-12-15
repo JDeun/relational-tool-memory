@@ -37,7 +37,7 @@ def validate_event(event):
     if event["type"] == "measure":
         batch = tuple(name for name in ("stage_readings", "readings", "values") if name in event) or ("values",)
         require(len(batch) == 1, "Expected a single measurement format.")
-    receipt = ("receipt",) if event["type"] in EXECUTIONS and "receipt" in event else ()
+    receipt = ("receipt",) if event["type"] in (*EXECUTIONS, "correct") and "receipt" in event else ()
     optional = (("measurements",) if measured else ()) + (("policy_version",) if versioned else ()) + batch + receipt
     shape(event, ("event_id", "expected_revision", "type", "schema_sha256", "source", *EVENTS[event["type"]], *optional))
     identifier(event["event_id"])
@@ -172,6 +172,16 @@ class SchemaJournal:
         _, probability = memory.forecast_measurement(point, instruments)
         return revision, probability
 
+    def execution_outcome(self, name, point, policy_version):
+        revision, memory, temporal, policy = self._view(name)
+        if memory.failure_codes is None:
+            raise ServiceError(404, "execution_outcomes_unavailable", "This scope has no approved failure catalog.")
+        if not 0 <= point < memory.point_count:
+            raise ServiceError(422, "invalid_evidence", "Unknown approved point.")
+        value = memory.execution_outcome(point) if may_forecast(temporal, policy, policy_version) else None
+        return {"revision": revision, "status": "observed", **value} if value is not None else {
+            "revision": revision, "status": "abstained"}
+
     def hypothesis_forecast(self, name, point, instruments, identity, *, policy_version=None):
         revision, memory, temporal, policy = self._view(name)
         if memory.hypothesis_slots is None:
@@ -303,14 +313,25 @@ class SchemaJournal:
             return
         elif not versions or requested != versions[-1]:
             raise ServiceError(409, "evidence_policy_version_conflict", "Evidence must match the active policy version.")
-        if kind in EXECUTIONS and memory.require_execution_receipts:
+        typed_correction = kind == "correct" and memory.failure_codes is not None
+        failure_code = None
+        if memory.require_execution_receipts and (kind in EXECUTIONS or typed_correction):
             receipt = event.get("receipt")
             if receipt is None:
                 raise ServiceError(409, "execution_receipt_required", "This scope requires a completed provider receipt.")
+            point = event.get("point")
+            if typed_correction:
+                records = state["evidence"] + state.get("temporal", {}).get("records", [])
+                point = next((record["point"] for identity, record in records if identity == event["target"]), -1)
             if (not valid_execution_receipt(receipt) or receipt["scope"] != name or receipt["policy_version"] != requested
                     or receipt["attempt"] != event["event_id"] or receipt["outcome"] != event["rejected"]
-                    or receipt["request_sha256"] != memory.execution_request_identity(event["point"])):
+                    or receipt["request_sha256"] != memory.execution_request_identity(point)):
                 raise ServiceError(409, "execution_receipt_conflict", "The receipt does not match this approved execution.")
+            failure_code = receipt.get("failure_code")
+            try:
+                memory.validate_failure_code(event["rejected"], failure_code)
+            except ValueError as exc:
+                raise ServiceError(409, "execution_failure_code_conflict", str(exc)) from exc
         elif "receipt" in event:
             raise ServiceError(409, "execution_receipts_unavailable", "This scope has no binding for provider receipts.")
         working_measurement = temporal is not None and (
@@ -326,9 +347,9 @@ class SchemaJournal:
                 if event["point"] >= memory.point_count:
                     raise ValueError("Unknown point.")
                 if temporal is None:
-                    memory.observe(event["event_id"], event["point"], event["rejected"])
+                    memory.observe(event["event_id"], event["point"], event["rejected"], failure_code=failure_code)
                 else:
-                    temporal.observe(event["event_id"], event["point"], event["rejected"])
+                    temporal.observe(event["event_id"], event["point"], event["rejected"], failure_code=failure_code)
             elif kind == "temporal_result":
                 plan = temporal_plan(temporal, revision)
                 if plan is None or plan["point"] != event["point"] or plan["plan_sha256"] != event["plan_sha256"]:
@@ -336,7 +357,7 @@ class SchemaJournal:
                 if event.get("measurements", {}) != plan.get("measurements", {}):
                     raise ServiceError(409, "temporal_measurements_changed",
                                        "The refinement was not executed under the registered measurements.")
-                temporal.result(event["event_id"], plan, event["rejected"])
+                temporal.result(event["event_id"], plan, event["rejected"], failure_code=failure_code)
             elif kind == "temporal_reset":
                 temporal.reset()
             elif kind == "probe":
@@ -344,12 +365,12 @@ class SchemaJournal:
                 plan = planned(name, state, revision, check)
                 if plan is None or plan["point"] != event["point"] or plan["plan_sha256"] != event["plan_sha256"]:
                     raise ServiceError(409, "stale_probe", "The intervention is not the approved plan at this revision.")
-                memory.record(event["event_id"], check, event["rejected"])
+                memory.record(event["event_id"], check, event["rejected"], failure_code=failure_code)
             elif kind == "correct":
                 if temporal is None:
-                    memory.correct(event["target"], event["rejected"])
+                    memory.correct(event["target"], event["rejected"], failure_code=failure_code)
                 else:
-                    temporal.amend(event["target"], event["rejected"])
+                    temporal.amend(event["target"], event["rejected"], failure_code=failure_code)
             elif kind == "measure":
                 values = self._measurement_values(name, memory, event, requested)
                 if working_measurement:
