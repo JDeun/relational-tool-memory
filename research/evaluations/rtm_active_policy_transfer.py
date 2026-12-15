@@ -28,7 +28,7 @@ from rtm_sparse_policy_transfer import (
 )
 
 from rtm_model.memory import Observation
-from rtm_model.probes import ProbePlan, ProbeStudy, validate_receipt
+from rtm_model.probes import ProbePlan, ProbeStudy, expected_brier_gain, validate_receipt
 
 CELLS = (1, 2, 3)
 ARMS = ("split", "direct", "events", "pairs")
@@ -43,16 +43,7 @@ def distribution(tables, mass):
 
 
 def intervention_gain(policies, action, demand):
-    probability = sum(mass * bits[action] for bits, mass in policies)
-    if probability <= 0 or probability >= 1:
-        return 0
-    variance = probability * (1 - probability)
-    gain = 0
-    for query, weight in zip(CELLS, demand, strict=True):
-        marginal = sum(mass * bits[query] for bits, mass in policies)
-        joint = sum(mass * bits[query] * bits[action] for bits, mass in policies)
-        gain += weight * (joint - probability * marginal) ** 2 / variance
-    return gain
+    return expected_brier_gain(policies, action, (0, *demand))
 
 
 def permitted(approved):
