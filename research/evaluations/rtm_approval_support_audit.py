@@ -69,8 +69,8 @@ def calibrated_states(archive, namespace):
     return data, pair_count
 
 
-def posterior(observations, split_pairs):
-    likelihoods = {panel: Fraction(1, len(experiment.PANELS)) for panel in experiment.PANELS}
+def posterior(observations, split_pairs, panels=experiment.PANELS):
+    likelihoods = {panel: Fraction(1, len(panels)) for panel in panels}
     for gate, route, known, seen in observations:
         bits = (tuple(1 << point for point in range(4) if known & (1 << point)) if split_pairs else (known,))
         for panel in likelihoods:
