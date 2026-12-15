@@ -20,6 +20,7 @@ from rtm_competing_relation_probes import (
 )
 from rtm_directional_transport_holdout import http_tool, mcp_tool, stdio
 from rtm_discovered_learned_memory import PROFILES, policy_source
+from rtm_function_worlds import descriptor, native_result
 from rtm_gated_discovered_memory import native_variant
 from rtm_learned_competing_readout import FROZEN, neural_nominal
 from rtm_learned_source_acquisition import (
@@ -71,6 +72,9 @@ def install(db, numbers, *, family_of=true_family):
         policy, _ = case(number)
         if group == "independent":
             switches = [rng.randrange(2) for _ in range(3)]
+        elif group == "composed":
+            axes = rng.sample(range(3), 2)
+            switches = [int(axis in axes) for axis in range(3)]
         else:
             switches = [int(group == f"reverse/{axis}") for axis in range(3)]
         db.execute("INSERT INTO routes VALUES (?, ?, ?, ?, ?, ?)", (number, group != "independent", *switches, rng.randrange(2)))
@@ -81,19 +85,21 @@ def install(db, numbers, *, family_of=true_family):
     db.commit()
 
 
-def actual(db, world, kind, cell, malformed, marker):
+def actual(db, world, kind, cell, malformed, marker, *, alternate=False):
     a, b = cell & 1, cell >> 1
     (strict,) = db.execute("""SELECT CASE WHEN p.kind < 2 THEN nominal WHEN linked = 0 THEN detached
                             ELSE (nominal + ? * flip_a + ? * flip_b + ? * flip_joint) & 1 END
                             FROM policies AS p JOIN routes AS r USING(world)
                             WHERE p.world = ? AND p.kind = ? AND cell = ?""", (a, b, a * b, world, kind, cell)).fetchone()
+    if alternate:
+        return int(native_result(descriptor(kind, a, b, malformed), bool(strict), marker, target=True))
     with closing(policy_source()) as profiles:
         return int(native_variant(profiles, kind, PROFILES[cell], malformed, (strict,) * 4, ((0, 0),) * 4, marker))
 
 
-def resolve(database, world, kind, profile, malformed, marker):
+def resolve(database, world, kind, profile, malformed, marker, *, alternate=False):
     with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as fixture:
-        return actual(fixture, world, kind, PROFILES.index(profile), malformed, marker)
+        return actual(fixture, world, kind, PROFILES.index(profile), malformed, marker, alternate=alternate)
 
 
 def measure(db, world, channel):

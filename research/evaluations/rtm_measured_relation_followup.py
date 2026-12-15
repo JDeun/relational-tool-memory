@@ -7,6 +7,7 @@ import sys
 from collections import Counter, defaultdict
 from contextlib import closing
 from functools import cache, partial
+from hashlib import sha256
 from itertools import product
 from pathlib import Path
 from random import Random
@@ -42,9 +43,12 @@ CONTROLS = ("native", "meter", "greedy")
 ARMS = ("adaptive", *CONTROLS)
 
 
-def family_order():
-    order = list(HELD_FAMILIES)
-    Random("rtm/484/unseen-configuration-order").shuffle(order)
+def family_order(run):
+    if run == 484:
+        order = list(HELD_FAMILIES)
+    else:
+        order = ["persistent"] * 48 + [family for family in GROUPS[1:4] for _ in range(32)] + ["composed", "independent"] * 48
+    Random(f"rtm/{run}/unseen-configuration-order").shuffle(order)
     return order
 
 
@@ -185,12 +189,15 @@ def summarize(rows):
     return scores, intervals, gates
 
 
-def evaluate(release):
-    ordered = family_order()
-    worlds = range(HELD_START, HELD_START + len(ordered))
+def evaluate(release, frozen_path=None):
+    alternate = frozen_path is not None
+    run = 485 if alternate else 484
+    held_start = HELD_START + 10000 * int(alternate)
+    ordered = family_order(run)
+    worlds = range(held_start, held_start + len(ordered))
 
     def family_of(number):
-        return true_family(number) if number < HELD_START else ordered[number - HELD_START]
+        return true_family(number) if number < held_start else ordered[number - held_start]
 
     history = HistoricalPolicies([partial_world("development", i) for i in range(DEVELOPMENT)])
     counts = Counter()
@@ -198,10 +205,20 @@ def evaluate(release):
     with TemporaryDirectory() as directory:
         database = Path(directory) / "configuration.sqlite3"
         with closing(sqlite3.connect(database)) as db:
-            install(db, [*range(CALIBRATION), *worlds], family_of=family_of)
-            model = learn_joint(calibration_cases(db, history))
-            with (http_tool(partial(resolve, database), published=API, endpoint=ROUTE) as http,
-                  mcp_tool(__file__, arguments=(str(database),)) as mcp):
+            if alternate:
+                calibration = frozen_path.read_bytes()
+                reference = json.loads(calibration)
+                assert reference["run"] == 484 and reference["accepted"]
+                model = reference["jointCalibration"]
+                binding = {"calibrationSha256": sha256(calibration).hexdigest(), "calibrationRun": reference["run"]}
+                install(db, worlds, family_of=family_of)
+            else:
+                install(db, [*range(CALIBRATION), *worlds], family_of=family_of)
+                model = learn_joint(calibration_cases(db, history))
+                binding = {"calibrationWorlds": CALIBRATION}
+            arguments = (str(database), "alternate") if alternate else (str(database),)
+            with (http_tool(partial(resolve, database, alternate=alternate), published=API, endpoint=ROUTE) as http,
+                  mcp_tool(__file__, arguments=arguments) as mcp):
                 tools = dict(zip(TRANSPORTS, (http, mcp), strict=True))
                 prepared = [capture(tools, counts, model, history, world) for world in worlds]
                 decision = seal([row for row, *_ in prepared])
@@ -216,7 +233,7 @@ def evaluate(release):
                     row["group"] = family_of(world)
     assert len(call_types) == len(rows) * (2 * len(ARMS) + 1)
     scores, intervals, gates = summarize(rows)
-    return {"run": 484, "releaseCommit": release, "calibrationWorlds": CALIBRATION, "worlds": len(rows),
+    return {"run": run, "releaseCommit": release, **binding, "worlds": len(rows),
             "heldRequests": sum(len(row["labels"]) for row in rows), "transportCalls": counts, "measurementAndProbeCalls": Counter(call_types),
             "callsPerArm": 2 * len(rows), "independentRechecks": len(rows), "decisionCommitment": decision,
             "followupCommitment": followup, "forecastCommitment": forecast, "jointCalibration": model,
@@ -225,9 +242,10 @@ def evaluate(release):
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--stdio"]:
-        stdio(partial(resolve, Path(sys.argv[2])), name="Measured relation follow-up")
+        stdio(partial(resolve, Path(sys.argv[2]), alternate=sys.argv[3:] == ["alternate"]), name="Measured relation follow-up")
     else:
         parser = argparse.ArgumentParser()
         parser.add_argument("--release-commit", required=True)
+        parser.add_argument("--frozen-calibration", type=Path)
         args = parser.parse_args()
-        print(json.dumps(evaluate(args.release_commit), separators=(",", ":"), sort_keys=True))
+        print(json.dumps(evaluate(args.release_commit, args.frozen_calibration), separators=(",", ":"), sort_keys=True))
