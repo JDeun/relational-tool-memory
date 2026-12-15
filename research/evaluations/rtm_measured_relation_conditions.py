@@ -62,11 +62,11 @@ def case(number):
     return partial_world("measure-483-development" if number < HELD_START else "measure-483-held", number)
 
 
-def install(db, numbers):
+def install(db, numbers, *, family_of=true_family):
     db.execute("CREATE TABLE routes (world INTEGER PRIMARY KEY, linked, flip_a, flip_b, flip_joint, display_bit)")
     db.execute("CREATE TABLE policies (world, kind, cell, nominal, detached, PRIMARY KEY (world, kind, cell))")
     for number in numbers:
-        group = true_family(number)
+        group = family_of(number)
         rng = Random(f"rtm/483/runtime-config/{number}")
         policy, _ = case(number)
         if group == "independent":
@@ -161,7 +161,7 @@ def calibration_cases(db, history):
     return rows
 
 
-def capture(tools, counts, history, models, likelihoods, fixed, number):
+def initial_reads(tools, counts, number):
     visible = [{} for _ in range(4)]
     records = []
     for kind, cell, malformed in sorted(case(number)[1]):
@@ -170,6 +170,11 @@ def capture(tools, counts, history, models, likelihoods, fixed, number):
         records.append(observation(marker, kind, cell, malformed, value))
         if malformed:
             visible[kind][cell] = value
+    return visible, records
+
+
+def capture(tools, counts, history, models, likelihoods, fixed, number):
+    visible, records = initial_reads(tools, counts, number)
     witness, target = witnessed_target(number)
     points = [4 * target + cell for cell in CELLS if cell not in visible[target]]
     states = competing_states(history, visible)
