@@ -6,6 +6,7 @@ import sqlite3
 import sys
 from collections import Counter, defaultdict
 from contextlib import closing
+from fractions import Fraction
 from functools import cache, partial
 from hashlib import sha256
 from itertools import product
@@ -17,7 +18,13 @@ from typing import Literal
 
 import torch
 from pydantic import BaseModel
-from rtm_aligned_failure_training import INVERSE_MASKS, MAPS, generate, restore
+from rtm_aligned_failure_training import (
+    INVERSE_MASKS,
+    MAPS,
+    POLICIES,
+    generate,
+    restore,
+)
 from rtm_aligned_failure_transfer import target_weights
 from rtm_coordinate_diagnostics import STAGES, observed_record
 from rtm_directional_transport_holdout import http_tool, mcp_tool, stdio
@@ -25,11 +32,13 @@ from rtm_full_validation import CHECKS, observed_records, reserved_cell
 from rtm_function_worlds import descriptor, native_result
 from rtm_typed_failure_training import (
     CELLS,
+    GATES,
     JOINT,
     OUTCOMES,
     TARGETS,
     TypedObservation,
     feature,
+    policy_outcome,
 )
 from rtm_typed_failure_transfer import (
     TRANSPORTS,
@@ -428,6 +437,123 @@ def audit(artifact, model, worlds, split=SPLIT):
     return {"worlds": len(rows), "heldRequests": sum(len(row["labels"]) for row in rows), "physicalCalls": counts}
 
 
+def integer_prior(source_evidence):
+    counts = torch.zeros((2, 16, 16), dtype=torch.long)
+    for source, points in enumerate(source_evidence):
+        for syntax, limit, first in POLICIES:
+            if syntax in GATES and limit in GATES and all(
+                policy_outcome((syntax, limit, first), cell, faults) == value for cell, faults, value in points
+            ):
+                counts[source, syntax, limit] += 1
+    totals = counts.sum(dim=(-2, -1))
+    assert (totals > 0).all()
+    inverse = INVERSE_MASKS
+    mapped = counts[:, inverse[:, :, None], inverse[:, None, :]]
+    syntax = mapped.sum(dim=-1, keepdim=True)
+    limit = mapped.sum(dim=-2, keepdim=True)
+    # Copy 17/20 and randomly choose one of sixteen masks with probability 3/20.
+    # Every term below uses common denominator 320**2 * totals[0] * totals[1].
+    copied, fallback = 272, 3
+    uniform = fallback * totals[:, None, None, None]
+    marginal_s, marginal_l = copied * syntax + uniform, copied * limit + uniform
+    joint = copied**2 * mapped + copied * fallback * (syntax + limit) + fallback * uniform
+    common = joint[0] * totals[1] + joint[1] * totals[0] + marginal_s[0] * marginal_l[1] + marginal_s[1] * marginal_l[0]
+    order = torch.tensor([8 // len(patterns) for pattern in range(16) for patterns in FAMILIES.values()
+                          if pattern in patterns])
+    return common.reshape(len(MAPS), len(DECISIONS), 1) * order
+
+
+def projection_audit():
+    for cell in CELLS:
+        complete = likelihood(("complete", cell, JOINT))
+        assert (complete.sum(0) == 1).all()
+        for mode in ("native", "checks", "order"):
+            expected_values = likelihood((mode, cell, JOINT))
+            merged = torch.zeros_like(expected_values)
+            for signature, branch in enumerate(complete):
+                merged[diagnostic_value(mode, signature)] += branch
+            assert torch.equal(merged, expected_values)
+    weights = {pattern: Fraction(1, len(FAMILIES) * len(group)) for group in FAMILIES.values() for pattern in group}
+    same_first = {
+        str(other): str(sum(weight for pattern, weight in weights.items() if (pattern & 1) == ((pattern >> other) & 1)))
+        for other in (1, 2, 3)
+    }
+    return {"verifiedPartitions": len(DECISIONS) * len(ORDER_MASKS) * len(CELLS),
+            "priorSameOrderAsCellZero": same_first}
+
+
+def exact_probabilities(mass, queries):
+    total = int(mass.sum())
+    if not total:
+        return None
+    counts = (mass.sum(0)[None, :, :, None] * queries).sum(dim=(1, 2))
+    return [[str(Fraction(value, total)) for value in row] for row in counts.tolist()]
+
+
+def integer_replay(row):
+    world, target = row["world"], row["target"]
+    sources = [[], []]
+    target_evidence = []
+    for item in row["initialRecords"]:
+        point = item["point"]
+        value = read_receipt(item["response"], request(world, point, item["marker"]), point)
+        tool, cell, faults = point
+        if tool == target:
+            target_evidence.append((cell, faults, value))
+        elif tool in (0, 1):
+            sources[tool].append((cell, faults, value))
+    mass = integer_prior(sources)
+    common = row["common"]
+    value = read_receipt(row["commonReceipt"], request(world, common, "isolate"), common)
+    for cell, faults, observed in (*target_evidence, (*common[1:], value)):
+        mass *= likelihood(("native", cell, faults))[observed]
+    observations = {tuple(action): read_receipt(packet, request(world, (target, *action[1:]), f"probe-{index}", action[0]),
+                                                 (target, *action[1:]))
+                    for index, (action, packet) in enumerate(row["probes"])}
+    full = ("complete", row["reserved"], JOINT)
+    signature = observations[full]
+    queries = query_vectors(row).long()
+
+    def predict(action):
+        result = observations.get(action)
+        if result is None:
+            result = diagnostic_value(action[0], signature)
+        return exact_probabilities(mass * likelihood(action)[result], queries)
+
+    direct = {arm: predict(tuple(row["plan"][arm])) for arm in ("baseline", "candidate")}
+    direct.update({mode: predict((mode, row["reserved"], JOINT)) for mode in ("native", "checks", "order", "complete")})
+    altered = exact_probabilities(mass * likelihood(full)[signature ^ 4], queries)
+    return direct, altered != direct["complete"]
+
+
+def exact_audit(mac, gb10):
+    for field in ("releaseCommit", "training", "planSeal", "physicalCalls"):
+        assert mac[field] == gb10[field]
+    rows, differences = [], defaultdict(float)
+    classifications_differ = 0
+    for left, right in zip(mac["rows"], gb10["rows"], strict=True):
+        assert {key: value for key, value in left.items() if key not in ("forecasts", "correction")} == {
+            key: value for key, value in right.items() if key not in ("forecasts", "correction")
+        }
+        classifications_differ += left["correction"] != right["correction"]
+        exact, changed = integer_replay(left)
+        rows.append({"world": left["world"], "direct": exact, "changed": changed})
+        for arm, a in left["forecasts"].items():
+            b = right["forecasts"][arm]
+            for i, (first, second) in enumerate(zip(a, b, strict=True)):
+                for j, (x, y) in enumerate(zip(first, second, strict=True)):
+                    kind = "learned" if arm == "learned" else "direct"
+                    differences[kind] = max(differences[kind], abs(x - y))
+                    if arm != "learned":
+                        probability = float(Fraction(exact[arm][i][j]))
+                        differences["originalVsExact"] = max(differences["originalVsExact"], abs(x - probability), abs(y - probability))
+    assert differences["originalVsExact"] <= 1e-12 and differences["learned"] <= 2e-6
+    return {"worlds": len(rows), "rationalForecastSeal": seal(rows), "maximumDifferences": dict(differences),
+            "fullForecastSealsMatch": mac["forecastSeal"] == gb10["forecastSeal"],
+            "rawCorrectionFlagsDiffer": classifications_differ, "exactDirectCorrectionsChanged": sum(row["changed"] for row in rows),
+            **projection_audit()}
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--stdio"]:
         stdio(partial(resolve, Path(sys.argv[2])), name="Contextual native validators",
@@ -437,11 +563,15 @@ if __name__ == "__main__":
         operation = parser.add_mutually_exclusive_group(required=True)
         operation.add_argument("--release-commit")
         operation.add_argument("--audit", type=Path)
+        operation.add_argument("--exact-audit", type=Path, nargs=2, metavar=("MAC", "GB10"))
         parser.add_argument("--weights", type=Path, default=Path(__file__).resolve().parents[1] / "models")
         args = parser.parse_args()
         torch.set_num_threads(1)
-        memories, training = restore(args.weights)
-        model = memories["typed"]
-        worlds = environments()
-        result = audit(json.loads(args.audit.read_text()), model, worlds) if args.audit else run(args.release_commit, training, model, worlds)
+        if args.exact_audit:
+            result = exact_audit(*(json.loads(path.read_text()) for path in args.exact_audit))
+        else:
+            memories, training = restore(args.weights)
+            model = memories["typed"]
+            worlds = environments()
+            result = audit(json.loads(args.audit.read_text()), model, worlds) if args.audit else run(args.release_commit, training, model, worlds)
         print(json.dumps(result, separators=(",", ":"), sort_keys=True))
