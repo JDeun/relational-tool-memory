@@ -301,6 +301,33 @@ def audit(artifact, model):
     return {"worlds": len(rows), "heldRequests": artifact["heldRequests"], "physicalCalls": counts}
 
 
+def compare(mac, gb10):
+    for key in ("releaseCommit", "training", "firstPlanSeal", "secondPlanSeal", "physicalCalls"):
+        assert mac[key] == gb10[key]
+    learned = "learnedMixedLookahead"
+    maximum_difference = 0
+    direct = []
+    for left, right in zip(mac["rows"], gb10["rows"], strict=True):
+        for a, b in zip(left["forecasts"][learned], right["forecasts"][learned], strict=True):
+            maximum_difference = max(maximum_difference, *(abs(x - y) for x, y in zip(a, b, strict=True)))
+        evidence = [{**row, "forecasts": {key: value for key, value in row["forecasts"].items() if key != learned}}
+                    for row in (left, right)]
+        assert evidence[0] == evidence[1]
+        scored = {"labels", "heldRecords", "family", "validator", "transport"}
+        direct.append({key: value for key, value in evidence[0].items() if key not in scored})
+    assert maximum_difference <= 2e-6
+    return {
+        "releaseCommit": mac["releaseCommit"],
+        "verifiedWorlds": len(direct),
+        "directForecastSeal": seal(direct),
+        "fullForecastSealsMatch": mac["forecastSeal"] == gb10["forecastSeal"],
+        "maxLearnedProbabilityDifference": maximum_difference,
+        "expectedBrierWithinPlannerModel": {
+            arm: mean(row["first"][arm][1] for row in gb10["rows"]) for arm in ("nativeLookahead", PRIMARY)
+        },
+    }
+
+
 def run(release, training, model):
     worlds = held_worlds(start=START, seed=SPLIT)
     counts, rows = Counter(), []
@@ -324,10 +351,14 @@ if __name__ == "__main__":
     operation = parser.add_mutually_exclusive_group(required=True)
     operation.add_argument("--release-commit")
     operation.add_argument("--audit", type=Path)
+    operation.add_argument("--compare", type=Path, nargs=2, metavar=("MAC", "GB10"))
     parser.add_argument("--weights", type=Path, default=Path(__file__).resolve().parents[1] / "models")
     args = parser.parse_args()
     torch.set_num_threads(1)
-    memories, training = restore(args.weights)
-    model = memories["typed"]
-    result = audit(json.loads(args.audit.read_text()), model) if args.audit else run(args.release_commit, training, model)
+    if args.compare:
+        result = compare(*(json.loads(path.read_text()) for path in args.compare))
+    else:
+        memories, training = restore(args.weights)
+        model = memories["typed"]
+        result = audit(json.loads(args.audit.read_text()), model) if args.audit else run(args.release_commit, training, model)
     print(json.dumps(result, separators=(",", ":"), sort_keys=True))

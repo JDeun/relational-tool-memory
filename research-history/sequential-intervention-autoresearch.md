@@ -18,3 +18,29 @@ R512에서는 실제 정규화 단계를 읽으면 가능한 입력 대응이 �
 일반 요청 576건의 예측을 실제 호출 전에 봉인한다. 계측을 선택한 환경에서는 증거 일부를 바꾸고 해당 승인 요청을 별도로 실행해 실제 증거와 정확한 예측을 복원한다. 확인을 위한 재실행은 예측 비교에서 사용한 두 호출과 별도로 기록한다. Mac과 GB10의 실제 결과, 계획, 영수증과 봉인은 일치해야 하며 학습형 확률의 장치 간 절대 차이는 0.000002 이하여야 한다.
 
 계측을 허용한 두 단계 계획을 채택하려면 일반 개입 두 단계와 계측을 허용한 즉시 선택 모두보다 전체 Brier가 각각 0.01 이상 낮고, 환경 단위 쌍체 95% 개선 구간의 하한이 양수여야 한다. 조건 집단·검증기·전송·대상별 최대 열화는 0.005다. 같은 증거의 학습형 판독에도 직접 판독 대비 동일한 문턱을 적용한다. 실패와 선택된 호출의 정보량도 기록한다.
+
+### 결과
+
+`c3ae50c`에서 Mac과 GB10 모두 환경 192개와 보류 요청 576건을 검증했다. 장치마다 실제 OpenAPI 1,688회와 MCP 1,678회를 실행했다. 한 환경의 동일 요청은 실험군이 공유했고, 각 경로의 예측에는 해당 경로가 고른 두 후속 응답만 사용했다.
+
+| GB10 세 결과 Brier | 전체 | 새 필드 순서 |
+| --- | ---: | ---: |
+| 일반 개입만, 즉시 선택 | 0.15356 | 0.17456 |
+| 계측도 허용, 즉시 선택 | 0.15221 | 0.17262 |
+| 일반 개입만, 두 단계 계획 | 0.15362 | 0.18009 |
+| 계측도 허용, 두 단계 계획 | 0.15336 | 0.18139 |
+| 같은 근거의 학습형 판독 | 0.15365 | 0.18154 |
+
+계측을 허용한 두 단계 계획은 일반 개입 두 단계 대비 Brier를 0.00026 낮췄고, 계측을 허용한 즉시 선택 대비 0.00115 높았다. 쌍체 95% 개선 구간은 각각 [−0.00174, 0.00277]과 [−0.00915, 0.00687]이었다. 즉시 선택 대비 새 필드 순서 집단의 열화는 0.00876이었다. 첫 후속 선택은 98개 환경에서 달라졌고 계측은 즉시 선택 26회, 두 단계 계획 6회였다. 계획에 사용한 분포에서 계측을 허용해 감소한 기대 Brier는 평균 0.00009였다. 학습형 판독은 같은 근거의 직접 판독보다 전체 Brier가 0.00030 높았다. 두 후보 모두 사전 채택 기준에 미달해 연구 결과로 보존한다.
+
+계측을 고른 여섯 환경 모두에서 정규화 증거를 바꾸면 예측이 달라졌고, 실제 승인 요청을 별도로 실행해 직접·학습형 예측을 복원했다. 두 장치의 계획 봉인과 직접 예측, 영수증, 보류 결과는 일치했다. 학습형 확률의 장치 간 최대 차이는 약 0.0000000153으로 허용 범위 안이었다. 이 차이로 학습형 확률을 포함한 전체 예측 봉인의 장치 간 일치 조건은 미달했다. 각 장치의 원본 기록으로 계획, 예측과 전체 봉인을 각각 정확하게 재계산했다.
+
+- [Mac 원본 기록](../research/results/rtm-autoresearch-517-mac.json) · [GB10 원본 기록](../research/results/rtm-autoresearch-517-gb10.json) · [시험과 감사 실행기](../research/evaluations/rtm_sequential_interventions.py)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_sequential_interventions.py --release-commit "$(git rev-parse HEAD)"
+python research/evaluations/rtm_sequential_interventions.py --audit research/results/rtm-autoresearch-517-gb10.json
+python research/evaluations/rtm_sequential_interventions.py --compare \
+  research/results/rtm-autoresearch-517-mac.json research/results/rtm-autoresearch-517-gb10.json
+```
