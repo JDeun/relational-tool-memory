@@ -109,6 +109,31 @@ class SchemaDiscoveryContract(unittest.TestCase):
         self.assertTrue(any(event.kind == "intervention" for _, event in study.evidence))
         self.assertIsNone(study.forecast_new({"x": 1, "y": 3, "z": 0}))
 
+    def test_probe_path_reaches_disagreement_without_certifying_the_intermediate_step(self):
+        points = [{"size": size, "quota": quota} for size, quota in
+                  ((1, 5), (2, 1), (2, 3), (3, 1), (4, 1), (4, 6), (5, 4), (6, 2))]
+        memories = [SchemaRTM(Reader(), "paths", points, bounded_forecast=True, allow_probe_paths=enabled)
+                    for enabled in (False, True)]
+        for memory in memories:
+            for index, outcome in ((1, 1), (2, 0), (6, 1)):
+                memory.observe(f"seed-{index}", index, outcome)
+        control, memory = memories
+        self.assertIsNone(control.plan())
+        self.assertIsNone(memory.plan(allowed={3, 5}))
+        check = memory.plan()
+        self.assertEqual((check.anchor, check.point, check.discriminating), (1, 4, False))
+        memory.record("on-the-path", check, 1)
+        query = {"size": 4, "quota": 5}
+        self.assertIsNone(memory.forecast_measurement(query)[1])
+        self.assertEqual(memory.snapshot()["evidence"][-1][1]["kind"], "observation")
+        next_check = memory.plan()
+        self.assertEqual((next_check.anchor, next_check.point, next_check.discriminating), (4, 5, True))
+        memory.record("separated", next_check, 0)
+        self.assertEqual(memory.forecast_measurement(query)[1], 0.1)
+        self.assertEqual(memory.replay(memory.snapshot()).forecast_measurement(query)[1], 0.1)
+        with self.assertRaisesRegex(ValueError, "must match"):
+            control.restore(memory.snapshot())
+
     def test_forecast_rejects_ambiguous_evidence_and_preserves_recovery(self):
         memory = SchemaRTM(Reader(), "digest-a", POINTS)
         self.assertEqual(memory.forecast([0, -1]), (0, [None, None]))
