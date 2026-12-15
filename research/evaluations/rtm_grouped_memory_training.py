@@ -158,7 +158,7 @@ def training():
     return (*tensors, torch.tensor(groups), histogram)
 
 
-def train(arm, data, device, *, architecture=None):
+def train(arm, data, device, *, architecture=None, objective=None):
     torch.manual_seed(SEED)
     if architecture is None:
         architecture = IndependentWriter if arm == "individual" else RelationMemory
@@ -174,9 +174,12 @@ def train(arm, data, device, *, architecture=None):
         mass = isolated[batch] if arm == "ungrouped" else grouped[batch]
         sources = isolated_groups if arm == "ungrouped" else groups[batch]
         optimizer.zero_grad(set_to_none=True)
-        logits = model(x[batch], y[batch], mass, sources, q)
         weights = loss_weights[batch]
-        loss = (F.binary_cross_entropy_with_logits(logits, targets[batch], reduction="none") * weights).sum() / weights.sum()
+        if objective is None:
+            logits = model(x[batch], y[batch], mass, sources, q)
+            loss = (F.binary_cross_entropy_with_logits(logits, targets[batch], reduction="none") * weights).sum() / weights.sum()
+        else:
+            loss = objective(model, x[batch], y[batch], mass, sources, q, targets[batch], weights)
         loss.backward()
         optimizer.step()
         if step % 200 == 0 or step == STEPS - 1:
@@ -212,7 +215,8 @@ def forecast(models, histogram, support, world, split):
     return points, prediction
 
 
-def collect(models, histogram, tools, split, count, *, correction_arm="grouped"):
+def collect(models, histogram, tools, split, count, *, correction_arm="grouped", augment_forecasts=None,
+            tool_names=TOOLS):
     prepared = []
     for world in range(count):
         kind, mask, held, family, _ = world_policy(split, world, shifted=world >= 128)
@@ -226,10 +230,12 @@ def collect(models, histogram, tools, split, count, *, correction_arm="grouped")
             support.append(record)
             observed.append({"descriptor": record.descriptor, "source": group, "execution": value})
         points, prediction = forecast(models, histogram, support, world, split)
-        row = {"world": world, "transport": transport, "tool": TOOLS[kind], "family": family,
+        row = {"world": world, "transport": transport, "tool": tool_names[kind], "family": family,
                "shifted": world >= 128, "support": observed, "points": points, "predictions": prediction}
         prepared.append((row, support))
     rows = [row for row, _ in prepared]
+    if augment_forecasts is not None:
+        augment_forecasts(rows)
     frozen = seal(rows)
     for row, support in prepared:
         world = row["world"]
