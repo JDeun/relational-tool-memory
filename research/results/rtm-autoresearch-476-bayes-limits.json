@@ -1,0 +1,5291 @@
+{
+  "datasets": [
+    {
+      "dataRun": 474,
+      "forecastCommitmentVerified": true,
+      "rows": [
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.020652166512956257,
+            "factored_history": 0.0005235163773479316,
+            "factored_uniform": 0.00030622264407940725,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 0
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.014702973972783724,
+            "factored_history": 0.0008975830538473495,
+            "factored_uniform": 0.0002658942342110258,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 1.5792625543975333e-33,
+          "world": 1
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.01023237997256516,
+            "factored_history": 0.0005776027195419339,
+            "factored_uniform": 0.0004415660995513568,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.06889,
+            "target": 0.0237291605
+          },
+          "realizedOracleBrier": 0.367445,
+          "singleTargetRegret": 0.0,
+          "world": 2
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.030215600758925223,
+            "factored_history": 0.000496575475610838,
+            "factored_uniform": 0.0005821867666145254,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              3,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.045706461160695204,
+            "target": 0.01634701866845
+          },
+          "realizedOracleBrier": 0.31889,
+          "singleTargetRegret": 9.62964972193618e-34,
+          "world": 3
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.017819731905401925,
+            "factored_history": 0.0009003145239923522,
+            "factored_uniform": 0.0006955214827716484,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 4
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.015608260183347362,
+            "factored_history": 0.0004949190949991966,
+            "factored_uniform": 0.0004775866047852917,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 5
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.0374306427221172,
+            "factored_history": 0.0007496446486494861,
+            "factored_uniform": 0.0006481801506782978,
+            "local_rule": 0.06888999999999999
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              3,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.05079201866845,
+            "target": 0.011261461160695206
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 6.933347799794049e-34,
+          "world": 6
+        },
+        {
+          "conditionalBayesRisk": 0.146665,
+          "directRegrets": {
+            "empirical_rule": 0.021635000000000005,
+            "factored_history": 0.0012082044544674017,
+            "factored_uniform": 0.0008462048196541397,
+            "local_rule": 0.103335
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              3
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0237291605,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.27033500000000005,
+          "singleTargetRegret": 6.933347799794049e-34,
+          "world": 7
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.02706360285374555,
+            "factored_history": 0.001199352727893423,
+            "factored_uniform": 0.001097646668327823,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              3,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.05079201866845,
+            "target": 0.011261461160695206
+          },
+          "realizedOracleBrier": 0.31889,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 8
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.010731917763978801,
+            "factored_history": 5.7000652336553566e-05,
+            "factored_uniform": 0.00023284612274086,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 9
+        },
+        {
+          "conditionalBayesRisk": 0.146665,
+          "directRegrets": {
+            "empirical_rule": 0.03128152343924244,
+            "factored_history": 0.002016701575741104,
+            "factored_uniform": 0.002012368138773373,
+            "local_rule": 0.103335
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              3
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0237291605,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.104335,
+          "singleTargetRegret": 1.3096323621833203e-33,
+          "world": 10
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.013263702422145333,
+            "factored_history": 0.0006538339604551385,
+            "factored_uniform": 0.0008103276982293757,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.05079201866845,
+            "target": 0.011261461160695206
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 11
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.01334040816326531,
+            "factored_history": 0.001723193760119621,
+            "factored_uniform": 0.0018848759937434279,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 1.232595164407831e-33,
+          "world": 12
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.022561745863977332,
+            "factored_history": 0.0006787903385320732,
+            "factored_uniform": 0.0008060351619069828,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0581741605,
+            "target": 0.01634701866845
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 7.549645381997965e-33,
+          "world": 13
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.011907315923589498,
+            "factored_history": 0.0002492992451713949,
+            "factored_uniform": 0.00030893992966545355,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.06889,
+            "target": 0.0237291605
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 0.0,
+          "world": 14
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.016943069719042664,
+            "factored_history": 0.0005505394799692835,
+            "factored_uniform": 0.00016855571516831818,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              3,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.045706461160695204,
+            "target": 0.01634701866845
+          },
+          "realizedOracleBrier": 0.31889,
+          "singleTargetRegret": 2.8118577188053643e-33,
+          "world": 15
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.012255576702500512,
+            "factored_history": 0.0009100258408225895,
+            "factored_uniform": 0.0006721676968581711,
+            "local_rule": 0.06888999999999999
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0581741605,
+            "target": 0.01634701866845
+          },
+          "realizedOracleBrier": 0.31889,
+          "singleTargetRegret": 5.007417855406813e-34,
+          "world": 16
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.009869884343803263,
+            "factored_history": 0.0006836330099161676,
+            "factored_uniform": 0.0002502525587522213,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 0.0,
+          "world": 17
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.03578868590603149,
+            "factored_history": 0.0014326870584184246,
+            "factored_uniform": 0.0008262948661898544,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              3,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.05079201866845,
+            "target": 0.011261461160695206
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 18
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.017417030813409114,
+            "factored_history": 0.0010481822457380347,
+            "factored_uniform": 0.0012383924393422616,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 19
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.03565111111111111,
+            "factored_history": 0.0011545590649386693,
+            "factored_uniform": 0.0008165825268422915,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.06943562166069521,
+            "target": 0.0326940373369
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 20
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.014738051115575359,
+            "factored_history": 0.0008197618679711512,
+            "factored_uniform": 0.0005081268064684092,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 0.0,
+          "world": 21
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.03913198416459217,
+            "factored_history": 0.0019706881023429743,
+            "factored_uniform": 0.0013493081029424545,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.31889,
+          "singleTargetRegret": 3.851859888774472e-35,
+          "world": 22
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.015041784815987808,
+            "factored_history": 0.0013504946329481648,
+            "factored_uniform": 0.0011956689513124442,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.007758020593602926
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 2.8118577188053643e-33,
+          "world": 23
+        },
+        {
+          "conditionalBayesRisk": 0.13540353883930478,
+          "directRegrets": {
+            "empirical_rule": 0.04491611521151387,
+            "factored_history": 0.0116319684370871,
+            "factored_uniform": 0.01128955023783023,
+            "local_rule": 0.11459646116069522
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              3
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0237291605,
+            "target": 0.005085557507754795
+          },
+          "realizedOracleBrier": 0.3290547821606952,
+          "singleTargetRegret": 0.011261461160695206,
+          "world": 24
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.01487469257760025,
+            "factored_history": 0.0013887216327014467,
+            "factored_uniform": 0.0013258018462715758,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 25
+        },
+        {
+          "conditionalBayesRisk": 0.146665,
+          "directRegrets": {
+            "empirical_rule": 0.03296911557917053,
+            "factored_history": 0.006897084335722832,
+            "factored_uniform": 0.005797090795800865,
+            "local_rule": 0.10333500000000001
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              3
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0237291605,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.104335,
+          "singleTargetRegret": 0.0,
+          "world": 26
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.02483203723966371,
+            "factored_history": 0.0003765347880946959,
+            "factored_uniform": 0.0004219930506165569,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 6.162975822039155e-34,
+          "world": 27
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.013009322218545175,
+            "factored_history": 0.0011615559962405704,
+            "factored_uniform": 0.00045149417378998515,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.06889,
+            "target": 0.0237291605
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 6.162975822039155e-34,
+          "world": 28
+        },
+        {
+          "conditionalBayesRisk": 0.146665,
+          "directRegrets": {
+            "empirical_rule": 0.0335067825443787,
+            "factored_history": 0.0010311027609302482,
+            "factored_uniform": 0.0011711876640391242,
+            "local_rule": 0.103335
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.04007617916845,
+            "target": 0.007758020593602926
+          },
+          "realizedOracleBrier": 0.27033500000000005,
+          "singleTargetRegret": 5.007417855406813e-34,
+          "world": 29
+        },
+        {
+          "conditionalBayesRisk": 0.15738083949999998,
+          "directRegrets": {
+            "empirical_rule": 0.040984081536354806,
+            "factored_history": 0.027109246764719746,
+            "factored_uniform": 0.027153386119079678,
+            "local_rule": 0.0926191605
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0107158395,
+            "target": 0.005344500386933056
+          },
+          "realizedOracleBrier": 0.10772916049999999,
+          "singleTargetRegret": 0.023729160500000006,
+          "world": 30
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.01339656595959149,
+            "factored_history": 2.1696038536665955e-05,
+            "factored_uniform": 0.00013144261357187886,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 0.0,
+          "world": 31
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.017626383617145937,
+            "factored_history": 0.0004508558579022476,
+            "factored_uniform": 0.0004462427300748983,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.31889,
+          "singleTargetRegret": 3.851859888774472e-35,
+          "world": 32
+        },
+        {
+          "conditionalBayesRisk": 0.1573808395,
+          "directRegrets": {
+            "empirical_rule": 0.04966694176873544,
+            "factored_history": 0.02708606451269279,
+            "factored_uniform": 0.023365195569474553,
+            "local_rule": 0.0926191605
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0107158395,
+            "target": 0.005344500386933056
+          },
+          "realizedOracleBrier": 0.1077291605,
+          "singleTargetRegret": 0.023729160500000006,
+          "world": 33
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.01582599913225348,
+            "factored_history": 0.0034487502417248177,
+            "factored_uniform": 0.0025714464144550512,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 2.465190328815662e-33,
+          "world": 34
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.017016378538355248,
+            "factored_history": 0.0008045558004129635,
+            "factored_uniform": 0.0008097551109885028,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.06889,
+            "target": 0.0237291605
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 35
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.03100002708415907,
+            "factored_history": 0.0006386287937630482,
+            "factored_uniform": 0.0007277191017017835,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.007758020593602926
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 36
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.030251437041571724,
+            "factored_history": 0.0006469403766212753,
+            "factored_uniform": 0.0006188538423281616,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              3,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.045706461160695204,
+            "target": 0.01634701866845
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 9.62964972193618e-34,
+          "world": 37
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.02045709756848261,
+            "factored_history": 0.0003999104311244348,
+            "factored_uniform": 0.00043371141237794964,
+            "local_rule": 0.06888999999999999
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0581741605,
+            "target": 0.01634701866845
+          },
+          "realizedOracleBrier": 0.31889,
+          "singleTargetRegret": 5.007417855406813e-34,
+          "world": 38
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.021877992576993858,
+            "factored_history": 0.0003437004080300961,
+            "factored_uniform": 0.0003693454197374622,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 39
+        },
+        {
+          "conditionalBayesRisk": 0.146665,
+          "directRegrets": {
+            "empirical_rule": 0.03451378342472723,
+            "factored_history": 0.002806481052634977,
+            "factored_uniform": 0.001650796428467233,
+            "local_rule": 0.103335
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              3
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.04007617916845,
+            "target": 0.007758020593602926
+          },
+          "realizedOracleBrier": 0.104335,
+          "singleTargetRegret": 6.933347799794049e-34,
+          "world": 40
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.011019263038548749,
+            "factored_history": 0.00028552680923820415,
+            "factored_uniform": 0.00033727923778960757,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.06889,
+            "target": 0.0237291605
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 9.62964972193618e-34,
+          "world": 41
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.017664932235337574,
+            "factored_history": 0.0004527476730589571,
+            "factored_uniform": 0.0003070567933400143,
+            "local_rule": 0.06888999999999999
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 1.925929944387236e-34,
+          "world": 42
+        },
+        {
+          "conditionalBayesRisk": 0.15738083949999998,
+          "directRegrets": {
+            "empirical_rule": 0.06144276468590337,
+            "factored_history": 0.025567488505939432,
+            "factored_uniform": 0.02675530206782353,
+            "local_rule": 0.0926191605
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034990621660695206,
+            "target": 0.005344500386933056
+          },
+          "realizedOracleBrier": 0.2737291605,
+          "singleTargetRegret": 0.023729160500000006,
+          "world": 43
+        },
+        {
+          "conditionalBayesRisk": 0.14666500000000002,
+          "directRegrets": {
+            "empirical_rule": 0.022536230296039978,
+            "factored_history": 0.0012785311534310824,
+            "factored_uniform": 0.0015236255470972902,
+            "local_rule": 0.103335
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              3
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.04007617916845,
+            "target": 0.007758020593602926
+          },
+          "realizedOracleBrier": 0.104335,
+          "singleTargetRegret": 1.0400021699691074e-33,
+          "world": 44
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.009866537422839505,
+            "factored_history": 0.0009338026737035044,
+            "factored_uniform": 0.0013277013685976898,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.367445,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 45
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.010084506172839505,
+            "factored_history": 0.0010784574995207153,
+            "factored_uniform": 0.0002597847175691275,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.007758020593602926
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 46
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.01413797767310356,
+            "factored_history": 0.0005394320533883972,
+            "factored_uniform": 0.0005209997341371688,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 6.162975822039155e-34,
+          "world": 47
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.0023707471276157035,
+            "factored_history": 0.00811747090641992,
+            "factored_uniform": 0.008232568467091358,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 0
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0007719066337639732,
+            "factored_history": 0.006581163142352165,
+            "factored_uniform": 0.006807387193698854,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 1
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.00481030647553139,
+            "factored_history": 0.0034872407465888237,
+            "factored_uniform": 0.0028465639390991716,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 2
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.005057613168724283,
+            "factored_history": 0.008174792292002533,
+            "factored_uniform": 0.008164322967130462,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.015625,
+            "target": 0.00078125
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 3
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.004732387543252596,
+            "factored_history": 0.0035167008339008184,
+            "factored_uniform": 0.0029744058749033332,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 4
+        },
+        {
+          "conditionalBayesRisk": 0.2125,
+          "directRegrets": {
+            "empirical_rule": 0.019318181818181818,
+            "factored_history": 0.010608642142868078,
+            "factored_uniform": 0.010443117781277097,
+            "local_rule": 0.0375
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              3
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.003125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2375,
+          "singleTargetRegret": 0.0,
+          "world": 5
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.007614135802469132,
+            "factored_history": 0.0037489167955582184,
+            "factored_uniform": 0.003646164388429481,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 6
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0033146260170571515,
+            "factored_history": 0.0025495051723654167,
+            "factored_uniform": 0.0023016583216615033,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.3125,
+          "singleTargetRegret": 0.0,
+          "world": 7
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.004009953321064319,
+            "factored_history": 0.0021453182654177505,
+            "factored_uniform": 0.001831542192908827,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.025,
+            "target": 0.003125
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 8
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0008454734651404782,
+            "factored_history": 0.007786751172771041,
+            "factored_uniform": 0.006852160036848203,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 4.8828125e-05
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 9
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.002679012345679014,
+            "factored_history": 0.00258353497453575,
+            "factored_uniform": 0.0025661968697426275,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.025,
+            "target": 0.003125
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 10
+        },
+        {
+          "conditionalBayesRisk": 0.2125,
+          "directRegrets": {
+            "empirical_rule": 0.010002252632185281,
+            "factored_history": 0.010969547861200506,
+            "factored_uniform": 0.011004344391473896,
+            "local_rule": 0.0375
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.00390625,
+            "target": 4.8828125e-05
+          },
+          "realizedOracleBrier": 0.2375,
+          "singleTargetRegret": 0.0,
+          "world": 11
+        },
+        {
+          "conditionalBayesRisk": 0.221875,
+          "directRegrets": {
+            "empirical_rule": 0.0066884708174880635,
+            "factored_history": 0.00967925557151228,
+            "factored_uniform": 0.00903652093534073,
+            "local_rule": 0.028125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.009375,
+            "target": 1.220703125e-05
+          },
+          "realizedOracleBrier": 0.253125,
+          "singleTargetRegret": 0.003125,
+          "world": 12
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0014115646258503394,
+            "factored_history": 0.00654041278048562,
+            "factored_uniform": 0.006834209933949176,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 13
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0007601915794163506,
+            "factored_history": 0.003480890503110166,
+            "factored_uniform": 0.0030129653450946614,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.3125,
+          "singleTargetRegret": 0.0,
+          "world": 14
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.003180737217598096,
+            "factored_history": 0.01232957431220878,
+            "factored_uniform": 0.01160946506077779,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.275,
+          "singleTargetRegret": 0.0,
+          "world": 15
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0021198347107438007,
+            "factored_history": 0.002980394695420464,
+            "factored_uniform": 0.0029791552143738327,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.025,
+            "target": 0.003125
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 16
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.01512345679012346,
+            "factored_history": 0.00893312337408431,
+            "factored_uniform": 0.009026937744187915,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.015625,
+            "target": 0.00078125
+          },
+          "realizedOracleBrier": 0.275,
+          "singleTargetRegret": 0.0,
+          "world": 17
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.00431869773292322,
+            "factored_history": 0.00780429682066074,
+            "factored_uniform": 0.007672276715458459,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0158203125,
+            "target": 0.0015625
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 18
+        },
+        {
+          "conditionalBayesRisk": 0.221875,
+          "directRegrets": {
+            "empirical_rule": 0.010378086419753086,
+            "factored_history": 0.013641912754370248,
+            "factored_uniform": 0.012222500767684627,
+            "local_rule": 0.028125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.009375,
+            "target": 1.220703125e-05
+          },
+          "realizedOracleBrier": 0.153125,
+          "singleTargetRegret": 0.003125,
+          "world": 19
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.000697125441676513,
+            "factored_history": 0.005330547732637645,
+            "factored_uniform": 0.005283998976744845,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.3125,
+          "singleTargetRegret": 0.0,
+          "world": 20
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0032456904649607534,
+            "factored_history": 0.002129339301719421,
+            "factored_uniform": 0.0021373614939672273,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.025,
+            "target": 0.003125
+          },
+          "realizedOracleBrier": 0.3125,
+          "singleTargetRegret": 0.0,
+          "world": 21
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.005016611770888819,
+            "factored_history": 0.006725580511186243,
+            "factored_uniform": 0.006579969724892367,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.275,
+          "singleTargetRegret": 0.0,
+          "world": 22
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0036458130748545925,
+            "factored_history": 0.004140240345089666,
+            "factored_uniform": 0.0038706822098445097,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 23
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.004468102168582022,
+            "factored_history": 0.009200229646666785,
+            "factored_uniform": 0.009210539355565941,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.015625,
+            "target": 0.00078125
+          },
+          "realizedOracleBrier": 0.275,
+          "singleTargetRegret": 0.0,
+          "world": 24
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.004253472222222221,
+            "factored_history": 0.002401566345104481,
+            "factored_uniform": 0.0027041647772189335,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 25
+        },
+        {
+          "conditionalBayesRisk": 0.2123046875,
+          "directRegrets": {
+            "empirical_rule": 0.01171005172902495,
+            "factored_history": 0.010636037256379008,
+            "factored_uniform": 0.010630651905978434,
+            "local_rule": 0.0376953125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              3
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.003125,
+            "target": 0.0005859375
+          },
+          "realizedOracleBrier": 0.1314453125,
+          "singleTargetRegret": 0.0001953125,
+          "world": 26
+        },
+        {
+          "conditionalBayesRisk": 0.221875,
+          "directRegrets": {
+            "empirical_rule": 0.009363842720837182,
+            "factored_history": 0.006009513947296219,
+            "factored_uniform": 0.006417843354446178,
+            "local_rule": 0.028125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.009375,
+            "target": 1.220703125e-05
+          },
+          "realizedOracleBrier": 0.153125,
+          "singleTargetRegret": 0.003125,
+          "world": 27
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0013503859580117003,
+            "factored_history": 0.005277992447554757,
+            "factored_uniform": 0.005218916865790002,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 28
+        },
+        {
+          "conditionalBayesRisk": 0.221875,
+          "directRegrets": {
+            "empirical_rule": 0.0030934518313327154,
+            "factored_history": 0.01248635279844191,
+            "factored_uniform": 0.01228643586646281,
+            "local_rule": 0.028125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.009375,
+            "target": 1.220703125e-05
+          },
+          "realizedOracleBrier": 0.153125,
+          "singleTargetRegret": 0.003125,
+          "world": 29
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0028336144375105416,
+            "factored_history": 0.002475501204203303,
+            "factored_uniform": 0.002540698829536822,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 30
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0020116049382716064,
+            "factored_history": 0.00800136904723341,
+            "factored_uniform": 0.008214054070188522,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 31
+        },
+        {
+          "conditionalBayesRisk": 0.2125,
+          "directRegrets": {
+            "empirical_rule": 0.0018083900226757385,
+            "factored_history": 0.013572652807678397,
+            "factored_uniform": 0.01325330163281047,
+            "local_rule": 0.0375
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              3
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.003125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.3375,
+          "singleTargetRegret": 0.0,
+          "world": 32
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0030976680384087805,
+            "factored_history": 0.003821616210632543,
+            "factored_uniform": 0.003745800068916731,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 33
+        },
+        {
+          "conditionalBayesRisk": 0.2123046875,
+          "directRegrets": {
+            "empirical_rule": 0.005813851615468674,
+            "factored_history": 0.01807251188672303,
+            "factored_uniform": 0.01836086611597513,
+            "local_rule": 0.0376953125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              3
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.003125,
+            "target": 0.0005859375
+          },
+          "realizedOracleBrier": 0.1314453125,
+          "singleTargetRegret": 0.0001953125,
+          "world": 34
+        },
+        {
+          "conditionalBayesRisk": 0.221875,
+          "directRegrets": {
+            "empirical_rule": 0.004761350354299074,
+            "factored_history": 0.010438278345045992,
+            "factored_uniform": 0.011161739871957,
+            "local_rule": 0.028125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.009375,
+            "target": 1.220703125e-05
+          },
+          "realizedOracleBrier": 0.303125,
+          "singleTargetRegret": 0.003125,
+          "world": 35
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.004961972823681754,
+            "factored_history": 0.009617954239487464,
+            "factored_uniform": 0.009237064903117903,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.015625,
+            "target": 0.00078125
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 36
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.002694515306122449,
+            "factored_history": 0.008250078230369308,
+            "factored_uniform": 0.008157804325471182,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.015625,
+            "target": 0.00078125
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 37
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.006634631541473833,
+            "factored_history": 0.007632998943613757,
+            "factored_uniform": 0.007477844168180236,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.275,
+          "singleTargetRegret": 0.0,
+          "world": 38
+        },
+        {
+          "conditionalBayesRisk": 0.221875,
+          "directRegrets": {
+            "empirical_rule": 0.0025868916437098263,
+            "factored_history": 0.013073916661534601,
+            "factored_uniform": 0.012597175358309906,
+            "local_rule": 0.028125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.009375,
+            "target": 1.220703125e-05
+          },
+          "realizedOracleBrier": 0.253125,
+          "singleTargetRegret": 0.003125,
+          "world": 39
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.0023234778676013345,
+            "factored_history": 0.013440021063808299,
+            "factored_uniform": 0.013430429193710442,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.015625,
+            "target": 0.00078125
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 40
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.0030880959003621385,
+            "factored_history": 0.01002685929952424,
+            "factored_uniform": 0.00993913940275067,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 41
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.004221100204787798,
+            "factored_history": 0.006653020985866635,
+            "factored_uniform": 0.006084954363491799,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 42
+        },
+        {
+          "conditionalBayesRisk": 0.2125,
+          "directRegrets": {
+            "empirical_rule": 0.005257653061224489,
+            "factored_history": 0.009761190824959864,
+            "factored_uniform": 0.009769386427057136,
+            "local_rule": 0.0375
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0,
+            "target": 4.8828125e-05
+          },
+          "realizedOracleBrier": 0.2375,
+          "singleTargetRegret": 0.0,
+          "world": 43
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.001164068958929648,
+            "factored_history": 0.0027788885259783284,
+            "factored_uniform": 0.00275499003195893,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.025,
+            "target": 0.003125
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 44
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.0030408260879387435,
+            "factored_history": 0.011055056891753044,
+            "factored_uniform": 0.011200984142599749,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 45
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.002640603566529491,
+            "factored_history": 0.006158167895514817,
+            "factored_uniform": 0.005540435816950878,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0126953125,
+            "target": 0.00078125
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 46
+        },
+        {
+          "conditionalBayesRisk": 0.2123046875,
+          "directRegrets": {
+            "empirical_rule": 0.003877096521274137,
+            "factored_history": 0.015008931056750984,
+            "factored_uniform": 0.014854524381400214,
+            "local_rule": 0.0376953125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              3
+            ],
+            "target": [
+              3,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.003125,
+            "target": 0.0005859375
+          },
+          "realizedOracleBrier": 0.2439453125,
+          "singleTargetRegret": 0.0001953125,
+          "world": 47
+        }
+      ],
+      "summary": {
+        "all": {
+          "directSameInformationRegrets": {
+            "empirical_rule": 0.013728444925116386,
+            "factored_history": 0.005297528625828951,
+            "factored_uniform": 0.005113903499510378,
+            "local_rule": 0.041778332085007246
+          },
+          "gainFromSiblingTargetEvidence": 0.0010602591683405752,
+          "maxExpectedSourceReadingGain": 0.026626040796694023,
+          "maxExpectedTargetReadingGain": 0.004028841331073462,
+          "minimumDirectExpectedRegret": 0.005113903499510378,
+          "oracleConditionalBrier": 0.20822166791499275,
+          "oracleRealizedBrier": 0.21473185626209057
+        },
+        "shifted": {
+          "directSameInformationRegrets": {
+            "empirical_rule": 0.004566033260775481,
+            "factored_history": 0.007704913741053912,
+            "factored_uniform": 0.007556796287008895,
+            "local_rule": 0.02227783203125
+          },
+          "gainFromSiblingTargetEvidence": 0.00040283203125000003,
+          "maxExpectedSourceReadingGain": 0.012459309895833335,
+          "maxExpectedTargetReadingGain": 0.0005132039388020833,
+          "minimumDirectExpectedRegret": 0.004566033260775481,
+          "oracleConditionalBrier": 0.22772216796875,
+          "oracleRealizedBrier": 0.22006429036458333
+        },
+        "stable": {
+          "directSameInformationRegrets": {
+            "empirical_rule": 0.02289085658945729,
+            "factored_history": 0.0028901435106039896,
+            "factored_uniform": 0.002671010712011861,
+            "local_rule": 0.061278832138764484
+          },
+          "gainFromSiblingTargetEvidence": 0.0017176863054311506,
+          "maxExpectedSourceReadingGain": 0.040792771697554714,
+          "maxExpectedTargetReadingGain": 0.007544478723344841,
+          "minimumDirectExpectedRegret": 0.002671010712011861,
+          "oracleConditionalBrier": 0.18872116786123552,
+          "oracleRealizedBrier": 0.2093994221595978
+        }
+      },
+      "worlds": 96
+    },
+    {
+      "dataRun": 475,
+      "forecastCommitmentVerified": true,
+      "rows": [
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.02345996108790261,
+            "factored_history": 0.002196782017915977,
+            "factored_uniform": 0.0019439467797336455,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 6.162975822039155e-34,
+          "world": 0
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.01813181928173833,
+            "factored_history": 0.0003971993187378597,
+            "factored_uniform": 0.00018139797060460772,
+            "local_rule": 0.06888999999999999
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 1.925929944387236e-34,
+          "world": 1
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.013950051903114187,
+            "factored_history": 0.00018984285435716302,
+            "factored_uniform": 0.00023456536344033664,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.06889,
+            "target": 0.0237291605
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 2
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.021506874429272224,
+            "factored_history": 0.0019879240131566423,
+            "factored_uniform": 0.0001787425349536368,
+            "local_rule": 0.06888999999999999
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              3,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.06943562166069521,
+            "target": 0.0326940373369
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 6.933347799794049e-34,
+          "world": 3
+        },
+        {
+          "conditionalBayesRisk": 0.146665,
+          "directRegrets": {
+            "empirical_rule": 0.03448136488340193,
+            "factored_history": 0.000560947033128614,
+            "factored_uniform": 0.0005454556075268975,
+            "local_rule": 0.10333500000000001
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              3
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0237291605,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.104335,
+          "singleTargetRegret": 5.893345629824942e-33,
+          "world": 4
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.011027987461832632,
+            "factored_history": 0.00019704301376180863,
+            "factored_uniform": 0.0002224483961458098,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 0.0,
+          "world": 5
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.017823235967266322,
+            "factored_history": 0.0005368576509234178,
+            "factored_uniform": 0.0005903223096866686,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.06889,
+            "target": 0.0237291605
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 0.0,
+          "world": 6
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.026295930103152565,
+            "factored_history": 0.0013842952490401286,
+            "factored_uniform": 0.0010463314946115067,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 9.62964972193618e-34,
+          "world": 7
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.010079506221699988,
+            "factored_history": 0.0006424408499832535,
+            "factored_uniform": 0.0008210297795394361,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 1.5407439555097888e-34,
+          "world": 8
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.013058178512121326,
+            "factored_history": 0.001376504924563643,
+            "factored_uniform": 0.0010818123808767441,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 9
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.01790086096070422,
+            "factored_history": 0.000978942524402176,
+            "factored_uniform": 0.0006941959823448525,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 9.62964972193618e-34,
+          "world": 10
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.013840473176717593,
+            "factored_history": 7.217791337389659e-05,
+            "factored_uniform": 2.81237387662257e-05,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.06889,
+            "target": 0.0237291605
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 0.0,
+          "world": 11
+        },
+        {
+          "conditionalBayesRisk": 0.14666500000000002,
+          "directRegrets": {
+            "empirical_rule": 0.03340708635520324,
+            "factored_history": 0.0009648975613601206,
+            "factored_uniform": 0.0009687593193045707,
+            "local_rule": 0.103335
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0,
+            "target": 0.007758020593602926
+          },
+          "realizedOracleBrier": 0.104335,
+          "singleTargetRegret": 8.474091755303838e-34,
+          "world": 12
+        },
+        {
+          "conditionalBayesRisk": 0.146665,
+          "directRegrets": {
+            "empirical_rule": 0.036358185605603194,
+            "factored_history": 0.0005126352675652846,
+            "factored_uniform": 0.0004689855051332528,
+            "local_rule": 0.10333500000000001
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              3
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0,
+            "target": 0.007758020593602926
+          },
+          "realizedOracleBrier": 0.104335,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 13
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.013618469387755107,
+            "factored_history": 0.0016171681216879787,
+            "factored_uniform": 0.0009026668638271245,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.06889,
+            "target": 0.0237291605
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 0.0,
+          "world": 14
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.015057694708680146,
+            "factored_history": 0.00013530717954567548,
+            "factored_uniform": 8.549553613406255e-05,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              3,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.06943562166069521,
+            "target": 0.0326940373369
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 0.0,
+          "world": 15
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.011949058272632672,
+            "factored_history": 0.0005266336993089655,
+            "factored_uniform": 0.0006667056757012469,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 1.5792625543975333e-33,
+          "world": 16
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.02068089103322937,
+            "factored_history": 0.00012868258504655696,
+            "factored_uniform": 0.00015439191992303082,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.31889,
+          "singleTargetRegret": 6.162975822039155e-34,
+          "world": 17
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.009066399176954728,
+            "factored_history": 0.0004143616491407149,
+            "factored_uniform": 0.0003463112286966193,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.007758020593602926
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 18
+        },
+        {
+          "conditionalBayesRisk": 0.146665,
+          "directRegrets": {
+            "empirical_rule": 0.03962169410150892,
+            "factored_history": 0.0012524420999715125,
+            "factored_uniform": 0.0009302664683739962,
+            "local_rule": 0.10333500000000001
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              3
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0237291605,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.27033500000000005,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 19
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.014854381007304882,
+            "factored_history": 0.0009506897309964125,
+            "factored_uniform": 0.0002621969444308984,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.007758020593602926
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 20
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.03308375573921028,
+            "factored_history": 0.0032476332406494984,
+            "factored_uniform": 0.0032590680315470735,
+            "local_rule": 0.06888999999999999
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.31889,
+          "singleTargetRegret": 6.933347799794049e-34,
+          "world": 21
+        },
+        {
+          "conditionalBayesRisk": 0.146665,
+          "directRegrets": {
+            "empirical_rule": 0.03423036266349584,
+            "factored_history": 0.0008144689200320769,
+            "factored_uniform": 0.0005848522505580743,
+            "local_rule": 0.10333500000000001
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              3
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0237291605,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.104335,
+          "singleTargetRegret": 9.62964972193618e-34,
+          "world": 22
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.03197882352292878,
+            "factored_history": 0.001152645917911529,
+            "factored_uniform": 0.0011318684681088224,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 6.162975822039155e-34,
+          "world": 23
+        },
+        {
+          "conditionalBayesRisk": 0.146665,
+          "directRegrets": {
+            "empirical_rule": 0.03066442806752331,
+            "factored_history": 0.0006599903212993556,
+            "factored_uniform": 0.0007107607246393844,
+            "local_rule": 0.10333500000000001
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.04007617916845,
+            "target": 0.007758020593602926
+          },
+          "realizedOracleBrier": 0.104335,
+          "singleTargetRegret": 0.0,
+          "world": 24
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.009863070256116066,
+            "factored_history": 0.0009413228442333607,
+            "factored_uniform": 0.000782279392370852,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.06889,
+            "target": 0.0237291605
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 5.585196838722984e-33,
+          "world": 25
+        },
+        {
+          "conditionalBayesRisk": 0.1573808395,
+          "directRegrets": {
+            "empirical_rule": 0.04897620376923077,
+            "factored_history": 0.0263716978631674,
+            "factored_uniform": 0.025624421612162277,
+            "local_rule": 0.0926191605
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034990621660695206,
+            "target": 0.005344500386933056
+          },
+          "realizedOracleBrier": 0.1077291605,
+          "singleTargetRegret": 0.023729160500000006,
+          "world": 26
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.009039922490057625,
+            "factored_history": 3.8862837855088266e-06,
+            "factored_uniform": 0.00010339442527297545,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 27
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.012316592018816809,
+            "factored_history": 0.0006781159626177023,
+            "factored_uniform": 0.0008886740899924447,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.06889,
+            "target": 0.0237291605
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 0.0,
+          "world": 28
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.011291296118966817,
+            "factored_history": 0.000713413233742986,
+            "factored_uniform": 0.0002576616830119918,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 5.5466782398352394e-33,
+          "world": 29
+        },
+        {
+          "conditionalBayesRisk": 0.14666500000000002,
+          "directRegrets": {
+            "empirical_rule": 0.03663468549697809,
+            "factored_history": 0.0017917728171119988,
+            "factored_uniform": 0.0018844643250776165,
+            "local_rule": 0.103335
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              3
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0237291605,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.104335,
+          "singleTargetRegret": 3.3125995043460455e-33,
+          "world": 30
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.015551457744173767,
+            "factored_history": 0.0012627663812749556,
+            "factored_uniform": 0.0006356355586956527,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 0.0,
+          "world": 31
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.016437873799725656,
+            "factored_history": 0.0002706968887139494,
+            "factored_uniform": 0.00026778175397953937,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.06943562166069521,
+            "target": 0.0326940373369
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 32
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.014461543895664772,
+            "factored_history": 0.000974202490650576,
+            "factored_uniform": 0.00094995643188305,
+            "local_rule": 0.034444999999999996
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.201445,
+          "singleTargetRegret": 6.162975822039155e-34,
+          "world": 33
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.01534624343625289,
+            "factored_history": 0.0010105640862718372,
+            "factored_uniform": 0.000850960003999801,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 0.0,
+          "world": 34
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.027613966942148762,
+            "factored_history": 0.0009689664856953673,
+            "factored_uniform": 0.0010067038769168881,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 9.62964972193618e-34,
+          "world": 35
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.028114489795918376,
+            "factored_history": 0.00044732532882276843,
+            "factored_uniform": 0.0002524283278114437,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 6.162975822039155e-34,
+          "world": 36
+        },
+        {
+          "conditionalBayesRisk": 0.1573808395,
+          "directRegrets": {
+            "empirical_rule": 0.0342132960529132,
+            "factored_history": 0.017668018006592335,
+            "factored_uniform": 0.01931402562628747,
+            "local_rule": 0.0926191605
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0107158395,
+            "target": 0.005344500386933056
+          },
+          "realizedOracleBrier": 0.1077291605,
+          "singleTargetRegret": 0.023729160500000006,
+          "world": 37
+        },
+        {
+          "conditionalBayesRisk": 0.15738083949999998,
+          "directRegrets": {
+            "empirical_rule": 0.041244946152331534,
+            "factored_history": 0.031818808891736834,
+            "factored_uniform": 0.03186535875401393,
+            "local_rule": 0.0926191605
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0107158395,
+            "target": 0.005344500386933056
+          },
+          "realizedOracleBrier": 0.1077291605,
+          "singleTargetRegret": 0.023729160500000006,
+          "world": 38
+        },
+        {
+          "conditionalBayesRisk": 0.13540353883930478,
+          "directRegrets": {
+            "empirical_rule": 0.054707466047633456,
+            "factored_history": 0.014809714633931404,
+            "factored_uniform": 0.01469336981331174,
+            "local_rule": 0.11459646116069522
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              3
+            ],
+            "target": [
+              3,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0237291605,
+            "target": 0.005085557507754795
+          },
+          "realizedOracleBrier": 0.06813814016069521,
+          "singleTargetRegret": 0.011261461160695206,
+          "world": 39
+        },
+        {
+          "conditionalBayesRisk": 0.14666500000000002,
+          "directRegrets": {
+            "empirical_rule": 0.014034054820415878,
+            "factored_history": 0.0005793979865667495,
+            "factored_uniform": 0.0006227295316733928,
+            "local_rule": 0.103335
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.04007617916845,
+            "target": 0.007758020593602926
+          },
+          "realizedOracleBrier": 0.27033500000000005,
+          "singleTargetRegret": 8.474091755303838e-34,
+          "world": 40
+        },
+        {
+          "conditionalBayesRisk": 0.146665,
+          "directRegrets": {
+            "empirical_rule": 0.048189671280276826,
+            "factored_history": 0.0004905079316295415,
+            "factored_uniform": 0.00026524372733792244,
+            "local_rule": 0.10333500000000001
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              3
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0237291605,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.104335,
+          "singleTargetRegret": 3.4666738998970246e-34,
+          "world": 41
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.012504318065600118,
+            "factored_history": 0.0004916323586708365,
+            "factored_uniform": 0.0003012979746602208,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 6.162975822039155e-34,
+          "world": 42
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.024133772371977502,
+            "factored_history": 0.00021616996979464397,
+            "factored_uniform": 0.0004067769695380916,
+            "local_rule": 0.06889
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 9.62964972193618e-34,
+          "world": 43
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.0111896462211717,
+            "factored_history": 8.814036805469365e-05,
+            "factored_uniform": 7.98232476946035e-05,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.367445,
+          "singleTargetRegret": 0.0,
+          "world": 44
+        },
+        {
+          "conditionalBayesRisk": 0.18111,
+          "directRegrets": {
+            "empirical_rule": 0.0307333361443057,
+            "factored_history": 0.002030937689066456,
+            "factored_uniform": 0.0018317843889182912,
+            "local_rule": 0.06888999999999999
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.15289,
+          "singleTargetRegret": 9.62964972193618e-34,
+          "world": 45
+        },
+        {
+          "conditionalBayesRisk": 0.13540353883930478,
+          "directRegrets": {
+            "empirical_rule": 0.0610319476827202,
+            "factored_history": 0.01724619835989132,
+            "factored_uniform": 0.01572524563339984,
+            "local_rule": 0.11459646116069522
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              1,
+              3
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0237291605,
+            "target": 0.005085557507754795
+          },
+          "realizedOracleBrier": 0.06813814016069521,
+          "singleTargetRegret": 0.011261461160695206,
+          "world": 46
+        },
+        {
+          "conditionalBayesRisk": 0.215555,
+          "directRegrets": {
+            "empirical_rule": 0.01421745520735599,
+            "factored_history": 0.00011442399009291436,
+            "factored_uniform": 1.766401834859894e-05,
+            "local_rule": 0.034445
+          },
+          "group": "stable",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.034445,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.20144499999999999,
+          "singleTargetRegret": 0.0,
+          "world": 47
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.008021680843195263,
+            "factored_history": 0.012330101126512841,
+            "factored_uniform": 0.012289563184142966,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0158203125,
+            "target": 0.0015625
+          },
+          "realizedOracleBrier": 0.275,
+          "singleTargetRegret": 0.0,
+          "world": 0
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0023655919261799693,
+            "factored_history": 0.005638411716721568,
+            "factored_uniform": 0.005498831371794685,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.025,
+            "target": 0.003125
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 1
+        },
+        {
+          "conditionalBayesRisk": 0.221875,
+          "directRegrets": {
+            "empirical_rule": 0.004399071504734008,
+            "factored_history": 0.006126416168300464,
+            "factored_uniform": 0.0065022693246051975,
+            "local_rule": 0.028125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.009375,
+            "target": 1.220703125e-05
+          },
+          "realizedOracleBrier": 0.153125,
+          "singleTargetRegret": 0.003125,
+          "world": 2
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.003272551624199976,
+            "factored_history": 0.007869804968228018,
+            "factored_uniform": 0.007943408756228579,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.015625,
+            "target": 0.00078125
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 3
+        },
+        {
+          "conditionalBayesRisk": 0.2125,
+          "directRegrets": {
+            "empirical_rule": 0.009825639691524076,
+            "factored_history": 0.013002949168748005,
+            "factored_uniform": 0.012993242681621582,
+            "local_rule": 0.0375
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              3
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.003125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.1375,
+          "singleTargetRegret": 0.0,
+          "world": 4
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0025517283950617278,
+            "factored_history": 0.00799914286938693,
+            "factored_uniform": 0.008139489191042836,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.025,
+            "target": 0.003125
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 5
+        },
+        {
+          "conditionalBayesRisk": 0.2125,
+          "directRegrets": {
+            "empirical_rule": 0.013390304709141272,
+            "factored_history": 0.01072593400710142,
+            "factored_uniform": 0.010913678946066596,
+            "local_rule": 0.0375
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              3
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0,
+            "target": 4.8828125e-05
+          },
+          "realizedOracleBrier": 0.1375,
+          "singleTargetRegret": 0.0,
+          "world": 6
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0011593282214190227,
+            "factored_history": 0.005327849676670488,
+            "factored_uniform": 0.005182828144187771,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 7
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0015919449343724007,
+            "factored_history": 0.005100656860802487,
+            "factored_uniform": 0.004254232946107536,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.3125,
+          "singleTargetRegret": 0.0,
+          "world": 8
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.0030880959003621385,
+            "factored_history": 0.01002685929952424,
+            "factored_uniform": 0.00993913940275067,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 9
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.012038852196732192,
+            "factored_history": 0.0076815598044832735,
+            "factored_uniform": 0.00709022851087668,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              3,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.01328125,
+            "target": 0.0001953125
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 10
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0020780136475692795,
+            "factored_history": 0.005587955886419374,
+            "factored_uniform": 0.005155376745871013,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 11
+        },
+        {
+          "conditionalBayesRisk": 0.221875,
+          "directRegrets": {
+            "empirical_rule": 0.005104022775013973,
+            "factored_history": 0.012396326420857013,
+            "factored_uniform": 0.013666150564970354,
+            "local_rule": 0.028125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.009375,
+            "target": 1.220703125e-05
+          },
+          "realizedOracleBrier": 0.403125,
+          "singleTargetRegret": 0.003125,
+          "world": 12
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0036173488118547543,
+            "factored_history": 0.0021952607109186908,
+            "factored_uniform": 0.0022015226499510305,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.025,
+            "target": 0.003125
+          },
+          "realizedOracleBrier": 0.3125,
+          "singleTargetRegret": 0.0,
+          "world": 13
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.002072899735705112,
+            "factored_history": 0.008148381686775605,
+            "factored_uniform": 0.008080258792905767,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.015625,
+            "target": 0.00078125
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 14
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.001796529233636152,
+            "factored_history": 0.0038877670918746826,
+            "factored_uniform": 0.0038327340159449385,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.025,
+            "target": 0.003125
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 15
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.004464489795918368,
+            "factored_history": 0.011456422254809919,
+            "factored_uniform": 0.011342907475992455,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 16
+        },
+        {
+          "conditionalBayesRisk": 0.2125,
+          "directRegrets": {
+            "empirical_rule": 0.0007718185313341033,
+            "factored_history": 0.015366688433550638,
+            "factored_uniform": 0.015399918562984448,
+            "local_rule": 0.0375
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              3
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.003125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.1375,
+          "singleTargetRegret": 0.0,
+          "world": 17
+        },
+        {
+          "conditionalBayesRisk": 0.2125,
+          "directRegrets": {
+            "empirical_rule": 0.0018995358560090704,
+            "factored_history": 0.019570758182541052,
+            "factored_uniform": 0.019732027670816006,
+            "local_rule": 0.0375
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.00390625,
+            "target": 4.8828125e-05
+          },
+          "realizedOracleBrier": 0.2375,
+          "singleTargetRegret": 0.0,
+          "world": 18
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.003666875843241564,
+            "factored_history": 0.007197224819637579,
+            "factored_uniform": 0.007137200429981701,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 19
+        },
+        {
+          "conditionalBayesRisk": 0.2125,
+          "directRegrets": {
+            "empirical_rule": 0.001611328125,
+            "factored_history": 0.015417284671448418,
+            "factored_uniform": 0.015259385547215615,
+            "local_rule": 0.0375
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              3
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.003125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.1375,
+          "singleTargetRegret": 0.0,
+          "world": 20
+        },
+        {
+          "conditionalBayesRisk": 0.2125,
+          "directRegrets": {
+            "empirical_rule": 0.004951980792316925,
+            "factored_history": 0.013985661966281902,
+            "factored_uniform": 0.013799746923980243,
+            "local_rule": 0.0375
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.00390625,
+            "target": 4.8828125e-05
+          },
+          "realizedOracleBrier": 0.2375,
+          "singleTargetRegret": 0.0,
+          "world": 21
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.012061961772736817,
+            "factored_history": 0.008484498633148027,
+            "factored_uniform": 0.005810659066670278,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0158203125,
+            "target": 0.0015625
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 22
+        },
+        {
+          "conditionalBayesRisk": 0.221875,
+          "directRegrets": {
+            "empirical_rule": 0.006441326530612245,
+            "factored_history": 0.013930231559197643,
+            "factored_uniform": 0.014056678761609844,
+            "local_rule": 0.028125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.009375,
+            "target": 1.220703125e-05
+          },
+          "realizedOracleBrier": 0.153125,
+          "singleTargetRegret": 0.003125,
+          "world": 23
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0026593752969597427,
+            "factored_history": 0.005276578875372502,
+            "factored_uniform": 0.0050446649711896425,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.3125,
+          "singleTargetRegret": 0.0,
+          "world": 24
+        },
+        {
+          "conditionalBayesRisk": 0.2123046875,
+          "directRegrets": {
+            "empirical_rule": 0.012253543442000268,
+            "factored_history": 0.006926609621415356,
+            "factored_uniform": 0.006822334756241742,
+            "local_rule": 0.0376953125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              3
+            ],
+            "target": [
+              3,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.003125,
+            "target": 0.0005859375
+          },
+          "realizedOracleBrier": 0.2439453125,
+          "singleTargetRegret": 0.0001953125,
+          "world": 25
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.005357142857142857,
+            "factored_history": 0.007820227582017178,
+            "factored_uniform": 0.007678316772282722,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 4.8828125e-05
+          },
+          "realizedOracleBrier": 0.3125,
+          "singleTargetRegret": 0.0,
+          "world": 26
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.006345157110463234,
+            "factored_history": 0.0035099576051790377,
+            "factored_uniform": 0.003190239533868158,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.025,
+            "target": 0.003125
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 27
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.005016611770888819,
+            "factored_history": 0.006725580511186243,
+            "factored_uniform": 0.006579969724892367,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 28
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.0008354629917794518,
+            "factored_history": 0.009099921436356911,
+            "factored_uniform": 0.009019226218607086,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 29
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0010768702929003513,
+            "factored_history": 0.006924509192536104,
+            "factored_uniform": 0.006801377351202058,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.025,
+            "target": 0.003125
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 30
+        },
+        {
+          "conditionalBayesRisk": 0.2125,
+          "directRegrets": {
+            "empirical_rule": 0.01709901234567901,
+            "factored_history": 0.015165455569566085,
+            "factored_uniform": 0.014453892353408354,
+            "local_rule": 0.0375
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              3
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.003125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.1375,
+          "singleTargetRegret": 0.0,
+          "world": 31
+        },
+        {
+          "conditionalBayesRisk": 0.221875,
+          "directRegrets": {
+            "empirical_rule": 0.006842453250868273,
+            "factored_history": 0.01226746781666468,
+            "factored_uniform": 0.011951123924731447,
+            "local_rule": 0.028125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.009375,
+            "target": 1.220703125e-05
+          },
+          "realizedOracleBrier": 0.153125,
+          "singleTargetRegret": 0.003125,
+          "world": 32
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.009937245648233643,
+            "factored_history": 0.013837548460645614,
+            "factored_uniform": 0.013552810602455608,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 33
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0034669487698649705,
+            "factored_history": 0.002260806500060155,
+            "factored_uniform": 0.0025209517258447407,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 34
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.010715976331360948,
+            "factored_history": 0.005140003519091103,
+            "factored_uniform": 0.005435831115915934,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.015625,
+            "target": 0.00078125
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 35
+        },
+        {
+          "conditionalBayesRisk": 0.221875,
+          "directRegrets": {
+            "empirical_rule": 0.019264846743295018,
+            "factored_history": 0.01433127302365066,
+            "factored_uniform": 0.014475411694817761,
+            "local_rule": 0.028125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.009375,
+            "target": 1.220703125e-05
+          },
+          "realizedOracleBrier": 0.153125,
+          "singleTargetRegret": 0.003125,
+          "world": 36
+        },
+        {
+          "conditionalBayesRisk": 0.221875,
+          "directRegrets": {
+            "empirical_rule": 0.006264780102782499,
+            "factored_history": 0.017674372163994055,
+            "factored_uniform": 0.01727567063703853,
+            "local_rule": 0.028125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.009375,
+            "target": 1.220703125e-05
+          },
+          "realizedOracleBrier": 0.403125,
+          "singleTargetRegret": 0.003125,
+          "world": 37
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0036772268135904485,
+            "factored_history": 0.0072798592116737,
+            "factored_uniform": 0.006997296190640582,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              3,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 4.8828125e-05
+          },
+          "realizedOracleBrier": 0.3125,
+          "singleTargetRegret": 0.0,
+          "world": 38
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.005043974893588946,
+            "factored_history": 0.006098179389934285,
+            "factored_uniform": 0.005896593856289512,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 39
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.004699539392580441,
+            "factored_history": 0.0016487040833697284,
+            "factored_uniform": 0.0019384913322418357,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 40
+        },
+        {
+          "conditionalBayesRisk": 0.221875,
+          "directRegrets": {
+            "empirical_rule": 0.005353734631107342,
+            "factored_history": 0.009161602253567805,
+            "factored_uniform": 0.009632748082206728,
+            "local_rule": 0.028125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.009375,
+            "target": 1.220703125e-05
+          },
+          "realizedOracleBrier": 0.203125,
+          "singleTargetRegret": 0.003125,
+          "world": 41
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.001265158542755947,
+            "factored_history": 0.011140630676914273,
+            "factored_uniform": 0.010966912488152982,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 42
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.007431149097815767,
+            "factored_history": 0.006287017588984146,
+            "factored_uniform": 0.006305144436197745,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              3
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.015625,
+            "target": 0.00078125
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 43
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0049778125,
+            "factored_history": 0.003494650199578822,
+            "factored_uniform": 0.003158847889240238,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              1
+            ],
+            "target": [
+              2,
+              1
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.025,
+            "target": 0.003125
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 44
+        },
+        {
+          "conditionalBayesRisk": 0.225,
+          "directRegrets": {
+            "empirical_rule": 0.000920399555102193,
+            "factored_history": 0.013297078078576626,
+            "factored_uniform": 0.013101405758207802,
+            "local_rule": 0.025
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.175,
+          "singleTargetRegret": 0.0,
+          "world": 45
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0036428509606211234,
+            "factored_history": 0.0040283349171834305,
+            "factored_uniform": 0.004161047473634963,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              1,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.025,
+            "target": 0.003125
+          },
+          "realizedOracleBrier": 0.3125,
+          "singleTargetRegret": 0.0,
+          "world": 46
+        },
+        {
+          "conditionalBayesRisk": 0.2375,
+          "directRegrets": {
+            "empirical_rule": 0.0007829714422177933,
+            "factored_history": 0.00665758045182895,
+            "factored_uniform": 0.006654885785922916,
+            "local_rule": 0.0125
+          },
+          "group": "shifted",
+          "highestValueReading": {
+            "source": [
+              0,
+              2
+            ],
+            "target": [
+              2,
+              2
+            ]
+          },
+          "maxExpectedReadingGain": {
+            "source": 0.0125,
+            "target": 0.0
+          },
+          "realizedOracleBrier": 0.2125,
+          "singleTargetRegret": 0.0,
+          "world": 47
+        }
+      ],
+      "summary": {
+        "all": {
+          "directSameInformationRegrets": {
+            "empirical_rule": 0.014532790579408088,
+            "factored_history": 0.005931200950242335,
+            "factored_uniform": 0.0057969276748387226,
+            "local_rule": 0.04410875746168115
+          },
+          "gainFromSiblingTargetEvidence": 0.001206049128347817,
+          "maxExpectedSourceReadingGain": 0.025072239817496678,
+          "maxExpectedTargetReadingGain": 0.0035996943186705865,
+          "minimumDirectExpectedRegret": 0.0057969276748387226,
+          "oracleConditionalBrier": 0.20589124253831884,
+          "oracleRealizedBrier": 0.19260525077418114
+        },
+        "shifted": {
+          "directSameInformationRegrets": {
+            "empirical_rule": 0.005357774295447281,
+            "factored_history": 0.008864752014860162,
+            "factored_uniform": 0.008746597382157297,
+            "local_rule": 0.023116048177083334
+          },
+          "gainFromSiblingTargetEvidence": 0.0004597981770833334,
+          "maxExpectedSourceReadingGain": 0.012947591145833335,
+          "maxExpectedTargetReadingGain": 0.0006741841634114584,
+          "minimumDirectExpectedRegret": 0.005357774295447281,
+          "oracleConditionalBrier": 0.22688395182291665,
+          "oracleRealizedBrier": 0.21126708984375
+        },
+        "stable": {
+          "directSameInformationRegrets": {
+            "empirical_rule": 0.023707806863368895,
+            "factored_history": 0.0029976498856245084,
+            "factored_uniform": 0.0028472579675201492,
+            "local_rule": 0.06510146674627897
+          },
+          "gainFromSiblingTargetEvidence": 0.0019523000796123006,
+          "maxExpectedSourceReadingGain": 0.03719688848916002,
+          "maxExpectedTargetReadingGain": 0.006525204473929715,
+          "minimumDirectExpectedRegret": 0.0028472579675201492,
+          "oracleConditionalBrier": 0.18489853325372102,
+          "oracleRealizedBrier": 0.1739434117046123
+        }
+      },
+      "worlds": 96
+    }
+  ],
+  "run": 476
+}

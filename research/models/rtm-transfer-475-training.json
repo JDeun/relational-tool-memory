@@ -1,0 +1,31 @@
+{
+  "batchSize": 24,
+  "developmentWorlds": 1536,
+  "parameters": {
+    "events": 12624,
+    "pairs": 12624
+  },
+  "releaseCommit": "3d673c2f1716e28e7d5028b6b5d62c1a1f14263d",
+  "trainingDevice": "cuda",
+  "trainingLoss": {
+    "events": [
+      1.743560791015625,
+      1.7398122549057007,
+      1.7151027917861938,
+      1.6424188613891602,
+      1.742831826210022
+    ],
+    "pairs": [
+      1.743449330329895,
+      1.7186555862426758,
+      1.6780353784561157,
+      1.547494888305664,
+      1.5698270797729492
+    ]
+  },
+  "updates": 600,
+  "weightSha256": {
+    "events": "ff7fcba4032ae73e629b084fd633bae052a24ac26d3158da95c002f72d4300b9",
+    "pairs": "d26c775a24baa10752b8ef2a96df52631bd212ca1666c18f1c6bf923085158b3"
+  }
+}
