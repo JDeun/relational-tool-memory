@@ -212,7 +212,7 @@ def verify_fields(model, support, queries, known):
 
 
 @torch.no_grad()
-def learned_plan(model, support, actions, queries):
+def learned_plan(model, support, actions, queries, *, tolerance=0.):
     points, outcomes = tensor_rows(support)
     before = model(points[None], outcomes[None], POINTS[list(actions) + list(queries)][None])[0].sigmoid().double()
     replicated = len(actions) * 2
@@ -225,6 +225,9 @@ def learned_plan(model, support, actions, queries):
     expected = p * upper * (1 - upper) + (1 - p) * lower * (1 - lower)
     inconsistency = (p * upper + (1 - p) * lower - before[len(actions):]).square()
     scores = (expected + inconsistency).mean(-1).tolist()
+    if tolerance:
+        threshold = min(scores) + tolerance
+        return min(action for action, score in zip(actions, scores, strict=True) if score <= threshold)
     return min(zip(actions, scores, strict=True), key=lambda item: (round(item[1], 7), item[0]))[0]
 
 
@@ -289,7 +292,7 @@ def evaluate(models, metadata, calls, release, *, fieldwise=False):
                 observed = evidence(records)
                 pending = tuple(point for point in PROBES if point not in {key for key, _ in observed})
                 if arm in models:
-                    plans[arm] = learned_plan(models[arm], observed, pending, queries)
+                    plans[arm] = learned_plan(models[arm], observed, pending, queries, tolerance=1e-6 if fieldwise else 0.)
                 elif arm == "fixed":
                     plans[arm] = pending[0]
                 else:
