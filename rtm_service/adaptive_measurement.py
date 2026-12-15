@@ -20,6 +20,12 @@ def valid_adaptive_reading(pair, point):
 
 def next_challenge(spec, plan_sha256, witness, point, version, scope, public_key):
     """Derive the one approved second request using the authenticated first read."""
+    action, identity, digest, _ = resolve_challenge(spec, plan_sha256, witness, point, version, scope, public_key)
+    return action, identity, digest
+
+
+def resolve_challenge(spec, plan_sha256, witness, point, version, scope, public_key):
+    """Resolve the next request and any current measurement obtained in the first read."""
     binding = {"scope": scope, "request_sha256": spec["witness_requests"][point]}
     stage_receipt(witness, point, version, **binding)
     verify_stage_signatures([witness], plan_sha256, public_key)
@@ -27,10 +33,16 @@ def next_challenge(spec, plan_sha256, witness, point, version, scope, public_key
             for setting in (*spec["route_bits"], spec["current"], spec["witness"])]
     high, low, current, witnessed = bits
     branch = 1 + 2 * high + low if current and witnessed else 0
+    first_value = None
+    fallback = spec.get("stale_fallback")
+    if not current and fallback is not None:
+        value = stage_measurement_value(witness, point, version, **binding, settings=fallback["common"])
+        first_value = (fallback["channel"], value)
+        branch = 1 + fallback["lane"]
     identity = spec["challenge_requests"][point][branch]
     payload = ["rtm/adaptive-stage-challenge/1", plan_sha256, point, witness["signature"], identity]
     digest = sha256(canonical_decimal_json(payload).encode("ascii")).hexdigest()
-    return ROUTE_CHALLENGES[branch], identity, digest
+    return ROUTE_CHALLENGES[branch], identity, digest, first_value
 
 
 def accept_challenge(reading, point, version, scope, public_key, identity, digest):

@@ -9,7 +9,7 @@ from secrets import token_bytes
 from threading import RLock
 
 from rtm_service.adaptive_measurement import (
-    ADAPTIVE_STAGE_MEASUREMENT, accept_challenge, next_challenge, valid_adaptive_reading,
+    ADAPTIVE_STAGE_MEASUREMENT, accept_challenge, resolve_challenge, valid_adaptive_reading,
 )
 from rtm_service.ledger import ServiceError, canonical
 from rtm_service.memory import identifier, require, shape, text
@@ -307,15 +307,18 @@ class SchemaJournal:
         attempts = set()
         for point, pair in enumerate(pairs):
             first, second = pair["witness"], pair["challenge"]
-            _, identity, digest = next_challenge(spec, plan, first, point, requested, name, key)
+            _, identity, digest, first_value = resolve_challenge(spec, plan, first, point, requested, name, key)
             receipt = accept_challenge(second, point, requested, name, key, identity, digest)
             pair_attempts = {first["receipt"]["attempt"], receipt["attempt"]}
             if len(pair_attempts) != 2 or attempts & pair_attempts:
                 raise ToolProtocolError("A signed attempt must identify just one planned read.")
             attempts.update(pair_attempts)
             for channel, settings in diagnostics["channels"].items():
-                values[channel].append(stage_measurement_value(second, point, requested, scope=name,
-                                                               request_sha256=identity, settings=settings))
+                if first_value is not None and channel == first_value[0]:
+                    values[channel].append(first_value[1])
+                else:
+                    values[channel].append(stage_measurement_value(second, point, requested, scope=name,
+                                                                   request_sha256=identity, settings=settings))
         return values
 
     def _measurement_values(self, name, memory, event, requested):
