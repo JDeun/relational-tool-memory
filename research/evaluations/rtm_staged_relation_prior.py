@@ -77,7 +77,7 @@ def best_inspection(prior, state, query, choices):
 class ConditionalRelationPrior(nn.Module):
     def __init__(self, features):
         super().__init__()
-        self.register_buffer("geometry", torch.as_tensor(features, dtype=torch.float64), persistent=False)
+        self.register_buffer("geometry", torch.tensor(features, dtype=torch.float64), persistent=False)
         self.coefficients = nn.Parameter(torch.zeros(features.shape[-1], dtype=torch.float64))
 
     def forward(self):
