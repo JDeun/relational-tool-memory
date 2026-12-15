@@ -1,0 +1,34 @@
+{
+  "device": "cuda",
+  "examples": 4800,
+  "lossEvery100": [
+    0.6145341992378235,
+    0.6795659065246582,
+    0.6348320245742798,
+    0.6151370406150818,
+    0.6344819068908691,
+    0.64488285779953,
+    0.6250426173210144,
+    0.6344707012176514,
+    0.6125304698944092,
+    0.6143282651901245,
+    0.6177523136138916,
+    0.6101171970367432
+  ],
+  "release": "71b1d977575ffb48e620ef35b86c50a4881b3ddf",
+  "seed": 58101,
+  "sha256": "20c60e09c708d9ded3fdff8c827877969fa3122401c497e6434cbcfb4d98fb33",
+  "torch": "2.15.0+cu132",
+  "trainShapes": [
+    "all_pairs_differ",
+    "any_pair_both"
+  ],
+  "uniqueFunctionTables": {
+    "all_pairs_differ": 360,
+    "any_pair_both": 1440,
+    "exactly_one_pair_both": 1440,
+    "original": 842,
+    "switch_xor": 1440
+  },
+  "updates": 1200
+}
