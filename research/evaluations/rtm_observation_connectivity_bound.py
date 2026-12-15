@@ -3,29 +3,20 @@
 import argparse
 from collections import defaultdict
 import gzip
-from itertools import permutations
 import json
 from pathlib import Path
 
 import numpy as np
 
 from rtm_field_alias_bound import Bucket, report, trial_layouts
-from rtm_six_field_acquisition import FIELDS, PANELS, TRUTH, WEIGHTS, allowed, direct_predict, distribution
+from rtm_multi_field_memory import POINT_COUNT, RENAMINGS, canonical_observations
+from rtm_six_field_acquisition import PANELS, TRUTH, WEIGHTS, allowed, direct_predict, distribution
 
 RUN = 573
-NPOINTS = 1 << FIELDS
-RENAMINGS = np.array([[sum(((point >> old) & 1) << new for new, old in enumerate(order))
-                       for point in range(NPOINTS)] for order in permutations(range(FIELDS))], dtype=np.int64)
-
-
 def canonical(support, outcomes, query):
-    if len(support) != len(outcomes) or len(outcomes) > 9:
-        raise ValueError("Expected at most nine aligned observations for the six-field connectivity proof.")
-    relative = np.array(support, dtype=np.int64) ^ query
-    values = np.sort(2 * RENAMINGS[:, relative] + np.array(outcomes, dtype=np.int64), axis=1)
-    factors = 128 ** np.arange(len(outcomes), dtype=np.int64)[::-1]
-    packed = values @ factors
-    return len(outcomes), int(packed.min())
+    values, = canonical_observations(np.array([support]), np.array([outcomes]), np.array([query]))
+    factors = (2 * POINT_COUNT) ** np.arange(len(outcomes), dtype=np.int64)[::-1]
+    return len(outcomes), int(values @ factors)
 
 
 def enumerate_panel(weights):

@@ -1,14 +1,39 @@
 """Write query-independent experience and contrast memories for six approved fields."""
 
-from itertools import combinations
+from itertools import combinations, permutations
 from pathlib import Path
 
+import numpy as np
 from safetensors.torch import load_file, save_file
 import torch
 from torch import nn
 
 FIELDS = 6
 WIDTH = 32
+POINT_COUNT = 1 << FIELDS
+RENAMINGS = np.array([[sum(((point >> old) & 1) << new for new, old in enumerate(order))
+                       for point in range(POINT_COUNT)] for order in permutations(range(FIELDS))], dtype=np.int64)
+
+
+def canonical_observations(points, outcomes, queries, actions=None):
+    """Return observation/outcome pairs in the same order under every field renaming."""
+    limit = 8 if actions is not None else 9
+    if points.ndim != 2 or points.shape != outcomes.shape or points.shape[1] > limit:
+        raise ValueError(f"Expected aligned batches of up to {limit} six-field observations.")
+    output = np.empty((len(points), points.shape[1] + int(actions is not None)), dtype=np.int64)
+    factors = (2 * POINT_COUNT) ** np.arange(points.shape[1], dtype=np.int64)[::-1]
+    for start in range(0, len(points), 96):
+        end = start + 96
+        relative = points[start:end] ^ queries[start:end, None]
+        values = np.sort(2 * RENAMINGS[:, relative] + outcomes[start:end], axis=-1)
+        packed = values @ factors
+        if actions is not None:
+            relative_action = RENAMINGS[:, actions[start:end] ^ queries[start:end]]
+            packed = POINT_COUNT * packed + relative_action
+            values = np.concatenate((values, relative_action[..., None]), axis=-1)
+        smallest = packed.argmin(0)
+        output[start:end] = values[smallest, np.arange(len(smallest))]
+    return output
 
 
 class MultiFieldMemory(nn.Module):

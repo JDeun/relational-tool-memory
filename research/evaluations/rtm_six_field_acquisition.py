@@ -26,6 +26,8 @@ import rtm_signed_route_transfer as signed
 RUN = 570
 NAMESPACE = "rtm/570/native-six-field"
 FIELD_NAMESPACE = "rtm/571/field-addressed-six-field"
+CONNECTED_NAMESPACE = "rtm/574/connected-six-field"
+VALUE_NAMESPACE = "rtm/575/learned-intervention-value"
 SEED, UPDATES, TRAIN, PANEL = 57001, 800, 4096, 128
 INITIAL = tuple(range(4))
 PROBES = tuple(origin | (1 << index) for origin in INITIAL for index in range(2, FIELDS))
@@ -37,6 +39,7 @@ METHODS = ("relation", "individual", "direct", "fixed", "oracle")
 CROSS = {"directAtRelation": ("direct", "relation"), "relationAtDirect": ("relation", "direct")}
 FIELD_CROSS = {"relationAtField": ("relation", "field"), "fieldAtRelation": ("field", "relation"),
                "directAtField": ("direct", "field"), "fieldAtDirect": ("field", "direct")}
+CONNECTED_CROSS = {"directAtConnected": ("direct", "connected"), "connectedAtDirect": ("connected", "direct")}
 WEIGHTS = ((2, 4, 4, 3, 3), (1, 2, 2, 6, 5))
 FAMILIES = policies()
 FLAT = tuple(rule for family in FAMILIES for rule in family)
@@ -114,8 +117,7 @@ def take(call, episode, point, sequence, *, namespace=NAMESPACE):
     return {"point": point, "request": request, **output}
 
 
-def train(directory, device, release, *, fieldwise=False):
-    directory.mkdir(parents=True, exist_ok=True)
+def training_arrays():
     inputs, known, choices, target = [], [], [], []
     counts = Counter()
     for episode in range(TRAIN):
@@ -127,6 +129,12 @@ def train(directory, device, release, *, fieldwise=False):
         known.append([rule.outcome(point) for point in support])
         choices.append(list(probes))
         target.append([rule.outcome(point) for point in probes])
+    return inputs, known, choices, target, counts
+
+
+def train(directory, device, release, *, fieldwise=False):
+    directory.mkdir(parents=True, exist_ok=True)
+    inputs, known, choices, target, counts = training_arrays()
     x, q = POINTS[torch.tensor(inputs)].to(device), POINTS[torch.tensor(choices)].to(device)
     y, labels = (torch.tensor(value, dtype=torch.float32, device=device) for value in (known, target))
     report = {"run": 571 if fieldwise else RUN, "release": release, "seed": SEED, "updates": UPDATES, "examples": TRAIN,
@@ -233,6 +241,7 @@ def learned_plan(model, support, actions, queries, *, tolerance=0.):
 
 def score(rows, methods, crossover):
     report = {}
+    reference = "relation" if "relation" in methods else "connected"
     for name in ("all", *PANELS):
         cohort = [row for row in rows if name in ("all", row["panel"])]
         losses = {arm: [mean((value - label["rejected"]) ** 2 for value, label in
@@ -240,22 +249,23 @@ def score(rows, methods, crossover):
                         for row in cohort] for arm in (*methods, *crossover)}
         gains = {}
         for arm, values in losses.items():
-            if arm == "relation":
+            if arm == reference:
                 continue
-            delta = [p - q for p, q in zip(values, losses["relation"], strict=True)]
+            delta = [p - q for p, q in zip(values, losses[reference], strict=True)]
             gains[arm] = {"gain": mean(delta), "interval": grouped.confidence_interval(delta)}
         found = {arm: sum(len(row["discoveries"][arm]) for row in cohort) for arm in methods}
         report[name] = {"policies": len(cohort), "brier": {arm: mean(values) for arm, values in losses.items()},
-                        "relationOver": gains, "hiddenFields": sum(len(row["hiddenActiveFields"]) for row in cohort),
+                        f"{reference}Over": gains, "hiddenFields": sum(len(row["hiddenActiveFields"]) for row in cohort),
                         "witnessedHiddenFields": found}
-        if "field" in methods:
-            field_gains = {}
+        specialist = next((name for name in ("learnedPlan", "field", "connected") if name in methods), None)
+        if specialist:
+            gains = {}
             for arm, values in losses.items():
-                if arm == "field":
+                if arm == specialist:
                     continue
-                delta = [p - q for p, q in zip(values, losses["field"], strict=True)]
-                field_gains[arm] = {"gain": mean(delta), "interval": grouped.confidence_interval(delta)}
-            report[name]["fieldOver"] = field_gains
+                delta = [p - q for p, q in zip(values, losses[specialist], strict=True)]
+                gains[arm] = {"gain": mean(delta), "interval": grouped.confidence_interval(delta)}
+            report[name][f"{specialist}Over"] = gains
     return report
 
 
@@ -269,12 +279,24 @@ def witnessed(support, initial):
                    if value != initial[point & 3][1]})
 
 
-def evaluate(models, metadata, calls, release, *, fieldwise=False):
+def evaluate(models, metadata, calls, release, *, fieldwise=False, connected=False, planner=None):
     namespace = FIELD_NAMESPACE if fieldwise else NAMESPACE
     collect = partial(take, namespace=namespace)
     methods = (*METHODS, "field") if fieldwise else METHODS
     crossover = {**CROSS, **FIELD_CROSS} if fieldwise else CROSS
+    if connected:
+        namespace = CONNECTED_NAMESPACE
+        collect = partial(take, namespace=namespace)
+        methods = ("relation", "connected", "connectedIndividual", "direct", "fixed", "oracle")
+        crossover = {**CROSS, **CONNECTED_CROSS}
+    if planner is not None:
+        namespace = VALUE_NAMESPACE
+        collect = partial(take, namespace=namespace)
+        methods = ("connected", "learnedPlan", "direct", "fixed", "oracle")
+        crossover = {"directAtLearned": ("direct", "learnedPlan"), "connectedAtDirect": ("connected", "direct")}
     readings = {**{method: (method, method) for method in methods}, **crossover}
+    if planner is not None:
+        readings["learnedPlan"] = ("connected", "learnedPlan")
     prior = distribution([count + .5 for count in metadata["familyCounts"]])
     oracle = [distribution(counts) for counts in WEIGHTS]
     rows = []
@@ -291,8 +313,11 @@ def evaluate(models, metadata, calls, release, *, fieldwise=False):
             for arm, records in supports.items():
                 observed = evidence(records)
                 pending = tuple(point for point in PROBES if point not in {key for key, _ in observed})
-                if arm in models:
-                    plans[arm] = learned_plan(models[arm], observed, pending, queries, tolerance=1e-6 if fieldwise else 0.)
+                if arm == "learnedPlan":
+                    plans[arm] = planner.choose(observed, pending, queries)
+                elif arm in models:
+                    plans[arm] = learned_plan(models[arm], observed, pending, queries,
+                                              tolerance=1e-6 if fieldwise or connected else 0.)
                 elif arm == "fixed":
                     plans[arm] = pending[0]
                 else:
@@ -303,8 +328,8 @@ def evaluate(models, metadata, calls, release, *, fieldwise=False):
                 supports[arm].append(receipts[point])
             stages.append({"steps": plans, "planSeal": checkpoint, "executions": list(receipts.values())})
         predictions = {}
-        for name, (reader, planner) in readings.items():
-            observed = evidence(supports[planner])
+        for name, (reader, source_arm) in readings.items():
+            observed = evidence(supports[source_arm])
             predictions[name] = (neural_predict(models[reader], observed, queries) if reader in models else
                                  direct_predict(allowed(oracle[panel] if reader == "oracle" else prior, observed), queries))
         discoveries = {arm: witnessed(evidence(records), evidence(initial)) for arm, records in supports.items()}
@@ -315,13 +340,18 @@ def evaluate(models, metadata, calls, release, *, fieldwise=False):
                "hiddenActiveFields": active, "discoveries": discoveries}
         if episode % 8 == 0:
             pairs = (("relation", "correction"), ("field", "fieldCorrection")) if fieldwise else (("relation", "correction"),)
+            if connected:
+                pairs = (*pairs, ("connected", "connectedCorrection"))
+            if planner is not None:
+                pairs = (("connected", "connectedCorrection"), ("learnedPlan", "planCorrection"))
             for index, (arm, key) in enumerate(pairs):
                 observed = supports[arm]
                 entry = observed[-1]
                 wrong = [*observed[:-1], dict(entry, rejected=entry["rejected"] ^ 1)]
-                alternate = neural_predict(models[arm], evidence(wrong), queries)
+                model = models[readings[arm][0]]
+                alternate = neural_predict(model, evidence(wrong), queries)
                 corrected = collect(call, episode, entry["point"], 88 + index)
-                replay = neural_predict(models[arm], evidence([*observed[:-1], corrected]), queries)
+                replay = neural_predict(model, evidence([*observed[:-1], corrected]), queries)
                 assert replay == predictions[arm] and alternate != replay
                 row[key] = corrected
             if fieldwise:
@@ -336,7 +366,8 @@ def evaluate(models, metadata, calls, release, *, fieldwise=False):
             case("held", episode, namespace=namespace)[1].outcome(point) for point in row["queries"]
         ]
     assert seal == grouped.seal([{key: value for key, value in row.items() if key != "outcomes"} for row in rows])
-    return {"run": 571 if fieldwise else RUN, "release": release, "training": metadata, "forecastSeal": seal,
+    run = 575 if planner is not None else 574 if connected else 571 if fieldwise else RUN
+    return {"run": run, "release": release, "training": metadata, "forecastSeal": seal,
             "summary": score(rows, methods, crossover), "rows": rows}
 
 
