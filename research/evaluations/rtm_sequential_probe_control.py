@@ -2,9 +2,25 @@
 
 from collections import defaultdict
 from fractions import Fraction
+from functools import cache
 import json
 
 from rtm_probe_identifiability import blind_transcripts, minimum_reference_control
+
+ACTIVE_REFERENCE = Fraction(757, 1024)
+APPROVAL_ODDS = Fraction(100)
+REJECTION_ODDS = Fraction(1, 20)
+MAXIMUM_LABELS = 128
+
+
+@cache
+def qualification_decision(tested, agreements):
+    likelihood = (2 * ACTIVE_REFERENCE) ** agreements * (2 * (1 - ACTIVE_REFERENCE)) ** (tested - agreements)
+    if likelihood >= APPROVAL_ODDS:
+        return True
+    if likelihood <= REJECTION_ODDS or tested >= MAXIMUM_LABELS:
+        return False
+    return None
 
 
 def outcomes(probability, cap, criteria):
@@ -37,8 +53,7 @@ def main():
     _, agreements = blind_transcripts()
     reference = minimum_reference_control(agreements)
     sample, minimum = reference["labeledPolicies"], reference["minimumAgreement"]
-    alternate = agreements["drift"]
-    high, low, cap = Fraction(100), Fraction(1, 20), 128
+    assert agreements["drift"] == ACTIVE_REFERENCE
     assert sample == 66 and minimum == 43
 
     def fixed(tested, votes):
@@ -53,27 +68,16 @@ def main():
             return False
         return None
 
-    ratios = ([(2 * alternate) ** i for i in range(cap + 1)],
-              [(2 * (1 - alternate)) ** i for i in range(cap + 1)])
-
-    def sequential(tested, votes):
-        likelihood = ratios[0][votes] * ratios[1][tested - votes]
-        if likelihood >= high:
-            return True
-        if likelihood <= low:
-            return False
-        return None
-
     results = {}
     for panel, probability in agreements.items():
         results[panel] = {name: outcomes(probability, maximum, policy) for name, maximum, policy in (
-            ("fixed", sample, fixed), ("curtailed", sample, curtailed), ("sequential", cap, sequential))}
+            ("fixed", sample, fixed), ("curtailed", sample, curtailed), ("sequential", MAXIMUM_LABELS, qualification_decision))}
         assert results[panel]["fixed"]["passProbability"] == results[panel]["curtailed"]["passProbability"]
     quality_pass = (results["uninformative"]["sequential"]["passProbability"] <= .01 and
                     all(results[panel]["sequential"]["passProbability"] >= .95 for panel in ("familiar", "drift")))
     economy_pass = all(results[panel]["sequential"]["labeledPoliciesSavedFraction"] >= .20
                        for panel in ("familiar", "drift"))
-    return {"run": 560, "maximumSequentialLabels": cap, "lowerOdds": str(low), "upperOdds": str(high),
+    return {"run": 560, "maximumSequentialLabels": MAXIMUM_LABELS, "lowerOdds": str(REJECTION_ODDS), "upperOdds": str(APPROVAL_ODDS),
             "panels": results, "qualityPass": quality_pass, "costPass": economy_pass}
 
 
