@@ -22,6 +22,7 @@ from rtm_field_readiness import quantiles
 from rtm_matched_route_revalidation import persistent_http_tool
 from rtm_schema_conditional_forecast import TRIALS as CONDITIONAL_TRIALS
 from rtm_schema_conditional_forecast import qualify as qualify_condition
+from rtm_schema_context_condition import TRIALS as CONTEXT_TRIALS, ContextTrial
 from rtm_schema_joint_grid_challenge import CHALLENGE, ROLES, score, seed_and_plan
 from rtm_schema_joint_rollover import AdaptiveTrial, NEXT_VERSION, switch_policy
 from rtm_schema_release import API, event, serve
@@ -32,6 +33,7 @@ from test_rtm_service import Client
 WINDOW = 60
 READERS, READ_RATE, WRITE_RATE = 2, 12, 2
 NEXT_CONDITION = (3, 2)
+NEXT_CONTEXT_CONDITION = (4, 2)
 
 
 def arrivals(start, windows, rate):
@@ -152,31 +154,40 @@ def interrupt_append(process, database, arm):
     return request, killed
 
 
-def run(checkpoint, weights, release, *, windows, workdir=None, request_conditions=False):
+def run(checkpoint, weights, release, *, windows, workdir=None, request_conditions=False, context_conditions=False):
+    conditions = ({role: (*trial, list(supplier.CONTEXT_PATHS[role])) for role, trial in CONTEXT_TRIALS.items()}
+                  if context_conditions else CONDITIONAL_TRIALS if request_conditions else {})
+    next_condition = NEXT_CONTEXT_CONDITION if context_conditions else NEXT_CONDITION
+    trial_type = ContextTrial if context_conditions else AdaptiveTrial
     with TemporaryDirectory(prefix="rtm-three-role-sustained-", dir=workdir) as folder, ExitStack() as resources:
         root = Path(folder)
         databases = {role: root / f"{role}.sqlite" for role in ROLES}
         for role, database in databases.items():
-            mask = CONDITIONAL_TRIALS[role][0] if request_conditions else CHALLENGE[role]
+            mask = conditions[role][0] if conditions else CHALLENGE[role]
             supplier.initialize_provider(database, mask=mask)
         http_conditions = None
         mcp_args = (str(databases["mcp"]), "--cube")
-        if request_conditions:
-            http_conditions = {supplier.VERSION: CONDITIONAL_TRIALS["http"][1:3], NEXT_VERSION: NEXT_CONDITION}
-            mcp_args += ("--request-condition", *map(str, CONDITIONAL_TRIALS["mcp"][1:3]))
+        if conditions:
+            http_conditions = {supplier.VERSION: conditions["http"][1:3], NEXT_VERSION: next_condition}
+            mcp_args += ("--request-condition", *map(str, conditions["mcp"][1:3]))
+        if context_conditions:
+            mcp_args += ("--context-condition",)
         endpoints = {
             "http": resources.enter_context(persistent_http_tool(
                 publication=supplier.PROTOCOL_API, endpoint=supplier.ENDPOINT,
                 provider=partial(supplier.provider, databases["http"], "http", cube=True,
-                                 request_conditions=http_conditions))),
+                                 request_conditions=http_conditions, context_condition=context_conditions))),
             "mcp": resources.enter_context(grouped.mcp_tool(
                 supplier.__file__, arguments=mcp_args, structured=True)),
         }
-        cases = {role: supplier.declaration(role, cube=True, replicas=8 if request_conditions else 6) for role in ROLES}
+        cases = {role: supplier.declaration(role, cube=True, replicas=8 if conditions else 6,
+                                            context_condition=context_conditions) for role in ROLES}
         for case, _ in cases.values():
             case[0].update(adaptive_joint_probes=True, require_complete_joint_grid=True, three_role_joint_readout=True)
-            if request_conditions:
+            if conditions:
                 case[0]["discover_request_condition"] = True
+            if context_conditions:
+                case[0]["prioritize_condition_contrasts"] = True
         clients = {role: supplier.provider_adapter(role, schema, endpoints[role], cube=True)
                    for role, (_, schema) in cases.items()}
         viewer, executor = token_hex(24), token_hex(24)
@@ -187,12 +198,12 @@ def run(checkpoint, weights, release, *, windows, workdir=None, request_conditio
         common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest))
         options = (*common, *(part for scope in supplier.SCOPES.values() for part in ("--versioned-execution-scope", scope)))
         with serve(root, options, database, viewer, executor, startup_timeout=280) as (process, read, write):
-            arms = {role: AdaptiveTrial(read, write, clients[role][0], case) for role, (case, _) in cases.items()}
+            arms = {role: trial_type(read, write, clients[role][0], case) for role, (case, _) in cases.items()}
             qualified = {}
             for role, arm in arms.items():
-                if request_conditions:
-                    _, cut, _, field = CONDITIONAL_TRIALS[role]
-                    qualified[role] = qualify_condition(arm, role, cut, field)
+                if conditions:
+                    _, cut, _, field = conditions[role]
+                    qualified[role] = qualify_condition(arm, role, cut, field, context_condition=context_conditions)
                 else:
                     seed_and_plan(arm, role)
                     qualified[role] = score(arm, mask=CHALLENGE[role], expected="three-role", expected_roles=set(arm.channels))
@@ -211,8 +222,9 @@ def run(checkpoint, weights, release, *, windows, workdir=None, request_conditio
                 try:
                     assert observing.wait(5)
                     switch_policy(active, databases["http"], {"forecasts": stable["http"]}, 150, NEXT_VERSION)
-                    if request_conditions:
-                        transitioned = qualify_condition(active, "http", NEXT_CONDITION[0], CONDITIONAL_TRIALS["http"][3])
+                    if conditions:
+                        transitioned = qualify_condition(active, "http", next_condition[0], conditions["http"][3],
+                                                         context_condition=context_conditions)
                     else:
                         seed_and_plan(active, "http", seed=54)
                         transitioned = score(active, mask=150, expected="three-role", expected_roles=set(active.channels))
@@ -245,7 +257,8 @@ def run(checkpoint, weights, release, *, windows, workdir=None, request_conditio
             matches, = db.execute("SELECT count(*) FROM events WHERE name=? AND event_id=?",
                                   (peer.name, interrupted["event_id"])).fetchone()
             assert matches == 1
-        result = {"run": 640 if request_conditions else 631, "release": release, "windows": windows,
+        result = {"run": 646 if context_conditions else 640 if request_conditions else 631,
+                "release": release, "windows": windows,
                 "windowSeconds": WINDOW, "loadStartedUtc": started,
                 "loadEndedUtc": ended, "accepted": all(row["accepted"] for rows in load.values() for row in rows)
                 and recovery_seconds <= 90, "load": load, "recoverySeconds": recovery_seconds,
@@ -253,7 +266,7 @@ def run(checkpoint, weights, release, *, windows, workdir=None, request_conditio
                 "transitionHeldCorrect": len(transitioned["forecasts"]), "restartRestored": True, "interruptedAppendCount": matches,
                 "appendWasCommittedBeforeRestart": before != mcp_revision, "audit": audit,
                 "verifiedSupplierSignatures": {role: len(evidence) for role, (_, evidence) in clients.items()}}
-        if request_conditions:
+        if conditions:
             result["conditionalQualification"] = {role: condition_summary(trial) for role, trial in qualified.items()}
             result["transitionedCondition"] = condition_summary(transitioned)
         return result
@@ -272,10 +285,12 @@ if __name__ == "__main__":
     parser.add_argument("--release", required=True)
     parser.add_argument("--windows", type=int, default=15)
     parser.add_argument("--workdir", type=Path)
-    parser.add_argument("--request-conditions", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--request-conditions", action="store_true")
+    mode.add_argument("--context-conditions", action="store_true")
     args = parser.parse_args()
     if args.windows < 1:
         parser.error("--windows must be positive")
     print(json.dumps(run(args.checkpoint, args.weights, args.release, windows=args.windows, workdir=args.workdir,
-                         request_conditions=args.request_conditions),
+                         request_conditions=args.request_conditions, context_conditions=args.context_conditions),
                      indent=2, sort_keys=True))

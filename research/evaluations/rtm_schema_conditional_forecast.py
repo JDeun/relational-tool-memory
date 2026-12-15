@@ -39,7 +39,7 @@ def intervene(arm, *, test_stale=False):
     return results
 
 
-def qualify(arm, role, cut, path):
+def qualify(arm, role, cut, path, *, context_condition=False):
     active = {point for point, row in enumerate(arm.rows) if row["bad"]}
     for point in sorted(active):
         if arm.rows[point]["batch"] == 0:
@@ -54,6 +54,8 @@ def qualify(arm, role, cut, path):
     forecasts = supplier.read_all(arm, held)
     sealed = sha256(supplier.canonical(forecasts).encode()).hexdigest()
     prediction = {"path": path, "operator": "<", "threshold": cut}
+    if context_condition:
+        prediction["location"] = "context"
     for reply in forecasts.values():
         assert reply["status"] == "tentative" and reply["request_condition"] == prediction, (role, reply)
     actuals = {point: arm.execute_point(point) for point in held}
