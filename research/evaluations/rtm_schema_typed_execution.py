@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 from typing import Literal
 
 from pydantic import BaseModel
+from qwen35_checkpoint import FILES, REVISION
 from rtm_directional_transport_holdout import http_tool, mcp_tool, stdio
 from rtm_schema_release import API, append, event, serve
 from rtm_typed_failure_training import OUTCOMES, digest
@@ -242,7 +243,7 @@ def run(checkpoint, weights, release):
             audits[path.stem] = json.loads(audited.stdout)
             assert audits[path.stem] == dict.fromkeys(SCOPES, revision), audits[path.stem]
     return {"run": 510, "releaseCommit": release, "scopes": reports, "physicalExecutions": count, "journalAudits": audits,
-            "checkpointSha256": digest(checkpoint / "model.safetensors"), "memoryWeightsSha256": digest(weights)}
+            "checkpointRevision": REVISION, "checkpointFilesSha256": FILES, "memoryWeightsSha256": digest(weights)}
 
 
 if __name__ == "__main__":
