@@ -98,8 +98,14 @@ def snapshot(path, payload, channels, *, profile_routed=False):
     return {"policy_version": version, "measurements": dict(zip(channels, (first, second), strict=True))}
 
 
-def reject(db, payload, first, second, *, mcp):
-    capacity = 1 if first ^ second else 3
+def reject(db, payload, first, second, *, mcp, executed_steps=None):
+    capacity = 3
+    channels = HELD_MCP_NAMES if mcp else HELD_OPEN_NAMES
+    for channel, enabled in zip(channels, (first, second), strict=True):
+        if enabled:
+            capacity = 4 - capacity
+            if executed_steps is not None:
+                executed_steps.append(channel)
     units = 1 + payload["bad"]
     if not mcp:
         return int(not Draft202012Validator({"type": "array", "maxItems": capacity}).is_valid([1] * units))
@@ -117,11 +123,14 @@ def preview(path, payload, *, mcp, profile_routed=False):
         return {"rejected": reject(db, payload, first, second, mcp=mcp)}
 
 
-def conditional(path, payload, policy_version, attempt, *, mcp, evidence_scope=None, profile_routed=False):
+def conditional(path, payload, policy_version, attempt, *, mcp, evidence_scope=None, profile_routed=False, trace_steps=False):
     assert valid_version(policy_version) and valid_attempt(attempt)
     metadata = {} if evidence_scope is None else {
         "scope": evidence_scope, "request_sha256": request_identity({"batch": payload} if mcp else payload, {})}
-    binding = json.dumps({"payload": payload, "policy_version": policy_version, **metadata}, sort_keys=True)
+    trace = {"trace_steps": True} if trace_steps else {}
+    if trace_steps and payload["bad"]:
+        raise ValueError("Only benign validation can be used as an executed-stage reading.")
+    binding = json.dumps({"payload": payload, "policy_version": policy_version, **metadata, **trace}, sort_keys=True)
     with closing(sqlite3.connect(path)) as db:
         db.execute("BEGIN IMMEDIATE")
         saved = db.execute("SELECT request, receipt FROM executions WHERE attempt=?", (attempt,)).fetchone()
@@ -130,8 +139,11 @@ def conditional(path, payload, policy_version, attempt, *, mcp, evidence_scope=N
         version, first, second = active_policy(db, payload["kind"], payload["profile"] if profile_routed else None)
         if version != policy_version:
             return {"status": "policy_changed", "attempt": attempt, "policy_version": version}
-        outcome = reject(db, payload, first, second, mcp=mcp)
+        steps = [] if trace_steps else None
+        outcome = reject(db, payload, first, second, mcp=mcp, executed_steps=steps)
         receipt = {"status": "completed", "attempt": attempt, "policy_version": version, "outcome": outcome, **metadata}
+        if trace_steps:
+            receipt = {"receipt": receipt, "executed_steps": steps}
         db.execute("INSERT INTO executions VALUES (?, ?, ?)", (attempt, binding, json.dumps(receipt)))
         db.commit()
     return receipt
@@ -145,7 +157,7 @@ def lookup_attempt(path, attempt):
 
 
 @contextmanager
-def openapi_provider(path, *, evidence_scope=None, profile_routed=False):
+def openapi_provider(path, *, evidence_scope=None, profile_routed=False, stage_receipts=False):
     schema = ToolSchema.from_openapi(OPENAPI, PATH, "post")
 
     @Request.application
@@ -157,10 +169,11 @@ def openapi_provider(path, *, evidence_scope=None, profile_routed=False):
             return Response(json.dumps(reading), content_type="application/json")
         if request.path == "/attempt" and request.method == "POST":
             return Response(json.dumps(lookup_attempt(path, request.get_json()["attempt"])), content_type="application/json")
-        if request.method != "POST" or request.path not in (PATH, "/snapshot", "/conditional"):
+        allowed = (PATH, "/snapshot", "/conditional", "/conditional-stage") if stage_receipts else (PATH, "/snapshot", "/conditional")
+        if request.method != "POST" or request.path not in allowed:
             return Response(status=404)
         body = request.get_json()
-        payload = body["payload"] if request.path == "/conditional" else body
+        payload = body["payload"] if request.path in ("/conditional", "/conditional-stage") else body
         if not schema.validator.is_valid(payload):
             return Response(status=422)
         if request.path == PATH:
@@ -169,7 +182,8 @@ def openapi_provider(path, *, evidence_scope=None, profile_routed=False):
             result = snapshot(path, payload, HELD_OPEN_NAMES, profile_routed=profile_routed)
         else:
             result = conditional(path, payload, body["policy_version"], body["attempt"],
-                                 mcp=False, evidence_scope=evidence_scope, profile_routed=profile_routed)
+                                 mcp=False, evidence_scope=evidence_scope, profile_routed=profile_routed,
+                                 trace_steps=request.path == "/conditional-stage")
         code = {"policy_changed": 412, "attempt_conflict": 409}.get(result.get("status"), 200)
         return Response(json.dumps(result), status=code, content_type="application/json")
 
@@ -187,17 +201,19 @@ def openapi_provider(path, *, evidence_scope=None, profile_routed=False):
             published = request("GET", "/openapi.json")
             tool = (ToolSchema.from_openapi(published, PATH, "post"), lambda payload: request("POST", PATH, payload)["rejected"],
                     lambda kind, name: request("GET", f"/settings?kind={kind}&channel={name}"), HELD_OPEN_NAMES, ())
-            yield (tool, lambda query: request("POST", "/snapshot", query["payload"]),
-                   lambda query, version, attempt: request("POST", "/conditional",
-                                                           {"payload": query["payload"], "policy_version": version,
-                                                            "attempt": attempt}, accepted=(200, 409, 412)),
-                   lambda attempt: request("POST", "/attempt", {"attempt": attempt})["receipt"])
+            def check(query, version, attempt, endpoint="/conditional"):
+                return request("POST", endpoint, {"payload": query["payload"], "policy_version": version, "attempt": attempt},
+                               accepted=(200, 409, 412))
+
+            provider = (tool, lambda query: request("POST", "/snapshot", query["payload"]), check,
+                        lambda attempt: request("POST", "/attempt", {"attempt": attempt})["receipt"])
+            yield (*provider, lambda query, version, attempt: check(query, version, attempt, "/conditional-stage")) if stage_receipts else provider
         finally:
             server.shutdown()
             worker.join()
 
 
-def serve_mcp_provider(path, *, evidence_scope=None, profile_routed=False):
+def serve_mcp_provider(path, *, evidence_scope=None, profile_routed=False, stage_receipts=False):
     server = MCPServer("Version-bound SQLite preview")
 
     @server.tool()
@@ -221,11 +237,17 @@ def serve_mcp_provider(path, *, evidence_scope=None, profile_routed=False):
     def read_attempt(attempt: str) -> dict[str, object]:
         return lookup_attempt(path, attempt)
 
+    if stage_receipts:
+        @server.tool()
+        def conditional_stages(batch: Batch, policy_version: str, attempt: str) -> dict[str, object]:
+            return conditional(path, batch.model_dump(), policy_version, attempt, mcp=True, evidence_scope=evidence_scope,
+                               profile_routed=profile_routed, trace_steps=True)
+
     server.run(transport="stdio")
 
 
 @contextmanager
-def mcp_provider(path, *, provider_wal=False, evidence_scope=None, profile_routed=False):
+def mcp_provider(path, *, provider_wal=False, evidence_scope=None, profile_routed=False, stage_receipts=False):
     arguments = [__file__, "--stdio", str(path)]
     env = {"PYTHONPATH": os.environ["PYTHONPATH"], "PYTHONDONTWRITEBYTECODE": "1"}
     if provider_wal:
@@ -236,6 +258,8 @@ def mcp_provider(path, *, provider_wal=False, evidence_scope=None, profile_route
         arguments.extend(("--evidence-scope", evidence_scope))
     if profile_routed:
         arguments.append("--profile-routed")
+    if stage_receipts:
+        arguments.append("--stage-receipts")
     params = StdioServerParameters(command=sys.executable, args=arguments, env=env)
     with TemporaryFile(mode="w+") as log, start_blocking_portal() as portal:
         client = MCPClient(stdio_client(params, errlog=log))
@@ -249,10 +273,12 @@ def mcp_provider(path, *, provider_wal=False, evidence_scope=None, profile_route
 
             tool = (ToolSchema.from_mcp(tools["check"]), lambda payload: call("check", payload)["rejected"],
                     lambda kind, name: call("measure", {"kind": kind, "channel": name}), HELD_MCP_NAMES, ("batch",))
-            yield (tool, lambda query: call("read_policy", query["payload"]),
-                   lambda query, version, attempt: call("conditional_check",
-                                                        {**query["payload"], "policy_version": version, "attempt": attempt}),
-                   lambda attempt: call("read_attempt", {"attempt": attempt})["receipt"])
+            def check(query, version, attempt, name="conditional_check"):
+                return call(name, {**query["payload"], "policy_version": version, "attempt": attempt})
+
+            provider = (tool, lambda query: call("read_policy", query["payload"]), check,
+                        lambda attempt: call("read_attempt", {"attempt": attempt})["receipt"])
+            yield (*provider, lambda query, version, attempt: check(query, version, attempt, "conditional_stages")) if stage_receipts else provider
 
 
 def count(path, attempt=None):
@@ -570,10 +596,11 @@ if __name__ == "__main__":
         parser.add_argument("--provider-wal", action="store_true")
         parser.add_argument("--evidence-scope")
         parser.add_argument("--profile-routed", action="store_true")
+        parser.add_argument("--stage-receipts", action="store_true")
         args = parser.parse_args(sys.argv[2:])
         if args.provider_wal:
             require_provider_wal_runtime(args.path)
-        serve_mcp_provider(args.path, evidence_scope=args.evidence_scope, profile_routed=args.profile_routed)
+        serve_mcp_provider(args.path, evidence_scope=args.evidence_scope, profile_routed=args.profile_routed, stage_receipts=args.stage_receipts)
     else:
         parser = argparse.ArgumentParser()
         parser.add_argument("--checkpoint", type=Path, required=True)

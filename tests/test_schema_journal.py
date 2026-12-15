@@ -29,7 +29,9 @@ from rtm_service.chat import CONTEXT_TOKENS, LocalChat
 from rtm_service.shadow import (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON, FALLBACK_COMPARISON,
                                 HYPOTHESIS_COMPARISON, RECEIPT_DISPATCH_COMPARISON, VERSIONED_COMPARISON,
                                 ShadowCapture, ShadowWriter, export, stamp)
-from rtm_service.versioned_execution import ToolProtocolError, collect_versioned_measurement, execute_versioned, recover_versioned
+from rtm_service.versioned_execution import (
+    ToolProtocolError, collect_versioned_measurement, execute_versioned, recover_executed_stage, recover_versioned,
+)
 from rtm_service.workflow_summary import WorkflowContract, owned_integer
 
 
@@ -144,6 +146,42 @@ class VersionedToolExecution(TestCase):
                                   "policy_version": "policy-7", "readings": [reading("limit", i) for i in range(3)]})
         with self.assertRaisesRegex(ToolProtocolError, "did not confirm the point"):
             collect_versioned_measurement(ticket, read=lambda name, point: reading(name, point+1))
+
+    def test_measurement_aborts_when_provider_executes_no_reading_in_the_requested_version(self):
+        plan = {"instrument": "limit", "point_count": 3, "plan_sha256": "b" * 64, "sample_format": "versioned"}
+        ticket = {"revision": 2, "policy_version": "policy-7", "plan": plan}
+        conflict = {"point": 1, "policy_version": "policy-9", "status": "policy_changed"}
+        points = []
+
+        def read(name, point):
+            points.append(point)
+            return {"point": 0, "policy_version": "policy-7", "value": 3} if point == 0 else conflict
+
+        self.assertEqual(collect_versioned_measurement(ticket, read=read),
+                         {"status": "policy_changed", "policy_version": "policy-9"})
+        self.assertEqual(points, [0, 1])
+        for invalid in ({**conflict, "point": 2}, {**conflict, "point": 0, "policy_version": "policy-7"}):
+            with self.assertRaises(ToolProtocolError):
+                collect_versioned_measurement(ticket, read=lambda *_: invalid)
+
+    def test_stage_reading_verifies_success_scope_and_unique_stages(self):
+        receipt = {"status": "completed", "attempt": self.attempt, "policy_version": "policy-7", "outcome": 0,
+                   "scope": "quota", "request_sha256": request_identity(self.query["payload"], self.query["context"])}
+
+        def recover(packet, scope="quota"):
+            return recover_executed_stage(self.attempt, "policy-7", 2, "limit", lookup=lambda _: packet,
+                                          query=self.query, evidence_scope=scope)
+
+        valid = {"receipt": receipt, "executed_steps": ["limit"]}
+        self.assertEqual(recover(valid), {"point": 2, "policy_version": "policy-7", "value": 1})
+        self.assertEqual(recover({**valid, "executed_steps": []}), {"point": 2, "policy_version": "policy-7", "value": 0})
+        for invalid in (None, {**valid, "executed_steps": ["limit", "limit"]}, {**valid, "executed_steps": [None]},
+                        {**valid, "receipt": {**receipt, "outcome": 1}},
+                        {**valid, "receipt": {**receipt, "policy_version": "old"}}):
+            with self.assertRaises(ToolProtocolError):
+                recover(invalid)
+        with self.assertRaises(ToolProtocolError):
+            recover(valid, scope="another")
 
 
 class VersionedForecastRoute(IsolatedAsyncioTestCase):

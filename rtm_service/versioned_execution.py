@@ -77,6 +77,11 @@ def collect_versioned_measurement(ticket, *, read):
     readings = []
     for point in range(plan["point_count"]):
         reading = read(plan["instrument"], point)
+        if _shape(reading, {"point", "policy_version", "status"}) and reading["status"] == "policy_changed":
+            _require(type(reading["point"]) is int and reading["point"] == point
+                     and valid_version(reading["policy_version"]) and reading["policy_version"] != version,
+                     "The provider did not confirm the point and changed policy for this reading.")
+            return {"status": "policy_changed", "policy_version": reading["policy_version"]}
         _require(valid_measurement_reading(reading, point), "The provider did not confirm the point and policy for this reading.")
         if reading["policy_version"] != version:
             return {"status": "policy_changed", "policy_version": reading["policy_version"]}
@@ -113,6 +118,27 @@ def recover_versioned(attempt, policy_version, *, lookup, query=None, evidence_s
     if result is None:
         return {"attempt": attempt, "status": "unverified"}
     return _execution_evidence(result, policy_version, attempt, binding)
+
+
+def recover_executed_stage(attempt, policy_version, point, instrument, *, lookup, query, evidence_scope):
+    """Read a binary stage from a trusted provider's successful diagnostic execution.
+
+    The caller supplies the approved diagnostic request for this measurement point.
+    The provider returns the completed receipt and the stages executed for that attempt.
+    """
+    if (not valid_attempt(attempt) or not valid_version(policy_version) or not valid_version(instrument)
+            or type(point) is not int or not 0 <= point < 128):
+        raise ValueError("Expected an approved point, instrument, attempt and policy version.")
+    binding = execution_receipt_binding(query, evidence_scope)
+    packet = lookup(attempt)
+    _require(_shape(packet, {"receipt", "executed_steps"}), "The provider did not return completed stage evidence.")
+    receipt = _execution_evidence(packet["receipt"], policy_version, attempt, binding)
+    _require(receipt["status"] == "completed" and receipt["outcome"] == 0,
+             "The provider did not confirm successful completion of the diagnostic execution.")
+    steps = packet["executed_steps"]
+    _require(isinstance(steps, list) and all(valid_version(step) for step in steps) and len(set(steps)) == len(steps),
+             "The provider did not confirm a distinct list of executed stages.")
+    return {"point": point, "policy_version": policy_version, "value": int(instrument in steps)}
 
 
 def execute_versioned(query, attempt, *, snapshot, forecast, execute, evidence_scope=None):
