@@ -34,7 +34,8 @@ def soft_targets(model, x, y, mass, groups, query, targets):
         desc, out, weights, source, truth = (tensor[first:first + 32] for tensor in (x, y, mass, groups, targets))
         answers, support = [], []
         for transform in axis.TRANSFORMS:
-            evidence, questions = orient(desc, transform), orient(query, transform)
+            evidence = orient(desc, transform)
+            questions = orient(query, transform).expand(len(desc), -1, -1)
             first_state = model.write_state(evidence, out, weights, source)
             mirrored = torch.where(evidence[..., -1].bool(), 1 - out, out)
             alternate_state = model.write_state(evidence, mirrored, weights, source)
