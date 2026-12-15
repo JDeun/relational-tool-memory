@@ -6,7 +6,7 @@ import json
 from configparser import ConfigParser, DuplicateOptionError
 from decimal import Decimal, Inexact, localcontext
 from fractions import Fraction
-from functools import lru_cache
+from functools import lru_cache, partial
 from hashlib import sha256
 from itertools import combinations, product
 from pathlib import Path
@@ -136,17 +136,20 @@ def preflight():
             "mixedExpectedBrier": mix}
 
 
-@lru_cache(maxsize=WORLDS)
-def world(episode):
-    rng = Random(f"{HELD}/{episode}")
-    group = "linked" if episode < 256 else "imperfect" if episode < 384 else "unbound"
+def draw_world(namespace, site, group, accuracy):
+    rng = Random(f"{namespace}/{site}")
     lane, old, changed = rng.randrange(4), rng.randrange(2), rng.randrange(2)
-    accuracy = GROUPS[group]
     traced = rng.choices(range(4), weights=[accuracy if x == lane else (24 - accuracy) // 3 for x in range(4)])[0]
     common, peer = provider_reads(lane, changed, changed ^ int(rng.randrange(4) == 0), group != "unbound")
     diagnostics = (traced, common, peer,
                    *(changed ^ int(rng.randrange(8) == 0) if x == lane else rng.randrange(2) for x in range(4)))
     return group, old, changed, diagnostics
+
+
+@lru_cache(maxsize=WORLDS)
+def world(episode):
+    group = "linked" if episode < 256 else "imperfect" if episode < 384 else "unbound"
+    return draw_world(HELD, episode, group, GROUPS[group])
 
 
 def validates(kind, strict, serial):
@@ -168,35 +171,42 @@ def validates(kind, strict, serial):
     return 0
 
 
-def identity(request, outcome):
-    return sha256(json.dumps([HELD, request, outcome], sort_keys=True).encode()).hexdigest()
+def identity(request, outcome, namespace=HELD):
+    return sha256(json.dumps([namespace, request, outcome], sort_keys=True).encode()).hexdigest()
 
 
-def resolve(*, episode, version, action, profile, sequence):
-    group, old, changed, signals = world(episode)
+def resolve_case(population, kind, namespace, *, episode, version, action, profile, sequence, route_epoch=None):
+    group, old, changed, signals = population
     if action == "validate":
         strict = old ^ (profile & 1) ^ int(version == 2 and profile < 3 and changed)
     elif action in ("anchor", "trace"):
         strict = 0
     else:
         strict = signals[ACTIONS.index(action)] == 1
-    result = {"rejected": validates(TOOLS[episode % len(TOOLS)], bool(strict), sequence)}
+    result = {"rejected": validates(kind, bool(strict), sequence)}
     if action == "trace":
         result["readRoute"] = signals[0]
     if action == "anchor":
         result["routeBound"] = group != "unbound"
     if action in ("common", "common-peer"):
         result["available"] = signals[ACTIONS.index(action)] != 2
+    if route_epoch is not None and action in ("anchor", "trace"):
+        result["diagnosticEpoch"] = route_epoch
     query = {"episode": episode, "version": version, "action": action, "profile": profile, "sequence": sequence}
-    return {**result, "receipt": identity(query, result), "sequence": sequence}
+    return {**result, "receipt": identity(query, result, namespace), "sequence": sequence}
 
 
-def execute(call, episode, version, action, profile, sequence):
+def resolve(*, episode, version, action, profile, sequence):
+    return resolve_case(world(episode), TOOLS[episode % len(TOOLS)], HELD, episode=episode, version=version,
+                        action=action, profile=profile, sequence=sequence)
+
+
+def execute(call, episode, version, action, profile, sequence, *, namespace=HELD):
     query = {"episode": episode, "version": version, "action": action, "profile": profile, "sequence": sequence}
     response = call(query)
     assert response["sequence"] == sequence and type(response["rejected"]) is int and response["rejected"] in (0, 1)
     packet = {k: v for k, v in response.items() if k not in ("receipt", "sequence")}
-    assert response["receipt"] == identity(query, packet)
+    assert response["receipt"] == identity(query, packet, namespace)
     return response
 
 
@@ -211,44 +221,52 @@ def predictions(change, ancient):
             for profile, earlier in enumerate(ancient)]
 
 
-def capture(calls, count=WORLDS):
+def default_transport(episode):
+    return ("openapi", "mcp")[(episode // len(TOOLS)) % 2]
+
+
+def default_strategy(anchor):
+    _, plans, predictions_table = calibrated(anchor["routeBound"])
+    return plans, predictions_table
+
+
+def capture(calls, count=WORLDS, *, namespace=HELD, world_for=world, transport_for=default_transport,
+            strategy_for=default_strategy, summarize_rows=None, correction_arm="adaptive"):
     rows = []
-    executors = []
+    contexts = []
+    take = partial(execute, namespace=namespace)
     for episode in range(count):
-        transport = ("openapi", "mcp")[(episode // 4) % 2]
+        transport = transport_for(episode)
         call = calls[transport]
-        ancient = [execute(call, episode, 1, "validate", point, point) for point in range(4)]
-        anchor = execute(call, episode, 2, "anchor", 0, 4)
+        ancient = [take(call, episode, 1, "validate", point, point) for point in range(4)]
+        anchor = take(call, episode, 2, "anchor", 0, 4)
         assert anchor["rejected"] == 0 and type(anchor["routeBound"]) is bool
-        _, plans, _ = calibrated(anchor["routeBound"])
+        plans, table = strategy_for(anchor)
         rows.append({"world": episode, "transport": transport, "tool": TOOLS[episode % 4],
-                     "ancient": ancient, "anchor": anchor, "arms": {name: {"first": plans[name][0]} for name in METHODS}})
-        executors.append(call)
+                     "ancient": ancient, "anchor": anchor, "arms": {name: {"first": plan[0]} for name, plan in plans.items()}})
+        contexts.append((call, plans, table))
     first_seal = seal(rows)
 
-    for row, call in zip(rows, executors, strict=True):
-        _, plans, _ = calibrated(row["anchor"]["routeBound"])
+    for row, (call, plans, _) in zip(rows, contexts, strict=True):
         for index, (name, arm) in enumerate(row["arms"].items()):
             first = arm["first"]
-            receipt = execute(call, row["world"], 2, ACTIONS[first], 0, 10 + index)
+            receipt = take(call, row["world"], 2, ACTIONS[first], 0, 10 + index)
             arm.update(firstReceipt=receipt, second=plans[name][1][reading(receipt, first)])
     second_seal = seal(rows)
 
-    for row, call in zip(rows, executors, strict=True):
-        _, _, table = calibrated(row["anchor"]["routeBound"])
+    for row, (call, _, table) in zip(rows, contexts, strict=True):
         earlier = [receipt["rejected"] for receipt in row["ancient"]]
         for index, arm in enumerate(row["arms"].values()):
             first, second_action = arm["first"], arm["second"]
-            receipt = execute(call, row["world"], 2, ACTIONS[second_action], 0, 20 + index)
+            receipt = take(call, row["world"], 2, ACTIONS[second_action], 0, 20 + index)
             flag = table[first, reading(arm["firstReceipt"], first), second_action, reading(receipt, second_action)]
             arm.update(secondReceipt=receipt, forecast=predictions(flag, earlier))
     forecast_seal = seal(rows)
 
-    for row, call in zip(rows, executors, strict=True):
-        _, _, table = calibrated(row["anchor"]["routeBound"])
+    for row, (call, _, table) in zip(rows, contexts, strict=True):
         episode = row["world"]
-        row["held"] = [execute(call, episode, 2, "validate", point, 100 + point) for point in range(4)]
-        arm = row["arms"]["adaptive"]
+        row["held"] = [take(call, episode, 2, "validate", point, 100 + point) for point in range(4)]
+        arm = row["arms"][correction_arm]
         first, next_action = arm["first"], arm["second"]
         first_observation = reading(arm["firstReceipt"], first)
         correct = reading(arm["secondReceipt"], next_action)
@@ -257,13 +275,14 @@ def capture(calls, count=WORLDS):
         earlier = [receipt["rejected"] for receipt in row["ancient"]]
         false_flag = table[alternative]
         false_forecast = predictions(false_flag, earlier)
-        replay = execute(call, episode, 2, ACTIONS[next_action], 0, 200)
+        replay = take(call, episode, 2, ACTIONS[next_action], 0, 200)
         assert reading(replay, next_action) == correct and replay["receipt"] != arm["secondReceipt"]["receipt"]
         restored = table[first, first_observation, next_action, reading(replay, next_action)]
         assert predictions(restored, earlier) == arm["forecast"]
-        row.update(group=world(episode)[0], correction={"changed": false_forecast != arm["forecast"], "replay": replay})
+        row.update(group=world_for(episode)[0], correction={"changed": false_forecast != arm["forecast"], "replay": replay})
+    summarize_rows = summarize if summarize_rows is None else summarize_rows
     return {"run": RUN, "seal": {"initial": first_seal, "afterFirst": second_seal, "forecasts": forecast_seal},
-            "preflight": preflight(), "summary": summarize(rows), "rows": rows}
+            "preflight": preflight(), "summary": summarize_rows(rows), "rows": rows}
 
 
 def summarize(rows):
