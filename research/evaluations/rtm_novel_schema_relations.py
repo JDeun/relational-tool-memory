@@ -35,9 +35,11 @@ from rtm_model.tool_schema import ToolSchema
 
 PROFILES = ("dé-p", "서구-봄", "nord", "南区-秋")
 POLICIES = {"openapi": (6, 9, 2, 13, 5, 10), "mcp": (9, 6, 13, 2, 10, 5)}
+HELD_POLICIES = {"openapi": (4, 11, 1, 14, 3, 12), "mcp": (11, 4, 14, 1, 12, 3)}
 CHANNELS = {"openapi": ("ledger_tier", "warehouse_flag"), "mcp": ("service_band", "route_grade")}
 PRIOR = {"one-context": .25, "conjunction": .50, "exclusive": .25}
 BOOTSTRAP = (0, 12, 24, 36, 6, 19)
+HELD_BOOTSTRAP = ((0, 12, 24, 36, 6, 31),) * 2 + (BOOTSTRAP,) * 2 + ((0, 12, 24, 36, 6, 31),) * 2
 PROBE_BUDGET = 2
 PATH = "/simulation/manifest"
 
@@ -72,12 +74,12 @@ OPENAPI = {"openapi": "3.1.0", "info": {"title": "Manifest simulation", "version
 }}}}
 
 
-def setup(path):
+def setup(path, policies):
     with closing(sqlite3.connect(path)) as db:
         db.execute("CREATE TABLE policy(protocol, workflow, site, first, second, capacity)")
         db.executemany("INSERT INTO policy VALUES (?, ?, ?, ?, ?, ?)",
                        [(protocol, workflow, site, index // 2, index % 2, 1 if mask & (1 << index) else 3)
-                        for protocol, masks in POLICIES.items() for workflow, mask in enumerate(masks)
+                        for protocol, masks in policies.items() for workflow, mask in enumerate(masks)
                         for index, site in enumerate(PROFILES)])
         db.commit()
 
@@ -196,8 +198,8 @@ def declaration(protocol, workflow, transport):
     return case, rows, payloads
 
 
-def intervene(arm):
-    for index in BOOTSTRAP:
+def intervene(arm, bootstrap):
+    for index in bootstrap:
         arm.observe(index)
     arm.acquire()
     confirmations = []
@@ -224,7 +226,7 @@ def intervene(arm):
             if (all(row[key] == arm.rows[index][key] for key in ("kind", "bad", "batch")) and
                     sum(values[other] != values[index] for values in arm.measured.values()) == 1):
                 arm.observe(other)
-    assert len(arm.touched) <= len(BOOTSTRAP) + 3 * PROBE_BUDGET
+    assert len(arm.touched) <= len(bootstrap) + 3 * PROBE_BUDGET
     assert arm.touched == arm.actuals.keys()
     return confirmations
 
@@ -250,9 +252,9 @@ def reference(arm, indices):
     return rules, frequency, len(compatible), len({descriptor(index) for index in indices})
 
 
-def collect(arm, candidate):
+def collect(arm, candidate, bootstrap):
     assert arm.predict(6)["status"] == "abstained"
-    confirmations = intervene(arm)
+    confirmations = intervene(arm, bootstrap)
     held = [index for index, row in enumerate(arm.rows) if row["batch"] >= 3]
     assert arm.touched.isdisjoint(held) and len(held) == 24
     learned = [arm.predict(index) for index in held]
@@ -290,14 +292,15 @@ def collect(arm, candidate):
     return report, {index: {**reply, "revision": arm.revision} for index, reply in zip(held, learned, strict=True)}
 
 
-def run(checkpoint, weights, commit, candidate):
+def run(checkpoint, weights, commit, candidate, held):
     with TemporaryDirectory(prefix="rtm-paired-novel-schemas-") as directory, ExitStack() as stack:
         root = Path(directory)
         policy = root / "policy.sqlite"
-        setup(policy)
+        policies = HELD_POLICIES if held else POLICIES
+        setup(policy, policies)
         tools = {name: stack.enter_context(factory(policy)) for name, factory in (("openapi", openapi_tool), ("mcp", mcp_tool))}
         cases = [(protocol, tool, declaration(protocol, mode, tool)) for protocol, tool in tools.items()
-                 for mode in range(len(POLICIES[protocol]))]
+                 for mode in range(len(policies[protocol]))]
         if candidate:
             for _, _, (definition, _, _) in cases:
                 definition["confirm_instrument_roles"] = True
@@ -312,7 +315,8 @@ def run(checkpoint, weights, commit, candidate):
         with serve(root, common, database, viewer, executor, startup_timeout=180) as (process, read, write):
             for protocol, tool, case in cases:
                 arm = ScopeTrial(read, write, tool, case, independent=True)
-                row, forecasts = collect(arm, candidate)
+                bootstrap = HELD_BOOTSTRAP[arm.kind] if held else BOOTSTRAP
+                row, forecasts = collect(arm, candidate, bootstrap)
                 reports[protocol].append(row)
                 saved.append((arm, forecasts))
                 revisions[arm.name] = arm.revision
@@ -336,9 +340,12 @@ def run(checkpoint, weights, commit, candidate):
              "noWrongLearned": all(r["scores"]["learned"]["wrong"] == 0 for rows in reports.values() for r in rows),
              "singleRoleControl": all(not r["scores"]["learned"]["covered"] for rows in reports.values() for r in rows[4:]),
              "atLeast12AdditionalCorrect": sum(r["additionalCorrect"] for r in positive) >= 12}
-    report = {"run": 464 if candidate else 462, "releaseCommit": commit, "accepted": all(gates.values()), "gates": gates,
+    run_id = 466 if held else (464 if candidate else 462)
+    report = {"run": run_id, "releaseCommit": commit, "accepted": all(gates.values()), "gates": gates,
               "gainByTransport": gains, "providerReports": reports, "audit": audit, "approvedCustomerCases": 0}
-    if candidate:
+    if held:
+        report.update(heldPolicies=policies, candidate=candidate, restartExact=candidate)
+    if candidate and not held:
         confirmation_gates = {
             "recoveredAllTwoRoleForecasts": all(r["scores"]["learned"]["covered"] == 24 for r in positive),
             "noWrongLearned": gates["noWrongLearned"], "singleRoleControl": gates["singleRoleControl"],
@@ -353,6 +360,35 @@ def run(checkpoint, weights, commit, candidate):
     return report
 
 
+def held_comparison(baseline, candidate):
+    assert baseline["run"] == candidate["run"] == 466
+    assert baseline["releaseCommit"] == candidate["releaseCommit"] and baseline["heldPolicies"] == candidate["heldPolicies"]
+    assert not baseline["candidate"] and candidate["candidate"] and candidate["restartExact"]
+    reports = {}
+    for name, before in baseline["providerReports"].items():
+        after = candidate["providerReports"][name]
+        for earlier, later in zip(before, after, strict=True):
+            assert earlier["policy"] == later["policy"]
+            earlier_answers = [(p["index"], p["label"], p["structure"]) for p in earlier["pairs"]]
+            later_answers = [(p["index"], p["label"], p["structure"]) for p in later["pairs"]]
+            assert earlier_answers == later_answers
+            assert earlier["scores"]["learned"]["covered"] <= later["scores"]["learned"]["covered"]
+            assert later["scores"]["learned"]["wrong"] == 0
+            confirmations = later["confirmations"]
+            if confirmations:
+                assert len(confirmations) == 1 and later["confirmationRestored"]
+                assert later["policy"] < 4 and earlier["scores"]["learned"]["covered"] < 24
+            if later["policy"] >= 4:
+                assert later["scores"]["learned"]["covered"] == 0
+        reports[name] = {"baselineCovered": sum(row["scores"]["learned"]["covered"] for row in before),
+                         "candidateCovered": sum(row["scores"]["learned"]["covered"] for row in after),
+                         "confirmations": sum(len(row["confirmations"]) for row in after),
+                         "baselineBrier": mean(row["scores"]["learned"]["brier"] for row in before),
+                         "candidateBrier": mean(row["scores"]["learned"]["brier"] for row in after),
+                         "sameEvidenceRuleBrier": mean(row["scores"]["uniformRules"]["brier"] for row in after)}
+    return {"run": 466, "releaseCommit": candidate["releaseCommit"], "confirmationGatesPassed": True, "providers": reports}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--stdio", type=Path)
@@ -360,10 +396,16 @@ if __name__ == "__main__":
     parser.add_argument("--weights", type=Path)
     parser.add_argument("--release-commit")
     parser.add_argument("--candidate", action="store_true")
+    parser.add_argument("--held", action="store_true")
+    parser.add_argument("--compare-held", type=Path, nargs=2, metavar=("BASELINE", "CANDIDATE"))
     args = parser.parse_args()
     if args.stdio is not None:
         mcp_serve(args.stdio)
     else:
-        if None in (args.checkpoint, args.weights, args.release_commit):
+        if args.compare_held:
+            report = held_comparison(*(json.loads(path.read_text()) for path in args.compare_held))
+        elif None in (args.checkpoint, args.weights, args.release_commit):
             parser.error("A checkpoint, memory weights and code commit are required.")
-        print(json.dumps(run(args.checkpoint, args.weights, args.release_commit, args.candidate), indent=2, sort_keys=True))
+        else:
+            report = run(args.checkpoint, args.weights, args.release_commit, args.candidate, args.held)
+        print(json.dumps(report, indent=2, sort_keys=True))

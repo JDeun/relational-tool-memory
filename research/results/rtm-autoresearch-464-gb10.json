@@ -1,0 +1,2887 @@
+{
+  "accepted": false,
+  "approvedCustomerCases": 0,
+  "audit": {
+    "mcp-0": 10,
+    "mcp-1": 10,
+    "mcp-2": 13,
+    "mcp-3": 13,
+    "mcp-4": 10,
+    "mcp-5": 10,
+    "openapi-0": 10,
+    "openapi-1": 10,
+    "openapi-2": 13,
+    "openapi-3": 13,
+    "openapi-4": 10,
+    "openapi-5": 10
+  },
+  "confirmationAccepted": true,
+  "confirmationGates": {
+    "noExtraProbesOnControls": true,
+    "noWrongLearned": true,
+    "oneConfirmationAndRestoredInEachMissingScope": true,
+    "recoveredAllTwoRoleForecasts": true,
+    "singleRoleControl": true,
+    "structureStillExact": true
+  },
+  "gainByTransport": {
+    "mcp": -7.164988960805328e-11,
+    "openapi": -7.164988960805328e-11
+  },
+  "gates": {
+    "atLeast12AdditionalCorrect": false,
+    "eachTransportGain": false,
+    "noRegression": false,
+    "noWrongLearned": true,
+    "singleRoleControl": true
+  },
+  "providerReports": {
+    "mcp": [
+      {
+        "additionalCorrect": 0,
+        "confirmationRestored": false,
+        "confirmations": [],
+        "evidenceExecutions": 8,
+        "forecastCommitment": "5842b61c686934b834bbbcf002e360932e92cde10815559bd2eccc5c4eefddbd",
+        "heldDescriptorCount": 8,
+        "interventions": 1,
+        "measured": [
+          "route_grade",
+          "service_band"
+        ],
+        "pairs": [
+          {
+            "cellFrequency": 0,
+            "index": 3,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 4,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 5,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 9,
+            "label": 1,
+            "learned": 1.0,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 10,
+            "label": 1,
+            "learned": 1.0,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 11,
+            "label": 1,
+            "learned": 1.0,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 15,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 16,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 17,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 21,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 22,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 23,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 27,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 28,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 29,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 33,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 34,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 35,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 39,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 40,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 41,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 45,
+            "label": 1,
+            "learned": 0.9999986878589402,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 46,
+            "label": 1,
+            "learned": 0.9999986878589402,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 47,
+            "label": 1,
+            "learned": 0.9999986878589402,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          }
+        ],
+        "policy": 0,
+        "ruleSurvivors": 1,
+        "scores": {
+          "cellFrequency": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "learned": {
+            "brier": 8.585501608541531e-11,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "structure": {
+            "brier": 0.005636267285794965,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "uniformRules": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          }
+        }
+      },
+      {
+        "additionalCorrect": 0,
+        "confirmationRestored": false,
+        "confirmations": [],
+        "evidenceExecutions": 8,
+        "forecastCommitment": "8db96bf0121d757742e0f3a932ca799ec3fb80696985dab5aad93f0379700687",
+        "heldDescriptorCount": 8,
+        "interventions": 1,
+        "measured": [
+          "route_grade",
+          "service_band"
+        ],
+        "pairs": [
+          {
+            "cellFrequency": 0,
+            "index": 3,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 4,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 5,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 9,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 10,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 11,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 15,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 16,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 17,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 21,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 22,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 23,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 27,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 28,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 29,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 33,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 34,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 35,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 39,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 40,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 41,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 45,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 46,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 47,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          }
+        ],
+        "policy": 1,
+        "ruleSurvivors": 1,
+        "scores": {
+          "cellFrequency": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "learned": {
+            "brier": 5.744476313069126e-11,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "structure": {
+            "brier": 0.005636267285794965,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "uniformRules": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          }
+        }
+      },
+      {
+        "additionalCorrect": 0,
+        "confirmationRestored": true,
+        "confirmations": [
+          [
+            "route_grade",
+            "service_band"
+          ]
+        ],
+        "evidenceExecutions": 9,
+        "forecastCommitment": "f6bf99bfa3ea3875c184a25021358eeac646e66573adc1112f5ccb8f98776361",
+        "heldDescriptorCount": 8,
+        "interventions": 2,
+        "measured": [
+          "route_grade",
+          "service_band"
+        ],
+        "pairs": [
+          {
+            "cellFrequency": 0,
+            "index": 3,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 4,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 5,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 9,
+            "label": 1,
+            "learned": 1.0,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 10,
+            "label": 1,
+            "learned": 1.0,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 11,
+            "label": 1,
+            "learned": 1.0,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 15,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 16,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 17,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 21,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 22,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 23,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 27,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 28,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 29,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 33,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 34,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 35,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 39,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 40,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 41,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 45,
+            "label": 1,
+            "learned": 0.9999986878589402,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 46,
+            "label": 1,
+            "learned": 0.9999986878589402,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 47,
+            "label": 1,
+            "learned": 0.9999986878589402,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          }
+        ],
+        "policy": 2,
+        "ruleSurvivors": 1,
+        "scores": {
+          "cellFrequency": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "learned": {
+            "brier": 6.762147256054812e-11,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "structure": {
+            "brier": 0.005519463700131765,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "uniformRules": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          }
+        }
+      },
+      {
+        "additionalCorrect": 0,
+        "confirmationRestored": true,
+        "confirmations": [
+          [
+            "route_grade",
+            "service_band"
+          ]
+        ],
+        "evidenceExecutions": 9,
+        "forecastCommitment": "4ce195a6822dccb5082c7b1c6fb620e1f02666b3decf4f8856c3f548953ae7e6",
+        "heldDescriptorCount": 8,
+        "interventions": 2,
+        "measured": [
+          "route_grade",
+          "service_band"
+        ],
+        "pairs": [
+          {
+            "cellFrequency": 0,
+            "index": 3,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 4,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 5,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 9,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 10,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 11,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 15,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 16,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 17,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 21,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 22,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 23,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 27,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 28,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 29,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 33,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 34,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 35,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 39,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 40,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 41,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 45,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 46,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 47,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          }
+        ],
+        "policy": 3,
+        "ruleSurvivors": 1,
+        "scores": {
+          "cellFrequency": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "learned": {
+            "brier": 7.567830665555844e-11,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "structure": {
+            "brier": 0.005753070871458166,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "uniformRules": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          }
+        }
+      },
+      {
+        "additionalCorrect": 0,
+        "confirmationRestored": false,
+        "confirmations": [],
+        "evidenceExecutions": 8,
+        "forecastCommitment": "175a8c6962f675bcaa1de12267237fa616472b5ddf2023e8cfbf8c3c2159d5da",
+        "heldDescriptorCount": 8,
+        "interventions": 1,
+        "measured": [
+          "route_grade",
+          "service_band"
+        ],
+        "pairs": [
+          {
+            "cellFrequency": 0,
+            "index": 3,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 4,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 5,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 9,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 10,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 11,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 15,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 16,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 17,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 21,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 22,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 23,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 27,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 28,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 29,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 33,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 34,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 35,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 39,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 40,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 41,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 45,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 46,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 47,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          }
+        ],
+        "policy": 4,
+        "ruleSurvivors": 1,
+        "scores": {
+          "cellFrequency": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "learned": {
+            "brier": 0.25,
+            "covered": 0,
+            "queries": 24,
+            "wrong": 0
+          },
+          "structure": {
+            "brier": 0.005636267285794965,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "uniformRules": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          }
+        }
+      },
+      {
+        "additionalCorrect": 0,
+        "confirmationRestored": false,
+        "confirmations": [],
+        "evidenceExecutions": 8,
+        "forecastCommitment": "ebb7d4630d091e072ec66a1362b84a0305bfda4624dba3886914eefec2f7e32f",
+        "heldDescriptorCount": 8,
+        "interventions": 1,
+        "measured": [
+          "route_grade",
+          "service_band"
+        ],
+        "pairs": [
+          {
+            "cellFrequency": 0,
+            "index": 3,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 4,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 5,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 9,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 10,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 11,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 15,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 16,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 17,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 21,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 22,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 23,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 27,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 28,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 29,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 33,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 34,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 35,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 39,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 40,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 41,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 45,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 46,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 47,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          }
+        ],
+        "policy": 5,
+        "ruleSurvivors": 1,
+        "scores": {
+          "cellFrequency": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "learned": {
+            "brier": 0.25,
+            "covered": 0,
+            "queries": 24,
+            "wrong": 0
+          },
+          "structure": {
+            "brier": 0.005636267285794965,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "uniformRules": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          }
+        }
+      }
+    ],
+    "openapi": [
+      {
+        "additionalCorrect": 0,
+        "confirmationRestored": false,
+        "confirmations": [],
+        "evidenceExecutions": 8,
+        "forecastCommitment": "709b605e3bfdacf8b768885d4eadfe7855fc637893159edc2bd0f36f19d9b4ae",
+        "heldDescriptorCount": 8,
+        "interventions": 1,
+        "measured": [
+          "ledger_tier",
+          "warehouse_flag"
+        ],
+        "pairs": [
+          {
+            "cellFrequency": 0,
+            "index": 3,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 4,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 5,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 9,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 10,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 11,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 15,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 16,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 17,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 21,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 22,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 23,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 27,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 28,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 29,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 33,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 34,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 35,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 39,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 40,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 41,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 45,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 46,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 47,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          }
+        ],
+        "policy": 0,
+        "ruleSurvivors": 1,
+        "scores": {
+          "cellFrequency": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "learned": {
+            "brier": 5.744476313069126e-11,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "structure": {
+            "brier": 0.005636267285794965,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "uniformRules": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          }
+        }
+      },
+      {
+        "additionalCorrect": 0,
+        "confirmationRestored": false,
+        "confirmations": [],
+        "evidenceExecutions": 8,
+        "forecastCommitment": "7c16646574e3600bd76d97eac2408ded188b321be340d1e161c1cd2176aff218",
+        "heldDescriptorCount": 8,
+        "interventions": 1,
+        "measured": [
+          "ledger_tier",
+          "warehouse_flag"
+        ],
+        "pairs": [
+          {
+            "cellFrequency": 0,
+            "index": 3,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 4,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 5,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 9,
+            "label": 1,
+            "learned": 1.0,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 10,
+            "label": 1,
+            "learned": 1.0,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 11,
+            "label": 1,
+            "learned": 1.0,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 15,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 16,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 17,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 21,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 22,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 23,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 27,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 28,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 29,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 33,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 34,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 35,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 39,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 40,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 41,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 45,
+            "label": 1,
+            "learned": 0.9999986878589402,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 46,
+            "label": 1,
+            "learned": 0.9999986878589402,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 47,
+            "label": 1,
+            "learned": 0.9999986878589402,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          }
+        ],
+        "policy": 1,
+        "ruleSurvivors": 1,
+        "scores": {
+          "cellFrequency": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "learned": {
+            "brier": 8.585501608541531e-11,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "structure": {
+            "brier": 0.005636267285794965,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "uniformRules": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          }
+        }
+      },
+      {
+        "additionalCorrect": 0,
+        "confirmationRestored": true,
+        "confirmations": [
+          [
+            "ledger_tier",
+            "warehouse_flag"
+          ]
+        ],
+        "evidenceExecutions": 9,
+        "forecastCommitment": "6876ad795f38a7840faac523fe0cafc0b0ac1fcea414d41f75026a8605df7c2d",
+        "heldDescriptorCount": 8,
+        "interventions": 2,
+        "measured": [
+          "ledger_tier",
+          "warehouse_flag"
+        ],
+        "pairs": [
+          {
+            "cellFrequency": 0,
+            "index": 3,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 4,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 5,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 9,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 10,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 11,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 15,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 16,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 17,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 21,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 22,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 23,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 27,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 28,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 29,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 33,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 34,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 35,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 39,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 40,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 41,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 45,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 46,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 47,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          }
+        ],
+        "policy": 2,
+        "ruleSurvivors": 1,
+        "scores": {
+          "cellFrequency": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "learned": {
+            "brier": 7.567830665555844e-11,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "structure": {
+            "brier": 0.005753070871458166,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "uniformRules": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          }
+        }
+      },
+      {
+        "additionalCorrect": 0,
+        "confirmationRestored": true,
+        "confirmations": [
+          [
+            "ledger_tier",
+            "warehouse_flag"
+          ]
+        ],
+        "evidenceExecutions": 9,
+        "forecastCommitment": "7ef409d7426a2e118a4a782e46ed28eb827e107411fd93b89d0ec31481f29f42",
+        "heldDescriptorCount": 8,
+        "interventions": 2,
+        "measured": [
+          "ledger_tier",
+          "warehouse_flag"
+        ],
+        "pairs": [
+          {
+            "cellFrequency": 0,
+            "index": 3,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 4,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 5,
+            "label": 0,
+            "learned": 2.8851683373497066e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 9,
+            "label": 1,
+            "learned": 1.0,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 10,
+            "label": 1,
+            "learned": 1.0,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 11,
+            "label": 1,
+            "learned": 1.0,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 15,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 16,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 17,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 21,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 22,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 23,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 27,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 28,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 29,
+            "label": 0,
+            "learned": 1.2439272764128759e-05,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 33,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 34,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 35,
+            "label": 1,
+            "learned": 0.9999970222225232,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 39,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 40,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 41,
+            "label": 0,
+            "learned": 7.606062751914829e-06,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 45,
+            "label": 1,
+            "learned": 0.9999986878589402,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 46,
+            "label": 1,
+            "learned": 0.9999986878589402,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 47,
+            "label": 1,
+            "learned": 0.9999986878589402,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          }
+        ],
+        "policy": 3,
+        "ruleSurvivors": 1,
+        "scores": {
+          "cellFrequency": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "learned": {
+            "brier": 6.762147256054812e-11,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "structure": {
+            "brier": 0.005519463700131765,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "uniformRules": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          }
+        }
+      },
+      {
+        "additionalCorrect": 0,
+        "confirmationRestored": false,
+        "confirmations": [],
+        "evidenceExecutions": 8,
+        "forecastCommitment": "4aa925dcb913c9b5b74cd448bafe2b787757c875ae4e387b3b90efe3dcac9515",
+        "heldDescriptorCount": 8,
+        "interventions": 1,
+        "measured": [
+          "ledger_tier",
+          "warehouse_flag"
+        ],
+        "pairs": [
+          {
+            "cellFrequency": 0,
+            "index": 3,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 4,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 5,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 9,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 10,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 11,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 15,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 16,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 17,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 21,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 22,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 23,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 27,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 28,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 29,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 33,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 34,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 35,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 39,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 40,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 41,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 45,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 46,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 47,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          }
+        ],
+        "policy": 4,
+        "ruleSurvivors": 1,
+        "scores": {
+          "cellFrequency": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "learned": {
+            "brier": 0.25,
+            "covered": 0,
+            "queries": 24,
+            "wrong": 0
+          },
+          "structure": {
+            "brier": 0.005636267285794965,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "uniformRules": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          }
+        }
+      },
+      {
+        "additionalCorrect": 0,
+        "confirmationRestored": false,
+        "confirmations": [],
+        "evidenceExecutions": 8,
+        "forecastCommitment": "04302310fa5b5871f28b307a1e5a1fef15763e7befa7fec774d28082837e673b",
+        "heldDescriptorCount": 8,
+        "interventions": 1,
+        "measured": [
+          "ledger_tier",
+          "warehouse_flag"
+        ],
+        "pairs": [
+          {
+            "cellFrequency": 0,
+            "index": 3,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 4,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 5,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 9,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 10,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 11,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 15,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 16,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 17,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 21,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 22,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 23,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 0,
+            "index": 27,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 28,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 29,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 33,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 34,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 35,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 39,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 40,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 0,
+            "index": 41,
+            "label": 0,
+            "learned": null,
+            "structure": 0.07661510593297752,
+            "uniformRules": 0
+          },
+          {
+            "cellFrequency": 1,
+            "index": 45,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 46,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          },
+          {
+            "cellFrequency": 1,
+            "index": 47,
+            "label": 1,
+            "learned": null,
+            "structure": 0.929747272139683,
+            "uniformRules": 1
+          }
+        ],
+        "policy": 5,
+        "ruleSurvivors": 1,
+        "scores": {
+          "cellFrequency": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "learned": {
+            "brier": 0.25,
+            "covered": 0,
+            "queries": 24,
+            "wrong": 0
+          },
+          "structure": {
+            "brier": 0.005636267285794965,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          },
+          "uniformRules": {
+            "brier": 0,
+            "covered": 24,
+            "queries": 24,
+            "wrong": 0
+          }
+        }
+      }
+    ]
+  },
+  "releaseCommit": "1b1b2e07576ed3341b2c2b03ea174b1b6e0412fa",
+  "restartExact": true,
+  "run": 464
+}

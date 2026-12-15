@@ -1,0 +1,14 @@
+{
+  "approvedMasks": 16,
+  "cases": 4096,
+  "exactAgreement": true,
+  "optimalCalls": {
+    "0": 3398,
+    "1": 666,
+    "2": 32
+  },
+  "previousMasks": 16,
+  "releaseCommit": "d35f9f2bc76a9b393b94d031b68bd801d5e60490",
+  "run": 465,
+  "truthTables": 16
+}

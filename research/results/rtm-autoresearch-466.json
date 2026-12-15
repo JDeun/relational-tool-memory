@@ -1,0 +1,23 @@
+{
+  "confirmationGatesPassed": true,
+  "providers": {
+    "mcp": {
+      "baselineBrier": 0.25,
+      "baselineCovered": 0,
+      "candidateBrier": 0.08333333338109992,
+      "candidateCovered": 96,
+      "confirmations": 4,
+      "sameEvidenceRuleBrier": 0
+    },
+    "openapi": {
+      "baselineBrier": 0.25,
+      "baselineCovered": 0,
+      "candidateBrier": 0.08333333338109992,
+      "candidateCovered": 96,
+      "confirmations": 4,
+      "sameEvidenceRuleBrier": 0
+    }
+  },
+  "releaseCommit": "61651f6646737be05493fcb429293aee5fafda34",
+  "run": 466
+}
