@@ -3,8 +3,8 @@
 import json
 from decimal import Decimal
 
-from rtm_service.api import unique_fields
 from rtm_service.adaptive_measurement import ROUTE_CHALLENGES
+from rtm_service.api import unique_fields
 from rtm_service.memory import identifier, require, shape, text
 from rtm_service.versioned_execution import valid_attempt, valid_stage_projection
 
