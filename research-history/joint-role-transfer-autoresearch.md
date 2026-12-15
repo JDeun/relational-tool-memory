@@ -23,3 +23,17 @@ R504의 동결 관계 기억은 개별 기록보다 정확했으나 같은 근�
 봉인한 R505 기록과 생성 분포를 사용해 가능한 출처 정책, 숨은 세 역할의 배열과 대조 도구의 연결 상태를 정수 질량으로 열거한다. 관측에서 승인된 대상의 출처 연결과 실제 개입 결과를 조건으로 쓰며, 개별 환경의 배열, 대조 도구의 실제 연결, 보류 결과는 읽지 않는다. 같은 근거의 조건부 최적값과 직접·학습형 판독 사이의 기대 차이를 계산한다.
 
 실제 후속 개입을 선택하기 전에는 동일한 승인 목록의 최선 일반 실행과, 한 대상 역할이 어떤 출처 역할을 읽는지 확인하는 진단 각각의 가치를 비교한다. 이미 실행한 후속 개입 뒤에는 승인된 한 번의 일반 실행, 한 역할의 대응 읽기, 전체 배열 확인이 줄일 수 있는 오차를 각각 계산한다. 같은 두 호출을 쓰는 최적 역할 확인 정책은 실제 일반 개입을 대신할 수 있을 때의 설계 상한이다. 정수·분수의 조건부 손실 감소가 가중 분산 계산과 일치해야 한다.
+
+### R506 결과
+
+R505의 실제 두 근거에서 조건부 최적 기대 Brier는 0.23401이었다. 여섯 배열 균등 열거의 기대 초과 오차는 0.00049, 새 관계 기억은 0.01027, 결합을 제거한 같은 모델은 0.01030였다. 두 번째 실행에서 가장 좋은 일반 개입을 필요한 경우 한 역할만 읽는 진단으로 대체할 때의 최대 추가 이득은 0.00245였다. 두 번째 실행 이후 한 번 더 실행한다면 최선 일반 개입의 기대 이득은 0.01064, 한 역할의 출처를 읽으면 0.01821, 전체 배열을 알면 0.02422였다. 후자의 효과는 정확한 배열을 확인할 수 있다고 가정한 값이다. 각 환경의 분산과 조건부 손실 계산이 일치했고 두 장비에서 실수로 보고한 초과 오차 한 곳만 $6.94\times10^{-18}$ 달랐다. [정수·분수 계산](../research/results/rtm-autoresearch-506-joint-role-information.json)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_joint_role_training.py \
+  --device cuda --release-commit "$(git rev-parse HEAD)" --weights "$rtm_role_weights"
+python research/evaluations/rtm_joint_role_transfer.py --release-commit "$(git rev-parse HEAD)"
+python research/evaluations/rtm_joint_role_transfer.py --audit research/results/rtm-autoresearch-505-gb10.json
+python research/evaluations/rtm_joint_role_information.py \
+  research/results/rtm-autoresearch-505-gb10.json --release-commit "$(git rev-parse HEAD)"
+```
