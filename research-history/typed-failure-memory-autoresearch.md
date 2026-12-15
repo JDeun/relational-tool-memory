@@ -38,3 +38,9 @@ R508에 포함되지 않은 일련번호의 환경 192개에서 같은 수의 �
 
 - [Mac 전체 기록](../research/results/rtm-autoresearch-509-mac.json) · [GB10 전체 기록](../research/results/rtm-autoresearch-509-gb10.json) · [GB10 CUDA 학습과 가중치 해시](../research/models/rtm-transfer-509-training.json)
 - [R508 학습](../research/evaluations/rtm_typed_failure_training.py) · [R509 학습과 평가](../research/evaluations/rtm_grounded_failure_readout.py) · [공유 실행기와 결과 파일 감사](../research/evaluations/rtm_typed_failure_transfer.py)
+
+## R510 공급자 실패 유형의 제품 원장과 정정
+
+R508에서 유형을 보존한 동일 근거 직접 계산의 성능이 개선됐다. 이 실험은 타입을 공급자 완료 영수증에서 읽고 승인된 제품 스코프에 영속화하는 경로를 시험한다. 스코프가 선언한 코드만 기록하고, 성공은 실패 코드 없이 기록한다. 타입을 바꾸는 정정은 같은 승인 지점·정책에서 얻은 별도 실행 영수증을 사용한다. 현재 활성 관측이 일치하는 승인 지점만 실행기 전용 조회에서 타입을 반환한다. 상충하는 실패 유형, 실행하지 않은 지점 및 과거 정책은 보류한다. 동일 요청의 기존 이진 예측도 함께 비교한다.
+
+채택 기준은 실제 JSON·CSV 파싱과 JSON Schema·SQLite 검증기, OpenAPI·MCP 공급자를 통한 성공·두 실패 유형의 구분, 실제 실행 근거를 사용한 정정·철회와 재시작 후 복구다. 잘못된 요청이나 정책의 영수증, 선언 밖 코드, 같은 시도의 재사용, 실행 권한 없는 조회를 차단해야 한다. 새 정책과 다른 스코프에 기존 유형이 전파되면 실패로 본다. Mac과 GB10에서 같은 승인 사례와 이진 호환 테스트를 실행한다. 학습형 판독 채택은 R508·R509에서 정한 별도 성능 기준을 따른다.
