@@ -28,7 +28,7 @@ def evaluate(count, mode):
         AUTOMATIC_INSTRUMENT, ("request-b",)) if mode == "one-auto" else (AUTOMATIC_INSTRUMENT, AUTOMATIC_INSTRUMENT)
     projection = RelationProjection(("capability",), ("bad",), axes)
     active = tuple(product((0, 1), repeat=4))
-    points = [{"capability": 0, "bad": bad, "request-b": request_b, "auxiliary": auxiliary}
+    points = [{("capability",): 0, ("bad",): bad, ("request-b",): request_b, ("auxiliary",): auxiliary}
               for a, b, bad, request_b in active for auxiliary in (0, 1)]
     values = {"first": [a for a, b, bad, request_b in active for _ in (0, 1)],
               "second": [a if mode == "coupled" else b for a, b, bad, request_b in active for _ in (0, 1)]}
