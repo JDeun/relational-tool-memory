@@ -1,0 +1,88 @@
+{
+  "costPass": true,
+  "lowerOdds": "1/20",
+  "maximumSequentialLabels": 128,
+  "panels": {
+    "drift": {
+      "curtailed": {
+        "expectedLabeledPolicies": 57.86673473478262,
+        "expectedNativeCalls": 462.93387787826094,
+        "expectedScreenedPolicies": 115.73346946956524,
+        "labeledPoliciesSavedFraction": 0.12323129189723303,
+        "passProbability": 0.9577883870082857,
+        "terminatedAtCap": 0.026208754275862323
+      },
+      "fixed": {
+        "expectedLabeledPolicies": 66.0,
+        "expectedNativeCalls": 528.0,
+        "expectedScreenedPolicies": 132.0,
+        "labeledPoliciesSavedFraction": 0.0,
+        "passProbability": 0.9577883870082857,
+        "terminatedAtCap": 1.0
+      },
+      "sequential": {
+        "expectedLabeledPolicies": 37.832277651811765,
+        "expectedNativeCalls": 302.6582212144941,
+        "expectedScreenedPolicies": 75.66455530362353,
+        "labeledPoliciesSavedFraction": 0.426783671942246,
+        "passProbability": 0.9597014544357639,
+        "terminatedAtCap": 0.0043490333409618165
+      }
+    },
+    "familiar": {
+      "curtailed": {
+        "expectedLabeledPolicies": 51.49905781306536,
+        "expectedNativeCalls": 411.9924625045229,
+        "expectedScreenedPolicies": 102.99811562613073,
+        "labeledPoliciesSavedFraction": 0.21971124525658545,
+        "passProbability": 0.9999211226620293,
+        "terminatedAtCap": 0.00011766070692287903
+      },
+      "fixed": {
+        "expectedLabeledPolicies": 66.0,
+        "expectedNativeCalls": 528.0,
+        "expectedScreenedPolicies": 132.0,
+        "labeledPoliciesSavedFraction": 0.0,
+        "passProbability": 0.9999211226620293,
+        "terminatedAtCap": 1.0
+      },
+      "sequential": {
+        "expectedLabeledPolicies": 21.924283920281688,
+        "expectedNativeCalls": 175.3942713622535,
+        "expectedScreenedPolicies": 43.848567840563376,
+        "labeledPoliciesSavedFraction": 0.667813879995732,
+        "passProbability": 0.9988425183618572,
+        "terminatedAtCap": 1.0241246647709623e-07
+      }
+    },
+    "uninformative": {
+      "curtailed": {
+        "expectedLabeledPolicies": 47.94827680836934,
+        "expectedNativeCalls": 383.58621446695474,
+        "expectedScreenedPolicies": 95.89655361673869,
+        "labeledPoliciesSavedFraction": 0.2735109574489494,
+        "passProbability": 0.009328630177010503,
+        "terminatedAtCap": 0.0061547142175311575
+      },
+      "fixed": {
+        "expectedLabeledPolicies": 66.0,
+        "expectedNativeCalls": 528.0,
+        "expectedScreenedPolicies": 132.0,
+        "labeledPoliciesSavedFraction": 0.0,
+        "passProbability": 0.009328630177010503,
+        "terminatedAtCap": 1.0
+      },
+      "sequential": {
+        "expectedLabeledPolicies": 25.09866040192724,
+        "expectedNativeCalls": 200.78928321541792,
+        "expectedScreenedPolicies": 50.19732080385448,
+        "labeledPoliciesSavedFraction": 0.6197172666374661,
+        "passProbability": 0.007811429387357423,
+        "terminatedAtCap": 0.0018675303662869477
+      }
+    }
+  },
+  "qualityPass": true,
+  "run": 560,
+  "upperOdds": "100"
+}

@@ -132,8 +132,31 @@ R558에 고정한 66개 중 43개 일치 기준을 새 시드의 32개 스코프
 
 판정 뒤 스코프별 새 정책 32개의 실제 결과를 확인한다. 적응형 관계 기록과 대비 직접 판독에 같은 스코프 판정을 적용한다. 연구 비교는 동일한 근거를 읽는 보류 없는 예측도 봉인해 독립 검증하며 보류의 Brier 값은 0.25로 둔다. 정상 및 단서 신뢰도 저하는 각각 8개 중 7개 이상 사용을 허용하고, 처음부터 무정보인 집단은 8개 중 1개 이하를 허용해야 검증을 통과한다. 무정보 집단 평균은 Brier 0.255 이하여야 한다. 무통보 상태 변화는 별도 집단으로 기록한다. 상태 변화 후에도 위험 한도를 만족하는 경우에만 오래된 스코프 판정을 업무 결정에 재사용할 수 있다고 판정한다. 두 장치에서 승인 호출과 결과, 판정과 봉인을 재현한다.
 
+### R559 결과
+
+장치별 32개 스코프에서 독립 참조 정책 2,112개와 뒤이어 등장한 별도 정책 1,024개를 평가했다. 스코프 품질 확인에 실제 호출 16,650건을 사용했다. 정상과 신뢰도가 낮아진 집단에서는 각각 8/8개 스코프를 허용했고, 처음부터 무정보인 집단은 0/8개였다. 무정보 집단의 관계 판독 Brier는 보류 없는 비교의 0.27193에서 보류를 반영한 0.25000으로 낮아졌다.
+
+정상 및 신뢰도가 낮아진 16개 스코프에서 관계 판독은 대비 직접 판독보다 Brier 0.00551 낮았다. 스코프 단위 사후 쌍체 구간 [−0.00410, 0.01546]은 0을 포함했다. 정상 상태에서 판정을 받은 직후 무통보로 무정보 상태가 된 8개 스코프는 모두 이전 판정을 유지했다. 이 집단의 관계 판독 Brier는 0.30189로 위험 한도를 넘었다. 스코프 개설 시의 확인 기준은 통과했으며, 무통보 전환 이후에는 기존 판정을 계속 사용할 수 없었다.
+
+Mac과 GB10의 판정 봉인, 초기 근거, 계획, 결과와 분류가 일치했다. 보류 확률의 최대 장치 차이는 $7.33\times10^{-8}$였고 두 장치가 각각 자기 예측 봉인을 재생했다. 실행 소스는 `84f21e342178e156f32ef2f6f83cee4d4181a1ed`이다. [Mac 원본](../research/results/rtm-autoresearch-559-mac.json.gz) · [GB10 원본](../research/results/rtm-autoresearch-559-gb10.json.gz) · [실행기](../research/evaluations/rtm_scope_probe_control.py)
+
 ## R560 같은 오판율에서 스코프 품질 확인의 호출을 줄이기
 
 R558의 고정 표본 판정을 순차적으로 계산한다. 첫 대조는 66개 중 일치 43개에 도달하거나 불일치 24개에 도달하면 종료하므로 고정 시험과 같은 판정을 낸다. 후보는 일치 확률 757/1024인 분포와 1/2인 분포의 우도비를 갱신한다. 우도비가 100 이상이면 스코프를 승인하고, 1/20 이하면 보류한다. 최대 128개에서 여전히 조건을 충족하지 못하면 보류한다. 각 스코프 판정은 독립 신규 정책으로 한 번 시작한다. 표본 한 개는 유력 검사와 별도 실제 결과를 확인한 한 정책이다.
 
 세 일치 확률에서 표본 수와 일치 수를 상태로 정확히 전개해 승인 확률, 중단 시점, 기대 호출을 비교한다. 무정보 집단 승인 확률 1% 이하, 정상과 단서 신뢰도 저하 집단 각각 95% 이상을 공통 기준으로 둔다. 두 유효 집단에서 고정 66개 대비 기대 스크리닝 및 실제 호출 비용을 최소 20% 줄이면 다음 실제 도구 평가에 유지한다. 이 시험은 새 스코프의 품질 확인 비용에 해당한다. 승인 뒤 상태 전환을 감지하는 비용은 별도로 측정한다.
+
+### R560 결과
+
+정확한 상태 전개에서 순차 기준의 배포 승인 확률은 정상 99.88%, 단서 신뢰도 저하 95.97%, 무정보 0.781%였다. 기대 실제 호출 수는 고정 시험 528건에서 정상 175.39건, 신뢰도 저하 302.66건으로 각각 66.8%, 42.7% 줄었다. 사전에 정한 두 기준을 모두 통과했다. 이 수치는 R558의 독립 정책 분포에서 계산했다. R559는 실제 실행에서 고정 시험을 검증했으며, 순차 기준의 실측과 승인 뒤에 상태가 바뀌는 경우의 재검증은 별도다. [정확 계산 결과](../research/results/rtm-autoresearch-560-sequential-probe-control.json) · [실행기](../research/evaluations/rtm_sequential_probe_control.py)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_paired_route_acquisition.py --preflight
+python research/evaluations/rtm_paired_route_acquisition.py \
+  --audit research/results/rtm-autoresearch-557-mac.json.gz --weights research/models/r557
+python research/evaluations/rtm_probe_identifiability.py
+python research/evaluations/rtm_scope_probe_control.py \
+  --audit research/results/rtm-autoresearch-559-mac.json.gz --weights research/models/r557
+python research/evaluations/rtm_sequential_probe_control.py
+```
