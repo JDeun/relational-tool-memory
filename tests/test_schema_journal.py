@@ -585,6 +585,17 @@ class LearnedRelationProvenance(TestCase):
                         self.assertEqual(result["probability"], (mask >> point) & 1)
                         if triple:
                             self.assertEqual(memory.forecast([point], read_sources=read_sources)[1], [None])
+                if triple:
+                    shared = template.replay(memory.snapshot())
+
+                    def shared_sources(identities):
+                        return dict.fromkeys(identities, "shared-executor")
+
+                    first = {name: column[0] for name, column in measurements.items()}
+                    self.assertIsNone(shared.hypothesis_forecast(points[0], first, identities[0], shared_sources))
+                    check = shared.plan(read_sources=shared_sources)
+                    self.assertTrue(check.confirmation)
+                    self.assertEqual(check.independent_of_sources, ("shared-executor",))
 
     def test_adaptive_joint_probe_is_revision_bound_and_replays_in_one_cohort(self):
         class Reader(FakeReader):
