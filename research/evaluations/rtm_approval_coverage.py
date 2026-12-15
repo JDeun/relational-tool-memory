@@ -23,12 +23,11 @@ from rtm_matched_route_revalidation import persistent_http_tool
 
 RUN = 614
 NAMESPACE = experiment.COVERAGE_NAMESPACE
+REPLICATION_RUN = 617
+REPLICATION_NAMESPACE = experiment.FITTED_SUPPORT_NAMESPACE
+NAMESPACES = {RUN: NAMESPACE, REPLICATION_RUN: REPLICATION_NAMESPACE}
 STRATEGIES = experiment.COVERAGE_STRATEGIES
 BASELINE, DIVERSE, TARGET, FIXED = STRATEGIES
-CAPTURE = partial(experiment.capture, namespace=NAMESPACE)
-PREFIX = partial(local.prefix, case_world=partial(experiment.world, namespace=NAMESPACE),
-                 capture_case=CAPTURE, role_for=experiment.transport)
-OUTCOME = partial(local.outcome, capture_case=CAPTURE)
 
 
 def support_information(prior, outcomes):
@@ -43,7 +42,7 @@ def support_information(prior, outcomes):
     return gain
 
 
-def collect(calls, source):
+def collect(calls, source, namespace, capture):
     gates = tuple(local.catalog())
     learned = {route: column["forecastTrained"] for route, column in source.items()}
     old = {route: revision.transform_models(array) for route, array in learned.items()}
@@ -58,10 +57,10 @@ def collect(calls, source):
         decision.validate(extended_prior, likelihoods, extended_design[route])
     tape = []
     for group, panel in enumerate(experiment.PANELS):
-        scope = experiment.scope(group, NAMESPACE)
+        scope = experiment.scope(group, namespace)
         fixed_order = {}
         for route in (0, 1):
-            seed = Random(f"{NAMESPACE}/fixed/{scope}/{route}")
+            seed = Random(f"{namespace}/fixed/{scope}/{route}")
             fixed_order[route] = [(gate, tuple(sorted(seed.sample(range(4), 2))))
                                   for gate in seed.sample(gates, experiment.PROBES // 2)]
         for strategy in STRATEGIES:
@@ -94,7 +93,7 @@ def collect(calls, source):
                     known = seen = 0
                     for offset, point in enumerate(points):
                         episode = (group * 2 + route) * experiment.PROBES + slot + offset
-                        read = partial(CAPTURE, calls, episode, path=route, gate=gate, strategy=strategy)
+                        read = partial(capture, calls, episode, path=route, gate=gate, strategy=strategy)
                         approval = read("approvalContext", point, 10)
                         parser = read("preview", point, 20)
                         assert approval["gate"] == gate and parser["values"]["preview-dispatch"] == route
@@ -107,32 +106,37 @@ def collect(calls, source):
     return tape
 
 
-def physical_run(calls, source, release):
+def physical_run(calls, source, release, run=RUN):
+    namespace = NAMESPACES[run]
+    capture = partial(experiment.capture, namespace=namespace)
+    prefix = partial(local.prefix, case_world=partial(experiment.world, namespace=namespace),
+                     capture_case=capture, role_for=experiment.transport)
+    outcome = partial(local.outcome, capture_case=capture)
     models = experiment.calibration_source(source)
-    tape = collect(calls, models)
-    archive = {"run": RUN, "release": release, "namespace": NAMESPACE,
+    tape = collect(calls, models, namespace, capture)
+    archive = {"run": run, "release": release, "namespace": namespace,
                "sourceSha256": sha256(source.read_bytes()).hexdigest(), "calibrationSeal": grouped.seal(tape), "calibration": tape}
-    states = support.verified_calibration(archive, NAMESPACE, STRATEGIES)
+    states = support.verified_calibration(archive, namespace, STRATEGIES)
     fitted, novel_mass = support.fit(states, models)
     forecasts = {strategy: [] for strategy in STRATEGIES}
     rows = []
     for episode in range(experiment.CALIBRATION_CASES, experiment.END):
-        row = PREFIX(calls, episode)
+        row = prefix(calls, episode)
         scope = row["effective"]["request"]["scope_id"]
         for strategy in STRATEGIES:
             forecasts[strategy].append(support.forecast(row, row["preview"], fitted[strategy][scope]))
         rows.append(row)
     seal = grouped.seal({"evidence": rows, "forecasts": forecasts})
     for row in rows:
-        row["actual"] = OUTCOME(calls, row)
+        row["actual"] = outcome(calls, row)
         episode = row["episode"]
         if episode % 8 == (episode // 8) % 8:
             request = row["preview"]["request"]
-            row["correction"] = CAPTURE(calls, episode, "preview", request["profile"], 80, path=request["path"])
+            row["correction"] = capture(calls, episode, "preview", request["profile"], 80, path=request["path"])
     assert grouped.seal({"evidence": [{k: v for k, v in row.items() if k not in ("actual", "correction")} for row in rows],
                          "forecasts": forecasts}) == seal
     archive.update(rows=rows, forecasts=forecasts, forecastSeal=seal, novelSupportMass=novel_mass)
-    truth, corrections = support.confirm_outcomes(archive, NAMESPACE, forecasts, fitted)
+    truth, corrections = support.confirm_outcomes(archive, namespace, forecasts, fitted)
     assert corrections == 64 and len(rows) == 512
     archive["summary"] = score(archive, states, truth)
     archive["physicalCalls"] = 4 * len(tape) + 7 * len(rows) + corrections
@@ -186,7 +190,7 @@ def replay(archive, source):
         if "correction" in row:
             register(row["correction"], row["transport"])
     calls = {role: (lambda request, role=role: transcript[role].pop(tuple(sorted(request.items())))) for role in transcript}
-    result = json.loads(json.dumps(physical_run(calls, source, archive["release"]), sort_keys=True))
+    result = json.loads(json.dumps(physical_run(calls, source, archive["release"], archive["run"]), sort_keys=True))
     assert result == archive and not any(transcript.values())
     return {"rows": len(result["rows"]), "physicalCalls": result["physicalCalls"], "seal": result["forecastSeal"]}
 
@@ -197,21 +201,24 @@ def main():
     modes.add_argument("--evaluate", action="store_true")
     modes.add_argument("--audit", type=Path)
     modes.add_argument("--stdio", action="store_true")
+    parser.add_argument("--replicate", action="store_true")
     parser.add_argument("--source", type=Path)
     parser.add_argument("--release")
     args = parser.parse_args()
     torch.set_num_threads(2)
+    run = REPLICATION_RUN if args.replicate else RUN
+    namespace = NAMESPACES[run]
     if args.stdio:
-        grouped.stdio(partial(experiment.provider, "mcp", namespace=NAMESPACE), name="Coverage-controlled parser witness",
+        grouped.stdio(partial(experiment.provider, "mcp", namespace=namespace), name="Coverage-controlled parser witness",
                       structured=True, payload_model=experiment.Request)
         return
     if args.audit:
         print(json.dumps(replay(stage.load_archive(args.audit), args.source), sort_keys=True))
         return
-    with (persistent_http_tool(publication=experiment.API, provider=partial(experiment.provider, "openapi", namespace=NAMESPACE),
+    with (persistent_http_tool(publication=experiment.API, provider=partial(experiment.provider, "openapi", namespace=namespace),
                                endpoint=routes.ROUTE) as http,
-          grouped.mcp_tool(__file__, structured=True) as mcp):
-        result = physical_run({"openapi": http, "mcp": mcp}, args.source, args.release)
+          grouped.mcp_tool(__file__, arguments=("--replicate",) if args.replicate else (), structured=True) as mcp):
+        result = physical_run({"openapi": http, "mcp": mcp}, args.source, args.release, run)
     with gzip.GzipFile(fileobj=sys.stdout.buffer, mode="wb", mtime=0) as handle:
         handle.write(json.dumps(result, sort_keys=True, separators=(",", ":")).encode())
 
