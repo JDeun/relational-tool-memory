@@ -8,3 +8,31 @@ A shadow forecast must receive an outcome from the provider execution of that ex
 - R445 requires correct receipts to label an eligible attempt exactly once, including after loss of the first response and provider and service restart. Reject missing receipts, mismatched payloads, context, scope, attempts, policy versions or outcomes. Mismatches cannot label the cohort or change a recorded result. Keep pending and policy-changed rows in the cohort and out of utility scoring.
 - Keep the strict capture comparison bound to the independent roster and signed review. Its export contains pseudonyms and the verification result. Raw inputs, provider receipts and raw request digests must stay out of the export and capture database.
 - Count approved customer cases separately. An operator must register and trust the provider behind the receipt and control which credential can submit it. The receipt verifies matching content within that boundary.
+
+## R444 and R445 observations
+
+On the Mac, R444 used the existing external-reference comparison. OpenAPI and MCP each executed a different payload under the forecast's exact attempt and policy version. Both reports returned HTTP 201, and both erroneous labels entered the signed, reconciled cohort of four. [R444 result](../research/results/rtm-autoresearch-444.json)
+
+R445 ran the strict comparison on GB10 in an isolated ARM64 image. Both wrong-payload submissions returned HTTP 409. Twelve completed attempts from the two restarted providers were confirmed once each after the service restart. The signed cohort retained two pending attempts and two policy conflicts among its 16 attempts. Each provider's tests rejected discrepancies in scope, attempt, policy version, outcome and request identity. The raw receipt identifiers were absent from the capture and export. [R445 result](../research/results/rtm-autoresearch-445.json)
+
+## R446 prospective capacity gates
+
+Exercise the receipt-bound path for two 60-second windows with three concurrent workers per provider and live policy changes on OpenAPI. Keep the R376 gates for each window. Require at least 1,000 completed executions per provider and 12 OpenAPI policy conflicts, no MCP policy conflicts, end-to-end p95 at most 40 ms and p99 at most 80 ms. Require zero unsafe results and exact reconciliation of the signed cohort. Use patched SQLite with fully synchronous WAL for the RTM capture and both providers. This is a controlled execution and storage trial with no new utility claim.
+
+## Reproduction
+
+Run R444 on `63e7086cd616dec738701d487d787e4f4e0e0471`. That revision defaults to the existing comparison. Run R445 on `4e6fc466009b02a091adb30bc873610010d23c46`, which defaults to the receipt-bound comparison. Use the fixture dependencies and the offline Qwen checkpoint described in the [GB10 image trial](gb10-guarded-image-autoresearch.md).
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime" \
+  python research/evaluations/rtm_schema_shadow_receipts.py \
+  --checkpoint "$checkpoint" \
+  --weights research/models/rtm-persistent-sparse.safetensors \
+  --release-commit "$(git rev-parse HEAD)"
+```
+
+R446 uses revision `89bf904676b6d0a35d4e9a2665e8c2892eda9a47` with `--load-seconds 120 --load-window-seconds 60`. This initial load trial writes to the container's temporary filesystem. The disk-backed release rehearsal applies the same per-window acceptance conditions to a private Docker volume on the GB10, with 900 seconds total and three 300-second windows. The signed roster, source logs and all provider databases share that volume. Enforce the same isolation and read-only model mount. For the disk run, build the tested RTM sources into a derivative image of the pinned SQLite WAL image used in R388.
+
+## R446 two-minute result
+
+Both 60-second windows passed. The full pipeline completed 14,541 OpenAPI and 16,334 MCP executions and fenced 2,039 policy changes before execution. No outcomes disagreed with the provider's policy snapshot. End-to-end p95 was 26.99 ms and p99 was 29.49 ms. The signed cohort reconciled all 32,930 attempts, including recovery and negative controls. This run used a temporary filesystem inside the isolated GB10 ARM64 image. [R446 result](../research/results/rtm-autoresearch-446.json)
