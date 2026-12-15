@@ -1,0 +1,14 @@
+{
+  "gb10Seal": "82efa852faddee66461f8fb8fa44806731709d553609838be9ed4f46235a1565",
+  "macSeal": "fe0626e6ad0e26564ebc984eaf914df6fbf5d23d38800bf43c90c9685b3de5a3",
+  "matchingPhysicalLabels": 768,
+  "maxProbabilityDeltas": {
+    "augmented": 6.735324859619141e-06,
+    "empirical": 0,
+    "initial": 6.496906280517578e-06,
+    "oraclePrior": 0,
+    "student": 4.291534423828125e-06,
+    "teacher": 1.8570572137832642e-06
+  },
+  "run": 548
+}

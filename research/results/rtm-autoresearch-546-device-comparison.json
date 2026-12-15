@@ -1,0 +1,30 @@
+{
+  "classDisagreements": {
+    "empirical": 0,
+    "equivariant": 0,
+    "equivariantIndividual": 0,
+    "free": 0,
+    "frozen": 0,
+    "oraclePrior": 0,
+    "qwenEquivariant": 0,
+    "qwenEquivariantIndividual": 0,
+    "qwenFree": 0,
+    "qwenSymmetrized": 0
+  },
+  "gb10Seal": "320d0b341cd3e2040c620c13790ffedcbcc88002b93e30e97ca8daa7a49ddc29",
+  "macSeal": "50c4038bdc45f7288d6e02461cec841db91ab78bab035a2a05c740c816908376",
+  "matchingPhysicalLabels": 768,
+  "maxProbabilityDeltas": {
+    "empirical": 0,
+    "equivariant": 8.07642936706543e-06,
+    "equivariantIndividual": 1.8477439880371094e-06,
+    "free": 1.519918441772461e-06,
+    "frozen": 7.450580596923828e-06,
+    "oraclePrior": 0,
+    "qwenEquivariant": 3.6306314692979846e-05,
+    "qwenEquivariantIndividual": 3.538296081967429e-05,
+    "qwenFree": 3.263989841162385e-05,
+    "qwenSymmetrized": 2.5829092141771426e-05
+  },
+  "run": 546
+}
