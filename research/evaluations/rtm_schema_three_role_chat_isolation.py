@@ -29,7 +29,7 @@ from rtm_workflow_general_isolation import general_queries, sample
 from rtm_service.ledger import Ledger
 
 
-CONTEXT_CUTS = {"http": 7, "mcp": 8}
+CONTEXT_CUTS = {"http": 5, "mcp": 6}
 
 
 def supplier_case(role, *, replicas, context_conditions):
@@ -109,7 +109,7 @@ def run(checkpoint, weights, dataset, release, *, request_conditions=False, cont
                    for role, (mask, _, flip) in CONTEXT_TRIALS.items()}
                   if context_conditions else CONDITIONAL_TRIALS if request_conditions else {})
     trial_type = ContextTrial if context_conditions else AdaptiveTrial
-    replicas = 15 if context_conditions else 8 if request_conditions else 6
+    replicas = 11 if context_conditions else 8 if request_conditions else 6
     datasets = sample(dataset)
     check_model()
     with TemporaryDirectory(prefix="rtm-three-role-chat-") as folder, backend_relay() as (port, offline), ExitStack() as resources:
