@@ -1,0 +1,47 @@
+{
+  "actionAgreementWithExact": {
+    "exact": 64,
+    "individual": 61,
+    "qwen": 60,
+    "relational": 63
+  },
+  "correction": {
+    "changedByIncorrectEvidence": 64,
+    "maxRestorationDelta": 0.0,
+    "patterns": 64,
+    "restored": 64
+  },
+  "developmentOnly": true,
+  "exactPatterns": 64,
+  "expectedBrier": {
+    "exact": {
+      "silentChange": 0.12084725535109471,
+      "steadyRecent": 0.12012927777643737
+    },
+    "individual": {
+      "silentChange": 0.12120608998547597,
+      "steadyRecent": 0.12003293818586758
+    },
+    "qwen": {
+      "silentChange": 0.12128076984518818,
+      "steadyRecent": 0.12020023958717843
+    },
+    "relational": {
+      "silentChange": 0.12112255800640981,
+      "steadyRecent": 0.12005348036623988
+    }
+  },
+  "run": 542,
+  "training": {
+    "individual": {
+      "loss": 0.3205954432487488,
+      "parameters": 11945,
+      "steps": 800
+    },
+    "relational": {
+      "loss": 0.32037729024887085,
+      "parameters": 11945,
+      "steps": 800
+    }
+  }
+}

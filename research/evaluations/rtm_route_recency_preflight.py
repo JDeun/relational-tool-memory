@@ -96,18 +96,18 @@ def weights(truth):
     return probabilities, frequencies
 
 
-def fit(folder, arm, architecture, probability, frequency, *, device):
+def fit(folder, arm, architecture, probability, frequency, *, device, patterns=PATTERNS, descriptors=DESCRIPTORS):
     torch.manual_seed(SEED)
     model = architecture().to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=.003)
-    n = len(PATTERNS)
-    x = torch.tensor([DESCRIPTORS] * n, device=device, dtype=torch.float32)
-    y = torch.tensor([(*history, proof) for history, proof in PATTERNS], device=device, dtype=torch.float32)
+    n = len(patterns)
+    x = torch.tensor([descriptors] * n, device=device, dtype=torch.float32)
+    y = torch.tensor([(*history, proof) for history, proof in patterns], device=device, dtype=torch.float32)
     q = torch.tensor([[QUERY]] * n, device=device, dtype=torch.float32)
-    groups = torch.arange(5, device=device).expand(n, -1)
+    groups = torch.arange(len(descriptors), device=device).expand(n, -1)
     mass = torch.ones_like(y)
-    targets = torch.tensor([float(probability[key]) for key in PATTERNS], device=device)
-    importance = torch.tensor([float(frequency[key]) for key in PATTERNS], device=device)
+    targets = torch.tensor([float(probability[key]) for key in patterns], device=device)
+    importance = torch.tensor([float(frequency[key]) for key in patterns], device=device)
     for _ in range(STEPS):
         optimizer.zero_grad(set_to_none=True)
         score = model(x, y, mass, groups, q)[:, 0]
@@ -119,11 +119,11 @@ def fit(folder, arm, architecture, probability, frequency, *, device):
     return model, {"steps": STEPS, "parameters": sum(p.numel() for p in model.parameters()), "loss": float(loss.detach())}
 
 
-def read(model):
+def read(model, *, patterns=PATTERNS, descriptors=DESCRIPTORS):
     result = {}
-    for history, proof in PATTERNS:
+    for history, proof in patterns:
         records = [Observation(f"evidence-{i}", str(i), d, y, "intervention")
-                   for i, (d, y) in enumerate(zip(DESCRIPTORS, (*history, proof), strict=True))]
+                   for i, (d, y) in enumerate(zip(descriptors, (*history, proof), strict=True))]
         model.restore(records, 1)
         output, = model.predict([QUERY])
         assert output is not None

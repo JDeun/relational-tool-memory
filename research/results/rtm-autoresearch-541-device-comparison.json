@@ -1,0 +1,73 @@
+{
+  "forecastSeal": "dda8395a0301aca84dfa841b778d13e7aa8b1c5d4b4a2af5534e22568870a65b",
+  "gb10Summary": {
+    "silentChange": {
+      "brier": {
+        "chronological": 0.13873624483221808,
+        "control": 0.12039259530991428,
+        "currentOnly": 0.12011701459271379,
+        "repeat": 0.14184786092646343
+      },
+      "controlOver": {
+        "chronological": {
+          "gain": 0.018343649522303804,
+          "interval": [
+            0.012332296688417841,
+            0.02451295889850098
+          ]
+        },
+        "currentOnly": {
+          "gain": -0.0002755807172004812,
+          "interval": [
+            -0.0010403109981608116,
+            0.0005066736009334953
+          ]
+        },
+        "repeat": {
+          "gain": 0.021455265616549157,
+          "interval": [
+            0.01475671142884779,
+            0.028506021469565716
+          ]
+        }
+      },
+      "sites": 1024
+    },
+    "steadyRecent": {
+      "brier": {
+        "chronological": 0.12074928262776345,
+        "control": 0.12049187066012429,
+        "currentOnly": 0.12075826925919216,
+        "repeat": 0.11617063577971402
+      },
+      "controlOver": {
+        "chronological": {
+          "gain": 0.0002574119676391554,
+          "interval": [
+            -0.0026526632621258956,
+            0.0030369431030815935
+          ]
+        },
+        "currentOnly": {
+          "gain": 0.0002663985990678562,
+          "interval": [
+            -9.365233786573626e-05,
+            0.0006642089465798835
+          ]
+        },
+        "repeat": {
+          "gain": -0.004321234880410266,
+          "interval": [
+            -0.0083860146293352,
+            -0.0005779677175670383
+          ]
+        }
+      },
+      "sites": 1024
+    }
+  },
+  "gb10UncompressedSha256": "98044a3cbe7f1a109ee84bc4c828a84f987d3dba354a07138f99b8d09af7514d",
+  "macUncompressedSha256": "af61691a003be17c07af6e2214fdb5828b574c0da1531028f1e2b8bfddbbc6fa",
+  "release": "c1ea9a83a77f163afce56425c73f4cd192e724ee",
+  "run": 541
+}
