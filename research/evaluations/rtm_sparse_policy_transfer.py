@@ -5,7 +5,7 @@ import json
 from collections import Counter, defaultdict
 from contextlib import closing
 from dataclasses import replace
-from hashlib import sha256
+from hashlib import file_digest, sha256
 from itertools import product
 from pathlib import Path
 from random import Random
@@ -127,7 +127,12 @@ def actual(db, policies, kind, cell, malformed, marker):
     return int(native_variant(db, kind, profile, malformed, (strict,) * 4, ((0, 0),) * 4, marker))
 
 
-def train(device, training, output):
+def sha256_file(path):
+    with path.open("rb") as file:
+        return file_digest(file, "sha256").hexdigest()
+
+
+def train(device, training, output, commit):
     labels = torch.tensor([[policies[kind][cell] * malformed for kind, cell, malformed in SUPPORT]
                            for policies, _ in training], dtype=torch.float32, device=device)
     observed = torch.tensor([[request in support for request in SUPPORT] for _, support in training], device=device)
@@ -137,7 +142,23 @@ def train(device, training, output):
         save_file(arms[name].state_dict(), output / f"{name}.safetensors")
     counts = {name: sum(p.numel() for p in model.parameters()) for name, model in arms.items()}
     assert len(set(counts.values())) == 1
-    return arms, logs, counts
+    metadata = {"releaseCommit": commit, "trainingDevice": str(device), "updates": STEPS, "batchSize": BATCH,
+                "developmentWorlds": DEVELOPMENT, "trainingLoss": logs, "parameters": counts,
+                "weightSha256": {name: sha256_file(output / f"{name}.safetensors") for name in TRAINED}}
+    (output / "training.json").write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n")
+    return arms, metadata
+
+
+def restore_training(output, commit):
+    metadata = json.loads((output / "training.json").read_text())
+    assert metadata["releaseCommit"] == commit
+    arms = {}
+    for name, architecture in zip(TRAINED, (DirectionalMemory, EventMemory), strict=True):
+        path = output / f"{name}.safetensors"
+        assert sha256_file(path) == metadata["weightSha256"][name]
+        arms[name] = architecture(relational=True).eval().requires_grad_(False)
+        arms[name].load_state_dict(load_file(path), strict=True)
+    return arms, metadata
 
 
 def prepare(db, arms, rules, index, *, shifted):
@@ -236,26 +257,34 @@ def run(args):
     torch.set_num_threads(4)
     device = torch.device(args.device)
     development = [world("development", index) for index in range(DEVELOPMENT)]
-    args.out.mkdir(parents=True, exist_ok=True)
-    arms, logs, counts = train(device, development, args.out)
+    if args.use_trained:
+        arms, metadata = restore_training(args.out, args.release_commit)
+    else:
+        args.out.mkdir(parents=True, exist_ok=True)
+        arms, metadata = train(device, development, args.out, args.release_commit)
+    if args.train_only:
+        return metadata
+    if args.checkpoint is None or args.weights is None or args.previous is None:
+        raise ValueError("Evaluating requires the checkpoint and both reference weight files.")
     earlier = DirectionalMemory(relational=True).eval().requires_grad_(False)
     earlier.load_state_dict(load_file(args.previous), strict=True)
     arms["previous"] = earlier
     reader = PersistentRTM.load(args.checkpoint, args.weights, scope="sparse-transfer-467", warmup=False)
     rows, digest = evaluate(reader, arms, RuleControls(development))
-    return {"run": 467, "releaseCommit": args.release_commit, "trainingDevice": str(device), "updates": STEPS,
-            "batchSize": BATCH, "developmentWorlds": DEVELOPMENT, "trainingLoss": logs, "parameters": counts,
-            "heldWorlds": len(rows), "heldRequests": sum(len(row["labels"]) for row in rows),
+    return {"run": 467, **metadata, "heldWorlds": len(rows), "heldRequests": sum(len(row["labels"]) for row in rows),
             "actualSupportExecutions": sum(row["support"] for row in rows), "forecastCommitment": digest,
             "exactReplay": True, "rows": rows, **report_scores(rows)}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--checkpoint", required=True, type=Path)
-    parser.add_argument("--weights", required=True, type=Path)
-    parser.add_argument("--previous", required=True, type=Path)
+    parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--weights", type=Path)
+    parser.add_argument("--previous", type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--release-commit", required=True)
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cpu")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--train-only", action="store_true")
+    mode.add_argument("--use-trained", action="store_true")
     print(json.dumps(run(parser.parse_args()), indent=2, sort_keys=True))
