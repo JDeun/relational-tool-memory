@@ -681,6 +681,90 @@ class LearnedInstrumentSelection(TestCase):
     def test_signed_stage_diagnostic_binds_content_and_plan_through_replay(self):
         self.check_atomic_stage_diagnostic(signer=Ed25519PrivateKey.generate())
 
+    def test_signed_route_can_be_replaced_independently_of_a_second_instrument(self):
+        schema = ToolSchema({"type": "object"})
+        profiles = ("zone-a", "zone-b")
+        inputs = [{"profile": profile, "bad": 1} for profile in profiles]
+        diagnostic = [{"payload": {"profile": profile, "bad": 0}, "context": {}} for profile in profiles]
+        signer = Ed25519PrivateKey.generate()
+        key = signer.public_key().public_bytes_raw().hex()
+        route = {"stage": "dispatch", "projection": "after"}
+        raw = {"purpose": "check routing", "channels": {"route": "effective route", "capacity": "limit"},
+               "stage_diagnostics": {"points": diagnostic, "channels": {"route": route}, "signing_public_key": key}}
+        multi = deepcopy(raw)
+        multi["stage_diagnostics"]["channels"]["capacity"] = {"stage": "capacity", "projection": "after"}
+        with self.assertRaises(ServiceError):
+            instrument_catalog(multi, schema=schema, point_count=2)
+        adaptive = deepcopy(raw)
+        adaptive["stage_diagnostics"]["adaptive_route"] = {}
+        with self.assertRaisesRegex(ServiceError, "requires a signed atomic diagnostic"):
+            instrument_catalog(adaptive, schema=schema, point_count=2)
+        catalog = instrument_catalog(raw, schema=schema, point_count=2)
+        points = [schema.measure(payload, context={}) for payload in inputs]
+        memory = SchemaRTM(FakeReader(), schema.digest, points, scope="approved", instrumentation=catalog,
+                           bind_policy_version=True, require_versioned_measurements=True)
+        database = Path(self.enterContext(TemporaryDirectory())) / "ledger.sqlite3"
+        cases = {"approved": (schema, memory)}
+        ledger = Ledger(database)
+        journal = SchemaJournal(ledger, cases)
+        version = "route-policy-7"
+
+        def append(event_id, revision, kind, **fields):
+            return journal.append("approved", {"event_id": event_id, "expected_revision": revision, "type": kind,
+                                               "schema_sha256": schema.digest, "source": "fixture",
+                                               "policy_version": version, **fields})
+
+        def collect(ticket, pass_id):
+            plan = ticket["plan"]
+            self.assertEqual((plan["instrument"], plan["sample_format"], plan["stage"]), ("route", STAGE_MEASUREMENT, route))
+            self.assertTrue(plan["stage_signature_required"])
+            self.assertNotIn("stage_group", plan)
+
+            def read(_, point):
+                with closing(sqlite3.connect(":memory:")) as provider:
+                    provider.execute("CREATE TABLE routes (profile TEXT PRIMARY KEY, path INTEGER)")
+                    provider.executemany("INSERT INTO routes VALUES (?, ?)", ((profiles[0], 0), (profiles[1], 1)))
+                    path, = provider.execute("SELECT path FROM routes WHERE profile = ?", (profiles[point],)).fetchone()
+                packet = {"point": point, "receipt": {"status": "completed", "scope": "approved", "outcome": 0,
+                          "policy_version": version, "attempt": sha256(f"{pass_id}/{point}".encode()).hexdigest(),
+                          "request_sha256": request_identity(**diagnostic[point])},
+                          "executed_steps": ["dispatch"], "executed_transitions": [["dispatch", 0, path]]}
+                return {**packet, "signature": signer.sign(stage_signature_payload(packet, plan["plan_sha256"])).hex()}
+
+            result = collect_versioned_measurement(ticket, read=read)
+            self.assertEqual(result.pop("status"), "completed")
+            self.assertEqual(result.pop("policy_version"), version)
+            return result
+
+        append("epoch", 0, "policy_epoch")
+        append("first", 1, "observe", point=0, rejected=0)
+        append("second", 2, "observe", point=1, rejected=1)
+        capacity = journal.measurement_plan("approved")["plan"]
+        self.assertEqual(capacity["instrument"], "capacity")
+        append("capacity", 3, "measure", instrument="capacity", plan_sha256=capacity["plan_sha256"],
+               readings=[{"point": point, "policy_version": version, "value": 1} for point in range(2)])
+        packet = collect(journal.measurement_plan("approved"), "first-read")
+        unsigned = deepcopy(packet)
+        del unsigned["stage_readings"][0]["signature"]
+        with self.assertRaisesRegex(ServiceError, "requires a provider signature"):
+            append("unsigned-route", 4, "measure", **unsigned)
+        self.assertEqual(ledger.get("approved")[1]["measured"], {"capacity": [1, 1]})
+        append("confirmed-route", 4, "measure", **packet)
+        state = ledger.get("approved")[1]["measured"]
+        self.assertEqual(state, {"capacity": [1, 1], "route": [0, 1]})
+        self.assertEqual([journal.forecast("approved", point, {"route": path, "capacity": 1}, policy_version=version)[1]
+                          for path, point in enumerate(points)], [0.1, 0.9])
+        append("withdraw-route", 5, "unmeasure", instrument="route")
+        self.assertEqual(ledger.get("approved")[1]["measured"], {"capacity": [1, 1]})
+        journal = SchemaJournal(Ledger(database), cases, create=False)
+        next_ticket = journal.measurement_plan("approved")
+        new_packet = collect(next_ticket, "independent-read")
+        with self.assertRaisesRegex(ServiceError, "signature does not match"):
+            append("retired-proof", 6, "measure", **{**new_packet, "stage_readings": packet["stage_readings"]})
+        append("recovered-route", 6, "measure", **new_packet)
+        self.assertEqual(ledger.get("approved")[1]["measured"], state)
+        self.assertEqual(journal.audit(), {"approved": 7})
+
     def test_stale_route_uses_current_signed_common_value_and_approved_second_lane(self):
         schema = ToolSchema({"type": "object"})
         raw = [{"profile": profile, "bad": 1} for profile in ("site-a", "site-b")]

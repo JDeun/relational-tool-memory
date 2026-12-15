@@ -112,8 +112,8 @@ def instrument_catalog(value, decimal_keys=(), *, schema=None, point_count=None)
         require(type(atomic) is bool and (not atomic or len(stage_channels) >= 2),
                 "Atomic stage diagnostics require at least two registered stage channels.")
         if "signing_public_key" in diagnostics:
-            require(atomic and valid_attempt(diagnostics["signing_public_key"]),
-                    "A stage signing key must be a 32-byte public key for an atomic diagnostic.")
+            require(valid_attempt(diagnostics["signing_public_key"]) and (atomic or len(stage_channels) == 1),
+                    "A stage signing key requires a 32-byte public key and a single channel or atomic diagnostic.")
         require(schema is not None and isinstance(points, list) and len(points) == point_count,
                 "Expected one approved diagnostic request per measurement point.")
         identities = [diagnostic_identity(schema, point) for point in points]
@@ -124,7 +124,7 @@ def instrument_catalog(value, decimal_keys=(), *, schema=None, point_count=None)
         if "signing_public_key" in diagnostics:
             catalog["stage_diagnostics"]["signing_public_key"] = diagnostics["signing_public_key"]
         if "adaptive_route" in diagnostics:
-            require("signing_public_key" in diagnostics, "An adaptive route requires a signed atomic diagnostic.")
+            require(atomic and "signing_public_key" in diagnostics, "An adaptive route requires a signed atomic diagnostic.")
             catalog["stage_diagnostics"]["adaptive_route"] = adaptive_catalog(
                 schema, diagnostics["adaptive_route"], identities, stage_channels)
     return catalog
