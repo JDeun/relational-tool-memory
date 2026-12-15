@@ -133,8 +133,10 @@ def capture(db, arms, rules, index, *, shifted, split):
     assert all(2 <= len(values) <= 3 for values in source)
     estimates = {}
     held = []
+    targets = {}
     for kind in TARGETS:
         local = {cell: observed[kind, cell, 1] for cell in CELLS if (kind, cell, 1) in observed}
+        targets[str(kind)] = sorted(local.items())
         missing = [cell for cell in CELLS if cell not in local]
         held.extend((kind, cell) for cell in missing)
         for name, values in rules.forecasts(kind, source, local, missing, shifted=shifted).items():
@@ -157,7 +159,7 @@ def capture(db, arms, rules, index, *, shifted, split):
     assert recovered == witness.rejected
     memory.correct(replace(witness, rejected=recovered))
     assert torch.equal(memory._state_relations, saved) and memory.predict(descriptors) == estimates["pairs_raw"]
-    return {"world": index, "group": group, "observedSources": [sorted(records.items()) for records in source],
+    return {"world": index, "group": group, "observedSources": [sorted(records.items()) for records in source], "targetEvidence": targets,
             "inputs": held, "support": len(items), "probabilities": estimates, "forecastChangedOnCorrection": changed}, descriptors, policies
 
 
@@ -176,7 +178,7 @@ def collect(arms, rules, *, split, model):
     return rows, commitment
 
 
-def summarize(rows, *, raw):
+def summarize(rows, *, raw, frozen_threshold):
     cohorts = {"all": rows}
     cohorts.update({group: [row for row in rows if row["group"] == group] for group in ("stable", "shifted")})
     scores = {key: {name: mean(row["scores"][name] for row in values) for name in values[0]["scores"]}
@@ -196,33 +198,34 @@ def summarize(rows, *, raw):
     gates = {"neuralGain": neural_gain >= .01, "ruleGain": direct_gain >= .01,
              "boundedGroupRegression": regression <= .015, "correctionChangesForecast": changed > 0}
     return {"scores": scores, "neuralGain": neural_gain, "ruleGain": direct_gain, "frozenGain": previous_gain,
-            "frozenGainReached": previous_gain >= .02, "worstGroupRegression": regression,
+            "frozenGainReached": previous_gain >= frozen_threshold, "worstGroupRegression": regression,
             "correctionChangedWorlds": changed, "gates": gates, "accepted": all(gates.values())}
 
 
-def run(args):
+def run(args, *, run_id=474, architecture=ARCHITECTURES, frozen_commit=FROZEN_COMMIT, frozen_threshold=.02, split="physical"):
     torch.set_num_threads(4)
     development = [partial_world("development", index) for index in range(DEVELOPMENT)]
     if args.use_trained:
-        arms, metadata = restore_training(args.out, args.release_commit, ARCHITECTURES)
+        arms, metadata = restore_training(args.out, args.release_commit, architecture)
     else:
         args.out.mkdir(parents=True, exist_ok=True)
-        arms, metadata = train(torch.device(args.device), development, args.out, args.release_commit, ARCHITECTURES, fit_joint)
+        arms, metadata = train(torch.device(args.device), development, args.out, args.release_commit, architecture, fit_joint)
     for memory in arms.values():
         check_absent_source_labels(memory, development)
     if args.train_only:
         return metadata
-    frozen, details = restore_training(args.frozen, FROZEN_COMMIT, ARCHITECTURES)
+    frozen, details = restore_training(args.frozen, frozen_commit, ARCHITECTURES)
     arms["frozen"] = frozen["pairs"]
-    model = None if args.raw_only else PersistentRTM.load(args.checkpoint, args.weights, scope="partial-source-474", warmup=False)
-    rows, commitment = collect(arms, SparseRules(development), split="physical", model=model)
-    return {"run": 474, **metadata, "frozenWeightSha256": details["weightSha256"]["pairs"], "rawOnly": args.raw_only,
+    model = None if args.raw_only else PersistentRTM.load(args.checkpoint, args.weights, scope=f"partial-source-{run_id}", warmup=False)
+    rows, commitment = collect(arms, SparseRules(development), split=split, model=model)
+    return {"run": run_id, **metadata, "frozenWeightSha256": details["weightSha256"]["pairs"], "rawOnly": args.raw_only,
             "heldWorlds": len(rows), "heldRequests": sum(len(row["labels"]) for row in rows),
             "actualSupportExecutions": sum(row["support"] for row in rows), "forecastCommitment": commitment,
-            "absentLabelsInvariant": True, "exactReplay": True, "rows": rows, **summarize(rows, raw=args.raw_only)}
+            "absentLabelsInvariant": True, "exactReplay": True, "rows": rows,
+            **summarize(rows, raw=args.raw_only, frozen_threshold=frozen_threshold)}
 
 
-if __name__ == "__main__":
+def arguments():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--train-only", action="store_true")
@@ -237,4 +240,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.use_trained and (args.frozen is None or (not args.raw_only and (args.checkpoint is None or args.weights is None))):
         parser.error("Evaluation requires frozen R468 weights and the Qwen reader unless raw-only is selected.")
-    print(json.dumps(run(args), indent=2, sort_keys=True))
+    return args
+
+
+if __name__ == "__main__":
+    print(json.dumps(run(arguments()), indent=2, sort_keys=True))
