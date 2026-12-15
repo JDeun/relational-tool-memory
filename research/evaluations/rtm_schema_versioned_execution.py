@@ -348,7 +348,11 @@ class VersionedCaptureTrial:
         path = f"{API}/{arm.name}/shadow-outcome"
         if self.trials == 1:
             assert client.request("POST", path, {**outcome, "policy_version": "incorrect-version"})[0] == 409
-            assert client.request("POST", f"{API}/mcp/shadow-outcome", outcome)[0] == 404
+            status, response = client.request("POST", f"{API}/mcp/shadow-outcome", outcome)
+            if self.receipt_required:
+                assert status == 409 and response["error"] == "shadow_execution_receipt_conflict", response
+            else:
+                assert status == 404, response
         assert client.request("POST", path, outcome) == (201, {"replayed": False})
         if verify_replay:
             assert client.request("POST", path, outcome) == (200, {"replayed": True})
