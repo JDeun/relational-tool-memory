@@ -83,7 +83,8 @@ def signed_receipt(role, receipt):
     return {"receipt": receipt, "signature": signer(role).sign(canonical(receipt).encode()).hex()}
 
 
-def provider(database, role, *, operation, payload, version=VERSION, attempt="", cube=False, request_condition=None):
+def provider(database, role, *, operation, payload, version=VERSION, attempt="", cube=False, request_condition=None,
+             request_conditions=None):
     assert Draft202012Validator(SCHEMAS[role]).is_valid(payload)
     label, bad = ((payload["shipment"]["zone"], payload["tests"]["extra"]) if role == "http" else
                   (payload["envelope"]["queue"], payload["envelope"]["stress"]))
@@ -107,6 +108,8 @@ def provider(database, role, *, operation, payload, version=VERSION, attempt="",
         active, mask = db.execute("SELECT version, mask FROM policy").fetchone()
         if version != active:
             return signed_receipt(role, {"status": "policy_changed", "attempt": attempt, "policy_version": active})
+        if request_conditions is not None:
+            request_condition = request_conditions[active]
         if request_condition is not None:
             boundary, profile = request_condition
             sequence = payload["tests"]["serial"] if role == "http" else payload["batch"]["sequence"]
