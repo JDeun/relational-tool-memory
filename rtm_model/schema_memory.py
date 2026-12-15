@@ -709,8 +709,8 @@ class SchemaRTM(nn.Module):
     def memory_comparison(self, point, instruments, identity, read_sources):
         with self._lock:
             reference = self.hypothesis_forecast(point, instruments, identity, read_sources)
-            if reference is None:
-                return None, None
+            if reference is None or self.discover_request_condition:
+                return None, reference
             rows, selected, belief = self._hypothesis_view
             if isinstance(belief, ThreeRoleBelief) or len(rows) > MAX_OBSERVATIONS:
                 return None, reference

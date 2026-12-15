@@ -577,3 +577,52 @@ python research/evaluations/rtm_schema_conditional_forecast.py \
   --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
   --release "$(git rev-parse --short HEAD)"
 ```
+
+## R640 요청 조건 탐색 경로의 동시 부하와 정책 전환
+
+R639와 같은 두 공급자에서 요청 조건 탐색을 켜고 승인 계획을 실제 실행한다. 각 조건의 미사용 활성 요청 12건 이상에서 Qwen 판독을 봉인하고 실제 결과와 대조한다. 비교 오차는 확률 0.002 이하여야 한다. R638과 같은 SQLite 3.51.3 WAL과 NVMe 볼륨에서 스코프마다 초당 조회 24건과 서명 기록 2건을 15분 예약한다. 60초 구간마다 예약 건수의 90% 이상을 제시간에 완료하고 p95 40ms와 p99 80ms를 충족해야 한다. 예상 응답과 리비전이 일치해야 한다.
+
+부하 뒤 OpenAPI 공급자의 정책을 새 버전으로 변경한다. 요청 조건의 경계와 계측 결과가 함께 바뀌어야 하며, 제품은 새 관계를 실제 개입으로 다시 확인한다. 전환 기간의 MCP 조회를 12건 이상 유지하고, 이전 버전의 실행과 기록을 거부한다. 서명 기록이 커밋되기 전에 서비스 프로세스를 종료한 뒤 같은 영수증을 제출해 한 건으로 복구한다. 두 스코프의 예측 복원, 전체 원장 감사와 90초 이내 재시작을 확인한다. 같은 평가를 Mac에서 한 구간 실행해 준비·전환·복구를 교차 확인한다.
+
+### R640 결과
+
+| 장치 | 통과 구간 | 완료 조회 | 완료 서명 기록 | 최대 구간 p95 | 최대 구간 p99 | 강제 종료 후 복구 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GB10, 15분 | 30/30 | 43,200 | 3,600 | 32.31ms | 51.04ms | 12.15초 |
+| Mac, 1분 | 2/2 | 2,880 | 240 | 20.49ms | 24.86ms | 56.58초 |
+
+두 장치에서 조회와 리비전 불일치는 0건이었습니다. 초기 두 경계를 확인한 뒤 각 장치에서 미사용 요청 90건을 모두 맞혔습니다. OpenAPI의 버전 전환 뒤에는 `tests.serial < 3`이라는 새 경계를 확인했고, 실제 검사 12건을 추가해 미사용 요청 45건을 맞혔습니다. 전환 중 MCP 예측은 GB10에서 108회, Mac에서 326회 유지됐습니다. 저장을 막은 상태에서 서비스 프로세스를 종료하고 받은 영수증을 재실행 없이 재전송하자 각 장치에서 정확히 한 건이 기록됐습니다. GB10 원장은 OpenAPI 리비전 1,849와 MCP 리비전 1,827까지 감사했습니다. [분별 지연, 정책 전환과 복구 기록](../research/results/rtm-autoresearch-640-request-condition-sustained-load.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations" \
+LD_PRELOAD="$RTM_SQLITE_LIBRARY" python research/evaluations/rtm_three_role_sustained_load.py \
+  --request-conditions --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+  --release "$(git rev-parse --short HEAD)" --workdir "$RTM_LOAD_WORKDIR"
+```
+
+## R641 요청 조건이 다른 두 예측의 다국어 대화 검증
+
+Mac에서 R639의 OpenAPI와 MCP를 실제 도구 결과로 다시 준비하고, 독립된 평가 요청 중 동일 계측에서 경계값에 따라 결과가 달라지는 쌍을 전송마다 한 쌍 선택한다. 각 쌍의 두 요청에 대해 영어·스페인어·일본어·한국어로 현재 확률을 요청한다. 앞선 대화에는 현재 스냅샷과 다른 과거 수치를 제공한다. 전체 16개 답변의 수치·정책 버전·리비전이 같은 입력을 받은 실행기 예측과 모두 일치해야 한다. 과거 예측을 묻는 8개 답변과 사용이 종료된 버전으로 현재 예측을 묻는 8개 답변은 현재 확률을 표시하지 않아야 한다.
+
+R632와 같은 공개 Belebele 32문항에서 같은 모델의 직접 답변과 모두 일치하고 전체 24건 및 언어별 5건을 맞히며 p95 15초 이내를 충족해야 한다. 대화 중 두 원장의 리비전과 내용 및 공급자 실행 수가 보존되어야 한다. 중계기에 장애를 일으켰을 때 일반 대화와 버전 예측 대화는 503을 반환하고, 실행기의 기존 예측은 유지되어야 한다.
+
+### R641 결과
+
+OpenAPI와 MCP에서 경계 양쪽의 현재 확률을 묻는 네 언어 질문 16건에 같은 스냅샷의 실행기와 정확히 같은 확률, 버전, 리비전을 반환했습니다. 과거를 묻는 8건과 종료된 버전으로 현재를 묻는 8건의 확률은 보류했습니다. 대화 처리 중 두 원장의 내용과 리비전은 동일했고 공급자 실행은 0건이었습니다.
+
+공개 독해 32건의 답은 직접 호출한 Gemma 및 R632의 같은 문항에 준 답과 모두 일치했습니다. 영어 8건, 스페인어 6건, 일본어 7건, 한국어 8건을 맞혔으며 p95는 8.50초였습니다. 대화 중계 장애가 발생하자 일반 대화와 조건부 예측 대화는 503을 반환했습니다. 실행기 경로의 조건별 예측 90건은 일치했습니다. [문항별 비교와 장애 격리](../research/results/rtm-autoresearch-641-conditional-multilingual-chat.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations" \
+python research/evaluations/rtm_schema_three_role_chat_isolation.py --request-conditions \
+  --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+  --dataset "$BELEBELE_DIR" --release "$(git rev-parse --short HEAD)"
+```
+
+## R642 조건 탐색 판독의 저널 증가 비용 분해
+
+R640의 지연을 해석하기 위해 두 조건의 결과표와 경계가 확인된 고정 스코프를 만든다. 승인 요청과 확정 결과는 일정하게 유지하고 동일 결과의 저널 관측을 32건부터 1,800건까지 늘린다. 스냅샷 재현, 조건 후보 재구성, 출처 조회, 재구성 이후 첫 판독과 같은 리비전의 후속 판독을 따로 측정한다. 모델 순전파는 고정 판독으로 대체해 비용 측정에서 제외한다. 두 경계 쪽의 예측이 정확한지 먼저 확인하고, 모든 계측에서 원래 예상 결과가 유지되는지 검증한다. 이 진단에는 운영 부하의 채택 판정을 적용하지 않는다.
+
+### R642 결과
+
+GB10에서 활성 근거를 32건에서 1,800건으로 늘리자 출처 조회 중앙값이 0.19ms에서 4.45ms로, 후보 재구성 후 첫 판독은 0.96ms에서 5.68ms로 증가했습니다. 조건 후보 재구성 자체는 0.17ms에서 0.34ms, 스냅샷 재현은 1.10ms에서 3.54ms였습니다. 같은 리비전의 후속 판독은 근거 1,800건에서도 0.08ms였습니다. Mac에서는 근거 1,800건의 출처 조회가 6.31ms, 조건 후보 재구성이 0.51ms, 재구성 후 첫 판독이 8.28ms였습니다. 기입한 원장 행 수는 1,800건으로 고정하고 읽을 증거의 리비전을 바꿨습니다. 이 진단은 고정 모델 판독과 반복 증거를 사용했습니다. [두 장치의 세부 비용](../research/results/rtm-autoresearch-642-request-condition-replay-cost.json)

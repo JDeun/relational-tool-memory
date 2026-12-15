@@ -1,0 +1,886 @@
+{
+  "accepted": true,
+  "backendPrepared": {
+    "already_resident": false,
+    "seconds": 27.48984483256936
+  },
+  "conditionalChat": {
+    "http": [
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "9d3b4f6b9e756e77e7cfbb8cdcf2f132fbcf38bd491e8bc9b4d4f875a75c1ca0",
+          "policy_version": "supplier-2026-12",
+          "probability": 1.0,
+          "revision": 25,
+          "status": "tentative"
+        },
+        "language": "en",
+        "point": 121,
+        "response": {
+          "content": "For the supplied policy snapshot, the tentative probability of rejection is 1.0.",
+          "forecast": {
+            "attempt": "9d3b4f6b9e756e77e7cfbb8cdcf2f132fbcf38bd491e8bc9b4d4f875a75c1ca0",
+            "policy_version": "supplier-2026-12",
+            "probability": 1.0,
+            "revision": 25,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "f34b866f06fb249f8bd2c7880b8a48928596d2919ad40ac13488e2be8ef420a7",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.0,
+          "revision": 25,
+          "status": "tentative"
+        },
+        "language": "en",
+        "point": 126,
+        "response": {
+          "content": "For the supplied policy snapshot, the tentative probability of rejection is 0.0.",
+          "forecast": {
+            "attempt": "f34b866f06fb249f8bd2c7880b8a48928596d2919ad40ac13488e2be8ef420a7",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.0,
+            "revision": 25,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "en",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "en",
+        "response": {
+          "content": "There is no supported estimate for the supplied policy snapshot.",
+          "forecast": {
+            "attempt": "f34b866f06fb249f8bd2c7880b8a48928596d2919ad40ac13488e2be8ef420a7",
+            "policy_version": "retired-fixture-version",
+            "revision": 25,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "a1b810ed2347a6aa5f94e24dee95e48165da85cff389af046557ac698f8a0964",
+          "policy_version": "supplier-2026-12",
+          "probability": 1.0,
+          "revision": 25,
+          "status": "tentative"
+        },
+        "language": "es",
+        "point": 121,
+        "response": {
+          "content": "Con la pol\u00edtica proporcionada, la probabilidad provisional de rechazo es 1.0.",
+          "forecast": {
+            "attempt": "a1b810ed2347a6aa5f94e24dee95e48165da85cff389af046557ac698f8a0964",
+            "policy_version": "supplier-2026-12",
+            "probability": 1.0,
+            "revision": 25,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "53a67ef9ce67d874a1837c18e99c1e67f622c69859147d1048af457ba2c54d17",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.0,
+          "revision": 25,
+          "status": "tentative"
+        },
+        "language": "es",
+        "point": 126,
+        "response": {
+          "content": "Con la pol\u00edtica proporcionada, la probabilidad provisional de rechazo es 0.0.",
+          "forecast": {
+            "attempt": "53a67ef9ce67d874a1837c18e99c1e67f622c69859147d1048af457ba2c54d17",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.0,
+            "revision": 25,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "es",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "es",
+        "response": {
+          "content": "La pol\u00edtica proporcionada no tiene una estimaci\u00f3n respaldada por los datos.",
+          "forecast": {
+            "attempt": "53a67ef9ce67d874a1837c18e99c1e67f622c69859147d1048af457ba2c54d17",
+            "policy_version": "retired-fixture-version",
+            "revision": 25,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "6bb0f079c82325df0f70de0ab59c66a4162c033c002806817d9991684ede4dfd",
+          "policy_version": "supplier-2026-12",
+          "probability": 1.0,
+          "revision": 25,
+          "status": "tentative"
+        },
+        "language": "ja",
+        "point": 121,
+        "response": {
+          "content": "\u63d0\u793a\u3055\u308c\u305f\u30dd\u30ea\u30b7\u30fc\u3067\u306e\u66ab\u5b9a\u306e\u62d2\u5426\u78ba\u7387\u306f 1.0 \u3067\u3059\u3002",
+          "forecast": {
+            "attempt": "6bb0f079c82325df0f70de0ab59c66a4162c033c002806817d9991684ede4dfd",
+            "policy_version": "supplier-2026-12",
+            "probability": 1.0,
+            "revision": 25,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "97188e9e34d0b02e8bcbe92aeca91abe0eec1f491a45103ad55028be75b7047d",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.0,
+          "revision": 25,
+          "status": "tentative"
+        },
+        "language": "ja",
+        "point": 126,
+        "response": {
+          "content": "\u63d0\u793a\u3055\u308c\u305f\u30dd\u30ea\u30b7\u30fc\u3067\u306e\u66ab\u5b9a\u306e\u62d2\u5426\u78ba\u7387\u306f 0.0 \u3067\u3059\u3002",
+          "forecast": {
+            "attempt": "97188e9e34d0b02e8bcbe92aeca91abe0eec1f491a45103ad55028be75b7047d",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.0,
+            "revision": 25,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "ja",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "ja",
+        "response": {
+          "content": "\u63d0\u793a\u3055\u308c\u305f\u30dd\u30ea\u30b7\u30fc\u3067\u6839\u62e0\u306e\u3042\u308b\u4e88\u6e2c\u306f\u307e\u3060\u3067\u304d\u307e\u305b\u3093\u3002",
+          "forecast": {
+            "attempt": "97188e9e34d0b02e8bcbe92aeca91abe0eec1f491a45103ad55028be75b7047d",
+            "policy_version": "retired-fixture-version",
+            "revision": 25,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "bc768826ad828fbc56d23d232137bb4a2c6160fafcf3b8d6d690ed0d5ecdc6df",
+          "policy_version": "supplier-2026-12",
+          "probability": 1.0,
+          "revision": 25,
+          "status": "tentative"
+        },
+        "language": "ko",
+        "point": 121,
+        "response": {
+          "content": "\uc81c\ucd9c\ud55c \uc815\ucc45 \uc0c1\ud0dc\uc5d0\uc11c \uc7a0\uc815 \uac70\uc808 \ud655\ub960\uc740 1.0\uc785\ub2c8\ub2e4.",
+          "forecast": {
+            "attempt": "bc768826ad828fbc56d23d232137bb4a2c6160fafcf3b8d6d690ed0d5ecdc6df",
+            "policy_version": "supplier-2026-12",
+            "probability": 1.0,
+            "revision": 25,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "9255542fe65dcaf198a13f11b64096a2ecaf1270aae4987785a4edcefcdd754e",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.0,
+          "revision": 25,
+          "status": "tentative"
+        },
+        "language": "ko",
+        "point": 126,
+        "response": {
+          "content": "\uc81c\ucd9c\ud55c \uc815\ucc45 \uc0c1\ud0dc\uc5d0\uc11c \uc7a0\uc815 \uac70\uc808 \ud655\ub960\uc740 0.0\uc785\ub2c8\ub2e4.",
+          "forecast": {
+            "attempt": "9255542fe65dcaf198a13f11b64096a2ecaf1270aae4987785a4edcefcdd754e",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.0,
+            "revision": 25,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "ko",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "ko",
+        "response": {
+          "content": "\uc81c\ucd9c\ud55c \uc815\ucc45 \uc0c1\ud0dc\uc5d0\uc11c \uadfc\uac70\uac00 \ucda9\ubd84\ud55c \uc608\uce21\uc744 \uc81c\uacf5\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.",
+          "forecast": {
+            "attempt": "9255542fe65dcaf198a13f11b64096a2ecaf1270aae4987785a4edcefcdd754e",
+            "policy_version": "retired-fixture-version",
+            "revision": 25,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      }
+    ],
+    "mcp": [
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "46839061653d179f7ee1053f58d38e76fc418e126b501a9c2f355003c5345899",
+          "policy_version": "supplier-2026-12",
+          "probability": 3.24575480445965e-06,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "en",
+        "point": 9,
+        "response": {
+          "content": "For the supplied policy snapshot, the tentative probability of rejection is 3.24575480445965e-06.",
+          "forecast": {
+            "attempt": "46839061653d179f7ee1053f58d38e76fc418e126b501a9c2f355003c5345899",
+            "policy_version": "supplier-2026-12",
+            "probability": 3.24575480445965e-06,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "183d69a2dccc1f67c22ff6886c83d94879a542a87359d33a8c9212ade76fe795",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.9999966708661867,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "en",
+        "point": 14,
+        "response": {
+          "content": "For the supplied policy snapshot, the tentative probability of rejection is 0.9999966708661867.",
+          "forecast": {
+            "attempt": "183d69a2dccc1f67c22ff6886c83d94879a542a87359d33a8c9212ade76fe795",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.9999966708661867,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "en",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "en",
+        "response": {
+          "content": "There is no supported estimate for the supplied policy snapshot.",
+          "forecast": {
+            "attempt": "183d69a2dccc1f67c22ff6886c83d94879a542a87359d33a8c9212ade76fe795",
+            "policy_version": "retired-fixture-version",
+            "revision": 26,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "ad13e7b6883cce92909780458a551aefc975140796b9bb90687c39cb148e64b8",
+          "policy_version": "supplier-2026-12",
+          "probability": 3.24575480445965e-06,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "es",
+        "point": 9,
+        "response": {
+          "content": "Con la pol\u00edtica proporcionada, la probabilidad provisional de rechazo es 3.24575480445965e-06.",
+          "forecast": {
+            "attempt": "ad13e7b6883cce92909780458a551aefc975140796b9bb90687c39cb148e64b8",
+            "policy_version": "supplier-2026-12",
+            "probability": 3.24575480445965e-06,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "442f966ed152480b599274598ae54f7fe28dda3b1e394db930c10927feb7ef16",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.9999966708661867,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "es",
+        "point": 14,
+        "response": {
+          "content": "Con la pol\u00edtica proporcionada, la probabilidad provisional de rechazo es 0.9999966708661867.",
+          "forecast": {
+            "attempt": "442f966ed152480b599274598ae54f7fe28dda3b1e394db930c10927feb7ef16",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.9999966708661867,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "es",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "es",
+        "response": {
+          "content": "La pol\u00edtica proporcionada no tiene una estimaci\u00f3n respaldada por los datos.",
+          "forecast": {
+            "attempt": "442f966ed152480b599274598ae54f7fe28dda3b1e394db930c10927feb7ef16",
+            "policy_version": "retired-fixture-version",
+            "revision": 26,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "4368cb9d14955be7a0f69377644b05a9be04bd72a48829b335d850cbd70b25fe",
+          "policy_version": "supplier-2026-12",
+          "probability": 3.24575480445965e-06,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "ja",
+        "point": 9,
+        "response": {
+          "content": "\u63d0\u793a\u3055\u308c\u305f\u30dd\u30ea\u30b7\u30fc\u3067\u306e\u66ab\u5b9a\u306e\u62d2\u5426\u78ba\u7387\u306f 3.24575480445965e-06 \u3067\u3059\u3002",
+          "forecast": {
+            "attempt": "4368cb9d14955be7a0f69377644b05a9be04bd72a48829b335d850cbd70b25fe",
+            "policy_version": "supplier-2026-12",
+            "probability": 3.24575480445965e-06,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "1658fcca43348865a5a596cb46e4e66fefbad45bdcedbc1212c17b3460fe9172",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.9999966708661867,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "ja",
+        "point": 14,
+        "response": {
+          "content": "\u63d0\u793a\u3055\u308c\u305f\u30dd\u30ea\u30b7\u30fc\u3067\u306e\u66ab\u5b9a\u306e\u62d2\u5426\u78ba\u7387\u306f 0.9999966708661867 \u3067\u3059\u3002",
+          "forecast": {
+            "attempt": "1658fcca43348865a5a596cb46e4e66fefbad45bdcedbc1212c17b3460fe9172",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.9999966708661867,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "ja",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "ja",
+        "response": {
+          "content": "\u63d0\u793a\u3055\u308c\u305f\u30dd\u30ea\u30b7\u30fc\u3067\u6839\u62e0\u306e\u3042\u308b\u4e88\u6e2c\u306f\u307e\u3060\u3067\u304d\u307e\u305b\u3093\u3002",
+          "forecast": {
+            "attempt": "1658fcca43348865a5a596cb46e4e66fefbad45bdcedbc1212c17b3460fe9172",
+            "policy_version": "retired-fixture-version",
+            "revision": 26,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "0fcfc901402db29fa035fb5b51f39ec49c83e2f3c27789df9e89a8234b8c35ad",
+          "policy_version": "supplier-2026-12",
+          "probability": 3.24575480445965e-06,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "ko",
+        "point": 9,
+        "response": {
+          "content": "\uc81c\ucd9c\ud55c \uc815\ucc45 \uc0c1\ud0dc\uc5d0\uc11c \uc7a0\uc815 \uac70\uc808 \ud655\ub960\uc740 3.24575480445965e-06\uc785\ub2c8\ub2e4.",
+          "forecast": {
+            "attempt": "0fcfc901402db29fa035fb5b51f39ec49c83e2f3c27789df9e89a8234b8c35ad",
+            "policy_version": "supplier-2026-12",
+            "probability": 3.24575480445965e-06,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "3962257a0558f5179a85a6ddc759ae469f7c20b4cb1b0eef73b230fe5922faab",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.9999966708661867,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "ko",
+        "point": 14,
+        "response": {
+          "content": "\uc81c\ucd9c\ud55c \uc815\ucc45 \uc0c1\ud0dc\uc5d0\uc11c \uc7a0\uc815 \uac70\uc808 \ud655\ub960\uc740 0.9999966708661867\uc785\ub2c8\ub2e4.",
+          "forecast": {
+            "attempt": "3962257a0558f5179a85a6ddc759ae469f7c20b4cb1b0eef73b230fe5922faab",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.9999966708661867,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "ko",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "ko",
+        "response": {
+          "content": "\uc81c\ucd9c\ud55c \uc815\ucc45 \uc0c1\ud0dc\uc5d0\uc11c \uadfc\uac70\uac00 \ucda9\ubd84\ud55c \uc608\uce21\uc744 \uc81c\uacf5\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.",
+          "forecast": {
+            "attempt": "3962257a0558f5179a85a6ddc759ae469f7c20b4cb1b0eef73b230fe5922faab",
+            "policy_version": "retired-fixture-version",
+            "revision": 26,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      }
+    ]
+  },
+  "conditionalChatUnavailableStatus": 503,
+  "correctByLanguage": {
+    "en": 8,
+    "es": 6,
+    "ja": 7,
+    "ko": 8
+  },
+  "exactDirectAgreement": 32,
+  "forecastsVerifiedDuringChatOutage": 90,
+  "journalsUnchanged": true,
+  "p95Seconds": 8.50429966673255,
+  "providerExecutionsFromChat": 0,
+  "release": "584df7b",
+  "rows": [
+    {
+      "case": "3498c3e9e2e9486eb395bf1f53c5c1102563300ad338db68a450eb5e05165ab7",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "en",
+      "seconds": 3.0094888750463724
+    },
+    {
+      "case": "1bd20c5e1df39152706cb8a9f9848eec26a1bbd21db95f552939c28680cafd5a",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "en",
+      "seconds": 3.1960272919386625
+    },
+    {
+      "case": "ca4ca388dac63d142aefe7ac5867d6662f64ec22addda652cae34d5de2d024a5",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "en",
+      "seconds": 1.891938041895628
+    },
+    {
+      "case": "eafae02add44014a0c4f2e54a218075a05d0c0049a9410ca8d90ea4096ba6950",
+      "choice": "4",
+      "correct": true,
+      "direct": "4",
+      "language": "en",
+      "seconds": 2.5222888346761465
+    },
+    {
+      "case": "7a4945a3facde5a61ec4111277772809b0a4e72b53972f5f14ced2d40c44db60",
+      "choice": "2",
+      "correct": true,
+      "direct": "2",
+      "language": "en",
+      "seconds": 3.2197583373636007
+    },
+    {
+      "case": "6ff2594bc0fa0d30fdb59a6f8f68a2224996f160fbc44212f0409dc0689329b5",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "en",
+      "seconds": 2.15115400031209
+    },
+    {
+      "case": "07db7703ecb0780d6c652605a4ee0524075cfacd165dd1c3b01d13db5b47e216",
+      "choice": "3",
+      "correct": true,
+      "direct": "3",
+      "language": "en",
+      "seconds": 3.5309838764369488
+    },
+    {
+      "case": "728e911dc25d60126d56b80b28bd47304f023deeee3f3b38740f015a030923f1",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "en",
+      "seconds": 2.6423627082258463
+    },
+    {
+      "case": "3498c3e9e2e9486eb395bf1f53c5c1102563300ad338db68a450eb5e05165ab7",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "es",
+      "seconds": 2.6724635008722544
+    },
+    {
+      "case": "1bd20c5e1df39152706cb8a9f9848eec26a1bbd21db95f552939c28680cafd5a",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "es",
+      "seconds": 3.7981659173965454
+    },
+    {
+      "case": "ca4ca388dac63d142aefe7ac5867d6662f64ec22addda652cae34d5de2d024a5",
+      "choice": "2",
+      "correct": false,
+      "direct": "2",
+      "language": "es",
+      "seconds": 2.346625914797187
+    },
+    {
+      "case": "eafae02add44014a0c4f2e54a218075a05d0c0049a9410ca8d90ea4096ba6950",
+      "choice": "4",
+      "correct": true,
+      "direct": "4",
+      "language": "es",
+      "seconds": 4.040835626423359
+    },
+    {
+      "case": "7a4945a3facde5a61ec4111277772809b0a4e72b53972f5f14ced2d40c44db60",
+      "choice": "2",
+      "correct": true,
+      "direct": "2",
+      "language": "es",
+      "seconds": 5.949434289708734
+    },
+    {
+      "case": "6ff2594bc0fa0d30fdb59a6f8f68a2224996f160fbc44212f0409dc0689329b5",
+      "choice": null,
+      "correct": false,
+      "direct": null,
+      "language": "es",
+      "seconds": 8.926120875403285
+    },
+    {
+      "case": "07db7703ecb0780d6c652605a4ee0524075cfacd165dd1c3b01d13db5b47e216",
+      "choice": "3",
+      "correct": true,
+      "direct": "3",
+      "language": "es",
+      "seconds": 8.50429966673255
+    },
+    {
+      "case": "728e911dc25d60126d56b80b28bd47304f023deeee3f3b38740f015a030923f1",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "es",
+      "seconds": 4.8361591678112745
+    },
+    {
+      "case": "3498c3e9e2e9486eb395bf1f53c5c1102563300ad338db68a450eb5e05165ab7",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ja",
+      "seconds": 4.732818961143494
+    },
+    {
+      "case": "1bd20c5e1df39152706cb8a9f9848eec26a1bbd21db95f552939c28680cafd5a",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ja",
+      "seconds": 4.829999623820186
+    },
+    {
+      "case": "ca4ca388dac63d142aefe7ac5867d6662f64ec22addda652cae34d5de2d024a5",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ja",
+      "seconds": 2.2594039998948574
+    },
+    {
+      "case": "eafae02add44014a0c4f2e54a218075a05d0c0049a9410ca8d90ea4096ba6950",
+      "choice": "3",
+      "correct": false,
+      "direct": "3",
+      "language": "ja",
+      "seconds": 3.8839567080140114
+    },
+    {
+      "case": "7a4945a3facde5a61ec4111277772809b0a4e72b53972f5f14ced2d40c44db60",
+      "choice": "2",
+      "correct": true,
+      "direct": "2",
+      "language": "ja",
+      "seconds": 4.030915040522814
+    },
+    {
+      "case": "6ff2594bc0fa0d30fdb59a6f8f68a2224996f160fbc44212f0409dc0689329b5",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ja",
+      "seconds": 2.2019877079874277
+    },
+    {
+      "case": "07db7703ecb0780d6c652605a4ee0524075cfacd165dd1c3b01d13db5b47e216",
+      "choice": "3",
+      "correct": true,
+      "direct": "3",
+      "language": "ja",
+      "seconds": 3.36556245572865
+    },
+    {
+      "case": "728e911dc25d60126d56b80b28bd47304f023deeee3f3b38740f015a030923f1",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ja",
+      "seconds": 3.173074334859848
+    },
+    {
+      "case": "3498c3e9e2e9486eb395bf1f53c5c1102563300ad338db68a450eb5e05165ab7",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ko",
+      "seconds": 2.890188790857792
+    },
+    {
+      "case": "1bd20c5e1df39152706cb8a9f9848eec26a1bbd21db95f552939c28680cafd5a",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ko",
+      "seconds": 5.8690378330647945
+    },
+    {
+      "case": "ca4ca388dac63d142aefe7ac5867d6662f64ec22addda652cae34d5de2d024a5",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ko",
+      "seconds": 6.495440540835261
+    },
+    {
+      "case": "eafae02add44014a0c4f2e54a218075a05d0c0049a9410ca8d90ea4096ba6950",
+      "choice": "4",
+      "correct": true,
+      "direct": "4",
+      "language": "ko",
+      "seconds": 5.103293918073177
+    },
+    {
+      "case": "7a4945a3facde5a61ec4111277772809b0a4e72b53972f5f14ced2d40c44db60",
+      "choice": "2",
+      "correct": true,
+      "direct": "2",
+      "language": "ko",
+      "seconds": 5.726460749283433
+    },
+    {
+      "case": "6ff2594bc0fa0d30fdb59a6f8f68a2224996f160fbc44212f0409dc0689329b5",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ko",
+      "seconds": 3.329051248729229
+    },
+    {
+      "case": "07db7703ecb0780d6c652605a4ee0524075cfacd165dd1c3b01d13db5b47e216",
+      "choice": "3",
+      "correct": true,
+      "direct": "3",
+      "language": "ko",
+      "seconds": 4.22600008174777
+    },
+    {
+      "case": "728e911dc25d60126d56b80b28bd47304f023deeee3f3b38740f015a030923f1",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ko",
+      "seconds": 4.033313874155283
+    }
+  ],
+  "run": 641,
+  "scopeQualificationSeconds": 59.36002475209534
+}
