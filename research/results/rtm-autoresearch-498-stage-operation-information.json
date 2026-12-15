@@ -1,0 +1,3334 @@
+{
+  "releaseCommit": "cbad1a857d7523c073ee6d106f259309eb325e71",
+  "rows": [
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.13074490259144725,
+        "flipSameEvidence": 0.002815285082407502,
+        "mixed": 0.002815285082407502,
+        "pairs": 0.027614985353610785
+      },
+      "world": 98000
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.10456459875,
+      "excessBrier": {
+        "events": 0.16502305455984745,
+        "flipSameEvidence": 0.0002869877280278043,
+        "mixed": 0.0002869877280278043,
+        "pairs": 0.08790815422109317
+      },
+      "world": 98001
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.08285189743822824,
+        "flipSameEvidence": 0.0011554579401209814,
+        "mixed": 0.0011554579401209814,
+        "pairs": 0.01491991522210954
+      },
+      "world": 98002
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.2175423979288336,
+        "operator": 0.189254196768292,
+        "stageValues": 0.1832769204018623
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.22634285730987808,
+      "excessBrier": {
+        "events": 0.0029371421932349764,
+        "flipSameEvidence": 0.12281719471691205,
+        "mixed": 0.002983161057622497,
+        "pairs": 0.013922884731714952
+      },
+      "world": 98003
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98004
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98005
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98006
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98007
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.06660914216960642,
+        "flipSameEvidence": 0.002371114660274773,
+        "mixed": 0.002371114660274773,
+        "pairs": 0.05612819494999609
+      },
+      "world": 98008
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.10456459875,
+      "excessBrier": {
+        "events": 0.16100278913692168,
+        "flipSameEvidence": 0.0005742250347222218,
+        "mixed": 0.0005742250347222218,
+        "pairs": 0.09321652955011411
+      },
+      "world": 98009
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.1485616452549435,
+        "operator": 0.11403260669955062,
+        "stageValues": 0.11867983806435896
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.1852286291495262,
+      "excessBrier": {
+        "events": 0.04634204127835086,
+        "flipSameEvidence": 0.057440387616240894,
+        "mixed": 0.0050839008739983005,
+        "pairs": 0.04451024245115094
+      },
+      "world": 98010
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.13824351734038257,
+        "operator": 0.10536866013435389,
+        "stageValues": 0.13824351734038257
+      },
+      "appliedStages": 2,
+      "attached": 1,
+      "bayesBrier": 0.1484708854171781,
+      "excessBrier": {
+        "events": 0.015438502791541391,
+        "flipSameEvidence": 0.290891139314372,
+        "mixed": 0.01971950227371707,
+        "pairs": 0.0010870806592305474
+      },
+      "world": 98011
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98012
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98013
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98014
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98015
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.10793830221925,
+      "excessBrier": {
+        "events": 0.1707114782820938,
+        "flipSameEvidence": 0.0014605377732786935,
+        "mixed": 0.0014605377732786935,
+        "pairs": 0.06048446632190117
+      },
+      "world": 98016
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.04166783940715191,
+        "flipSameEvidence": 0.00274719965764716,
+        "mixed": 0.00274719965764716,
+        "pairs": 0.1307064098495677
+      },
+      "world": 98017
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.10092098302668143,
+        "operator": 0.07314320524890365,
+        "stageValues": 0.09068697773841373
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.1491113804388347,
+      "excessBrier": {
+        "events": 0.05173827058281118,
+        "flipSameEvidence": 0.022591061042198782,
+        "mixed": 0.002266064548908432,
+        "pairs": 0.02595275774822324
+      },
+      "world": 98018
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.2051300854305175,
+        "operator": 0.13188991979904754,
+        "stageValues": 0.2051300854305175
+      },
+      "appliedStages": 3,
+      "attached": 1,
+      "bayesBrier": 0.22791510095846781,
+      "excessBrier": {
+        "events": 0.013511861574774851,
+        "flipSameEvidence": 0.09382491381416337,
+        "mixed": 0.015338073612397602,
+        "pairs": 0.0021605878067297276
+      },
+      "world": 98019
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.09091428123444839,
+        "operator": 0.031188432670479722,
+        "stageValues": 0.09091428123444839
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.12980178123444838,
+      "excessBrier": {
+        "events": 0.044367272730127104,
+        "flipSameEvidence": 0.029776369381759874,
+        "mixed": 0.002552314770597876,
+        "pairs": 0.013924742076163676
+      },
+      "world": 98020
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.11931299165427901,
+        "flipSameEvidence": 0.001168418635848035,
+        "mixed": 0.001168418635848035,
+        "pairs": 0.046473704127972595
+      },
+      "world": 98021
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.22746944444444445,
+        "operator": 0.1858027777777778,
+        "stageValues": 0.19228402777777778
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.24043194444444443,
+      "excessBrier": {
+        "events": 0.013536791481661734,
+        "flipSameEvidence": 0.0270185932559,
+        "mixed": 0.001250134425086106,
+        "pairs": 0.015971951449617883
+      },
+      "world": 98022
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.059831634451931376,
+        "flipSameEvidence": 0.0016669772857563574,
+        "mixed": 0.0016669772857563574,
+        "pairs": 0.03848173635972881
+      },
+      "world": 98023
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98024
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98025
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98026
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98027
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98028
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98029
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98030
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98031
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.11989056866348476,
+        "flipSameEvidence": 0.002037088618818567,
+        "mixed": 0.002037088618818567,
+        "pairs": 0.12587857106424374
+      },
+      "world": 98032
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.17248972644585403,
+        "operator": 0.12069616861276472,
+        "stageValues": 0.14946081436822412
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.1886027022877281,
+      "excessBrier": {
+        "events": 0.02184928547602523,
+        "flipSameEvidence": 0.014900418289981366,
+        "mixed": 0.0012730947475007443,
+        "pairs": 0.007630082850057755
+      },
+      "world": 98033
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13049105784971032,
+      "excessBrier": {
+        "events": 0.1421949226535649,
+        "flipSameEvidence": 0.017807061758353577,
+        "mixed": 0.017807061758353577,
+        "pairs": 0.042814316987553926
+      },
+      "world": 98034
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.1342707245892379,
+        "operator": 0.09651620027777778,
+        "stageValues": 0.1342707245892379
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.15729606652777778,
+      "excessBrier": {
+        "events": 0.056756604619623785,
+        "flipSameEvidence": 0.017127849271226292,
+        "mixed": 0.0007190199869850626,
+        "pairs": 0.0005595171486968875
+      },
+      "world": 98035
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98036
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98037
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98038
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98039
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98040
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98041
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98042
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98043
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.042879872767613306,
+        "operator": 0.0039198623328947635,
+        "stageValues": 0.042879872767613306
+      },
+      "appliedStages": 2,
+      "attached": 1,
+      "bayesBrier": 0.05388153745365194,
+      "excessBrier": {
+        "events": 0.039154534661101116,
+        "flipSameEvidence": 0.00970416627517656,
+        "mixed": 0.0019306382398331496,
+        "pairs": 0.019448241180779573
+      },
+      "world": 98044
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0678463958845784,
+        "operator": 0.04006861810680063,
+        "stageValues": 0.0678463958845784
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.11969639588457841,
+      "excessBrier": {
+        "events": 0.13564214571631836,
+        "flipSameEvidence": 0.020159635603064146,
+        "mixed": 0.002115026139523127,
+        "pairs": 0.07769825197641252
+      },
+      "world": 98045
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.09091428123444839,
+        "operator": 0.031188432670479722,
+        "stageValues": 0.09091428123444839
+      },
+      "appliedStages": 2,
+      "attached": 1,
+      "bayesBrier": 0.12980178123444838,
+      "excessBrier": {
+        "events": 0.02489557130787489,
+        "flipSameEvidence": 0.031067463567697042,
+        "mixed": 0.0039397136003601375,
+        "pairs": 0.02703988854126963
+      },
+      "world": 98046
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.12386932059160041,
+        "flipSameEvidence": 0.00027321354168451177,
+        "mixed": 0.00027321354168451177,
+        "pairs": 0.10259878679777018
+      },
+      "world": 98047
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.11111319024840707,
+        "flipSameEvidence": 0.0005873302003717945,
+        "mixed": 0.0005873302003717945,
+        "pairs": 0.031121119333893787
+      },
+      "world": 98048
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.2175423979288336,
+        "operator": 0.189254196768292,
+        "stageValues": 0.1832769204018623
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.22634285730987808,
+      "excessBrier": {
+        "events": 0.0014689310113578324,
+        "flipSameEvidence": 0.141815859383537,
+        "mixed": 0.0048708555038049625,
+        "pairs": 0.001967521861882603
+      },
+      "world": 98049
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.12332513225231334,
+        "flipSameEvidence": 0.001982649773963927,
+        "mixed": 0.001982649773963927,
+        "pairs": 0.09857818550561577
+      },
+      "world": 98050
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.125,
+        "operator": 0.08333333333333333,
+        "stageValues": 0.125
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.11064107367605938,
+        "flipSameEvidence": 0.00019980805142039528,
+        "mixed": 0.00018771242952176547,
+        "pairs": 0.06443953303717016
+      },
+      "world": 98051
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98052
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98053
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98054
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98055
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98056
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98057
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98058
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98059
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.1183232909482515,
+        "flipSameEvidence": 0.0012101626706249387,
+        "mixed": 0.0012101626706249387,
+        "pairs": 0.1611630857054758
+      },
+      "world": 98060
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.10185193263164802,
+        "flipSameEvidence": 0.0009692965100131111,
+        "mixed": 0.0009692965100131111,
+        "pairs": 0.03661947794926402
+      },
+      "world": 98061
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.1342707245892379,
+        "operator": 0.09651620027777778,
+        "stageValues": 0.1342707245892379
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.15729606652777778,
+      "excessBrier": {
+        "events": 0.17825458901806832,
+        "flipSameEvidence": 0.02939206227095375,
+        "mixed": 0.002096621116282966,
+        "pairs": 0.1412196364442213
+      },
+      "world": 98062
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.11499315096390268,
+        "operator": 0.08046411240850981,
+        "stageValues": 0.09964054291214942
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.1516601348584854,
+      "excessBrier": {
+        "events": 0.04817007502289269,
+        "flipSameEvidence": 0.00724817923586472,
+        "mixed": 0.00026488926925078847,
+        "pairs": 0.02863481852662366
+      },
+      "world": 98063
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.10239255087839692,
+        "flipSameEvidence": 0.00026185814312200927,
+        "mixed": 0.00026185814312200927,
+        "pairs": 0.019013639841762794
+      },
+      "world": 98064
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.10456459875,
+      "excessBrier": {
+        "events": 0.06674938679750625,
+        "flipSameEvidence": 0.0008512963117283962,
+        "mixed": 0.0008512963117283962,
+        "pairs": 0.1683735977189983
+      },
+      "world": 98065
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.08333333333333333,
+        "operator": 0.05555555555555555,
+        "stageValues": 0.08333333333333333
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.1140156480233789,
+        "flipSameEvidence": 0.000237096740601104,
+        "mixed": 0.00015924242269111895,
+        "pairs": 0.01533635001083009
+      },
+      "world": 98066
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.10456459875,
+      "excessBrier": {
+        "events": 0.14158216353592248,
+        "flipSameEvidence": 0.004202930616184105,
+        "mixed": 0.004202930616184105,
+        "pairs": 0.05412771837886063
+      },
+      "world": 98067
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.03364098194561305,
+        "flipSameEvidence": 5.033615020473579e-05,
+        "mixed": 5.033615020473579e-05,
+        "pairs": 0.27593514704268246
+      },
+      "world": 98068
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.052752503275564036,
+        "flipSameEvidence": 0.00035497496324371546,
+        "mixed": 0.00035497496324371546,
+        "pairs": 0.06869007875556966
+      },
+      "world": 98069
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.02713027875725073,
+        "flipSameEvidence": 0.0002262430474042332,
+        "mixed": 0.0002262430474042332,
+        "pairs": 0.011341651657429706
+      },
+      "world": 98070
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13049105784971032,
+      "excessBrier": {
+        "events": 0.12758511019221616,
+        "flipSameEvidence": 0.0024681021366934116,
+        "mixed": 0.0024681021366934116,
+        "pairs": 0.06135408000678369
+      },
+      "world": 98071
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.10092098302668143,
+        "operator": 0.07314320524890365,
+        "stageValues": 0.09068697773841373
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.1491113804388347,
+      "excessBrier": {
+        "events": 0.09093042402976703,
+        "flipSameEvidence": 0.020962449093623554,
+        "mixed": 0.002028776002103191,
+        "pairs": 0.005307676239425244
+      },
+      "world": 98072
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.01881808915033235,
+        "operator": 0.00902546242222175,
+        "stageValues": 0.01881808915033235
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.05770558915033235,
+      "excessBrier": {
+        "events": 0.13680590474201698,
+        "flipSameEvidence": 0.11649516187320855,
+        "mixed": 0.0024533777054040733,
+        "pairs": 0.05402251276383023
+      },
+      "world": 98073
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.16333726923362124,
+        "operator": 0.1511388218710657,
+        "stageValues": 0.16333726923362124
+      },
+      "appliedStages": 3,
+      "attached": 1,
+      "bayesBrier": 0.1793306535706678,
+      "excessBrier": {
+        "events": 0.006057910401965975,
+        "flipSameEvidence": 0.18722429372859722,
+        "mixed": 0.0028848527609818047,
+        "pairs": 0.005047851573183044
+      },
+      "world": 98074
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.043855989738294125,
+        "flipSameEvidence": 0.0004171907065082998,
+        "mixed": 0.0004171907065082998,
+        "pairs": 0.0015327984355286805
+      },
+      "world": 98075
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98076
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98077
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98078
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98079
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98080
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98081
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98082
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98083
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98084
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98085
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98086
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98087
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.14502826528588905,
+        "operator": 0.12616946451219466,
+        "stageValues": 0.12218461360124154
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.17682023820658538,
+      "excessBrier": {
+        "events": 0.051892825459466135,
+        "flipSameEvidence": 0.07868407819891153,
+        "mixed": 0.003092540704747883,
+        "pairs": 0.04192715953976869
+      },
+      "world": 98088
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.10456459875,
+      "excessBrier": {
+        "events": 0.13366270307383166,
+        "flipSameEvidence": 0.005852327244966979,
+        "mixed": 0.005852327244966979,
+        "pairs": 0.05495296091975583
+      },
+      "world": 98089
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.1516462962962963,
+        "operator": 0.12386851851851852,
+        "stageValues": 0.12818935185185185
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.18621296296296297,
+      "excessBrier": {
+        "events": 0.06258577487761642,
+        "flipSameEvidence": 0.02179075249008711,
+        "mixed": 0.0016800023238377922,
+        "pairs": 0.18677746006733473
+      },
+      "world": 98090
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.08247454440057417,
+        "flipSameEvidence": 0.0015233697087055726,
+        "mixed": 0.0015233697087055726,
+        "pairs": 0.037940729498140285
+      },
+      "world": 98091
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.11070835578355241,
+        "flipSameEvidence": 0.002078056262770205,
+        "mixed": 0.002078056262770205,
+        "pairs": 0.004923643275817034
+      },
+      "world": 98092
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.10793830221925,
+      "excessBrier": {
+        "events": 0.15358221992888013,
+        "flipSameEvidence": 0.007833261487154113,
+        "mixed": 0.007833261487154113,
+        "pairs": 0.10538899303303165
+      },
+      "world": 98093
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.22274722222222224,
+        "operator": 0.18108055555555555,
+        "stageValues": 0.22274722222222224
+      },
+      "appliedStages": 2,
+      "attached": 1,
+      "bayesBrier": 0.23570972222222222,
+      "excessBrier": {
+        "events": 0.003897133616595366,
+        "flipSameEvidence": 0.11280264149013616,
+        "mixed": 0.007136944551426628,
+        "pairs": 0.00186192160693566
+      },
+      "world": 98094
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.07407407407407407,
+        "operator": 0.046296296296296294,
+        "stageValues": 0.07407407407407407
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.12592407407407408,
+      "excessBrier": {
+        "events": 0.0004368298567246102,
+        "flipSameEvidence": 0.01161870955548435,
+        "mixed": 0.0017291404370910804,
+        "pairs": 0.009500449629592527
+      },
+      "world": 98095
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98096
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98097
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98098
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98099
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98100
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98101
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98102
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98103
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.10679622508433038,
+        "operator": 0.07551282771679696,
+        "stageValues": 0.1033685018767409
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.13541991340939982,
+      "excessBrier": {
+        "events": 0.08381244586364063,
+        "flipSameEvidence": 0.006105403609623855,
+        "mixed": 0.002419758476467832,
+        "pairs": 0.042658156403481494
+      },
+      "world": 98104
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.22284246788241524,
+        "operator": 0.17104891004932593,
+        "stageValues": 0.17801975709653844
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.2389554437242893,
+      "excessBrier": {
+        "events": 0.0238082231458904,
+        "flipSameEvidence": 0.07158744172629554,
+        "mixed": 0.004031822985714045,
+        "pairs": 0.0007094149186885114
+      },
+      "world": 98105
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.1425891176548911,
+        "operator": 0.10973124967521909,
+        "stageValues": 0.0991595970352292
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.17767536200778394,
+      "excessBrier": {
+        "events": 0.05559296964464822,
+        "flipSameEvidence": 0.04087138901270397,
+        "mixed": 0.002436972081938625,
+        "pairs": 0.015888337171634268
+      },
+      "world": 98106
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.10456459875,
+      "excessBrier": {
+        "events": 0.1943965263822549,
+        "flipSameEvidence": 0.0005606726957886598,
+        "mixed": 0.0005606726957886598,
+        "pairs": 0.06495584370224501
+      },
+      "world": 98107
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98108
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98109
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98110
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98111
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98112
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98113
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98114
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98115
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.10099732473910342,
+        "flipSameEvidence": 0.000557810056924341,
+        "mixed": 0.000557810056924341,
+        "pairs": 0.015130432558617627
+      },
+      "world": 98116
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.05176782344920683,
+        "flipSameEvidence": 0.00024948599535475584,
+        "mixed": 0.00024948599535475584,
+        "pairs": 0.028407278464025576
+      },
+      "world": 98117
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.13237588364763375,
+        "operator": 0.08896136169549182,
+        "stageValues": 0.13176996197024998
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.15922982532799834,
+      "excessBrier": {
+        "events": 0.09646653278261988,
+        "flipSameEvidence": 0.08878894059501383,
+        "mixed": 0.008490040803925219,
+        "pairs": 0.012179448107392323
+      },
+      "world": 98118
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13049105784971032,
+      "excessBrier": {
+        "events": 0.12366943042727696,
+        "flipSameEvidence": 0.0009915624483223932,
+        "mixed": 0.0009915624483223932,
+        "pairs": 0.021327902497384626
+      },
+      "world": 98119
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.1516462962962963,
+        "operator": 0.12386851851851852,
+        "stageValues": 0.12818935185185185
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.18621296296296297,
+      "excessBrier": {
+        "events": 0.04657287823994578,
+        "flipSameEvidence": 0.022950505133015893,
+        "mixed": 0.0032580210200960787,
+        "pairs": 0.002670504154006944
+      },
+      "world": 98120
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.1342707245892379,
+        "operator": 0.09651620027777778,
+        "stageValues": 0.1342707245892379
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.15729606652777778,
+      "excessBrier": {
+        "events": 0.060103176086935564,
+        "flipSameEvidence": 0.020382311541408432,
+        "mixed": 0.0009770959022161864,
+        "pairs": 0.016122912461717553
+      },
+      "world": 98121
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.1002982182075386,
+        "operator": 0.0640896105350338,
+        "stageValues": 0.08869262910699736
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.13748771605445484,
+      "excessBrier": {
+        "events": 0.05447306439461589,
+        "flipSameEvidence": 0.01142014147237674,
+        "mixed": 0.0010545982797349174,
+        "pairs": 0.019604346813815624
+      },
+      "world": 98122
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.07790612527413789,
+        "flipSameEvidence": 0.0003940741554130877,
+        "mixed": 0.0003940741554130877,
+        "pairs": 0.003350859906478896
+      },
+      "world": 98123
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.1766361111111111,
+        "operator": 0.13496944444444445,
+        "stageValues": 0.1766361111111111
+      },
+      "appliedStages": 2,
+      "attached": 1,
+      "bayesBrier": 0.18959861111111112,
+      "excessBrier": {
+        "events": 0.0036387683141400925,
+        "flipSameEvidence": 0.01587542720310149,
+        "mixed": 0.0009373875938346731,
+        "pairs": 0.002829444004481112
+      },
+      "world": 98124
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.18188863478263065,
+        "flipSameEvidence": 0.0018987676414840935,
+        "mixed": 0.0018987676414840935,
+        "pairs": 0.18691143314633346
+      },
+      "world": 98125
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.011774993442060552,
+        "operator": 0.0077642012047281226,
+        "stageValues": 0.011774993442060552
+      },
+      "appliedStages": 2,
+      "attached": 1,
+      "bayesBrier": 0.015785785679392983,
+      "excessBrier": {
+        "events": 0.02712994456855657,
+        "flipSameEvidence": 0.24496365476044463,
+        "mixed": 0.0003731378675911654,
+        "pairs": 0.0064179203235727065
+      },
+      "world": 98126
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.12391941214169647,
+        "operator": 0.09842337709195577,
+        "stageValues": 0.12391941214169647
+      },
+      "appliedStages": 3,
+      "attached": 1,
+      "bayesBrier": 0.14001658072997658,
+      "excessBrier": {
+        "events": 0.0015300797338252561,
+        "flipSameEvidence": 0.011774306105488706,
+        "mixed": 0.0011497600134458311,
+        "pairs": 0.004571122168718981
+      },
+      "world": 98127
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98128
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98129
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98130
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98131
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.015123491459832484,
+        "operator": 0.0008735132249569963,
+        "stageValues": 0.012479604865219929
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.04490622372610907,
+      "excessBrier": {
+        "events": 0.010643366864723993,
+        "flipSameEvidence": 0.03890860955629763,
+        "mixed": 0.007020040696278351,
+        "pairs": 0.0509742169234093
+      },
+      "world": 98132
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.12080729098466454,
+        "operator": 0.10194849021097015,
+        "stageValues": 0.1060591123105861
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.15259926390536085,
+      "excessBrier": {
+        "events": 0.03533347830359405,
+        "flipSameEvidence": 0.020745240899497478,
+        "mixed": 0.0009950170533756016,
+        "pairs": 0.0174682442360163
+      },
+      "world": 98133
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.050305580022205865,
+        "flipSameEvidence": 0.0009240558233777586,
+        "mixed": 0.0009240558233777586,
+        "pairs": 0.004286350375221313
+      },
+      "world": 98134
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.16552205424991417,
+        "operator": 0.15182986798005793,
+        "stageValues": 0.16552205424991417
+      },
+      "appliedStages": 3,
+      "attached": 1,
+      "bayesBrier": 0.18325696003026715,
+      "excessBrier": {
+        "events": 0.005341196657981407,
+        "flipSameEvidence": 0.17305544872648826,
+        "mixed": 0.0032699051131898265,
+        "pairs": 0.0038110943538250445
+      },
+      "world": 98135
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98136
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98137
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98138
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98139
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.125,
+        "operator": 0.08333333333333333,
+        "stageValues": 0.125
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.02980037077758811,
+        "flipSameEvidence": 0.0009617215247437157,
+        "mixed": 0.0003041883108283755,
+        "pairs": 0.0019371287231827652
+      },
+      "world": 98140
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.14502826528588905,
+        "operator": 0.12616946451219466,
+        "stageValues": 0.12218461360124154
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.17682023820658538,
+      "excessBrier": {
+        "events": 0.037361502457855134,
+        "flipSameEvidence": 0.09323392409071404,
+        "mixed": 0.004288217206885115,
+        "pairs": 0.020496883034345523
+      },
+      "world": 98141
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.125,
+        "operator": 0.08333333333333333,
+        "stageValues": 0.125
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.07869931820886812,
+        "flipSameEvidence": 0.0008261576756542995,
+        "mixed": 0.0008065394189135747,
+        "pairs": 0.0030300296990981314
+      },
+      "world": 98142
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.1485616452549435,
+        "operator": 0.11403260669955062,
+        "stageValues": 0.11867983806435896
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.1852286291495262,
+      "excessBrier": {
+        "events": 0.11374099678271142,
+        "flipSameEvidence": 0.06633867966385096,
+        "mixed": 0.006611973789664427,
+        "pairs": 0.01435111032931011
+      },
+      "world": 98143
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98144
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98145
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98146
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98147
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98148
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98149
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98150
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98151
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.15620163911105664,
+        "operator": 0.1299229698772037,
+        "stageValues": 0.15093298471596042
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.18318573728362036,
+      "excessBrier": {
+        "events": 0.08367684023228451,
+        "flipSameEvidence": 0.027812597349304385,
+        "mixed": 0.0013343631793396073,
+        "pairs": 0.06108261571985106
+      },
+      "world": 98152
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.08077964297929761,
+        "flipSameEvidence": 0.0014019431165610767,
+        "mixed": 0.0014019431165610767,
+        "pairs": 0.010382280680733606
+      },
+      "world": 98153
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.10793830221925,
+      "excessBrier": {
+        "events": 0.06684156026751406,
+        "flipSameEvidence": 0.018274467904390728,
+        "mixed": 0.018274467904390728,
+        "pairs": 0.0410539680624138
+      },
+      "world": 98154
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.10456459875,
+      "excessBrier": {
+        "events": 0.11403423594266096,
+        "flipSameEvidence": 0.00341641241385022,
+        "mixed": 0.00341641241385022,
+        "pairs": 0.05644984976697491
+      },
+      "world": 98155
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.01881808915033235,
+        "operator": 0.00902546242222175,
+        "stageValues": 0.01881808915033235
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.05770558915033235,
+      "excessBrier": {
+        "events": 0.05044493035177103,
+        "flipSameEvidence": 0.09104495091963237,
+        "mixed": 0.0006272997041291057,
+        "pairs": 0.013477224360725744
+      },
+      "world": 98156
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.12506455073763773,
+        "flipSameEvidence": 0.001360616898083885,
+        "mixed": 0.001360616898083885,
+        "pairs": 0.16113211244444248
+      },
+      "world": 98157
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.10456459875,
+      "excessBrier": {
+        "events": 0.11228462832570615,
+        "flipSameEvidence": 0.0008167874341590148,
+        "mixed": 0.0008167874341590148,
+        "pairs": 0.05570987293271396
+      },
+      "world": 98158
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.019424502810048393,
+        "flipSameEvidence": 0.0003616816847197088,
+        "mixed": 0.0003616816847197088,
+        "pairs": 0.017569797253694484
+      },
+      "world": 98159
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98160
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98161
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98162
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98163
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98164
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98165
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98166
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98167
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98168
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98169
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98170
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98171
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98172
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98173
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98174
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98175
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98176
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98177
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98178
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 0,
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "world": 98179
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.07655435657413596,
+        "flipSameEvidence": 0.0003267625826762007,
+        "mixed": 0.0003267625826762007,
+        "pairs": 0.000970686189852885
+      },
+      "world": 98180
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.10793830221925,
+      "excessBrier": {
+        "events": 0.138102581953496,
+        "flipSameEvidence": 0.0005533971443783173,
+        "mixed": 0.0005533971443783173,
+        "pairs": 0.05160759278189608
+      },
+      "world": 98181
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.05239099210480775,
+        "flipSameEvidence": 0.0001660112200790097,
+        "mixed": 0.0001660112200790097,
+        "pairs": 0.012366713439405845
+      },
+      "world": 98182
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.054864550675340025,
+        "flipSameEvidence": 0.00048193595196494634,
+        "mixed": 0.00048193595196494634,
+        "pairs": 0.013293013248730551
+      },
+      "world": 98183
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.09192269176851058,
+        "flipSameEvidence": 0.001644529658713554,
+        "mixed": 0.001644529658713554,
+        "pairs": 0.007720616968250999
+      },
+      "world": 98184
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.046433038580859835,
+        "operator": 0.0030185166287179,
+        "stageValues": 0.046426084595531214
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.07328698026122443,
+      "excessBrier": {
+        "events": 0.11281976664382762,
+        "flipSameEvidence": 0.008325826102622742,
+        "mixed": 0.0026494655803846533,
+        "pairs": 0.048273600889303374
+      },
+      "world": 98185
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.12719809147318864,
+        "flipSameEvidence": 0.0007426472904851966,
+        "mixed": 0.0007426472904851966,
+        "pairs": 0.03169849116089286
+      },
+      "world": 98186
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.09091428123444839,
+        "operator": 0.031188432670479722,
+        "stageValues": 0.09091428123444839
+      },
+      "appliedStages": 2,
+      "attached": 1,
+      "bayesBrier": 0.12980178123444838,
+      "excessBrier": {
+        "events": 0.035539448009777076,
+        "flipSameEvidence": 0.028674719121706382,
+        "mixed": 0.002570671569077385,
+        "pairs": 0.003415403917965755
+      },
+      "world": 98187
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.1638875,
+      "excessBrier": {
+        "events": 0.13190372104749026,
+        "flipSameEvidence": 0.001120373923084754,
+        "mixed": 0.001120373923084754,
+        "pairs": 0.028275187193855238
+      },
+      "world": 98188
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13518333333333332,
+      "excessBrier": {
+        "events": 0.1309583292270432,
+        "flipSameEvidence": 0.0033311139418834,
+        "mixed": 0.0033311139418834,
+        "pairs": 0.08267235814126443
+      },
+      "world": 98189
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.10641261921493116,
+        "operator": 0.07923286694444444,
+        "stageValues": 0.10254871620337822
+      },
+      "appliedStages": 1,
+      "attached": 1,
+      "bayesBrier": 0.14001273319444443,
+      "excessBrier": {
+        "events": 0.08613277613347911,
+        "flipSameEvidence": 0.13848333820380943,
+        "mixed": 0.008185582146005392,
+        "pairs": 0.0062307766659522625
+      },
+      "world": 98190
+    },
+    {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "appliedStages": 0,
+      "attached": 1,
+      "bayesBrier": 0.13049105784971032,
+      "excessBrier": {
+        "events": 0.06152817386785667,
+        "flipSameEvidence": 0.0068926924641817,
+        "mixed": 0.0068926924641817,
+        "pairs": 0.03564799406398431
+      },
+      "world": 98191
+    }
+  ],
+  "run": 498,
+  "sourceCommitment": "2671405a20fcc0e90d5f01ec99a500f9e1e35fb06144301b826255d7e9abdc41",
+  "sourceRelease": "8bcab9d46755802f074c7ed1608bfee97eff8a08",
+  "summary": {
+    "all": {
+      "additionalInformation": {
+        "joint": 0.02997847409515881,
+        "operator": 0.021998486265177628,
+        "stageValues": 0.02765892330808796
+      },
+      "bayesBrier": 0.19730390039383172,
+      "excessBrier": {
+        "events": 0.03897507369358628,
+        "flipSameEvidence": 0.014586571746621818,
+        "mixed": 0.001371084449964514,
+        "pairs": 0.021475793584088673
+      },
+      "worlds": 192
+    },
+    "attached": {
+      "additionalInformation": {
+        "joint": 0.05995694819031762,
+        "operator": 0.043996972530355255,
+        "stageValues": 0.05531784661617592
+      },
+      "bayesBrier": 0.14460780078766344,
+      "excessBrier": {
+        "events": 0.07795014738717256,
+        "flipSameEvidence": 0.029173143493243636,
+        "mixed": 0.002742168899929028,
+        "pairs": 0.042951587168177346
+      },
+      "worlds": 96
+    },
+    "detached": {
+      "additionalInformation": {
+        "joint": 0.0,
+        "operator": 0.0,
+        "stageValues": 0.0
+      },
+      "bayesBrier": 0.25,
+      "excessBrier": {
+        "events": 0.0,
+        "flipSameEvidence": 0.0,
+        "mixed": 0.0,
+        "pairs": 0.0
+      },
+      "worlds": 96
+    },
+    "withSteps": {
+      "additionalInformation": {
+        "joint": 0.1251275440493585,
+        "operator": 0.09181976875900226,
+        "stageValues": 0.11544594076419322
+      },
+      "bayesBrier": 0.15421789084072135,
+      "excessBrier": {
+        "events": 0.052260635181492064,
+        "flipSameEvidence": 0.05845480476641114,
+        "mixed": 0.0032945099629719597,
+        "pairs": 0.02552497946307261
+      },
+      "worlds": 46
+    }
+  }
+}
