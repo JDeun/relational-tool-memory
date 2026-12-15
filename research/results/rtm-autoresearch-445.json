@@ -1,0 +1,37 @@
+{
+  "run": 445,
+  "approvedCustomerCases": 0,
+  "cohortCases": 16,
+  "comparison": "policy-version-external-reference-receipt-dispatch/1",
+  "confirmedOnceAfterProviderAndServiceRestart": 12,
+  "executionResponses": {
+    "completed": 12,
+    "pending": 2,
+    "policy_changed": 2
+  },
+  "fieldEligible": false,
+  "labeled": 12,
+  "mismatchedReceiptFieldsRejected": {
+    "http": [
+      "attempt",
+      "outcome",
+      "policy_version",
+      "request_sha256",
+      "scope"
+    ],
+    "mcp": [
+      "attempt",
+      "outcome",
+      "policy_version",
+      "request_sha256",
+      "scope"
+    ]
+  },
+  "rawReceiptIdentifiersInCapture": false,
+  "releaseCommit": "4e6fc466009b02a091adb30bc873610010d23c46",
+  "signedCohortVerified": true,
+  "wrongPayloadResponse": {
+    "http": 409,
+    "mcp": 409
+  }
+}

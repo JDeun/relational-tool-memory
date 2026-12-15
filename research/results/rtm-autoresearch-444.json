@@ -1,0 +1,17 @@
+{
+  "run": 444,
+  "approvedCustomerCases": 0,
+  "cohortCases": 4,
+  "comparison": "policy-version-external-reference-dispatch/1",
+  "confirmedOnceAfterProviderAndServiceRestart": 2,
+  "fieldEligible": false,
+  "labeled": 4,
+  "mismatchedReceiptFieldsRejected": {},
+  "rawReceiptIdentifiersInCapture": false,
+  "releaseCommit": "63e7086cd616dec738701d487d787e4f4e0e0471",
+  "signedCohortVerified": true,
+  "wrongPayloadResponse": {
+    "http": 201,
+    "mcp": 201
+  }
+}
