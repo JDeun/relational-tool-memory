@@ -1,0 +1,755 @@
+{
+  "accepted": true,
+  "acceptedMeasurementEvents": {
+    "http": 4,
+    "mcp": 2
+  },
+  "afterSwitch": {
+    "actual": {
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "19": 1,
+      "20": 1,
+      "21": 1,
+      "22": 1,
+      "23": 1,
+      "31": 1,
+      "32": 1,
+      "33": 1,
+      "34": 1,
+      "35": 1,
+      "43": 0,
+      "44": 0,
+      "45": 0,
+      "46": 0,
+      "47": 0
+    },
+    "changedOnCorrection": 20,
+    "commitment": "6fa4889572995b7f2ddd59a31bd6fe88b7aef85050e01d9ad8adca5b3a1b0629",
+    "forecasts": {
+      "7": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 3.24575480445965e-06,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "8": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 3.24575480445965e-06,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "9": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 3.24575480445965e-06,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "10": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 3.24575480445965e-06,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "11": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 3.24575480445965e-06,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "19": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 0.9999927196433523,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "20": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 0.9999927196433523,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "21": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 0.9999927196433523,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "22": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 0.9999927196433523,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "23": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 0.9999927196433523,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "31": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 0.9999927196433523,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "32": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 0.9999927196433523,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "33": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 0.9999927196433523,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "34": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 0.9999927196433523,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "35": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 0.9999927196433523,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "43": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 0.0,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "44": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 0.0,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "45": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 0.0,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "46": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 0.0,
+        "revision": 33,
+        "status": "tentative"
+      },
+      "47": {
+        "instruments": [
+          "echo",
+          "kappa"
+        ],
+        "probability": 0.0,
+        "revision": 33,
+        "status": "tentative"
+      }
+    },
+    "held": 20,
+    "learnedBrier": 2.913552752118995e-11,
+    "policyVersion": "policy-3",
+    "probes": 2,
+    "stageIdsAndProfile": {
+      "7": 0.25,
+      "8": 0.25,
+      "9": 0.25,
+      "10": 0.25,
+      "11": 0.25,
+      "19": 0.75,
+      "20": 0.75,
+      "21": 0.75,
+      "22": 0.75,
+      "23": 0.75,
+      "31": 0.75,
+      "32": 0.75,
+      "33": 0.75,
+      "34": 0.75,
+      "35": 0.75,
+      "43": 0.25,
+      "44": 0.25,
+      "45": 0.25,
+      "46": 0.25,
+      "47": 0.25
+    },
+    "stageIdsAndProfileBrier": 0.0625
+  },
+  "audit": {
+    "http": 35,
+    "mcp": 16
+  },
+  "cohorts": {
+    "http": {
+      "actual": {
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "19": 1,
+        "20": 1,
+        "21": 1,
+        "22": 1,
+        "23": 1,
+        "31": 1,
+        "32": 1,
+        "33": 1,
+        "34": 1,
+        "35": 1,
+        "43": 0,
+        "44": 0,
+        "45": 0,
+        "46": 0,
+        "47": 0
+      },
+      "changedOnCorrection": 20,
+      "commitment": "76252e858817d1a3907516cb90c814b71b798f29c1a298afe1a007acc2bb3841",
+      "forecasts": {
+        "7": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 3.24575480445965e-06,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "8": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 3.24575480445965e-06,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "9": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 3.24575480445965e-06,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "10": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 3.24575480445965e-06,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "11": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 3.24575480445965e-06,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "19": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "20": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "21": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "22": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "23": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "31": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "32": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "33": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "34": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "35": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "43": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 0.0,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "44": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 0.0,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "45": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 0.0,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "46": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 0.0,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "47": {
+          "instruments": [
+            "echo",
+            "kappa"
+          ],
+          "probability": 0.0,
+          "revision": 14,
+          "status": "tentative"
+        }
+      },
+      "held": 20,
+      "learnedBrier": 2.913552752118995e-11,
+      "policyVersion": "policy-1",
+      "probes": 2,
+      "stageIdsAndProfile": {
+        "7": 0.25,
+        "8": 0.25,
+        "9": 0.25,
+        "10": 0.25,
+        "11": 0.25,
+        "19": 0.75,
+        "20": 0.75,
+        "21": 0.75,
+        "22": 0.75,
+        "23": 0.75,
+        "31": 0.75,
+        "32": 0.75,
+        "33": 0.75,
+        "34": 0.75,
+        "35": 0.75,
+        "43": 0.25,
+        "44": 0.25,
+        "45": 0.25,
+        "46": 0.25,
+        "47": 0.25
+      },
+      "stageIdsAndProfileBrier": 0.0625
+    },
+    "mcp": {
+      "actual": {
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "19": 1,
+        "20": 1,
+        "21": 1,
+        "22": 1,
+        "23": 1,
+        "31": 1,
+        "32": 1,
+        "33": 1,
+        "34": 1,
+        "35": 1,
+        "43": 0,
+        "44": 0,
+        "45": 0,
+        "46": 0,
+        "47": 0
+      },
+      "changedOnCorrection": 20,
+      "commitment": "0bfcfb28c3f80ee198f7014bde26654757c57413974db2a61d93f413f1dc4d58",
+      "forecasts": {
+        "7": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 3.24575480445965e-06,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "8": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 3.24575480445965e-06,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "9": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 3.24575480445965e-06,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "10": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 3.24575480445965e-06,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "11": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 3.24575480445965e-06,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "19": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "20": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "21": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "22": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "23": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "31": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "32": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "33": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "34": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "35": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 0.9999927196433523,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "43": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 0.0,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "44": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 0.0,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "45": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 0.0,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "46": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 0.0,
+          "revision": 14,
+          "status": "tentative"
+        },
+        "47": {
+          "instruments": [
+            "olive",
+            "saffron"
+          ],
+          "probability": 0.0,
+          "revision": 14,
+          "status": "tentative"
+        }
+      },
+      "held": 20,
+      "learnedBrier": 2.913552752118995e-11,
+      "policyVersion": "policy-1",
+      "probes": 2,
+      "stageIdsAndProfile": {
+        "7": 0.25,
+        "8": 0.25,
+        "9": 0.25,
+        "10": 0.25,
+        "11": 0.25,
+        "19": 0.75,
+        "20": 0.75,
+        "21": 0.75,
+        "22": 0.75,
+        "23": 0.75,
+        "31": 0.75,
+        "32": 0.75,
+        "33": 0.75,
+        "34": 0.75,
+        "35": 0.75,
+        "43": 0.25,
+        "44": 0.25,
+        "45": 0.25,
+        "46": 0.25,
+        "47": 0.25
+      },
+      "stageIdsAndProfileBrier": 0.0625
+    }
+  },
+  "isolatedScopePreserved": true,
+  "race": {
+    "conflictsWithoutExecution": 1,
+    "mixedVersionsRejected": true,
+    "oldPlanRejected": true,
+    "partialReadingsDiscarded": true,
+    "policyConflict": "policy-3"
+  },
+  "rejectedPackets": {
+    "http": {
+      "brokenChain": 422,
+      "duplicateAttempt": 409,
+      "missingPoint": 409,
+      "missingStage": 409,
+      "numericOnly": 409,
+      "otherPolicy": 409,
+      "wrongRequest": 409,
+      "wrongScope": 409
+    },
+    "mcp": {
+      "brokenChain": 422,
+      "duplicateAttempt": 409,
+      "missingPoint": 409,
+      "missingStage": 409,
+      "numericOnly": 409,
+      "otherPolicy": 409,
+      "wrongRequest": 409,
+      "wrongScope": 409
+    }
+  },
+  "releaseCommit": "039b7dcc93f6dab69b86236e60b40bd6c861f836",
+  "restartEqual": true,
+  "run": 500,
+  "stageCalls": {
+    "http": 98,
+    "mcp": 48
+  }
+}
