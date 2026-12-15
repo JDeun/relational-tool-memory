@@ -360,6 +360,35 @@ def run(checkpoint, weights, commit, candidate, held):
     return report
 
 
+def held_comparison(baseline, candidate):
+    assert baseline["run"] == candidate["run"] == 466
+    assert baseline["releaseCommit"] == candidate["releaseCommit"] and baseline["heldPolicies"] == candidate["heldPolicies"]
+    assert not baseline["candidate"] and candidate["candidate"] and candidate["restartExact"]
+    reports = {}
+    for name, before in baseline["providerReports"].items():
+        after = candidate["providerReports"][name]
+        for earlier, later in zip(before, after, strict=True):
+            assert earlier["policy"] == later["policy"]
+            earlier_answers = [(p["index"], p["label"], p["structure"]) for p in earlier["pairs"]]
+            later_answers = [(p["index"], p["label"], p["structure"]) for p in later["pairs"]]
+            assert earlier_answers == later_answers
+            assert earlier["scores"]["learned"]["covered"] <= later["scores"]["learned"]["covered"]
+            assert later["scores"]["learned"]["wrong"] == 0
+            confirmations = later["confirmations"]
+            if confirmations:
+                assert len(confirmations) == 1 and later["confirmationRestored"]
+                assert later["policy"] < 4 and earlier["scores"]["learned"]["covered"] < 24
+            if later["policy"] >= 4:
+                assert later["scores"]["learned"]["covered"] == 0
+        reports[name] = {"baselineCovered": sum(row["scores"]["learned"]["covered"] for row in before),
+                         "candidateCovered": sum(row["scores"]["learned"]["covered"] for row in after),
+                         "confirmations": sum(len(row["confirmations"]) for row in after),
+                         "baselineBrier": mean(row["scores"]["learned"]["brier"] for row in before),
+                         "candidateBrier": mean(row["scores"]["learned"]["brier"] for row in after),
+                         "sameEvidenceRuleBrier": mean(row["scores"]["uniformRules"]["brier"] for row in after)}
+    return {"run": 466, "releaseCommit": candidate["releaseCommit"], "confirmationGatesPassed": True, "providers": reports}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--stdio", type=Path)
@@ -368,11 +397,15 @@ if __name__ == "__main__":
     parser.add_argument("--release-commit")
     parser.add_argument("--candidate", action="store_true")
     parser.add_argument("--held", action="store_true")
+    parser.add_argument("--compare-held", type=Path, nargs=2, metavar=("BASELINE", "CANDIDATE"))
     args = parser.parse_args()
     if args.stdio is not None:
         mcp_serve(args.stdio)
     else:
-        if None in (args.checkpoint, args.weights, args.release_commit):
+        if args.compare_held:
+            report = held_comparison(*(json.loads(path.read_text()) for path in args.compare_held))
+        elif None in (args.checkpoint, args.weights, args.release_commit):
             parser.error("A checkpoint, memory weights and code commit are required.")
-        report = run(args.checkpoint, args.weights, args.release_commit, args.candidate, args.held)
+        else:
+            report = run(args.checkpoint, args.weights, args.release_commit, args.candidate, args.held)
         print(json.dumps(report, indent=2, sort_keys=True))

@@ -15,7 +15,7 @@ RTM은 관측에서 기억할 관계를 제안합니다. 실제 검사로 경쟁
 | 어댑터의 성능 | 동일 정보를 받은 베이스 Qwen과 학습한 텍스트 DoRA에 대한 개선을 확인한 과제가 있습니다. 직접 통계 계산도 함께 남겼으며, 어댑터의 범용 우위는 미확인입니다. [동일 정보 비교](../research/results/rtm-autoresearch-173.json) |
 | 단일 노드 배포 | Mac과 Linux ARM64에서 실제 체크포인트, 인증 API, 영속 원장, 백업과 복구를 검증했습니다. 서비스 토큰은 하나의 신뢰 경계를 전제로 합니다. [지원 범위와 운영 방법](rtm-service.md) |
 | 선택형 다국어 대화 | 로컬 Gemma로 공개 독해 네 언어 89/96, 실제 SQLite 예측을 연결한 응답 8/8건을 확인했습니다. 사실 확인 API는 별도 업무 문항에서 두 턴의 정정을 12/12건 맞혔습니다. 필드와 원문 발언을 고르는 통합 전 연구 후보는 처음 보는 업무 스키마의 12/12건을 맞혔으며 미확정 4/4건을 보류했습니다. [대화 경로 검증](commercial-readiness.md#선택형-대화-경로) · [신규 업무 스키마 검증](../research/results/rtm-autoresearch-325.json) |
-| 상용 운영 판정 | 실제 고객 트래픽의 정확도·처리량·지연, 다중 노드 장애 전환, 임의의 도구 스키마 지원은 추가 평가 대상입니다. [현장 평가 절차](commercial-readiness.md#승인된-운영-자료의-수집과-채점) |
+| 이번 연구의 완료 범위 | Mac과 GB10에서 재현 가능한 공개·통제 시험으로 판정합니다. 고객 트래픽과 고객 환경에서만 확인할 수 있는 검증은 제외합니다. [완료 기준과 배포 범위](commercial-readiness.md) |
 
 ## 원래 구상과 현재 검증 범위
 
@@ -46,6 +46,7 @@ RTM은 관측에서 기억할 관계를 제안합니다. 실제 검사로 경쟁
 | 새 도구로 전이하는가 | Base64·INI·UTF-8과 HTTP API·MCP stdio·Flask에서 도구당 4개 일화, 총 24개 일화의 관계를 모두 확인했습니다. 보류 입력은 도구당 512건이며, 같은 비율을 텍스트로 준 Qwen보다 Brier가 낮았습니다. HTTP·MCP·Flask는 같은 이항 AND 규칙을 서로 다른 실행 경계에서 검증했습니다. | [라이브러리 평가 195](../research/results/rtm-autoresearch-195.json) · [통합 평가 196](../research/results/rtm-autoresearch-196.json) |
 | 실제 운영 기록에서도 이득이 있는가 | 작업 중 고정 계산 단계를 계측한 뒤, 보류 CI 작업 26건에서 평균절대오차가 단순 대조 99.96초에서 RTM 50.61~50.62초로 줄었습니다. 동일 관계를 직접 계산한 오차는 50.62초였습니다. | [실험 194](../research/results/rtm-autoresearch-194.json) |
 | 최초 관측에 없던 문자열 제약을 찾는가 | 네 실제 도구에서 한계 계측을 먼저 골라 개입했고, 미사용 원문 160건을 맞혔습니다. 동일 근거를 받은 단순 대조도 160건을 맞혔고 Brier는 단순 대조 0, RTM 0.00534였습니다. | [조건 분리 412](../research/results/rtm-autoresearch-412.json) · [동일 관측 대조 414](../research/results/rtm-autoresearch-414.json) |
+| 두 계측 역할을 추가 확인하면 미사용 요청을 더 읽을 수 있는가 | 새 OpenAPI·MCP 스키마에서 학습형 정답을 96건에서 192건으로 늘렸습니다. 별도 정책의 보류 시험에서도 288건 중 두 조건 정책의 192건을 모두 맞혔고 단일 조건 정책 96건은 보류했습니다. 같은 근거의 직접 규칙 비교는 두 시험에서 전체 요청을 맞혔습니다. | [동일 근거 기준선과 확인 개입](../research-history/paired-novel-schema-relations-autoresearch.md) |
 | 실행 중 정정과 복구가 가능한가 | 실제 HTTP·MCP·Flask의 근거를 서비스에서 정정해 예측을 정확히 복원했습니다. 로컬 혼합 부하에서 생존 검사 16건이 통과했고, 같은 정정 8건 중 1건만 새 리비전으로 기록됐습니다. Linux 실행에서는 강제 종료와 백업 복원 뒤에도 기억과 예측이 일치했습니다. | [제품 API 197](../research/results/rtm-autoresearch-197.json) · [혼합 부하 198](../research/results/rtm-autoresearch-198.json) · [Linux 복구](../research/results/rtm-service-release-linux-arm64-v1.json) |
 | 일반 질의가 영향을 받는가 | 영어 ARC-Challenge 64개 문항의 전체 어휘 로짓과, 한국어·영어 단문 16개의 생성 토큰이 RTM 사용 전후 일치했습니다. 관련 없는 관계 기억을 강제로 삽입하는 방식은 ARC에서 개선 기준에 미달했습니다. | [ARC 실험 195](../research/results/rtm-autoresearch-195.json) · [한국어·영어 생성 198](../research/results/rtm-autoresearch-198.json) |
 
