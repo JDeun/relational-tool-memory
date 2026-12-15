@@ -138,13 +138,14 @@ def summarize(rows, *, arms=ARMS, tools=()):
                   for arm in arms}
         deltas = {arm: [control - candidate for control, candidate in zip(losses[arm], losses[arms[0]], strict=True)]
                   for arm in arms[1:]}
-        result[f"{key}/{exposure}"] = {"cases": len(selected), "brier": {arm: mean(losses[arm]) for arm in ARMS},
+        result[f"{key}/{exposure}"] = {"cases": len(selected), "brier": {arm: mean(losses[arm]) for arm in arms},
                                          "gain": {arm: [mean(delta), grouped.confidence_interval(delta)]
                                                   for arm, delta in deltas.items()}}
     return result
 
 
-def forecast_and_score(models, cases, capture_for, *, correction_due=lambda episode: episode % 8 == 0):
+def forecast_and_score(models, cases, capture_for, *, correction_due=lambda episode: episode % 8 == 0,
+                       correction_tolerance=0.):
     candidate = next(iter(models))
     rows = []
     for episode, panel, cohort, tool, query, choices in cases:
@@ -167,7 +168,8 @@ def forecast_and_score(models, cases, capture_for, *, correction_due=lambda epis
             except ValueError:
                 row["contradictionRejected"] = True
             else:
-                row["predictionChanged"] = memory.probability(models[candidate], mistaken, query) != estimates[candidate]
+                erroneous = memory.probability(models[candidate], mistaken, query)
+                row["predictionChanged"] = abs(erroneous - estimates[candidate]) > correction_tolerance
             correction = capture(point, "inspection", 80)
             repaired = stage.state_from(initial, correction)
             assert repaired == state

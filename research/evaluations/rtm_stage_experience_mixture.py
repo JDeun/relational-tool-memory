@@ -73,7 +73,7 @@ def verify_mixture(combined, learned, counts):
                     unobserved += 1
                     assert np.allclose(expected, memory.read(learned, (approval, known, value)), rtol=0, atol=1e-14)
     assert maximum < 1e-14 and unobserved
-    return {"unmatchedObservationPatterns": unobserved, "maximumPosteriorError": round(maximum, 14)}
+    return {"unmatchedObservationPatterns": unobserved, "maximumPosteriorError": maximum}
 
 
 def evaluate(args, calls, release):
@@ -97,8 +97,10 @@ def evaluate(args, calls, release):
         role = stage.route(episode)
         return partial(signed.take, calls[role], role, episode, namespace=NAMESPACE)
 
-    rows, seal = calibration.forecast_and_score(models, cases(), receive,
-                                                correction_due=lambda episode: episode % 8 == (episode // 8) % 8)
+    rows, seal = calibration.forecast_and_score(
+        models, cases(), receive, correction_due=lambda episode: episode % 8 == (episode // 8) % 8,
+        correction_tolerance=1e-12,
+    )
     return {"run": RUN, "release": release, "calibratorSha256": sha256(args.calibrator.read_bytes()).hexdigest(),
             "evidenceSeal": archive["evidenceSeal"], "forecastSeal": seal, "mathematicalAudit": audit,
             "summary": calibration.summarize(rows, arms=tuple(models), tools=TOOLS[3:]), "rows": rows}
