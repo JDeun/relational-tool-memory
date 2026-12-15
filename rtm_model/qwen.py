@@ -103,11 +103,6 @@ class PersistentRTM(nn.Module):
             forecasts = self.memory.predict(study.descriptors)
             return study.plan(self.memory.revision, surviving, forecasts, epoch=self._probe_epoch)
 
-    def plan_workload_probe(self, study, *, prior, demand, approved):
-        with self._lock:
-            surviving = study.survivors(self.memory.observations)
-            return study.plan_workload(self.memory.revision, surviving, prior, demand, approved, epoch=self._probe_epoch)
-
     def record_probe(self, plan, receipt):
         with self._lock:
             validate_receipt(plan, self.memory.revision, receipt, epoch=self._probe_epoch)

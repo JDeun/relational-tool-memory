@@ -15,6 +15,7 @@ import torch
 from rtm_discovered_learned_memory import PROFILES, measures, policy_source
 from rtm_function_worlds import descriptor
 from rtm_joint_policy_transfer import JointEvents, JointPairs
+from rtm_policy_workload import expected_brier_gain
 from rtm_sparse_policy_transfer import (
     DEVELOPMENT,
     HELD_PER_GROUP,
@@ -28,7 +29,7 @@ from rtm_sparse_policy_transfer import (
 )
 
 from rtm_model.memory import Observation
-from rtm_model.probes import ProbePlan, ProbeStudy, expected_brier_gain, validate_receipt
+from rtm_model.probes import ProbePlan, ProbeStudy, validate_receipt
 
 CELLS = (1, 2, 3)
 ARMS = ("split", "direct", "events", "pairs")

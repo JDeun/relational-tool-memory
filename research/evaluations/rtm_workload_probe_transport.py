@@ -16,6 +16,7 @@ from rtm_active_policy_transfer import CELLS, WORKLOADS, permitted
 from rtm_directional_transport_holdout import Payload, http_tool, mcp_tool, stdio
 from rtm_discovered_learned_memory import PROFILES, measures, policy_source
 from rtm_function_worlds import descriptor, native_result
+from rtm_policy_workload import workload_plan
 from rtm_sparse_policy_transfer import (
     DEVELOPMENT,
     HELD_PER_GROUP,
@@ -80,7 +81,8 @@ def plans(model, kind, anchor, sources, rules, approved, demand):
                                  epoch=model._probe_epoch)
     full = ProbeStudy(tuple(descriptor(kind, cell & 1, cell >> 1, 1) for cell in CELLS),
                       tuple((str(index), tuple(mask[1:])) for index, mask in enumerate(shapes)))
-    workload = model.plan_workload_probe(full, prior=mass, demand=demand, approved=approved_descriptors)
+    workload = workload_plan(full, model.memory.revision, full.survivors(model.memory.observations), mass, demand,
+                             approved_descriptors, epoch=model._probe_epoch)
     assert split.descriptor in approved_descriptors and workload.descriptor in approved_descriptors
     return {"split": split, "workload": workload}
 

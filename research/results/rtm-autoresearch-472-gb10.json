@@ -1,0 +1,8298 @@
+{
+  "accepted": false,
+  "correctedAndReplayed": true,
+  "differentActions": 26,
+  "forecastCommitment": "d160b52d4cc098cd417b6c7532d90693358f64763d3b14d97c661516003f7de5",
+  "gains": {
+    "all": 0.005749331082348069,
+    "group/shifted": 0.008100052250759715,
+    "group/stable": 0.0033986099139364373,
+    "target/2": 0.0019002583219090152,
+    "target/3": 0.009598403842787179,
+    "transport/mcp": 0.002614857743328619,
+    "transport/openapi": 0.008883804421367575
+  },
+  "gates": {
+    "groupRegressionBound": true,
+    "pooledGain": false
+  },
+  "heldRequests": 576,
+  "qwenReplays": 16,
+  "releaseCommit": "d100a1bdc128419486a8d4bf11cc017edb6efeb0",
+  "rows": [
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9183673469387755,
+            0.8625850340136055
+          ],
+          "qwenReplay": true
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.09302325581395354,
+            1.0,
+            0.8527131782945736
+          ],
+          "qwenReplay": true
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 0
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9508196721311476,
+            0.903364969801553
+          ],
+          "qwenReplay": true
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9508196721311476,
+            0.903364969801553
+          ],
+          "qwenReplay": true
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 0
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9622641509433963,
+            0.0,
+            0.18371400198609739
+          ],
+          "qwenReplay": true
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9622641509433963,
+            0.0,
+            0.18371400198609739
+          ],
+          "qwenReplay": true
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 1
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9245283018867924,
+            0.8850372970601141
+          ],
+          "qwenReplay": true
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9245283018867924,
+            0.8850372970601141
+          ],
+          "qwenReplay": true
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 1
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.10638297872340426,
+            1.0,
+            0.1754385964912281
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.10638297872340426,
+            1.0,
+            0.1754385964912281
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 2
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.061224489795918366,
+            1.0,
+            0.15524781341107866
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.061224489795918366,
+            1.0,
+            0.15524781341107866
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 2
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.09090909090909094,
+            1.0,
+            0.8545454545454545
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.09090909090909094,
+            1.0,
+            0.8545454545454545
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 3
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9302325581395349,
+            0.8849449204406364
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9302325581395349,
+            0.8849449204406364
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 3
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.06521739130434782,
+            0.8199343724364233
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.06521739130434782,
+            0.8199343724364233
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 4
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.08474576271186442,
+            0.0,
+            0.14863102998696215
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.08474576271186442,
+            0.0,
+            0.14863102998696215
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 4
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9361702127659575,
+            0.8089539007092199
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9361702127659575,
+            0.8089539007092199
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 5
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9512195121951219,
+            0.8486696230598669
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9512195121951219,
+            0.8486696230598669
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 5
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.09523809523809523,
+            0.7918050941306755
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.09523809523809523,
+            0.7918050941306755
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 6
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.06976744186046512,
+            0.8702001081665766
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.06976744186046512,
+            0.8702001081665766
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 6
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9454545454545453,
+            0.0,
+            0.17177033492822963
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9454545454545453,
+            0.0,
+            0.17177033492822963
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 7
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9090909090909091,
+            0.13553719008264462
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9090909090909091,
+            0.13553719008264462
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 7
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.06976744186046512,
+            0.0,
+            0.28988642509464574
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.06976744186046512,
+            0.0,
+            0.28988642509464574
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 8
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9375,
+            0.0,
+            0.13793103448275856
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9375,
+            0.0,
+            0.13793103448275856
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 8
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9411764705882353,
+            0.09342560553633215
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9411764705882353,
+            0.09342560553633215
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 9
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9210526315789475,
+            1.0,
+            0.18206229860365206
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.8979591836734695,
+            0.19950020824656398
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 9
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9206349206349206,
+            0.8680555555555556
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9206349206349206,
+            0.8680555555555556
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 10
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9523809523809523,
+            1.0,
+            0.8554421768707483
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9523809523809523,
+            1.0,
+            0.8554421768707483
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 10
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9387755102040817,
+            0.767080745341615
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9387755102040817,
+            0.767080745341615
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 11
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.11320754716981132,
+            0.8240693523712391
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.11320754716981132,
+            0.8240693523712391
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 11
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.0851063829787234,
+            0.8057110862262038
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.0851063829787234,
+            0.8057110862262038
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 12
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.061224489795918366,
+            0.0,
+            0.16094619666048235
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.08695652173913043,
+            0.8191699604743083
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 12
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.0980392156862745,
+            0.17112299465240643
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.0980392156862745,
+            0.17112299465240643
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 13
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9411764705882353,
+            0.0,
+            0.20246238030095756
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9411764705882353,
+            0.0,
+            0.20246238030095756
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 13
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9019607843137254,
+            0.8704344482891195
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9019607843137254,
+            0.8704344482891195
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 14
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.038461538461538464,
+            0.10946745562130172
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.038461538461538464,
+            0.10946745562130172
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 14
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9622641509433961,
+            1.0,
+            0.14441219158200289
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9622641509433961,
+            1.0,
+            0.14441219158200289
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 15
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9193548387096774,
+            0.0,
+            0.1645161290322581
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9193548387096774,
+            0.0,
+            0.1645161290322581
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 15
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.02564102564102564,
+            1.0,
+            0.8648915187376726
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.02564102564102564,
+            1.0,
+            0.8648915187376726
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 16
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9210526315789473,
+            0.0,
+            0.1631578947368421
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9210526315789473,
+            0.0,
+            0.1631578947368421
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 16
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9487179487179487,
+            1.0,
+            0.2808586762075135
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9387755102040817,
+            0.2857142857142857
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 17
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9056603773584906,
+            0.1828473413379074
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9056603773584906,
+            0.1828473413379074
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 17
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.17073170731707318,
+            1.0,
+            0.262620533182076
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.17073170731707318,
+            1.0,
+            0.262620533182076
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 18
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.8958333333333334,
+            1.0,
+            0.85625
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.8913043478260869,
+            0.8521739130434782
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 18
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9622641509433963,
+            1.0,
+            0.873367198838897
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9622641509433963,
+            1.0,
+            0.873367198838897
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 19
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9574468085106383,
+            1.0,
+            0.8628026412325751
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9574468085106383,
+            1.0,
+            0.8628026412325751
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 19
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.07407407407407407,
+            0.1578627808136005
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.07407407407407407,
+            0.1578627808136005
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 20
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9523809523809523,
+            1.0,
+            0.15043290043290047
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9523809523809523,
+            1.0,
+            0.15043290043290047
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 20
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.06521739130434782,
+            0.1800656275635767
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.06521739130434782,
+            0.1800656275635767
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 21
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.09090909090909091,
+            1.0,
+            0.12727272727272723
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.09090909090909091,
+            1.0,
+            0.12727272727272723
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 21
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.09523809523809523,
+            0.2081949058693245
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.09523809523809523,
+            0.2081949058693245
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 22
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9459459459459459,
+            0.0,
+            0.11627906976744187
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.06976744186046512,
+            0.12979989183342347
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 22
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9230769230769232,
+            0.14893617021276595
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9230769230769232,
+            0.14893617021276595
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 23
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9411764705882353,
+            1.0,
+            0.1823529411764706
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9411764705882353,
+            1.0,
+            0.1823529411764706
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 23
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.94,
+            0.0,
+            0.8534426229508195
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.08771929824561409,
+            0.8311763014092609
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 24
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9056603773584905,
+            0.8614065180102916
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9056603773584905,
+            0.8614065180102916
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 24
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.8780487804878049,
+            0.24133504492939667
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.8780487804878049,
+            0.24133504492939667
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 25
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9210526315789473,
+            1.0,
+            0.8818849449204407
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.8979591836734694,
+            0.8609397247271001
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 25
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9629629629629629,
+            0.8306878306878307
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9629629629629629,
+            0.8306878306878307
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 26
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.08695652173913043,
+            0.8460634547591069
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.08695652173913043,
+            0.8460634547591069
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 26
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9622641509433963,
+            1.0,
+            0.12178387650085767
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9622641509433963,
+            1.0,
+            0.12178387650085767
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 27
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9411764705882353,
+            0.0,
+            0.8176470588235295
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9411764705882353,
+            0.0,
+            0.8176470588235295
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 27
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.11538461538461542,
+            1.0,
+            0.1644844517184943
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.11538461538461542,
+            1.0,
+            0.1644844517184943
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 28
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9166666666666667,
+            1.0,
+            0.8391472868217055
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.12244897959183676,
+            0.19269102990033227
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 28
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9249999999999999,
+            0.19360465116279066
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9249999999999999,
+            0.19360465116279066
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 29
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9069767441860465,
+            0.8600178890876564
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9069767441860465,
+            0.8600178890876564
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 29
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9423076923076924,
+            0.9082840236686391
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9423076923076924,
+            0.9082840236686391
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 30
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.11363636363636363,
+            1.0,
+            0.7687747035573123
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.11363636363636363,
+            1.0,
+            0.7687747035573123
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 30
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.04255319148936166,
+            0.0,
+            0.8790273556231004
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.04255319148936166,
+            0.0,
+            0.8790273556231004
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 31
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.11320754716981132,
+            0.8201040988939493
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.11320754716981132,
+            0.8201040988939493
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 31
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.962962962962963,
+            0.1281117182756527
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.962962962962963,
+            0.1281117182756527
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 32
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9090909090909091,
+            0.8644628099173552
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9090909090909091,
+            0.8644628099173552
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 32
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.06976744186046512,
+            1.0,
+            0.7101135749053543
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.06976744186046512,
+            1.0,
+            0.7101135749053543
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 33
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9375000000000001,
+            0.0,
+            0.1379310344827586
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9375000000000001,
+            0.0,
+            0.1379310344827586
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 33
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9666666666666666,
+            0.8433962264150944
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9666666666666666,
+            0.8433962264150944
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 34
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.07272727272727277,
+            0.13846153846153847
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.07272727272727277,
+            0.13846153846153847
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 34
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9411764705882354,
+            0.8364905284147558
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9411764705882354,
+            0.8364905284147558
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 35
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9210526315789473,
+            0.0,
+            0.1631578947368421
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9210526315789473,
+            0.0,
+            0.1631578947368421
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 35
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.09803921568627451,
+            0.0,
+            0.7897856817145462
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.09803921568627451,
+            0.0,
+            0.7897856817145462
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 36
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.06976744186046513,
+            0.8702001081665766
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.06976744186046513,
+            0.8702001081665766
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 36
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.06521739130434781,
+            0.18006562756357666
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.06521739130434781,
+            0.18006562756357666
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 37
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.891304347826087,
+            0.8565217391304347
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.891304347826087,
+            0.8565217391304347
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 37
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9423076923076923,
+            0.8618881118881118
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9423076923076923,
+            0.8618881118881118
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 38
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9459459459459459,
+            1.0,
+            0.8007542426147077
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9459459459459459,
+            1.0,
+            0.8007542426147077
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 38
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.10169491525423723,
+            0.7871501773748523
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.11538461538461543,
+            0.0,
+            0.7772808586762076
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 39
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.06349206349206349,
+            0.8928571428571429
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.09090909090909091,
+            0.0,
+            0.8681818181818182
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 39
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.04166666666666662,
+            0.8647959183673469
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.04166666666666662,
+            0.8647959183673469
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 40
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.05769230769230771,
+            0.0,
+            0.9011627906976745
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.05769230769230771,
+            0.0,
+            0.9011627906976745
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 40
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.8888888888888887,
+            0.0,
+            0.8550724637681159
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.8888888888888887,
+            0.0,
+            0.8550724637681159
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 41
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9069767441860466,
+            0.8312601406165495
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9069767441860466,
+            0.8312601406165495
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 41
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9259259259259259,
+            1.0,
+            0.8042328042328043
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9206349206349207,
+            0.8004535147392291
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 42
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9375,
+            0.0,
+            0.8665540540540541
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9375,
+            0.0,
+            0.8665540540540541
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 42
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9249999999999999,
+            0.894090909090909
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9249999999999999,
+            0.894090909090909
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 43
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9166666666666666,
+            1.0,
+            0.8349673202614378
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9166666666666666,
+            1.0,
+            0.8349673202614378
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 43
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9622641509433963,
+            0.0,
+            0.8555878084179972
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9622641509433963,
+            0.0,
+            0.8555878084179972
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 44
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9193548387096774,
+            0.0,
+            0.16451612903225807
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9193548387096774,
+            0.0,
+            0.16451612903225807
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 44
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.925,
+            0.8063953488372093
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.925,
+            0.8063953488372093
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 45
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.0392156862745098,
+            0.08529411764705885
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.0392156862745098,
+            0.08529411764705885
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 45
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9666666666666667,
+            0.09290780141843968
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9666666666666667,
+            0.09290780141843968
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 46
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.07272727272727275,
+            0.15650623885918005
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.07272727272727275,
+            0.15650623885918005
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 46
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9193548387096774,
+            1.0,
+            0.8198469108802624
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9193548387096774,
+            1.0,
+            0.8198469108802624
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 47
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9245283018867925,
+            0.839622641509434
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9245283018867925,
+            0.839622641509434
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "stable",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 47
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9206349206349207,
+            0.8004535147392291
+          ],
+          "qwenReplay": true
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9206349206349207,
+            0.8004535147392291
+          ],
+          "qwenReplay": true
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 48
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.875,
+            0.18581081081081083
+          ],
+          "qwenReplay": true
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.875,
+            0.18581081081081083
+          ],
+          "qwenReplay": true
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 48
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.12698412698412698,
+            0.0,
+            0.7744833782569632
+          ],
+          "qwenReplay": true
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.12698412698412698,
+            0.0,
+            0.7744833782569632
+          ],
+          "qwenReplay": true
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 49
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.8867924528301888,
+            1.0,
+            0.1727140783744557
+          ],
+          "qwenReplay": true
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.8867924528301888,
+            1.0,
+            0.1727140783744557
+          ],
+          "qwenReplay": true
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 49
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9411764705882352,
+            0.8511404561824729
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9411764705882352,
+            0.8511404561824729
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 50
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9767441860465116,
+            0.846723044397463
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9767441860465116,
+            0.846723044397463
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 50
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9206349206349206,
+            0.800453514739229
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9206349206349206,
+            0.800453514739229
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 51
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.07407407407407408,
+            0.19157088122605365
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.07407407407407408,
+            0.19157088122605365
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 51
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9423076923076924,
+            0.8670212765957448
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.9423076923076924,
+            0.8670212765957448
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 52
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9508196721311475,
+            0.1358764186633039
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9508196721311475,
+            0.1358764186633039
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 52
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9193548387096774,
+            0.0,
+            0.8864642631246047
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9193548387096774,
+            0.0,
+            0.8864642631246047
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 53
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.11864406779661019,
+            0.7879626426841922
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.11864406779661019,
+            0.7879626426841922
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 53
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.07407407407407407,
+            0.8726851851851852
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.07407407407407407,
+            0.8726851851851852
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 54
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9375,
+            0.0,
+            0.15624999999999994
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9375,
+            0.0,
+            0.15624999999999994
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 54
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.15094339622641506,
+            0.24614065180102915
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.15094339622641506,
+            0.24614065180102915
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 55
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.951219512195122,
+            0.15133037694013307
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.951219512195122,
+            0.15133037694013307
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 55
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.8409090909090909,
+            0.2210743801652893
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.8409090909090909,
+            0.2210743801652893
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 56
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.930232558139535,
+            0.15250447227191413
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.930232558139535,
+            0.15250447227191413
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 56
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.08163265306122448,
+            1.0,
+            0.16530612244897958
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.8780487804878049,
+            0.19756097560975608
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 57
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.8979591836734695,
+            0.8004997917534361
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.8979591836734695,
+            0.8004997917534361
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 57
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.04255319148936165,
+            1.0,
+            0.9002659574468086
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.04255319148936165,
+            1.0,
+            0.9002659574468086
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 58
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.1132075471698113,
+            0.1960916442048517
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.11428571428571428,
+            1.0,
+            0.19693877551020406
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 58
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.05555555555555558,
+            0.8589743589743589
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.05555555555555558,
+            0.8589743589743589
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 59
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9411764705882353,
+            1.0,
+            0.19309462915601025
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9411764705882353,
+            1.0,
+            0.19309462915601025
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 59
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.05555555555555558,
+            0.8434343434343434
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.05555555555555558,
+            0.8434343434343434
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 60
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.14,
+            0.0,
+            0.7781818181818182
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.14,
+            0.0,
+            0.7781818181818182
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 60
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.14285714285714293,
+            0.22402597402597413
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.14285714285714293,
+            0.22402597402597413
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 61
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.09615384615384616,
+            0.8120629370629371
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.14,
+            0.0,
+            0.7781818181818182
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 61
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.08771929824561409,
+            0.8607456140350876
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.08771929824561409,
+            0.8607456140350876
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 62
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.11320754716981132,
+            0.8039083557951483
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.11320754716981132,
+            0.8039083557951483
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 62
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.06976744186046512,
+            0.0,
+            0.23811931243680487
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.06976744186046512,
+            0.0,
+            0.23811931243680487
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 63
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9374999999999999,
+            1.0,
+            0.13344594594594594
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9374999999999999,
+            1.0,
+            0.13344594594594594
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 63
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9411764705882353,
+            0.09342560553633215
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9193548387096774,
+            0.0,
+            0.8864642631246047
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 64
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9193548387096774,
+            1.0,
+            0.18334430546412114
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9193548387096774,
+            1.0,
+            0.18334430546412114
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 64
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.0892857142857143,
+            0.0,
+            0.125
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.14814814814814814,
+            0.821256038647343
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 65
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.0847457627118644,
+            1.0,
+            0.8673402868318123
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.0847457627118644,
+            1.0,
+            0.8673402868318123
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 65
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.07999999999999999,
+            0.0,
+            0.8436363636363636
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.09523809523809523,
+            0.8311688311688311
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 66
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.04,
+            0.0,
+            0.8102325581395349
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.04,
+            0.0,
+            0.8102325581395349
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 66
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.06521739130434782,
+            0.896975425330813
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.06521739130434782,
+            0.896975425330813
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 67
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.8913043478260869,
+            0.8521739130434782
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.8913043478260869,
+            0.8521739130434782
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 67
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.06521739130434784,
+            0.10302457466918716
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.06521739130434784,
+            0.10302457466918716
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 68
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.8913043478260869,
+            0.8521739130434781
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.8913043478260869,
+            0.8521739130434781
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 68
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9622641509433963,
+            1.0,
+            0.12178387650085767
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9622641509433963,
+            1.0,
+            0.12178387650085767
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 69
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9411764705882353,
+            0.0,
+            0.8176470588235294
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9411764705882353,
+            0.0,
+            0.8176470588235294
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 69
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.925,
+            0.12925531914893618
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.925,
+            0.12925531914893618
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 70
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.0392156862745098,
+            0.8686274509803922
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.0392156862745098,
+            0.8686274509803922
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 70
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9622641509433962,
+            0.0,
+            0.130188679245283
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9622641509433962,
+            0.0,
+            0.130188679245283
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 71
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9193548387096775,
+            0.0,
+            0.8166556945358788
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.10256410256410252,
+            0.19989534275248558
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 71
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9574468085106385,
+            1.0,
+            0.8659574468085107
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9574468085106385,
+            1.0,
+            0.8659574468085107
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 72
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.951219512195122,
+            0.8818011257035647
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.942857142857143,
+            1.0,
+            0.8747252747252747
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 72
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9423076923076923,
+            0.8618881118881118
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9423076923076923,
+            0.8618881118881118
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 73
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9459459459459459,
+            1.0,
+            0.8007542426147077
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9459459459459459,
+            1.0,
+            0.8007542426147077
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 73
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9019607843137254,
+            0.0,
+            0.17112299465240643
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9019607843137254,
+            0.0,
+            0.17112299465240643
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 74
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9459459459459459,
+            0.0,
+            0.1992457573852922
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9459459459459459,
+            0.0,
+            0.1992457573852922
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 74
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9487179487179487,
+            1.0,
+            0.22686733556298777
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9487179487179487,
+            1.0,
+            0.22686733556298777
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 75
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.08695652173913043,
+            0.15393654524089306
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.08695652173913043,
+            0.15393654524089306
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 75
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.14814814814814814,
+            0.19306540583136322
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.14814814814814814,
+            0.19306540583136322
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 76
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9166666666666666,
+            0.0,
+            0.1650326797385621
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9069767441860465,
+            0.8271773825809394
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 76
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.94,
+            1.0,
+            0.11499999999999999
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.94,
+            1.0,
+            0.11499999999999999
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 77
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.07407407407407407,
+            0.16099773242630383
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.07407407407407407,
+            0.16099773242630383
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 77
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.07407407407407407,
+            0.1273148148148148
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.07407407407407407,
+            0.1273148148148148
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 78
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.09090909090909094,
+            0.8256029684601113
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.09090909090909094,
+            0.8256029684601113
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 78
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9666666666666668,
+            0.07391304347826087
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9666666666666668,
+            0.07391304347826087
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 79
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9130434782608695,
+            0.16956521739130442
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.8958333333333333,
+            0.0,
+            0.8166666666666667
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 79
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.05555555555555558,
+            0.8434343434343434
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.05555555555555558,
+            0.8434343434343434
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 80
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.0862068965517241,
+            0.0,
+            0.8197492163009404
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.0862068965517241,
+            0.0,
+            0.8197492163009404
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 80
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9230769230769231,
+            0.10946745562130175
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9230769230769231,
+            0.10946745562130175
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 81
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9459459459459459,
+            0.0,
+            0.8102232667450059
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9459459459459459,
+            0.0,
+            0.8102232667450059
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 81
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9666666666666667,
+            0.8433962264150944
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9666666666666667,
+            0.8433962264150944
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 82
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.07272727272727275,
+            0.1384615384615384
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.07272727272727275,
+            0.1384615384615384
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 82
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9487179487179487,
+            0.0,
+            0.13000449842555115
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9487179487179487,
+            0.0,
+            0.13000449842555115
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 83
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.08695652173913042,
+            0.1754658385093167
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.08695652173913042,
+            0.1754658385093167
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 83
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.09302325581395354,
+            0.0,
+            0.16701902748414382
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.09302325581395354,
+            0.0,
+            0.16701902748414382
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 84
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.14,
+            0.0,
+            0.20923076923076922
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.14,
+            0.0,
+            0.20923076923076922
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 84
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.10169491525423723,
+            0.19221879815100149
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.10169491525423723,
+            0.19221879815100149
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 85
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.06349206349206349,
+            0.10229276895943558
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.06349206349206349,
+            0.10229276895943558
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 85
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9107142857142857,
+            0.0,
+            0.16826923076923075
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.9107142857142857,
+            0.0,
+            0.16826923076923075
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 86
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.04,
+            0.0,
+            0.18
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.04,
+            0.0,
+            0.18
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 86
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.8775510204081634,
+            0.20825602968460113
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.8775510204081634,
+            0.20825602968460113
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 87
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.12244897959183676,
+            0.18053375196232338
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.12244897959183676,
+            0.18053375196232338
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 87
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.08771929824561409,
+            0.8607456140350876
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.08771929824561409,
+            0.8607456140350876
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 88
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9056603773584906,
+            0.17712745475548713
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9056603773584906,
+            0.17712745475548713
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 88
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.05555555555555558,
+            0.858974358974359
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.09090909090909094,
+            0.0,
+            0.8304195804195804
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 89
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9459459459459459,
+            1.0,
+            0.18977673325499414
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.9459459459459459,
+            1.0,
+            0.18977673325499414
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 89
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.8775510204081632,
+            0.7917439703153989
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.8775510204081632,
+            0.7917439703153989
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 90
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.12244897959183676,
+            0.18053375196232338
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.12244897959183676,
+            0.18053375196232338
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 90
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.9019607843137254,
+            0.20766488413547235
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.1071428571428571,
+            1.0,
+            0.7857142857142857
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 91
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.038461538461538464,
+            0.1433566433566434
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.038461538461538464,
+            0.1433566433566434
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 91
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.12698412698412698,
+            1.0,
+            0.8405797101449275
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.12698412698412698,
+            1.0,
+            0.8405797101449275
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 92
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.8867924528301887,
+            1.0,
+            0.15783744557329465
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.8823529411764706,
+            0.16176470588235295
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 92
+    },
+    {
+      "approved": [
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.17073170731707318,
+            1.0,
+            0.21276595744680854
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.17073170731707318,
+            1.0,
+            0.21276595744680854
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.45,
+        0.4
+      ],
+      "world": 93
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.8958333333333334,
+            1.0,
+            0.18333333333333332
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.8958333333333334,
+            1.0,
+            0.18333333333333332
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        1,
+        0
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 93
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.10638297872340427,
+            1.0,
+            0.6922315685304306
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 2,
+          "observed": 1,
+          "probabilities": [
+            0.10638297872340427,
+            1.0,
+            0.6922315685304306
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        1,
+        1
+      ],
+      "target": 2,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 94
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.09090909090909093,
+            0.8198347107438015
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 1,
+          "probabilities": [
+            1.0,
+            0.09090909090909093,
+            0.8198347107438015
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        1,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "mcp",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 94
+    },
+    {
+      "approved": [
+        1,
+        2,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 2,
+          "observed": 0,
+          "probabilities": [
+            0.10638297872340424,
+            0.0,
+            0.2604070305272896
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.8367346938775511,
+            0.7049689440993789
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        0
+      ],
+      "target": 2,
+      "transport": "mcp",
+      "weights": [
+        0.45,
+        0.15,
+        0.4
+      ],
+      "world": 95
+    },
+    {
+      "approved": [
+        1,
+        3
+      ],
+      "forecasts": {
+        "split": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.09090909090909095,
+            0.7962382445141066
+          ],
+          "qwenReplay": false
+        },
+        "workload": {
+          "cell": 1,
+          "observed": 0,
+          "probabilities": [
+            0.0,
+            0.09090909090909095,
+            0.7962382445141066
+          ],
+          "qwenReplay": false
+        }
+      },
+      "group": "shifted",
+      "labels": [
+        0,
+        0,
+        1
+      ],
+      "target": 3,
+      "transport": "openapi",
+      "weights": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "world": 95
+    }
+  ],
+  "run": 472,
+  "scores": {
+    "all": {
+      "split": {
+        "uniform": 0.12248406611519988,
+        "unprobedJoint": 0.2108099254684017,
+        "weighted": 0.137339946104097
+      },
+      "workload": {
+        "uniform": 0.12325450508348247,
+        "unprobedJoint": 0.2189019151866073,
+        "weighted": 0.13159061502174893
+      }
+    },
+    "group/shifted": {
+      "split": {
+        "uniform": 0.18432949603485793,
+        "unprobedJoint": 0.29975654017473236,
+        "weighted": 0.20173168742817243
+      },
+      "workload": {
+        "uniform": 0.18641829417235725,
+        "unprobedJoint": 0.3167082576881678,
+        "weighted": 0.19363163517741272
+      }
+    },
+    "group/stable": {
+      "split": {
+        "uniform": 0.0606386361955418,
+        "unprobedJoint": 0.121863310762071,
+        "weighted": 0.07294820478002155
+      },
+      "workload": {
+        "uniform": 0.06009071599460769,
+        "unprobedJoint": 0.12109557268504675,
+        "weighted": 0.06954959486608511
+      }
+    },
+    "target/2": {
+      "split": {
+        "uniform": 0.11869979107185337,
+        "unprobedJoint": 0.2135897908362835,
+        "weighted": 0.1285487226941675
+      },
+      "workload": {
+        "uniform": 0.12135645335411303,
+        "unprobedJoint": 0.22346945991350958,
+        "weighted": 0.1266484643722585
+      }
+    },
+    "target/3": {
+      "split": {
+        "uniform": 0.12626834115854638,
+        "unprobedJoint": 0.2080300601005199,
+        "weighted": 0.14613116951402652
+      },
+      "workload": {
+        "uniform": 0.1251525568128519,
+        "unprobedJoint": 0.21433437045970496,
+        "weighted": 0.13653276567123934
+      }
+    },
+    "transport/mcp": {
+      "split": {
+        "uniform": 0.12234980029915908,
+        "unprobedJoint": 0.20923181190546106,
+        "weighted": 0.13530805989499653
+      },
+      "workload": {
+        "uniform": 0.1299249389894958,
+        "unprobedJoint": 0.21743224094360183,
+        "weighted": 0.1326932021516679
+      }
+    },
+    "transport/openapi": {
+      "split": {
+        "uniform": 0.12261833193124066,
+        "unprobedJoint": 0.21238803903134232,
+        "weighted": 0.1393718323131975
+      },
+      "workload": {
+        "uniform": 0.11658407117746912,
+        "unprobedJoint": 0.2203715894296127,
+        "weighted": 0.13048802789182992
+      }
+    }
+  },
+  "transportCalls": {
+    "mcp": 1344,
+    "openapi": 1344
+  }
+}
