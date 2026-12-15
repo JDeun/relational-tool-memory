@@ -167,12 +167,13 @@ def summary(rows):
 
 
 def evaluate(model, metadata, calls, release, *, namespace=NAMESPACE, read_forecast=forecast,
-             report_summary=summary, run_number=RUN, primary="adaptiveTransfer"):
+             report_summary=summary, run_number=RUN, primary="adaptiveTransfer", describe_world=world,
+             target_action=None):
     prior = base.distribution([count + .5 for count in metadata["familyCounts"]])
     collect = partial(take, namespace=namespace)
     rows = []
     for episode in range(SITES * len(MODES)):
-        panel, _, _, src_kind, dst_kind, probes, queries = world(episode, namespace)
+        panel, _, _, src_kind, dst_kind, probes, queries = describe_world(episode, namespace)
         src_transport, dst_transport = (("openapi", "mcp") if (episode // 4) % 2 == 0 else ("mcp", "openapi"))
         src, dst = calls["source"][src_transport], calls["target"][dst_transport]
         source = [collect(src, "source", episode, point, index) for index, point in enumerate((*base.INITIAL, *probes))]
@@ -184,7 +185,8 @@ def evaluate(model, metadata, calls, release, *, namespace=NAMESPACE, read_forec
         for stage in range(2):
             previous = base.evidence(target)
             remaining = tuple(point for point in base.PROBES if point not in {key for key, _ in previous})
-            action = choose(weights(prior, source_evidence, previous), queries, remaining)
+            action = (choose(weights(prior, source_evidence, previous), queries, remaining) if target_action is None
+                      else target_action(source_evidence, previous, queries, remaining))
             seal = grouped.seal({"point": action, "source": source, "target": target})
             executed = collect(dst, "target", episode, action, 20 + stage)
             target.append(executed)

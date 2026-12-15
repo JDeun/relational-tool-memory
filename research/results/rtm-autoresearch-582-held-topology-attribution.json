@@ -1,0 +1,169 @@
+{
+  "archiveForecastSeal": "907303ba1d21d0ee82cbbe654af23682756c99089e2d7fdc48af316e595b7cf7",
+  "archiveRelease": "71b1d977575ffb48e620ef35b86c50a4881b3ddf",
+  "reader": "20c60e09c708d9ded3fdff8c827877969fa3122401c497e6434cbcfb4d98fb33",
+  "run": 582,
+  "summary": {
+    "all": {
+      "expectedExcess": {
+        "exactBoth": 0.0,
+        "exactModeBelief": 0.02786025337794342,
+        "exactWithinMode": 0.0030876713489038725,
+        "idealGate": 0.026918813936976378,
+        "protected": 0.03096754911647962,
+        "targetOnly": 0.034964645339467415,
+        "uncapped": 0.02910060831688832
+      },
+      "idealRisk": 0.20899317640319848,
+      "measuredBrier": {
+        "exactBoth": 0.2133073584691061,
+        "exactModeBelief": 0.23808031828431214,
+        "exactWithinMode": 0.21677573399171288,
+        "idealGate": 0.2378206503820819,
+        "protected": 0.24161284578281805,
+        "targetOnly": 0.24723988264791225,
+        "uncapped": 0.2397326439283944
+      },
+      "policies": 384,
+      "unmatchedModeMass": 0.02419841647496871
+    },
+    "exactly_one_pair_both": {
+      "expectedExcess": {
+        "exactBoth": 0.0,
+        "exactModeBelief": 0.024939336560807202,
+        "exactWithinMode": 0.003231035879594979,
+        "idealGate": 0.02373386123170939,
+        "protected": 0.02760457006040975,
+        "targetOnly": 0.03188191757309545,
+        "uncapped": 0.026009930180428277
+      },
+      "idealRisk": 0.21317187787067218,
+      "measuredBrier": {
+        "exactBoth": 0.22238688191427206,
+        "exactModeBelief": 0.23646275287498403,
+        "exactWithinMode": 0.2280483268199632,
+        "idealGate": 0.23673628197674607,
+        "protected": 0.2404168990263288,
+        "targetOnly": 0.24795622593102234,
+        "uncapped": 0.23809831101075016
+      },
+      "policies": 192,
+      "unmatchedModeMass": 0.019847597495190404
+    },
+    "independent": {
+      "expectedExcess": {
+        "exactBoth": 0.0,
+        "exactModeBelief": 0.0258373343319806,
+        "exactWithinMode": 0.0035544938330825974,
+        "idealGate": 0.02515791161016361,
+        "protected": 0.028081403954212387,
+        "targetOnly": 0.028252931771368228,
+        "uncapped": 0.02667200193830221
+      },
+      "idealRisk": 0.2184689654721545,
+      "measuredBrier": {
+        "exactBoth": 0.23604028123151422,
+        "exactModeBelief": 0.254269145268508,
+        "exactWithinMode": 0.23985113669396319,
+        "idealGate": 0.25303627386124994,
+        "protected": 0.256020906388266,
+        "targetOnly": 0.2543376181306519,
+        "uncapped": 0.2557866799011155
+      },
+      "policies": 96,
+      "unmatchedModeMass": 0.07935588893623159
+    },
+    "reflected": {
+      "expectedExcess": {
+        "exactBoth": 0.0,
+        "exactModeBelief": 0.03532427302843574,
+        "exactWithinMode": 0.006142717794333383,
+        "idealGate": 0.036430028465026736,
+        "protected": 0.04183303634265946,
+        "targetOnly": 0.04979385827756841,
+        "uncapped": 0.03853348118303633
+      },
+      "idealRisk": 0.19602181613117733,
+      "measuredBrier": {
+        "exactBoth": 0.18420805693061665,
+        "exactModeBelief": 0.22280854290067026,
+        "exactWithinMode": 0.1915053796246674,
+        "idealGate": 0.2279100186214685,
+        "protected": 0.23064657478150713,
+        "targetOnly": 0.24499225721569876,
+        "uncapped": 0.22686767829656668
+      },
+      "policies": 96,
+      "unmatchedModeMass": 0.0
+    },
+    "retained": {
+      "expectedExcess": {
+        "exactBoth": 0.0,
+        "exactModeBelief": 0.02536211445461161,
+        "exactWithinMode": 0.0018737912067452477,
+        "idealGate": 0.022910126621399667,
+        "protected": 0.027548230324106797,
+        "targetOnly": 0.03121987531826881,
+        "uncapped": 0.025598826139158804
+      },
+      "idealRisk": 0.209799409070521,
+      "measuredBrier": {
+        "exactBoth": 0.21418678312316902,
+        "exactModeBelief": 0.23400031204820554,
+        "exactWithinMode": 0.2177041071199651,
+        "idealGate": 0.23249537192753292,
+        "protected": 0.2358590640255147,
+        "targetOnly": 0.23987923627623994,
+        "uncapped": 0.23394160164365999
+      },
+      "policies": 96,
+      "unmatchedModeMass": 0.004603441584364613
+    },
+    "swapped": {
+      "expectedExcess": {
+        "exactBoth": 0.0,
+        "exactModeBelief": 0.024917291696745735,
+        "exactWithinMode": 0.0007796825614542618,
+        "idealGate": 0.023177189051315508,
+        "protected": 0.026407525844939838,
+        "targetOnly": 0.030591915990664225,
+        "uncapped": 0.02559812400705595
+      },
+      "idealRisk": 0.21168251493894108,
+      "measuredBrier": {
+        "exactBoth": 0.2187943125911245,
+        "exactModeBelief": 0.2412432729198648,
+        "exactWithinMode": 0.2180423125282558,
+        "idealGate": 0.23784093711807616,
+        "protected": 0.24392483793598438,
+        "targetOnly": 0.2497504189690584,
+        "uncapped": 0.24233461587223556
+      },
+      "policies": 96,
+      "unmatchedModeMass": 0.012834335379278632
+    },
+    "switch_xor": {
+      "expectedExcess": {
+        "exactBoth": 0.0,
+        "exactModeBelief": 0.030781170195079643,
+        "exactWithinMode": 0.0029443068182127656,
+        "idealGate": 0.03010376664224337,
+        "protected": 0.034330528172549495,
+        "targetOnly": 0.03804737310583939,
+        "uncapped": 0.03219128645334837
+      },
+      "idealRisk": 0.20481447493572477,
+      "measuredBrier": {
+        "exactBoth": 0.20422783502394015,
+        "exactModeBelief": 0.23969788369364028,
+        "exactWithinMode": 0.20550314116346255,
+        "idealGate": 0.23890501878741768,
+        "protected": 0.24280879253930732,
+        "targetOnly": 0.24652353936480217,
+        "uncapped": 0.24136697684603867
+      },
+      "policies": 192,
+      "unmatchedModeMass": 0.028549235454747014
+    }
+  }
+}
