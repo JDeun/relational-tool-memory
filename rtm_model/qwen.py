@@ -1,4 +1,5 @@
 from bisect import bisect_left
+from copy import deepcopy
 from dataclasses import asdict
 from hashlib import file_digest, sha256
 from itertools import product
@@ -149,8 +150,17 @@ class PersistentRTM(nn.Module):
         return ((odds - self.centers[a, b]) * self.slopes[a, b]).sigmoid()
 
     def predict(self, descriptors):
+        return self.predict_from_memory(self.memory, descriptors)
+
+    def restore_projected_memory(self, observations, revision):
         with self._lock, self._inference():
-            queries, values, supported = self.memory.scores(descriptors)
+            memory = deepcopy(self.memory)
+            memory.restore(observations, revision)
+            return memory
+
+    def predict_from_memory(self, memory, descriptors):
+        with self._lock, self._inference():
+            queries, values, supported = memory.scores(descriptors)
             if not supported.any():
                 return [None] * len(queries)
             prediction = iter(self.read_qwen(queries[supported], values[supported]).tolist())

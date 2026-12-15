@@ -4,11 +4,13 @@ import json
 from copy import deepcopy
 from functools import lru_cache
 from hashlib import sha256
+from math import isfinite
 from threading import RLock
 
 import torch
 from torch import nn
 
+from rtm_service.ledger import ServiceError
 from rtm_service.versioned_execution import (
     valid_attempt,
     valid_failure_code,
@@ -17,7 +19,7 @@ from rtm_service.versioned_execution import (
 
 from .discovery import Discovery, Evidence
 from .hypothesis_slots import HypothesisSlots
-from .memory import CAPABILITIES, Observation
+from .memory import CAPABILITIES, MAX_OBSERVATIONS, Observation
 from .schema_relation import (
     confirmation_candidates,
     select_relation_instruments,
@@ -31,6 +33,7 @@ class SchemaRTM(nn.Module):
                  request_identities=None, bind_policy_version=False, require_versioned_measurements=False,
                  confirm_instrument_roles=False,
                  require_execution_receipts=False, failure_codes=None, track_failure_transitions=False,
+                 learned_memory_comparison=False,
                  _discovery_geometry=None):
         super().__init__()
         self.reader = reader
@@ -112,6 +115,10 @@ class SchemaRTM(nn.Module):
             self._hypothesis_binding = sha256(json.dumps(binding, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         if relation_projection is not None:
             relation_projection.validate(self._points, self._instrument_fields.values())
+        if type(learned_memory_comparison) is not bool or (learned_memory_comparison and (
+                self.hypothesis_slots is None or not require_execution_receipts)):
+            raise ValueError("Learned memory comparison requires receipt-bound evidence and an approved relation prior.")
+        self.learned_memory_comparison = learned_memory_comparison
         if temporal_probes is not None:
             temporal_probes = tuple(temporal_probes)
             if (not temporal_probes or
@@ -135,6 +142,8 @@ class SchemaRTM(nn.Module):
         self._lock = RLock()
         self._decoder_scores = None
         self._hypothesis_view = None
+        self._learned_view = None
+        self._learned_probabilities = {}
         self._decode_hypothesis = lru_cache(maxsize=256)(
             lambda descriptor, probability: reader.decode_hypothesis_forecast(descriptor, probability))
         self.register_buffer("agreements", torch.full((len(self._points),), -1, dtype=torch.int8), persistent=False)
@@ -144,6 +153,8 @@ class SchemaRTM(nn.Module):
 
     def _publish(self):
         self._hypothesis_view = None
+        self._learned_view = None
+        self._learned_probabilities.clear()
         self.agreements.copy_(self.agreements.new_tensor([value if value is not None else -1
                                                           for value in self._discovery.agreements()]))
         if self.failure_codes is not None:
@@ -353,6 +364,8 @@ class SchemaRTM(nn.Module):
                 state["relation_projection_sha256"] = self.relation_projection.digest
             if self._hypothesis_binding is not None:
                 state["hypothesis_prior_sha256"] = self._hypothesis_binding
+            if self.learned_memory_comparison:
+                state["learned_memory_comparison"] = True
             return state
 
     def restore(self, snapshot):
@@ -370,6 +383,7 @@ class SchemaRTM(nn.Module):
                 or snapshot.get("temporal_probe_points") != binding.get("temporal_probe_points")
                 or snapshot.get("relation_projection_sha256") != binding.get("relation_projection_sha256")
                 or snapshot.get("hypothesis_prior_sha256") != self._hypothesis_binding
+                or snapshot.get("learned_memory_comparison", False) is not self.learned_memory_comparison
                 or snapshot.get("instrument_catalog_sha256") != self._catalog_digest):
             raise ValueError("Snapshot schema, evidence grid, scope and model weights must match.")
         channels = {name: self._validate_channel(name, values) for name, values in snapshot.get("measured", {}).items()}
@@ -395,6 +409,7 @@ class SchemaRTM(nn.Module):
                            require_execution_receipts=self.require_execution_receipts,
                            failure_codes=self.failure_codes,
                            track_failure_transitions=self.track_failure_transitions,
+                           learned_memory_comparison=self.learned_memory_comparison,
                            _discovery_geometry=self._discovery_geometry)
         memory.restore(snapshot)
         memory._decode_hypothesis = self._decode_hypothesis
@@ -500,3 +515,24 @@ class SchemaRTM(nn.Module):
             elif selected:
                 result["instruments"] = [instrument[-1] for instrument in selected]
             return result
+
+    def memory_comparison(self, point, instruments, identity, read_sources):
+        with self._lock:
+            reference = self.hypothesis_forecast(point, instruments, identity, read_sources)
+            if reference is None:
+                return None, None
+            rows, selected, _ = self._hypothesis_view
+            if len(rows) > MAX_OBSERVATIONS:
+                return None, reference
+            if self._learned_view is None:
+                self._learned_view = self.reader.restore_projected_memory(rows, self._discovery.revision)
+            _, measured = self._relation_point(point, instruments, identity)
+            descriptor = self.relation_projection.descriptor(measured, selected)
+            if descriptor not in self._learned_probabilities:
+                probability, = self.reader.predict_from_memory(self._learned_view, (descriptor,))
+                if probability is not None and (not isfinite(probability) or not 0 <= probability <= 1):
+                    raise ServiceError(503, "comparison_unavailable", "The learned memory returned an invalid probability.")
+                self._learned_probabilities[descriptor] = probability
+            probability = self._learned_probabilities[descriptor]
+            learned = {"status": "predicted", "probability": probability} if probability is not None else None
+            return learned, reference

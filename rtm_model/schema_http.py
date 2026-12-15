@@ -81,7 +81,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     def scope(request):
         return named_scope(request.path_params["scope"])
 
-    async def read_forecast(name, query, *, hypothesis=False, comparison=None, policy_version=None):
+    async def read_forecast(name, query, *, hypothesis=False, comparison=None, policy_version=None, learned_compare=False):
         schema, memory = cases[name]
         require(isinstance(query, dict), "Expected a forecast object.")
         fields = ("payload", "context", "schema_sha256")
@@ -102,6 +102,12 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
                 raise ServiceError(422, "schema_violation", "Tool arguments did not match the registered declaration.") from exc
             except DecimalMeasurementError as exc:
                 raise ServiceError(422, "invalid_measurement", str(exc)) from exc
+            if learned_compare:
+                identity = request_identity(query["payload"], query["context"])
+                revision, learned, reference = journal.memory_comparison(
+                    name, point, instruments, identity, policy_version=policy_version)
+                return {"revision": revision, "learned": learned or {"status": "abstained"},
+                        "reference": reference or {"status": "abstained"}}
             if comparison:
                 identity = request_identity(query["payload"], query["context"])
                 revision, candidate, reference = journal.paired_forecast(
@@ -163,6 +169,16 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         query = await body(request, exact_decimals=cases[name][0].accepts_decimals)
         validate_versioned(query)
         return JSONResponse(await read_versioned(name, query))
+
+    async def learned_memory_comparison(request):
+        name = scope(request)
+        schema, memory = cases[name]
+        if not memory.learned_memory_comparison:
+            raise ServiceError(404, "comparison_unavailable", "This scope has no approved learned memory comparison.")
+        query = await body(request, exact_decimals=schema.accepts_decimals)
+        validate_versioned(query)
+        result = await read_forecast(name, query["forecast"], learned_compare=True, policy_version=query["policy_version"])
+        return JSONResponse({"attempt": query["attempt"], "policy_version": query["policy_version"], **result})
 
     async def shadow_forecast(request):
         name = scope(request)
@@ -361,6 +377,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
                        Route(prefix + "/events", events, methods=["POST"])))
     if versioned_scopes:
         routes.append(Route(prefix + "/versioned-forecast", versioned_forecast, methods=["POST"]))
+        routes.append(Route(prefix + "/learned-memory-comparison", learned_memory_comparison, methods=["POST"]))
     if chat_backend is not None:
         routes.extend((Route("/v2/chat", chat, methods=["POST"]), Route("/v2/chat/ready", chat_ready),
                        Route("/v2/chat/verified-summary", verified_summary, methods=["POST"]),
