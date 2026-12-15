@@ -50,9 +50,11 @@ def worlds(start=START, seed="rtm/505/held-roles"):
     return {start + index * 8 + offset: group for index, group in enumerate(blocks) for offset in range(8)}
 
 
-def install(db, cases):
+def install(db, cases, *, track_roles=False):
     install_ordered(db, cases)
     db.execute("UPDATE entries SET stages = 0")
+    if track_roles:
+        db.execute("CREATE TABLE active_roles (world INTEGER, kind INTEGER, assignment TEXT, residual INTEGER, PRIMARY KEY (world, kind))")
     for world, (family, _) in cases.items():
         rng = Random(f"rtm/505/physical/{world}")
         role = rng.choice(KNOWN if family == "knownRole" else HELD)
@@ -60,6 +62,12 @@ def install(db, cases):
         db.executemany("UPDATE entries SET strict = ? WHERE world = ? AND kind = ? AND cell = ? AND store = ?",
                        [(policies[kind][cell], world, kind, cell, opaque_store(world, "shared"))
                         for kind, cell in product(TARGETS, CELLS)])
+        if track_roles:
+            for kind in TARGETS:
+                reference = source_effects(policies[:2], kind, policies[kind][0])
+                expected = (reference[index] for index in role)
+                residual = sum((a ^ b) << i for i, (a, b) in enumerate(zip(effects(policies[kind]), expected, strict=True)))
+                db.execute("INSERT INTO active_roles VALUES (?, ?, ?, ?)", (world, kind, "".join(map(str, role)), residual))
     db.commit()
 
 
