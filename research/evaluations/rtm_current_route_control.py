@@ -87,7 +87,7 @@ def extra_diagnostic(proof):
     return "control" if proof else "repeat"
 
 
-def population(reset, extra):
+def population(reset, extra, control_rate=CONTROL_RATE):
     p = recency.bit_mass
     for old, recent, current, hit, proof, other in BIT:
         state_weight = Fraction(1, 2) * p(old != recent, recency.SHIFT) * p(recent != current, reset)
@@ -95,7 +95,7 @@ def population(reset, extra):
             continue
         proof_rate = recency.SENSITIVITY if hit else recency.FALSE_PROOF[current]
         selected = extra_diagnostic(proof) if extra == "selective" else extra
-        extra_rate = CONTROL_RATE[current] if selected == "control" else proof_rate
+        extra_rate = control_rate[current] if selected == "control" else proof_rate
         state_weight *= p(hit, recency.HIT[current]) * p(proof, proof_rate) * p(other, extra_rate)
         for history in HISTORIES:
             weight = state_weight
@@ -119,13 +119,17 @@ def prediction(estimate):
     return recency.route_probability(estimate) if estimate > recency.POWER else Fraction(3, 4)
 
 
-def expected_brier(data, table, indices):
+def brier_risk(data, table, indices):
     loss = Fraction()
     for observed, hit, weight in data:
         estimate = table[view(observed, indices)]
         actual = recency.route_probability(hit) if estimate > recency.POWER else Fraction(3, 4)
         loss += weight * (actual * (1 - actual) + (prediction(estimate) - actual) ** 2)
-    return float(loss * Fraction(3, 4))
+    return loss * Fraction(3, 4)
+
+
+def expected_brier(data, table, indices):
+    return float(brier_risk(data, table, indices))
 
 
 def controls(trial=POSITIVE):
