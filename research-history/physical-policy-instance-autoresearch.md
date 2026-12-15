@@ -679,3 +679,48 @@ python research/evaluations/rtm_schema_context_condition.py --contrast-first \
   --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
   --release "$(git rev-parse --short HEAD)"
 ```
+
+## R646 실행 문맥 경계의 동시 부하와 정책 전환
+
+R645의 두 공급자에서 실행 문맥 탐색과 충돌 우선 개입을 켠다. 요청 본문에 결과와 무관한 정수 필드를 유지한다. 처음 관측 여덟 건과 실제 개입으로 각 경계를 확인하고, 양쪽의 미사용 활성 요청을 각각 12건 이상 평가한다. 동일 요청의 Qwen 확률과 격리된 공급자 실제 결과의 최대 차이가 0.002 이하여야 한다.
+
+GB10에서 SQLite 3.51.3 WAL과 ext4 NVMe를 사용한다. 두 스코프 각각에 15분 동안 초당 예측 조회 24건과 서명 기록 2건을 예약한다. 매 60초 구간에서 두 작업의 90% 이상이 제시간에 완료되어야 한다. 예약 시점부터의 응답 지연 p95는 40ms, p99는 80ms 이하여야 하고, 예측과 리비전 불일치는 0건이어야 한다.
+
+OpenAPI의 정책을 교체해 결과표와 `facility.queueDepth` 경계가 함께 바뀌는지 확인한다. 이전 정책의 새 실행과 이전 영수증 기록은 거부하고, 새 경계를 양쪽 미사용 요청에서 같은 기준으로 채점한다. 전환 중 MCP 예측을 12건 이상 유지한다. MCP 서명 기록이 보류된 동안 프로세스를 강제 종료하고, 같은 영수증의 재전송과 반복 제출 뒤 해당 이벤트가 정확히 한 건인지 확인한다. 재시작은 90초 이내에 두 스코프의 예측을 복원해야 하고, 전체 감사 리비전도 일치해야 한다. Mac에서 같은 평가를 60초간 교차 확인한다. 공급자와 입력은 승인된 통제 시험 범위에서 운영한다.
+
+### R646 결과
+
+| 장치 | 통과 구간 | 제시간에 완료한 조회 | 제시간에 완료한 서명 기록 | 최대 구간 p95 | 최대 구간 p99 | 강제 종료 후 복구 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GB10, 15분 | 30/30 | 43,200 | 3,600 | 34.62ms | 53.13ms | 11.18초 |
+| Mac, 1분 | 2/2 | 2,880 | 240 | 20.12ms | 27.04ms | 49.31초 |
+
+두 장치에서 조회와 리비전 불일치는 0건이었습니다. 각 장치에서 처음 발견한 경계로 미사용 요청 90건을 모두 맞혔습니다. OpenAPI 정책 전환 후 `facility.queueDepth`의 경계가 5에서 4로 바뀐 것을 실제 검사 12건으로 확인하고 새 미사용 요청 45건을 맞혔습니다. 전환 중 MCP의 기존 예측은 GB10에서 104회, Mac에서 322회 유지됐습니다. 강제 종료 뒤 두 스코프의 예측과 감사 리비전을 재현했고, 중단한 영수증은 재전송과 재제출 뒤에도 각 장치에서 한 건만 기록됐습니다. GB10에서는 ext4 NVMe와 SQLite 3.51.3 WAL, Mac에서는 SQLite 3.50.4 롤백 저널을 썼습니다. [분별 부하·예측 및 전체 감사 기록](../research/results/rtm-autoresearch-646-context-sustained-load.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations" \
+LD_PRELOAD="$RTM_SQLITE_LIBRARY" python research/evaluations/rtm_three_role_sustained_load.py \
+  --context-conditions --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+  --release "$(git rev-parse --short HEAD)" --workdir "$RTM_LOAD_WORKDIR"
+```
+
+## R647 동일한 본문과 서로 다른 실행 문맥을 사용하는 다국어 대화
+
+Mac의 두 실제 전송에서 R645 설정으로 확인한 미사용 요청 가운데 본문과 계측이 같고, 승인 문맥만 경계 양쪽에서 다른 한 쌍을 고른다. 네 언어의 현재 예측 16건이 실행기의 스냅샷과 정확히 일치해야 한다. 문맥 때문에 달라지는 예측을 응답의 수치와 정책 버전·리비전에서 확인한다. 과거와 종료된 버전에 대한 질문 16건에서는 현재 확률을 보류해야 한다.
+
+R641의 동일 공개 Belebele 32문항에서 동일 Gemma의 직접 응답과 모두 일치하고, 전체 24건 및 언어별 5건 이상 정답, p95 15초 이내를 충족해야 한다. 이 문항은 기존 기능의 회귀를 확인하는 표본이다. 일반 대화와 버전 예측 대화가 공급자를 실행하거나 원장을 수정하는 경우는 실패로 본다. 중계기를 끊었을 때 두 대화 API가 503을 반환하고 실행기 예측이 유지되는지 확인한다.
+
+첫 실행은 공개 문항을 처리한 뒤 경계 양쪽에서 결과가 달라지면서 본문까지 같은 미사용 쌍을 찾지 못해 중단했다. 문맥값을 15개로 늘린 두 번째 실행은 세 번째 계측을 적용할 때 결합 탐색의 원자 비교 상한 128개를 넘어 원장이 거부했다. 같은 탐색기를 직접 재생해 두 공급자에서 원자 비교 상한을 지키고 조건을 만족하는 미사용 쌍을 찾는 격자를 확인했다. 최종 검증은 활성 문맥값 11개 및 비활성 요청 1개를 계측 조합마다 사용하고, OpenAPI와 MCP의 경계를 각각 5와 6으로 고정한다. 공급자별 결과표와 반전되는 계측 조합은 유지한다. 대화 평가 전에 미사용 쌍을 확인하고, 표본 수와 성능 기준은 유지한다.
+
+### R647 결과
+
+두 공급자에서 본문과 세 계측이 같은 미사용 요청 쌍을 골랐습니다. OpenAPI의 문맥값 `facility.queueDepth`와 MCP의 `worker.bufferUse`는 각각 1과 7을 비교했습니다. 영어·스페인어·일본어·한국어에서 두 요청의 현재 예측 16건이 같은 입력의 실행기 확률·정책 버전·리비전과 일치했습니다. 과거 질문 8건과 종료된 버전 질문 8건은 확률을 보류했습니다.
+
+공개 독해 32건의 답은 동일 Gemma의 직접 응답과 모두 일치했고 영어 8건, 스페인어 6건, 일본어 7건, 한국어 8건을 맞혔습니다. 공개 독해 응답의 p95는 4.79초였습니다. 대화 중 원장 내용과 리비전은 같았고 공급자 실행은 0건이었습니다. 대화 중계 장애에서 두 대화 API가 503을 반환했고 실행기의 미사용 요청 예측 137건은 유지됐습니다. [입력 쌍, 문항별 응답과 장애 격리](../research/results/rtm-autoresearch-647-context-multilingual-chat.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations" \
+python research/evaluations/rtm_schema_three_role_chat_isolation.py --context-conditions \
+  --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+  --dataset "$BELEBELE_DIR" --release "$(git rev-parse --short HEAD)"
+```
