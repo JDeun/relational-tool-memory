@@ -1,0 +1,105 @@
+{
+  "gb10": {
+    "auditedRevisions": {
+      "manifest-check": 17,
+      "queue-check": 14
+    },
+    "coldRestarts": 2,
+    "isolatedForecasts": 37,
+    "release": "be26b3f",
+    "restoredAfterRestart": true,
+    "restoredForecasts": 37,
+    "run": 621,
+    "schemaDigests": {
+      "http": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a",
+      "mcp": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+    },
+    "suppliers": {
+      "http": {
+        "held": 37,
+        "interventions": 2,
+        "joint": {
+          "brier": 7.13942957796516e-11,
+          "covered": 37,
+          "queries": 37
+        },
+        "structural": {
+          "brier": 0.25,
+          "covered": 0,
+          "queries": 37
+        }
+      },
+      "mcp": {
+        "held": 37,
+        "interventions": 2,
+        "joint": {
+          "brier": 7.13942957796516e-11,
+          "covered": 37,
+          "queries": 37
+        },
+        "structural": {
+          "brier": 0.25,
+          "covered": 0,
+          "queries": 37
+        }
+      }
+    },
+    "verifiedSupplierSignatures": {
+      "http": 49,
+      "mcp": 48
+    },
+    "withdrawnForecasts": 37
+  },
+  "mac": {
+    "auditedRevisions": {
+      "manifest-check": 17,
+      "queue-check": 14
+    },
+    "coldRestarts": 2,
+    "isolatedForecasts": 37,
+    "release": "be26b3f",
+    "restoredAfterRestart": true,
+    "restoredForecasts": 37,
+    "run": 621,
+    "schemaDigests": {
+      "http": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a",
+      "mcp": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+    },
+    "suppliers": {
+      "http": {
+        "held": 37,
+        "interventions": 2,
+        "joint": {
+          "brier": 9.82305405394644e-12,
+          "covered": 37,
+          "queries": 37
+        },
+        "structural": {
+          "brier": 0.25,
+          "covered": 0,
+          "queries": 37
+        }
+      },
+      "mcp": {
+        "held": 37,
+        "interventions": 2,
+        "joint": {
+          "brier": 9.82305405394644e-12,
+          "covered": 37,
+          "queries": 37
+        },
+        "structural": {
+          "brier": 0.25,
+          "covered": 0,
+          "queries": 37
+        }
+      }
+    },
+    "verifiedSupplierSignatures": {
+      "http": 49,
+      "mcp": 48
+    },
+    "withdrawnForecasts": 37
+  },
+  "run": 621
+}

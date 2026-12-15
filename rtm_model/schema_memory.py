@@ -33,7 +33,7 @@ class SchemaRTM(nn.Module):
                  request_identities=None, bind_policy_version=False, require_versioned_measurements=False,
                  confirm_instrument_roles=False,
                  require_execution_receipts=False, require_correction_receipts=False, failure_codes=None, track_failure_transitions=False,
-                 learned_memory_comparison=False, axis_memory=None,
+                 learned_memory_comparison=False, axis_memory=None, joint_hypothesis_readout=False,
                  _discovery_geometry=None):
         super().__init__()
         self.reader = reader
@@ -92,6 +92,9 @@ class SchemaRTM(nn.Module):
         self.relation_projection = relation_projection
         self.hypothesis_prior = deepcopy(hypothesis_prior)
         self.hypothesis_slots = HypothesisSlots(self.hypothesis_prior) if self.hypothesis_prior is not None else None
+        if type(joint_hypothesis_readout) is not bool or (joint_hypothesis_readout and self.hypothesis_slots is None):
+            raise ValueError("Joint hypothesis readout requires an approved relation prior.")
+        self.joint_hypothesis_readout = joint_hypothesis_readout
         self._request_identities = tuple(request_identities or ())
         if type(require_execution_receipts) is not bool or (require_execution_receipts and not bind_policy_version):
             raise ValueError("Execution receipts require a policy-bound scope.")
@@ -155,8 +158,11 @@ class SchemaRTM(nn.Module):
         self._hypothesis_view = None
         self._learned_view = None
         self._learned_probabilities = {}
-        self._decode_hypothesis = lru_cache(maxsize=256)(
-            lambda descriptor, probability: reader.decode_hypothesis_forecast(descriptor, probability))
+        if self.joint_hypothesis_readout:
+            self._decode_hypothesis = lru_cache(maxsize=256)(reader.decode_joint_hypothesis_forecast)
+        else:
+            self._decode_hypothesis = lru_cache(maxsize=256)(
+                lambda descriptor, probability: reader.decode_hypothesis_forecast(descriptor, probability))
         self.register_buffer("agreements", torch.full((len(self._points),), -1, dtype=torch.int8), persistent=False)
         if self.failure_codes is not None:
             self._execution_codes = {code: index for index, code in enumerate((None, *self.failure_codes))}
@@ -377,6 +383,8 @@ class SchemaRTM(nn.Module):
                 state["relation_projection_sha256"] = self.relation_projection.digest
             if self._hypothesis_binding is not None:
                 state["hypothesis_prior_sha256"] = self._hypothesis_binding
+            if self.joint_hypothesis_readout:
+                state["joint_hypothesis_readout"] = True
             if self.learned_memory_comparison:
                 state["learned_memory_comparison"] = True
             if self._axis_memory is not None:
@@ -399,6 +407,7 @@ class SchemaRTM(nn.Module):
                 or snapshot.get("temporal_probe_points") != binding.get("temporal_probe_points")
                 or snapshot.get("relation_projection_sha256") != binding.get("relation_projection_sha256")
                 or snapshot.get("hypothesis_prior_sha256") != self._hypothesis_binding
+                or snapshot.get("joint_hypothesis_readout", False) is not self.joint_hypothesis_readout
                 or snapshot.get("learned_memory_comparison", False) is not self.learned_memory_comparison
                 or snapshot.get("learned_axis_memory_sha256") != binding.get("learned_axis_memory_sha256")
                 or snapshot.get("instrument_catalog_sha256") != self._catalog_digest):
@@ -429,6 +438,7 @@ class SchemaRTM(nn.Module):
                            track_failure_transitions=self.track_failure_transitions,
                            learned_memory_comparison=self.learned_memory_comparison,
                            axis_memory=self._axis_memory,
+                           joint_hypothesis_readout=self.joint_hypothesis_readout,
                            _discovery_geometry=self._discovery_geometry)
         memory.restore(snapshot)
         memory._decode_hypothesis = self._decode_hypothesis
@@ -518,14 +528,15 @@ class SchemaRTM(nn.Module):
             descriptor = self.relation_projection.descriptor(measured, selected)
             if descriptor is None or belief is None or not supported_relation(rows, descriptor):
                 return None
-            probability, observed = self.hypothesis_slots.read(belief, descriptor)
+            read = self.hypothesis_slots.read_joint if self.joint_hypothesis_readout else self.hypothesis_slots.read
+            state, observed = read(belief, descriptor)
             if not any(record.point == index for _, record in self._discovery.evidence):
                 observed = None
             decoder_input = descriptor
             if len(selected) == 2:
                 a, b = sorted(descriptor[CAPABILITIES:CAPABILITIES + 2])
                 decoder_input = (*descriptor[:CAPABILITIES], a, b, descriptor[-1])
-            calibrated = self._decode_hypothesis(decoder_input, probability)
+            calibrated = self._decode_hypothesis(decoder_input, state)
             if observed is not None and int(calibrated >= .5) != observed:
                 return None
             result = {"status": "tentative" if observed is None else "certified", "probability": calibrated}

@@ -36,6 +36,11 @@ class HypothesisSlots(nn.Module):
                                                          for cell in range(8)]
                                                         for masks in FAMILIES.values() for mask in masks],
                                                        dtype=torch.bool), persistent=False)
+        joint_indices = []
+        for cell in range(8):
+            order = (cell, *(other for other in range(1, 8, 2) if other // 2 != cell // 2))
+            joint_indices.append(self.outcomes[:, order].long() @ (1 << torch.arange(4)))
+        self.register_buffer("joint_indices", torch.stack(joint_indices), persistent=False)
 
     def restore(self, rows):
         observations = {}
@@ -59,3 +64,8 @@ class HypothesisSlots(nn.Module):
         probability = float(state.weights @ self.outcomes[:, cell].to(state.weights.dtype))
         supported = state.observations.get(cell)
         return min(max(probability, 0), 1), supported
+
+    def read_joint(self, state, descriptor):
+        cell = context_cell(descriptor)
+        masses = state.weights.new_zeros(16).scatter_add_(0, self.joint_indices[cell], state.weights)
+        return tuple(masses.tolist()), state.observations.get(cell)

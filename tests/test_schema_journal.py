@@ -527,6 +527,50 @@ class VersionedForecastRoute(IsolatedAsyncioTestCase):
 
 
 class LearnedRelationProvenance(TestCase):
+    def test_joint_masks_preserve_each_query_marginal_and_the_snapshot_mode(self):
+        from itertools import product
+
+        prior = {"one-context": .25, "conjunction": .5, "exclusive": .25}
+        slots = HypothesisSlots(prior)
+        descriptors = [(1, 0, 0, 0, a, b, bad) for a, b, bad in product((0, 1), repeat=3)]
+        belief = slots.restore([Observation("sample", "origin", descriptors[3], 1)])
+        for descriptor in descriptors:
+            with self.subTest(descriptor=descriptor):
+                probability, observed = slots.read(belief, descriptor)
+                masses, joint_observed = slots.read_joint(belief, descriptor)
+                self.assertAlmostEqual(sum(masses), 1.0)
+                self.assertAlmostEqual(sum(masses[1::2]), probability)
+                self.assertEqual(joint_observed, observed)
+
+        class JointReader(FakeReader):
+            def __init__(self):
+                super().__init__()
+                self.calls = []
+
+            def decode_joint_hypothesis_forecast(self, descriptor, masses):
+                self.calls.append((descriptor, masses))
+                return sum(masses[1::2])
+
+        reader = JointReader()
+        projection = RelationProjection.load({"capability": ["kind"], "input": ["bad"],
+                                              "contexts": [["first"], ["instrument", "switch"]]})
+        point = {("kind",): 0, ("bad",): 1, ("first",): 1}
+        options = {"relation_projection": projection, "hypothesis_prior": prior, "request_identities": ("a" * 64,),
+                   "instrumentation": {"purpose": "check", "channels": {"switch": "permission"}}}
+        joint = SchemaRTM(reader, "fixture", [point], joint_hypothesis_readout=True, **options)
+        legacy = SchemaRTM(reader, "fixture", [point], **options)
+        first = (.5, .5, *([0.] * 14))
+        second = (0., 0., .5, .5, *([0.] * 12))
+        self.assertEqual(joint._decode_hypothesis(descriptors[3], first), .5)
+        restored = joint.replay(joint.snapshot())
+        self.assertEqual(restored._decode_hypothesis(descriptors[3], first), .5)
+        self.assertEqual(restored._decode_hypothesis(descriptors[3], second), .5)
+        self.assertEqual(len(reader.calls), 2)
+        self.assertIs(restored.snapshot()["joint_hypothesis_readout"], True)
+        self.assertNotIn("joint_hypothesis_readout", legacy.snapshot())
+        with self.assertRaisesRegex(ValueError, "Snapshot schema"):
+            legacy.restore(joint.snapshot())
+
     def test_decoder_reuse_is_local_to_scope_and_does_not_reuse_a_changed_probability(self):
         class CountingReader(FakeReader):
             def __init__(self):
