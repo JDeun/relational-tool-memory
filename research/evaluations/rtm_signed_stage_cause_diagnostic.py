@@ -46,7 +46,7 @@ def context(transport, request, namespace=NAMESPACE):
     return digest, plan, policy, f"{transport}-{request['episode']}"
 
 
-def provider(transport, *, case_world=world, namespace=NAMESPACE, **request):
+def provider(transport, *, case_world=world, namespace=NAMESPACE, parser_executor=grouped.native, **request):
     episode, point, phase, sequence = (request[name] for name in ("episode", "profile", "phase", "sequence"))
     _, word, kind, _, _ = case_world(episode)
     approval = 0
@@ -55,7 +55,7 @@ def provider(transport, *, case_world=world, namespace=NAMESPACE, **request):
         approval = int(not memory.admission(bool((word >> point) & 1)))
         transitions.append(["approval", 0, approval])
     if not approval:
-        outcome = grouped.native(kind, bool((word >> (4 + point)) & 1), True, episode * 256 + sequence)
+        outcome = parser_executor(kind, bool((word >> (4 + point)) & 1), True, episode * 256 + sequence)
         transitions.append(["parser", 0, outcome])
     digest, plan, policy, scope = context(transport, request, namespace)
     packet = {"point": point, "executed_steps": [step for step, _, _ in transitions], "executed_transitions": transitions,
