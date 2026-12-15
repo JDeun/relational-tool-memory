@@ -1,0 +1,41 @@
+{
+  "forecastSeal": "638fdb52365b82ffea31e7508ff5cb304cf2ed50878acb2bb6f0fd5c339a1dfa",
+  "gb10Summary": {
+    "silentChange": {
+      "brier": {
+        "repeat": 0.14618189592339634,
+        "selective": 0.1264542955212832
+      },
+      "selectiveOver": {
+        "repeat": {
+          "gain": 0.019727600402113136,
+          "interval": [
+            0.016024179255173347,
+            0.023317099619007898
+          ]
+        }
+      },
+      "sites": 3072
+    },
+    "steadyRecent": {
+      "brier": {
+        "repeat": 0.11700594860810005,
+        "selective": 0.116777861579734
+      },
+      "selectiveOver": {
+        "repeat": {
+          "gain": 0.00022808702836605248,
+          "interval": [
+            -0.0015951792547688895,
+            0.00192334762539066
+          ]
+        }
+      },
+      "sites": 3072
+    }
+  },
+  "gb10UncompressedSha256": "199022af0ae661839b149d52e842647ed361a2615b8991569816d4b7cd40104d",
+  "macUncompressedSha256": "199022af0ae661839b149d52e842647ed361a2615b8991569816d4b7cd40104d",
+  "release": "09f973d3e594fb6f66e9b492f7380793a21787ac",
+  "run": 543
+}

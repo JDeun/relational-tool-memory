@@ -318,14 +318,64 @@ python research/evaluations/rtm_route_recency_preflight.py \
 
 무통보 전환에서 양성 대조의 Brier가 같은 비용의 반복 진단보다 0.01 이상 낮고, 95% 정책 단위 쌍체 구간의 하한이 0보다 커야 한다. 정상에서 같은 대조 대비 열화의 95% 구간 상한을 0.005 이하로 요구한다. Mac과 GB10이 같은 원본을 내고 독립 재생이 예측 봉인을 재구성해야 한다. 현재 양성 대조만 쓰는 방식과 전체 과거 자료를 추가한 방식의 차이는 별도로 기록한다. 이 실험은 서명된 능동 계측의 검증이며 관계 어댑터의 추가 성능은 동일 서명 근거를 사용하는 후속 시험에서 판정한다.
 
+### R541 결과
+
+정상·무통보 전환 각각 독립 정책 1,024개를 네 도구에서 실행했다. 장치별 공급자 요청 98,304건과 네이티브 검사 114,688건을 기록했다. Mac에서 재실행한 서명, 예측과 정정 근거가 보관 원본과 일치했다. GB10도 같은 실행 기록과 예측 봉인을 냈다. 집계값 두 개에서만 약 $5.5\times10^{-19}$의 차이가 있었으며 비교 기록에서 GB10 원본의 해시를 재구성할 수 있다. [Mac 서명 원본](../research/results/rtm-autoresearch-541-mac.json.gz) · [GB10 집계와 해시](../research/results/rtm-autoresearch-541-device-comparison.json)
+
+| 보류 집단 | 과거 순서 | 반복 진단 | 독립 양성 대조 | 현재 증거만 |
+| --- | ---: | ---: | ---: | ---: |
+| 정상 | 0.12075 | 0.11617 | 0.12049 | 0.12076 |
+| 무통보 전환 | 0.13874 | 0.14185 | 0.12039 | 0.12012 |
+
+무통보 전환에서 양성 대조의 개선은 0.02146이었고 95% 쌍체 구간은 [0.01476, 0.02851]이었다. 정상에서 양성 대조의 열화는 0.00432였고, 95% 쌍체 구간 [0.00058, 0.00839]의 상한이 0.005를 넘어 상시 양성 대조의 채택을 보류했다. 양성 대조에 과거 순서까지 넣었을 때의 개선은 정상에서도 0.00027이었으며, 95% 쌍체 구간 [−0.00009, 0.00066]은 0을 포함했다.
+
+고정 실행 소스는 `c1ea9a83a77f163afce56425c73f4cd192e724ee`다. 후속 실행기의 기본 감사 모드에서 R541 보관본을 재생했다. [실행기](../research/evaluations/rtm_current_route_control.py) · [장치 비교 실행기](../research/evaluations/rtm_compare_current_route_control.py)
+
 ## R542 양성 대조를 받은 학습형 내부 관계 판독
 
 R541과 같은 개발 생성 분포에서 과거 네 결과, 현재 표식, 독립 양성 대조를 내부 기억에 쓴다. 양성 대조에는 기존 표식·과거 시기와 다른 기술자를 배정한다. 같은 파라미터 수와 학습 횟수의 개별 경험 대조, 동결 Qwen을 거친 내부 관계 판독, 동일한 여섯 결과를 받는 정확 대조를 비교한다. R541 보류 파일은 학습에 사용하지 않는다.
 
 두 집단의 확률과 선택을 전수 열거로 평가한다. Qwen 경로가 정확 대조보다 기대 Brier를 0.01 이상 줄이는 것이 내부 판독의 효용 기준이다. 별도로 Qwen 경로의 분기 결정이 정확 대조와 얼마나 일치하는지, 틀린 양성 대조값을 개발 기억에 썼다가 실제 값으로 정정하면 내부 판독이 처음과 같은 확률로 복구되는지 확인한다. 정정 복구와 예측 효용은 별도 판정이다.
 
+### R542 결과
+
+GB10에서 같은 11,945개 파라미터의 두 기억 구조를 개발 분포에서 800회 갱신했다. Qwen 내부 판독의 기대 Brier는 정상 0.12020, 무통보 전환 0.12128이었다. 동일 근거의 정확 대조는 각각 0.12013, 0.12085였다. Qwen의 추가 성능은 채택 기준에 미달했다. 정확 분기와 일치한 수는 개별 경험 61/64, 내부 관계 63/64, Qwen 관계 판독 60/64였다. 틀린 양성 대조값을 썼을 때 Qwen 확률은 64개 모두 달라졌고, 실제 값으로 정정하면 모두 복구됐다. 최대 복구 오차는 0이었다. 이 시험은 개발 분포의 상태 갱신을 검증했다. [개발 결과](../research/results/rtm-autoresearch-542-development.json) · [가중치](../research/models/r542) · [실행기](../research/evaluations/rtm_current_control_memory.py)
+
+실행 소스는 `396c7717521b13861094c1c61e110b5ef8808217`이며 R539·R540과 같은 시드와 Qwen 체크포인트를 사용했다. GB10에서 재실행한 개발 보고서와 두 가중치 파일이 바이트 단위로 일치했다.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_current_control_memory.py \
+  --checkpoint "$rtm_checkpoint" --weights "$rtm_weights/r542"
+```
+
 ## R543 서명된 첫 표식으로 추가 검사 선택
 
 R541의 항상 양성 대조를 실행하는 방식은 정상 집단에 손실을 줄 수 있다. 같은 첫 공급자 요청에서 실제 첫 표식을 읽고, 표식이 양성이면 독립 양성 대조를, 음성이면 같은 표식을 반복한다. 첫 요청의 서명에 실제 실행한 두 단계가 남으며, 다음 요청을 보내기 전에 수집기가 표식과 분기가 맞는지 확인한다. 과거와 첫 표식이 같은 상태에서 어느 추가 검사를 택할지는 사전 고정하며, 각 분기의 확률은 R541에 사용한 개발 분포에서 다시 계산한다.
 
 정확 열거에서 18개 과거 건수·현재 표식 조합에 대해 반복 진단 대비 정상 열화 0.0005 이하로 제한하면서 무통보 전환의 오차를 최소화했다. 양성 표식일 때만 양성 대조를 실행하는 규칙의 정상 열화는 0.00047, 무통보 전환 개선은 0.01918이다. 새 보류 분할은 정상과 무통보 전환 각각 독립 정책 3,072개로 구성한다. 정책마다 사전 고정한 네 도구와 두 전송 방식의 조합을 균형 있게 배정한다. 모든 방식은 과거 네 근거와 현재 두 공급자 호출을 쓰고, 첫 호출에서 네이티브 검사를 두 번 수행한다. R541과 같이 무통보 전환의 Brier 개선 0.01 이상과 95% 쌍체 구간 하한 양수, 정상 열화의 95% 구간 상한 0.005 이하를 요구한다. 각 예측은 후속 라벨 전에 봉인하며 같은 개입의 재실행이 일치해야 한다.
+
+### R543 결과
+
+Mac과 GB10에서 각각 독립 정책 6,144개를 보류 평가했다. 장치별 OpenAPI·MCP 요청 각 30,720건, 네이티브 검사 각 36,864건을 기록했다. 두 장치의 원본이 바이트 단위로 일치했다. 첫 표식과 다른 검사를 했다고 서명한 패킷은 공급자 서명이 유효해도 거부했다. Mac 감사에서 승인한 분기, 각 실행 서명, 새 시도 아이디로 다시 수행한 개입, 예측 봉인을 전부 재생했다.
+
+| 보류 집단 | 반복 진단 Brier | 선별 진단 Brier | Brier 개선과 95% 쌍체 구간 |
+| --- | ---: | ---: | --- |
+| 정상 3,072개 | 0.11701 | 0.11678 | 0.00023 [−0.00160, 0.00192] |
+| 무통보 전환 3,072개 | 0.14618 | 0.12645 | 0.01973 [0.01602, 0.02332] |
+
+무통보 전환의 개선은 0.01을 넘었고, 정상 집단에서 열화의 구간 상한 0.00160은 허용한 0.005 이하였다. 두 채택 조건은 주어진 전환과 양성 대조 품질의 범위에서 충족했다. 이 시험은 서명된 선별 계측 경로를 확인했다. 제품에서 이 규칙을 사용하려면 공급자가 서명하는 두 단계의 역할과 양성 대조의 품질을 승인 정책에 연결하고 원장 복구를 검증해야 한다. [Mac 서명 원본](../research/results/rtm-autoresearch-543-mac.json.gz) · [GB10 원본 재구성 자료](../research/results/rtm-autoresearch-543-device-comparison.json)
+
+고정 소스는 `09f973d3e594fb6f66e9b492f7380793a21787ac`다. R543의 예측 봉인은 `638fdb52365b82ffea31e7508ff5cb304cf2ed50878acb2bb6f0fd5c339a1dfa`다. 비교 실행기는 같은 예측, 서명, 검사값을 사용하고 GB10 집계만 적용해 압축 해제 원본의 해시를 재구성한다.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_current_route_control.py --audit \
+  research/results/rtm-autoresearch-541-mac.json.gz
+python research/evaluations/rtm_compare_current_route_control.py --verify \
+  research/results/rtm-autoresearch-541-mac.json.gz research/results/rtm-autoresearch-541-device-comparison.json
+python research/evaluations/rtm_current_route_control.py --audit \
+  research/results/rtm-autoresearch-543-mac.json.gz --selective
+python research/evaluations/rtm_compare_current_route_control.py --verify \
+  research/results/rtm-autoresearch-543-mac.json.gz research/results/rtm-autoresearch-543-device-comparison.json
+```
