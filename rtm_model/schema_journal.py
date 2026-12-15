@@ -101,6 +101,8 @@ def planned(name, state, revision, check):
         plan["confirm_instruments"] = list(check.confirmation)
     if check.joint_hypothesis:
         plan["joint_hypothesis_probe"] = True
+    if check.independent_of_sources:
+        plan["independent_of_sources"] = list(check.independent_of_sources)
     binding = canonical([name, revision, state["grid_sha256"], state["weights_sha256"], plan])
     return {**plan, "plan_sha256": sha256(binding.encode()).hexdigest()}
 
@@ -237,7 +239,8 @@ class SchemaJournal:
         revision, memory, temporal, policy = self._view(name)
         plan = None
         if may_forecast(temporal, policy, policy.get("policy_version")):
-            plan = planned(name, memory.snapshot(), revision, memory.plan())
+            check = memory.plan(read_sources=lambda ids: self.ledger.receipt_sources(name, revision, ids))
+            plan = planned(name, memory.snapshot(), revision, check)
         return {"revision": revision, "plan": plan, **policy}
 
     def temporal_plan(self, name):
@@ -442,11 +445,17 @@ class SchemaJournal:
             elif kind == "temporal_reset":
                 temporal.reset()
             elif kind == "probe":
-                check = memory.plan()
+                def read_sources(identities):
+                    return self.ledger.receipt_sources(name, revision, identities)
+
+                check = memory.plan(read_sources=read_sources)
                 plan = planned(name, state, revision, check)
                 if plan is None or plan["point"] != event["point"] or plan["plan_sha256"] != event["plan_sha256"]:
                     raise ServiceError(409, "stale_probe", "The intervention is not the approved plan at this revision.")
-                memory.record(event["event_id"], check, event["rejected"], failure_code=failure_code)
+                if event["source"] in check.independent_of_sources:
+                    raise ServiceError(409, "probe_source_conflict", "This intervention requires an independent source.")
+                memory.record(event["event_id"], check, event["rejected"], failure_code=failure_code,
+                              read_sources=read_sources)
             elif kind == "correct":
                 if temporal is None:
                     memory.correct(event["target"], event["rejected"], failure_code=failure_code)

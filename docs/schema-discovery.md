@@ -215,6 +215,8 @@ GB10에서 OpenAPI·SQLite와 MCP·JSON Schema의 네 제약을 검증했습니�
 
 두 이진 자동 계측, 공동 가설 배열 판독, 정책 버전에 결합된 계측과 실행 영수증을 함께 사용하는 새 스코프에는 `"adaptive_joint_probes": true`를 지정할 수 있습니다. 승인된 요청 묶음에 두 계측값의 네 조합이 모두 있으면 서비스는 현재 증거를 바탕으로 남은 검사의 기대 횟수를 계산합니다. 기존 관측과 같은 승인점도 독립 실행으로 다시 확인할 수 있습니다. 이 계획은 `/probe` 응답에 `joint_hypothesis_probe`가 `true`로 붙으며, 실행기는 현재 리비전에 결합된 `plan_sha256`과 실제 실행 영수증을 기존 `probe` 이벤트로 제출합니다. 예측에는 출처가 서로 다른 관측과 개입이 필요합니다. Mac과 GB10의 OpenAPI·MCP 정책 전환 시험에서 계획된 개입이 각각 13회에서 8회로 줄었고 전환 전후 보류 표본 160건을 모두 맞혔습니다. [설정 범위와 재현](../research-history/physical-policy-instance-autoresearch.md#r626-제품-계획에서의-두-역할-적응-검사)
 
+결과표 확인이 끝났어도 서로 다른 출처의 대비가 빠졌으면 `/probe`가 남은 `confirm_instruments`를 담은 재확인 계획을 발급합니다. `independent_of_sources`가 있으면 실행기는 열거된 출처 그룹과 독립적으로 얻은 결과를 제출해야 합니다. 같은 출처의 영수증을 제출하면 `409 probe_source_conflict`를 반환합니다. 출처 그룹은 신뢰된 실행기의 `source` 기록에서 읽으며, 공급자 영수증은 해당 정책에서 어느 요청을 실행했는지 결합합니다. [공유 출처 대조와 재시작 시험](../research-history/physical-policy-instance-autoresearch.md#r627-출처가-겹친-두-계측의-확인-개입)
+
 정책 버전에 결합된 스코프의 학습형 판독에는 활성 `policy_version`을 예측 요청에 추가합니다. 서비스는 실제 원장 사건의 출처를 묶음으로 확인한 뒤 같은 승인점·결과·실행 유형별로 서로 다른 출처를 두 개까지 판독에 반영합니다. 반복 실행의 원본 사건과 정정 이력은 원장에 보관합니다. [누적 근거와 재시작 검증](../research-history/long-lived-hypothesis-evidence-autoresearch.md)
 
 계측 구성이 같은 승인 격자의 가설과 개입 인접 관계를 스코프에서 재사용합니다. 근거와 계획 유효성은 현재 리비전에서 다시 계산합니다. 모델 변환은 같은 기술자와 사후 확률에 한해 스코프별로 재사용합니다. GB10의 디스크 시험에서 스코프당 실제 기록 640건에 이른 뒤, 기록 직후 첫 조회 p95는 OpenAPI 5.44ms와 MCP 6.28ms였습니다. 정정·강제 종료 후 미실행 승인점 74개의 예측과 두 원장의 리비전 668이 통제 대조와 일치했습니다. [리비전 직후 조회](../research/results/rtm-autoresearch-460.json)

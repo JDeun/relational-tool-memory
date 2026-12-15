@@ -26,6 +26,7 @@ RUN = 623
 NEXT_VERSION = "supplier-2026-12-v2"
 START_MASKS = {"http": 6, "mcp": 8}
 CHANGED_MASKS = {"http": 9, "mcp": 7}
+SHARED_SOURCE = "controlled-shared-worker-batch"
 
 
 class AdaptiveTrial(supplier.SupplierTrial):
@@ -40,7 +41,7 @@ class AdaptiveTrial(supplier.SupplierTrial):
         assert self.measured.keys() == set(self.channels)
         for number in range(4):
             plan = self.ticket("probe")
-            if plan is None:
+            if plan is None or "confirm_instruments" in plan:
                 break
             assert plan["joint_hypothesis_probe"] is True
             point = plan["point"]
@@ -56,7 +57,58 @@ class AdaptiveTrial(supplier.SupplierTrial):
                               policy_version=self.policy, plan_sha256=plan["plan_sha256"], receipt=proof)
                 status, reject = self.request("POST", "events", stale)
                 assert status == 409 and reject["error"] == "stale_probe", (status, reject)
+        self.confirm_sources()
+
+    def confirm_sources(self):
         assert self.ticket("probe") is None
+
+
+class SharedSourceControl(AdaptiveTrial):
+    expect_abstention = True
+
+    def run_plan(self, *, seeds):
+        self.source_confirmations = []
+        super().run_plan(seeds=seeds)
+
+    def evidence_source(self, identity, kind):
+        return SHARED_SOURCE if kind in ("observe", "probe") else super().evidence_source(identity, kind)
+
+
+class SharedSourceRecovery(SharedSourceControl):
+    expect_abstention = False
+
+    def confirm_sources(self):
+        held = set(range(len(self.rows))) - self.touched
+        before = supplier.read_all(self, held)
+        assert len(held) >= 12 and all(reply["status"] == "abstained" for reply in before.values())
+        for _ in range(2):
+            plan = self.ticket("probe")
+            if plan is None:
+                break
+            assert plan["joint_hypothesis_probe"] and plan["confirm_instruments"]
+            assert plan["independent_of_sources"] == [SHARED_SOURCE]
+            point = plan["point"]
+            rejected = self.execute_point(point)
+            dependent = self.receipts.pop(point)
+            body = event(self.schema, dependent["attempt"], self.revision, "probe", point=point, rejected=rejected,
+                         policy_version=self.policy, plan_sha256=plan["plan_sha256"], receipt=dependent, source=SHARED_SOURCE)
+            status, error = self.request("POST", "events", body)
+            assert status == 409 and error["error"] == "probe_source_conflict", (status, error)
+            assert self.ticket("probe") == plan
+            assert self.execute_point(point) == rejected
+            independent = self.receipts.pop(point)
+            assert dependent["attempt"] != independent["attempt"]
+            entry = {**body, "event_id": independent["attempt"], "receipt": independent, "source": independent["attempt"]}
+            status, reply = self.request("POST", "events", entry)
+            assert status == 201, reply
+            self.revision = reply["revision"]
+            self.probes.append(entry)
+            self.touched.add(point)
+            assert self.request("POST", "events", entry) == (200, {"revision": self.revision, "replayed": True})
+            self.source_confirmations.append({"point": point, "roles": plan["confirm_instruments"],
+                                              "rejectedDependentReceipt": dependent["attempt"],
+                                              "acceptedIndependentReceipt": independent["attempt"]})
+        assert self.source_confirmations and self.ticket("probe") is None
 
 
 def exact_control(ledger, arm, prior, points, revision):
@@ -89,23 +141,27 @@ def assess(ledger, arm, prior, seed):
     held = tuple(sorted(set(range(len(arm.rows))) - arm.touched))
     assert len(held) >= 12 and arm.probes
     forecasts = supplier.read_all(arm, held)
-    assert all(reply["status"] == "tentative" and reply["revision"] == arm.revision for reply in forecasts.values()), forecasts
+    mode = "abstained" if getattr(arm, "expect_abstention", False) else "tentative"
+    assert all(reply["status"] == mode and reply["revision"] == arm.revision for reply in forecasts.values()), forecasts
     direct, masks = exact_control(ledger, arm, prior, held, arm.revision)
     structural = {index: arm.predict(index, "forecast") for index in held}
-    probabilities = {index: (forecasts[index]["probability"], float(direct[index]), structural[index].get("probability"))
+    probabilities = {index: (forecasts[index].get("probability"), float(direct[index]), structural[index].get("probability"))
                      for index in held}
     seal = sha256(supplier.canonical(probabilities).encode()).hexdigest()
     truth = {index: arm.execute_point(index) for index in held}
     assert seal == sha256(supplier.canonical(probabilities).encode()).hexdigest()
-    delta = max(abs(values[0] - values[1]) for values in probabilities.values())
-    assert delta <= .002
+    errors = [abs(values[0] - values[1]) for values in probabilities.values() if values[0] is not None]
+    delta = max(errors, default=None)
+    assert mode == "abstained" or delta <= .002
     outcome = list(truth.values())
     methods = {kind: brier([values[column] for values in probabilities.values()], outcome)
                for column, kind in enumerate(("joint", "direct", "structural"))}
     return {"forecasts": forecasts, "predictionsBeforeOutcome": probabilities, "outcomes": truth,
             "sealedPredictionDigest": seal, "held": len(held), "interventions": len(arm.probes), "survivingMasks": masks,
             "brier": methods, "maximumExactControlDelta": delta,
-            "matchedDecisions": sum(int((values[0] >= .5) == (values[1] >= .5)) for values in probabilities.values())}
+            "matchedDecisions": sum(values[0] is not None and (values[0] >= .5) == (values[1] >= .5)
+                                    for values in probabilities.values()),
+            **({"sourceConfirmations": arm.source_confirmations} if isinstance(arm, SharedSourceControl) else {})}
 
 
 def advance(database, mask):
@@ -147,7 +203,7 @@ def roll(ledger, arm, database, prior, previous, role):
     return assess(ledger, arm, prior, last_seed)
 
 
-def run(checkpoint, weights, release, adaptive_probes=False):
+def run(checkpoint, weights, release, adaptive_probes=False, common_source=None):
     with TemporaryDirectory(prefix="rtm-joint-rollover-") as folder, ExitStack() as resources:
         root = Path(folder)
         databases = {role: root / f"{role}.sqlite" for role in START_MASKS}
@@ -172,7 +228,8 @@ def run(checkpoint, weights, release, adaptive_probes=False):
         common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest))
         options = (*common, *(item for scope in supplier.SCOPES.values() for item in ("--versioned-execution-scope", scope)))
         ledger = Ledger(database)
-        trial = AdaptiveTrial if adaptive_probes else supplier.SupplierTrial
+        trial = {"control": SharedSourceControl, "recover": SharedSourceRecovery}.get(common_source)
+        trial = trial or (AdaptiveTrial if adaptive_probes else supplier.SupplierTrial)
         with serve(root, options, database, viewer, executor, startup_timeout=280) as (process, read, write):
             arms = {role: trial(read, write, clients[role][0], case) for role, (case, _) in cases.items()}
             initial = {role: assess(ledger, arm, priors[role], 30 if role == "http" else 42) for role, arm in arms.items()}
@@ -196,10 +253,12 @@ def run(checkpoint, weights, release, adaptive_probes=False):
         audit = json.loads(subprocess.check_output([sys.executable, "-m", "rtm_service", "audit-schema", "--db",
                                                     database, *common], timeout=280))
         assert audit == {arm.name: arm.revision for arm in arms.values()}
-        return {"run": 626 if adaptive_probes else RUN, "release": release, "initial": initial, "replacement": rolled, "auditedRevisions": audit,
+        run_number = 627 if common_source else 626 if adaptive_probes else RUN
+        return {"run": run_number, "release": release, "initial": initial, "replacement": rolled, "auditedRevisions": audit,
                 "verifiedSupplierSignatures": {role: len(evidence) for role, (_, evidence) in clients.items()},
                 "staleExecutionRejected": 2, "staleEvidenceRejected": 2, "scopesIsolated": 2, "restartRecovered": True,
-                **({"staleProbeBindingsRejected": 4} if adaptive_probes else {})}
+                **({"staleProbeBindingsRejected": 4} if adaptive_probes else {}),
+                **({"commonSourceMode": common_source} if common_source else {})}
 
 
 if __name__ == "__main__":
@@ -208,5 +267,7 @@ if __name__ == "__main__":
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--release", required=True)
     parser.add_argument("--adaptive-probes", action="store_true")
+    parser.add_argument("--common-source", choices=("control", "recover"))
     args = parser.parse_args()
-    print(json.dumps(run(args.checkpoint, args.weights, args.release, args.adaptive_probes), sort_keys=True, indent=2))
+    print(json.dumps(run(args.checkpoint, args.weights, args.release, args.adaptive_probes or bool(args.common_source),
+                         args.common_source), sort_keys=True, indent=2))

@@ -569,6 +569,22 @@ class LearnedRelationProvenance(TestCase):
         base.retract("conflict")
         self.assertIsNone(base.plan())
 
+        sources = {identity: "shared-worker" for identity, _ in base._discovery.evidence}
+
+        def read_sources(identities):
+            return {identity: sources[identity] for identity in identities}
+
+        recovery = base.plan(read_sources=read_sources)
+        self.assertTrue(recovery.joint_hypothesis)
+        self.assertEqual(recovery.confirmation, ("first", "second"))
+        self.assertEqual(recovery.independent_of_sources, ("shared-worker",))
+        outcome = instruments["first"][recovery.point] ^ instruments["second"][recovery.point]
+        base.record("independent", recovery, outcome, read_sources=read_sources)
+        sources["independent"] = "independent-worker"
+        self.assertIsNone(base.plan(read_sources=read_sources))
+        base.retract("independent")
+        self.assertEqual(base.plan(read_sources=read_sources).independent_of_sources, ("shared-worker",))
+
     def test_joint_masks_preserve_each_query_marginal_and_the_snapshot_mode(self):
         from itertools import product
 

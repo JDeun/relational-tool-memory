@@ -117,6 +117,7 @@ class Check:
     discriminating: bool = True
     confirmation: tuple[str, ...] = ()
     joint_hypothesis: bool = False
+    independent_of_sources: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -324,8 +325,9 @@ class Discovery:
                     return Check(self.revision, anchor, point, self._epoch, discriminating=False, confirmation=instruments)
         return None
 
-    def joint_check(self, anchor, point):
-        return Check(self.revision, anchor, point, self._epoch, discriminating=False, joint_hypothesis=True)
+    def joint_check(self, anchor, point, *, confirmation=(), independent_of_sources=()):
+        return Check(self.revision, anchor, point, self._epoch, discriminating=False, confirmation=confirmation,
+                     joint_hypothesis=True, independent_of_sources=independent_of_sources)
 
     def record(self, identity, check, rejected, *, failure_code=None):
         if self.plan() != check or check is None:
