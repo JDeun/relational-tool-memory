@@ -590,6 +590,19 @@ Mac에서 R639의 OpenAPI와 MCP를 실제 도구 결과로 다시 준비하고,
 
 R632와 같은 공개 Belebele 32문항에서 같은 모델의 직접 답변과 모두 일치하고 전체 24건 및 언어별 5건을 맞히며 p95 15초 이내를 충족해야 한다. 대화 중 두 원장의 리비전과 내용 및 공급자 실행 수가 보존되어야 한다. 중계기에 장애를 일으켰을 때 일반 대화와 버전 예측 대화는 503을 반환하고, 실행기의 기존 예측은 유지되어야 한다.
 
+### R641 결과
+
+OpenAPI와 MCP에서 경계 양쪽의 현재 확률을 묻는 네 언어 질문 16건에 같은 스냅샷의 실행기와 정확히 같은 확률, 버전, 리비전을 반환했습니다. 과거를 묻는 8건과 종료된 버전으로 현재를 묻는 8건의 확률은 보류했습니다. 대화 처리 중 두 원장의 내용과 리비전은 동일했고 공급자 실행은 0건이었습니다.
+
+공개 독해 32건의 답은 직접 호출한 Gemma 및 R632의 같은 문항에 준 답과 모두 일치했습니다. 영어 8건, 스페인어 6건, 일본어 7건, 한국어 8건을 맞혔으며 p95는 8.50초였습니다. 대화 중계 장애가 발생하자 일반 대화와 조건부 예측 대화는 503을 반환했습니다. 실행기 경로의 조건별 예측 90건은 일치했습니다. [문항별 비교와 장애 격리](../research/results/rtm-autoresearch-641-conditional-multilingual-chat.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations" \
+python research/evaluations/rtm_schema_three_role_chat_isolation.py --request-conditions \
+  --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+  --dataset "$BELEBELE_DIR" --release "$(git rev-parse --short HEAD)"
+```
+
 ## R642 조건 탐색 판독의 저널 증가 비용 분해
 
 R640의 지연을 해석하기 위해 두 조건의 결과표와 경계가 확인된 고정 스코프를 만든다. 승인 요청과 확정 결과는 일정하게 유지하고 동일 결과의 저널 관측을 32건부터 1,800건까지 늘린다. 스냅샷 재현, 조건 후보 재구성, 출처 조회, 재구성 이후 첫 판독과 같은 리비전의 후속 판독을 따로 측정한다. 모델 순전파는 고정 판독으로 대체해 비용 측정에서 제외한다. 두 경계 쪽의 예측이 정확한지 먼저 확인하고, 모든 계측에서 원래 예상 결과가 유지되는지 검증한다. 이 진단에는 운영 부하의 채택 판정을 적용하지 않는다.
