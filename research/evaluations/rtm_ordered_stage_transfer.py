@@ -51,10 +51,10 @@ OPERATORS = ((0, 1), (1, 0), (0, 0), (1, 1))
 AXIS_PRIOR = {(0, 1): 1 / 6, (0, 2): 1 / 6, (1, 2): 1 / 6, (0, 1, 2): .5}
 
 
-def held_worlds():
+def held_worlds(start=START, seed="rtm/502/held-cohorts"):
     groups = list(product(("sharedEffect", "mixedEffects"), product((0, 1), repeat=2))) * 3
-    Random("rtm/502/held-cohorts").shuffle(groups)
-    return {START + block * 8 + offset: group for block, group in enumerate(groups) for offset in range(8)}
+    Random(seed).shuffle(groups)
+    return {start + block * 8 + offset: group for block, group in enumerate(groups) for offset in range(8)}
 
 
 def install_ordered(db, worlds):
@@ -93,12 +93,15 @@ def validate_native(arguments, strict):
     return 0
 
 
-def resolve(database, **arguments):
+def resolve(database, *, allow_challenge=False, **arguments):
     with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as db:
         operators = db.execute("SELECT operator_a, operator_b, operator_joint FROM stage_operations WHERE world = ?",
                                (arguments["world"],)).fetchone()
+        challenge = arguments.get("challenge")
+        if challenge is not None and not allow_challenge:
+            raise ValueError("This native preview does not authorize a stage challenge.")
         return execute(db, arguments, stage_details=True, apply_stage=lambda axis, before: OPERATORS[operators[axis]][before],
-                       validate=validate_native)
+                       validate=validate_native, challenge=challenge)
 
 
 @cache
@@ -125,7 +128,7 @@ def layouts(axes):
     return options
 
 
-def posterior(visible, sources, target, attached, reached, transitions):
+def posterior(visible, sources, target, attached, reached, transitions, *, with_layout=False):
     detached = [[(table, .125) for table in compatible(visible[kind])] for kind in TARGETS]
     needed = (tuple(reached),) if attached else tuple(AXIS_PRIOR)
     common, ordered = Counter(), Counter()
@@ -145,10 +148,11 @@ def posterior(visible, sources, target, attached, reached, transitions):
                     first, second = [linked[i] if uses_link else detached[i] for i, uses_link in enumerate(links)]
                     for (a, mass_a), (b, mass_b) in product(first, second):
                         table = (*origin, *a, *b)
+                        state = (table, layout) if with_layout else table
                         mass = AXIS_PRIOR[axes] * mass_a * mass_b
                         if same_law:
-                            common[table] += same_law * mass
-                        ordered[table] += flexible_law * mass
+                            common[state] += same_law * mass
+                        ordered[state] += flexible_law * mass
     return {"shared": common, "ordered": ordered}
 
 
