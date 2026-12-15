@@ -396,6 +396,8 @@ Mac과 GB10에서 각각 실제 OpenAPI·MCP 스코프를 열었다. 두 스코�
 
 실행 소스는 `40edd5f242d60668bfda63741a3713949170dcc4`다. 서비스에 포함하는 보정 자료와 R531의 고정 Qwen 체크포인트를 사용했다.
 
+같은 소스에서 GB10의 기존 R533 분기와 단일 서명 계측을 다시 비교했다. 두 전송의 보류 예측 40개와 측정값이 일치했고, 기존 두 호출 분기의 검사 횟수와 재시작 감사도 재현됐다. [이전 경로 호환 시험](../research/results/rtm-autoresearch-544-legacy-gb10.json)
+
 ```sh
 export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
 python research/evaluations/rtm_selective_diagnostic_release.py \
