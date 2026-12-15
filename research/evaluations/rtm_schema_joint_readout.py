@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import ExitStack, closing
+from datetime import datetime, timezone
 from functools import partial
 from hashlib import sha256
 from itertools import product
@@ -19,6 +20,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from jsonschema import Draft202012Validator
 from pydantic import BaseModel, ConfigDict
 from rtm_matched_route_revalidation import persistent_http_tool
+from rtm_hypothesis_retention_mixed_load import WINDOWS, WINDOW, mixed
 from rtm_schema_release import serve
 from rtm_schema_versioned_hypothesis_retention import BoundTrial
 from rtm_unlogged_conditions import brier
@@ -170,7 +172,7 @@ def stop(process):
     assert process.wait(timeout=20) < 0
 
 
-def run(checkpoint, weights, release):
+def run(checkpoint, weights, release, *, mixed_load=False):
     with TemporaryDirectory(prefix="rtm-joint-service-") as folder, ExitStack() as resources:
         root = Path(folder)
         databases = {role: root / f"{role}.sqlite" for role in SCOPES}
@@ -190,9 +192,25 @@ def run(checkpoint, weights, release):
         manifest.write_text(json.dumps({"scopes": [case[0] for case, _ in cases.values()]}))
         common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest))
         options = (*common, *(arg for name in SCOPES.values() for arg in ("--versioned-execution-scope", name)))
+        workload = None
         with serve(root, options, database, viewer, executor, startup_timeout=280) as (process, read, write):
             arms = {role: SupplierTrial(read, write, clients[role][0], case) for role, (case, _) in cases.items()}
             qualified = {role: validate_held(arm) for role, arm in arms.items()}
+            if mixed_load:
+                started = datetime.now(timezone.utc).isoformat()
+                performance, _ = mixed(arms, {role: values for role, (values, _) in qualified.items()}, executor)
+                completed = datetime.now(timezone.utc).isoformat()
+                accepted = all(report["mismatches"] == 0 and all(window["accepted"] for window in report["windows"])
+                               for report in performance.values())
+                with closing(sqlite3.connect(f"file:{database}?mode=ro", uri=True)) as db:
+                    journal_mode = db.execute("PRAGMA journal_mode").fetchone()[0]
+                workload = {"accepted": accepted, "startedUTC": started, "completedUTC": completed,
+                            "windowSeconds": WINDOW, "windows": WINDOWS, "sqlite": sqlite3.sqlite_version,
+                            "journalMode": journal_mode, "scopes": performance}
+                for role, (values, report) in qualified.items():
+                    updated = {index: {**reply, "revision": arms[role].revision} for index, reply in values.items()}
+                    assert read_all(arms[role], updated) == updated
+                    qualified[role] = (updated, report)
             main, unrelated = arms["http"], arms["mcp"]
             expected = qualified["http"][0]
             other = qualified["mcp"][0]
@@ -226,11 +244,14 @@ def run(checkpoint, weights, release):
         audit = json.loads(subprocess.check_output([sys.executable, "-m", "rtm_service", "audit-schema",
                                                     "--db", database, *common], timeout=280))
         assert audit == {arm.name: arm.revision for arm in arms.values()}
-        return {"run": RUN, "release": release, "suppliers": {role: report for role, (_, report) in qualified.items()},
-                "schemaDigests": {role: schema.digest for role, (_, schema) in cases.items()},
-                "auditedRevisions": audit, "verifiedSupplierSignatures": {role: len(evidence) for role, (_, evidence) in clients.items()},
-                "withdrawnForecasts": len(withdrawn), "restoredForecasts": len(restored), "isolatedForecasts": len(other),
-                "coldRestarts": 2, "restoredAfterRestart": True}
+        result = {"run": RUN, "release": release, "suppliers": {role: report for role, (_, report) in qualified.items()},
+                  "schemaDigests": {role: schema.digest for role, (_, schema) in cases.items()},
+                  "auditedRevisions": audit, "verifiedSupplierSignatures": {role: len(evidence) for role, (_, evidence) in clients.items()},
+                  "withdrawnForecasts": len(withdrawn), "restoredForecasts": len(restored), "isolatedForecasts": len(other),
+                  "coldRestarts": 2, "restoredAfterRestart": True}
+        if workload is not None:
+            result.update(run=622, mixedLoad=workload)
+        return result
 
 
 if __name__ == "__main__":
@@ -242,5 +263,6 @@ if __name__ == "__main__":
         parser.add_argument("--checkpoint", type=Path, required=True)
         parser.add_argument("--weights", type=Path, required=True)
         parser.add_argument("--release", required=True)
+        parser.add_argument("--mixed-load", action="store_true")
         args = parser.parse_args()
-        print(json.dumps(run(args.checkpoint, args.weights, args.release), sort_keys=True, indent=2))
+        print(json.dumps(run(args.checkpoint, args.weights, args.release, mixed_load=args.mixed_load), sort_keys=True, indent=2))
