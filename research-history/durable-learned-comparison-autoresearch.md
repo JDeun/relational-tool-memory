@@ -268,7 +268,16 @@ R521의 원래 가중치에 같은 원장 근거를 복원하면 Qwen 이전 거
 
 GB10 새 보류 분할에서 미관측 조건의 내부 판독 Brier는 자유 판독 0.26777, 대칭 관계 판독 0.23894, 개발 빈도 직접 계산 0.20867이었다. 자유 판독 대비 내부 대칭 관계 개선의 95% 쌍체 구간은 [−0.00467, 0.06241]이었다. Qwen을 거친 대칭 관계 판독의 Brier는 0.23355였고 같은 Qwen을 거친 자유 판독 0.27352보다 0.03997 낮았다. 95% 쌍체 개선 구간은 [0.00591, 0.07421]이었다. Qwen 출력에서 극성을 한 번 더 대칭화했을 때 추가 변화는 약 0.00002였다. 직접 계산과의 차이로 R546은 채택 기준을 넘지 못했다. [Mac 보류 원본](../research/results/rtm-autoresearch-546-mac.json.gz) · [GB10 보류 원본](../research/results/rtm-autoresearch-546-gb10.json.gz)
 
-실행 소스는 `fc0249c2f84a0c9ee56b44788e1764faebd94e80`이며 세 가중치는 CUDA에서 같은 시드 `52201`와 학습 예시로 생성했다. 각 장치에서 독립 실행 후 정정한 정책 256개의 내부 상태와 확률을 복원했다. 보관된 R522 감사도 기존 가중치로 다시 실행했으며 정책 256개, 보류 요청 768개, 공급자 동작 3,945건이 일치했다. [학습 기록과 가중치](../research/models/r546) · [R546 실행기](../research/evaluations/rtm_complement_memory.py)
+실행 소스는 `fc0249c2f84a0c9ee56b44788e1764faebd94e80`이며 세 가중치는 CUDA에서 같은 시드 `52201`와 학습 예시로 생성했다. GB10 학습을 반복해 세 가중치와 학습 기록의 바이트 일치를 확인했다. 실제 재실행으로 정정한 정책 256개의 상태와 확률을 복원했다. 보관된 R522 감사도 기존 가중치로 다시 실행했으며 정책 256개, 보류 요청 768개, 공급자 동작 3,945건이 일치했다. [학습 기록과 가중치](../research/models/r546) · [R546 실행기](../research/evaluations/rtm_complement_memory.py)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_complement_memory.py --diagnose \
+  research/results/rtm-autoresearch-521-diagnosis.json --weights research/models/r546
+python research/evaluations/rtm_complement_memory.py --evaluate \
+  --checkpoint "$rtm_checkpoint" --weights research/models/r546 \
+  --release fc0249c2f84a0c9ee56b44788e1764faebd94e80
+```
 
 ## R547 두 이진 조건의 방향과 이름에 대한 대칭 판독
 
@@ -296,7 +305,17 @@ R547의 평균 판독은 두 조건의 표기에 따른 오차를 줄이면서�
 
 Mac과 GB10의 새 분할에서 실제 보류 라벨 768개가 일치했고 학생 확률의 최대 장치 차이는 $4.30\times10^{-6}$였다. GB10 미관측 조건의 Brier는 한 번 읽는 학생 0.21864, 실제 결과만 학습한 한 번 판독 대조 0.22057, 여덟 번 읽는 교사 0.18928, 개발 빈도 직접 계산 0.17925였다. 대조 대비 개선은 0.00193으로 95% 구간 [−0.01280, 0.01657]에 들었고, 교사 대비 열화는 0.02936이었다. 한 번만 읽는 학생을 채택하지 않았다. 두 장치에서 정정 후 정책 256개의 확률을 복원했고 Mac에서 실제 실행 기록을 독립 감사했다. [Mac 원본](../research/results/rtm-autoresearch-548-mac.json.gz) · [GB10 원본](../research/results/rtm-autoresearch-548-gb10.json.gz) · [가중치](../research/models/r548) · [장치 비교](../research/results/rtm-autoresearch-548-device-comparison.json)
 
-첫 학습 시도에서 교사 질의의 배치 차원이 관측 배치와 달랐다. 전체 질의 목록을 각 관측 배치에 확장해 같은 목표와 판정 기준으로 다시 실행했다. 기록에 사용한 고정 소스는 `1ac1e7eff55dd1306278512e48a2694a0dc1b24e`다.
+첫 학습 시도에서 교사 질의의 배치 차원이 관측 배치와 달랐다. 전체 질의 목록을 각 관측 배치에 확장해 같은 목표와 판정 기준으로 다시 실행했다. GB10에서 두 가중치와 학습 기록이 재현됐다. 기록에 사용한 고정 소스는 `1ac1e7eff55dd1306278512e48a2694a0dc1b24e`다.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+gzip -dc research/results/rtm-autoresearch-547-mac.json.gz > rtm-547-mac.json
+python research/evaluations/rtm_axis_symmetric_memory.py --audit rtm-547-mac.json \
+  --weights research/models/r546
+gzip -dc research/results/rtm-autoresearch-548-mac.json.gz > rtm-548-mac.json
+python research/evaluations/rtm_axis_memory_distillation.py --audit rtm-548-mac.json \
+  --base research/models/r546 --weights research/models/r548
+```
 
 ## R549 같은 관계 예측을 유지하는 리비전 캐시와 일괄 판독
 
@@ -304,8 +323,32 @@ R547에서 효용이 확인된 여덟 표현의 내부 판독을 유지한다. �
 
 정확한 원 관측 및 정정 영수증을 사용한다. R547의 보류 정책 256개, 질의 768개에서 순차 판독과 일괄 판독의 확률 최대 차이 0.00002 이하, 응답 가능 여부와 분류의 일치, 모든 정정의 재현을 요구한다. 별도로 장치별 64개 리비전에서 새 상태 쓰기와 상태가 유지되는 같은 질의의 읽기를 비교한다. 양쪽 장치에서 일괄 판독의 따뜻한 조회 p95가 상태를 저장한 순차 대조보다 최소 20% 짧으면 제품 통합 후보로 유지한다. 이 측정은 내부 기억만 수행하며 Qwen의 전체 응답 지연과 제품 배포 판정은 별도다.
 
+### R549 GB10 결과
+
+동일한 원 관측과 보류 입력에서 확률 최대 차이는 $2.24\times10^{-8}$이었다. 분류가 바뀐 요청은 없었고 두 판독 모두 정정한 256개 상태에서 이전 확률을 복구했다. GB10의 상태 쓰기 p95는 순차 캐시 36.13ms, 일괄 4.01ms였다. 상태를 재사용할 때의 판독 p95는 순차 캐시 2.83ms, 일괄 3.92ms였다. 따뜻한 판독 비용 기준에 미달해 일괄 조회를 채택하지 않았다. 장치별로 192회 상태를 쓰고 네 번씩 반복 조회했다. [GB10 결과](../research/results/rtm-autoresearch-549-gb10.json)
+
 ## R550 일괄 관계 쓰기와 순차 캐시 판독의 결합
 
 R549의 GB10 예비 결과에서 일괄 쓰기와 판독은 확률을 재현했고 상태 쓰기 p95를 36.13ms에서 4.01ms로 낮췄다. 상태를 재사용하는 읽기는 2.83ms에서 3.92ms로 느려졌다. 교사가 학습한 여덟 조건 표현은 그대로 두고, 상태만 일괄 계산해 리비전별로 저장한 뒤 캐시된 순차 방식으로 읽는다. 같은 증거와 가중치에서 이전 두 방식과 함께 비교한다.
 
 각 장치에서 이전 기록의 256개 정책과 768개 질의, 실제 정정 뒤의 확률을 재현한다. 확률 최대 차이 0.00002 이하와 분류 일치를 유지해야 한다. 장치별 64개 리비전으로 짠 새 순서에서 리비전 쓰기 1회와 질의 읽기 4회의 전체 p95가 기존 순차 캐시보다 최소 20% 빨라야 한다. 상태가 유지되는 읽기의 p95 열화 허용치는 10%다. 이 기준은 내부 기억의 변경과 후속 조회에 해당한다. 후속 Qwen 호출의 비용은 별도다.
+
+### R550 GB10 결과
+
+일괄 쓰기와 순차 캐시 판독을 결합했을 때 쓰기 한 번과 읽기 네 번의 p95는 13.89ms였다. 순차 캐시의 46.40ms에서 70.1% 감소했다. 상태가 유지되는 읽기만의 p95는 2.95ms로 순차 캐시 2.75ms 대비 7.3% 열화했고, 정한 10% 이하였다. 기준 확률과의 최대 차이는 $2.24\times10^{-8}$이었고, 같은 768개 질의의 응답 가능 여부와 분류가 일치했다. 잘못된 기록을 수정한 256개 정책의 상태와 예측을 모두 재생했다. [GB10 결과](../research/results/rtm-autoresearch-550-gb10.json)
+
+R549와 R550은 각각 `6cc8d94c1524a38f3406535c4b938c9bd6da0a6f`, `352ca6addc263bc8f7f5b4a2975dbfdb9af04aab`를 실행했다. 각 장치의 R547 원본과 같은 R546 대칭 관계 가중치를 사용했다. [재현 실행기](../research/evaluations/rtm_batched_axis_memory.py)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+gzip -dc research/results/rtm-autoresearch-547-gb10.json.gz > rtm-547-gb10.json
+python research/evaluations/rtm_batched_axis_memory.py --batched-write \
+  --archive rtm-547-gb10.json --weights research/models/r546/equivariant.safetensors \
+  --release 352ca6addc263bc8f7f5b4a2975dbfdb9af04aab
+```
+
+## R551 전체 관측 한도에서 일괄 쓰기의 메모리 비용
+
+R550과 같은 가중치에서 관측 16·64·128·256개를 처리한다. 실측한 R547 한 정책의 관측 유형과 결과를 재사용해 크기만 늘린 스트레스 표본이다. 같은 출처 안에 반복된 자료는 같은 출처로 묶는다. 256개 관측의 상삼각 쌍은 32,640개이므로 두 극성의 열여섯 상태를 동시에 만들면 522,240개의 쌍 자리가 필요하다. 후보는 한 번에 131,072개 이하의 쌍 자리를 다루도록 상태 배열을 순서대로 나눈다. 각 상태의 자료와 읽기는 그대로 사용한다.
+
+장치별로 사례와 실행 방식을 별도 프로세스에서 측정한다. 256개에서 모델을 올린 직후를 기준으로 잡은 최대 RSS 증가가 제한 없는 일괄 쓰기보다 20% 이상 적고, 같은 근거의 예측 최대 차이 0.00002 이하와 분류 일치를 유지해야 한다. 16개 관측에서는 기존과 같은 한 배치로 처리해야 한다. 쓰기 소요와 중간 관측 규모의 메모리는 함께 보관한다. 이 시험의 반복 자료는 성능·메모리 압력 검증용이다.
