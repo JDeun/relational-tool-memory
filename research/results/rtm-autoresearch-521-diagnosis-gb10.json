@@ -1,0 +1,44 @@
+{
+  "groupingSensitivity": {
+    "singletonByDescriptor": {
+      "http": 0.7338633111165368,
+      "mcp": 0.7338633001067822
+    },
+    "singletonByExecution": {
+      "http": 0.49818832888491393,
+      "mcp": 0.6069430784914064
+    }
+  },
+  "scores": {
+    "http": {
+      "cases": 20,
+      "rawBrier": 0.4971737122884967,
+      "rawCorrect": 10,
+      "rawRange": [
+        0.9943317174911499,
+        1.0
+      ],
+      "servedBrier": 0.4340850894117607,
+      "servedCorrect": 10,
+      "servedRange": [
+        0.9285515074033525,
+        0.9305623148900158
+      ]
+    },
+    "mcp": {
+      "cases": 20,
+      "rawBrier": 0.5000273881040735,
+      "rawCorrect": 10,
+      "rawRange": [
+        0.9893302321434021,
+        1.0
+      ],
+      "servedBrier": 0.4351306488878163,
+      "servedCorrect": 10,
+      "servedRange": [
+        0.9264150469998002,
+        0.9305623148900158
+      ]
+    }
+  }
+}
