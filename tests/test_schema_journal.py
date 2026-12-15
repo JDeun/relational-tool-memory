@@ -562,6 +562,88 @@ class LearnedInstrumentSelection(TestCase):
     def test_signed_stage_diagnostic_binds_content_and_plan_through_replay(self):
         self.check_atomic_stage_diagnostic(signer=Ed25519PrivateKey.generate())
 
+    def test_stale_route_uses_current_signed_common_value_and_approved_second_lane(self):
+        schema = ToolSchema({"type": "object"})
+        raw = [{"profile": profile, "bad": 1} for profile in ("site-a", "site-b")]
+        signer = Ed25519PrivateKey.generate()
+
+        def projection(name):
+            return {"stage": name, "projection": "after"}
+
+        settings = {name: projection(name) for name in ("first", "second")}
+        stage = {
+            "points": [{"payload": {"point": point, "read": "witness"}, "context": {}} for point in range(2)],
+            "channels": settings, "atomic": True, "signing_public_key": signer.public_key().public_bytes_raw().hex(),
+            "adaptive_route": {"route_bits": [projection("high"), projection("low")], "current": projection("current"),
+                               "witness": projection("confirmed"),
+                               "challenge_points": [[{"payload": {"point": point, "read": lane}, "context": {}}
+                                                     for lane in range(5)] for point in range(2)],
+                               "stale_fallback": {"common": projection("fresh"), "channel": "first", "lane": 2}},
+        }
+        catalog = instrument_catalog({"purpose": "check", "channels": {"first": "limit", "second": "mode"},
+                                      "stage_diagnostics": stage}, schema=schema, point_count=2)
+        memory = SchemaRTM(FakeReader(), schema.digest, [schema.measure(payload, context={}) for payload in raw],
+                           scope="approved", instrumentation=catalog, bind_policy_version=True,
+                           require_versioned_measurements=True)
+        directory = Path(self.enterContext(TemporaryDirectory()))
+        ledger = Ledger(directory / "fallback.sqlite3")
+        journal = SchemaJournal(ledger, {"approved": (schema, memory)})
+        policy = "policy-7"
+
+        def append(event_id, revision, kind, **fields):
+            return journal.append("approved", {"event_id": event_id, "expected_revision": revision, "type": kind,
+                                               "schema_sha256": schema.digest, "source": "fixture",
+                                               "policy_version": policy, **fields})
+
+        append("epoch", 0, "policy_epoch")
+        append("first-observation", 1, "observe", point=0, rejected=0)
+        append("second-observation", 2, "observe", point=1, rejected=1)
+        ticket = journal.measurement_plan("approved")
+        spec = ticket["plan"]["adaptive_route"]
+
+        called = []
+        missing = True
+
+        def provider(action, point, binding):
+            called.append((action, point))
+            if action == "witness":
+                steps = ["high", "low", "current", "confirmed"]
+                bits = [1, 0, point, int(point == 0)]
+                if point == 0 and not missing:
+                    steps.append("fresh")
+                    bits.append(1)
+                identity = spec["witness_requests"][point]
+            else:
+                lane = 3 if point == 0 else 0
+                self.assertEqual(action, "lane-2" if point == 0 else "common")
+                steps, bits = (["second"], [0]) if point == 0 else (["first", "second"], [0, 1])
+                identity = spec["challenge_requests"][point][lane]
+            packet = {"point": point, "receipt": {
+                "scope": "approved", "request_sha256": identity, "policy_version": policy, "status": "completed",
+                "attempt": f"{len(called):064x}", "outcome": 0,
+            }, "executed_steps": steps, "executed_transitions": [
+                [name, before, after] for name, before, after in zip(steps, [0, *bits[:-1]], bits, strict=True)
+            ]}
+            return {**packet, "signature": signer.sign(stage_signature_payload(packet, binding)).hex()}
+
+        with self.assertRaisesRegex(ToolProtocolError, "approved stage did not execute"):
+            collect_adaptive_measurement(ticket, scope="approved", read=provider)
+        self.assertEqual(called, [("witness", 0)])
+        missing = False
+        called.clear()
+        evidence = collect_adaptive_measurement(ticket, scope="approved", read=provider)
+        self.assertEqual(called, [("witness", 0), ("lane-2", 0), ("witness", 1), ("common", 1)])
+        del evidence["status"], evidence["policy_version"]
+        first, second = evidence["adaptive_readings"]
+        changed = {**first["witness"], "executed_transitions": [*first["witness"]["executed_transitions"][:-1], ["fresh", 1, 0]]}
+        altered = {**evidence, "adaptive_readings": [{**first, "witness": changed}, second]}
+        with self.assertRaisesRegex(ServiceError, "signature"):
+            append("changed", 3, "measure", **altered)
+        self.assertEqual(ledger.get("approved")[1]["measured"], {})
+        append("complete", 3, "measure", **evidence)
+        self.assertEqual(ledger.get("approved")[1]["measured"], {"first": [1, 0], "second": [0, 1]})
+        self.assertEqual(SchemaJournal(ledger, {"approved": (schema, memory)}, create=False).audit(), {"approved": 4})
+
     def check_atomic_stage_diagnostic(self, *, signer=None):
         schema = ToolSchema({"type": "object"})
         raw = [{"profile": profile, "bad": 1} for profile in ("site-a", "site-b")]

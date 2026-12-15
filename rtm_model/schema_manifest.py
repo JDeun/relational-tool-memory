@@ -22,8 +22,9 @@ def diagnostic_identity(schema, point):
     return request_identity(point["payload"], point["context"])
 
 
-def adaptive_catalog(schema, adaptive, identities):
-    shape(adaptive, ("route_bits", "current", "witness", "challenge_points"))
+def adaptive_catalog(schema, adaptive, identities, channels):
+    optional = ("stale_fallback",) if isinstance(adaptive, dict) and "stale_fallback" in adaptive else ()
+    shape(adaptive, ("route_bits", "current", "witness", "challenge_points", *optional))
     bits = adaptive["route_bits"]
     require(isinstance(bits, list) and len(bits) == 2
             and all(map(valid_stage_projection, (*bits, adaptive["current"], adaptive["witness"]))),
@@ -36,8 +37,17 @@ def adaptive_catalog(schema, adaptive, identities):
     all_identities = [*identities, *(identity for row in choices for identity in row)]
     require(len(set(all_identities)) == len(all_identities),
             "Adaptive witness and challenge requests must each have a distinct identity.")
-    return {"route_bits": bits, "current": adaptive["current"], "witness": adaptive["witness"],
-            "witness_requests": identities, "challenge_requests": choices}
+    catalog = {"route_bits": bits, "current": adaptive["current"], "witness": adaptive["witness"],
+               "witness_requests": identities, "challenge_requests": choices}
+    if optional:
+        fallback = adaptive["stale_fallback"]
+        shape(fallback, ("common", "channel", "lane"))
+        require(valid_stage_projection(fallback["common"]) and isinstance(fallback["channel"], str)
+                and fallback["channel"] in channels and type(fallback["lane"]) is int
+                and 0 <= fallback["lane"] < len(ROUTE_CHALLENGES) - 1,
+                "A stale fallback requires a current stage projection, a registered channel and an approved lane.")
+        catalog["stale_fallback"] = fallback
+    return catalog
 
 
 def instrument_catalog(value, decimal_keys=(), *, schema=None, point_count=None):
@@ -86,7 +96,8 @@ def instrument_catalog(value, decimal_keys=(), *, schema=None, point_count=None)
             catalog["stage_diagnostics"]["signing_public_key"] = diagnostics["signing_public_key"]
         if "adaptive_route" in diagnostics:
             require("signing_public_key" in diagnostics, "An adaptive route requires a signed atomic diagnostic.")
-            catalog["stage_diagnostics"]["adaptive_route"] = adaptive_catalog(schema, diagnostics["adaptive_route"], identities)
+            catalog["stage_diagnostics"]["adaptive_route"] = adaptive_catalog(
+                schema, diagnostics["adaptive_route"], identities, stage_channels)
     return catalog
 
 
