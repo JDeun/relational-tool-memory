@@ -31,11 +31,13 @@ VERSIONED_COMPARISON = "policy-version-fallback/1"
 DISPATCH_COMPARISON = "policy-version-dispatch/1"
 EXTERNAL_DISPATCH_COMPARISON = "policy-version-external-reference-dispatch/1"
 RECEIPT_DISPATCH_COMPARISON = "policy-version-external-reference-receipt-dispatch/1"
+LEARNED_RECEIPT_COMPARISON = "policy-version-learned-vs-hypothesis-receipt-dispatch/1"
 EXTERNAL_COMPARISONS = (EXTERNAL_DISPATCH_COMPARISON, RECEIPT_DISPATCH_COMPARISON)
-DISPATCH_COMPARISONS = (DISPATCH_COMPARISON, *EXTERNAL_COMPARISONS)
+RECEIPT_COMPARISONS = (RECEIPT_DISPATCH_COMPARISON, LEARNED_RECEIPT_COMPARISON)
+DISPATCH_COMPARISONS = (DISPATCH_COMPARISON, *EXTERNAL_COMPARISONS, LEARNED_RECEIPT_COMPARISON)
 VERSIONED_COMPARISONS = (VERSIONED_COMPARISON, *DISPATCH_COMPARISONS)
 FALLBACK_COMPARISONS = (FALLBACK_COMPARISON, VERSIONED_COMPARISON, DISPATCH_COMPARISON)
-COMPARISONS = (HYPOTHESIS_COMPARISON, *FALLBACK_COMPARISONS, *EXTERNAL_COMPARISONS)
+COMPARISONS = (HYPOTHESIS_COMPARISON, *FALLBACK_COMPARISONS, *EXTERNAL_COMPARISONS, LEARNED_RECEIPT_COMPARISON)
 SHA256 = re.compile(r"[0-9a-f]{64}")
 SHA1 = re.compile(r"[0-9a-f]{40}")
 SOURCES = ("fixture", "public-replay", "customer-shadow")
@@ -134,7 +136,8 @@ class ShadowCapture:
         self.versioned = self.comparison in VERSIONED_COMPARISONS
         self.external_reference = self.comparison in EXTERNAL_COMPARISONS
         self.dispatch_required = self.comparison in DISPATCH_COMPARISONS
-        self.receipt_required = self.comparison == RECEIPT_DISPATCH_COMPARISON
+        self.receipt_required = self.comparison in RECEIPT_COMPARISONS
+        self.learned_comparison = self.comparison == LEARNED_RECEIPT_COMPARISON
         storage_version = 5 if self.receipt_required else 4 if self.dispatch_required else (
             3 if self.versioned else 2 if self.comparison else 1)
         require(hex_value(metadata["capture"]) and hex_value(metadata["reference_sha256"])
@@ -181,6 +184,9 @@ class ShadowCapture:
                 if self.receipt_required:
                     db.execute("ALTER TABLE attempts ADD COLUMN expected_request TEXT")
                     db.execute("ALTER TABLE attempts ADD COLUMN receipt_verified INTEGER NOT NULL DEFAULT 0")
+                if self.learned_comparison:
+                    db.execute("CREATE TABLE learned_binding (digest TEXT NOT NULL)")
+                    db.execute("ALTER TABLE attempts ADD COLUMN reference_kind TEXT")
                 db.execute("INSERT INTO binding VALUES (?, ?)", (canonical(self.metadata), binding))
                 db.execute(f"PRAGMA application_id={APP_ID}")
                 db.execute(f"PRAGMA user_version={storage_version}")
@@ -196,6 +202,16 @@ class ShadowCapture:
                 if actual != selected:
                     raise RuntimeError("SQLite could not enable the selected durable capture mode.")
         self.journal_mode = selected
+
+    def bind_learned_memories(self, snapshots):
+        require(self.learned_comparison and snapshots.keys() == self.scopes, "Expected the approved learned capture scopes.")
+        digest = self.digest("learned-capture-binding/1", snapshots)
+        with self._write() as db:
+            existing = db.execute("SELECT digest FROM learned_binding").fetchall()
+            if not existing:
+                db.execute("INSERT INTO learned_binding VALUES (?)", (digest,))
+            elif existing != [(digest,)]:
+                raise ValueError("The learned capture model or scope binding changed.")
 
     @contextmanager
     def service_lifetime(self):
@@ -317,12 +333,17 @@ class ShadowCapture:
         candidate_status = "structural" if self.external_reference and status == "predicted" else status
         reference = (result.get("reference_probability")
                      if self.comparison and not self.external_reference and result is not None else None)
+        reference_kind = result.get("reference_status") if self.learned_comparison and result is not None else None
         if result is not None:
-            predicted = ("tentative", "certified") if self.comparison and not self.external_reference else ("predicted",)
+            internal_hypothesis = self.comparison and not (self.external_reference or self.learned_comparison)
+            predicted = ("tentative", "certified") if internal_hypothesis else ("predicted",)
             if self.comparison in FALLBACK_COMPARISONS:
                 predicted = (*predicted, "structural")
             valid = ((status in predicted and valid_probability(probability)) or (status == "abstained" and probability is None))
             valid = valid and (reference is None or valid_probability(reference))
+            if self.learned_comparison:
+                valid = valid and (reference_kind == "abstained" if reference is None
+                                   else reference_kind in ("tentative", "certified"))
             if self.comparison in FALLBACK_COMPARISONS:
                 valid = valid and ((reference is None and status != "structural")
                                    or (status == "structural" and probability == reference))
@@ -346,6 +367,8 @@ class ShadowCapture:
             if self.comparison and saved_status != "error":
                 db.execute("UPDATE attempts SET candidate_status=?, reference_probability=? WHERE event=?",
                            (candidate_status, reference, event))
+                if self.learned_comparison:
+                    db.execute("UPDATE attempts SET reference_kind=? WHERE event=?", (reference_kind, event))
             return receipt(self._row(db, event), replayed=False, external=self.external_reference)
 
         return self._commit(write)
@@ -411,8 +434,11 @@ class ShadowCapture:
             execution = row["execution_status"]
             if execution == "pending":
                 execution = "awaiting_confirmation" if row["dispatch_at"] else "not_dispatched"
+            status, probability = row["candidate_status"], row["probability"]
+            if self.learned_comparison:
+                status, probability = row["reference_kind"] or "error", row["reference_probability"]
             return {"execution": execution, "outcome": row["outcome"], "observed_at": stamp(now_utc()),
-                    "forecast_status": row["candidate_status"], "probability": row["probability"]}
+                    "forecast_status": status, "probability": probability}
 
     def _versioned_outcome(self, scope, body):
         require(isinstance(body, dict), "Expected a tool execution report.")
@@ -487,6 +513,8 @@ def pair_details(row, *, external=False):
     candidate = row["candidate_status"] or "error"
     reference = reference_probability(row, external=external)
     reference_status = "abstained" if reference is None else "predicted"
+    if "reference_kind" in row.keys() and row["reference_kind"] is not None:
+        reference_status = row["reference_kind"]
     if candidate == "error" and not external:
         reference_status = "error"
     return {"candidate_status": candidate, "reference_status": reference_status, "revision": row["revision"]}
@@ -528,8 +556,12 @@ def export(path, output):
             raise RuntimeError("Expected a consistent policy-version binding.")
         if dispatch != (metadata.get("comparison") in DISPATCH_COMPARISONS):
             raise RuntimeError("Expected a consistent execution-grant binding.")
-        if receipt_bound != (metadata.get("comparison") == RECEIPT_DISPATCH_COMPARISON):
+        if receipt_bound != (metadata.get("comparison") in RECEIPT_COMPARISONS):
             raise RuntimeError("Expected a consistent execution-receipt binding.")
+        if metadata.get("comparison") == LEARNED_RECEIPT_COMPARISON:
+            bindings = db.execute("SELECT digest FROM learned_binding").fetchall()
+            if len(bindings) != 1 or not hex_value(bindings[0][0]):
+                raise RuntimeError("The learned capture has no verified scope binding.")
         external = metadata.get("comparison") in EXTERNAL_COMPARISONS
         current = stamp(now_utc())
         counts = db.execute("""SELECT count(*), count(outcome), count(CASE WHEN status='pending' AND deadline>? THEN 1 END)

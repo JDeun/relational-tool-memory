@@ -69,6 +69,10 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
             raise ValueError("Policy-bound evidence requires a policy-version capture.")
         if not shadow.receipt_required and any(cases[name][1].require_execution_receipts for name in shadow.scopes):
             raise ValueError("Execution-receipt scopes require a receipt-bound capture.")
+        if shadow.learned_comparison:
+            if not shadow.scopes <= bound_scopes or any(not cases[name][1].learned_memory_comparison for name in shadow.scopes):
+                raise ValueError("Learned capture requires approved policy-bound learned comparison scopes.")
+            shadow.bind_learned_memories({name: cases[name][1].snapshot() for name in shadow.scopes})
     elif shadow_tokens:
         raise ValueError("Shadow credentials require capture storage.")
 
@@ -189,7 +193,12 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
             try:
                 comparison = None if shadow.external_reference else shadow.comparison
                 result = await read_forecast(name, attempt["forecast"], comparison=comparison,
+                                             learned_compare=shadow.learned_comparison,
                                              policy_version=attempt.get("policy_version"))
+                if shadow.learned_comparison:
+                    result = {**result["learned"], "revision": result["revision"],
+                              "reference_probability": result["reference"].get("probability"),
+                              "reference_status": result["reference"]["status"]}
             except ServiceError:
                 result = None
             except BaseException:
@@ -199,8 +208,14 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
             with CancelScope(shield=True):
                 recorded = await run_in_threadpool(shadow.finish, event_id, result)
         if shadow.versioned and recorded["status"] != "error":
+            if shadow.learned_comparison:
+                status = recorded["pair"]["reference_status"]
+                probability = recorded["reference_probability"]
+            else:
+                status = recorded["pair"]["candidate_status"]
+                probability = recorded["probability"]
             recorded["decision"] = versioned_decision(attempt["event"], attempt["policy_version"], recorded["revision"],
-                                                       recorded["pair"]["candidate_status"], recorded["probability"])
+                                                       status, probability)
         return JSONResponse(recorded)
 
     async def shadow_outcome(request):

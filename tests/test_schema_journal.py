@@ -32,7 +32,7 @@ from rtm_service.adaptive_measurement import ADAPTIVE_STAGE_MEASUREMENT, collect
 from rtm_service.ledger import Ledger, ServiceError, canonical, safe_journal_mode, sqlite_connection, sqlite_transaction
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
 from rtm_service.shadow import (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON, FALLBACK_COMPARISON,
-                                HYPOTHESIS_COMPARISON, RECEIPT_DISPATCH_COMPARISON, VERSIONED_COMPARISON,
+                                HYPOTHESIS_COMPARISON, LEARNED_RECEIPT_COMPARISON, RECEIPT_DISPATCH_COMPARISON, VERSIONED_COMPARISON,
                                 ShadowCapture, ShadowWriter, export, stamp)
 from rtm_service.versioned_execution import (
     STAGE_MEASUREMENT, ToolProtocolError, collect_versioned_measurement, execute_versioned, recover_executed_stage,
@@ -263,6 +263,91 @@ class VersionedToolExecution(TestCase):
 
 
 class VersionedForecastRoute(IsolatedAsyncioTestCase):
+    async def test_receipt_capture_keeps_the_learned_forecast_in_shadow(self):
+        root = Path(self.enterContext(TemporaryDirectory()))
+        schema = ToolSchema({"type": "object"})
+        payload = {"kind": 0, "bad": 1, "context_bit": 0}
+        point = schema.measure(payload, context={})
+        projection = RelationProjection.load({"capability": ["value", "request", "kind"],
+                                              "input": ["value", "request", "bad"],
+                                              "contexts": [["instrument", "first"], ["value", "request", "context_bit"]]})
+        options = {"scope": "approved", "instrumentation": {"purpose": "validate", "channels": {"first": "limit"}},
+                   "relation_projection": projection,
+                   "hypothesis_prior": {"one-context": .25, "conjunction": .50, "exclusive": .25},
+                   "request_identities": [request_identity(payload, {})], "bind_policy_version": True,
+                   "require_execution_receipts": True, "learned_memory_comparison": True}
+        memory = SchemaRTM(FakeReader(), schema.digest, [point], **options)
+        cases = {"approved": (schema, memory)}
+        ledger_path = root / "ledger.sqlite3"
+        journal = SchemaJournal(Ledger(ledger_path), cases)
+        meta = {"capture": "a"*64, "reference_sha256": "b"*64, "release_commit": "c"*40,
+                "source_kind": "fixture", "timeout_ms": 1000, "scopes": ["approved"],
+                "comparison": LEARNED_RECEIPT_COMPARISON}
+        database = root / "capture.sqlite3"
+        capture = ShadowCapture(database, meta, b"k"*32)
+
+        def app_for(active_journal, active_capture, active_cases=cases):
+            return schema_app(active_cases, b"v"*32, prewarm=False, journal=active_journal, executor_token=b"e"*32,
+                              versioned_scopes=active_cases, shadow=active_capture, shadow_tokens=(b"p"*32, b"o"*32))
+
+        predictor, observer, executor = ({"Authorization": "Bearer " + token*32} for token in "poe")
+        route = "/v2/schema-memories/approved/shadow-"
+        query = {"event": "d"*64, "policy_version": "current-policy",
+                 "forecast": {"payload": payload, "context": {}, "schema_sha256": schema.digest}}
+        grant = {"event": query["event"], "policy_version": query["policy_version"]}
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app_for(journal, capture)), base_url="http://test") as client:
+            self.assertEqual((await client.post(route + "forecast", headers=observer, json=query)).status_code, 401)
+            self.assertEqual((await client.post(route + "forecast", headers=executor, json=query)).status_code, 401)
+            learned, reference = {"status": "predicted", "probability": .3}, {"status": "tentative", "probability": .4}
+            with patch.object(journal, "memory_comparison", return_value=(7, learned, reference)) as evaluated:
+                initial = await client.post(route + "forecast", headers=predictor, json=query)
+                self.assertEqual(initial.status_code, 200)
+            evaluated.assert_called_once_with("approved", point, {}, request_identity(payload, {}), policy_version="current-policy")
+            sealed = initial.json()
+            self.assertEqual((sealed["probability"], sealed["reference_probability"], sealed["revision"]), (.3, .4, 7))
+            self.assertEqual(sealed["decision"], {"attempt": query["event"], "policy_version": query["policy_version"],
+                                                  "revision": 7, "status": "tentative", "probability": .4})
+            self.assertEqual((await client.post(route + "dispatch", headers=predictor, json=grant)).status_code, 401)
+            accepted = await client.post(route + "dispatch", headers=executor, json=grant)
+            self.assertEqual((accepted.status_code, accepted.json()), (201, {"granted": True}))
+            receipt = {"scope": "approved", "attempt": query["event"], "policy_version": query["policy_version"],
+                       "status": "completed", "outcome": 1, "request_sha256": request_identity(payload, {})}
+            report = {**grant, "status": "completed", "outcome": 1, "receipt": receipt,
+                      "outcome_at": stamp(datetime.now(timezone.utc))}
+            swapped = {**report, "receipt": {**receipt, "request_sha256": "e"*64}}
+            self.assertEqual((await client.post(route + "outcome", headers=observer, json=swapped)).status_code, 409)
+            self.assertEqual((await client.post(route + "outcome", headers=observer, json=report)).status_code, 201)
+        view = capture.execution_view("approved", query["event"])
+        self.assertEqual((view["forecast_status"], view["probability"], view["outcome"]), ("tentative", .4, 1))
+
+        reopened = ShadowCapture(database, meta, b"k"*32)
+        restored = SchemaJournal(Ledger(ledger_path), cases, create=False)
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app_for(restored, reopened)), base_url="http://test") as client:
+            self.assertEqual((await client.post(route + "forecast", headers=predictor, json=query)).json(), {**sealed, "replayed": True})
+            again = await client.post(route + "dispatch", headers=executor, json=grant)
+            self.assertEqual((again.status_code, again.json()), (200, {"granted": False}))
+            with patch.object(restored, "memory_comparison", return_value=(8, None, reference)):
+                reply = (await client.post(route + "forecast", headers=predictor, json={**query, "event": "f"*64})).json()
+            self.assertEqual(reply["status"], "abstained")
+            self.assertEqual((reply["decision"]["probability"], reply["revision"]), (.4, 8))
+
+        changed_reader = FakeReader()
+        changed_reader.weights_digest = "changed"
+        changed = {"approved": (schema, SchemaRTM(changed_reader, schema.digest, [point], **options))}
+        other = SchemaJournal(Ledger(root / "other.sqlite3"), changed)
+        with self.assertRaisesRegex(ValueError, "binding changed"):
+            app_for(other, reopened, changed)
+        traces = root / "retained.jsonl"
+        export(database, traces)
+        raw = traces.read_text()
+        header, completed, abstained = [json.loads(line) for line in raw.splitlines()]
+        self.assertEqual(header["comparison"], LEARNED_RECEIPT_COMPARISON)
+        self.assertIs(completed["execution"]["receipt_verified"], True)
+        self.assertEqual(completed["pair"], {"candidate_status": "predicted", "reference_status": "tentative", "revision": 7})
+        self.assertEqual(abstained["pair"]["revision"], 8)
+        for private in (query["event"], query["policy_version"], receipt["request_sha256"], "context_bit"):
+            self.assertNotIn(private, raw)
+
     async def test_learned_comparison_requires_executor_and_an_opted_in_scope(self):
         root = Path(self.enterContext(TemporaryDirectory()))
         schema = ToolSchema({"type": "object"})

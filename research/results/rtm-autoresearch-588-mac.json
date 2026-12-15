@@ -1,0 +1,144 @@
+{
+  "audit": {
+    "http": 17,
+    "mcp": 16
+  },
+  "axisWeightsSha256": "e0822457fa364ce206ef935044bb685a4a61031ce551083a0df980c21fcc9d53",
+  "release": "a21489aaf0664a3a311afb5be657fc592db29021",
+  "restartDuplicateGrants": 0,
+  "restartReplayed": 42,
+  "run": 588,
+  "scopeRevisions": {
+    "http": {
+      "contradiction": 15,
+      "corrected": 16,
+      "prospective": 14
+    },
+    "mcp": {
+      "contradiction": 15,
+      "corrected": 16,
+      "prospective": 14
+    }
+  },
+  "scopes": {
+    "http": {
+      "candidate": 0.08788058381318588,
+      "reference": 2.913552752118995e-11
+    },
+    "mcp": {
+      "candidate": 0.08788231115585973,
+      "reference": 2.913552752118995e-11
+    }
+  },
+  "scorePolicy": {
+    "maximum_error_rate": 0.05,
+    "maximum_p95_ms": 100,
+    "maximum_p99_ms": 150,
+    "maximum_scope_brier_regression": 0.005,
+    "minimum_brier_gain": 0.01,
+    "minimum_cases": 40,
+    "minimum_forecast_rate": 0.8,
+    "minimum_label_rate": 0.9,
+    "minimum_labels_per_scope": 20,
+    "minimum_scopes": 2,
+    "minimum_window_seconds": 1,
+    "paired_utility_gate": {
+      "minimum_paired_label_rate": 0.95,
+      "minimum_paired_labels_per_scope": 20
+    }
+  },
+  "scoring": {
+    "candidateResponses": {
+      "abstained": 1,
+      "predicted": 42
+    },
+    "cases": 43,
+    "comparison": "policy-version-learned-vs-hypothesis-receipt-dispatch/1",
+    "eligiblePendingSourceVerification": false,
+    "executionResponses": {
+      "completed": 40,
+      "pending": 3
+    },
+    "gates": {
+      "boundedBrierGain": false,
+      "boundedWorstScope": false,
+      "count": true,
+      "errorRate": false,
+      "forecastRate": true,
+      "labelRate": true,
+      "p95": true,
+      "p99": true,
+      "pairedBrierGain": false,
+      "pairedLabelRate": false,
+      "pairedScopeLabels": true,
+      "pairedScopeRate": false,
+      "pairedWorstScope": false,
+      "pooledBrier": false,
+      "scopeBalancedBrier": false,
+      "scopeLabels": true,
+      "scopes": true,
+      "window": true,
+      "worstScope": false
+    },
+    "labeled": 40,
+    "p95Ms": 2.175,
+    "p99Ms": 3.148,
+    "pairedUtility": {
+      "eligible": 43,
+      "excludedPolicyConflicts": 0,
+      "minimumScopePairedLabelRate": 0.9090909090909091,
+      "minimumScopePairedLabels": 20,
+      "pairedLabelRate": 0.9302325581395349,
+      "pairedLabels": 40,
+      "pooledGainBounds": {
+        "lower": -0.09336112065153822,
+        "upper": -0.04688374707596101
+      },
+      "pooledPairedGain": -0.08788144745538726,
+      "scopeBalancedLowerGain": -0.09341166101364566,
+      "scopeBalancedPairedGain": -0.08788144745538727,
+      "unresolvedLabels": 3,
+      "worstScopeLowerGain": -0.09558489658426529,
+      "worstScopePairedGain": -0.0878823111267242
+    },
+    "passedMetricGates": false,
+    "pooledBrier": {
+      "reference": 2.9135527521189946e-11,
+      "rtm": 0.0878814474845228
+    },
+    "rates": {
+      "errors": 0.06976744186046512,
+      "forecasts": 0.9302325581395349,
+      "labels": 0.9302325581395349
+    },
+    "referenceResponses": {
+      "abstained": 1,
+      "tentative": 42
+    },
+    "releaseCommit": "a21489aaf0664a3a311afb5be657fc592db29021",
+    "responses": {
+      "error": 3,
+      "predicted": 40
+    },
+    "scopeBalancedBrier": {
+      "reference": 2.9135527521189946e-11,
+      "rtm": 0.08788144748452281
+    },
+    "scopes": 2,
+    "sourceKind": "fixture",
+    "tracesSha256": "5e1bcdf0b4ad101bc5fbbce467d19b9fb1e3e9f84d8070e1b63b4e53e489ff12",
+    "windowSeconds": 40.843292,
+    "worstScopeBrierRegression": 0.0878823111267242
+  },
+  "staleAbstained": true,
+  "traceMetadata": {
+    "capture": "ce7c827a2c14a6370f4f5a852f3f5080d64fc3ef8b1af0a49b54832f95616275",
+    "cases": 43,
+    "comparison": "policy-version-learned-vs-hypothesis-receipt-dispatch/1",
+    "labeled": 40,
+    "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "release_commit": "a21489aaf0664a3a311afb5be657fc592db29021",
+    "source_kind": "fixture",
+    "tracesSha256": "5e1bcdf0b4ad101bc5fbbce467d19b9fb1e3e9f84d8070e1b63b4e53e489ff12"
+  }
+}

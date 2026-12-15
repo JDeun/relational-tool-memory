@@ -359,6 +359,12 @@ GB10에서 독립 비교 예측 168건을 등록했습니다. 두 도구의 같�
 
 운영 원장에서 `require_execution_receipts`를 사용하는 범위는 `policy-version-external-reference-receipt-dispatch/1`로 새 섀도 수집 파일을 설정합니다. `completed` 보고에는 등록된 공급자가 반환하거나 읽기 전용 조회로 복구한 `receipt`를 포함합니다. 보고와 영수증의 범위, 시도, 정책, 결과가 일치하고 영수증의 `request_sha256`이 예약 당시 요청 본문과 문맥에 대응할 때 결과가 확정됩니다. 공급자 영수증과 원본 요청 해시는 저장하지 않으며, 내보내기에는 실행의 `receipt_verified` 여부를 포함합니다. 서명 검증의 배포 설정과 사전 등록 목록에도 새 비교 형식을 지정합니다. 관측자 토큰은 등록된 공급자의 실행 결과를 전달하는 실행기에 부여합니다. [실행 영수증 실험](../research-history/shadow-execution-receipts-autoresearch.md)
 
+### 동일 리비전에서 학습형 판독 채점
+
+`learned_memory_comparison: true`인 영수증 스코프의 제품 내 판독을 비교하려면 새 수집 원장에 `capture.comparison`을 `policy-version-learned-vs-hypothesis-receipt-dispatch/1`로 설정합니다. 이 모드의 `shadow-forecast` 본문은 `event`, `forecast`, `policy_version`을 받습니다. 서비스가 한 리비전에서 학습형 `probability`와 직접 가설 판독의 `reference_probability`를 함께 저장합니다. `pair.revision`은 두 값이 읽은 증거의 리비전입니다. 두 판독이 보류한 경우에는 해당 확률에 `null`을 반환합니다. `decision`과 도구 실행 설명에는 기존 가설 판독의 상태와 확률을 사용합니다.
+
+기존 실행권 발급, 제공자 정책 확인 및 실행 영수증 제출 절차를 따릅니다. 같은 시도는 재기동 뒤에도 처음 기록한 확률 쌍을 반환합니다. 수집 원장은 승인 스코프와 선언·가중치 바인딩이 바뀌면 재사용을 거부합니다. `export-shadow`로 내보낸 자료는 `rtm_field_readiness.py`에서 같은 리비전의 두 확률로 채점할 수 있습니다. 제품 기능의 정합성은 학습형 판독의 업무 결정 채택과 별도로 판정합니다. [계약 및 제품 시험](../research-history/live-learned-receipt-capture-autoresearch.md)
+
 GB10의 영수증 결합 시험에서 같은 정책·시도의 다른 요청 결과를 OpenAPI와 MCP 모두 거부했습니다. 서비스와 두 공급자 재시작 후 올바른 영수증 12건을 각각 한 번 확정했습니다. 2분 동시 부하에서는 완료 30,875건과 실행 전 정책 충돌 2,039건을 처리했습니다. 불일치는 0건이고 전체 등록 32,930건을 두 서명과 대조했습니다. p95는 26.99ms, p99는 29.49ms였습니다. 이 시험의 원장은 컨테이너 임시 파일시스템에 기록했습니다. [재시작 복구](../research/results/rtm-autoresearch-445.json) · [2분 부하](../research/results/rtm-autoresearch-446.json)
 
 별도 지역 정책 평가에서는 처음 관측에 없던 할당량을 계측하고 15번의 실제 개입을 수행했습니다. 정정 뒤 복원한 미사용 입력 24개의 예측이 모두 맞았고 영수증도 전체 등록과 일치했습니다. 동일 근거로 구성한 규칙 비교군도 24건을 맞혔습니다. Brier는 RTM 0.00548, 규칙 비교군 0으로 사전 효용 개선 목표에 미달했습니다. [동일 근거 평가](../research/results/rtm-autoresearch-448.json)

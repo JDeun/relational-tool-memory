@@ -26,7 +26,7 @@ from werkzeug.wrappers import Request, Response
 
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.ledger import safe_journal_mode
-from rtm_service.shadow import (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON, RECEIPT_DISPATCH_COMPARISON,
+from rtm_service.shadow import (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON, RECEIPT_COMPARISONS,
                                 VERSIONED_COMPARISON, export, now_utc, stamp)
 from rtm_service.versioned_execution import (
     execute_versioned, recover_versioned, request_identity, stage_signature_payload, valid_attempt, valid_version,
@@ -409,7 +409,7 @@ class VersionedCaptureTrial:
             comparison = DISPATCH_COMPARISON if dispatch else VERSIONED_COMPARISON
             if self.external_reference is not None:
                 comparison = EXTERNAL_DISPATCH_COMPARISON
-        self.receipt_required = comparison == RECEIPT_DISPATCH_COMPARISON
+        self.receipt_required = comparison in RECEIPT_COMPARISONS
         self.metadata = {"capture": secrets.token_hex(32), "reference_sha256": external_reference or "a"*64,
                          "release_commit": release_commit, "comparison": comparison, "source_kind": "fixture"}
         for name, data in (("capture-key", self.key), ("predictor", self.predictor.encode()), ("observer", self.observer.encode())):

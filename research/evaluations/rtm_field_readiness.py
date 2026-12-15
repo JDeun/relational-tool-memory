@@ -20,11 +20,13 @@ VERSIONED_COMPARISON = "policy-version-fallback/1"
 DISPATCH_COMPARISON = "policy-version-dispatch/1"
 EXTERNAL_DISPATCH_COMPARISON = "policy-version-external-reference-dispatch/1"
 RECEIPT_DISPATCH_COMPARISON = "policy-version-external-reference-receipt-dispatch/1"
+LEARNED_RECEIPT_COMPARISON = "policy-version-learned-vs-hypothesis-receipt-dispatch/1"
 EXTERNAL_COMPARISONS = (EXTERNAL_DISPATCH_COMPARISON, RECEIPT_DISPATCH_COMPARISON)
-DISPATCH_COMPARISONS = (DISPATCH_COMPARISON, *EXTERNAL_COMPARISONS)
+RECEIPT_COMPARISONS = (RECEIPT_DISPATCH_COMPARISON, LEARNED_RECEIPT_COMPARISON)
+DISPATCH_COMPARISONS = (DISPATCH_COMPARISON, *EXTERNAL_COMPARISONS, LEARNED_RECEIPT_COMPARISON)
 VERSIONED_COMPARISONS = (VERSIONED_COMPARISON, *DISPATCH_COMPARISONS)
 FALLBACK_COMPARISONS = (FALLBACK_COMPARISON, VERSIONED_COMPARISON, DISPATCH_COMPARISON)
-COMPARISONS = (COMPARISON, *FALLBACK_COMPARISONS, *EXTERNAL_COMPARISONS)
+COMPARISONS = (COMPARISON, *FALLBACK_COMPARISONS, *EXTERNAL_COMPARISONS, LEARNED_RECEIPT_COMPARISON)
 CAPTURE_FIELDS = ("capture", "release_commit", "source_kind", "reference_sha256", "tracesSha256", "cases", "labeled")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 SHA1 = re.compile(r"[0-9a-f]{40}\Z")
@@ -130,6 +132,8 @@ def sample_from(sample, *, comparison=None):
                     "Invalid fallback with an available structural forecast.")
         if comparison in EXTERNAL_COMPARISONS:
             candidate_status["predicted"] = ("structural",)
+        if comparison == LEARNED_RECEIPT_COMPARISON:
+            candidate_status["predicted"] = ("predicted",)
         require(pair["candidate_status"] in candidate_status[status], "Invalid candidate status.")
         revision = pair["revision"]
         if comparison in EXTERNAL_COMPARISONS:
@@ -143,7 +147,8 @@ def sample_from(sample, *, comparison=None):
                     "An error cannot contain an evaluated pair.")
         else:
             expected = "abstained" if reference is None else "predicted"
-            require(type(revision) is int and 0 <= revision < 2**63 and pair["reference_status"] == expected
+            statuses = ("tentative", "certified") if comparison == LEARNED_RECEIPT_COMPARISON and reference is not None else (expected,)
+            require(type(revision) is int and 0 <= revision < 2**63 and pair["reference_status"] in statuses
                     and (reference is None or number(reference, maximum=1)), "Invalid same-revision reference.")
     else:
         require(number(reference, maximum=1), "Expected a paired reference probability.")
@@ -159,13 +164,13 @@ def sample_from(sample, *, comparison=None):
         execution_fields = ("status", "policy_version", "reported_version", "reported_at")
         if comparison in DISPATCH_COMPARISONS:
             execution_fields = (*execution_fields, "dispatch_at")
-        if comparison == RECEIPT_DISPATCH_COMPARISON:
+        if comparison in RECEIPT_COMPARISONS:
             execution_fields = (*execution_fields, "receipt_verified")
         exact(execution, execution_fields)
         state, version, reported = execution["status"], execution["policy_version"], execution["reported_version"]
         require(isinstance(version, str) and SHA256.fullmatch(version), "Invalid expected tool policy pseudonym.")
         require(state in ("pending", "completed", "policy_changed", "unverified"), "Unknown execution evidence state.")
-        if comparison == RECEIPT_DISPATCH_COMPARISON:
+        if comparison in RECEIPT_COMPARISONS:
             require(execution["receipt_verified"] is (state == "completed"), "Invalid execution receipt verification state.")
         if state == "pending":
             require(execution["reported_at"] is None, "A pending execution cannot have a reporting time.")
