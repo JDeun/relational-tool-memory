@@ -34,6 +34,9 @@ VERSION = "supplier-2026-12"
 ENDPOINT = "/check"
 CHANNELS = {"http": ("inspection-band", "clearance"), "mcp": ("holding-lane", "review-mode")}
 ALIASES = {"http": ("서항문", "Öst", "Sur", "北区门"), "mcp": ("W07", "港区南", "Ét3", "남부서")}
+CUBE_CHANNELS = {"http": (*CHANNELS["http"], "queue-window"), "mcp": (*CHANNELS["mcp"], "audit-route")}
+CUBE_ALIASES = {"http": (*ALIASES["http"], "섬터문", "Rua", "Ürb", "南倉門"),
+                "mcp": (*ALIASES["mcp"], "U09", "西通り", "Oue", "중앙동")}
 SCOPES = {"http": "manifest-check", "mcp": "queue-check"}
 PATHS = {"http": (("shipment", "class"), ("tests", "extra")),
          "mcp": (("family",), ("envelope", "stress"))}
@@ -79,17 +82,19 @@ def signed_receipt(role, receipt):
     return {"receipt": receipt, "signature": signer(role).sign(canonical(receipt).encode()).hex()}
 
 
-def provider(database, role, *, operation, payload, version=VERSION, attempt=""):
+def provider(database, role, *, operation, payload, version=VERSION, attempt="", cube=False):
     assert Draft202012Validator(SCHEMAS[role]).is_valid(payload)
     label, bad = ((payload["shipment"]["zone"], payload["tests"]["extra"]) if role == "http" else
                   (payload["envelope"]["queue"], payload["envelope"]["stress"]))
-    index = ALIASES[role].index(label)
+    aliases = (CUBE_ALIASES if cube else ALIASES)[role]
+    channels = (CUBE_CHANNELS if cube else CHANNELS)[role]
+    index = aliases.index(label)
     request_sha = request_identity(payload, {})
     with closing(sqlite3.connect(database)) as db, db:
         if operation == "snapshot":
             active, = db.execute("SELECT version FROM policy").fetchone()
-            tags = (index // 2, index % 2)
-            return {"policy_version": active, "measurements": dict(zip(CHANNELS[role], tags, strict=True))}
+            tags = tuple((index >> bit) & 1 for bit in reversed(range(len(channels))))
+            return {"policy_version": active, "measurements": dict(zip(channels, tags, strict=True))}
         assert len(attempt) == 64
         db.execute("BEGIN IMMEDIATE")
         previous = db.execute("SELECT request_sha, response FROM attempts WHERE id = ?", (attempt,)).fetchone()
@@ -119,9 +124,11 @@ def provider(database, role, *, operation, payload, version=VERSION, attempt="")
         return signed
 
 
-def declaration(role):
+def declaration(role, *, cube=False):
     schema = ToolSchema(SCHEMAS[role])
-    profiles = ALIASES[role]
+    profiles = (CUBE_ALIASES if cube else ALIASES)[role]
+    channels = (CUBE_CHANNELS if cube else CHANNELS)[role]
+    assert len({len(alias) for alias in profiles}) == 1
     rows = [{"profile": alias, "bad": bad, "batch": replica, "kind": 0}
             for alias, bad, replica in product(profiles, range(2), range(6))]
     if role == "http":
@@ -134,7 +141,7 @@ def declaration(role):
     definition = {"name": SCOPES[role], "schema": schema.document, "compound": True,
                   "points": [{"payload": args, "context": {}} for args in payloads],
                   "instrumentation": {"purpose": "Read current resource limits before previewing a supplier operation.",
-                                      "channels": {name: f"Read current supplier control {name}." for name in CHANNELS[role]}},
+                                      "channels": {name: f"Read current supplier control {name}." for name in channels}},
                   "relation_projection": {"capability": ["value", "request", *capability],
                                           "input": ["value", "request", *tested],
                                           "contexts": [["instrument", "*"], ["instrument", "*"]]},
@@ -145,7 +152,7 @@ def declaration(role):
     return (definition, rows, payloads), schema
 
 
-def provider_adapter(role, schema, calls):
+def provider_adapter(role, schema, calls, *, cube=False):
     signed_checks = set()
     public_key = signer(role).public_key()
 
@@ -156,7 +163,7 @@ def provider_adapter(role, schema, calls):
         signed_checks.add(attempt)
         return receipt
 
-    tool = (schema, None, None, CHANNELS[role], ())
+    tool = (schema, None, None, (CUBE_CHANNELS if cube else CHANNELS)[role], ())
     return (tool, lambda query: calls({"operation": "snapshot", "payload": query["payload"]}), conditional, None), signed_checks
 
 
@@ -272,7 +279,7 @@ def run(checkpoint, weights, release, *, mixed_load=False):
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--stdio"]:
-        grouped.stdio(partial(provider, Path(sys.argv[2]), "mcp"), name="Supplier queue validation",
+        grouped.stdio(partial(provider, Path(sys.argv[2]), "mcp", cube=sys.argv[3:] == ["--cube"]), name="Supplier queue validation",
                       structured=True, payload_model=Protocol)
     else:
         parser = argparse.ArgumentParser()
