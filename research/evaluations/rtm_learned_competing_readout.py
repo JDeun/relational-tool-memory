@@ -97,14 +97,18 @@ def primary_evidence(records):
             or record.descriptor[CAPABILITIES:CAPABILITIES + 2] == (0, 0)]
 
 
-def neural_states(memory, records, visible):
+def neural_nominal(memory, records, visible):
     memory.replace_observations(primary_evidence(records))
     guarded, predictions = memory.policy_posteriors()
     assert all(guarded[kind] == {0: visible[kind][0]} for kind in TARGETS)
     nominal = [list(zip(tables.int().tolist(), probabilities.tolist(), strict=True))
                for tables, probabilities in (predictions[kind] for kind in TARGETS)]
     assert all(abs(sum(mass for _, mass in alternatives) - 1) < 1e-6 for alternatives in nominal)
-    return branches(nominal, visible, (None,) * 8)
+    return nominal
+
+
+def neural_states(memory, records, visible):
+    return branches(neural_nominal(memory, records, visible), visible, (None,) * 8)
 
 
 def family_probabilities(states):
