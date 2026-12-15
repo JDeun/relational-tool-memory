@@ -37,12 +37,19 @@ FROZEN = "fcb2b762d4c8df7f9cfb6475585eb5f25d358f0c"
 WORLDS_PER_GROUP = 64
 GROUPS = ("persistent", "reversed", "independent")
 PRIORS = {"persistent": .4, **{f"reverse/{axis}": .4 / 3 for axis in range(3)}, "independent": .2}
+REVERSALS = {"persistent": (), "independent": None, **{f"reverse/{axis}": (axis,) for axis in range(3)}}
 AXES = ((0, 1, 0, 1), (0, 0, 1, 1), (0, 0, 0, 1))
 CONTROLS = ("source", "witness", "persistent", "memory")
 
 
 def reverse_effect(bits, axis):
     return tuple(bit ^ mask for bit, mask in zip(bits, AXES[axis], strict=True))
+
+
+def reverse_effects(bits, axes):
+    for axis in axes:
+        bits = reverse_effect(bits, axis)
+    return bits
 
 
 def held_group(number):
@@ -65,25 +72,24 @@ def fits(bits, observed):
     return all(bits[cell] == outcome for cell, outcome in observed.items())
 
 
-def conditioned_families(learned, visible, origin):
+def conditioned_families(learned, visible, origin, priors=PRIORS, reversals=REVERSALS):
     states = []
     independent = [[(bits, 1 / 8) for bits in compatible(visible[kind])] for kind in TARGETS]
-    choices = {"persistent": learned, "independent": independent}
-    choices.update({f"reverse/{axis}": [[(reverse_effect(bits, axis), mass) for bits, mass in values]
-                                       for values in learned] for axis in range(3)})
-    for family, target_options in choices.items():
+    for family, axes in reversals.items():
+        target_options = independent if axes is None else [[(reverse_effects(bits, axes), mass) for bits, mass in values]
+                                                           for values in learned]
         first, second = [[(bits, mass) for bits, mass in options if fits(bits, visible[kind])]
                          for kind, options in zip(TARGETS, target_options, strict=True)]
-        states.extend(((*origin, *a, *b), weight_a * weight_b * PRIORS[family], family)
+        states.extend(((*origin, *a, *b), weight_a * weight_b * priors[family], family)
                       for (a, weight_a), (b, weight_b) in product(first, second))
     return states
 
 
-def competing_states(history, visible):
+def competing_states(history, visible, priors=PRIORS, reversals=REVERSALS):
     states = []
     for left, right in product(*(compatible(records) for records in visible[:2])):
         learned = [history.distribution(kind, left, right, visible[kind][0]) for kind in TARGETS]
-        states.extend(conditioned_families(learned, visible, (*left, *right)))
+        states.extend(conditioned_families(learned, visible, (*left, *right), priors, reversals))
     return states
 
 
