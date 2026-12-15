@@ -95,18 +95,67 @@ def withdraw_and_restore(arm, original):
     return restored
 
 
-def run(checkpoint, weights, release, *, strict, three_role_readout=False):
+def score_condition(arm, role):
+    held = sorted(point for point, row in enumerate(arm.rows) if row["bad"] and point not in arm.touched)
+    forecasts = supplier.read_all(arm, held)
+    seal = sha256(supplier.canonical(forecasts).encode()).hexdigest()
+    groups = {"knownCondition": [], "newCondition": []}
+    for point, prediction in forecasts.items():
+        row = arm.rows[point]
+        profile = supplier.CUBE_ALIASES[role].index(row["profile"])
+        changed = row["batch"] >= supplier.CONDITION_BOUNDARY
+        actual = arm.execute_point(point)
+        expected = ((CHALLENGE[role] >> profile) & 1) ^ (changed and profile == 7)
+        assert actual == expected
+        groups["newCondition" if changed else "knownCondition"].append({
+            "point": point, "profile": profile, "request": arm.query(point), "forecast": prediction,
+            "actual": actual, "receipt": arm.receipts[point],
+        })
+    assert sha256(supplier.canonical(forecasts).encode()).hexdigest() == seal
+    results = {}
+    for name, rows in groups.items():
+        assert len(rows) >= 12
+        answered = [row for row in rows if "probability" in row["forecast"]]
+        errors = [row["point"] for row in answered if (row["forecast"]["probability"] >= .5) != bool(row["actual"])]
+        loss = sum((row["forecast"]["probability"] - row["actual"]) ** 2 for row in answered)
+        results[name] = {"rows": rows, "incorrect": errors, "answered": len(answered),
+                         "brier": loss / len(answered) if answered else None}
+    return {"sealedPredictionDigest": seal, "groups": results}
+
+
+def condition_recovery(arms, challenge):
+    after = {}
+    for role, arm in arms.items():
+        peer_role = next(name for name in arms if name != role)
+        peer = arms[peer_role]
+        peer_points = [row["point"] for row in challenge[peer_role]["groups"]["knownCondition"]["rows"]]
+        peer_before = supplier.read_all(peer, peer_points)
+        groups = challenge[role]["groups"]
+        point = next(row["point"] for row in groups["newCondition"]["rows"] if row["profile"] == 7)
+        saved = arm.record("new-condition-observation", "observe", point=point, rejected=arm.actuals[point])
+        forecasts = supplier.read_all(arm, [row["point"] for group in groups.values() for row in group["rows"]])
+        assert supplier.read_all(peer, peer_before) == peer_before
+        after[role] = {"evidence": saved, "forecasts": forecasts, "nextProbe": arm.ticket("probe"),
+                       "peerForecastsUnchanged": len(peer_before),
+                       "abstained": sum(answer["status"] == "abstained" for answer in forecasts.values())}
+    return after
+
+
+def run(checkpoint, weights, release, *, strict, three_role_readout=False, condition_challenge=False):
     with TemporaryDirectory(prefix="rtm-joint-grid-challenge-") as folder, ExitStack() as resources:
         root = Path(folder)
         databases = {role: root / f"{role}.sqlite" for role in ROLES}
         for role, database in databases.items():
             supplier.initialize_provider(database, mask=CHALLENGE[role])
+        mcp_args = (str(databases["mcp"]), "--cube")
+        if condition_challenge:
+            mcp_args += ("--condition-challenge",)
         endpoints = {
             "http": resources.enter_context(persistent_http_tool(
                 publication=supplier.PROTOCOL_API, endpoint=supplier.ENDPOINT,
-                provider=partial(supplier.provider, databases["http"], "http", cube=True))),
-            "mcp": resources.enter_context(grouped.mcp_tool(
-                supplier.__file__, arguments=(str(databases["mcp"]), "--cube"), structured=True)),
+                provider=partial(supplier.provider, databases["http"], "http", cube=True,
+                                 condition_challenge=condition_challenge))),
+            "mcp": resources.enter_context(grouped.mcp_tool(supplier.__file__, arguments=mcp_args, structured=True)),
         }
         cases = {role: supplier.declaration(role, cube=True) for role in ROLES}
         for case, _ in cases.values():
@@ -131,9 +180,17 @@ def run(checkpoint, weights, release, *, strict, three_role_readout=False):
                 expected_roles = (set(arm.channels) if three_role_readout else
                                   {arm.channels[index] for index in CUBE_POLICIES["initial"][role][0]})
                 seed_and_plan(arm, role)
+                if condition_challenge:
+                    assert all(arm.rows[point]["batch"] < supplier.CONDITION_BOUNDARY for point in arm.touched)
+                    challenge[role] = score_condition(arm, role)
+                    continue
                 expected = "three-role" if three_role_readout else "abstain" if strict else "misread"
                 challenge[role] = score(arm, mask=CHALLENGE[role], expected=expected, expected_roles=expected_roles)
-            if strict:
+            if condition_challenge:
+                recovery = condition_recovery(arms, challenge)
+                stable = {role: proof["forecasts"] for role, proof in recovery.items()}
+                supplier.stop(process)
+            elif strict:
                 stable.update({role: result["forecasts"] for role, result in challenge.items()})
                 for role, arm in arms.items():
                     other = next(name for name in arms if name != role)
@@ -157,6 +214,9 @@ def run(checkpoint, weights, release, *, strict, three_role_readout=False):
             audit = json.loads(subprocess.check_output([sys.executable, "-m", "rtm_service", "audit-schema",
                                                         "--db", database, *common], timeout=280))
             assert audit == {arm.name: arm.revision for arm in arms.values()}
+            if condition_challenge:
+                return {**report, "run": 635, "afterNewConditionEvidence": recovery,
+                        "restoredAfterRestart": True, "auditedRevisions": audit}
             report.update(recovered=recovery, restoredAfterRestart=True, restoredAfterRetraction=stable,
                           auditedRevisions=audit, staleExecutionRejected=2, staleEvidenceRejected=2, scopesIsolated=2)
         return report
@@ -169,6 +229,8 @@ if __name__ == "__main__":
     parser.add_argument("--release", required=True)
     parser.add_argument("--strict", action="store_true")
     parser.add_argument("--three-role-readout", action="store_true")
+    parser.add_argument("--condition-challenge", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(run(args.checkpoint, args.weights, args.release, strict=args.strict or args.three_role_readout,
-                         three_role_readout=args.three_role_readout), indent=2, sort_keys=True))
+    triple = args.three_role_readout or args.condition_challenge
+    print(json.dumps(run(args.checkpoint, args.weights, args.release, strict=args.strict or triple,
+                         three_role_readout=triple, condition_challenge=args.condition_challenge), indent=2, sort_keys=True))

@@ -37,6 +37,7 @@ ALIASES = {"http": ("서항문", "Öst", "Sur", "北区门"), "mcp": ("W07", "�
 CUBE_CHANNELS = {"http": (*CHANNELS["http"], "queue-window"), "mcp": (*CHANNELS["mcp"], "audit-route")}
 CUBE_ALIASES = {"http": (*ALIASES["http"], "섬터문", "Rua", "Ürb", "南倉門"),
                 "mcp": (*ALIASES["mcp"], "U09", "西通り", "Oue", "중앙동")}
+CONDITION_BOUNDARY = 4
 SCOPES = {"http": "manifest-check", "mcp": "queue-check"}
 PATHS = {"http": (("shipment", "class"), ("tests", "extra")),
          "mcp": (("family",), ("envelope", "stress"))}
@@ -82,7 +83,7 @@ def signed_receipt(role, receipt):
     return {"receipt": receipt, "signature": signer(role).sign(canonical(receipt).encode()).hex()}
 
 
-def provider(database, role, *, operation, payload, version=VERSION, attempt="", cube=False):
+def provider(database, role, *, operation, payload, version=VERSION, attempt="", cube=False, condition_challenge=False):
     assert Draft202012Validator(SCHEMAS[role]).is_valid(payload)
     label, bad = ((payload["shipment"]["zone"], payload["tests"]["extra"]) if role == "http" else
                   (payload["envelope"]["queue"], payload["envelope"]["stress"]))
@@ -106,6 +107,10 @@ def provider(database, role, *, operation, payload, version=VERSION, attempt="",
         active, mask = db.execute("SELECT version, mask FROM policy").fetchone()
         if version != active:
             return signed_receipt(role, {"status": "policy_changed", "attempt": attempt, "policy_version": active})
+        if condition_challenge:
+            sequence = payload["tests"]["serial"] if role == "http" else payload["batch"]["sequence"]
+            if sequence >= CONDITION_BOUNDARY:
+                mask ^= 1 << 7
         maximum = 1 if mask & (1 << index) else 3
         if role == "http":
             validation = Draft202012Validator({"type": "array", "minItems": 4 - maximum})
@@ -279,8 +284,10 @@ def run(checkpoint, weights, release, *, mixed_load=False):
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--stdio"]:
-        grouped.stdio(partial(provider, Path(sys.argv[2]), "mcp", cube=sys.argv[3:] == ["--cube"]), name="Supplier queue validation",
-                      structured=True, payload_model=Protocol)
+        mode = sys.argv[3:]
+        grouped.stdio(partial(provider, Path(sys.argv[2]), "mcp", cube="--cube" in mode,
+                              condition_challenge="--condition-challenge" in mode),
+                      name="Supplier queue validation", structured=True, payload_model=Protocol)
     else:
         parser = argparse.ArgumentParser()
         parser.add_argument("--checkpoint", type=Path, required=True)
