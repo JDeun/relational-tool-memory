@@ -1,0 +1,1693 @@
+{
+  "rows": [
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70000
+    },
+    {
+      "initialBrier": 0.22649111672211605,
+      "optimalTwoBrier": 0.18898694132342628,
+      "recordedPlanBayesBrier": 0.19680822805741086,
+      "remainingPlanningGain": 0.007821286733984566,
+      "world": 70001
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70002
+    },
+    {
+      "initialBrier": 0.2490478638946177,
+      "optimalTwoBrier": 0.18819589802399436,
+      "recordedPlanBayesBrier": 0.18819589802399436,
+      "remainingPlanningGain": 0.0,
+      "world": 70003
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.20873846749345557,
+      "remainingPlanningGain": 0.007111481083056623,
+      "world": 70004
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70005
+    },
+    {
+      "initialBrier": 0.22649111672211605,
+      "optimalTwoBrier": 0.18898694132342628,
+      "recordedPlanBayesBrier": 0.18898694132342628,
+      "remainingPlanningGain": 0.0,
+      "world": 70006
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.20556564304711444,
+      "remainingPlanningGain": 0.0,
+      "world": 70007
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.21584994857651219,
+      "remainingPlanningGain": 0.014222962166113245,
+      "world": 70008
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.22109469126576095,
+      "remainingPlanningGain": 0.013194135710205395,
+      "world": 70009
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.2168976301140173,
+      "remainingPlanningGain": 0.01591858156179663,
+      "world": 70010
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.19327409913985263,
+      "remainingPlanningGain": 0.006423265806519288,
+      "world": 70011
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.1856468177511055,
+      "remainingPlanningGain": 0.0,
+      "world": 70012
+    },
+    {
+      "initialBrier": 0.22649111672211605,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.20589066592303107,
+      "remainingPlanningGain": 0.012262100042756054,
+      "world": 70013
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.18056380562255384,
+      "recordedPlanBayesBrier": 0.18491450327408018,
+      "remainingPlanningGain": 0.004350697651526353,
+      "world": 70014
+    },
+    {
+      "initialBrier": 0.2490478638946177,
+      "optimalTwoBrier": 0.18819589802399436,
+      "recordedPlanBayesBrier": 0.18819589802399436,
+      "remainingPlanningGain": 0.0,
+      "world": 70015
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.2070182364250762,
+      "remainingPlanningGain": 0.020167403091742867,
+      "world": 70016
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.22130448815650602,
+      "remainingPlanningGain": 0.01340393260095046,
+      "world": 70017
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.22109469126576095,
+      "remainingPlanningGain": 0.013194135710205395,
+      "world": 70018
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70019
+    },
+    {
+      "initialBrier": 0.2490478638946177,
+      "optimalTwoBrier": 0.18819589802399436,
+      "recordedPlanBayesBrier": 0.18819589802399436,
+      "remainingPlanningGain": 0.0,
+      "world": 70020
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.22130448815650602,
+      "remainingPlanningGain": 0.01340393260095046,
+      "world": 70021
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1754023063319919,
+      "recordedPlanBayesBrier": 0.1754023063319919,
+      "remainingPlanningGain": 0.0,
+      "world": 70022
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.21298711324302294,
+      "remainingPlanningGain": 0.027340295491917452,
+      "world": 70023
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.21377240253804222,
+      "remainingPlanningGain": 0.00820675949092776,
+      "world": 70024
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.22213086804464882,
+      "remainingPlanningGain": 0.014230312489093275,
+      "world": 70025
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.21681143778119033,
+      "recordedPlanBayesBrier": 0.21681143778119033,
+      "remainingPlanningGain": 0.0,
+      "world": 70026
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.20639647967610267,
+      "remainingPlanningGain": 0.004769493265703724,
+      "world": 70027
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.19327409913985263,
+      "remainingPlanningGain": 0.006423265806519288,
+      "world": 70028
+    },
+    {
+      "initialBrier": 0.22847649318148147,
+      "optimalTwoBrier": 0.19303485174425844,
+      "recordedPlanBayesBrier": 0.19776568752040985,
+      "remainingPlanningGain": 0.004730835776151387,
+      "world": 70029
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.21172777777777776,
+      "remainingPlanningGain": 0.0038272222222222223,
+      "world": 70030
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70031
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.20340356944444443,
+      "recordedPlanBayesBrier": 0.20340356944444443,
+      "remainingPlanningGain": 0.0,
+      "world": 70032
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.22213086804464882,
+      "remainingPlanningGain": 0.014230312489093275,
+      "world": 70033
+    },
+    {
+      "initialBrier": 0.22649111672211605,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.20589066592303107,
+      "remainingPlanningGain": 0.012262100042756054,
+      "world": 70034
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.2064457392896416,
+      "recordedPlanBayesBrier": 0.21090490736672066,
+      "remainingPlanningGain": 0.004459168077079063,
+      "world": 70035
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.21377240253804222,
+      "remainingPlanningGain": 0.00820675949092776,
+      "world": 70036
+    },
+    {
+      "initialBrier": 0.22847649318148147,
+      "optimalTwoBrier": 0.17889824827777778,
+      "recordedPlanBayesBrier": 0.17889824827777778,
+      "remainingPlanningGain": 0.0,
+      "world": 70037
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1883927931301986,
+      "recordedPlanBayesBrier": 0.1884434238308824,
+      "remainingPlanningGain": 5.0630700683781444e-05,
+      "world": 70038
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70039
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.21119629581645238,
+      "remainingPlanningGain": 0.02554947806534689,
+      "world": 70040
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70041
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.21664849206349207,
+      "remainingPlanningGain": 0.008747936507936508,
+      "world": 70042
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.20190371866253104,
+      "remainingPlanningGain": 0.01625690091142554,
+      "world": 70043
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.20873846749345557,
+      "remainingPlanningGain": 0.007111481083056623,
+      "world": 70044
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.21172777777777776,
+      "remainingPlanningGain": 0.0038272222222222223,
+      "world": 70045
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70046
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.19481102897606106,
+      "recordedPlanBayesBrier": 0.2082222213206359,
+      "remainingPlanningGain": 0.013411192344574826,
+      "world": 70047
+    },
+    {
+      "initialBrier": 0.2490478638946177,
+      "optimalTwoBrier": 0.18819589802399436,
+      "recordedPlanBayesBrier": 0.18819589802399436,
+      "remainingPlanningGain": 0.0,
+      "world": 70048
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.22155112056230125,
+      "remainingPlanningGain": 0.013650565006745687,
+      "world": 70049
+    },
+    {
+      "initialBrier": 0.22847649318148147,
+      "optimalTwoBrier": 0.17889824827777778,
+      "recordedPlanBayesBrier": 0.17889824827777778,
+      "remainingPlanningGain": 0.0,
+      "world": 70050
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.19327409913985263,
+      "remainingPlanningGain": 0.006423265806519288,
+      "world": 70051
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.2070182364250762,
+      "remainingPlanningGain": 0.020167403091742867,
+      "world": 70052
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.18056380562255384,
+      "recordedPlanBayesBrier": 0.18148274332337483,
+      "remainingPlanningGain": 0.0009189377008209835,
+      "world": 70053
+    },
+    {
+      "initialBrier": 0.22649111672211605,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.1984683497029731,
+      "remainingPlanningGain": 0.004839783822698096,
+      "world": 70054
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.2070182364250762,
+      "remainingPlanningGain": 0.020167403091742867,
+      "world": 70055
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.1856468177511055,
+      "remainingPlanningGain": 0.0,
+      "world": 70056
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.21172777777777776,
+      "remainingPlanningGain": 0.0038272222222222223,
+      "world": 70057
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70058
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.21800347094095357,
+      "recordedPlanBayesBrier": 0.21800347094095357,
+      "remainingPlanningGain": 0.0,
+      "world": 70059
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70060
+    },
+    {
+      "initialBrier": 0.2304672215031143,
+      "optimalTwoBrier": 0.18207630335095115,
+      "recordedPlanBayesBrier": 0.19376877984421345,
+      "remainingPlanningGain": 0.011692476493262305,
+      "world": 70061
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1754023063319919,
+      "recordedPlanBayesBrier": 0.1754023063319919,
+      "remainingPlanningGain": 0.0,
+      "world": 70062
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70063
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.20873846749345557,
+      "remainingPlanningGain": 0.007111481083056623,
+      "world": 70064
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1754023063319919,
+      "recordedPlanBayesBrier": 0.1754023063319919,
+      "remainingPlanningGain": 0.0,
+      "world": 70065
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1754023063319919,
+      "recordedPlanBayesBrier": 0.18491450327408018,
+      "remainingPlanningGain": 0.009512196942088314,
+      "world": 70066
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.20742315414872972,
+      "remainingPlanningGain": 0.0018575111016152584,
+      "world": 70067
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.21584994857651219,
+      "recordedPlanBayesBrier": 0.21584994857651219,
+      "remainingPlanningGain": 0.0,
+      "world": 70068
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1754023063319919,
+      "recordedPlanBayesBrier": 0.1754023063319919,
+      "remainingPlanningGain": 0.0,
+      "world": 70069
+    },
+    {
+      "initialBrier": 0.22847649318148147,
+      "optimalTwoBrier": 0.17889824827777778,
+      "recordedPlanBayesBrier": 0.17889824827777778,
+      "remainingPlanningGain": 0.0,
+      "world": 70070
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.21090490736672066,
+      "remainingPlanningGain": 0.024054074033387333,
+      "world": 70071
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70072
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70073
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.22177263151041582,
+      "remainingPlanningGain": 0.013872075954860254,
+      "world": 70074
+    },
+    {
+      "initialBrier": 0.2490478638946177,
+      "optimalTwoBrier": 0.18819589802399436,
+      "recordedPlanBayesBrier": 0.18819589802399436,
+      "remainingPlanningGain": 0.0,
+      "world": 70075
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70076
+    },
+    {
+      "initialBrier": 0.22649111672211605,
+      "optimalTwoBrier": 0.18898694132342628,
+      "recordedPlanBayesBrier": 0.19680822805741086,
+      "remainingPlanningGain": 0.007821286733984566,
+      "world": 70077
+    },
+    {
+      "initialBrier": 0.22847649318148147,
+      "optimalTwoBrier": 0.17889824827777778,
+      "recordedPlanBayesBrier": 0.17889824827777778,
+      "remainingPlanningGain": 0.0,
+      "world": 70078
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.20190371866253104,
+      "remainingPlanningGain": 0.01625690091142554,
+      "world": 70079
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.2064457392896416,
+      "recordedPlanBayesBrier": 0.21135764528373652,
+      "remainingPlanningGain": 0.004911905994094923,
+      "world": 70080
+    },
+    {
+      "initialBrier": 0.2304672215031143,
+      "optimalTwoBrier": 0.18207630335095115,
+      "recordedPlanBayesBrier": 0.19376877984421345,
+      "remainingPlanningGain": 0.011692476493262305,
+      "world": 70081
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70082
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.21584994857651219,
+      "recordedPlanBayesBrier": 0.21584994857651219,
+      "remainingPlanningGain": 0.0,
+      "world": 70083
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70084
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.2168976301140173,
+      "remainingPlanningGain": 0.01591858156179663,
+      "world": 70085
+    },
+    {
+      "initialBrier": 0.2472096160650638,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.19362856588027502,
+      "remainingPlanningGain": 0.0,
+      "world": 70086
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.20162698641039895,
+      "remainingPlanningGain": 0.0,
+      "world": 70087
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.21919679162250438,
+      "remainingPlanningGain": 0.013631148575389931,
+      "world": 70088
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1754023063319919,
+      "recordedPlanBayesBrier": 0.1754023063319919,
+      "remainingPlanningGain": 0.0,
+      "world": 70089
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1754023063319919,
+      "recordedPlanBayesBrier": 0.1754023063319919,
+      "remainingPlanningGain": 0.0,
+      "world": 70090
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.2070182364250762,
+      "remainingPlanningGain": 0.020167403091742867,
+      "world": 70091
+    },
+    {
+      "initialBrier": 0.2490478638946177,
+      "optimalTwoBrier": 0.18819589802399436,
+      "recordedPlanBayesBrier": 0.18819589802399436,
+      "remainingPlanningGain": 0.0,
+      "world": 70092
+    },
+    {
+      "initialBrier": 0.2494897037037037,
+      "optimalTwoBrier": 0.18787142592592593,
+      "recordedPlanBayesBrier": 0.1920406146694146,
+      "remainingPlanningGain": 0.0041691887434886716,
+      "world": 70093
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70094
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.21919679162250438,
+      "recordedPlanBayesBrier": 0.21919679162250438,
+      "remainingPlanningGain": 0.0,
+      "world": 70095
+    },
+    {
+      "initialBrier": 0.2490478638946177,
+      "optimalTwoBrier": 0.18819589802399436,
+      "recordedPlanBayesBrier": 0.18819589802399436,
+      "remainingPlanningGain": 0.0,
+      "world": 70096
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70097
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.21681143778119033,
+      "recordedPlanBayesBrier": 0.21681143778119033,
+      "remainingPlanningGain": 0.0,
+      "world": 70098
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.21298711324302294,
+      "remainingPlanningGain": 0.027340295491917452,
+      "world": 70099
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.20873846749345557,
+      "remainingPlanningGain": 0.007111481083056623,
+      "world": 70100
+    },
+    {
+      "initialBrier": 0.2494897037037037,
+      "optimalTwoBrier": 0.18787142592592593,
+      "recordedPlanBayesBrier": 0.1953982962962963,
+      "remainingPlanningGain": 0.00752687037037037,
+      "world": 70101
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.22213086804464882,
+      "remainingPlanningGain": 0.014230312489093275,
+      "world": 70102
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.20190371866253104,
+      "remainingPlanningGain": 0.01625690091142554,
+      "world": 70103
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.2064457392896416,
+      "recordedPlanBayesBrier": 0.23081305219309237,
+      "remainingPlanningGain": 0.024367312903450754,
+      "world": 70104
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.2168976301140173,
+      "remainingPlanningGain": 0.01591858156179663,
+      "world": 70105
+    },
+    {
+      "initialBrier": 0.22649111672211605,
+      "optimalTwoBrier": 0.18898694132342628,
+      "recordedPlanBayesBrier": 0.18898694132342628,
+      "remainingPlanningGain": 0.0,
+      "world": 70106
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.18907727283230272,
+      "remainingPlanningGain": 0.0034304550811972184,
+      "world": 70107
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70108
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70109
+    },
+    {
+      "initialBrier": 0.2472096160650638,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.19362856588027502,
+      "remainingPlanningGain": 0.0,
+      "world": 70110
+    },
+    {
+      "initialBrier": 0.2490478638946177,
+      "optimalTwoBrier": 0.18819589802399436,
+      "recordedPlanBayesBrier": 0.18819589802399436,
+      "remainingPlanningGain": 0.0,
+      "world": 70111
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.1856468177511055,
+      "remainingPlanningGain": 0.0,
+      "world": 70112
+    },
+    {
+      "initialBrier": 0.2311019789067025,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70113
+    },
+    {
+      "initialBrier": 0.2472096160650638,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.19362856588027502,
+      "remainingPlanningGain": 0.0,
+      "world": 70114
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.19327409913985263,
+      "remainingPlanningGain": 0.006423265806519288,
+      "world": 70115
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.19990791909818595,
+      "recordedPlanBayesBrier": 0.19990791909818595,
+      "remainingPlanningGain": 0.0,
+      "world": 70116
+    },
+    {
+      "initialBrier": 0.2304672215031143,
+      "optimalTwoBrier": 0.18207630335095115,
+      "recordedPlanBayesBrier": 0.18448609498271992,
+      "remainingPlanningGain": 0.0024097916317687867,
+      "world": 70117
+    },
+    {
+      "initialBrier": 0.2311019789067025,
+      "optimalTwoBrier": 0.19448967283391774,
+      "recordedPlanBayesBrier": 0.1962648679736589,
+      "remainingPlanningGain": 0.001775195139741175,
+      "world": 70118
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.21551395241399404,
+      "recordedPlanBayesBrier": 0.21551395241399404,
+      "remainingPlanningGain": 0.0,
+      "world": 70119
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.1856468177511055,
+      "remainingPlanningGain": 0.0,
+      "world": 70120
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1754023063319919,
+      "recordedPlanBayesBrier": 0.17891079180509167,
+      "remainingPlanningGain": 0.003508485473099778,
+      "world": 70121
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1754023063319919,
+      "recordedPlanBayesBrier": 0.1754023063319919,
+      "remainingPlanningGain": 0.0,
+      "world": 70122
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.1856468177511055,
+      "remainingPlanningGain": 0.0,
+      "world": 70123
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70124
+    },
+    {
+      "initialBrier": 0.2472096160650638,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.19362856588027502,
+      "remainingPlanningGain": 0.0,
+      "world": 70125
+    },
+    {
+      "initialBrier": 0.22847649318148147,
+      "optimalTwoBrier": 0.17889824827777778,
+      "recordedPlanBayesBrier": 0.17889824827777778,
+      "remainingPlanningGain": 0.0,
+      "world": 70126
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.20873846749345557,
+      "remainingPlanningGain": 0.007111481083056623,
+      "world": 70127
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.19990791909818595,
+      "recordedPlanBayesBrier": 0.2070182364250762,
+      "remainingPlanningGain": 0.007110317326890247,
+      "world": 70128
+    },
+    {
+      "initialBrier": 0.22847649318148147,
+      "optimalTwoBrier": 0.17889824827777778,
+      "recordedPlanBayesBrier": 0.19242454867788616,
+      "remainingPlanningGain": 0.013526300400108382,
+      "world": 70129
+    },
+    {
+      "initialBrier": 0.22649111672211605,
+      "optimalTwoBrier": 0.18898694132342628,
+      "recordedPlanBayesBrier": 0.18898694132342628,
+      "remainingPlanningGain": 0.0,
+      "world": 70130
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.20112086375595237,
+      "recordedPlanBayesBrier": 0.20129662903765594,
+      "remainingPlanningGain": 0.00017576528170357142,
+      "world": 70131
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.21377240253804222,
+      "remainingPlanningGain": 0.00820675949092776,
+      "world": 70132
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70133
+    },
+    {
+      "initialBrier": 0.2304672215031143,
+      "optimalTwoBrier": 0.18207630335095115,
+      "recordedPlanBayesBrier": 0.18207630335095115,
+      "remainingPlanningGain": 0.0,
+      "world": 70134
+    },
+    {
+      "initialBrier": 0.2490478638946177,
+      "optimalTwoBrier": 0.18819589802399436,
+      "recordedPlanBayesBrier": 0.18819589802399436,
+      "remainingPlanningGain": 0.0,
+      "world": 70135
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.19327409913985263,
+      "remainingPlanningGain": 0.006423265806519288,
+      "world": 70136
+    },
+    {
+      "initialBrier": 0.22847649318148147,
+      "optimalTwoBrier": 0.19196151891531663,
+      "recordedPlanBayesBrier": 0.19196151891531663,
+      "remainingPlanningGain": 0.0,
+      "world": 70137
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70138
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70139
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.19990791909818595,
+      "recordedPlanBayesBrier": 0.2070182364250762,
+      "remainingPlanningGain": 0.007110317326890247,
+      "world": 70140
+    },
+    {
+      "initialBrier": 0.2311019789067025,
+      "optimalTwoBrier": 0.19448967283391774,
+      "recordedPlanBayesBrier": 0.19448967283391774,
+      "remainingPlanningGain": 0.0,
+      "world": 70141
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.20790055555555556,
+      "remainingPlanningGain": 0.0,
+      "world": 70142
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.21919679162250438,
+      "remainingPlanningGain": 0.013631148575389931,
+      "world": 70143
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.19138057389486385,
+      "remainingPlanningGain": 0.0057337561437583616,
+      "world": 70144
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.21110214104662806,
+      "remainingPlanningGain": 0.0032015854910724885,
+      "world": 70145
+    },
+    {
+      "initialBrier": 0.2472096160650638,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.19362856588027502,
+      "remainingPlanningGain": 0.0,
+      "world": 70146
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.20873846749345557,
+      "remainingPlanningGain": 0.007111481083056623,
+      "world": 70147
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.20639647967610267,
+      "remainingPlanningGain": 0.004769493265703724,
+      "world": 70148
+    },
+    {
+      "initialBrier": 0.2472096160650638,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.19362856588027502,
+      "remainingPlanningGain": 0.0,
+      "world": 70149
+    },
+    {
+      "initialBrier": 0.22847649318148147,
+      "optimalTwoBrier": 0.17889824827777778,
+      "recordedPlanBayesBrier": 0.17889824827777778,
+      "remainingPlanningGain": 0.0,
+      "world": 70150
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.2123812173348094,
+      "remainingPlanningGain": 0.0068155742876949655,
+      "world": 70151
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.20873846749345557,
+      "remainingPlanningGain": 0.007111481083056623,
+      "world": 70152
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70153
+    },
+    {
+      "initialBrier": 0.2311019789067025,
+      "optimalTwoBrier": 0.19448967283391774,
+      "recordedPlanBayesBrier": 0.19448967283391774,
+      "remainingPlanningGain": 0.0,
+      "world": 70154
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.20742315414872972,
+      "remainingPlanningGain": 0.0018575111016152584,
+      "world": 70155
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70156
+    },
+    {
+      "initialBrier": 0.2304672215031143,
+      "optimalTwoBrier": 0.18207630335095115,
+      "recordedPlanBayesBrier": 0.18207630335095115,
+      "remainingPlanningGain": 0.0,
+      "world": 70157
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1754023063319919,
+      "recordedPlanBayesBrier": 0.18745693386897042,
+      "remainingPlanningGain": 0.012054627536978528,
+      "world": 70158
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.20556564304711444,
+      "remainingPlanningGain": 0.0,
+      "world": 70159
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70160
+    },
+    {
+      "initialBrier": 0.248738939626324,
+      "optimalTwoBrier": 0.19543184316736895,
+      "recordedPlanBayesBrier": 0.2034991926289701,
+      "remainingPlanningGain": 0.008067349461601148,
+      "world": 70161
+    },
+    {
+      "initialBrier": 0.22649111672211605,
+      "optimalTwoBrier": 0.18898694132342628,
+      "recordedPlanBayesBrier": 0.19680822805741086,
+      "remainingPlanningGain": 0.007821286733984566,
+      "world": 70162
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.19327409913985263,
+      "remainingPlanningGain": 0.006423265806519288,
+      "world": 70163
+    },
+    {
+      "initialBrier": 0.2490478638946177,
+      "optimalTwoBrier": 0.18819589802399436,
+      "recordedPlanBayesBrier": 0.18819589802399436,
+      "remainingPlanningGain": 0.0,
+      "world": 70164
+    },
+    {
+      "initialBrier": 0.2472096160650638,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.19362856588027502,
+      "remainingPlanningGain": 0.0,
+      "world": 70165
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1754023063319919,
+      "recordedPlanBayesBrier": 0.1754023063319919,
+      "remainingPlanningGain": 0.0,
+      "world": 70166
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.21377240253804222,
+      "remainingPlanningGain": 0.00820675949092776,
+      "world": 70167
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70168
+    },
+    {
+      "initialBrier": 0.2311019789067025,
+      "optimalTwoBrier": 0.19448967283391774,
+      "recordedPlanBayesBrier": 0.19448967283391774,
+      "remainingPlanningGain": 0.0,
+      "world": 70169
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1754023063319919,
+      "recordedPlanBayesBrier": 0.1754023063319919,
+      "remainingPlanningGain": 0.0,
+      "world": 70170
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70171
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.20162698641039895,
+      "remainingPlanningGain": 0.0,
+      "world": 70172
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.2131481213354009,
+      "recordedPlanBayesBrier": 0.2206788514253563,
+      "remainingPlanningGain": 0.007530730089955372,
+      "world": 70173
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.21172777777777776,
+      "remainingPlanningGain": 0.0038272222222222223,
+      "world": 70174
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70175
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.21584994857651219,
+      "remainingPlanningGain": 0.014222962166113245,
+      "world": 70176
+    },
+    {
+      "initialBrier": 0.2304672215031143,
+      "optimalTwoBrier": 0.18207630335095115,
+      "recordedPlanBayesBrier": 0.1824268076628531,
+      "remainingPlanningGain": 0.0003505043119019624,
+      "world": 70177
+    },
+    {
+      "initialBrier": 0.2304672215031143,
+      "optimalTwoBrier": 0.18207630335095115,
+      "recordedPlanBayesBrier": 0.18207630335095115,
+      "remainingPlanningGain": 0.0,
+      "world": 70178
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.21919679162250438,
+      "remainingPlanningGain": 0.013631148575389931,
+      "world": 70179
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.21298711324302294,
+      "remainingPlanningGain": 0.027340295491917452,
+      "world": 70180
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70181
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1883927931301986,
+      "recordedPlanBayesBrier": 0.1884434238308824,
+      "remainingPlanningGain": 5.0630700683781444e-05,
+      "world": 70182
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.21919679162250438,
+      "remainingPlanningGain": 0.013631148575389931,
+      "world": 70183
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70184
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70185
+    },
+    {
+      "initialBrier": 0.22649111672211605,
+      "optimalTwoBrier": 0.18898694132342628,
+      "recordedPlanBayesBrier": 0.18898694132342628,
+      "remainingPlanningGain": 0.0,
+      "world": 70186
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.20162698641039895,
+      "remainingPlanningGain": 0.0,
+      "world": 70187
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.2064457392896416,
+      "recordedPlanBayesBrier": 0.21090490736672066,
+      "remainingPlanningGain": 0.004459168077079063,
+      "world": 70188
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.007818216797108885,
+      "world": 70189
+    },
+    {
+      "initialBrier": 0.2311019789067025,
+      "optimalTwoBrier": 0.19448967283391774,
+      "recordedPlanBayesBrier": 0.20879726534932957,
+      "remainingPlanningGain": 0.014307592515411832,
+      "world": 70190
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70191
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.20556564304711444,
+      "remainingPlanningGain": 0.0,
+      "world": 70192
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.22213086804464882,
+      "remainingPlanningGain": 0.014230312489093275,
+      "world": 70193
+    },
+    {
+      "initialBrier": 0.248738939626324,
+      "optimalTwoBrier": 0.19595094484356948,
+      "recordedPlanBayesBrier": 0.2062397984640927,
+      "remainingPlanningGain": 0.010288853620523227,
+      "world": 70194
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.19327409913985263,
+      "remainingPlanningGain": 0.006423265806519288,
+      "world": 70195
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.21377240253804222,
+      "remainingPlanningGain": 0.00820675949092776,
+      "world": 70196
+    },
+    {
+      "initialBrier": 0.2304672215031143,
+      "optimalTwoBrier": 0.1861484646045172,
+      "recordedPlanBayesBrier": 0.1861484646045172,
+      "remainingPlanningGain": 0.0,
+      "world": 70197
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1754023063319919,
+      "recordedPlanBayesBrier": 0.1754023063319919,
+      "remainingPlanningGain": 0.0,
+      "world": 70198
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.18907727283230272,
+      "remainingPlanningGain": 0.0034304550811972184,
+      "world": 70199
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.20873846749345557,
+      "remainingPlanningGain": 0.007111481083056623,
+      "world": 70200
+    },
+    {
+      "initialBrier": 0.22847649318148147,
+      "optimalTwoBrier": 0.17889824827777778,
+      "recordedPlanBayesBrier": 0.17889824827777778,
+      "remainingPlanningGain": 0.0,
+      "world": 70201
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.22109469126576095,
+      "remainingPlanningGain": 0.013194135710205395,
+      "world": 70202
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.20006932342785555,
+      "recordedPlanBayesBrier": 0.20006932342785555,
+      "remainingPlanningGain": 0.0,
+      "world": 70203
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.20742315414872972,
+      "remainingPlanningGain": 0.0018575111016152584,
+      "world": 70204
+    },
+    {
+      "initialBrier": 0.2472096160650638,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.19362856588027502,
+      "remainingPlanningGain": 0.0,
+      "world": 70205
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.21172777777777776,
+      "remainingPlanningGain": 0.0038272222222222223,
+      "world": 70206
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70207
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.1856468177511055,
+      "remainingPlanningGain": 0.0,
+      "world": 70208
+    },
+    {
+      "initialBrier": 0.2472096160650638,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.19362856588027502,
+      "remainingPlanningGain": 0.0,
+      "world": 70209
+    },
+    {
+      "initialBrier": 0.2472096160650638,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.19362856588027502,
+      "remainingPlanningGain": 0.0,
+      "world": 70210
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70211
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.2123812173348094,
+      "remainingPlanningGain": 0.0068155742876949655,
+      "world": 70212
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.21172777777777776,
+      "remainingPlanningGain": 0.0038272222222222223,
+      "world": 70213
+    },
+    {
+      "initialBrier": 0.2472096160650638,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.19362856588027502,
+      "remainingPlanningGain": 0.0,
+      "world": 70214
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.20006932342785555,
+      "recordedPlanBayesBrier": 0.20006932342785555,
+      "remainingPlanningGain": 0.0,
+      "world": 70215
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.20162698641039895,
+      "remainingPlanningGain": 0.0,
+      "world": 70216
+    },
+    {
+      "initialBrier": 0.2304672215031143,
+      "optimalTwoBrier": 0.18207630335095115,
+      "recordedPlanBayesBrier": 0.20851766406232106,
+      "remainingPlanningGain": 0.026441360711369905,
+      "world": 70217
+    },
+    {
+      "initialBrier": 0.2494897037037037,
+      "optimalTwoBrier": 0.19710044386232403,
+      "recordedPlanBayesBrier": 0.2157544670785456,
+      "remainingPlanningGain": 0.01865402321622156,
+      "world": 70218
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20162698641039895,
+      "recordedPlanBayesBrier": 0.20162698641039895,
+      "remainingPlanningGain": 0.0,
+      "world": 70219
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70220
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.21584410198058526,
+      "recordedPlanBayesBrier": 0.22584341779148515,
+      "remainingPlanningGain": 0.009999315810899875,
+      "world": 70221
+    },
+    {
+      "initialBrier": 0.2472096160650638,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.19362856588027502,
+      "remainingPlanningGain": 0.0,
+      "world": 70222
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.21298711324302294,
+      "remainingPlanningGain": 0.027340295491917452,
+      "world": 70223
+    },
+    {
+      "initialBrier": 0.2458144240975957,
+      "optimalTwoBrier": 0.1856468177511055,
+      "recordedPlanBayesBrier": 0.21298711324302294,
+      "remainingPlanningGain": 0.027340295491917452,
+      "world": 70224
+    },
+    {
+      "initialBrier": 0.2472096160650638,
+      "optimalTwoBrier": 0.19362856588027502,
+      "recordedPlanBayesBrier": 0.19362856588027502,
+      "remainingPlanningGain": 0.0,
+      "world": 70225
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.20790055555555556,
+      "remainingPlanningGain": 0.0,
+      "world": 70226
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20742315414872972,
+      "recordedPlanBayesBrier": 0.20742315414872972,
+      "remainingPlanningGain": 0.0,
+      "world": 70227
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.20556564304711444,
+      "remainingPlanningGain": 0.0,
+      "world": 70228
+    },
+    {
+      "initialBrier": 0.2493652425964118,
+      "optimalTwoBrier": 0.20097904855222068,
+      "recordedPlanBayesBrier": 0.2168976301140173,
+      "remainingPlanningGain": 0.01591858156179663,
+      "world": 70229
+    },
+    {
+      "initialBrier": 0.22370073278717986,
+      "optimalTwoBrier": 0.1754023063319919,
+      "recordedPlanBayesBrier": 0.17891079180509167,
+      "remainingPlanningGain": 0.003508485473099778,
+      "world": 70230
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.20742315414872972,
+      "remainingPlanningGain": 0.0018575111016152584,
+      "world": 70231
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.18685083333333333,
+      "recordedPlanBayesBrier": 0.18685083333333333,
+      "remainingPlanningGain": 0.0,
+      "world": 70232
+    },
+    {
+      "initialBrier": 0.22847649318148147,
+      "optimalTwoBrier": 0.17889824827777778,
+      "recordedPlanBayesBrier": 0.17889824827777778,
+      "remainingPlanningGain": 0.0,
+      "world": 70233
+    },
+    {
+      "initialBrier": 0.248738939626324,
+      "optimalTwoBrier": 0.18655758879051149,
+      "recordedPlanBayesBrier": 0.19414702283399682,
+      "remainingPlanningGain": 0.007589434043485344,
+      "world": 70234
+    },
+    {
+      "initialBrier": 0.2490478638946177,
+      "optimalTwoBrier": 0.18819589802399436,
+      "recordedPlanBayesBrier": 0.18819589802399436,
+      "remainingPlanningGain": 0.0,
+      "world": 70235
+    },
+    {
+      "initialBrier": 0.25,
+      "optimalTwoBrier": 0.20556564304711444,
+      "recordedPlanBayesBrier": 0.21377240253804222,
+      "remainingPlanningGain": 0.00820675949092776,
+      "world": 70236
+    },
+    {
+      "initialBrier": 0.24974485185185186,
+      "optimalTwoBrier": 0.20790055555555556,
+      "recordedPlanBayesBrier": 0.2203959184641761,
+      "remainingPlanningGain": 0.012495362908620543,
+      "world": 70237
+    },
+    {
+      "initialBrier": 0.22847649318148147,
+      "optimalTwoBrier": 0.17889824827777778,
+      "recordedPlanBayesBrier": 0.17889824827777778,
+      "remainingPlanningGain": 0.0,
+      "world": 70238
+    },
+    {
+      "initialBrier": 0.24961727777777779,
+      "optimalTwoBrier": 0.2064457392896416,
+      "recordedPlanBayesBrier": 0.2158168133608156,
+      "remainingPlanningGain": 0.009371074071173987,
+      "world": 70239
+    }
+  ],
+  "run": 491,
+  "sourceRun": 489,
+  "summary": {
+    "initialBrier": 0.24405678764476693,
+    "optimalTwoBrier": 0.19427200197982253,
+    "recordedPlanBayesBrier": 0.19973343291807055,
+    "remainingPlanningGain": 0.0054614309382480155
+  },
+  "worlds": 240
+}
