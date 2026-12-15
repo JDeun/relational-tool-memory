@@ -1,0 +1,76 @@
+{
+  "assumptions": [
+    {
+      "brier": 0.098111572265625,
+      "exactBrier": "80373/819200",
+      "gain": 0.03877266418757697,
+      "routeAccuracy": "7/8",
+      "witnessFalsePositive": "1/8"
+    },
+    {
+      "brier": 0.10683076171875,
+      "exactBrier": "1093947/10240000",
+      "gain": 0.03005347473445197,
+      "routeAccuracy": "3/4",
+      "witnessFalsePositive": "1/8"
+    },
+    {
+      "brier": 0.115549951171875,
+      "exactBrier": "2366463/20480000",
+      "gain": 0.02133428528132697,
+      "routeAccuracy": "5/8",
+      "witnessFalsePositive": "1/8"
+    },
+    {
+      "brier": 0.132988330078125,
+      "exactBrier": "2723601/20480000",
+      "gain": 0.0038959063750769705,
+      "routeAccuracy": "3/8",
+      "witnessFalsePositive": "1/8"
+    },
+    {
+      "brier": 0.14170751953125,
+      "exactBrier": "290217/2048000",
+      "gain": -0.004823283078048029,
+      "routeAccuracy": "1/4",
+      "witnessFalsePositive": "1/8"
+    },
+    {
+      "brier": 0.10039565142463236,
+      "exactBrier": "27963/278528",
+      "gain": 0.036488585028569616,
+      "routeAccuracy": "7/8",
+      "witnessFalsePositive": "1/4"
+    },
+    {
+      "brier": 0.11129391152141004,
+      "exactBrier": "263487/2367488",
+      "gain": 0.025590324931791936,
+      "routeAccuracy": "3/4",
+      "witnessFalsePositive": "1/4"
+    },
+    {
+      "brier": 0.12219217161818771,
+      "exactBrier": "578577/4734976",
+      "gain": 0.014692064835014253,
+      "routeAccuracy": "5/8",
+      "witnessFalsePositive": "1/4"
+    },
+    {
+      "brier": 0.1439886918117431,
+      "exactBrier": "681783/4734976",
+      "gain": -0.007104455358541109,
+      "routeAccuracy": "3/8",
+      "witnessFalsePositive": "1/4"
+    },
+    {
+      "brier": 0.15488695190852075,
+      "exactBrier": "366693/2367488",
+      "gain": -0.018002715455318792,
+      "routeAccuracy": "1/4",
+      "witnessFalsePositive": "1/4"
+    }
+  ],
+  "directBrier": 0.13688423645320197,
+  "witnessSensitivity": "7/8"
+}
