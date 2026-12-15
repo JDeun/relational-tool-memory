@@ -163,6 +163,19 @@ class SchemaJournal:
             memory.clear_hypothesis_decoder_cache()
             memory.prewarm()
 
+    @staticmethod
+    def _prepared_view(revision, state, memory):
+        temporal = TemporalWorkflow(state["temporal"], memory) if "temporal" in state else None
+        versions = state["policy_versions"] if memory.bind_policy_version else None
+        policy = {} if versions is None else {"policy_version": versions[-1] if versions else None}
+        return revision, memory, temporal, policy
+
+    def _remember_view(self, name, view):
+        with self._lock:
+            cached = self._cache.get(name)
+            if cached is None or cached[0] < view[0]:
+                self._cache[name] = view
+
     def _view(self, name):
         with self._lock:
             previous = self._cache.get(name)
@@ -174,13 +187,8 @@ class SchemaJournal:
             cached = self._cache.get(name)
             if cached is not None and cached[0] == revision:
                 return cached
-            memory = self.templates[name].replay(state)
-            temporal = TemporalWorkflow(state["temporal"], memory) if "temporal" in state else None
-            versions = state["policy_versions"] if memory.bind_policy_version else None
-            policy = {} if versions is None else {"policy_version": versions[-1] if versions else None}
-            view = (revision, memory, temporal, policy)
-            if cached is None or cached[0] < revision:
-                self._cache[name] = view
+            view = self._prepared_view(revision, state, self.templates[name].replay(state))
+            self._remember_view(name, view)
             return view
 
     def model_at(self, name):
@@ -301,13 +309,23 @@ class SchemaJournal:
         return hmac.digest(self._measurement_key, binding.encode(), "sha256").hex()
 
     def append(self, name, event):
-        return self.ledger.append(name, validate_event(event), self._apply_live)
+        view = None
+
+        def apply(state, event, revision):
+            nonlocal view
+            memory = self._apply_live(state, event, revision)
+            view = self._prepared_view(revision + 1, state, memory)
+
+        result = self.ledger.append(name, validate_event(event), apply)
+        if view is not None:
+            self._remember_view(name, view)
+        return result
 
     def _apply_live(self, state, event, revision):
         if event["type"] == "measure" and not hmac.compare_digest(
                 self._measurement_ticket(state, revision, event["instrument"]), event["plan_sha256"]):
             raise ServiceError(409, "stale_measurement", "The measurement does not match a plan from this process and revision.")
-        self._apply(state, event, revision)
+        return self._apply(state, event, revision)
 
     def _adaptive_measurements(self, name, diagnostics, event, requested):
         spec = diagnostics["adaptive_route"]
@@ -399,8 +417,9 @@ class SchemaJournal:
             versions.append(requested)
             if temporal is not None:
                 state["temporal"] = initial(temporal.state["epoch"] + 1)
-            state.update(memory.fresh_projection([]).snapshot())
-            return
+            reset = memory.fresh_projection([])
+            state.update(reset.snapshot())
+            return reset
         elif not versions or requested != versions[-1]:
             raise ServiceError(409, "evidence_policy_version_conflict", "Evidence must match the active policy version.")
         receipt_correction = kind == "correct" and (memory.require_correction_receipts or memory.failure_codes is not None)
@@ -485,6 +504,7 @@ class SchemaJournal:
         except (KeyError, ValueError) as exc:
             raise ServiceError(422, "invalid_evidence", "The execution evidence cannot be applied.") from exc
         state.update(memory.snapshot())
+        return memory
 
     def audit(self, *, prefix_revisions=None):
         return self.ledger.audit(self._apply, prefix_revisions=prefix_revisions,

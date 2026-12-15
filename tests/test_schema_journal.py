@@ -812,6 +812,11 @@ class LearnedRelationProvenance(TestCase):
             with ledger.connect(write=True) as db:
                 db.execute("UPDATE events SET digest = 'changed' WHERE event_id = 'check'")
             self.assertEqual(ledger.receipt_sources("first", 3, ids), {"bootstrap": "bootstrap-worker"})
+            with ledger.connect(write=True) as db:
+                db.execute("UPDATE events SET payload = replace(payload, 'bootstrap-worker', 'other-worker') "
+                           "WHERE name = 'first' AND event_id = 'bootstrap'")
+            self.assertEqual(ledger.receipt_sources("first", 3, ids), {})
+            self.assertEqual(ledger.receipt_sources("second", 3, ids), {"bootstrap": "different-scope"})
 
     def test_independent_contrast_is_local_to_the_requested_capability(self):
         low = (1, 0, 0, 0, 0, 0, 1)
@@ -2508,6 +2513,32 @@ class DurableSchemas(TestCase):
             self.assertEqual(reader.forecast("one", self.grid[0]), (1, 0.1))
         self.assertEqual(reader.forecast("one", self.grid[0]), (2, 0.9))
         self.assertEqual(reader.forecast("two", self.grid[0]), (0, None))
+
+    def test_local_reads_reuse_only_successfully_committed_views(self):
+        from rtm_service.ledger import canonical
+
+        journal = self.journal()
+        first = self.event("first", 0, point=0, rejected=0)
+        self.assertEqual(journal.append("one", first), (1, True))
+        with patch.object(SchemaRTM, "replay", side_effect=AssertionError("Committed view was rebuilt")):
+            self.assertEqual(journal.forecast("one", self.grid[0]), (1, 0.1))
+            _, committed = journal.model_at("one")
+
+        def fail_materialization(value):
+            if "evidence" in value:
+                raise RuntimeError("materialization interrupted")
+            return canonical(value)
+
+        correction = self.event("correction", 1, "correct", target="first", rejected=1)
+        with patch("rtm_service.ledger.canonical", side_effect=fail_materialization):
+            with self.assertRaisesRegex(RuntimeError, "materialization interrupted"):
+                journal.append("one", correction)
+        revision, observed = journal.model_at("one")
+        self.assertEqual(revision, 1)
+        self.assertIs(observed, committed)
+        self.assertEqual(journal.append("one", correction), (2, True))
+        self.assertEqual(journal.forecast("one", self.grid[0]), (2, 0.9))
+        self.assertEqual(journal.audit(), {"one": 2, "two": 0})
 
     def test_paired_forecasts_keep_snapshot_if_writer_commits_between_models(self):
         writer, reader = self.journal(), self.journal()

@@ -1,4 +1,5 @@
 from contextlib import closing, contextmanager, nullcontext
+from functools import lru_cache
 from hashlib import sha256
 import json
 import os
@@ -18,6 +19,17 @@ class ServiceError(Exception):
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=True, separators=(",", ":"), allow_nan=False)
+
+
+@lru_cache(maxsize=8192)
+def _receipt_source(identity, payload, digest):
+    # Exact row bytes and the digest are both part of the cache key.
+    if sha256(payload.encode()).hexdigest() != digest:
+        return None
+    event = json.loads(payload)
+    if event.get("event_id") == identity and event.get("type") in ("observe", "probe", "temporal_result"):
+        return event["source"]
+    return None
 
 
 def safe_journal_mode(version):
@@ -202,11 +214,8 @@ class Ledger:
                               (name, revision, *identities)).fetchall()
         sources = {}
         for identity, payload, digest in rows:
-            if sha256(payload.encode()).hexdigest() != digest:
-                continue
-            event = json.loads(payload)
-            if event.get("event_id") == identity and event.get("type") in ("observe", "probe", "temporal_result"):
-                sources[identity] = event["source"]
+            if (source := _receipt_source(identity, payload, digest)) is not None:
+                sources[identity] = source
         return sources
 
     def ready(self):
