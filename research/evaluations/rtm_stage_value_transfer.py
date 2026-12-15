@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 import torch
 from rtm_directional_transport_holdout import http_tool, mcp_tool, stdio
-from rtm_executed_route_provider import alternate, install
+from rtm_executed_route_provider import alternate, checked, install, payload
 from rtm_executed_route_transfer import (
     branch,
     calibrate_stages,
@@ -157,11 +157,49 @@ def run(release):
             "forecastCommitment": forecast_commitment, "summary": report(rows, candidate="detailed", controls=("masked",)), "rows": rows}
 
 
+def audit(artifact):
+    assert artifact["run"] == 499
+    rows = artifact["rows"]
+    excluded = {"labels", "connection", "transport", "semantics", "parser"}
+    later = {"afterSecond", "forecasts", "changedOnCorrection"}
+    for name, unsealed in (("initialCommitment", later | {"afterFirst"}), ("planCommitment", later), ("forecastCommitment", set())):
+        assert seal([{key: value for key, value in row.items() if key not in excluded | unsealed} for row in rows]) == artifact[name]
+    other_profiles = []
+    counts = Counter()
+    for row in rows:
+        world, target = row["world"], row["target"]
+        result = row["afterFirst"]
+        receipt = result["receipt"]
+        expected = payload(world, target, 3, 0, f"trace-steps-initial-stage-{world}")
+        rejected, origin = checked(receipt, expected)
+        mapping = artifact["stageCalibration"][str(int(alternate(world)))]
+        values = validate_transitions(receipt, mapping)
+        axes = sorted(mapping[step] for step in receipt["executed_steps"])
+        assert rejected == 0 and result["step"] == [int(origin == row["sourceStore"]), axes]
+        assert values or row["forecasts"]["masked"] == row["forecasts"]["detailed"]
+        assert result["following"] in row["approvedNative"] and not set(row["approvedNative"]).intersection(row["queries"])
+        kinds = [record["descriptor"][:4].index(1) for record in row["initialRecords"]]
+        kinds.extend([target, result["following"] // 4, result["following"] // 4, *(point // 4 for point in row["queries"])])
+        counts.update(TRANSPORTS[(world + kind) % 2] for kind in kinds)
+        included = [i for i, point in enumerate(row["queries"]) if point % 4 != 3]
+        assert included
+        other_profiles.append({**row, "labels": [row["labels"][i] for i in included], "forecasts": {
+            name: [values[i] for i in included] for name, values in row["forecasts"].items()}})
+    assert counts == artifact["physicalTransportCalls"] and sum(len(row["labels"]) for row in rows) == artifact["heldRequests"]
+    assert report(rows, candidate="detailed", controls=("masked",)) == artifact["summary"]
+    return {"verifiedHeldRequests": artifact["heldRequests"], "otherProfiles": {"heldRequests": sum(len(row["labels"]) for row in other_profiles),
+            **report(other_profiles, candidate="detailed", controls=("masked",))}}
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--stdio"]:
         stdio(partial(resolve, Path(sys.argv[2]), stage_details=True), name="Executed stage states", structured=True)
     else:
         parser = argparse.ArgumentParser()
-        parser.add_argument("--release-commit", required=True)
+        parser.add_argument("--release-commit")
+        parser.add_argument("--audit", type=Path)
         args = parser.parse_args()
-        print(json.dumps(run(args.release_commit), separators=(",", ":"), sort_keys=True))
+        if bool(args.audit) == bool(args.release_commit):
+            parser.error("Choose a release commit to run the trial or a result file to audit.")
+        result = audit(json.loads(args.audit.read_text())) if args.audit else run(args.release_commit)
+        print(json.dumps(result, separators=(",", ":"), sort_keys=True))
