@@ -158,9 +158,11 @@ def training():
     return (*tensors, torch.tensor(groups), histogram)
 
 
-def train(arm, data, device):
+def train(arm, data, device, *, architecture=None):
     torch.manual_seed(SEED)
-    model = (IndependentWriter() if arm == "individual" else RelationMemory()).to(device)
+    if architecture is None:
+        architecture = IndependentWriter if arm == "individual" else RelationMemory
+    model = architecture().to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=.003)
     rng = torch.Generator().manual_seed(SEED)
     x, y, grouped, isolated, targets, loss_weights, groups = (tensor.to(device) for tensor in data)
