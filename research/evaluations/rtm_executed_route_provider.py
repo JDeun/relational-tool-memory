@@ -6,7 +6,6 @@ from hashlib import sha256
 from itertools import combinations, product
 from random import Random
 
-from rtm_competing_relation_probes import reverse_effects
 from rtm_discovered_learned_memory import PROFILES, policy_source
 from rtm_function_worlds import descriptor, native_result
 from rtm_gated_discovered_memory import native_variant
@@ -19,10 +18,10 @@ START = 80000
 INITIAL_VERSION = "route-1"
 
 
-def dataset():
+def dataset(start=START):
     paths = list(product((0, 1), repeat=2)) * 48
-    Random("rtm/492/asymmetric-routing").shuffle(paths)
-    return {START + i: pair for i, pair in enumerate(paths)}
+    Random("rtm/492/asymmetric-routing" if start == START else f"rtm/493/asymmetric-routing/{start}").shuffle(paths)
+    return {start + i: pair for i, pair in enumerate(paths)}
 
 
 def original(number):
@@ -37,9 +36,14 @@ def alternate(number):
     return number // 2 % 2 == 1
 
 
+def stage_identity(number, axis):
+    return sha256(f"rtm/493/provider/{int(alternate(number))}/stage/{axis}".encode()).hexdigest()[:16]
+
+
 def install(db, worlds):
     db.execute("CREATE TABLE routing (world INTEGER, kind INTEGER, declared TEXT, executed TEXT, version TEXT, PRIMARY KEY (world, kind))")
-    db.execute("CREATE TABLE entries (world INTEGER, kind INTEGER, store TEXT, cell INTEGER, strict INTEGER, PRIMARY KEY (world, kind, store, cell))")
+    db.execute("""CREATE TABLE entries (world INTEGER, kind INTEGER, store TEXT, cell INTEGER, strict INTEGER, stages INTEGER,
+                                       PRIMARY KEY (world, kind, store, cell))""")
     for number, links in worlds.items():
         rng = Random(f"rtm/492/executed-policy/{number}")
         nominal, _ = original(number)
@@ -51,15 +55,16 @@ def install(db, worlds):
             if kind in TARGETS:
                 attached = links[kind - 2]
                 declaration = attached if rng.random() < .8 else 1 - attached
-                attached_policy = reverse_effects(bits, axes)
                 detached_policy = table(bits[0], tuple(rng.randrange(2) for _ in range(3)))
+                stages = sum(1 << axis for axis in axes)
             else:
                 attached = declaration = 1
-                attached_policy = detached_policy = bits
+                detached_policy = bits
+                stages = 0
             db.execute("INSERT INTO routing VALUES (?, ?, ?, ?, ?)",
                        (number, kind, shared if declaration else local, shared if attached else local, INITIAL_VERSION))
-            db.executemany("INSERT INTO entries VALUES (?, ?, ?, ?, ?)",
-                           [(number, kind, key, cell, values[cell]) for key, values in ((shared, attached_policy), (local, detached_policy))
+            db.executemany("INSERT INTO entries VALUES (?, ?, ?, ?, ?, ?)",
+                           [(number, kind, key, cell, values[cell], mask) for key, values, mask in ((shared, bits, stages), (local, detached_policy, 0))
                             for cell in CELLS])
     db.commit()
 
@@ -76,9 +81,15 @@ def execute(db, arguments):
     number, kind = arguments["world"], arguments["kind"]
     cell = PROFILES.index(arguments["profile"])
     malformed, marker = arguments["malformed"], arguments["marker"]
-    strict, store, version = db.execute("""SELECT e.strict, e.store, r.version FROM routing AS r
+    strict, store, version, stages = db.execute("""SELECT e.strict, e.store, r.version, e.stages FROM routing AS r
                                           JOIN entries AS e ON e.world = r.world AND e.kind = r.kind AND e.store = r.executed
                                           WHERE r.world = ? AND r.kind = ? AND e.cell = ?""", (number, kind, cell)).fetchone()
+    reached = (cell & 1, cell >> 1, int(cell == 3))
+    executed = []
+    for axis, active in enumerate(reached):
+        if active and stages & (1 << axis):
+            strict ^= 1
+            executed.append(stage_identity(number, axis))
     if alternate(number):
         rejected = native_result(descriptor(kind, cell & 1, cell >> 1, malformed), bool(strict), marker, target=True)
     else:
@@ -88,8 +99,11 @@ def execute(db, arguments):
     receipt = {"attempt": attempt_id(identity, version), "policy_version": version, "status": "completed", "outcome": int(rejected),
                "request_sha256": identity, "scope": f"fixture-{number}"}
     response = {"receipt": receipt}
-    if (kind < 2 and marker.startswith("initial-")) or (kind in TARGETS and cell == 0 and malformed == 0 and marker.startswith("trace-")):
+    traced = kind in TARGETS and cell in (0, 3) and malformed == 0 and marker.startswith("trace-")
+    if (kind < 2 and marker.startswith("initial-")) or traced:
         response["executed_store"] = store
+    if traced and marker.startswith("trace-steps-"):
+        response["executed_steps"] = sorted(executed)
     return response
 
 
