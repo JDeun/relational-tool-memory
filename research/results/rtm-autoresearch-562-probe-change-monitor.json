@@ -1,0 +1,140 @@
+{
+  "knownOnsetPowerUpperBound": {
+    "fullAlpha": 0.8757542609758178,
+    "splitAcrossStarts": 0.6871309819242474
+  },
+  "passes": false,
+  "referenceDeadline": 48,
+  "referenceHorizon": 128,
+  "resets": [
+    0,
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112
+  ],
+  "run": 562,
+  "seed": 56201,
+  "shifts": {
+    "0": {
+      "cumulative": {
+        "detectedWithinDeadline": 49736,
+        "earlyAlarms": 0,
+        "eligibleAtShift": 65536,
+        "interval": [
+          0.7556211624982185,
+          0.7621707522308141
+        ],
+        "medianDelayCensoredAtHorizon": 32.0,
+        "rateWithinDeadline": 0.7589111328125,
+        "shareUndetectedAtHorizon": 0.009429931640625
+      },
+      "mixture": {
+        "detectedWithinDeadline": 37582,
+        "earlyAlarms": 0,
+        "eligibleAtShift": 65536,
+        "interval": [
+          0.5696650948163794,
+          0.5772379154090782
+        ],
+        "medianDelayCensoredAtHorizon": 44.0,
+        "rateWithinDeadline": 0.573455810546875,
+        "shareUndetectedAtHorizon": 0.0107421875
+      }
+    },
+    "32": {
+      "cumulative": {
+        "detectedWithinDeadline": 23129,
+        "earlyAlarms": 260,
+        "eligibleAtShift": 65276,
+        "interval": [
+          0.3506656467473311,
+          0.35800398885531076
+        ],
+        "medianDelayCensoredAtHorizon": 60.0,
+        "rateWithinDeadline": 0.354326245480728,
+        "shareUndetectedAtHorizon": 0.19189288559348
+      },
+      "mixture": {
+        "detectedWithinDeadline": 40369,
+        "earlyAlarms": 15,
+        "eligibleAtShift": 65521,
+        "interval": [
+          0.6123925596396957,
+          0.6198399747886885
+        ],
+        "medianDelayCensoredAtHorizon": 42.0,
+        "rateWithinDeadline": 0.6161230750446421,
+        "shareUndetectedAtHorizon": 0.044428503838464
+      }
+    },
+    "64": {
+      "cumulative": {
+        "detectedWithinDeadline": 8958,
+        "earlyAlarms": 443,
+        "eligibleAtShift": 65093,
+        "interval": [
+          0.13499337801313763,
+          0.14028635994706004
+        ],
+        "medianDelayCensoredAtHorizon": 65.0,
+        "rateWithinDeadline": 0.13761848432243098,
+        "shareUndetectedAtHorizon": 0.7312767885947797
+      },
+      "mixture": {
+        "detectedWithinDeadline": 40590,
+        "earlyAlarms": 103,
+        "eligibleAtShift": 65433,
+        "interval": [
+          0.6166037593207498,
+          0.6240404962536816
+        ],
+        "medianDelayCensoredAtHorizon": 41.0,
+        "rateWithinDeadline": 0.6203291916922654,
+        "shareUndetectedAtHorizon": 0.19095869056897896
+      }
+    }
+  },
+  "stable": {
+    "drift": {
+      "cumulative": {
+        "alarmRate": 0.007568359375,
+        "alarmsBeforeHorizon": 496,
+        "interval": [
+          0.0069330859695080835,
+          0.008261358152643032
+        ]
+      },
+      "mixture": {
+        "alarmRate": 0.0053558349609375,
+        "alarmsBeforeHorizon": 351,
+        "interval": [
+          0.004825293119237426,
+          0.005944361538291477
+        ]
+      }
+    },
+    "familiar": {
+      "cumulative": {
+        "alarmRate": 6.103515625e-05,
+        "alarmsBeforeHorizon": 4,
+        "interval": [
+          2.373562819833732e-05,
+          0.00015694010364843906
+        ]
+      },
+      "mixture": {
+        "alarmRate": 0.0,
+        "alarmsBeforeHorizon": 0,
+        "interval": [
+          0.0,
+          5.8612574202025656e-05
+        ]
+      }
+    }
+  },
+  "trialsPerPanel": 65536
+}
