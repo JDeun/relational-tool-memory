@@ -1,0 +1,29 @@
+{
+  "approvedCustomerCases": 0,
+  "audit": {
+    "http": 284,
+    "mcp": 284
+  },
+  "providers": {
+    "http": {
+      "acceptedRevision": 283,
+      "activeEventsBeforeRoll": 280,
+      "newPolicyStartsWithoutEvidence": true,
+      "priorPolicyAbstained": true,
+      "restartEqual": true,
+      "retainedPredictions": 37,
+      "wrongInstrumentAbstained": true
+    },
+    "mcp": {
+      "acceptedRevision": 283,
+      "activeEventsBeforeRoll": 280,
+      "newPolicyStartsWithoutEvidence": true,
+      "priorPolicyAbstained": true,
+      "restartEqual": true,
+      "retainedPredictions": 37,
+      "wrongInstrumentAbstained": true
+    }
+  },
+  "releaseCommit": "dd5000428942b75bb96bf6fe0cac02de080178ae",
+  "run": 457
+}

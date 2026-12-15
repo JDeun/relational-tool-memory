@@ -1,0 +1,69 @@
+{
+  "accepted": true,
+  "approvedCustomerCases": 0,
+  "audit": {
+    "http": 644,
+    "mcp": 644
+  },
+  "releaseCommit": "41a2659a2cda0f79792780c1dc0e0fa3a24d3887",
+  "restartExact": true,
+  "run": 456,
+  "scopes": {
+    "http": {
+      "checkpoints": {
+        "256": {
+          "covered": 37,
+          "firstForecastMs": 422.0208115875721,
+          "matchesBeforeRepeats": true
+        },
+        "257": {
+          "covered": 37,
+          "firstForecastMs": 396.3275817222893,
+          "matchesBeforeRepeats": true
+        },
+        "640": {
+          "covered": 37,
+          "firstForecastMs": 414.0809918753803,
+          "matchesBeforeRepeats": true
+        }
+      },
+      "correctedMostRecentAndRestored": true,
+      "held": {
+        "brier": 5.613185490287415e-11,
+        "covered": 37,
+        "queries": 37
+      },
+      "incorrect": 0,
+      "initialEvidence": 11,
+      "p95Ms": 0.9841951541602612
+    },
+    "mcp": {
+      "checkpoints": {
+        "256": {
+          "covered": 37,
+          "firstForecastMs": 396.39937691390514,
+          "matchesBeforeRepeats": true
+        },
+        "257": {
+          "covered": 37,
+          "firstForecastMs": 404.59130238741636,
+          "matchesBeforeRepeats": true
+        },
+        "640": {
+          "covered": 37,
+          "firstForecastMs": 459.880493581295,
+          "matchesBeforeRepeats": true
+        }
+      },
+      "correctedMostRecentAndRestored": true,
+      "held": {
+        "brier": 5.613185490287415e-11,
+        "covered": 37,
+        "queries": 37
+      },
+      "incorrect": 0,
+      "initialEvidence": 11,
+      "p95Ms": 0.8878610096871853
+    }
+  }
+}

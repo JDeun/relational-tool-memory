@@ -1,0 +1,86 @@
+{
+  "accepted": true,
+  "approvedCustomerCases": 0,
+  "audit": {
+    "http": 668,
+    "mcp": 668
+  },
+  "baselineArm": "baseline",
+  "baselineRun": 458,
+  "gates": {
+    "http": {
+      "atLeast50PercentFaster": true,
+      "p95AtMost40ms": true
+    },
+    "mcp": {
+      "atLeast50PercentFaster": true,
+      "p95AtMost40ms": true
+    }
+  },
+  "releaseCommit": "4e28cd20d23aefbb542707a65bd53033f846ff76",
+  "restartExact": true,
+  "run": 460,
+  "scopes": {
+    "http": {
+      "checkpoints": {
+        "256": {
+          "covered": 37,
+          "firstForecastMs": 3.285166807472706,
+          "matchesBeforeRepeats": true
+        },
+        "257": {
+          "covered": 37,
+          "firstForecastMs": 3.283437807112932,
+          "matchesBeforeRepeats": true
+        },
+        "640": {
+          "covered": 37,
+          "firstForecastMs": 5.488620605319738,
+          "matchesBeforeRepeats": true
+        }
+      },
+      "correctedMostRecentAndRestored": true,
+      "firstAfterWriteCount": 24,
+      "firstAfterWriteP95Ms": 5.44018903747201,
+      "held": {
+        "brier": 5.613185490287415e-11,
+        "covered": 37,
+        "queries": 37
+      },
+      "incorrect": 0,
+      "initialEvidence": 11,
+      "p95Ms": 1.5132958069443703
+    },
+    "mcp": {
+      "checkpoints": {
+        "256": {
+          "covered": 37,
+          "firstForecastMs": 3.300510812550783,
+          "matchesBeforeRepeats": true
+        },
+        "257": {
+          "covered": 37,
+          "firstForecastMs": 3.2680630683898926,
+          "matchesBeforeRepeats": true
+        },
+        "640": {
+          "covered": 37,
+          "firstForecastMs": 5.429196637123823,
+          "matchesBeforeRepeats": true
+        }
+      },
+      "correctedMostRecentAndRestored": true,
+      "firstAfterWriteCount": 24,
+      "firstAfterWriteP95Ms": 6.283340975642204,
+      "held": {
+        "brier": 5.613185490287415e-11,
+        "covered": 37,
+        "queries": 37
+      },
+      "incorrect": 0,
+      "initialEvidence": 11,
+      "p95Ms": 1.4309436082839966
+    }
+  },
+  "storage": "GB10 private Docker volume, SQLite 3.51.3 WAL"
+}

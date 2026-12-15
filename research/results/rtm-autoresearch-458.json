@@ -1,0 +1,163 @@
+{
+  "accepted": false,
+  "approvedCustomerCases": 0,
+  "baseline": {
+    "accepted": false,
+    "approvedCustomerCases": 0,
+    "audit": {
+      "http": 668,
+      "mcp": 668
+    },
+    "releaseCommit": "41a2659a2cda0f79792780c1dc0e0fa3a24d3887",
+    "restartExact": true,
+    "run": 458,
+    "scopes": {
+      "http": {
+        "checkpoints": {
+          "256": {
+            "covered": 37,
+            "firstForecastMs": 406.45658504217863,
+            "matchesBeforeRepeats": true
+          },
+          "257": {
+            "covered": 37,
+            "firstForecastMs": 420.8410973660648,
+            "matchesBeforeRepeats": true
+          },
+          "640": {
+            "covered": 37,
+            "firstForecastMs": 400.9892330504954,
+            "matchesBeforeRepeats": true
+          }
+        },
+        "correctedMostRecentAndRestored": true,
+        "firstAfterWriteCount": 24,
+        "firstAfterWriteP95Ms": 457.9738019965589,
+        "held": {
+          "brier": 5.613185490287415e-11,
+          "covered": 37,
+          "queries": 37
+        },
+        "incorrect": 0,
+        "initialEvidence": 11,
+        "p95Ms": 394.2335178144276
+      },
+      "mcp": {
+        "checkpoints": {
+          "256": {
+            "covered": 37,
+            "firstForecastMs": 402.76368986815214,
+            "matchesBeforeRepeats": true
+          },
+          "257": {
+            "covered": 37,
+            "firstForecastMs": 426.70430103316903,
+            "matchesBeforeRepeats": true
+          },
+          "640": {
+            "covered": 37,
+            "firstForecastMs": 410.6415696442127,
+            "matchesBeforeRepeats": true
+          }
+        },
+        "correctedMostRecentAndRestored": true,
+        "firstAfterWriteCount": 24,
+        "firstAfterWriteP95Ms": 475.69292690604925,
+        "held": {
+          "brier": 5.613185490287415e-11,
+          "covered": 37,
+          "queries": 37
+        },
+        "incorrect": 0,
+        "initialEvidence": 11,
+        "p95Ms": 398.21781404316425
+      }
+    }
+  },
+  "candidate": {
+    "accepted": true,
+    "approvedCustomerCases": 0,
+    "audit": {
+      "http": 668,
+      "mcp": 668
+    },
+    "releaseCommit": "28820eb2107835f75cfab18514ca515d07c107e6",
+    "restartExact": true,
+    "run": 458,
+    "scopes": {
+      "http": {
+        "checkpoints": {
+          "256": {
+            "covered": 37,
+            "firstForecastMs": 9.466259740293026,
+            "matchesBeforeRepeats": true
+          },
+          "257": {
+            "covered": 37,
+            "firstForecastMs": 9.471668861806393,
+            "matchesBeforeRepeats": true
+          },
+          "640": {
+            "covered": 37,
+            "firstForecastMs": 11.648430954664946,
+            "matchesBeforeRepeats": true
+          }
+        },
+        "correctedMostRecentAndRestored": true,
+        "firstAfterWriteCount": 24,
+        "firstAfterWriteP95Ms": 72.70066300407052,
+        "held": {
+          "brier": 5.613185490287415e-11,
+          "covered": 37,
+          "queries": 37
+        },
+        "incorrect": 0,
+        "initialEvidence": 11,
+        "p95Ms": 1.101708970963955
+      },
+      "mcp": {
+        "checkpoints": {
+          "256": {
+            "covered": 37,
+            "firstForecastMs": 9.393143001943827,
+            "matchesBeforeRepeats": true
+          },
+          "257": {
+            "covered": 37,
+            "firstForecastMs": 9.83243715018034,
+            "matchesBeforeRepeats": true
+          },
+          "640": {
+            "covered": 37,
+            "firstForecastMs": 12.337151914834976,
+            "matchesBeforeRepeats": true
+          }
+        },
+        "correctedMostRecentAndRestored": true,
+        "firstAfterWriteCount": 24,
+        "firstAfterWriteP95Ms": 12.796799186617136,
+        "held": {
+          "brier": 5.613185490287415e-11,
+          "covered": 37,
+          "queries": 37
+        },
+        "incorrect": 0,
+        "initialEvidence": 11,
+        "p95Ms": 1.5072599053382874
+      }
+    }
+  },
+  "equivalent": true,
+  "gates": {
+    "http": {
+      "atLeast50PercentFaster": true,
+      "p95AtMost40ms": false
+    },
+    "mcp": {
+      "atLeast50PercentFaster": true,
+      "p95AtMost40ms": true
+    }
+  },
+  "run": 458,
+  "storage": "GB10 private Docker volume, SQLite 3.51.3 WAL"
+}
