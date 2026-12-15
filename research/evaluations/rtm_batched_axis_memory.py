@@ -6,6 +6,7 @@ from collections import Counter
 from dataclasses import replace
 from math import ceil
 from pathlib import Path
+from random import Random
 from statistics import mean
 from time import perf_counter_ns
 
@@ -76,6 +77,20 @@ class BatchedAxis:
         return [p if supported else None for p, supported in zip(predictions, ready, strict=True)]
 
 
+class BatchedWriteAxis(BatchedAxis, CachedAxis):
+    def restore(self, observations, revision):
+        super().restore(observations, revision)
+        count = len(axis.TRANSFORMS)
+
+        def view(index):
+            return State(*(field[index:index + 1] for field in self.state))
+
+        self.states = [(view(n), view(n + count)) for n in range(count)]
+
+    def predict(self, points):
+        return CachedAxis.predict(self, points)
+
+
 def evidence(record):
     world = record["world"]
     kind, _, hidden, *_ = grouped.world_policy(axis.HELD, world, shifted=record["shifted"])
@@ -123,20 +138,22 @@ def latency(distribution):
             "samples": len(ordered)}
 
 
-def measure(workloads, readers):
-    timing = {name: {"write": [], "read": []} for name in readers}
+def measure(workloads, readers, *, mixed=False):
+    timing = {name: {"write": [], "read": [], **({"writeAndFourReads": []} if mixed else {})} for name in readers}
     order = tuple(readers)
     for run in range(3):
         for index, (support, queries) in enumerate(workloads):
             for name in order if (run + index) % 2 == 0 else reversed(order):
                 reader = readers[name]
-                start = perf_counter_ns()
+                start = transaction = perf_counter_ns()
                 reader.restore(support, run + 1)
                 timing[name]["write"].append(perf_counter_ns() - start)
                 for _ in range(4):
                     start = perf_counter_ns()
                     reader.predict(queries)
                     timing[name]["read"].append(perf_counter_ns() - start)
+                if mixed:
+                    timing[name]["writeAndFourReads"].append(perf_counter_ns() - transaction)
     return {name: {phase: latency(series) for phase, series in phases.items()} for name, phases in timing.items()}
 
 
@@ -145,6 +162,7 @@ def main():
     parser.add_argument("--archive", required=True, type=Path)
     parser.add_argument("--weights", required=True, type=Path)
     parser.add_argument("--release", required=True)
+    parser.add_argument("--batched-write", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(4)
     archive = json.loads(args.archive.read_text())
@@ -153,10 +171,15 @@ def main():
     model = complement.PolarRelation().eval().requires_grad_(False)
     model.load_state_dict(load_file(args.weights), strict=True)
     readers = {"cachedSerial": CachedAxis(model), "batched": BatchedAxis(model)}
+    if args.batched_write:
+        readers["batchedWrite"] = BatchedWriteAxis(model)
     with torch.inference_mode():
         workloads, equivalence = compare(archive, readers)
-        timings = measure(workloads, readers)
-    print(json.dumps({"run": RUN, "release": args.release, "archiveSeal": archive["predictionSeal"],
+        if args.batched_write:
+            Random(55001).shuffle(workloads)
+        timings = measure(workloads, readers, mixed=args.batched_write)
+    print(json.dumps({"run": 550 if args.batched_write else RUN, "release": args.release,
+                      "archiveSeal": archive["predictionSeal"],
                       "equivalence": equivalence, "timings": timings}, indent=2, sort_keys=True))
 
 
