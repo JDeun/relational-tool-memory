@@ -1,0 +1,44 @@
+{
+  "challengeErrors": {
+    "csv": {
+      "worlds": 96,
+      "wrongAdaptive": 15,
+      "wrongGreedy": 26
+    },
+    "decimal": {
+      "worlds": 96,
+      "wrongAdaptive": 25,
+      "wrongGreedy": 25
+    },
+    "ini": {
+      "worlds": 96,
+      "wrongAdaptive": 14,
+      "wrongGreedy": 26
+    },
+    "xml": {
+      "worlds": 96,
+      "wrongAdaptive": 16,
+      "wrongGreedy": 19
+    }
+  },
+  "nativeMatches": {
+    "csv": 9216,
+    "decimal": 9216,
+    "ini": 9216,
+    "xml": 9216
+  },
+  "run": 528,
+  "sensitivity": {
+    "adaptiveAtAllTraceHits": 0.08367919921875,
+    "adaptiveAtNoTraceHits": 0.26824951171875,
+    "exactTraceAccuracyForOnePointGain": "11754353/15346800",
+    "greedyExpectedBrier": 0.13688423645320197,
+    "traceAccuracyForOnePointGain": 0.7659155654599005
+  },
+  "sourceRelease": "4f8cb1295a82763681c601738e019a6a123ac98d",
+  "sourceSeals": {
+    "afterFirst": "36322ce7700d79f1ba19498bf412d8f957395144f3e6f8570226d0b074839126",
+    "forecasts": "e6cdf914a263640efea6623bc0fef2bcbe053817f0b668850b282ed903d061ae",
+    "initial": "96673879e9a02b7e276eb6e62344c44a93b5b15fef89aa95ad0e1306451c0053"
+  }
+}
