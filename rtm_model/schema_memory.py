@@ -308,24 +308,34 @@ class SchemaRTM(nn.Module):
 
     def _relation_rows(self, read_sources):
         evidence = self._discovery.evidence
-        if len(evidence) > 256 or not any(record.kind == "intervention" for _, record in evidence):
+        if not any(record.kind == "intervention" for _, record in evidence):
             return None
-        sources = read_sources(tuple(identity for identity, _ in evidence))
-        if len(sources) != len(evidence):
-            return None
+        witnesses = {}
+        batch_size = 256
+        for start in range(0, len(evidence), batch_size):
+            batch = evidence[start:start + batch_size]
+            sources = read_sources(tuple(identity for identity, _ in batch))
+            for identity, record in batch:
+                if identity not in sources:
+                    return None
+                distinct = witnesses.setdefault(record, {})
+                # Support checks distinguish a shared source from two independent sources.
+                if len(distinct) < 2:
+                    distinct.setdefault(sources[identity], identity)
         records = []
-        for identity, record in evidence:
+        for record, witnesses_by_source in witnesses.items():
             point = self._points[record.point]
             measured = {self._instrument_fields[name]: values[record.point] for name, values in self._measurements.items()}
-            records.append((point, measured, record.rejected, record.kind, sources[identity]))
+            records.extend((identity, point, measured, record.rejected, record.kind, source)
+                           for source, identity in witnesses_by_source.items())
         instruments = ()
         if self.relation_projection.automatic:
-            instruments = select_relation_instruments(records, set(self._instrument_fields.values()),
+            instruments = select_relation_instruments([row[1:] for row in records], set(self._instrument_fields.values()),
                                                      self.relation_projection.automatic_count)
             if instruments is None:
                 return None
         rows = []
-        for (identity, _), (point, measured, rejected, kind, source) in zip(evidence, records, strict=True):
+        for identity, point, measured, rejected, kind, source in records:
             descriptor = self.relation_projection.descriptor({**point, **measured}, instruments)
             if descriptor is None:
                 return None

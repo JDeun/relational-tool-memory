@@ -250,6 +250,15 @@ class VersionedForecastRoute(IsolatedAsyncioTestCase):
             self.assertEqual((await post(old)).status_code, 201)
             self.assertEqual((await predict("first"))["probability"], .1)
             self.assertEqual((await predict("second"))["status"], "abstained")
+            hypothesis_route = f"{prefix}/hypothesis-forecast"
+            versioned = {**forecast, "policy_version": "first"}
+            self.assertEqual((await client.post(hypothesis_route, headers=reader, json=versioned)).status_code, 401)
+            self.assertEqual((await client.post(hypothesis_route, headers=writer,
+                                                json={**versioned, "policy_version": None})).status_code, 422)
+            with patch.object(journal, "hypothesis_forecast", return_value=(2, {"status": "certified", "probability": .1})) as learned:
+                self.assertEqual((await client.post(hypothesis_route, headers=writer, json=versioned)).json(),
+                                 {"status": "certified", "revision": 2, "probability": .1})
+                learned.assert_called_once_with("approved", point, {}, request_identity(2, {}), policy_version="first")
             self.assertEqual((await client.post(f"{prefix}/forecast", headers=reader, json=forecast)).json(),
                              {"status": "abstained", "revision": 2})
             self.assertEqual((await post(second)).status_code, 201)
@@ -369,6 +378,39 @@ class LearnedRelationProvenance(TestCase):
 
 
 class LearnedInstrumentSelection(TestCase):
+    def test_repeated_evidence_keeps_late_independent_witnesses_and_checks_all_sources(self):
+        schema = ToolSchema({"type": "object"})
+        raw = [{"profile": profile, "kind": 0, "bad": 1} for profile in ("site-a", "site-b", "site-c")]
+        points = [schema.measure(payload, context={}) for payload in raw]
+        projection = RelationProjection.load({"capability": ["value", "request", "kind"],
+                                              "input": ["value", "request", "bad"],
+                                              "contexts": [["instrument", "*"], ["instrument", "*"]]})
+        memory = SchemaRTM(FakeReader(), schema.digest, points,
+                           instrumentation={"purpose": "check", "channels": {"one": "limit", "two": "mode"}},
+                           relation_projection=projection,
+                           hypothesis_prior={"one-context": .25, "conjunction": .50, "exclusive": .25},
+                           request_identities=[request_identity(payload, {}) for payload in raw])
+        evidence = [[f"repeat-{index}", {"point": 0, "rejected": 0, "kind": "observation"}] for index in range(300)]
+        evidence.extend([["first-role", {"point": 1, "rejected": 1, "kind": "intervention"}],
+                         ["second-role", {"point": 2, "rejected": 1, "kind": "intervention"}]])
+        restored = memory.fresh_projection(evidence, measurements={"one": [0, 1, 0], "two": [0, 0, 1]})
+        calls = []
+
+        def read(identities):
+            calls.append(len(identities))
+            return {key: "independent" if key in ("repeat-299", "second-role") else "shared"
+                    for key in identities}
+
+        rows, instruments = restored._relation_rows(read)
+        self.assertEqual(calls, [256, 46])
+        self.assertEqual(instruments, (("instrument", "one"), ("instrument", "two")))
+        self.assertEqual({row.identity for row in rows}, {"repeat-0", "repeat-299", "first-role", "second-role"})
+
+        def missing(identities):
+            return {key: value for key, value in read(identities).items() if key != "repeat-298"}
+
+        self.assertIsNone(restored._relation_rows(missing))
+
     def test_role_selection_abstains_on_confounded_and_competing_instruments(self):
         first, second = ("instrument", "one"), ("instrument", "two")
         zero = ({}, {first: 0, second: 0}, 0, "observation", "trusted-a")
