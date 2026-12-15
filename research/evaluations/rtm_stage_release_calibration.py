@@ -89,8 +89,8 @@ def verify_calibration(archive):
     return states
 
 
-def empirical(states):
-    counts = np.full((16, 16), .5)
+def empirical_counts(states):
+    counts = np.zeros((16, 16))
     for gate, _, parser in states:
         for order in ((0, 1, 2, 3), (0, 2, 1, 3)):
             for flip in range(4):
@@ -98,7 +98,7 @@ def empirical(states):
                 a, p = (sum(((mask >> point) & 1) << index for index, point in enumerate(points))
                         for mask in (gate, parser))
                 counts[a, p] += 1 / 8
-    return counts / counts.sum(axis=-1, keepdims=True)
+    return counts
 
 
 def source_distribution(path, features):
@@ -109,10 +109,11 @@ def fit(archive, source, path, release):
     states = verify_calibration(archive)
     features = paired.paired_features()
     base = source_distribution(source, features)
+    counts = empirical_counts(states) + .5
     record = {"run": RUN, "fitRelease": release, "evidenceSeal": archive["evidenceSeal"],
               "sourceSha256": sha256(source.read_bytes()).hexdigest(), "calibrationCases": len(states),
               "targetOnly": memory.fit(features, states), "recalibrated": memory.fit(features, states, base=base),
-              "directEmpirical": empirical(states).tolist()}
+              "directEmpirical": (counts / counts.sum(axis=-1, keepdims=True)).tolist()}
     path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
 
 
@@ -126,29 +127,28 @@ def distributions(path, source):
             "uniform": np.full((16, 16), 1 / 16), "directEmpirical": np.asarray(record["directEmpirical"])}
 
 
-def summarize(rows):
+def summarize(rows, *, arms=ARMS, tools=()):
     axes = [(panel, exposure) for panel in ("all", *PANELS) for exposure in ("all", "masked")]
-    axes += [(cohort, "all") for cohort in geometry.COHORTS]
+    axes += [(key, "all") for key in (*geometry.COHORTS, *tools)]
     result = {}
     for key, exposure in axes:
-        selected = [row for row in rows if key in ("all", row["panel"], row["cohort"])
+        selected = [row for row in rows if key in ("all", row["panel"], row["cohort"], row["tool"])
                     and (exposure == "all" or row["masked"])]
         losses = {arm: [(row["probabilities"][arm] - row["actual"]["rejected"]) ** 2 for row in selected]
-                  for arm in ARMS}
-        deltas = {arm: [control - candidate for control, candidate in zip(losses[arm], losses[ARMS[0]], strict=True)]
-                  for arm in ARMS[1:]}
+                  for arm in arms}
+        deltas = {arm: [control - candidate for control, candidate in zip(losses[arm], losses[arms[0]], strict=True)]
+                  for arm in arms[1:]}
         result[f"{key}/{exposure}"] = {"cases": len(selected), "brier": {arm: mean(losses[arm]) for arm in ARMS},
                                          "gain": {arm: [mean(delta), grouped.confidence_interval(delta)]
                                                   for arm, delta in deltas.items()}}
     return result
 
 
-def evaluate(path, source, calls, release):
-    models = distributions(path, source)
+def forecast_and_score(models, cases, capture_for, *, correction_due=lambda episode: episode % 8 == 0):
+    candidate = next(iter(models))
     rows = []
-    for episode in range(CALIBRATION_CASES, 3 * CALIBRATION_CASES):
-        cohort, _, kind, query, choices = world(episode)
-        capture = receive(calls, episode)
+    for episode, panel, cohort, tool, query, choices in cases:
+        capture = capture_for(episode)
         initial = [capture(point, "initial", point) for point in range(4)]
         before = stage.state_from(initial)
         point = next((point for point in choices if not before[1] & (1 << point)), choices[0])
@@ -156,18 +156,18 @@ def evaluate(path, source, calls, release):
         witness = capture(point, "inspection", 32)
         state = stage.state_from(initial, witness)
         estimates = {arm: memory.probability(prior, state, query) for arm, prior in models.items()}
-        row = {"episode": episode, "cohort": cohort, "tool": grouped.TOOLS[kind], "transport": stage.route(episode),
-               "panel": PANELS[episode // CALIBRATION_CASES - 1], "query": query,
+        row = {"episode": episode, "cohort": cohort, "tool": tool, "transport": stage.route(episode),
+               "panel": panel, "query": query,
                "masked": not bool(before[1] & (1 << query)), "initial": initial, "inspection": witness,
                "planSeal": seal, "probabilities": estimates}
-        if episode % 8 == 0:
+        if correction_due(episode):
             changed = {**witness, "rejected": 1 - witness["rejected"]}
             try:
                 mistaken = stage.state_from(initial, changed)
             except ValueError:
                 row["contradictionRejected"] = True
             else:
-                row["predictionChanged"] = memory.probability(models[ARMS[0]], mistaken, query) != estimates[ARMS[0]]
+                row["predictionChanged"] = memory.probability(models[candidate], mistaken, query) != estimates[candidate]
             correction = capture(point, "inspection", 80)
             repaired = stage.state_from(initial, correction)
             assert repaired == state
@@ -176,8 +176,18 @@ def evaluate(path, source, calls, release):
         rows.append(row)
     seal = grouped.seal(rows)
     for row in rows:
-        row["actual"] = receive(calls, row["episode"])(row["query"], "revised", 100)
+        row["actual"] = capture_for(row["episode"])(row["query"], "revised", 100)
     assert seal == grouped.seal([{key: value for key, value in row.items() if key != "actual"} for row in rows])
+    return rows, seal
+
+
+def evaluate(path, source, calls, release):
+    def cases():
+        for episode in range(CALIBRATION_CASES, 3 * CALIBRATION_CASES):
+            cohort, _, kind, query, choices = world(episode)
+            yield episode, PANELS[episode // CALIBRATION_CASES - 1], cohort, grouped.TOOLS[kind], query, choices
+
+    rows, seal = forecast_and_score(distributions(path, source), cases(), partial(receive, calls))
     return {"run": RUN, "mode": "held", "release": release, "calibratorSha256": sha256(path.read_bytes()).hexdigest(),
             "forecastSeal": seal, "summary": summarize(rows), "rows": rows}
 
