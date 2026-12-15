@@ -27,6 +27,7 @@ RUN = 570
 NAMESPACE = "rtm/570/native-six-field"
 FIELD_NAMESPACE = "rtm/571/field-addressed-six-field"
 CONNECTED_NAMESPACE = "rtm/574/connected-six-field"
+VALUE_NAMESPACE = "rtm/575/learned-intervention-value"
 SEED, UPDATES, TRAIN, PANEL = 57001, 800, 4096, 128
 INITIAL = tuple(range(4))
 PROBES = tuple(origin | (1 << index) for origin in INITIAL for index in range(2, FIELDS))
@@ -255,7 +256,7 @@ def score(rows, methods, crossover):
         report[name] = {"policies": len(cohort), "brier": {arm: mean(values) for arm, values in losses.items()},
                         "relationOver": gains, "hiddenFields": sum(len(row["hiddenActiveFields"]) for row in cohort),
                         "witnessedHiddenFields": found}
-        specialist = "field" if "field" in methods else "connected" if "connected" in methods else None
+        specialist = next((name for name in ("learnedPlan", "field", "connected") if name in methods), None)
         if specialist:
             gains = {}
             for arm, values in losses.items():
@@ -277,7 +278,7 @@ def witnessed(support, initial):
                    if value != initial[point & 3][1]})
 
 
-def evaluate(models, metadata, calls, release, *, fieldwise=False, connected=False):
+def evaluate(models, metadata, calls, release, *, fieldwise=False, connected=False, planner=None):
     namespace = FIELD_NAMESPACE if fieldwise else NAMESPACE
     collect = partial(take, namespace=namespace)
     methods = (*METHODS, "field") if fieldwise else METHODS
@@ -287,7 +288,14 @@ def evaluate(models, metadata, calls, release, *, fieldwise=False, connected=Fal
         collect = partial(take, namespace=namespace)
         methods = ("relation", "connected", "connectedIndividual", "direct", "fixed", "oracle")
         crossover = {**CROSS, **CONNECTED_CROSS}
+    if planner is not None:
+        namespace = VALUE_NAMESPACE
+        collect = partial(take, namespace=namespace)
+        methods = ("connected", "learnedPlan", "direct", "fixed", "oracle")
+        crossover = {"directAtLearned": ("direct", "learnedPlan"), "connectedAtDirect": ("connected", "direct")}
     readings = {**{method: (method, method) for method in methods}, **crossover}
+    if planner is not None:
+        readings["learnedPlan"] = ("connected", "learnedPlan")
     prior = distribution([count + .5 for count in metadata["familyCounts"]])
     oracle = [distribution(counts) for counts in WEIGHTS]
     rows = []
@@ -304,7 +312,9 @@ def evaluate(models, metadata, calls, release, *, fieldwise=False, connected=Fal
             for arm, records in supports.items():
                 observed = evidence(records)
                 pending = tuple(point for point in PROBES if point not in {key for key, _ in observed})
-                if arm in models:
+                if arm == "learnedPlan":
+                    plans[arm] = planner.choose(observed, pending, queries)
+                elif arm in models:
                     plans[arm] = learned_plan(models[arm], observed, pending, queries,
                                               tolerance=1e-6 if fieldwise or connected else 0.)
                 elif arm == "fixed":
@@ -331,13 +341,16 @@ def evaluate(models, metadata, calls, release, *, fieldwise=False, connected=Fal
             pairs = (("relation", "correction"), ("field", "fieldCorrection")) if fieldwise else (("relation", "correction"),)
             if connected:
                 pairs = (*pairs, ("connected", "connectedCorrection"))
+            if planner is not None:
+                pairs = (("connected", "connectedCorrection"), ("learnedPlan", "planCorrection"))
             for index, (arm, key) in enumerate(pairs):
                 observed = supports[arm]
                 entry = observed[-1]
                 wrong = [*observed[:-1], dict(entry, rejected=entry["rejected"] ^ 1)]
-                alternate = neural_predict(models[arm], evidence(wrong), queries)
+                model = models[readings[arm][0]]
+                alternate = neural_predict(model, evidence(wrong), queries)
                 corrected = collect(call, episode, entry["point"], 88 + index)
-                replay = neural_predict(models[arm], evidence([*observed[:-1], corrected]), queries)
+                replay = neural_predict(model, evidence([*observed[:-1], corrected]), queries)
                 assert replay == predictions[arm] and alternate != replay
                 row[key] = corrected
             if fieldwise:
@@ -352,7 +365,8 @@ def evaluate(models, metadata, calls, release, *, fieldwise=False, connected=Fal
             case("held", episode, namespace=namespace)[1].outcome(point) for point in row["queries"]
         ]
     assert seal == grouped.seal([{key: value for key, value in row.items() if key != "outcomes"} for row in rows])
-    return {"run": 574 if connected else 571 if fieldwise else RUN, "release": release, "training": metadata, "forecastSeal": seal,
+    run = 575 if planner is not None else 574 if connected else 571 if fieldwise else RUN
+    return {"run": run, "release": release, "training": metadata, "forecastSeal": seal,
             "summary": score(rows, methods, crossover), "rows": rows}
 
 

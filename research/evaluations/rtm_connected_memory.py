@@ -28,7 +28,7 @@ class ConnectedMemory(nn.Module):
         self.update = nn.Sequential(nn.Linear(2 * WIDTH, WIDTH), nn.GELU(), nn.Linear(WIDTH, WIDTH))
         self.output = nn.Sequential(nn.Linear(WIDTH, WIDTH), nn.GELU(), nn.Linear(WIDTH, 1))
 
-    def read_encoded(self, encoded):
+    def represent(self, encoded):
         names = torch.arange(1, FIELDS + 1, device=encoded.device)
         fields = ((encoded.unsqueeze(-1) >> names) & 1).to(self.embedding[0].weight)
         labels = (encoded & 1).to(fields).unsqueeze(-1)
@@ -43,7 +43,10 @@ class ConnectedMemory(nn.Module):
         explored = weights @ self.value(vertices)
         self_gate = affinity.diagonal(dim1=-2, dim2=-1).sigmoid().unsqueeze(-1)
         memories = vertices + self.update(torch.cat((vertices, self_gate * explored), dim=-1))
-        return self.output(memories.mean(dim=-2)).squeeze(-1)
+        return memories.mean(dim=-2)
+
+    def read_encoded(self, encoded):
+        return self.output(self.represent(encoded)).squeeze(-1)
 
     def forward(self, observations, outcomes, queries):
         masks = 2 ** torch.arange(FIELDS, device=observations.device)
