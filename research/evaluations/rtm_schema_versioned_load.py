@@ -11,11 +11,13 @@ from rtm_field_readiness import quantiles
 from rtm_schema_dual_instruments import HELD_PROFILES
 
 
-def exercise_versioned_load(arms, providers, capture, *, select_profile, count, duration, window_seconds=None):
-    selected = {name: next(index for index in sorted(set(range(len(arm.rows))) - arm.touched)
-                           if arm.predict(index, route="forecast")["status"] == "abstained"
-                           and arm.predict(index)["status"] == "tentative")
-                for name, arm in arms.items()}
+def exercise_versioned_load(arms, providers, capture, *, select_profile, count, duration, window_seconds=None,
+                            selected=None):
+    if selected is None:
+        selected = {name: next(index for index in sorted(set(range(len(arm.rows))) - arm.touched)
+                               if arm.predict(index, route="forecast")["status"] == "abstained"
+                               and arm.predict(index)["status"] == "tentative")
+                    for name, arm in arms.items()}
     for name, index in selected.items():
         arms[name].activate_point(index)
     barrier = Barrier(7, timeout=15)
@@ -52,7 +54,8 @@ def exercise_versioned_load(arms, providers, capture, *, select_profile, count, 
         while (arrived := monotonic()) < until:
             attempt = sha256(f"load/{name}/{worker_id}/{ordinal}".encode()).hexdigest()
             started = perf_counter()
-            result = execute_versioned(query, attempt, snapshot=snapshot, forecast=forecast, execute=dispatch_and_execute)
+            result = execute_versioned(query, attempt, snapshot=snapshot, forecast=forecast, execute=dispatch_and_execute,
+                                       evidence_scope=name if capture.receipt_required else None)
             measure("outcome", capture.outcome, arm, result, verify_replay=False)
             elapsed = (perf_counter() - started) * 1000
             stages["endToEnd"].append(elapsed)

@@ -26,7 +26,8 @@ from werkzeug.wrappers import Request, Response
 
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.ledger import safe_journal_mode
-from rtm_service.shadow import DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON, VERSIONED_COMPARISON, export, now_utc, stamp
+from rtm_service.shadow import (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON, RECEIPT_DISPATCH_COMPARISON,
+                                VERSIONED_COMPARISON, export, now_utc, stamp)
 from rtm_service.versioned_execution import execute_versioned, recover_versioned, request_identity, valid_attempt, valid_version
 from rtm_field_attestation import COHORT_SCHEMA, admit
 from rtm_field_attestation_fixture import digest, dump, encoding, signatures_for
@@ -275,6 +276,7 @@ class VersionedCaptureTrial:
             comparison = DISPATCH_COMPARISON if dispatch else VERSIONED_COMPARISON
             if self.external_reference is not None:
                 comparison = EXTERNAL_DISPATCH_COMPARISON
+        self.receipt_required = comparison == RECEIPT_DISPATCH_COMPARISON
         self.metadata = {"capture": secrets.token_hex(32), "reference_sha256": external_reference or "a"*64,
                          "release_commit": release_commit, "comparison": comparison, "source_kind": "fixture"}
         for name, data in (("capture-key", self.key), ("predictor", self.predictor.encode()), ("observer", self.observer.encode())):
@@ -328,7 +330,7 @@ class VersionedCaptureTrial:
             assert Client(arm.writes.port, self.predictor).request("POST", path, args)[0] == 401
             premature = {**args, "status": "completed", "outcome": 0, "outcome_at": stamp(now_utc())}
             observer = Client(arm.writes.port, self.observer)
-            assert observer.request("POST", f"{API}/{arm.name}/shadow-outcome", premature)[0] == 409
+            assert observer.request("POST", f"{API}/{arm.name}/shadow-outcome", premature)[0] == (422 if self.receipt_required else 409)
             assert arm.writes.request("POST", path, {**args, "policy_version": "wrong-version"})[0] == 409
             with ThreadPoolExecutor(max_workers=4) as pool:
                 results = list(pool.map(lambda _: arm.writes.request("POST", path, args), range(4)))
@@ -339,6 +341,8 @@ class VersionedCaptureTrial:
 
     def outcome(self, arm, result, *, verify_replay=True):
         outcome = {key: value for key, value in result.items() if key in ("status", "policy_version", "outcome")}
+        if self.receipt_required and result["status"] == "completed":
+            outcome["receipt"] = {key: value for key, value in result.items() if key != "forecast"}
         outcome.update(event=result["attempt"], outcome_at=stamp(now_utc()))
         client = Client(arm.writes.port, self.observer)
         path = f"{API}/{arm.name}/shadow-outcome"
