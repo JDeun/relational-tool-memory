@@ -42,7 +42,7 @@ def support_information(prior, outcomes):
     return gain
 
 
-def collect(calls, source, namespace, capture):
+def collect(calls, source, namespace, capture, *, strategies=STRATEGIES):
     gates = tuple(local.catalog())
     learned = {route: column["forecastTrained"] for route, column in source.items()}
     old = {route: revision.transform_models(array) for route, array in learned.items()}
@@ -63,7 +63,7 @@ def collect(calls, source, namespace, capture):
             seed = Random(f"{namespace}/fixed/{scope}/{route}")
             fixed_order[route] = [(gate, tuple(sorted(seed.sample(range(4), 2))))
                                   for gate in seed.sample(gates, experiment.PROBES // 2)]
-        for strategy in STRATEGIES:
+        for strategy in strategies:
             seen_gates = {0: set(), 1: set()}
             observed = {0: [], 1: []}
             for slot in range(0, experiment.PROBES, 2):

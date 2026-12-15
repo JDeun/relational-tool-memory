@@ -56,25 +56,24 @@ def address_rows(archive, module):
     namespace = archive["namespace"]
     current, missing, restored, indexes = [], [], [], []
     for index, row in enumerate(archive["rows"]):
-        route = row["effective"]["values"]["dispatch"]
-        scope = module.scopes[row["effective"]["request"]["scope_id"]]
-        target = row["query"]
-
-        def state(diagnostic):
-            by_route, _ = routes.states(row["initial"], diagnostic, include_pool=False)
-            return (scope, route, *by_route[route], target)
-
         preview = row["preview"]
-        current.append(state((preview,)))
+        current.append(row_address(row, module, (preview,)))
         if "correction" in row:
             repeated = verified_parser(row["correction"], row["transport"], namespace)
             assert repeated["request"] == preview["request"] | {"sequence": 80}
             indexes.append(index)
-            missing.append(state(()))
-            restored.append(state((repeated,)))
+            missing.append(row_address(row, module, ()))
+            restored.append(row_address(row, module, (repeated,)))
     assert len(current) == 512 and len(indexes) == 64
     device = module.tables.device
     return tuple(torch.tensor(values, device=device) for values in (current, missing, restored, indexes))
+
+
+def row_address(row, module, diagnostics):
+    route = row["effective"]["values"]["dispatch"]
+    scope = module.scopes[row["effective"]["request"]["scope_id"]]
+    by_route, _ = routes.states(row["initial"], diagnostics, include_pool=False)
+    return (scope, route, *by_route[route], row["query"])
 
 
 def contexts(rows):
@@ -157,6 +156,18 @@ def general_logits(model, device):
     return model(**batch, use_cache=False, logits_to_keep=1).logits.cpu()
 
 
+def calibration_anchors(model, device, batch):
+    anchors = {}
+    for pair in HYPOTHESIS_CONTEXTS:
+        query = torch.zeros((len(HYPOTHESIS_KNOTS), FEATURES), device=device, dtype=torch.float32)
+        query[:, CAPABILITIES:CAPABILITIES + 2] = query.new_tensor(pair)
+        split = zip(query.split(batch), query.new_tensor(HYPOTHESIS_KNOTS).split(batch), strict=True)
+        scores = torch.cat([model.read_qwen(desc, p) for desc, p in split]).tolist()
+        assert valid_hypothesis_anchors(scores)
+        anchors[pair] = scores
+    return anchors
+
+
 def evaluate(archive, history, source, checkpoint, weights, device, batch, reuse_prompts):
     assert archive["run"] == coverage.REPLICATION_RUN
     started = monotonic()
@@ -183,14 +194,7 @@ def measure(archive, fitted, numeric_forecasts, checkpoint, weights, device, bat
     marginal = all_memory[:, 1::2].sum(-1).cpu().numpy()
     in_tensor_error = float(np.max(np.abs(marginal - numeric)))
     assert in_tensor_error < 1e-12
-    anchors = {}
-    for pair in HYPOTHESIS_CONTEXTS:
-        query = torch.zeros((len(HYPOTHESIS_KNOTS), FEATURES), device=device, dtype=torch.float32)
-        query[:, CAPABILITIES:CAPABILITIES + 2] = query.new_tensor(pair)
-        split = zip(query.split(batch), query.new_tensor(HYPOTHESIS_KNOTS).split(batch), strict=True)
-        scores = torch.cat([model.read_qwen(desc, p) for desc, p in split]).tolist()
-        assert valid_hypothesis_anchors(scores)
-        anchors[pair] = scores
+    anchors = calibration_anchors(model, device, batch)
     general_before = general_logits(model, device)
     readout = ReusedPrompts(model, device) if reuse_prompts else model_log_odds
     odds = readout(model, bridge, vectors(all_memory, pairs[:, 1]), pairs, batch)

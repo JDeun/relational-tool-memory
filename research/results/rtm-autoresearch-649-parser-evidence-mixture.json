@@ -1,0 +1,408 @@
+{
+  "proceedToFreshPhysicalTrial": false,
+  "run": 649,
+  "tapes": {
+    "617": {
+      "brier": {
+        "evidenceMixture": 0.2033830454727308,
+        "inferredDirect": 0.21035206697267278,
+        "inferredLearned": 0.2022167576692303,
+        "probabilityAverage": 0.2027603984374819,
+        "sameHistoryDirect": 0.20743518653366366,
+        "threeWayMixture": 0.20415700752204613
+      },
+      "gates": {
+        "inferredLearned": false,
+        "probabilityAverage": false,
+        "sameHistoryDirect": true
+      },
+      "pairedGains": {
+        "inferredDirect": {
+          "interval": [
+            0.0021163937712212616,
+            0.011756874142993258
+          ],
+          "novel": 0.006138018701914152,
+          "overall": 0.00696902149994196
+        },
+        "inferredLearned": {
+          "interval": [
+            -0.004276468701219016,
+            0.001984293117581004
+          ],
+          "novel": -0.005011399533979796,
+          "overall": -0.0011662878035005506
+        },
+        "probabilityAverage": {
+          "interval": [
+            -0.0021645308487321176,
+            0.0009322667278796316
+          ],
+          "novel": -0.0016498937108394968,
+          "overall": -0.0006226470352489403
+        },
+        "sameHistoryDirect": {
+          "interval": [
+            0.000563442816842196,
+            0.007555010081060781
+          ],
+          "novel": 0.004248335160505545,
+          "overall": 0.004052141060932831
+        },
+        "threeWayMixture": {
+          "interval": [
+            -0.0003901558242189304,
+            0.001912938849705458
+          ],
+          "novel": 0.0021774052215059727,
+          "overall": 0.0007739620493152899
+        }
+      },
+      "panelBrier": {
+        "familiar/independent": {
+          "evidenceMixture": 0.36850408324253714,
+          "inferredDirect": 0.36045362739538317,
+          "inferredLearned": 0.36606842294858827,
+          "probabilityAverage": 0.3648638060863001,
+          "sameHistoryDirect": 0.367828188613902,
+          "threeWayMixture": 0.36540250308782646
+        },
+        "familiar/inverted": {
+          "evidenceMixture": 0.21443235099224076,
+          "inferredDirect": 0.22693859449835185,
+          "inferredLearned": 0.22151908850035945,
+          "probabilityAverage": 0.21587496603793116,
+          "sameHistoryDirect": 0.21351810969169255,
+          "threeWayMixture": 0.21718842657967685
+        },
+        "familiar/rebound": {
+          "evidenceMixture": 0.22158700824773092,
+          "inferredDirect": 0.2139850652024866,
+          "inferredLearned": 0.2275036401872667,
+          "probabilityAverage": 0.22263693634340975,
+          "sameHistoryDirect": 0.2197694831477801,
+          "threeWayMixture": 0.21820423679477471
+        },
+        "familiar/retained": {
+          "evidenceMixture": 0.1711190700140654,
+          "inferredDirect": 0.20546532259223163,
+          "inferredLearned": 0.17126665656827456,
+          "probabilityAverage": 0.17388520259029966,
+          "sameHistoryDirect": 0.18995051888864,
+          "threeWayMixture": 0.17232942154279457
+        },
+        "novel/independent": {
+          "evidenceMixture": 0.13861378436260582,
+          "inferredDirect": 0.14166498370578517,
+          "inferredLearned": 0.13414162493709517,
+          "probabilityAverage": 0.13608886818176485,
+          "sameHistoryDirect": 0.14019549129614198,
+          "threeWayMixture": 0.13980938656706868
+        },
+        "novel/inverted": {
+          "evidenceMixture": 0.14368014761155057,
+          "inferredDirect": 0.14843227628265462,
+          "inferredLearned": 0.14219376323422245,
+          "probabilityAverage": 0.14290138457129187,
+          "sameHistoryDirect": 0.1450828111633193,
+          "threeWayMixture": 0.14548037962827806
+        },
+        "novel/rebound": {
+          "evidenceMixture": 0.19587100444892264,
+          "inferredDirect": 0.2066656248718248,
+          "inferredLearned": 0.1828692055541074,
+          "probabilityAverage": 0.1928502275498904,
+          "sameHistoryDirect": 0.20717435509375154,
+          "threeWayMixture": 0.19976088803091735
+        },
+        "novel/retained": {
+          "evidenceMixture": 0.17325691486219338,
+          "inferredDirect": 0.17921104123266443,
+          "inferredLearned": 0.1721716594239282,
+          "probabilityAverage": 0.17298179613896725,
+          "sameHistoryDirect": 0.1759625343740818,
+          "threeWayMixture": 0.17508081794503216
+        }
+      },
+      "posteriorWeights": {
+        "evidenceMixture": {
+          "48a34521f231749c": {
+            "inferredLearned": 0.33046611828208716,
+            "sameHistoryDirect": 0.669533881717913
+          },
+          "53c097a0b787851f": {
+            "inferredLearned": 0.34794095741220504,
+            "sameHistoryDirect": 0.6520590425877949
+          },
+          "58e656816cf0e8bc": {
+            "inferredLearned": 0.3475105678069625,
+            "sameHistoryDirect": 0.6524894321930373
+          },
+          "65d7e8a3c8165f50": {
+            "inferredLearned": 0.46704530588440724,
+            "sameHistoryDirect": 0.5329546941155928
+          },
+          "9f9c95a94d2c2a5c": {
+            "inferredLearned": 0.3616379416370935,
+            "sameHistoryDirect": 0.6383620583629064
+          },
+          "b0efdd446a51a881": {
+            "inferredLearned": 0.28085339799368714,
+            "sameHistoryDirect": 0.7191466020063131
+          },
+          "e393150ac5941e11": {
+            "inferredLearned": 0.1745465239796371,
+            "sameHistoryDirect": 0.8254534760203629
+          },
+          "e58c7350a2e9b002": {
+            "inferredLearned": 0.8451018608808363,
+            "sameHistoryDirect": 0.1548981391191638
+          }
+        },
+        "threeWayMixture": {
+          "48a34521f231749c": {
+            "inferredDirect": 0.31872763204990545,
+            "inferredLearned": 0.22513743492931343,
+            "sameHistoryDirect": 0.45613493302078106
+          },
+          "53c097a0b787851f": {
+            "inferredDirect": 0.40860866395334655,
+            "inferredLearned": 0.20576926766935572,
+            "sameHistoryDirect": 0.3856220683772979
+          },
+          "58e656816cf0e8bc": {
+            "inferredDirect": 0.3806722444827571,
+            "inferredLearned": 0.21522293997840877,
+            "sameHistoryDirect": 0.4041048155388341
+          },
+          "65d7e8a3c8165f50": {
+            "inferredDirect": 0.37346732104744323,
+            "inferredLearned": 0.292619146687974,
+            "sameHistoryDirect": 0.33391353226458276
+          },
+          "9f9c95a94d2c2a5c": {
+            "inferredDirect": 0.39038947458653606,
+            "inferredLearned": 0.22045829561083233,
+            "sameHistoryDirect": 0.3891522298026316
+          },
+          "b0efdd446a51a881": {
+            "inferredDirect": 0.41198608156671473,
+            "inferredLearned": 0.16514570705957082,
+            "sameHistoryDirect": 0.42286821137371444
+          },
+          "e393150ac5941e11": {
+            "inferredDirect": 0.429860917042826,
+            "inferredLearned": 0.09951579511511265,
+            "sameHistoryDirect": 0.47062328784206103
+          },
+          "e58c7350a2e9b002": {
+            "inferredDirect": 0.13263178651137408,
+            "inferredLearned": 0.7330144912881245,
+            "sameHistoryDirect": 0.1343537222005016
+          }
+        }
+      }
+    },
+    "648": {
+      "brier": {
+        "evidenceMixture": 0.18864823006824916,
+        "inferredDirect": 0.19559953762662963,
+        "inferredLearned": 0.1933965680699958,
+        "probabilityAverage": 0.1903112979392503,
+        "sameHistoryDirect": 0.1936678925687726,
+        "threeWayMixture": 0.18817640165914654
+      },
+      "gates": {
+        "inferredLearned": true,
+        "probabilityAverage": true,
+        "sameHistoryDirect": true
+      },
+      "pairedGains": {
+        "inferredDirect": {
+          "interval": [
+            0.0008937970160574964,
+            0.013176945143182576
+          ],
+          "novel": 0.01132789234990252,
+          "overall": 0.006951307558380452
+        },
+        "inferredLearned": {
+          "interval": [
+            0.0018136544767479257,
+            0.007627172315803237
+          ],
+          "novel": 0.0030573762058756786,
+          "overall": 0.004748338001746646
+        },
+        "probabilityAverage": {
+          "interval": [
+            -0.0002645294572511851,
+            0.003645595031800197
+          ],
+          "novel": 0.0036522161053050696,
+          "overall": 0.001663067871001161
+        },
+        "sameHistoryDirect": {
+          "interval": [
+            -0.0005801812843813761,
+            0.01084196406364198
+          ],
+          "novel": 0.012532436553795295,
+          "overall": 0.005019662500523445
+        },
+        "threeWayMixture": {
+          "interval": [
+            -0.0014160854480727786,
+            0.0005246207129049301
+          ],
+          "novel": -0.0007253916215049209,
+          "overall": -0.00047182840910261266
+        }
+      },
+      "panelBrier": {
+        "familiar/independent": {
+          "evidenceMixture": 0.23076416388589094,
+          "inferredDirect": 0.22258490162962657,
+          "inferredLearned": 0.23160140395487006,
+          "probabilityAverage": 0.23066026584656857,
+          "sameHistoryDirect": 0.2313245428101121,
+          "threeWayMixture": 0.2270841705763311
+        },
+        "familiar/inverted": {
+          "evidenceMixture": 0.2168118892613029,
+          "inferredDirect": 0.22273396700066334,
+          "inferredLearned": 0.2232578423371338,
+          "probabilityAverage": 0.21338947075631673,
+          "sameHistoryDirect": 0.21475049806845145,
+          "threeWayMixture": 0.21567571993012868
+        },
+        "familiar/rebound": {
+          "evidenceMixture": 0.24148066335394264,
+          "inferredDirect": 0.24137677019363224,
+          "inferredLearned": 0.24935867038111392,
+          "probabilityAverage": 0.24159887916184924,
+          "sameHistoryDirect": 0.23684946916609234,
+          "threeWayMixture": 0.24122307633353296
+        },
+        "familiar/retained": {
+          "evidenceMixture": 0.21190246901305862,
+          "inferredDirect": 0.22456243775770648,
+          "inferredLearned": 0.22249846803154777,
+          "probabilityAverage": 0.2140062482962496,
+          "sameHistoryDirect": 0.20806222925854556,
+          "threeWayMixture": 0.21610315788740117
+        },
+        "novel/independent": {
+          "evidenceMixture": 0.12565568913963707,
+          "inferredDirect": 0.12533201948117792,
+          "inferredLearned": 0.1299782871688117,
+          "probabilityAverage": 0.12609196227745426,
+          "sameHistoryDirect": 0.12461183411071736,
+          "threeWayMixture": 0.12521047354235532
+        },
+        "novel/inverted": {
+          "evidenceMixture": 0.15025687762285145,
+          "inferredDirect": 0.17636538348649045,
+          "inferredLearned": 0.1511575183847309,
+          "probabilityAverage": 0.15609634652274812,
+          "sameHistoryDirect": 0.17407909076314476,
+          "threeWayMixture": 0.14983481957504102
+        },
+        "novel/rebound": {
+          "evidenceMixture": 0.18940237989184627,
+          "inferredDirect": 0.1814975364437217,
+          "inferredLearned": 0.19782903493867335,
+          "probabilityAverage": 0.18562424132585698,
+          "sameHistoryDirect": 0.17863024707141925,
+          "threeWayMixture": 0.18655880969194744
+        },
+        "novel/retained": {
+          "evidenceMixture": 0.14291170837746342,
+          "inferredDirect": 0.1703432850200182,
+          "inferredLearned": 0.1414913193630849,
+          "probabilityAverage": 0.15502296932695914,
+          "sameHistoryDirect": 0.18103522930169802,
+          "threeWayMixture": 0.14372098573643471
+        }
+      },
+      "posteriorWeights": {
+        "evidenceMixture": {
+          "3c01049a5f69bc0b": {
+            "inferredLearned": 0.6651182556645694,
+            "sameHistoryDirect": 0.3348817443354306
+          },
+          "5548b56406fdd4c4": {
+            "inferredLearned": 0.8373864179897741,
+            "sameHistoryDirect": 0.16261358201022558
+          },
+          "7bdb8f7c11485664": {
+            "inferredLearned": 0.5069395382588386,
+            "sameHistoryDirect": 0.49306046174116147
+          },
+          "8bdbbd5a3d950ad0": {
+            "inferredLearned": 0.3382813923188766,
+            "sameHistoryDirect": 0.6617186076811234
+          },
+          "a6d956741548f9d4": {
+            "inferredLearned": 0.643798986608659,
+            "sameHistoryDirect": 0.35620101339134097
+          },
+          "aef4c2a2398d3071": {
+            "inferredLearned": 0.34340384158268555,
+            "sameHistoryDirect": 0.6565961584173144
+          },
+          "beee3a51dbe81000": {
+            "inferredLearned": 0.9353259217167218,
+            "sameHistoryDirect": 0.06467407828327801
+          },
+          "e2cbc6d2364d703b": {
+            "inferredLearned": 0.2983735242272253,
+            "sameHistoryDirect": 0.7016264757727747
+          }
+        },
+        "threeWayMixture": {
+          "3c01049a5f69bc0b": {
+            "inferredDirect": 0.16044858857255753,
+            "inferredLearned": 0.5584009703093478,
+            "sameHistoryDirect": 0.2811504411180945
+          },
+          "5548b56406fdd4c4": {
+            "inferredDirect": 0.10423240390311328,
+            "inferredLearned": 0.7501036186468831,
+            "sameHistoryDirect": 0.14566397745000365
+          },
+          "7bdb8f7c11485664": {
+            "inferredDirect": 0.3155912923806523,
+            "inferredLearned": 0.34695383422088055,
+            "sameHistoryDirect": 0.337454873398467
+          },
+          "8bdbbd5a3d950ad0": {
+            "inferredDirect": 0.4081368307638519,
+            "inferredLearned": 0.20021629695146712,
+            "sameHistoryDirect": 0.3916468722846811
+          },
+          "a6d956741548f9d4": {
+            "inferredDirect": 0.2628541560709395,
+            "inferredLearned": 0.47457374730431395,
+            "sameHistoryDirect": 0.2625720966247464
+          },
+          "aef4c2a2398d3071": {
+            "inferredDirect": 0.4159521740017965,
+            "inferredLearned": 0.200564267115799,
+            "sameHistoryDirect": 0.3834835588824046
+          },
+          "beee3a51dbe81000": {
+            "inferredDirect": 0.06302118118633748,
+            "inferredLearned": 0.876380577335934,
+            "sameHistoryDirect": 0.06059824147772834
+          },
+          "e2cbc6d2364d703b": {
+            "inferredDirect": 0.4173331557125941,
+            "inferredLearned": 0.17385235978038913,
+            "sameHistoryDirect": 0.40881448450701674
+          }
+        }
+      }
+    }
+  }
+}
