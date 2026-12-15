@@ -233,10 +233,12 @@ class ScopeTrial:
         client = self.reads if reader else self.writes
         return client.request(method, f"{API}/{alias or self.name}/{route}", body)
 
+    def evidence_source(self, identity, kind):
+        return kind if self.independent else "shared-worker"
+
     def record(self, identity, kind, *, expect=201, **data):
-        source = kind if self.independent else "shared-worker"
         receipt = event(self.schema, identity, self.revision, kind, **data)
-        receipt["source"] = source
+        receipt["source"] = self.evidence_source(identity, kind)
         response = self.request("POST", "events", receipt)
         assert response[0] == expect, response
         if expect == 201:

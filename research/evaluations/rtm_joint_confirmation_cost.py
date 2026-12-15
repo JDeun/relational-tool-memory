@@ -5,32 +5,18 @@ from functools import cache
 import json
 
 from rtm_model.hypothesis_slots import FAMILIES
+from rtm_model.joint_probes import PROFILES, SUPPORTED, contrasts, joint_policy
 
 RUN = 624
-PROFILES = tuple(range(4))
 PRIOR_FAMILY = {"one-context": Fraction(1, 4), "conjunction": Fraction(1, 2), "exclusive": Fraction(1, 4)}
 PRIOR = {mask: PRIOR_FAMILY[family] / len(masks) for family, masks in FAMILIES.items() for mask in masks}
 INITIAL = {"http": 0b0101, "mcp": 0b1001}
 
 
-def contrasts(known, values, interventions):
-    confirmed = []
-    for axis in (1, 2):
-        pairs = ((point, point ^ axis) for point in PROFILES if not point & axis)
-        supported = False
-        for a, b in pairs:
-            pair = (1 << a) | (1 << b)
-            if (known & pair == pair and (values & pair).bit_count() == 1 and interventions & pair):
-                supported = True
-                break
-        confirmed.append(supported)
-    return tuple(confirmed)
-
-
-SUPPORTED = {mask for mask in PRIOR if all(contrasts(15, mask, 15))}
-
-
 def planner(prior, mode):
+    if mode == "joint":
+        return joint_policy(prior)
+
     @cache
     def possible(known, values):
         return {mask: weight for mask, weight in prior.items() if mask & known == values}

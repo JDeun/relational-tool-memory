@@ -116,6 +116,7 @@ class Check:
     epoch: object
     discriminating: bool = True
     confirmation: tuple[str, ...] = ()
+    joint_hypothesis: bool = False
 
 
 @dataclass(frozen=True)
@@ -322,6 +323,9 @@ class Discovery:
                 if anchor in seen and changes_input(anchor, point):
                     return Check(self.revision, anchor, point, self._epoch, discriminating=False, confirmation=instruments)
         return None
+
+    def joint_check(self, anchor, point):
+        return Check(self.revision, anchor, point, self._epoch, discriminating=False, joint_hypothesis=True)
 
     def record(self, identity, check, rejected, *, failure_code=None):
         if self.plan() != check or check is None:

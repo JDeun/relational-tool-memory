@@ -527,6 +527,48 @@ class VersionedForecastRoute(IsolatedAsyncioTestCase):
 
 
 class LearnedRelationProvenance(TestCase):
+    def test_adaptive_joint_probe_is_revision_bound_and_replays_in_one_cohort(self):
+        class Reader(FakeReader):
+            def decode_joint_hypothesis_forecast(self, descriptor, masses):
+                return sum(masses[1::2])
+
+        projection = RelationProjection.load({"capability": ["kind"], "input": ["bad"],
+                                              "contexts": [["instrument", "*"], ["instrument", "*"]]})
+        points = [{("kind",): 0, ("bad",): bad, ("batch",): batch}
+                  for batch in range(2) for profile in range(4) for bad in range(2)]
+        instruments = {"first": [index % 8 // 4 for index in range(16)],
+                       "second": [index % 4 // 2 for index in range(16)]}
+        memory = SchemaRTM(Reader(), "grid", points, compound=True, relation_projection=projection,
+                           hypothesis_prior={"one-context": .25, "conjunction": .50, "exclusive": .25},
+                           request_identities=[f"{i:064x}" for i in range(16)],
+                           instrumentation={"purpose": "check", "channels": {"first": "one", "second": "two"}},
+                           bind_policy_version=True, require_execution_receipts=True, require_versioned_measurements=True,
+                           joint_hypothesis_readout=True, adaptive_joint_probes=True)
+        seed = [(0, 0), (2, 0), (4, 0), (6, 0), (1, 0), (5, 1)]
+        evidence = [[f"seed-{point}", {"point": point, "rejected": result, "kind": "observation"}] for point, result in seed]
+        base = memory.fresh_projection(evidence, measurements=instruments)
+        first = base.plan()
+        self.assertTrue(first.joint_hypothesis)
+        self.assertLess(first.point, 8)
+        restored = base.replay(base.snapshot())
+        same = restored.plan()
+        self.assertEqual((same.point, same.anchor), (first.point, first.anchor))
+        with self.assertRaisesRegex(ValueError, "approved plan"):
+            restored.record("wrong-epoch", first, 0)
+
+        for index in range(2):
+            check = base.plan()
+            self.assertTrue(check.joint_hypothesis)
+            outcome = instruments["first"][check.point] ^ instruments["second"][check.point]
+            base.record(f"probe-{index}", check, outcome)
+        self.assertIsNone(base.plan())
+        self.assertEqual(sum(event.kind == "intervention" for _, event in base._discovery.evidence), 2)
+        base.observe("conflict", check.point, 1 - outcome)
+        next_check = base.plan()
+        self.assertTrue(next_check is None or not next_check.joint_hypothesis)
+        base.retract("conflict")
+        self.assertIsNone(base.plan())
+
     def test_joint_masks_preserve_each_query_marginal_and_the_snapshot_mode(self):
         from itertools import product
 

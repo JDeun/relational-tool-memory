@@ -99,6 +99,8 @@ def planned(name, state, revision, check):
         plan["discriminating"] = False
     if check.confirmation:
         plan["confirm_instruments"] = list(check.confirmation)
+    if check.joint_hypothesis:
+        plan["joint_hypothesis_probe"] = True
     binding = canonical([name, revision, state["grid_sha256"], state["weights_sha256"], plan])
     return {**plan, "plan_sha256": sha256(binding.encode()).hexdigest()}
 
