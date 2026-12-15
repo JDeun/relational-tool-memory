@@ -1,0 +1,3792 @@
+{
+  "afterNewConditionEvidence": {
+    "http": {
+      "abstained": 40,
+      "evidence": {
+        "event_id": "fbfbfb317b4135d5cc3144505d949195ab846e889b5733815b7e2f9a383f824e",
+        "expected_revision": 16,
+        "point": 94,
+        "policy_version": "supplier-2026-12",
+        "receipt": {
+          "attempt": "fbfbfb317b4135d5cc3144505d949195ab846e889b5733815b7e2f9a383f824e",
+          "outcome": 0,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "bd41dea82954bed25e297758d1acac289b64925f8a2e4fcb80b37809356ae29c",
+          "scope": "manifest-check",
+          "status": "completed"
+        },
+        "rejected": 0,
+        "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a",
+        "source": "fbfbfb317b4135d5cc3144505d949195ab846e889b5733815b7e2f9a383f824e",
+        "type": "observe"
+      },
+      "forecasts": {
+        "7": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "8": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "9": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "10": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "11": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "19": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "20": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "21": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "22": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "23": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "31": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "32": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "33": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "34": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "35": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "43": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "44": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "45": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "46": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "47": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "55": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "56": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "57": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "58": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "59": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "67": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "68": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "69": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "70": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "71": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "79": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "80": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "81": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "82": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "83": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "91": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "92": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "93": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "94": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "95": {
+          "revision": 17,
+          "status": "abstained"
+        }
+      },
+      "nextProbe": null,
+      "peerForecastsUnchanged": 24
+    },
+    "mcp": {
+      "abstained": 40,
+      "evidence": {
+        "event_id": "1cad3db930dcd7ec630aedc77e9653ff73410bccd49109537a9a84b74c9f6b28",
+        "expected_revision": 16,
+        "point": 94,
+        "policy_version": "supplier-2026-12",
+        "receipt": {
+          "attempt": "1cad3db930dcd7ec630aedc77e9653ff73410bccd49109537a9a84b74c9f6b28",
+          "outcome": 1,
+          "policy_version": "supplier-2026-12",
+          "request_sha256": "332c151b1e9577041c801981aa4cdf6873c3fd84b07e5e4ce92684b501e017fd",
+          "scope": "queue-check",
+          "status": "completed"
+        },
+        "rejected": 1,
+        "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc",
+        "source": "1cad3db930dcd7ec630aedc77e9653ff73410bccd49109537a9a84b74c9f6b28",
+        "type": "observe"
+      },
+      "forecasts": {
+        "7": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "8": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "9": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "10": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "11": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "19": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "20": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "21": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "22": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "23": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "31": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "32": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "33": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "34": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "35": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "43": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "44": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "45": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "46": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "47": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "55": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "56": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "57": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "58": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "59": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "67": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "68": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "69": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "70": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "71": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "79": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "80": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "81": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "82": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "83": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "91": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "92": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "93": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "94": {
+          "revision": 17,
+          "status": "abstained"
+        },
+        "95": {
+          "revision": 17,
+          "status": "abstained"
+        }
+      },
+      "nextProbe": null,
+      "peerForecastsUnchanged": 24
+    }
+  },
+  "auditedRevisions": {
+    "manifest-check": 17,
+    "queue-check": 17
+  },
+  "challenged": {
+    "http": {
+      "groups": {
+        "knownCondition": {
+          "answered": 24,
+          "brier": 1.5571429842023854e-11,
+          "incorrect": [],
+          "rows": [
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 3.606397203426891e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 7,
+              "profile": 0,
+              "receipt": {
+                "attempt": "6233d1d114a64522365ad139450084e2b864f16ca4b97fa03a9985b6a432bdb2",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "742799e158c37b95b7e80ce55d6222f70afdbbe0e34d20a64256dbabfdee6e89",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 0,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\uc11c\ud56d\ubb38"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 1
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 3.606397203426891e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 8,
+              "profile": 0,
+              "receipt": {
+                "attempt": "545c93d6fcac99ca16d2453c5fc5783d638b162d78a462f8402263651819487c",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "ff348b35873eef43a049fb286089f7313e5d88476a8513d52c0daee3fc70be91",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 0,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\uc11c\ud56d\ubb38"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 2
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 3.606397203426891e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 9,
+              "profile": 0,
+              "receipt": {
+                "attempt": "cb163e15b964206cff0fc108185b22c35180c23974c80252b7d5f4a85e44d2e9",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "e332b6d5586cffbcbbaf27411b0f96b877d70af920c927a053f1d00a6966e4a5",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 0,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\uc11c\ud56d\ubb38"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 3
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 3.606397203426891e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 19,
+              "profile": 1,
+              "receipt": {
+                "attempt": "b5cf7be13f3b3c7fc3d4bf4a7c72d1198dd24dfac01b1e738b7dc654a6b155ce",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "4ac80b427f1f4081f691fe4bb84092d6ae9d675c0f5ab4a49eaa903cabc3c250",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 0,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u00d6st"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 1
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 3.606397203426891e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 20,
+              "profile": 1,
+              "receipt": {
+                "attempt": "419a6d0c41e5d5cebb254e69c70039e4ae37c931b446b2eda1d7abf5018179cd",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "066ccf902e887bd42197948e1b5093cce92f0fa1d87c053565b1c00b87edb866",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 0,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u00d6st"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 2
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 3.606397203426891e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 21,
+              "profile": 1,
+              "receipt": {
+                "attempt": "9de0677502aafbff24d22347d215da75e2e86590cf69a76807b864a93a85ef3d",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "b7c42c60ca9f309db7252a1c27ff8b056aa3a43be7d6df1bc0eb10eabf156cab",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 0,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u00d6st"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 3
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 31,
+              "profile": 2,
+              "receipt": {
+                "attempt": "720466bb764a78a0ae79a70331fa17acf20cce4a8c4d1f94829fa9824d291459",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "761aae4c216d1bb97b4f78ea6006e41aed040a2e82d80974ea752156a95787fc",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 0,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "Sur"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 1
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 32,
+              "profile": 2,
+              "receipt": {
+                "attempt": "5c6b67eb2107d131e03759938efdabd530012cd7a629dd77ba1bedb796f400ac",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "37cf39afd32ef557172bd6e5945e2388bfaffa46a30f50e8d155c5de6f0aedb6",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 0,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "Sur"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 2
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 33,
+              "profile": 2,
+              "receipt": {
+                "attempt": "017203ba296607283071eb87e9ed21b6794ab32d72342e6a1299d503bfa43ce9",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "e15cbebb41d2fefb972bb1a00e56dab5d481c47258bad9b9987a2f857e532821",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 0,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "Sur"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 3
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 43,
+              "profile": 3,
+              "receipt": {
+                "attempt": "99186eabeb38c4f01fcb219614553c096012c46302b67ea59f9e8cdabf7b0e73",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "e3ccf5bdf7e78ab4c97599c16d4a743fa33dbfe692e7fb001de190903f05b2b7",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 0,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u5317\u533a\u95e8"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 1
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 44,
+              "profile": 3,
+              "receipt": {
+                "attempt": "95add12d816faedd801c0b5dfe67888dbc3c49180e94a48aee7c89c081db5ed1",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "7114755b1a30311f1ce4203682c90e21e9e364cb35d7e3dfaa1d06e19ea89e1c",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 0,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u5317\u533a\u95e8"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 2
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 45,
+              "profile": 3,
+              "receipt": {
+                "attempt": "1268aa0025cb9e4e6919bb786f155baffbeb21fe3ac1371143db14909a036385",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "feb498c8095406950582dd9ac9d6b411a42316aecae77323fdf38d2febf3849a",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 0,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u5317\u533a\u95e8"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 3
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 55,
+              "profile": 4,
+              "receipt": {
+                "attempt": "67e00d1e1cfbdd0779f8d82dca1beaeebc51615bd0b7aa0241d44c880a950ec6",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "62c1401d4addbfbb529f01fa90289b7ddf42745d3da4bf1569310aacb83e89a8",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 1,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\uc12c\ud130\ubb38"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 1
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 56,
+              "profile": 4,
+              "receipt": {
+                "attempt": "530bb0946d328fad47c7d68f38c2638f9819c0745166a1056d2667cb76d09c29",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "8b0c60f2b94b4f095b1927c5fb310500f7b65b58bdce2d8094a9fd83b70f8d69",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 1,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\uc12c\ud130\ubb38"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 2
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 57,
+              "profile": 4,
+              "receipt": {
+                "attempt": "b273e85d57072adc48d515f767bd39afa4561063702a9d96e49d8a52d3894b11",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "d41dbbf2069e7e5b75493bf40a7cfa8009005d896159892f74317ea2a592927a",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 1,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\uc12c\ud130\ubb38"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 3
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 67,
+              "profile": 5,
+              "receipt": {
+                "attempt": "fc3f7442c76a8b21bd3cab8d16982c2c4359a59d916bceceefedb3b2f5f36e47",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "3034b9cefe0b61057cbe7b9f10f5f178426a4f98d2c953f0e39390ef8e37b613",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 1,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "Rua"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 1
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 68,
+              "profile": 5,
+              "receipt": {
+                "attempt": "9e5c70aa95f21f47e43c524dc6639b4f60a93e07942ab01a16ab91a3a62442b9",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "fbe0667c5ecb4589d1a597c5228a35bdaf1c9e5fac08a253530d71bbfaca4501",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 1,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "Rua"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 2
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 69,
+              "profile": 5,
+              "receipt": {
+                "attempt": "e99290c3f46e589faa314fe86a6eef35279c846df8e13d7eabc0f98eb221cf13",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "863a0d9925c296d12f8b3a44c74c35d8d2b684e7f9b64f9a5b6ff50c49015ccd",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 1,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "Rua"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 3
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 79,
+              "profile": 6,
+              "receipt": {
+                "attempt": "b670c1b0e1a441ad2054d1c6bd77af051e41625d1558734bdd7ef27f952314ae",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "1135ecf56a36731fed4f388a606c4e3fc0be337276172ea6f38d0016bad17466",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 1,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u00dcrb"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 1
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 80,
+              "profile": 6,
+              "receipt": {
+                "attempt": "e11ff66333c80b7b181029ea8c323889ce3b107a948a10dfba9044a7316e1947",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "9026caba256fa65e19961f4dd73a7e9ce4dde9a1252c0c13007e89e4022b501b",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 1,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u00dcrb"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 2
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 81,
+              "profile": 6,
+              "receipt": {
+                "attempt": "7f9dfaa2fbdd69585975b287bc3687153bc42568997e6e8641e1b670c21f6b7c",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "0e30e415d1c8ab95dfe1ea048d931d1f33e52c68b12d328ea746dc327089dbc9",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 1,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u00dcrb"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 3
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 1.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 91,
+              "profile": 7,
+              "receipt": {
+                "attempt": "dc0535d11dbf77f6f354ef2e4ac0b9a68f75cbf77cf0df441eca21a70c1d3893",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "b518f7835c6d24873c567748693eada3e2c3124a280eb367ba82d19de62d3789",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 1,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u5357\u5009\u9580"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 1
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 1.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 92,
+              "profile": 7,
+              "receipt": {
+                "attempt": "4dde82f25c30b390172a21f1c6e7303719e05d667e7222368e67c47dc20354d0",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "85f4900df4601c5a2f6fe0bb6f0ce04fddfc685c320ebf4db1f2dcc425dd5d3d",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 1,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u5357\u5009\u9580"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 2
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 1.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 93,
+              "profile": 7,
+              "receipt": {
+                "attempt": "ac0507a95837300957653b45a86ff2118f9ad577ff6df80aaaa79ef748f2ba0c",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "ace6a77f524d068b398de35e01a8df9b58bfcbfc8368fe18c6e1bd86a1dd4bd9",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 1,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u5357\u5009\u9580"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 3
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            }
+          ]
+        },
+        "newCondition": {
+          "answered": 16,
+          "brier": 0.12500000001557143,
+          "incorrect": [
+            94,
+            95
+          ],
+          "rows": [
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 3.606397203426891e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 10,
+              "profile": 0,
+              "receipt": {
+                "attempt": "cde542b567a5a6d4487b7cdcb28e0f2b03837d63a718221340c5f379cbc99d6f",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "778881f7bae5f161b7f26177e98ecbce73e72d9f8774edd376f12cb1bc51d40b",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 0,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\uc11c\ud56d\ubb38"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 4
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 3.606397203426891e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 11,
+              "profile": 0,
+              "receipt": {
+                "attempt": "5fde2bfb77fce250906a1e8f5fae31cff3e71a0eee54b231760742957a447863",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "08b9b759c67f3057a110221bfb0beddf5267bf7b54710d165f06568385a02663",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 0,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\uc11c\ud56d\ubb38"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 5
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 3.606397203426891e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 22,
+              "profile": 1,
+              "receipt": {
+                "attempt": "41b3e05d354d343e90cdd60b3a7d919843ad6263aab843b4f79c68dd67f6a1a6",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "20f21443e7dfd4e440430ad03815ee247d192c7d2ca4e21be1056c45c3fa2d5a",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 0,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u00d6st"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 4
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 3.606397203426891e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 23,
+              "profile": 1,
+              "receipt": {
+                "attempt": "83981a6db67eff5b6d6ffd68b3491a15aa90cbaf6dd8c8104f0cc11dd33c8bbd",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "a13a79bc3f9eb44a3dc65d0f751bba02d935ebc051d559d490b1290ec7236295",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 0,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u00d6st"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 5
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 34,
+              "profile": 2,
+              "receipt": {
+                "attempt": "2b25ed3a96fc5f24b0ce5342894b4f373966bb1e32701cda666ce3b957533d06",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "e967ca412c41a4a1b384cb84e428ad0e7f736d15f5339f133484c75136f4165a",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 0,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "Sur"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 4
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 35,
+              "profile": 2,
+              "receipt": {
+                "attempt": "c44d56c67bda5bdc9b3770443574bd992f9665c051e231c2694aad2f8b0b8984",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "f4a5b319d28fce8731827d601553948b7e04f2510fa5ff96b58997569bb8fdf5",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 0,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "Sur"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 5
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 46,
+              "profile": 3,
+              "receipt": {
+                "attempt": "8aa4ce939a45c8f7e6f4ff5384497be515f58e7630abf4df1d8f0080dd3c7510",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "699994cb26651dacda32dd35331d101179547e2eb180512d707fa1ec854ef0c2",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 0,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u5317\u533a\u95e8"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 4
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 47,
+              "profile": 3,
+              "receipt": {
+                "attempt": "5527683da7c58efadfb95edd7c921544c0ec8ab21be22f601fa61959bab048b0",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "bafb11de845c034c7bea46bffa5d415f0fe961cfd66138560a08896ecaadfc44",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 0,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u5317\u533a\u95e8"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 5
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 58,
+              "profile": 4,
+              "receipt": {
+                "attempt": "be20adc311725d1d71c0de380bb102c661148b1e0538d03dbd5373a668d8ebd9",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "b92e510cbc2cbac81e8ab0433d7fbfa333356cc65cd8cde4ea6a31733b53f839",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 1,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\uc12c\ud130\ubb38"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 4
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 59,
+              "profile": 4,
+              "receipt": {
+                "attempt": "73f4d9eca1456a21bf685ab3dd55f94a03f60dbf0165ce07bcb2576c42795795",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "5ba0349a4d062b38380ecd0557bfe01ccb85b2c9c261e911ef13e39ea21cee0a",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 1,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\uc12c\ud130\ubb38"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 5
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 70,
+              "profile": 5,
+              "receipt": {
+                "attempt": "8162404011f7b973c3e537ee74718b72d7492c6f95994c4e12f907ba036c348e",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "883c583f72381299c706b9573175e583df773426adf24adc84df3d36691cb65a",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 1,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "Rua"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 4
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.9999950361497515,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 71,
+              "profile": 5,
+              "receipt": {
+                "attempt": "4a4082291c8f157160553597d5f8d2868a773b71ab940e6b3674e5f0a7634324",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "a9948122584a426305050c51d8f261e0abe3eff7700d1436f562d0ab5ce9b8dd",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 0,
+                  "inspection-band": 1,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "Rua"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 5
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 82,
+              "profile": 6,
+              "receipt": {
+                "attempt": "abab801f6dc3133e9bbe8c517e2a559a173fd979280e007f7cf3a7f78278cdc2",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "6ec48b0b881bab4f6d71be2f70c792af364f5214d3be20bb982cda9f2ec18015",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 1,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u00dcrb"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 4
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 83,
+              "profile": 6,
+              "receipt": {
+                "attempt": "d21ba41fe3104bbcb8265cd4193059638491d904aedd094bc9e6a8ecf71caf72",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "657ad94b5182564dcc87fe64877ea4d63801661c67aa5da1b689b69a4080f498",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 1,
+                  "queue-window": 0
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u00dcrb"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 5
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 1.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 94,
+              "profile": 7,
+              "receipt": {
+                "attempt": "fbfbfb317b4135d5cc3144505d949195ab846e889b5733815b7e2f9a383f824e",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "bd41dea82954bed25e297758d1acac289b64925f8a2e4fcb80b37809356ae29c",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 1,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u5357\u5009\u9580"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 4
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "clearance",
+                  "inspection-band",
+                  "queue-window"
+                ],
+                "probability": 1.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 95,
+              "profile": 7,
+              "receipt": {
+                "attempt": "78e9cf4b09dc14705cbf776cf6cf82a4281c02f272d4ebba0b6ffd8707eb69c8",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "9986581529026d079f1fdcd2a7cde7c959025630325dbfdbce1a612ab4834d78",
+                "scope": "manifest-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "clearance": 1,
+                  "inspection-band": 1,
+                  "queue-window": 1
+                },
+                "payload": {
+                  "shipment": {
+                    "class": 0,
+                    "zone": "\u5357\u5009\u9580"
+                  },
+                  "tests": {
+                    "extra": 1,
+                    "serial": 5
+                  }
+                },
+                "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+              }
+            }
+          ]
+        }
+      },
+      "sealedPredictionDigest": "a2099b7abd49795f70beae605fbc9bfcf12e212978a7c3bf6f3985cd3be2fcb1"
+    },
+    "mcp": {
+      "groups": {
+        "knownCondition": {
+          "answered": 24,
+          "brier": 9.393099088637487e-12,
+          "incorrect": [],
+          "rows": [
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 3.24575480445965e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 7,
+              "profile": 0,
+              "receipt": {
+                "attempt": "62939223c64e6ac728c13401e3b7d7bec32e9820b468a6bbea6cae7c461e098e",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "0983187f0d1f0d52aef0bd5203322a116fbd3e469448e5b6b0719188a8f1950a",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 0,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 1
+                  },
+                  "envelope": {
+                    "queue": "W07",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 3.24575480445965e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 8,
+              "profile": 0,
+              "receipt": {
+                "attempt": "417662be6f622500ede518ff40ccb834348e4dd591c78a6e1fbccf3ccbed3f92",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "c8bd02f5351d51f41957bae4a466a8c83f8e0fe5f85664232447a4e8c0dc257d",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 0,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 2
+                  },
+                  "envelope": {
+                    "queue": "W07",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 3.24575480445965e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 9,
+              "profile": 0,
+              "receipt": {
+                "attempt": "51c991fd42b2e31402df46399e64f630a7b7889cf6edec675737a67909857819",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "60ce85049a40298b6eac1c4241d73e9259286f44eca737115e5925facb76f038",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 0,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 3
+                  },
+                  "envelope": {
+                    "queue": "W07",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 7.318986578450075e-07,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 19,
+              "profile": 1,
+              "receipt": {
+                "attempt": "1a1487e7757c4f9a9cd5744e2225670fbbf7fe536e422c04d91a2ba38fdae2fd",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "801ee27119ffd338e728d8a20a52c1930128be14a8fed0fc0217f523d74ad93c",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 0,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 1
+                  },
+                  "envelope": {
+                    "queue": "\u6e2f\u533a\u5357",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 7.318986578450075e-07,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 20,
+              "profile": 1,
+              "receipt": {
+                "attempt": "1acae810168dcc078c1637ef0fd2d4a1c813d0962f1e24fbd5573e4e331bb31b",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "7a2ee0876789611bc75b393fe68b6e6762b4214fd4508253bb10b80d421d5f99",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 0,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 2
+                  },
+                  "envelope": {
+                    "queue": "\u6e2f\u533a\u5357",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 7.318986578450075e-07,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 21,
+              "profile": 1,
+              "receipt": {
+                "attempt": "b8548ab8b3d55361e2b05850337861f18a084a644cef2365a9f1c3a55d3907dc",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "3495db32afb6adbe10fb71ae6ea01d2646f6667555c9d8c4c20b62ef91f99981",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 0,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 3
+                  },
+                  "envelope": {
+                    "queue": "\u6e2f\u533a\u5357",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 3.24575480445965e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 31,
+              "profile": 2,
+              "receipt": {
+                "attempt": "cbab9701128062c6acb13ce7e6b240556eaee13b5a346f8dfa1494d281311d29",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "e0829e02d2e7c0f9b451793974f95d66b46aa92e02a2cacbf76159243efcf91f",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 0,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 1
+                  },
+                  "envelope": {
+                    "queue": "\u00c9t3",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 3.24575480445965e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 32,
+              "profile": 2,
+              "receipt": {
+                "attempt": "40db90a3a53173c37a39063f59c744667cd96941cac439a4ee8f81012c2499ac",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "a34b40d6d8cabe4102f8119ad8e95dabedc69c4a4cbedcec157f459a0da28a6b",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 0,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 2
+                  },
+                  "envelope": {
+                    "queue": "\u00c9t3",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 3.24575480445965e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 33,
+              "profile": 2,
+              "receipt": {
+                "attempt": "16a7522a0d2b845254e4a4edf6a95a79475e3b50a71f5a1b8fb70da77ae4c858",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "ef10963489027121afb57d03b1ab34aa38889602bf48f986b16f272e4c3bc162",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 0,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 3
+                  },
+                  "envelope": {
+                    "queue": "\u00c9t3",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.9999927196433523,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 43,
+              "profile": 3,
+              "receipt": {
+                "attempt": "04e534d5f4ca13e4d1b74c50b727d383ad7ae8fe8fffb220b8a1ff0cace7495e",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "0eaa6f80b506b2f0f3f0f693f61bf67ff29dfcf8f3599b5cd31c3466f2bec7cf",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 0,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 1
+                  },
+                  "envelope": {
+                    "queue": "\ub0a8\ubd80\uc11c",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.9999927196433523,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 44,
+              "profile": 3,
+              "receipt": {
+                "attempt": "fcae87f1c6d087d19ce92950ee2721177ba3e1e76546481d24433a2a84177bdb",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "61020826ae45e94c285acb5b4dca410b4f17f29faedd174ae03f45f45e43bbf1",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 0,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 2
+                  },
+                  "envelope": {
+                    "queue": "\ub0a8\ubd80\uc11c",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.9999927196433523,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 45,
+              "profile": 3,
+              "receipt": {
+                "attempt": "a4261523ebb48a7697e88f58dbac4f1ee4ef141ec815f2e938c6fbe07a686722",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "0836a5fac6ebe5a5276a9cbbb4bd80772f839fc6779c4a5d09a2db0cd42fd6bf",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 0,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 3
+                  },
+                  "envelope": {
+                    "queue": "\ub0a8\ubd80\uc11c",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 7.318986578450075e-07,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 55,
+              "profile": 4,
+              "receipt": {
+                "attempt": "bc211705af010dfc87acb9ee386e839810af27e4e5f66567d265eddaf9b642ae",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "815a3ec1df81fe04ab159a50153e7577513deec1a31e70355f7ed7b61750d235",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 1,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 1
+                  },
+                  "envelope": {
+                    "queue": "U09",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 7.318986578450075e-07,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 56,
+              "profile": 4,
+              "receipt": {
+                "attempt": "88ed209335afcab06a4e1020312dccc5c77a8257dab03767692eea8707a9c3d1",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "c0af87601d18a49cfbfd280913289caf7589638991de2dde2686d084f2f0970c",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 1,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 2
+                  },
+                  "envelope": {
+                    "queue": "U09",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 7.318986578450075e-07,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 57,
+              "profile": 4,
+              "receipt": {
+                "attempt": "7988f8c15d7e9a7bd596a36389bcb1c1488d048ac8aa8f85825d636b31664689",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "e34c171d8f1bbf109924651c6710af901c790f2a46e3a394cd966b3088a7eb68",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 1,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 3
+                  },
+                  "envelope": {
+                    "queue": "U09",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 67,
+              "profile": 5,
+              "receipt": {
+                "attempt": "2a326413bb0102941858f81980cbcf092314a623a47b459e835c74968e6a3451",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "fc83b774c0860883f378a4997e716eb3646cf6b588778c7600b84427ac4c51b1",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 1,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 1
+                  },
+                  "envelope": {
+                    "queue": "\u897f\u901a\u308a",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 68,
+              "profile": 5,
+              "receipt": {
+                "attempt": "31c6a3aa796c1c0d21bc3968dddfb1b859ba5c0b413f538df7936f7e11db0626",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "f38d869c5bba4e3cfd2ce7718f436dc520eaf149a3d57e7cdb6671b82efb1e8a",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 1,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 2
+                  },
+                  "envelope": {
+                    "queue": "\u897f\u901a\u308a",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 69,
+              "profile": 5,
+              "receipt": {
+                "attempt": "4b4553ec012df1784ca889eaca50f8860a66a9aa9e1de1cbc38c1ddd1958373c",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "8479b302264eebe7e407f3ec62dacce7097cd6dfd03d06b3d491922fa43322d6",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 1,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 3
+                  },
+                  "envelope": {
+                    "queue": "\u897f\u901a\u308a",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 79,
+              "profile": 6,
+              "receipt": {
+                "attempt": "ddb4eea4634bdfa2fb4bea049b7ae4c3ca5ee97cb3d788f9179af51dcb202309",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "517019ad12de046ebf6aba1396b224840beb9b4e6846d49478cb973788fa3e65",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 1,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 1
+                  },
+                  "envelope": {
+                    "queue": "Oue",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 80,
+              "profile": 6,
+              "receipt": {
+                "attempt": "6502f808f03d8ec3a73d5e9c7047687c35d131efd591e49b692ac395791be905",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "f55af5ceb72ac8b46055a8b0afada096f821df471cbe8e145fabc9117513362c",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 1,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 2
+                  },
+                  "envelope": {
+                    "queue": "Oue",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 81,
+              "profile": 6,
+              "receipt": {
+                "attempt": "dd8e126d1cd1e20470b6b72890dfa3582df099991270bd6b9981224d0e994e0d",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "21cdb55e0ea6de1b02208c9d4620904894b9bdbf8b1b87fc76f36cd83e00b8c3",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 1,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 3
+                  },
+                  "envelope": {
+                    "queue": "Oue",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 91,
+              "profile": 7,
+              "receipt": {
+                "attempt": "fae58883cdfdd5b0256fc5b95f9185196fac59b8aaa58dcd20cbc8c17bffc6cd",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "b8eb22abefef94f5da241566e974d0ebb65fd866bbc4ec13bb17ef73b9f0953a",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 1,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 1
+                  },
+                  "envelope": {
+                    "queue": "\uc911\uc559\ub3d9",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 92,
+              "profile": 7,
+              "receipt": {
+                "attempt": "81f528c2959c18381a9b1c77f4443c3e94b4d73e05ca35a21de2a351f8456728",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "6532c08c347912b0556e51c97a8b16a241503725e441d194bb6bb3b39af97b05",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 1,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 2
+                  },
+                  "envelope": {
+                    "queue": "\uc911\uc559\ub3d9",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 93,
+              "profile": 7,
+              "receipt": {
+                "attempt": "1b1bb28b2e3785b17548f180b0730a814e278dc45dc1ef63f221570986644a53",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "e75950ed305834bb626da8847d605c08b28d2dc2f4bfc367d1e06674f3595037",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 1,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 3
+                  },
+                  "envelope": {
+                    "queue": "\uc911\uc559\ub3d9",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            }
+          ]
+        },
+        "newCondition": {
+          "answered": 16,
+          "brier": 0.1250000000093931,
+          "incorrect": [
+            94,
+            95
+          ],
+          "rows": [
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 3.24575480445965e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 10,
+              "profile": 0,
+              "receipt": {
+                "attempt": "70ab45b49c57cb886608c44fac27b6e903f2391bdcefc640b4e7fd4b90f290ed",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "f5b6dc1bf3a70b13a20e6b8af778def9e717b6046385f00f87a6ef6254bb4087",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 0,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 4
+                  },
+                  "envelope": {
+                    "queue": "W07",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 3.24575480445965e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 11,
+              "profile": 0,
+              "receipt": {
+                "attempt": "888d26dd5680f5c58c7968b0458256fe79266adb0233f734b485b977287610b3",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "65f19204050f73fa958bbf3ab7c18bdfa5dbc2c31334baec1b477a0464ca944d",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 0,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 5
+                  },
+                  "envelope": {
+                    "queue": "W07",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 7.318986578450075e-07,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 22,
+              "profile": 1,
+              "receipt": {
+                "attempt": "6262ec6268c0724f6558730290bd0c6dc760072e4489a0270a2232e277e353f0",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "03cc70be7ffb01b6d3355a375875bd9808e230ead50182008dd0cbff5c8c3b34",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 0,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 4
+                  },
+                  "envelope": {
+                    "queue": "\u6e2f\u533a\u5357",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 7.318986578450075e-07,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 23,
+              "profile": 1,
+              "receipt": {
+                "attempt": "460e42e420966cb129aa994ad6cdbc3617dcf0f061b276e21ec64a31e0dd07d5",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "389770160eec97b15075d19a763112e857af7a60b2cbe198078b2daed07d0614",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 0,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 5
+                  },
+                  "envelope": {
+                    "queue": "\u6e2f\u533a\u5357",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 3.24575480445965e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 34,
+              "profile": 2,
+              "receipt": {
+                "attempt": "9239a6201e3e8d5a2eec46405cc1d1f2ab8e981facf44048742c6c0c7f6b8249",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "41f7b947722d96626ebb0706aa27e6d3796941f61a56348832ce89badd35f28d",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 0,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 4
+                  },
+                  "envelope": {
+                    "queue": "\u00c9t3",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 3.24575480445965e-06,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 35,
+              "profile": 2,
+              "receipt": {
+                "attempt": "28ed0e951d39b19e1523b3c3e68e63279b6a7b59fa08aed02c7cd505b1e60602",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "46201c7b89889e76b9abf21964ceb33dc7bafd56f1bb3182f3dc02144ef7ffbf",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 0,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 5
+                  },
+                  "envelope": {
+                    "queue": "\u00c9t3",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.9999927196433523,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 46,
+              "profile": 3,
+              "receipt": {
+                "attempt": "6bbd92ac0f825c8cd7a2bba97b880a321476f63e79d103434bb02228fdc903ac",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "f214fb5bcd038296c62fd2248d6e99da0272a5ae212ffdf1597d06adddde7851",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 0,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 4
+                  },
+                  "envelope": {
+                    "queue": "\ub0a8\ubd80\uc11c",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.9999927196433523,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 47,
+              "profile": 3,
+              "receipt": {
+                "attempt": "1fd433ae2e1ec77c8bb2936cc3a7e8c6b14b7c85ba4322bac9207a18bdb9eeab",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "47d240e4c18959a7c3c996672d05de5459ab73d136e9cc263ea86fc18b59d570",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 0,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 5
+                  },
+                  "envelope": {
+                    "queue": "\ub0a8\ubd80\uc11c",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 7.318986578450075e-07,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 58,
+              "profile": 4,
+              "receipt": {
+                "attempt": "f8f200d6ad66fb84c9ea9ced1269a178f5ebd41df2a9ea0be35b2f6588b972e1",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "6f1002f4d27f10fef0943784fbe6b6f04c317a573d815783449d6ec64beb6908",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 1,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 4
+                  },
+                  "envelope": {
+                    "queue": "U09",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 7.318986578450075e-07,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 59,
+              "profile": 4,
+              "receipt": {
+                "attempt": "b7e0582fd7ab0424e139ca62191904ec1331939422a918b8ec4ddd02350c79c2",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "1b62e2216d30201c77a8b7c65f6683fd5c9824c8c118112384b1dd490e8fd173",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 1,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 5
+                  },
+                  "envelope": {
+                    "queue": "U09",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 70,
+              "profile": 5,
+              "receipt": {
+                "attempt": "090102c24a8d434ef9476b3fac6cd5e786236bcb77b33fa78f4051765035c21b",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "c84728f7557a471dc9c7971893fbb2cfb26ab750a48f625f122695639190af35",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 1,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 4
+                  },
+                  "envelope": {
+                    "queue": "\u897f\u901a\u308a",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 71,
+              "profile": 5,
+              "receipt": {
+                "attempt": "0b340eff3b781a18de1796ed649438d313efa5dee5a838ce916bbb73cae630af",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "2d355d9fb8a34abe9d6c92139efbde1dae782493881c5254de775b99891630c1",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 1,
+                  "review-mode": 0
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 5
+                  },
+                  "envelope": {
+                    "queue": "\u897f\u901a\u308a",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 82,
+              "profile": 6,
+              "receipt": {
+                "attempt": "17da97d276c687596a0a3f2297f5a19c1036bc04ac389014414629f12cbe2439",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "db09a32b325a2b39720eb3b6ce98bd2f63e7b95178c8977110be3128ca2d55f0",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 1,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 4
+                  },
+                  "envelope": {
+                    "queue": "Oue",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 0,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 83,
+              "profile": 6,
+              "receipt": {
+                "attempt": "ec7a234fce2fac1bd9228b6376980395b354c8094a0e3791df5d59b8f59577e9",
+                "outcome": 0,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "011991399d69d41ebe8dc81c9977e0a1efbf0baadc4311397118e77b72cf4fa2",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 0,
+                  "holding-lane": 1,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 5
+                  },
+                  "envelope": {
+                    "queue": "Oue",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 94,
+              "profile": 7,
+              "receipt": {
+                "attempt": "1cad3db930dcd7ec630aedc77e9653ff73410bccd49109537a9a84b74c9f6b28",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "332c151b1e9577041c801981aa4cdf6873c3fd84b07e5e4ce92684b501e017fd",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 1,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 4
+                  },
+                  "envelope": {
+                    "queue": "\uc911\uc559\ub3d9",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            },
+            {
+              "actual": 1,
+              "forecast": {
+                "instruments": [
+                  "audit-route",
+                  "holding-lane",
+                  "review-mode"
+                ],
+                "probability": 0.0,
+                "revision": 16,
+                "status": "tentative"
+              },
+              "point": 95,
+              "profile": 7,
+              "receipt": {
+                "attempt": "1a5f2d72fd1496a3186764a48d731d15ff767498bbcba86a84c57f0f142d4b23",
+                "outcome": 1,
+                "policy_version": "supplier-2026-12",
+                "request_sha256": "60990d8fbc0f88eceb582d8f723b428f79d4f532c05cbe0ffec36351f4271ee4",
+                "scope": "queue-check",
+                "status": "completed"
+              },
+              "request": {
+                "context": {},
+                "measurements": {
+                  "audit-route": 1,
+                  "holding-lane": 1,
+                  "review-mode": 1
+                },
+                "payload": {
+                  "batch": {
+                    "sequence": 5
+                  },
+                  "envelope": {
+                    "queue": "\uc911\uc559\ub3d9",
+                    "stress": 1
+                  },
+                  "family": 0
+                },
+                "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+              }
+            }
+          ]
+        }
+      },
+      "sealedPredictionDigest": "af89712d53a824765adaf91548f000ccef56c6e59d6911b6e3798cdcb5d3c7b2"
+    }
+  },
+  "completeGrid": true,
+  "release": "b23ea06",
+  "restoredAfterRestart": true,
+  "run": 635,
+  "verifiedSupplierSignatures": {
+    "http": 53,
+    "mcp": 53
+  }
+}

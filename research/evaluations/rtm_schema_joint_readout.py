@@ -37,6 +37,7 @@ ALIASES = {"http": ("서항문", "Öst", "Sur", "北区门"), "mcp": ("W07", "�
 CUBE_CHANNELS = {"http": (*CHANNELS["http"], "queue-window"), "mcp": (*CHANNELS["mcp"], "audit-route")}
 CUBE_ALIASES = {"http": (*ALIASES["http"], "섬터문", "Rua", "Ürb", "南倉門"),
                 "mcp": (*ALIASES["mcp"], "U09", "西通り", "Oue", "중앙동")}
+CONDITION_BOUNDARY = 4
 SCOPES = {"http": "manifest-check", "mcp": "queue-check"}
 PATHS = {"http": (("shipment", "class"), ("tests", "extra")),
          "mcp": (("family",), ("envelope", "stress"))}
@@ -82,7 +83,7 @@ def signed_receipt(role, receipt):
     return {"receipt": receipt, "signature": signer(role).sign(canonical(receipt).encode()).hex()}
 
 
-def provider(database, role, *, operation, payload, version=VERSION, attempt="", cube=False):
+def provider(database, role, *, operation, payload, version=VERSION, attempt="", cube=False, request_condition=None):
     assert Draft202012Validator(SCHEMAS[role]).is_valid(payload)
     label, bad = ((payload["shipment"]["zone"], payload["tests"]["extra"]) if role == "http" else
                   (payload["envelope"]["queue"], payload["envelope"]["stress"]))
@@ -106,6 +107,11 @@ def provider(database, role, *, operation, payload, version=VERSION, attempt="",
         active, mask = db.execute("SELECT version, mask FROM policy").fetchone()
         if version != active:
             return signed_receipt(role, {"status": "policy_changed", "attempt": attempt, "policy_version": active})
+        if request_condition is not None:
+            boundary, profile = request_condition
+            sequence = payload["tests"]["serial"] if role == "http" else payload["batch"]["sequence"]
+            if sequence >= boundary:
+                mask ^= 1 << profile
         maximum = 1 if mask & (1 << index) else 3
         if role == "http":
             validation = Draft202012Validator({"type": "array", "minItems": 4 - maximum})
@@ -124,13 +130,13 @@ def provider(database, role, *, operation, payload, version=VERSION, attempt="",
         return signed
 
 
-def declaration(role, *, cube=False):
+def declaration(role, *, cube=False, replicas=6):
     schema = ToolSchema(SCHEMAS[role])
     profiles = (CUBE_ALIASES if cube else ALIASES)[role]
     channels = (CUBE_CHANNELS if cube else CHANNELS)[role]
     assert len({len(alias) for alias in profiles}) == 1
     rows = [{"profile": alias, "bad": bad, "batch": replica, "kind": 0}
-            for alias, bad, replica in product(profiles, range(2), range(6))]
+            for alias, bad, replica in product(profiles, range(2), range(replicas))]
     if role == "http":
         payloads = [{"shipment": {"zone": row["profile"], "class": 0},
                      "tests": {"extra": row["bad"], "serial": row["batch"]}} for row in rows]
@@ -279,8 +285,13 @@ def run(checkpoint, weights, release, *, mixed_load=False):
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--stdio"]:
-        grouped.stdio(partial(provider, Path(sys.argv[2]), "mcp", cube=sys.argv[3:] == ["--cube"]), name="Supplier queue validation",
-                      structured=True, payload_model=Protocol)
+        flags = argparse.ArgumentParser()
+        flags.add_argument("--cube", action="store_true")
+        flags.add_argument("--request-condition", type=int, nargs=2)
+        options = flags.parse_args(sys.argv[3:])
+        grouped.stdio(partial(provider, Path(sys.argv[2]), "mcp", cube=options.cube,
+                              request_condition=options.request_condition),
+                      name="Supplier queue validation", structured=True, payload_model=Protocol)
     else:
         parser = argparse.ArgumentParser()
         parser.add_argument("--checkpoint", type=Path, required=True)
