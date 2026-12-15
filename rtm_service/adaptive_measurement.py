@@ -24,21 +24,40 @@ def next_challenge(spec, plan_sha256, witness, point, version, scope, public_key
     return action, identity, digest
 
 
+def selective_branch(spec, witness):
+    settings = spec["selective"]
+    ordered = (*spec["route_bits"], *settings["history"], spec["witness"])
+    steps = [setting["stage"] for setting in ordered]
+    if len(witness["executed_steps"]) != len(steps) + 1 or witness["executed_steps"][:-1] != steps:
+        raise ToolProtocolError("The selective diagnostic did not execute the approved stages in order.")
+    high, low, old_a, old_b, recent_a, recent_b, proof, extra = (
+        transition[2] for transition in witness["executed_transitions"])
+    selected = settings["control" if proof else "repeat"]["stage"]
+    if witness["executed_steps"][-1] != selected:
+        raise ToolProtocolError("The signed selective diagnostic does not match the witness branch.")
+    decision = [old_a + old_b, recent_a + recent_b, proof, extra]
+    branch = 1 + 2 * high + low if decision in settings["route_when"] else 0
+    return branch, (settings["channel"], extra)
+
+
 def resolve_challenge(spec, plan_sha256, witness, point, version, scope, public_key):
     """Resolve the next request and any current measurement obtained in the first read."""
     binding = {"scope": scope, "request_sha256": spec["witness_requests"][point]}
     stage_receipt(witness, point, version, **binding)
     verify_stage_signatures([witness], plan_sha256, public_key)
-    bits = [stage_measurement_value(witness, point, version, **binding, settings=setting)
-            for setting in (*spec["route_bits"], spec["current"], spec["witness"])]
-    high, low, current, witnessed = bits
-    branch = 1 + 2 * high + low if current and witnessed else 0
-    first_value = None
-    fallback = spec.get("stale_fallback")
-    if not current and fallback is not None:
-        value = stage_measurement_value(witness, point, version, **binding, settings=fallback["common"])
-        first_value = (fallback["channel"], value)
-        branch = 1 + fallback["lane"]
+    if "selective" in spec:
+        branch, first_value = selective_branch(spec, witness)
+    else:
+        bits = [stage_measurement_value(witness, point, version, **binding, settings=setting)
+                for setting in (*spec["route_bits"], spec["current"], spec["witness"])]
+        high, low, current, witnessed = bits
+        branch = 1 + 2 * high + low if current and witnessed else 0
+        first_value = None
+        fallback = spec.get("stale_fallback")
+        if not current and fallback is not None:
+            value = stage_measurement_value(witness, point, version, **binding, settings=fallback["common"])
+            first_value = (fallback["channel"], value)
+            branch = 1 + fallback["lane"]
     identity = spec["challenge_requests"][point][branch]
     payload = ["rtm/adaptive-stage-challenge/1", plan_sha256, point, witness["signature"], identity]
     digest = sha256(canonical_decimal_json(payload).encode("ascii")).hexdigest()

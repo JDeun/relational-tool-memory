@@ -12,7 +12,7 @@ from rtm_schema_versioned_execution import attempt_id
 from rtm_signed_stage_evidence import SignedTrial, run_mode
 from rtm_versioned_executed_provenance import flip_stage
 
-from rtm_service.adaptive_measurement import ROUTE_CHALLENGES, collect_adaptive_measurement, next_challenge
+from rtm_service.adaptive_measurement import ROUTE_CHALLENGES, collect_adaptive_measurement, next_challenge, resolve_challenge
 from rtm_service.versioned_execution import (
     recover_stage_transitions, recover_versioned, request_identity, stage_measurement_value,
 )
@@ -25,6 +25,9 @@ def expected_action(point):
 
 
 class AdaptiveTrial(SignedTrial):
+    def expected_action(self, point):
+        return expected_action(point)
+
     @staticmethod
     def configure(definition):
         diagnostics = definition["instrumentation"]["stage_diagnostics"]
@@ -96,7 +99,7 @@ class AdaptiveTrial(SignedTrial):
 
         def read(action, point, binding):
             if action != "witness":
-                assert action == expected_action(point)
+                assert action == self.expected_action(point)
                 self.challenge_counts[action] += 1
             return self.read_route(action, point, binding)
 
@@ -110,15 +113,16 @@ class AdaptiveTrial(SignedTrial):
         if verify_stale:
             stale = {**recorded, "event_id": f"stale-{self.revision}", "expected_revision": self.revision}
             assert self.request("POST", "events", stale)[0] == 409
-        points = self.diagnostics["adaptive_route"]["challenge_points"]
-        identities = [request_identity(**row[ROUTE_CHALLENGES.index(expected_action(point))])
-                      for point, row in enumerate(points)]
-        for name, settings in plan["stage_group"].items():
-            self.measured[name] = [
-                stage_measurement_value(pair["challenge"], point, self.policy, scope=self.name, settings=settings,
-                                        request_sha256=identities[point])
-                for point, pair in enumerate(packet["adaptive_readings"])
-            ]
+        self.measured = {name: [] for name in plan["stage_group"]}
+        for point, pair in enumerate(packet["adaptive_readings"]):
+            action, identity, _, early = resolve_challenge(plan["adaptive_route"], plan["plan_sha256"], pair["witness"],
+                                                           point, self.policy, self.name, plan["signing_public_key"])
+            approved = self.diagnostics["adaptive_route"]["challenge_points"][point][ROUTE_CHALLENGES.index(action)]
+            assert action == self.expected_action(point) and identity == request_identity(**approved)
+            for name, settings in plan["stage_group"].items():
+                result = early[1] if early is not None and name == early[0] else stage_measurement_value(
+                    pair["challenge"], point, self.policy, scope=self.name, settings=settings, request_sha256=identity)
+                self.measured[name].append(result)
         assert self.ledger.get(self.name)[1]["measured"] == self.measured
         assert self.ticket("instrument-plan") is None
 
@@ -145,7 +149,7 @@ class AdaptiveTrial(SignedTrial):
             return result
 
         conflict = collect_adaptive_measurement(ticket, scope=self.name, read=read)
-        assert actions == ["witness", "lane-0"]
+        assert actions == ["witness", self.expected_action(0)]
         assert conflict == {"status": "policy_changed", "policy_version": "policy-2"}
         assert self.ledger.get(self.name) == saved
         self.activate_current_policy()

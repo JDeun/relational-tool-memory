@@ -88,8 +88,9 @@ def signing_keys(root, enabled):
     return paths, public
 
 
-def run_mode(root, checkpoint, weights, *, signed, adaptive_trial=None):
+def run_mode(root, checkpoint, weights, *, signed, adaptive_trial=None, verify_backup=False):
     adaptive = adaptive_trial is not None
+    provider_mode = getattr(adaptive_trial, "fixture_mode", adaptive)
     reads_per_point = 2 if adaptive else 1
     root.mkdir()
     paths = {name: root / f"{name}.sqlite" for name in ("http", "mcp")}
@@ -103,7 +104,7 @@ def run_mode(root, checkpoint, weights, *, signed, adaptive_trial=None):
     common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights),
               "--schema-manifest", str(manifest))
     options = (*common, *(arg for name in paths for arg in ("--versioned-execution-scope", name)))
-    with providers(paths, keys, adaptive=adaptive) as transports:
+    with providers(paths, keys, adaptive=provider_mode) as transports:
         cases = {name: declare(name, transport) for name, transport in transports.items()}
         for name, (definition, _, _) in cases.items():
             definition["learned_memory_comparison"] = True
@@ -130,7 +131,7 @@ def run_mode(root, checkpoint, weights, *, signed, adaptive_trial=None):
             process.kill()
             assert process.wait(timeout=20) < 0
 
-    with providers(paths, keys, adaptive=adaptive) as reopened, serve(
+    with providers(paths, keys, adaptive=provider_mode) as reopened, serve(
             root, options, database, viewer, executor, startup_timeout=180) as (_, read, write):
         for arm in arms.values():
             arm.reads, arm.writes = read, write
@@ -150,6 +151,10 @@ def run_mode(root, checkpoint, weights, *, signed, adaptive_trial=None):
                                               reads_per_point=reads_per_point)
         assert ledger.get("http") == stable and same_predictions(arms["http"], reports["http"]["predictions"])
         assert same_predictions(arms["mcp"], reports["mcp"]["predictions"])
+        if verify_backup:
+            backup = root / "backup.sqlite"
+            saved_backup = {name: ledger.get(name) for name in arms}
+            ledger.backup(backup)
         if adaptive:
             for name, arm in arms.items():
                 reports[name]["challengeCounts"] = arm.challenge_counts
@@ -162,6 +167,22 @@ def run_mode(root, checkpoint, weights, *, signed, adaptive_trial=None):
     audit = json.loads(subprocess.check_output([sys.executable, "-m", "rtm_service", "audit-schema",
                                                 "--db", database, *common], timeout=180))
     assert audit == {name: arm.revision for name, arm in arms.items()}
+    if verify_backup:
+        backup_audit = json.loads(subprocess.check_output([sys.executable, "-m", "rtm_service", "audit-schema",
+                                                           "--db", backup, *common], timeout=180))
+        assert backup_audit == {name: snapshot[0] for name, snapshot in saved_backup.items()}
+        with serve(root, options, backup, viewer, executor, startup_timeout=180) as (_, read, write):
+            restored = Ledger(backup)
+            for name, arm in arms.items():
+                arm.reads, arm.writes = read, write
+                arm.revision = backup_audit[name]
+                assert restored.get(name) == saved_backup[name]
+                restored_state = saved_backup[name][1]
+                arm.policy = restored_state["policy_versions"][-1]
+                arm.measured = restored_state["measured"]
+                assert same_predictions(arm, reports[name]["predictions"])
+                reports[name]["backup"] = {"auditedRevision": arm.revision,
+                                            "restoredHeldPredictions": len(reports[name]["predictions"])}
     return reports, audit
 
 

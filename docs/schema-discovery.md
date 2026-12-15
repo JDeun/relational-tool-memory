@@ -156,6 +156,10 @@ GB10에서 OpenAPI·SQLite와 MCP·JSON Schema의 네 제약을 검증했습니�
 
 공급자가 이전 진단을 알리는 동시에 현재 정책의 공용 계측을 첫 호출에서 실제 실행할 수 있으면 `adaptive_route.stale_fallback`을 선언할 수 있습니다. `common`은 첫 영수증의 현재 계측에 해당하는 단계 투영이고, `channel`은 그 값으로 채울 등록 채널명입니다. `lane`은 두 번째 호출에 사용할 승인된 0–3번 경로입니다. 첫 영수증이 이전 진단을 표시하면, 수집기는 현재 계측의 서명과 단계 값을 검증한 뒤 지정한 경로로 진행합니다. 원장은 `channel`만 첫 영수증으로 채우고 다른 채널은 두 번째 영수증에서 읽습니다. 현재 진단을 받으면 기존 분기와 두 번째 영수증의 투영 규칙을 적용합니다. [검증 계획](../research-history/diagnostic-route-revalidation-autoresearch.md#r538-이전-진단-표시에서-현재-계측을-두-번-사용하는-방식)
 
+공급자가 현재 표식을 읽은 뒤 같은 첫 호출에서 추가 검사를 고를 수 있으면 `adaptive_route.selective`를 사용할 수 있습니다. 이 형식은 `route_bits`, `witness`, `challenge_points`, `selective`를 선언합니다. 첫 영수증에는 경로 비트 두 개, 이전 시기 결과 두 개, 최근 시기 결과 두 개, 현재 표식, 실제 추가 검사값을 이 순서로 서명합니다. `selective.history`에는 앞선 네 결과의 투영을 선언합니다. 각 시기에는 승인 공급자가 독립 검사로 확보한 결과를 전달합니다. 모든 역할은 서로 다른 단계의 `after`를 읽습니다.
+
+표식이 0이면 `selective.repeat`, 1이면 `selective.control`을 실행하고 서명합니다. `control`은 현재 경로의 신뢰도를 확인하는 독립 양성 대조입니다. `selective.route_when`의 각 행은 `[이전 성공 수, 최근 성공 수, 표식, 추가 검사값]`이며, 일치하면 첫 두 비트가 가리키는 경로를 검사하고 나머지 경우에는 공용 검사를 실행합니다. `selective.channel`은 첫 영수증에서 읽는 등록 채널입니다. 두 번째 영수증으로 나머지 채널을 채웁니다. 공급자가 현재 표식과 다른 추가 검사를 했거나 단계 순서를 바꾸면 수집기와 원장이 각각 거부합니다. 대조의 품질과 분기 표는 승인 공급자와 정책에 맞게 검증합니다. [통제 성능 시험](../research-history/diagnostic-route-revalidation-autoresearch.md#r543-결과) · [제품 검증](../research-history/diagnostic-route-revalidation-autoresearch.md#r544-제품-원장에-연결한-서명형-선별-진단)
+
 같은 단계 영수증을 사용한 후속 연구에서 도구가 실행한 정규화의 두 출력을 읽어 가능한 입력 대응을 여덟 개에서 두 개로 좁혔습니다. 한 번의 추가 호출을 조건에 따라 정규화 진단에 쓰는 방법의 예측 개선은 사전 채택 기준에 미달했습니다. [같은 호출 수로 비교한 R512](../research-history/typed-failure-memory-autoresearch.md#r512-실제-변환을-확인하는-읽기-개입)
 
 새 정책 스코프에서 공급자 완료 결과를 증거에 함께 보관하려면 `require_execution_receipts: true`를 선언합니다. 각 승인 지점의 원본 `payload`와 `context` 조합이 서로 달라야 합니다. 공급자는 완료한 요청에서 계산한 `request_identity(payload, context)`를 `request_sha256`으로, 승인된 서비스 스코프를 `scope`로 영수증에 반환합니다. 실행기는 `execute_versioned(..., evidence_scope=scope)` 또는 같은 원본 요청과 스코프를 넘긴 `recover_versioned`로 응답을 확인합니다.
