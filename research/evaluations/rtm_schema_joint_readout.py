@@ -35,8 +35,8 @@ ENDPOINT = "/check"
 CHANNELS = {"http": ("inspection-band", "clearance"), "mcp": ("holding-lane", "review-mode")}
 ALIASES = {"http": ("서항문", "Öst", "Sur", "北区门"), "mcp": ("W07", "港区南", "Ét3", "남부서")}
 CUBE_CHANNELS = {"http": (*CHANNELS["http"], "queue-window"), "mcp": (*CHANNELS["mcp"], "audit-route")}
-CUBE_ALIASES = {"http": (*ALIASES["http"], "섬터", "Rua", "Über", "南倉"),
-                "mcp": (*ALIASES["mcp"], "U09", "西通り", "Ouest", "중앙동")}
+CUBE_ALIASES = {"http": (*ALIASES["http"], "섬터문", "Rua", "Ürb", "南倉門"),
+                "mcp": (*ALIASES["mcp"], "U09", "西通り", "Oue", "중앙동")}
 SCOPES = {"http": "manifest-check", "mcp": "queue-check"}
 PATHS = {"http": (("shipment", "class"), ("tests", "extra")),
          "mcp": (("family",), ("envelope", "stress"))}
@@ -128,6 +128,7 @@ def declaration(role, *, cube=False):
     schema = ToolSchema(SCHEMAS[role])
     profiles = (CUBE_ALIASES if cube else ALIASES)[role]
     channels = (CUBE_CHANNELS if cube else CHANNELS)[role]
+    assert len({len(alias) for alias in profiles}) == 1
     rows = [{"profile": alias, "bad": bad, "batch": replica, "kind": 0}
             for alias, bad, replica in product(profiles, range(2), range(6))]
     if role == "http":

@@ -47,7 +47,7 @@ class AdaptiveTrial(supplier.SupplierTrial):
             plan = self.ticket("probe")
             if plan is None or "confirm_instruments" in plan:
                 break
-            assert plan["joint_hypothesis_probe"] is True
+            assert plan.get("joint_hypothesis_probe") is True, (self.name, self.policy, plan)
             point = plan["point"]
             outcome = self.execute_point(point)
             receipt = self.record(f"joint-{number}", "probe", point=point, rejected=outcome, plan_sha256=plan["plan_sha256"])

@@ -527,6 +527,49 @@ class VersionedForecastRoute(IsolatedAsyncioTestCase):
 
 
 class LearnedRelationProvenance(TestCase):
+    def test_three_candidates_discover_two_roles_and_abstain_for_one(self):
+        class Reader(FakeReader):
+            def decode_joint_hypothesis_forecast(self, descriptor, masses):
+                return sum(masses[1::2])
+
+        points = [{("kind",): 0, ("bad",): 1}] * 8
+        names = ("dispatch", "limit", "window")
+        measurements = {name: [(point >> bit) & 1 for point in range(8)]
+                        for bit, name in enumerate(reversed(names))}
+        identities = [f"{point:064x}" for point in range(8)]
+        projection = RelationProjection.load({"capability": ["kind"], "input": ["bad"],
+                                              "contexts": [["instrument", "*"], ["instrument", "*"]]})
+        template = SchemaRTM(Reader(), "three-candidate", points, compound=True, relation_projection=projection,
+                             hypothesis_prior={"one-context": .25, "conjunction": .50, "exclusive": .25},
+                             request_identities=identities, instrumentation={"purpose": "check",
+                             "channels": dict.fromkeys(names, "read input condition")}, bind_policy_version=True,
+                             require_execution_receipts=True, require_versioned_measurements=True,
+                             joint_hypothesis_readout=True, adaptive_joint_probes=True)
+
+        def read_sources(identities):
+            return {identity: identity for identity in identities}
+
+        for mask, expected in ((0b00111100, ("dispatch", "limit")), (0b11110000, None)):
+            with self.subTest(expected=expected):
+                evidence = [[f"seed-{index}", {"point": index, "rejected": (mask >> index) & 1, "kind": "observation"}]
+                            for index in (0, 5)]
+                memory = template.fresh_projection(evidence, measurements=measurements)
+                probes = 0
+                while (check := memory.plan(read_sources=read_sources)) is not None:
+                    self.assertTrue(check.joint_hypothesis)
+                    self.assertLess(probes, 8)
+                    memory.record(f"probe-{probes}", check, (mask >> check.point) & 1, read_sources=read_sources)
+                    probes += 1
+                self.assertGreater(probes, 0)
+                for point, identity in enumerate(identities):
+                    values = {name: column[point] for name, column in measurements.items()}
+                    result = memory.hypothesis_forecast(points[point], values, identity, read_sources)
+                    if expected is None:
+                        self.assertIsNone(result)
+                    else:
+                        self.assertEqual(tuple(result["instruments"]), expected)
+                        self.assertEqual(result["probability"], (mask >> point) & 1)
+
     def test_adaptive_joint_probe_is_revision_bound_and_replays_in_one_cohort(self):
         class Reader(FakeReader):
             def decode_joint_hypothesis_forecast(self, descriptor, masses):
