@@ -201,7 +201,7 @@ def block_draws(rows):
     return blocks[np.arange(len(blocks))[None, :, None], draw].reshape(len(draw), -1)
 
 
-def summarize(rows, forecasts, truth):
+def summarize(rows, forecasts, truth, challenger="learnedSupport"):
     draws = block_draws(rows)
     novel = np.asarray([row["panel"].startswith("novel/") for row in rows])
     scopes = np.asarray([row["panel"] for row in rows])
@@ -209,10 +209,10 @@ def summarize(rows, forecasts, truth):
     for planner, readouts in forecasts.items():
         arms = tuple(readouts[0])
         losses = {arm: (np.asarray([readout[arm] for readout in readouts]) - truth)**2 for arm in arms}
-        base = losses["learnedSupport"]
+        base = losses[challenger]
         gains = {}
         for arm in arms:
-            if arm == "learnedSupport":
+            if arm == challenger:
                 continue
             delta = losses[arm] - base
             gains[arm] = {"overall": float(delta.mean()), "novel": float(delta[novel].mean()),

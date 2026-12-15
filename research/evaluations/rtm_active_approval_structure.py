@@ -39,11 +39,13 @@ REPLICATION_RUN = 613
 REPLICATION_NAMESPACE = "rtm/613/approval-support-holdout"
 DECISION_NAMESPACES = (DECISION_NAMESPACE, REPLICATION_NAMESPACE)
 COVERAGE_NAMESPACE = "rtm/614/approval-state-coverage"
+FITTED_SUPPORT_NAMESPACE = "rtm/617/inferred-parser-support"
 VERSION = "parser-v4"
 STRATEGIES = ("learnedActive", "learnedCycle", "learnedFixed", "directActive", "directCycle", "directFixed")
 DECISION_STRATEGIES = ("learnedRiskPair", "learnedInfoPair", "learnedRiskSingle", "directRiskPair", "directInfoPair", "directRiskSingle")
 COVERAGE_STRATEGIES = ("legacyRiskPair", "diverseRiskPair", "supportInfoPair", "seededDiversePair")
-CALIBRATION_STRATEGIES = {key: DECISION_STRATEGIES for key in DECISION_NAMESPACES} | {COVERAGE_NAMESPACE: COVERAGE_STRATEGIES}
+CALIBRATION_STRATEGIES = ({key: DECISION_STRATEGIES for key in DECISION_NAMESPACES}
+                          | {key: COVERAGE_STRATEGIES for key in (COVERAGE_NAMESPACE, FITTED_SUPPORT_NAMESPACE)})
 PANELS = tuple(f"{support}/{change}" for support in ("familiar", "novel") for change in revision.PANELS)
 PROBES = 8
 HELD_PER_SCOPE = 64
