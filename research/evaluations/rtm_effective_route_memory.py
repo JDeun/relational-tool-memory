@@ -81,9 +81,9 @@ def catalog():
 
 
 @cache
-def world(episode):
+def world(episode, *, namespace=NAMESPACE):
     panel, site = divmod(episode, PER_PANEL)
-    rng = Random(f"{NAMESPACE}/{episode}")
+    rng = Random(f"{namespace}/{episode}")
     gate = rng.choice(tuple(catalog()))
     parsers = tuple(rng.choice(options) for options in catalog()[gate])
     query = rng.choice([point for point in range(4) if gate & (1 << point)])
@@ -92,56 +92,62 @@ def world(episode):
     return Policy(PANELS[panel], gate, parsers, rng.randrange(2), overrides, query, choices, 3 + site % 2)
 
 
-def resolve_route(policy, profile, *, published=False):
+def resolve_route(policy, profile, *, published=False, preview=None):
     """Use the same immutable per-profile resolver in dry and actual calls."""
     with closing(sqlite3.connect(":memory:")) as db:
         db.execute("CREATE TABLE routes (profile INTEGER, priority INTEGER, path INTEGER, PRIMARY KEY (profile, priority))")
         db.execute("INSERT INTO routes VALUES (?, 0, ?)", (profile, policy.published))
         if policy.overrides & (1 << profile):
             db.execute("INSERT INTO routes VALUES (?, 1, ?)", (profile, 1 - policy.published))
-        priority = 0 if published else 1
+        if preview is not None:
+            db.execute("INSERT INTO routes VALUES (?, 2, ?)", (profile, preview))
+        priority = 0 if published else 2
         row = db.execute("SELECT path FROM routes WHERE profile=? AND priority<=? ORDER BY priority DESC LIMIT 1",
                          (profile, priority)).fetchone()
         return row[0]
 
 
-def provider(role, **request):
-    policy = world(request["episode"])
+def provider(role, *, case_world=world, namespace=NAMESPACE, **request):
+    policy = case_world(request["episode"])
     point, phase = request["profile"], request["phase"]
     previous, steps = 0, []
     if phase == "initial":
         previous = int(not geometry.admission(bool(policy.gate & (1 << point))))
         steps.append(["approval", 0, previous])
     if not previous:
-        resolved = resolve_route(policy, point, published=phase == "declared")
-        steps.append(["declaration" if phase == "declared" else "dispatch", previous, resolved])
-        if phase in ("initial", "inspection", "outcome"):
+        preview = request["path"] if phase == "preview" else None
+        resolved = resolve_route(policy, point, published=phase == "declared", preview=preview)
+        dispatch = {"declared": "declaration", "preview": "preview-dispatch"}.get(phase, "dispatch")
+        steps.append([dispatch, previous, resolved])
+        if phase in ("initial", "inspection", "outcome", "preview"):
             strict = bool(policy.parsers[resolved] & (1 << point))
             outcome = experience.execute_parser(policy.tool, strict, True, request["episode"] * 256 + request["sequence"])
             steps.append(["parser", resolved, outcome])
-    digest, plan, version, scope = signed.context(role, request, NAMESPACE)
+    digest, plan, version, scope = signed.context(role, request, namespace)
     packet = {"point": point, "executed_steps": [step[0] for step in steps], "executed_transitions": steps,
               "receipt": {"attempt": plan, "scope": scope, "request_sha256": digest, "policy_version": version,
                           "outcome": 0, "status": "completed"}}
-    packet["signature"] = signed.signer(role, NAMESPACE).sign(stage_signature_payload(packet, plan)).hex()
+    packet["signature"] = signed.signer(role, namespace).sign(stage_signature_payload(packet, plan)).hex()
     return packet
 
 
-def observe(role, request, packet):
-    digest, plan, version, scope = signed.context(role, request, NAMESPACE)
+def observe(role, request, packet, *, namespace=NAMESPACE):
+    digest, plan, version, scope = signed.context(role, request, namespace)
     stage_receipt(packet, request["profile"], version, scope=scope, request_sha256=digest)
     if packet["receipt"]["attempt"] != plan:
         raise ToolProtocolError("The route receipt belongs to a different diagnostic.")
-    verify_stage_signatures((packet,), plan, signed.signer(role, NAMESPACE).public_key().public_bytes_raw().hex())
+    verify_stage_signatures((packet,), plan, signed.signer(role, namespace).public_key().public_bytes_raw().hex())
     values = {step: after for step, _, after in packet["executed_transitions"]}
     phase = request["phase"]
     if phase == "initial":
         expected = ["approval"] if values.get("approval") else ["approval", "dispatch", "parser"]
     else:
         expected = {"current": ["dispatch"], "declared": ["declaration"], "inspection": ["dispatch", "parser"],
-                    "outcome": ["dispatch", "parser"]}[phase]
+                    "outcome": ["dispatch", "parser"], "preview": ["preview-dispatch", "parser"]}[phase]
     if packet["executed_steps"] != expected:
         raise ToolProtocolError("The provider did not execute the requested diagnostic stages.")
+    if phase == "preview" and values["preview-dispatch"] != request["path"]:
+        raise ToolProtocolError("The provider did not execute the approved preview dispatch.")
     return {"request": request, "packet": packet, "values": values}
 
 
@@ -151,13 +157,15 @@ def capture(calls, episode, phase, point, sequence):
     return observe(role, request, calls[role](request))
 
 
-def states(initial, diagnostics):
+def states(initial, diagnostics, *, include_pool=True):
     approval = [row["values"]["approval"] for row in initial]
-    evidence = [(item["values"]["dispatch"], item["request"]["profile"], item["values"]["parser"])
+    evidence = [(item["values"].get("dispatch", item["values"].get("preview-dispatch")),
+                 item["request"]["profile"], item["values"]["parser"])
                 for item in (*initial, *diagnostics) if "parser" in item["values"]]
     routed = tuple(memory.write(approval, ((point, value) for observed, point, value in evidence if observed == route))
                    for route in (0, 1))
-    return routed, memory.write(approval, ((point, value) for _, point, value in evidence))
+    pooled = memory.write(approval, ((point, value) for _, point, value in evidence)) if include_pool else None
+    return routed, pooled
 
 
 def posterior(models, route, routed, query):
@@ -189,14 +197,14 @@ def calibration_correction(calls, episode, query, actual, estimate, models, rout
     return receipt, abs(estimate - wrong) > 1e-12
 
 
-def summarize(rows):
+def summarize(rows, *, arms=ARMS):
     report = {}
     for group in ("all", *PANELS, "oldRoute", "newRoute", *experience.TOOLS[3:]):
         selected = [row for row in rows if group in ("all", row["panel"], row["routeGroup"], row["tool"])]
-        losses = {arm: [(row["p"][arm] - row["actual"]["values"]["parser"])**2 for row in selected] for arm in ARMS}
-        differences = {arm: [control - candidate for control, candidate in zip(losses[arm], losses[ARMS[0]], strict=True)]
-                       for arm in ARMS[1:]}
-        report[group] = {"cases": len(selected), "brier": {arm: mean(losses[arm]) for arm in ARMS},
+        losses = {arm: [(row["p"][arm] - row["actual"]["values"]["parser"])**2 for row in selected] for arm in arms}
+        differences = {arm: [control - candidate for control, candidate in zip(losses[arm], losses[arms[0]], strict=True)]
+                       for arm in arms[1:]}
+        report[group] = {"cases": len(selected), "brier": {arm: mean(losses[arm]) for arm in arms},
                          "gain": {arm: [mean(delta), grouped.confidence_interval(delta)] for arm, delta in differences.items()}}
     return report
 
