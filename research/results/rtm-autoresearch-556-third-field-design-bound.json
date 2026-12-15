@@ -1,0 +1,254 @@
+{
+  "panels": {
+    "familiar": {
+      "best": {
+        "actions": [
+          0,
+          3,
+          5
+        ],
+        "expectedBrier": 0.1525986302067382,
+        "fixedBrier": {
+          "0": 0.16787978277733398,
+          "3": 0.16787978277733398,
+          "5": 0.17190256212308458
+        },
+        "gainOverBestFixed": 0.015281152570595785,
+        "observed": [
+          2,
+          4,
+          7
+        ],
+        "optimalSelectionShare": {
+          "0": 0.43437500000000023,
+          "3": 0.2500000000000001,
+          "5": 0.31562500000000004
+        },
+        "queries": [
+          1,
+          6
+        ]
+      },
+      "bestNewField": {
+        "actions": [
+          3,
+          4,
+          5
+        ],
+        "expectedBrier": 0.1709309165588151,
+        "fixedBrier": {
+          "3": 0.18109375000000003,
+          "4": 0.17306294039401784,
+          "5": 0.17306294039401787
+        },
+        "gainOverBestFixed": 0.002132023835202751,
+        "observed": [
+          0,
+          1,
+          2
+        ],
+        "optimalSelectionShare": {
+          "3": 0.5000000000000002,
+          "4": 0.37500000000000006,
+          "5": 0.12500000000000003
+        },
+        "queries": [
+          6,
+          7
+        ]
+      },
+      "layouts": 2240,
+      "newFieldLayouts": 72,
+      "original": {
+        "actions": [
+          3,
+          4
+        ],
+        "expectedBrier": 0.154698434953504,
+        "fixedBrier": {
+          "3": 0.18109375000000003,
+          "4": 0.154698434953504
+        },
+        "gainOverBestFixed": 0.0,
+        "observed": [
+          0,
+          1,
+          2
+        ],
+        "optimalSelectionShare": {
+          "3": 0,
+          "4": 1.0000000000000002
+        },
+        "queries": [
+          5,
+          6,
+          7
+        ]
+      },
+      "viableNewFieldLayouts": 0
+    },
+    "pooled": {
+      "best": {
+        "actions": [
+          1,
+          7
+        ],
+        "expectedBrier": 0.1966111892161036,
+        "fixedBrier": {
+          "1": 0.20512255888608977,
+          "7": 0.20359396961939097
+        },
+        "gainOverBestFixed": 0.00698278040328737,
+        "observed": [
+          4,
+          5,
+          6
+        ],
+        "optimalSelectionShare": {
+          "1": 0.528125,
+          "7": 0.47187500000000016
+        },
+        "queries": [
+          2,
+          3
+        ]
+      },
+      "bestNewField": {
+        "actions": [
+          3,
+          5
+        ],
+        "expectedBrier": 0.20387418150285874,
+        "fixedBrier": {
+          "3": 0.20448660714285716,
+          "5": 0.20707411171223816
+        },
+        "gainOverBestFixed": 0.0006124256399984151,
+        "observed": [
+          0,
+          1,
+          2
+        ],
+        "optimalSelectionShare": {
+          "3": 0.6718750000000001,
+          "5": 0.3281250000000001
+        },
+        "queries": [
+          6,
+          7
+        ]
+      },
+      "layouts": 2240,
+      "newFieldLayouts": 72,
+      "original": {
+        "actions": [
+          3,
+          4
+        ],
+        "expectedBrier": 0.19405093236772447,
+        "fixedBrier": {
+          "3": 0.20448660714285716,
+          "4": 0.19405093236772447
+        },
+        "gainOverBestFixed": 0.0,
+        "observed": [
+          0,
+          1,
+          2
+        ],
+        "optimalSelectionShare": {
+          "3": 0,
+          "4": 1.0000000000000002
+        },
+        "queries": [
+          5,
+          6,
+          7
+        ]
+      },
+      "viableNewFieldLayouts": 0
+    },
+    "switched": {
+      "best": {
+        "actions": [
+          1,
+          7
+        ],
+        "expectedBrier": 0.20981422494897145,
+        "fixedBrier": {
+          "1": 0.2190091882550765,
+          "7": 0.22022307622389264
+        },
+        "gainOverBestFixed": 0.009194963306105058,
+        "observed": [
+          4,
+          5,
+          6
+        ],
+        "optimalSelectionShare": {
+          "1": 0.5562499999999999,
+          "7": 0.44375
+        },
+        "queries": [
+          2,
+          3
+        ]
+      },
+      "bestNewField": {
+        "actions": [
+          2,
+          4
+        ],
+        "expectedBrier": 0.22304706453042614,
+        "fixedBrier": {
+          "2": 0.22359375000000004,
+          "4": 0.22570002178824408
+        },
+        "gainOverBestFixed": 0.0005466854695738987,
+        "observed": [
+          0,
+          1,
+          3
+        ],
+        "optimalSelectionShare": {
+          "2": 0.6562499999999999,
+          "4": 0.3437499999999999
+        },
+        "queries": [
+          6,
+          7
+        ]
+      },
+      "layouts": 2240,
+      "newFieldLayouts": 72,
+      "original": {
+        "actions": [
+          3,
+          4
+        ],
+        "expectedBrier": 0.2194121756744595,
+        "fixedBrier": {
+          "3": 0.22359375000000004,
+          "4": 0.2194121756744595
+        },
+        "gainOverBestFixed": 0.0,
+        "observed": [
+          0,
+          1,
+          2
+        ],
+        "optimalSelectionShare": {
+          "3": 0,
+          "4": 0.9999999999999999
+        },
+        "queries": [
+          5,
+          6,
+          7
+        ]
+      },
+      "viableNewFieldLayouts": 0
+    }
+  },
+  "run": 556
+}
