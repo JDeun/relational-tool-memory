@@ -711,3 +711,16 @@ Mac의 두 실제 전송에서 R645 설정으로 확인한 미사용 요청 가�
 R641의 동일 공개 Belebele 32문항에서 동일 Gemma의 직접 응답과 모두 일치하고, 전체 24건 및 언어별 5건 이상 정답, p95 15초 이내를 충족해야 한다. 이 문항은 기존 기능의 회귀를 확인하는 표본이다. 일반 대화와 버전 예측 대화가 공급자를 실행하거나 원장을 수정하는 경우는 실패로 본다. 중계기를 끊었을 때 두 대화 API가 503을 반환하고 실행기 예측이 유지되는지 확인한다.
 
 첫 실행은 공개 문항을 처리한 뒤 경계 양쪽에서 결과가 달라지면서 본문까지 같은 미사용 쌍을 찾지 못해 중단했다. 문맥값을 15개로 늘린 두 번째 실행은 세 번째 계측을 적용할 때 결합 탐색의 원자 비교 상한 128개를 넘어 원장이 거부했다. 같은 탐색기를 직접 재생해 두 공급자에서 원자 비교 상한을 지키고 조건을 만족하는 미사용 쌍을 찾는 격자를 확인했다. 최종 검증은 활성 문맥값 11개 및 비활성 요청 1개를 계측 조합마다 사용하고, OpenAPI와 MCP의 경계를 각각 5와 6으로 고정한다. 공급자별 결과표와 반전되는 계측 조합은 유지한다. 대화 평가 전에 미사용 쌍을 확인하고, 표본 수와 성능 기준은 유지한다.
+
+### R647 결과
+
+두 공급자에서 본문과 세 계측이 같은 미사용 요청 쌍을 골랐습니다. OpenAPI의 문맥값 `facility.queueDepth`와 MCP의 `worker.bufferUse`는 각각 1과 7을 비교했습니다. 영어·스페인어·일본어·한국어에서 두 요청의 현재 예측 16건이 같은 입력의 실행기 확률·정책 버전·리비전과 일치했습니다. 과거 질문 8건과 종료된 버전 질문 8건은 확률을 보류했습니다.
+
+공개 독해 32건의 답은 동일 Gemma의 직접 응답과 모두 일치했고 영어 8건, 스페인어 6건, 일본어 7건, 한국어 8건을 맞혔습니다. 공개 독해 응답의 p95는 4.79초였습니다. 대화 중 원장 내용과 리비전은 같았고 공급자 실행은 0건이었습니다. 대화 중계 장애에서 두 대화 API가 503을 반환했고 실행기의 미사용 요청 예측 137건은 유지됐습니다. [입력 쌍, 문항별 응답과 장애 격리](../research/results/rtm-autoresearch-647-context-multilingual-chat.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations" \
+python research/evaluations/rtm_schema_three_role_chat_isolation.py --context-conditions \
+  --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+  --dataset "$BELEBELE_DIR" --release "$(git rev-parse --short HEAD)"
+```
