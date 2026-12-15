@@ -52,10 +52,10 @@ def support_models(parents):
     return conditional, prior
 
 
-def verified_calibration(archive, namespace):
+def verified_calibration(archive, namespace, planners=PLANNERS):
     trials = archive["calibration"]
     assert grouped.seal(trials) == archive["calibrationSeal"]
-    observed = {planner: defaultdict(lambda: ([], [])) for planner in PLANNERS}
+    observed = {planner: defaultdict(lambda: ([], [])) for planner in planners}
     for trial in trials:
         planner = trial["strategy"]
         if planner not in observed:
@@ -184,7 +184,7 @@ def confirm_outcomes(archive, namespace, forecasts, fitted):
         changed = verified_parser(row["correction"], role, namespace)
         old = row["preview"]
         assert changed["request"] == (old["request"] | {"sequence": 80}) and changed["values"] == old["values"]
-        for planner in PLANNERS:
+        for planner in forecasts:
             assert forecast(row, changed, fitted[planner][req["scope_id"]]) == forecasts[planner][i]
         corrections += 1
     return np.asarray(truth), corrections
