@@ -56,10 +56,7 @@ class JointRead:
         self.read[-1] = nn.Linear(WIDTH, 8)
 
     @torch.inference_mode()
-    def predict(self, descriptors):
-        descriptors = tuple(descriptors)
-        for value in descriptors:
-            check_descriptor(value)
+    def policy_posteriors(self):
         guarded = {kind: {} for kind in TARGETS}
         conflicts = set()
         for record in self.observations:
@@ -70,16 +67,24 @@ class JointRead:
                 if observed != record.rejected:
                     conflicts.add(kind)
         available = [kind for kind in TARGETS if 0 in guarded[kind] and kind not in conflicts]
-        forecasts = {}
-        if available:
-            state = State(*(getattr(self, f"_state_{name}") for name in State._fields))
-            query = self.key.weight.new_tensor([[descriptor(kind, 0, 0, 1) for kind in available]])
-            logits = self.read_state(state, query)[0]
-            outcomes = logits.new_tensor([[guarded[kind].get(cell, 0) for cell in CELLS] for kind in available])
-            support = torch.tensor([[cell in guarded[kind] for cell in CELLS] for kind in available], device=logits.device)
-            admissible, tables = condition(logits, outcomes, support)
-            probabilities = (admissible.softmax(-1).unsqueeze(-1) * tables).sum(-2).clamp(0, 1).tolist()
-            forecasts = dict(zip(available, probabilities, strict=True))
+        if not available:
+            return guarded, {}
+        state = State(*(getattr(self, f"_state_{name}") for name in State._fields))
+        query = self.key.weight.new_tensor([[descriptor(kind, 0, 0, 1) for kind in available]])
+        logits = self.read_state(state, query)[0]
+        outcomes = logits.new_tensor([[guarded[kind].get(cell, 0) for cell in CELLS] for kind in available])
+        support = torch.tensor([[cell in guarded[kind] for cell in CELLS] for kind in available], device=logits.device)
+        admissible, tables = condition(logits, outcomes, support)
+        return guarded, dict(zip(available, zip(tables, admissible.softmax(-1), strict=True), strict=True))
+
+    @torch.inference_mode()
+    def predict(self, descriptors):
+        descriptors = tuple(descriptors)
+        for value in descriptors:
+            check_descriptor(value)
+        guarded, posteriors = self.policy_posteriors()
+        forecasts = {kind: (probabilities.unsqueeze(-1) * tables).sum(-2).clamp(0, 1).tolist()
+                     for kind, (tables, probabilities) in posteriors.items()}
         result = []
         for value in descriptors:
             kind = value[:CAPABILITIES].index(1)

@@ -95,7 +95,7 @@ class RuleControls:
                 for axis, (first, second, value) in enumerate(zip(effects(left), effects(right), effects(target), strict=True)):
                     self.axes[kind, axis, left[0], right[0], anchor, first, second][value] += 1
 
-    def forecast(self, kind, sources, observed, cell):
+    def policy_weights(self, kind, sources, observed):
         left, right = sources
         anchor = observed[0]
         candidates = [mask for mask in product(range(2), repeat=4)
@@ -114,6 +114,10 @@ class RuleControls:
             for chance, value in zip(estimates, effects(mask), strict=True):
                 weight *= chance if value else 1 - chance
             factored.append(weight)
+        return candidates, empirical, factored
+
+    def forecast(self, kind, sources, observed, cell):
+        candidates, empirical, factored = self.policy_weights(kind, sources, observed)
         outcomes = [mask[cell] for mask in candidates]
 
         def weighted(weights):
