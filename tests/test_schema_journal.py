@@ -3,6 +3,7 @@ from contextlib import closing, contextmanager, nullcontext
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
+from hashlib import sha256
 import json
 import sqlite3
 from tempfile import TemporaryDirectory
@@ -25,7 +26,7 @@ from rtm_model.schema_memory import SchemaRTM
 from rtm_model.schema_relation import RelationProjection, request_identity, select_relation_instruments, supported_relation
 from rtm_model.tool_schema import ToolSchema
 from rtm_service.__main__ import open_schema_journal
-from rtm_service.ledger import Ledger, ServiceError, safe_journal_mode, sqlite_connection, sqlite_transaction
+from rtm_service.ledger import Ledger, ServiceError, canonical, safe_journal_mode, sqlite_connection, sqlite_transaction
 from rtm_service.chat import CONTEXT_TOKENS, LocalChat
 from rtm_service.shadow import (DISPATCH_COMPARISON, EXTERNAL_DISPATCH_COMPARISON, FALLBACK_COMPARISON,
                                 HYPOTHESIS_COMPARISON, RECEIPT_DISPATCH_COMPARISON, VERSIONED_COMPARISON,
@@ -589,6 +590,16 @@ class LearnedInstrumentSelection(TestCase):
             append("independent-readings", 5, "measure", stage_readings=restored, **new_batch)
             self.assertEqual(ledger.get("approved")[1]["measured"], state["measured"])
             self.assertEqual(journal.audit(), {"approved": 6})
+            with ledger.connect(write=True) as database:
+                payload, = database.execute("SELECT payload FROM events WHERE event_id=?", ("independent-readings",)).fetchone()
+                altered = json.loads(payload)
+                # Change a signed value that is outside either projected measurement.
+                altered["stage_readings"][0]["executed_transitions"][0][1] ^= 1
+                payload = canonical(altered)
+                database.execute("UPDATE events SET payload=?, digest=? WHERE event_id=?",
+                                 (payload, sha256(payload.encode()).hexdigest(), "independent-readings"))
+            with self.assertRaisesRegex(ServiceError, "signature"):
+                journal.audit()
 
     def test_repeated_evidence_keeps_late_independent_witnesses_and_checks_all_sources(self):
         schema = ToolSchema({"type": "object"})
