@@ -144,6 +144,13 @@ def read_all(arm, points):
     return {point: arm.predict(point) for point in points}
 
 
+class SupplierTrial(BoundTrial):
+    def record(self, identity, kind, **data):
+        if kind == "measure":
+            identity = f"{identity}-{self.revision}"
+        return super().record(identity, kind, **data)
+
+
 def validate_held(arm):
     arm.run_plan()
     held = sorted(set(range(len(arm.rows))) - arm.touched)
@@ -184,7 +191,7 @@ def run(checkpoint, weights, release):
         common = ("--checkpoint", str(checkpoint), "--memory-weights", str(weights), "--schema-manifest", str(manifest))
         options = (*common, *(arg for name in SCOPES.values() for arg in ("--versioned-execution-scope", name)))
         with serve(root, options, database, viewer, executor, startup_timeout=280) as (process, read, write):
-            arms = {role: BoundTrial(read, write, clients[role][0], case) for role, (case, _) in cases.items()}
+            arms = {role: SupplierTrial(read, write, clients[role][0], case) for role, (case, _) in cases.items()}
             qualified = {role: validate_held(arm) for role, arm in arms.items()}
             main, unrelated = arms["http"], arms["mcp"]
             expected = qualified["http"][0]
