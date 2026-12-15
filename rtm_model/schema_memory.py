@@ -22,7 +22,7 @@ class SchemaRTM(nn.Module):
     def __init__(self, reader, schema_digest, points, *, compound=False, scope=None, instrumentation=None,
                  temporal_probes=None, bounded_forecast=False, allow_probe_paths=False, relation_projection=None, hypothesis_prior=None,
                  request_identities=None, bind_policy_version=False, require_versioned_measurements=False,
-                 require_execution_receipts=False):
+                 require_execution_receipts=False, _discovery_geometry=None):
         super().__init__()
         self.reader = reader
         self.scope = reader.scope if scope is None else scope
@@ -94,8 +94,8 @@ class SchemaRTM(nn.Module):
         self._point_indices = self._indices(self._measurements)
         self.grid_digest = sha256(json.dumps(self._point_keys,
                                              separators=(",", ":")).encode()).hexdigest()
-        self._discovery = Discovery(self._points, compound=self.compound, bounded_forecast=self.bounded_forecast,
-                                    allow_probe_paths=self.allow_probe_paths)
+        self._discovery_geometry = _discovery_geometry or lru_cache(maxsize=4)(self._build_discovery_geometry)
+        self._discovery = self._discovery_geometry(()).fresh()
         self._lock = RLock()
         self._decoder_scores = None
         self._hypothesis_view = None
@@ -121,14 +121,16 @@ class SchemaRTM(nn.Module):
         return {(point, tuple((name, channel[i]) for name, channel in sorted(channels.items()))): i
                 for i, point in enumerate(self._point_keys)}
 
-    def _reconstruct(self, channels, evidence, revision):
-        fields = {name: self._instrument_fields[name] for name in channels}
-        grid = [{**point, **{field: channels[name][i] for name, field in fields.items()}}
+    def _build_discovery_geometry(self, channels):
+        measured = {self._instrument_fields[name]: values for name, values in channels}
+        grid = [{**point, **{field: values[i] for field, values in measured.items()}}
                 for i, point in enumerate(self._points)]
-        rules = () if self.relation_projection is None else self.relation_projection.guarded_rules(grid, fields.values())
-        restored = Discovery(grid, compound=self.compound, read_only=fields.values(),
-                             bounded_forecast=self.bounded_forecast, guarded_rules=rules,
-                             allow_probe_paths=self.allow_probe_paths)
+        rules = () if self.relation_projection is None else self.relation_projection.guarded_rules(grid, measured)
+        return Discovery(grid, compound=self.compound, read_only=measured, bounded_forecast=self.bounded_forecast,
+                         guarded_rules=rules, allow_probe_paths=self.allow_probe_paths)
+
+    def _reconstruct(self, channels, evidence, revision):
+        restored = self._discovery_geometry(tuple(sorted(channels.items()))).fresh()
         seen = set()
         for identity, record in evidence:
             if identity in seen:
@@ -287,7 +289,8 @@ class SchemaRTM(nn.Module):
                            hypothesis_prior=self.hypothesis_prior, request_identities=self._request_identities,
                            bind_policy_version=self.bind_policy_version,
                            require_versioned_measurements=self.require_versioned_measurements,
-                           require_execution_receipts=self.require_execution_receipts)
+                           require_execution_receipts=self.require_execution_receipts,
+                           _discovery_geometry=self._discovery_geometry)
         memory.restore(snapshot)
         memory._decode_hypothesis = self._decode_hypothesis
         return memory

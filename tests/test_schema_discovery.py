@@ -24,6 +24,24 @@ class Reader(nn.Module):
 
 
 class SchemaDiscoveryContract(unittest.TestCase):
+    def test_grid_reuse_keeps_measurements_evidence_and_intervention_epochs_separate(self):
+        memory = SchemaRTM(Reader(), "measure", [{("value", "request", "size"): i} for i in range(4)],
+                           instrumentation={"purpose": "check", "channels": {"limit": "limit", "style": "style"}})
+        evidence = [["accepted", {"point": 0, "rejected": 0, "kind": "observation"}],
+                    ["rejected", {"point": 3, "rejected": 1, "kind": "observation"}]]
+        active = memory.fresh_projection(evidence, measurements={"limit": [1, 1, 1, 1]})
+        replay = memory.replay(active.snapshot())
+        different = memory.fresh_projection(evidence, measurements={"limit": [2, 2, 2, 2]})
+        self.assertIs(active._discovery._rows, replay._discovery._rows)
+        self.assertNotEqual(active._discovery._rows, different._discovery._rows)
+        old_plan = active.plan()
+        self.assertIsNotNone(old_plan)
+        with self.assertRaisesRegex(ValueError, "no longer matches"):
+            replay.record("stale", old_plan, 0)
+        replay.record("probe", replay.plan(), 0)
+        self.assertEqual(len(active.snapshot()["evidence"]), 2)
+        self.assertEqual(len(replay.snapshot()["evidence"]), 3)
+
     def test_bounded_forecast_replays_and_requires_an_approved_intervention(self):
         omitted = ((3, 1), (1, 3))
         grid = [{"size": size, "quota": quota} for size in range(4) for quota in range(4)

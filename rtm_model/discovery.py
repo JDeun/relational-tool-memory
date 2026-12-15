@@ -1,6 +1,7 @@
 """Induce scoped comparisons and verify them with approved tool experiments."""
 
 from collections import deque
+from copy import copy
 from dataclasses import dataclass, replace
 from itertools import chain, combinations
 from operator import and_, eq, lt, or_, xor
@@ -182,6 +183,14 @@ class Discovery:
         self._events = {}
         self._epoch = object()
         self.revision = 0
+
+    def fresh(self):
+        """Reuse the read-only grid indexes with independent evidence and plan identity."""
+        empty = copy(self)
+        empty._events = {}
+        empty._epoch = object()
+        empty.revision = 0
+        return empty
 
     @property
     def evidence(self):
