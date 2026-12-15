@@ -16,10 +16,11 @@ from typing import Literal
 from pydantic import BaseModel
 from rtm_directional_transport_holdout import http_tool, mcp_tool, stdio
 from rtm_schema_release import API, append, event, serve
-from rtm_typed_failure_training import OUTCOMES
+from rtm_typed_failure_training import OUTCOMES, digest
 from rtm_typed_failure_transfer import PROFILES, check_native
 
 from rtm_model.tool_schema import ToolSchema
+from rtm_service.ledger import Ledger
 from rtm_service.versioned_execution import recover_versioned, request_identity
 
 SCOPES = {"http-csv": ("http", 0), "http-json": ("http", 2), "mcp-csv": ("mcp", 0), "mcp-json": ("mcp", 2)}
@@ -199,7 +200,7 @@ def restart(tools, database, writer, scope, report, initial_binary):
         assert observed(writer, scope, 1, version=version) == {"revision": 9, "status": "abstained"}
     assert append(writer, scope, execution_event(restored, 7, "correct", target=old["attempt"]), expected=200) == {
         "revision": 8, "replayed": True}
-    return {**report, "restoredReceipt": restored, "binaryForecastInvariant": True,
+    return {**report, "restoredReceipt": restored, "binaryForecastInvariant": True, "binaryProbability": initial_binary,
             "oldAndNewPoliciesAbstained": True}
 
 
@@ -207,6 +208,7 @@ def run(checkpoint, weights, release):
     with TemporaryDirectory(prefix="rtm-execution-types-") as folder:
         root = Path(folder)
         provider_path, ledger = root / "provider.db", root / "ledger.db"
+        restored_ledger = root / "restored.db"
         provider_db(provider_path)
         manifest = root / "scopes.json"
         manifest.write_text(json.dumps({"scopes": [{"name": scope, "schema": SCHEMA.document,
@@ -226,17 +228,21 @@ def run(checkpoint, weights, release):
                 saved[scope] = seed(tools, provider_path, reader, writer, scope)
             process.kill()
             assert process.wait(timeout=20) < 0
-        with providers(provider_path) as tools, serve(root, options, ledger, viewer, executor, startup_timeout=180) as (
+        Ledger(ledger).backup(restored_ledger)
+        with providers(provider_path) as tools, serve(root, options, restored_ledger, viewer, executor, startup_timeout=180) as (
                 _, _, writer):
             reports = {scope: restart(tools, provider_path, writer, scope, *saved[scope]) for scope in SCOPES}
         with closing(sqlite3.connect(provider_path)) as db:
             count = dict(db.execute("SELECT scope,count(*) FROM executions GROUP BY scope"))
         assert count == dict.fromkeys(SCOPES, 6), count
-        audited = subprocess.run((sys.executable, "-m", "rtm_service", "audit-schema", "--db", str(ledger), *common),
-                                 capture_output=True, text=True, check=True, timeout=180)
-        audit = json.loads(audited.stdout)
-        assert audit == dict.fromkeys(SCOPES, 9), audit
-    return {"run": 510, "releaseCommit": release, "scopes": reports, "physicalExecutions": count, "journalAudit": audit}
+        audits = {}
+        for path, revision in ((ledger, 7), (restored_ledger, 9)):
+            audited = subprocess.run((sys.executable, "-m", "rtm_service", "audit-schema", "--db", str(path), *common),
+                                     capture_output=True, text=True, check=True, timeout=180)
+            audits[path.stem] = json.loads(audited.stdout)
+            assert audits[path.stem] == dict.fromkeys(SCOPES, revision), audits[path.stem]
+    return {"run": 510, "releaseCommit": release, "scopes": reports, "physicalExecutions": count, "journalAudits": audits,
+            "checkpointSha256": digest(checkpoint / "model.safetensors"), "memoryWeightsSha256": digest(weights)}
 
 
 if __name__ == "__main__":

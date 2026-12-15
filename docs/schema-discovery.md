@@ -148,6 +148,14 @@ GB10에서 OpenAPI·SQLite와 MCP·JSON Schema의 네 제약을 검증했습니�
 
 `observe`, `probe`, `temporal_result`에는 공급자가 반환한 완료 영수증을 `receipt`에 담고 그 `attempt`를 이벤트 ID로 제출합니다. 영수증에는 `attempt`, `policy_version`, `status`, `outcome`, `scope`, `request_sha256`가 들어갑니다. 원장은 요청, 스코프, 현재 정책과 결과가 일치할 때 기록합니다. 이후의 `correct`와 `retract`는 기존과 같이 실행 권한으로 기록하고 감사할 수 있습니다. 이 계약은 운영자가 등록한 공급자와 실행기를 신뢰합니다. [실행 증거 연결 검증](../research-history/execution-evidence-binding-autoresearch.md)
 
+#### 실행 결과의 실패 유형
+
+실행 영수증을 요구하는 스코프에 `"failure_codes": ["syntax", "limit"]`처럼 실패 코드를 1–32개 등록할 수 있습니다. 각 코드는 소문자로 시작하고 소문자, 숫자, 밑줄, 하이픈을 최대 48자까지 쓸 수 있습니다. 이 스코프에서는 업무상 거절을 뜻하는 `outcome: 1`의 완료 영수증에 등록된 `failure_code`가 필요합니다. 성공 영수증은 코드를 생략합니다. 원장을 만들 때 목록이 고정되며, 다른 목록을 쓰려면 새 스코프를 만듭니다.
+
+이 스코프의 `correct`는 원래 증거의 `target`과 동일한 승인 요청을 현재 정책으로 다시 실행한 `receipt`를 받습니다. 재실행 영수증의 `attempt`를 정정 이벤트 ID로 쓰고 영수증의 `outcome`을 `rejected`에 전달합니다. 원장은 원래 이벤트와 정정 이벤트를 모두 보존합니다. 실패 코드만 정정해도 활성 관측은 갱신됩니다. `retract`는 근거를 현재 상태에서 철회합니다.
+
+실행기 토큰으로 `POST /v2/schema-memories/{scope}/execution-outcome`에 `point`와 `policy_version`을 보냅니다. 활성 관측이 일치하면 `status: "observed"`와 `revision`, `outcome`, 해당하는 `failure_code`가 반환됩니다. 실행 기록이 없는 지점, 상충하는 유형, 다른 정책 버전 및 시점 조사 중에는 리비전과 `status: "abstained"`가 반환됩니다. 이 조회는 승인 지점에서 축적한 실행 근거를 읽습니다. 새 지점의 실패 유형을 예측하는 학습형 판독은 별도로 평가합니다. [실제 도구와 복원 검증](../research-history/typed-failure-memory-autoresearch.md#r510-공급자-실패-유형의-제품-원장과-정정)
+
 실제 Qwen에서 지속 변화가 있는 네 환경의 미사용 요청 31개를 채점했습니다. 범위 평균 Brier는 계속 과거 시점을 사용하는 0.17105에서 0.03714로 낮아졌고, 추가 개입은 총 12건이었습니다. 단기 장애와 안정 범위 8개는 같은 시점을 유지했고, 지연 재확인 결과가 갈린 범위는 보류했습니다. 조사 중 강제 종료, 확정 근거의 정정과 복원, 전체 사건 재생을 확인했습니다. [같은 스코프에서의 검증 266](../research/results/rtm-autoresearch-266.json)
 
 새 OpenAPI HTTP 도구와 MCP stdio 도구에서 서로 다른 한계의 변경을 두 번씩 적용했습니다. 네 변경 구간이 같은 스코프에서 각각의 새 시점으로 전환됐고 미사용 요청 28개의 범위 평균 Brier는 0.32577에서 0.04107로 줄었습니다. 도구 전송이 끊긴 두 경우는 계획을 유지했고, 전송이 다시 연결된 뒤에만 근거를 추가했습니다. [실제 도구 연동 268](../research/results/rtm-autoresearch-268.json)
