@@ -85,3 +85,20 @@ GB10 CUDA 학습을 반복해 체크포인트와 학습 기록의 바이트를 �
 R574 연결형 모델의 관계 쓰기와 결과 판독 가중치를 고정한다. 후보는 그 내부 상태에 질의와 제안된 검사 위치를 등록한다. 별도의 작은 학습 헤드가 해당 검사로 줄일 수 있는 Brier를 예측한다. 개발 분포의 같은 승인 근거에서 구조적 직접 열거로 검사 결과의 두 분기를 계산하고, 질의 예측의 분산 감소량을 목표로 사용한다. 훈련에서는 보류 실측의 결과와 조합을 읽지 않는다.
 
 새 두 보류 분할에서 기존 분기 계획과 학습 헤드가 각각 승인 검사 세 번을 고른다. 두 비교군의 실제 확률은 같은 동결 관계 판독이 계산한다. 경험적 직접 열거와 고정 검사도 보관한다. 연결형 관계 판독이 선택만 바꿨을 때 이전 계획보다 Brier 0.01 이상 개선하고 95% 쌍체 구간 하한이 양수이며, 실제로 확인한 초기 관측 밖 필드가 늘어야 후보를 유지한다. 같은 근거의 직접 열거를 이겨야 하는 제품 기준은 그대로다. 실제 실행, 정정 복원, 맥과 GB10의 결정 일치를 확인한다.
+
+### R575 결과
+
+GB10 CUDA에서 결과 판독을 고정한 채 검사 가치 헤드 1,281개 파라미터를 개발 표본 65,536개로 600회 갱신했다. 새 네이티브 정책 256개에서 장치별 실제 승인 개입 2,699건과 보류 실행 2,560건을 기록했다. 검사 가치 헤드는 초기 로그에 없던 활성 필드를 168개 확인했다. 기존 학습형 계획의 123개보다 45개 많았고, 직접 열거도 168개를 확인했다.
+
+같은 동결 판독의 전체 Brier는 기존 계획 0.20928, 검사 가치 헤드 0.21985였다. 오차 증가 0.01057의 95% 쌍체 구간은 [0.00414, 0.01716]이었다. 가치 헤드가 수집한 근거에서 직접 판독의 Brier는 0.17688이었고, 직접 판독이 검사도 고른 경우에는 0.16307이었다. 새로운 활성 변수의 확인 횟수는 증가했지만, 그 확인이 새 조합을 예측하는 오차 감소로 이어지지 않아 채택 기준에 미달했다.
+
+초기 실행기에서 교차 판독기의 이름이 계획 객체를 덮는 문제와 점수 집계가 사용하지 않는 기준을 참조하는 문제를 수정했다. 고정 헤드로 보류 시험을 다시 실행했고 초기 등록한 입력과 판정 기준을 사용했다. 두 장치의 계획, 실제 결과와 분류가 일치했고 최대 확률 차이는 $2.39\times10^{-7}$ 이하였다. 두 학습형 계획 모두 32개 정책의 독립 정정을 뒤따라 확률을 복원했다. 학습 소스는 `6266f94face43cfdfaab4080d0e77fbd3bd76b2a`, 최종 평가 소스는 `03e93cfffb758d77e7eb227f10aeac99514da504`다. [Mac 원본](../research/results/rtm-autoresearch-575-mac.json.gz) · [GB10 원본](../research/results/rtm-autoresearch-575-gb10.json.gz) · [학습 가중치](../research/models/r575)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_connected_acquisition.py \
+  --audit research/results/rtm-autoresearch-574-mac.json.gz --weights research/models/r574
+python research/evaluations/rtm_learned_action_value.py \
+  --audit research/results/rtm-autoresearch-575-mac.json.gz \
+  --baseline research/models/r574 --weights research/models/r575
+```
