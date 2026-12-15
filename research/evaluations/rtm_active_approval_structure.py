@@ -38,9 +38,12 @@ DECISION_NAMESPACE = "rtm/608/approval-paired-predictive-risk"
 REPLICATION_RUN = 613
 REPLICATION_NAMESPACE = "rtm/613/approval-support-holdout"
 DECISION_NAMESPACES = (DECISION_NAMESPACE, REPLICATION_NAMESPACE)
+COVERAGE_NAMESPACE = "rtm/614/approval-state-coverage"
 VERSION = "parser-v4"
 STRATEGIES = ("learnedActive", "learnedCycle", "learnedFixed", "directActive", "directCycle", "directFixed")
 DECISION_STRATEGIES = ("learnedRiskPair", "learnedInfoPair", "learnedRiskSingle", "directRiskPair", "directInfoPair", "directRiskSingle")
+COVERAGE_STRATEGIES = ("legacyRiskPair", "diverseRiskPair", "supportInfoPair", "seededDiversePair")
+CALIBRATION_STRATEGIES = {key: DECISION_STRATEGIES for key in DECISION_NAMESPACES} | {COVERAGE_NAMESPACE: COVERAGE_STRATEGIES}
 PANELS = tuple(f"{support}/{change}" for support in ("familiar", "novel") for change in revision.PANELS)
 PROBES = 8
 HELD_PER_SCOPE = 64
@@ -58,7 +61,7 @@ class Request(local.Request):
     policy_instance: int | None = Field(default=None, ge=0, lt=END)
     strategy: Literal["learnedActive", "learnedCycle", "learnedFixed", "directActive", "directCycle", "directFixed",
                       "learnedRiskPair", "learnedInfoPair", "learnedRiskSingle", "directRiskPair", "directInfoPair",
-                      "directRiskSingle", "held"]
+                      "directRiskSingle", "legacyRiskPair", "diverseRiskPair", "supportInfoPair", "seededDiversePair", "held"]
 
 
 API = {"openapi": "3.1.0", "info": {"title": "Approval-controlled parser intervention", "version": "1"},
@@ -131,7 +134,7 @@ def provider(role, *, namespace=NAMESPACE, **request):
     evidence_scope = f"{role}-{expected}"
     control = request["strategy"]
     gate = request["gate"]
-    compiled = DECISION_STRATEGIES if namespace in DECISION_NAMESPACES else STRATEGIES
+    compiled = CALIBRATION_STRATEGIES.get(namespace, STRATEGIES)
     if episode < CALIBRATION_CASES:
         if control not in compiled or gate not in local.catalog() or request["path"] != branch:
             raise ToolProtocolError("Calibration requires an approved approval condition, strategy and route.")
@@ -144,7 +147,7 @@ def provider(role, *, namespace=NAMESPACE, **request):
             phase != "preview" and request["path"] != -1):
         raise ToolProtocolError("Evaluation must use the sealed approval condition and a non-query preview.")
     case = policy_instance(episode, control)
-    if namespace in DECISION_NAMESPACES and request.get("policy_instance") != case:
+    if namespace in CALIBRATION_STRATEGIES and request.get("policy_instance") != case:
         raise ToolProtocolError("The diagnostic does not match the policy instance registered for this check.")
     return routes.provider(role, case_world=lambda _: world(case, gate, namespace=namespace), namespace=namespace, stable_input=True,
                            evidence_scope=evidence_scope, parser_executor=local.parse, policy_version=VERSION, **request)
@@ -173,7 +176,7 @@ def capture(calls, episode, phase, point, sequence, *, path=-1, gate=0, strategy
     identity, role = scope(group, namespace), transport(episode)
     request = {"episode": episode, "scope_id": identity, "phase": phase, "profile": point, "sequence": sequence,
                "path": path, "gate": gate, "strategy": strategy}
-    if namespace in DECISION_NAMESPACES:
+    if namespace in CALIBRATION_STRATEGIES:
         request["policy_instance"] = policy_instance(episode, strategy)
     packet = calls[role](request)
     evidence_scope = f"{role}-{identity}"

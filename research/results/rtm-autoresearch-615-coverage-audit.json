@@ -1,0 +1,413 @@
+{
+  "evidenceRoundingDigits": 12,
+  "physicalRun": 614,
+  "pooledCounts": {
+    "022d26d09a3672cb": {
+      "distinctPolicyApprovalStates": 27,
+      "distinctProfiles": 55,
+      "recordedProfiles": 64
+    },
+    "04a9938e75fdeba9": {
+      "distinctPolicyApprovalStates": 23,
+      "distinctProfiles": 52,
+      "recordedProfiles": 64
+    },
+    "05b17d4debed1f00": {
+      "distinctPolicyApprovalStates": 26,
+      "distinctProfiles": 55,
+      "recordedProfiles": 64
+    },
+    "08c094d45c95f661": {
+      "distinctPolicyApprovalStates": 28,
+      "distinctProfiles": 57,
+      "recordedProfiles": 64
+    },
+    "3e0446f16df867ad": {
+      "distinctPolicyApprovalStates": 26,
+      "distinctProfiles": 54,
+      "recordedProfiles": 64
+    },
+    "67ee2d99a6b61f47": {
+      "distinctPolicyApprovalStates": 26,
+      "distinctProfiles": 55,
+      "recordedProfiles": 64
+    },
+    "805cc696422e0a1e": {
+      "distinctPolicyApprovalStates": 25,
+      "distinctProfiles": 52,
+      "recordedProfiles": 64
+    },
+    "e1520badb820dd2d": {
+      "distinctPolicyApprovalStates": 27,
+      "distinctProfiles": 54,
+      "recordedProfiles": 64
+    }
+  },
+  "release": "d917e00",
+  "run": 615,
+  "summary": {
+    "deduplicatedPooled": {
+      "correctSupportMass": {
+        "familiar/independent": 1.0,
+        "familiar/inverted": 1.0,
+        "familiar/rebound": 1.0,
+        "familiar/retained": 1.0,
+        "novel/independent": 0.9999994374744292,
+        "novel/inverted": 0.9999992444571533,
+        "novel/rebound": 0.9941586756212601,
+        "novel/retained": 0.9999999948468323
+      },
+      "methods": {
+        "equalPrior": {
+          "all": {
+            "excessBrier": 0.0036792466213638134,
+            "expectedBrier": 0.15151272259079715,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.14788701529331114,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 6.771317802117215e-06,
+            "expectedBrier": 0.11067004497659264,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.1099088575229388,
+            "rows": 256
+          }
+        },
+        "knownSupport": {
+          "all": {
+            "excessBrier": 0.0036760178496400967,
+            "expectedBrier": 0.15150949381907344,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.14786032041354752,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 3.1377435468376025e-07,
+            "expectedBrier": 0.1106635874331452,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.10985546776341153,
+            "rows": 256
+          }
+        }
+      },
+      "observedPolicyApprovalStates": 208
+    },
+    "diverseRiskPair": {
+      "correctSupportMass": {
+        "familiar/independent": 0.975275791639246,
+        "familiar/inverted": 0.9815069289423823,
+        "familiar/rebound": 1.0,
+        "familiar/retained": 1.0,
+        "novel/independent": 0.856839595882473,
+        "novel/inverted": 0.7561183431311741,
+        "novel/rebound": 0.7405517626506603,
+        "novel/retained": 0.985889660488879
+      },
+      "methods": {
+        "directSupport": {
+          "all": {
+            "excessBrier": 0.10131983762970416,
+            "expectedBrier": 0.2491533135991375,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.24851743220463823,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.1452171360807836,
+            "expectedBrier": 0.2558804097395741,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.255615485569017,
+            "rows": 256
+          }
+        },
+        "equalPrior": {
+          "all": {
+            "excessBrier": 0.01474936370388951,
+            "expectedBrier": 0.16258283967332285,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.15716297560874903,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.009530694957467127,
+            "expectedBrier": 0.12019396861625764,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.12034769233886539,
+            "rows": 256
+          }
+        },
+        "knownSupport": {
+          "all": {
+            "excessBrier": 0.010746860761587486,
+            "expectedBrier": 0.15858033673102084,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.15217934780444406,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.0012606044915371088,
+            "expectedBrier": 0.11192387815032762,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.11026117981959792,
+            "rows": 256
+          }
+        },
+        "learnedSupport": {
+          "all": {
+            "excessBrier": 0.10121426719475925,
+            "expectedBrier": 0.2490477431641926,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.24901832619545172,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.1410363427334411,
+            "expectedBrier": 0.2516996163922316,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.2507041754902307,
+            "rows": 256
+          }
+        }
+      },
+      "observedPolicyApprovalStates": 64
+    },
+    "legacyRiskPair": {
+      "correctSupportMass": {
+        "familiar/independent": 0.41436251450594297,
+        "familiar/inverted": 0.37642417251251303,
+        "familiar/rebound": 0.7096376736015594,
+        "familiar/retained": 0.3337070739701086,
+        "novel/independent": 0.4338388475035388,
+        "novel/inverted": 0.6038432972594696,
+        "novel/rebound": 0.3052491917850732,
+        "novel/retained": 0.5697131015425124
+      },
+      "methods": {
+        "directSupport": {
+          "all": {
+            "excessBrier": 0.10310226565111479,
+            "expectedBrier": 0.25093574162054816,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.25026830047858,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.14788817283534986,
+            "expectedBrier": 0.25855144649414036,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.2583787276164336,
+            "rows": 256
+          }
+        },
+        "equalPrior": {
+          "all": {
+            "excessBrier": 0.0852209940945867,
+            "expectedBrier": 0.23305447006402003,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.22655496323033278,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.07408092876242517,
+            "expectedBrier": 0.18474420242121567,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.18444132890356482,
+            "rows": 256
+          }
+        },
+        "knownSupport": {
+          "all": {
+            "excessBrier": 0.016301740069213276,
+            "expectedBrier": 0.16413521603864661,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.15499002148940552,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.009951177596152463,
+            "expectedBrier": 0.12061445125494298,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.1149426114410132,
+            "rows": 256
+          }
+        },
+        "learnedSupport": {
+          "all": {
+            "excessBrier": 0.10128555362255473,
+            "expectedBrier": 0.24911902959198806,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.24781047704219844,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.1414090510513933,
+            "expectedBrier": 0.25207232471018376,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.24967372305735172,
+            "rows": 256
+          }
+        }
+      },
+      "observedPolicyApprovalStates": 64
+    },
+    "seededDiversePair": {
+      "correctSupportMass": {
+        "familiar/independent": 1.0,
+        "familiar/inverted": 1.0,
+        "familiar/rebound": 1.0,
+        "familiar/retained": 1.0,
+        "novel/independent": 0.9835463941013123,
+        "novel/inverted": 0.9607714451225348,
+        "novel/rebound": 0.9852897294398698,
+        "novel/retained": 0.9170398866715213
+      },
+      "methods": {
+        "directSupport": {
+          "all": {
+            "excessBrier": 0.10206692251897866,
+            "expectedBrier": 0.249900398488412,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.2488417939638133,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.14568502643301157,
+            "expectedBrier": 0.25634830009180204,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.25564384823852915,
+            "rows": 256
+          }
+        },
+        "equalPrior": {
+          "all": {
+            "excessBrier": 0.013676961759875336,
+            "expectedBrier": 0.16151043772930868,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.1544612585613169,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.005709090251228722,
+            "expectedBrier": 0.11637236391001923,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.11521180683950573,
+            "rows": 256
+          }
+        },
+        "knownSupport": {
+          "all": {
+            "excessBrier": 0.013236687594848126,
+            "expectedBrier": 0.16107016356428147,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.15392689726259193,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.004828541921174302,
+            "expectedBrier": 0.11549181557996481,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.11414308424205578,
+            "rows": 256
+          }
+        },
+        "learnedSupport": {
+          "all": {
+            "excessBrier": 0.10066978706529411,
+            "expectedBrier": 0.24850326303472747,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.2470518897775717,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.13971673322760703,
+            "expectedBrier": 0.25038000688639755,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.247970351415023,
+            "rows": 256
+          }
+        }
+      },
+      "observedPolicyApprovalStates": 64
+    },
+    "supportInfoPair": {
+      "correctSupportMass": {
+        "familiar/independent": 0.7581596976089032,
+        "familiar/inverted": 1.0,
+        "familiar/rebound": 1.0,
+        "familiar/retained": 0.867064697204443,
+        "novel/independent": 0.9998174446449701,
+        "novel/inverted": 0.9995728810330683,
+        "novel/rebound": 0.7121568043399409,
+        "novel/retained": 0.9998898134894229
+      },
+      "methods": {
+        "directSupport": {
+          "all": {
+            "excessBrier": 0.09830429133860517,
+            "expectedBrier": 0.24613776730803852,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.24563016675943086,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.13931126573825361,
+            "expectedBrier": 0.24997453939704412,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.2497123278568842,
+            "rows": 256
+          }
+        },
+        "equalPrior": {
+          "all": {
+            "excessBrier": 0.0094187602464949,
+            "expectedBrier": 0.15725223621592824,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.1567760698723861,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.005994535357621689,
+            "expectedBrier": 0.1166578090164122,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.1185144462424202,
+            "rows": 256
+          }
+        },
+        "knownSupport": {
+          "all": {
+            "excessBrier": 0.0038893730279464587,
+            "expectedBrier": 0.1517228489973798,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.14932695682981106,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.000431221464703317,
+            "expectedBrier": 0.11109449512349383,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.11115823202062274,
+            "rows": 256
+          }
+        },
+        "learnedSupport": {
+          "all": {
+            "excessBrier": 0.10052652458820754,
+            "expectedBrier": 0.24836000055764088,
+            "generatorBrier": 0.14783347596943336,
+            "observedBrier": 0.24808649036534983,
+            "rows": 512
+          },
+          "novel": {
+            "excessBrier": 0.13981524865947764,
+            "expectedBrier": 0.25047852231826817,
+            "generatorBrier": 0.11066327365879051,
+            "observedBrier": 0.24906616478858845,
+            "rows": 256
+          }
+        }
+      },
+      "observedPolicyApprovalStates": 64
+    }
+  }
+}
