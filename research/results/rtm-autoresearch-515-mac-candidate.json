@@ -1,0 +1,315 @@
+{
+  "concurrent": {
+    "mismatches": 0,
+    "observations": 1152,
+    "observedRevisions": 16,
+    "writes": {
+      "typed-persistent-http-csv": {
+        "count": 6,
+        "medianMs": 120.18187623471022,
+        "p95Ms": 252.55008228123188
+      },
+      "typed-persistent-mcp-json": {
+        "count": 6,
+        "medianMs": 7.39706214517355,
+        "p95Ms": 25.93933418393135
+      }
+    }
+  },
+  "fixtures": {
+    "typed-persistent-http-csv": {
+      "active": 16384,
+      "revision": 16392,
+      "snapshotSha256": "81bd705c160c546266fea6824e57b419fb378be1b40dcf3168ba3f87e87f2467"
+    },
+    "typed-persistent-http-json": {
+      "active": 4096,
+      "revision": 4104,
+      "snapshotSha256": "aa7d29c5eb788e9fe7f8c173fd9072b4ba29ce1cb5d5f9e8833eeb66232f8c4e"
+    },
+    "typed-persistent-mcp-csv": {
+      "active": 1024,
+      "revision": 1032,
+      "snapshotSha256": "80af27e4738f28ef8a5f8f4a53437950834efa11aa624006c4b3e46df1ec84dd"
+    },
+    "typed-persistent-mcp-json": {
+      "active": 32,
+      "revision": 40,
+      "snapshotSha256": "f6c4ddec61f29b6cf6fdb94cb786add696bf3cbd46beeebcdd7339bfe9625fe2"
+    }
+  },
+  "memoryWeightsSha256": "132e4b65b4514ebb487a29b5b7728c34c8da636e04c8388b0014cb55ba34e8bc",
+  "nativeAudit": {
+    "typed-persistent-http-csv": 19,
+    "typed-persistent-http-json": 19,
+    "typed-persistent-mcp-csv": 19,
+    "typed-persistent-mcp-json": 19
+  },
+  "recovered": {
+    "typed-persistent-http-csv": {
+      "queries": [
+        {
+          "failure_code": "limit",
+          "outcome": 1,
+          "revision": 16398,
+          "status": "observed"
+        },
+        {
+          "revision": 16398,
+          "status": "abstained"
+        },
+        {
+          "attempt": "4c8ccad68a501581f6a00b5b9a42061ae963a8738573e005ccdd09b863729255",
+          "policy_version": "validators-1",
+          "probability": 0.9297459989622094,
+          "revision": 16398,
+          "status": "predicted"
+        }
+      ],
+      "temporal": {
+        "epoch": 2,
+        "phase": "active",
+        "plan": null,
+        "policy_version": "validators-1",
+        "revision": 16398
+      }
+    },
+    "typed-persistent-http-json": {
+      "queries": [
+        {
+          "failure_code": "limit",
+          "outcome": 1,
+          "revision": 4104,
+          "status": "observed"
+        },
+        {
+          "revision": 4104,
+          "status": "abstained"
+        },
+        {
+          "attempt": "53ab7953928c387a4e62c0f0045dbfed70bacaf5f720a85f8192379caa93993f",
+          "policy_version": "validators-1",
+          "probability": 0.9297459989622094,
+          "revision": 4104,
+          "status": "predicted"
+        }
+      ],
+      "temporal": {
+        "epoch": 2,
+        "phase": "active",
+        "plan": null,
+        "policy_version": "validators-1",
+        "revision": 4104
+      }
+    },
+    "typed-persistent-mcp-csv": {
+      "queries": [
+        {
+          "failure_code": "limit",
+          "outcome": 1,
+          "revision": 1032,
+          "status": "observed"
+        },
+        {
+          "revision": 1032,
+          "status": "abstained"
+        },
+        {
+          "attempt": "fe3a6c66958c24b123c9470f4bdf834e52088ec1496b5c78345ab7666026c509",
+          "policy_version": "validators-1",
+          "probability": 0.9297459989622094,
+          "revision": 1032,
+          "status": "predicted"
+        }
+      ],
+      "temporal": {
+        "epoch": 2,
+        "phase": "active",
+        "plan": null,
+        "policy_version": "validators-1",
+        "revision": 1032
+      }
+    },
+    "typed-persistent-mcp-json": {
+      "queries": [
+        {
+          "failure_code": "limit",
+          "outcome": 1,
+          "revision": 46,
+          "status": "observed"
+        },
+        {
+          "revision": 46,
+          "status": "abstained"
+        },
+        {
+          "attempt": "0335728f1796dcb285d279a5f8692ec8857d1d01221f214e98a73b81afb92ed9",
+          "policy_version": "validators-1",
+          "probability": 0.9297459989622094,
+          "revision": 46,
+          "status": "predicted"
+        }
+      ],
+      "temporal": {
+        "epoch": 2,
+        "phase": "active",
+        "plan": null,
+        "policy_version": "validators-1",
+        "revision": 46
+      }
+    }
+  },
+  "recoverySeconds": 10.24555478990078,
+  "releaseCommit": "aa6f191b16510cea558c8e56345c191f04ed1dd1",
+  "replay": {
+    "typed-persistent-http-csv": {
+      "replayed": true,
+      "revision": 16398
+    },
+    "typed-persistent-mcp-json": {
+      "replayed": true,
+      "revision": 46
+    }
+  },
+  "run": 515,
+  "saved": {
+    "typed-persistent-http-csv": {
+      "queries": [
+        {
+          "failure_code": "limit",
+          "outcome": 1,
+          "revision": 16398,
+          "status": "observed"
+        },
+        {
+          "revision": 16398,
+          "status": "abstained"
+        },
+        {
+          "attempt": "4c8ccad68a501581f6a00b5b9a42061ae963a8738573e005ccdd09b863729255",
+          "policy_version": "validators-1",
+          "probability": 0.9297459989622094,
+          "revision": 16398,
+          "status": "predicted"
+        }
+      ],
+      "temporal": {
+        "epoch": 2,
+        "phase": "active",
+        "plan": null,
+        "policy_version": "validators-1",
+        "revision": 16398
+      }
+    },
+    "typed-persistent-http-json": {
+      "queries": [
+        {
+          "failure_code": "limit",
+          "outcome": 1,
+          "revision": 4104,
+          "status": "observed"
+        },
+        {
+          "revision": 4104,
+          "status": "abstained"
+        },
+        {
+          "attempt": "53ab7953928c387a4e62c0f0045dbfed70bacaf5f720a85f8192379caa93993f",
+          "policy_version": "validators-1",
+          "probability": 0.9297459989622094,
+          "revision": 4104,
+          "status": "predicted"
+        }
+      ],
+      "temporal": {
+        "epoch": 2,
+        "phase": "active",
+        "plan": null,
+        "policy_version": "validators-1",
+        "revision": 4104
+      }
+    },
+    "typed-persistent-mcp-csv": {
+      "queries": [
+        {
+          "failure_code": "limit",
+          "outcome": 1,
+          "revision": 1032,
+          "status": "observed"
+        },
+        {
+          "revision": 1032,
+          "status": "abstained"
+        },
+        {
+          "attempt": "fe3a6c66958c24b123c9470f4bdf834e52088ec1496b5c78345ab7666026c509",
+          "policy_version": "validators-1",
+          "probability": 0.9297459989622094,
+          "revision": 1032,
+          "status": "predicted"
+        }
+      ],
+      "temporal": {
+        "epoch": 2,
+        "phase": "active",
+        "plan": null,
+        "policy_version": "validators-1",
+        "revision": 1032
+      }
+    },
+    "typed-persistent-mcp-json": {
+      "queries": [
+        {
+          "failure_code": "limit",
+          "outcome": 1,
+          "revision": 46,
+          "status": "observed"
+        },
+        {
+          "revision": 46,
+          "status": "abstained"
+        },
+        {
+          "attempt": "0335728f1796dcb285d279a5f8692ec8857d1d01221f214e98a73b81afb92ed9",
+          "policy_version": "validators-1",
+          "probability": 0.9297459989622094,
+          "revision": 46,
+          "status": "predicted"
+        }
+      ],
+      "temporal": {
+        "epoch": 2,
+        "phase": "active",
+        "plan": null,
+        "policy_version": "validators-1",
+        "revision": 46
+      }
+    }
+  },
+  "smallFinalAudit": {
+    "typed-persistent-mcp-csv": 1032,
+    "typed-persistent-mcp-json": 46
+  },
+  "warm": {
+    "typed-persistent-http-csv": {
+      "count": 300,
+      "medianMs": 0.6426656618714333,
+      "p95Ms": 0.7112082093954086
+    },
+    "typed-persistent-http-json": {
+      "count": 300,
+      "medianMs": 0.6419569253921509,
+      "p95Ms": 0.6865840405225754
+    },
+    "typed-persistent-mcp-csv": {
+      "count": 300,
+      "medianMs": 0.6478754803538322,
+      "p95Ms": 1.0518748313188553
+    },
+    "typed-persistent-mcp-json": {
+      "count": 300,
+      "medianMs": 0.749603845179081,
+      "p95Ms": 2.305915579199791
+    }
+  }
+}
