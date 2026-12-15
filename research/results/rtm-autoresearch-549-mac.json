@@ -1,0 +1,37 @@
+{
+  "archiveSeal": "2d0aa7c3cbeef37ad7c3cd8ad59e8c73bf1fa8cbd40e3160b681003e7935dc74",
+  "equivalence": {
+    "classDisagreements": 0,
+    "heldPolicies": 256,
+    "maxProbabilityDelta": 2.16066837310791e-06,
+    "restoredPerArm": 256
+  },
+  "release": "6cc8d94c1524a38f3406535c4b938c9bd6da0a6f",
+  "run": 549,
+  "timings": {
+    "batched": {
+      "read": {
+        "meanMs": 0.25917722265625,
+        "p95Ms": 0.389292,
+        "samples": 768
+      },
+      "write": {
+        "meanMs": 0.7754141041666667,
+        "p95Ms": 1.167708,
+        "samples": 192
+      }
+    },
+    "cachedSerial": {
+      "read": {
+        "meanMs": 2.1580531041666666,
+        "p95Ms": 2.811416,
+        "samples": 768
+      },
+      "write": {
+        "meanMs": 4.444390432291667,
+        "p95Ms": 6.01475,
+        "samples": 192
+      }
+    }
+  }
+}

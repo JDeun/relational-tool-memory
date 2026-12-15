@@ -1,0 +1,142 @@
+{
+  "pairLimit": 131072,
+  "peakGrowthReductionAt256": 0.7154719229623365,
+  "profiles": {
+    "16": {
+      "full": {
+        "additionalPeakMiB": 0.15625,
+        "baselineMiB": 634.40625,
+        "batches": [
+          16
+        ],
+        "observationCount": 16,
+        "peakMiB": 634.5625,
+        "probabilities": [
+          0.6201588436961174,
+          0.9742360338568687,
+          1.7687204133580832e-11
+        ],
+        "writeMs": 3.384904
+      },
+      "limited": {
+        "additionalPeakMiB": 0.15625,
+        "baselineMiB": 634.0625,
+        "batches": [
+          16
+        ],
+        "observationCount": 16,
+        "peakMiB": 634.21875,
+        "probabilities": [
+          0.6201588436961174,
+          0.9742360338568687,
+          1.7687204133580832e-11
+        ],
+        "writeMs": 3.646862
+      },
+      "maxProbabilityDelta": 0.0
+    },
+    "64": {
+      "full": {
+        "additionalPeakMiB": 24.4375,
+        "baselineMiB": 633.98828125,
+        "batches": [
+          16
+        ],
+        "observationCount": 64,
+        "peakMiB": 658.42578125,
+        "probabilities": [
+          0.64457618445158,
+          0.964399129152298,
+          4.3278207918211086e-13
+        ],
+        "writeMs": 7.501328
+      },
+      "limited": {
+        "additionalPeakMiB": 24.3984375,
+        "baselineMiB": 633.12890625,
+        "batches": [
+          16
+        ],
+        "observationCount": 64,
+        "peakMiB": 657.52734375,
+        "probabilities": [
+          0.64457618445158,
+          0.964399129152298,
+          4.3278207918211086e-13
+        ],
+        "writeMs": 7.964058
+      },
+      "maxProbabilityDelta": 0.0
+    },
+    "128": {
+      "full": {
+        "additionalPeakMiB": 115.359375,
+        "baselineMiB": 633.32421875,
+        "batches": [
+          16
+        ],
+        "observationCount": 128,
+        "peakMiB": 748.68359375,
+        "probabilities": [
+          0.6454643867909908,
+          0.9706770703196526,
+          9.726241083101762e-13
+        ],
+        "writeMs": 16.942185
+      },
+      "limited": {
+        "additionalPeakMiB": 115.51171875,
+        "baselineMiB": 633.49609375,
+        "batches": [
+          16
+        ],
+        "observationCount": 128,
+        "peakMiB": 749.0078125,
+        "probabilities": [
+          0.6454643867909908,
+          0.9706770703196526,
+          9.726241083101762e-13
+        ],
+        "writeMs": 17.390435
+      },
+      "maxProbabilityDelta": 0.0
+    },
+    "256": {
+      "full": {
+        "additionalPeakMiB": 406.45703125,
+        "baselineMiB": 634.046875,
+        "batches": [
+          16
+        ],
+        "observationCount": 256,
+        "peakMiB": 1040.50390625,
+        "probabilities": [
+          0.6447812616825104,
+          0.9736569821834564,
+          1.0170937446002696e-12
+        ],
+        "writeMs": 54.693387
+      },
+      "limited": {
+        "additionalPeakMiB": 115.6484375,
+        "baselineMiB": 633.88671875,
+        "batches": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "observationCount": 256,
+        "peakMiB": 749.53515625,
+        "probabilities": [
+          0.6447812616825104,
+          0.9736569821834564,
+          1.0170937446002696e-12
+        ],
+        "writeMs": 63.063915
+      },
+      "maxProbabilityDelta": 0.0
+    }
+  },
+  "run": 551
+}
