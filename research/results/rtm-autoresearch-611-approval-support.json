@@ -1,0 +1,1583 @@
+{
+  "diagnostics": {
+    "607": {
+      "pairedObservations": 0,
+      "scopes": {
+        "familiar/independent": {
+          "directActive": {
+            "asExecuted": {
+              "expectedBrier": 0.2759504191774728,
+              "generatorBrier": 0.22627444727891158,
+              "observedBrier": 0.2645833083378633,
+              "topologySupportMass": 0.44951658591919375,
+              "trueChangeAndSupportMass": 0.15158305916907797
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2759504191774728,
+              "generatorBrier": 0.22627444727891158,
+              "observedBrier": 0.2645833083378633,
+              "topologySupportMass": 0.44951658591919375,
+              "trueChangeAndSupportMass": 0.15158305916907797
+            }
+          },
+          "directCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.2558068509329676,
+              "generatorBrier": 0.22627444727891158,
+              "observedBrier": 0.23927261768004648,
+              "topologySupportMass": 0.5982460575516731,
+              "trueChangeAndSupportMass": 0.2505116002181091
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2558068509329676,
+              "generatorBrier": 0.22627444727891158,
+              "observedBrier": 0.23927261768004648,
+              "topologySupportMass": 0.5982460575516731,
+              "trueChangeAndSupportMass": 0.2505116002181091
+            }
+          },
+          "directFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.2887097886699864,
+              "generatorBrier": 0.22627444727891158,
+              "observedBrier": 0.27927095135225244,
+              "topologySupportMass": 0.3365533795218516,
+              "trueChangeAndSupportMass": 0.1658616551195371
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2887097886699864,
+              "generatorBrier": 0.22627444727891158,
+              "observedBrier": 0.27927095135225244,
+              "topologySupportMass": 0.3365533795218516,
+              "trueChangeAndSupportMass": 0.1658616551195371
+            }
+          },
+          "learnedActive": {
+            "asExecuted": {
+              "expectedBrier": 0.2822219554018878,
+              "generatorBrier": 0.22627444727891158,
+              "observedBrier": 0.2648546378860935,
+              "topologySupportMass": 0.4087073564352352,
+              "trueChangeAndSupportMass": 0.18314839776775582
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2822219554018878,
+              "generatorBrier": 0.22627444727891158,
+              "observedBrier": 0.2648546378860935,
+              "topologySupportMass": 0.4087073564352352,
+              "trueChangeAndSupportMass": 0.18314839776775582
+            }
+          },
+          "learnedCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.24714565572507122,
+              "generatorBrier": 0.22627444727891158,
+              "observedBrier": 0.23094371242826225,
+              "topologySupportMass": 0.6783346902372595,
+              "trueChangeAndSupportMass": 0.2805929524585517
+            },
+            "splitPairs": {
+              "expectedBrier": 0.24714565572507122,
+              "generatorBrier": 0.22627444727891158,
+              "observedBrier": 0.23094371242826225,
+              "topologySupportMass": 0.6783346902372595,
+              "trueChangeAndSupportMass": 0.2805929524585517
+            }
+          },
+          "learnedFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.2887097886699864,
+              "generatorBrier": 0.22627444727891158,
+              "observedBrier": 0.27927095135225244,
+              "topologySupportMass": 0.3365533795218516,
+              "trueChangeAndSupportMass": 0.1658616551195371
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2887097886699864,
+              "generatorBrier": 0.22627444727891158,
+              "observedBrier": 0.27927095135225244,
+              "topologySupportMass": 0.3365533795218516,
+              "trueChangeAndSupportMass": 0.1658616551195371
+            }
+          }
+        },
+        "familiar/inverted": {
+          "directActive": {
+            "asExecuted": {
+              "expectedBrier": 0.22148577483777115,
+              "generatorBrier": 0.18587444757458665,
+              "observedBrier": 0.22890108818993785,
+              "topologySupportMass": 0.669126186238724,
+              "trueChangeAndSupportMass": 0.6284440923992201
+            },
+            "splitPairs": {
+              "expectedBrier": 0.22148577483777115,
+              "generatorBrier": 0.18587444757458665,
+              "observedBrier": 0.22890108818993785,
+              "topologySupportMass": 0.669126186238724,
+              "trueChangeAndSupportMass": 0.6284440923992201
+            }
+          },
+          "directCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.26083500428402956,
+              "generatorBrier": 0.18587444757458665,
+              "observedBrier": 0.2825959793116024,
+              "topologySupportMass": 0.5178340351679193,
+              "trueChangeAndSupportMass": 0.17654678102195717
+            },
+            "splitPairs": {
+              "expectedBrier": 0.26083500428402956,
+              "generatorBrier": 0.18587444757458665,
+              "observedBrier": 0.2825959793116024,
+              "topologySupportMass": 0.5178340351679193,
+              "trueChangeAndSupportMass": 0.17654678102195717
+            }
+          },
+          "directFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.21246055885981274,
+              "generatorBrier": 0.18587444757458665,
+              "observedBrier": 0.21477192660378372,
+              "topologySupportMass": 0.6872020051470635,
+              "trueChangeAndSupportMass": 0.6083832656422214
+            },
+            "splitPairs": {
+              "expectedBrier": 0.21246055885981274,
+              "generatorBrier": 0.18587444757458665,
+              "observedBrier": 0.21477192660378372,
+              "topologySupportMass": 0.6872020051470635,
+              "trueChangeAndSupportMass": 0.6083832656422214
+            }
+          },
+          "learnedActive": {
+            "asExecuted": {
+              "expectedBrier": 0.2297223837147649,
+              "generatorBrier": 0.18587444757458665,
+              "observedBrier": 0.24128627522307136,
+              "topologySupportMass": 0.6038931428623677,
+              "trueChangeAndSupportMass": 0.5197349765098378
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2297223837147649,
+              "generatorBrier": 0.18587444757458665,
+              "observedBrier": 0.24128627522307136,
+              "topologySupportMass": 0.6038931428623677,
+              "trueChangeAndSupportMass": 0.5197349765098378
+            }
+          },
+          "learnedCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.2593427532787803,
+              "generatorBrier": 0.18587444757458665,
+              "observedBrier": 0.27630056936506625,
+              "topologySupportMass": 0.4782434006945994,
+              "trueChangeAndSupportMass": 0.1703426843853409
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2593427532787803,
+              "generatorBrier": 0.18587444757458665,
+              "observedBrier": 0.27630056936506625,
+              "topologySupportMass": 0.4782434006945994,
+              "trueChangeAndSupportMass": 0.1703426843853409
+            }
+          },
+          "learnedFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.21246055885981274,
+              "generatorBrier": 0.18587444757458665,
+              "observedBrier": 0.21477192660378372,
+              "topologySupportMass": 0.6872020051470635,
+              "trueChangeAndSupportMass": 0.6083832656422214
+            },
+            "splitPairs": {
+              "expectedBrier": 0.21246055885981274,
+              "generatorBrier": 0.18587444757458665,
+              "observedBrier": 0.21477192660378372,
+              "topologySupportMass": 0.6872020051470635,
+              "trueChangeAndSupportMass": 0.6083832656422214
+            }
+          }
+        },
+        "familiar/rebound": {
+          "directActive": {
+            "asExecuted": {
+              "expectedBrier": 0.23884934392809687,
+              "generatorBrier": 0.1804741344558919,
+              "observedBrier": 0.22715131944321235,
+              "topologySupportMass": 0.5191837402542189,
+              "trueChangeAndSupportMass": 0.34068734004939144
+            },
+            "splitPairs": {
+              "expectedBrier": 0.23884934392809687,
+              "generatorBrier": 0.1804741344558919,
+              "observedBrier": 0.22715131944321235,
+              "topologySupportMass": 0.5191837402542189,
+              "trueChangeAndSupportMass": 0.34068734004939144
+            }
+          },
+          "directCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.2311556006215636,
+              "generatorBrier": 0.1804741344558919,
+              "observedBrier": 0.23472938917404515,
+              "topologySupportMass": 0.5864859606984283,
+              "trueChangeAndSupportMass": 0.26886235585051393
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2311556006215636,
+              "generatorBrier": 0.1804741344558919,
+              "observedBrier": 0.23472938917404515,
+              "topologySupportMass": 0.5864859606984283,
+              "trueChangeAndSupportMass": 0.26886235585051393
+            }
+          },
+          "directFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.20160050922630482,
+              "generatorBrier": 0.1804741344558919,
+              "observedBrier": 0.24539609186909225,
+              "topologySupportMass": 0.8236126215967026,
+              "trueChangeAndSupportMass": 0.38968103305182916
+            },
+            "splitPairs": {
+              "expectedBrier": 0.20160050922630482,
+              "generatorBrier": 0.1804741344558919,
+              "observedBrier": 0.24539609186909225,
+              "topologySupportMass": 0.8236126215967026,
+              "trueChangeAndSupportMass": 0.38968103305182916
+            }
+          },
+          "learnedActive": {
+            "asExecuted": {
+              "expectedBrier": 0.2612613745617336,
+              "generatorBrier": 0.1804741344558919,
+              "observedBrier": 0.237286621342908,
+              "topologySupportMass": 0.4360396519817291,
+              "trueChangeAndSupportMass": 0.20602719334967073
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2612613745617336,
+              "generatorBrier": 0.1804741344558919,
+              "observedBrier": 0.237286621342908,
+              "topologySupportMass": 0.4360396519817291,
+              "trueChangeAndSupportMass": 0.20602719334967073
+            }
+          },
+          "learnedCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.21940685555421752,
+              "generatorBrier": 0.1804741344558919,
+              "observedBrier": 0.2942406495161455,
+              "topologySupportMass": 0.9443969003750746,
+              "trueChangeAndSupportMass": 0.13560436784199287
+            },
+            "splitPairs": {
+              "expectedBrier": 0.21940685555421752,
+              "generatorBrier": 0.1804741344558919,
+              "observedBrier": 0.2942406495161455,
+              "topologySupportMass": 0.9443969003750746,
+              "trueChangeAndSupportMass": 0.13560436784199287
+            }
+          },
+          "learnedFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.20160050922630482,
+              "generatorBrier": 0.1804741344558919,
+              "observedBrier": 0.24539609186909225,
+              "topologySupportMass": 0.8236126215967026,
+              "trueChangeAndSupportMass": 0.38968103305182916
+            },
+            "splitPairs": {
+              "expectedBrier": 0.20160050922630482,
+              "generatorBrier": 0.1804741344558919,
+              "observedBrier": 0.24539609186909225,
+              "topologySupportMass": 0.8236126215967026,
+              "trueChangeAndSupportMass": 0.38968103305182916
+            }
+          }
+        },
+        "familiar/retained": {
+          "directActive": {
+            "asExecuted": {
+              "expectedBrier": 0.21677003628596403,
+              "generatorBrier": 0.19177751709313784,
+              "observedBrier": 0.21206585643403414,
+              "topologySupportMass": 0.6766493957147725,
+              "trueChangeAndSupportMass": 0.6468087552151184
+            },
+            "splitPairs": {
+              "expectedBrier": 0.21677003628596403,
+              "generatorBrier": 0.19177751709313784,
+              "observedBrier": 0.21206585643403414,
+              "topologySupportMass": 0.6766493957147725,
+              "trueChangeAndSupportMass": 0.6468087552151184
+            }
+          },
+          "directCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.3149600562889807,
+              "generatorBrier": 0.19177751709313784,
+              "observedBrier": 0.30208522966631335,
+              "topologySupportMass": 0.21974295391879117,
+              "trueChangeAndSupportMass": 0.16417654816248856
+            },
+            "splitPairs": {
+              "expectedBrier": 0.3149600562889807,
+              "generatorBrier": 0.19177751709313784,
+              "observedBrier": 0.30208522966631335,
+              "topologySupportMass": 0.21974295391879117,
+              "trueChangeAndSupportMass": 0.16417654816248856
+            }
+          },
+          "directFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.24276609860050305,
+              "generatorBrier": 0.19177751709313784,
+              "observedBrier": 0.23913198075873926,
+              "topologySupportMass": 0.6502410853456159,
+              "trueChangeAndSupportMass": 0.2809815870570127
+            },
+            "splitPairs": {
+              "expectedBrier": 0.24276609860050305,
+              "generatorBrier": 0.19177751709313784,
+              "observedBrier": 0.23913198075873926,
+              "topologySupportMass": 0.6502410853456159,
+              "trueChangeAndSupportMass": 0.2809815870570127
+            }
+          },
+          "learnedActive": {
+            "asExecuted": {
+              "expectedBrier": 0.26196202735722596,
+              "generatorBrier": 0.19177751709313784,
+              "observedBrier": 0.2617502711441014,
+              "topologySupportMass": 0.4898824415068649,
+              "trueChangeAndSupportMass": 0.24770636163572907
+            },
+            "splitPairs": {
+              "expectedBrier": 0.26196202735722596,
+              "generatorBrier": 0.19177751709313784,
+              "observedBrier": 0.2617502711441014,
+              "topologySupportMass": 0.4898824415068649,
+              "trueChangeAndSupportMass": 0.24770636163572907
+            }
+          },
+          "learnedCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.279958623593053,
+              "generatorBrier": 0.19177751709313784,
+              "observedBrier": 0.2748835666810964,
+              "topologySupportMass": 0.5434994350870358,
+              "trueChangeAndSupportMass": 0.07051053771884412
+            },
+            "splitPairs": {
+              "expectedBrier": 0.279958623593053,
+              "generatorBrier": 0.19177751709313784,
+              "observedBrier": 0.2748835666810964,
+              "topologySupportMass": 0.5434994350870358,
+              "trueChangeAndSupportMass": 0.07051053771884412
+            }
+          },
+          "learnedFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.24276609860050305,
+              "generatorBrier": 0.19177751709313784,
+              "observedBrier": 0.23913198075873926,
+              "topologySupportMass": 0.6502410853456159,
+              "trueChangeAndSupportMass": 0.2809815870570127
+            },
+            "splitPairs": {
+              "expectedBrier": 0.24276609860050305,
+              "generatorBrier": 0.19177751709313784,
+              "observedBrier": 0.23913198075873926,
+              "topologySupportMass": 0.6502410853456159,
+              "trueChangeAndSupportMass": 0.2809815870570127
+            }
+          }
+        },
+        "novel/independent": {
+          "directActive": {
+            "asExecuted": {
+              "expectedBrier": 0.1586752241627807,
+              "generatorBrier": 0.1228298611111111,
+              "observedBrier": 0.1552825947756622,
+              "topologySupportMass": 0.6285174099758668,
+              "trueChangeAndSupportMass": 0.20951522138977305
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1586752241627807,
+              "generatorBrier": 0.1228298611111111,
+              "observedBrier": 0.1552825947756622,
+              "topologySupportMass": 0.6285174099758668,
+              "trueChangeAndSupportMass": 0.20951522138977305
+            }
+          },
+          "directCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.18444853357456165,
+              "generatorBrier": 0.1228298611111111,
+              "observedBrier": 0.18026648019366295,
+              "topologySupportMass": 0.5591633609271287,
+              "trueChangeAndSupportMass": 0.20590898428969662
+            },
+            "splitPairs": {
+              "expectedBrier": 0.18444853357456165,
+              "generatorBrier": 0.1228298611111111,
+              "observedBrier": 0.18026648019366295,
+              "topologySupportMass": 0.5591633609271287,
+              "trueChangeAndSupportMass": 0.20590898428969662
+            }
+          },
+          "directFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.16560045856382544,
+              "generatorBrier": 0.1228298611111111,
+              "observedBrier": 0.15887530116640752,
+              "topologySupportMass": 0.5643791942528698,
+              "trueChangeAndSupportMass": 0.14109479856321744
+            },
+            "splitPairs": {
+              "expectedBrier": 0.16560045856382544,
+              "generatorBrier": 0.1228298611111111,
+              "observedBrier": 0.15887530116640752,
+              "topologySupportMass": 0.5643791942528698,
+              "trueChangeAndSupportMass": 0.14109479856321744
+            }
+          },
+          "learnedActive": {
+            "asExecuted": {
+              "expectedBrier": 0.18197552927385482,
+              "generatorBrier": 0.1228298611111111,
+              "observedBrier": 0.18364032236758376,
+              "topologySupportMass": 0.5166576159645364,
+              "trueChangeAndSupportMass": 0.11795490871459956
+            },
+            "splitPairs": {
+              "expectedBrier": 0.18197552927385482,
+              "generatorBrier": 0.1228298611111111,
+              "observedBrier": 0.18364032236758376,
+              "topologySupportMass": 0.5166576159645364,
+              "trueChangeAndSupportMass": 0.11795490871459956
+            }
+          },
+          "learnedCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.27260897120520156,
+              "generatorBrier": 0.1228298611111111,
+              "observedBrier": 0.28765522482573247,
+              "topologySupportMass": 0.21069353220085238,
+              "trueChangeAndSupportMass": 0.16286527198831227
+            },
+            "splitPairs": {
+              "expectedBrier": 0.27260897120520156,
+              "generatorBrier": 0.1228298611111111,
+              "observedBrier": 0.28765522482573247,
+              "topologySupportMass": 0.21069353220085238,
+              "trueChangeAndSupportMass": 0.16286527198831227
+            }
+          },
+          "learnedFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.16560045856382544,
+              "generatorBrier": 0.1228298611111111,
+              "observedBrier": 0.15887530116640752,
+              "topologySupportMass": 0.5643791942528698,
+              "trueChangeAndSupportMass": 0.14109479856321744
+            },
+            "splitPairs": {
+              "expectedBrier": 0.16560045856382544,
+              "generatorBrier": 0.1228298611111111,
+              "observedBrier": 0.15887530116640752,
+              "topologySupportMass": 0.5643791942528698,
+              "trueChangeAndSupportMass": 0.14109479856321744
+            }
+          }
+        },
+        "novel/inverted": {
+          "directActive": {
+            "asExecuted": {
+              "expectedBrier": 0.13997528134334206,
+              "generatorBrier": 0.10560267478608253,
+              "observedBrier": 0.13328372058877233,
+              "topologySupportMass": 0.5705173892868702,
+              "trueChangeAndSupportMass": 0.3267762877001074
+            },
+            "splitPairs": {
+              "expectedBrier": 0.13997528134334206,
+              "generatorBrier": 0.10560267478608253,
+              "observedBrier": 0.13328372058877233,
+              "topologySupportMass": 0.5705173892868702,
+              "trueChangeAndSupportMass": 0.3267762877001074
+            }
+          },
+          "directCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.11766084710953967,
+              "generatorBrier": 0.10560267478608253,
+              "observedBrier": 0.11157866340681673,
+              "topologySupportMass": 0.7420366076524603,
+              "trueChangeAndSupportMass": 0.5946436069213823
+            },
+            "splitPairs": {
+              "expectedBrier": 0.11766084710953967,
+              "generatorBrier": 0.10560267478608253,
+              "observedBrier": 0.11157866340681673,
+              "topologySupportMass": 0.7420366076524603,
+              "trueChangeAndSupportMass": 0.5946436069213823
+            }
+          },
+          "directFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.1492731196565019,
+              "generatorBrier": 0.10560267478608253,
+              "observedBrier": 0.1435154428361251,
+              "topologySupportMass": 0.6429583637194785,
+              "trueChangeAndSupportMass": 0.1607395909298696
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1492731196565019,
+              "generatorBrier": 0.10560267478608253,
+              "observedBrier": 0.1435154428361251,
+              "topologySupportMass": 0.6429583637194785,
+              "trueChangeAndSupportMass": 0.1607395909298696
+            }
+          },
+          "learnedActive": {
+            "asExecuted": {
+              "expectedBrier": 0.2207034937207128,
+              "generatorBrier": 0.10560267478608253,
+              "observedBrier": 0.21296888694112903,
+              "topologySupportMass": 0.2523084391477214,
+              "trueChangeAndSupportMass": 0.22063142133066915
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2207034937207128,
+              "generatorBrier": 0.10560267478608253,
+              "observedBrier": 0.21296888694112903,
+              "topologySupportMass": 0.2523084391477214,
+              "trueChangeAndSupportMass": 0.22063142133066915
+            }
+          },
+          "learnedCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.10710968793388964,
+              "generatorBrier": 0.10560267478608253,
+              "observedBrier": 0.10113727060368868,
+              "topologySupportMass": 0.9265135585768168,
+              "trueChangeAndSupportMass": 0.8838866283363251
+            },
+            "splitPairs": {
+              "expectedBrier": 0.10710968793388964,
+              "generatorBrier": 0.10560267478608253,
+              "observedBrier": 0.10113727060368868,
+              "topologySupportMass": 0.9265135585768168,
+              "trueChangeAndSupportMass": 0.8838866283363251
+            }
+          },
+          "learnedFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.1492731196565019,
+              "generatorBrier": 0.10560267478608253,
+              "observedBrier": 0.1435154428361251,
+              "topologySupportMass": 0.6429583637194785,
+              "trueChangeAndSupportMass": 0.1607395909298696
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1492731196565019,
+              "generatorBrier": 0.10560267478608253,
+              "observedBrier": 0.1435154428361251,
+              "topologySupportMass": 0.6429583637194785,
+              "trueChangeAndSupportMass": 0.1607395909298696
+            }
+          }
+        },
+        "novel/rebound": {
+          "directActive": {
+            "asExecuted": {
+              "expectedBrier": 0.15162299107175767,
+              "generatorBrier": 0.10404200852418,
+              "observedBrier": 0.15439197987126896,
+              "topologySupportMass": 0.567099188357976,
+              "trueChangeAndSupportMass": 0.33241402964287114
+            },
+            "splitPairs": {
+              "expectedBrier": 0.15162299107175767,
+              "generatorBrier": 0.10404200852418,
+              "observedBrier": 0.15439197987126896,
+              "topologySupportMass": 0.567099188357976,
+              "trueChangeAndSupportMass": 0.33241402964287114
+            }
+          },
+          "directCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.1302384947810375,
+              "generatorBrier": 0.10404200852418,
+              "observedBrier": 0.13371141439866707,
+              "topologySupportMass": 0.6505619190097096,
+              "trueChangeAndSupportMass": 0.5559841432143857
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1302384947810375,
+              "generatorBrier": 0.10404200852418,
+              "observedBrier": 0.13371141439866707,
+              "topologySupportMass": 0.6505619190097096,
+              "trueChangeAndSupportMass": 0.5559841432143857
+            }
+          },
+          "directFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.1539250347529305,
+              "generatorBrier": 0.10404200852418,
+              "observedBrier": 0.152585880790208,
+              "topologySupportMass": 0.6754103026133577,
+              "trueChangeAndSupportMass": 0.16885257565333942
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1539250347529305,
+              "generatorBrier": 0.10404200852418,
+              "observedBrier": 0.152585880790208,
+              "topologySupportMass": 0.6754103026133577,
+              "trueChangeAndSupportMass": 0.16885257565333942
+            }
+          },
+          "learnedActive": {
+            "asExecuted": {
+              "expectedBrier": 0.16484718886313504,
+              "generatorBrier": 0.10404200852418,
+              "observedBrier": 0.16150678219042608,
+              "topologySupportMass": 0.6198541731952522,
+              "trueChangeAndSupportMass": 0.06595438416187079
+            },
+            "splitPairs": {
+              "expectedBrier": 0.16484718886313504,
+              "generatorBrier": 0.10404200852418,
+              "observedBrier": 0.16150678219042608,
+              "topologySupportMass": 0.6198541731952522,
+              "trueChangeAndSupportMass": 0.06595438416187079
+            }
+          },
+          "learnedCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.10850638471672916,
+              "generatorBrier": 0.10404200852418,
+              "observedBrier": 0.11025313373816842,
+              "topologySupportMass": 0.8856449448125693,
+              "trueChangeAndSupportMass": 0.845589128894296
+            },
+            "splitPairs": {
+              "expectedBrier": 0.10850638471672916,
+              "generatorBrier": 0.10404200852418,
+              "observedBrier": 0.11025313373816842,
+              "topologySupportMass": 0.8856449448125693,
+              "trueChangeAndSupportMass": 0.845589128894296
+            }
+          },
+          "learnedFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.1539250347529305,
+              "generatorBrier": 0.10404200852418,
+              "observedBrier": 0.152585880790208,
+              "topologySupportMass": 0.6754103026133577,
+              "trueChangeAndSupportMass": 0.16885257565333942
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1539250347529305,
+              "generatorBrier": 0.10404200852418,
+              "observedBrier": 0.152585880790208,
+              "topologySupportMass": 0.6754103026133577,
+              "trueChangeAndSupportMass": 0.16885257565333942
+            }
+          }
+        },
+        "novel/retained": {
+          "directActive": {
+            "asExecuted": {
+              "expectedBrier": 0.1766109415993336,
+              "generatorBrier": 0.09683846005460589,
+              "observedBrier": 0.18547306804147387,
+              "topologySupportMass": 0.5653083445792119,
+              "trueChangeAndSupportMass": 0.017597018611365842
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1766109415993336,
+              "generatorBrier": 0.09683846005460589,
+              "observedBrier": 0.18547306804147387,
+              "topologySupportMass": 0.5653083445792119,
+              "trueChangeAndSupportMass": 0.017597018611365842
+            }
+          },
+          "directCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.1603285973322166,
+              "generatorBrier": 0.09683846005460589,
+              "observedBrier": 0.161587647368628,
+              "topologySupportMass": 0.50489661662283,
+              "trueChangeAndSupportMass": 0.13070157798941484
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1603285973322166,
+              "generatorBrier": 0.09683846005460589,
+              "observedBrier": 0.161587647368628,
+              "topologySupportMass": 0.50489661662283,
+              "trueChangeAndSupportMass": 0.13070157798941484
+            }
+          },
+          "directFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.1335296172476832,
+              "generatorBrier": 0.09683846005460589,
+              "observedBrier": 0.13609429276025103,
+              "topologySupportMass": 0.7237818536528782,
+              "trueChangeAndSupportMass": 0.18094546341321954
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1335296172476832,
+              "generatorBrier": 0.09683846005460589,
+              "observedBrier": 0.13609429276025103,
+              "topologySupportMass": 0.7237818536528782,
+              "trueChangeAndSupportMass": 0.18094546341321954
+            }
+          },
+          "learnedActive": {
+            "asExecuted": {
+              "expectedBrier": 0.2250525242192157,
+              "generatorBrier": 0.09683846005460589,
+              "observedBrier": 0.22127957549505178,
+              "topologySupportMass": 0.28779284759777446,
+              "trueChangeAndSupportMass": 0.26726674732734135
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2250525242192157,
+              "generatorBrier": 0.09683846005460589,
+              "observedBrier": 0.22127957549505178,
+              "topologySupportMass": 0.28779284759777446,
+              "trueChangeAndSupportMass": 0.26726674732734135
+            }
+          },
+          "learnedCycle": {
+            "asExecuted": {
+              "expectedBrier": 0.17067741641840783,
+              "generatorBrier": 0.09683846005460589,
+              "observedBrier": 0.16600404734740343,
+              "topologySupportMass": 0.4202970234100691,
+              "trueChangeAndSupportMass": 0.28007409743734923
+            },
+            "splitPairs": {
+              "expectedBrier": 0.17067741641840783,
+              "generatorBrier": 0.09683846005460589,
+              "observedBrier": 0.16600404734740343,
+              "topologySupportMass": 0.4202970234100691,
+              "trueChangeAndSupportMass": 0.28007409743734923
+            }
+          },
+          "learnedFixed": {
+            "asExecuted": {
+              "expectedBrier": 0.1335296172476832,
+              "generatorBrier": 0.09683846005460589,
+              "observedBrier": 0.13609429276025103,
+              "topologySupportMass": 0.7237818536528782,
+              "trueChangeAndSupportMass": 0.18094546341321954
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1335296172476832,
+              "generatorBrier": 0.09683846005460589,
+              "observedBrier": 0.13609429276025103,
+              "topologySupportMass": 0.7237818536528782,
+              "trueChangeAndSupportMass": 0.18094546341321954
+            }
+          }
+        }
+      }
+    },
+    "608": {
+      "pairedObservations": 256,
+      "scopes": {
+        "familiar/independent": {
+          "directInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.32335556002717825,
+              "generatorBrier": 0.20354875283446713,
+              "observedBrier": 0.32082704405154944,
+              "topologySupportMass": 0.3547531197358544,
+              "trueChangeAndSupportMass": 0.2198186526573046
+            },
+            "splitPairs": {
+              "expectedBrier": 0.31517813717791027,
+              "generatorBrier": 0.20354875283446713,
+              "observedBrier": 0.31383293706526433,
+              "topologySupportMass": 0.3714825900241332,
+              "trueChangeAndSupportMass": 0.20951522138977305
+            }
+          },
+          "directRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.32335556002717825,
+              "generatorBrier": 0.20354875283446713,
+              "observedBrier": 0.32082704405154944,
+              "topologySupportMass": 0.3547531197358544,
+              "trueChangeAndSupportMass": 0.2198186526573046
+            },
+            "splitPairs": {
+              "expectedBrier": 0.31517813717791027,
+              "generatorBrier": 0.20354875283446713,
+              "observedBrier": 0.31383293706526433,
+              "topologySupportMass": 0.3714825900241332,
+              "trueChangeAndSupportMass": 0.20951522138977305
+            }
+          },
+          "directRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.2834262403260189,
+              "generatorBrier": 0.20354875283446713,
+              "observedBrier": 0.27849310443389935,
+              "topologySupportMass": 0.6280792238713035,
+              "trueChangeAndSupportMass": 0.05235625648342935
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2834262403260189,
+              "generatorBrier": 0.20354875283446713,
+              "observedBrier": 0.27849310443389935,
+              "topologySupportMass": 0.6280792238713035,
+              "trueChangeAndSupportMass": 0.05235625648342935
+            }
+          },
+          "learnedInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.32335556002717825,
+              "generatorBrier": 0.20354875283446713,
+              "observedBrier": 0.32082704405154944,
+              "topologySupportMass": 0.3547531197358544,
+              "trueChangeAndSupportMass": 0.2198186526573046
+            },
+            "splitPairs": {
+              "expectedBrier": 0.30544825842620416,
+              "generatorBrier": 0.20354875283446713,
+              "observedBrier": 0.3031640951653523,
+              "topologySupportMass": 0.4148936027561934,
+              "trueChangeAndSupportMass": 0.1950442333169668
+            }
+          },
+          "learnedRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.3145906696417589,
+              "generatorBrier": 0.20354875283446713,
+              "observedBrier": 0.3147165883720131,
+              "topologySupportMass": 0.37657186491956696,
+              "trueChangeAndSupportMass": 0.27971470525862935
+            },
+            "splitPairs": {
+              "expectedBrier": 0.3089271609590985,
+              "generatorBrier": 0.20354875283446713,
+              "observedBrier": 0.3087799145434605,
+              "topologySupportMass": 0.396370908534073,
+              "trueChangeAndSupportMass": 0.2503897927196205
+            }
+          },
+          "learnedRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.31062031026083436,
+              "generatorBrier": 0.20354875283446713,
+              "observedBrier": 0.30628976600760194,
+              "topologySupportMass": 0.37484404065465515,
+              "trueChangeAndSupportMass": 0.11827104664847228
+            },
+            "splitPairs": {
+              "expectedBrier": 0.31062031026083436,
+              "generatorBrier": 0.20354875283446713,
+              "observedBrier": 0.30628976600760194,
+              "topologySupportMass": 0.37484404065465515,
+              "trueChangeAndSupportMass": 0.11827104664847228
+            }
+          }
+        },
+        "familiar/inverted": {
+          "directInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.19788187123024456,
+              "generatorBrier": 0.1749508007599305,
+              "observedBrier": 0.21497535512834512,
+              "topologySupportMass": 0.7849086556104778,
+              "trueChangeAndSupportMass": 0.6555922545896399
+            },
+            "splitPairs": {
+              "expectedBrier": 0.28043469430802187,
+              "generatorBrier": 0.1749508007599305,
+              "observedBrier": 0.2952910691065446,
+              "topologySupportMass": 0.3763703430511716,
+              "trueChangeAndSupportMass": 0.14516779410786032
+            }
+          },
+          "directRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.19788187123024456,
+              "generatorBrier": 0.1749508007599305,
+              "observedBrier": 0.21497535512834512,
+              "topologySupportMass": 0.7849086556104778,
+              "trueChangeAndSupportMass": 0.6555922545896399
+            },
+            "splitPairs": {
+              "expectedBrier": 0.28043469430802187,
+              "generatorBrier": 0.1749508007599305,
+              "observedBrier": 0.2952910691065446,
+              "topologySupportMass": 0.3763703430511716,
+              "trueChangeAndSupportMass": 0.14516779410786032
+            }
+          },
+          "directRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.21811786380448223,
+              "generatorBrier": 0.1749508007599305,
+              "observedBrier": 0.24108490724446965,
+              "topologySupportMass": 0.6314836402063805,
+              "trueChangeAndSupportMass": 0.6108579093643686
+            },
+            "splitPairs": {
+              "expectedBrier": 0.21811786380448223,
+              "generatorBrier": 0.1749508007599305,
+              "observedBrier": 0.24108490724446965,
+              "topologySupportMass": 0.6314836402063805,
+              "trueChangeAndSupportMass": 0.6108579093643686
+            }
+          },
+          "learnedInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.20795830217258185,
+              "generatorBrier": 0.1749508007599305,
+              "observedBrier": 0.22654212261670692,
+              "topologySupportMass": 0.6908221204872148,
+              "trueChangeAndSupportMass": 0.5552668891920151
+            },
+            "splitPairs": {
+              "expectedBrier": 0.26094499885019545,
+              "generatorBrier": 0.1749508007599305,
+              "observedBrier": 0.2809355070149647,
+              "topologySupportMass": 0.43469165542078814,
+              "trueChangeAndSupportMass": 0.20651964631923073
+            }
+          },
+          "learnedRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.20795830217258185,
+              "generatorBrier": 0.1749508007599305,
+              "observedBrier": 0.22654212261670692,
+              "topologySupportMass": 0.6908221204872148,
+              "trueChangeAndSupportMass": 0.5552668891920151
+            },
+            "splitPairs": {
+              "expectedBrier": 0.26094499885019545,
+              "generatorBrier": 0.1749508007599305,
+              "observedBrier": 0.2809355070149647,
+              "topologySupportMass": 0.43469165542078814,
+              "trueChangeAndSupportMass": 0.20651964631923073
+            }
+          },
+          "learnedRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.23666147650861116,
+              "generatorBrier": 0.1749508007599305,
+              "observedBrier": 0.2588499487590045,
+              "topologySupportMass": 0.5237647258256607,
+              "trueChangeAndSupportMass": 0.46615418993582597
+            },
+            "splitPairs": {
+              "expectedBrier": 0.23666147650861116,
+              "generatorBrier": 0.1749508007599305,
+              "observedBrier": 0.2588499487590045,
+              "topologySupportMass": 0.5237647258256607,
+              "trueChangeAndSupportMass": 0.46615418993582597
+            }
+          }
+        },
+        "familiar/rebound": {
+          "directInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.25816816307628615,
+              "generatorBrier": 0.19248393445717332,
+              "observedBrier": 0.2585881969089999,
+              "topologySupportMass": 0.5011588147770166,
+              "trueChangeAndSupportMass": 0.4427006713134152
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2445167553745288,
+              "generatorBrier": 0.19248393445717332,
+              "observedBrier": 0.24558822548783046,
+              "topologySupportMass": 0.6079648896871211,
+              "trueChangeAndSupportMass": 0.5084298340721246
+            }
+          },
+          "directRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.25816816307628615,
+              "generatorBrier": 0.19248393445717332,
+              "observedBrier": 0.2585881969089999,
+              "topologySupportMass": 0.5011588147770166,
+              "trueChangeAndSupportMass": 0.4427006713134152
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2445167553745288,
+              "generatorBrier": 0.19248393445717332,
+              "observedBrier": 0.24558822548783046,
+              "topologySupportMass": 0.6079648896871211,
+              "trueChangeAndSupportMass": 0.5084298340721246
+            }
+          },
+          "directRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.22680618440471695,
+              "generatorBrier": 0.19248393445717332,
+              "observedBrier": 0.22119984109049093,
+              "topologySupportMass": 0.7391709150638182,
+              "trueChangeAndSupportMass": 0.7094904151427571
+            },
+            "splitPairs": {
+              "expectedBrier": 0.22680618440471695,
+              "generatorBrier": 0.19248393445717332,
+              "observedBrier": 0.22119984109049093,
+              "topologySupportMass": 0.7391709150638182,
+              "trueChangeAndSupportMass": 0.7094904151427571
+            }
+          },
+          "learnedInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.25816816307628615,
+              "generatorBrier": 0.19248393445717332,
+              "observedBrier": 0.2585881969089999,
+              "topologySupportMass": 0.5011588147770166,
+              "trueChangeAndSupportMass": 0.4427006713134152
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2445167553745288,
+              "generatorBrier": 0.19248393445717332,
+              "observedBrier": 0.24558822548783046,
+              "topologySupportMass": 0.6079648896871211,
+              "trueChangeAndSupportMass": 0.5084298340721246
+            }
+          },
+          "learnedRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.24040261327244553,
+              "generatorBrier": 0.19248393445717332,
+              "observedBrier": 0.23590916833113562,
+              "topologySupportMass": 0.6292117791379156,
+              "trueChangeAndSupportMass": 0.5989471458504394
+            },
+            "splitPairs": {
+              "expectedBrier": 0.23617301133664945,
+              "generatorBrier": 0.19248393445717332,
+              "observedBrier": 0.23147627647038407,
+              "topologySupportMass": 0.6654234270634098,
+              "trueChangeAndSupportMass": 0.6237004847490462
+            }
+          },
+          "learnedRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.2349952614711066,
+              "generatorBrier": 0.19248393445717332,
+              "observedBrier": 0.22947160145912873,
+              "topologySupportMass": 0.6745950520861544,
+              "trueChangeAndSupportMass": 0.6455091092005132
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2349952614711066,
+              "generatorBrier": 0.19248393445717332,
+              "observedBrier": 0.22947160145912873,
+              "topologySupportMass": 0.6745950520861544,
+              "trueChangeAndSupportMass": 0.6455091092005132
+            }
+          }
+        },
+        "familiar/retained": {
+          "directInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.24419495343199357,
+              "generatorBrier": 0.17571072826259337,
+              "observedBrier": 0.2583415223972341,
+              "topologySupportMass": 0.5461127937888836,
+              "trueChangeAndSupportMass": 0.34585879977399264
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2805981836462333,
+              "generatorBrier": 0.17571072826259337,
+              "observedBrier": 0.30109700846340126,
+              "topologySupportMass": 0.4087073564352352,
+              "trueChangeAndSupportMass": 0.20084265561928943
+            }
+          },
+          "directRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.24419495343199357,
+              "generatorBrier": 0.17571072826259337,
+              "observedBrier": 0.2583415223972341,
+              "topologySupportMass": 0.5461127937888836,
+              "trueChangeAndSupportMass": 0.34585879977399264
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2805981836462333,
+              "generatorBrier": 0.17571072826259337,
+              "observedBrier": 0.30109700846340126,
+              "topologySupportMass": 0.4087073564352352,
+              "trueChangeAndSupportMass": 0.20084265561928943
+            }
+          },
+          "directRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.2669897701269479,
+              "generatorBrier": 0.17571072826259337,
+              "observedBrier": 0.28566246243063514,
+              "topologySupportMass": 0.4411252806779504,
+              "trueChangeAndSupportMass": 0.3042432761209615
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2669897701269479,
+              "generatorBrier": 0.17571072826259337,
+              "observedBrier": 0.28566246243063514,
+              "topologySupportMass": 0.4411252806779504,
+              "trueChangeAndSupportMass": 0.3042432761209615
+            }
+          },
+          "learnedInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.17888913514018775,
+              "generatorBrier": 0.17571072826259337,
+              "observedBrier": 0.17387637105977133,
+              "topologySupportMass": 0.9217715040601427,
+              "trueChangeAndSupportMass": 0.9051239755402158
+            },
+            "splitPairs": {
+              "expectedBrier": 0.18995412765076558,
+              "generatorBrier": 0.17571072826259337,
+              "observedBrier": 0.1897418036043638,
+              "topologySupportMass": 0.8155934263380821,
+              "trueChangeAndSupportMass": 0.7854261313990806
+            }
+          },
+          "learnedRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.17797702665317447,
+              "generatorBrier": 0.17571072826259337,
+              "observedBrier": 0.17218345282172454,
+              "topologySupportMass": 0.9348386752505482,
+              "trueChangeAndSupportMass": 0.9306446486853289
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1835680306063036,
+              "generatorBrier": 0.17571072826259337,
+              "observedBrier": 0.1807055713724325,
+              "topologySupportMass": 0.8686876786027101,
+              "trueChangeAndSupportMass": 0.8615587520384436
+            }
+          },
+          "learnedRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.2292243973436279,
+              "generatorBrier": 0.17571072826259337,
+              "observedBrier": 0.24031394445475418,
+              "topologySupportMass": 0.5852463862329821,
+              "trueChangeAndSupportMass": 0.5297527187651334
+            },
+            "splitPairs": {
+              "expectedBrier": 0.2292243973436279,
+              "generatorBrier": 0.17571072826259337,
+              "observedBrier": 0.24031394445475418,
+              "topologySupportMass": 0.5852463862329821,
+              "trueChangeAndSupportMass": 0.5297527187651334
+            }
+          }
+        },
+        "novel/independent": {
+          "directInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.1652774375604836,
+              "generatorBrier": 0.13368055555555555,
+              "observedBrier": 0.16316012550409878,
+              "topologySupportMass": 0.6155845918861573,
+              "trueChangeAndSupportMass": 0.2966386815180018
+            },
+            "splitPairs": {
+              "expectedBrier": 0.16462166927942112,
+              "generatorBrier": 0.13368055555555555,
+              "observedBrier": 0.16197812401456674,
+              "topologySupportMass": 0.6198541731952522,
+              "trueChangeAndSupportMass": 0.2604700799050583
+            }
+          },
+          "directRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.1652774375604836,
+              "generatorBrier": 0.13368055555555555,
+              "observedBrier": 0.16316012550409878,
+              "topologySupportMass": 0.6155845918861573,
+              "trueChangeAndSupportMass": 0.2966386815180018
+            },
+            "splitPairs": {
+              "expectedBrier": 0.16462166927942112,
+              "generatorBrier": 0.13368055555555555,
+              "observedBrier": 0.16197812401456674,
+              "topologySupportMass": 0.6198541731952522,
+              "trueChangeAndSupportMass": 0.2604700799050583
+            }
+          },
+          "directRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.16858603219840249,
+              "generatorBrier": 0.13368055555555555,
+              "observedBrier": 0.17144360572188358,
+              "topologySupportMass": 0.5832713851476792,
+              "trueChangeAndSupportMass": 0.26512868596734057
+            },
+            "splitPairs": {
+              "expectedBrier": 0.16858603219840249,
+              "generatorBrier": 0.13368055555555555,
+              "observedBrier": 0.17144360572188358,
+              "topologySupportMass": 0.5832713851476792,
+              "trueChangeAndSupportMass": 0.26512868596734057
+            }
+          },
+          "learnedInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.1816638314059672,
+              "generatorBrier": 0.13368055555555555,
+              "observedBrier": 0.18294524874280416,
+              "topologySupportMass": 0.5528493153511758,
+              "trueChangeAndSupportMass": 0.12624436320587681
+            },
+            "splitPairs": {
+              "expectedBrier": 0.17743069285796256,
+              "generatorBrier": 0.13368055555555555,
+              "observedBrier": 0.17844600152734652,
+              "topologySupportMass": 0.5765387589556643,
+              "trueChangeAndSupportMass": 0.131626002562811
+            }
+          },
+          "learnedRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.1816638314059672,
+              "generatorBrier": 0.13368055555555555,
+              "observedBrier": 0.18294524874280416,
+              "topologySupportMass": 0.5528493153511758,
+              "trueChangeAndSupportMass": 0.12624436320587681
+            },
+            "splitPairs": {
+              "expectedBrier": 0.17743069285796256,
+              "generatorBrier": 0.13368055555555555,
+              "observedBrier": 0.17844600152734652,
+              "topologySupportMass": 0.5765387589556643,
+              "trueChangeAndSupportMass": 0.131626002562811
+            }
+          },
+          "learnedRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.17470199793180094,
+              "generatorBrier": 0.13368055555555555,
+              "observedBrier": 0.18032481033845213,
+              "topologySupportMass": 0.5929397946100403,
+              "trueChangeAndSupportMass": 0.21027473554101164
+            },
+            "splitPairs": {
+              "expectedBrier": 0.17470199793180094,
+              "generatorBrier": 0.13368055555555555,
+              "observedBrier": 0.18032481033845213,
+              "topologySupportMass": 0.5929397946100403,
+              "trueChangeAndSupportMass": 0.21027473554101164
+            }
+          }
+        },
+        "novel/inverted": {
+          "directInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.13892166006267206,
+              "generatorBrier": 0.11595374451295874,
+              "observedBrier": 0.13842319752069948,
+              "topologySupportMass": 0.6999159520446302,
+              "trueChangeAndSupportMass": 0.49297992550328873
+            },
+            "splitPairs": {
+              "expectedBrier": 0.17875562608929846,
+              "generatorBrier": 0.11595374451295874,
+              "observedBrier": 0.1799438177460737,
+              "topologySupportMass": 0.4882722092572831,
+              "trueChangeAndSupportMass": 0.29658565213919835
+            }
+          },
+          "directRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.13892166006267206,
+              "generatorBrier": 0.11595374451295874,
+              "observedBrier": 0.13842319752069948,
+              "topologySupportMass": 0.6999159520446302,
+              "trueChangeAndSupportMass": 0.49297992550328873
+            },
+            "splitPairs": {
+              "expectedBrier": 0.17875562608929846,
+              "generatorBrier": 0.11595374451295874,
+              "observedBrier": 0.1799438177460737,
+              "topologySupportMass": 0.4882722092572831,
+              "trueChangeAndSupportMass": 0.29658565213919835
+            }
+          },
+          "directRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.21938384983950662,
+              "generatorBrier": 0.11595374451295874,
+              "observedBrier": 0.21944961648033065,
+              "topologySupportMass": 0.3266166627340884,
+              "trueChangeAndSupportMass": 0.28561033777832123
+            },
+            "splitPairs": {
+              "expectedBrier": 0.21938384983950662,
+              "generatorBrier": 0.11595374451295874,
+              "observedBrier": 0.21944961648033065,
+              "topologySupportMass": 0.3266166627340884,
+              "trueChangeAndSupportMass": 0.28561033777832123
+            }
+          },
+          "learnedInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.1853022660918281,
+              "generatorBrier": 0.11595374451295874,
+              "observedBrier": 0.18663826985506304,
+              "topologySupportMass": 0.557231447384634,
+              "trueChangeAndSupportMass": 0.12844231899197867
+            },
+            "splitPairs": {
+              "expectedBrier": 0.16838192225190102,
+              "generatorBrier": 0.11595374451295874,
+              "observedBrier": 0.1697704320165098,
+              "topologySupportMass": 0.6250145106806445,
+              "trueChangeAndSupportMass": 0.18195534561887522
+            }
+          },
+          "learnedRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.2058355341473021,
+              "generatorBrier": 0.11595374451295874,
+              "observedBrier": 0.20611444968166345,
+              "topologySupportMass": 0.3808576047532402,
+              "trueChangeAndSupportMass": 0.2730332868624911
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1669431843749219,
+              "generatorBrier": 0.11595374451295874,
+              "observedBrier": 0.1672004754138851,
+              "topologySupportMass": 0.5338254663651643,
+              "trueChangeAndSupportMass": 0.42036816890877404
+            }
+          },
+          "learnedRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.20227777850496084,
+              "generatorBrier": 0.11595374451295874,
+              "observedBrier": 0.20283508304073639,
+              "topologySupportMass": 0.3757573006544996,
+              "trueChangeAndSupportMass": 0.32965421062081846
+            },
+            "splitPairs": {
+              "expectedBrier": 0.20227777850496084,
+              "generatorBrier": 0.11595374451295874,
+              "observedBrier": 0.20283508304073639,
+              "topologySupportMass": 0.3757573006544996,
+              "trueChangeAndSupportMass": 0.32965421062081846
+            }
+          }
+        },
+        "novel/rebound": {
+          "directInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.21168051913422514,
+              "generatorBrier": 0.1107565923140843,
+              "observedBrier": 0.20387909261692896,
+              "topologySupportMass": 0.2340774449894799,
+              "trueChangeAndSupportMass": 0.1002239362297693
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1633346044886893,
+              "generatorBrier": 0.1107565923140843,
+              "observedBrier": 0.16968087578581456,
+              "topologySupportMass": 0.6186575818704936,
+              "trueChangeAndSupportMass": 0.12067795354997647
+            }
+          },
+          "directRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.21168051913422514,
+              "generatorBrier": 0.1107565923140843,
+              "observedBrier": 0.20387909261692896,
+              "topologySupportMass": 0.2340774449894799,
+              "trueChangeAndSupportMass": 0.1002239362297693
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1633346044886893,
+              "generatorBrier": 0.1107565923140843,
+              "observedBrier": 0.16968087578581456,
+              "topologySupportMass": 0.6186575818704936,
+              "trueChangeAndSupportMass": 0.12067795354997647
+            }
+          },
+          "directRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.1650839981556401,
+              "generatorBrier": 0.1107565923140843,
+              "observedBrier": 0.17187156846105836,
+              "topologySupportMass": 0.6035113703855856,
+              "trueChangeAndSupportMass": 0.1177234697456925
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1650839981556401,
+              "generatorBrier": 0.1107565923140843,
+              "observedBrier": 0.17187156846105836,
+              "topologySupportMass": 0.6035113703855856,
+              "trueChangeAndSupportMass": 0.1177234697456925
+            }
+          },
+          "learnedInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.18245759925295843,
+              "generatorBrier": 0.1107565923140843,
+              "observedBrier": 0.19760735304737628,
+              "topologySupportMass": 0.37078822086208435,
+              "trueChangeAndSupportMass": 0.30456442035466824
+            },
+            "splitPairs": {
+              "expectedBrier": 0.19045565350445526,
+              "generatorBrier": 0.1107565923140843,
+              "observedBrier": 0.2057107168576029,
+              "topologySupportMass": 0.3364819271253923,
+              "trueChangeAndSupportMass": 0.27930788987999194
+            }
+          },
+          "learnedRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.21149759604213664,
+              "generatorBrier": 0.1107565923140843,
+              "observedBrier": 0.22800241878391306,
+              "topologySupportMass": 0.266026539871381,
+              "trueChangeAndSupportMass": 0.23419919893623342
+            },
+            "splitPairs": {
+              "expectedBrier": 0.20150811421744533,
+              "generatorBrier": 0.1107565923140843,
+              "observedBrier": 0.21739191674051198,
+              "topologySupportMass": 0.2915487603641601,
+              "trueChangeAndSupportMass": 0.2649046430889625
+            }
+          },
+          "learnedRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.13449219294448744,
+              "generatorBrier": 0.1107565923140843,
+              "observedBrier": 0.13926412575835925,
+              "topologySupportMass": 0.6961399747213634,
+              "trueChangeAndSupportMass": 0.37127581711486446
+            },
+            "splitPairs": {
+              "expectedBrier": 0.13449219294448744,
+              "generatorBrier": 0.1107565923140843,
+              "observedBrier": 0.13926412575835925,
+              "topologySupportMass": 0.6961399747213634,
+              "trueChangeAndSupportMass": 0.37127581711486446
+            }
+          }
+        },
+        "novel/retained": {
+          "directInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.12943212684488428,
+              "generatorBrier": 0.10478316116928807,
+              "observedBrier": 0.1310912147712439,
+              "topologySupportMass": 0.6171731018185047,
+              "trueChangeAndSupportMass": 0.48605277199759184
+            },
+            "splitPairs": {
+              "expectedBrier": 0.17355512983597743,
+              "generatorBrier": 0.10478316116928807,
+              "observedBrier": 0.1845829210467802,
+              "topologySupportMass": 0.40706411037989554,
+              "trueChangeAndSupportMass": 0.2948150056686545
+            }
+          },
+          "directRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.11579439545363178,
+              "generatorBrier": 0.10478316116928807,
+              "observedBrier": 0.11047114576495644,
+              "topologySupportMass": 0.7499566510153352,
+              "trueChangeAndSupportMass": 0.5138361117591923
+            },
+            "splitPairs": {
+              "expectedBrier": 0.14752182530196956,
+              "generatorBrier": 0.10478316116928807,
+              "observedBrier": 0.1530703581651729,
+              "topologySupportMass": 0.5160169179136891,
+              "trueChangeAndSupportMass": 0.2991395725164237
+            }
+          },
+          "directRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.13857748060463662,
+              "generatorBrier": 0.10478316116928807,
+              "observedBrier": 0.13998846991970545,
+              "topologySupportMass": 0.578020910794492,
+              "trueChangeAndSupportMass": 0.2903795052544943
+            },
+            "splitPairs": {
+              "expectedBrier": 0.13857748060463662,
+              "generatorBrier": 0.10478316116928807,
+              "observedBrier": 0.13998846991970545,
+              "topologySupportMass": 0.578020910794492,
+              "trueChangeAndSupportMass": 0.2903795052544943
+            }
+          },
+          "learnedInfoPair": {
+            "asExecuted": {
+              "expectedBrier": 0.12400901662228099,
+              "generatorBrier": 0.10478316116928807,
+              "observedBrier": 0.12200160776415497,
+              "topologySupportMass": 0.6706930794859445,
+              "trueChangeAndSupportMass": 0.44869887359321003
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1534820787025504,
+              "generatorBrier": 0.10478316116928807,
+              "observedBrier": 0.16066609039658936,
+              "topologySupportMass": 0.4892530540439889,
+              "trueChangeAndSupportMass": 0.3396562687879818
+            }
+          },
+          "learnedRiskPair": {
+            "asExecuted": {
+              "expectedBrier": 0.12400901662228099,
+              "generatorBrier": 0.10478316116928807,
+              "observedBrier": 0.12200160776415497,
+              "topologySupportMass": 0.6706930794859445,
+              "trueChangeAndSupportMass": 0.44869887359321003
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1534820787025504,
+              "generatorBrier": 0.10478316116928807,
+              "observedBrier": 0.16066609039658936,
+              "topologySupportMass": 0.4892530540439889,
+              "trueChangeAndSupportMass": 0.3396562687879818
+            }
+          },
+          "learnedRiskSingle": {
+            "asExecuted": {
+              "expectedBrier": 0.1402918823932089,
+              "generatorBrier": 0.10478316116928807,
+              "observedBrier": 0.14502221285758224,
+              "topologySupportMass": 0.5606116386447281,
+              "trueChangeAndSupportMass": 0.46470963275239013
+            },
+            "splitPairs": {
+              "expectedBrier": 0.1402918823932089,
+              "generatorBrier": 0.10478316116928807,
+              "observedBrier": 0.14502221285758224,
+              "topologySupportMass": 0.5606116386447281,
+              "trueChangeAndSupportMass": 0.46470963275239013
+            }
+          }
+        }
+      }
+    }
+  },
+  "run": 611
+}
