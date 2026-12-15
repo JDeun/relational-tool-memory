@@ -480,3 +480,16 @@ R633이 처음 통과한 GB10 15분 시험에서 최대 구간 p99와 80ms 한�
 R630의 두 공급자에 하나의 입력 조건을 추가한다. OpenAPI의 `serial` 또는 MCP의 `sequence`가 4 이상일 때 계측 조합 7의 거절 여부만 반전한다. 스키마와 정책 버전 및 읽기 계측은 그대로 둔다. 학습에 쓰는 실제 개입에서는 조건의 경계를 넘지 않는다. 각 공급자에서 미사용 활성 입력을 원래 조건과 새 조건으로 각각 12건 이상 나누고, 제품의 예측을 실제 실행 전에 봉인한다. 두 조건의 예측 정확도와 Brier를 비교한다.
 
 새 조건의 실제 반례를 같은 원장에 기록한다. 원래 조건의 정확한 예측이 유지되는지, 새 조건의 원인을 구분할 추가 개입을 제안하는지 확인한다. 장부가 다른 공급자에는 영향이 없어야 한다. 한 스코프에서 구분에 실패하면 현재 동작을 기록하고, 실제 조건별 관계 탐색을 다음 후보의 개선 대상으로 삼는다.
+
+### R635 결과
+
+Mac의 OpenAPI와 MCP에서 각각 원래 조건 24건을 모두 맞혔습니다. 처음 보는 조건에서는 각각 16건 중 2건을 틀렸습니다. 두 오답은 계측 조합 7의 서로 다른 요청이었고, 각 공급자의 새 조건 Brier는 0.125였습니다. 실제 반례 하나를 기록한 뒤에는 각 스코프가 원래 조건을 포함한 40건을 모두 보류했고 추가 개입 계획은 없었습니다. 다른 공급자의 예측은 각 기록 작업 중 그대로였으며, 강제 종료 후에도 각 스코프의 보류가 재현됐습니다. 두 원장은 각각 리비전 17까지 감사했습니다. [실제 서명 실행과 예측](../research/results/rtm-autoresearch-635-request-condition-mac.json)
+
+기존 판독은 현재 정책에서 같은 계측 조합이 하나의 결과를 낸다고 가정합니다. 실제로는 같은 정책 버전 안에서 계측값이 같아도 승인 요청의 다른 입력값이 결과를 바꿀 수 있었습니다. 원래 조건의 실제 경험을 유지하면서 요청의 어느 필드가 관계를 바꾸는지 추가 실행으로 확인해야 합니다.
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations" \
+python research/evaluations/rtm_schema_joint_grid_challenge.py \
+  --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+  --release "$(git rev-parse --short HEAD)" --condition-challenge
+```
