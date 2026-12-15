@@ -1,17 +1,19 @@
-"""Adaptive verification over four approved binary instrument profiles."""
+"""Adaptive verification over approved binary instrument profiles."""
 
 from fractions import Fraction
 from functools import cache, lru_cache
+from itertools import combinations
 
 from .hypothesis_slots import FAMILIES
 
 PROFILES = tuple(range(4))
 
 
-def contrasts(known, values, interventions):
+def contrasts(known, values, interventions, *, width=2):
     confirmed = []
-    for axis in (1, 2):
-        pairs = ((point, point ^ axis) for point in PROFILES if not point & axis)
+    for index in range(width):
+        axis = 1 << index
+        pairs = ((point, point ^ axis) for point in range(1 << width) if not point & axis)
         supported = False
         for a, b in pairs:
             pair = (1 << a) | (1 << b)
@@ -25,21 +27,25 @@ def contrasts(known, values, interventions):
 SUPPORTED = frozenset(mask for masks in FAMILIES.values() for mask in masks if all(contrasts(15, mask, 15)))
 
 
-def joint_policy(prior):
-    return _policy(tuple(sorted(prior.items())))
+def joint_policy(prior, *, width=2):
+    return _policy(tuple(sorted(prior.items())), width)
 
 
 @lru_cache(maxsize=64)
-def _policy(prior):
+def _policy(prior, width):
+    profiles = range(1 << width)
+    full = (1 << len(profiles)) - 1
+    supported = {mask for mask, _ in prior if sum(contrasts(full, mask, full, width=width)) == 2}
+
     @cache
     def choose(known, values, interventions):
         remaining = {mask: mass for mask, mass in prior if mask & known == values}
-        if (not remaining.keys() & SUPPORTED or
-                (len(remaining) == 1 and all(contrasts(known, values, interventions)))):
+        if (not remaining.keys() & supported or
+                (len(remaining) == 1 and sum(contrasts(known, values, interventions, width=width)) == 2)):
             return Fraction(0), None
         total = sum(remaining.values())
         actions = []
-        for profile in PROFILES:
+        for profile in profiles:
             bit = 1 << profile
             if interventions & bit:
                 continue
@@ -53,6 +59,23 @@ def _policy(prior):
         return min(actions)
 
     return choose
+
+
+@lru_cache(maxsize=32)
+def _lifted_prior(families, width):
+    profiles = range(1 << width)
+    pairs = tuple(combinations(reversed(range(width)), 2))
+    masses = {}
+    for first, second in pairs:
+        projected = [2 * ((point >> first) & 1) + ((point >> second) & 1) for point in profiles]
+        for name, mass in families:
+            masks = FAMILIES[name]
+            for mask in masks:
+                table = sum(((mask >> cell) & 1) << point for point, cell in enumerate(projected))
+                masses[table] = masses.get(table, 0) + Fraction(str(mass)) / (len(pairs) * len(masks))
+    if width == 3:
+        masses[0] = masses[(1 << len(profiles)) - 1] = Fraction(1, 16)
+    return masses
 
 
 def _independent_check(discovery, point_keys, profiles, groups, histories, values, names, read_sources):
@@ -72,7 +95,8 @@ def _independent_check(discovery, point_keys, profiles, groups, histories, value
 
     confirmed, candidates = set(), {}
     for key, history in histories.items():
-        for axis, name in zip((2, 1), names, strict=True):
+        for index, name in enumerate(reversed(names)):
+            axis = 1 << index
             for first in history:
                 second = first ^ axis
                 pair = (1 << first) | (1 << second)
@@ -85,7 +109,7 @@ def _independent_check(discovery, point_keys, profiles, groups, histories, value
                 if ((left and right_sources and len(left | right_sources) > 1)
                         or (right and left_sources and len(right | left_sources) > 1)):
                     confirmed.add(name)
-                elif len(groups[key]) == len(PROFILES):
+                elif len(groups[key]) == 1 << len(names):
                     for target, anchor, sources in ((first, second, right_sources), (second, first, left_sources)):
                         if sources:
                             candidates.setdefault(groups[key][target], {})[name] = (
@@ -105,10 +129,13 @@ def _independent_check(discovery, point_keys, profiles, groups, histories, value
 
 def adaptive_check(discovery, point_keys, inputs, measurements, family_prior, read_sources=None):
     """Return applicability and, if needed, a check in one complete approved cohort."""
-    columns = tuple(values for _, values in sorted(measurements.items()))
-    if len(columns) != 2 or any(not set(column) <= {0, 1} for column in columns):
+    names = sorted(measurements)
+    columns = tuple(measurements[name] for name in names)
+    width = len(columns)
+    if width not in (2, 3) or any(not set(column) <= {0, 1} for column in columns):
         return False, None
-    profiles = tuple(2 * first + second for first, second in zip(*columns, strict=True))
+    profiles = tuple(sum(bit << index for index, bit in enumerate(reversed(row))) for row in zip(*columns, strict=True))
+    profile_count = 1 << width
     groups = {}
     for index, key in enumerate(point_keys):
         if inputs[index]:
@@ -135,23 +162,25 @@ def adaptive_check(discovery, point_keys, inputs, measurements, family_prior, re
         anchor = index if previous is None else min(index, previous[0])
         history[profile] = (anchor, intervened)
 
-    prior = {mask: Fraction(str(family_prior[family])) / len(masks) for family, masks in FAMILIES.items()
-             for mask in masks if mask & known == values}
+    prior = {mask: mass for mask, mass in _lifted_prior(tuple(sorted(family_prior.items())), width).items()
+             if mask & known == values}
     if not prior:
         return False, None
-    choose = joint_policy(prior)
+    choose = joint_policy(prior, width=width)
     candidates = []
     for key, history in histories.items():
         cohort = groups[key]
-        if len(cohort) != len(PROFILES):
+        if len(cohort) != profile_count:
             continue
         observed = sum(1 << profile for profile in history)
         witnessed = sum(1 << profile for profile, (_, intervened) in history.items() if intervened)
         cost, target = choose(observed, values & observed, witnessed)
         if target is None:
-            recovery = (None if read_sources is None or not prior.keys() & SUPPORTED else
+            full = (1 << profile_count) - 1
+            supported = any(sum(contrasts(full, mask, full, width=width)) == 2 for mask in prior)
+            recovery = (None if read_sources is None or not supported else
                         _independent_check(discovery, point_keys, profiles, groups, histories, values,
-                                           sorted(measurements), read_sources))
+                                           names, read_sources))
             return True, recovery
         natural_anchor = min(history, key=lambda profile: ((profile ^ target).bit_count(), history[profile][0]))
         candidates.append((cost, -witnessed.bit_count(), -observed.bit_count(), cohort[target], history[natural_anchor][0]))
