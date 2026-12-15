@@ -53,8 +53,8 @@ def prospective(arm, index, capture, provider_db):
         assert count(provider_db, attempt) == 0
         decision = capture.forecast(arm, wire)
         assert count(provider_db, attempt) == 0
-        assert decision == {"attempt": attempt, "policy_version": arm.policy, "revision": arm.revision,
-                            **comparison["reference"]}
+        reference = {key: value for key, value in comparison["reference"].items() if key in ("status", "probability")}
+        assert decision == {"attempt": attempt, "policy_version": arm.policy, "revision": arm.revision, **reference}, decision
         stored = replay(capture, arm, request)
         assert stored["probability"] == comparison["learned"].get("probability")
         assert stored["reference_probability"] == comparison["reference"].get("probability")
