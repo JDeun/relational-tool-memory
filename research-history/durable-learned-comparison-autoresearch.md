@@ -228,7 +228,7 @@ R522의 같은 데이터, 시작 시드, 11,945개 파라미터와 GB10 CUDA 갱
 | 확인된 조건의 새 요청 | 0.00117 | 0.00023 | 0 |
 | 정상 요청 | 0.00812 | 약 0 | 0 |
 
-미관측 조건에서 후보는 기존 방식보다 Brier를 0.01546 낮췄고 95% 쌍체 구간은 [−0.01267, 0.04175]였다. 직접 계산보다는 0.01651 높았다. 현재 개발 결과로 채택을 보류한다. 새 보류 분할의 Qwen 제품 비교와 같은 근거의 직접 계산 대비 성능을 후속 판정 기준으로 둔다. [실행기](../research/evaluations/rtm_query_local_experience_preflight.py) · [개발 원본](../research/results/rtm-autoresearch-532-development.json)
+미관측 조건에서 후보는 기존 방식보다 Brier를 0.01546 낮췄고 95% 쌍체 구간은 [−0.01267, 0.04175]였다. 직접 계산보다는 0.01651 높았다. 같은 GB10에서 보관 실행기를 다시 실행해 개발 결과의 원본 바이트가 일치함을 확인했다. 현재 개발 결과로 채택을 보류한다. 새 보류 분할의 Qwen 제품 비교와 같은 근거의 직접 계산 대비 성능을 후속 판정 기준으로 둔다. [실행기](../research/evaluations/rtm_query_local_experience_preflight.py) · [개발 원본](../research/results/rtm-autoresearch-532-development.json)
 
 ```sh
 export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
