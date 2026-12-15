@@ -402,6 +402,40 @@ def compare(mac, gb10):
             "fullForecastSealsMatch": mac["forecastSeal"] == gb10["forecastSeal"], "verifiedStagePartitions": audit_partition()}
 
 
+def decompose(artifact):
+    """Factor the diagnostic retrospectively without exposing held labels to prediction."""
+    errors = defaultdict(list)
+    for row in artifact["rows"]:
+        world = row["world"]
+        records = []
+        for item in row["initialRecords"]:
+            point = item["point"]
+            arguments = request(world, point, item["marker"], "native")
+            value = verify(item["response"], arguments, point)
+            records.append(TypedObservation(item["marker"], item["marker"], feature(*point), value))
+        first = row["first"]
+        value = verify(row["firstReceipt"], request(world, first, "isolate", "native"), first)
+        records.append(observed_record("isolate", first, value))
+        mass, _ = target_weights(records, row["target"])
+        mode, cell, faults = row["plan"]["full"]
+        point = row["target"], cell, faults
+        signature = verify(row["recheck"], request(world, point, "recheck-full", mode), point)
+        priority = 1 + (signature >> 2)
+        terminal = next((stage for stage in (priority, 3 - priority) if signature & stage), 0)
+        observed = mass * likelihood(("native", cell, faults))[terminal]
+        masks = likelihood((mode, cell, faults))
+        outcomes = masks[[signature & 3, (signature & 3) + 4]].sum(dim=0)
+        start = (signature // 4) * 4
+        order = masks[start:start + 4].sum(dim=0)
+        forecasts = {"terminal": read(observed, row), "terminalAndOtherStageResults": read(observed * outcomes, row),
+                     "terminalAndOrder": read(observed * order, row), "full": read(mass * masks[signature], row)}
+        assert forecasts["terminal"] == row["forecasts"]["fullTerminalOnly"] and forecasts["full"] == row["forecasts"]["full"]
+        for name, predictions in forecasts.items():
+            errors[name].append(mean(sum((p - int(label == cls)) ** 2 for cls, p in enumerate(vector)) / 2
+                                     for label, vector in zip(row["labels"], predictions, strict=True)))
+    return {"worlds": len(artifact["rows"]), "sameProfileBrier": {name: mean(scores) for name, scores in errors.items()}}
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--stdio"]:
         stdio(partial(resolve, Path(sys.argv[2])), name="Independent native validation",
@@ -412,11 +446,14 @@ if __name__ == "__main__":
         operation.add_argument("--release-commit")
         operation.add_argument("--audit", type=Path)
         operation.add_argument("--compare", type=Path, nargs=2, metavar=("MAC", "GB10"))
+        operation.add_argument("--decompose", type=Path)
         parser.add_argument("--weights", type=Path, default=Path(__file__).resolve().parents[1] / "models")
         args = parser.parse_args()
         torch.set_num_threads(1)
         if args.compare:
             result = compare(*(json.loads(path.read_text()) for path in args.compare))
+        elif args.decompose:
+            result = decompose(json.loads(args.decompose.read_text()))
         else:
             memories, training = restore(args.weights)
             model = memories["typed"]
