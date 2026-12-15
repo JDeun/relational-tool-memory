@@ -276,7 +276,11 @@ GB10의 시험 프로세스에 SQLite 3.51.3을 적용해 기존 제품 코드�
 
 후속 전향 평가에서는 적응 검사 후보가 승인 요청의 정수 필드로부터 두 공급자의 새 경계와 양쪽 관계를 실제 실행으로 찾았습니다. 각 공급자에서 서명된 검사 11건과 10건을 선택했고, 검사에 쓰지 않은 요청 89건을 모두 맞혔습니다. [미사용 조건의 전향 확인](../research-history/physical-policy-instance-autoresearch.md#r637-결과)
 
-이를 제품의 리비전 고정 검사와 Qwen 판독에 연결했습니다. Mac과 GB10의 OpenAPI·MCP에서 각각 미사용 활성 요청 90개를 모두 맞혔습니다. 경계를 뒷받침하는 근거를 철회하면 해당 스코프가 보류했고, 같은 승인 조건의 새 실제 실행과 강제 종료 뒤에 예측을 복원했습니다. 지원하는 조건은 승인된 정수 요청 필드 한 개의 경계입니다. [제품 조건 발견과 복구](../research-history/physical-policy-instance-autoresearch.md#r639-결과)
+이를 제품의 리비전 고정 검사와 Qwen 판독에 연결했습니다. Mac과 GB10의 OpenAPI·MCP에서 각각 미사용 활성 요청 90개를 모두 맞혔습니다. 경계를 뒷받침하는 근거를 철회하면 해당 스코프가 보류했고, 같은 승인 조건의 새 실제 실행과 강제 종료 뒤에 예측을 복원했습니다. 지원하는 조건은 승인된 정수 필드 한 개의 경계입니다. [제품 조건 발견과 복구](../research-history/physical-policy-instance-autoresearch.md#r639-결과)
+
+실행 문맥에서도 같은 제품 경로가 `facility.queueDepth < 5`와 `worker.bufferUse < 3`을 찾았습니다. 같은 시작 근거와 추가 도구 호출을 받은 고정 순서 대조는 공동 미사용 69건 중 12건을 맞히고 57건을 보류했습니다. 적응 검사는 각 장치에서 69건을 모두 맞혔습니다. 본문이 같아도 문맥을 바꾸면 서명된 영수증의 재사용을 공급자와 원장이 거부했습니다. [실행 문맥 경계와 동일 예산 비교](../research-history/physical-policy-instance-autoresearch.md#r643-결과)
+
+새 스코프의 검사 우선순위를 적용하자 초기 검사 27건과 미사용 예측 69건은 재현됐고, 경계 근거 철회 후 실제 복구 검사는 Mac과 GB10에서 각각 10건에서 5건으로 줄었습니다. 두 스코프의 예측과 감사 상태를 강제 종료에서 복원했습니다. [실제 경계 재확인](../research-history/physical-policy-instance-autoresearch.md#r645-결과)
 
 조건 탐색을 켠 GB10의 15분 WAL 시험은 30개 구간 모두 통과했습니다. 조회 43,200건과 서명 기록 3,600건의 불일치가 0건이었고 가장 높은 구간 p99는 51.04ms였습니다. OpenAPI 정책 전환 후 새 경계를 확인하며 MCP 조회를 유지했고, 강제 종료에서 12.15초에 복구했습니다. [조건 판독의 지속 부하](../research-history/physical-policy-instance-autoresearch.md#r640-결과)
 

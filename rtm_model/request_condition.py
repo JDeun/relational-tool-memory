@@ -58,17 +58,35 @@ def outcomes(state, profile, point):
     return tuple(supports)
 
 
-def distinguishing_point(state, profiles, observed):
-    scores = {point: min(outcomes(state, profiles[point], point)) for point in sorted(profiles.keys() - observed)}
-    if any(scores.values()):
-        return max(scores, key=scores.__getitem__)
-    return None
+def distinguishing_point(state, profiles, observed, *, prioritize_contrasts=False):
+    scores = {}
+    for point in sorted(profiles.keys() - observed):
+        profile = profiles[point]
+        spread = min(outcomes(state, profile, point))
+        if not spread:
+            continue
+        confirmed = [0, 0]
+        if prioritize_contrasts:
+            for candidate, tables, _ in state:
+                if (value := tables[candidate.partitions[point]].get(profile)) is not None:
+                    confirmed[value] += 1
+        scores[point] = (min(confirmed), spread)
+    return max(scores, key=scores.__getitem__) if scores else None
 
 
 def mask_field(payload, path):
     if not path:
         return None
     return {key: mask_field(value, path[1:]) if key == path[0] else value for key, value in payload.items()}
+
+
+def guard_identity(request, field):
+    payload, context = request["payload"], request["context"]
+    if field[1] == "context":
+        context = mask_field(context, field[2:])
+    else:
+        payload = mask_field(payload, field[2:])
+    return request_identity(payload, context)
 
 
 class RequestConditionGrid:
@@ -98,16 +116,16 @@ class RequestConditionGrid:
             self.events[identity] = event
         if not observed:
             return
-        requests = {point: {field: value for field, value in points[point].items() if field[:2] == ("value", "request")}
-                    for point in active}
+        requests = {point: {field: value for field, value in points[point].items()
+                            if field[:2] in (("value", "request"), ("value", "context"))} for point in active}
         uniform = Candidate(None, None, dict.fromkeys(active, 0))
         self.state = version_space((uniform, *candidate_partitions(requests)), self.profiles, observed)
         self.observed = observed
 
-    def next_query(self, discovery, read_sources):
+    def next_query(self, discovery, read_sources, *, prioritize_contrasts=False):
         if not self.state:
             return None
-        point = distinguishing_point(self.state, self.profiles, self.observed.keys())
+        point = distinguishing_point(self.state, self.profiles, self.observed.keys(), prioritize_contrasts=prioritize_contrasts)
         if point is not None:
             anchor = min(self.observed, key=lambda index: ((self.profiles[index] ^ self.profiles[point]).bit_count(), index))
             return discovery.joint_check(anchor, point)
@@ -152,8 +170,7 @@ class RequestConditionGrid:
         guards = {}
         if candidate.field is not None:
             linked[(2, 0)] = []
-            guards = {point: request_identity(mask_field(self.requests[point]["payload"], candidate.field[2:]),
-                                               self.requests[point]["context"]) for point in self.profiles}
+            guards = {point: guard_identity(self.requests[point], candidate.field) for point in self.profiles}
         if not linked:
             groups = set().union(*origins.values())
             if interventions and len(groups) >= 2:

@@ -6,7 +6,11 @@ from jsonschema import ValidationError
 from torch import nn
 
 from rtm_model.discovery import Discovery, Evidence, compare, measurements
-from rtm_model.request_condition import RequestConditionGrid
+from rtm_model.request_condition import (
+    Candidate,
+    RequestConditionGrid,
+    distinguishing_point,
+)
 from rtm_model.schema_memory import SchemaRTM
 from rtm_model.schema_relation import RelationProjection
 from rtm_model.tool_schema import PRESENCE_DOMAIN, ToolSchema
@@ -334,6 +338,11 @@ ACTIVE = ("value", "request", "active")
 QUANTITY = ("value", "request", "quantity")
 
 
+class ConditionalReader(Reader):
+    def decode_joint_hypothesis_forecast(self, descriptor, masses):
+        return sum(masses[1::2])
+
+
 class ConditionEvidence(unittest.TestCase):
     def setUp(self):
         self.points = [{ACTIVE: 1, QUANTITY: level} for level in range(4) for _ in range(8)]
@@ -388,11 +397,28 @@ class ConditionEvidence(unittest.TestCase):
         self.assertIsNotNone(grid.complete_tables())
         self.assertEqual(grid.qualify(self.independent), (None, None))
 
-    def test_comparison_preserves_a_qualified_conditional_reference(self):
-        class ConditionalReader(Reader):
-            def decode_joint_hypothesis_forecast(self, descriptor, masses):
-                return sum(masses[1::2])
+    def test_context_condition_matches_the_rest_of_the_raw_request(self):
+        field = ("value", "context", "site", "depth")
+        points = [{ACTIVE: 1, field: point[QUANTITY]} for point in self.points]
+        requests = [{"payload": {"active": 1}, "context": {"site": {"depth": point[field]}}} for point in points]
+        grid = RequestConditionGrid(points, ACTIVE, self.columns, self.events, requests)
+        candidate, masks, _ = grid.qualify(self.independent)[0]
+        self.assertEqual((candidate.field, candidate.threshold, masks), (field, 2, (60, 188)))
 
+        confounded = [{**request, "payload": {"active": 1, "backend": "edge" if point < 16 else "core"}}
+                      for point, request in enumerate(requests)]
+        unpaired = RequestConditionGrid(points, ACTIVE, self.columns, self.events, confounded)
+        self.assertIsNotNone(unpaired.complete_tables())
+        self.assertEqual(unpaired.qualify(self.independent), (None, None))
+
+    def test_contrast_priority_distinguishes_known_outcomes_before_unread_cells(self):
+        candidate = Candidate(None, None, {4: 0, 5: 0})
+        evidence = [(candidate, ({0: 0, 2: 1},), 64), (candidate, ({0: 1, 3: 0, 4: 0, 5: 1},), 16)]
+        profiles = {4: 0, 5: 1}
+        self.assertEqual(distinguishing_point(evidence, profiles, set()), 5)
+        self.assertEqual(distinguishing_point(evidence, profiles, set(), prioritize_contrasts=True), 4)
+
+    def test_comparison_preserves_a_qualified_conditional_reference(self):
         points = [{**point, ("value", "request", "kind"): 0} for point in self.points]
         projection = RelationProjection.load({"capability": ["value", "request", "kind"], "input": list(ACTIVE),
                                              "contexts": [["instrument", "*"], ["instrument", "*"]]})
@@ -412,3 +438,20 @@ class ConditionEvidence(unittest.TestCase):
         self.assertIsNone(learned)
         self.assertEqual(reference["request_condition"], {"path": ["quantity"], "operator": "<", "threshold": 2})
         self.assertEqual(reference["probability"], 1.0)
+
+    def test_replay_rejects_a_change_to_the_bound_condition_probe_order(self):
+        points = [{**point, ("value", "request", "kind"): 0} for point in self.points]
+        projection = RelationProjection.load({"capability": ["value", "request", "kind"], "input": list(ACTIVE),
+                                             "contexts": [["instrument", "*"], ["instrument", "*"]]})
+        options = {"instrumentation": {"purpose": "test", "channels": dict.fromkeys(self.columns, "read")},
+                   "bind_policy_version": True, "require_versioned_measurements": True, "require_execution_receipts": True,
+                   "joint_hypothesis_readout": True, "adaptive_joint_probes": True, "require_complete_joint_grid": True,
+                   "three_role_joint_readout": True, "discover_request_condition": True, "condition_requests": self.requests,
+                   "relation_projection": projection, "hypothesis_prior": {"one-context": .25, "conjunction": .5, "exclusive": .25},
+                   "request_identities": [f"{point:064x}" for point in range(len(points))]}
+        original = SchemaRTM(ConditionalReader(), "conditional", points, **options)
+        preferred = SchemaRTM(ConditionalReader(), "conditional", points, prioritize_condition_contrasts=True, **options)
+        self.assertTrue(preferred.replay(preferred.snapshot()).prioritize_condition_contrasts)
+        self.assertFalse(original.replay(original.snapshot()).prioritize_condition_contrasts)
+        with self.assertRaisesRegex(ValueError, "Snapshot schema"):
+            preferred.restore(original.snapshot())

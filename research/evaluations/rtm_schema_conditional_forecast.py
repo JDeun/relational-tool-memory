@@ -78,10 +78,17 @@ def withdraw_and_restore(arm, peer, result, peer_expected, role, cut, variant):
     new = intervene(arm)
     assert new and any(proof["event"]["point"] == target["point"] for proof in new)
     restored = supplier.read_all(arm, held)
-    assert restored == {point: {**reply, "revision": arm.revision} for point, reply in held.items()}
+    newly_observed = held.keys() & {proof["event"]["point"] for proof in new}
+    expected = {point: {**reply, "revision": arm.revision,
+                        "status": "certified" if point in newly_observed else reply["status"]}
+                for point, reply in held.items()}
+    assert restored == expected
     assert supplier.read_all(peer, peer_expected) == peer_expected
-    return {"target": target, "recovery": new, "forecasts": restored, "withheld": len(withheld),
-            "peerForecastsUnchanged": len(peer_expected)}
+    result = {"target": target, "recovery": new, "forecasts": restored, "withheld": len(withheld),
+              "peerForecastsUnchanged": len(peer_expected)}
+    if newly_observed:
+        result["promotedHeldPoints"] = sorted(newly_observed)
+    return result
 
 
 def run(checkpoint, weights, release):

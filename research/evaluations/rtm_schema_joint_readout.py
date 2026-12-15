@@ -18,7 +18,7 @@ from typing import Literal
 import rtm_grouped_memory_training as grouped
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from jsonschema import Draft202012Validator
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from rtm_matched_route_revalidation import persistent_http_tool
 from rtm_hypothesis_retention_mixed_load import WINDOWS, WINDOW, mixed
 from rtm_schema_release import serve
@@ -41,12 +41,14 @@ CONDITION_BOUNDARY = 4
 SCOPES = {"http": "manifest-check", "mcp": "queue-check"}
 PATHS = {"http": (("shipment", "class"), ("tests", "extra")),
          "mcp": (("family",), ("envelope", "stress"))}
+CONTEXT_PATHS = {"http": ("facility", "queueDepth"), "mcp": ("worker", "bufferUse")}
 
 
 class Protocol(BaseModel):
     model_config = ConfigDict(extra="forbid")
     operation: Literal["snapshot", "execute"]
     payload: dict
+    context: dict = Field(default_factory=dict)
     version: str = VERSION
     attempt: str = ""
 
@@ -83,15 +85,16 @@ def signed_receipt(role, receipt):
     return {"receipt": receipt, "signature": signer(role).sign(canonical(receipt).encode()).hex()}
 
 
-def provider(database, role, *, operation, payload, version=VERSION, attempt="", cube=False, request_condition=None,
-             request_conditions=None):
+def provider(database, role, *, operation, payload, context=None, version=VERSION, attempt="", cube=False,
+             request_condition=None, request_conditions=None, context_condition=False):
     assert Draft202012Validator(SCHEMAS[role]).is_valid(payload)
     label, bad = ((payload["shipment"]["zone"], payload["tests"]["extra"]) if role == "http" else
                   (payload["envelope"]["queue"], payload["envelope"]["stress"]))
     aliases = (CUBE_ALIASES if cube else ALIASES)[role]
     channels = (CUBE_CHANNELS if cube else CHANNELS)[role]
     index = aliases.index(label)
-    request_sha = request_identity(payload, {})
+    context = context or {}
+    request_sha = request_identity(payload, context)
     with closing(sqlite3.connect(database)) as db, db:
         if operation == "snapshot":
             active, = db.execute("SELECT version FROM policy").fetchone()
@@ -112,7 +115,11 @@ def provider(database, role, *, operation, payload, version=VERSION, attempt="",
             request_condition = request_conditions[active]
         if request_condition is not None:
             boundary, profile = request_condition
-            sequence = payload["tests"]["serial"] if role == "http" else payload["batch"]["sequence"]
+            if context_condition:
+                group, field = CONTEXT_PATHS[role]
+                sequence = context[group][field]
+            else:
+                sequence = payload["tests"]["serial"] if role == "http" else payload["batch"]["sequence"]
             if sequence >= boundary:
                 mask ^= 1 << profile
         maximum = 1 if mask & (1 << index) else 3
@@ -133,7 +140,7 @@ def provider(database, role, *, operation, payload, version=VERSION, attempt="",
         return signed
 
 
-def declaration(role, *, cube=False, replicas=6):
+def declaration(role, *, cube=False, replicas=6, context_condition=False):
     schema = ToolSchema(SCHEMAS[role])
     profiles = (CUBE_ALIASES if cube else ALIASES)[role]
     channels = (CUBE_CHANNELS if cube else CHANNELS)[role]
@@ -147,8 +154,17 @@ def declaration(role, *, cube=False, replicas=6):
         payloads = [{"envelope": {"queue": row["profile"], "stress": row["bad"]},
                      "family": 0, "batch": {"sequence": row["batch"]}} for row in rows]
     capability, tested = PATHS[role]
+    points = [{"payload": args, "context": {}} for args in payloads]
+    if context_condition:
+        group, field = CONTEXT_PATHS[role]
+        for point, row in zip(points, rows, strict=True):
+            point["context"] = {group: {field: row["batch"]}}
+            if role == "http":
+                point["payload"]["tests"]["serial"] = row["batch"] % 2
+            else:
+                point["payload"]["batch"]["sequence"] = row["batch"] % 2
     definition = {"name": SCOPES[role], "schema": schema.document, "compound": True,
-                  "points": [{"payload": args, "context": {}} for args in payloads],
+                  "points": points,
                   "instrumentation": {"purpose": "Read current resource limits before previewing a supplier operation.",
                                       "channels": {name: f"Read current supplier control {name}." for name in channels}},
                   "relation_projection": {"capability": ["value", "request", *capability],
@@ -166,14 +182,16 @@ def provider_adapter(role, schema, calls, *, cube=False):
     public_key = signer(role).public_key()
 
     def conditional(query, version, attempt):
-        packet = calls({"operation": "execute", "payload": query["payload"], "version": version, "attempt": attempt})
+        packet = calls({"operation": "execute", "payload": query["payload"], "context": query.get("context", {}),
+                        "version": version, "attempt": attempt})
         receipt = packet["receipt"]
         public_key.verify(bytes.fromhex(packet["signature"]), canonical(receipt).encode())
         signed_checks.add(attempt)
         return receipt
 
     tool = (schema, None, None, (CUBE_CHANNELS if cube else CHANNELS)[role], ())
-    return (tool, lambda query: calls({"operation": "snapshot", "payload": query["payload"]}), conditional, None), signed_checks
+    return (tool, lambda query: calls({"operation": "snapshot", "payload": query["payload"], "context": query.get("context", {})}),
+            conditional, None), signed_checks
 
 
 def read_all(arm, points):
@@ -291,9 +309,10 @@ if __name__ == "__main__":
         flags = argparse.ArgumentParser()
         flags.add_argument("--cube", action="store_true")
         flags.add_argument("--request-condition", type=int, nargs=2)
+        flags.add_argument("--context-condition", action="store_true")
         options = flags.parse_args(sys.argv[3:])
         grouped.stdio(partial(provider, Path(sys.argv[2]), "mcp", cube=options.cube,
-                              request_condition=options.request_condition),
+                              request_condition=options.request_condition, context_condition=options.context_condition),
                       name="Supplier queue validation", structured=True, payload_model=Protocol)
     else:
         parser = argparse.ArgumentParser()
