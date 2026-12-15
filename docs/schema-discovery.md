@@ -150,7 +150,9 @@ GB10에서 OpenAPI·SQLite와 MCP·JSON Schema의 네 제약을 검증했습니�
 
 새 정책 스코프에서 공급자 완료 결과를 증거에 함께 보관하려면 `require_execution_receipts: true`를 선언합니다. 각 승인 지점의 원본 `payload`와 `context` 조합이 서로 달라야 합니다. 공급자는 완료한 요청에서 계산한 `request_identity(payload, context)`를 `request_sha256`으로, 승인된 서비스 스코프를 `scope`로 영수증에 반환합니다. 실행기는 `execute_versioned(..., evidence_scope=scope)` 또는 같은 원본 요청과 스코프를 넘긴 `recover_versioned`로 응답을 확인합니다.
 
-`observe`, `probe`, `temporal_result`에는 공급자가 반환한 완료 영수증을 `receipt`에 담고 그 `attempt`를 이벤트 ID로 제출합니다. 영수증에는 `attempt`, `policy_version`, `status`, `outcome`, `scope`, `request_sha256`가 들어갑니다. 원장은 요청, 스코프, 현재 정책과 결과가 일치할 때 기록합니다. 이후의 `correct`와 `retract`는 기존과 같이 실행 권한으로 기록하고 감사할 수 있습니다. 이 계약은 운영자가 등록한 공급자와 실행기를 신뢰합니다. [실행 증거 연결 검증](../research-history/execution-evidence-binding-autoresearch.md)
+`observe`, `probe`, `temporal_result`에는 공급자가 반환한 완료 영수증을 `receipt`에 담고 그 `attempt`를 이벤트 ID로 제출합니다. 영수증에는 `attempt`, `policy_version`, `status`, `outcome`, `scope`, `request_sha256`가 들어갑니다. 원장은 요청, 스코프, 현재 정책과 결과가 일치할 때 기록합니다. 이 계약은 운영자가 등록한 공급자와 실행기를 신뢰합니다. [실행 증거 연결 검증](../research-history/execution-evidence-binding-autoresearch.md)
+
+이진 결과의 정정에도 공급자 영수증을 요구하려면 새 스코프에 `require_execution_receipts: true`와 `require_correction_receipts: true`를 함께 선언합니다. 실행기는 `correct`의 `target`과 동일한 승인 요청을 현재 정책으로 다시 실행합니다. 완료 영수증을 `receipt`에 넣고, `attempt`를 정정 이벤트 ID로, `outcome`을 `rejected`로 제출합니다. 서비스는 스코프·정책·원본 요청·시도·결과가 일치할 때만 기록합니다. `retract`로는 아직 확인할 수 없는 근거를 철회할 수 있습니다. 설정은 최초 원장 스냅샷에 저장되므로 적용하려면 새 스코프를 구성합니다. [실제 영수증 정정과 재시작 시험](../research-history/durable-learned-comparison-autoresearch.md#r526-이진-결과를-새-실행-영수증으로-정정)
 
 #### 실행 결과의 실패 유형
 
