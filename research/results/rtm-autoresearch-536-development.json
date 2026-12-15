@@ -1,0 +1,121 @@
+{
+  "changedOnCorrection": 256,
+  "development": "rtm/536/source-repeat-consistency-development",
+  "duplicateNormalSameSource": {
+    "augmentationOnly": {
+      "maxAbsoluteChange": 0.41964274644851685,
+      "meanAbsoluteChange": 0.13916446082293987
+    },
+    "learnedConsistency": {
+      "maxAbsoluteChange": 0.4226446747779846,
+      "meanAbsoluteChange": 0.17839325417298824
+    }
+  },
+  "forecastSeal": "00bc2ac42250dda5a03af49ed5b4a81aa1a2e34e0f11af3673bd573dcc3b4d10",
+  "gain": -0.001099970134421057,
+  "pairedInterval": [
+    -0.021457911056285615,
+    0.018711952632529776
+  ],
+  "panels": {
+    "normal": {
+      "augmentationOnly": {
+        "brier": 2.5022470981836866e-14,
+        "correct": 256,
+        "coverage": 1
+      },
+      "empirical": {
+        "brier": 0.0,
+        "correct": 256,
+        "coverage": 1
+      },
+      "learnedConsistency": {
+        "brier": 2.5808453612847557e-17,
+        "correct": 256,
+        "coverage": 1
+      },
+      "oraclePrior": {
+        "brier": 0.0,
+        "correct": 256,
+        "coverage": 1
+      }
+    },
+    "seenContext": {
+      "augmentationOnly": {
+        "brier": 0.004731271340056459,
+        "correct": 255,
+        "coverage": 1
+      },
+      "empirical": {
+        "brier": 0.0,
+        "correct": 256,
+        "coverage": 1
+      },
+      "learnedConsistency": {
+        "brier": 0.015646240602751518,
+        "correct": 252,
+        "coverage": 1
+      },
+      "oraclePrior": {
+        "brier": 0.0,
+        "correct": 256,
+        "coverage": 1
+      }
+    },
+    "unseen": {
+      "augmentationOnly": {
+        "brier": 0.19634877432779688,
+        "correct": 179,
+        "coverage": 1
+      },
+      "empirical": {
+        "brier": 0.18081835977256688,
+        "correct": 184,
+        "coverage": 1
+      },
+      "learnedConsistency": {
+        "brier": 0.19744874446221794,
+        "correct": 181,
+        "coverage": 1
+      },
+      "oraclePrior": {
+        "brier": 0.16855850758357968,
+        "correct": 193,
+        "coverage": 1
+      }
+    }
+  },
+  "sites": 256,
+  "training": {
+    "augmentationOnly": {
+      "consistencyStrength": 0.0,
+      "forwardPassesPerUpdate": 2,
+      "loss": [
+        0.7058489322662354,
+        0.25140202045440674,
+        0.17655330896377563,
+        0.0721597746014595,
+        0.051661040633916855,
+        0.09772950410842896,
+        0.03804069012403488
+      ],
+      "parameters": 11945,
+      "steps": 1200
+    },
+    "learnedConsistency": {
+      "consistencyStrength": 0.5,
+      "forwardPassesPerUpdate": 2,
+      "loss": [
+        0.7058489322662354,
+        0.2510870099067688,
+        0.17305707931518555,
+        0.07287805527448654,
+        0.04730331152677536,
+        0.10298114269971848,
+        0.04351036995649338
+      ],
+      "parameters": 11945,
+      "steps": 1200
+    }
+  }
+}

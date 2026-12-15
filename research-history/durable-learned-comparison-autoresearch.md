@@ -234,3 +234,22 @@ R522의 같은 데이터, 시작 시드, 11,945개 파라미터와 GB10 CUDA 갱
 export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
 python research/evaluations/rtm_query_local_experience_preflight.py
 ```
+
+## R534–R536 같은 출처에서 반복된 정상 기록에 대한 민감도
+
+R532에서는 질의와 유형이 같은 경험을 읽어도, 서로 다른 입력 유형의 기록이 한 출처의 전체 가중치를 함께 나눴다. GB10의 세 독립 개발 분할에서 11,945개 파라미터와 갱신 1,200회를 맞춰 가중치 배분과 학습 손실을 바꿨다. 각 분할은 독립 정책 256개로 구성하고 XML·INI·Base32·UTF-16 검증기를 직접 실행했다. 32개 정책에서는 같은 출처에 정상 기록 16개를 추가해 미관측 비정상 입력 확률의 변화를 재었다.
+
+| 시험 | 이전 판독 Brier | 후보 Brier | 직접 계산 | 반복 추가 뒤 확률 최대 변화 기존 → 후보 |
+| --- | ---: | ---: | ---: | ---: |
+| R534 출처와 입력 유형별 정규화 | 0.22663 | 0.23672 | 0.18615 | 0.64885 → 0.00000018 |
+| R535 같은 출처의 동일 기술자·결과 중복 보정 | 0.20515 | 0.21615 | 0.19585 | 0.73810 → 0.00000027 |
+| R536 반복 노출을 맞춘 뒤 일관성 손실 추가 | 0.19635 | 0.19745 | 0.18082 | 0.41964 → 0.42264 |
+
+R534와 R535에서 출처 내 정상 중복에 대한 민감도는 줄었다. 두 후보의 미관측 조건 Brier는 각각 0.01009, 0.01100 높았다. R536은 두 비교군 모두 매 갱신에서 원본과 반복을 늘린 관측을 한 번씩 읽었다. 후보에는 비정상 입력 확률의 일관성 손실을 추가했다. 미관측 조건 Brier가 0.00110 높았고, 이미 관측한 조건 Brier도 0.00473에서 0.01565로 늘었다. 세 차이의 95% 쌍체 구간은 모두 0을 포함했다. 각 실험에서 실제 재실행으로 256개 내부 상태와 예측을 복원했다. 보관 실행기로 GB10에서 세 개발 결과를 다시 실행해 원본 바이트가 일치했다. 세 후보는 개발 단계에서 채택을 보류한다. 같은 명세의 새 변수 계측이 실제로 추가 정보를 제공할 때의 모델 비교를 별도 보류 평가로 남긴다. [R534 원본](../research/results/rtm-autoresearch-534-development.json) · [R535 원본](../research/results/rtm-autoresearch-535-development.json) · [R536 원본](../research/results/rtm-autoresearch-536-development.json)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_class_source_memory_preflight.py class
+python research/evaluations/rtm_class_source_memory_preflight.py duplicates
+python research/evaluations/rtm_source_repeat_consistency_preflight.py
+```

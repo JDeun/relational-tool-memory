@@ -1,0 +1,117 @@
+{
+  "changedOnCorrection": 256,
+  "development": "rtm/535/source-duplicate-development",
+  "duplicateNormalSameSource": {
+    "sameInputClass": {
+      "maxAbsoluteChange": 0.738104835152626,
+      "meanAbsoluteChange": 0.20367805009846052
+    },
+    "sameSourceDuplicateWeight": {
+      "maxAbsoluteChange": 2.682209014892578e-07,
+      "meanAbsoluteChange": 5.657784640789032e-08
+    }
+  },
+  "forecastSeal": "3c483f937ca7b71643c68c061a64e9d67e54c6ec9f10ff1a10be132b7fb75007",
+  "gain": -0.011001019826921142,
+  "pairedInterval": [
+    -0.02974548848685382,
+    0.006622694917778314
+  ],
+  "panels": {
+    "normal": {
+      "empirical": {
+        "brier": 0.0,
+        "correct": 256,
+        "coverage": 1
+      },
+      "oraclePrior": {
+        "brier": 0.0,
+        "correct": 256,
+        "coverage": 1
+      },
+      "sameInputClass": {
+        "brier": 4.760869027630389e-16,
+        "correct": 256,
+        "coverage": 1
+      },
+      "sameSourceDuplicateWeight": {
+        "brier": 5.112203752216338e-07,
+        "correct": 256,
+        "coverage": 1
+      }
+    },
+    "seenContext": {
+      "empirical": {
+        "brier": 0.0,
+        "correct": 256,
+        "coverage": 1
+      },
+      "oraclePrior": {
+        "brier": 0.0,
+        "correct": 256,
+        "coverage": 1
+      },
+      "sameInputClass": {
+        "brier": 0.0007085933835843328,
+        "correct": 256,
+        "coverage": 1
+      },
+      "sameSourceDuplicateWeight": {
+        "brier": 0.00016063284543380805,
+        "correct": 256,
+        "coverage": 1
+      }
+    },
+    "unseen": {
+      "empirical": {
+        "brier": 0.19585394202420384,
+        "correct": 186,
+        "coverage": 1
+      },
+      "oraclePrior": {
+        "brier": 0.167596953158626,
+        "correct": 196,
+        "coverage": 1
+      },
+      "sameInputClass": {
+        "brier": 0.20515365468185764,
+        "correct": 179,
+        "coverage": 1
+      },
+      "sameSourceDuplicateWeight": {
+        "brier": 0.2161546745087788,
+        "correct": 176,
+        "coverage": 1
+      }
+    }
+  },
+  "sites": 256,
+  "training": {
+    "sameInputClass": {
+      "loss": [
+        0.7058531045913696,
+        0.25130829215049744,
+        0.18625348806381226,
+        0.06307371705770493,
+        0.048612408339977264,
+        0.09436660259962082,
+        0.03908684477210045
+      ],
+      "parameters": 11945,
+      "steps": 1200
+    },
+    "sameSourceDuplicateWeight": {
+      "loss": [
+        0.7058616280555725,
+        0.24739257991313934,
+        0.15368802845478058,
+        0.07674043625593185,
+        0.0440184511244297,
+        0.08802130818367004,
+        0.03463287279009819
+      ],
+      "parameters": 11945,
+      "steps": 1200
+    }
+  }
+}
