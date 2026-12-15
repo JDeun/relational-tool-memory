@@ -177,6 +177,9 @@ def run_mode(root, checkpoint, weights, *, signed, adaptive_trial=None, verify_b
                 arm.reads, arm.writes = read, write
                 arm.revision = backup_audit[name]
                 assert restored.get(name) == saved_backup[name]
+                restored_state = saved_backup[name][1]
+                arm.policy = restored_state["policy_versions"][-1]
+                arm.measured = restored_state["measured"]
                 assert same_predictions(arm, reports[name]["predictions"])
                 reports[name]["backup"] = {"auditedRevision": arm.revision,
                                             "restoredHeldPredictions": len(reports[name]["predictions"])}
