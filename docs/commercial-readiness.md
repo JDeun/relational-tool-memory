@@ -420,7 +420,7 @@ python research/evaluations/rtm_field_cohort.py --cohort "$local_attempt_registe
 
 결과는 미수집, 미등록 수집, 예측 뒤 등록을 집계합니다. 대조에 실패하면 종료 코드 2와 집계를 반환합니다. 원본 목록과 가명화 키는 승인된 현장에 보관합니다. 목록이 승인된 전체 대상과 일치하는지는 목록을 관리하는 운영자가 확인합니다. 통제 시험에서는 기존 평가 점수가 통과한 표본 누락과 같은 건수의 표본 교체를 모두 탐지했습니다. [분모 대조 277](../research/results/rtm-autoresearch-277.json)
 
-### 독립 검토 기록을 붙인 현장 판정
+### 고객 환경 배포의 독립 검토
 
 데이터 소유권자와 평가 검토자가 같은 자료와 정책을 검토한 뒤 각자의 서명 영수증을 발행합니다. 기존 보고서를 검토하는 `rtm/field-approval/1` 승인서는 수집 내보내기 메타데이터와 채점 정책 원본의 SHA-256을 `capture_sha256`과 `policy_sha256`에 기록합니다. `approved_at`과 `expires_at`의 UTC 시각을 함께 기록합니다. 각 검토자는 자신의 키로 해당 역할(`data-owner` 또는 `reviewer`)의 영수증을 발행합니다.
 
@@ -437,7 +437,7 @@ python research/evaluations/rtm_field_attestation.py --traces "$paired_field_tra
   --receipts "$two_role_receipts" --trust "$trusted_deployment"
 ```
 
-상용 채택 판정에는 고객 운영 자료, `paired_utility_gate`를 포함한 정책, 전체 전향 등록 목록을 함께 묶은 `rtm/field-approval/2` 승인이 필요합니다. 목록 원본의 SHA-256을 `cohort_sha256`에 기록하고, 각 검토자가 서명을 발행할 때 마지막 인수로 같은 목록을 전달합니다. 검증에는 목록과 해당 수집의 가명화 키를 함께 사용합니다. 기존 승인 형식과 정책도 원래 지표를 재현할 수 있습니다.
+고객 환경 배포를 승인할 때는 고객 운영 자료, `paired_utility_gate`를 포함한 정책, 전체 전향 등록 목록을 함께 묶은 `rtm/field-approval/2`를 사용합니다. 이 절차는 고객 환경에 접근할 수 있을 때 적용합니다. 이번 연구의 완료 기준은 이 문서 첫머리의 공개·통제 시험 범위를 따릅니다. 목록 원본의 SHA-256을 `cohort_sha256`에 기록하고, 각 검토자가 서명을 발행할 때 마지막 인수로 같은 목록을 전달합니다. 검증에는 목록과 해당 수집의 가명화 키를 함께 사용합니다. 기존 승인 형식과 정책도 원래 지표를 재현할 수 있습니다.
 
 ```sh
 node research/evaluations/issue-field-receipt.mjs "$role" \
