@@ -34,21 +34,21 @@ world = partial(trial.world, namespace=NAMESPACE)
 
 
 @cache
-def signer(transport):
+def signer(transport, namespace=NAMESPACE):
     # Fixture-only keys make the trace audit reproducible on a separate host.
-    return Ed25519PrivateKey.from_private_bytes(sha256(f"{NAMESPACE}/fixture-key/{transport}".encode()).digest())
+    return Ed25519PrivateKey.from_private_bytes(sha256(f"{namespace}/fixture-key/{transport}".encode()).digest())
 
 
-def context(transport, request):
+def context(transport, request, namespace=NAMESPACE):
     digest = request_identity(request, {})
-    plan = sha256(f"{NAMESPACE}/plan/{transport}/{digest}".encode()).hexdigest()
+    plan = sha256(f"{namespace}/plan/{transport}/{digest}".encode()).hexdigest()
     policy = "preview-with-approval" if request["phase"] == "initial" else "preview-parser"
     return digest, plan, policy, f"{transport}-{request['episode']}"
 
 
-def provider(transport, **request):
+def provider(transport, *, case_world=world, namespace=NAMESPACE, **request):
     episode, point, phase, sequence = (request[name] for name in ("episode", "profile", "phase", "sequence"))
-    _, word, kind, _, _ = world(episode)
+    _, word, kind, _, _ = case_world(episode)
     approval = 0
     transitions = []
     if phase == "initial":
@@ -57,20 +57,25 @@ def provider(transport, **request):
     if not approval:
         outcome = grouped.native(kind, bool((word >> (4 + point)) & 1), True, episode * 256 + sequence)
         transitions.append(["parser", 0, outcome])
-    digest, plan, policy, scope = context(transport, request)
+    digest, plan, policy, scope = context(transport, request, namespace)
     packet = {"point": point, "executed_steps": [step for step, _, _ in transitions], "executed_transitions": transitions,
               "receipt": {"attempt": plan, "scope": scope, "request_sha256": digest, "policy_version": policy,
                           "outcome": 0, "status": "completed"}}
-    return {**packet, "signature": signer(transport).sign(stage_signature_payload(packet, plan)).hex()}
+    return {**packet, "signature": signer(transport, namespace).sign(stage_signature_payload(packet, plan)).hex()}
 
 
-def take(call, transport, episode, profile, phase, sequence):
+def take(call, transport, episode, profile, phase, sequence, *, namespace=NAMESPACE):
     request = {"episode": episode, "profile": profile, "phase": phase, "sequence": sequence}
     packet = call(request)
-    digest, plan, policy, scope = context(transport, request)
+    return verify_packet(transport, request, packet, namespace=namespace)
+
+
+def verify_packet(transport, request, packet, *, namespace=NAMESPACE):
+    profile, phase = request["profile"], request["phase"]
+    digest, plan, policy, scope = context(transport, request, namespace)
     stage_receipt(packet, profile, policy, scope=scope, request_sha256=digest)
     assert packet["receipt"]["attempt"] == plan
-    verify_stage_signatures((packet,), plan, signer(transport).public_key().public_bytes_raw().hex())
+    verify_stage_signatures((packet,), plan, signer(transport, namespace).public_key().public_bytes_raw().hex())
     steps, values = packet["executed_steps"], packet["executed_transitions"]
     if phase == "initial":
         approval = stage_measurement_value(packet, profile, policy, scope=scope, request_sha256=digest, settings=STAGE)
