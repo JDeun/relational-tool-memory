@@ -15,7 +15,7 @@
 
 ## 실험 단위와 재현
 
-R735 이후 4회에 걸쳐 각각 2,048개씩 실행했다. [R736–737](../research/results/rtm-autoresearch-736-budget.json), [R741–742](../research/results/rtm-autoresearch-741-budget.json), [R747–748](../research/results/rtm-autoresearch-747-budget.json), [R756–757](../research/results/rtm-autoresearch-756-regime.json)에서 목표 요청 식별자 8,192개가 모두 달랐다. 이 수는 통제 환경에서 실행한 목표 요청 수다. 같은 도구 규칙을 공유한 요청은 통계적으로 의존할 수 있다. 같은 목표에 여러 정책을 적용한 예측, 개발용 재생과 합성 관계 입력은 추가 실행으로 세지 않았다.
+R735 이후 처음 4회에 걸쳐 각각 2,048개씩 실행했다. [R736–737](../research/results/rtm-autoresearch-736-budget.json), [R741–742](../research/results/rtm-autoresearch-741-budget.json), [R747–748](../research/results/rtm-autoresearch-747-budget.json), [R756–757](../research/results/rtm-autoresearch-756-regime.json)에서 목표 요청 식별자 8,192개와 [R772–773](#r772773-결과)에서 재확인한 목표 요청 256개의 식별자가 모두 달랐다. 합계 8,448개는 통제 환경에서 실행한 목표 요청 수다. 같은 도구 규칙을 공유한 요청은 통계적으로 의존할 수 있다. 같은 목표에 여러 정책을 적용한 예측, 개발용 재생과 합성 관계 입력은 추가 실행으로 세지 않았다.
 
 [초기 실험부터 R734까지](#r692-사전-계획) · [R735–748 재현](#r735748-재현-경로) · [R756–761 재현](#r756761-재현) · [신뢰도 전용 입력](#r762-출처-신뢰도-전용-입력-등록)
 
@@ -1056,3 +1056,33 @@ R772–773은 R756–757과 다른 32개 스코프에서 Qwen의 전체 질량 �
 
 - 사전 주 기준은 전체 주입 대비 모사 오차 10% 이상 감소, 실제 Brier 0.002 이상 개선, 스코프 짝 구간 하한 양수와 미학습 무퇴행, 일반 문항 612개 로짓 보존이다.
 - 직접 계산, 같은 4개 질량 선형 릿지와 동일 판독기의 기억 제거 각각 대비 실제 Brier 0.002 이상 개선, 짝 구간 하한 양수 및 미학습 무퇴행을 모두 만족해야 내부 고유 이득을 인정한다. 가중치가 같은데 어떤 정보만 모델에 보여 주는지가 바뀐 시험이므로 정확도 이득과 계산 비용을 따로 본다.
+
+### R772–773 결과
+
+[예측을 먼저 공개한 뒤](https://github.com/JDeun/relational-tool-memory/commit/877f4b09c11086b28df1562734a67b97f763c3d9) 서명된 목표 256건을 실행했다. Mac과 GB10에서 [동일한 원본](../research/results/rtm-autoresearch-772-selection-evidence.json.gz)을 다시 채점한 [결과](../research/results/rtm-autoresearch-772-selection.json)가 바이트 단위로 일치했다. 구조별 두 반복을 재표집한 짝 구간이며 각 반복 내의 요청을 함께 유지했다. 두 환경의 채점은 같은 표본의 재현이다.
+
+| 비교 대상 | Brier ↓ | 대상 대비 선택 주입의 개선량과 95% 구간 | 미학습 개선량 |
+| --- | ---: | ---: | ---: |
+| Qwen 선택 주입 | 0.121222 | — | — |
+| Qwen 전체 주입 | 0.122173 | +0.000951 [−0.002505, 0.004424] | −0.000375 |
+| 직접 계산 | 0.118718 | −0.002504 [−0.007131, 0.002238] | −0.005447 |
+| 같은 네 질량의 선형 판독 | 0.119847 | −0.001374 [−0.003450, 0.000686] | +0.000478 |
+| 같은 판독기에서 기억 제거 | 0.406250 | +0.285028 [0.244875, 0.325759] | +0.274532 |
+
+직접 계산 모사 오차는 0.005228에서 0.004335로 약 17.1% 감소했고 일반 문항 612개의 응답 위치 로짓을 보존했다. 최종 예측은 전체 주입 대비 개선 기준과 내부 고유 이득 기준 모두에 미달해 채택을 보류한다. 기억 제거 시 학습한 판독기에 영벡터를 주기 때문에 이 비교만으로 일반 베이스 모델보다 개선됐다고 판단할 수 없다.
+
+보관 자료의 검산은 아래 마지막 명령으로 가능하다. 새로 실행할 때는 봉인 단계에서 출력한 commitment를 공개하고 원격에서 확인한 뒤 같은 값을 사용한다. 기존 시험 번호 재실행은 재현으로 집계한다.
+
+```sh
+python research/evaluations/rtm_selection_trial.py prepare --output DATA --queries QUERIES
+python research/evaluations/rtm_relation_subspace.py infer --model qwen-2b --calibrated --delayed QUERIES --reuse research/results/rtm-autoresearch-751-qwen-2b.json.gz --checkpoint CHECKPOINT --bridge BRIDGE --report REPORT --public PUBLIC --output PROOF
+python research/evaluations/rtm_selection_trial.py seal --data DATA --proof PROOF --output SEALED
+python research/evaluations/rtm_selection_trial.py outcomes --published COMMITMENT --data SEALED --output EVIDENCE
+python research/evaluations/rtm_selection_trial.py audit --data research/results/rtm-autoresearch-772-selection-evidence.json.gz
+```
+
+### R774 재확인이 과거와 충돌할 때의 진단 등록
+
+R772–773의 256건에서 과거를 쓸 때와 무시할 때 각각 실제 재확인 응답에 부여했던 확률을 구한다. 전자가 작으면 충돌, 크면 지지, 차이의 절댓값이 1e−10 이하면 중립이다. 관측 직전 신뢰도에 이 두 우도를 적용해 갱신하고, 두 경로의 조건부 목표 예측을 섞은 값이 봉인한 직접 계산과 1e−10 이내로 일치해야 한다. 비교 정책은 확인을 받되 출처 신뢰도만 갱신하지 않는 경우, 과거만 사용, 과거 무시, Qwen 전체 및 선택 주입이다. 현재 응답에 의한 신뢰도 변경만 분리하며 이후 관측으로의 누적 효과는 포함하지 않는다.
+
+충돌과 지지 각각 32건과 8개 스코프 이상, 충돌에서 갱신 보류 대비 직접 갱신의 Brier 개선 0.001 이상 및 구조별 짝 재표집 구간 하한 양수, 지지에서 비용 0.0005 이하일 때 즉시 갱신 효과의 후속 검증을 진행한다. R772 결과를 알고 세운 탐색이며 새로운 독립 확인으로 세지 않는다.

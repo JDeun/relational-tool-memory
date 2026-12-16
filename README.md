@@ -73,4 +73,4 @@ Qwen·Gemma·OLMo의 여덟 백본에서 RTM을 시험했습니다. 0.8B부터 1
 
 여러 도구에 걸쳐 기록 품질이 바뀌는 경우에는 도구를 만나는 순서에 따라 결과가 달라졌습니다. 처음 지정한 순서는 일곱 기준을 통과했지만 같은 32개 환경의 순서를 바꿨을 때는 1,024개 중 322개(31.4%)만 모두 통과했습니다. [순서에 따른 한계](research-history/experience-trust.md#r769-순서-민감도-결과)
 
-**내부 어댑터의 추가 이득은 아직 입증되지 않았습니다.** 합성 입력에서 관계 방향을 읽는 정확도는 Qwen과 OLMo에서 개선됐습니다. 새 환경에서 재확인한 256개 요청에서는 직접 계산 0.13009, OLMo 0.13549, Qwen 0.13706으로 직접 계산의 예측 오차가 가장 작았습니다. [관계 판독 실험](research-history/experience-trust.md#r750-결과) · [새 실행과 혼합 예측의 한계](research-history/experience-trust.md#r756758-독립-시험-결과) · [8,192개 목표 요청의 실험 구성](research-history/experience-trust.md#실험-단위와-재현)
+**내부 어댑터의 추가 이득은 아직 입증되지 않았습니다.** 합성 입력에서 관계 방향을 읽는 정확도는 Qwen과 OLMo에서 개선됐습니다. 새 환경에서 재확인한 256개 요청에서는 직접 계산 0.13009, OLMo 0.13549, Qwen 0.13706으로 직접 계산의 예측 오차가 가장 작았습니다. [별도 256건의 Qwen 시험](research-history/experience-trust.md#r772773-결과)에서도 현재 요청과 관련된 정보만 골라 넣었을 때의 오차가 0.12122로 직접 계산 0.11872보다 높았습니다. [관계 판독 실험](research-history/experience-trust.md#r750-결과) · [새 실행과 혼합 예측의 한계](research-history/experience-trust.md#r756758-독립-시험-결과) · [8,448개 목표 요청의 실험 구성](research-history/experience-trust.md#실험-단위와-재현)
