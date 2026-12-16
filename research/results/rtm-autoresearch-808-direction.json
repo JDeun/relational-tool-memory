@@ -1,0 +1,68 @@
+{
+  "advance": {
+    "balanced": false,
+    "paired": false
+  },
+  "data": {
+    "803": {
+      "brier": {
+        "balanced": 0.18996255199022113,
+        "ignore": 0.19382439214464964,
+        "independent": 0.1905263167463741,
+        "oriented": 0.18880881039385153,
+        "paired": 0.18923978075555176
+      },
+      "directionBelowThreshold": false,
+      "gain": {
+        "balanced": 0.0005637647561529534,
+        "ignore": -0.00329807539827553,
+        "independent": 0.0,
+        "oriented": 0.0017175063525225642,
+        "paired": 0.001286535990822327
+      },
+      "novelGain": {
+        "balanced": 0.0003306563171871081,
+        "ignore": -0.0019088549613020395,
+        "independent": 0.0,
+        "oriented": 0.0009142519427502515,
+        "paired": 0.0007735759528124664
+      },
+      "passes": {
+        "balanced": true,
+        "paired": true
+      },
+      "source": "1e10c531c8a5a63108e6185f6f1a8ab5d6505dfb685203983716c1d3a1803f1b"
+    },
+    "806": {
+      "brier": {
+        "balanced": 0.19538956132297797,
+        "ignore": 0.19587023413936208,
+        "independent": 0.1954353195334858,
+        "oriented": 0.19538281276953756,
+        "paired": 0.195389314918034
+      },
+      "directionBelowThreshold": true,
+      "gain": {
+        "balanced": 4.575821050788352e-05,
+        "ignore": -0.0004349146058762552,
+        "independent": 0.0,
+        "oriented": 5.250676394827796e-05,
+        "paired": 4.600461545183801e-05
+      },
+      "novelGain": {
+        "balanced": 0.0001453939734304813,
+        "ignore": -0.001206951134474876,
+        "independent": 0.0,
+        "oriented": 0.0005097869253756623,
+        "paired": 0.00040547681846324677
+      },
+      "passes": {
+        "balanced": false,
+        "paired": false
+      },
+      "source": "86fa2be23b7ff04f786726c686f5a48cefe179dddb6eb28d8aa73fdb2aa2bc3f"
+    }
+  },
+  "newTargets": 0,
+  "run": 808
+}
