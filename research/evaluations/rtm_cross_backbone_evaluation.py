@@ -78,8 +78,8 @@ class Runtime:
             raise ValueError("Answer choices must be distinct single-token continuations.")
         self.choices = [ids[-1] for ids in choices]
 
-    def batch(self, texts):
-        batch = self.tokenizer(texts, padding=True, add_special_tokens=False, return_tensors="pt").to(self.device)
+    def batch(self, texts, *, add_special_tokens=False):
+        batch = self.tokenizer(texts, padding=True, add_special_tokens=add_special_tokens, return_tensors="pt").to(self.device)
         batch["position_ids"] = (batch.attention_mask.cumsum(dim=1) - 1).clamp_min(0)
         return batch
 
@@ -252,10 +252,11 @@ def tool_metrics(cases, predictions):
 
 
 @torch.inference_mode()
-def ordinary_logits(runtime, tests, batch_size):
+def ordinary_logits(runtime, tests, batch_size, *, add_special_tokens=False):
     for suite, rows in tests.items():
         for part in chunks(rows, batch_size):
-            logits = runtime.logits(runtime.batch([row["prompt"] for row in part]))
+            batch = runtime.batch([row["prompt"] for row in part], add_special_tokens=add_special_tokens)
+            logits = runtime.logits(batch)
             yield suite, part, logits.cpu()
 
 
@@ -321,6 +322,10 @@ def main():
     print(f"{args.model}: trained {len(losses)} bridge updates", file=sys.stderr, flush=True)
     fixtures = json.loads(args.fixtures.read_bytes())
     baseline = list(ordinary_logits(runtime, fixtures["public"], args.batch_size))
+    native_cases = {}
+    if args.precise_tool_head and runtime.family == "gemma4":
+        native_cases = {suite: rows[:16] for suite, rows in fixtures["public"].items()}
+    native_before = list(ordinary_logits(runtime, native_cases, args.batch_size, add_special_tokens=True))
     predictions, diagnostics = tool_evaluation(runtime, bridge, fixtures["signed"], args.batch_size, seed)
     print(f"{args.model}: completed tool estimates", file=sys.stderr, flush=True)
     ordinary = ordinary_metrics(runtime, zip(baseline, ordinary_logits(runtime, fixtures["public"], args.batch_size), strict=True))
@@ -341,6 +346,13 @@ def main():
               "tool": diagnostics, "predictions": predictions, "signedSeal": fixtures["signedSeal"],
               "mmluRevision": fixtures["mmluRevision"], "weightsSha256": fixtures["weightsSha256"],
               "publicInputs": fixtures["publicInputs"], "seconds": perf_counter() - start}
+    if native_cases:
+        plain = list(ordinary_logits(runtime, native_cases, args.batch_size))
+        native_after = ordinary_logits(runtime, native_cases, args.batch_size, add_special_tokens=True)
+        result["nativeTokenizerDiagnostic"] = {
+            "defaultSpecialTokens": ordinary_metrics(runtime, zip(native_before, native_after, strict=True)),
+            "withoutSpecialTokens": ordinary_metrics(runtime, zip(plain, plain, strict=True)),
+        }
     print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
 
 
