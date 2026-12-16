@@ -18,7 +18,8 @@ def design(x, flags):
     return snapshots[..., 8:].transpose(4, 0, 1, 3, 2, 5).reshape(2, 32, 8, 16)
 
 
-def samples():
+def samples(*, with_value=False):
+    values = []
     raw = []
     labels = []
     novel = []
@@ -26,6 +27,8 @@ def samples():
         raw.append(design(x, flags))
         post = source.update.encode(x, flags[:, :, None, :])[..., 1, :]
         r, off, on, _ = policy.temporal.trust.decode(post)
+        variance = r * (1 - r) * (on - off) ** 2
+        values.append(variance[:, :, 1:].mean(2).reshape(32, 8))
         base = off + r * (on - off)
         full = np.where(flags[:, :, None, ::-1], on, off)
         assert full.shape == base.shape == (32, 4, 8, 2)
@@ -44,7 +47,8 @@ def samples():
         g = np.arange(32)
         chosen = 2 * ((g + i) % 4) + (g // 4 + i) % 2
         np.testing.assert_allclose(matrix[g, chosen], policy.encode(np.asarray([s["x"]]))[0], atol=1e-12, rtol=0)
-    return raw, np.stack(labels, axis=1), np.stack(novel)
+    panel = raw, np.stack(labels, axis=1), np.stack(novel)
+    return (*panel, np.stack(values)) if with_value else panel
 
 
 def rows(x):
@@ -58,6 +62,7 @@ def prepare(path):
 
 
 def top_two(z):
+    z = np.asarray(z, dtype=np.float64)
     cut = np.partition(z, 6, axis=-1)[..., 6:7]
     tied = np.abs(z - cut) <= 1e-12
     higher = (z > cut) & ~tied
@@ -104,11 +109,10 @@ def score_table(raw, states, target):
     return scores
 
 
-def evaluate(scores, base, full, novel, clean):
+def evaluate(scores, base, full, novel, clean, removed="uniform"):
     probs = {k: allocation(z) for k, z in scores.items()}
-    np.testing.assert_allclose(probs["removed"], 0.25, atol=1e-12, rtol=0)
-    np.testing.assert_array_equal(probs["removed"], probs["uniform"])
-    stats = policy.evaluate(probs, base, full, novel, clean)
+    np.testing.assert_array_equal(probs["removed"], probs[removed])
+    stats = policy.evaluate(probs, base[..., None], full[..., None], novel, clean)
     assert abs(stats["brier"]["uniform"] - (0.75 * base.mean() + 0.25 * full.mean())) < 1e-12
     return stats
 

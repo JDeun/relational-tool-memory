@@ -80,3 +80,39 @@ class Balanced(unittest.TestCase):
             first, last = panel.design(x, changed)
             np.testing.assert_array_equal(before, first)
             np.testing.assert_array_equal(after.reshape(32, 4, 2, 16)[:, :, i], last.reshape(32, 4, 2, 16)[:, :, i])
+
+    def test_crossing_booleans(self):
+        import rtm_pair_balanced as panel
+
+        flags = np.tri(8, dtype=bool)
+        np.testing.assert_array_equal(panel.conditional(flags), panel.conditional(flags.astype(float)))
+
+    def test_variance(self):
+        import rtm_pair_balanced as panel
+
+        rng = np.random.default_rng(861)
+        r, off, on = rng.uniform(size=(3, 256))
+        p = off + (on - off) * r
+        expected = (1 - r) * (off - p) ** 2 + r * (on - p) ** 2
+        np.testing.assert_allclose(expected, r * (1 - r) * (on - off) ** 2, atol=1e-12, rtol=0)
+        observed = policy.read_data()
+        raw = policy.encode(np.array([s["x"] for s in observed]))
+        current = policy.direct_scores(raw)["value"]
+        r, off, on, _ = panel.policy.temporal.trust.decode(raw)
+        np.testing.assert_allclose(current, r * (1 - r) * (on - off) ** 2, atol=1e-12, rtol=0)
+
+    def test_action_axis(self):
+        from unittest.mock import patch
+
+        import rtm_pair_balanced as panel
+
+        rng = np.random.default_rng(860)
+        base, full = rng.random((2, 4, 32, 8))
+        weights = np.zeros_like(base)
+        weights[:, :, :2] = 1
+        scores = {k: np.full_like(base, 0.25) for k in ("linear", "value", "removed", "uniform")}
+        scores["internal"] = weights
+        with patch.object(panel, "allocation", side_effect=lambda p: p):
+            result = panel.evaluate(scores, base, full, np.ones((4, 32), bool), True)
+        expected = np.concatenate([full[:, :, :2], base[:, :, 2:]], axis=-1)
+        self.assertAlmostEqual(result["brier"]["internal"], expected.mean())
