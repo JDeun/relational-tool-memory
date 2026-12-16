@@ -1,0 +1,224 @@
+{
+  "cases": 3072,
+  "run": 690,
+  "scopes": 48,
+  "scores": {
+    "1": {
+      "brier": {
+        "missing": {
+          "original": 0.1623780332495996,
+          "transfer1": 0.17024288960624492,
+          "transfer32": 0.16384752467469374,
+          "transfer8": 0.16573247181080958
+        },
+        "present": {
+          "original": 0.1623780332495996,
+          "transfer1": 0.15294085496306323,
+          "transfer32": 0.15513413262106934,
+          "transfer8": 0.15370512177981166
+        }
+      },
+      "byChange": {
+        "missing": {
+          "original": {
+            "independent": 0.17843178925629863,
+            "inverted": 0.14009813186629025,
+            "rebound": 0.17453238993409562,
+            "retained": 0.1564498219417139
+          },
+          "transfer1": {
+            "independent": 0.1849397683716548,
+            "inverted": 0.14567476428299225,
+            "rebound": 0.18559208545681052,
+            "retained": 0.16476494031352223
+          },
+          "transfer32": {
+            "independent": 0.17955757465515118,
+            "inverted": 0.1403609642564173,
+            "rebound": 0.17745318569314528,
+            "retained": 0.15801837409406125
+          },
+          "transfer8": {
+            "independent": 0.18067290609633116,
+            "inverted": 0.141294884008019,
+            "rebound": 0.18077257125786192,
+            "retained": 0.1601895258810262
+          }
+        },
+        "present": {
+          "original": {
+            "independent": 0.17843178925629863,
+            "inverted": 0.14009813186629025,
+            "rebound": 0.17453238993409562,
+            "retained": 0.1564498219417139
+          },
+          "transfer1": {
+            "independent": 0.17732817523800784,
+            "inverted": 0.13753294213138204,
+            "rebound": 0.13973725240850376,
+            "retained": 0.15716505007435919
+          },
+          "transfer32": {
+            "independent": 0.17842767364285286,
+            "inverted": 0.138543696471176,
+            "rebound": 0.14674614306149109,
+            "retained": 0.1568190173087574
+          },
+          "transfer8": {
+            "independent": 0.17812698428396775,
+            "inverted": 0.1378027785764617,
+            "rebound": 0.14186223757172053,
+            "retained": 0.15702848668709662
+          }
+        }
+      },
+      "improvesBoth": false,
+      "minimaxTransfer": "transfer32"
+    },
+    "2": {
+      "brier": {
+        "missing": {
+          "original": 0.15174783983786777,
+          "transfer1": 0.1526886998313475,
+          "transfer32": 0.15189056789271405,
+          "transfer8": 0.15203292734685048
+        },
+        "present": {
+          "original": 0.15174783983786777,
+          "transfer1": 0.14849580324133194,
+          "transfer32": 0.14913050867871203,
+          "transfer8": 0.1486568385606392
+        }
+      },
+      "byChange": {
+        "missing": {
+          "original": {
+            "independent": 0.1724998320462505,
+            "inverted": 0.1372296009648419,
+            "rebound": 0.14252507895682795,
+            "retained": 0.1547368473835507
+          },
+          "transfer1": {
+            "independent": 0.17226866379003603,
+            "inverted": 0.1378486385568733,
+            "rebound": 0.1454308923555262,
+            "retained": 0.15520660462295452
+          },
+          "transfer32": {
+            "independent": 0.1724839752437118,
+            "inverted": 0.13724555737904554,
+            "rebound": 0.14308136854310297,
+            "retained": 0.15475137040499587
+          },
+          "transfer8": {
+            "independent": 0.17244122906978698,
+            "inverted": 0.13729655642314384,
+            "rebound": 0.14359878967989123,
+            "retained": 0.15479513421457985
+          }
+        },
+        "present": {
+          "original": {
+            "independent": 0.1724998320462505,
+            "inverted": 0.1372296009648419,
+            "rebound": 0.14252507895682795,
+            "retained": 0.1547368473835507
+          },
+          "transfer1": {
+            "independent": 0.17076444399240553,
+            "inverted": 0.13674863085041541,
+            "rebound": 0.13169295014748614,
+            "retained": 0.15477718797502063
+          },
+          "transfer32": {
+            "independent": 0.1710591079234389,
+            "inverted": 0.1369209267214844,
+            "rebound": 0.13381564696901216,
+            "retained": 0.15472635310091265
+          },
+          "transfer8": {
+            "independent": 0.1707715326298005,
+            "inverted": 0.13679505518295831,
+            "rebound": 0.1323112403898676,
+            "retained": 0.1547495260399304
+          }
+        }
+      },
+      "improvesBoth": false,
+      "minimaxTransfer": "transfer32"
+    },
+    "4": {
+      "brier": {
+        "missing": {
+          "original": 0.14997841894030634,
+          "transfer1": 0.150380864450632,
+          "transfer32": 0.15012676335220185,
+          "transfer8": 0.15024944297260714
+        },
+        "present": {
+          "original": 0.14997841894030634,
+          "transfer1": 0.14816006983556085,
+          "transfer32": 0.1484354074768743,
+          "transfer8": 0.14823269685033394
+        }
+      },
+      "byChange": {
+        "missing": {
+          "original": {
+            "independent": 0.1707876194500382,
+            "inverted": 0.13669889610105737,
+            "rebound": 0.13766218360285984,
+            "retained": 0.15476497660726993
+          },
+          "transfer1": {
+            "independent": 0.1707876251840361,
+            "inverted": 0.13670130580286827,
+            "rebound": 0.13926186242186986,
+            "retained": 0.1547726643937538
+          },
+          "transfer32": {
+            "independent": 0.17078761962922584,
+            "inverted": 0.13669897143343823,
+            "rebound": 0.1382552449604187,
+            "retained": 0.15476521738572466
+          },
+          "transfer8": {
+            "independent": 0.17078762016678864,
+            "inverted": 0.13669919741937608,
+            "rebound": 0.13874501479005566,
+            "retained": 0.15476593951420817
+          }
+        },
+        "present": {
+          "original": {
+            "independent": 0.1707876194500382,
+            "inverted": 0.13669889610105737,
+            "rebound": 0.13766218360285984,
+            "retained": 0.15476497660726993
+          },
+          "transfer1": {
+            "independent": 0.17079044916528482,
+            "inverted": 0.13672092310183093,
+            "rebound": 0.13036376688994786,
+            "retained": 0.15476514018517978
+          },
+          "transfer32": {
+            "independent": 0.1707892029546003,
+            "inverted": 0.1367079320848618,
+            "rebound": 0.13147942863455372,
+            "retained": 0.1547650662334815
+          },
+          "transfer8": {
+            "independent": 0.1707900472496738,
+            "inverted": 0.1367157510970494,
+            "rebound": 0.1306598745600084,
+            "retained": 0.1547651144946042
+          }
+        }
+      },
+      "improvesBoth": false,
+      "minimaxTransfer": "transfer32"
+    }
+  },
+  "sourceScopesPerTest": 24
+}
