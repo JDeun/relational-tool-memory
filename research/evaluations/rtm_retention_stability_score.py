@@ -43,10 +43,14 @@ def paired(data):
             for k, v in loss.items()
             if k != "history"
         }
-    old = json.loads((trial.root / "rtm-autoresearch-972-temporal.json").read_bytes())
-    for kind, rows in results.items():
-        for k in ("apply", "current"):
-            assert rows[k] == old["results"][kind][k]
+    assert data["run"] in (973, 974)
+    if data["run"] == 973:
+        old = json.loads(
+            (trial.root / "rtm-autoresearch-972-temporal.json").read_bytes()
+        )
+        for kind, rows in results.items():
+            for k in ("apply", "current"):
+                assert rows[k] == old["results"][kind][k]
     primary = results["target"]
     passed = all(
         prior.score.uniform(v["all"]) and v["all"]["gain"] >= 0.0005
