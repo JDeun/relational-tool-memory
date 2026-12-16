@@ -36,7 +36,7 @@ def predict(x, ctx, targets, reply, n):
         a = ctx[:n] == k
         for y in (0, 1):
             c = (ctx[n : n + 256] == k) & (reply == y)
-            center, scale, coef, bias = joint.delayed.probe.fit(x[:n][a], targets[:n, y], "linear", 0.01)
+            center, scale, coef, bias = joint.delayed.probe.fit(x[:n][a], targets[:n, y][a], "linear", 0.01)
             output[c] = (bias + ((x[n : n + 256][c] - center) / scale) @ coef).clamp(0, 1)
     assert torch.isfinite(output).all()
     return output.numpy()
