@@ -41,13 +41,19 @@ NOTES = {
 }
 
 
-def prompt(ctx, note):
+def prompt(ctx, note, reverse=False):
+    answers = "A. Yes\nB. No" if reverse else "A. No\nB. Yes"
     return (
         f"Tool review. Execution route {ctx // 2}. Request group {ctx % 2}.\n"
         f"Archive notice: {note}\n"
         "According to the notice, was the record from the current deployment?\n"
-        "A. No\nB. Yes\nAnswer:"
+        f"{answers}\nAnswer:"
     )
+
+
+def first_only(rows):
+    assert len(rows) == 3072
+    return [row for i, row in enumerate(rows) if i % 16 < 2]
 
 
 def inputs():
@@ -78,6 +84,8 @@ def infer(args):
     assert set(content) == {"rows"}
     rows = content["rows"]
     assert len(rows) == 3072
+    if args.reverse_first:
+        rows = first_only(rows)
     runtime, bridge = hidden.load_runtime(args)
     ref = fresh.read(args.reuse)
     assert ref["model"] == args.model and ref["bridge"] == hidden.sha256_file(args.bridge)
@@ -102,6 +110,8 @@ def infer(args):
         "on": [None] * len(rows),
         "off": [None] * len(rows),
     }
+    if args.reverse_first:
+        proof["prompts"] = digest([prompt(c, n, True) for c, n, _ in rows])
     states = []
 
     def capture(_module, values):
@@ -110,7 +120,7 @@ def infer(args):
     with runtime.model.get_output_embeddings().register_forward_pre_hook(capture):
         for (ctx, note), indices in groups.items():
             for batch_ids in cross.chunks(indices, 16):
-                batch = runtime.batch([prompt(ctx, note)] * len(batch_ids))
+                batch = runtime.batch([prompt(ctx, note, args.reverse_first)] * len(batch_ids))
                 mass = torch.tensor([rows[i][2] for i in batch_ids], dtype=torch.float32, device=runtime.device)
                 cues = torch.full((len(batch_ids),), ctx % 2, device=runtime.device)
                 memory = cross.joint_hypothesis_vectors(mass, cues)
@@ -135,6 +145,7 @@ def main():
     q = sub.add_parser("infer")
     for key in ("input", "checkpoint", "bridge", "report", "reuse", "public", "output"):
         q.add_argument("--" + key, type=Path, required=True)
+    q.add_argument("--reverse-first", action="store_true")
     q.add_argument("--device", default="cuda")
     q.add_argument("--model", choices=MODELS, required=True)
     args = p.parse_args()
