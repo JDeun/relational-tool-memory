@@ -81,10 +81,10 @@ def check(out):
                 np.testing.assert_allclose(v[i].mean(), scores[name], rtol=0, atol=1e-12)
 
 
-def assess(errors, novel):
+def assess(errors, novel, backbones=choice.MODELS):
     brier = {k: float(v.mean()) for k, v in errors.items()}
     results = {}
-    for m in choice.MODELS:
+    for m in backbones:
         loss = errors[m + "Staged"]
         controls = [k + s for k in (*DIRECT, "linear", "bilinear") for s in ("", "Staged")] + [m]
         gain = {k: float((errors[k] - loss).mean()) for k in controls}

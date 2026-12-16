@@ -54,10 +54,10 @@ def scores(first, predictions):
     }
 
 
-def evaluate(x, predictions, truth, y, novel):
+def evaluate(x, predictions, truth, y, novel, backbones=MODELS):
     first = scores(x[:, 0], {k: v[:, 0] for k, v in predictions.items()})
     weights = {k: selection.allocate(score.reshape(4, 32)).ravel() for k, score in first.items()}
-    for name in MODELS:
+    for name in backbones:
         np.testing.assert_array_equal(weights[name + "Removed"], weights["uniform"])
     _, off, on, p = decode(x)
     full = np.where(truth[:, None], on, off)
@@ -67,7 +67,7 @@ def evaluate(x, predictions, truth, y, novel):
     losses["none"] = base
     brier = {k: float(v.mean()) for k, v in losses.items()}
     models = {}
-    for m in MODELS:
+    for m in backbones:
         gains = {
             k: brier[k] - brier[m]
             for k in ("uniform", "uncertainty", "value", "recent", "linear", "bilinear", m + "Removed")
