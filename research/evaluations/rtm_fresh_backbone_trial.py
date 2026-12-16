@@ -5,6 +5,7 @@ import gzip
 import json
 import os
 from hashlib import file_digest
+from math import isclose
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -83,7 +84,14 @@ def prepare(args, weights):
 
 def check_evidence(prepared, weights):
     assert prepared["seal"] == digest(prepared["evidence"])
-    assert prepared["cases"] == signed_cases(prepared["evidence"], weights)
+    # The seal binds the recorded values. Recomputing them can vary with the CPU math library.
+    for recorded, computed in zip(prepared["cases"], signed_cases(prepared["evidence"], weights), strict=True):
+        assert recorded | {"masses": computed["masses"], "controls": computed["controls"]} == computed
+        assert recorded["controls"].keys() == computed["controls"].keys()
+        assert all(isclose(recorded["controls"][name], value, rel_tol=0, abs_tol=1e-12)
+                   for name, value in computed["controls"].items())
+        assert all(isclose(old, new, rel_tol=0, abs_tol=1e-12)
+                   for old, new in zip(recorded["masses"], computed["masses"], strict=True))
 
 
 def predict(args, weights):

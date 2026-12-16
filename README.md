@@ -38,6 +38,7 @@ OpenAPI·MCP 경로는 실행 트랜잭션에서 정책 버전을 확인하고 �
 | 실제 CI 표본, 내구성, 배포와 복원 | [배포 후보 및 운영 검증](docs/commercial-readiness.md) |
 | 관계 발견, 개입과 Qwen 내부 결합 | [자율 관계 기억 구조도](docs/autonomous-relation-memory.md#구조) · [관계 어댑터와 수학적 계약](docs/observed-relation-design.md) |
 | API, 컨테이너와 복구 | [RTM 서비스 1.0 운영 문서](docs/rtm-service.md) |
+| Qwen·Gemma·OLMo 이식과 공개 벤치마크 | [백본·크기 비교와 새 도구 실행 시험](research-history/cross-backbone-autoresearch.md) |
 | 최초 개념·설계·검증에서 현재까지 | [설계와 연구 기록의 읽는 순서](docs/README.md#설계와-연구-기록) |
 
 ## 로컬 검증

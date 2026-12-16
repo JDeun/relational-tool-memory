@@ -98,6 +98,28 @@ python research/evaluations/rtm_cross_backbone_native_qa.py \
 
 `rtm_fresh_backbone_trial.py`의 `prepare`, `predict`, `freeze`는 공개 전에 실행합니다. `freeze`가 기록한 공동 SHA-256을 GitHub에 등록한 뒤 `outcome --published-seal`에 전달합니다. 결과 공급자는 공동 봉인에 연결한 결과에 서명하고 `audit`가 요청·출처·리비전·봉인을 다시 검증해 쌍체 차이를 계산합니다. [단계별 실행 코드](../research/evaluations/rtm_fresh_backbone_trial.py)
 
+### R674 결과
+
+GB10의 통제 OpenAPI·MCP 공급자에서 16개 스코프의 1,024건을 모두 실행했습니다. 세 후보와 기존 배포 판독은 목표 결과 확인 전에 예측을 등록했고 전 건에서 확률을 제출했습니다. 아래 차이는 각 대조군의 Brier에서 후보의 Brier를 뺀 값입니다. 구간은 분할별 스코프와 도구 묶음을 재표집한 쌍체 95% 구간입니다. [결과 공개 전 GitHub 커밋](https://github.com/JDeun/relational-tool-memory/commit/ab6badfb10da53844fdda57a4546ed014c620949) · [예측 봉인](../research/results/rtm-autoresearch-674-forecast-commitment.json)
+
+| 판독 | Brier | 구조 대비 개선 [95% 구간] | 경험 빈도 대비 개선 [95% 구간] | 효용 기준 |
+| --- | ---: | ---: | ---: | --- |
+| 기존 Qwen 0.8B 제품 | 0.16985 | 0.01224 [0.00713, 0.01737] | 0.00272 [−0.00016, 0.00560] | 미달 |
+| Qwen 2B | 0.17123 | 0.01086 [0.00531, 0.01643] | 0.00134 [−0.00183, 0.00453] | 미달 |
+| OLMo 2 1B | 0.17208 | 0.01001 [0.00445, 0.01559] | 0.00049 [−0.00275, 0.00367] | 미달 |
+| Gemma 4 E2B | 0.19546 | −0.01337 [−0.01865, −0.00804] | −0.02289 [−0.02766, −0.01817] | 미달 |
+
+동일 증거의 직접 구조 계산은 0.18209, 경험 빈도는 0.17257, 학습된 관계 분포의 정확 합산은 0.16981이었습니다. Qwen 2B는 기존 제품 대비 차이의 하한 −0.00238로 사전 허용 폭 −0.005 안에 들었습니다. 기존 제품과 Qwen 2B·OLMo 2 1B의 경험 빈도 대비 구간에는 0이 포함됐습니다. 학습된 관계를 읽는 가치는 구조 계산 대비 재현됐고, 백본 내부 판독이 같은 분포의 정확 합산보다 추가로 개선한다는 근거는 확보하지 못했습니다. [채점표](../research/results/rtm-autoresearch-674-fresh-tool-gb10.json) · [서명된 예측·실행 증거](../research/results/rtm-autoresearch-674-fresh-tool-evidence-gb10.json.gz)
+
+기존 R669 실행기는 이전 원본 채점 결과를 그대로 재현했습니다. R674에서 GB10과 Mac이 다시 계산한 관계 질량의 차이는 최대 `2.22e-16`이었습니다. 감사에서는 봉인 해시와 서명을 그대로 확인하고, 재계산한 확률에 기존 대조 검증과 같은 절대 허용 오차 `1e-12`를 적용합니다. 두 장치의 감사 출력이 바이트 단위로 일치했습니다.
+
+```sh
+export PYTHONPATH=".:tests:research/runtime:research/evaluations"
+python research/evaluations/rtm_fresh_backbone_trial.py \
+  --revision-weights research/models/rtm-paired-revision.safetensors \
+  audit --inputs research/results/rtm-autoresearch-674-fresh-tool-evidence-gb10.json.gz
+```
+
 ## R675 더 큰 백본의 이식 등록
 
 R672 판독 학습법을 Qwen3.5 4B, Gemma 4 E4B, Gemma 4 12B, OLMo 2 1B와 OLMo 3 7B에 같은 합성 분포로 적용합니다. 기존에 봉인한 R669 요청으로 우선 효용을 재생 검증합니다. 과학·지식·다국어 점수는 모델의 기본 토크나이저를 사용하는 R673 설정으로 채점합니다. 새 독립 결과를 본 뒤 학습 설정을 고르지 않습니다.
