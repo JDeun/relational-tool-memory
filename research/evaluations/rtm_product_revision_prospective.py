@@ -1,14 +1,20 @@
 """Prospective signed evaluation through independent deployed schema scopes."""
 
 import argparse
+import base64
+import binascii
 import csv
+import decimal
 import gzip
 import json
+import lzma
 import os
 import struct
 import sys
 import zlib
+from collections.abc import Callable
 from contextlib import contextmanager
+from dataclasses import dataclass
 from functools import partial
 from hashlib import sha256
 from pathlib import Path
@@ -42,10 +48,6 @@ TOOLS = ("csv-quotation", "utf8-error-policy", "struct-frame-length", "zlib-stre
 FIELDS = {"openapi": ("document", "profile_code"), "mcp": ("selector", "index")}
 
 
-def domain(split):
-    return f"rtm/{RUN}/product-prospective/{split}"
-
-
 def parse(tool, strict, malformed, sequence):
     marker = f"field-{sequence}"
     try:
@@ -66,22 +68,77 @@ def parse(tool, strict, malformed, sequence):
     return 0
 
 
+FRESH_TOOLS = ("base32-case", "decimal-precision", "json-control-character", "xz-stream")
+
+
+def fresh_parse(tool, strict, malformed, sequence):
+    marker = f"entry-{sequence}"
+    try:
+        match FRESH_TOOLS[tool - 3]:
+            case "base32-case":
+                data = base64.b32encode(marker.encode())
+                base64.b32decode(data.lower() if malformed else data, casefold=not strict)
+            case "decimal-precision":
+                context = decimal.Context(prec=4, traps=[decimal.Inexact] if strict else [])
+                context.create_decimal(f"{sequence % 10}.1234" if malformed else f"{sequence % 10}.123")
+            case "json-control-character":
+                json.loads(f'"{marker}{"\t" if malformed else ""}"', strict=strict)
+            case "xz-stream":
+                data = lzma.compress(marker.encode())
+                (lzma.decompress if strict else lzma.LZMADecompressor().decompress)(data[:-8] if malformed else data)
+    except (binascii.Error, decimal.Inexact, json.JSONDecodeError, lzma.LZMAError):
+        return 1
+    return 0
+
+
+@dataclass(frozen=True)
+class Fixture:
+    run: int
+    tools: tuple
+    fields: dict
+    parser: Callable
+
+    @property
+    def before(self):
+        return f"r{self.run}-parser-before"
+
+    @property
+    def after(self):
+        return f"r{self.run}-parser-after"
+
+
+FIXTURES = {RUN: Fixture(RUN, TOOLS, FIELDS, parse),
+            674: Fixture(674, FRESH_TOOLS, {"openapi": ("job", "probe_id"), "mcp": ("operation", "case_index")},
+                         fresh_parse)}
+fixture = FIXTURES[RUN]
+
+
+def select_fixture(run):
+    global fixture
+    fixture = FIXTURES[run]
+    return fixture
+
+
+def domain(split):
+    return f"rtm/{fixture.run}/product-prospective/{split}"
+
+
 def source_for(split, group):
     return SOURCES[(SPLITS.index(split) + group) % len(SOURCES)]
 
 
 def scope_name(split, group):
-    return f"r{RUN}-{split}-{source_for(split, group)}-{group}"
+    return f"r{fixture.run}-{split}-{source_for(split, group)}-{group}"
 
 
 def point(source, profile):
-    outer, inner = FIELDS[source]
+    outer, inner = fixture.fields[source]
     return {"payload": {outer: {inner: profile}}, "context": {}}
 
 
 def scope_manifest(split, group, weights_digest, *, reuse_prefix):
     source = source_for(split, group)
-    outer, inner = FIELDS[source]
+    outer, inner = fixture.fields[source]
     schema = product.object_field(outer, product.object_field(inner, product.PROFILE))
     return {"name": scope_name(split, group), "schema": schema, "points": [point(source, p) for p in range(4)],
             "compound": False, "bind_policy_version": True, "require_execution_receipts": True,
@@ -92,38 +149,40 @@ def scope_manifest(split, group, weights_digest, *, reuse_prefix):
 def provider(source, request, *, outcome_seal=None):
     scope, episode, epoch, target = (request[k] for k in ("scope", "episode", "epoch", "target"))
     split = scope.split("-")[1]
-    fixture = domain(split)
-    key = signed.signer(source, fixture)
+    namespace = domain(split)
+    key = signed.signer(source, namespace)
     if epoch in ("before", "after"):
         if not 0 <= episode < paired.PER_NAMESPACE or target is not None or request["profiles"] != list(range(4)):
             raise ToolProtocolError("Invalid revision calibration request.")
         group = episode // paired.PER_SCOPE
-        policy = paired.policy(episode, epoch, fixture)
+        policy = paired.policy(episode, epoch, namespace)
     else:
         if not experiment.CALIBRATION_CASES <= episode < experiment.END:
             raise ToolProtocolError("Expected a separate held policy.")
         group = experiment.coordinates(episode)[0]
-        policy = experiment.world(episode, namespace=fixture)
+        policy = experiment.world(episode, namespace=namespace)
         if target != policy.query or target in request["profiles"]:
             raise ToolProtocolError("A forecast witness cannot inspect the held result.")
-    version = BEFORE if epoch == "before" else AFTER
+    version = fixture.before if epoch == "before" else fixture.after
     if (scope != scope_name(split, group) or source != source_for(split, group) or request["version"] != version
             or request["lane"] not in (0, 1) or (epoch == "outcome") != (outcome_seal is not None)):
         raise ToolProtocolError("Unapproved scope, epoch, or outcome stage.")
     if epoch == "outcome":
-        return product.complete_outcome(request, policy, key, point(source, target), parse=parse, seal=outcome_seal)
+        return product.complete_outcome(request, policy, key, point(source, target), parse=fixture.parser, seal=outcome_seal)
     if epoch == "survey":
         if request["profiles"]:
             raise ToolProtocolError("Survey observations are set by the approved tool.")
         profiles = [p for p in range(4) if not policy.gate & (1 << p)
                     and routes.resolve_route(policy, p) == request["lane"]]
         request = request | {"profiles": profiles}
-    return product.stage_packet(source, request, policy, key, fixture, parse=parse)
+    return product.stage_packet(source, request, policy, key, namespace, parse=fixture.parser)
 
 
 @contextmanager
 def witnesses(outcome_seal=None):
-    arguments = () if outcome_seal is None else ("--outcome-seal", outcome_seal)
+    arguments = ("--fixture", str(fixture.run))
+    if outcome_seal is not None:
+        arguments += ("--outcome-seal", outcome_seal)
     with (persistent_http_tool(publication=product.PUBLICATION, endpoint=product.PATH,
                                provider=partial(provider, "openapi", outcome_seal=outcome_seal)) as http,
           grouped.mcp_tool(__file__, arguments=arguments, structured=True) as mcp):
@@ -132,7 +191,7 @@ def witnesses(outcome_seal=None):
 
 def request_packets(call, scope, plan, episode, attempt, epoch, profiles, target):
     return [call({"request": {"scope": scope, "plan": plan, "episode": episode, "nonce": attempt,
-                              "epoch": epoch, "version": BEFORE if epoch == "before" else AFTER,
+                              "epoch": epoch, "version": fixture.before if epoch == "before" else fixture.after,
                               "lane": lane, "profiles": list(points), "target": target}})
             for lane, points in enumerate(profiles)]
 
@@ -151,7 +210,7 @@ def calibration(meta, schema, call, execute, split, group):
     status, approval = execute.request("GET", f"{API}/{meta['name']}/revision-evidence-plan")
     assert status == 200 and approval["profiles"] == [request_identity(**item) for item in meta["points"]]
     meta["plan"], meta["source"] = approval["plan_sha256"], source
-    for revision, version in enumerate((BEFORE, AFTER)):
+    for revision, version in enumerate((fixture.before, fixture.after)):
         change = product.event(meta, schema, f"epoch-{revision}", revision, version, "policy_epoch")
         assert product.post_event(execute, meta, change) == (201, {"revision": revision + 1, "replayed": False})
     events = []
@@ -161,7 +220,7 @@ def calibration(meta, schema, call, execute, split, group):
         instance = digest([domain(split), name, episode])
         phases = {epoch: request_packets(call, name, meta["plan"], episode, attempt, epoch, (range(4), range(4)), None)
                   for epoch in ("before", "after")}
-        event = product.event(meta, schema, attempt, ordinal + 2, AFTER, "record_revision_pair",
+        event = product.event(meta, schema, attempt, ordinal + 2, fixture.after, "record_revision_pair",
                               instance=instance, replaces=None, **phases)
         assert product.post_event(execute, meta, event) == (201, {"revision": ordinal + 3, "replayed": False})
         events.append(event)
@@ -175,7 +234,7 @@ def calibration_masks(meta, events, split, group):
         assert event["event_id"] == f"pair-{ordinal}" and event["expected_revision"] == ordinal + 2
         assert event["instance"] == digest([domain(split), meta["name"], episode])
         reads = [verified_pair(event[phase], meta, event["instance"], event["event_id"], version, None)
-                 for phase, version in (("before", BEFORE), ("after", AFTER))]
+                 for phase, version in (("before", fixture.before), ("after", fixture.after))]
         (old_gate, _, old), (new_gate, _, new) = reads
         assert old_gate == new_gate and all(mask == 15 for mask, _ in (*old, *new))
         evidence.append((old_gate, [seen for _, seen in old], [seen for _, seen in new]))
@@ -199,14 +258,14 @@ def case_forecast(meta, schema, call, execute, split, episode):
     attempt = digest([domain(split), name, "held", episode])
     instance = digest([domain(split), name, episode])
     survey = request_packets(call, name, plan, episode, survey_attempt, "survey", ((), ()), target)
-    gate, route, initial = verified_pair(survey, meta, instance, survey_attempt, AFTER, target)
+    gate, route, initial = verified_pair(survey, meta, instance, survey_attempt, fixture.after, target)
     assert gate & (1 << target)
     known = initial[route][0]
     probe = next((p for p in policy.choices if not known & (1 << p)), policy.choices[0])
     profiles = [[p for p in range(4) if known & (1 << p) or (lane == route and p == probe)]
                 for lane, (known, _) in enumerate(initial)]
     current = request_packets(call, name, plan, episode, attempt, "current", profiles, target)
-    query = {"attempt": attempt, "instance": instance, "source": meta["source"], "policy_version": AFTER,
+    query = {"attempt": attempt, "instance": instance, "source": meta["source"], "policy_version": fixture.after,
              "forecast": {**meta["points"][target], "schema_sha256": schema.digest}, "current": current}
     response = product.get_forecast(execute, meta, query)
     return {"episode": episode, "target": target, "probe": probe, "survey": survey, "query": query, "response": response}
@@ -219,19 +278,19 @@ def audit_forecast(row, meta, split, group, weights, posterior, reset):
     attempt = digest([domain(split), name, "held", episode])
     policy = experiment.world(episode, namespace=domain(split))
     assert group == experiment.coordinates(episode)[0] and target == policy.query
-    assert query == {"attempt": attempt, "instance": instance, "source": meta["source"], "policy_version": AFTER,
+    assert query == {"attempt": attempt, "instance": instance, "source": meta["source"], "policy_version": fixture.after,
                      "forecast": {**meta["points"][target], "schema_sha256": ToolSchema(meta["schema"]).digest},
                      "current": query["current"]}
     survey_attempt = digest([domain(split), name, "survey", episode])
-    gate, route, initial = verified_pair(survey, meta, instance, survey_attempt, AFTER, target)
-    new_gate, new_route, states = verified_pair(query["current"], meta, instance, attempt, AFTER, target)
+    gate, route, initial = verified_pair(survey, meta, instance, survey_attempt, fixture.after, target)
+    new_gate, new_route, states = verified_pair(query["current"], meta, instance, attempt, fixture.after, target)
     probe = next((p for p in policy.choices if not initial[route][0] & (1 << p)), policy.choices[0])
     assert (gate, route) == (new_gate, new_route) and gate & (1 << target) and probe == row["probe"]
     assert states[1 - route] == initial[1 - route] and states[route][0] == initial[route][0] | (1 << probe)
     assert states[route][1] & initial[route][0] == initial[route][1]
     controls, numeric = control_scores(weights, posterior, reset, gate, route, target, states)
     assert response["revision"] == 2 + paired.PER_SCOPE
-    assert (response["attempt"], response["policy_version"]) == (attempt, AFTER)
+    assert (response["attempt"], response["policy_version"]) == (attempt, fixture.after)
     if (posterior.amax(-1) < MINIMUM_CONFIDENCE).any():
         assert response["status"] == "abstained" and response["probabilities"] is None
         return controls | {"qwenJoint": .5}, None
@@ -256,7 +315,7 @@ def verified_outcome(meta, row, packet, seal, split):
     key.verify(bytes.fromhex(packet["signature"]), product.outcome_signature_payload(digest([meta["plan"], seal]), receipt))
     outcome = receipt["outcome"]
     assert type(outcome) is int and outcome in (0, 1)
-    assert receipt == {"attempt": row["query"]["attempt"], "scope": meta["name"], "policy_version": AFTER,
+    assert receipt == {"attempt": row["query"]["attempt"], "scope": meta["name"], "policy_version": fixture.after,
                        "request_sha256": request_identity(**meta["points"][row["target"]]), "status": "completed",
                        "outcome": outcome}
     return outcome
@@ -293,29 +352,37 @@ def forecast_scopes(args, workspace, weights):
     return results
 
 
-def capture(args, weights):
+def prepare(args, weights, workspace):
     for tool in range(3, 7):
-        assert [parse(tool, strict, bad, 27) for strict in (False, True) for bad in (False, True)] == [0, 0, 0, 1]
+        assert [fixture.parser(tool, strict, bad, 27) for strict in (False, True) for bad in (False, True)] == [0, 0, 0, 1]
+    return {"run": fixture.run, "release": args.release, "bundleSha256": weights.digest,
+            "adapterSha256": sha256(args.weights.read_bytes()).hexdigest(), "prefixReuse": args.reuse_prefix,
+            "scopes": forecast_scopes(args, workspace, weights)}
+
+
+def outcomes_for(scopes, seal):
+    with witnesses(seal) as calls:
+        return {scope["meta"]["name"]: [signed_outcome(calls[scope["meta"]["source"]], scope["meta"], row)
+                                         for row in scope["rows"]] for scope in scopes}
+
+
+def capture(args, weights):
     with TemporaryDirectory(prefix="rtm-product-prospective-") as directory:
         workspace = Path(directory)
-        sealed = {"run": RUN, "release": args.release, "bundleSha256": weights.digest,
-                  "adapterSha256": sha256(args.weights.read_bytes()).hexdigest(), "prefixReuse": args.reuse_prefix,
-                  "scopes": forecast_scopes(args, workspace, weights)}
+        sealed = prepare(args, weights, workspace)
         with (workspace / "forecast-seal.json").open("x") as handle:
             handle.write(canonical(sealed))
             handle.flush()
             os.fsync(handle.fileno())
         seal = sha256((workspace / "forecast-seal.json").read_bytes()).hexdigest()
         print(f"forecast seal {seal}", file=sys.stderr, flush=True)
-        with witnesses(seal) as calls:
-            outcomes = {scope["meta"]["name"]: [signed_outcome(calls[scope["meta"]["source"]], scope["meta"], row)
-                                                for row in scope["rows"]] for scope in sealed["scopes"]}
+        outcomes = outcomes_for(sealed["scopes"], seal)
     return {"sealed": sealed, "seal": seal, "outcomes": outcomes}
 
 
 def score(tape, weights):
     sealed, seal = tape["sealed"], tape["seal"]
-    assert sealed["run"] == RUN and sealed["bundleSha256"] == weights.digest and digest(sealed) == seal
+    assert sealed["run"] == fixture.run and sealed["bundleSha256"] == weights.digest and digest(sealed) == seal
     per_split, losses, blocks, masks = {}, [], [], []
     assert len(sealed["scopes"]) == len(SPLITS) * len(experiment.PANELS)
     for split in SPLITS:
@@ -346,7 +413,7 @@ def score(tape, weights):
                 if delta is not None:
                     deltas.append(delta)
                 truth.append(verified_outcome(meta, row, packet, seal, split))
-                tool = TOOLS[experiment.coordinates(row["episode"])[3] - 3]
+                tool = fixture.tools[experiment.coordinates(row["episode"])[3] - 3]
                 masks.append((experiment.PANELS[group].startswith("novel/"), tool))
                 blocks_rows.append({"effective": {"request": {"scope_id": meta["name"]}}, "tool": tool})
         cases = len(experiment.PANELS) * experiment.HELD_PER_SCOPE
@@ -356,14 +423,15 @@ def score(tape, weights):
         blocks.append(support.block_draws(blocks_rows))
         per_split[split] = {"cases": cases, "abstained": abstentions, "maximumReadoutDelta": max(deltas, default=None),
                             "brier": {name: float(values.mean()) for name, values in loss.items()}}
-    brier, gains, gates = paired_summary(losses, blocks, masks, per_split, run=RUN, tool_names=TOOLS)
+    brier, gains, gates = paired_summary(losses, blocks, masks, per_split, run=fixture.run, tool_names=fixture.tools)
     gates["productCoverage"] = all(row["abstained"] == 0 for row in per_split.values())
-    return {"run": RUN, "release": sealed["release"], "forecastSeal": seal, "bundleSha256": weights.digest,
+    return {"run": fixture.run, "release": sealed["release"], "forecastSeal": seal, "bundleSha256": weights.digest,
             "gates": gates, "accepted": all(gates.values()), "brier": brier, "pairedGains": gains, "splits": per_split}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--fixture", type=int, choices=FIXTURES, default=RUN)
     parser.add_argument("--stdio", action="store_true")
     parser.add_argument("--outcome-seal")
     parser.add_argument("--checkpoint", type=Path)
@@ -374,6 +442,7 @@ if __name__ == "__main__":
     parser.add_argument("--capture", type=Path)
     parser.add_argument("--audit", type=Path)
     args = parser.parse_args()
+    select_fixture(args.fixture)
     if args.stdio:
         grouped.stdio(partial(provider, "mcp", outcome_seal=args.outcome_seal), name="Prospective parser witness",
                       structured=True, payload_model=product.Envelope)
