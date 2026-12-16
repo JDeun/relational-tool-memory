@@ -75,8 +75,30 @@ def exact_checks():
                   for request, row in zip(requests, points, strict=True)]
     altered = RequestConditionGrid(points, active, columns, evidence, confounded, candidates=candidates)
     assert altered.complete_tables() is not None and altered.qualify(independent) == (None, None)
+
+    # Three observed corners also fit a constant table. The fourth distinguishes the conjunction.
+    partial = [(str(point), Evidence(point, (60 >> profile) & 1, "intervention"))
+               for point, profile in profiles.items() if point // PROFILE_COUNT < 3]
+    legacy = RequestConditionGrid(points, active, columns, partial, requests)
+    legacy_view, _ = legacy.qualify(independent)
+    assert legacy_view[0].field is None and legacy_view[1] == (60,)
+    guarded = RequestConditionGrid(points, active, columns, partial, requests, candidates=candidates)
+    probe = distinguishing_probe(guarded, independent)
+    assert guarded.qualify(independent)[0] is None and probe // PROFILE_COUNT == 3
+    assert outcomes(guarded.state, 7, 31)[0] and outcomes(guarded.state, 7, 31)[1]
     return {"run": 650, "representedBooleanFunctions": sorted(functions), "exactSupportChecks": comparisons,
-            "singleSourceRejected": True, "rawConfoundingRejected": True}
+            "singleSourceRejected": True, "rawConfoundingRejected": True,
+            "legacyUnseenCorner": {"singleGrammarForecast": (60 >> 7) & 1, "conjunctionOutcome": (188 >> 7) & 1,
+                                    "compoundGrammarAbstained": True, "nextProbe": probe}}
+
+
+def distinguishing_probe(grid, read_sources):
+    class Probe:
+        @staticmethod
+        def joint_check(_anchor, point):
+            return point
+
+    return grid.next_query(Probe(), read_sources)
 
 
 def declaration(role):
