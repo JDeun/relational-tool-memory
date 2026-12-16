@@ -28,9 +28,17 @@ from rtm_service.ledger import canonical
 
 RUN = 674
 BRIDGES = {
-    "qwen-2b": (672, "8135fc2cc5d5fe4ae1516cf300cc50123f525d2668e77fdb76e90533f68ff548"),
-    "gemma-e2b": (672, "7c26ea36057040c4873a0d3801f84ebbea28a1deab2a42c12f154a67f7594f04"),
-    "olmo-1b": (675, "a728f3d173e58ea4ae86f431d99c042ffe16217046594a56b97e3d38ff334840"),
+    674: {
+        "qwen-2b": (672, "8135fc2cc5d5fe4ae1516cf300cc50123f525d2668e77fdb76e90533f68ff548"),
+        "gemma-e2b": (672, "7c26ea36057040c4873a0d3801f84ebbea28a1deab2a42c12f154a67f7594f04"),
+        "olmo-1b": (675, "a728f3d173e58ea4ae86f431d99c042ffe16217046594a56b97e3d38ff334840"),
+    },
+    677: {
+        "qwen-4b": (675, "ae545cc6a67b7ccb85e56a766849667c664c2929de97e9612fe3faf5f12a4e64"),
+        "gemma-e4b": (675, "65d7f3c5298eedbed4928cb9395c3178246feb2d5ff7e861d0fb2824303b34e5"),
+        "olmo3-7b": (675, None),
+        "gemma-12b": (675, None),
+    },
 }
 
 
@@ -48,7 +56,7 @@ def write(path, data):
 
 
 def signed_cases(prepared, weights):
-    assert prepared["run"] == RUN and prepared["bundleSha256"] == weights.digest
+    assert prepared["run"] == trial.fixture.run and prepared["bundleSha256"] == weights.digest
     keys = [(split, group) for split in trial.SPLITS for group in range(len(experiment.PANELS))]
     cases = []
     for (split, group), entry in zip(keys, prepared["scopes"], strict=True):
@@ -101,7 +109,7 @@ def predict(args, weights):
     repo, revision = verify_checkpoint(args.model, args.checkpoint)
     with args.bridge.open("rb") as file:
         bridge_sha = file_digest(file, "sha256").hexdigest()
-    registered_run, registered_bridge = BRIDGES[args.model]
+    registered_run, registered_bridge = BRIDGES[args.cohort][args.model]
     assert source["run"] == registered_run and (source["model"], source["revision"]) == (repo, revision)
     assert bridge_sha == registered_bridge == source["adaptation"]["sha256"]
     assert source["adaptation"]["preciseToolHead"] and source["signedSeal"] != prepared["seal"]
@@ -127,10 +135,12 @@ def freeze(args, weights):
     prepared = read(args.inputs)
     check_evidence(prepared, weights)
     candidates = sorted((read(path) for path in args.forecasts), key=lambda value: value["model"])
-    assert [candidate["model"] for candidate in candidates] == sorted(BRIDGES)
+    registered = BRIDGES[args.cohort]
+    assert [candidate["model"] for candidate in candidates] == sorted(registered)
     attempts = {case["attempt"]: case["predicted"] for case in prepared["cases"]}
     for candidate in candidates:
-        assert candidate["bridgeSha256"] == BRIDGES[candidate["model"]][1]
+        assert registered[candidate["model"]][1] is not None
+        assert candidate["bridgeSha256"] == registered[candidate["model"]][1]
         assert candidate["forecastInputs"] == prepared["seal"]
         assert candidate["forecasts"].keys() == attempts.keys()
         for attempt, value in candidate["forecasts"].items():
@@ -183,7 +193,7 @@ def audit(args, weights):
     incumbent = tool_metrics(cases, common | {"RTM": common["releasedQwen"]})
     incumbent["coverage"] = coverage
     incumbent["passesPredictiveGate"] &= coverage == len(cases)
-    print(json.dumps({"run": RUN, "seal": seal, "scopes": len(prepared["evidence"]["scopes"]), "cases": len(cases),
+    print(json.dumps({"run": args.cohort, "seal": seal, "scopes": len(prepared["evidence"]["scopes"]), "cases": len(cases),
                       "release": prepared["evidence"]["release"], "scores": scores_by_model, "incumbent": incumbent},
                      sort_keys=True, indent=2, allow_nan=False))
 
@@ -191,6 +201,7 @@ def audit(args, weights):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--revision-weights", type=Path, required=True)
+    parser.add_argument("--cohort", type=int, choices=BRIDGES, default=RUN)
     modes = parser.add_subparsers(dest="phase", required=True)
     first = modes.add_parser("prepare")
     first.add_argument("--checkpoint", type=Path, required=True)
@@ -202,12 +213,12 @@ if __name__ == "__main__":
     model = modes.add_parser("predict")
     for option in ("inputs", "checkpoint", "bridge", "report", "output"):
         model.add_argument(f"--{option}", type=Path, required=True)
-    model.add_argument("--model", choices=BRIDGES, required=True)
+    model.add_argument("--model", choices=sorted({name for cohort in BRIDGES.values() for name in cohort}), required=True)
     model.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     model.set_defaults(run=predict)
     seal = modes.add_parser("freeze")
     seal.add_argument("--inputs", type=Path, required=True)
-    seal.add_argument("--forecasts", type=Path, nargs=len(BRIDGES), required=True)
+    seal.add_argument("--forecasts", type=Path, nargs="+", required=True)
     seal.add_argument("--output", type=Path, required=True)
     seal.set_defaults(run=freeze)
     final = modes.add_parser("outcome")
@@ -219,5 +230,5 @@ if __name__ == "__main__":
     review.add_argument("--inputs", type=Path, required=True)
     review.set_defaults(run=audit)
     options = parser.parse_args()
-    trial.select_fixture(RUN)
+    trial.select_fixture(options.cohort)
     options.run(options, RevisionWeights.load(options.revision_weights))

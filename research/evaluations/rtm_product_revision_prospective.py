@@ -3,9 +3,11 @@
 import argparse
 import base64
 import binascii
+import bz2
 import csv
 import decimal
 import gzip
+import ipaddress
 import json
 import lzma
 import os
@@ -20,6 +22,7 @@ from hashlib import sha256
 from pathlib import Path
 from secrets import token_hex
 from tempfile import TemporaryDirectory
+from urllib.parse import parse_qsl
 
 import numpy as np
 import rtm_active_approval_structure as experiment
@@ -69,6 +72,7 @@ def parse(tool, strict, malformed, sequence):
 
 
 FRESH_TOOLS = ("base32-case", "decimal-precision", "json-control-character", "xz-stream")
+EXTENDED_TOOLS = ("ip-network-host-bits", "base64-alphabet", "query-missing-value", "bz2-trailer")
 
 
 def fresh_parse(tool, strict, malformed, sequence):
@@ -91,6 +95,26 @@ def fresh_parse(tool, strict, malformed, sequence):
     return 0
 
 
+def extended_parse(tool, strict, malformed, sequence):
+    marker = f"case-{sequence}"
+    try:
+        match EXTENDED_TOOLS[tool - 3]:
+            case "ip-network-host-bits":
+                address = f"192.0.{sequence % 256}.{1 if malformed else 0}/24"
+                ipaddress.ip_network(address, strict=strict)
+            case "base64-alphabet":
+                encoded = base64.b64encode(marker.encode())
+                base64.b64decode(encoded + (b"!" if malformed else b""), validate=strict)
+            case "query-missing-value":
+                parse_qsl(f"example={marker}" + ("&tag" if malformed else "&tag=value"), strict_parsing=strict)
+            case "bz2-trailer":
+                data = bz2.compress(marker.encode())
+                (bz2.decompress if strict else bz2.BZ2Decompressor().decompress)(data[:-9] if malformed else data)
+    except (ValueError, OSError, EOFError):
+        return 1
+    return 0
+
+
 @dataclass(frozen=True)
 class Fixture:
     run: int
@@ -109,7 +133,9 @@ class Fixture:
 
 FIXTURES = {RUN: Fixture(RUN, TOOLS, FIELDS, parse),
             674: Fixture(674, FRESH_TOOLS, {"openapi": ("job", "probe_id"), "mcp": ("operation", "case_index")},
-                         fresh_parse)}
+                         fresh_parse),
+            677: Fixture(677, EXTENDED_TOOLS, {"openapi": ("experiment", "branch"), "mcp": ("record", "choice")},
+                         extended_parse)}
 fixture = FIXTURES[RUN]
 
 
