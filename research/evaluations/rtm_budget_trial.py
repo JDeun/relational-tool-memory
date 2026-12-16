@@ -1,6 +1,7 @@
 """Prospective selective inspections. Policies never see witnesses they did not buy."""
 
 import argparse
+from functools import cache
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +17,21 @@ from rtm_model.revision_evidence import digest
 RUNS = (726, 727)
 THRESHOLDS = {"gain": 0.008734794452524444, "uncertainty": 0.22322850045596232}
 ARMS = ("gain", "uncertainty", "hash")
+
+
+DYNAMIC = (729, 730)
+COSTS = Path("research/results/rtm-autoresearch-729-costs.json.gz")
+COST_HASH = "09afd9c21d29004a5f8f88c45050f97d21d96f0f954b34320b85443d6ef22797"
+
+
+def arms(runs):
+    return ("gain", "uncertainty", "pair", "all") if runs == DYNAMIC else ARMS
+
+
+@cache
+def costs():
+    assert decoder.sha256_file(COSTS) == COST_HASH
+    return {k: {(n, left): v for n, left, v in rows} for k, rows in fresh.read(COSTS).items()}
 
 
 class Inspections:
@@ -79,13 +95,26 @@ def derive(weights, scopes, calls=None):
         results = {}
         used = set()
         memories = []
-        for key in ARMS:
+        dynamic = trial.fixture.run in DYNAMIC
+        for key in arms(DYNAMIC if dynamic else RUNS):
+            cost = costs().get(key) if dynamic else None
+            policy = "gain" if key == "pair" else key
             source.visible = {}
             pred, choices, _ = budget.play(
-                public, source, key, THRESHOLDS, random_first=coins, memories=memories if key == "gain" else None
+                public,
+                source,
+                policy,
+                THRESHOLDS,
+                random_first=coins,
+                costs=cost,
+                memories=memories if key == "gain" else None,
             )
-            assert set(source.visible) == {i for i, use in enumerate(choices) if use} and len(source.visible) == 32
-            check, again, _ = budget.play(public, dict(source.visible), key, THRESHOLDS, random_first=coins)
+            assert set(source.visible) == {i for i, use in enumerate(choices) if use} and len(source.visible) == (
+                64 if key == "all" else 32
+            )
+            check, again, _ = budget.play(
+                public, dict(source.visible), policy, THRESHOLDS, random_first=coins, costs=cost
+            )
             assert again == choices and torch.equal(pred, check)
             used.update(source.visible)
             results[key] = (pred, choices)
@@ -105,9 +134,9 @@ def derive(weights, scopes, calls=None):
     return cases
 
 
-def prepare(weights):
+def prepare(weights, runs=RUNS):
     data = {"groups": {}, "cases": []}
-    for run in RUNS:
+    for run in runs:
         trial.select_fixture(run)
         scopes = one.collect_scopes(weights, survey_only=True)
         with trial.witnesses() as calls:
@@ -116,20 +145,22 @@ def prepare(weights):
     return data
 
 
-def verify(sealed, weights):
+def verify(sealed, weights, runs=RUNS):
+    if runs == DYNAMIC:
+        assert sealed["costs"] == COST_HASH
     data, proof = sealed["data"], sealed["proof"]
     assert sealed["thresholds"] == THRESHOLDS
-    assert sealed["weights"] == weights.digest and set(data["groups"]) == set(map(str, RUNS))
+    assert sealed["weights"] == weights.digest and set(data["groups"]) == set(map(str, runs))
     expected = []
-    for run in RUNS:
+    for run in runs:
         trial.select_fixture(run)
         expected.extend(derive(weights, data["groups"][str(run)]))
     cases = data["cases"]
     assert len({row["attempt"] for row in cases}) == 2048
     for row, calculated in zip(cases, expected, strict=True):
         np.testing.assert_allclose(row["memory"], calculated["memory"], rtol=0, atol=1e-12)
-        assert set(row["direct"]) == set(ARMS)
-        assert all(abs(row["direct"][k] - calculated["direct"][k]) < 1e-12 for k in ARMS)
+        assert set(row["direct"]) == set(arms(runs))
+        assert all(abs(row["direct"][k] - calculated["direct"][k]) < 1e-12 for k in arms(runs))
         assert row | {"memory": calculated["memory"], "direct": calculated["direct"]} == calculated
     rows = decoder.stream.inputs(cases)
     assert proof["inputs"] == digest(rows) and proof["model"] == "olmo-1b"
@@ -140,7 +171,9 @@ def verify(sealed, weights):
     ctx = torch.tensor([case["ctx"] for case in cases])
     off = decoder.decoder.apply(torch.zeros(2048, 16, dtype=torch.float64), ctx, decoder.load_file(decoder.DECODER))
     np.testing.assert_allclose(proof["offMatched"], off, rtol=0, atol=1e-10)
-    return {k: [c["direct"][k] for c in cases] for k in ARMS} | {k: proof[k] for k in ("on", "old", "offMatched")}
+    return {k: [c["direct"][k] for c in cases] for k in arms(runs)} | {
+        k: proof[k] for k in ("on", "old", "offMatched")
+    }
 
 
 def pooled(delta, novel):
@@ -158,16 +191,16 @@ def pooled(delta, novel):
     }
 
 
-def audit(archive, weights):
+def audit(archive, weights, runs=RUNS):
     sealed, seal = archive["sealed"], archive["seal"]
     assert digest(sealed) == seal
-    predictions = verify(sealed, weights)
+    predictions = verify(sealed, weights, runs)
     data = sealed["data"]
     cases = data["cases"]
     novel = np.array([row["novel"] for row in cases])
     labels = []
     assert len(archive["outcomes"]) == 32
-    for run in RUNS:
+    for run in runs:
         trial.select_fixture(run)
         for scope in data["groups"][str(run)]:
             meta = scope["meta"]
@@ -175,9 +208,10 @@ def audit(archive, weights):
                 assert row["query"]["attempt"] == cases[len(labels)]["attempt"]
                 labels.append(trial.verified_outcome(meta, row, packet, seal, scope["split"]))
     losses = {k: (np.asarray(values) - labels) ** 2 for k, values in predictions.items()}
-    policy = {k: pooled(losses[k] - losses["gain"], novel) for k in ("hash", "uncertainty")}
+    controls = ("pair", "uncertainty") if runs == DYNAMIC else ("hash", "uncertainty")
+    policy = {k: pooled(losses[k] - losses["gain"], novel) for k in controls}
     internal = {}
-    for i, run in enumerate(RUNS):
+    for i, run in enumerate(runs):
         block = slice(1024 * i, 1024 * (i + 1))
         internal[str(run)] = {
             k: one.comparison((losses[k] - losses["on"])[block], novel[block]) for k in ("gain", "old", "offMatched")
@@ -186,10 +220,10 @@ def audit(archive, weights):
     preserved = sum(v["cases"] for v in ordinary.values()) == 612 and all(
         v["maxLogitDelta"] == 0 for v in ordinary.values()
     )
-    counts = {k: sum(row["selected"][k] for row in cases) for k in ARMS}
-    assert set(counts.values()) == {1024}
+    counts = {k: sum(row["selected"][k] for row in cases) for k in arms(runs)}
+    assert all(n == (2048 if k == "all" else 1024) for k, n in counts.items())
     return {
-        "runs": list(RUNS),
+        "runs": list(runs),
         "seal": seal,
         "cases": len(cases),
         "selected": counts,
@@ -207,15 +241,17 @@ def audit(archive, weights):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--dynamic", action="store_true")
     parser.add_argument("phase", choices=("prepare", "seal", "outcomes", "audit"))
     for name in ("data", "proof", "output"):
         parser.add_argument("--" + name, type=Path)
     parser.add_argument("--published")
     args = parser.parse_args()
+    runs = DYNAMIC if args.dynamic else RUNS
     torch.set_num_threads(1)
     weights = decoder.RevisionWeights.load(decoder.plan.WEIGHTS)
     if args.phase == "prepare":
-        fresh.write(args.output, prepare(weights))
+        fresh.write(args.output, prepare(weights, runs))
     elif args.phase == "seal":
         proof = fresh.read(args.proof)
         data = fresh.read(args.data)
@@ -230,13 +266,14 @@ def main():
             "source": decoder.sha256_file(Path(__file__)),
             "selector": decoder.sha256_file(Path(budget.__file__)),
             "thresholds": THRESHOLDS,
+            **({"costs": COST_HASH} if runs == DYNAMIC else {}),
         }
-        forecasts = verify(sealed, weights)
+        forecasts = verify(sealed, weights, runs)
         seal = digest(sealed)
         fresh.write(args.output, {"sealed": sealed, "seal": seal})
         decoder.print_report(
             {
-                "runs": list(RUNS),
+                "runs": list(runs),
                 "commitment": seal,
                 "forecasts": digest(forecasts),
                 "cases": len(data["cases"]),
@@ -246,12 +283,12 @@ def main():
     elif args.phase == "outcomes":
         archive = fresh.read(args.data)
         assert digest(archive["sealed"]) == archive["seal"] == args.published
-        verify(archive["sealed"], weights)
+        verify(archive["sealed"], weights, runs)
         fresh.write(
-            args.output, archive | {"outcomes": decoder.excursion.outcomes(archive["sealed"], archive["seal"], RUNS)}
+            args.output, archive | {"outcomes": decoder.excursion.outcomes(archive["sealed"], archive["seal"], runs)}
         )
     else:
-        decoder.print_report(audit(fresh.read(args.data), weights))
+        decoder.print_report(audit(fresh.read(args.data), weights, runs))
 
 
 if __name__ == "__main__":

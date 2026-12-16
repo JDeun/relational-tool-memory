@@ -35,8 +35,7 @@ def checks():
     assert values[64, 32] == 8 and all(c == 0.25 for c in costs.values())
 
 
-def study():
-    weights = budget.dr.RevisionWeights.load(budget.dr.plan.WEIGHTS)
+def calibrate(weights):
     scores = defaultdict(list)
     for pair in (711, 713):
         for _, public, outcomes, _, _ in budget.streams(pair, weights):
@@ -44,6 +43,12 @@ def study():
                 scores[k].extend(values)
     plans = {k: plan(v)[0] for k, v in scores.items()}
     thresholds = {k: median(v) for k, v in scores.items()}
+    return plans, thresholds
+
+
+def study():
+    weights = budget.dr.RevisionWeights.load(budget.dr.plan.WEIGHTS)
+    plans, thresholds = calibrate(weights)
     errors = defaultdict(lambda: defaultdict(list))
     for pair in (718, 720):
         for run, public, outcomes, labels, _ in budget.streams(pair, weights):
