@@ -75,3 +75,30 @@ class Periods(unittest.TestCase):
         np.testing.assert_allclose(scores["value"], expected, rtol=0, atol=1e-12)
         np.testing.assert_allclose(scores["recent"], np.abs(now - old), rtol=0, atol=1e-12)
         np.testing.assert_array_equal(scores["removed"], np.zeros_like(p))
+
+
+class Staged(unittest.TestCase):
+    def test_distinct(self):
+        import rtm_pair_staged as policy
+
+        now = np.array([8, 8, 4, 4, 1, 0, 0, 0])
+        later = np.array([7, 3, 4, 4, 1, 0, 0, 0])
+        a, b = policy.staged(now, later)
+        np.testing.assert_allclose(a, [0.5, 0.5, 0, 0, 0, 0, 0, 0])
+        np.testing.assert_allclose(b, [0.5, 0, 0.25, 0.25, 0, 0, 0, 0])
+        a2, b2 = policy.staged(now, np.zeros(8))
+        np.testing.assert_array_equal(a, a2)
+        np.testing.assert_allclose(b2, (1 - a) / 7)
+        x, y = policy.staged(np.ones(8), np.ones(8))
+        np.testing.assert_allclose(x + y, 0.25)
+
+    def test_no_retroactive_correction(self):
+        import rtm_pair_staged as policy
+
+        scores = np.zeros((8, 2))
+        scores[0, 0] = 1
+        scores[1, 1] = 1
+        base = np.ones((8, 8))
+        out = policy.losses({"score": scores}, base, np.zeros_like(base))
+        np.testing.assert_allclose(out["scoreStaged"], [0, 0.125, 1, 1, 1, 1, 1, 1])
+        np.testing.assert_allclose(out["score"].sum(), 6)
