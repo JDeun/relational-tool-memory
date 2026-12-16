@@ -1,0 +1,299 @@
+{
+  "accepted": true,
+  "byDevice": {
+    "cpu": {
+      "accepted": true,
+      "brier": {
+        "expandedSymmetricReadout": 0.15398751564196442,
+        "inferredDirect": 0.1685419895141342,
+        "qwenJoint": 0.15399502538359608,
+        "resetDirect": 0.2308071503868284,
+        "sameHistoryDirect": 0.15867256655118173,
+        "uniform": 0.25
+      },
+      "candidate": "expandedSymmetricReadout",
+      "gates": {
+        "heldFamilies": true,
+        "modelReplay": true,
+        "sameEvidence": true,
+        "toolAndSplitReliability": true
+      },
+      "pairedGains": {
+        "expandedSymmetricReadout": {
+          "byTool": {
+            "bzip2-stream": 6.746018475580937e-06,
+            "hexadecimal-text": -1.709416838123723e-05,
+            "iso-datetime": -2.984182813917797e-05,
+            "query-pairs": 1.0151011518164052e-05
+          },
+          "interval": [
+            -2.5341668206693428e-05,
+            1.102918719309454e-05
+          ],
+          "novel": -1.452930567932577e-05,
+          "overall": -7.509741631667552e-06
+        },
+        "inferredDirect": {
+          "byTool": {
+            "bzip2-stream": 0.02198863595986838,
+            "hexadecimal-text": 0.012225935094589545,
+            "iso-datetime": 0.01771899267429019,
+            "query-pairs": 0.0062542927934043785
+          },
+          "interval": [
+            0.0093684547317154,
+            0.019855077052844852
+          ],
+          "novel": 0.008326521249158695,
+          "overall": 0.014546964130538123
+        },
+        "resetDirect": {
+          "byTool": {
+            "bzip2-stream": 0.08021394119513355,
+            "hexadecimal-text": 0.074203293456492,
+            "iso-datetime": 0.07565091341617813,
+            "query-pairs": 0.07718035194512556
+          },
+          "interval": [
+            0.0685687079139138,
+            0.08521290976529573
+          ],
+          "novel": 0.10006962573018795,
+          "overall": 0.07681212500323231
+        },
+        "sameHistoryDirect": {
+          "byTool": {
+            "bzip2-stream": 0.006058957723120144,
+            "hexadecimal-text": 0.004226905487818093,
+            "iso-datetime": 0.010039050049944907,
+            "query-pairs": -0.001614748590540582
+          },
+          "interval": [
+            0.0015274739731933316,
+            0.007924880883680744
+          ],
+          "novel": 0.008307976146683233,
+          "overall": 0.00467754116758564
+        },
+        "uniform": {
+          "byTool": {
+            "bzip2-stream": 0.0990454183113266,
+            "hexadecimal-text": 0.08881867386133502,
+            "iso-datetime": 0.09643756910075485,
+            "query-pairs": 0.09971823719219922
+          },
+          "interval": [
+            0.08725047219017756,
+            0.10486385941172323
+          ],
+          "novel": 0.13378922465710463,
+          "overall": 0.09600497461640392
+        }
+      },
+      "run": 665,
+      "selectionSha256": "3d96ba40f95bd70927c21f092fd931398d355a19bc865ff755a56718f757da2d",
+      "splits": {
+        "a": {
+          "brier": {
+            "expandedSymmetricReadout": 0.15287952945013572,
+            "inferredDirect": 0.16897795518501552,
+            "qwenJoint": 0.15287481338945783,
+            "resetDirect": 0.23066256051277134,
+            "sameHistoryDirect": 0.15678058467955805,
+            "uniform": 0.25
+          },
+          "calls": 4736,
+          "cases": 512,
+          "forecastSeal": "c77fee971f68e86299939650fbd7695479466c7875378e278c4c36c571bc7817",
+          "independentReplays": 64,
+          "memory": {
+            "generalLogitsUnchanged": true,
+            "maximumLearnedProbabilityDelta": 0.0013607286754259151,
+            "prefixStatesUnchanged": true,
+            "replayedIdentical": 64,
+            "replayedRelationMatches": true,
+            "tensorMarginalDelta": 2.220446049250313e-16,
+            "withdrawalChanges": 43
+          }
+        },
+        "b": {
+          "brier": {
+            "expandedSymmetricReadout": 0.15509550183379311,
+            "inferredDirect": 0.1681060238432529,
+            "qwenJoint": 0.15511523737773433,
+            "resetDirect": 0.23095174026088544,
+            "sameHistoryDirect": 0.1605645484228054,
+            "uniform": 0.25
+          },
+          "calls": 4736,
+          "cases": 512,
+          "forecastSeal": "373a9983d7bdf6538d5f5530714e942d091b737b75e153f92533d45d26d8a8cc",
+          "independentReplays": 64,
+          "memory": {
+            "generalLogitsUnchanged": true,
+            "maximumLearnedProbabilityDelta": 0.0013205487314958964,
+            "prefixStatesUnchanged": true,
+            "replayedIdentical": 64,
+            "replayedRelationMatches": true,
+            "tensorMarginalDelta": 2.220446049250313e-16,
+            "withdrawalChanges": 41
+          }
+        }
+      }
+    },
+    "cuda": {
+      "accepted": true,
+      "brier": {
+        "expandedSymmetricReadout": 0.15398751564196442,
+        "inferredDirect": 0.1685419895141342,
+        "qwenJoint": 0.15399537768565152,
+        "resetDirect": 0.2308071503868284,
+        "sameHistoryDirect": 0.15867256655118173,
+        "uniform": 0.25
+      },
+      "candidate": "expandedSymmetricReadout",
+      "gates": {
+        "heldFamilies": true,
+        "modelReplay": true,
+        "sameEvidence": true,
+        "toolAndSplitReliability": true
+      },
+      "pairedGains": {
+        "expandedSymmetricReadout": {
+          "byTool": {
+            "bzip2-stream": 6.282121168536376e-06,
+            "hexadecimal-text": -1.729184494348933e-05,
+            "iso-datetime": -3.0469588560636418e-05,
+            "query-pairs": 1.0031137587188361e-05
+          },
+          "interval": [
+            -2.5892227888869456e-05,
+            1.0867969090117452e-05
+          ],
+          "novel": -1.526199325612366e-05,
+          "overall": -7.86204368710025e-06
+        },
+        "inferredDirect": {
+          "byTool": {
+            "bzip2-stream": 0.02198817206256134,
+            "hexadecimal-text": 0.0122257374180273,
+            "iso-datetime": 0.017718364913868717,
+            "query-pairs": 0.006254172919473404
+          },
+          "interval": [
+            0.009367892610015568,
+            0.019854712224438582
+          ],
+          "novel": 0.0083257885615819,
+          "overall": 0.01454661182848269
+        },
+        "resetDirect": {
+          "byTool": {
+            "bzip2-stream": 0.08021347729782649,
+            "hexadecimal-text": 0.07420309577992976,
+            "iso-datetime": 0.07565028565575665,
+            "query-pairs": 0.07718023207119458
+          },
+          "interval": [
+            0.06856813219327015,
+            0.08521239062976256
+          ],
+          "novel": 0.10006889304261116,
+          "overall": 0.07681177270117688
+        },
+        "sameHistoryDirect": {
+          "byTool": {
+            "bzip2-stream": 0.006058493825813102,
+            "hexadecimal-text": 0.0042267078112558495,
+            "iso-datetime": 0.010038422289523436,
+            "query-pairs": -0.0016148684644715608
+          },
+          "interval": [
+            0.0015269761783764171,
+            0.007924567899029499
+          ],
+          "novel": 0.008307243459106434,
+          "overall": 0.004677188865530205
+        },
+        "uniform": {
+          "byTool": {
+            "bzip2-stream": 0.09904495441401955,
+            "hexadecimal-text": 0.08881847618477277,
+            "iso-datetime": 0.09643694134033337,
+            "query-pairs": 0.09971811731826824
+          },
+          "interval": [
+            0.08724973854171018,
+            0.10486361192066064
+          ],
+          "novel": 0.13378849196952783,
+          "overall": 0.09600462231434848
+        }
+      },
+      "run": 665,
+      "selectionSha256": "3d96ba40f95bd70927c21f092fd931398d355a19bc865ff755a56718f757da2d",
+      "splits": {
+        "a": {
+          "brier": {
+            "expandedSymmetricReadout": 0.15287952945013572,
+            "inferredDirect": 0.16897795518501552,
+            "qwenJoint": 0.1528751954231446,
+            "resetDirect": 0.23066256051277134,
+            "sameHistoryDirect": 0.15678058467955805,
+            "uniform": 0.25
+          },
+          "calls": 4736,
+          "cases": 512,
+          "forecastSeal": "2ec8169f55095a17744098a515780b96b7db2e4c20f001480cc2c54bba6dc415",
+          "independentReplays": 64,
+          "memory": {
+            "generalLogitsUnchanged": true,
+            "maximumLearnedProbabilityDelta": 0.0013571197022348436,
+            "prefixStatesUnchanged": true,
+            "replayedIdentical": 64,
+            "replayedRelationMatches": true,
+            "tensorMarginalDelta": 3.3306690738754696e-16,
+            "withdrawalChanges": 43
+          }
+        },
+        "b": {
+          "brier": {
+            "expandedSymmetricReadout": 0.15509550183379311,
+            "inferredDirect": 0.1681060238432529,
+            "qwenJoint": 0.15511555994815843,
+            "resetDirect": 0.23095174026088544,
+            "sameHistoryDirect": 0.1605645484228054,
+            "uniform": 0.25
+          },
+          "calls": 4736,
+          "cases": 512,
+          "forecastSeal": "edb3b0bd804b409818b7a1e483d00f54bf7feeb26369b8e2b81220becf097fad",
+          "independentReplays": 64,
+          "memory": {
+            "generalLogitsUnchanged": true,
+            "maximumLearnedProbabilityDelta": 0.0013146081890480499,
+            "prefixStatesUnchanged": true,
+            "replayedIdentical": 64,
+            "replayedRelationMatches": true,
+            "tensorMarginalDelta": 3.3306690738754696e-16,
+            "withdrawalChanges": 41
+          }
+        }
+      }
+    }
+  },
+  "candidate": "expandedSymmetricReadout",
+  "crossDevice": {
+    "a": {
+      "maximumQwenProbabilityDifference": 3.590329543301518e-05,
+      "sameSignedEvidenceAndRelease": true
+    },
+    "b": {
+      "maximumQwenProbabilityDifference": 4.756401632782792e-05,
+      "sameSignedEvidenceAndRelease": true
+    }
+  },
+  "replicated": true,
+  "run": 665,
+  "selectionSha256": "3d96ba40f95bd70927c21f092fd931398d355a19bc865ff755a56718f757da2d"
+}

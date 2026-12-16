@@ -63,20 +63,21 @@ PUBLICATION = {"openapi": "3.1.0", "info": {"title": "Matched version parser wit
                    "schema": Envelope.model_json_schema()}}}}}}}
 
 
-def namespace(episode):
-    return f"{NAMESPACE}/{episode // PER_NAMESPACE}"
+def namespace(episode, domain=None):
+    return domain or f"{NAMESPACE}/{episode // PER_NAMESPACE}"
 
 
 @cache
-def context(episode):
+def context(episode, domain=None):
     scope, position = divmod(episode % PER_NAMESPACE, PER_SCOPE)
-    identity = sha256(f"{namespace(episode)}/scope/{scope}".encode()).hexdigest()[:16]
-    gates = Random(f"{namespace(episode)}/gates/{scope}").sample(experience.GATES, PER_SCOPE)
+    world_namespace = namespace(episode, domain)
+    identity = experiment.scope(scope, world_namespace)
+    gates = Random(f"{world_namespace}/gates/{scope}").sample(experience.GATES, PER_SCOPE)
     return identity, gates[position]
 
 
-def request_for(episode, epoch="approval", path=-1, point=0):
-    scope, gate = context(episode)
+def request_for(episode, epoch="approval", path=-1, point=0, *, domain=None):
+    scope, gate = context(episode, domain)
     approval = epoch == "approval"
     if approval != (path == -1) or (approval and point != 0):
         raise ToolProtocolError("The request does not match the approved parser phase.")
@@ -85,8 +86,8 @@ def request_for(episode, epoch="approval", path=-1, point=0):
             "path": path, "profile": point, "sequence": sequence, "epoch": epoch}
 
 
-def episode_requests(episode):
-    return (request_for(episode), *(request_for(episode, epoch, path, point)
+def episode_requests(episode, domain=None):
+    return (request_for(episode, domain=domain), *(request_for(episode, epoch, path, point, domain=domain)
                                    for epoch in VERSIONS for path in (0, 1) for point in range(4)))
 
 
@@ -95,10 +96,10 @@ def panel(episode):
 
 
 @cache
-def policy(episode, epoch):
-    _, gate = context(episode)
+def policy(episode, epoch, domain=None):
+    _, gate = context(episode, domain)
     family, change = panel(episode).split("/")
-    rng = Random(f"{namespace(episode)}/policy/{episode % PER_NAMESPACE}")
+    rng = Random(f"{namespace(episode, domain)}/policy/{episode % PER_NAMESPACE}")
     allowed = local.catalog()[gate][int(family == "novel")]
     original = tuple(rng.choices(allowed, weights=[local.weight(gate, mask, branch) for mask in allowed])[0]
                      for branch in (0, 1))
@@ -112,48 +113,53 @@ def policy(episode, epoch):
     return routes.Policy(epoch, gate, masks, 0, 0, 0, (), 3 + episode // 2 % len(retest.TOOLS))
 
 
-def version(epoch):
+def version(epoch, domain=None):
+    if domain and epoch == "after":
+        return experiment.VERSION
     return f"rtm-parser-{epoch}-v1"
 
 
-def provider(role, *, envelope=None, checkpoint=None):
+def provider(role, *, envelope=None, checkpoint=None, domain=None, parser_executor=retest.parse):
     request = envelope if role == "openapi" else checkpoint["envelope"]
     episode, epoch = request["episode"], request["epoch"]
-    if role != experience.transport(episode) or request != request_for(episode, epoch, request["path"], request["profile"]):
+    count = PER_NAMESPACE if domain else CASES
+    if (not 0 <= episode < count or role != experience.transport(episode)
+            or request != request_for(episode, epoch, request["path"], request["profile"], domain=domain)):
         raise ToolProtocolError("The approved policy instance and version do not match this parser request.")
     scope = f"{role}-{request['scope_id']}"
-    world_namespace = namespace(episode)
+    world_namespace = namespace(episode, domain)
     if epoch == "approval":
         return experiment.approval_packet(role, request, scope, world_namespace)
-    return routes.provider(role, case_world=partial(policy, epoch=epoch), namespace=world_namespace, stable_input=True,
-                           evidence_scope=scope, parser_executor=retest.parse, policy_version=version(epoch), **request)
+    return routes.provider(role, case_world=partial(policy, epoch=epoch, domain=domain), namespace=world_namespace,
+                           stable_input=True, evidence_scope=scope, parser_executor=parser_executor,
+                           policy_version=version(epoch, domain), **request)
 
 
-def verify(role, request, packet):
+def verify(role, request, packet, domain=None):
     scope = f"{role}-{request['scope_id']}"
     epoch = request["epoch"]
-    world_namespace = namespace(request["episode"])
+    world_namespace = namespace(request["episode"], domain)
     if epoch == "approval":
         return experiment.observe_approval(role, request, packet, scope, world_namespace)
-    return routes.observe(role, request, packet, namespace=world_namespace, policy_version=version(epoch), evidence_scope=scope)
+    return routes.observe(role, request, packet, namespace=world_namespace, policy_version=version(epoch, domain), evidence_scope=scope)
 
 
-def capture(calls):
+def capture(calls, domain=None):
     tape = []
-    for episode in range(CASES):
+    for episode in range(PER_NAMESPACE if domain else CASES):
         role = experience.transport(episode)
-        tape.append([verify(role, request, calls[role](request)) for request in episode_requests(episode)])
+        tape.append([verify(role, request, calls[role](request), domain) for request in episode_requests(episode, domain)])
     return tape
 
 
-def verified_pairs(tape):
-    assert len(tape) == CASES
+def verified_pairs(tape, domain=None):
+    assert len(tape) == (PER_NAMESPACE if domain else CASES)
     attempts = set()
     observations = defaultdict(list)
     for episode, row in enumerate(tape):
         role = experience.transport(episode)
-        for event, expected in zip(row, episode_requests(episode), strict=True):
-            assert event["request"] == expected and event == verify(role, expected, event["packet"])
+        for event, expected in zip(row, episode_requests(episode, domain), strict=True):
+            assert event["request"] == expected and event == verify(role, expected, event["packet"], domain)
             attempts.add(event["packet"]["receipt"]["attempt"])
         gate = row[0]["gate"]
         scope = row[0]["request"]["scope_id"]
@@ -163,13 +169,13 @@ def verified_pairs(tape):
             assert set(values) <= {0, 1}
             masks.append(sum(value << point for point, value in enumerate(values)))
         observations[scope].extend((route, gate, masks[route], masks[2 + route]) for route in (0, 1))
-    assert set(map(len, observations.values())) == {2 * PER_SCOPE} and len(observations) == SCOPES
-    assert len(attempts) == CASES * 17
+    assert set(map(len, observations.values())) == {2 * PER_SCOPE} and len(observations) == len(tape) // PER_SCOPE
+    assert len(attempts) == len(tape) * 17
     expected = tape[0][1]["request"]
     denied = 0
     for substituted in (tape[0][9]["packet"], tape[2][1]["packet"]):
         try:
-            verify(experience.transport(0), expected, substituted)
+            verify(experience.transport(0), expected, substituted, domain)
         except ToolProtocolError:
             denied += 1
     assert denied == 2

@@ -86,21 +86,31 @@ def capture(args, candidate, seal):
 
 
 def score(tapes, args, candidate, seal):
+    def inspect_tape(tape):
+        scope = namespace(tape["split"])
+        numeric, fitted, reproduced = holdout.audit_readouts(tape, args.history, args.source, namespace=scope,
+                                                              tools=TOOLS, build_models=selection.models)
+        truth, _ = support.confirm_outcomes(tape, scope, {holdout.PLANNER: numeric}, fitted)
+        return truth, reproduced
+
+    return score_splits(tapes, candidate, seal, run=RUN, tool_names=TOOLS, inspect_tape=inspect_tape,
+                        auxiliary=(selection.LEARNED,))
+
+
+def score_splits(tapes, candidate, seal, *, run, tool_names, inspect_tape, auxiliary=()):
     assert len(tapes) == len(SPLITS) and {tape["split"] for tape in tapes} == set(SPLITS)
     assert len({(tape["device"], tape["release"], tape["weightsSha256"]) for tape in tapes}) == 1
     per_split, masks, losses, blocks = {}, [], [], []
     for tape in sorted(tapes, key=lambda item: item["split"]):
-        assert tape["run"] == RUN and tape["selected"] == candidate and tape["selectionSha256"] == seal
+        assert tape["run"] == run and tape["selected"] == candidate and tape["selectionSha256"] == seal
         split = tape["split"]
-        numeric, fitted, reproduced = holdout.audit_readouts(tape, args.history, args.source, namespace=namespace(split),
-                                                              tools=TOOLS, build_models=selection.models)
-        truth, _ = support.confirm_outcomes(tape, namespace(split), {holdout.PLANNER: numeric}, fitted)
+        truth, reproduced = inspect_tape(tape)
         rows, outputs = tape["rows"], tape["forecasts"]
         chosen = np.asarray([row["qwenJoint"] for row in outputs])
         model_delta = float(np.max(np.abs(chosen - np.asarray([row[candidate] for row in outputs]))))
         assert abs(tape["memory"]["maximumLearnedProbabilityDelta"] - model_delta) <= 1e-8
         row_losses = {name: (np.asarray([row[name] for row in outputs]) - truth)**2
-                      for name in dict.fromkeys(("qwenJoint", candidate, selection.LEARNED, *holdout.PRIMARY))}
+                      for name in dict.fromkeys(("qwenJoint", candidate, *auxiliary, *holdout.PRIMARY))}
         losses.append(row_losses)
         blocks.append(support.block_draws(rows))
         masks.extend((row["panel"].startswith("novel/"), row["tool"]) for row in rows)
@@ -110,7 +120,7 @@ def score(tapes, args, candidate, seal):
 
     combined = {name: np.concatenate([row[name] for row in losses]) for name in losses[0]}
     novel, tools = np.asarray([row[0] for row in masks]), np.asarray([row[1] for row in masks])
-    plan = np.random.default_rng(RUN).permutation(len(blocks[1]))
+    plan = np.random.default_rng(run).permutation(len(blocks[1]))
     gains = {}
     for name, baseline in combined.items():
         if name == "qwenJoint":
@@ -120,7 +130,7 @@ def score(tapes, args, candidate, seal):
         bootstrap = (first[blocks[0]].mean(axis=1) + second[blocks[1][plan]].mean(axis=1)) / 2
         gains[name] = {"overall": float(gap.mean()), "novel": float(gap[novel].mean()),
                        "interval": np.quantile(bootstrap, [.025, .975]).tolist(),
-                       "byTool": {tool: float(gap[tools == tool].mean()) for tool in TOOLS}}
+                       "byTool": {tool: float(gap[tools == tool].mean()) for tool in tool_names}}
     gates = {"sameEvidence": all(gains[name]["interval"][0] > 0 for name in holdout.PRIMARY)
              and gains["inferredDirect"]["overall"] >= .005,
              "heldFamilies": all(gains[name]["novel"] >= 0 for name in holdout.PRIMARY),
@@ -128,7 +138,7 @@ def score(tapes, args, candidate, seal):
              and all(record["brier"]["qwenJoint"] - record["brier"][name] <= .01
                      for record in per_split.values() for name in selection.CONTROLS),
              "modelReplay": all(holdout.memory_replay_pass(record["memory"]) for record in per_split.values())}
-    return {"run": RUN, "candidate": candidate, "selectionSha256": seal, "gates": gates, "accepted": all(gates.values()),
+    return {"run": run, "candidate": candidate, "selectionSha256": seal, "gates": gates, "accepted": all(gates.values()),
             "brier": {name: float(values.mean()) for name, values in combined.items()}, "pairedGains": gains,
             "splits": per_split}
 
