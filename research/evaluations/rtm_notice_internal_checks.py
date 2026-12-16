@@ -15,6 +15,17 @@ class NoticeInternalChecks(unittest.TestCase):
         self.assertAlmostEqual(r["meanLoss"] - r["marginalLoss"], r["irreducibleVsMarginal"])
         self.assertEqual(bound.excess(p, p, y)["irreducibleVsMarginal"], 0)
 
+    def test_prompt_order(self):
+        infer = gate.lm.infer
+        rows = infer.inputs()
+        sub = infer.first_only(rows)
+        self.assertEqual(len(sub), 384)
+        for i, (context, text, mass) in enumerate(sub):
+            self.assertEqual(rows[(i // 2) * 16 + i % 2], [context, text, mass])
+            prompt = infer.prompt(context, text)
+            self.assertIn("A. No\nB. Yes", prompt)
+            self.assertEqual(infer.prompt(context, text, True), prompt.replace("A. No\nB. Yes", "A. Yes\nB. No"))
+
     def test_ablation(self):
         v = np.random.default_rng(79801).normal(size=(3, 32, 2, 2))
         for i in range(3):

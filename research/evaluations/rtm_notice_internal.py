@@ -86,19 +86,19 @@ def compare(x, y, novel, senses, previous):
     }
 
 
-def audit(sources):
+def audit(sources, reader=readouts, run=798):
     previous = json.loads((ROOT / "rtm-autoresearch-794-tempered.json").read_bytes())["cohorts"]
     assert tuple(k for k, *_ in sources) == lm.RUNS
     results = {}
     for model in lm.infer.MODELS:
-        on, off = readouts(model)
+        on, off = reader(model)
         results[model] = {}
         for i, (k, x, y, novel, seal) in enumerate(sources):
             ref = previous[str(k)]
             assert ref["source"] == seal
             results[model][str(k)] = compare(x, y, novel, arms(on, off, i), ref["scenarios"])
     return {
-        "run": 798,
+        "run": run,
         "newTargets": 0,
         "earlyTargets": 768,
         "models": results,
