@@ -19,11 +19,11 @@ from rtm_model.revision_evidence import digest
 from rtm_model.revision_memory import RevisionWeights
 
 
-def duration(first, prior, logs, phases=4, enter=1 / 6, leave=1 / 4, chance=0.5):
+def duration(first, prior, logs, phases=4, enter=1 / 6, leave=1 / 4, chance=0.5, *, waiting_phases=None):
     """Return priors before each witness and probability of a change after it."""
     assert 0 <= chance <= 1 and 0 < enter <= 1 and 0 < leave <= 1
     fixed = (1 - chance) * first
-    waiting = first.new_zeros(phases, len(first))
+    waiting = first.new_zeros(phases if waiting_phases is None else waiting_phases, len(first))
     waiting[0] = chance * first
     active = first.new_zeros(phases, len(first), len(prior))
     forecasts, probabilities = [], []
