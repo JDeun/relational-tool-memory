@@ -1,0 +1,30 @@
+{
+  "exactSupportChecks": 1024,
+  "legacyUnseenCorner": {
+    "compoundGrammarAbstained": true,
+    "conjunctionOutcome": 1,
+    "nextProbe": 24,
+    "singleGrammarForecast": 0
+  },
+  "rawConfoundingRejected": true,
+  "representedBooleanFunctions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "run": 650,
+  "singleSourceRejected": true
+}

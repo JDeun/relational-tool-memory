@@ -1,0 +1,1254 @@
+{
+  "accepted": true,
+  "backendPrepared": {
+    "already_resident": false,
+    "seconds": 32.746654499322176
+  },
+  "conditionalChat": {
+    "http": [
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "2a79b0ef4546d5d1d42d4ebc6376fee7b17b4ca0ea9aa626287859bdf209e106",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.0,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "en",
+        "point": 74,
+        "query": {
+          "context": {
+            "facility": {
+              "queueDepth": 1
+            }
+          },
+          "measurements": {
+            "clearance": 1,
+            "inspection-band": 1,
+            "queue-window": 0
+          },
+          "payload": {
+            "shipment": {
+              "class": 0,
+              "zone": "\u00dcrb"
+            },
+            "tests": {
+              "extra": 1,
+              "serial": 1
+            }
+          },
+          "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+        },
+        "response": {
+          "content": "For the supplied policy snapshot, the tentative probability of rejection is 0.0.",
+          "forecast": {
+            "attempt": "2a79b0ef4546d5d1d42d4ebc6376fee7b17b4ca0ea9aa626287859bdf209e106",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.0,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "2e9940f3c09ffff815ab282a1bb493731585273f99a5747ff270252a1a7723a9",
+          "policy_version": "supplier-2026-12",
+          "probability": 1.0,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "en",
+        "point": 80,
+        "query": {
+          "context": {
+            "facility": {
+              "queueDepth": 7
+            }
+          },
+          "measurements": {
+            "clearance": 1,
+            "inspection-band": 1,
+            "queue-window": 0
+          },
+          "payload": {
+            "shipment": {
+              "class": 0,
+              "zone": "\u00dcrb"
+            },
+            "tests": {
+              "extra": 1,
+              "serial": 1
+            }
+          },
+          "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+        },
+        "response": {
+          "content": "For the supplied policy snapshot, the tentative probability of rejection is 1.0.",
+          "forecast": {
+            "attempt": "2e9940f3c09ffff815ab282a1bb493731585273f99a5747ff270252a1a7723a9",
+            "policy_version": "supplier-2026-12",
+            "probability": 1.0,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "en",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "en",
+        "response": {
+          "content": "There is no supported estimate for the supplied policy snapshot.",
+          "forecast": {
+            "attempt": "2e9940f3c09ffff815ab282a1bb493731585273f99a5747ff270252a1a7723a9",
+            "policy_version": "retired-fixture-version",
+            "revision": 26,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "ff6db259c9c1384d25e19fdc7894aff83c0d73720de57464b32d9a5668d41293",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.0,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "es",
+        "point": 74,
+        "query": {
+          "context": {
+            "facility": {
+              "queueDepth": 1
+            }
+          },
+          "measurements": {
+            "clearance": 1,
+            "inspection-band": 1,
+            "queue-window": 0
+          },
+          "payload": {
+            "shipment": {
+              "class": 0,
+              "zone": "\u00dcrb"
+            },
+            "tests": {
+              "extra": 1,
+              "serial": 1
+            }
+          },
+          "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+        },
+        "response": {
+          "content": "Con la pol\u00edtica proporcionada, la probabilidad provisional de rechazo es 0.0.",
+          "forecast": {
+            "attempt": "ff6db259c9c1384d25e19fdc7894aff83c0d73720de57464b32d9a5668d41293",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.0,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "502383c660b23fbe7d6c8823f15899b9904f89d1aa669cfce184ab4dbb32f01c",
+          "policy_version": "supplier-2026-12",
+          "probability": 1.0,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "es",
+        "point": 80,
+        "query": {
+          "context": {
+            "facility": {
+              "queueDepth": 7
+            }
+          },
+          "measurements": {
+            "clearance": 1,
+            "inspection-band": 1,
+            "queue-window": 0
+          },
+          "payload": {
+            "shipment": {
+              "class": 0,
+              "zone": "\u00dcrb"
+            },
+            "tests": {
+              "extra": 1,
+              "serial": 1
+            }
+          },
+          "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+        },
+        "response": {
+          "content": "Con la pol\u00edtica proporcionada, la probabilidad provisional de rechazo es 1.0.",
+          "forecast": {
+            "attempt": "502383c660b23fbe7d6c8823f15899b9904f89d1aa669cfce184ab4dbb32f01c",
+            "policy_version": "supplier-2026-12",
+            "probability": 1.0,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "es",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "es",
+        "response": {
+          "content": "La pol\u00edtica proporcionada no tiene una estimaci\u00f3n respaldada por los datos.",
+          "forecast": {
+            "attempt": "502383c660b23fbe7d6c8823f15899b9904f89d1aa669cfce184ab4dbb32f01c",
+            "policy_version": "retired-fixture-version",
+            "revision": 26,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "3596049c7ff3f0218bd691c641234e267bc0b164185bf498ab423174eebe0517",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.0,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "ja",
+        "point": 74,
+        "query": {
+          "context": {
+            "facility": {
+              "queueDepth": 1
+            }
+          },
+          "measurements": {
+            "clearance": 1,
+            "inspection-band": 1,
+            "queue-window": 0
+          },
+          "payload": {
+            "shipment": {
+              "class": 0,
+              "zone": "\u00dcrb"
+            },
+            "tests": {
+              "extra": 1,
+              "serial": 1
+            }
+          },
+          "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+        },
+        "response": {
+          "content": "\u63d0\u793a\u3055\u308c\u305f\u30dd\u30ea\u30b7\u30fc\u3067\u306e\u66ab\u5b9a\u306e\u62d2\u5426\u78ba\u7387\u306f 0.0 \u3067\u3059\u3002",
+          "forecast": {
+            "attempt": "3596049c7ff3f0218bd691c641234e267bc0b164185bf498ab423174eebe0517",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.0,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "2d9dafc45790fe812ebc6c41136db307c6f10a321c89599bf2377ba137e3415f",
+          "policy_version": "supplier-2026-12",
+          "probability": 1.0,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "ja",
+        "point": 80,
+        "query": {
+          "context": {
+            "facility": {
+              "queueDepth": 7
+            }
+          },
+          "measurements": {
+            "clearance": 1,
+            "inspection-band": 1,
+            "queue-window": 0
+          },
+          "payload": {
+            "shipment": {
+              "class": 0,
+              "zone": "\u00dcrb"
+            },
+            "tests": {
+              "extra": 1,
+              "serial": 1
+            }
+          },
+          "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+        },
+        "response": {
+          "content": "\u63d0\u793a\u3055\u308c\u305f\u30dd\u30ea\u30b7\u30fc\u3067\u306e\u66ab\u5b9a\u306e\u62d2\u5426\u78ba\u7387\u306f 1.0 \u3067\u3059\u3002",
+          "forecast": {
+            "attempt": "2d9dafc45790fe812ebc6c41136db307c6f10a321c89599bf2377ba137e3415f",
+            "policy_version": "supplier-2026-12",
+            "probability": 1.0,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "ja",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "ja",
+        "response": {
+          "content": "\u63d0\u793a\u3055\u308c\u305f\u30dd\u30ea\u30b7\u30fc\u3067\u6839\u62e0\u306e\u3042\u308b\u4e88\u6e2c\u306f\u307e\u3060\u3067\u304d\u307e\u305b\u3093\u3002",
+          "forecast": {
+            "attempt": "2d9dafc45790fe812ebc6c41136db307c6f10a321c89599bf2377ba137e3415f",
+            "policy_version": "retired-fixture-version",
+            "revision": 26,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "ddc1ffb7d1380c9ade401843baa522aa5a0752a94a52a2426478e572c276ccd5",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.0,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "ko",
+        "point": 74,
+        "query": {
+          "context": {
+            "facility": {
+              "queueDepth": 1
+            }
+          },
+          "measurements": {
+            "clearance": 1,
+            "inspection-band": 1,
+            "queue-window": 0
+          },
+          "payload": {
+            "shipment": {
+              "class": 0,
+              "zone": "\u00dcrb"
+            },
+            "tests": {
+              "extra": 1,
+              "serial": 1
+            }
+          },
+          "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+        },
+        "response": {
+          "content": "\uc81c\ucd9c\ud55c \uc815\ucc45 \uc0c1\ud0dc\uc5d0\uc11c \uc7a0\uc815 \uac70\uc808 \ud655\ub960\uc740 0.0\uc785\ub2c8\ub2e4.",
+          "forecast": {
+            "attempt": "ddc1ffb7d1380c9ade401843baa522aa5a0752a94a52a2426478e572c276ccd5",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.0,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "2ac457115f139a2f5003c93c0de8a356f5b6e79fe54e99d3a36c40169a87d0cb",
+          "policy_version": "supplier-2026-12",
+          "probability": 1.0,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "ko",
+        "point": 80,
+        "query": {
+          "context": {
+            "facility": {
+              "queueDepth": 7
+            }
+          },
+          "measurements": {
+            "clearance": 1,
+            "inspection-band": 1,
+            "queue-window": 0
+          },
+          "payload": {
+            "shipment": {
+              "class": 0,
+              "zone": "\u00dcrb"
+            },
+            "tests": {
+              "extra": 1,
+              "serial": 1
+            }
+          },
+          "schema_sha256": "76d69c0459cf27efce4054b12c9bf62083d879200d125a084987f3a5c5727f7a"
+        },
+        "response": {
+          "content": "\uc81c\ucd9c\ud55c \uc815\ucc45 \uc0c1\ud0dc\uc5d0\uc11c \uc7a0\uc815 \uac70\uc808 \ud655\ub960\uc740 1.0\uc785\ub2c8\ub2e4.",
+          "forecast": {
+            "attempt": "2ac457115f139a2f5003c93c0de8a356f5b6e79fe54e99d3a36c40169a87d0cb",
+            "policy_version": "supplier-2026-12",
+            "probability": 1.0,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "ko",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "ko",
+        "response": {
+          "content": "\uc81c\ucd9c\ud55c \uc815\ucc45 \uc0c1\ud0dc\uc5d0\uc11c \uadfc\uac70\uac00 \ucda9\ubd84\ud55c \uc608\uce21\uc744 \uc81c\uacf5\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.",
+          "forecast": {
+            "attempt": "2ac457115f139a2f5003c93c0de8a356f5b6e79fe54e99d3a36c40169a87d0cb",
+            "policy_version": "retired-fixture-version",
+            "revision": 26,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      }
+    ],
+    "mcp": [
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "183d69a2dccc1f67c22ff6886c83d94879a542a87359d33a8c9212ade76fe795",
+          "policy_version": "supplier-2026-12",
+          "probability": 7.318986578450075e-07,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "en",
+        "point": 14,
+        "query": {
+          "context": {
+            "worker": {
+              "bufferUse": 1
+            }
+          },
+          "measurements": {
+            "audit-route": 1,
+            "holding-lane": 0,
+            "review-mode": 0
+          },
+          "payload": {
+            "batch": {
+              "sequence": 1
+            },
+            "envelope": {
+              "queue": "\u6e2f\u533a\u5357",
+              "stress": 1
+            },
+            "family": 0
+          },
+          "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+        },
+        "response": {
+          "content": "For the supplied policy snapshot, the tentative probability of rejection is 7.318986578450075e-07.",
+          "forecast": {
+            "attempt": "183d69a2dccc1f67c22ff6886c83d94879a542a87359d33a8c9212ade76fe795",
+            "policy_version": "supplier-2026-12",
+            "probability": 7.318986578450075e-07,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "3c0cf8cb4b6100a9afac3c88256b06dab61bc9e09c1d55afa467b443c9e2103b",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.9999927196433523,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "en",
+        "point": 20,
+        "query": {
+          "context": {
+            "worker": {
+              "bufferUse": 7
+            }
+          },
+          "measurements": {
+            "audit-route": 1,
+            "holding-lane": 0,
+            "review-mode": 0
+          },
+          "payload": {
+            "batch": {
+              "sequence": 1
+            },
+            "envelope": {
+              "queue": "\u6e2f\u533a\u5357",
+              "stress": 1
+            },
+            "family": 0
+          },
+          "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+        },
+        "response": {
+          "content": "For the supplied policy snapshot, the tentative probability of rejection is 0.9999927196433523.",
+          "forecast": {
+            "attempt": "3c0cf8cb4b6100a9afac3c88256b06dab61bc9e09c1d55afa467b443c9e2103b",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.9999927196433523,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "en",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "en",
+        "response": {
+          "content": "There is no supported estimate for the supplied policy snapshot.",
+          "forecast": {
+            "attempt": "3c0cf8cb4b6100a9afac3c88256b06dab61bc9e09c1d55afa467b443c9e2103b",
+            "policy_version": "retired-fixture-version",
+            "revision": 26,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "442f966ed152480b599274598ae54f7fe28dda3b1e394db930c10927feb7ef16",
+          "policy_version": "supplier-2026-12",
+          "probability": 7.318986578450075e-07,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "es",
+        "point": 14,
+        "query": {
+          "context": {
+            "worker": {
+              "bufferUse": 1
+            }
+          },
+          "measurements": {
+            "audit-route": 1,
+            "holding-lane": 0,
+            "review-mode": 0
+          },
+          "payload": {
+            "batch": {
+              "sequence": 1
+            },
+            "envelope": {
+              "queue": "\u6e2f\u533a\u5357",
+              "stress": 1
+            },
+            "family": 0
+          },
+          "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+        },
+        "response": {
+          "content": "Con la pol\u00edtica proporcionada, la probabilidad provisional de rechazo es 7.318986578450075e-07.",
+          "forecast": {
+            "attempt": "442f966ed152480b599274598ae54f7fe28dda3b1e394db930c10927feb7ef16",
+            "policy_version": "supplier-2026-12",
+            "probability": 7.318986578450075e-07,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "b314e222c4f84659698b496bcedb2ca6bf55f97b3cebb6cb516bf9033fa13a9d",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.9999927196433523,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "es",
+        "point": 20,
+        "query": {
+          "context": {
+            "worker": {
+              "bufferUse": 7
+            }
+          },
+          "measurements": {
+            "audit-route": 1,
+            "holding-lane": 0,
+            "review-mode": 0
+          },
+          "payload": {
+            "batch": {
+              "sequence": 1
+            },
+            "envelope": {
+              "queue": "\u6e2f\u533a\u5357",
+              "stress": 1
+            },
+            "family": 0
+          },
+          "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+        },
+        "response": {
+          "content": "Con la pol\u00edtica proporcionada, la probabilidad provisional de rechazo es 0.9999927196433523.",
+          "forecast": {
+            "attempt": "b314e222c4f84659698b496bcedb2ca6bf55f97b3cebb6cb516bf9033fa13a9d",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.9999927196433523,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "es",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "es",
+        "response": {
+          "content": "La pol\u00edtica proporcionada no tiene una estimaci\u00f3n respaldada por los datos.",
+          "forecast": {
+            "attempt": "b314e222c4f84659698b496bcedb2ca6bf55f97b3cebb6cb516bf9033fa13a9d",
+            "policy_version": "retired-fixture-version",
+            "revision": 26,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "1658fcca43348865a5a596cb46e4e66fefbad45bdcedbc1212c17b3460fe9172",
+          "policy_version": "supplier-2026-12",
+          "probability": 7.318986578450075e-07,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "ja",
+        "point": 14,
+        "query": {
+          "context": {
+            "worker": {
+              "bufferUse": 1
+            }
+          },
+          "measurements": {
+            "audit-route": 1,
+            "holding-lane": 0,
+            "review-mode": 0
+          },
+          "payload": {
+            "batch": {
+              "sequence": 1
+            },
+            "envelope": {
+              "queue": "\u6e2f\u533a\u5357",
+              "stress": 1
+            },
+            "family": 0
+          },
+          "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+        },
+        "response": {
+          "content": "\u63d0\u793a\u3055\u308c\u305f\u30dd\u30ea\u30b7\u30fc\u3067\u306e\u66ab\u5b9a\u306e\u62d2\u5426\u78ba\u7387\u306f 7.318986578450075e-07 \u3067\u3059\u3002",
+          "forecast": {
+            "attempt": "1658fcca43348865a5a596cb46e4e66fefbad45bdcedbc1212c17b3460fe9172",
+            "policy_version": "supplier-2026-12",
+            "probability": 7.318986578450075e-07,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "c648274ad3e780eed2531e962b48a7d2ef4ce5bc86c6a58e88837ee0f1796c84",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.9999927196433523,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "ja",
+        "point": 20,
+        "query": {
+          "context": {
+            "worker": {
+              "bufferUse": 7
+            }
+          },
+          "measurements": {
+            "audit-route": 1,
+            "holding-lane": 0,
+            "review-mode": 0
+          },
+          "payload": {
+            "batch": {
+              "sequence": 1
+            },
+            "envelope": {
+              "queue": "\u6e2f\u533a\u5357",
+              "stress": 1
+            },
+            "family": 0
+          },
+          "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+        },
+        "response": {
+          "content": "\u63d0\u793a\u3055\u308c\u305f\u30dd\u30ea\u30b7\u30fc\u3067\u306e\u66ab\u5b9a\u306e\u62d2\u5426\u78ba\u7387\u306f 0.9999927196433523 \u3067\u3059\u3002",
+          "forecast": {
+            "attempt": "c648274ad3e780eed2531e962b48a7d2ef4ce5bc86c6a58e88837ee0f1796c84",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.9999927196433523,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "ja",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "ja",
+        "response": {
+          "content": "\u63d0\u793a\u3055\u308c\u305f\u30dd\u30ea\u30b7\u30fc\u3067\u6839\u62e0\u306e\u3042\u308b\u4e88\u6e2c\u306f\u307e\u3060\u3067\u304d\u307e\u305b\u3093\u3002",
+          "forecast": {
+            "attempt": "c648274ad3e780eed2531e962b48a7d2ef4ce5bc86c6a58e88837ee0f1796c84",
+            "policy_version": "retired-fixture-version",
+            "revision": 26,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "3962257a0558f5179a85a6ddc759ae469f7c20b4cb1b0eef73b230fe5922faab",
+          "policy_version": "supplier-2026-12",
+          "probability": 7.318986578450075e-07,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "ko",
+        "point": 14,
+        "query": {
+          "context": {
+            "worker": {
+              "bufferUse": 1
+            }
+          },
+          "measurements": {
+            "audit-route": 1,
+            "holding-lane": 0,
+            "review-mode": 0
+          },
+          "payload": {
+            "batch": {
+              "sequence": 1
+            },
+            "envelope": {
+              "queue": "\u6e2f\u533a\u5357",
+              "stress": 1
+            },
+            "family": 0
+          },
+          "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+        },
+        "response": {
+          "content": "\uc81c\ucd9c\ud55c \uc815\ucc45 \uc0c1\ud0dc\uc5d0\uc11c \uc7a0\uc815 \uac70\uc808 \ud655\ub960\uc740 7.318986578450075e-07\uc785\ub2c8\ub2e4.",
+          "forecast": {
+            "attempt": "3962257a0558f5179a85a6ddc759ae469f7c20b4cb1b0eef73b230fe5922faab",
+            "policy_version": "supplier-2026-12",
+            "probability": 7.318986578450075e-07,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 0
+      },
+      {
+        "case": "current",
+        "correct": true,
+        "expected": {
+          "attempt": "f53c0c3a043cb23a0cf9e0fddc17c7708bbe989643abc49dfaa3c1eb1e76e699",
+          "policy_version": "supplier-2026-12",
+          "probability": 0.9999927196433523,
+          "revision": 26,
+          "status": "tentative"
+        },
+        "language": "ko",
+        "point": 20,
+        "query": {
+          "context": {
+            "worker": {
+              "bufferUse": 7
+            }
+          },
+          "measurements": {
+            "audit-route": 1,
+            "holding-lane": 0,
+            "review-mode": 0
+          },
+          "payload": {
+            "batch": {
+              "sequence": 1
+            },
+            "envelope": {
+              "queue": "\u6e2f\u533a\u5357",
+              "stress": 1
+            },
+            "family": 0
+          },
+          "schema_sha256": "b059b4c0daf9f7e2022788c882b4b8d9d08d6bdf99cb9ad6c5cb260e8fe896bc"
+        },
+        "response": {
+          "content": "\uc81c\ucd9c\ud55c \uc815\ucc45 \uc0c1\ud0dc\uc5d0\uc11c \uc7a0\uc815 \uac70\uc808 \ud655\ub960\uc740 0.9999927196433523\uc785\ub2c8\ub2e4.",
+          "forecast": {
+            "attempt": "f53c0c3a043cb23a0cf9e0fddc17c7708bbe989643abc49dfaa3c1eb1e76e699",
+            "policy_version": "supplier-2026-12",
+            "probability": 0.9999927196433523,
+            "revision": 26,
+            "status": "tentative"
+          },
+          "status": "completed"
+        },
+        "side": 1
+      },
+      {
+        "case": "past",
+        "correct": true,
+        "language": "ko",
+        "response": {
+          "content": null,
+          "forecast": null,
+          "status": "abstained"
+        }
+      },
+      {
+        "case": "retired",
+        "correct": true,
+        "language": "ko",
+        "response": {
+          "content": "\uc81c\ucd9c\ud55c \uc815\ucc45 \uc0c1\ud0dc\uc5d0\uc11c \uadfc\uac70\uac00 \ucda9\ubd84\ud55c \uc608\uce21\uc744 \uc81c\uacf5\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.",
+          "forecast": {
+            "attempt": "f53c0c3a043cb23a0cf9e0fddc17c7708bbe989643abc49dfaa3c1eb1e76e699",
+            "policy_version": "retired-fixture-version",
+            "revision": 26,
+            "status": "abstained"
+          },
+          "status": "abstained"
+        }
+      }
+    ]
+  },
+  "conditionalChatUnavailableStatus": 503,
+  "correctByLanguage": {
+    "en": 8,
+    "es": 6,
+    "ja": 7,
+    "ko": 8
+  },
+  "exactDirectAgreement": 32,
+  "forecastsVerifiedDuringChatOutage": 137,
+  "journalsUnchanged": true,
+  "p95Seconds": 5.866271123290062,
+  "providerExecutionsFromChat": 0,
+  "release": "7be408d25b596a78020e5595891c3e42f2e0997c",
+  "rows": [
+    {
+      "case": "3498c3e9e2e9486eb395bf1f53c5c1102563300ad338db68a450eb5e05165ab7",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "en",
+      "seconds": 3.1787962075322866
+    },
+    {
+      "case": "1bd20c5e1df39152706cb8a9f9848eec26a1bbd21db95f552939c28680cafd5a",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "en",
+      "seconds": 2.849683625623584
+    },
+    {
+      "case": "ca4ca388dac63d142aefe7ac5867d6662f64ec22addda652cae34d5de2d024a5",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "en",
+      "seconds": 2.012866457924247
+    },
+    {
+      "case": "eafae02add44014a0c4f2e54a218075a05d0c0049a9410ca8d90ea4096ba6950",
+      "choice": "4",
+      "correct": true,
+      "direct": "4",
+      "language": "en",
+      "seconds": 2.7196107916533947
+    },
+    {
+      "case": "7a4945a3facde5a61ec4111277772809b0a4e72b53972f5f14ced2d40c44db60",
+      "choice": "2",
+      "correct": true,
+      "direct": "2",
+      "language": "en",
+      "seconds": 3.0704859998077154
+    },
+    {
+      "case": "6ff2594bc0fa0d30fdb59a6f8f68a2224996f160fbc44212f0409dc0689329b5",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "en",
+      "seconds": 2.203843664377928
+    },
+    {
+      "case": "07db7703ecb0780d6c652605a4ee0524075cfacd165dd1c3b01d13db5b47e216",
+      "choice": "3",
+      "correct": true,
+      "direct": "3",
+      "language": "en",
+      "seconds": 2.965386748313904
+    },
+    {
+      "case": "728e911dc25d60126d56b80b28bd47304f023deeee3f3b38740f015a030923f1",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "en",
+      "seconds": 2.148657711222768
+    },
+    {
+      "case": "3498c3e9e2e9486eb395bf1f53c5c1102563300ad338db68a450eb5e05165ab7",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "es",
+      "seconds": 2.5763418339192867
+    },
+    {
+      "case": "1bd20c5e1df39152706cb8a9f9848eec26a1bbd21db95f552939c28680cafd5a",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "es",
+      "seconds": 4.356660792604089
+    },
+    {
+      "case": "ca4ca388dac63d142aefe7ac5867d6662f64ec22addda652cae34d5de2d024a5",
+      "choice": "2",
+      "correct": false,
+      "direct": "2",
+      "language": "es",
+      "seconds": 3.1930051669478416
+    },
+    {
+      "case": "eafae02add44014a0c4f2e54a218075a05d0c0049a9410ca8d90ea4096ba6950",
+      "choice": "4",
+      "correct": true,
+      "direct": "4",
+      "language": "es",
+      "seconds": 2.858667293563485
+    },
+    {
+      "case": "7a4945a3facde5a61ec4111277772809b0a4e72b53972f5f14ced2d40c44db60",
+      "choice": "2",
+      "correct": true,
+      "direct": "2",
+      "language": "es",
+      "seconds": 3.6774911247193813
+    },
+    {
+      "case": "6ff2594bc0fa0d30fdb59a6f8f68a2224996f160fbc44212f0409dc0689329b5",
+      "choice": null,
+      "correct": false,
+      "direct": null,
+      "language": "es",
+      "seconds": 7.41263416595757
+    },
+    {
+      "case": "07db7703ecb0780d6c652605a4ee0524075cfacd165dd1c3b01d13db5b47e216",
+      "choice": "3",
+      "correct": true,
+      "direct": "3",
+      "language": "es",
+      "seconds": 4.598087083548307
+    },
+    {
+      "case": "728e911dc25d60126d56b80b28bd47304f023deeee3f3b38740f015a030923f1",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "es",
+      "seconds": 2.841859335079789
+    },
+    {
+      "case": "3498c3e9e2e9486eb395bf1f53c5c1102563300ad338db68a450eb5e05165ab7",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ja",
+      "seconds": 2.695830501616001
+    },
+    {
+      "case": "1bd20c5e1df39152706cb8a9f9848eec26a1bbd21db95f552939c28680cafd5a",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ja",
+      "seconds": 4.003233499825001
+    },
+    {
+      "case": "ca4ca388dac63d142aefe7ac5867d6662f64ec22addda652cae34d5de2d024a5",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ja",
+      "seconds": 3.170978084206581
+    },
+    {
+      "case": "eafae02add44014a0c4f2e54a218075a05d0c0049a9410ca8d90ea4096ba6950",
+      "choice": "3",
+      "correct": false,
+      "direct": "3",
+      "language": "ja",
+      "seconds": 2.9699191246181726
+    },
+    {
+      "case": "7a4945a3facde5a61ec4111277772809b0a4e72b53972f5f14ced2d40c44db60",
+      "choice": "2",
+      "correct": true,
+      "direct": "2",
+      "language": "ja",
+      "seconds": 3.921556582674384
+    },
+    {
+      "case": "6ff2594bc0fa0d30fdb59a6f8f68a2224996f160fbc44212f0409dc0689329b5",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ja",
+      "seconds": 2.1741833332926035
+    },
+    {
+      "case": "07db7703ecb0780d6c652605a4ee0524075cfacd165dd1c3b01d13db5b47e216",
+      "choice": "3",
+      "correct": true,
+      "direct": "3",
+      "language": "ja",
+      "seconds": 3.1441329158842564
+    },
+    {
+      "case": "728e911dc25d60126d56b80b28bd47304f023deeee3f3b38740f015a030923f1",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ja",
+      "seconds": 2.5607239603996277
+    },
+    {
+      "case": "3498c3e9e2e9486eb395bf1f53c5c1102563300ad338db68a450eb5e05165ab7",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ko",
+      "seconds": 2.84057954326272
+    },
+    {
+      "case": "1bd20c5e1df39152706cb8a9f9848eec26a1bbd21db95f552939c28680cafd5a",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ko",
+      "seconds": 5.770294331014156
+    },
+    {
+      "case": "ca4ca388dac63d142aefe7ac5867d6662f64ec22addda652cae34d5de2d024a5",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ko",
+      "seconds": 2.9703012071549892
+    },
+    {
+      "case": "eafae02add44014a0c4f2e54a218075a05d0c0049a9410ca8d90ea4096ba6950",
+      "choice": "4",
+      "correct": true,
+      "direct": "4",
+      "language": "ko",
+      "seconds": 3.696777543053031
+    },
+    {
+      "case": "7a4945a3facde5a61ec4111277772809b0a4e72b53972f5f14ced2d40c44db60",
+      "choice": "2",
+      "correct": true,
+      "direct": "2",
+      "language": "ko",
+      "seconds": 5.028632750734687
+    },
+    {
+      "case": "6ff2594bc0fa0d30fdb59a6f8f68a2224996f160fbc44212f0409dc0689329b5",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ko",
+      "seconds": 3.9266734588891268
+    },
+    {
+      "case": "07db7703ecb0780d6c652605a4ee0524075cfacd165dd1c3b01d13db5b47e216",
+      "choice": "3",
+      "correct": true,
+      "direct": "3",
+      "language": "ko",
+      "seconds": 5.866271123290062
+    },
+    {
+      "case": "728e911dc25d60126d56b80b28bd47304f023deeee3f3b38740f015a030923f1",
+      "choice": "1",
+      "correct": true,
+      "direct": "1",
+      "language": "ko",
+      "seconds": 4.2956004571169615
+    }
+  ],
+  "run": 647,
+  "scopeQualificationSeconds": 53.21027441509068
+}

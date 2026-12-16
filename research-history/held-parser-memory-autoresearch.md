@@ -373,3 +373,23 @@ python research/evaluations/rtm_product_revision_prospective.py \
 python research/evaluations/rtm_product_revision_prospective.py \
   --revision-weights research/models/rtm-paired-revision.safetensors --audit /tmp/rtm-r669.json.gz
 ```
+
+## R670 배포 이미지와 기존 경로 회귀
+
+R668과 R669에서 사용한 제품 코드가 포함된 고정 Dockerfile을 GB10 ARM64에서 빌드했습니다. 사용자 ID 10001, 읽기 전용 루트, 외부 네트워크 차단 상태에서 R669의 기존 서명 근거를 두 스코프에 넣어 예측 8건을 재생했습니다. 강제 종료와 백업 복원 후 같은 8건을 읽었고 두 스코프의 리비전 10을 감사했습니다. 원래 예측과의 최대 확률 차이는 0.000047 미만이었습니다. [배포 이미지 결과](../research/results/rtm-autoresearch-670-packaged-gb10.json)
+
+같은 제품 코드로 GB10의 최초 관측 밖 복합 조건 시험도 재현했습니다. OpenAPI 70건과 MCP 85건의 미사용 예측을 실제 실행과 대조했습니다. OpenAPI의 근거를 철회하는 동안 MCP 예측 85건을 유지했고 아홉 건의 실제 재검사로 OpenAPI 예측을 복원했습니다. 두 원장 리비전은 각각 47과 28이었습니다. 조건식의 수치 검증에서는 두 비교로 가능한 16가지 불리언 함수 전체와 일관성 대조 1,024건을 확인했습니다. [실제 개입과 정정 기록](../research/results/rtm-autoresearch-670-compound-gb10.json.gz) · [수치 대조](../research/results/rtm-autoresearch-670-exact.json)
+
+Mac에서는 영어·스페인어·일본어·한국어 공개 독해 32건에서 같은 Gemma의 직접 응답과 모두 일치했고 29건을 맞혔습니다. 현재 정책 예측 대화 16건은 같은 도구 입력의 예측·리비전과 일치했고, 과거와 종료된 정책을 물은 16건은 확률을 보류했습니다. 두 대화 API가 장애를 반환하는 동안 도구 예측 137건을 유지했습니다. 대화에 따른 도구 실행은 0건이고 원장도 일치했습니다. [다국어·장애 격리 결과](../research/results/rtm-autoresearch-670-chat-mac.json)
+
+```sh
+RTM_RELEASE=$(git rev-parse HEAD)
+docker build -t rtm:revision-smoke -f deploy/rtm/Dockerfile .
+docker run --rm -i --network none --read-only --tmpfs /tmp:rw,exec,mode=1777 \
+  -v "$CHECKPOINT:/checkpoint:ro" \
+  -v "$PWD/research/results/rtm-autoresearch-669-product-evidence-gb10.json.gz:/evidence.json.gz:ro" \
+  --entrypoint python rtm:revision-smoke - --checkpoint /checkpoint --evidence /evidence.json.gz \
+  --release "$RTM_RELEASE" < research/evaluations/rtm_packaged_revision_smoke.py
+```
+
+복합 조건과 다국어 시험은 각각 [R651의 실제 공급자 평가](compound-request-conditions-autoresearch.md#r651-결과)와 [R647의 공개 독해 및 장애 시험](physical-policy-instance-autoresearch.md#r647-결과)에서 사용한 입력과 판정 기준을 재사용합니다.
