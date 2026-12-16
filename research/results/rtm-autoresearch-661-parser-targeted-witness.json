@@ -1,0 +1,357 @@
+{
+  "additionalPhysicalCalls": 0,
+  "archives": {
+    "rtm-autoresearch-617-mac.json.gz": "0b4a86de854a98b8678efe87ec9690b4aee08b5eb9e2818b00b0b82a310e2e56",
+    "rtm-autoresearch-655-gb10-a.json.gz": "6987f7ee0c5d6f7e9d7d6dd49ae66e6a07c5605a89912c60489b0953f8e12873",
+    "rtm-autoresearch-655-gb10-b.json.gz": "d41c1d5a7f2b7f13d15ffefaab93aaf79a58231c36861d9a972f0a2929cfc9c0"
+  },
+  "gates": {
+    "sameHistoryDirect": {
+      "fixed": true,
+      "sameHistoryDirect": false
+    },
+    "topologyExpert": {
+      "fixed": true,
+      "sameHistoryDirect": false
+    }
+  },
+  "previousSelectionSha256": "b9e02912e6c99a7b7275cea96ec3437b8254d4deb0e6ae5093183c65e648f249",
+  "proceedToFreshTrial": false,
+  "run": 661,
+  "tapes": {
+    "617": {
+      "all": {
+        "cases": 512,
+        "casesByMenuSize": {
+          "0": 116,
+          "1": 139,
+          "2": 87,
+          "3": 120,
+          "4": 19,
+          "5": 31
+        },
+        "differentActionsFromLearned": {
+          "fixed": 155,
+          "inferredDirect": 13,
+          "sameHistoryDirect": 11
+        },
+        "expectedBrier": {
+          "sameHistoryDirect": {
+            "fixed": 0.19747636407057878,
+            "inferredDirect": 0.1911539513878875,
+            "noExtraCall": 0.1995093517000416,
+            "oracleActionSameReadout": 0.18067054910083163,
+            "sameHistoryDirect": 0.191067283824006,
+            "topologyExpert": 0.19116207691528828
+          },
+          "topologyExpert": {
+            "fixed": 0.19623765239579488,
+            "inferredDirect": 0.1900499733812077,
+            "noExtraCall": 0.19833030892534,
+            "oracleActionSameReadout": 0.17969285961792056,
+            "sameHistoryDirect": 0.19004782695988923,
+            "topologyExpert": 0.1899293224267343
+          }
+        },
+        "extraCallsOnOtherRoute": {
+          "fixed": 274,
+          "inferredDirect": 144,
+          "sameHistoryDirect": 150,
+          "topologyExpert": 148
+        },
+        "gainWithLearnedSelection": {
+          "sameHistoryDirect": {
+            "fixed": 0.0063142871552905044,
+            "inferredDirect": -8.125527400787425e-06,
+            "sameHistoryDirect": -9.47930912822692e-05
+          },
+          "topologyExpert": {
+            "fixed": 0.006308329969060583,
+            "inferredDirect": 0.00012065095447338914,
+            "sameHistoryDirect": 0.00011850453315492837
+          }
+        },
+        "oneExtraCall": 396,
+        "trueLawBrier": 0.15575128988026118,
+        "trueLawBrierAfterOracleAction": 0.12233972700602518
+      },
+      "familiar": {
+        "cases": 256,
+        "casesByMenuSize": {
+          "0": 63,
+          "1": 68,
+          "2": 44,
+          "3": 59,
+          "4": 7,
+          "5": 15
+        },
+        "differentActionsFromLearned": {
+          "fixed": 72,
+          "inferredDirect": 10,
+          "sameHistoryDirect": 8
+        },
+        "expectedBrier": {
+          "sameHistoryDirect": {
+            "fixed": 0.23805178252221906,
+            "inferredDirect": 0.23703551975587875,
+            "noExtraCall": 0.23498908361349205,
+            "oracleActionSameReadout": 0.22176898650027535,
+            "sameHistoryDirect": 0.23694048147834917,
+            "topologyExpert": 0.2370237180232387
+          },
+          "topologyExpert": {
+            "fixed": 0.2366783841371383,
+            "inferredDirect": 0.23598881219845583,
+            "noExtraCall": 0.2335683797172827,
+            "oracleActionSameReadout": 0.22103836173696617,
+            "sameHistoryDirect": 0.23603280788245734,
+            "topologyExpert": 0.23571831062171825
+          }
+        },
+        "extraCallsOnOtherRoute": {
+          "fixed": 135,
+          "inferredDirect": 71,
+          "sameHistoryDirect": 74,
+          "topologyExpert": 73
+        },
+        "gainWithLearnedSelection": {
+          "sameHistoryDirect": {
+            "fixed": 0.0010280644989803522,
+            "inferredDirect": 1.1801732640037699e-05,
+            "sameHistoryDirect": -8.323654488953669e-05
+          },
+          "topologyExpert": {
+            "fixed": 0.0009600735154200457,
+            "inferredDirect": 0.0002705015767375807,
+            "sameHistoryDirect": 0.0003144972607390939
+          }
+        },
+        "oneExtraCall": 193,
+        "trueLawBrier": 0.1861578163731148,
+        "trueLawBrierAfterOracleAction": 0.1560060105102386
+      },
+      "novel": {
+        "cases": 256,
+        "casesByMenuSize": {
+          "0": 53,
+          "1": 71,
+          "2": 43,
+          "3": 61,
+          "4": 12,
+          "5": 16
+        },
+        "differentActionsFromLearned": {
+          "fixed": 83,
+          "inferredDirect": 3,
+          "sameHistoryDirect": 3
+        },
+        "expectedBrier": {
+          "sameHistoryDirect": {
+            "fixed": 0.1569009456189385,
+            "inferredDirect": 0.14527238301989626,
+            "noExtraCall": 0.16402961978659117,
+            "oracleActionSameReadout": 0.13957211170138792,
+            "sameHistoryDirect": 0.14519408616966284,
+            "topologyExpert": 0.14530043580733787
+          },
+          "topologyExpert": {
+            "fixed": 0.1557969206544515,
+            "inferredDirect": 0.14411113456395958,
+            "noExtraCall": 0.16309223813339732,
+            "oracleActionSameReadout": 0.13834735749887497,
+            "sameHistoryDirect": 0.14406284603732114,
+            "topologyExpert": 0.14414033423175035
+          }
+        },
+        "extraCallsOnOtherRoute": {
+          "fixed": 139,
+          "inferredDirect": 73,
+          "sameHistoryDirect": 76,
+          "topologyExpert": 75
+        },
+        "gainWithLearnedSelection": {
+          "sameHistoryDirect": {
+            "fixed": 0.011600509811600629,
+            "inferredDirect": -2.8052787441612548e-05,
+            "sameHistoryDirect": -0.00010634963767502947
+          },
+          "topologyExpert": {
+            "fixed": 0.011656586422701148,
+            "inferredDirect": -2.9199667790774653e-05,
+            "sameHistoryDirect": -7.74881944292094e-05
+          }
+        },
+        "oneExtraCall": 203,
+        "trueLawBrier": 0.1253447633874076,
+        "trueLawBrierAfterOracleAction": 0.08867344350181175
+      }
+    },
+    "655": {
+      "all": {
+        "cases": 1024,
+        "casesByMenuSize": {
+          "0": 280,
+          "1": 265,
+          "2": 175,
+          "3": 199,
+          "4": 46,
+          "5": 59
+        },
+        "differentActionsFromLearned": {
+          "fixed": 272,
+          "inferredDirect": 66,
+          "sameHistoryDirect": 68
+        },
+        "expectedBrier": {
+          "sameHistoryDirect": {
+            "fixed": 0.19101621467245306,
+            "inferredDirect": 0.18271847900790134,
+            "noExtraCall": 0.19645236817688558,
+            "oracleActionSameReadout": 0.1795183990962356,
+            "sameHistoryDirect": 0.18265988133778246,
+            "topologyExpert": 0.1826337796094699
+          },
+          "topologyExpert": {
+            "fixed": 0.18746110086119025,
+            "inferredDirect": 0.17909520198690998,
+            "noExtraCall": 0.19353031257508335,
+            "oracleActionSameReadout": 0.17659709484088648,
+            "sameHistoryDirect": 0.1790343905066273,
+            "topologyExpert": 0.1790076551567845
+          }
+        },
+        "extraCallsOnOtherRoute": {
+          "fixed": 518,
+          "inferredDirect": 282,
+          "sameHistoryDirect": 292,
+          "topologyExpert": 308
+        },
+        "gainWithLearnedSelection": {
+          "sameHistoryDirect": {
+            "fixed": 0.008382435062983168,
+            "inferredDirect": 8.469939843144814e-05,
+            "sameHistoryDirect": 2.610172831257751e-05
+          },
+          "topologyExpert": {
+            "fixed": 0.00845344570440576,
+            "inferredDirect": 8.754683012549003e-05,
+            "sameHistoryDirect": 2.6735349842821332e-05
+          }
+        },
+        "oneExtraCall": 744,
+        "trueLawBrier": 0.15132746163939487,
+        "trueLawBrierAfterOracleAction": 0.12258955096810947
+      },
+      "familiar": {
+        "cases": 512,
+        "casesByMenuSize": {
+          "0": 151,
+          "1": 132,
+          "2": 81,
+          "3": 95,
+          "4": 27,
+          "5": 26
+        },
+        "differentActionsFromLearned": {
+          "fixed": 127,
+          "inferredDirect": 38,
+          "sameHistoryDirect": 38
+        },
+        "expectedBrier": {
+          "sameHistoryDirect": {
+            "fixed": 0.22654640896240724,
+            "inferredDirect": 0.2207129801213678,
+            "noExtraCall": 0.23104251505309492,
+            "oracleActionSameReadout": 0.21771406423806955,
+            "sameHistoryDirect": 0.2206275513768256,
+            "topologyExpert": 0.22047792626555687
+          },
+          "topologyExpert": {
+            "fixed": 0.22230260416839323,
+            "inferredDirect": 0.21691394991876742,
+            "noExtraCall": 0.22737981451460848,
+            "oracleActionSameReadout": 0.21459777332373114,
+            "sameHistoryDirect": 0.21681789660233536,
+            "topologyExpert": 0.2165204520163238
+          }
+        },
+        "extraCallsOnOtherRoute": {
+          "fixed": 252,
+          "inferredDirect": 136,
+          "sameHistoryDirect": 139,
+          "topologyExpert": 150
+        },
+        "gainWithLearnedSelection": {
+          "sameHistoryDirect": {
+            "fixed": 0.006068482696850369,
+            "inferredDirect": 0.00023505385581093496,
+            "sameHistoryDirect": 0.0001496251112687308
+          },
+          "topologyExpert": {
+            "fixed": 0.005782152152069425,
+            "inferredDirect": 0.0003934979024436125,
+            "sameHistoryDirect": 0.00029744458601155266
+          }
+        },
+        "oneExtraCall": 361,
+        "trueLawBrier": 0.18778871092855914,
+        "trueLawBrierAfterOracleAction": 0.16472320825463493
+      },
+      "novel": {
+        "cases": 512,
+        "casesByMenuSize": {
+          "0": 129,
+          "1": 133,
+          "2": 94,
+          "3": 104,
+          "4": 19,
+          "5": 33
+        },
+        "differentActionsFromLearned": {
+          "fixed": 145,
+          "inferredDirect": 28,
+          "sameHistoryDirect": 30
+        },
+        "expectedBrier": {
+          "sameHistoryDirect": {
+            "fixed": 0.15548602038249884,
+            "inferredDirect": 0.14472397789443486,
+            "noExtraCall": 0.16186222130067623,
+            "oracleActionSameReadout": 0.14132273395440162,
+            "sameHistoryDirect": 0.1446922112987393,
+            "topologyExpert": 0.14478963295338287
+          },
+          "topologyExpert": {
+            "fixed": 0.1526195975539873,
+            "inferredDirect": 0.14127645405505254,
+            "noExtraCall": 0.1596808106355582,
+            "oracleActionSameReadout": 0.1385964163580418,
+            "sameHistoryDirect": 0.1412508844109193,
+            "topologyExpert": 0.1414948582972452
+          }
+        },
+        "extraCallsOnOtherRoute": {
+          "fixed": 266,
+          "inferredDirect": 146,
+          "sameHistoryDirect": 153,
+          "topologyExpert": 158
+        },
+        "gainWithLearnedSelection": {
+          "sameHistoryDirect": {
+            "fixed": 0.010696387429115967,
+            "inferredDirect": -6.565505894801094e-05,
+            "sameHistoryDirect": -9.742165464357577e-05
+          },
+          "topologyExpert": {
+            "fixed": 0.011124739256742094,
+            "inferredDirect": -0.0002184042421926602,
+            "sameHistoryDirect": -0.00024397388632591
+          }
+        },
+        "oneExtraCall": 383,
+        "trueLawBrier": 0.11486621235023062,
+        "trueLawBrierAfterOracleAction": 0.08045589368158401
+      }
+    }
+  }
+}
