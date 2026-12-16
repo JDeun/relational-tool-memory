@@ -4,6 +4,7 @@ import unittest
 
 import rtm_duration_recall as dr
 import rtm_early_revision_transfer as early
+import rtm_partial_transfer as transfer
 import torch
 
 
@@ -16,6 +17,21 @@ class DurationChecks(unittest.TestCase):
         cls.inputs = [row[:4] for row in rows]
         cls.first = cls.w.posterior(cls.history[:1])[0]
         cls.joint, cls.logs = dr.trust.observations(cls.w, cls.inputs)
+
+    def test_coupled_transition(self):
+        prior = torch.tensor([0.2, 0.3, 0.5], dtype=torch.float64)
+        parent = torch.tensor([0, 0, 2])
+        first = prior.flip(0)
+        matrix = transfer.transitions(prior, parent)["partial"]
+        expected = 0.1 * prior + 0.9 * torch.tensor([[0, 1, 0], [1, 0, 0], [0.2, 0.3, 0.5]], dtype=torch.float64)
+        torch.testing.assert_close(matrix, expected, atol=1e-12, rtol=0)
+        evidence = prior.new_tensor([[0.3, 0.8, 0.1], [0.7, 0.2, 0.8], [0.5, 0.8, 0.1]])
+        priors, probs = dr.duration(first, matrix, evidence.log(), 1, 1, 1, 1)
+        self.assertEqual(probs.tolist(), [0, 1, 0])
+        joint = (first * evidence[0])[:, None] * matrix
+        torch.testing.assert_close(priors[1], joint.sum(0) / joint.sum(), atol=1e-12, rtol=0)
+        joint = joint * evidence[1]
+        torch.testing.assert_close(priors[2], joint.sum(1) / joint.sum(), atol=1e-12, rtol=0)
 
     def test_geometric_limit(self):
         states, probs = dr.duration(self.first, self.w.prior, self.logs, 1, 1 / 32, 1 / 8)
