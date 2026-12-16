@@ -54,3 +54,5 @@ node research/runtime/check-parity.mjs cpu
 ## 연구 기록
 
 기준선, 후보와 채택 기준을 평가 전에 고정하고, 성공·실패와 판단 근거를 보존했습니다. [Autoresearch 전체 결과](docs/autoresearch-cycle-v1.md) · [사전 등록](research-history/autoresearch-program.md) · [실험 등록부](research-history/parallel-experiment-register.md) · [의사결정 기록](research-history/decision-log.md)
+
+Qwen·Gemma·OLMo의 여덟 백본에서 RTM을 시험했습니다. 0.8B부터 12B까지 ARC-Challenge·MMLU·Belebele·GSM8K를 평가했고, 두 독립 OpenAPI·MCP 시험에서 예측을 봉인한 뒤 실제 결과 2,048건을 채점했습니다. 두 번째 시험에서 대형 백본 네 종이 직접 구조와 경험 빈도 대비 기준을 통과했습니다. [백본별 점수, 실험 기준과 원본 기록](research-history/cross-backbone-autoresearch.md)
