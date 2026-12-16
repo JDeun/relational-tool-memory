@@ -1,0 +1,119 @@
+{
+  "gb10": {
+    "admitToProductTrial": true,
+    "host": "gb10",
+    "repeats": 31,
+    "run": 653,
+    "scopes": {
+      "http": {
+        "maskedRequests": 240,
+        "observations": {
+          "1800": {
+            "buildMedianMs": 0.240195,
+            "cachedMedianMs": 1.172459,
+            "currentMedianMs": 3.237824,
+            "reduction": 0.6378867412187939
+          },
+          "600": {
+            "buildMedianMs": 0.160002,
+            "cachedMedianMs": 0.979946,
+            "currentMedianMs": 3.046686,
+            "reduction": 0.6783567456574127
+          },
+          "64": {
+            "buildMedianMs": 0.124625,
+            "cachedMedianMs": 0.898713,
+            "currentMedianMs": 2.960894,
+            "reduction": 0.6964724167768248
+          }
+        },
+        "preparationMs": 2.127413,
+        "sameQualificationAndRepair": true
+      },
+      "mcp": {
+        "maskedRequests": 240,
+        "observations": {
+          "1800": {
+            "buildMedianMs": 0.20981,
+            "cachedMedianMs": 1.079019,
+            "currentMedianMs": 3.143647,
+            "reduction": 0.6567620346686508
+          },
+          "600": {
+            "buildMedianMs": 0.125553,
+            "cachedMedianMs": 0.887529,
+            "currentMedianMs": 2.949677,
+            "reduction": 0.6991097669338032
+          },
+          "64": {
+            "buildMedianMs": 0.090209,
+            "cachedMedianMs": 0.804584,
+            "currentMedianMs": 2.861453,
+            "reduction": 0.7188197744292848
+          }
+        },
+        "preparationMs": 2.138901,
+        "sameQualificationAndRepair": true
+      }
+    }
+  },
+  "mac": {
+    "admitToProductTrial": true,
+    "host": "mac",
+    "repeats": 31,
+    "run": 653,
+    "scopes": {
+      "http": {
+        "maskedRequests": 240,
+        "observations": {
+          "1800": {
+            "buildMedianMs": 0.440875,
+            "cachedMedianMs": 2.025959,
+            "currentMedianMs": 5.565042,
+            "reduction": 0.6359490188932986
+          },
+          "600": {
+            "buildMedianMs": 0.292292,
+            "cachedMedianMs": 1.694791,
+            "currentMedianMs": 5.232625,
+            "reduction": 0.6761107474737822
+          },
+          "64": {
+            "buildMedianMs": 0.224958,
+            "cachedMedianMs": 1.553417,
+            "currentMedianMs": 5.095375,
+            "reduction": 0.6951319579030002
+          }
+        },
+        "preparationMs": 3.649542,
+        "sameQualificationAndRepair": true
+      },
+      "mcp": {
+        "maskedRequests": 240,
+        "observations": {
+          "1800": {
+            "buildMedianMs": 0.381125,
+            "cachedMedianMs": 1.85125,
+            "currentMedianMs": 5.37925,
+            "reduction": 0.6558535111772087
+          },
+          "600": {
+            "buildMedianMs": 0.2355,
+            "cachedMedianMs": 1.519458,
+            "currentMedianMs": 5.105541,
+            "reduction": 0.7023904028975578
+          },
+          "64": {
+            "buildMedianMs": 0.166042,
+            "cachedMedianMs": 1.375375,
+            "currentMedianMs": 4.918167,
+            "reduction": 0.7203480483684267
+          }
+        },
+        "preparationMs": 3.65525,
+        "sameQualificationAndRepair": true
+      }
+    }
+  },
+  "run": 653
+}

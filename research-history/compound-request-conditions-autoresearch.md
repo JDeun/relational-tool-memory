@@ -44,8 +44,34 @@ R651의 조건 탐색·정정·복원을 같은 실제 공급자에서 다시 �
 
 서명 기록을 커밋하기 전에 SQLite 쓰기를 막고 서비스 프로세스를 강제 종료한다. 재시작 후 같은 영수증의 제출과 반복 제출이 정확히 한 번 반영돼야 한다. 90초 이내에 두 스코프의 복합 조건과 예측을 읽고 전체 원장을 감사한다. 공급자 정책과 승인 격자는 R651과 동일하게 사용한다.
 
+### R652 결과
+
+| 장치 | 통과 구간 | 제시간에 완료한 조회 | 제시간에 완료한 서명 기록 | 최대 구간 p95 | 최대 구간 p99 | 강제 종료 후 복구 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GB10, 15분 | 30/30 | 43,200 | 3,600 | 38.35ms | 58.62ms | 8.79초 |
+| Mac, 1분 | 2/2 | 2,880 | 240 | 32.62ms | 34.57ms | 37.21초 |
+
+두 장치에서 조회와 리비전 불일치는 0건이었습니다. 두 스코프의 복합 조건과 예측을 복원했고, 저장 도중 끊긴 영수증은 반복 제출 뒤에도 정확히 한 건만 기록됐습니다. GB10에서는 Linux ext4 NVMe와 SQLite 3.51.3 WAL을 사용했습니다. 감사된 최종 리비전은 OpenAPI 1,847과 MCP 1,829였습니다. [분별 부하·재시작 및 감사 기록](../research/results/rtm-autoresearch-652-compound-condition-sustained-load.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations" \
+LD_PRELOAD="$RTM_SQLITE_LIBRARY" python research/evaluations/rtm_schema_compound_condition.py \
+  --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+  --release "$(git rev-parse --short HEAD)" --windows 15 --workdir "$RTM_LOAD_WORKDIR"
+```
+
 ## R653 리비전마다 계산하는 원문 대조의 비용
 
 R651의 확인된 두 관계를 재현하고 같은 결과의 유지 관측을 추가해 활성 근거를 64건, 600건, 1,800건으로 늘린다. 현재 방식은 조건 필드 하나를 가린 원문 해시를 판독마다 계산한다. 비교 후보는 스코프에 고정된 원문과 경로에서 같은 해시를 한 번 계산해 재사용한다. 두 방식을 31회 교대로 재생해 후보 구성과 자격 확인의 중앙값, 해시 준비 비용을 따로 기록한다. 공급자 대기, SQLite 출처 조회와 Qwen 순전파는 이 진단에서 제외한다.
 
 두 장치에서 확인된 가설과 관계표, 단일 출처일 때 남는 재확인 계획, 경계를 확인하는 개입 기록을 철회한 결과가 정확히 같아야 한다. 활성 근거 1,800건에서 재사용 후보의 자격 확인 중앙값이 두 스코프 각각 25% 이상 줄면 제품 경로의 성능 후보로 남긴다. 운영 지연의 채택 판정은 별도 실제 부하에서 확인한다.
+
+### R653 결과
+
+활성 근거 1,800건에서 고정 원문의 가림 해시를 재사용하자 자격 확인 중앙값이 Mac에서 OpenAPI 5.565→2.026ms와 MCP 5.379→1.851ms, GB10에서 OpenAPI 3.238→1.172ms와 MCP 3.144→1.079ms로 줄었습니다. 모두 사전 기준을 통과했습니다. 네 경우 모두 확인한 가설과 결과표가 같았고 단일 출처 및 근거 철회의 재확인 계획도 일치했습니다. 보고된 시간은 디스크 조회와 모델 실행 비용을 제외한 재생 진단입니다. [스코프별 비용과 준비 시간](../research/results/rtm-autoresearch-653-compound-condition-cost.json)
+
+```sh
+PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations" \
+python research/evaluations/rtm_schema_compound_condition_cost.py \
+  --archive research/results/rtm-autoresearch-651-compound-condition-product.json.gz --host mac
+```

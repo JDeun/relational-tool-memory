@@ -1,0 +1,394 @@
+{
+  "gb10": {
+    "accepted": true,
+    "appendCount": 1,
+    "audit": {
+      "manifest-check": 1847,
+      "queue-check": 1829
+    },
+    "isolationForecasts": 85,
+    "load": {
+      "http": [
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 16.608421690762043,
+          "scheduledP99Ms": 19.441834650933743,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 15.509093645960093,
+          "scheduledP99Ms": 19.088298548012972,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 17.427475657314062,
+          "scheduledP99Ms": 23.76654651015997,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 17.905067652463913,
+          "scheduledP99Ms": 21.979496348649263,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 21.825740579515696,
+          "scheduledP99Ms": 27.83100726082921,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 20.633579697459936,
+          "scheduledP99Ms": 25.21054958924651,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 21.618316415697336,
+          "scheduledP99Ms": 27.298887260258198,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 22.70749257877469,
+          "scheduledP99Ms": 27.550351340323687,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 28.061937540769577,
+          "scheduledP99Ms": 37.99970634281635,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 27.527618687599897,
+          "scheduledP99Ms": 33.07426627725363,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 28.7371133454144,
+          "scheduledP99Ms": 38.962576538324356,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 33.60964963212609,
+          "scheduledP99Ms": 41.622312273830175,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 38.15781371667981,
+          "scheduledP99Ms": 58.13235463574529,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 38.35264127701521,
+          "scheduledP99Ms": 54.01305668056011,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 36.02049360051751,
+          "scheduledP99Ms": 52.71666729822755,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        }
+      ],
+      "mcp": [
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 15.311312396079302,
+          "scheduledP99Ms": 18.491733353585005,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 15.480792615562677,
+          "scheduledP99Ms": 18.490543588995934,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 18.19063164293766,
+          "scheduledP99Ms": 22.253501694649458,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 17.603843472898006,
+          "scheduledP99Ms": 20.937790628522635,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 21.15837950259447,
+          "scheduledP99Ms": 27.241688687354326,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 20.351876504719257,
+          "scheduledP99Ms": 25.778915267437696,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 22.131935693323612,
+          "scheduledP99Ms": 27.28291554376483,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 23.172592278569937,
+          "scheduledP99Ms": 27.188841719180346,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 27.87906164303422,
+          "scheduledP99Ms": 39.559672586619854,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 26.484630536288023,
+          "scheduledP99Ms": 37.87499759346247,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 29.990720562636852,
+          "scheduledP99Ms": 39.62796367704868,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 33.049341291189194,
+          "scheduledP99Ms": 41.82814061641693,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 36.71423764899373,
+          "scheduledP99Ms": 58.62362449988723,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 33.550786320120096,
+          "scheduledP99Ms": 51.988092716783285,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        },
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 35.87078070268035,
+          "scheduledP99Ms": 46.347152441740036,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        }
+      ]
+    },
+    "loadEndedUtc": "2026-12-16T00:29:58.182666+00:00",
+    "loadStartedUtc": "2026-12-16T00:14:57.755167+00:00",
+    "qualifiedForecasts": {
+      "http": 70,
+      "mcp": 85
+    },
+    "recoverySeconds": 8.786968124099076,
+    "release": "31cf166",
+    "restoredAfterRestart": true,
+    "run": 652,
+    "serviceJournal": "wal",
+    "signatures": {
+      "http": 1935,
+      "mcp": 1926
+    },
+    "sqliteVersion": "3.51.3",
+    "windowSeconds": 60,
+    "windows": 15
+  },
+  "gb10Storage": {
+    "fstype": "ext4",
+    "source": "/dev/nvme0n1p3",
+    "target": "/"
+  },
+  "mac": {
+    "accepted": true,
+    "appendCount": 1,
+    "audit": {
+      "manifest-check": 167,
+      "queue-check": 149
+    },
+    "isolationForecasts": 85,
+    "load": {
+      "http": [
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 32.62154199182987,
+          "scheduledP99Ms": 34.57420878112316,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        }
+      ],
+      "mcp": [
+        {
+          "accepted": true,
+          "readMismatchesOrFailures": 0,
+          "readResponses": 1440,
+          "readsOnTime": 1440,
+          "scheduledP95Ms": 30.05429171025753,
+          "scheduledP99Ms": 34.01433303952217,
+          "writeResponses": 120,
+          "writesOnTime": 120
+        }
+      ]
+    },
+    "loadEndedUtc": "2026-12-16T00:17:37.184039+00:00",
+    "loadStartedUtc": "2026-12-16T00:16:36.759401+00:00",
+    "qualifiedForecasts": {
+      "http": 70,
+      "mcp": 85
+    },
+    "recoverySeconds": 37.21161166764796,
+    "release": "31cf166",
+    "restoredAfterRestart": true,
+    "run": 652,
+    "serviceJournal": "delete",
+    "signatures": {
+      "http": 255,
+      "mcp": 246
+    },
+    "sqliteVersion": "3.50.4",
+    "windowSeconds": 60,
+    "windows": 1
+  },
+  "run": 652
+}
