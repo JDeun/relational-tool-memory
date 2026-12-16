@@ -4,6 +4,7 @@ import unittest
 
 import rtm_duration_recall as dr
 import rtm_early_revision_transfer as early
+import rtm_family_evidence as family
 import rtm_partial_transfer as transfer
 import torch
 
@@ -17,6 +18,17 @@ class DurationChecks(unittest.TestCase):
         cls.inputs = [row[:4] for row in rows]
         cls.first = cls.w.posterior(cls.history[:1])[0]
         cls.joint, cls.logs = dr.trust.observations(cls.w, cls.inputs)
+
+    def test_family_decisions_only_use_prefix(self):
+        def predict(stop):
+            return family.predict(self.w.prior, self.first, self.joint[:stop], self.logs[:stop])
+
+        before, original = predict(64)
+        for stop in (1, 11, 50):
+            after, choice = predict(stop)
+            for key in before:
+                torch.testing.assert_close(before[key][:stop], after[key], rtol=0, atol=1e-12)
+            self.assertTrue(torch.equal(original[:stop], choice))
 
     def test_coupled_transition(self):
         prior = torch.tensor([0.2, 0.3, 0.5], dtype=torch.float64)
