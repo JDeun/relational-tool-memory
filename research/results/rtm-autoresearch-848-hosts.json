@@ -1,0 +1,12 @@
+{
+  "848": {
+    "different": 269,
+    "floats": 566,
+    "maxAbs": 1.1102230246251565e-16
+  },
+  "852": {
+    "different": 0,
+    "floats": 28,
+    "maxAbs": 0.0
+  }
+}
