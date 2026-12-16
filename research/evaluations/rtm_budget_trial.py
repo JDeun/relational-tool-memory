@@ -21,11 +21,16 @@ ARMS = ("gain", "uncertainty", "hash")
 
 DYNAMIC = (729, 730)
 CONFIRM = (736, 737)
+NOISY = (741, 742)
 COSTS = Path("research/results/rtm-autoresearch-729-costs.json.gz")
 COST_HASH = "09afd9c21d29004a5f8f88c45050f97d21d96f0f954b34320b85443d6ef22797"
 
 
 def arms(runs):
+    if runs == NOISY:
+        import rtm_reliability_trial as reliability
+
+        return reliability.ARMS
     if runs == CONFIRM:
         import rtm_confirmation_trial as confirmation
 
@@ -82,6 +87,10 @@ class Inspections:
 
 
 def derive(weights, scopes, calls=None):
+    if trial.fixture.run in NOISY:
+        import rtm_reliability_trial as reliability
+
+        return reliability.derive(weights, scopes, calls)
     if trial.fixture.run in CONFIRM:
         import rtm_confirmation_trial as confirmation
 
@@ -155,11 +164,11 @@ def prepare(weights, runs=RUNS):
 
 
 def verify(sealed, weights, runs=RUNS):
-    if runs == CONFIRM:
+    if runs in (CONFIRM, NOISY):
         import rtm_confirmation_trial as confirmation
 
         assert sealed["confirmationCosts"] == confirmation.HASH
-    if runs in (DYNAMIC, CONFIRM):
+    if runs in (DYNAMIC, CONFIRM, NOISY):
         assert sealed["costs"] == COST_HASH
     data, proof = sealed["data"], sealed["proof"]
     assert sealed["thresholds"] == THRESHOLDS
@@ -235,7 +244,11 @@ def audit(archive, weights, runs=RUNS):
     preserved = sum(v["cases"] for v in ordinary.values()) == 612 and all(
         v["maxLogitDelta"] == 0 for v in ordinary.values()
     )
-    if runs == CONFIRM:
+    if runs == NOISY:
+        import rtm_reliability_trial as reliability
+
+        analysis = reliability.compare(data, losses, novel, runs)
+    elif runs == CONFIRM:
         import rtm_confirmation_trial as confirmation
 
         analysis = confirmation.compare(data, losses, novel, runs)
@@ -269,12 +282,13 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dynamic", action="store_true")
     mode.add_argument("--confirm", action="store_true")
+    mode.add_argument("--noisy", action="store_true")
     parser.add_argument("phase", choices=("prepare", "seal", "outcomes", "audit"))
     for name in ("data", "proof", "output"):
         parser.add_argument("--" + name, type=Path)
     parser.add_argument("--published")
     args = parser.parse_args()
-    runs = CONFIRM if args.confirm else DYNAMIC if args.dynamic else RUNS
+    runs = NOISY if args.noisy else CONFIRM if args.confirm else DYNAMIC if args.dynamic else RUNS
     torch.set_num_threads(1)
     weights = decoder.RevisionWeights.load(decoder.plan.WEIGHTS)
     if args.phase == "prepare":
@@ -293,14 +307,21 @@ def main():
             "source": decoder.sha256_file(Path(__file__)),
             "selector": decoder.sha256_file(Path(budget.__file__)),
             "thresholds": THRESHOLDS,
-            **({"costs": COST_HASH} if runs in (DYNAMIC, CONFIRM) else {}),
+            **({"costs": COST_HASH} if runs in (DYNAMIC, CONFIRM, NOISY) else {}),
         }
-        if runs == CONFIRM:
+        if runs in (CONFIRM, NOISY):
             import rtm_competing_causes as causes
             import rtm_confirmation_trial as confirmation
 
             sealed["confirmationCosts"] = confirmation.HASH
             sealed["causeSources"] = [decoder.sha256_file(Path(m.__file__)) for m in (confirmation, causes, trial)]
+        if runs == NOISY:
+            import rtm_reliability_trial as reliability
+
+            sealed["reliabilitySources"] = [
+                decoder.sha256_file(Path(m.__file__))
+                for m in (reliability, reliability.learn, reliability.learn.noise, reliability.learn.restore)
+            ]
         forecasts = verify(sealed, weights, runs)
         seal = digest(sealed)
         fresh.write(args.output, {"sealed": sealed, "seal": seal})

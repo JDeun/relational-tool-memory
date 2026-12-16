@@ -22,7 +22,7 @@ def costs():
 
 
 def read(source, i, channel):
-    assert i in source.visible and channel in ("repeat", "confirm")
+    assert i in source.visible and channel in ("repeat", "confirm", "degraded")
     meta = source.meta
     row = source.scope["rows"][i]
     instance, _, point = source.requests[i]
