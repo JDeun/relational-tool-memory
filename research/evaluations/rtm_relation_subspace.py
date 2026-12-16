@@ -43,8 +43,33 @@ def examples(seed):
     return data
 
 
-def dataset():
-    return examples(74401) + examples(74402)
+def dataset(calibrated=False):
+    seed = 75000 if calibrated else 74400
+    return examples(seed + 1) + examples(seed + 2)
+
+
+def calibration_rows():
+    return [(ctx, [0.75 / 16 + 0.25 * (i == k) for i in range(16)], 0.5) for ctx in range(4) for k in range(16)]
+
+
+def calibrate(runtime, bridge):
+    states = []
+
+    def capture(_module, inputs):
+        states.append(inputs[0][:, -1].cpu().double())
+
+    with runtime.model.get_output_embeddings().register_forward_pre_hook(capture):
+        cross.scores(runtime, calibration_rows(), 16, bridge)
+    panel = torch.cat(states).reshape(4, 16, runtime.hidden_size)
+    centered = (panel - panel.mean(1, keepdim=True)).flatten(0, 1)
+    _, values, vh = torch.linalg.svd(centered, full_matrices=False)
+    assert values[15] > 0
+    basis = vh[:16].T.float().contiguous()
+    return basis.to(runtime.device), {
+        "inputs": digest(calibration_rows()),
+        "singularValues": values.tolist(),
+        "basis": basis.tolist(),
+    }
 
 
 def reshape(columns, fraction=0.75):
@@ -68,7 +93,7 @@ def reshape(columns, fraction=0.75):
 
 @torch.inference_mode()
 def infer(args):
-    rows = [(ctx, m, 0.5) for ctx, m, *_ in dataset()]
+    rows = [(ctx, m, 0.5) for ctx, m, *_ in dataset(args.calibrated)]
     runtime, bridge = hidden.load_runtime(args)
     new = deepcopy(bridge)
     new.projection[:, 16:32].copy_(reshape(bridge.projection[:, 16:32]))
@@ -77,15 +102,18 @@ def infer(args):
     proj = torch.randn(runtime.hidden_size, hidden.WIDTH, generator=torch.Generator().manual_seed(hidden.SEED))
     proj = (proj / runtime.hidden_size**0.5).to(runtime.device)
     states = []
+    if args.calibrated:
+        basis, calibration = calibrate(runtime, new)
+        proj = torch.cat([proj, basis], dim=1)
 
     def capture(_module, inputs):
         states.extend((inputs[0][:, -1].float() @ proj).cpu().tolist())
 
     with runtime.model.get_output_embeddings().register_forward_pre_hook(capture):
         cross.scores(runtime, [(ctx, [1 / 16] * 16, 0.5) for ctx in range(4)], 16)
-        for adapter in (bridge, new):
+        for adapter in (new,) if args.calibrated else (bridge, new):
             cross.scores(runtime, rows, 16, adapter)
-    assert len(states) == 2052
+    assert len(states) == (1028 if args.calibrated else 2052)
     after = cross.ordinary_logits(runtime, public, 16, add_special_tokens=True)
     ordinary = cross.ordinary_metrics(runtime, zip(before, after, strict=True))
     proof = {
@@ -96,10 +124,16 @@ def infer(args):
         "input": digest(rows),
         "ordinary": ordinary,
         "geometry": geometry(new.projection[:, 16:32].cpu().double()),
-        "anchors": states[:4],
-        "original": states[4:1028],
-        "balanced": states[1028:],
     }
+    if args.calibrated:
+        proof.update(
+            calibration=calibration,
+            anchors=states[:4],
+            random=[v[:16] for v in states[4:]],
+            aligned=[v[16:] for v in states[4:]],
+        )
+    else:
+        proof.update(anchors=states[:4], original=states[4:1028], balanced=states[1028:])
     fresh.write(args.output, proof)
     print(args.model, len(rows))
 
@@ -114,12 +148,14 @@ def main():
         model.add_argument("--" + key, type=Path, required=True)
     audit = sub.add_parser("audit")
     audit.add_argument("files", type=Path, nargs=3)
+    for action in (model, audit):
+        action.add_argument("--calibrated", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(1)
     if args.command == "infer":
         infer(args)
     else:
-        hidden.print_report(score(args.files))
+        hidden.print_report(score(args.files, args.calibrated))
 
 
 def recover(x, context, q, d):
@@ -138,8 +174,9 @@ def recover(x, context, q, d):
     return output
 
 
-def score(files):
-    data = dataset()
+def score(files, calibrated=False):
+    data = dataset(calibrated)
+    arms = ("random", "aligned") if calibrated else ("original", "balanced")
     contexts, masses, q, d = zip(*data, strict=True)
     memory, q, d = [torch.tensor(item, dtype=torch.float64) for item in (masses, q, d)]
     ctx = torch.tensor(contexts)
@@ -156,11 +193,17 @@ def score(files):
         public.add(row["public"])
         base = torch.tensor(row["anchors"], dtype=torch.float64)[ctx]
         metrics = {}
-        for kind in ("original", "balanced"):
-            x = torch.tensor(row[kind], dtype=torch.float64) - base
+        if calibrated:
+            panel = row["calibration"]
+            assert panel["inputs"] == digest(calibration_rows())
+            basis = torch.tensor(panel["basis"], dtype=torch.float64)
+            torch.testing.assert_close(basis.T @ basis, torch.eye(16, dtype=basis.dtype), rtol=0, atol=1e-6)
+        for i, kind in enumerate(arms):
+            anchor = base[:, 16 * i : 16 * i + 16] if calibrated else base
+            x = torch.tensor(row[kind], dtype=torch.float64) - anchor
             assert x.shape == (1024, 16)
             metrics[kind] = recover(x, ctx, q, d)
-        old, new = metrics["original"], metrics["balanced"]
+        old, new = (metrics[k] for k in arms)
         ordinary = row["ordinary"].values()
         clean = sum(s["cases"] for s in ordinary) == 612 and all(s["maxLogitDelta"] == 0 for s in ordinary)
         ok = (
@@ -173,7 +216,7 @@ def score(files):
         passed += ok
     assert len(public) == 1
     return {
-        "run": 744,
+        "run": 750 if calibrated else 744,
         "pairsPerSplit": 256,
         "results": table,
         "passed": passed,
