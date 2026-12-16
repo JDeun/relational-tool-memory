@@ -82,7 +82,7 @@ def centered(v):
     return v - v.mean(1, keepdims=True)
 
 
-def train(x, ctx, utility, actual):
+def train(x, ctx, utility, actual, *, skip=-1):
     assert x.shape[:2] == (256, 3)
     groups = np.arange(256) // 8 % 8
     residual = centered(actual - utility)
@@ -90,17 +90,18 @@ def train(x, ctx, utility, actual):
     off = utility.copy()
     for g in range(8):
         fold = groups == g
+        fit = ~fold & (groups != skip)
         z = np.zeros_like(x)
         for k in range(4):
             mask = ctx == k
-            observed = x[mask & ~fold].reshape(-1, x.shape[-1])
+            observed = x[mask & fit].reshape(-1, x.shape[-1])
             assert len(observed) > 0
             std = observed.std(0)
             std[std < 1e-10] = 1.0
             z[mask] = (x[mask] - observed.mean(0)) / std
         z = centered(z)
-        a = z[~fold].reshape(-1, x.shape[-1])
-        w = np.linalg.solve(a.T @ a + 100 * np.eye(x.shape[-1]), a.T @ residual[~fold].reshape(-1))
+        a = z[fit].reshape(-1, x.shape[-1])
+        w = np.linalg.solve(a.T @ a + 100 * np.eye(x.shape[-1]), a.T @ residual[fit].reshape(-1))
         out[fold] += z[fold] @ w
         off[fold] += centered(np.zeros_like(z[fold])) @ w
     return out, off
