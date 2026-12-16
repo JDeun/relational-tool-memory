@@ -1667,3 +1667,28 @@ GB10의 Qwen 2B와 OLMo 1B에 R750의 브리지 변환과 R751의 기저를 적�
 모델 출력을 읽기 전, 시험용으로 은닉 변화를 전부 0으로 놓은 검산에서 초기 코드의 오류가 발견됐다. 출처를 확인하고 나서 원본과 교체본에 적용할 경로가 뒤바뀌었다. 이때 R803 부분 표본의 정보 가치 대조 오차가 0.215727로 R809 채점기의 0.187579와 맞지 않았다. 해당 초안 수치는 폐기했다. 원본에는 과거 사용, 교체본에는 과거 무시 경로를 쓰도록 수정했다. 이 경로는 예측 입력을 만든 후 채점할 때만 사용한다. R809와 그 이전 결과, [고정된 R810 입력](https://github.com/JDeun/relational-tool-memory/commit/381bfc587e2a4e7bac28fe7942cd0e9668d36843)은 변하지 않았다.
 
 수정 후 첫 시점 및 여덟 요청에 대해 두 자료의 무확인·전체 확인·균등·불확실성·정보 가치 대조 20개 점수가 동일한 부분 표본에서 R809와 10⁻¹² 이내로 일치했다. 이후 채점기에도 이 검사를 포함한다. 해당 부분 표본의 여덟 요청 정보 가치 대조는 R803 0.187579와 R806 0.195141이다.
+
+### R810 결과
+
+[여덟 요청의 확인 가치 예측](../research/results/rtm-autoresearch-810-horizon.json)은 두 백본 모두 탈락했다. 아래는 한 묶음에서 하나만 확인할 때의 여덟 요청 평균 Brier다. 주입을 끄면 동일 문맥의 모든 기록이 동점이므로 균등 선택과 정확히 같았다.
+
+| 자료 | 확인 없음 | 균등 선택 | 불확실성 최대 | 첫 요청 정보 가치 최대 | 선형 | 이차 | OLMo 내부 | Qwen 내부 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| R803 | 0.191136 | 0.188842 | 0.188225 | 0.187579 | 0.188864 | 0.188847 | 0.189109 | 0.188938 |
+| R806 | 0.195687 | 0.195272 | 0.194974 | 0.195141 | 0.195789 | 0.195230 | 0.195658 | 0.195086 |
+
+R806에서 Qwen은 첫 요청 정보 가치보다 0.000056 개선됐지만 불확실성 대조보다 0.000112 악화됐다. R803에서는 두 모델 모두 균등 선택에도 뒤졌다. 확인 자체의 효과와 내부 주입의 효과를 구별해야 한다. 일반 문항 612개는 두 모델 모두 점검 위치의 로짓 변화가 없었다. 내부·원본 선형·원본 이차 판독기의 계수는 각각 17·17·153개다.
+
+[입력](../research/results/rtm-autoresearch-810-inputs.json.gz) · [OLMo](../research/results/rtm-autoresearch-810-olmo-1b.json.gz) · [Qwen](../research/results/rtm-autoresearch-810-qwen-2b.json.gz)
+
+```sh
+python research/evaluations/rtm_notice_horizon.py INPUT
+python research/evaluations/rtm_relation_subspace.py infer --calibrated --delayed INPUT --reuse research/results/rtm-autoresearch-751-MODEL.json.gz --model MODEL --public PUBLIC --checkpoint CHECKPOINT --bridge BRIDGE --report REPORT --output PROOF
+python research/evaluations/rtm_notice_horizon_audit.py research/results/rtm-autoresearch-810-*b.json.gz
+```
+
+### R811 확인 결과를 받아들일 강도를 출처별로 학습하는 시험 등록
+
+확인 자체를 완벽하게 수행해도 적용 시점의 유효성까지 보장하지는 않는다. R809의 1,024개 순서 전체에서 첫 요청 정보 가치로 고른 한 환경의 확인 전 예측 f와 확인 후 완전히 교체한 예측 g를 그대로 사용한다. 정답 y에 대해 중간 예측을 f+s(g−f)로 둔다. 확인한 출처가 원본일 때와 교체본일 때 각각 반대 자료에서 여덟 요청의 Brier를 최소화한 s를 학습한다. 수식은 선택 비중으로 가중한 (g−f)(y−f)의 합을 (g−f)²의 가중합으로 나누고 [0,1]로 자른다. 분모가 0이면 s=0으로 둔다. 확인 기회를 고를 때 실제 출처나 정답은 사용할 수 없다.
+
+두 자료가 각각 완전 교체 대비 0.0005, 확인 없음 대비 0.001 이상 개선하고 미학습에서 완전 교체보다 퇴행하지 않아야 한다. 공통 s와 자료 내 사후 최적 s도 분리해 공개한다. 확인을 철회하거나 다시 적용했을 때 예측을 복원하는지도 확인한다. 이는 R810에서 도구의 과거를 확인하는 시점만 학습한 후의 사후 조치에 관한 시험이다.
