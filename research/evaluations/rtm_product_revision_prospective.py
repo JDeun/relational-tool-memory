@@ -36,6 +36,7 @@ import rtm_product_revision_shadow as product
 import rtm_route_local_forecast as local
 import rtm_signed_stage_cause_diagnostic as signed
 from rtm_matched_route_revalidation import persistent_http_tool
+from rtm_probe_conditions import condition
 from rtm_query_memory_retest import SPLITS, paired_summary
 from rtm_schema_release import API, serve
 from rtm_staged_relation_prior import probability
@@ -171,7 +172,9 @@ FIXTURES = {RUN: Fixture(RUN, TOOLS, FIELDS, parse),
             679: Fixture(679, READOUT_TOOLS, {"openapi": ("sample", "test_id"), "mcp": ("item", "mode_id")},
                          readout_parse),
             683: Fixture(683, READOUT_TOOLS, {"openapi": ("measurement", "slot"), "mcp": ("sample", "setting_id")},
-                         instrument_parse)}
+                         instrument_parse),
+            685: Fixture(685, EXTENDED_TOOLS, {"openapi": ("preview", "variant"), "mcp": ("dry_run", "option")},
+                         extended_parse)}
 fixture = FIXTURES[RUN]
 
 
@@ -231,6 +234,16 @@ def provider(source, request, *, outcome_seal=None):
         raise ToolProtocolError("Unapproved scope, epoch, or outcome stage.")
     if epoch == "outcome":
         return product.complete_outcome(request, policy, key, point(source, target), parse=fixture.parser, seal=outcome_seal)
+    if (fixture.run == 685 and target is not None
+            and (epoch not in ("context", "probe") or (epoch == "context" and request["profiles"]))):
+        raise ToolProtocolError("Context cannot include diagnostic results.")
+    if fixture.run == 685 and epoch == "probe":
+        points = request["profiles"]
+        if len(points) > 1 or any(p not in range(4) for p in points):
+            raise ToolProtocolError("At most one non-target diagnostic is permitted.")
+        if points and (request["lane"] != routes.resolve_route(policy, target)
+                       or not condition(fixture.run, split, episode, points[0])[1]):
+            request = request | {"profiles": []}
     if epoch == "survey":
         if request["profiles"]:
             raise ToolProtocolError("Survey observations are set by the approved tool.")
