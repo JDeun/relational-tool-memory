@@ -51,7 +51,7 @@ def identities(split, name, episode):
     )
 
 
-def collect_scopes(weights):
+def collect_scopes(weights, *, survey_only=False):
     scopes = []
     with trial.witnesses() as calls:
         for split in trial.SPLITS:
@@ -76,6 +76,11 @@ def collect_scopes(weights):
                         call, name, meta["plan"], episode, nonce, "survey", ((), ()), target
                     )
                     _, route, states = trial.verified_pair(survey, meta, instance, nonce, trial.fixture.after, target)
+                    if survey_only:
+                        rows.append(
+                            {"episode": episode, "target": target, "survey": survey, "query": {"attempt": attempt}}
+                        )
+                        continue
                     probe = pick(states, route, target, instance)
                     profiles = [[probe] if lane == route else [] for lane in range(2)]
                     packets = trial.request_packets(

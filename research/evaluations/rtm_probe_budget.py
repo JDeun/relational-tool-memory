@@ -53,7 +53,7 @@ def streams(first, weights):
             yield run, (weights.prior, prior, joint, points), results, labels, reference
 
 
-def play(public, outcomes, policy, thresholds):
+def play(public, outcomes, policy, thresholds, *, random_first=None, memories=None):
     prior, first, joint, points = public
     forward = dr.stream(first, prior, 4, 1 / 32, 1 / 4, 0.25, waiting_phases=1)
     state, _ = next(forward)
@@ -76,6 +76,8 @@ def play(public, outcomes, policy, thresholds):
             selected = policy == "all"
         elif i % 2 == 1:
             selected = not choices[-1]
+        elif policy == "hash":
+            selected = random_first[i // 2]
         elif policy in ("first", "second"):
             selected = policy == "first"
         else:
@@ -89,6 +91,13 @@ def play(public, outcomes, policy, thresholds):
         else:
             forecast = marginal
             evidence = table.sum(1)
+        if memories is not None:
+            posterior = mass
+            if selected:
+                posterior = mass * (one if result else ~one)
+                posterior = posterior / posterior.sum()
+            torch.testing.assert_close(posterior[1::2].sum(), forecast, rtol=0, atol=1e-12)
+            memories.append(posterior.tolist())
         state, _ = forward.send(evidence)
         forecasts.append(float(forecast))
     assert sum(choices) == {"all": 64, "none": 0}.get(policy, 32)
