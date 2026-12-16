@@ -1,0 +1,216 @@
+{
+  "additionalCalls": 0,
+  "archives": {
+    "rtm-autoresearch-617-mac.json.gz": "0b4a86de854a98b8678efe87ec9690b4aee08b5eb9e2818b00b0b82a310e2e56",
+    "rtm-autoresearch-655-gb10-a.json.gz": "6987f7ee0c5d6f7e9d7d6dd49ae66e6a07c5605a89912c60489b0953f8e12873",
+    "rtm-autoresearch-655-gb10-b.json.gz": "d41c1d5a7f2b7f13d15ffefaab93aaf79a58231c36861d9a972f0a2929cfc9c0"
+  },
+  "candidate": "queryWeightBlend",
+  "changesPerSet": 99,
+  "gates": {
+    "inferredDirect": true,
+    "sameHistoryDirect": false
+  },
+  "proceedToFreshTrial": false,
+  "run": 658,
+  "selectionSha256": "b9e02912e6c99a7b7275cea96ec3437b8254d4deb0e6ae5093183c65e648f249",
+  "supportSets": 8800,
+  "tapes": {
+    "617": {
+      "all": {
+        "cases": 512,
+        "expected": {
+          "inferredDirect": 0.20365244122648613,
+          "joint/inferredDirect": 0.20439652229025987,
+          "joint/sameHistoryDirect": 0.20052576186523202,
+          "joint/topologyExpert": 0.19920897297538462,
+          "sameHistoryDirect": 0.1995093517000416,
+          "topologyExpert": 0.19833030892534
+        },
+        "expectedGains": {
+          "inferredDirect": 0.005322132301146115,
+          "sameHistoryDirect": 0.0011790427747015997
+        },
+        "jointGains": {
+          "inferredDirect": 0.0051875493148752505,
+          "sameHistoryDirect": 0.0013167888898474034
+        },
+        "observed": {
+          "inferredDirect": 0.20738608877773013,
+          "joint/inferredDirect": 0.20794186632755396,
+          "joint/sameHistoryDirect": 0.20445334713423258,
+          "joint/topologyExpert": 0.2047523625058769,
+          "sameHistoryDirect": 0.2035928828452123,
+          "topologyExpert": 0.20402101530653813
+        },
+        "retainedSupportGains": {
+          "inferredDirect": -0.0007440810637737438,
+          "sameHistoryDirect": -0.0010164101651904123,
+          "topologyExpert": -0.0008786640500446086
+        }
+      },
+      "familiar": {
+        "cases": 256,
+        "expected": {
+          "inferredDirect": 0.24191454980032956,
+          "joint/inferredDirect": 0.24085851511250572,
+          "joint/sameHistoryDirect": 0.23405412962418365,
+          "joint/topologyExpert": 0.23258512161161451,
+          "sameHistoryDirect": 0.23498908361349205,
+          "topologyExpert": 0.2335683797172827
+        },
+        "expectedGains": {
+          "inferredDirect": 0.008346170083046861,
+          "sameHistoryDirect": 0.0014207038962093521
+        },
+        "jointGains": {
+          "inferredDirect": 0.008273393500891207,
+          "sameHistoryDirect": 0.001469008012569134
+        },
+        "observed": {
+          "inferredDirect": 0.24639147326748195,
+          "joint/inferredDirect": 0.24412409224972045,
+          "joint/sameHistoryDirect": 0.2388615567858838,
+          "joint/topologyExpert": 0.2407186782705271,
+          "sameHistoryDirect": 0.2409107176088546,
+          "topologyExpert": 0.24277107139229864
+        },
+        "retainedSupportGains": {
+          "inferredDirect": 0.001056034687823837,
+          "sameHistoryDirect": 0.0009349539893084013,
+          "topologyExpert": 0.0009832581056681833
+        }
+      },
+      "novel": {
+        "cases": 256,
+        "expected": {
+          "inferredDirect": 0.16539033265264266,
+          "joint/inferredDirect": 0.167934529468014,
+          "joint/sameHistoryDirect": 0.16699739410628037,
+          "joint/topologyExpert": 0.16583282433915475,
+          "sameHistoryDirect": 0.16402961978659117,
+          "topologyExpert": 0.16309223813339732
+        },
+        "expectedGains": {
+          "inferredDirect": 0.0022980945192453417,
+          "sameHistoryDirect": 0.0009373816531938473
+        },
+        "jointGains": {
+          "inferredDirect": 0.002101705128859238,
+          "sameHistoryDirect": 0.0011645697671256172
+        },
+        "observed": {
+          "inferredDirect": 0.16838070428797833,
+          "joint/inferredDirect": 0.17175964040538744,
+          "joint/sameHistoryDirect": 0.17004513748258135,
+          "joint/topologyExpert": 0.16878604674122666,
+          "sameHistoryDirect": 0.16627504808157,
+          "topologyExpert": 0.1652709592207776
+        },
+        "retainedSupportGains": {
+          "inferredDirect": -0.0025441968153713246,
+          "sameHistoryDirect": -0.002967774319689198,
+          "topologyExpert": -0.002740586205757428
+        }
+      }
+    },
+    "655": {
+      "all": {
+        "cases": 1024,
+        "expected": {
+          "inferredDirect": 0.19868605037439804,
+          "joint/inferredDirect": 0.19839973826545013,
+          "joint/sameHistoryDirect": 0.19587049392755107,
+          "joint/topologyExpert": 0.19282621139323253,
+          "sameHistoryDirect": 0.19645236817688558,
+          "topologyExpert": 0.19353031257508335
+        },
+        "expectedGains": {
+          "inferredDirect": 0.005155737799314691,
+          "sameHistoryDirect": 0.002922055601802226
+        },
+        "jointGains": {
+          "inferredDirect": 0.005573526872217599,
+          "sameHistoryDirect": 0.003044282534318543
+        },
+        "observed": {
+          "inferredDirect": 0.1974494684865089,
+          "joint/inferredDirect": 0.1969063568163452,
+          "joint/sameHistoryDirect": 0.19454490688455894,
+          "joint/topologyExpert": 0.1899432771684497,
+          "sameHistoryDirect": 0.19537010854305517,
+          "topologyExpert": 0.19092561718159093
+        },
+        "retainedSupportGains": {
+          "inferredDirect": 0.00028631210894791703,
+          "sameHistoryDirect": 0.0005818742493345075,
+          "topologyExpert": 0.0007041011818508247
+        }
+      },
+      "familiar": {
+        "cases": 512,
+        "expected": {
+          "inferredDirect": 0.23644427882817246,
+          "joint/inferredDirect": 0.235673166089175,
+          "joint/sameHistoryDirect": 0.22994628029086833,
+          "joint/topologyExpert": 0.22643994104003212,
+          "sameHistoryDirect": 0.23104251505309492,
+          "topologyExpert": 0.22737981451460848
+        },
+        "expectedGains": {
+          "inferredDirect": 0.009064464313563975,
+          "sameHistoryDirect": 0.003662700538486441
+        },
+        "jointGains": {
+          "inferredDirect": 0.009233225049142868,
+          "sameHistoryDirect": 0.00350633925083621
+        },
+        "observed": {
+          "inferredDirect": 0.23227300577986756,
+          "joint/inferredDirect": 0.2310753976413607,
+          "joint/sameHistoryDirect": 0.22602747085269412,
+          "joint/topologyExpert": 0.21957142971335075,
+          "sameHistoryDirect": 0.22753375555777725,
+          "topologyExpert": 0.22096746513981466
+        },
+        "retainedSupportGains": {
+          "inferredDirect": 0.0007711127389974648,
+          "sameHistoryDirect": 0.0010962347622265889,
+          "topologyExpert": 0.0009398734745763582
+        }
+      },
+      "novel": {
+        "cases": 512,
+        "expected": {
+          "inferredDirect": 0.16092782192062363,
+          "joint/inferredDirect": 0.1611263104417253,
+          "joint/sameHistoryDirect": 0.16179470756423384,
+          "joint/topologyExpert": 0.15921248174643293,
+          "sameHistoryDirect": 0.16186222130067623,
+          "topologyExpert": 0.1596808106355582
+        },
+        "expectedGains": {
+          "inferredDirect": 0.0012470112850654358,
+          "sameHistoryDirect": 0.0021814106651180387
+        },
+        "jointGains": {
+          "inferredDirect": 0.0019138286952923578,
+          "sameHistoryDirect": 0.002582225817800904
+        },
+        "observed": {
+          "inferredDirect": 0.16262593119315022,
+          "joint/inferredDirect": 0.16273731599132965,
+          "joint/sameHistoryDirect": 0.16306234291642374,
+          "joint/topologyExpert": 0.16031512462354863,
+          "sameHistoryDirect": 0.16320646152833307,
+          "topologyExpert": 0.16088376922336722
+        },
+        "retainedSupportGains": {
+          "inferredDirect": -0.0001984885211016585,
+          "sameHistoryDirect": 6.751373644239833e-05,
+          "topologyExpert": 0.0004683288891252635
+        }
+      }
+    }
+  }
+}

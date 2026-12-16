@@ -26,8 +26,8 @@ TAPES = {coverage.RUN: coverage.NAMESPACE, coverage.REPLICATION_RUN: coverage.RE
          holdout.RUN: holdout.NAMESPACE}
 
 
-def fit_queries(observations, families, inclusion):
-    library = torch.from_numpy(inferred.covariates())
+def fit_queries(observations, families, inclusion, *, features=inferred.covariates):
+    library = torch.from_numpy(features())
     gate, known, seen = (np.asarray(column) for column in zip(*observations, strict=True))
     base = np.vstack((np.ones(16), inclusion[families]))
     with np.errstate(divide="ignore"):
@@ -62,9 +62,9 @@ def fit_queries(observations, families, inclusion):
         "maskedTargets": int(measured.sum()), "coefficients": coefficients.detach().tolist()}
 
 
-def models(history, source):
+def models(history, source, *, extra_estimators=None):
     offered, prior, metadata = inferred.candidates(history, source, same_history_direct=True,
-                                                   extra_estimators={CONDITIONAL: fit_queries})
+                                                   extra_estimators={CONDITIONAL: fit_queries, **(extra_estimators or {})})
     offered[BLEND] = {route: (offered[CONDITIONAL][route] + offered[FROZEN][route]) / 2 for route in (0, 1)}
     assert all(np.allclose(lanes[route].sum(-1), 1) for lanes in offered.values() for route in (0, 1))
     return offered, prior, metadata

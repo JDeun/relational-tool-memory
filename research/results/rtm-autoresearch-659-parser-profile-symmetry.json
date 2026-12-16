@@ -1,0 +1,345 @@
+{
+  "archives": {
+    "rtm-autoresearch-617-mac.json.gz": "0b4a86de854a98b8678efe87ec9690b4aee08b5eb9e2818b00b0b82a310e2e56",
+    "rtm-autoresearch-655-gb10-a.json.gz": "6987f7ee0c5d6f7e9d7d6dd49ae66e6a07c5605a89912c60489b0953f8e12873",
+    "rtm-autoresearch-655-gb10-b.json.gz": "d41c1d5a7f2b7f13d15ffefaab93aaf79a58231c36861d9a972f0a2929cfc9c0"
+  },
+  "features": 8,
+  "gates": {
+    "familiarProfileSymmetric": {
+      "inferredDirect": false,
+      "sameHistoryDirect": false
+    },
+    "profileSymmetric": {
+      "inferredDirect": false,
+      "sameHistoryDirect": false
+    }
+  },
+  "previousSelectionSha256": "b9e02912e6c99a7b7275cea96ec3437b8254d4deb0e6ae5093183c65e648f249",
+  "run": 659,
+  "selected": null,
+  "tapes": {
+    "familiarProfileSymmetric": {
+      "617": {
+        "all": {
+          "cases": 512,
+          "expected": {
+            "familiarProfileSymmetric": 0.19726116978680122,
+            "inferredDirect": 0.20365244122648613,
+            "profileSymmetric": 0.19288375665868962,
+            "queryWeightBlend": 0.1966358705112359,
+            "sameHistoryDirect": 0.1995093517000416,
+            "topologyExpert": 0.19833030892534
+          },
+          "expectedGains": {
+            "inferredDirect": 0.0063912714396849035,
+            "sameHistoryDirect": 0.002248181913240388
+          },
+          "observed": {
+            "familiarProfileSymmetric": 0.20323804432973042,
+            "inferredDirect": 0.20738608877773013,
+            "profileSymmetric": 0.19988118314634862,
+            "queryWeightBlend": 0.20298800001906026,
+            "sameHistoryDirect": 0.2035928828452123,
+            "topologyExpert": 0.20402101530653813
+          }
+        },
+        "familiar": {
+          "cases": 256,
+          "expected": {
+            "familiarProfileSymmetric": 0.23076783639803622,
+            "inferredDirect": 0.24191454980032956,
+            "profileSymmetric": 0.22967089552608166,
+            "queryWeightBlend": 0.23500904932824107,
+            "sameHistoryDirect": 0.23498908361349205,
+            "topologyExpert": 0.2335683797172827
+          },
+          "expectedGains": {
+            "inferredDirect": 0.01114671340229334,
+            "sameHistoryDirect": 0.004221247215455831
+          },
+          "observed": {
+            "familiarProfileSymmetric": 0.24087855874369862,
+            "inferredDirect": 0.24639147326748195,
+            "profileSymmetric": 0.24189108714208485,
+            "queryWeightBlend": 0.24513462757935595,
+            "sameHistoryDirect": 0.2409107176088546,
+            "topologyExpert": 0.24277107139229864
+          }
+        },
+        "novel": {
+          "cases": 256,
+          "expected": {
+            "familiarProfileSymmetric": 0.16375450317556622,
+            "inferredDirect": 0.16539033265264266,
+            "profileSymmetric": 0.15609661779129758,
+            "queryWeightBlend": 0.1582626916942307,
+            "sameHistoryDirect": 0.16402961978659117,
+            "topologyExpert": 0.16309223813339732
+          },
+          "expectedGains": {
+            "inferredDirect": 0.0016358294770764392,
+            "sameHistoryDirect": 0.0002751166110249448
+          },
+          "observed": {
+            "familiarProfileSymmetric": 0.1655975299157622,
+            "inferredDirect": 0.16838070428797833,
+            "profileSymmetric": 0.1578712791506124,
+            "queryWeightBlend": 0.1608413724587646,
+            "sameHistoryDirect": 0.16627504808157,
+            "topologyExpert": 0.1652709592207776
+          }
+        }
+      },
+      "655": {
+        "all": {
+          "cases": 1024,
+          "expected": {
+            "familiarProfileSymmetric": 0.19407265092984974,
+            "inferredDirect": 0.19868605037439804,
+            "profileSymmetric": 0.1968632612094033,
+            "queryWeightBlend": 0.1960168212181627,
+            "sameHistoryDirect": 0.19645236817688558,
+            "topologyExpert": 0.19353031257508335
+          },
+          "expectedGains": {
+            "inferredDirect": 0.004613399444548305,
+            "sameHistoryDirect": 0.0023797172470358396
+          },
+          "observed": {
+            "familiarProfileSymmetric": 0.19146723270592766,
+            "inferredDirect": 0.1974494684865089,
+            "profileSymmetric": 0.19282282888610275,
+            "queryWeightBlend": 0.19103377706568814,
+            "sameHistoryDirect": 0.19537010854305517,
+            "topologyExpert": 0.19092561718159093
+          }
+        },
+        "familiar": {
+          "cases": 512,
+          "expected": {
+            "familiarProfileSymmetric": 0.2261597259437133,
+            "inferredDirect": 0.23644427882817246,
+            "profileSymmetric": 0.22437826055934665,
+            "queryWeightBlend": 0.2275189210923429,
+            "sameHistoryDirect": 0.23104251505309492,
+            "topologyExpert": 0.22737981451460848
+          },
+          "expectedGains": {
+            "inferredDirect": 0.010284552884459147,
+            "sameHistoryDirect": 0.004882789109381613
+          },
+          "observed": {
+            "familiarProfileSymmetric": 0.21933778110575824,
+            "inferredDirect": 0.23227300577986756,
+            "profileSymmetric": 0.2157885580435151,
+            "queryWeightBlend": 0.21997594870046405,
+            "sameHistoryDirect": 0.22753375555777725,
+            "topologyExpert": 0.22096746513981466
+          }
+        },
+        "novel": {
+          "cases": 512,
+          "expected": {
+            "familiarProfileSymmetric": 0.16198557591598617,
+            "inferredDirect": 0.16092782192062363,
+            "profileSymmetric": 0.16934826185945998,
+            "queryWeightBlend": 0.16451472134398248,
+            "sameHistoryDirect": 0.16186222130067623,
+            "topologyExpert": 0.1596808106355582
+          },
+          "expectedGains": {
+            "inferredDirect": -0.001057753995362537,
+            "sameHistoryDirect": -0.00012335461530993408
+          },
+          "observed": {
+            "familiarProfileSymmetric": 0.16359668430609708,
+            "inferredDirect": 0.16262593119315022,
+            "profileSymmetric": 0.1698570997286904,
+            "queryWeightBlend": 0.16209160543091222,
+            "sameHistoryDirect": 0.16320646152833307,
+            "topologyExpert": 0.16088376922336722
+          }
+        }
+      }
+    },
+    "profileSymmetric": {
+      "617": {
+        "all": {
+          "cases": 512,
+          "expected": {
+            "familiarProfileSymmetric": 0.19726116978680122,
+            "inferredDirect": 0.20365244122648613,
+            "profileSymmetric": 0.19288375665868962,
+            "queryWeightBlend": 0.1966358705112359,
+            "sameHistoryDirect": 0.1995093517000416,
+            "topologyExpert": 0.19833030892534
+          },
+          "expectedGains": {
+            "inferredDirect": 0.010768684567796505,
+            "sameHistoryDirect": 0.006625595041351989
+          },
+          "observed": {
+            "familiarProfileSymmetric": 0.20323804432973042,
+            "inferredDirect": 0.20738608877773013,
+            "profileSymmetric": 0.19988118314634862,
+            "queryWeightBlend": 0.20298800001906026,
+            "sameHistoryDirect": 0.2035928828452123,
+            "topologyExpert": 0.20402101530653813
+          }
+        },
+        "familiar": {
+          "cases": 256,
+          "expected": {
+            "familiarProfileSymmetric": 0.23076783639803622,
+            "inferredDirect": 0.24191454980032956,
+            "profileSymmetric": 0.22967089552608166,
+            "queryWeightBlend": 0.23500904932824107,
+            "sameHistoryDirect": 0.23498908361349205,
+            "topologyExpert": 0.2335683797172827
+          },
+          "expectedGains": {
+            "inferredDirect": 0.012243654274247895,
+            "sameHistoryDirect": 0.005318188087410386
+          },
+          "observed": {
+            "familiarProfileSymmetric": 0.24087855874369862,
+            "inferredDirect": 0.24639147326748195,
+            "profileSymmetric": 0.24189108714208485,
+            "queryWeightBlend": 0.24513462757935595,
+            "sameHistoryDirect": 0.2409107176088546,
+            "topologyExpert": 0.24277107139229864
+          }
+        },
+        "novel": {
+          "cases": 256,
+          "expected": {
+            "familiarProfileSymmetric": 0.16375450317556622,
+            "inferredDirect": 0.16539033265264266,
+            "profileSymmetric": 0.15609661779129758,
+            "queryWeightBlend": 0.1582626916942307,
+            "sameHistoryDirect": 0.16402961978659117,
+            "topologyExpert": 0.16309223813339732
+          },
+          "expectedGains": {
+            "inferredDirect": 0.009293714861345087,
+            "sameHistoryDirect": 0.007933001995293593
+          },
+          "observed": {
+            "familiarProfileSymmetric": 0.1655975299157622,
+            "inferredDirect": 0.16838070428797833,
+            "profileSymmetric": 0.1578712791506124,
+            "queryWeightBlend": 0.1608413724587646,
+            "sameHistoryDirect": 0.16627504808157,
+            "topologyExpert": 0.1652709592207776
+          }
+        }
+      },
+      "655": {
+        "all": {
+          "cases": 1024,
+          "expected": {
+            "familiarProfileSymmetric": 0.19407265092984974,
+            "inferredDirect": 0.19868605037439804,
+            "profileSymmetric": 0.1968632612094033,
+            "queryWeightBlend": 0.1960168212181627,
+            "sameHistoryDirect": 0.19645236817688558,
+            "topologyExpert": 0.19353031257508335
+          },
+          "expectedGains": {
+            "inferredDirect": 0.0018227891649947314,
+            "sameHistoryDirect": -0.000410893032517734
+          },
+          "observed": {
+            "familiarProfileSymmetric": 0.19146723270592766,
+            "inferredDirect": 0.1974494684865089,
+            "profileSymmetric": 0.19282282888610275,
+            "queryWeightBlend": 0.19103377706568814,
+            "sameHistoryDirect": 0.19537010854305517,
+            "topologyExpert": 0.19092561718159093
+          }
+        },
+        "familiar": {
+          "cases": 512,
+          "expected": {
+            "familiarProfileSymmetric": 0.2261597259437133,
+            "inferredDirect": 0.23644427882817246,
+            "profileSymmetric": 0.22437826055934665,
+            "queryWeightBlend": 0.2275189210923429,
+            "sameHistoryDirect": 0.23104251505309492,
+            "topologyExpert": 0.22737981451460848
+          },
+          "expectedGains": {
+            "inferredDirect": 0.012066018268825807,
+            "sameHistoryDirect": 0.006664254493748273
+          },
+          "observed": {
+            "familiarProfileSymmetric": 0.21933778110575824,
+            "inferredDirect": 0.23227300577986756,
+            "profileSymmetric": 0.2157885580435151,
+            "queryWeightBlend": 0.21997594870046405,
+            "sameHistoryDirect": 0.22753375555777725,
+            "topologyExpert": 0.22096746513981466
+          }
+        },
+        "novel": {
+          "cases": 512,
+          "expected": {
+            "familiarProfileSymmetric": 0.16198557591598617,
+            "inferredDirect": 0.16092782192062363,
+            "profileSymmetric": 0.16934826185945998,
+            "queryWeightBlend": 0.16451472134398248,
+            "sameHistoryDirect": 0.16186222130067623,
+            "topologyExpert": 0.1596808106355582
+          },
+          "expectedGains": {
+            "inferredDirect": -0.008420439938836344,
+            "sameHistoryDirect": -0.007486040558783741
+          },
+          "observed": {
+            "familiarProfileSymmetric": 0.16359668430609708,
+            "inferredDirect": 0.16262593119315022,
+            "profileSymmetric": 0.1698570997286904,
+            "queryWeightBlend": 0.16209160543091222,
+            "sameHistoryDirect": 0.16320646152833307,
+            "topologyExpert": 0.16088376922336722
+          }
+        }
+      }
+    }
+  },
+  "training": {
+    "0": {
+      "coefficients": [
+        -0.1884701523497923,
+        -0.046069404303670736,
+        0.024986416315742138,
+        -0.06262439336189338,
+        -0.15788160605900367,
+        -0.10520606978958909,
+        -0.11094994809060132,
+        0.6028843764502274
+      ],
+      "fittedLoss": 1.9909902063306248,
+      "initialLoss": 2.141077165109633,
+      "maskedTargets": 289,
+      "signedRows": 96
+    },
+    "1": {
+      "coefficients": [
+        -0.005205146614035131,
+        0.016552244735439408,
+        0.4597312934993319,
+        -0.03193175965784527,
+        -0.0623052424306965,
+        0.6377885177960265,
+        0.10303560006342563,
+        0.09012331616819945
+      ],
+      "fittedLoss": 1.8166038293709927,
+      "initialLoss": 2.121540255591821,
+      "maskedTargets": 285,
+      "signedRows": 96
+    }
+  }
+}

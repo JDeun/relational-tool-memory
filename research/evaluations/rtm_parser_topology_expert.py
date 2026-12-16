@@ -33,23 +33,30 @@ def expert_model(offered, candidate, prior):
     return result
 
 
-def capture_rows(tape, offered, prior, candidate):
+def capture_rows(tape, offered, prior, candidate, *, additional_arms=()):
     run, namespace = tape["run"], tape["namespace"]
-    if run == coverage.REPLICATION_RUN:
-        assert namespace == coverage.REPLICATION_NAMESPACE
+    if run in coverage.NAMESPACES:
+        assert namespace == coverage.NAMESPACES[run]
+    elif run == holdout.RUN:
+        assert namespace == holdout.NAMESPACE
+        holdout.verify_trials(tape, namespace, holdout.TOOLS)
     else:
         assert run == retest.RUN and namespace == retest.namespace(tape["split"]) and tape["selected"] == candidate
         holdout.verify_trials(tape, namespace, retest.TOOLS)
     observations = support.verified_calibration(tape, namespace, (holdout.PLANNER,))[holdout.PLANNER]
-    names = (*selection.CONTROLS, candidate, EXPERT)
+    names = (*selection.CONTROLS, candidate, EXPERT, *additional_arms)
     posterior = {scope: {arm: support.posterior(offered[arm], prior, dict(enumerate(evidence))) for arm in names}
                  for scope, evidence in observations.items()}
     results = []
     for row in tape["rows"]:
+        key = row["effective"]["request"]["scope_id"]
         for item in (*row["initial"], row["effective"], row["preview"], row["actual"]):
             support.verified_parser(item, row["transport"], namespace)
+            assert item["request"]["scope_id"] == key and item["request"]["episode"] == row["episode"]
+        actual = row["actual"]
+        assert actual["request"]["phase"] == "outcome" and actual["request"]["profile"] == row["query"]
         branch = row["effective"]["values"]["dispatch"]
-        key = row["effective"]["request"]["scope_id"]
+        assert branch == actual["values"]["dispatch"]
         states, _ = routes.states(row["initial"], (row["preview"],), include_pool=False)
         truth = float(regret.exact_prediction({row["panel"]: Fraction(1)}, states, branch, row["query"], both=True))
         predictions = {arm: regret.numeric_prediction(offered[arm], posterior[key][arm], states, branch, row["query"])[1]
@@ -59,7 +66,7 @@ def capture_rows(tape, offered, prior, candidate):
     return results
 
 
-def summarize(rows):
+def summarize(rows, challenger=EXPERT):
     results = {}
     for label in ("all", "novel", "familiar"):
         current = [row for row in rows if label == "all" or row["panel"].startswith(label + "/")]
@@ -68,7 +75,7 @@ def summarize(rows):
         observed = {name: mean((row["forecasts"][name] - row["outcome"])**2 for row in current)
                     for name in current[0]["forecasts"]}
         results[label] = {"cases": len(current), "expected": expected, "observed": observed,
-                          "expectedGains": {name: expected[name] - expected[EXPERT] for name in selection.CONTROLS}}
+                          "expectedGains": {name: expected[name] - expected[challenger] for name in selection.CONTROLS}}
     return results
 
 
