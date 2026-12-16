@@ -11,6 +11,7 @@ import rtm_duration_recall as duration
 import rtm_experience_trial as stream
 import rtm_fresh_backbone_trial as fresh
 import rtm_one_pair_trial as one
+import rtm_partial_transfer as partial
 import rtm_product_revision_prospective as trial
 import rtm_retained_relation as retain
 import rtm_temporary_shift as replay
@@ -23,6 +24,8 @@ from rtm_model.revision_memory import RevisionWeights
 RUNS = (696, 697)
 CANDIDATE = "retain32-8"
 DURATION = (711, 712, 713, 714)
+PARTIAL = (718, 719, 720, 721)
+STATE_TRIALS = (*DURATION, *PARTIAL)
 
 
 def derive(scopes, weights):
@@ -34,7 +37,7 @@ def derive(scopes, weights):
         modes, change = retain.predict(weights, history, inputs, ((32, 8),))
         modes["recall32"] = replay.predict(weights, history, inputs)["recall32"]
         selected = CANDIDATE
-        if trial.fixture.run in (705, 706, *DURATION):
+        if trial.fixture.run in (705, 706, *STATE_TRIALS):
             selected = "adaptive"
             direct, ratios = adaptive.predict(weights, history, inputs)
             modes[selected] = torch.lerp(modes["online"], modes[CANDIDATE], ratios.sigmoid()[:, None])
@@ -44,6 +47,19 @@ def derive(scopes, weights):
             selected = "duration"
             modes[selected], active = duration.predict(weights, history, inputs, chance=0.25)
             previous = change[0] * ratios.sigmoid()
+        if trial.fixture.run in PARTIAL:
+            selected = "partial"
+            joint, logs = duration.trust.observations(weights, inputs)
+            first = weights.posterior(history[:1])[0]
+            for key, (states, prob) in partial.policies(weights.prior, first, logs):
+                if key == "original":
+                    torch.testing.assert_close(prob, change[0] * ratios.sigmoid(), rtol=0, atol=1e-12)
+                    continue
+                modes[key] = duration.trust.forecasts(joint, states[None])[0]
+                if key == "independent":
+                    previous = prob
+                if key == selected:
+                    active = prob
         for i, (meta, group, _, query, (_, route, target, _)) in enumerate(batch):
             cases.append(
                 {
@@ -54,7 +70,7 @@ def derive(scopes, weights):
                     "changeProbability": float(change[0, i]),
                     **(
                         {"active": float(active[i]), "previousActive": float(previous[i])}
-                        if selected == "duration"
+                        if selected in ("duration", "partial")
                         else {}
                     ),
                     "memory": modes[selected][i].tolist(),
@@ -126,7 +142,7 @@ def score(run, scopes, cases, packets, seal, forecasts):
     losses = {arm: (np.asarray(values) - labels) ** 2 for arm, values in forecasts.items()}
     parts = (
         {key: np.asarray(positions) == i for i, key in enumerate(("before", "during", "return"))}
-        if run in (696, 701, 705, 711, 713)
+        if run in (696, 701, 705, 711, 713, 718, 720)
         else {}
     )
     comparisons = {}
@@ -137,6 +153,9 @@ def score(run, scopes, cases, packets, seal, forecasts):
     if "duration" in forecasts:
         arms["duration"] = ("online", "adaptive", CANDIDATE, "fixedHalf")
         arms["on"] = ("duration", "off", "adaptive")
+    if "partial" in forecasts:
+        arms["partial"] = ("independent", "parent", "different", "adaptive", "online")
+        arms["on"] = ("partial", "off", "independent")
     for arm, controls in arms.items():
         comparisons[arm] = {}
         for control in controls:

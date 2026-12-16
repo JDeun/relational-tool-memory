@@ -30,6 +30,8 @@ RUNS = (701, 702)
 ADAPTIVE = (705, 706)
 DURATION = (711, 712)
 SHIFTED = (713, 714)
+RELATED = (718, 719)
+CROSSING = (720, 721)
 DECODER = Path("research/models/rtm-r699-olmo-decoder.safetensors")
 EXPECTED = "e15c171700d94abc23dab344397ba7c60f6861563d888dc8d926f4dce3a8682c"
 
@@ -103,28 +105,15 @@ def verify(sealed, weights, runs=RUNS):
         trial.select_fixture(run)
         computed.extend(excursion.derive(data["groups"][str(run)], weights))
     cases = data["cases"]
+    keys = ("memory", "changeProbability")
+    if runs[0] in excursion.STATE_TRIALS:
+        keys += ("active", "previousActive")
     for row, original in zip(cases, computed, strict=True):
-        for key in (
-            "memory",
-            "changeProbability",
-            *(("active", "previousActive") if run in excursion.DURATION else ()),
-        ):
+        for key in keys:
             np.testing.assert_allclose(row[key], original[key], rtol=1e-12, atol=1e-12)
         assert row["direct"].keys() == original["direct"].keys()
         assert all(abs(row["direct"][k] - v) <= 1e-12 for k, v in original["direct"].items())
-        assert (
-            row
-            | {
-                k: original[k]
-                for k in (
-                    "memory",
-                    "changeProbability",
-                    "direct",
-                    *(("active", "previousActive") if run in excursion.DURATION else ()),
-                )
-            }
-            == original
-        )
+        assert row | {k: original[k] for k in (*keys, "direct")} == original
     rows = stream.inputs(cases)
     assert proof["model"] == "olmo-1b" and proof["bridge"] == fresh.BRIDGES[674]["olmo-1b"][1]
     assert proof["inputs"] == digest(rows)
@@ -143,6 +132,8 @@ def audit(archive, weights, runs=RUNS):
     candidate = "adaptive" if runs == ADAPTIVE else excursion.CANDIDATE
     if runs in (DURATION, SHIFTED):
         candidate = "duration"
+    if runs in (RELATED, CROSSING):
+        candidate = "partial"
     sealed, seal = archive["sealed"], archive["seal"]
     assert seal == digest(sealed)
     forecasts = verify(sealed, weights, runs)
@@ -177,7 +168,7 @@ def audit(archive, weights, runs=RUNS):
         and stable["gain"] >= -0.002
     )
     decision = {}
-    if runs in (DURATION, SHIFTED):
+    if runs[0] in excursion.STATE_TRIALS:
         import rtm_duration_metrics
 
         decision.update(rtm_duration_metrics.evaluate(data=sealed["data"], reports=reports, runs=runs))
@@ -212,6 +203,8 @@ def main():
     pair.add_argument("--adaptive", action="store_true")
     pair.add_argument("--duration", action="store_true")
     pair.add_argument("--shifted", action="store_true")
+    pair.add_argument("--related", action="store_true")
+    pair.add_argument("--crossing", action="store_true")
     modes = parser.add_subparsers(dest="phase", required=True)
     gpu = modes.add_parser("infer")
     model_arguments(gpu)
@@ -231,6 +224,8 @@ def main():
     runs = ADAPTIVE if args.adaptive else RUNS
     if args.duration or args.shifted:
         runs = DURATION if args.duration else SHIFTED
+    if args.related or args.crossing:
+        runs = RELATED if args.related else CROSSING
     torch.set_num_threads(1)
     weights = RevisionWeights.load(plan.WEIGHTS)
     if args.phase == "infer":
