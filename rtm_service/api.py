@@ -44,7 +44,8 @@ class Access:
             expected = self.token
             if self.executor_token is not None and (
                 scope["path"].endswith(("/probe", "/instrument-plan", "/temporal-plan", "/events", "/hypothesis-forecast",
-                                        "/versioned-forecast", "/execution-outcome", "/shadow-dispatch", "/learned-memory-comparison"))
+                                        "/versioned-forecast", "/execution-outcome", "/shadow-dispatch", "/learned-memory-comparison",
+                                        "/revision-evidence-plan", "/revision-memory-comparison"))
                 or scope["path"] in ("/v2/chat/warmup", "/v2/chat/workflow-argument")
             ):
                 expected = self.executor_token

@@ -11,6 +11,8 @@ from rtm_service.versioned_execution import valid_attempt, valid_stage_projectio
 from .axis_memory import AxisMemory
 from .discovery import decimal_domain
 from .qwen import PersistentRTM
+from .revision_evidence import RevisionEvidence
+from .revision_memory import PROFILES, RevisionWeights
 from .schema_memory import SchemaRTM
 from .schema_relation import RelationProjection, request_identity
 from .tool_schema import ToolSchema
@@ -136,7 +138,7 @@ def instrument_catalog(value, decimal_keys=(), *, schema=None, point_count=None)
     return catalog
 
 
-def load_cases(manifest, checkpoint, memory_weights, *, threads=4, axis_memory_weights=None):
+def load_cases(manifest, checkpoint, memory_weights, *, threads=4, axis_memory_weights=None, revision_memory_weights=None):
     raw = manifest.read_bytes()
     document = json.loads(raw, object_pairs_hook=unique_fields)
     shape(document, ("scopes",))
@@ -150,6 +152,10 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4, axis_memory_w
     require(has_axis_memory == (axis_memory_weights is not None),
             "Axis memory weights are required exactly when an approved scope declares their digest.")
     axis_memory = AxisMemory.load(axis_memory_weights) if has_axis_memory else None
+    has_revision_memory = any(isinstance(entry, dict) and "paired_revision" in entry for entry in scopes)
+    require(has_revision_memory == (revision_memory_weights is not None),
+            "Revision weights are required exactly when an approved scope declares paired revision evidence.")
+    revision_weights = RevisionWeights.load(revision_memory_weights) if has_revision_memory else None
     prepared = {}
     for entry in scopes:
         require(isinstance(entry, dict), "Expected a scope declaration.")
@@ -162,7 +168,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4, axis_memory_w
                                          "prioritize_condition_contrasts", "compound_request_conditions",
                                          "bind_policy_version",
                                          "require_versioned_measurements", "require_execution_receipts", "require_correction_receipts", "failure_codes",
-                                         "track_failure_transitions", "learned_memory_comparison", "learned_axis_memory_sha256")
+                                         "track_failure_transitions", "learned_memory_comparison", "learned_axis_memory_sha256",
+                                         "paired_revision")
                          if key in entry)
         shape(entry, (*fields, *optional))
         name = identifier(entry["name"])
@@ -235,6 +242,15 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4, axis_memory_w
                     "Axis memory requires an approved comparison and a matching weights digest.")
         identities = (tuple(request_identity(point["payload"], point["context"]) for point in entry["points"])
                       if prior is not None or execution_receipts else None)
+        paired = None
+        if "paired_revision" in entry:
+            settings = entry["paired_revision"]
+            shape(settings, ("points", "providers", "weights_sha256"))
+            profiles = settings["points"]
+            require(execution_receipts and isinstance(profiles, list) and len(profiles) == PROFILES
+                    and all(type(index) is int and 0 <= index < len(points) for index in profiles),
+                    "Paired revision comparison requires execution receipts and four approved profiles.")
+            paired = RevisionEvidence(name, schema.digest, [identities[index] for index in profiles], settings, revision_weights)
         prepared[name] = schema, points, entry["compound"], instruments, temporal, bounded, projection, prior, identities, {
             "bind_policy_version": bind_version, "require_versioned_measurements": versioned_measurements,
             "require_execution_receipts": execution_receipts, "require_correction_receipts": correction_receipts,
@@ -250,8 +266,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4, axis_memory_w
             "compound_request_conditions": entry.get("compound_request_conditions", False),
             "condition_requests": entry["points"] if entry.get("discover_request_condition") is True else None,
             "learned_memory_comparison": entry.get("learned_memory_comparison", False),
-            "axis_memory": axis_memory if use_axis_memory else None}
-    joint_hypotheses = any(binding["joint_hypothesis_readout"] for *_, binding in prepared.values())
+            "axis_memory": axis_memory if use_axis_memory else None, "paired_revision": paired}
+    joint_hypotheses = has_revision_memory or any(binding["joint_hypothesis_readout"] for *_, binding in prepared.values())
     reader = PersistentRTM.load(checkpoint, memory_weights, scope="schema-service", threads=threads, warmup=False,
                                 joint_hypotheses=joint_hypotheses)
     return {name: (schema, SchemaRTM(reader, schema.digest, points, compound=compound, scope=name,

@@ -37,7 +37,7 @@ class SchemaRTM(nn.Module):
                  require_execution_receipts=False, require_correction_receipts=False, failure_codes=None, track_failure_transitions=False,
                  learned_memory_comparison=False, axis_memory=None, joint_hypothesis_readout=False, adaptive_joint_probes=False,
                  require_complete_joint_grid=False, three_role_joint_readout=False, discover_request_condition=False,
-                 condition_requests=None, prioritize_condition_contrasts=False, compound_request_conditions=False,
+                 condition_requests=None, prioritize_condition_contrasts=False, compound_request_conditions=False, paired_revision=None,
                  _discovery_geometry=None, _condition_candidates=None):
         super().__init__()
         self.reader = reader
@@ -64,6 +64,9 @@ class SchemaRTM(nn.Module):
             raise ValueError("Role confirmation requires two automatic instrument roles.")
         if type(bind_policy_version) is not bool:
             raise ValueError("Expected a Boolean policy version binding setting.")
+        if paired_revision is not None and (not bind_policy_version or not require_execution_receipts):
+            raise ValueError("Paired revision comparisons require versioned execution receipts.")
+        self.paired_revision = paired_revision
         if type(require_versioned_measurements) is not bool or (require_versioned_measurements
                 and (not bind_policy_version or instrumentation is None)):
             raise ValueError("Versioned measurements require a policy-bound scope with registered instruments.")
@@ -461,6 +464,8 @@ class SchemaRTM(nn.Module):
                 state["learned_memory_comparison"] = True
             if self._axis_memory is not None:
                 state["learned_axis_memory_sha256"] = self._axis_memory.weights_digest
+            if self.paired_revision is not None:
+                state["paired_revision_sha256"] = self.paired_revision.plan
             return state
 
     def restore(self, snapshot):
@@ -488,6 +493,7 @@ class SchemaRTM(nn.Module):
                 or snapshot.get("compound_request_conditions", False) is not self.compound_request_conditions
                 or snapshot.get("learned_memory_comparison", False) is not self.learned_memory_comparison
                 or snapshot.get("learned_axis_memory_sha256") != binding.get("learned_axis_memory_sha256")
+                or snapshot.get("paired_revision_sha256") != binding.get("paired_revision_sha256")
                 or snapshot.get("instrument_catalog_sha256") != self._catalog_digest):
             raise ValueError("Snapshot schema, evidence grid, scope and model weights must match.")
         channels = {name: self._validate_channel(name, values) for name, values in snapshot.get("measured", {}).items()}
@@ -524,6 +530,7 @@ class SchemaRTM(nn.Module):
                            condition_requests=self._condition_requests,
                            prioritize_condition_contrasts=self.prioritize_condition_contrasts,
                            compound_request_conditions=self.compound_request_conditions,
+                           paired_revision=self.paired_revision,
                            _discovery_geometry=self._discovery_geometry, _condition_candidates=self._condition_candidates)
         memory.restore(snapshot)
         memory._decode_hypothesis = self._decode_hypothesis
