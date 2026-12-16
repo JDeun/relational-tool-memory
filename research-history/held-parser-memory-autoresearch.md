@@ -327,3 +327,9 @@ python research/evaluations/rtm_product_prefix_latency.py \
   --revision-weights research/models/rtm-paired-revision.safetensors \
   --tape research/results/rtm-autoresearch-665-mac-a.json.gz --release "$(git rev-parse HEAD)"
 ```
+
+## R668 GB10 제품 스코프의 접두사 재사용
+
+GB10에서 개선된 접두사 판독을 명시적으로 선택한 스코프에 적용한다. 각 Qwen 질의의 공통 접두사를 시작 시 준비하고, 요청별 관계 배열을 마지막 토큰에서 결합한다. 요청은 접두사 상태를 복제해 사용한다. 별도의 승인된 스코프와 기존 전체 프롬프트 판독을 대조로 둔다. 같은 서명 기록의 제품 예측이 기존 판독과 최대 0.002 이내로 일치하고 정정·재시작·백업 복원을 먼저 통과해야 한다.
+
+후속 평가는 실제 HTTP 경로의 단건 지연과 혼합 부하를 측정한다. GB10에서 일반 예측 경로와 비교 요청을 함께 보내 15분의 세 5분 구간에서 일반 예측의 p95 40ms와 p99 80ms, 예측·원장 불일치 0건을 검증한다. 모델 비교는 별도의 지연·보류율을 기록한다. 새 스코프의 독립 예측 적합성은 R665 기준으로 평가한다.
