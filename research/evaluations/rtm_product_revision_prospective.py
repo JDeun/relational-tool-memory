@@ -1,0 +1,393 @@
+"""Prospective signed evaluation through independent deployed schema scopes."""
+
+import argparse
+import csv
+import gzip
+import json
+import os
+import struct
+import sys
+import zlib
+from contextlib import contextmanager
+from functools import partial
+from hashlib import sha256
+from pathlib import Path
+from secrets import token_hex
+from tempfile import TemporaryDirectory
+
+import numpy as np
+import rtm_active_approval_structure as experiment
+import rtm_effective_route_memory as routes
+import rtm_grouped_memory_training as grouped
+import rtm_learned_approval_support as support
+import rtm_parser_paired_revision as paired
+import rtm_product_revision_shadow as product
+import rtm_route_local_forecast as local
+import rtm_signed_stage_cause_diagnostic as signed
+from rtm_matched_route_revalidation import persistent_http_tool
+from rtm_query_memory_retest import SPLITS, paired_summary
+from rtm_schema_release import API, serve
+from rtm_staged_relation_prior import probability
+
+from rtm_model.revision_evidence import digest, trace_values
+from rtm_model.revision_memory import MINIMUM_CONFIDENCE, RevisionWeights
+from rtm_model.tool_schema import ToolSchema
+from rtm_service.ledger import canonical
+from rtm_service.versioned_execution import ToolProtocolError, request_identity
+
+RUN = 669
+BEFORE, AFTER = "r669-parser-before", "r669-parser-after"
+SOURCES = ("openapi", "mcp")
+TOOLS = ("csv-quotation", "utf8-error-policy", "struct-frame-length", "zlib-stream")
+FIELDS = {"openapi": ("document", "profile_code"), "mcp": ("selector", "index")}
+
+
+def domain(split):
+    return f"rtm/{RUN}/product-prospective/{split}"
+
+
+def parse(tool, strict, malformed, sequence):
+    marker = f"field-{sequence}"
+    try:
+        match TOOLS[tool - 3]:
+            case "csv-quotation":
+                list(csv.reader(['"' + marker + ('' if malformed else '"')], strict=strict))
+            case "utf8-error-policy":
+                data = marker.encode() + (b"\xff" if malformed else b"")
+                data.decode("utf-8", errors="strict" if strict else "replace")
+            case "struct-frame-length":
+                data = struct.pack(">I", sequence) + (b"!" if malformed else b"")
+                (struct.unpack if strict else struct.unpack_from)(">I", data)
+            case "zlib-stream":
+                data = zlib.compress(marker.encode())
+                (zlib.decompress if strict else zlib.decompressobj().decompress)(data[:-2] if malformed else data)
+    except (csv.Error, UnicodeDecodeError, struct.error, zlib.error):
+        return 1
+    return 0
+
+
+def source_for(split, group):
+    return SOURCES[(SPLITS.index(split) + group) % len(SOURCES)]
+
+
+def scope_name(split, group):
+    return f"r{RUN}-{split}-{source_for(split, group)}-{group}"
+
+
+def point(source, profile):
+    outer, inner = FIELDS[source]
+    return {"payload": {outer: {inner: profile}}, "context": {}}
+
+
+def scope_manifest(split, group, weights_digest, *, reuse_prefix):
+    source = source_for(split, group)
+    outer, inner = FIELDS[source]
+    schema = product.object_field(outer, product.object_field(inner, product.PROFILE))
+    return {"name": scope_name(split, group), "schema": schema, "points": [point(source, p) for p in range(4)],
+            "compound": False, "bind_policy_version": True, "require_execution_receipts": True,
+            "paired_revision": {"weights_sha256": weights_digest, "points": list(range(4)), "reuse_prefix": reuse_prefix,
+                                "providers": {source: signed.signer(source, domain(split)).public_key().public_bytes_raw().hex()}}}
+
+
+def provider(source, request, *, outcome_seal=None):
+    scope, episode, epoch, target = (request[k] for k in ("scope", "episode", "epoch", "target"))
+    split = scope.split("-")[1]
+    fixture = domain(split)
+    key = signed.signer(source, fixture)
+    if epoch in ("before", "after"):
+        if not 0 <= episode < paired.PER_NAMESPACE or target is not None or request["profiles"] != list(range(4)):
+            raise ToolProtocolError("Invalid revision calibration request.")
+        group = episode // paired.PER_SCOPE
+        policy = paired.policy(episode, epoch, fixture)
+    else:
+        if not experiment.CALIBRATION_CASES <= episode < experiment.END:
+            raise ToolProtocolError("Expected a separate held policy.")
+        group = experiment.coordinates(episode)[0]
+        policy = experiment.world(episode, namespace=fixture)
+        if target != policy.query or target in request["profiles"]:
+            raise ToolProtocolError("A forecast witness cannot inspect the held result.")
+    version = BEFORE if epoch == "before" else AFTER
+    if (scope != scope_name(split, group) or source != source_for(split, group) or request["version"] != version
+            or request["lane"] not in (0, 1) or (epoch == "outcome") != (outcome_seal is not None)):
+        raise ToolProtocolError("Unapproved scope, epoch, or outcome stage.")
+    if epoch == "outcome":
+        return product.complete_outcome(request, policy, key, point(source, target), parse=parse, seal=outcome_seal)
+    if epoch == "survey":
+        if request["profiles"]:
+            raise ToolProtocolError("Survey observations are set by the approved tool.")
+        profiles = [p for p in range(4) if not policy.gate & (1 << p)
+                    and routes.resolve_route(policy, p) == request["lane"]]
+        request = request | {"profiles": profiles}
+    return product.stage_packet(source, request, policy, key, fixture, parse=parse)
+
+
+@contextmanager
+def witnesses(outcome_seal=None):
+    arguments = () if outcome_seal is None else ("--outcome-seal", outcome_seal)
+    with (persistent_http_tool(publication=product.PUBLICATION, endpoint=product.PATH,
+                               provider=partial(provider, "openapi", outcome_seal=outcome_seal)) as http,
+          grouped.mcp_tool(__file__, arguments=arguments, structured=True) as mcp):
+        yield {"openapi": http, "mcp": mcp}
+
+
+def request_packets(call, scope, plan, episode, attempt, epoch, profiles, target):
+    return [call({"request": {"scope": scope, "plan": plan, "episode": episode, "nonce": attempt,
+                              "epoch": epoch, "version": BEFORE if epoch == "before" else AFTER,
+                              "lane": lane, "profiles": list(points), "target": target}})
+            for lane, points in enumerate(profiles)]
+
+
+def verified_pair(packets, meta, instance, attempt, version, target):
+    scope, schema = meta["name"], meta["paired_revision"]
+    key, = schema["providers"].values()
+    first, second = (trace_values(packet, scope, meta["plan"], key, version, instance, attempt, lane, target)
+                     for lane, packet in enumerate(packets))
+    assert first[:2] == second[:2] and first[3] != second[3]
+    return first[0], first[1], (first[2], second[2])
+
+
+def calibration(meta, schema, call, execute, split, group):
+    source = source_for(split, group)
+    status, approval = execute.request("GET", f"{API}/{meta['name']}/revision-evidence-plan")
+    assert status == 200 and approval["profiles"] == [request_identity(**item) for item in meta["points"]]
+    meta["plan"], meta["source"] = approval["plan_sha256"], source
+    for revision, version in enumerate((BEFORE, AFTER)):
+        change = product.event(meta, schema, f"epoch-{revision}", revision, version, "policy_epoch")
+        assert product.post_event(execute, meta, change) == (201, {"revision": revision + 1, "replayed": False})
+    events = []
+    for ordinal in range(paired.PER_SCOPE):
+        episode = group * paired.PER_SCOPE + ordinal
+        name, attempt = meta["name"], f"pair-{ordinal}"
+        instance = digest([domain(split), name, episode])
+        phases = {epoch: request_packets(call, name, meta["plan"], episode, attempt, epoch, (range(4), range(4)), None)
+                  for epoch in ("before", "after")}
+        event = product.event(meta, schema, attempt, ordinal + 2, AFTER, "record_revision_pair",
+                              instance=instance, replaces=None, **phases)
+        assert product.post_event(execute, meta, event) == (201, {"revision": ordinal + 3, "replayed": False})
+        events.append(event)
+    return events
+
+
+def calibration_masks(meta, events, split, group):
+    evidence = []
+    for ordinal, event in enumerate(events):
+        episode = group * paired.PER_SCOPE + ordinal
+        assert event["event_id"] == f"pair-{ordinal}" and event["expected_revision"] == ordinal + 2
+        assert event["instance"] == digest([domain(split), meta["name"], episode])
+        reads = [verified_pair(event[phase], meta, event["instance"], event["event_id"], version, None)
+                 for phase, version in (("before", BEFORE), ("after", AFTER))]
+        (old_gate, _, old), (new_gate, _, new) = reads
+        assert old_gate == new_gate and all(mask == 15 for mask, _ in (*old, *new))
+        evidence.append((old_gate, [seen for _, seen in old], [seen for _, seen in new]))
+    return evidence
+
+
+def end_only(evidence):
+    return [local.direct([(gate, 15, after[route]) for gate, _, after in evidence]) for route in (0, 1)]
+
+
+def control_scores(weights, posterior, reset, gate, route, target, states):
+    learned, empirical, structural = weights.relations(posterior, gate, route, target, states)
+    return {"inferredDirect": float(structural[1::2].sum()), "sameHistoryDirect": float(empirical[1::2].sum()),
+            "resetDirect": probability(reset[route], (gate, *states[route]), target), "uniform": .5}, float(learned[1::2].sum())
+
+
+def case_forecast(meta, schema, call, execute, split, episode):
+    policy = experiment.world(episode, namespace=domain(split))
+    name, target, plan = meta["name"], policy.query, meta["plan"]
+    survey_attempt = digest([domain(split), name, "survey", episode])
+    attempt = digest([domain(split), name, "held", episode])
+    instance = digest([domain(split), name, episode])
+    survey = request_packets(call, name, plan, episode, survey_attempt, "survey", ((), ()), target)
+    gate, route, initial = verified_pair(survey, meta, instance, survey_attempt, AFTER, target)
+    assert gate & (1 << target)
+    known = initial[route][0]
+    probe = next((p for p in policy.choices if not known & (1 << p)), policy.choices[0])
+    profiles = [[p for p in range(4) if known & (1 << p) or (lane == route and p == probe)]
+                for lane, (known, _) in enumerate(initial)]
+    current = request_packets(call, name, plan, episode, attempt, "current", profiles, target)
+    query = {"attempt": attempt, "instance": instance, "source": meta["source"], "policy_version": AFTER,
+             "forecast": {**meta["points"][target], "schema_sha256": schema.digest}, "current": current}
+    response = product.get_forecast(execute, meta, query)
+    return {"episode": episode, "target": target, "probe": probe, "survey": survey, "query": query, "response": response}
+
+
+def audit_forecast(row, meta, split, group, weights, posterior, reset):
+    episode = row["episode"]
+    name, target, survey, query, response = meta["name"], row["target"], row["survey"], row["query"], row["response"]
+    instance = digest([domain(split), name, episode])
+    attempt = digest([domain(split), name, "held", episode])
+    policy = experiment.world(episode, namespace=domain(split))
+    assert group == experiment.coordinates(episode)[0] and target == policy.query
+    assert query == {"attempt": attempt, "instance": instance, "source": meta["source"], "policy_version": AFTER,
+                     "forecast": {**meta["points"][target], "schema_sha256": ToolSchema(meta["schema"]).digest},
+                     "current": query["current"]}
+    survey_attempt = digest([domain(split), name, "survey", episode])
+    gate, route, initial = verified_pair(survey, meta, instance, survey_attempt, AFTER, target)
+    new_gate, new_route, states = verified_pair(query["current"], meta, instance, attempt, AFTER, target)
+    probe = next((p for p in policy.choices if not initial[route][0] & (1 << p)), policy.choices[0])
+    assert (gate, route) == (new_gate, new_route) and gate & (1 << target) and probe == row["probe"]
+    assert states[1 - route] == initial[1 - route] and states[route][0] == initial[route][0] | (1 << probe)
+    assert states[route][1] & initial[route][0] == initial[route][1]
+    controls, numeric = control_scores(weights, posterior, reset, gate, route, target, states)
+    assert response["revision"] == 2 + paired.PER_SCOPE
+    assert (response["attempt"], response["policy_version"]) == (attempt, AFTER)
+    if (posterior.amax(-1) < MINIMUM_CONFIDENCE).any():
+        assert response["status"] == "abstained" and response["probabilities"] is None
+        return controls | {"qwenJoint": .5}, None
+    assert response["status"] == "predicted"
+    scores = response["probabilities"]
+    assert abs(scores["structural"] - controls["inferredDirect"]) < 1e-10
+    assert abs(scores["reference"] - controls["sameHistoryDirect"]) < 1e-10
+    assert 0 <= scores["learned"] <= 1
+    return controls | {"qwenJoint": scores["learned"]}, abs(scores["learned"] - numeric)
+
+
+def signed_outcome(call, meta, row):
+    query = row["query"]
+    packet, = request_packets(call, meta["name"], meta["plan"], row["episode"], query["attempt"],
+                               "outcome", ((),), row["target"])
+    return packet
+
+
+def verified_outcome(meta, row, packet, seal, split):
+    receipt = packet["receipt"]
+    key = signed.signer(meta["source"], domain(split)).public_key()
+    key.verify(bytes.fromhex(packet["signature"]), product.outcome_signature_payload(digest([meta["plan"], seal]), receipt))
+    outcome = receipt["outcome"]
+    assert type(outcome) is int and outcome in (0, 1)
+    assert receipt == {"attempt": row["query"]["attempt"], "scope": meta["name"], "policy_version": AFTER,
+                       "request_sha256": request_identity(**meta["points"][row["target"]]), "status": "completed",
+                       "outcome": outcome}
+    return outcome
+
+
+def forecast_scopes(args, workspace, weights):
+    manifest = workspace / "scopes.json"
+    domains = [(split, group) for split in SPLITS for group in range(len(experiment.PANELS))]
+    scopes = [scope_manifest(split, group, weights.digest, reuse_prefix=args.reuse_prefix) for split, group in domains]
+    manifest.write_text(canonical({"scopes": scopes}))
+    common = ["--schema-manifest", str(manifest), "--checkpoint", str(args.checkpoint),
+              "--memory-weights", str(args.weights), "--revision-memory-weights", str(args.revision_weights)]
+    common += [value for meta in scopes for value in ("--versioned-execution-scope", meta["name"])]
+    viewer, executor = token_hex(24), token_hex(24)
+    (workspace / "viewer").write_text(viewer)
+    (workspace / "executor").write_text(executor)
+    results = []
+    with witnesses() as calls, serve(workspace, common, workspace / "evidence.sqlite", viewer, executor,
+                                    startup_timeout=120) as (_, _, execute):
+        for (split, group), meta in zip(domains, scopes, strict=True):
+            schema = ToolSchema(meta["schema"])
+            call = calls[source_for(split, group)]
+            events = calibration(meta, schema, call, execute, split, group)
+            evidence = calibration_masks(meta, events, split, group)
+            posterior, reset = weights.posterior(evidence), end_only(evidence)
+            first = experiment.CALIBRATION_CASES + group * experiment.HELD_PER_SCOPE
+            rows = []
+            for episode in range(first, first + experiment.HELD_PER_SCOPE):
+                row = case_forecast(meta, schema, call, execute, split, episode)
+                row["scores"], row["readoutDelta"] = audit_forecast(row, meta, split, group, weights, posterior, reset)
+                rows.append(row)
+            results.append({"split": split, "group": group, "meta": meta, "events": events, "rows": rows})
+            print(f"{meta['name']}: forecasts collected ({len(rows)})", file=sys.stderr, flush=True)
+    return results
+
+
+def capture(args, weights):
+    for tool in range(3, 7):
+        assert [parse(tool, strict, bad, 27) for strict in (False, True) for bad in (False, True)] == [0, 0, 0, 1]
+    with TemporaryDirectory(prefix="rtm-product-prospective-") as directory:
+        workspace = Path(directory)
+        sealed = {"run": RUN, "release": args.release, "bundleSha256": weights.digest,
+                  "adapterSha256": sha256(args.weights.read_bytes()).hexdigest(), "prefixReuse": args.reuse_prefix,
+                  "scopes": forecast_scopes(args, workspace, weights)}
+        with (workspace / "forecast-seal.json").open("x") as handle:
+            handle.write(canonical(sealed))
+            handle.flush()
+            os.fsync(handle.fileno())
+        seal = sha256((workspace / "forecast-seal.json").read_bytes()).hexdigest()
+        print(f"forecast seal {seal}", file=sys.stderr, flush=True)
+        with witnesses(seal) as calls:
+            outcomes = {scope["meta"]["name"]: [signed_outcome(calls[scope["meta"]["source"]], scope["meta"], row)
+                                                for row in scope["rows"]] for scope in sealed["scopes"]}
+    return {"sealed": sealed, "seal": seal, "outcomes": outcomes}
+
+
+def score(tape, weights):
+    sealed, seal = tape["sealed"], tape["seal"]
+    assert sealed["run"] == RUN and sealed["bundleSha256"] == weights.digest and digest(sealed) == seal
+    per_split, losses, blocks, masks = {}, [], [], []
+    assert len(sealed["scopes"]) == len(SPLITS) * len(experiment.PANELS)
+    for split in SPLITS:
+        scores, truth, blocks_rows, abstentions, deltas = [], [], [], 0, []
+        entries = [entry for entry in sealed["scopes"] if entry["split"] == split]
+        for group, entry in enumerate(entries):
+            meta = entry["meta"]
+            assert entry["group"] == group and meta["name"] == scope_name(split, group)
+            expected_meta = scope_manifest(split, group, weights.digest, reuse_prefix=sealed["prefixReuse"])
+            source = source_for(split, group)
+            schema = ToolSchema(expected_meta["schema"])
+            contract = expected_meta["paired_revision"]
+            plan = digest(["rtm/paired-revision/1", meta["name"], schema.digest,
+                           [request_identity(**p) for p in expected_meta["points"]], contract["providers"], weights.digest])
+            assert meta == expected_meta | {"plan": plan, "source": source}
+            assert len(entry["events"]) == paired.PER_SCOPE and len(entry["rows"]) == experiment.HELD_PER_SCOPE
+            evidence = calibration_masks(meta, entry["events"], split, group)
+            posterior, reset = weights.posterior(evidence), end_only(evidence)
+            first = experiment.CALIBRATION_CASES + group * experiment.HELD_PER_SCOPE
+            for episode, row, packet in zip(range(first, first + experiment.HELD_PER_SCOPE), entry["rows"],
+                                            tape["outcomes"][meta["name"]], strict=True):
+                assert episode == row["episode"]
+                arm, delta = audit_forecast(row, meta, split, group, weights, posterior, reset)
+                assert all(abs(value - row["scores"][name]) <= 1e-12 for name, value in arm.items())
+                assert row["readoutDelta"] is None if delta is None else abs(delta - row["readoutDelta"]) <= 1e-12
+                scores.append(row["scores"])
+                abstentions += delta is None
+                if delta is not None:
+                    deltas.append(delta)
+                truth.append(verified_outcome(meta, row, packet, seal, split))
+                tool = TOOLS[experiment.coordinates(row["episode"])[3] - 3]
+                masks.append((experiment.PANELS[group].startswith("novel/"), tool))
+                blocks_rows.append({"effective": {"request": {"scope_id": meta["name"]}}, "tool": tool})
+        cases = len(experiment.PANELS) * experiment.HELD_PER_SCOPE
+        assert len(scores) == cases
+        loss = {name: (np.asarray([row[name] for row in scores]) - truth)**2 for name in scores[0]}
+        losses.append(loss)
+        blocks.append(support.block_draws(blocks_rows))
+        per_split[split] = {"cases": cases, "abstained": abstentions, "maximumReadoutDelta": max(deltas, default=None),
+                            "brier": {name: float(values.mean()) for name, values in loss.items()}}
+    brier, gains, gates = paired_summary(losses, blocks, masks, per_split, run=RUN, tool_names=TOOLS)
+    gates["productCoverage"] = all(row["abstained"] == 0 for row in per_split.values())
+    return {"run": RUN, "release": sealed["release"], "forecastSeal": seal, "bundleSha256": weights.digest,
+            "gates": gates, "accepted": all(gates.values()), "brier": brier, "pairedGains": gains, "splits": per_split}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stdio", action="store_true")
+    parser.add_argument("--outcome-seal")
+    parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--weights", type=Path)
+    parser.add_argument("--revision-weights", type=Path)
+    parser.add_argument("--release")
+    parser.add_argument("--reuse-prefix", action="store_true")
+    parser.add_argument("--capture", type=Path)
+    parser.add_argument("--audit", type=Path)
+    args = parser.parse_args()
+    if args.stdio:
+        grouped.stdio(partial(provider, "mcp", outcome_seal=args.outcome_seal), name="Prospective parser witness",
+                      structured=True, payload_model=product.Envelope)
+    else:
+        if args.revision_weights is None or (args.capture is None) == (args.audit is None):
+            parser.error("Supply the revision weights and either a capture or an audit path")
+        weights = RevisionWeights.load(args.revision_weights)
+        if args.capture:
+            if not all((args.checkpoint, args.weights, args.release)):
+                parser.error("Capture requires the checkpoint, adapter weights, and release")
+            tape = capture(args, weights)
+            with args.capture.open("xb") as output, gzip.GzipFile(fileobj=output, mode="wb", mtime=0) as archive:
+                archive.write(canonical(tape).encode())
+        else:
+            with gzip.open(args.audit, "rt") as archive:
+                tape = json.load(archive)
+        print(json.dumps(score(tape, weights), sort_keys=True, indent=2))

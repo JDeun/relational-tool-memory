@@ -81,15 +81,15 @@ def outcome_signature_payload(plan, receipt):
     return canonical(["rtm/paired-product-outcome/1", plan, receipt]).encode()
 
 
-def complete_outcome(source, request, policy, key):
+def complete_outcome(request, policy, key, point, *, parse=held.parse, seal=None):
     target, episode = request["target"], request["episode"]
     assert request["epoch"] == "outcome" and request["lane"] == 0 and not request["profiles"]
     route = routes.resolve_route(policy, target)
-    point = profile_point(source, target)
     receipt = {"attempt": request["nonce"], "policy_version": request["version"], "scope": request["scope"],
                "request_sha256": request_identity(**point), "status": "completed",
-               "outcome": held.parse(policy.tool, bool(policy.parsers[route] & (1 << target)), True, episode * 256 + target)}
-    return {"receipt": receipt, "signature": key.sign(outcome_signature_payload(request["plan"], receipt)).hex()}
+               "outcome": parse(policy.tool, bool(policy.parsers[route] & (1 << target)), True, episode * 256 + target)}
+    plan = request["plan"] if seal is None else digest([request["plan"], seal])
+    return {"receipt": receipt, "signature": key.sign(outcome_signature_payload(plan, receipt)).hex()}
 
 
 def provider(source, request):
@@ -104,23 +104,28 @@ def provider(source, request):
     assert request["scope"] == f"parser-{source}" and lane in (0, 1)
     assert request["version"] == (BEFORE if request["epoch"] == "before" else AFTER)
     if request["epoch"] == "outcome":
-        return complete_outcome(source, request, policy, STAGE_KEYS[source])
+        return complete_outcome(request, policy, STAGE_KEYS[source], profile_point(source, target))
+    return stage_packet(source, request, policy, STAGE_KEYS[source], FIXTURE)
+
+
+def stage_packet(source, request, policy, key, fixture, *, parse=held.parse):
+    episode, lane, target = (request[field] for field in ("episode", "lane", "target"))
     bits = [int(not geometry.admission(bool(policy.gate & (1 << point)))) for point in range(4)]
     stages = list(zip(APPROVAL, bits, strict=True))
     if target is not None:
         stages.append(("dispatch", routes.resolve_route(policy, target)))
     for point in request["profiles"]:
         strict = bool(policy.parsers[lane] & (1 << point))
-        stages.append((PARSER[point], held.parse(policy.tool, strict, True, episode * 256 + point)))
-    policy_instance = instance(request["scope"], episode)
+        stages.append((PARSER[point], parse(policy.tool, strict, True, episode * 256 + point)))
+    policy_instance = digest([fixture, request["scope"], episode])
     proof = revision_read_identity(request["plan"], request["version"], policy_instance, request["nonce"], lane, target)
-    receipt = {"attempt": digest([FIXTURE, source, proof]), "policy_version": request["version"],
+    receipt = {"attempt": digest([fixture, source, proof]), "policy_version": request["version"],
                "scope": request["scope"], "request_sha256": proof, "status": "completed", "outcome": 0}
     packet = {"point": lane, "receipt": receipt, "policy_instance_sha256": policy_instance,
               "executed_steps": [stage for stage, _ in stages],
               "executed_transitions": [[stage, old, value] for (stage, value), old in zip(
                   stages, [0, *(value for _, value in stages[:-1])], strict=True)]}
-    packet["signature"] = STAGE_KEYS[source].sign(stage_signature_payload(packet, request["plan"])).hex()
+    packet["signature"] = key.sign(stage_signature_payload(packet, request["plan"])).hex()
     return packet
 
 
