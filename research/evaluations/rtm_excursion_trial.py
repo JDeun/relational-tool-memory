@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import rtm_active_internal_memory as plan
+import rtm_adaptive_recall as adaptive
 import rtm_cross_backbone_evaluation as cross
 import rtm_experience_trial as stream
 import rtm_fresh_backbone_trial as fresh
@@ -30,6 +31,13 @@ def derive(scopes, weights):
         inputs = [row[-1] for row in batch]
         modes, change = retain.predict(weights, history, inputs, ((32, 8),))
         modes["recall32"] = replay.predict(weights, history, inputs)["recall32"]
+        selected = CANDIDATE
+        if trial.fixture.run in (705, 706):
+            selected = "adaptive"
+            direct, ratios = adaptive.predict(weights, history, inputs)
+            modes[selected] = torch.lerp(modes["online"], modes[CANDIDATE], ratios.sigmoid()[:, None])
+            modes["fixedHalf"] = (modes["online"] + modes[CANDIDATE]) / 2
+            torch.testing.assert_close(modes[selected][:, 1::2].sum(-1), direct["mix1"], rtol=0, atol=1e-12)
         for i, (meta, group, _, query, (_, route, target, _)) in enumerate(batch):
             cases.append(
                 {
@@ -38,7 +46,7 @@ def derive(scopes, weights):
                     "ctx": 2 * route + target % 2,
                     "novel": trial.experiment.PANELS[group].startswith("novel/"),
                     "changeProbability": float(change[0, i]),
-                    "memory": modes[CANDIDATE][i].tolist(),
+                    "memory": modes[selected][i].tolist(),
                     "direct": {name: float(values[i, 1::2].sum()) for name, values in modes.items()},
                 }
             )
@@ -107,11 +115,15 @@ def score(run, scopes, cases, packets, seal, forecasts):
     losses = {arm: (np.asarray(values) - labels) ** 2 for arm, values in forecasts.items()}
     parts = (
         {key: np.asarray(positions) == i for i, key in enumerate(("before", "during", "return"))}
-        if run in (696, 701)
+        if run in (696, 701, 705)
         else {}
     )
     comparisons = {}
-    for arm, controls in ((CANDIDATE, ("online", "recall32")), ("on", (CANDIDATE, "off"))):
+    candidate = "adaptive" if "adaptive" in forecasts else CANDIDATE
+    arms = {CANDIDATE: ("online", "recall32"), "on": (candidate, "off")}
+    if candidate == "adaptive":
+        arms[candidate] = ("online", CANDIDATE, "fixedHalf", "recall32")
+    for arm, controls in arms.items():
         comparisons[arm] = {}
         for control in controls:
             delta = losses[control] - losses[arm]

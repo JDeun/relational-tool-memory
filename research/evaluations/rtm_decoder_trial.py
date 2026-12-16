@@ -27,6 +27,7 @@ from rtm_model.revision_evidence import digest
 from rtm_model.revision_memory import RevisionWeights
 
 RUNS = (701, 702)
+ADAPTIVE = (705, 706)
 DECODER = Path("research/models/rtm-r699-olmo-decoder.safetensors")
 EXPECTED = "e15c171700d94abc23dab344397ba7c60f6861563d888dc8d926f4dce3a8682c"
 
@@ -92,11 +93,11 @@ def context_means(data):
     return [float(np.mean([sum(c["masses"][1::2]) for c in cases if c["ctx"] == ctx])) for ctx in range(4)]
 
 
-def verify(sealed, weights):
+def verify(sealed, weights, runs=RUNS):
     data, proof = sealed["data"], sealed["proof"]
     computed = []
-    assert set(data["groups"]) == set(map(str, RUNS))
-    for run in RUNS:
+    assert set(data["groups"]) == set(map(str, runs))
+    for run in runs:
         trial.select_fixture(run)
         computed.extend(excursion.derive(data["groups"][str(run)], weights))
     cases = data["cases"]
@@ -120,13 +121,14 @@ def verify(sealed, weights):
     return predictions
 
 
-def audit(archive, weights):
+def audit(archive, weights, runs=RUNS):
+    candidate = "adaptive" if runs == ADAPTIVE else excursion.CANDIDATE
     sealed, seal = archive["sealed"], archive["seal"]
     assert seal == digest(sealed)
-    forecasts = verify(sealed, weights)
+    forecasts = verify(sealed, weights, runs)
     assert len(archive["outcomes"]) == 32
     reports = {}
-    for index, run in enumerate(RUNS):
+    for index, run in enumerate(runs):
         chunk = slice(index * 1024, (index + 1) * 1024)
         cases = sealed["data"]["cases"][chunk]
         scopes = sealed["data"]["groups"][str(run)]
@@ -141,31 +143,38 @@ def audit(archive, weights):
         for arm in ("context", "old"):
             delta = (np.array(scores[arm]) - labels) ** 2 - (np.array(scores["on"]) - labels) ** 2
             report["comparisons"]["on"][arm] = one.comparison(delta, novel)
-        report["mse"] = float(np.mean((np.array(scores["on"]) - scores[excursion.CANDIDATE]) ** 2))
+        report["mse"] = float(np.mean((np.array(scores["on"]) - scores[candidate]) ** 2))
         reports[str(run)] = report
     ordinary = sealed["proof"]["ordinary"]
     preserved = sum(v["cases"] for v in ordinary.values()) == 612 and all(
         v["maxLogitDelta"] == 0 for v in ordinary.values()
     )
-    changed = reports["701"]["comparisons"][excursion.CANDIDATE]["online"]
-    stable = reports["702"]["comparisons"][excursion.CANDIDATE]["online"]
+    changed = reports[str(runs[0])]["comparisons"][excursion.CANDIDATE]["online"]
+    stable = reports[str(runs[1])]["comparisons"][excursion.CANDIDATE]["online"]
     retained = (
         changed["pass"]
         and min(changed["sectionGains"][k] for k in ("during", "return")) >= 0
         and stable["gain"] >= -0.002
     )
+    decision = {}
+    if runs == ADAPTIVE:
+        drift = reports["705"]["comparisons"][candidate]
+        stationary = reports["706"]["comparisons"][candidate]
+        decision["adaptivePass"] = (
+            drift["online"]["pass"]
+            and min(drift["online"]["sectionGains"][k] for k in ("during", "return")) >= 0
+            and drift[excursion.CANDIDATE]["gain"] >= -0.0005
+            and stationary["online"]["gain"] >= -0.0005
+        )
     return {
-        "runs": list(RUNS),
+        **decision,
+        "runs": list(runs),
         "seal": seal,
         "retentionPass": retained,
         "releaseEligible": False,
         "readoutPass": preserved and all(report["comparisons"]["on"]["old"]["pass"] for report in reports.values()),
         "internalPass": preserved
-        and all(
-            report["comparisons"]["on"][c]["pass"]
-            for report in reports.values()
-            for c in (excursion.CANDIDATE, "context")
-        ),
+        and all(report["comparisons"]["on"][c]["pass"] for report in reports.values() for c in (candidate, "context")),
         "approximationPass": all(report["mse"] <= 0.0005 for report in reports.values()),
         "ordinary": ordinary,
         "ordinaryPreserved": preserved,
@@ -175,6 +184,7 @@ def audit(archive, weights):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--adaptive", action="store_true")
     modes = parser.add_subparsers(dest="phase", required=True)
     gpu = modes.add_parser("infer")
     model_arguments(gpu)
@@ -191,12 +201,13 @@ def main():
         if name == "outcomes":
             cmd.add_argument("--published", required=True)
     args = parser.parse_args()
+    runs = ADAPTIVE if args.adaptive else RUNS
     torch.set_num_threads(1)
     weights = RevisionWeights.load(plan.WEIGHTS)
     if args.phase == "infer":
         infer(args)
     elif args.phase == "prepare":
-        fresh.write(args.output, excursion.prepare(weights, RUNS))
+        fresh.write(args.output, excursion.prepare(weights, runs))
     elif args.phase == "seal":
         sealed = {
             "data": fresh.read(args.data),
@@ -206,12 +217,12 @@ def main():
             "development": sha256_file(args.development),
             "weights": weights.digest,
         }
-        forecasts = verify(sealed, weights)
+        forecasts = verify(sealed, weights, runs)
         seal = digest(sealed)
         fresh.write(args.output, {"sealed": sealed, "seal": seal})
         print_report(
             {
-                "runs": list(RUNS),
+                "runs": list(runs),
                 "commitment": seal,
                 "forecasts": digest(forecasts),
                 "archive": sha256_file(args.output),
@@ -221,10 +232,10 @@ def main():
     elif args.phase == "outcomes":
         archive = fresh.read(args.data)
         assert digest(archive["sealed"]) == archive["seal"] == args.published
-        verify(archive["sealed"], weights)
-        fresh.write(args.output, archive | {"outcomes": excursion.outcomes(archive["sealed"], archive["seal"], RUNS)})
+        verify(archive["sealed"], weights, runs)
+        fresh.write(args.output, archive | {"outcomes": excursion.outcomes(archive["sealed"], archive["seal"], runs)})
     else:
-        print_report(audit(fresh.read(args.data), weights))
+        print_report(audit(fresh.read(args.data), weights, runs))
 
 
 if __name__ == "__main__":

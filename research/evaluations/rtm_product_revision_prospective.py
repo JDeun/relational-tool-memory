@@ -184,7 +184,11 @@ FIXTURES = {RUN: Fixture(RUN, TOOLS, FIELDS, parse),
             697: Fixture(697, EXTENDED_TOOLS, {"openapi": ("context", "format"), "mcp": ("input", "type_id")},
                          extended_parse),
             701: Fixture(701, TOOLS, {"openapi": ("query", "case_id"), "mcp": ("draft", "index")}, parse),
-            702: Fixture(702, TOOLS, {"openapi": ("object", "choice"), "mcp": ("variant", "row")}, parse)}
+            702: Fixture(702, TOOLS, {"openapi": ("object", "choice"), "mcp": ("variant", "row")}, parse),
+            705: Fixture(705, READOUT_TOOLS, {"openapi": ("request", "profile_no"), "mcp": ("preview", "value_id")},
+                         readout_parse),
+            706: Fixture(706, READOUT_TOOLS, {"openapi": ("test", "input_id"), "mcp": ("check", "field_id")},
+                         readout_parse)}
 fixture = FIXTURES[RUN]
 
 
@@ -244,7 +248,7 @@ def provider(source, request, *, outcome_seal=None):
             raise ToolProtocolError("Expected a separate held policy.")
         group = experiment.coordinates(episode)[0]
         policy = experiment.world(episode, namespace=namespace)
-        if fixture.run in (696, 701):
+        if fixture.run in (696, 701, 705):
             start, stop, alternate = excursion(namespace, group)
             if start <= experiment.coordinates(episode)[2] < stop:
                 other = episode + (alternate - group) * experiment.HELD_PER_SCOPE
