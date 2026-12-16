@@ -49,10 +49,11 @@ def labels(rows, s, key):
     return np.array(ys).reshape(2, 32 * 32)
 
 
-def controls(data):
-    m, d = train.tensors(model.encode(data[:4]), "cpu")
+def controls(data, *, symmetric=True):
+    active = model.encode(data) if symmetric else data
+    m, d = train.tensors(active[:4], "cpu")
     y = train.labels(data[:4], "cpu")
-    held, change = train.tensors(model.encode(data[4:]), "cpu")
+    held, change = train.tensors(active[4:], "cpu")
     report = {}
     for name, fn in (("linear", train.direct), ("bilinear", signed.control.direct)):
         matrix, _ = train.train(fn, m, d, y)
@@ -63,15 +64,20 @@ def controls(data):
 def report(paths, source, all_rows, s, key):
     assert source == b.fresh.read(ROOT / "rtm-autoresearch-868-inputs.json.gz")
     digests = interventions(all_rows[4:])
+    return evaluate(paths, source, all_rows, s, key, 868) | {"invariantInputs": digests}
+
+
+def evaluate(paths, source, all_rows, s, key, version):
+    assert version in (868, 877)
     y = labels(all_rows[4:], s, key)
     novel = np.asarray([r["novel"] for r in all_rows[4:]], bool).reshape(2, 4, 32)
-    raw = np.asarray([r["x"] for r in all_rows[4:]]).reshape(-1, 16)
-    direct = controls(source["sets"])
+    raw = np.asarray([r["x"] for r in source["sets"][4:]]).reshape(-1, 16)
+    direct = controls(source["sets"], symmetric=version == 868)
     result = {}
     for path in paths:
         proof = b.fresh.read(path)
         name = proof["model"]
-        assert name not in result and proof["run"] == 868 and proof["inputs"] == signed.digest(source)
+        assert name not in result and proof["run"] == version and proof["inputs"] == signed.digest(source)
         assert len(proof["trainingLoss"]) == 64 and np.isfinite(proof["trainingLoss"]).all()
         assert np.asarray(proof["matrix"]).shape == (8, 8) and np.isfinite(proof["matrix"]).all()
         p = {k: np.asarray(v) for k, v in proof["predictions"].items()}
@@ -87,6 +93,18 @@ def report(paths, source, all_rows, s, key):
             part = proof | {"predictions": {k: v[sl] for k, v in p.items()}}
             trial = {"models": {name: part}, "direct": {k: v[sl] for k, v in direct.items()}}
             item = score.model_score(trial, name, y[i].reshape(4, 32, 8), novel[i])
+            if version == 877:
+                paired = (p["base"][sl] - y[i]) ** 2 - (p["anchored"][sl] - y[i]) ** 2
+                blocks = paired.reshape(4, 4, -1).mean(-1)
+                item["blocks"] = blocks.tolist()
+                item["bounds"] = signed.pair.audit.bootstrap(blocks)
+                item["pass"] = (
+                    min(item["gain"][k] for k in ("base", "linear", "bilinear", "removed")) >= 0.001
+                    and item["bounds"][0] > 0
+                    and item["novelVsBase"] >= 0
+                    and item["ordinary"]
+                    and max(item["maxDiff"].values()) <= 1e-6
+                )
             del item["readSeconds"], item["peakBytes"]
             panels[tag] = item
         result[name] = {
@@ -98,11 +116,10 @@ def report(paths, source, all_rows, s, key):
         }
     assert tuple(sorted(result)) == score.trial.MODELS
     return {
-        "run": 868,
+        "run": version,
         "inputDigest": signed.digest(source),
         "newTargets": 0,
         "heldTargets": 2048,
-        "invariantInputs": digests,
         "models": result,
         "pass": all(p["pass"] for r in result.values() for p in r["panels"].values()),
     }

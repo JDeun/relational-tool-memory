@@ -1,4 +1,4 @@
-"""R868. Expose only confirmed posterior marginals and contrasts to the learned write."""
+"""R868/877. Compare a symmetric posterior or a pair of time-ordered states."""
 
 import argparse
 import json
@@ -41,9 +41,13 @@ def run(args):
         bridge.projection[:, 16:32].copy_(write.projection.reshape(bridge.projection[:, 16:32]))
     public = json.loads(args.public.read_bytes())["public"]
     batch = runtime.batch([cross.tool_prompt(0)] * BATCH)
-    m, d = train.tensors(encode(data[:4]), runtime.device)
+    version = getattr(args, "trial", 868)
+    assert version in (868, 877)
+    assert source.get("trial", 868) == version
+    active = encode(data) if version == 868 else data
+    m, d = train.tensors(active[:4], runtime.device)
     y = train.labels(data[:4], runtime.device)
-    held, change = train.tensors(encode(data[4:]), runtime.device)
+    held, change = train.tensors(active[4:], runtime.device)
     history, _ = train.tensors(data[4:], runtime.device)
     zero = torch.zeros(8, 8, device=runtime.device)
 
@@ -101,7 +105,7 @@ def run(args):
         ordinary = cross.ordinary_metrics(runtime, zip(before, after, strict=True))
     assert all(not p.requires_grad and p.grad is None for model in (runtime.model, bridge) for p in model.parameters())
     proof = {
-        "run": 868,
+        "run": version,
         "model": args.model,
         "inputs": write.projection.digest(source),
         "ordinary": ordinary,
@@ -121,6 +125,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--trial", type=int, choices=(868, 877), default=868)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--model", choices=("olmo-1b", "qwen-2b"), required=True)
     for k in ("checkpoint", "bridge", "report", "public", "data", "output"):
