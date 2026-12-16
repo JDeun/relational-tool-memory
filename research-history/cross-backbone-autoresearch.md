@@ -31,9 +31,33 @@ R671의 첫 Qwen 2B에서는 보류 영역의 예측 확률이 10개 값에 집�
 
 Gemma E2B의 공통 객관식 점수가 낮게 나온 원인도 확인합니다. 각 공개 시험의 고정 순서 첫 16개에서 Gemma 토크나이저의 기본 특수 토큰 설정과 R671 설정을 비교합니다. 이 부가 진단은 도구 판독 학습과 R671의 고정 채점에는 관여하지 않습니다.
 
+### R672 결과
+
+| 백본 | 합성 보류 MAE 변화 | 서명 도구 보류 Brier 변화 | 도구 효용 기준 |
+| --- | ---: | ---: | --- |
+| Qwen3.5-2B-Base | 0.19497 → 0.02693 | 0.21649 → 0.15442 | 통과 |
+| Gemma 4 E2B | 0.26215 → 0.15965 | 0.25044 → 0.19264 | 미달 |
+
+Qwen 2B의 Brier 개선에 대한 쌍체 95% 구간은 구조 직접 계산 대비 [0.01153, 0.02039], 경험 빈도 대비 [0.00217, 0.00716]이었습니다. 미학습 구조에서도 각각 0.01018과 0.01029 개선됐습니다. 같은 관계 분포를 정확히 합산한 방식의 Brier 0.15242가 Qwen 2B 판독보다 0.00200 더 낮았습니다. 두 후보 모두 합성 보정 개선 하한 0.05를 넘었고 일반 질의의 전체 로짓을 보존했습니다. 이번 Qwen 2B 통과는 기존에 봉인한 도구 결과의 재생 평가에 해당합니다. [채점 결과](../research/results/rtm-autoresearch-671-cross-backbone.json) · [보류 요청별 예측](../research/results/rtm-autoresearch-671-cross-backbone-replays.json.gz)
+
 ## R673 백본 토크나이저 기본값으로 전체 문항 재채점
 
 R672의 Gemma 진단에서는 같은 96문항에 토크나이저 기본값을 쓰자 26개에서 57개 정답으로 늘었습니다. 여섯 백본에서 공개 문항 612개 전체의 토큰을 다시 대조합니다. 후보 답변 위치를 보존하는 기본 시작 토큰이 추가되는 백본은 전 문항의 점수와 로짓을 다시 계산합니다. 변경이 없는 백본은 두 설정의 토큰이 완전히 같음을 확인하고 R671 결과를 사용합니다. 새 일반 점수도 어댑터 도구 질의 전후로 비교합니다. R671과 R672의 도구 판독 학습과 도구 예측 점수는 그대로 보고합니다.
+
+### R673 결과
+
+Gemma E2B와 E4B의 기본 토크나이저는 612문항 모두에 시작 토큰 ID 2를 추가했습니다. 전체 재채점에서도 도구 예측 64건을 사이에 넣기 전과 후의 일반 질의 로짓이 일치했습니다. 세 Qwen과 OLMo의 문항 토큰은 R671 설정과 백본의 기본 설정에서 동일했습니다. 공개 표본의 최종 정답 수는 다음과 같습니다.
+
+| 백본 | ARC /128 | MMLU /228 | Belebele /256 |
+| --- | ---: | ---: | ---: |
+| Qwen3.5-0.8B-Base | 85 | 112 | 149 |
+| Qwen3.5-2B-Base | 105 | 153 | 187 |
+| Qwen3.5-4B-Base | 116 | 185 | 206 |
+| Gemma 4 E2B | 76 | 126 | 148 |
+| Gemma 4 E4B | 103 | 164 | 182 |
+| OLMo 2 1B | 41 | 82 | 83 |
+
+두 Gemma의 언어별 점수와 시작 토큰 대조는 원본 보고서에 기록했습니다. Gemma E2B의 공개 일반 점수에는 R672 어댑터의 보존 검사 결과를 사용했습니다. E4B에는 R671 어댑터를 사용했습니다. [최종 언어별 점수와 토큰 대조](../research/results/rtm-autoresearch-673-native-tokenizer-qa.json)
 
 ## 재현
 
@@ -55,4 +79,11 @@ python research/evaluations/rtm_cross_backbone_evaluation.py \
   --fixtures /tmp/rtm-r671-fixtures.json --audit /tmp/rtm-gemma-e2b.json
 ```
 
-두 번째 명령에 `--precise-tool-head`를 추가하면 R672를 실행합니다. R671과 R672에서 일반 질의와 도구 질의는 같은 베이스 체크포인트를 사용합니다. 실험 어댑터는 기존 배포용 가중치와 별도입니다.
+두 번째 명령에 `--precise-tool-head`를 추가하면 R672를 실행합니다. R671과 R672에서 일반 질의와 도구 질의는 같은 베이스 체크포인트를 사용합니다. 실험 어댑터는 기존 배포용 가중치와 별도입니다. 해당 어댑터와 평가 기록으로 다음과 같이 기본 토크나이저를 확인합니다.
+
+```sh
+python research/evaluations/rtm_cross_backbone_native_qa.py \
+  --checkpoint "$CHECKPOINT" --release "$(git rev-parse HEAD)" \
+  --fixtures /tmp/rtm-r671-fixtures.json --bridge /tmp/rtm-gemma-e2b.safetensors \
+  --report /tmp/rtm-gemma-e2b.json
+```
