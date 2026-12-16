@@ -115,3 +115,13 @@ class ResponseValue(unittest.TestCase):
         self.assertEqual(hold.suspended(7, history)["conflict"], (6,))
         self.assertEqual(hold.suspended(9, history)["all"], (6, 8))
         self.assertFalse(hold.suspended(13, history)["all"])
+
+    def test_second_contradiction_releases_before_read(self):
+        import rtm_cause_release as release
+
+        step = np.array([1, 4, 5, 7, 9, 11, 14, 17])
+        conflict = np.array([False, True, False, True, True, False, False, False])
+        fixed, early = release.decisions(step, conflict)
+        np.testing.assert_array_equal(fixed.nonzero()[0], [5, 6, 7, 8])
+        np.testing.assert_array_equal(early.nonzero()[0], [5, 6])
+        self.assertFalse(release.decisions(step, np.zeros_like(conflict)).any())
