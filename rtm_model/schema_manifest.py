@@ -159,7 +159,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4, axis_memory_w
                                          "decimal_measurements", "presence_paths", "optional_integer_paths", "text_length_paths",
                                          "relation_projection", "hypothesis_prior", "joint_hypothesis_readout", "adaptive_joint_probes",
                                          "require_complete_joint_grid", "three_role_joint_readout", "discover_request_condition",
-                                         "prioritize_condition_contrasts",
+                                         "prioritize_condition_contrasts", "compound_request_conditions",
                                          "bind_policy_version",
                                          "require_versioned_measurements", "require_execution_receipts", "require_correction_receipts", "failure_codes",
                                          "track_failure_transitions", "learned_memory_comparison", "learned_axis_memory_sha256")
@@ -247,6 +247,7 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4, axis_memory_w
             "three_role_joint_readout": entry.get("three_role_joint_readout", False),
             "discover_request_condition": entry.get("discover_request_condition", False),
             "prioritize_condition_contrasts": entry.get("prioritize_condition_contrasts", False),
+            "compound_request_conditions": entry.get("compound_request_conditions", False),
             "condition_requests": entry["points"] if entry.get("discover_request_condition") is True else None,
             "learned_memory_comparison": entry.get("learned_memory_comparison", False),
             "axis_memory": axis_memory if use_axis_memory else None}

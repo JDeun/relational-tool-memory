@@ -21,7 +21,7 @@ from .discovery import Discovery, Evidence
 from .hypothesis_slots import HypothesisSlots, ThreeRoleBelief
 from .joint_probes import adaptive_check, complete_grid_check, joint_evidence
 from .memory import CAPABILITIES, MAX_OBSERVATIONS, Observation
-from .request_condition import RequestConditionGrid
+from .request_condition import RequestConditionGrid, condition_candidates
 from .schema_relation import (
     confirmation_candidates,
     select_relation_instruments,
@@ -37,7 +37,8 @@ class SchemaRTM(nn.Module):
                  require_execution_receipts=False, require_correction_receipts=False, failure_codes=None, track_failure_transitions=False,
                  learned_memory_comparison=False, axis_memory=None, joint_hypothesis_readout=False, adaptive_joint_probes=False,
                  require_complete_joint_grid=False, three_role_joint_readout=False, discover_request_condition=False,
-                 condition_requests=None, prioritize_condition_contrasts=False, _discovery_geometry=None):
+                 condition_requests=None, prioritize_condition_contrasts=False, compound_request_conditions=False,
+                 _discovery_geometry=None, _condition_candidates=None):
         super().__init__()
         self.reader = reader
         self.scope = reader.scope if scope is None else scope
@@ -135,6 +136,9 @@ class SchemaRTM(nn.Module):
         if type(prioritize_condition_contrasts) is not bool or (prioritize_condition_contrasts and not discover_request_condition):
             raise ValueError("Prioritizing condition contrasts requires request condition discovery.")
         self.prioritize_condition_contrasts = prioritize_condition_contrasts
+        if type(compound_request_conditions) is not bool or (compound_request_conditions and not discover_request_condition):
+            raise ValueError("Compound request conditions require request condition discovery.")
+        self.compound_request_conditions = compound_request_conditions
         if failure_codes is not None and (not require_execution_receipts or not isinstance(failure_codes, (list, tuple))
                 or not 1 <= len(failure_codes) <= 32 or not all(map(valid_failure_code, failure_codes))
                 or len(set(failure_codes)) != len(failure_codes)):
@@ -152,6 +156,10 @@ class SchemaRTM(nn.Module):
             self._hypothesis_binding = sha256(json.dumps(binding, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         if relation_projection is not None:
             relation_projection.validate(self._points, self._instrument_fields.values())
+        self._condition_candidates = _condition_candidates
+        if compound_request_conditions and self._condition_candidates is None:
+            active = [index for index, point in enumerate(self._points) if point[relation_projection.input_state] == 1]
+            self._condition_candidates = condition_candidates(self._points, active, compound=True)
         if type(learned_memory_comparison) is not bool or (learned_memory_comparison and (
                 self.hypothesis_slots is None or not require_execution_receipts)):
             raise ValueError("Learned memory comparison requires receipt-bound evidence and an approved relation prior.")
@@ -447,6 +455,8 @@ class SchemaRTM(nn.Module):
                 state["discover_request_condition"] = True
             if self.prioritize_condition_contrasts:
                 state["prioritize_condition_contrasts"] = True
+            if self.compound_request_conditions:
+                state["compound_request_conditions"] = True
             if self.learned_memory_comparison:
                 state["learned_memory_comparison"] = True
             if self._axis_memory is not None:
@@ -475,6 +485,7 @@ class SchemaRTM(nn.Module):
                 or snapshot.get("three_role_joint_readout", False) is not self.three_role_joint_readout
                 or snapshot.get("discover_request_condition", False) is not self.discover_request_condition
                 or snapshot.get("prioritize_condition_contrasts", False) is not self.prioritize_condition_contrasts
+                or snapshot.get("compound_request_conditions", False) is not self.compound_request_conditions
                 or snapshot.get("learned_memory_comparison", False) is not self.learned_memory_comparison
                 or snapshot.get("learned_axis_memory_sha256") != binding.get("learned_axis_memory_sha256")
                 or snapshot.get("instrument_catalog_sha256") != self._catalog_digest):
@@ -512,7 +523,8 @@ class SchemaRTM(nn.Module):
                            discover_request_condition=self.discover_request_condition,
                            condition_requests=self._condition_requests,
                            prioritize_condition_contrasts=self.prioritize_condition_contrasts,
-                           _discovery_geometry=self._discovery_geometry)
+                           compound_request_conditions=self.compound_request_conditions,
+                           _discovery_geometry=self._discovery_geometry, _condition_candidates=self._condition_candidates)
         memory.restore(snapshot)
         memory._decode_hypothesis = self._decode_hypothesis
         return memory
@@ -646,7 +658,8 @@ class SchemaRTM(nn.Module):
     def _condition_grid(self):
         if self._request_grid is None and self._measurements.keys() == self._instrument_fields.keys():
             self._request_grid = RequestConditionGrid(self._points, self.relation_projection.input_state,
-                                                      self._measurements, self._discovery.evidence, self._condition_requests)
+                                                      self._measurements, self._discovery.evidence, self._condition_requests,
+                                                      candidates=self._condition_candidates)
         return self._request_grid
 
     def _joint_table_forecast(self, index, measured, selected, belief, roles):
@@ -677,9 +690,7 @@ class SchemaRTM(nn.Module):
         belief = ThreeRoleBelief(masks[side], frozenset({measured[self.relation_projection.capability]}))
         result = self._joint_table_forecast(index, measured, instruments, belief, roles[side])
         if result is not None and condition.field is not None:
-            result["request_condition"] = {"path": list(condition.field[2:]), "operator": "<", "threshold": condition.threshold}
-            if condition.field[1] == "context":
-                result["request_condition"]["location"] = "context"
+            result["request_condition"] = condition.expression()
         return result
 
     def hypothesis_forecast(self, point, instruments, identity, read_sources):

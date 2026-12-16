@@ -451,7 +451,13 @@ class ConditionEvidence(unittest.TestCase):
                    "request_identities": [f"{point:064x}" for point in range(len(points))]}
         original = SchemaRTM(ConditionalReader(), "conditional", points, **options)
         preferred = SchemaRTM(ConditionalReader(), "conditional", points, prioritize_condition_contrasts=True, **options)
+        compound = SchemaRTM(ConditionalReader(), "conditional", points, compound_request_conditions=True, **options)
         self.assertTrue(preferred.replay(preferred.snapshot()).prioritize_condition_contrasts)
         self.assertFalse(original.replay(original.snapshot()).prioritize_condition_contrasts)
+        self.assertTrue(compound.replay(compound.snapshot()).compound_request_conditions)
         with self.assertRaisesRegex(ValueError, "Snapshot schema"):
             preferred.restore(original.snapshot())
+        with self.assertRaisesRegex(ValueError, "Snapshot schema"):
+            compound.restore(original.snapshot())
+        with self.assertRaisesRegex(ValueError, "Snapshot schema"):
+            original.restore(compound.snapshot())

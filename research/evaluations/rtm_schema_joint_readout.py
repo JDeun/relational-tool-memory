@@ -86,7 +86,7 @@ def signed_receipt(role, receipt):
 
 
 def provider(database, role, *, operation, payload, context=None, version=VERSION, attempt="", cube=False,
-             request_condition=None, request_conditions=None, context_condition=False):
+             request_condition=None, request_conditions=None, context_condition=False, compound_condition=None):
     assert Draft202012Validator(SCHEMAS[role]).is_valid(payload)
     label, bad = ((payload["shipment"]["zone"], payload["tests"]["extra"]) if role == "http" else
                   (payload["envelope"]["queue"], payload["envelope"]["stress"]))
@@ -113,7 +113,14 @@ def provider(database, role, *, operation, payload, context=None, version=VERSIO
             return signed_receipt(role, {"status": "policy_changed", "attempt": attempt, "policy_version": active})
         if request_conditions is not None:
             request_condition = request_conditions[active]
-        if request_condition is not None:
+        if compound_condition is not None:
+            rule, payload_cut, context_cut, profile = compound_condition
+            group, field = CONTEXT_PATHS[role]
+            sequence = payload["tests"]["serial"] if role == "http" else payload["batch"]["sequence"]
+            low_payload, low_context = sequence < payload_cut, context[group][field] < context_cut
+            matches = not low_payload and low_context if rule == "and" else low_payload ^ low_context
+            mask ^= int(matches) << profile
+        elif request_condition is not None:
             boundary, profile = request_condition
             if context_condition:
                 group, field = CONTEXT_PATHS[role]
@@ -310,9 +317,16 @@ if __name__ == "__main__":
         flags.add_argument("--cube", action="store_true")
         flags.add_argument("--request-condition", type=int, nargs=2)
         flags.add_argument("--context-condition", action="store_true")
+        flags.add_argument("--compound-condition", nargs=4)
         options = flags.parse_args(sys.argv[3:])
+        compound_condition = None
+        if options.compound_condition:
+            operator, *values = options.compound_condition
+            assert operator in ("and", "xor")
+            compound_condition = (operator, *map(int, values))
         grouped.stdio(partial(provider, Path(sys.argv[2]), "mcp", cube=options.cube,
-                              request_condition=options.request_condition, context_condition=options.context_condition),
+                              request_condition=options.request_condition, context_condition=options.context_condition,
+                              compound_condition=compound_condition),
                       name="Supplier queue validation", structured=True, payload_model=Protocol)
     else:
         parser = argparse.ArgumentParser()
