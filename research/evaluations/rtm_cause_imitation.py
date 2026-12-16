@@ -48,14 +48,21 @@ def fit(x, s):
     return np.stack(fitted), stats
 
 
-def build():
+def unit(x):
+    return x / x.sum((-1, -2), keepdims=True)
+
+
+def build(*, normalize=False):
     data = b.fresh.read(ROOT / "rtm-autoresearch-911-inputs.json.gz")
     assert trial.digest(data) == direct.DIGEST and all(
         set(r) == {"version", "x"} for r in data["sets"][4:]
     )
     joint = np.array([r["x"] for r in data["sets"][4:]]).reshape(3, 128, 64, 3, 2)
     prev, c = direct.fit.inputs(data["sets"][4:], "cpu")
-    x = features(prev.double().numpy(), c.double().numpy()).reshape(3, 128, 64, 3, 36)
+    a, z = prev.double().numpy(), c.double().numpy()
+    if normalize:
+        a, z = unit(a), unit(z)
+    x = features(a, z).reshape(3, 128, 64, 3, 36)
     assert not x[:, :, 0].any()
     models = {}
     hashes = json.loads((ROOT / "rtm-autoresearch-912-internal.json").read_bytes())[
@@ -89,7 +96,7 @@ def build():
             "proof": hashes[model]["sha256"],
             "predictions": {k: v.tolist() for k, v in p.items()},
         }
-    return {"run": 994, "inputs": direct.DIGEST, "models": models}
+    return {"run": 995 if normalize else 994, "inputs": direct.DIGEST, "models": models}
 
 
 if __name__ == "__main__":

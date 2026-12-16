@@ -13,7 +13,10 @@ direct = task.direct
 def report():
     doc = task.b.fresh.read(task.PATH)
     assert task.trial.digest(doc) == DIGEST
-    check = task.build()
+    return evaluate(doc, task.build())
+
+
+def evaluate(doc, check):
     data, x, t, y, phase, novel = direct.load()
     controls, history = direct.controls(data, x)
     assert (
@@ -59,10 +62,10 @@ def report():
             "imitationGain": (a - c).mean((1, 2)).tolist(),
         }
     return {
-        "run": 994,
+        "run": doc["run"],
         "heldTargets": y.size,
         "newTargets": 0,
-        "predictions": DIGEST,
+        "predictions": task.trial.digest(doc),
         "models": models,
         "pass": all(r["pass"] for r in models.values()),
     }
