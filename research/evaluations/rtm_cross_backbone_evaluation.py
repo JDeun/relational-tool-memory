@@ -39,9 +39,13 @@ MODEL_REVISION = {
     "qwen-4b": ("Qwen/Qwen3.5-4B-Base", "1001bb4d826a52d1f399e183466143f4da7b741b"),
     "gemma-e2b": ("google/gemma-4-E2B", "433813a669639fd7eaa83155828e9000ed357d53"),
     "gemma-e4b": ("google/gemma-4-E4B", "11b8250ef59eb3ebc5dae7b21144d7b84f2c06dd"),
+    "gemma-12b": ("google/gemma-4-12B", "1a2c7729392586f5ecddae8807ee2ef741eabb9a"),
     "olmo-1b": ("allenai/OLMo-2-0425-1B", "a1847dff35000b4271fa70afc5db10fd29fedbdf"),
+    "olmo3-7b": ("allenai/Olmo-3-1025-7B", "a81bae42db3975be1671e27b9c9a56da1a9f980f"),
 }
-LAYER_PATH = {"qwen3_5": "model.language_model.layers", "gemma4": "model.language_model.layers", "olmo2": "model.layers"}
+TEXT_ONLY = {"olmo2", "olmo3"}
+LAYER_PATH = {"qwen3_5": "model.language_model.layers", "gemma4": "model.language_model.layers",
+              "gemma4_unified": "model.language_model.layers", "olmo2": "model.layers", "olmo3": "model.layers"}
 
 
 def tool_prompt(context, evidence=None):
@@ -60,7 +64,7 @@ class Runtime:
         dtype = torch.bfloat16 if self.device.type == "cuda" else torch.float32
         config = AutoConfig.from_pretrained(checkpoint, local_files_only=True, trust_remote_code=False)
         self.family = config.model_type
-        loader = AutoModelForCausalLM if self.family == "olmo2" else AutoModelForImageTextToText
+        loader = AutoModelForCausalLM if self.family in TEXT_ONLY else AutoModelForImageTextToText
         self.model = loader.from_pretrained(checkpoint, local_files_only=True, trust_remote_code=False,
                                             use_safetensors=True, dtype=dtype, attn_implementation="eager")
         self.model = self.model.to(self.device).eval().requires_grad_(False)
@@ -281,6 +285,15 @@ def ordinary_metrics(runtime, ordinary):
     return suites
 
 
+def verify_checkpoint(model, checkpoint):
+    repo, revision = MODEL_REVISION[model]
+    if model != "qwen-08b":
+        source = json.loads((checkpoint / "rtm-source.json").read_text())
+        assert (source["repo"], source["revision"]) == (repo, revision)
+        assert all((checkpoint / name).is_file() for name in source["files"])
+    return repo, revision
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", choices=MODEL_REVISION)
@@ -290,13 +303,14 @@ def main():
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--precise-tool-head", action="store_true")
+    parser.add_argument("--extended", action="store_true", help="R675 with native-tokenizer public evaluation.")
     parser.add_argument("--bridge-output", type=Path)
     parser.add_argument("--audit", type=Path)
     args = parser.parse_args()
     if args.audit is not None:
         stored = json.loads(args.audit.read_bytes())
         inputs = json.loads(args.fixtures.read_bytes())
-        assert stored["run"] in (RUN, RUN + 1) and stored["signedSeal"] == inputs["signedSeal"]
+        assert stored["run"] in (RUN, RUN + 1, 675) and stored["signedSeal"] == inputs["signedSeal"]
         assert stored["publicInputs"] == inputs["publicInputs"]
         assert all(len(p) == len(inputs["signed"]) for p in stored["predictions"].values())
         stored["tool"]["trials"] = tool_metrics(inputs["signed"], stored["predictions"])
@@ -306,12 +320,10 @@ def main():
         parser.error("Training requires a model, checkpoint, release, and bridge output path.")
     if args.batch_size < 1:
         parser.error("Batch size must be positive.")
-    repo, revision = MODEL_REVISION[args.model]
-    if args.model != "qwen-08b":
-        source = json.loads((args.checkpoint / "rtm-source.json").read_text())
-        assert (source["repo"], source["revision"]) == (repo, revision)
-        assert all((args.checkpoint / name).is_file() for name in source["files"])
-    run = RUN + args.precise_tool_head
+    if args.extended and not args.precise_tool_head:
+        parser.error("R675 uses the fixed higher-precision tool readout.")
+    repo, revision = verify_checkpoint(args.model, args.checkpoint)
+    run = 675 if args.extended else RUN + args.precise_tool_head
     seed = SEED if run == RUN else 67201
     torch.manual_seed(seed)
     torch.set_num_threads(4)
@@ -321,14 +333,15 @@ def main():
     bridge, losses = fit(runtime, args.batch_size, seed)
     print(f"{args.model}: trained {len(losses)} bridge updates", file=sys.stderr, flush=True)
     fixtures = json.loads(args.fixtures.read_bytes())
-    baseline = list(ordinary_logits(runtime, fixtures["public"], args.batch_size))
+    baseline = list(ordinary_logits(runtime, fixtures["public"], args.batch_size, add_special_tokens=args.extended))
     native_cases = {}
-    if args.precise_tool_head and runtime.family == "gemma4":
+    if run == 672 and runtime.family == "gemma4":
         native_cases = {suite: rows[:16] for suite, rows in fixtures["public"].items()}
     native_before = list(ordinary_logits(runtime, native_cases, args.batch_size, add_special_tokens=True))
     predictions, diagnostics = tool_evaluation(runtime, bridge, fixtures["signed"], args.batch_size, seed)
     print(f"{args.model}: completed tool estimates", file=sys.stderr, flush=True)
-    ordinary = ordinary_metrics(runtime, zip(baseline, ordinary_logits(runtime, fixtures["public"], args.batch_size), strict=True))
+    public_after = ordinary_logits(runtime, fixtures["public"], args.batch_size, add_special_tokens=args.extended)
+    ordinary = ordinary_metrics(runtime, zip(baseline, public_after, strict=True))
     diagnostics.update(trials=tool_metrics(fixtures["signed"], predictions))
     save_file({key: tensor.cpu() for key, tensor in bridge.state_dict().items()}, args.bridge_output)
     with args.bridge_output.open("rb") as stream:
@@ -343,6 +356,7 @@ def main():
                              "sha256": bridge_hash, "batchSize": args.batch_size, "preciseToolHead": args.precise_tool_head,
                              "seed": seed},
               "ordinary": ordinary, "ordinaryLogitsEqual": all(v["maxLogitDelta"] == 0 for v in ordinary.values()),
+              "ordinaryTokenizerDefault": args.extended,
               "tool": diagnostics, "predictions": predictions, "signedSeal": fixtures["signedSeal"],
               "mmluRevision": fixtures["mmluRevision"], "weightsSha256": fixtures["weightsSha256"],
               "publicInputs": fixtures["publicInputs"], "seconds": perf_counter() - start}
