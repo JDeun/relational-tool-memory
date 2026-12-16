@@ -212,11 +212,33 @@ def audit_trial(tape, offered, prior, bindings):
     return truth, replay
 
 
+def compare_devices(tapes, *, seal, inspect_tape):
+    by_device = {device: {tape["split"]: tape for tape in tapes if tape["device"] == device}
+                 for device in ("cpu", "cuda")}
+    assert len(tapes) == 4 and all(set(splits) == set(retest.SPLITS) for splits in by_device.values())
+    scores = {device: retest.score_splits(list(splits.values()), CANDIDATE, seal, run=RUN, tool_names=TOOLS,
+                                          inspect_tape=inspect_tape) for device, splits in by_device.items()}
+    cross_device = {}
+    for split in retest.SPLITS:
+        cpu, cuda = (by_device[device][split] for device in ("cpu", "cuda"))
+        bound_fields = ("release", "selected", "weightsSha256", "selectionSha256", "pairedEvidenceSeal", "pairedEvidence", "rows")
+        delta = max(abs(first["qwenJoint"] - second["qwenJoint"])
+                    for first, second in zip(cpu["forecasts"], cuda["forecasts"], strict=True))
+        cross_device[split] = {"sameSignedEvidenceAndRelease": all(cpu[field] == cuda[field] for field in bound_fields),
+                               "maximumQwenProbabilityDifference": delta}
+    replicated = (scores["cpu"]["gates"] == scores["cuda"]["gates"]
+                  and all(data["sameSignedEvidenceAndRelease"] and data["maximumQwenProbabilityDifference"] <= .002
+                          for data in cross_device.values()))
+    return {"run": RUN, "candidate": CANDIDATE, "selectionSha256": seal, "byDevice": scores, "crossDevice": cross_device,
+            "replicated": replicated, "accepted": replicated and all(score["accepted"] for score in scores.values())}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--stdio", action="store_true")
     parser.add_argument("--split", choices=retest.SPLITS)
     parser.add_argument("--audit", type=Path, action="append")
+    parser.add_argument("--compare-devices", action="store_true")
     parser.add_argument("--selection", type=Path)
     parser.add_argument("--history", type=Path)
     parser.add_argument("--source", type=Path)
@@ -240,9 +262,13 @@ if __name__ == "__main__":
         source = experiment.calibration_source(args.source)
         offered, prior, _, _ = transfer.models(stage.load_archive(args.history), stage.load_archive(args.expanded), source)
         if args.audit:
-            result = retest.score_splits([stage.load_archive(path) for path in args.audit], CANDIDATE, grouped.seal(bindings),
-                                         run=RUN, tool_names=TOOLS, inspect_tape=partial(audit_trial, offered=offered,
-                                                                                       prior=prior, bindings=bindings))
+            tapes = [stage.load_archive(path) for path in args.audit]
+            seal = grouped.seal(bindings)
+            inspect_tape = partial(audit_trial, offered=offered, prior=prior, bindings=bindings)
+            if args.compare_devices:
+                result = compare_devices(tapes, seal=seal, inspect_tape=inspect_tape)
+            else:
+                result = retest.score_splits(tapes, CANDIDATE, seal, run=RUN, tool_names=TOOLS, inspect_tape=inspect_tape)
             print(json.dumps(result, sort_keys=True, indent=2))
         else:
             if not all((args.split, args.checkpoint, args.weights, args.release)):
