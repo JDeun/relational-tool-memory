@@ -4700,3 +4700,9 @@ R1007의 세 백본이 각각 정한 약화율에 R1014의 고정된 (1−복귀
 R1010의 네 상태를 입력으로 두고 R1006의 학습 순서와 64개 계수, 학습률과 512회 갱신을 유지한다. 주 후보는 직접 이차이며 예측한 약화량은 q + 2s다. 학습 때 이 값과 교사 신호의 제곱 오차를 최소화한다. 추론 때만 [0,1]로 제한한다. 원래 관측만 있을 때 무보정은 q와 같다. 대조는 짝의 평균을 쓰지 않은 개인별 교사, 교사 오차에 적용·제외 예측 차이 제곱을 곱한 경우, 실제 변경 여부만 지도한 경우, 같은 교사의 직접 선형이다. 대조마다 같은 입력을 사용한다. 두 환경의 목표 평균을 먼저 투영하면 개별 투영의 평균과 다른 훈련 시점이 있는지 검산한다.
 
 R1015 모든 대조와 새 대조 전체에 R1006과 같은 기준을 적용한다. 원인 표적과 예측 표적을 구별하고 권고량이 잘리는 빈도, 변경·검사 오류·복귀별 손실을 공개한다. 짝 평균이 단독 교사보다 구별 전 오차를 줄이더라도 예측 차이가 작은 시점이 많아 전체 채택에는 미달할 것으로 예상한다. 기존 개발 평가 8,192개 시점의 반복이다. R932–935 자료는 사용하지 않는다.
+
+### R932–935 서명 결과 집행 완료
+
+[예측과 선택을 게시한 커밋](https://github.com/JDeun/relational-tool-memory/commit/91cc32f899dcddeaad498a42687235a39fd68598)은 [R932](../research/results/rtm-autoresearch-932-commitment.json), [R999](../research/results/rtm-autoresearch-999-commitment.json), [R1003](../research/results/rtm-autoresearch-1003-commitment.json) 결정과 [R991](../research/results/rtm-autoresearch-991-forecasts.json.gz), [R1016](../research/results/rtm-autoresearch-1016-forecasts.json.gz) 예측을 모두 포함한다. [OLMo](../research/results/rtm-autoresearch-932-olmo-1b.json.gz), [Qwen](../research/results/rtm-autoresearch-932-qwen-2b.json.gz), [Gemma](../research/results/rtm-autoresearch-932-gemma-e2b.json.gz)는 R922 최종 가중치로 각각 751, 795, 820개 판단을 순서대로 읽었다.
+
+동일 게시 커밋을 확인한 뒤 [932](../research/results/rtm-autoresearch-932-recheck-outcomes.json.gz)·[933](../research/results/rtm-autoresearch-933-recheck-outcomes.json.gz)·[934](../research/results/rtm-autoresearch-934-recheck-outcomes.json.gz)·[935](../research/results/rtm-autoresearch-935-recheck-outcomes.json.gz)의 각 2,048건을 한 번씩 집행해 서명을 확인했다. 총 8,192개의 실행 결과를 여러 채점에서 공유한다. 원래 8회의 재확인 결과를 모두 수집했으므로 두 번 선택한 방식에서 실제 비용 절감이 입증된 것은 아니다.
