@@ -1,0 +1,71 @@
+{
+  "archive": "a06bbe28e48b7118a174e075a3ead1aad8790ffc5082be70368a7c805d6eb502",
+  "attempts": "d5d02996dd90c7e8d11162f29b6ee06dcb490f122ef08844ed15a781c1358ac4",
+  "commitment": "1e10c531c8a5a63108e6185f6f1a8ab5d6505dfb685203983716c1d3a1803f1b",
+  "predictions": {
+    "drop": {
+      "both": "0a535b8b2af577ba73537e7479344845c6035fd9ef8636d101b21265e64695ed",
+      "full": "089202b16f0a5d057ba918d2993c0ab30de659e3ac5bfe2068aa9e8366f1c907",
+      "half": "ae35519595c8d743068e30c3da2ab0b3de91219e6370d30774b0983fd456b497",
+      "history": "068f6e8ef7a6b7135b06e0879f98321553faa426fc783c7da547efbd10df00f5",
+      "ignore": "5ba8b49194b9bc5afe64d91dd9753abeea83cfa3db25f826602ced4e5da6ebb1",
+      "known": "95e9cda5e6f52957a2899fda6c1617a6d71784971da51914e4f1a8dc9462be6b",
+      "peers": "463bf1268fbf82c5752047fafdf4dcf4164c4aeb33956b6bd12647d62aa91948",
+      "quarter": "c9c552de4bdf4a97ce50fcfe66dd97053cca5c46cdc61682a0600fe0a9724a12"
+    },
+    "high": {
+      "both": "352af3e7fafb82a17610c332889fdf6e2ee63b54e8ae0012aaf178712769c4ac",
+      "full": "a974d12e38432d43749c206721b9fa71dd65c772775b3bfbe1c9649ee627127c",
+      "half": "cc5f8c001eece8f4cd69fdf1b81a186a85ac8f2f8f8a033bf25b6a036bb11e0e",
+      "history": "19fdeb877ca845d24764835960fc12d35afbdab28acc2daf01818eaaff3ea184",
+      "ignore": "5ba8b49194b9bc5afe64d91dd9753abeea83cfa3db25f826602ced4e5da6ebb1",
+      "known": "201c336fd6fdbeea065d8763f89171aab82777aa8027482aa0ba615ca3c869a6",
+      "peers": "f74555adab732d10536e0931d7c5d626b917ae1148fb3910ec3f3339a6f1708d",
+      "quarter": "e3002cf627ec3584828e9373d64c8843d87da77e9a242fe22d6258b101d33478"
+    },
+    "low": {
+      "both": "498c7e1286bea672c1599f1fec2a70eba9fc21f6b3e07304161d06d3065be0e9",
+      "full": "09cea9bb3e4c8c014893836ac40176e77b5c5460404470fc2a427fbe2de64de3",
+      "half": "5a7af3256b5bd3fd229177a404d212bc11bcb7813563aef70a31107b4be32800",
+      "history": "04e52075dd81792346f9659afa5f99dfe8e8facbc88b9800ae8ba0bbeadd2c96",
+      "ignore": "5ba8b49194b9bc5afe64d91dd9753abeea83cfa3db25f826602ced4e5da6ebb1",
+      "known": "f5d22c589e8e8c34346a4d43b540abf95b777a9c4423ee3c4551551e84b9877a",
+      "peers": "55b87580af8848f7dc27f84f8106ecd537731a7eebbc59aaded320740eb5124b",
+      "quarter": "7ae4ed8bb8b8e042e0c4ece1f2ef3927e890653666193b06cd5389acfac70b89"
+    },
+    "mixed": {
+      "both": "f51e7f5b3ec87c4ff542aa9f440602d6d18f8eccf51983038e9732015fb99c49",
+      "full": "6a694761d303369ef8a80e8abf43fd99f3ac7e082ff6c3272370cdbde91d27fd",
+      "half": "472d8c99ea5919788464859f51f6978346dd44e47b39ec85afda9b185819721e",
+      "history": "9f7a24c9873979fd75b632a7c3141ad079781892fec4fe59f25d2b993da582bb",
+      "ignore": "5ba8b49194b9bc5afe64d91dd9753abeea83cfa3db25f826602ced4e5da6ebb1",
+      "known": "d5171239dfe6a19e9ba3979a5b0afe581463b489ab894773fb9ed55b2d516201",
+      "peers": "fc826b67e5beb6d7dc7c4c4fb97b78b46abf236f6b743c07d23060f056001bd9",
+      "quarter": "8db777a0f236ad3d0c466f27d731ed7f123e15db298a484c490e3cd1a74e153f"
+    },
+    "random": {
+      "both": "170ea175362b717b29d351d52d1590e3d0da9966782711a6400334e0ccc32f1b",
+      "full": "6d00d5a62f834b9569d48d996f1ea8ad0e45e47ed23b6c9fab24ac4703dba025",
+      "half": "1b3e6fa195e53f690a7ea76671ca49d3c5b792f8a0f39cb0f58780243b745e30",
+      "history": "d5b6d584cca3611d6b8d3a5abd06d1f1fa408c3390c0f5913412ee6c9a8a938c",
+      "ignore": "5ba8b49194b9bc5afe64d91dd9753abeea83cfa3db25f826602ced4e5da6ebb1",
+      "known": "5ba8b49194b9bc5afe64d91dd9753abeea83cfa3db25f826602ced4e5da6ebb1",
+      "peers": "e4b7f1b436949e164aa54c9307d0d61e2de9c6e1da398948ae83ef1181894b14",
+      "quarter": "01687a8e00fc04b96ccf0cf768593eacc88d010375de43b9e7ef9a6bcf4c9947"
+    },
+    "recovery": {
+      "both": "300fc9a137eadbbb6ddbb4267762bd2160aed7c4482dfaceaa16109d6650392e",
+      "full": "9a370c386390f7ff69178d37138b669b163b3c37a00b79ae99e9f2c7511622da",
+      "half": "d67b8bbcc1537a650a9d334bfc3571c6237dd95a8465c96475a997aeb7fb4946",
+      "history": "ad4faf1a40b51211c888866b092eea19baa708cf849f193291a60efbefeb5040",
+      "ignore": "5ba8b49194b9bc5afe64d91dd9753abeea83cfa3db25f826602ced4e5da6ebb1",
+      "known": "967bbb4bb05ba38422c7e40d18dbdfc28a745bf5cded81a4a90ed774765c861c",
+      "peers": "fc06c0c0e11ade08e09def23c56a2a86fcd0f651338715dcbc631a885728e450",
+      "quarter": "9b2c146f9fdc2fac5029f543eb903ac7e523413e7aa03643fad13e14faab8bc2"
+    }
+  },
+  "runs": [
+    803,
+    804
+  ]
+}
