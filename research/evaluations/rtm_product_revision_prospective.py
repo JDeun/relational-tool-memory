@@ -321,7 +321,7 @@ def verified_outcome(meta, row, packet, seal, split):
     return outcome
 
 
-def forecast_scopes(args, workspace, weights):
+def forecast_scopes(args, workspace, weights, *, startup_timeout):
     manifest = workspace / "scopes.json"
     domains = [(split, group) for split in SPLITS for group in range(len(experiment.PANELS))]
     scopes = [scope_manifest(split, group, weights.digest, reuse_prefix=args.reuse_prefix) for split, group in domains]
@@ -334,7 +334,7 @@ def forecast_scopes(args, workspace, weights):
     (workspace / "executor").write_text(executor)
     results = []
     with witnesses() as calls, serve(workspace, common, workspace / "evidence.sqlite", viewer, executor,
-                                    startup_timeout=120) as (_, _, execute):
+                                    startup_timeout=startup_timeout) as (_, _, execute):
         for (split, group), meta in zip(domains, scopes, strict=True):
             schema = ToolSchema(meta["schema"])
             call = calls[source_for(split, group)]
@@ -352,12 +352,12 @@ def forecast_scopes(args, workspace, weights):
     return results
 
 
-def prepare(args, weights, workspace):
+def prepare(args, weights, workspace, *, startup_timeout=120):
     for tool in range(3, 7):
         assert [fixture.parser(tool, strict, bad, 27) for strict in (False, True) for bad in (False, True)] == [0, 0, 0, 1]
     return {"run": fixture.run, "release": args.release, "bundleSha256": weights.digest,
             "adapterSha256": sha256(args.weights.read_bytes()).hexdigest(), "prefixReuse": args.reuse_prefix,
-            "scopes": forecast_scopes(args, workspace, weights)}
+            "scopes": forecast_scopes(args, workspace, weights, startup_timeout=startup_timeout)}
 
 
 def outcomes_for(scopes, seal):

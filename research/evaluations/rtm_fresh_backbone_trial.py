@@ -74,7 +74,7 @@ def signed_cases(prepared, weights):
 
 def prepare(args, weights):
     with TemporaryDirectory(prefix="rtm-fresh-tool-") as directory:
-        evidence = trial.prepare(args, weights, Path(directory))
+        evidence = trial.prepare(args, weights, Path(directory), startup_timeout=args.startup_timeout)
     cases = signed_cases(evidence, weights)
     write(args.output, {"evidence": evidence, "cases": cases, "seal": digest(evidence)})
     print(digest(evidence), len(cases), flush=True)
@@ -183,6 +183,7 @@ if __name__ == "__main__":
     first.add_argument("--weights", type=Path, required=True)
     first.add_argument("--release", required=True)
     first.add_argument("--output", type=Path, required=True)
+    first.add_argument("--startup-timeout", type=float, default=300)
     first.set_defaults(run=prepare, reuse_prefix=True)
     model = modes.add_parser("predict")
     for option in ("inputs", "checkpoint", "bridge", "report", "output"):
