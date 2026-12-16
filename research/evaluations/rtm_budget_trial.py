@@ -20,11 +20,16 @@ ARMS = ("gain", "uncertainty", "hash")
 
 
 DYNAMIC = (729, 730)
+CONFIRM = (736, 737)
 COSTS = Path("research/results/rtm-autoresearch-729-costs.json.gz")
 COST_HASH = "09afd9c21d29004a5f8f88c45050f97d21d96f0f954b34320b85443d6ef22797"
 
 
 def arms(runs):
+    if runs == CONFIRM:
+        import rtm_confirmation_trial as confirmation
+
+        return confirmation.ARMS
     return ("gain", "uncertainty", "pair", "all") if runs == DYNAMIC else ARMS
 
 
@@ -77,6 +82,10 @@ class Inspections:
 
 
 def derive(weights, scopes, calls=None):
+    if trial.fixture.run in CONFIRM:
+        import rtm_confirmation_trial as confirmation
+
+        return confirmation.derive(weights, scopes, calls)
     cases = []
     for (split, group), scope in zip(((s, g) for s in trial.SPLITS for g in range(8)), scopes, strict=True):
         meta = scope["meta"]
@@ -146,7 +155,11 @@ def prepare(weights, runs=RUNS):
 
 
 def verify(sealed, weights, runs=RUNS):
-    if runs == DYNAMIC:
+    if runs == CONFIRM:
+        import rtm_confirmation_trial as confirmation
+
+        assert sealed["confirmationCosts"] == confirmation.HASH
+    if runs in (DYNAMIC, CONFIRM):
         assert sealed["costs"] == COST_HASH
     data, proof = sealed["data"], sealed["proof"]
     assert sealed["thresholds"] == THRESHOLDS
@@ -158,6 +171,10 @@ def verify(sealed, weights, runs=RUNS):
     cases = data["cases"]
     assert len({row["attempt"] for row in cases}) == 2048
     for row, calculated in zip(cases, expected, strict=True):
+        if runs == CONFIRM:
+            for name in ("channelProbability", "changeProbability"):
+                assert abs(row[name] - calculated[name]) < 1e-12
+            row = row | {k: calculated[k] for k in ("channelProbability", "changeProbability")}
         np.testing.assert_allclose(row["memory"], calculated["memory"], rtol=0, atol=1e-12)
         assert set(row["direct"]) == set(arms(runs))
         assert all(abs(row["direct"][k] - calculated["direct"][k]) < 1e-12 for k in arms(runs))
@@ -208,8 +225,6 @@ def audit(archive, weights, runs=RUNS):
                 assert row["query"]["attempt"] == cases[len(labels)]["attempt"]
                 labels.append(trial.verified_outcome(meta, row, packet, seal, scope["split"]))
     losses = {k: (np.asarray(values) - labels) ** 2 for k, values in predictions.items()}
-    controls = ("pair", "uncertainty") if runs == DYNAMIC else ("hash", "uncertainty")
-    policy = {k: pooled(losses[k] - losses["gain"], novel) for k in controls}
     internal = {}
     for i, run in enumerate(runs):
         block = slice(1024 * i, 1024 * (i + 1))
@@ -220,20 +235,30 @@ def audit(archive, weights, runs=RUNS):
     preserved = sum(v["cases"] for v in ordinary.values()) == 612 and all(
         v["maxLogitDelta"] == 0 for v in ordinary.values()
     )
-    counts = {k: sum(row["selected"][k] for row in cases) for k in arms(runs)}
-    assert all(n == (2048 if k == "all" else 1024) for k, n in counts.items())
+    if runs == CONFIRM:
+        import rtm_confirmation_trial as confirmation
+
+        analysis = confirmation.compare(data, losses, novel, runs)
+    else:
+        controls = ("pair", "uncertainty") if runs == DYNAMIC else ("hash", "uncertainty")
+        policy = {k: pooled(losses[k] - losses["gain"], novel) for k in controls}
+        counts = {k: sum(row["selected"][k] for row in cases) for k in arms(runs)}
+        assert all(n == (2048 if k == "all" else 1024) for k, n in counts.items())
+        analysis = {
+            "selected": counts,
+            "uniqueProbes": sum(any(row["selected"].values()) for row in cases),
+            "policy": policy,
+            "policyPass": all(row["pass"] for row in policy.values()),
+        }
     return {
         "runs": list(runs),
         "seal": seal,
         "cases": len(cases),
-        "selected": counts,
-        "uniqueProbes": sum(any(row["selected"].values()) for row in cases),
+        **analysis,
         "brier": {k: float(v.mean()) for k, v in losses.items()},
-        "policy": policy,
         "internal": internal,
         "ordinaryPreserved": preserved,
         "ordinary": ordinary,
-        "policyPass": all(row["pass"] for row in policy.values()),
         "internalPass": preserved and all(row[k]["pass"] for row in internal.values() for k in ("gain", "offMatched")),
         "releaseEligible": False,
     }
@@ -241,13 +266,15 @@ def audit(archive, weights, runs=RUNS):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dynamic", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dynamic", action="store_true")
+    mode.add_argument("--confirm", action="store_true")
     parser.add_argument("phase", choices=("prepare", "seal", "outcomes", "audit"))
     for name in ("data", "proof", "output"):
         parser.add_argument("--" + name, type=Path)
     parser.add_argument("--published")
     args = parser.parse_args()
-    runs = DYNAMIC if args.dynamic else RUNS
+    runs = CONFIRM if args.confirm else DYNAMIC if args.dynamic else RUNS
     torch.set_num_threads(1)
     weights = decoder.RevisionWeights.load(decoder.plan.WEIGHTS)
     if args.phase == "prepare":
@@ -266,8 +293,14 @@ def main():
             "source": decoder.sha256_file(Path(__file__)),
             "selector": decoder.sha256_file(Path(budget.__file__)),
             "thresholds": THRESHOLDS,
-            **({"costs": COST_HASH} if runs == DYNAMIC else {}),
+            **({"costs": COST_HASH} if runs in (DYNAMIC, CONFIRM) else {}),
         }
+        if runs == CONFIRM:
+            import rtm_competing_causes as causes
+            import rtm_confirmation_trial as confirmation
+
+            sealed["confirmationCosts"] = confirmation.HASH
+            sealed["causeSources"] = [decoder.sha256_file(Path(m.__file__)) for m in (confirmation, causes, trial)]
         forecasts = verify(sealed, weights, runs)
         seal = digest(sealed)
         fresh.write(args.output, {"sealed": sealed, "seal": seal})
