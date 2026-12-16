@@ -33,6 +33,10 @@ def family_index():
 def history_fit(history):
     signed = local.extract(history)
     samples = {route: local.confirmed(signed[local.VERSIONS[0], route]) for route in (0, 1)}
+    return fit_support(samples, history["evidenceSeal"])
+
+
+def fit_support(samples, evidence_seal):
     tags, families = family_index()
     forced = set()
     grouped_masks = defaultdict(Counter)
@@ -58,7 +62,7 @@ def history_fit(history):
     posterior = support.normalize(np.exp(logs - logs.max()))
     inclusion = posterior @ members
     assert np.isclose(posterior.sum(), 1.) and np.allclose(inclusion[sorted(forced)], 1.)
-    metadata = {"historySeal": history["evidenceSeal"], "rows": sum(map(len, samples.values())),
+    metadata = {"historySeal": evidence_seal, "rows": sum(map(len, samples.values())),
                 "forcedFamilies": [tags[index] for index in sorted(forced)], "enumeratedFamilySets": len(members),
                 "nonzeroFamilySets": int(np.count_nonzero(posterior)), "mapMass": float(posterior.max()),
                 "inclusion": dict(zip(tags, inclusion.tolist(), strict=True))}
@@ -118,7 +122,12 @@ def project(weights, families, members, posterior, *, complement=False):
 
 
 def candidates(history, source, *, same_history_direct=False, extra_estimators=None):
-    samples, families, members, posterior, inclusion, metadata = history_fit(history)
+    return candidate_arrays(history_fit(history), source, same_history_direct=same_history_direct,
+                            extra_estimators=extra_estimators)
+
+
+def candidate_arrays(support_fit, source, *, same_history_direct=False, extra_estimators=None):
+    samples, families, members, posterior, inclusion, metadata = support_fit
     extra_estimators = extra_estimators or {}
     names = (ESTIMATOR, "inferredDirect", "inferredFrozenWeights")
     if same_history_direct:

@@ -1,0 +1,2081 @@
+{
+  "additionalPhysicalCalls": 0,
+  "registrationSha256": "f57d3ad7e133beb7960a1c4c6d3ec70e2eab3643ac342897496e90b3e17d549d",
+  "run": 663,
+  "sourceExperience": {
+    "byApprovalState": {
+      "1": 32,
+      "2": 32,
+      "3": 32,
+      "4": 32,
+      "5": 32,
+      "6": 32,
+      "7": 32,
+      "8": 32,
+      "9": 32,
+      "10": 32,
+      "11": 32,
+      "12": 32,
+      "13": 32,
+      "14": 32,
+      "15": 32
+    },
+    "byTransport": {
+      "mcp": 240,
+      "openapi": 240
+    },
+    "observedFamilies": [
+      3,
+      6,
+      15,
+      17,
+      18,
+      23,
+      24,
+      26,
+      27,
+      31,
+      49,
+      53,
+      54,
+      55,
+      97,
+      99,
+      102,
+      111
+    ],
+    "overlapWithheldFamilies": [],
+    "policies": 480,
+    "verifiedCalls": 4320
+  },
+  "tapes": {
+    "617": {
+      "all": {
+        "cases": 512,
+        "conditionalBrierFloor": 0.15575128988026118,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.005106028016741759,
+            "expandedSymmetricReadout": 0.0029885029687063028,
+            "inferredDirect": 0.020429987104065527,
+            "sameHistoryDirect": 0.009453814413454617
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.002897379649801828,
+            "expandedSymmetricReadout": 0.00039359344430432323,
+            "inferredDirect": 0.01755199282307397,
+            "sameHistoryDirect": 0.006921798402939212
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.02021309818305333,
+            "expandedSymmetricReadout": 0.01917303349125166,
+            "inferredDirect": 0.03182596193291278,
+            "sameHistoryDirect": 0.024434799939008656
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.033189543792142194,
+            "expandedSymmetricReadout": 0.0325705653466437,
+            "inferredDirect": 0.04570403941045077,
+            "sameHistoryDirect": 0.03722918738799761
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.028083515775400435,
+            "expandedSymmetricReadout": 0.0295820623779374,
+            "inferredDirect": 0.025274052306385245,
+            "sameHistoryDirect": 0.027775372974542994
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.030292164142340365,
+            "expandedSymmetricReadout": 0.03217697190233938,
+            "inferredDirect": 0.028152046587376803,
+            "sameHistoryDirect": 0.030307388985058397
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.012976445609088862,
+            "expandedSymmetricReadout": 0.013397531855392043,
+            "inferredDirect": 0.013878077477537991,
+            "sameHistoryDirect": 0.012794387448988954
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.015323959087323768,
+              "sameHistoryDirect": 0.004347786396712858
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.017441484135359224,
+              "sameHistoryDirect": 0.006465311444748314
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.01465461317327214,
+              "sameHistoryDirect": 0.004024418753137384
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.017158399378769645,
+              "sameHistoryDirect": 0.006528204958634889
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.01161286374985945,
+              "sameHistoryDirect": 0.004221701755955324
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.012652928441661122,
+              "sameHistoryDirect": 0.005261766447756996
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.012514495618308578,
+              "sameHistoryDirect": 0.004039643595855416
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.01313347406380707,
+              "sameHistoryDirect": 0.0046586220413539076
+            }
+          }
+        }
+      },
+      "familiar": {
+        "cases": 256,
+        "conditionalBrierFloor": 0.1861578163731148,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.0037792721279993995,
+            "expandedSymmetricReadout": 0.0019327773922882372,
+            "inferredDirect": 0.02482375435491508,
+            "sameHistoryDirect": 0.0023636542817639912
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.0023649326725408344,
+            "expandedSymmetricReadout": 0.0005122057309899582,
+            "inferredDirect": 0.022075308428058552,
+            "sameHistoryDirect": 0.0009792618858183281
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.015343545488323814,
+            "expandedSymmetricReadout": 0.01230350992042233,
+            "inferredDirect": 0.027161978826546702,
+            "sameHistoryDirect": 0.01255010339354811
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.036696534681380864,
+            "expandedSymmetricReadout": 0.034303587879157715,
+            "inferredDirect": 0.050221139525851326,
+            "sameHistoryDirect": 0.03484607032317161
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.03291726255338147,
+            "expandedSymmetricReadout": 0.032370810486869475,
+            "inferredDirect": 0.025397385170936246,
+            "sameHistoryDirect": 0.032482416041407614
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.03433160200884003,
+            "expandedSymmetricReadout": 0.03379138214816776,
+            "inferredDirect": 0.028145831097792774,
+            "sameHistoryDirect": 0.03386680843735328
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.021352989193057052,
+            "expandedSymmetricReadout": 0.022000077958735386,
+            "inferredDirect": 0.023059160699304623,
+            "sameHistoryDirect": 0.022295966929623497
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.02104448222691568,
+              "sameHistoryDirect": -0.0014156178462354082
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.022890976962626843,
+              "sameHistoryDirect": 0.0004308768894757541
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.019710375755517717,
+              "sameHistoryDirect": -0.0013856707867225062
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.021563102697068594,
+              "sameHistoryDirect": 0.00046705615482836994
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.011818433338222889,
+              "sameHistoryDirect": -0.002793442094775703
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.014858468906124373,
+              "sameHistoryDirect": 0.0002465934731257814
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.013524604844470461,
+              "sameHistoryDirect": -0.001850464358209257
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.01591755164669361,
+              "sameHistoryDirect": 0.000542482444013892
+            }
+          }
+        }
+      },
+      "familiar/independent": {
+        "cases": 64,
+        "conditionalBrierFloor": 0.22365681689342404,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.005429585233116355,
+            "expandedSymmetricReadout": 0.005429585233116355,
+            "inferredDirect": 0.005429585233116355,
+            "sameHistoryDirect": 0.005429585233116355
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 1.3551020267795744e-05,
+            "expandedSymmetricReadout": 1.3551020267795744e-05,
+            "inferredDirect": 1.3551020267795744e-05,
+            "sameHistoryDirect": 1.3551020267795744e-05
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.011708327561769311,
+            "expandedSymmetricReadout": 0.007445750597624354,
+            "inferredDirect": 0.0019227880425167073,
+            "sameHistoryDirect": 0.0067847099102423016
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.09062251977840623,
+            "expandedSymmetricReadout": 0.08686764455778384,
+            "inferredDirect": 0.07747572659194175,
+            "sameHistoryDirect": 0.08607890903973692
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.08519293454528987,
+            "expandedSymmetricReadout": 0.08143805932466748,
+            "inferredDirect": 0.0720461413588254,
+            "sameHistoryDirect": 0.08064932380662056
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.09060896875813843,
+            "expandedSymmetricReadout": 0.08685409353751604,
+            "inferredDirect": 0.07746217557167395,
+            "sameHistoryDirect": 0.08606535801946912
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.07891419221663691,
+            "expandedSymmetricReadout": 0.07942189396015949,
+            "inferredDirect": 0.07555293854942505,
+            "sameHistoryDirect": 0.07929419912949462
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": -0.009785539519252604,
+              "sameHistoryDirect": -0.004923617651527009
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": -0.005522962555107647,
+              "sameHistoryDirect": -0.0006610406873820522
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": -0.013146793186464473,
+              "sameHistoryDirect": -0.00454361073866931
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": -0.009391917965842086,
+              "sameHistoryDirect": -0.0007887355180469235
+            }
+          }
+        }
+      },
+      "familiar/inverted": {
+        "cases": 64,
+        "conditionalBrierFloor": 0.18601617192882555,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.002854046464625165,
+            "expandedSymmetricReadout": 0.0006843506619004029,
+            "inferredDirect": 0.03016562735998978,
+            "sameHistoryDirect": 0.0011175382296116226
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.002860981341904984,
+            "expandedSymmetricReadout": 0.0006944764256492392,
+            "inferredDirect": 0.02934237317827787,
+            "sameHistoryDirect": 0.0010713638169093998
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.008611198594547093,
+            "expandedSymmetricReadout": 0.006359375187336314,
+            "inferredDirect": 0.03035416052434348,
+            "sameHistoryDirect": 0.005785011006237789
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.012126077753359561,
+            "expandedSymmetricReadout": 0.009868066318906719,
+            "inferredDirect": 0.035594713859192516,
+            "sameHistoryDirect": 0.009266697348951502
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.009272031288734396,
+            "expandedSymmetricReadout": 0.009183715657006316,
+            "inferredDirect": 0.005429086499202734,
+            "sameHistoryDirect": 0.00814915911933988
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.009265096411454577,
+            "expandedSymmetricReadout": 0.00917358989325748,
+            "inferredDirect": 0.006252340680914646,
+            "sameHistoryDirect": 0.008195333532042102
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.0035148791588124687,
+            "expandedSymmetricReadout": 0.003508691131570405,
+            "inferredDirect": 0.005240553334849036,
+            "sameHistoryDirect": 0.0034816863427137128
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.027311580895364618,
+              "sameHistoryDirect": -0.0017365082350135424
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.02948127669808938,
+              "sameHistoryDirect": 0.00043318756771121975
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.026481391836372884,
+              "sameHistoryDirect": -0.0017896175249955844
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.028647896752628632,
+              "sameHistoryDirect": 0.00037688739126016057
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.021742961929796387,
+              "sameHistoryDirect": -0.002826187588309303
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.023994785337007166,
+              "sameHistoryDirect": -0.0005743641810985241
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.023468636105832955,
+              "sameHistoryDirect": -0.002859380404408059
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.025726647540285797,
+              "sameHistoryDirect": -0.0006013689699552165
+            }
+          }
+        }
+      },
+      "familiar/rebound": {
+        "cases": 64,
+        "conditionalBrierFloor": 0.180302946090552,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.003984598308877741,
+            "expandedSymmetricReadout": 0.0007113402212242304,
+            "inferredDirect": 0.030451130361862,
+            "sameHistoryDirect": 0.0015107952523265964
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.003984598481921157,
+            "expandedSymmetricReadout": 0.0007113402494185045,
+            "inferredDirect": 0.030451131256334734,
+            "sameHistoryDirect": 0.0015107952993021001
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.03738248549561882,
+            "expandedSymmetricReadout": 0.03221462445060946,
+            "inferredDirect": 0.03640693280359852,
+            "sameHistoryDirect": 0.03216311582256242
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.03788871845607173,
+            "expandedSymmetricReadout": 0.03422980398326113,
+            "inferredDirect": 0.03792706421581701,
+            "sameHistoryDirect": 0.034203025327610014
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.03390412014719399,
+            "expandedSymmetricReadout": 0.0335184637620369,
+            "inferredDirect": 0.007475933853955008,
+            "sameHistoryDirect": 0.032692230075283414
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.033904119974150576,
+            "expandedSymmetricReadout": 0.033518463733842624,
+            "inferredDirect": 0.0074759329594822725,
+            "sameHistoryDirect": 0.032692230028307914
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.0005062329604529139,
+            "expandedSymmetricReadout": 0.0020151795326516717,
+            "inferredDirect": 0.0015201314122184895,
+            "sameHistoryDirect": 0.0020399095050475935
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.026466532052984257,
+              "sameHistoryDirect": -0.0024738030565511445
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.029739790140637767,
+              "sameHistoryDirect": 0.0007994550311023659
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.026466532774413576,
+              "sameHistoryDirect": -0.002473803182619057
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.02973979100691623,
+              "sameHistoryDirect": 0.0007994550498835956
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": -0.0009755526920202998,
+              "sameHistoryDirect": -0.005219369673056397
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.00419230835298906,
+              "sameHistoryDirect": -5.150862804703671e-05
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 3.8345759745275765e-05,
+              "sameHistoryDirect": -0.0036856931284617173
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.003697260232555878,
+              "sameHistoryDirect": -2.677865565111487e-05
+            }
+          }
+        }
+      },
+      "familiar/retained": {
+        "cases": 64,
+        "conditionalBrierFloor": 0.15465533057965758,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.0028488585053783365,
+            "expandedSymmetricReadout": 0.0009058334529119601,
+            "inferredDirect": 0.03324867446469218,
+            "sameHistoryDirect": 0.0013966984120013903
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.0026005998460694,
+            "expandedSymmetricReadout": 0.0006294552286242931,
+            "inferredDirect": 0.028494178257353817,
+            "sameHistoryDirect": 0.0013213374067940168
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.0036721703013600335,
+            "expandedSymmetricReadout": 0.0031942894461191944,
+            "inferredDirect": 0.0399640339357281,
+            "sameHistoryDirect": 0.005467576835149929
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.006148822737685923,
+            "expandedSymmetricReadout": 0.006248836656679184,
+            "inferredDirect": 0.04988705343645403,
+            "sameHistoryDirect": 0.009835649576388003
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.003299964232307586,
+            "expandedSymmetricReadout": 0.005343003203767224,
+            "inferredDirect": 0.016638378971761854,
+            "sameHistoryDirect": 0.008438951164386614
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.0035482228916165225,
+            "expandedSymmetricReadout": 0.005619381428054891,
+            "inferredDirect": 0.021392875179100216,
+            "sameHistoryDirect": 0.008514312169593986
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.0024766524363258892,
+            "expandedSymmetricReadout": 0.0030545472105599895,
+            "inferredDirect": 0.009923019500725931,
+            "sameHistoryDirect": 0.004368072741238074
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.030399815959313844,
+              "sameHistoryDirect": -0.0014521600933769462
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.03234284101178022,
+              "sameHistoryDirect": 0.0004908649590894302
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.025893578411284417,
+              "sameHistoryDirect": -0.0012792624392753834
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.027864723028729523,
+              "sameHistoryDirect": 0.0006918821781697237
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.036291863634368066,
+              "sameHistoryDirect": 0.0017954065337898958
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.03676974448960891,
+              "sameHistoryDirect": 0.002273287389030735
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.04373823069876811,
+              "sameHistoryDirect": 0.0036868268387020807
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.04363821677977485,
+              "sameHistoryDirect": 0.0035868129197088195
+            }
+          }
+        }
+      },
+      "novel": {
+        "cases": 256,
+        "conditionalBrierFloor": 0.1253447633874076,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.00643278390548412,
+            "expandedSymmetricReadout": 0.004044228545124369,
+            "inferredDirect": 0.016036219853215974,
+            "sameHistoryDirect": 0.016543974545145244
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.003429826627062822,
+            "expandedSymmetricReadout": 0.0002749811576186883,
+            "inferredDirect": 0.013028677218089382,
+            "sameHistoryDirect": 0.012864334920060096
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.02508265087778285,
+            "expandedSymmetricReadout": 0.02604255706208099,
+            "inferredDirect": 0.036489945039278854,
+            "sameHistoryDirect": 0.0363194964844692
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.029682552902903534,
+            "expandedSymmetricReadout": 0.03083754281412968,
+            "inferredDirect": 0.04118693929505022,
+            "sameHistoryDirect": 0.03961230445282361
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.023249768997419415,
+            "expandedSymmetricReadout": 0.02679331426900531,
+            "inferredDirect": 0.025150719441834245,
+            "sameHistoryDirect": 0.02306832990767837
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.026252726275840712,
+            "expandedSymmetricReadout": 0.03056256165651099,
+            "inferredDirect": 0.028158262076960837,
+            "sameHistoryDirect": 0.026747969532763517
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.004599902025120683,
+            "expandedSymmetricReadout": 0.004794985752048689,
+            "inferredDirect": 0.004696994255771365,
+            "sameHistoryDirect": 0.0032928079683544123
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.009603435947731855,
+              "sameHistoryDirect": 0.010111190639661125
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.011991991308091605,
+              "sameHistoryDirect": 0.012499746000020875
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.00959885059102656,
+              "sameHistoryDirect": 0.009434508292997273
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.012753696060470695,
+              "sameHistoryDirect": 0.012589353762441408
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.011407294161496002,
+              "sameHistoryDirect": 0.01123684560668635
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.010447387977197863,
+              "sameHistoryDirect": 0.01027693942238821
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.011504386392146685,
+              "sameHistoryDirect": 0.009929751549920079
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.01034939648092054,
+              "sameHistoryDirect": 0.008774761638693934
+            }
+          }
+        }
+      },
+      "novel/independent": {
+        "cases": 64,
+        "conditionalBrierFloor": 0.1371527777777778,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 4.1517499019186754e-05,
+            "expandedSymmetricReadout": 4.1517499019186754e-05,
+            "inferredDirect": 4.1517499019186754e-05,
+            "sameHistoryDirect": 4.1517499019186754e-05
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 1.9891728060489226e-05,
+            "expandedSymmetricReadout": 1.9891728060489226e-05,
+            "inferredDirect": 1.9891728060489226e-05,
+            "sameHistoryDirect": 1.9891728060489226e-05
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.0182420243887479,
+            "expandedSymmetricReadout": 0.01667523056540464,
+            "inferredDirect": 0.005549936675905601,
+            "sameHistoryDirect": 0.005487468083396937
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.018365347603748253,
+            "expandedSymmetricReadout": 0.016816729827002164,
+            "inferredDirect": 0.005869940939291272,
+            "sameHistoryDirect": 0.005776344994107995
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.018323830104729065,
+            "expandedSymmetricReadout": 0.016775212327982975,
+            "inferredDirect": 0.005828423440272085,
+            "sameHistoryDirect": 0.005734827495088808
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.018345455875687765,
+            "expandedSymmetricReadout": 0.016796838098941676,
+            "inferredDirect": 0.005850049211230783,
+            "sameHistoryDirect": 0.005756453266047506
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.00012332321500035243,
+            "expandedSymmetricReadout": 0.00014149926159752468,
+            "inferredDirect": 0.0003200042633856714,
+            "sameHistoryDirect": 0.0002888769107110582
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": -0.0126920877128423,
+              "sameHistoryDirect": -0.012754556305350963
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": -0.011125293889499038,
+              "sameHistoryDirect": -0.011187762482007702
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": -0.012495406664456981,
+              "sameHistoryDirect": -0.012589002609640259
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": -0.010946788887710892,
+              "sameHistoryDirect": -0.011040384832894169
+            }
+          }
+        }
+      },
+      "novel/inverted": {
+        "cases": 64,
+        "conditionalBrierFloor": 0.12553247874662138,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.0056072663698402865,
+            "expandedSymmetricReadout": 0.0008472251595365494,
+            "inferredDirect": 0.01845103234756552,
+            "sameHistoryDirect": 0.016511979728232148
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.005669203815325672,
+            "expandedSymmetricReadout": 0.00031949006897929734,
+            "inferredDirect": 0.01740077564132583,
+            "sameHistoryDirect": 0.0167382778518639
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.006984562919265494,
+            "expandedSymmetricReadout": 0.002948665090971569,
+            "inferredDirect": 0.02130180422829473,
+            "sameHistoryDirect": 0.020637869540781943
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.009881711097957067,
+            "expandedSymmetricReadout": 0.006310570627412407,
+            "inferredDirect": 0.02475045170534281,
+            "sameHistoryDirect": 0.023039597904958825
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.004274444728116781,
+            "expandedSymmetricReadout": 0.0054633454678758575,
+            "inferredDirect": 0.006299419357777291,
+            "sameHistoryDirect": 0.006527618176726677
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.004212507282631396,
+            "expandedSymmetricReadout": 0.00599108055843311,
+            "inferredDirect": 0.007349676064016982,
+            "sameHistoryDirect": 0.0063013200530949234
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.0028971481786915733,
+            "expandedSymmetricReadout": 0.0033619055364408385,
+            "inferredDirect": 0.0034486474770480807,
+            "sameHistoryDirect": 0.002401728364176882
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.012843765977725234,
+              "sameHistoryDirect": 0.010904713358391861
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.01760380718802897,
+              "sameHistoryDirect": 0.015664754568695597
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.011731571826000157,
+              "sameHistoryDirect": 0.011069074036538229
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.017081285572346533,
+              "sameHistoryDirect": 0.016418787782884605
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.014317241309029238,
+              "sameHistoryDirect": 0.01365330662151645
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.01835313913732316,
+              "sameHistoryDirect": 0.017689204449810373
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.014868740607385744,
+              "sameHistoryDirect": 0.013157886807001758
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.018439881077930403,
+              "sameHistoryDirect": 0.016729027277546417
+            }
+          }
+        }
+      },
+      "novel/rebound": {
+        "cases": 64,
+        "conditionalBrierFloor": 0.1031035243924438,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.0038657151195489394,
+            "expandedSymmetricReadout": 0.00045500801028190366,
+            "inferredDirect": 0.015855520685014807,
+            "sameHistoryDirect": 0.015293711481927463
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.0038621810345953692,
+            "expandedSymmetricReadout": 0.0004292260357069313,
+            "inferredDirect": 0.015817263790503633,
+            "sameHistoryDirect": 0.01536256755700379
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.06839905635580189,
+            "expandedSymmetricReadout": 0.07812823374883626,
+            "inferredDirect": 0.09921222742576834,
+            "sameHistoryDirect": 0.099609312423022
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.06633899511023683,
+            "expandedSymmetricReadout": 0.0750989200104535,
+            "inferredDirect": 0.09500666826572339,
+            "sameHistoryDirect": 0.09635108853358426
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.06247327999068789,
+            "expandedSymmetricReadout": 0.07464391200017159,
+            "inferredDirect": 0.07915114758070858,
+            "sameHistoryDirect": 0.0810573770516568
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.062476814075641464,
+            "expandedSymmetricReadout": 0.07466969397474657,
+            "inferredDirect": 0.07918940447521976,
+            "sameHistoryDirect": 0.08098852097658048
+          },
+          "supportKnown": {
+            "expandedProfileReadout": -0.0020600612455650563,
+            "expandedSymmetricReadout": -0.0030293137383827634,
+            "inferredDirect": -0.004205559160044947,
+            "sameHistoryDirect": -0.0032582238894377363
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.011989805565465868,
+              "sameHistoryDirect": 0.011427996362378524
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.015400512674732903,
+              "sameHistoryDirect": 0.01483870347164556
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.011955082755908264,
+              "sameHistoryDirect": 0.01150038652240842
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.015388037754796701,
+              "sameHistoryDirect": 0.014933341521296857
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.03081317106996645,
+              "sameHistoryDirect": 0.03121025606722011
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.021083993676932075,
+              "sameHistoryDirect": 0.021481078674185736
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.02866767315548656,
+              "sameHistoryDirect": 0.03001209342334743
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.01990774825526989,
+              "sameHistoryDirect": 0.021252168523130763
+            }
+          }
+        }
+      },
+      "novel/retained": {
+        "cases": 64,
+        "conditionalBrierFloor": 0.13559027263278742,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.016216636633528066,
+            "expandedSymmetricReadout": 0.014833163511659834,
+            "inferredDirect": 0.029796808881264385,
+            "sameHistoryDirect": 0.03432868947140218
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.004168029930269758,
+            "expandedSymmetricReadout": 0.00033131679772803544,
+            "inferredDirect": 0.01887677771246758,
+            "sameHistoryDirect": 0.019336602543312202
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.00670495984731611,
+            "expandedSymmetricReadout": 0.0064180988431115,
+            "inferredDirect": 0.01989581182714675,
+            "sameHistoryDirect": 0.019543335890675934
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.024144157799671984,
+            "expandedSymmetricReadout": 0.02512395079165065,
+            "inferredDirect": 0.03912069626984339,
+            "sameHistoryDirect": 0.03328218637864338
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.007927521166143918,
+            "expandedSymmetricReadout": 0.010290787279990816,
+            "inferredDirect": 0.009323887388579002,
+            "sameHistoryDirect": -0.0010465030927587979
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.019976127869402227,
+            "expandedSymmetricReadout": 0.024792633993922616,
+            "inferredDirect": 0.02024391855737581,
+            "sameHistoryDirect": 0.013945583835331177
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.017439197952355875,
+            "expandedSymmetricReadout": 0.018705851948539153,
+            "inferredDirect": 0.019224884442696637,
+            "sameHistoryDirect": 0.013738850487967445
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.013580172247736319,
+              "sameHistoryDirect": 0.01811205283787411
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.014963645369604551,
+              "sameHistoryDirect": 0.01949552595974234
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.014708747782197822,
+              "sameHistoryDirect": 0.015168572613042445
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.018545460914739544,
+              "sameHistoryDirect": 0.019005285745584168
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.01319085197983064,
+              "sameHistoryDirect": 0.012838376043359825
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.01347771298403525,
+              "sameHistoryDirect": 0.013125237047564435
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.014976538470171403,
+              "sameHistoryDirect": 0.009138028578971395
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.013996745478192737,
+              "sameHistoryDirect": 0.008158235586992729
+            }
+          }
+        }
+      }
+    },
+    "655": {
+      "all": {
+        "cases": 1024,
+        "conditionalBrierFloor": 0.15132746163939487,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.010617629698398561,
+            "expandedSymmetricReadout": 0.006803103296940965,
+            "inferredDirect": 0.0330682608714953,
+            "sameHistoryDirect": 0.015108665175463734
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.003352497264470417,
+            "expandedSymmetricReadout": 0.00042317606124906695,
+            "inferredDirect": 0.015700400262340188,
+            "sameHistoryDirect": 0.006200702040822474
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.021604489833181164,
+            "expandedSymmetricReadout": 0.019924513533466706,
+            "inferredDirect": 0.02731857997782135,
+            "sameHistoryDirect": 0.02208809961104055
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.03998103789979526,
+            "expandedSymmetricReadout": 0.037376120164975296,
+            "inferredDirect": 0.04391342960750892,
+            "sameHistoryDirect": 0.03697477842804274
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.029363408201396702,
+            "expandedSymmetricReadout": 0.03057301686803433,
+            "inferredDirect": 0.01084516873601362,
+            "sameHistoryDirect": 0.021866113252579006
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.03662854063532485,
+            "expandedSymmetricReadout": 0.03695294410372623,
+            "inferredDirect": 0.028213029345168734,
+            "sameHistoryDirect": 0.030774076387220267
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.0183765480666141,
+            "expandedSymmetricReadout": 0.01745160663150859,
+            "inferredDirect": 0.01659484962968757,
+            "sameHistoryDirect": 0.014886678817002189
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.02245063117309674,
+              "sameHistoryDirect": 0.004491035477065173
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.026265157574554335,
+              "sameHistoryDirect": 0.008305561878522768
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.01234790299786977,
+              "sameHistoryDirect": 0.0028482047763520564
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.01527722420109112,
+              "sameHistoryDirect": 0.005777525979573407
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.005714090144640187,
+              "sameHistoryDirect": 0.00048360977785938744
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.007394066444354645,
+              "sameHistoryDirect": 0.0021635860775738452
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.003932391707713659,
+              "sameHistoryDirect": -0.003006259471752523
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.006537309442533626,
+              "sameHistoryDirect": -0.00040134173693255615
+            }
+          }
+        }
+      },
+      "familiar": {
+        "cases": 512,
+        "conditionalBrierFloor": 0.18778871092855914,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.006587407948233388,
+            "expandedSymmetricReadout": 0.002567040325639094,
+            "inferredDirect": 0.04569348075467677,
+            "sameHistoryDirect": 0.009265447412036902
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.003370594791603342,
+            "expandedSymmetricReadout": 0.0006442635467543398,
+            "inferredDirect": 0.02033053416391605,
+            "sameHistoryDirect": 0.0014259046809303034
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.01909204011956804,
+            "expandedSymmetricReadout": 0.018172808925923545,
+            "inferredDirect": 0.028197332318874613,
+            "sameHistoryDirect": 0.018090732327178304
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.03705183757595353,
+            "expandedSymmetricReadout": 0.033220724409869985,
+            "inferredDirect": 0.05078326754006422,
+            "sameHistoryDirect": 0.03563169285145496
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.030464429627720144,
+            "expandedSymmetricReadout": 0.03065368408423089,
+            "inferredDirect": 0.005089786785387455,
+            "sameHistoryDirect": 0.02636624543941806
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.03368124278435019,
+            "expandedSymmetricReadout": 0.03257646086311564,
+            "inferredDirect": 0.03045273337614817,
+            "sameHistoryDirect": 0.03420578817052466
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.01795979745638549,
+            "expandedSymmetricReadout": 0.01504791548394644,
+            "inferredDirect": 0.02258593522118961,
+            "sameHistoryDirect": 0.017540960524276658
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.039106072806443376,
+              "sameHistoryDirect": 0.002678039463803515
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.043126440429037675,
+              "sameHistoryDirect": 0.006698407086397809
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.01695993937231271,
+              "sameHistoryDirect": -0.0019446901106730387
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.019686270617161713,
+              "sameHistoryDirect": 0.0007816411341759637
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.009105292199306572,
+              "sameHistoryDirect": -0.001001307792389737
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.010024523392951068,
+              "sameHistoryDirect": -8.207659874524126e-05
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.01373142996411069,
+              "sameHistoryDirect": -0.0014201447244985704
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.017562543130194237,
+              "sameHistoryDirect": 0.0024109684415849764
+            }
+          }
+        }
+      },
+      "familiar/independent": {
+        "cases": 128,
+        "conditionalBrierFloor": 0.20789771116780045,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 2.1112667957067374e-05,
+            "expandedSymmetricReadout": 2.1112667957067374e-05,
+            "inferredDirect": 2.1112667957067374e-05,
+            "sameHistoryDirect": 2.1112667957067374e-05
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 2.0074399433393697e-05,
+            "expandedSymmetricReadout": 2.0074399433393697e-05,
+            "inferredDirect": 2.0074399433393697e-05,
+            "sameHistoryDirect": 2.0074399433393697e-05
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.015590608166697162,
+            "expandedSymmetricReadout": 0.014936073641510606,
+            "inferredDirect": 0.0024821437786844798,
+            "sameHistoryDirect": 0.00953841010961659
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.015597922491194186,
+            "expandedSymmetricReadout": 0.014786737389120825,
+            "inferredDirect": 0.005598353609997078,
+            "sameHistoryDirect": 0.011038569574932605
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.01557680982323712,
+            "expandedSymmetricReadout": 0.014765624721163759,
+            "inferredDirect": 0.005577240942040011,
+            "sameHistoryDirect": 0.011017456906975538
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.015577848091760792,
+            "expandedSymmetricReadout": 0.01476666298968743,
+            "inferredDirect": 0.005578279210563685,
+            "sameHistoryDirect": 0.01101849517549921
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 7.3143244970243215e-06,
+            "expandedSymmetricReadout": -0.00014933625238978086,
+            "inferredDirect": 0.0031162098313125986,
+            "sameHistoryDirect": 0.001500159465316014
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": -0.013108464388012681,
+              "sameHistoryDirect": -0.006052198057080571
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": -0.012453929862826126,
+              "sameHistoryDirect": -0.005397663531894015
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": -0.009999568881197109,
+              "sameHistoryDirect": -0.004559352916261581
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": -0.009188383779123746,
+              "sameHistoryDirect": -0.0037481678141882205
+            }
+          }
+        }
+      },
+      "familiar/inverted": {
+        "cases": 128,
+        "conditionalBrierFloor": 0.17962025483544924,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.016568636275296214,
+            "expandedSymmetricReadout": 0.00825913265863383,
+            "inferredDirect": 0.10258347512796342,
+            "sameHistoryDirect": 0.02676322407377948
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.0038271900377959975,
+            "expandedSymmetricReadout": 0.0008843558632218654,
+            "inferredDirect": 0.02451161653511975,
+            "sameHistoryDirect": 0.0019688656497930737
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.004402382133789845,
+            "expandedSymmetricReadout": 0.0015353407640740786,
+            "inferredDirect": 0.027677613388843118,
+            "sameHistoryDirect": 0.0027342236188093887
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.0666535345722108,
+            "expandedSymmetricReadout": 0.05134189296671126,
+            "inferredDirect": 0.09309078140580983,
+            "sameHistoryDirect": 0.048576202620118206
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.05008489829691459,
+            "expandedSymmetricReadout": 0.04308276030807743,
+            "inferredDirect": -0.009492693722153597,
+            "sameHistoryDirect": 0.021812978546338724
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.06282634453441481,
+            "expandedSymmetricReadout": 0.050457537103489394,
+            "inferredDirect": 0.06857916487069007,
+            "sameHistoryDirect": 0.04660733697032513
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.06225115243842096,
+            "expandedSymmetricReadout": 0.04980655220263718,
+            "inferredDirect": 0.06541316801696671,
+            "sameHistoryDirect": 0.04584197900130882
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.08601483885266721,
+              "sameHistoryDirect": 0.010194587798483267
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.0943243424693296,
+              "sameHistoryDirect": 0.01850409141514565
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.020684426497323754,
+              "sameHistoryDirect": -0.0018583243880029238
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.023627260671897885,
+              "sameHistoryDirect": 0.0010845097865712083
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.02327523125505327,
+              "sameHistoryDirect": -0.0016681585149804566
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.02614227262476904,
+              "sameHistoryDirect": 0.0011988828547353102
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.02643724683359902,
+              "sameHistoryDirect": -0.0180773319520926
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.04174888843909857,
+              "sameHistoryDirect": -0.002765690346593054
+            }
+          }
+        }
+      },
+      "familiar/rebound": {
+        "cases": 128,
+        "conditionalBrierFloor": 0.1766812266946272,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.005453560048013315,
+            "expandedSymmetricReadout": 0.0010216232951360358,
+            "inferredDirect": 0.02704074709043893,
+            "sameHistoryDirect": 0.0016359551176201295
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.005452992252792828,
+            "expandedSymmetricReadout": 0.0010177201875290229,
+            "inferredDirect": 0.027036736075595966,
+            "sameHistoryDirect": 0.0016359970556321607
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.040178728280082135,
+            "expandedSymmetricReadout": 0.0378595314153445,
+            "inferredDirect": 0.047442516786314316,
+            "sameHistoryDirect": 0.04165290929848862
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.04536896813436201,
+            "expandedSymmetricReadout": 0.043314065696295256,
+            "inferredDirect": 0.056707860461809124,
+            "sameHistoryDirect": 0.054373036674859036
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.03991540808634869,
+            "expandedSymmetricReadout": 0.04229244240115922,
+            "inferredDirect": 0.029667113371370193,
+            "sameHistoryDirect": 0.052737081557238906
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.039915975881569185,
+            "expandedSymmetricReadout": 0.04229634550876624,
+            "inferredDirect": 0.02967112438621316,
+            "sameHistoryDirect": 0.05273703961922688
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.005190239854279875,
+            "expandedSymmetricReadout": 0.00545453428095076,
+            "inferredDirect": 0.009265343675494808,
+            "sameHistoryDirect": 0.012720127376370419
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.021587187042425616,
+              "sameHistoryDirect": -0.0038176049303931857
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.026019123795302895,
+              "sameHistoryDirect": 0.0006143318224840937
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.021583743822803137,
+              "sameHistoryDirect": -0.0038169951971606672
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.026019015888066942,
+              "sameHistoryDirect": 0.0006182768681031378
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.007263788506232181,
+              "sameHistoryDirect": 0.0014741810184064827
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.00958298537096982,
+              "sameHistoryDirect": 0.003793377883144121
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.011338892327447114,
+              "sameHistoryDirect": 0.009004068540497026
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.013393794765513868,
+              "sameHistoryDirect": 0.01105897097856378
+            }
+          }
+        }
+      },
+      "familiar/retained": {
+        "cases": 128,
+        "conditionalBrierFloor": 0.18695565101635966,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.004306322801666956,
+            "expandedSymmetricReadout": 0.0009662926808294419,
+            "inferredDirect": 0.05312858813234765,
+            "sameHistoryDirect": 0.008641497788790932
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.0041821224763911495,
+            "expandedSymmetricReadout": 0.0006549037368330774,
+            "inferredDirect": 0.02975370964551509,
+            "sameHistoryDirect": 0.0020786816188625855
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.016196441897703015,
+            "expandedSymmetricReadout": 0.018360289882765002,
+            "inferredDirect": 0.03518705532165653,
+            "sameHistoryDirect": 0.018437386281798616
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.02058692510604713,
+            "expandedSymmetricReadout": 0.0234402015873526,
+            "inferredDirect": 0.047736074682640864,
+            "sameHistoryDirect": 0.028538962535909995
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.016280602304380172,
+            "expandedSymmetricReadout": 0.02247390890652316,
+            "inferredDirect": -0.005392513449706787,
+            "sameHistoryDirect": 0.019897464747119065
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.01640480262965598,
+            "expandedSymmetricReadout": 0.022785297850519522,
+            "inferredDirect": 0.017982365037125775,
+            "sameHistoryDirect": 0.02646028091704741
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.004390483208344113,
+            "expandedSymmetricReadout": 0.0050799117045875995,
+            "inferredDirect": 0.012549019360984334,
+            "sameHistoryDirect": 0.010101576254111379
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.048822265330680695,
+              "sameHistoryDirect": 0.004335174987123975
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.05216229545151821,
+              "sameHistoryDirect": 0.00767520510796149
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.02557158716912394,
+              "sameHistoryDirect": -0.002103440857528564
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.02909880590868201,
+              "sameHistoryDirect": 0.0014237778820295082
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.018990613423953515,
+              "sameHistoryDirect": 0.0022409443840956007
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.016826765438891528,
+              "sameHistoryDirect": 7.70963990336139e-05
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.027149149576593735,
+              "sameHistoryDirect": 0.007952037429862866
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.024295873095288262,
+              "sameHistoryDirect": 0.005098760948557393
+            }
+          }
+        }
+      },
+      "novel": {
+        "cases": 512,
+        "conditionalBrierFloor": 0.11486621235023062,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.014647851448563736,
+            "expandedSymmetricReadout": 0.011039166268242837,
+            "inferredDirect": 0.020443040988313833,
+            "sameHistoryDirect": 0.020951882938890568
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.0033343997373374928,
+            "expandedSymmetricReadout": 0.00020208857574379406,
+            "inferredDirect": 0.011070266360764323,
+            "sameHistoryDirect": 0.010975499400714643
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.02411693954679429,
+            "expandedSymmetricReadout": 0.021676218141009868,
+            "inferredDirect": 0.02643982763676809,
+            "sameHistoryDirect": 0.0260854668949028
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.04291023822363699,
+            "expandedSymmetricReadout": 0.041531515920080614,
+            "inferredDirect": 0.037043591674953615,
+            "sameHistoryDirect": 0.03831786400463051
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.02826238677507325,
+            "expandedSymmetricReadout": 0.030492349651837777,
+            "inferredDirect": 0.016600550686639782,
+            "sameHistoryDirect": 0.017365981065739944
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.039575838486299496,
+            "expandedSymmetricReadout": 0.04132942734433682,
+            "inferredDirect": 0.02597332531418929,
+            "sameHistoryDirect": 0.02734236460391587
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.018793298676842696,
+            "expandedSymmetricReadout": 0.019855297779070746,
+            "inferredDirect": 0.010603764038185526,
+            "sameHistoryDirect": 0.012232397109727712
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.005795189539750096,
+              "sameHistoryDirect": 0.006304031490326831
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.009403874720070995,
+              "sameHistoryDirect": 0.00991271667064773
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.00773586662342683,
+              "sameHistoryDirect": 0.00764109966337715
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.01086817778502053,
+              "sameHistoryDirect": 0.01077341082497085
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.002322888089973798,
+              "sameHistoryDirect": 0.0019685273481085085
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.004763609495758221,
+              "sameHistoryDirect": 0.004409248753892932
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": -0.005866646548683373,
+              "sameHistoryDirect": -0.004592374219006476
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": -0.004487924245126999,
+              "sameHistoryDirect": -0.0032136519154501025
+            }
+          }
+        }
+      },
+      "novel/independent": {
+        "cases": 128,
+        "conditionalBrierFloor": 0.12348090277777778,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.036346822704809365,
+            "expandedSymmetricReadout": 0.036346822704809365,
+            "inferredDirect": 0.036346822704809365,
+            "sameHistoryDirect": 0.036346822704809365
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 2.336175377588406e-05,
+            "expandedSymmetricReadout": 2.336175377588406e-05,
+            "inferredDirect": 2.336175377588406e-05,
+            "sameHistoryDirect": 2.336175377588406e-05
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.019771736773417672,
+            "expandedSymmetricReadout": 0.019537819379594465,
+            "inferredDirect": 0.01393789274411581,
+            "sameHistoryDirect": 0.013845941875433304
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.0818157218180366,
+            "expandedSymmetricReadout": 0.0883922122951937,
+            "inferredDirect": 0.045899187473857135,
+            "sameHistoryDirect": 0.05227826869226111
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.04546889911322724,
+            "expandedSymmetricReadout": 0.052045389590384336,
+            "inferredDirect": 0.00955236476904777,
+            "sameHistoryDirect": 0.015931445987451748
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.08179236006426072,
+            "expandedSymmetricReadout": 0.08836885054141781,
+            "inferredDirect": 0.045875825720081254,
+            "sameHistoryDirect": 0.05225490693848523
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.06204398504461893,
+            "expandedSymmetricReadout": 0.06885439291559924,
+            "inferredDirect": 0.031961294729741324,
+            "sameHistoryDirect": 0.03843232681682781
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.0,
+              "sameHistoryDirect": 0.0
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": -0.0058338440293018625,
+              "sameHistoryDirect": -0.005925794897984367
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": -0.005599926635478656,
+              "sameHistoryDirect": -0.0056918775041611604
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": -0.03591653434417947,
+              "sameHistoryDirect": -0.029537453125775492
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": -0.042493024821336565,
+              "sameHistoryDirect": -0.03611394360293259
+            }
+          }
+        }
+      },
+      "novel/inverted": {
+        "cases": 128,
+        "conditionalBrierFloor": 0.10516466036077934,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.0036667141072038397,
+            "expandedSymmetricReadout": 0.00038124751947417524,
+            "inferredDirect": 0.013042811570995502,
+            "sameHistoryDirect": 0.014776832074253685
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.0036275783282070186,
+            "expandedSymmetricReadout": 0.00022959414580822415,
+            "inferredDirect": 0.013020157480679959,
+            "sameHistoryDirect": 0.012629849055450526
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.0037414227851083675,
+            "expandedSymmetricReadout": 0.0011865048268587192,
+            "inferredDirect": 0.014117411286019656,
+            "sameHistoryDirect": 0.01357051952892469
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.0040347356523390415,
+            "expandedSymmetricReadout": 0.001582440251454107,
+            "inferredDirect": 0.01445619322556333,
+            "sameHistoryDirect": 0.014709601466971233
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.0003680215451352018,
+            "expandedSymmetricReadout": 0.0012011927319799318,
+            "inferredDirect": 0.001413381654567827,
+            "sameHistoryDirect": -6.723060728245148e-05
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.0004071573241320229,
+            "expandedSymmetricReadout": 0.0013528461056458829,
+            "inferredDirect": 0.0014360357448833707,
+            "sameHistoryDirect": 0.002079752411520707
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.000293312867230674,
+            "expandedSymmetricReadout": 0.00039593542459538775,
+            "inferredDirect": 0.00033878193954367357,
+            "sameHistoryDirect": 0.0011390819380465433
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.009376097463791663,
+              "sameHistoryDirect": 0.011110117967049846
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.012661564051521327,
+              "sameHistoryDirect": 0.01439558455477951
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.00939257915247294,
+              "sameHistoryDirect": 0.009002270727243508
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.012790563334871734,
+              "sameHistoryDirect": 0.012400254909642302
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.010375988500911287,
+              "sameHistoryDirect": 0.009829096743816323
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.012930906459160937,
+              "sameHistoryDirect": 0.01238401470206597
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.010421457573224288,
+              "sameHistoryDirect": 0.010674865814632192
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.012873752974109223,
+              "sameHistoryDirect": 0.013127161215517127
+            }
+          }
+        }
+      },
+      "novel/rebound": {
+        "cases": 128,
+        "conditionalBrierFloor": 0.11667261035759074,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.005508200062908586,
+            "expandedSymmetricReadout": 0.001211097004926248,
+            "inferredDirect": 0.016286474078830625,
+            "sameHistoryDirect": 0.017267489839151655
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.004384790904068992,
+            "expandedSymmetricReadout": 0.0002713309647723547,
+            "inferredDirect": 0.01614299338353544,
+            "sameHistoryDirect": 0.016352422302169052
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.02721665252732796,
+            "expandedSymmetricReadout": 0.027716569608676873,
+            "inferredDirect": 0.0591050169942013,
+            "sameHistoryDirect": 0.05913137702089711
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.039636424346068136,
+            "expandedSymmetricReadout": 0.037011991106275365,
+            "inferredDirect": 0.06727950522007486,
+            "sameHistoryDirect": 0.06668705820273596
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.03412822428315955,
+            "expandedSymmetricReadout": 0.035800894101349116,
+            "inferredDirect": 0.05099303114124424,
+            "sameHistoryDirect": 0.049419568363584306
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.03525163344199914,
+            "expandedSymmetricReadout": 0.03674066014150301,
+            "inferredDirect": 0.051136511836539424,
+            "sameHistoryDirect": 0.05033463590056691
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.012419771818740176,
+            "expandedSymmetricReadout": 0.009295421497598492,
+            "inferredDirect": 0.008174488225873563,
+            "sameHistoryDirect": 0.007555681181838851
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.010778274015922039,
+              "sameHistoryDirect": 0.011759289776243069
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.015075377073904377,
+              "sameHistoryDirect": 0.016056392834225407
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.011758202479466448,
+              "sameHistoryDirect": 0.01196763139810006
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.015871662418763085,
+              "sameHistoryDirect": 0.016081091337396696
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.03188836446687334,
+              "sameHistoryDirect": 0.03191472449356915
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.03138844738552443,
+              "sameHistoryDirect": 0.03141480741222023
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.02764308087400673,
+              "sameHistoryDirect": 0.027050633856667824
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.0302675141137995,
+              "sameHistoryDirect": 0.029675067096460596
+            }
+          }
+        }
+      },
+      "novel/retained": {
+        "cases": 128,
+        "conditionalBrierFloor": 0.11414667590477458,
+        "excessBrier": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.013069668919333158,
+            "expandedSymmetricReadout": 0.006217497843761565,
+            "inferredDirect": 0.01609605559861985,
+            "sameHistoryDirect": 0.015416387137347571
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.005301867963298076,
+            "expandedSymmetricReadout": 0.0002840674386187133,
+            "inferredDirect": 0.015094552825066007,
+            "sameHistoryDirect": 0.01489636449146311
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.04573794610132317,
+            "expandedSymmetricReadout": 0.03826397874890941,
+            "inferredDirect": 0.018598989522735587,
+            "sameHistoryDirect": 0.0177940291543561
+          },
+          "unchanged": {
+            "expandedProfileReadout": 0.04615407107810417,
+            "expandedSymmetricReadout": 0.03913942002739927,
+            "inferredDirect": 0.020539480780319138,
+            "sameHistoryDirect": 0.019596527656553748
+          }
+        },
+        "gainWithKnownHypothesis": {
+          "revisionKnown": {
+            "expandedProfileReadout": 0.03308440215877101,
+            "expandedSymmetricReadout": 0.03292192218363771,
+            "inferredDirect": 0.004443425181699288,
+            "sameHistoryDirect": 0.004180140519206177
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": 0.04085220311480609,
+            "expandedSymmetricReadout": 0.038855352588780555,
+            "inferredDirect": 0.0054449279552531305,
+            "sameHistoryDirect": 0.004700163165090638
+          },
+          "supportKnown": {
+            "expandedProfileReadout": 0.0004161249767810002,
+            "expandedSymmetricReadout": 0.0008754412784898608,
+            "inferredDirect": 0.0019404912575835508,
+            "sameHistoryDirect": 0.0018024985021976477
+          }
+        },
+        "learnedGainsRelativeToControls": {
+          "revisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.003026386679286692,
+              "sameHistoryDirect": 0.002346718218014413
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.009878557754858285,
+              "sameHistoryDirect": 0.009198889293586006
+            }
+          },
+          "supportAndRevisionKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": 0.00979268486176793,
+              "sameHistoryDirect": 0.009594496528165034
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": 0.014810485386447294,
+              "sameHistoryDirect": 0.014612297052844397
+            }
+          },
+          "supportKnown": {
+            "expandedProfileReadout": {
+              "inferredDirect": -0.02713895657858758,
+              "sameHistoryDirect": -0.027943916946967066
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": -0.019664989226173823,
+              "sameHistoryDirect": -0.02046994959455331
+            }
+          },
+          "unchanged": {
+            "expandedProfileReadout": {
+              "inferredDirect": -0.02561459029778503,
+              "sameHistoryDirect": -0.02655754342155042
+            },
+            "expandedSymmetricReadout": {
+              "inferredDirect": -0.018599939247080133,
+              "sameHistoryDirect": -0.019542892370845524
+            }
+          }
+        }
+      }
+    }
+  }
+}

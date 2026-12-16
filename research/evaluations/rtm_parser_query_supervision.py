@@ -26,7 +26,7 @@ TAPES = {coverage.RUN: coverage.NAMESPACE, coverage.REPLICATION_RUN: coverage.RE
          holdout.RUN: holdout.NAMESPACE}
 
 
-def fit_queries(observations, families, inclusion, *, features=inferred.covariates):
+def fit_queries(observations, families, inclusion, *, features=inferred.covariates, regularization=.07):
     library = torch.from_numpy(features())
     gate, known, seen = (np.asarray(column) for column in zip(*observations, strict=True))
     base = np.vstack((np.ones(16), inclusion[families]))
@@ -49,7 +49,7 @@ def fit_queries(observations, families, inclusion, *, features=inferred.covariat
         joint = logits.masked_fill(~match, -torch.inf).logsumexp(-1)
         context = logits[:, None, :].masked_fill(~partial, -torch.inf).logsumexp(-1)
         brier = ((1 - torch.exp(joint[:, None] - context)).square() * measured).sum(-1) / measured.sum(-1)
-        loss = (logits.logsumexp(-1) - joint + brier).mean() + .07 * coefficients.square().sum() / 2
+        loss = (logits.logsumexp(-1) - joint + brier).mean() + regularization * coefficients.square().sum() / 2
         loss.backward()
         return loss
 

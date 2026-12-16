@@ -182,3 +182,43 @@ R617과 R655의 기존 서명 기록을 재생한다. 두 공통 판독 각각�
 1,536개 요청 중 1,140개에 승인된 추가 검사 후보가 있었습니다. 두 공통 판독에서 학습형 선택기는 고정 순서 대비 기대 Brier를 R617에서 약 0.00631, R655에서 0.00838~0.00845 낮췄습니다. 학습형과 같은 과거 기록의 직접 선택기는 검사 가능 요청 중 1,061건에서 같은 검사를 골랐습니다. 그 직접 선택기 대비 두 기록 전체 기대 Brier의 평균 이득은 공통 학습형 판독에서 0.00007이었고, 공통 경험 빈도 판독에서 오차가 0.00003 높았습니다. 두 기록의 미학습 구조에서도 직접 선택기가 근소하게 앞섰습니다. 학습형 선택기는 후속 실제 시험 진입 기준에 미달했습니다. [동일 검사 예산과 판독 교차 결과](../research/results/rtm-autoresearch-661-parser-targeted-witness.json)
 
 재현에는 위 R658과 동일한 인수를 사용하고, 평가기 경로를 `research/evaluations/rtm_parser_targeted_witness.py`로 지정합니다.
+
+## R662 과거의 서명 실행을 늘려 미학습 관계 전이 평가
+
+R658~R661에서 판독·검사 선택을 바꿔도 두 강한 대조를 모든 집단에서 이기지 못했다. R662는 불확실한 조건을 더 많이 적합할 수 있도록 과거 경험을 직접 늘린다. 기존 R604와 같은 익숙한 구조 집합에서 승인 상태마다 독립 정책 32개를 새 시드로 만든다. 각 정책에서 승인 상태를 먼저 검증한 뒤, 두 경로의 네 프로필을 각각 읽기 전용 파서로 실행한다. OpenAPI와 MCP를 번갈아 쓰고 호출마다 요청·승인·경로·결과 서명을 확인한다. 네 좌표가 함께 속하는 정책을 보존한다. 원본 마스크 생성 규칙과 미래의 정책 구조는 훈련 입력에서 제외하며 실제 읽은 승인·파서 결과로만 배열과 구조 지지를 적합한다. 실제로 읽은 과거 구조와 보류 구조가 겹치지 않는지도 감사한다.
+
+기존 첫 버전의 R604 서명 192개와 새 서명 경험을 합친다. 승인·파서 특징을 좌표별로 적합하는 학습형과 R659의 여덟 대칭 특징을 공유하는 학습형을 비교한다. 두 방식에 같은 R654 가린 좌표 손실을 쓰고, 정규화 계수는 경로당 `0.07 × 96 / 학습 기록 수`로 고정한다. 같은 확장 기록을 사용한 경험 빈도와 같은 구조의 직접 계산에 같은 서명·정책 가설·출발 질량을 준다. 기존 R654 혼합형은 확장 전 참조로 기록한다.
+
+이미 보관한 R617과 R655를 개발용 재생에 쓴다. 각 기록의 미학습 구조에서 두 직접 대조보다 기대 Brier가 높아지지 않고, 두 기록 전체 개선 평균이 두 대조 모두에 대해 0.003 이상인 후보만 독립된 새 도구 시험에 진입한다. 복수 후보가 통과하면 전체 기대 Brier 평균이 가장 낮은 하나를 고정한다. 재생 중 실제 목적지 결과는 채점에만 사용하며, 새 도구의 상용 채택 기준은 R655와 같다.
+
+### R662 결과
+
+Mac에서 승인 상태 15개마다 32개 정책을 수집했습니다. OpenAPI·MCP 각각 240개 정책에 대해 총 4,320건의 서명 호출로 두 경로의 파서 배열을 복원했습니다. 새로 읽은 18개 구조 계열과 미학습 계열의 교집합은 0이었습니다. 기존 R604를 합쳐 경로당 576건, 전체 1,152개 관계 배열로 판독기와 경험 빈도를 적합했습니다.
+
+확장 대칭형은 R617에서 같은 과거 기록의 경험 빈도 대비 전체 기대 Brier를 0.00466, 미학습 구조는 0.00877 낮췄습니다. R655에서는 전체 오차가 0.00040, 미학습 구조의 오차가 0.00321 높았습니다. 이 기록에서도 확장 대칭형 자체의 전체 관측 Brier는 확장 전 혼합형 0.19103에서 0.18380으로 낮아졌으며, 같은 확장 기록을 받은 경험 빈도 또한 0.18465까지 개선됐습니다. 두 학습형 후보는 사전 선별 기준에 미달했습니다. [서명된 원본](../research/results/rtm-autoresearch-662-source-parser-experience.json.gz) · [학습 내역과 보류 채점](../research/results/rtm-autoresearch-662-parser-source-transfer.json)
+
+## R663 미학습 구조와 버전 변화 추정의 오차 분해
+
+R662에서 과거 관측을 늘렸어도 새 평가의 미학습 구조에서 학습형이 직접 계산에 뒤졌다. 이번에는 어떤 불확실성을 줄여야 하는지 확인한다. R662 학습형과 같은 기록의 직접 방식 두 개에 네 진단 조건을 모두 적용한다. 조건은 기존 가설 유지, 실제 지원 구조군만 공개, 실제 버전 변화만 공개, 두 가지 모두 공개다. 공개한 조건과 맞는 가설의 우도만을 남긴 뒤, 같은 스코프 서명과 현재 요청의 두 경로 결과로 갱신한다. 실제 구조군과 변화는 진단 채점에서만 사용한다.
+
+R617과 R655에서 기존 조건이 R662 예측을 재현하는지 확인하고, 각 조건의 기대 Brier를 알려진 분포의 조건부 하한과 비교한다. 두 진단 정보를 각각 추가했을 때와 함께 추가했을 때의 학습형·직접 방식 간 기대 오차를 기록한다. 실제 구조군과 변화를 모두 아는 경우에도 두 기록 중 하나의 미학습 구조에서 학습형 기대 Brier가 두 직접 대조보다 높으면, 개입 횟수를 늘리기 전에 알고 있는 관계 안에서의 전이 표현을 점검한다. 두 정보가 있을 때 미학습 열화가 사라지면 관측자가 실제로 할 수 있는 구조·변화 구분 검사를 다음에 실험한다. 이 진단은 독립 시험 진입이나 운영 채택에 사용하지 않는다.
+
+### R663 결과
+
+R662 재생 판정을 다시 얻었습니다. R655의 미학습 구조에서 확장 대칭형의 기대 Brier는 같은 기록을 사용한 경험 빈도보다 0.00321 높았습니다. 버전 변화 유형을 진단에 제공하면 경험 빈도보다 0.00991 낮았고, 구조군과 변화 유형을 함께 제공하면 0.01077 낮았습니다. 두 정보를 제공했을 때 R617에서도 경험 빈도보다 0.01259 낮았으며, 학습형의 오차는 알려진 분포의 하한에서 R617 0.00028, R655 0.00020만큼 높았습니다. 직접 대조에도 같은 정보를 제공했습니다. 새 검사에서는 실제 정책 이름을 읽는 기능 없이, 같은 정책 인스턴스에서 변경 전후의 서명된 실행 관계를 대조해 변화 가설을 구분할 수 있는지 확인합니다. [구조·변화별 오차 분해](../research/results/rtm-autoresearch-663-parser-revision-information.json)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_parser_source_experience.py \
+  --release "$(git rev-parse HEAD)" > /tmp/rtm-662-source.json.gz
+set -- --selection research/results/rtm-autoresearch-654-parser-query-supervision.json \
+  --history research/results/rtm-autoresearch-604-calibration.json.gz \
+  --source research/models/r604/calibrator.json \
+  --expanded research/results/rtm-autoresearch-662-source-parser-experience.json.gz \
+  --tape research/results/rtm-autoresearch-617-mac.json.gz \
+  --tape research/results/rtm-autoresearch-655-gb10-a.json.gz \
+  --tape research/results/rtm-autoresearch-655-gb10-b.json.gz
+python research/evaluations/rtm_parser_source_transfer.py "$@"
+python research/evaluations/rtm_parser_revision_information.py "$@" \
+  --registered research/results/rtm-autoresearch-662-parser-source-transfer.json
+```

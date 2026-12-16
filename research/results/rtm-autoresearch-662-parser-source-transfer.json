@@ -1,0 +1,504 @@
+{
+  "archives": {
+    "rtm-autoresearch-617-mac.json.gz": "0b4a86de854a98b8678efe87ec9690b4aee08b5eb9e2818b00b0b82a310e2e56",
+    "rtm-autoresearch-655-gb10-a.json.gz": "6987f7ee0c5d6f7e9d7d6dd49ae66e6a07c5605a89912c60489b0953f8e12873",
+    "rtm-autoresearch-655-gb10-b.json.gz": "d41c1d5a7f2b7f13d15ffefaab93aaf79a58231c36861d9a972f0a2929cfc9c0"
+  },
+  "expandedSha256": "55d8ab424a81b95a3fa304100a906bbad304706c048b2782dd8f32d5745a41b1",
+  "gates": {
+    "expandedProfileReadout": {
+      "inferredDirect": false,
+      "sameHistoryDirect": false
+    },
+    "expandedSymmetricReadout": {
+      "inferredDirect": false,
+      "sameHistoryDirect": false
+    }
+  },
+  "previousSelectionSha256": "b9e02912e6c99a7b7275cea96ec3437b8254d4deb0e6ae5093183c65e648f249",
+  "proceedToFreshTrial": false,
+  "run": 662,
+  "selected": null,
+  "sourceExperience": {
+    "byApprovalState": {
+      "1": 32,
+      "2": 32,
+      "3": 32,
+      "4": 32,
+      "5": 32,
+      "6": 32,
+      "7": 32,
+      "8": 32,
+      "9": 32,
+      "10": 32,
+      "11": 32,
+      "12": 32,
+      "13": 32,
+      "14": 32,
+      "15": 32
+    },
+    "byTransport": {
+      "mcp": 240,
+      "openapi": 240
+    },
+    "observedFamilies": [
+      3,
+      6,
+      15,
+      17,
+      18,
+      23,
+      24,
+      26,
+      27,
+      31,
+      49,
+      53,
+      54,
+      55,
+      97,
+      99,
+      102,
+      111
+    ],
+    "overlapWithheldFamilies": [],
+    "policies": 480,
+    "verifiedCalls": 4320
+  },
+  "tapes": {
+    "617": {
+      "all": {
+        "cases": 512,
+        "expected": {
+          "expandedProfileReadout": 0.18894083367240339,
+          "expandedSymmetricReadout": 0.1883218552269049,
+          "inferredDirect": 0.20145532929071197,
+          "queryWeightBlend": 0.1966358705112359,
+          "sameHistoryDirect": 0.19298047726825882,
+          "topologyExpert": 0.19833030892534
+        },
+        "expectedGainsByCandidate": {
+          "expandedProfileReadout": {
+            "inferredDirect": 0.012514495618308585,
+            "sameHistoryDirect": 0.00403964359585543
+          },
+          "expandedSymmetricReadout": {
+            "inferredDirect": 0.013133474063807077,
+            "sameHistoryDirect": 0.0046586220413539214
+          }
+        },
+        "observed": {
+          "expandedProfileReadout": 0.19264917886596863,
+          "expandedSymmetricReadout": 0.1942355122920289,
+          "inferredDirect": 0.20371990989609712,
+          "queryWeightBlend": 0.20298800001906026,
+          "sameHistoryDirect": 0.19835575806834133,
+          "topologyExpert": 0.20402101530653813
+        }
+      },
+      "familiar": {
+        "cases": 256,
+        "expected": {
+          "expandedProfileReadout": 0.22285435105449566,
+          "expandedSymmetricReadout": 0.2204614042522725,
+          "inferredDirect": 0.23637895589896613,
+          "queryWeightBlend": 0.23500904932824107,
+          "sameHistoryDirect": 0.2210038866962864,
+          "topologyExpert": 0.2335683797172827
+        },
+        "expectedGainsByCandidate": {
+          "expandedProfileReadout": {
+            "inferredDirect": 0.013524604844470461,
+            "sameHistoryDirect": -0.001850464358209264
+          },
+          "expandedSymmetricReadout": {
+            "inferredDirect": 0.015917551646693617,
+            "sameHistoryDirect": 0.000542482444013892
+          }
+        },
+        "observed": {
+          "expandedProfileReadout": 0.2277362410360082,
+          "expandedSymmetricReadout": 0.23181332249489098,
+          "inferredDirect": 0.23811338885297914,
+          "queryWeightBlend": 0.24513462757935595,
+          "sameHistoryDirect": 0.22953969654733,
+          "topologyExpert": 0.24277107139229864
+        }
+      },
+      "novel": {
+        "cases": 256,
+        "expected": {
+          "expandedProfileReadout": 0.15502731629031113,
+          "expandedSymmetricReadout": 0.15618230620153728,
+          "inferredDirect": 0.16653170268245782,
+          "queryWeightBlend": 0.1582626916942307,
+          "sameHistoryDirect": 0.1649570678402312,
+          "topologyExpert": 0.16309223813339732
+        },
+        "expectedGainsByCandidate": {
+          "expandedProfileReadout": {
+            "inferredDirect": 0.011504386392146682,
+            "sameHistoryDirect": 0.009929751549920068
+          },
+          "expandedSymmetricReadout": {
+            "inferredDirect": 0.010349396480920536,
+            "sameHistoryDirect": 0.008774761638693923
+          }
+        },
+        "observed": {
+          "expandedProfileReadout": 0.15756211669592907,
+          "expandedSymmetricReadout": 0.15665770208916685,
+          "inferredDirect": 0.1693264309392151,
+          "queryWeightBlend": 0.1608413724587646,
+          "sameHistoryDirect": 0.16717181958935268,
+          "topologyExpert": 0.1652709592207776
+        }
+      }
+    },
+    "655": {
+      "all": {
+        "cases": 1024,
+        "expected": {
+          "expandedProfileReadout": 0.19130849953919013,
+          "expandedSymmetricReadout": 0.1887035818043702,
+          "inferredDirect": 0.1952408912469038,
+          "queryWeightBlend": 0.1960168212181627,
+          "sameHistoryDirect": 0.18830224006743762,
+          "topologyExpert": 0.19353031257508335
+        },
+        "expectedGainsByCandidate": {
+          "expandedProfileReadout": {
+            "inferredDirect": 0.003932391707713673,
+            "sameHistoryDirect": -0.0030062594717525093
+          },
+          "expandedSymmetricReadout": {
+            "inferredDirect": 0.006537309442533612,
+            "sameHistoryDirect": -0.00040134173693257
+          }
+        },
+        "observed": {
+          "expandedProfileReadout": 0.18663742698161018,
+          "expandedSymmetricReadout": 0.18380243527883175,
+          "inferredDirect": 0.19294646527498088,
+          "queryWeightBlend": 0.19103377706568814,
+          "sameHistoryDirect": 0.18464618693501367,
+          "topologyExpert": 0.19092561718159093
+        }
+      },
+      "familiar": {
+        "cases": 512,
+        "expected": {
+          "expandedProfileReadout": 0.22484054850451268,
+          "expandedSymmetricReadout": 0.22100943533842912,
+          "inferredDirect": 0.23857197846862335,
+          "queryWeightBlend": 0.2275189210923429,
+          "sameHistoryDirect": 0.2234204037800141,
+          "topologyExpert": 0.22737981451460848
+        },
+        "expectedGainsByCandidate": {
+          "expandedProfileReadout": {
+            "inferredDirect": 0.01373142996411067,
+            "sameHistoryDirect": -0.0014201447244985843
+          },
+          "expandedSymmetricReadout": {
+            "inferredDirect": 0.01756254313019423,
+            "sameHistoryDirect": 0.0024109684415849764
+          }
+        },
+        "observed": {
+          "expandedProfileReadout": 0.21559036412591503,
+          "expandedSymmetricReadout": 0.21038401740585236,
+          "inferredDirect": 0.23378709493901276,
+          "queryWeightBlend": 0.21997594870046405,
+          "sameHistoryDirect": 0.21658545095035453,
+          "topologyExpert": 0.22096746513981466
+        }
+      },
+      "novel": {
+        "cases": 512,
+        "expected": {
+          "expandedProfileReadout": 0.1577764505738676,
+          "expandedSymmetricReadout": 0.15639772827031123,
+          "inferredDirect": 0.15190980402518423,
+          "queryWeightBlend": 0.16451472134398248,
+          "sameHistoryDirect": 0.15318407635486112,
+          "topologyExpert": 0.1596808106355582
+        },
+        "expectedGainsByCandidate": {
+          "expandedProfileReadout": {
+            "inferredDirect": -0.00586664654868338,
+            "sameHistoryDirect": -0.00459237421900649
+          },
+          "expandedSymmetricReadout": {
+            "inferredDirect": -0.004487924245127006,
+            "sameHistoryDirect": -0.0032136519154501164
+          }
+        },
+        "observed": {
+          "expandedProfileReadout": 0.15768448983730532,
+          "expandedSymmetricReadout": 0.15722085315181114,
+          "inferredDirect": 0.15210583561094898,
+          "queryWeightBlend": 0.16209160543091222,
+          "sameHistoryDirect": 0.1527069229196728,
+          "topologyExpert": 0.16088376922336722
+        }
+      }
+    }
+  },
+  "trained": {
+    "enumeratedFamilySets": 512,
+    "extraWeightFit": {
+      "expandedProfileReadout": {
+        "0": {
+          "coefficients": [
+            0.020443804256725675,
+            -0.0749756056926355,
+            0.08825847481608905,
+            -0.005570183001881919,
+            0.07089968076933831,
+            -0.07420142503342289,
+            -0.0056084358309032595,
+            0.11283779930857571,
+            0.03705589017307483,
+            0.00023100206258354358,
+            0.3191153843613086,
+            -0.02054610003998167,
+            -0.010511663397607555,
+            0.04496659643646882,
+            0.016005076683935297,
+            0.30770831818750866,
+            0.019300782023839433,
+            -0.005523473593516569,
+            -0.008956037827740319,
+            -0.0915519801847676,
+            0.45238133830582744,
+            -0.025018751274066324,
+            -0.04303300785548649,
+            -0.038184769081288435,
+            -0.052839322297954724,
+            0.389913625868571,
+            0.044892934059613775,
+            -0.005499571185911517,
+            0.000922694682986449,
+            -0.01921482048595646,
+            -0.023436314625405085,
+            -0.08038960221317498
+          ],
+          "fittedLoss": 2.243791664649282,
+          "initialLoss": 2.460045460020855,
+          "maskedTargets": 2209,
+          "regularization": 0.011666666666666667,
+          "signedRows": 576
+        },
+        "1": {
+          "coefficients": [
+            -0.030879029970591648,
+            0.05302891227486206,
+            0.07164992244620652,
+            0.04572453585369636,
+            0.0029979247994592726,
+            0.006955673748364943,
+            0.4483133197715467,
+            0.3618518549815088,
+            -0.07743827761883959,
+            0.03641833339042747,
+            0.04693041940538986,
+            0.0020112463482491595,
+            0.029645242944824558,
+            0.2763283039906851,
+            -0.018708107842778463,
+            -0.04035964694178339,
+            0.31664760183586865,
+            0.02647392051955338,
+            0.050370466419699715,
+            0.40869976369668876,
+            0.06638866334947922,
+            -0.0003443598427905923,
+            0.3143715115954716,
+            -0.01660876190617155,
+            0.05011286872717487,
+            -0.0377346665693496,
+            0.14150382758431362,
+            0.05772382812158377,
+            0.10266291947841702,
+            0.08294933405166,
+            -0.01703570864861011,
+            -0.07559355287441481
+          ],
+          "fittedLoss": 2.025888203270887,
+          "initialLoss": 2.4559637171589173,
+          "maskedTargets": 2205,
+          "regularization": 0.011666666666666667,
+          "signedRows": 576
+        }
+      },
+      "expandedSymmetricReadout": {
+        "0": {
+          "coefficients": [
+            0.006747723108349012,
+            -0.01695209244364048,
+            0.06459465774801194,
+            -0.0242357717421547,
+            0.020521066084495988,
+            -0.03403299691424589,
+            -0.06348923643058445,
+            0.7139756293859745
+          ],
+          "fittedLoss": 2.269482152537161,
+          "initialLoss": 2.460045460020855,
+          "maskedTargets": 2209,
+          "regularization": 0.011666666666666667,
+          "signedRows": 576
+        },
+        "1": {
+          "coefficients": [
+            0.06641814272806282,
+            0.12649713772391882,
+            0.560872845892782,
+            0.054514622025478694,
+            -0.017085350058979574,
+            0.6547131167159969,
+            0.044410088563486744,
+            0.018084409803784077
+          ],
+          "fittedLoss": 2.0495233910458,
+          "initialLoss": 2.4559637171589173,
+          "maskedTargets": 2205,
+          "regularization": 0.011666666666666667,
+          "signedRows": 576
+        }
+      }
+    },
+    "forcedFamilies": [
+      3,
+      6,
+      15,
+      17,
+      18,
+      23,
+      24,
+      26,
+      27,
+      31,
+      49,
+      53,
+      54,
+      55,
+      97,
+      99,
+      102,
+      111
+    ],
+    "historySeal": "84b27bdb46592c7503e63194756f3298843f060afbf77ec07fb586728bf49acc",
+    "inclusion": {
+      "1": 5.337311971167655e-18,
+      "3": 1.0,
+      "6": 1.0,
+      "7": 2.392385163938705e-21,
+      "15": 1.0,
+      "17": 1.0,
+      "18": 1.0,
+      "19": 9.586844181317871e-43,
+      "22": 2.926020266086389e-25,
+      "23": 1.0,
+      "24": 1.0,
+      "25": 2.926020266086389e-25,
+      "26": 1.0,
+      "27": 1.0,
+      "30": 1.4193105342706315e-22,
+      "31": 1.0,
+      "49": 1.0,
+      "51": 9.826242075548838e-23,
+      "53": 1.0,
+      "54": 1.0,
+      "55": 1.0,
+      "63": 4.7891359721006e-09,
+      "97": 1.0,
+      "99": 1.0,
+      "102": 1.0,
+      "103": 1.4177097267782706e-21,
+      "111": 1.0
+    },
+    "mapMass": 0.999999995210864,
+    "nonzeroFamilySets": 512,
+    "rows": 1152,
+    "weightFit": {
+      "0": {
+        "coefficients": [
+          0.02194402346620345,
+          -0.0590374047837697,
+          0.08509560126465515,
+          0.005795646407438112,
+          0.061715811043642176,
+          -0.06168830255435436,
+          -0.0035192829888513236,
+          0.09761761498929244,
+          0.031638289343078364,
+          -0.0011944996370032274,
+          0.27554297507135683,
+          -0.017618486613872875,
+          -0.01838245502882309,
+          0.03640362738126171,
+          0.011648499678031788,
+          0.2600578299103067,
+          0.014799056036680632,
+          -0.011883259686038662,
+          -0.021310587485961065,
+          -0.08617414527203586,
+          0.3842891512474846,
+          -0.02442116607179292,
+          -0.04375222670187071,
+          -0.03374666392557303,
+          -0.05216100028648537,
+          0.3305268169200252,
+          0.05808293526029515,
+          0.017215924159204476,
+          0.02295405288718924,
+          0.0008899689132372455,
+          0.0014466937933270317,
+          -0.04102917147297657
+        ],
+        "fittedLoss": 2.120544110851188,
+        "initialLoss": 2.300700746825703
+      },
+      "1": {
+        "coefficients": [
+          -0.020893372235910083,
+          0.05440081035796805,
+          0.07000811122479628,
+          0.042951904315720324,
+          -0.0022191866532069375,
+          0.00541141824059338,
+          0.40524627578944794,
+          0.3283105157962899,
+          -0.07070896164130805,
+          0.025271955119224185,
+          0.05038553128127313,
+          -0.00772316073939425,
+          0.022338813116290338,
+          0.26253433517768887,
+          -0.022901809450193857,
+          -0.030904376172507807,
+          0.29111253983893787,
+          0.024604084403152433,
+          0.04074228500144847,
+          0.3723534944609368,
+          0.07280044598125635,
+          -0.00641293133765556,
+          0.29271028468526245,
+          -0.014144285075995248,
+          0.03850230525787693,
+          -0.017324013445570188,
+          0.12264324151612883,
+          0.046252076045216306,
+          0.09978597956700733,
+          0.0916257711604725,
+          -0.009939218553672325,
+          -0.06530147052014429
+        ],
+        "fittedLoss": 1.927208520168908,
+        "initialLoss": 2.2976112938195232
+      }
+    }
+  }
+}
