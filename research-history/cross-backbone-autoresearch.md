@@ -15,3 +15,25 @@ R671의 첫 Qwen 2B에서는 보류 영역의 예측 확률이 10개 값에 집�
 합성 보정 보류 표본의 평균 절대 오차가 각 R671 기준보다 0.05 이상 줄어야 판독 신호를 복구한 후보로 기록합니다. R669의 서명 결과에서는 R671과 같은 효용 기준으로 재생 검증합니다. 이 변경은 출력 정밀도·초기화·크기 제한을 함께 바꾼 진단입니다. 같은 보류 기록으로 사후 후보를 확인하는 재생 평가이므로 채택하려면 독립 공급자의 새 보류 결과가 필요합니다.
 
 Gemma E2B의 공통 객관식 점수가 낮게 나온 원인도 확인합니다. 각 공개 시험의 고정 순서 첫 16개에서 Gemma 토크나이저의 기본 특수 토큰 설정과 R671 설정을 비교합니다. 이 부가 진단은 도구 판독 학습과 R671의 고정 채점에는 관여하지 않습니다.
+
+## 재현
+
+공개 입력 디렉터리에 고정한 ARC-Challenge Parquet 파일을 `arc.parquet`, MMLU 전체 과목 공개 시험 파일을 `mmlu.parquet`, 해당 리비전을 `mmlu-revision`으로 둡니다. [ARC 고정 파일](https://huggingface.co/datasets/allenai/ai2_arc/blob/16644173ab25fa007c815e3204a8b59a4034ba1b/ARC-Challenge/test-00000-of-00001.parquet) · [MMLU 고정 리비전](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe/all)
+
+Belebele의 네 JSONL 파일은 원래 파일명을 사용합니다. 체크포인트에는 판독기에 선언한 고정 리비전을 받습니다. 새 체크포인트를 가져올 때는 모델 저장소 `repo`, 리비전 `revision`, 받았던 파일명 배열 `files`를 `rtm-source.json`에 기록합니다. 1단계는 Parquet를 읽는 PyArrow가 필요합니다. 고정 공개 문항의 텍스트는 결과 저장소에 포함하지 않습니다. [Belebele 고정 리비전](https://huggingface.co/datasets/facebook/belebele/tree/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data) · [백본 리비전과 실행 코드](../research/evaluations/rtm_cross_backbone_evaluation.py)
+
+```sh
+export PYTHONPATH=".:tests:research/runtime:research/evaluations"
+python research/evaluations/rtm_cross_backbone_fixtures.py \
+  --archive research/results/rtm-autoresearch-669-product-evidence-gb10.json.gz \
+  --weights research/models/rtm-paired-revision.safetensors \
+  --public "$PUBLIC_DATA" --output /tmp/rtm-r671-fixtures.json
+python research/evaluations/rtm_cross_backbone_evaluation.py \
+  --model gemma-e2b --checkpoint "$CHECKPOINT" --release "$(git rev-parse HEAD)" \
+  --fixtures /tmp/rtm-r671-fixtures.json --bridge-output /tmp/rtm-gemma-e2b.safetensors \
+  > /tmp/rtm-gemma-e2b.json
+python research/evaluations/rtm_cross_backbone_evaluation.py \
+  --fixtures /tmp/rtm-r671-fixtures.json --audit /tmp/rtm-gemma-e2b.json
+```
+
+두 번째 명령에 `--precise-tool-head`를 추가하면 R672를 실행합니다. R671과 R672에서 일반 질의와 도구 질의는 같은 베이스 체크포인트를 사용합니다. 실험 어댑터는 기존 배포용 가중치와 별도입니다.
