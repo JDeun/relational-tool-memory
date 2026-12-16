@@ -212,3 +212,55 @@ class Rejection(unittest.TestCase):
             old, new = (np.asarray(data[k]) for k in ("original", "changed"))
             self.assertTrue(np.any(old != new))
             np.testing.assert_array_equal(model.symmetric(old).astype("f"), model.symmetric(new).astype("f"))
+
+
+class Duplicates(unittest.TestCase):
+    def test_split(self):
+        import rtm_pair_identify as test
+
+        for c in (0.0, 0.25, 0.8, 0.99):
+            for e in (0.01, 0.1, 0.18, 0.4):
+                np.testing.assert_allclose(test.invert(*test.moments(c, e)), [c, e], rtol=0, atol=1e-12)
+        with self.assertRaises(ValueError):
+            test.invert(*test.moments(1, 0.1))
+        self.assertTrue(test.identify()["pass"])
+
+    def test_counts(self):
+        import rtm_pair_pattern as test
+
+        for n in (1, 4, 16, 64):
+            table = test.complete(n)
+            self.assertEqual(table.shape, (2, (n + 1) * (n + 2) // 2))
+            self.assertTrue((table >= 0).all())
+            tied = test.trial.calibration(n, test.trial.rates("tie"))
+            self.assertLessEqual(table.min(0).sum(), tied.min(0).sum() + 1e-12)
+
+    def test_repeated(self):
+        import rtm_pair_duplicates as test
+
+        for bit in (0, 1):
+            np.testing.assert_allclose(test.law([bit] * 3, 1.0), test.law([bit], 0.0))
+            np.testing.assert_allclose(test.law([bit] * 3, 0.0), test.law([bit], 0.0) ** 3)
+            np.testing.assert_array_equal(test.law([bit, bit, 1 - bit], 1.0), [0.0, 0.0])
+
+    def test_calibration(self):
+        import rtm_pair_finite as test
+
+        rng = np.random.default_rng(871)
+        shape = (4, 2, 32, 2, 2, 8)
+        r, off, on = rng.uniform(0.1, 0.9, size=(3, *shape))
+        pairs = np.stack([off + r * (on - off), off, on, r], axis=2)
+        y = rng.uniform(size=(4, 32, 8))
+        equal = test.risks(pairs, y, np.ones((2, 1)))
+        duplicated = test.risks(pairs, y, test.calibration(16, [0.3, 0.3]))
+        np.testing.assert_allclose(equal, duplicated, rtol=0, atol=1e-12)
+        known = test.risks(pairs, y, np.eye(2))
+        for i, (copy, error) in enumerate(test.task.WORLDS.values()):
+            total = np.zeros((4, 32))
+            for bits in test.task.BITS:
+                prob = test.repeated.law(bits, copy, error)
+                q = off + test.repeated.posterior(r, prob) * (on - off)
+                total += (prob[None, :, None, None, None, None] * (q - y[:, None, :, None, None, :]) ** 2).mean(
+                    (1, 3, 4, 5)
+                )
+            np.testing.assert_allclose(known[i], total, rtol=0, atol=1e-12)
