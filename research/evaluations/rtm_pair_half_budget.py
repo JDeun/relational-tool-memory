@@ -137,7 +137,7 @@ def main():
             rows = b.fresh.read(args.commit / f"r{v}.json.gz")["rows"]
             proofs = {name: b.fresh.read(args.commit / f"r{v}-{name}.json.gz") for name in fit.lm.infer.MODELS}
             assert all(p["model"] == name for name, p in proofs.items())
-            w, selected = policy(training, rows, proofs, schedules()[v])
+            w, selected, _ = policy(training, rows, proofs, schedules()[v])
             digests[str(v)] = {
                 "inputs": study.digest(rows),
                 "selection": study.digest(selected.tolist()),
