@@ -13,7 +13,7 @@ b, trial, delayed = regime.b, regime.trial, regime.delayed
 ROOT = Path("research/results")
 
 
-def reference(data, weights):
+def reference(data, weights, *, components=None):
     logs = []
     for run in regime.RUNS:
         trial.select_fixture(run)
@@ -26,10 +26,13 @@ def reference(data, weights):
     for block, (_, points), prior, swap in zip(order, selected, starts, masks["fall"], strict=True):
         for i, (chance, a, c) in points.items():
             posterior = prior * chance / (prior * chance + (1 - prior) * (1 - chance))
-            keyed[int(block), i] = (not swap, posterior, torch.lerp(c, a, float(posterior)))
+            keyed[int(block), i] = (not swap, posterior, a, c)
     identities, beliefs = [], []
     for test in data["tests"]:
-        correct, p, raw = keyed[tuple(test["index"])]
+        correct, p, a, c = keyed[tuple(test["index"])]
+        raw = torch.lerp(c, a, float(p))
+        if components is not None:
+            components.append((a, c))
         torch.testing.assert_close(raw, raw.new_tensor(test["row"][1]), rtol=0, atol=1e-10)
         identities.append(float(correct))
         beliefs.append(p)

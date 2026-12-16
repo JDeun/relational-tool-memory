@@ -16,7 +16,7 @@ ret, delayed = regime.ret, regime.delayed
 ROOT = Path("research/results")
 
 
-def dataset():
+def dataset(*, components=None):
     weights = b.decoder.RevisionWeights.load(b.decoder.plan.WEIGHTS)
     archive = b.fresh.read(ROOT / "rtm-autoresearch-747-budget-evidence.json.gz")
     assert digest(archive["sealed"]) == archive["seal"]
@@ -40,12 +40,14 @@ def dataset():
                 assert ref["ref"] == (run, n, i)
                 ctx, mass, _ = ref["row"]
                 torch.testing.assert_close(a.new_tensor(mass), torch.lerp(c, a, chance), rtol=0, atol=1e-10)
+                if components is not None:
+                    components.append((a, c))
                 rows.append((ctx, mass, chance))
                 labels.append(float(not swap))
     fresh = b.fresh.read(ROOT / "rtm-autoresearch-756-regime-evidence.json.gz")
     assert digest(fresh["sealed"]) == fresh["seal"]
     data = fresh["sealed"]["data"]
-    correct, p = identity.reference(data, weights)
+    correct, p = identity.reference(data, weights, components=components)
     for item, r in zip(data["tests"], p, strict=True):
         ctx, mass, _ = item["row"]
         rows.append((ctx, mass, float(r)))
