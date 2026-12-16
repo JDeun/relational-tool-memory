@@ -52,7 +52,7 @@ def expected(first, scores, loss, full):
     return result
 
 
-def evaluate(v):
+def evaluate(v, extra=None):
     s = study.b.fresh.read(ROOT / f"rtm-autoresearch-{v}-probe-evidence.json.gz")
     ref = json.loads((ROOT / f"rtm-autoresearch-{v}-forecast-commitment.json").read_bytes())
     assert ref["commitment"] == s["seal"] == study.digest(s["sealed"])
@@ -61,6 +61,9 @@ def evaluate(v):
     data = s["sealed"]
     x = np.asarray([r[1] for r in data["rows"]]).reshape(2, 32, 4, 16)[0]
     pred, scores = conditional(x, np.asarray(data["flags"], bool))
+    if extra:
+        assert scores.keys().isdisjoint(extra)
+        scores.update(extra)
     checks = np.array(data["predictions"]["checked"])
     np.testing.assert_allclose(pred, checks[:, :, 0], atol=1e-12, rtol=0)
     first = np.asarray(data["actions"]["qwen-2b"]["value"])
