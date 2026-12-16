@@ -280,3 +280,22 @@ class TrustRange(unittest.TestCase):
             for r in (0.0, 0.3, 0.9, 1.0):
                 candidate = a + r * (b - a)
                 np.testing.assert_allclose(study.constrain(candidate, a, b), candidate, atol=1e-12, rtol=0)
+
+    def test_triangle(self):
+        import rtm_pair_triangle as study
+
+        x = np.array([[0.0, 1.0, 0.0], [0.0, 0.0, 1.0]])
+        for y, expected in (
+            ([0.25, 0.5], [0.25, 0.5]),
+            ([1, 1], [0.5, 0.5]),
+            ([-1, -1], [0, 0]),
+            ([0.5, -1], [0.5, 0]),
+        ):
+            pred, w = study.nearest(x, np.asarray(y))
+            np.testing.assert_allclose(pred, expected, rtol=0, atol=1e-12)
+            self.assertAlmostEqual(w.sum(), 1)
+            self.assertTrue(np.all(w >= 0))
+        p, _ = study.nearest(np.zeros_like(x), np.ones(2))
+        np.testing.assert_array_equal(p, np.zeros(2))
+        p, _ = study.nearest(x[:, [0, 1, 1]], np.full(2, 0.75))
+        np.testing.assert_allclose(p, [0.75, 0], rtol=0, atol=1e-12)

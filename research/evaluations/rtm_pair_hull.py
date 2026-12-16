@@ -47,7 +47,7 @@ def assess(pred, y, novel, x):
     return {"effects": effects, "brier": {k: float(v.mean()) for k, v in loss.items()}, "models": models}
 
 
-def main():
+def main(run=873, assessor=assess):
     prefix = study.ROOT / "rtm-autoresearch-868"
     report = json.loads(study.Path(f"{prefix}-symmetric.json").read_bytes())
     s, key = study.signed.published()
@@ -69,11 +69,11 @@ def main():
     novel = np.array([r["novel"] for r in rows[4:]], bool).repeat(8).reshape(2, -1)
     x = np.array([r["x"] for r in rows[4:]]).reshape(2, -1, 16)
     panels = {
-        tag: assess({k: v.reshape(2, -1)[i] for k, v in pred.items()}, y[i], novel[i], x[i])
+        tag: assessor({k: v.reshape(2, -1)[i] for k, v in pred.items()}, y[i], novel[i], x[i])
         for i, tag in enumerate(("827", "848"))
     }
     return {
-        "run": 873,
+        "run": run,
         "newTargets": 0,
         "heldTargets": 2048,
         "panels": panels,
