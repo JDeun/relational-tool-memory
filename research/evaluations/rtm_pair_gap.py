@@ -11,7 +11,7 @@ trial, b, ROOT = horizon.trial, horizon.b, horizon.trial.ROOT
 
 
 def adjacent(x):
-    assert x.shape[-2:] == (8, 16)
+    assert x.shape[-1] == 16 and x.shape[-2] in (8, 64)
     current = x[..., 8:]
     np.testing.assert_allclose(current.sum(-1), 0.5, rtol=0, atol=1e-12)
     previous = np.concatenate([current[..., :1, :], current[..., :-1, :]], axis=-2)
