@@ -311,3 +311,18 @@ class Drift(unittest.TestCase):
         np.testing.assert_allclose(test.switch(test.switch(t, 0.25), 0.25), test.switch(t, 0.375), rtol=0, atol=1e-12)
         x = np.array([[[0.1]], [[0.5]]])
         self.assertAlmostEqual(test.crossing(x, np.full_like(x, 0.2)), 0.25)
+
+    def test_history_and_current(self):
+        import rtm_pair_recent as test
+
+        p = test.trial.rates("verified")
+        a, b = [test.trial.calibration(n, p) for n in (4, 3)]
+        baseline = test.joint(a, b, 0).reshape(2, 5, 4)
+        total = np.zeros((2, 8))
+        for i in range(5):
+            total[:, i : i + 4] += baseline[:, i]
+        np.testing.assert_allclose(total, test.trial.calibration(7, p), rtol=0, atol=1e-12)
+        for rate in (0.0, 0.25, 1.0):
+            joint = test.joint(a, b, rate).reshape(2, 5, 4)
+            np.testing.assert_allclose(joint.sum(1), b, rtol=0, atol=1e-12)
+            np.testing.assert_allclose(joint.sum(2), test.decay.switch(a, rate), rtol=0, atol=1e-12)
