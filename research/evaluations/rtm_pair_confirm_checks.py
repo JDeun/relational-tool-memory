@@ -92,3 +92,16 @@ class Confirmation(unittest.TestCase):
                 np.testing.assert_array_equal(values[:, :, : t + 1], ref[key][:, :, : t + 1])
         np.testing.assert_array_equal(ref["ordered"][:, :, 0], ref["copies"][:, :, 0])
         np.testing.assert_array_equal(ref["ordered"][:, :, 1:, 4:8], x[:, :, :-1])
+
+    def test_reactivation(self):
+        import rtm_pair_reactivation as probe
+
+        x = np.zeros((1, 3, 3, 4))
+        x[..., 2] = 1
+        x[..., 0] = [[[0.5, 0.5, 0.5], [0.8, 0.2, 0.1], [0.7, 0.2, 0.9]]]
+        truth = np.array([[[0], [0], [1]]])
+        report = probe.audit(x, truth, np.broadcast_to(truth, (1, 3, 3)))
+        self.assertEqual([g["environments"] for g in report["groups"].values()], [1, 1, 1])
+        self.assertEqual(report["transitions"]["withdraw"]["incorrect"]["n"], 1)
+        self.assertEqual(report["transitions"]["activate"]["repeat"]["toward"], 1)
+        self.assertEqual(report["brier"]["verified"], 0)
