@@ -163,3 +163,23 @@ python research/evaluations/rtm_math_generation_isolation.py evaluate \
 R674에서 Qwen 2B와 OLMo 2 1B의 구조 대비 이득이 재현됐지만, 경험 빈도 비교 기준은 충족되지 않았습니다. Qwen 4B·Gemma E4B·OLMo 3 7B·Gemma 12B의 R675 어댑터와 합성 보정을 그대로 사용해 별도의 1,024건에서 평가합니다. IP 네트워크 호스트 비트, Base64 알파벳, 쿼리의 누락 값, BZ2 스트림 종료를 쓰는 새 OpenAPI·MCP 스코프 16개를 구성합니다. R674와 다른 승인 등록, 공급자 키와 정책 인스턴스를 사용합니다. 입력 준비 단계에서는 목표 실행을 거부합니다. 네 후보의 가중치 해시를 등록하고 예측을 GitHub에 봉인한 뒤 목표 공급자를 개방합니다.
 
 기존 Qwen 제품, 동일 증거의 직접 구조 계산, 경험 빈도, 학습된 관계 분포의 정확 합산을 함께 채점합니다. 도구 판독 효용과 기존 제품 대비 0.005 비열등성의 기준은 R674와 같습니다. 정확 합산 대비 개선의 쌍체 구간으로 백본 내부 판독의 추가 이득을 별도로 판단합니다. R674 결과는 이 후보들의 보정에 사용하지 않습니다.
+
+### R677 결과
+
+새 OpenAPI·MCP 스코프 16개에서 네 후보의 확률과 비교군을 먼저 봉인한 뒤 1,024건을 실제 실행했습니다. 네 후보가 전 건에서 확률을 제출했고, 새 구조군에서도 두 대조군보다 평균 오차가 낮았습니다. 기존 제품의 Brier는 `0.14854`, 학습된 관계 분포의 정확 합산은 `0.14855`, 경험 빈도는 `0.15929`, 직접 구조 계산은 `0.16471`이었습니다. Mac과 GB10에서 서명된 기록을 독립 채점한 출력이 바이트 단위로 일치했습니다. [결과 공개 전 GitHub 커밋](https://github.com/JDeun/relational-tool-memory/commit/866aefdc234422b82c354969520a2012c95cedad) · [예측 봉인](../research/results/rtm-autoresearch-677-forecast-commitment.json)
+
+| 후보 | Brier | 구조 대비 개선 [95% 구간] | 경험 빈도 대비 개선 [95% 구간] | 제품 대비 비열등성 |
+| --- | ---: | ---: | ---: | --- |
+| Qwen3.5 4B | 0.15228 | 0.01243 [0.00675, 0.01813] | 0.00702 [0.00415, 0.00993] | 미달 |
+| Gemma 4 E4B | 0.15164 | 0.01307 [0.00761, 0.01850] | 0.00765 [0.00487, 0.01045] | 통과 |
+| OLMo 3 7B | 0.15128 | 0.01343 [0.00807, 0.01882] | 0.00802 [0.00529, 0.01068] | 통과 |
+| Gemma 4 12B | 0.15097 | 0.01374 [0.00846, 0.01907] | 0.00833 [0.00564, 0.01097] | 통과 |
+
+네 후보 모두 구조 및 경험 빈도 대비 효용 기준을 통과했습니다. Qwen 4B의 제품 대비 개선 하한은 `−0.00506`으로 허용 폭 `−0.005`에 미달했습니다. 나머지 세 후보의 하한은 Gemma E4B `−0.00409`, OLMo 3 7B `−0.00384`, Gemma 12B `−0.00336`이었습니다. 정확 합산을 대조로 두면 네 후보의 개선 구간이 모두 음수였습니다. R674의 경험 빈도 비교 미달과 함께 보면 새 도구에서의 효용은 입력 분포에 따라 달랐습니다. 이 판정은 새 백본의 통제 시험에 해당하며 제품 채택 근거는 [승인 배포 범위](../docs/commercial-readiness.md)에 기록합니다. [채점표](../research/results/rtm-autoresearch-677-fresh-tool-gb10.json) · [서명된 예측·실행 증거](../research/results/rtm-autoresearch-677-fresh-tool-evidence-gb10.json.gz)
+
+```sh
+export PYTHONPATH=".:tests:research/runtime:research/evaluations"
+python research/evaluations/rtm_fresh_backbone_trial.py \
+  --cohort 677 --revision-weights research/models/rtm-paired-revision.safetensors \
+  audit --inputs research/results/rtm-autoresearch-677-fresh-tool-evidence-gb10.json.gz
+```
