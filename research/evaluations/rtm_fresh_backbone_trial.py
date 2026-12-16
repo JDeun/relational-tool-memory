@@ -27,8 +27,9 @@ from rtm_service.ledger import canonical
 
 RUN = 674
 BRIDGES = {
-    "qwen-2b": "8135fc2cc5d5fe4ae1516cf300cc50123f525d2668e77fdb76e90533f68ff548",
-    "gemma-e2b": "7c26ea36057040c4873a0d3801f84ebbea28a1deab2a42c12f154a67f7594f04",
+    "qwen-2b": (672, "8135fc2cc5d5fe4ae1516cf300cc50123f525d2668e77fdb76e90533f68ff548"),
+    "gemma-e2b": (672, "7c26ea36057040c4873a0d3801f84ebbea28a1deab2a42c12f154a67f7594f04"),
+    "olmo-1b": (675, "a728f3d173e58ea4ae86f431d99c042ffe16217046594a56b97e3d38ff334840"),
 }
 
 
@@ -92,8 +93,9 @@ def predict(args, weights):
     repo, revision = verify_checkpoint(args.model, args.checkpoint)
     with args.bridge.open("rb") as file:
         bridge_sha = file_digest(file, "sha256").hexdigest()
-    assert source["run"] == 672 and (source["model"], source["revision"]) == (repo, revision)
-    assert bridge_sha == BRIDGES[args.model] == source["adaptation"]["sha256"]
+    registered_run, registered_bridge = BRIDGES[args.model]
+    assert source["run"] == registered_run and (source["model"], source["revision"]) == (repo, revision)
+    assert bridge_sha == registered_bridge == source["adaptation"]["sha256"]
     assert source["adaptation"]["preciseToolHead"] and source["signedSeal"] != prepared["seal"]
     torch.set_num_threads(4)
     runtime = Runtime(args.checkpoint, args.device, precise_tool_head=True)
@@ -106,8 +108,11 @@ def predict(args, weights):
     logits, _ = scores(runtime, rows, source["adaptation"]["batchSize"], bridge)
     values = iter(probabilities(rows, logits, source["tool"]["calibration"]["RTM"]))
     forecasts = {case["attempt"]: next(values) if case["predicted"] else None for case in prepared["cases"]}
+    with Path(__file__).open("rb") as file:
+        predictor = file_digest(file, "sha256").hexdigest()
     write(args.output, {"model": args.model, "bridgeSha256": bridge_sha, "forecastInputs": prepared["seal"],
-                        "sourceReportSha256": digest(source), "revision": revision, "forecasts": forecasts})
+                        "sourceReportSha256": digest(source), "revision": revision, "predictorSha256": predictor,
+                        "forecasts": forecasts})
 
 
 def freeze(args, weights):
@@ -117,7 +122,8 @@ def freeze(args, weights):
     assert [candidate["model"] for candidate in candidates] == sorted(BRIDGES)
     attempts = {case["attempt"]: case["predicted"] for case in prepared["cases"]}
     for candidate in candidates:
-        assert candidate["bridgeSha256"] == BRIDGES[candidate["model"]] and candidate["forecastInputs"] == prepared["seal"]
+        assert candidate["bridgeSha256"] == BRIDGES[candidate["model"]][1]
+        assert candidate["forecastInputs"] == prepared["seal"]
         assert candidate["forecasts"].keys() == attempts.keys()
         for attempt, value in candidate["forecasts"].items():
             assert 0 <= value <= 1 if attempts[attempt] else value is None
@@ -193,7 +199,7 @@ if __name__ == "__main__":
     model.set_defaults(run=predict)
     seal = modes.add_parser("freeze")
     seal.add_argument("--inputs", type=Path, required=True)
-    seal.add_argument("--forecasts", type=Path, nargs=2, required=True)
+    seal.add_argument("--forecasts", type=Path, nargs=len(BRIDGES), required=True)
     seal.add_argument("--output", type=Path, required=True)
     seal.set_defaults(run=freeze)
     final = modes.add_parser("outcome")
