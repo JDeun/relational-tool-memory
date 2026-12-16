@@ -1,5 +1,6 @@
-"""R854. Re-estimate only the uninspected binding and preserve the verified support."""
+"""R854–855. Re-estimate only the uninspected binding and preserve the verified support."""
 
+import argparse
 import json
 
 import numpy as np
@@ -48,7 +49,20 @@ def panel(raw):
     return r, off, on, np.array(flags)[..., ::-1], np.array(labels)[:, :, None, None], np.array(novel, bool)
 
 
-def evaluate(raw, hidden, data):
+def weighted_ridge(train, residual, test, influence):
+    x, y = fit.lm.flatten(train), fit.lm.flatten(residual)
+    weights = influence.ravel()
+    assert np.isfinite(weights).all() and np.all(weights >= 0) and weights.mean() > 0
+    w = weights / weights.mean()
+    mu, std = x.mean(0), x.std(0)
+    std[std < 1e-10] = 1
+    z = (x - mu) / std
+    intercept = np.average(y, axis=0, weights=w)
+    coef = np.linalg.solve(z.T @ (w[:, None] * z) + np.eye(x.shape[1]), z.T @ (w[:, None] * (y - intercept)))
+    return intercept + ((test - mu) / std) @ coef
+
+
+def evaluate(raw, hidden, data, weighted=False):
     r, off, on, truth, y, novel = data
     training = (truth[:4] - r[:4])[..., None]
     x = hidden["aligned"][..., 1, :]
@@ -63,7 +77,11 @@ def evaluate(raw, hidden, data):
     for k, z in features.items():
 
         def predict(values, z=z):
-            delta = fit.utility.internal.ridge(z[:4], training, values)[..., 0]
+            if weighted:
+                influence = (on[:4] - off[:4]) ** 2
+                delta = weighted_ridge(z[:4], training, values, influence)[..., 0]
+            else:
+                delta = fit.utility.internal.ridge(z[:4], training, values)[..., 0]
             return np.clip(r[4:] + delta, 0, 1)
 
         weights[k] = predict(z[4:])
@@ -87,6 +105,9 @@ def evaluate(raw, hidden, data):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--weighted", action="store_true")
+    weighted = parser.parse_args().weighted
     torch.set_num_threads(1)
     rows = b.fresh.read(ROOT / "rtm-autoresearch-834-inputs.json.gz")["rows"]
     ref = json.loads((ROOT / "rtm-autoresearch-834-update.json").read_bytes())
@@ -97,10 +118,15 @@ if __name__ == "__main__":
     for name, r in ref["models"].items():
         path = ROOT / f"rtm-autoresearch-834-{name}.json.gz"
         assert r["sha256"] == b.decoder.sha256_file(path) and r["ordinaryPreserved"]
-        models[name] = evaluate(raw, fit.states(b.fresh.read(path), raw.shape), data)
+        models[name] = evaluate(raw, fit.states(b.fresh.read(path), raw.shape), data, weighted)
+        if weighted:
+            prior = json.loads((ROOT / "rtm-autoresearch-854-unchecked.json").read_bytes())["models"][name]
+            result = models[name]
+            result["vsUnweighted"] = prior["targetBrier"]["updated"] - result["targetBrier"]["updated"]
+            result["pass"] = result["pass"] and result["vsUnweighted"] > 0
     b.decoder.print_report(
         {
-            "run": 854,
+            "run": 855 if weighted else 854,
             "newTargets": 0,
             "heldTargets": 128,
             "models": models,

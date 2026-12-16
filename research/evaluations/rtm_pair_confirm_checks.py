@@ -41,3 +41,41 @@ class Confirmation(unittest.TestCase):
             self.assertAlmostEqual(drift.evidence(0, n), 1 / (1 + n))
         self.assertGreater(drift.posterior(0, 0)[0], drift.posterior(0, 8)[0])
         self.assertEqual(drift.posterior(64, 16)[1]["adaptive"], 0.5)
+
+    def test_group_bound(self):
+        import rtm_pair_scale_bound as bound
+
+        p = np.array([0.1, 0.8, 0.2, 0.3, 0.5, 0.5])
+        y = np.array([1, 0, 0, 1, 0, 1])
+        d = np.array([0.2, -0.5, 0.4, 0.1, 0.0, 0.0])
+        g = np.repeat([0, 1, 2], 2)
+        score = bound.best(y, p, d, g)
+        grid = np.linspace(0, 1, 1001)[:, None]
+        brute = np.mean([np.min(((p[g == k] + grid * d[g == k] - y[g == k]) ** 2).mean(1)) for k in range(3)])
+        self.assertLessEqual(score["brier"], brute + 1e-12)
+        self.assertLess(brute - score["brier"], 1e-7)
+
+    def test_equal_influence(self):
+        import rtm_pair_unchecked as method
+
+        rng = np.random.default_rng(855)
+        x, y = rng.normal(size=(5, 6, 16)), rng.normal(size=(5, 6, 1))
+        x[..., 4] = 1
+        test = rng.normal(size=(5, 6, 16))
+        expected = method.fit.utility.internal.ridge(x, y, test)
+        got = method.weighted_ridge(x, y, test, np.full((5, 6), 0.25))
+        np.testing.assert_allclose(got, expected, atol=1e-12, rtol=0)
+
+    def test_verified_support(self):
+        import rtm_pair_unchecked as method
+
+        x = np.zeros((2, 16))
+        x[0, [8, 9, 12, 13]] = [0.15, 0.10, 0.05, 0.20]
+        x[1, [10, 11, 14, 15]] = [0.10, 0.05, 0.15, 0.20]
+        r, off, on, verified = method.decode(x)
+        np.testing.assert_array_equal(verified, [False, True])
+        np.testing.assert_allclose(r, [0.5, 0.7])
+        np.testing.assert_allclose(off + r * (on - off), [0.6, 0.5])
+        x[0, 11] = 0.01
+        with self.assertRaises(AssertionError):
+            method.decode(x)
