@@ -68,7 +68,7 @@ def evaluate(pair, phase, y, reference):
     }
 
 
-def report():
+def load_data():
     doc = b.fresh.read(split.archive)
     entries, key = trial.load()
     assert key == doc["source"] and doc["run"] == 969
@@ -106,12 +106,17 @@ def report():
         2,
         64,
     )
+    return key, (np.moveaxis(joint, 4, 0), phase, y, reference)
+
+
+def report():
+    key, inputs = load_data()
     return {
         "run": 969,
         "commitment": key,
         "newTargets": 0,
         "inputs": DIGEST,
-        **evaluate(np.moveaxis(joint, 4, 0), phase, y, reference),
+        **evaluate(*inputs),
     }
 
 
