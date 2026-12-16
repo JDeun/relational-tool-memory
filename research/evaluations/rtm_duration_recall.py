@@ -19,26 +19,37 @@ from rtm_model.revision_evidence import digest
 from rtm_model.revision_memory import RevisionWeights
 
 
-def duration(first, prior, logs, phases=4, enter=1 / 6, leave=1 / 4, chance=0.5, *, waiting_phases=None):
-    """Return priors before each witness and probability of a change after it."""
+def stream(first, prior, phases=4, enter=1 / 6, leave=1 / 4, chance=0.5, *, waiting_phases=None):
+    """Yield the next prior and previous state probability, then consume one likelihood."""
     assert 0 <= chance <= 1 and 0 < enter <= 1 and 0 < leave <= 1
     fixed = (1 - chance) * first
     waiting = first.new_zeros(phases if waiting_phases is None else waiting_phases, len(first))
     waiting[0] = chance * first
     active = first.new_zeros(phases, len(first), len(prior))
-    forecasts, probabilities = [], []
-    for evidence in logs.exp():
-        forecasts.append(fixed + waiting.sum(0) + active.sum((0, 1)))
+    probability = None
+    while True:
+        evidence = yield fixed + waiting.sum(0) + active.sum((0, 1)), probability
         fixed = fixed * evidence
         waiting = waiting * evidence
         active = active * evidence
         z = fixed.sum() + waiting.sum() + active.sum()
-        probabilities.append(active.sum() / z)
+        probability = active.sum() / z
         # Return to A without multiplying A's likelihood by the observations of B.
         fixed = (fixed + leave * active[-1].sum(-1)) / z
         arriving = enter * waiting[-1, :, None] * prior
         active = ((1 - leave) * active + torch.cat([arriving[None], leave * active[:-1]])) / z
         waiting = ((1 - enter) * waiting + torch.cat([torch.zeros_like(waiting[:1]), enter * waiting[:-1]])) / z
+
+
+def duration(first, prior, logs, phases=4, enter=1 / 6, leave=1 / 4, chance=0.5, *, waiting_phases=None):
+    """Return priors before each witness and probability of a change after it."""
+    forward = stream(first, prior, phases, enter, leave, chance, waiting_phases=waiting_phases)
+    forecasts, probabilities = [], []
+    state, _ = next(forward)
+    for evidence in logs.exp():
+        forecasts.append(state)
+        state, probability = forward.send(evidence)
+        probabilities.append(probability)
     priors = torch.stack(forecasts)
     torch.testing.assert_close(priors.sum(-1), torch.ones_like(priors[:, 0]), rtol=0, atol=1e-12)
     return priors, torch.stack(probabilities)
