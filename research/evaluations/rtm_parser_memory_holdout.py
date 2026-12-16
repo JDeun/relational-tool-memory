@@ -108,17 +108,27 @@ def numeric_forecasts(rows, fitted):
             for row in rows]
 
 
+def forecast_seal(rows, forecasts, revision_evidence_seal=None):
+    proof = {"evidence": frozen_evidence(rows), "forecasts": forecasts}
+    if revision_evidence_seal is not None:
+        proof["revisionEvidenceSeal"] = revision_evidence_seal
+    return grouped.seal(proof)
+
+
 @torch.inference_mode()
-def qwen_readout(rows, fitted, numeric, capture, calls, args, *, estimator=inferred.ESTIMATOR, run=RUN):
+def qwen_readout(rows, fitted, numeric, capture, calls, args, *, estimator=inferred.ESTIMATOR, run=RUN,
+                 memory=None, row_address=qwen.row_address, revision_evidence_seal=None):
     device = torch.device(args.device)
-    memory = qwen.JointParserMemory(fitted[PLANNER], estimator).to(device)
+    if memory is None:
+        memory = qwen.JointParserMemory(fitted[PLANNER], estimator)
+    memory = memory.to(device)
     model = qwen.PersistentRTM.load(args.checkpoint, args.weights, scope=f"r{run}-held-parser", threads=4,
                                    warmup=False).to(device)
     bridge = qwen.expanded_bridge(model.bridge)
     original = qwen.general_logits(model, device)
     anchors = qwen.calibration_anchors(model, device, args.batch)
     reader = qwen.ReusedPrompts(model, device)
-    observed = torch.tensor([qwen.row_address(row, memory, (row["preview"],)) for row in rows], device=device)
+    observed = torch.tensor([row_address(row, memory, (row["preview"],)) for row in rows], device=device)
 
     def decode(entries):
         relation = memory(entries)
@@ -131,7 +141,7 @@ def qwen_readout(rows, fitted, numeric, capture, calls, args, *, estimator=infer
     tensor_delta = float(np.max(np.abs(relations[:, 1::2].sum(-1).numpy() - learned)))
     assert tensor_delta < 1e-12
     predicted = [row | {"qwenJoint": float(value)} for row, value in zip(numeric, probabilities, strict=True)]
-    seal = grouped.seal({"evidence": rows, "forecasts": predicted})
+    seal = forecast_seal(rows, predicted, revision_evidence_seal)
     print(f"R{run} sealed {len(predicted)} forecasts before executing held outcomes: {seal}", file=sys.stderr, flush=True)
 
     indexes, repaired, withdrawn, outcomes = [], [], [], []
@@ -144,10 +154,10 @@ def qwen_readout(rows, fitted, numeric, capture, calls, args, *, estimator=infer
         repeat = capture(calls, episode, "preview", request["profile"], 80, path=request["path"])
         assert repeat["request"] == request | {"sequence": 80} and repeat["values"] == row["preview"]["values"]
         indexes.append(index)
-        repaired.append(qwen.row_address(row, memory, (repeat,)))
-        withdrawn.append(qwen.row_address(row, memory, ()))
+        repaired.append(row_address(row, memory, (repeat,)))
+        withdrawn.append(row_address(row, memory, ()))
         row["replayedPreview"] = repeat
-    assert len(indexes) == 64 and seal == grouped.seal({"evidence": frozen_evidence(rows), "forecasts": predicted})
+    assert len(indexes) == 64 and seal == forecast_seal(rows, predicted, revision_evidence_seal)
     replayed, rerun = decode(torch.tensor(repaired, device=device))
     canonical, same = decode(observed[indexes])
     removed, _ = decode(torch.tensor(withdrawn, device=device))
@@ -215,10 +225,10 @@ def run(calls, args):
     return archive
 
 
-def verify_trials(archive, namespace, tools):
+def verify_trials(archive, namespace, tools, *, calibration_calls=None, revision_evidence_seal=None):
     rows, forecasts = archive["rows"], archive["forecasts"]
     assert [row["episode"] for row in rows] == list(range(experiment.CALIBRATION_CASES, experiment.END))
-    assert archive["forecastSeal"] == grouped.seal({"evidence": frozen_evidence(rows), "forecasts": forecasts})
+    assert archive["forecastSeal"] == forecast_seal(rows, forecasts, revision_evidence_seal)
     independent_replays = 0
     for row in rows:
         episode = row["episode"]
@@ -244,7 +254,9 @@ def verify_trials(archive, namespace, tools):
             assert replay["packet"]["receipt"]["attempt"] != preview["packet"]["receipt"]["attempt"]
             independent_replays += 1
     assert independent_replays == 64
-    assert archive["physicalCalls"] == 4 * len(archive["calibration"]) + 7 * len(rows) + independent_replays
+    if calibration_calls is None:
+        calibration_calls = 4 * len(archive["calibration"])
+    assert archive["physicalCalls"] == calibration_calls + 7 * len(rows) + independent_replays
     return independent_replays
 
 

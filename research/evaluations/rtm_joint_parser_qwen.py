@@ -29,6 +29,14 @@ TEXT_CONTROLS = ("The capital city of South Korea is", "Complete the series 2, 4
                  "대한민국의 수도는", "Un gato doméstico normalmente tiene cuatro")
 
 
+def query_addresses():
+    permutation = []
+    for target in range(4):
+        order = (target, *(point for point in range(4) if point != target))
+        permutation.append([sum(((mask >> j) & 1) << point for j, point in enumerate(order)) for mask in range(16)])
+    return torch.tensor(permutation, dtype=torch.long)
+
+
 class JointParserMemory(torch.nn.Module):
     def __init__(self, fitted, estimator=inferred.ESTIMATOR):
         super().__init__()
@@ -36,11 +44,7 @@ class JointParserMemory(torch.nn.Module):
         matrices = [[lane[estimator] for lane in fitted[scope]] for scope in self.scopes]
         self.register_buffer("tables", torch.as_tensor(np.asarray(matrices), dtype=torch.float64))
         self.register_buffer("masks", torch.arange(16, dtype=torch.long))
-        permutation = []
-        for target in range(4):
-            order = (target, *(point for point in range(4) if point != target))
-            permutation.append([sum(((mask >> j) & 1) << point for j, point in enumerate(order)) for mask in range(16)])
-        self.register_buffer("addresses", torch.tensor(permutation, dtype=torch.long))
+        self.register_buffer("addresses", query_addresses())
 
     def forward(self, rows):
         scope, route, gate, known, seen, query = rows.T
