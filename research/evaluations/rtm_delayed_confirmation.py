@@ -119,7 +119,7 @@ def compare(delta, novel):
     }
 
 
-def audit(samples, files):
+def forecasts(samples, files):
     rows = [s["row"] for s in samples]
     test = samples[256:]
     ctx = torch.tensor([c for c, *_ in rows])
@@ -148,6 +148,12 @@ def audit(samples, files):
             predictions[name + "/" + arm] = decode(x, ctx, target)[take]
             if j:
                 predictions[name + "/off"] = decode(x, ctx, target, True)[take]
+    return predictions, proofs
+
+
+def audit(samples, files):
+    predictions, proofs = forecasts(samples, files)
+    test = samples[256:]
     observed = labels(test)
     novel = np.asarray([s["novel"] for s in test])
     losses = {k: (p.numpy() - observed) ** 2 for k, p in predictions.items()}
