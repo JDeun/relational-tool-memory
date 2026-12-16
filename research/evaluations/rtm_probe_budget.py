@@ -53,7 +53,7 @@ def streams(first, weights):
             yield run, (weights.prior, prior, joint, points), results, labels, reference
 
 
-def play(public, outcomes, policy, thresholds, *, random_first=None, memories=None):
+def play(public, outcomes, policy, thresholds, *, random_first=None, memories=None, costs=None):
     prior, first, joint, points = public
     forward = dr.stream(first, prior, 4, 1 / 32, 1 / 4, 0.25, waiting_phases=1)
     state, _ = next(forward)
@@ -72,7 +72,11 @@ def play(public, outcomes, policy, thresholds, *, random_first=None, memories=No
         assert abs(float(marginal - p * prob1 - (1 - p) * prob0)) < 1e-12
         scores["gain"].append(float(p * (1 - p) * (prob1 - prob0) ** 2))
         scores["uncertainty"].append(float(marginal * (1 - marginal)))
-        if policy in ("all", "none"):
+        if costs is not None:
+            n, k = len(points) - i, 32 - sum(choices)
+            assert 0 <= k <= n
+            selected = k == n or (k > 0 and scores[policy][-1] >= costs[n, k])
+        elif policy in ("all", "none"):
             selected = policy == "all"
         elif i % 2 == 1:
             selected = not choices[-1]
