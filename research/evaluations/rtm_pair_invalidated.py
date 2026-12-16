@@ -93,13 +93,17 @@ def references(batch):
 
 
 def run(paths):
-    batch, refs = data()
-    assert batch == b.fresh.read(ROOT / "rtm-autoresearch-865-inputs.json.gz")
+    return score(paths, *data(), 865)
+
+
+def score(paths, batch, refs, version):
+    assert batch == b.fresh.read(ROOT / f"rtm-autoresearch-{version}-inputs.json.gz")
     original, changed = references(batch)
     checks = {}
     for path in paths:
         proof = b.fresh.read(path)
         name = proof["model"]
+        assert name not in checks
         assert proof["input"] == trial.digest(batch) and proof["run"] == 865 and name in refs
         clean = sum(v["cases"] for v in proof["ordinary"].values()) == 612 and all(
             v["maxLogitDelta"] == 0 for v in proof["ordinary"].values()
@@ -127,7 +131,7 @@ def run(paths):
     passed = {k: all(r[k]["aboveTolerance"] == 0 for r in results.values()) for k in original}
     valid = all(c["ordinary"] and max(c["restoration"], c["replay"]) <= 1e-6 for c in checks.values())
     return {
-        "run": 865,
+        "run": version,
         "newTargets": 0,
         "heldTargets": 1024,
         "inputDigest": trial.digest(batch),
