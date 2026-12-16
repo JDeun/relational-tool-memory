@@ -1,10 +1,9 @@
-from copy import deepcopy
 import math
+from copy import deepcopy
 
 import torch
 from torch import nn
 from torch.nn.functional import binary_cross_entropy_with_logits, cross_entropy
-
 
 MODEL = "Qwen/Qwen3-0.6B-Base"
 REVISION = "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
@@ -27,11 +26,11 @@ def load_checkpoint(*, device="cpu", dtype=torch.float32):
 
 
 class QwenBridge(nn.Module):
-    def __init__(self, layer_path=LAYER_PATH):
+    def __init__(self, layer_path=LAYER_PATH, *, hidden_size=1024):
         super().__init__()
         self.layer_path = layer_path
-        self.projection = nn.Parameter(torch.zeros(1024, 64))
-        self.gate = nn.Linear(1088, 1)
+        self.projection = nn.Parameter(torch.zeros(hidden_size, 64))
+        self.gate = nn.Linear(hidden_size + 64, 1)
         with torch.no_grad():
             self.gate.weight.zero_()
             self.gate.bias.zero_()
