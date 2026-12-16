@@ -7,6 +7,7 @@ import numpy as np
 import rtm_active_internal_memory as plan
 import rtm_adaptive_recall as adaptive
 import rtm_cross_backbone_evaluation as cross
+import rtm_duration_recall as duration
 import rtm_experience_trial as stream
 import rtm_fresh_backbone_trial as fresh
 import rtm_one_pair_trial as one
@@ -21,6 +22,7 @@ from rtm_model.revision_memory import RevisionWeights
 
 RUNS = (696, 697)
 CANDIDATE = "retain32-8"
+DURATION = (711, 712, 713, 714)
 
 
 def derive(scopes, weights):
@@ -32,12 +34,16 @@ def derive(scopes, weights):
         modes, change = retain.predict(weights, history, inputs, ((32, 8),))
         modes["recall32"] = replay.predict(weights, history, inputs)["recall32"]
         selected = CANDIDATE
-        if trial.fixture.run in (705, 706):
+        if trial.fixture.run in (705, 706, *DURATION):
             selected = "adaptive"
             direct, ratios = adaptive.predict(weights, history, inputs)
             modes[selected] = torch.lerp(modes["online"], modes[CANDIDATE], ratios.sigmoid()[:, None])
             modes["fixedHalf"] = (modes["online"] + modes[CANDIDATE]) / 2
             torch.testing.assert_close(modes[selected][:, 1::2].sum(-1), direct["mix1"], rtol=0, atol=1e-12)
+        if trial.fixture.run in DURATION:
+            selected = "duration"
+            modes[selected], active = duration.predict(weights, history, inputs, chance=0.25)
+            previous = change[0] * ratios.sigmoid()
         for i, (meta, group, _, query, (_, route, target, _)) in enumerate(batch):
             cases.append(
                 {
@@ -46,6 +52,11 @@ def derive(scopes, weights):
                     "ctx": 2 * route + target % 2,
                     "novel": trial.experiment.PANELS[group].startswith("novel/"),
                     "changeProbability": float(change[0, i]),
+                    **(
+                        {"active": float(active[i]), "previousActive": float(previous[i])}
+                        if selected == "duration"
+                        else {}
+                    ),
                     "memory": modes[selected][i].tolist(),
                     "direct": {name: float(values[i, 1::2].sum()) for name, values in modes.items()},
                 }
@@ -115,7 +126,7 @@ def score(run, scopes, cases, packets, seal, forecasts):
     losses = {arm: (np.asarray(values) - labels) ** 2 for arm, values in forecasts.items()}
     parts = (
         {key: np.asarray(positions) == i for i, key in enumerate(("before", "during", "return"))}
-        if run in (696, 701, 705)
+        if run in (696, 701, 705, 711, 713)
         else {}
     )
     comparisons = {}
@@ -123,6 +134,9 @@ def score(run, scopes, cases, packets, seal, forecasts):
     arms = {CANDIDATE: ("online", "recall32"), "on": (candidate, "off")}
     if candidate == "adaptive":
         arms[candidate] = ("online", CANDIDATE, "fixedHalf", "recall32")
+    if "duration" in forecasts:
+        arms["duration"] = ("online", "adaptive", CANDIDATE, "fixedHalf")
+        arms["on"] = ("duration", "off", "adaptive")
     for arm, controls in arms.items():
         comparisons[arm] = {}
         for control in controls:
@@ -130,7 +144,7 @@ def score(run, scopes, cases, packets, seal, forecasts):
             comparisons[arm][control] = one.comparison(delta, novel) | {
                 "sectionGains": {name: float(delta[mask].mean()) for name, mask in parts.items()}
             }
-    change = np.asarray([case["changeProbability"] for case in cases])
+    change = np.asarray([case.get("active", case["changeProbability"]) for case in cases])
     return {
         "cases": len(cases),
         "brier": {key: float(row.mean()) for key, row in losses.items()},

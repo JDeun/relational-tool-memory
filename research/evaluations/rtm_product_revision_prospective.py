@@ -188,7 +188,15 @@ FIXTURES = {RUN: Fixture(RUN, TOOLS, FIELDS, parse),
             705: Fixture(705, READOUT_TOOLS, {"openapi": ("request", "profile_no"), "mcp": ("preview", "value_id")},
                          readout_parse),
             706: Fixture(706, READOUT_TOOLS, {"openapi": ("test", "input_id"), "mcp": ("check", "field_id")},
-                         readout_parse)}
+                         readout_parse),
+            711: Fixture(711, EXTENDED_TOOLS, {"openapi": ("entry", "check_id"), "mcp": ("index", "dialect_id")},
+                         extended_parse),
+            712: Fixture(712, EXTENDED_TOOLS, {"openapi": ("sample", "test_case"), "mcp": ("record", "entry_id")},
+                         extended_parse),
+            713: Fixture(713, EXTENDED_TOOLS, {"openapi": ("value", "field_id"), "mcp": ("parse", "item_id")},
+                         extended_parse),
+            714: Fixture(714, EXTENDED_TOOLS, {"openapi": ("trial", "step_id"), "mcp": ("input", "query_id")},
+                         extended_parse)}
 fixture = FIXTURES[RUN]
 
 
@@ -229,6 +237,9 @@ def excursion(namespace, group):
     rng = Random(f"{namespace}/excursion/{group}")
     start = rng.randint(12, 28)
     stop = start + rng.randint(10, 24)
+    if fixture.run == 713:
+        start = rng.choice((2, 38)) + rng.randint(0, 6)
+        stop = start + rng.randint(5, 15)
     alternate = (group // 4) * 4 + (group + rng.randrange(1, 4)) % 4
     return start, stop, alternate
 
@@ -248,7 +259,7 @@ def provider(source, request, *, outcome_seal=None):
             raise ToolProtocolError("Expected a separate held policy.")
         group = experiment.coordinates(episode)[0]
         policy = experiment.world(episode, namespace=namespace)
-        if fixture.run in (696, 701, 705):
+        if fixture.run in (696, 701, 705, 711, 713):
             start, stop, alternate = excursion(namespace, group)
             if start <= experiment.coordinates(episode)[2] < stop:
                 other = episode + (alternate - group) * experiment.HELD_PER_SCOPE

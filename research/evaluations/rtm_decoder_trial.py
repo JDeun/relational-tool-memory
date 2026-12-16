@@ -28,6 +28,8 @@ from rtm_model.revision_memory import RevisionWeights
 
 RUNS = (701, 702)
 ADAPTIVE = (705, 706)
+DURATION = (711, 712)
+SHIFTED = (713, 714)
 DECODER = Path("research/models/rtm-r699-olmo-decoder.safetensors")
 EXPECTED = "e15c171700d94abc23dab344397ba7c60f6861563d888dc8d926f4dce3a8682c"
 
@@ -102,11 +104,27 @@ def verify(sealed, weights, runs=RUNS):
         computed.extend(excursion.derive(data["groups"][str(run)], weights))
     cases = data["cases"]
     for row, original in zip(cases, computed, strict=True):
-        for key in ("memory", "changeProbability"):
+        for key in (
+            "memory",
+            "changeProbability",
+            *(("active", "previousActive") if run in excursion.DURATION else ()),
+        ):
             np.testing.assert_allclose(row[key], original[key], rtol=1e-12, atol=1e-12)
         assert row["direct"].keys() == original["direct"].keys()
         assert all(abs(row["direct"][k] - v) <= 1e-12 for k, v in original["direct"].items())
-        assert row | {k: original[k] for k in ("memory", "changeProbability", "direct")} == original
+        assert (
+            row
+            | {
+                k: original[k]
+                for k in (
+                    "memory",
+                    "changeProbability",
+                    "direct",
+                    *(("active", "previousActive") if run in excursion.DURATION else ()),
+                )
+            }
+            == original
+        )
     rows = stream.inputs(cases)
     assert proof["model"] == "olmo-1b" and proof["bridge"] == fresh.BRIDGES[674]["olmo-1b"][1]
     assert proof["inputs"] == digest(rows)
@@ -123,6 +141,8 @@ def verify(sealed, weights, runs=RUNS):
 
 def audit(archive, weights, runs=RUNS):
     candidate = "adaptive" if runs == ADAPTIVE else excursion.CANDIDATE
+    if runs in (DURATION, SHIFTED):
+        candidate = "duration"
     sealed, seal = archive["sealed"], archive["seal"]
     assert seal == digest(sealed)
     forecasts = verify(sealed, weights, runs)
@@ -157,6 +177,10 @@ def audit(archive, weights, runs=RUNS):
         and stable["gain"] >= -0.002
     )
     decision = {}
+    if runs in (DURATION, SHIFTED):
+        import rtm_duration_metrics
+
+        decision.update(rtm_duration_metrics.evaluate(data=sealed["data"], reports=reports, runs=runs))
     if runs == ADAPTIVE:
         drift = reports["705"]["comparisons"][candidate]
         stationary = reports["706"]["comparisons"][candidate]
@@ -184,7 +208,10 @@ def audit(archive, weights, runs=RUNS):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--adaptive", action="store_true")
+    pair = parser.add_mutually_exclusive_group()
+    pair.add_argument("--adaptive", action="store_true")
+    pair.add_argument("--duration", action="store_true")
+    pair.add_argument("--shifted", action="store_true")
     modes = parser.add_subparsers(dest="phase", required=True)
     gpu = modes.add_parser("infer")
     model_arguments(gpu)
@@ -202,6 +229,8 @@ def main():
             cmd.add_argument("--published", required=True)
     args = parser.parse_args()
     runs = ADAPTIVE if args.adaptive else RUNS
+    if args.duration or args.shifted:
+        runs = DURATION if args.duration else SHIFTED
     torch.set_num_threads(1)
     weights = RevisionWeights.load(plan.WEIGHTS)
     if args.phase == "infer":
