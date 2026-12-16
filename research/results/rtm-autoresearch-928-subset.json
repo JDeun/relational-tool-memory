@@ -1,0 +1,222 @@
+{
+  "heldTargets": 32768,
+  "inputs": "84ca6f194b4a48bdcd10defaf9139d29433e9de7500e747bbe58043dfa1bb8de",
+  "maxDrift": 5.551115123125783e-16,
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "bounds": [
+        -0.0001923763764423976,
+        0.00011265581192451486
+      ],
+      "brier": {
+        "both": 0.1754278979796845,
+        "clipped": 0.17544844175412275,
+        "first": 0.17567191906621646,
+        "mean": 0.1756770908756042,
+        "none": 0.17633721102924504,
+        "oracle": 0.17450010758584658,
+        "second": 0.1761300386516868
+      },
+      "ceiling": 0.0009277903938379184,
+      "gain": -2.054377443823869e-05,
+      "groups": {
+        "beforeSecond": {
+          "adjusted": 0,
+          "gain": 0.0,
+          "requests": 7162,
+          "totalContribution": 0.0
+        },
+        "opposite": {
+          "adjusted": 70,
+          "gain": 0.0007843389644892824,
+          "requests": 328,
+          "totalContribution": 3.140419682037166e-05
+        },
+        "same": {
+          "adjusted": 615,
+          "gain": -0.0006062076646019036,
+          "requests": 702,
+          "totalContribution": -5.1947971258610386e-05
+        },
+        "unchanged": {
+          "adjusted": 0,
+          "gain": null,
+          "requests": 0,
+          "totalContribution": 0.0
+        }
+      },
+      "matched": -7.881608792227309e-05,
+      "novel": -0.00015572634887514724,
+      "pass": false,
+      "phases": {
+        "changedRule": -0.0012164243586175291,
+        "inspectionFault": 6.969887169240775e-05,
+        "returnedInspection": -1.3889462370513943e-05,
+        "returnedRule": 0.0004064098588784837,
+        "stableOrBefore": -7.460461884763017e-07
+      }
+    },
+    "848": {
+      "bounds": [
+        -3.3904762146775086e-05,
+        2.3524507015436878e-05
+      ],
+      "brier": {
+        "both": 0.1731977866223494,
+        "clipped": 0.17320418481209687,
+        "first": 0.17357445554320056,
+        "mean": 0.17317490282992726,
+        "none": 0.17392399060176514,
+        "oracle": 0.1717596104998229,
+        "second": 0.17329651606931207
+      },
+      "ceiling": 0.0014381761225264744,
+      "gain": -6.398189747468709e-06,
+      "groups": {
+        "beforeSecond": {
+          "adjusted": 0,
+          "gain": 0.0,
+          "requests": 7136,
+          "totalContribution": 0.0
+        },
+        "opposite": {
+          "adjusted": 64,
+          "gain": -8.367395904301602e-05,
+          "requests": 411,
+          "totalContribution": -4.1979977010106916e-06
+        },
+        "same": {
+          "adjusted": 563,
+          "gain": -2.7944144565246617e-05,
+          "requests": 645,
+          "totalContribution": -2.200192046458016e-06
+        },
+        "unchanged": {
+          "adjusted": 0,
+          "gain": null,
+          "requests": 0,
+          "totalContribution": 0.0
+        }
+      },
+      "matched": -2.4230372112596816e-05,
+      "novel": -8.399712086254818e-06,
+      "pass": false,
+      "phases": {
+        "changedRule": -7.009887770070972e-05,
+        "inspectionFault": -9.640102733037903e-06,
+        "returnedInspection": 4.2888849249301884e-05,
+        "returnedRule": -2.8780228564965554e-05,
+        "stableOrBefore": -5.913483412586603e-06
+      }
+    },
+    "886": {
+      "bounds": [
+        -8.579305598365833e-05,
+        4.785668134038278e-05
+      ],
+      "brier": {
+        "both": 0.1711333818323893,
+        "clipped": 0.17115589602452186,
+        "first": 0.17137179751823475,
+        "mean": 0.1713825636847322,
+        "none": 0.17200015538917113,
+        "oracle": 0.16957187895002385,
+        "second": 0.17193744208747408
+      },
+      "ceiling": 0.0015615028823654509,
+      "gain": -2.251419213254318e-05,
+      "groups": {
+        "beforeSecond": {
+          "adjusted": 0,
+          "gain": 0.0,
+          "requests": 7164,
+          "totalContribution": 0.0
+        },
+        "opposite": {
+          "adjusted": 45,
+          "gain": -0.0003458493421673336,
+          "requests": 477,
+          "totalContribution": -2.0137956080788345e-05
+        },
+        "same": {
+          "adjusted": 490,
+          "gain": -3.532872184387604e-05,
+          "requests": 551,
+          "totalContribution": -2.376236051754846e-06
+        },
+        "unchanged": {
+          "adjusted": 0,
+          "gain": null,
+          "requests": 0,
+          "totalContribution": 0.0
+        }
+      },
+      "matched": -1.6952052287335672e-06,
+      "novel": -2.2952700191625796e-05,
+      "pass": false,
+      "phases": {
+        "changedRule": -0.0005422483607973956,
+        "inspectionFault": 0.00016113452129367905,
+        "returnedInspection": 5.5523832814005336e-05,
+        "returnedRule": -5.2764931776155546e-05,
+        "stableOrBefore": 4.2951501076778163e-07
+      }
+    },
+    "923": {
+      "bounds": [
+        -0.00024169069018073713,
+        2.0866645574074663e-05
+      ],
+      "brier": {
+        "both": 0.17455469387529224,
+        "clipped": 0.17463117403494502,
+        "first": 0.1746694400051088,
+        "mean": 0.17496742636730106,
+        "none": 0.17627220068743893,
+        "oracle": 0.1728811869837718,
+        "second": 0.17594400918036204
+      },
+      "ceiling": 0.001673506891520432,
+      "gain": -7.648015965278145e-05,
+      "groups": {
+        "beforeSecond": {
+          "adjusted": 0,
+          "gain": 0.0,
+          "requests": 7164,
+          "totalContribution": 0.0
+        },
+        "opposite": {
+          "adjusted": 63,
+          "gain": -0.00014424094737990964,
+          "requests": 461,
+          "totalContribution": -8.11707479762431e-06
+        },
+        "same": {
+          "adjusted": 513,
+          "gain": -0.000987707920870277,
+          "requests": 567,
+          "totalContribution": -6.83630848551571e-05
+        },
+        "unchanged": {
+          "adjusted": 0,
+          "gain": null,
+          "requests": 0,
+          "totalContribution": 0.0
+        }
+      },
+      "matched": 7.055821813231832e-05,
+      "novel": -0.00019567032952107213,
+      "pass": false,
+      "phases": {
+        "changedRule": 0.0002320589301508416,
+        "inspectionFault": -0.0018612164838870476,
+        "returnedInspection": 4.9041556122261394e-05,
+        "returnedRule": 8.619609120000444e-05,
+        "stableOrBefore": -7.584976264737017e-07
+      }
+    }
+  },
+  "pass": false,
+  "run": 928
+}
