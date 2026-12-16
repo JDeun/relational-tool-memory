@@ -1,12 +1,12 @@
 """A causal phase-type filter for switching away from an old relation and returning."""
 
+import argparse
 from pathlib import Path
 from statistics import fmean
 
 import numpy as np
 import rtm_active_internal_memory as plan
 import rtm_adaptive_recall as adaptive
-import rtm_current_relation as current
 import rtm_experience_trust as trust
 import rtm_fresh_backbone_trial as fresh
 import rtm_one_pair_trial as one
@@ -44,14 +44,16 @@ def duration(first, prior, logs, phases=4, enter=1 / 6, leave=1 / 4, chance=0.5)
     return priors, torch.stack(probabilities)
 
 
-def predict(weights, history, inputs):
+def predict(weights, history, inputs, chance=0.5):
     joint, logs = trust.observations(weights, inputs)
     first = weights.posterior(history[:1])[0]
-    priors, probability = duration(first, weights.prior, logs)
+    priors, probability = duration(first, weights.prior, logs, chance=chance)
     return trust.forecasts(joint, priors[None])[0], probability
 
 
-def replay(weights, run, name):
+def replay(weights, run, name, chance):
+    import rtm_current_relation as current
+
     archive = fresh.read(Path(f"research/results/rtm-autoresearch-{name}-evidence.json.gz"))
     assert digest(archive["sealed"]) == archive["seal"]
     result = {key: [] for key in ("adaptive", "duration")}
@@ -64,7 +66,7 @@ def replay(weights, run, name):
             rows = entries[64 * i : 64 * (i + 1)]
             history = rows[0][2]
             inputs = [row[-1] for row in rows]
-            modes, prob = predict(weights, history, inputs)
+            modes, prob = predict(weights, history, inputs, chance)
             old, ratio = adaptive.predict(weights, history, inputs)
             _, changed = retain.predict(weights, history, inputs, ((32, 8),))
             sections = np.full(64, 3)
@@ -98,10 +100,13 @@ def replay(weights, run, name):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--cautious", action="store_true")
+    cautious = parser.parse_args().cautious
     torch.set_num_threads(1)
     weights = RevisionWeights.load(plan.WEIGHTS)
     rows = {
-        str(run): replay(weights, run, name)
+        str(run): replay(weights, run, name, 0.25 if cautious else 0.5)
         for run, name in ((696, "696-excursion"), (701, "701-decoder"), (705, "705-decoder"))
     }
     gains = {
@@ -109,7 +114,7 @@ def main():
     }
     print_report(
         {
-            "run": 709,
+            "run": 710 if cautious else 709,
             "cases": 6144,
             "comparisons": rows,
             "gains": gains,
