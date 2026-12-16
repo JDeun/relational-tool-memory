@@ -1,4 +1,4 @@
-"""R903. Train a temporary discount from the change between adjacent observations."""
+"""R903/906. Train a temporary discount from the change between adjacent observations."""
 
 import argparse
 import json
@@ -39,7 +39,7 @@ def fit(fn, data, device):
 def run(args):
     source = write.fresh.read(args.data)
     data = source["sets"]
-    assert source["run"] == 903 and not args.output.exists()
+    assert source["run"] == args.trial and not args.output.exists()
     assert [d["version"] for d in data] == [
         803,
         806,
@@ -50,10 +50,11 @@ def run(args):
         *range(886, 890),
     ]
     assert all(set(d) == {"x", "version"} for d in data[4:])
-    assert (
-        write.projection.digest(source)
-        == "ff7a9d01bdf7eda859d2a82b843b79ccd6f3b86c33503781f8d8a53dca2aa8aa"
-    )
+    hashes = {
+        903: "ff7a9d01bdf7eda859d2a82b843b79ccd6f3b86c33503781f8d8a53dca2aa8aa",
+        906: "5091427cd35b68c603d5561d19110fc2a62c40623d0012d63f09f182988f4c61",
+    }
+    assert write.projection.digest(source) == hashes[args.trial]
     frozen = source["bridges"][args.model]
     assert frozen["bridge"] == write.hidden.sha256_file(args.bridge)
     assert frozen["public"] == write.hidden.sha256_file(args.public)
@@ -131,7 +132,7 @@ def run(args):
         for p in model.parameters()
     )
     proof = {
-        "run": 903,
+        "run": args.trial,
         "report": write.hidden.sha256_file(args.report),
         "model": args.model,
         "inputs": write.projection.digest(source),
@@ -153,6 +154,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--trial", type=int, choices=(903, 906), default=903)
     parser.add_argument("--device", default="cuda")
     parser.add_argument(
         "--model", choices=("olmo-1b", "qwen-2b", "gemma-e2b"), required=True

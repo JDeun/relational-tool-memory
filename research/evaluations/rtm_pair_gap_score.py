@@ -1,4 +1,4 @@
-"""R903. Verify the reversible discount, measure interventions and compare with direct controls."""
+"""R903/906. Verify the reversible discount, measure interventions and compare with direct controls."""
 
 import argparse
 import json
@@ -31,9 +31,9 @@ def controls(source):
     return values, audit
 
 
-def model(path, key, name):
+def model(path, key, name, version=903):
     proof = b.fresh.read(path)
-    assert (proof["run"], proof["inputs"], proof["model"]) == (903, key, name)
+    assert (proof["run"], proof["inputs"], proof["model"]) == (version, key, name)
     w = np.asarray(proof["matrix"])
     assert w.shape == (8, 8) and np.isfinite(w).all()
     assert len(proof["trainingLoss"]) == 64 and np.isfinite(proof["trainingLoss"]).all()
@@ -147,15 +147,23 @@ def assess(x, t, y, novel, gates, audits, reference):
     return {"brier": scores, "discount": activity, "tests": checks}
 
 
-def load(folder):
-    source = gap.prepare()
-    assert source == b.fresh.read(ROOT / "rtm-autoresearch-903-inputs.json.gz")
+def load(folder, version=903):
+    assert version in (903, 906)
+    if version == 906:
+        import rtm_pair_gap_neutral as neutral
+
+        source, transform = neutral.prepare(), neutral.notice.neutral
+    else:
+        source, transform = gap.prepare(), gap.adjacent
+    assert source == b.fresh.read(ROOT / f"rtm-autoresearch-{version}-inputs.json.gz")
     key = trial.digest(source)
     gates, direct = controls(source)
     audits = {}
     if folder:
         for name in MODELS:
-            p, audits[name] = model(folder / f"r903-{name}.json.gz", key, name)
+            p, audits[name] = model(
+                folder / f"r{version}-{name}.json.gz", key, name, version
+            )
             for field, tag in (
                 ("residual", ""),
                 ("currentOnly", "Current"),
@@ -165,15 +173,15 @@ def load(folder):
             ):
                 gates[name + tag] = p[field]
     x, t, y, novel, _ = base.wait.history()
-    new = gap.adjacent(x)
+    new = transform(x)
     np.testing.assert_array_equal(
         new, np.array([r["x"] for r in source["sets"][4:]]).reshape(new.shape)
     )
     return new, t, y, novel, gates, {"inputs": key, "direct": direct, "models": audits}
 
 
-def run(folder):
-    x, t, y, novel, gates, audit = load(folder)
+def run(folder, version=903):
+    x, t, y, novel, gates, audit = load(folder, version)
     previous = json.loads((ROOT / "rtm-autoresearch-901-gap.json").read_bytes())
     panels = {}
     for i, key in enumerate(PANELS):
@@ -186,8 +194,21 @@ def run(folder):
             audit["models"],
             previous["panels"][key],
         )
+    if version == 906 and audit["models"]:
+        first = json.loads((ROOT / "rtm-autoresearch-903-gap.json").read_bytes())
+        assert set(first["models"]) == set(MODELS)
+        for label, row in panels.items():
+            initial = first["panels"][label]["brier"]
+            for k in ("drop", "verified"):
+                np.testing.assert_allclose(
+                    row["brier"][k], initial[k], atol=1e-12, rtol=0
+                )
+            for m, test in row["tests"].items():
+                for k in ("linear", "bilinear", m):
+                    test["gain"]["903-" + k] = initial[k] - row["brier"][m]
+                test["pass"] = test["pass"] and min(test["gain"].values()) >= 0.001
     return {
-        "run": 903,
+        "run": version,
         **audit,
         "heldTargets": 3072,
         "newTargets": 0,
@@ -201,5 +222,7 @@ def run(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--folder", type=Path)
+    parser.add_argument("--trial", type=int, choices=(903, 906), default=903)
+    args = parser.parse_args()
     torch.set_num_threads(1)
-    b.decoder.print_report(run(parser.parse_args().folder))
+    b.decoder.print_report(run(args.folder, args.trial))
