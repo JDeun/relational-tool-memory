@@ -104,3 +104,14 @@ class ResponseValue(unittest.TestCase):
         means, counts = withdraw.estimate(gain[..., 1:5], valid[..., 1:5])
         np.testing.assert_array_equal(counts, np.full((3, 128), 22))
         self.assertTrue((means == 1).all())
+
+    def test_suspended_evidence_expires_per_reply(self):
+        import rtm_cause_hold as hold
+
+        history = {2: True, 4: False, 6: True, 8: False}
+        self.assertEqual(
+            hold.suspended(6, history), {"conflict": (2,), "agree": (4,), "all": (2, 4)}
+        )
+        self.assertEqual(hold.suspended(7, history)["conflict"], (6,))
+        self.assertEqual(hold.suspended(9, history)["all"], (6, 8))
+        self.assertFalse(hold.suspended(13, history)["all"])

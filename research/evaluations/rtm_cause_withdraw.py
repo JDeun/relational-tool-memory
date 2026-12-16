@@ -24,7 +24,7 @@ def advance(state, row, reply):
     return float(w @ torch.stack(values))
 
 
-def group(weights, s, records, h, a, t, steps, early, baseline):
+def initialize(weights, s, records, h, a, t, steps):
     source, inputs, _ = ret.rel.checks.causes.primary(weights, s, blind=True)
     scheduled = ret.rel.schedule(inputs)
     assert len(source.visible) == 32 and len(scheduled) == 8
@@ -42,6 +42,11 @@ def group(weights, s, records, h, a, t, steps, early, baseline):
         [ret.rel.learn.FIXED(start, prior0) for start in (first, product / z)],
         first.new_tensor([1.0, float(z)]),
     )
+    return state, inputs, ledger
+
+
+def group(weights, s, records, h, a, t, steps, early, baseline):
+    state, inputs, ledger = initialize(weights, s, records, h, a, t, steps)
     paths = []
     error = 0.0
     for i, row in enumerate(inputs[2]):
@@ -65,7 +70,10 @@ def group(weights, s, records, h, a, t, steps, early, baseline):
     return paths, error
 
 
-def build(folder):
+def build(folder, version=918, runner=group):
+    assert (version == 918 and runner is group) or (
+        version == 919 and runner is not group
+    )
     raw, local = prior.read(913, "914-local")
     full, archive = prior.read(915, "915-reliability")
     step = raw[..., 0].astype(int)
@@ -73,7 +81,7 @@ def build(folder):
     weights = b.decoder.RevisionWeights.load(b.decoder.plan.WEIGHTS)
     rows = []
     for i, v, arc in audit.sources():
-        path = folder / f"r918-{v}.json.gz"
+        path = folder / f"r{version}-{v}.json.gz"
         key = trial.digest(
             (arc["seal"], weights.digest, local["inputs"], archive["inputs"])
         )
@@ -99,7 +107,7 @@ def build(folder):
                     for s in scopes:
                         j = len(values)
                         values.append(
-                            group(
+                            runner(
                                 weights,
                                 s,
                                 records,
@@ -121,8 +129,8 @@ def build(folder):
         assert len(part["paths"]) == 32 and part["restoredMax"] <= 1e-10
         rows.append(part)
         print(v, trial.digest(part), flush=True)
-    data = {"run": 918, "from": [local["inputs"], archive["inputs"]], "sets": rows}
-    b.fresh.write(folder / "r918.json.gz", data)
+    data = {"run": version, "from": [local["inputs"], archive["inputs"]], "sets": rows}
+    b.fresh.write(folder / f"r{version}.json.gz", data)
     print(trial.digest(data))
 
 
