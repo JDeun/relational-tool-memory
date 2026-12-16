@@ -48,9 +48,15 @@ def training():
     return x, y
 
 
-def prepare():
-    assert not path.exists()
-    x, y = training()
+def prepare(
+    run=974,
+    destination=path,
+    inputs=training,
+    fit=model.fit,
+    previous_digest=previous.DIGEST,
+):
+    assert not destination.exists()
+    x, y = inputs()
     old = b.fresh.read(study.path)
     assert trial.trial.digest(old) == previous.DIGEST
     historical = b.fresh.read(trial.root / "rtm-autoresearch-911-inputs.json.gz")
@@ -74,7 +80,7 @@ def prepare():
         sparse = name in ("constant", "single")
         kind = name if sparse else name == "history"
         with patch.object(model, "features", study.sparse) if sparse else nullcontext():
-            w, record = model.fit(x, y, kind)
+            w, record = fit(x, y, kind)
             assert record["excluded"] == 0
             values = model.predict(dev, w, kind)
             out = model.predict(transfer, w, kind)
@@ -83,14 +89,17 @@ def prepare():
             "transfer": out[..., 3].tolist(),
         }
     data = {
-        "run": 974,
+        "run": run,
         "dev": key,
         "transfer": study.direct.DIGEST,
-        "previous": previous.DIGEST,
-        "training": {"mass": x.tolist(), "labels": y.tolist()},
+        "previous": previous_digest,
+        "training": {
+            ("mass" if run == 974 else "joint"): x.tolist(),
+            "labels": y.tolist(),
+        },
         "outputs": outputs,
     }
-    b.fresh.write(path, data)
+    b.fresh.write(destination, data)
     print(trial.trial.digest(data), flush=True)
 
 

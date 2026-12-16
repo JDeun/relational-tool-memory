@@ -43,7 +43,7 @@ def paired(data):
             for k, v in loss.items()
             if k != "history"
         }
-    assert data["run"] in (973, 974)
+    assert data["run"] in (973, 974, 975)
     if data["run"] == 973:
         old = json.loads(
             (trial.root / "rtm-autoresearch-972-temporal.json").read_bytes()
