@@ -214,7 +214,11 @@ FIXTURES = {RUN: Fixture(RUN, TOOLS, FIELDS, parse),
             741: Fixture(741, READOUT_TOOLS, {"openapi": ("subject", "code_id"), "mcp": ("run", "mode_key")},
                          readout_parse),
             742: Fixture(742, READOUT_TOOLS, {"openapi": ("form", "style"), "mcp": ("case", "selection")},
-                         readout_parse)}
+                         readout_parse),
+            747: Fixture(747, EXTENDED_TOOLS, {"openapi": ("item", "variant_id"), "mcp": ("input", "profile_key")},
+                         extended_parse),
+            748: Fixture(748, EXTENDED_TOOLS, {"openapi": ("object", "style_id"), "mcp": ("case", "code_key")},
+                         extended_parse)}
 fixture = FIXTURES[RUN]
 
 
@@ -258,11 +262,11 @@ def excursion(namespace, group):
     if fixture.run == 713:
         start = rng.choice((2, 38)) + rng.randint(0, 6)
         stop = start + rng.randint(5, 15)
-    if fixture.run in (718, 720, 726, 729, 736, 741):
+    if fixture.run in (718, 720, 726, 729, 736, 741, 747):
         start = rng.randint(4, 36)
         stop = start + rng.randint(8, 20)
     alternate = (group // 4) * 4 + (group + rng.randrange(1, 4)) % 4
-    if fixture.run == 720 or (fixture.run in (726, 729, 736, 741) and rng.randrange(2)):
+    if fixture.run == 720 or (fixture.run in (726, 729, 736, 741, 747) and rng.randrange(2)):
         alternate ^= 4
     return start, stop, alternate
 
@@ -270,7 +274,7 @@ def excursion(namespace, group):
 def faulty_channel(split, group):
     # One of the two replicates of each original type changes only the observation channel.
     pick = Random(f"rtm/{fixture.run}/cause/{group}").randrange(len(SPLITS))
-    return fixture.run in (736, 741) and SPLITS.index(split) == pick
+    return fixture.run in (736, 741, 747) and SPLITS.index(split) == pick
 
 
 def provider(source, request, *, outcome_seal=None):
@@ -288,7 +292,7 @@ def provider(source, request, *, outcome_seal=None):
             raise ToolProtocolError("Expected a separate held policy.")
         group = experiment.coordinates(episode)[0]
         policy = experiment.world(episode, namespace=namespace)
-        if fixture.run in (696, 701, 705, 711, 713, 718, 720, 726, 729, 736, 741):
+        if fixture.run in (696, 701, 705, 711, 713, 718, 720, 726, 729, 736, 741, 747):
             start, stop, alternate = excursion(namespace, group)
             actual_path = epoch in ("confirm", "degraded", "outcome")
             inspector_only = actual_path and faulty_channel(split, group)
@@ -302,12 +306,12 @@ def provider(source, request, *, outcome_seal=None):
     if (scope != scope_name(split, group) or source != source_for(split, group) or request["version"] != version
             or request["lane"] not in (0, 1) or (epoch == "outcome") != (outcome_seal is not None)):
         raise ToolProtocolError("Unapproved scope, epoch, or outcome stage.")
-    if fixture.run in (736, 737, 741, 742) and epoch in ("confirm", "repeat", "degraded"):
+    if fixture.run in (736, 737, 741, 742, 747, 748) and epoch in ("confirm", "repeat", "degraded"):
         expected_nonce = digest([namespace, scope, episode, "recheck", epoch])
         if request["nonce"] != expected_nonce or len(request["profiles"]) > 1:
             raise ToolProtocolError("Recheck must bind a single profile and its own channel.")
     if epoch == "degraded":
-        if fixture.run not in (741, 742):
+        if fixture.run not in (741, 742, 747, 748):
             raise ToolProtocolError("No degraded channel in this fixture.")
         if request["profiles"] and Random(f"{namespace}/degraded/{episode}").random() < 0.05:
             masks = list(policy.parsers)

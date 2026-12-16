@@ -70,11 +70,11 @@ def value(mass, point):
     return float(p * q * diff.square())
 
 
-def primary(weights, scope, call=None):
+def primary(weights, scope, call=None, *, blind=False):
     source = budget.Inspections(scope, call)
     history = trial.calibration_masks(scope["meta"], scope["events"], scope["split"], scope["group"])
     assert len(history) == 1
-    first = weights.posterior(history)[0]
+    first = weights.prior if blind else weights.posterior(history)[0]
     table, _ = trust.observations(weights, source.surveys)
     base, _ = trust.observations(weights, [(g, r, t, ((0, 0), (0, 0))) for g, r, t, _ in source.surveys])
     points = [
