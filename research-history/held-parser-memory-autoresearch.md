@@ -202,3 +202,23 @@ Mac에서 승인 상태 15개마다 32개 정책을 수집했습니다. OpenAPI�
 R662에서 과거 관측을 늘렸어도 새 평가의 미학습 구조에서 학습형이 직접 계산에 뒤졌다. 이번에는 어떤 불확실성을 줄여야 하는지 확인한다. R662 학습형과 같은 기록의 직접 방식 두 개에 네 진단 조건을 모두 적용한다. 조건은 기존 가설 유지, 실제 지원 구조군만 공개, 실제 버전 변화만 공개, 두 가지 모두 공개다. 공개한 조건과 맞는 가설의 우도만을 남긴 뒤, 같은 스코프 서명과 현재 요청의 두 경로 결과로 갱신한다. 실제 구조군과 변화는 진단 채점에서만 사용한다.
 
 R617과 R655에서 기존 조건이 R662 예측을 재현하는지 확인하고, 각 조건의 기대 Brier를 알려진 분포의 조건부 하한과 비교한다. 두 진단 정보를 각각 추가했을 때와 함께 추가했을 때의 학습형·직접 방식 간 기대 오차를 기록한다. 실제 구조군과 변화를 모두 아는 경우에도 두 기록 중 하나의 미학습 구조에서 학습형 기대 Brier가 두 직접 대조보다 높으면, 개입 횟수를 늘리기 전에 알고 있는 관계 안에서의 전이 표현을 점검한다. 두 정보가 있을 때 미학습 열화가 사라지면 관측자가 실제로 할 수 있는 구조·변화 구분 검사를 다음에 실험한다. 이 진단은 독립 시험 진입이나 운영 채택에 사용하지 않는다.
+
+### R663 결과
+
+R662 재생 판정을 다시 얻었습니다. R655의 미학습 구조에서 확장 대칭형의 기대 Brier는 같은 기록을 사용한 경험 빈도보다 0.00321 높았습니다. 버전 변화 유형을 진단에 제공하면 경험 빈도보다 0.00991 낮았고, 구조군과 변화 유형을 함께 제공하면 0.01077 낮았습니다. 두 정보를 제공했을 때 R617에서도 경험 빈도보다 0.01259 낮았으며, 학습형의 오차는 알려진 분포의 하한에서 R617 0.00028, R655 0.00020만큼 높았습니다. 직접 대조에도 같은 정보를 제공했습니다. 새 검사에서는 실제 정책 이름을 읽는 기능 없이, 같은 정책 인스턴스에서 변경 전후의 서명된 실행 관계를 대조해 변화 가설을 구분할 수 있는지 확인합니다. [구조·변화별 오차 분해](../research/results/rtm-autoresearch-663-parser-revision-information.json)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_parser_source_experience.py \
+  --release "$(git rev-parse HEAD)" > /tmp/rtm-662-source.json.gz
+set -- --selection research/results/rtm-autoresearch-654-parser-query-supervision.json \
+  --history research/results/rtm-autoresearch-604-calibration.json.gz \
+  --source research/models/r604/calibrator.json \
+  --expanded research/results/rtm-autoresearch-662-source-parser-experience.json.gz \
+  --tape research/results/rtm-autoresearch-617-mac.json.gz \
+  --tape research/results/rtm-autoresearch-655-gb10-a.json.gz \
+  --tape research/results/rtm-autoresearch-655-gb10-b.json.gz
+python research/evaluations/rtm_parser_source_transfer.py "$@"
+python research/evaluations/rtm_parser_revision_information.py "$@" \
+  --registered research/results/rtm-autoresearch-662-parser-source-transfer.json
+```
