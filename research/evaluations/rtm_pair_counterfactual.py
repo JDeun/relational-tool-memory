@@ -17,6 +17,21 @@ def branches(x):
     return prior[..., None].repeat(2, -1), off, on, support
 
 
+def align(prior, off, on, support, checked):
+    # Pair over inspected position and fixed provenance of the other record.
+    paired = []
+    for valid in (0, 1):
+        history = np.array([[3, 2], [1, 0]])[valid]
+        other = np.array([[3, 1], [2, 0]])[valid]
+
+        def pick(a, history=history, other=other):
+            return np.stack([a[..., 0][:, history], a[..., 1][:, other]], axis=1)
+
+        np.testing.assert_array_equal(pick(checked), pick(on if valid else off))
+        paired.append(np.stack([pick(z) for z in (prior, off, on, support)]))
+    return paired
+
+
 def load():
     path = ROOT / "rtm-autoresearch-837-streams.json.gz"
     assert b.decoder.sha256_file(path) == json.loads((ROOT / "rtm-autoresearch-837-delay.json").read_bytes())["sha256"]
@@ -38,17 +53,7 @@ def load():
         p = arc["sealed"]["predictions"]
         np.testing.assert_allclose(checked, p["checked"], atol=1e-10, rtol=0)
         np.testing.assert_allclose(prior[..., 0], p["none"], atol=1e-10, rtol=0)
-        # Pair over inspected position and fixed provenance of the other record.
-        paired = []
-        for valid in (0, 1):
-            history = np.array([[3, 2], [1, 0]])[valid]
-            other = np.array([[3, 1], [2, 0]])[valid]
-
-            def pick(a, history=history, other=other):
-                return np.stack([a[..., 0][:, history], a[..., 1][:, other]], axis=1)
-
-            np.testing.assert_array_equal(pick(checked), pick(on if valid else off))
-            paired.append(np.stack([pick(z) for z in (prior, off, on, support)]))
+        paired = align(prior, off, on, support, checked)
         rows.append((np.stack(paired), y, np.asarray(d["novel"], bool)))
     pairs, y, novel = map(np.stack, zip(*rows, strict=True))
     assert pairs.shape == (4, 2, 4, 32, 2, 2, 8) and y.shape == (4, 32, 8)
