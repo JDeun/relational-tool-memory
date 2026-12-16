@@ -1,0 +1,42 @@
+{
+  "development": {
+    "olmo-1b/aligned": {
+      "bestWeight": 0.0570852555227017,
+      "fullGain": -0.007655637532082744,
+      "maxGain": 2.8163013797909065e-05,
+      "movement": 0.008642337636690638,
+      "residualProduct": 0.000493350052303947
+    },
+    "olmo-1b/random": {
+      "bestWeight": 0.14258375632226533,
+      "fullGain": -0.007388981711625699,
+      "maxGain": 0.00021014565432395818,
+      "movement": 0.010336661864601759,
+      "residualProduct": 0.00147384007648803
+    },
+    "qwen-2b/aligned": {
+      "bestWeight": 0.0,
+      "fullGain": -0.015843100374048267,
+      "maxGain": -0.0,
+      "movement": 0.009090318748209394,
+      "residualProduct": -0.0033763908129194366
+    },
+    "qwen-2b/random": {
+      "bestWeight": 0.06376699570237895,
+      "fullGain": -0.011908739790991245,
+      "maxGain": 5.55020727888537e-05,
+      "movement": 0.013649517200292435,
+      "residualProduct": 0.0008703887046505954
+    },
+    "raw": {
+      "bestWeight": 0.1695497048945115,
+      "fullGain": -0.004007028419956986,
+      "maxGain": 0.00017429316622476483,
+      "movement": 0.0060629820570713006,
+      "residualProduct": 0.0010279768185571573
+    }
+  },
+  "forecasts": "ec4347adc8c21cbda76d289751f4476f958d612e01c0e6c16a0b17a304c3e82d",
+  "run": 758,
+  "source": "cf2b19cad81d10b99423631961d0b48319ce2e77077b3ef2af7d56c5b0e5f63c"
+}
