@@ -9,7 +9,16 @@ import numpy as np
 import rtm_fresh_backbone_trial as fresh
 import rtm_product_revision_prospective as trial
 import torch
-from rtm_cross_backbone_evaluation import QwenBridge, Runtime, chunks, tensors, tool_metrics, verify_checkpoint
+from rtm_cross_backbone_evaluation import (
+    QwenBridge,
+    Runtime,
+    chunks,
+    ordinary_logits,
+    ordinary_metrics,
+    tensors,
+    tool_metrics,
+    verify_checkpoint,
+)
 from safetensors.torch import load_file, save_file
 from torch import nn
 
@@ -157,7 +166,7 @@ def inputs(data, feature_paths):
     return cases, anchor, sets, observed, slices
 
 
-def screen(args, _weights):
+def compare(args):
     cases, anchor, sets, observed, slices = inputs(args.data, args.features)
     assert all(f"{model}/memory" in sets for model in MODELS)
     raw = {"exact": torch.tensor([sum(case["masses"][1::2]) for case in cases]),
@@ -180,7 +189,122 @@ def screen(args, _weights):
     report = {"run": 678, "scores": scores, "candidate": candidate, "direct": indirect,
               "qualifiesInDevelopment": eligible, "cohortWins": wins, "cases": len(cases),
               "datasetSha256": sha256_file(args.data), "featureSha256": {path.name: sha256_file(path) for path in args.features}}
+    return report
+
+
+def print_report(report):
     print(json.dumps(report, allow_nan=False, sort_keys=True, indent=2))
+
+
+def screen(args, _weights):
+    print_report(compare(args))
+
+
+def train_final(args, _weights):
+    report = json.loads(args.screen.read_bytes())
+    assert report == compare(args)
+    cases, anchor, sets, observed, _ = inputs(args.data, args.features)
+    model = report["candidate"].split("/")[0]
+    arms = {"internal": report["candidate"], "internalOff": f"{model}/off", "direct": report["direct"]}
+    modules = nn.ModuleDict({arm: fit_readout(sets[name], anchor, observed, nonlinear=name != "linear")
+                             for arm, name in arms.items()})
+    assert not args.output.exists()
+    save_file(modules.state_dict(), args.output)
+    print_report({"run": PROSPECTIVE, "model": model, "arms": arms, "fitCases": len(cases), "steps": UPDATES,
+                  "weightsSha256": sha256_file(args.output), "screenSha256": sha256_file(args.screen),
+                  "baseBridgeSha256": fresh.BRIDGES[674][model][1]})
+
+
+@torch.inference_mode()
+def seal(args, weights):
+    prepared = fresh.read(args.data)
+    fresh.check_evidence(prepared, weights)
+    manifest = json.loads(args.manifest.read_bytes())
+    assert manifest["run"] == PROSPECTIVE and manifest["model"] == args.model
+    assert manifest["weightsSha256"] == sha256_file(args.readouts)
+    assert manifest["baseBridgeSha256"] == sha256_file(args.bridge)
+    chosen = manifest["arms"]
+    assert chosen["internal"] == f"{args.model}/memory" and chosen["internalOff"] == f"{args.model}/off"
+    assert chosen["direct"] in ("linear", "mlp")
+    modules = nn.ModuleDict({"internal": Readout(SHARED + WIDTH, True), "internalOff": Readout(SHARED + WIDTH, True),
+                             "direct": Readout(SHARED, chosen["direct"] == "mlp")})
+    modules.load_state_dict(load_file(args.readouts), strict=True)
+    modules.eval().requires_grad_(False)
+    runtime, bridge = load_runtime(args)
+    runtime.model.add_module("rtm_readout", modules.to(runtime.device))
+    public = json.loads(args.public.read_bytes())["public"]
+    before = list(ordinary_logits(runtime, public, 16, add_special_tokens=True))
+    cases = prepared["cases"]
+    assert len(cases) == 1024
+    accepted = [case for case in cases if case["predicted"]]
+    features, anchor = (value.to(runtime.device) for value in shared_inputs(accepted))
+    probabilities = {"direct": modules["direct"](features, anchor).cpu().tolist()}
+    probabilities["internal"], _ = hidden_features(runtime, bridge, accepted, readout=modules["internal"])
+    probabilities["internalOff"], _ = hidden_features(runtime, None, accepted, readout=modules["internalOff"])
+    after = ordinary_logits(runtime, public, 16, add_special_tokens=True)
+    ordinary = ordinary_metrics(runtime, zip(before, after, strict=True))
+    forecasts = {arm: dict(zip((case["attempt"] for case in accepted), values, strict=True))
+                 for arm, values in probabilities.items()}
+    sealed = {"prepared": prepared, "manifest": manifest, "ordinary": ordinary, "forecasts": forecasts,
+              "revision": verify_checkpoint(args.model, args.checkpoint)[1], "publicSha256": sha256_file(args.public),
+              "predictorSha256": sha256_file(Path(__file__))}
+    commitment = digest(sealed)
+    fresh.write(args.output, {"seal": commitment, "sealed": sealed})
+    print(commitment, flush=True)
+
+
+def check_commitment(archive, weights):
+    sealed = archive["sealed"]
+    assert digest(sealed) == archive["seal"]
+    fresh.check_evidence(sealed["prepared"], weights)
+    accepted = {case["attempt"] for case in sealed["prepared"]["cases"] if case["predicted"]}
+    assert set(sealed["forecasts"]) == {"internal", "internalOff", "direct"}
+    for forecasts in sealed["forecasts"].values():
+        assert forecasts.keys() == accepted and all(0 <= p <= 1 for p in forecasts.values())
+    return sealed, len(accepted)
+
+
+def outcome(args, weights):
+    archive = fresh.read(args.data)
+    assert archive["seal"] == args.published_seal
+    sealed, _ = check_commitment(archive, weights)
+    scopes = sealed["prepared"]["evidence"]["scopes"]
+    fresh.write(args.output, archive | {"outcomes": trial.outcomes_for(scopes, archive["seal"])})
+
+
+def audit(args, weights):
+    archive = fresh.read(args.data)
+    sealed, covered = check_commitment(archive, weights)
+    observed = {}
+    for entry in sealed["prepared"]["evidence"]["scopes"]:
+        meta = entry["meta"]
+        for row, packet in zip(entry["rows"], archive["outcomes"][meta["name"]], strict=True):
+            observed[row["query"]["attempt"]] = trial.verified_outcome(meta, row, packet, archive["seal"], entry["split"])
+    cases = [case | {"observed": observed[case["attempt"]]} for case in sealed["prepared"]["cases"]]
+    assert len(cases) == len(observed) == 1024
+    arms = sealed["forecasts"]
+    forecasts = {name: [table.get(case["attempt"], .5) for case in cases] for name, table in arms.items()}
+    forecasts["RTM"] = forecasts.pop("internal")
+    forecasts["exact"] = [sum(case["masses"][1::2]) for case in cases]
+    for name, key in (("product", "qwenJoint"), ("structural", "inferredDirect"), ("empirical", "sameHistoryDirect")):
+        forecasts[name] = [case["controls"][key] for case in cases]
+    metrics = tool_metrics(cases, forecasts)
+    contrasts = metrics["compared"]
+    ordinary = sealed["ordinary"]
+    gates = {"ordinaryLogitsEqual": sum(item["cases"] for item in ordinary.values()) == 612
+             and all(item["maxLogitDelta"] == 0 for item in ordinary.values()), "coverage": covered == len(cases)}
+    for baseline in ("exact", "direct"):
+        item = contrasts[baseline]
+        gates[baseline] = item["overall"] >= .002 and item["interval"][0] > 0 and item["novel"] >= 0
+    print_report({"run": PROSPECTIVE, "seal": archive["seal"], "manifest": sealed["manifest"], "coverage": covered,
+                  "ordinary": ordinary, "metrics": metrics, "gates": gates, "accepted": all(gates.values())})
+
+
+def model_arguments(parser):
+    for option in ("data", "checkpoint", "bridge", "report", "output"):
+        parser.add_argument(f"--{option}", type=Path, required=True)
+    parser.add_argument("--model", choices=MODELS, required=True)
+    parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
 
 
 def development_rows(run, path, weights):
@@ -228,15 +352,30 @@ def main():
     collect.add_argument("--startup-timeout", type=float, default=360)
     collect.set_defaults(run=fresh.prepare, reuse_prefix=True)
     export = phases.add_parser("extract")
-    for option in ("data", "checkpoint", "bridge", "report", "output"):
-        export.add_argument(f"--{option}", type=Path, required=True)
-    export.add_argument("--model", choices=MODELS, required=True)
-    export.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
+    model_arguments(export)
     export.set_defaults(run=extract)
     compare = phases.add_parser("screen")
     compare.add_argument("--data", type=Path, required=True)
     compare.add_argument("--features", nargs=len(MODELS), type=Path, required=True)
     compare.set_defaults(run=screen)
+    train = phases.add_parser("fit")
+    for option in ("data", "screen", "output"):
+        train.add_argument(f"--{option}", type=Path, required=True)
+    train.add_argument("--features", nargs=len(MODELS), type=Path, required=True)
+    train.set_defaults(run=train_final)
+    forecast = phases.add_parser("seal")
+    model_arguments(forecast)
+    for option in ("manifest", "readouts", "public"):
+        forecast.add_argument(f"--{option}", type=Path, required=True)
+    forecast.set_defaults(run=seal)
+    observe = phases.add_parser("outcome")
+    observe.add_argument("--data", type=Path, required=True)
+    observe.add_argument("--output", type=Path, required=True)
+    observe.add_argument("--published-seal", required=True)
+    observe.set_defaults(run=outcome)
+    review = phases.add_parser("audit")
+    review.add_argument("--data", type=Path, required=True)
+    review.set_defaults(run=audit)
     args = parser.parse_args()
     torch.set_num_threads(4)
     trial.select_fixture(PROSPECTIVE)
