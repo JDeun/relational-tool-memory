@@ -60,3 +60,22 @@ class ResponseValue(unittest.TestCase):
             base["adaptive"][:, :32], other["adaptive"][:, :32]
         )
         np.testing.assert_allclose(other["adaptive"][:, 32:], 0.2)
+
+    def test_time_since_last_confirmation(self):
+        import rtm_cause_carryover as carry
+
+        steps = np.array([[2, 4], [0, 6]])
+        np.testing.assert_array_equal(
+            carry.ages(steps, 7), [[-1, -1, 0, 1, 0, 1, 2], [0, 1, 2, 3, 4, 5, 0]]
+        )
+
+    def test_binary_endpoint_certificate(self):
+        import rtm_cause_carryover as carry
+
+        p = np.array([0.2, 0.8, 0.5, 0.1])
+        q = np.array([0.5, 0.4, 0.5, 0.8])
+        y = np.array([1, 1, 0, 0])
+        best = carry.ceiling(p, q, y)
+        for alpha in np.linspace(0, 1, 101):
+            gain = (p - y) ** 2 - (p + alpha * (q - p) - y) ** 2
+            self.assertTrue((best >= gain - 1e-14).all())
