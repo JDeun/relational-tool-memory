@@ -93,7 +93,17 @@ def reshape(columns, fraction=0.75):
 
 @torch.inference_mode()
 def infer(args):
-    rows = [(ctx, m, 0.5) for ctx, m, *_ in dataset(args.calibrated)]
+    if args.delayed:
+        assert args.calibrated
+        data = fresh.read(args.delayed)
+        assert set(data) == {"rows"} and len(data["rows"]) == 512
+        rows = data["rows"]
+        for ctx, mass, value in rows:
+            assert (
+                ctx in range(4) and len(mass) == 16 and min(mass) >= 0 and abs(sum(mass) - 1) < 1e-10 and value == 0.5
+            )
+    else:
+        rows = [(ctx, m, 0.5) for ctx, m, *_ in dataset(args.calibrated)]
     runtime, bridge = hidden.load_runtime(args)
     new = deepcopy(bridge)
     new.projection[:, 16:32].copy_(reshape(bridge.projection[:, 16:32]))
@@ -113,7 +123,7 @@ def infer(args):
         cross.scores(runtime, [(ctx, [1 / 16] * 16, 0.5) for ctx in range(4)], 16)
         for adapter in (new,) if args.calibrated else (bridge, new):
             cross.scores(runtime, rows, 16, adapter)
-    assert len(states) == (1028 if args.calibrated else 2052)
+    assert len(states) == 4 + len(rows) * (1 if args.calibrated else 2)
     after = cross.ordinary_logits(runtime, public, 16, add_special_tokens=True)
     ordinary = cross.ordinary_metrics(runtime, zip(before, after, strict=True))
     proof = {
@@ -144,6 +154,7 @@ def main():
     model = sub.add_parser("infer")
     model.add_argument("--model", choices=MODELS, required=True)
     model.add_argument("--device", default="cuda")
+    model.add_argument("--delayed", type=Path)
     for key in ("checkpoint", "bridge", "report", "public", "output"):
         model.add_argument("--" + key, type=Path, required=True)
     audit = sub.add_parser("audit")
