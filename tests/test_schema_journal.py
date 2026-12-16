@@ -21,12 +21,15 @@ from torch import nn
 from rtm_model.hypothesis_slots import HypothesisSlots
 from rtm_model.memory import Observation, RelationMemory
 from rtm_model.qwen import HYPOTHESIS_KNOTS, PersistentRTM
+from rtm_model.revision_evidence import APPROVAL, PARSER, revision_read_identity, trace_values
+from rtm_model.revision_memory import RevisionWeights
 from rtm_model.schema_http import schema_app
 from rtm_model.schema_journal import SchemaJournal
 from rtm_model.schema_manifest import instrument_catalog, load_cases
 from rtm_model.schema_memory import SchemaRTM
 from rtm_model.schema_relation import RelationProjection, request_identity, select_relation_instruments, supported_relation
 from rtm_model.tool_schema import ToolSchema
+from rtm_service import ROOT
 from rtm_service.__main__ import open_schema_journal
 from rtm_service.adaptive_measurement import ADAPTIVE_STAGE_MEASUREMENT, collect_adaptive_measurement
 from rtm_service.ledger import Ledger, ServiceError, canonical, safe_journal_mode, sqlite_connection, sqlite_transaction
@@ -50,6 +53,39 @@ class FakeReader(nn.Module):
 
     def prepare_instrument_ranking(self, ledger, purpose, descriptions):
         return sorted(range(len(descriptions)), key=lambda index: descriptions[index] != "limit")
+
+
+class PairedRevisionEvidence(TestCase):
+    def test_signed_current_read_binds_the_instance_nonce_and_excludes_target(self):
+        signer = Ed25519PrivateKey.generate()
+        key = signer.public_key().public_bytes_raw().hex()
+        plan, instance = "a" * 64, "b" * 64
+
+        def packet(parser_profile):
+            steps = (*APPROVAL, "dispatch", PARSER[parser_profile])
+            bits = (1, 0, 1, 0, 0, 1)
+            receipt = {"attempt": "c" * 64, "scope": "schema", "policy_version": "v2", "status": "completed", "outcome": 0,
+                       "request_sha256": revision_read_identity(plan, "v2", instance, "forecast", 0, 0)}
+            reading = {"point": 0, "receipt": receipt, "policy_instance_sha256": instance,
+                       "executed_steps": list(steps), "executed_transitions": [
+                           [step, before, after] for step, before, after in zip(steps, (0, *bits[:-1]), bits, strict=True)]}
+            return reading | {"signature": signer.sign(stage_signature_payload(reading, plan)).hex()}
+
+        self.assertEqual(trace_values(packet(2), "schema", plan, key, "v2", instance, "forecast", 0, 0),
+                         (5, 0, (4, 4), "c" * 64))
+        for bad, nonce, active_instance in ((packet(0), "forecast", instance), (packet(2), "another", instance),
+                                            (packet(2), "forecast", "d" * 64)):
+            with self.assertRaises(ToolProtocolError):
+                trace_values(bad, "schema", plan, key, "v2", active_instance, nonce, 0, 0)
+
+    def test_packaged_weights_keep_the_witness_and_target_axes(self):
+        memory = RevisionWeights.load(ROOT / "research/models/rtm-paired-revision.safetensors")
+        prior = memory.posterior([(15, (1, 2), (1, 2))] * 8)
+        bands = memory.relations(prior, 15, 1, 2, ((0, 0), (2, 2)))
+        self.assertEqual(tuple(bands.shape), (3, 16))
+        self.assertTrue((bands.sum(-1) - 1).abs().max().item() < 1e-12)
+        self.assertTrue((bands[:, :4] == 0).all().item() and (bands[:, 8:12] == 0).all().item())
+        self.assertTrue((bands[:, 1::2].sum(-1) > 0).all().item())
 
 
 class VersionedToolExecution(TestCase):

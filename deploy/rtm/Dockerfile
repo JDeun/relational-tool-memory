@@ -16,7 +16,8 @@ RUN python -m pip install --require-hashes --only-binary=:all: --no-cache-dir -r
 COPY rtm_service/ /app/rtm_service/
 COPY rtm_model/ /app/rtm_model/
 COPY research/runtime/ /app/research/runtime/
-COPY research/models/addressed.pt research/models/rtm-persistent-sparse.safetensors /app/research/models/
+COPY research/models/addressed.pt research/models/rtm-persistent-sparse.safetensors \
+     research/models/rtm-paired-revision.safetensors /app/research/models/
 COPY research/results/rtm-autoresearch-145.json \
      research/results/rtm-autoresearch-182.json \
      research/results/rtm-autoresearch-183.json \

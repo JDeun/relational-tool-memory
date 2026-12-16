@@ -293,3 +293,19 @@ Qwen 실행은 Transformers 5.14.0과 고정 체크포인트를 사용한다. �
 R665를 통과한 결합 관계 판독을 명시적으로 승인한 제품 스코프의 섀도 비교에 연결한다. 계약은 승인 상태, 경로, 프로필과 버전별 읽기 권한을 고정한다. 같은 인스턴스를 연결하는 각 서명은 공급자, 스코프, 승인된 경로, 요청, 정책 버전, 인스턴스에 귀속한다. 실행 중 버전 변경이 일어나면 이전 버전의 영수증은 그 버전의 관측 근거로만 사용할 수 있다. 변경 뒤 요청의 실제 결과는 현재 버전과 시도에 맞는 영수증으로 확정한다.
 
 제품 섀도 비교의 두 방식은 같은 원장 리비전에서 같은 유효한 근거를 받는다. 현재 승인 상태를 확인할 수 없거나 필요한 버전 근거가 불충분하면 보류한다. 근거 철회·교체, 공급자나 스코프가 다른 서명, 동일 요청의 중복 제출, 동시 정정, 서비스 강제 종료와 백업 복원 뒤에도 예측과 원장이 일치하는지 확인한다. 동일 서명 기록을 사용한 제품 판독과 R665 수치식의 일치를 먼저 검증한 뒤, 별도 스코프의 새 보류 요청에 같은 효용 기준을 적용한다. 격리된 지속 부하에서는 기존 서비스의 15분 기준과 모델 비교 요청의 지연 및 보류를 함께 기록한다.
+
+### R666 제품 판독과 복구 결과
+
+R665 기준을 통과한 세 판독의 확률 배열을 배포용 `rtm-paired-revision.safetensors`로 고정했습니다. 제품 수치식은 R665의 승인된 보류 요청 1,024건에서 세 판독의 확률을 최대 차이 2.3×10⁻¹⁶ 이내로 재현했습니다. [수치 판독 대조](../research/results/rtm-autoresearch-666-product-numeric.json)
+
+Mac과 GB10 격리 컨테이너에서 제품 CLI를 시작하고 OpenAPI와 MCP 두 스코프의 실제 파서 결과를 서명했습니다. 장치마다 미사용 예측 8건에서 제품 Qwen과 보관된 연구 예측의 최대 차이는 0.000030 미만이었습니다. 현재 실행의 정책 버전에 맞는 근거가 모일 때까지 보류했습니다. 서명이 맞는 다른 인스턴스·스코프·버전으로의 교체와 철회한 서명의 재등록은 거부했습니다. 두 동시 철회 중 하나만 기록됐고 독립 영수증으로 교체한 뒤 같은 확률을 얻었습니다. 실행 프로세스를 강제 종료한 뒤 원본 원장과 백업에서 각 스코프 리비전 12와 예측을 복원했습니다. [Mac 제품 실행](../research/results/rtm-autoresearch-666-product-mac.json) · [GB10 제품 실행](../research/results/rtm-autoresearch-666-product-gb10.json)
+
+순차 4건씩의 비교 요청 평균은 Mac에서 2.15~2.82초, GB10의 CPU 제품 런타임에서 0.87초였습니다. 승인된 별도 스코프의 새 보류 요청과 15분 지속 부하 검증은 남아 있습니다. [서비스 구성과 영수증 형식](../docs/rtm-service.md#버전-전후-관계-기억-비교)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_product_revision_shadow.py \
+  --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+  --revision-weights research/models/rtm-paired-revision.safetensors \
+  --tape research/results/rtm-autoresearch-665-mac-a.json.gz --release "$(git rev-parse HEAD)"
+```

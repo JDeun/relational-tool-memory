@@ -84,6 +84,14 @@ SQLite 원장은 전체 동기화 모드에서 커밋한다. WAL 재설정 결�
 
 스키마 탐색 경로의 예측과 영속 증거 기록은 별도 선언과 원장 설정으로 실행한다. [스키마 서비스 구성과 복원](commercial-readiness.md)
 
+### 버전 전후 관계 기억 비교
+
+실행 영수증을 요구하는 버전 지정 스코프에서 `paired_revision`을 선언합니다. `points`는 기존 승인 점 목록에서 네 프로필의 인덱스를 순서대로 정합니다. `providers`에는 공급자 이름과 Ed25519 공개키를 넣고, `weights_sha256`에는 고정 판독 파일의 SHA-256을 적습니다. 시작 명령과 `audit-schema`에 모두 `--revision-memory-weights`로 같은 `rtm-paired-revision.safetensors`를 전달합니다. 기본 이미지에서는 `/app/research/models/rtm-paired-revision.safetensors`에 있습니다.
+
+실행기는 `/v2/schema-memories/{scope}/revision-evidence-plan`에서 서명 계획 해시와 네 요청의 해시를 확인합니다. 승인된 공급자는 같은 인스턴스를 직전 정책과 현재 정책에서 읽고, 각 버전에서 두 경로의 승인 비트와 네 프로필의 파서 결과를 서명합니다. 읽기 서명의 요청 해시는 `rtm_model.revision_evidence.revision_read_identity`를 사용해 계획, 정책 버전, 인스턴스, 이벤트 ID와 경로에 결합합니다. `record_revision_pair` 이벤트에는 `instance`, 기존 이벤트 ID를 가리키는 `replaces`, 버전마다 경로 순서의 `before`·`after` 두 진단을 넣습니다. 최초 기록의 `replaces` 값은 `null`입니다. `retract_revision_pair`는 인스턴스와 현재 근거의 이벤트 ID를 받습니다. 교체에는 새 이벤트 ID로 서명한 전후 근거가 필요합니다.
+
+실행기가 `/v2/schema-memories/{scope}/revision-memory-comparison`에 `attempt`, `policy_version`, `instance`, 공급자 이름 `source`, 기존 스키마 예측 형식의 `forecast`, 현재 경로별 서명 진단 `current`를 보냅니다. 현재 진단은 같은 승인 상태와 디스패치 경로를 확인하며 질의 대상 프로필은 검사에서 제외합니다. 스코프의 현재 버전과 승인 진단이 일치하고, 유효한 전후 기록이 여덟 쌍 이상이며 세 판독의 최상위 가설이 각각 사후확률 0.85 이상일 때 `learned`, `reference`, `structural` 확률을 같은 원장 리비전으로 반환합니다. 근거가 부족하면 `abstained`를 반환합니다. 기존 버전 지정 실행과 결과 확정은 해당 스코프의 승인 실행 경로에서 처리합니다. [실제 서비스 시험](../research-history/held-parser-memory-autoresearch.md#r666-제품-판독과-복구-결과)
+
 ```bash
 python -m rtm_service backup --db "$rtm_ledger" --output "$rtm_backup"
 python -m rtm_service audit --db "$rtm_backup"
