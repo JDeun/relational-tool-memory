@@ -327,3 +327,49 @@ python research/evaluations/rtm_product_prefix_latency.py \
   --revision-weights research/models/rtm-paired-revision.safetensors \
   --tape research/results/rtm-autoresearch-665-mac-a.json.gz --release "$(git rev-parse HEAD)"
 ```
+
+## R668 GB10 제품 스코프의 접두사 재사용
+
+GB10에서 개선된 접두사 판독을 명시적으로 선택한 스코프에 적용한다. 각 Qwen 질의의 공통 접두사를 시작 시 준비하고, 요청별 관계 배열을 마지막 토큰에서 결합한다. 요청은 접두사 상태를 복제해 사용한다. 별도의 승인된 스코프와 기존 전체 프롬프트 판독을 대조로 둔다. 같은 서명 기록의 제품 예측이 기존 판독과 최대 0.002 이내로 일치하고 정정·재시작·백업 복원을 먼저 통과해야 한다.
+
+후속 평가는 실제 HTTP 경로의 단건 지연과 혼합 부하를 측정한다. GB10에서 일반 예측 경로와 비교 요청을 함께 보내 15분의 세 5분 구간에서 일반 예측의 p95 40ms와 p99 80ms, 예측·원장 불일치 0건을 검증한다. 모델 비교는 별도의 지연·보류율을 기록한다. 새 스코프의 독립 예측 적합성은 R665 기준으로 평가한다.
+
+### R668 제품 판독 중간 결과
+
+GB10 격리 컨테이너에서 OpenAPI와 MCP 각각 4건의 실제 제품 비교를 재검증했습니다. 단건 평균은 각각 0.147초와 0.148초였습니다. 같은 시나리오의 전체 프롬프트 판독은 각각 0.868초와 0.865초였습니다. 접두사 판독의 Qwen 확률은 연구 참조와 최대 0.000028 이내로 일치했습니다. 강제 종료 뒤 원본과 백업에서 판독을 복원했고 두 스코프의 리비전 12를 감사했습니다. 선택한 실행 방식은 기존 서명 계획의 해시를 보존했습니다. 새 알고리즘으로 15분 부하와 새 스코프의 예측 효용을 검증하는 시험이 남아 있습니다. [GB10 제품 단건 실행 원본](../research/results/rtm-autoresearch-668-prefix-product-gb10.json)
+
+`rtm_product_revision_shadow.py` 실행에 `--reuse-prefix`를 추가하면 같은 제품 시나리오를 접두사 재사용으로 실행합니다.
+
+### R668 혼합 부하 등록
+
+GB10의 한 제품 프로세스에서 OpenAPI와 MCP 스코프 각각에 일반 버전 지정 예측을 초당 24회, 서명된 변경 근거를 읽는 Qwen 비교를 초당 1회 보낸다. 시작 전 각 공급자의 실제 파서 실행을 일반 예측 근거로 원장에 한 번 기록한다. 비교 요청은 네 개의 서명된 현재 요청을 순서대로 다시 읽는다. 두 종류 요청 모두 같은 서비스 프로세스에서 실행하고, 타이밍은 예정 시각부터 응답까지 측정한다. 일반 예측은 세 300초 구간의 스코프별 p95 40ms와 p99 80ms, 리비전·확률·시도 식별자 및 완료 수의 완전 일치를 요구한다. 비교는 같은 장치에서 미리 읽은 응답과 확률·리비전이 모두 같아야 하며 지연과 보류를 함께 집계한다. 실제 부하 종료 후 원본과 백업 원장을 각각 열어 예측과 증거 리비전을 다시 비교한다.
+
+R666 재현 명령에 `--reuse-prefix --mixed-seconds 900`을 추가합니다. GB10에서는 `TMPDIR`에 디스크 기반의 쓰기 가능 볼륨을 지정해 그 볼륨에 원장과 백업을 만듭니다.
+
+### R668 혼합 부하 결과
+
+GB10의 격리 컨테이너 한 프로세스에서 15분간 일반 예측 43,200건과 Qwen 비교 1,800건을 처리했습니다. 모든 응답의 시도·버전·확률·리비전이 예상값과 일치했고 오류·누락·보류는 없었습니다. 스코프별 5분 구간 여섯 개 중 가장 높은 일반 예측 p95와 p99는 4.61ms와 5.24ms로, 등록한 40ms와 80ms 기준을 통과했습니다. Qwen 비교의 최대 구간 p95와 p99는 232.66ms와 244.22ms였습니다. 두 종류 요청의 지연은 예정된 전송 시각부터 응답까지 측정했습니다.
+
+강제 종료 후 원본과 백업을 각각 시작해 두 경로의 확률을 복원하고 OpenAPI와 MCP 스코프의 리비전 13을 감사했습니다. 시험은 두 스코프마다 실제 파서 결과 하나가 기록된 디스크 원장과 네 종류의 서명된 비교 요청을 반복해 사용했습니다. [구간별 원본 보고서](../research/results/rtm-autoresearch-668-mixed-product-gb10.json)
+
+## R669 독립 제품 스코프에서 새 파서 예측
+
+고정한 배포 가중치와 제품 HTTP 판독을 새 네임스페이스 `rtm/669/product-prospective/a`, `rtm/669/product-prospective/b`에서 평가한다. 각각 여덟 정책군, 별도 변경 전후 정책 인스턴스 64개, 보류 정책 인스턴스 512개를 쓴다. 정책군마다 한 제품 스코프를 두고 네임스페이스를 바꿀 때 OpenAPI와 MCP를 교차한다. 보류 구현은 CSV 인용, UTF-8 오류 처리, 이진 프레임 길이, zlib 스트림 종료다. 제품 스코프에는 기존 평가와 다른 요청 스키마와 공급자 키를 등록한다. 현재 도구에서 승인과 라우팅을 확인하고 두 경로의 승인된 관측을 사용한다. 실행 경로에서 실패 지점을 가르는 형제 프로필을 하나 더 개입하며 보류 대상은 접근을 거부한다.
+
+같은 두 경로의 서명 관측으로 제품 Qwen, 같은 기록의 직접 빈도, 같은 구조의 직접 계산을 비교한다. 목적지 전용 직접 계산과 균등 예측도 기록한다. 두 네임스페이스의 원장에 넣은 증거와 정확한 HTTP 응답을 봉인한 뒤 별도로 시작한 공급자에서 보류 결과를 실행하며, 결과 서명을 해당 봉인에 연결한다. 새 스코프에서 1,024건 모두 채점에 포함하고 보류 발생은 별도 채택 실패로 기록한다. 비교군별 Brier와 쌍체 95% 구간, 미학습 구조, 파서별·네임스페이스별 오차 기준은 R665를 따른다. 이번 실험의 제품 복구와 일반 질의 보존은 R666–R668의 별도 증거와 함께 판정한다.
+
+### R669 결과
+
+GB10 CPU 제품 API에서 새 스코프 16개의 미사용 정책 1,024건을 전부 예측했고 보류는 없었습니다. Brier는 학습형 관계 기억 0.15242, 같은 구조의 직접 계산 0.17037, 같은 기록의 경험 빈도 0.15910, 변경 후 기록만 쓰는 직접 계산 0.23756, 균등 예측 0.25000이었습니다. 직접 계산과 경험 빈도 대비 개선의 쌍체 95% 구간은 각각 [0.01400, 0.02190]과 [0.00444, 0.00887]이었습니다. 미학습 구조에서도 두 대조 대비 각각 0.01342와 0.01353 개선됐습니다. 네 파서와 두 네임스페이스 각각에서 두 직접 대조보다 오차가 낮았습니다.
+
+제품이 반환한 확률과 서명 관측을 봉인한 뒤 보류 결과를 별도 공급자 단계에서 실행했습니다. Mac에서 봉인과 결과 서명을 대조해 GB10의 채점 파일을 바이트 단위로 재현했습니다. 두 시험의 제품 코드가 일치하는 리비전에서 혼합 부하와 독립 예측의 사전 기준을 모두 충족했습니다. 이 효용 판정은 두 버전의 서명과 네 프로필을 승인한 비교 API에 적용합니다. [채점 결과](../research/results/rtm-autoresearch-669-product-prospective-gb10.json) · [봉인한 확률과 결과 서명](../research/results/rtm-autoresearch-669-product-evidence-gb10.json.gz)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_product_revision_prospective.py \
+  --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+  --revision-weights research/models/rtm-paired-revision.safetensors \
+  --reuse-prefix --release "$(git rev-parse HEAD)" --capture /tmp/rtm-r669.json.gz
+python research/evaluations/rtm_product_revision_prospective.py \
+  --revision-weights research/models/rtm-paired-revision.safetensors --audit /tmp/rtm-r669.json.gz
+```

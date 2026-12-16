@@ -107,6 +107,8 @@ python -m rtm_service audit-schema --db "$rtm_backup" \
 
 실행기가 `/v2/schema-memories/{scope}/revision-memory-comparison`에 `attempt`, `policy_version`, `instance`, 공급자 이름 `source`, 기존 스키마 예측 형식의 `forecast`, 현재 경로별 서명 진단 `current`를 보냅니다. 현재 진단은 같은 승인 상태와 디스패치 경로를 확인하며 질의 대상 프로필은 검사에서 제외합니다. 스코프의 현재 버전과 승인 진단이 일치하고, 유효한 전후 기록이 여덟 쌍 이상이며 세 판독의 최상위 가설이 각각 사후확률 0.85 이상일 때 `learned`, `reference`, `structural` 확률을 같은 원장 리비전으로 반환합니다. 근거가 부족하면 `abstained`를 반환합니다. 기존 버전 지정 실행과 결과 확정은 해당 스코프의 승인 실행 경로에서 처리합니다. [실제 서비스 시험](../research-history/held-parser-memory-autoresearch.md#r666-제품-판독과-복구-결과)
 
+동일한 Qwen 질의 접두사를 재사용하려면 스코프의 `paired_revision`에서 `reuse_prefix`를 `true`로 설정합니다. 기본값은 `false`입니다. 시작할 때 준비한 접두사 상태를 요청마다 복제해 사용하며, 이미 발급한 서명 계획과 비교 API의 응답 형식을 보존합니다. [GB10 단건 비교와 복구](../research-history/held-parser-memory-autoresearch.md#r668-제품-판독-중간-결과)
+
 ## 릴리스 검증
 
 Mac ARM64 CPU에서 제품 API에 실제 Qwen을 연결해, JSON 계측 선택부터 관계 후보 확인, 모델 판독, 강제 종료 후 복구, 백업 복원을 실행했다. 기존 운영 보류 26건을 제품 API로 재현한 평균절대오차는 50.61초였고, 연구 실행과의 개별 출력 차이는 최대 0.018초였다. 이 검증에서 운영 판독 요청의 p95는 3.81초였다. 해당 수치는 단일 CPU 환경에서 한 요청씩 실행한 결과다. [실제 모델·복구 검증 기록](../research/results/rtm-service-release-v1.json)

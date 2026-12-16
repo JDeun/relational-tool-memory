@@ -69,7 +69,7 @@ class RevisionWeights:
         masses = (own * (posterior * remote).unsqueeze(-1)).sum(-2)
         return (masses / masses.sum(-1, keepdim=True))[:, ADDRESSES[target]]
 
-    def forecast(self, reader, evidence, gate, route, target, states):
+    def forecast(self, decode, evidence, gate, route, target, states):
         if len(evidence) < MINIMUM_PAIRS:
             return None
         posterior = self.posterior(evidence)
@@ -78,5 +78,5 @@ class RevisionWeights:
         learned, reference, structural = self.relations(posterior, gate, route, target, states)
         query = [0.] * FEATURES
         query[CAPABILITIES:CAPABILITIES + 2] = (float(route), float(target % 2))
-        return {"learned": reader.decode_joint_hypothesis_forecast(tuple(query), tuple(learned.tolist())),
+        return {"learned": decode(tuple(query), tuple(learned.tolist())),
                 "reference": float(reference[1::2].sum()), "structural": float(structural[1::2].sum())}

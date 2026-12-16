@@ -21,7 +21,7 @@ from torch import nn
 from rtm_model.hypothesis_slots import HypothesisSlots
 from rtm_model.memory import Observation, RelationMemory
 from rtm_model.qwen import HYPOTHESIS_KNOTS, PersistentRTM
-from rtm_model.revision_evidence import APPROVAL, PARSER, revision_read_identity, trace_values
+from rtm_model.revision_evidence import APPROVAL, PARSER, RevisionEvidence, revision_read_identity, trace_values
 from rtm_model.revision_memory import RevisionWeights
 from rtm_model.schema_http import schema_app
 from rtm_model.schema_journal import SchemaJournal
@@ -56,6 +56,16 @@ class FakeReader(nn.Module):
 
 
 class PairedRevisionEvidence(TestCase):
+    def test_prefix_execution_mode_preserves_the_evidence_plan(self):
+        weights = RevisionWeights.load(ROOT / "research/models/rtm-paired-revision.safetensors")
+        profiles = tuple(str(point) * 64 for point in range(4))
+        settings = {"points": [0, 1, 2, 3], "providers": {"provider": "a" * 64}, "weights_sha256": weights.digest}
+        full = RevisionEvidence("scope", "b" * 64, profiles, settings, weights)
+        cached = RevisionEvidence("scope", "b" * 64, profiles, settings | {"reuse_prefix": True}, weights)
+        self.assertFalse(full.reuse_prefix)
+        self.assertTrue(cached.reuse_prefix)
+        self.assertEqual(cached.plan, full.plan)
+
     def test_signed_current_read_binds_the_instance_nonce_and_excludes_target(self):
         signer = Ed25519PrivateKey.generate()
         key = signer.public_key().public_bytes_raw().hex()

@@ -70,6 +70,7 @@ class PersistentRTM(nn.Module):
         self._probe_epoch = object()
         self._schema_scores = None
         self._hypothesis_anchors = {}
+        self._revision_prefixes = {}
         self._schema_calibration_identity = runtime.schema_calibration_identity
         self.weights_digest = weights_digest
         self.scope = scope
@@ -185,6 +186,46 @@ class PersistentRTM(nn.Module):
             query = self.memory.key.weight.new_tensor((descriptor,))
             vectors = joint_hypothesis_vectors(query.new_tensor((masses,)), query[:, CAPABILITIES + 1])
             score = float(self._read_bridged(query, vectors, self.joint_bridge)[0])
+            return self._calibrate_hypothesis(key, score)
+
+    def prepare_revision_prefixes(self):
+        with self._lock, self._inference():
+            if self._revision_prefixes:
+                return
+            device = self.memory.key.weight.device
+            prefixes = {}
+            for left, right in HYPOTHESIS_CONTEXTS:
+                prompt = QUESTIONS[0].format(a=left, cue=right)
+                tokens = encode(self.tokenizer, [prompt]).input_ids.to(device)
+                output = self.backbone(tokens[:, :-1], use_cache=True, logits_to_keep=1)
+                prefixes[left, right] = (tokens[:, -1:], output.past_key_values)
+            self._revision_prefixes = prefixes
+
+    def decode_revision_prefix_forecast(self, descriptor, masses):
+        from qwen_joint_pair_prefix import branch_cache
+
+        key = tuple(int(value) for value in descriptor[CAPABILITIES:CAPABILITIES + 2])
+        if not self._revision_prefixes:
+            self.prepare_revision_prefixes()
+        token, prefix = self._revision_prefixes[key]
+        with self._lock, self._inference():
+            query = self.memory.key.weight.new_tensor((descriptor,))
+            vectors = joint_hypothesis_vectors(query.new_tensor((masses,)), query[:, CAPABILITIES + 1])
+            bridge = self.joint_bridge
+
+            def inject(_layer, _args, hidden):
+                final = hidden[:, -1]
+                residual = bridge(final.to(bridge.projection.dtype), vectors)
+                return torch.cat((hidden[:, :-1], (final + residual.to(final.dtype)).unsqueeze(1)), dim=1)
+
+            layer = self.backbone.get_submodule(bridge.layer_path)
+            request_cache = branch_cache(prefix)
+            request_cache.reorder_cache(token.new_zeros(1))
+            with layer.register_forward_hook(inject):
+                result = self.backbone(token, past_key_values=request_cache, use_cache=True, logits_to_keep=1)
+            logits = result.logits[0, -1]
+            odds = (logits[self.answer_ids[1]] - logits[self.answer_ids[0]]).double()
+            score = float(((odds - self.centers[key]) * self.slopes[key]).sigmoid())
             return self._calibrate_hypothesis(key, score)
 
     def _calibrate_hypothesis(self, key, score):

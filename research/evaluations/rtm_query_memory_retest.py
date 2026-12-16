@@ -118,6 +118,13 @@ def score_splits(tapes, candidate, seal, *, run, tool_names, inspect_tape, auxil
                             "forecastSeal": tape["forecastSeal"], "memory": tape["memory"],
                             "brier": {name: float(values.mean()) for name, values in row_losses.items()}}
 
+    brier, gains, gates = paired_summary(losses, blocks, masks, per_split, run=run, tool_names=tool_names)
+    gates["modelReplay"] = all(holdout.memory_replay_pass(record["memory"]) for record in per_split.values())
+    return {"run": run, "candidate": candidate, "selectionSha256": seal, "gates": gates, "accepted": all(gates.values()),
+            "brier": brier, "pairedGains": gains, "splits": per_split}
+
+
+def paired_summary(losses, blocks, masks, per_split, *, run, tool_names):
     combined = {name: np.concatenate([row[name] for row in losses]) for name in losses[0]}
     novel, tools = np.asarray([row[0] for row in masks]), np.asarray([row[1] for row in masks])
     plan = np.random.default_rng(run).permutation(len(blocks[1]))
@@ -136,11 +143,8 @@ def score_splits(tapes, candidate, seal, *, run, tool_names, inspect_tape, auxil
              "heldFamilies": all(gains[name]["novel"] >= 0 for name in holdout.PRIMARY),
              "toolAndSplitReliability": all(value >= -.01 for name in selection.CONTROLS for value in gains[name]["byTool"].values())
              and all(record["brier"]["qwenJoint"] - record["brier"][name] <= .01
-                     for record in per_split.values() for name in selection.CONTROLS),
-             "modelReplay": all(holdout.memory_replay_pass(record["memory"]) for record in per_split.values())}
-    return {"run": run, "candidate": candidate, "selectionSha256": seal, "gates": gates, "accepted": all(gates.values()),
-            "brier": {name: float(values.mean()) for name, values in combined.items()}, "pairedGains": gains,
-            "splits": per_split}
+                     for record in per_split.values() for name in selection.CONTROLS)}
+    return {name: float(values.mean()) for name, values in combined.items()}, gains, gates
 
 
 if __name__ == "__main__":
