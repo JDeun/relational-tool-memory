@@ -1,0 +1,476 @@
+{
+  "archives": {
+    "614": {
+      "archiveSha256": "b20051f6db9d793710685f596068ffddbabeddd3fa5980fde22c46cbb879bd1d",
+      "brier": {
+        "inferredDirect": 0.19157916971492217,
+        "inferredFrozenWeights": 0.18129444712137066,
+        "inferredLearned": 0.189512033901956,
+        "leaveBitLearned": 0.19003825013307238,
+        "queryWeightBlend": 0.18306407548818773,
+        "sameHistoryDirect": 0.18722885162660735
+      },
+      "calibrationSeal": "c518f7fe2d8df7719c1c5c5311f1269b65013d0a0503dd3ae7336a0e31a7cf5c",
+      "cases": 512,
+      "panelBrier": {
+        "familiar/independent": {
+          "inferredDirect": 0.2197062836098865,
+          "inferredFrozenWeights": 0.22536758290128164,
+          "inferredLearned": 0.22037363462900705,
+          "leaveBitLearned": 0.22066833217895915,
+          "queryWeightBlend": 0.22256016873501233,
+          "sameHistoryDirect": 0.21652149998332698
+        },
+        "familiar/inverted": {
+          "inferredDirect": 0.22445973481212628,
+          "inferredFrozenWeights": 0.21315896159509418,
+          "inferredLearned": 0.22301033278730187,
+          "leaveBitLearned": 0.22234515446711667,
+          "queryWeightBlend": 0.21766523790082187,
+          "sameHistoryDirect": 0.2134313269484142
+        },
+        "familiar/rebound": {
+          "inferredDirect": 0.24281605000140435,
+          "inferredFrozenWeights": 0.23740511443108686,
+          "inferredLearned": 0.23644882761383706,
+          "leaveBitLearned": 0.23672628365591192,
+          "queryWeightBlend": 0.23439466134992226,
+          "sameHistoryDirect": 0.24300592055321896
+        },
+        "familiar/retained": {
+          "inferredDirect": 0.229066574280895,
+          "inferredFrozenWeights": 0.20309429813536153,
+          "inferredLearned": 0.23453271342082999,
+          "leaveBitLearned": 0.23648909701452225,
+          "queryWeightBlend": 0.21473047070755102,
+          "sameHistoryDirect": 0.2124898067415451
+        },
+        "novel/independent": {
+          "inferredDirect": 0.13592110832026155,
+          "inferredFrozenWeights": 0.141430345698547,
+          "inferredLearned": 0.1404355135054526,
+          "leaveBitLearned": 0.1406212603984458,
+          "queryWeightBlend": 0.13868814380293126,
+          "sameHistoryDirect": 0.13409231140404354
+        },
+        "novel/inverted": {
+          "inferredDirect": 0.13729828526811966,
+          "inferredFrozenWeights": 0.12163923539470978,
+          "inferredLearned": 0.13853432858259285,
+          "leaveBitLearned": 0.13666096393347085,
+          "queryWeightBlend": 0.1252871196671932,
+          "sameHistoryDirect": 0.1322948011808745
+        },
+        "novel/rebound": {
+          "inferredDirect": 0.17756396442028896,
+          "inferredFrozenWeights": 0.16154429269614778,
+          "inferredLearned": 0.17006374546311828,
+          "leaveBitLearned": 0.17297258065330104,
+          "queryWeightBlend": 0.16710848802417738,
+          "sameHistoryDirect": 0.17659435294964784
+        },
+        "novel/retained": {
+          "inferredDirect": 0.16580135700639492,
+          "inferredFrozenWeights": 0.14671574611873636,
+          "inferredLearned": 0.15269717521350817,
+          "leaveBitLearned": 0.1538223287628514,
+          "queryWeightBlend": 0.14407831371789245,
+          "sameHistoryDirect": 0.1694007932517875
+        }
+      },
+      "predictionsSeal": "238a3806af4103abfb9150609449929054a3e9264166b068e0351216949ad5df"
+    },
+    "617": {
+      "archiveSha256": "0b4a86de854a98b8678efe87ec9690b4aee08b5eb9e2818b00b0b82a310e2e56",
+      "brier": {
+        "inferredDirect": 0.21035206697267278,
+        "inferredFrozenWeights": 0.2089191399947748,
+        "inferredLearned": 0.2022167576692303,
+        "leaveBitLearned": 0.2024632281323252,
+        "queryWeightBlend": 0.20577416073067625,
+        "sameHistoryDirect": 0.20743518653366366
+      },
+      "calibrationSeal": "e1265729abfbe1775655ef8fa85b89c2ecd84e86963cf69fe2d2a5cb76c352a2",
+      "cases": 512,
+      "panelBrier": {
+        "familiar/independent": {
+          "inferredDirect": 0.36045362739538317,
+          "inferredFrozenWeights": 0.3723454059791834,
+          "inferredLearned": 0.36606842294858827,
+          "leaveBitLearned": 0.36656060473426877,
+          "queryWeightBlend": 0.38157869037388026,
+          "sameHistoryDirect": 0.367828188613902
+        },
+        "familiar/inverted": {
+          "inferredDirect": 0.22693859449835185,
+          "inferredFrozenWeights": 0.2235105684094003,
+          "inferredLearned": 0.22151908850035945,
+          "leaveBitLearned": 0.22145028681097614,
+          "queryWeightBlend": 0.22024291370801632,
+          "sameHistoryDirect": 0.21351810969169255
+        },
+        "familiar/rebound": {
+          "inferredDirect": 0.2139850652024866,
+          "inferredFrozenWeights": 0.225497051439253,
+          "inferredLearned": 0.2275036401872667,
+          "leaveBitLearned": 0.22724908114053108,
+          "queryWeightBlend": 0.22572851763794496,
+          "sameHistoryDirect": 0.2197694831477801
+        },
+        "familiar/retained": {
+          "inferredDirect": 0.20546532259223163,
+          "inferredFrozenWeights": 0.19475105262365983,
+          "inferredLearned": 0.17126665656827456,
+          "leaveBitLearned": 0.17266918651063157,
+          "queryWeightBlend": 0.17846715323161166,
+          "sameHistoryDirect": 0.18995051888864
+        },
+        "novel/independent": {
+          "inferredDirect": 0.14166498370578517,
+          "inferredFrozenWeights": 0.14072598004125417,
+          "inferredLearned": 0.13414162493709517,
+          "leaveBitLearned": 0.13467677243651874,
+          "queryWeightBlend": 0.13903144495820347,
+          "sameHistoryDirect": 0.14019549129614198
+        },
+        "novel/inverted": {
+          "inferredDirect": 0.14843227628265462,
+          "inferredFrozenWeights": 0.12657896521815892,
+          "inferredLearned": 0.14219376323422245,
+          "leaveBitLearned": 0.144164227552771,
+          "queryWeightBlend": 0.13275237914358057,
+          "sameHistoryDirect": 0.1450828111633193
+        },
+        "novel/rebound": {
+          "inferredDirect": 0.2066656248718248,
+          "inferredFrozenWeights": 0.2088752953943468,
+          "inferredLearned": 0.1828692055541074,
+          "leaveBitLearned": 0.1802887156719079,
+          "queryWeightBlend": 0.19667919762353628,
+          "sameHistoryDirect": 0.20717435509375154
+        },
+        "novel/retained": {
+          "inferredDirect": 0.17921104123266443,
+          "inferredFrozenWeights": 0.17906880085294202,
+          "inferredLearned": 0.1721716594239282,
+          "leaveBitLearned": 0.17264695020099657,
+          "queryWeightBlend": 0.17171298916863664,
+          "sameHistoryDirect": 0.1759625343740818
+        }
+      },
+      "predictionsSeal": "a064703b81b5d5288d3d2fe57c330b699e18f544e4a060c21681f4703797d6e7"
+    },
+    "648": {
+      "archiveSha256": "93f8b5e005b2e19c9d1409a8e737589cd6879fffe52ff4164761cb4c2f8de8e8",
+      "brier": {
+        "inferredDirect": 0.19559953762662963,
+        "inferredFrozenWeights": 0.18794436295407174,
+        "inferredLearned": 0.1933965680699958,
+        "leaveBitLearned": 0.19411969593629896,
+        "queryWeightBlend": 0.18736815689316194,
+        "sameHistoryDirect": 0.1936678925687726
+      },
+      "calibrationSeal": "19824098b93fea5df61fdf38b84f66d46475544ca30901b70339f8d6bf19508a",
+      "cases": 512,
+      "panelBrier": {
+        "familiar/independent": {
+          "inferredDirect": 0.22258490162962657,
+          "inferredFrozenWeights": 0.24128182773448803,
+          "inferredLearned": 0.23160140395487006,
+          "leaveBitLearned": 0.23103631013920933,
+          "queryWeightBlend": 0.23320323383960478,
+          "sameHistoryDirect": 0.2313245428101121
+        },
+        "familiar/inverted": {
+          "inferredDirect": 0.22273396700066334,
+          "inferredFrozenWeights": 0.2260132833829097,
+          "inferredLearned": 0.2232578423371338,
+          "leaveBitLearned": 0.22408781694172258,
+          "queryWeightBlend": 0.22048766703843264,
+          "sameHistoryDirect": 0.21475049806845145
+        },
+        "familiar/rebound": {
+          "inferredDirect": 0.24137677019363224,
+          "inferredFrozenWeights": 0.23351312877890815,
+          "inferredLearned": 0.24935867038111392,
+          "leaveBitLearned": 0.25086402552167014,
+          "queryWeightBlend": 0.23824541473970384,
+          "sameHistoryDirect": 0.23684946916609234
+        },
+        "familiar/retained": {
+          "inferredDirect": 0.22456243775770648,
+          "inferredFrozenWeights": 0.18484340970515306,
+          "inferredLearned": 0.22249846803154777,
+          "leaveBitLearned": 0.22331234676438028,
+          "queryWeightBlend": 0.2035592854524667,
+          "sameHistoryDirect": 0.20806222925854556
+        },
+        "novel/independent": {
+          "inferredDirect": 0.12533201948117792,
+          "inferredFrozenWeights": 0.13209173311364983,
+          "inferredLearned": 0.1299782871688117,
+          "leaveBitLearned": 0.13091477807650742,
+          "queryWeightBlend": 0.13039348855036495,
+          "sameHistoryDirect": 0.12461183411071736
+        },
+        "novel/inverted": {
+          "inferredDirect": 0.17636538348649045,
+          "inferredFrozenWeights": 0.14176432534251188,
+          "inferredLearned": 0.1511575183847309,
+          "leaveBitLearned": 0.1527843650521667,
+          "queryWeightBlend": 0.13662809261894152,
+          "sameHistoryDirect": 0.17407909076314476
+        },
+        "novel/rebound": {
+          "inferredDirect": 0.1814975364437217,
+          "inferredFrozenWeights": 0.19117802689437752,
+          "inferredLearned": 0.19782903493867335,
+          "leaveBitLearned": 0.19954796101574301,
+          "queryWeightBlend": 0.1943543112543164,
+          "sameHistoryDirect": 0.17863024707141925
+        },
+        "novel/retained": {
+          "inferredDirect": 0.1703432850200182,
+          "inferredFrozenWeights": 0.1528691686805757,
+          "inferredLearned": 0.1414913193630849,
+          "leaveBitLearned": 0.1404099639789924,
+          "queryWeightBlend": 0.14207376165146457,
+          "sameHistoryDirect": 0.18103522930169802
+        }
+      },
+      "predictionsSeal": "baf7016d8f74367906ce71a7b52e33286ebd37fc04c9ef474bfb52c6eef7ad3e"
+    }
+  },
+  "diagnostics": {
+    "inferredFrozenWeights": {
+      "eligible": true,
+      "meanBrier": 0.1927193166900724,
+      "worstRegret": 0.006702382325544487
+    },
+    "leaveBitLearned": {
+      "eligible": true,
+      "meanBrier": 0.1955403914005655,
+      "worstRegret": 0.0028093985064650273
+    },
+    "queryWeightBlend": {
+      "eligible": true,
+      "meanBrier": 0.19206879770400864,
+      "worstRegret": 0.003557403061445946
+    }
+  },
+  "historySha256": "f5a07281bcfca055eab3449ba3e56c2cbe78413aa0da02d8e2c3c5cc70e5e8f3",
+  "run": 654,
+  "selected": "queryWeightBlend",
+  "sourceSha256": "25acf49bbda2fbbc54d7d6f13f3a2beaf006e13e7e25e7ad558c12e17000167d",
+  "training": {
+    "enumeratedFamilySets": 65536,
+    "extraWeightFit": {
+      "leaveBitLearned": {
+        "0": {
+          "coefficients": [
+            0.11060775011153154,
+            -0.23629177127024148,
+            0.02605555923098723,
+            -0.13442313024129507,
+            0.01997605534312126,
+            -0.09594009244386441,
+            0.19451037491664772,
+            0.05259359027518768,
+            0.029503924108996746,
+            -0.23363497663119392,
+            -0.04521128653190845,
+            0.02734639930405265,
+            -0.15033975692013432,
+            0.14265489672884363,
+            0.10505295729392966,
+            0.3169471392323122,
+            0.06777690553981791,
+            -0.0803332181329228,
+            0.0282356376186941,
+            -0.16857770036085834,
+            0.4408534242188337,
+            -0.12095134590487232,
+            -0.2219351604411983,
+            -0.010794697198342338,
+            -0.046122830089264835,
+            0.5283185105867547,
+            -0.03607453566061617,
+            0.06324175941064092,
+            0.15227390388808681,
+            -0.06917733477581257,
+            -0.08105869979133905,
+            -0.04587835128512784
+          ],
+          "fittedLoss": 1.8298603956522665,
+          "initialLoss": 2.141077165109633,
+          "maskedTargets": 289,
+          "signedRows": 96
+        },
+        "1": {
+          "coefficients": [
+            -0.01456723724087481,
+            -0.12385575646957186,
+            -0.034134723673605226,
+            0.07997744085695944,
+            -0.050476096120135365,
+            0.18912157749376163,
+            0.39966337212686287,
+            0.32727273200752577,
+            -0.0940053821577842,
+            -0.12631665409478002,
+            0.03172406227347272,
+            0.12043925262400508,
+            0.10305491188342099,
+            0.18728481390595866,
+            0.013977092290299633,
+            0.009107798341306598,
+            0.38210513278154123,
+            -0.013452009822888857,
+            -0.0016570414076630296,
+            0.48746328024612984,
+            0.3730308746145513,
+            0.04788325148067666,
+            0.35557504952753083,
+            0.032837813131346046,
+            -0.03456017526844836,
+            -0.14752685332896065,
+            0.06565115283981396,
+            -0.013991735320245783,
+            0.07791249212336421,
+            -0.06505657482642056,
+            -0.1124527087015311,
+            -0.00284051881176763
+          ],
+          "fittedLoss": 1.7002232069619574,
+          "initialLoss": 2.121540255591821,
+          "maskedTargets": 285,
+          "signedRows": 96
+        }
+      }
+    },
+    "forcedFamilies": [
+      3,
+      17,
+      18,
+      24,
+      26,
+      49,
+      53,
+      54,
+      97,
+      99,
+      102
+    ],
+    "historySeal": "2a75f2d577979fe31ebc45d153926037a0b85678ee1db4376f70b73b20ffc1f8",
+    "inclusion": {
+      "1": 0.0037293945481046233,
+      "3": 1.0000000000000004,
+      "6": 0.9982157398018954,
+      "7": 0.4664044306056952,
+      "15": 0.6876227715501695,
+      "17": 1.0000000000000004,
+      "18": 1.0000000000000004,
+      "19": 2.779251114185756e-05,
+      "22": 0.013591488238650303,
+      "23": 0.9878454435900753,
+      "24": 1.0000000000000004,
+      "25": 0.013591488238650307,
+      "26": 1.0000000000000004,
+      "27": 0.8382460705803146,
+      "30": 0.045475811006635,
+      "31": 0.8587777583523533,
+      "49": 1.0000000000000004,
+      "51": 0.017987923727078716,
+      "53": 1.0000000000000004,
+      "54": 1.0000000000000004,
+      "55": 0.9898371915158792,
+      "63": 0.38526564630111676,
+      "97": 1.0000000000000004,
+      "99": 1.0000000000000004,
+      "102": 1.0000000000000004,
+      "103": 0.3878227424184585,
+      "111": 0.5959413571407902
+    },
+    "mapMass": 0.08074969658431101,
+    "nonzeroFamilySets": 8800,
+    "rows": 192,
+    "weightFit": {
+      "0": {
+        "coefficients": [
+          0.1027198465211007,
+          -0.22686309268863536,
+          0.02293054234240902,
+          -0.11381612802429865,
+          0.007334122107453532,
+          -0.08619803553611766,
+          0.18011999382649954,
+          0.03325319709240437,
+          0.015137232318019828,
+          -0.22965214835572106,
+          -0.03553268128769709,
+          0.015092896413639244,
+          -0.14893992069017492,
+          0.15275836488724648,
+          0.10636411279649408,
+          0.2852011337917837,
+          0.06228423402687613,
+          -0.0832694400158755,
+          0.024708643389213095,
+          -0.16627245536876495,
+          0.4165899003922616,
+          -0.1277697333278232,
+          -0.21576998313459814,
+          -0.0057033101756613636,
+          -0.05665044564557063,
+          0.5110822686334608,
+          -0.03967652569484717,
+          0.060114098436087345,
+          0.13199187744002833,
+          -0.04892967027875133,
+          -0.05266834584566118,
+          -0.016273132434195366
+        ],
+        "fittedLoss": 1.6637241301516235,
+        "initialLoss": 1.9351401685430705
+      },
+      "1": {
+        "coefficients": [
+          -0.016836150776747723,
+          -0.12273276627267192,
+          -0.030703673658329,
+          0.08401685684367584,
+          -0.047591754377882066,
+          0.17352364409951215,
+          0.3841500761127623,
+          0.3158121773497418,
+          -0.10157484314396752,
+          -0.1219352723416121,
+          0.02309893956878946,
+          0.10588449651899606,
+          0.11130671404407624,
+          0.1913960255534917,
+          0.0025176373023300357,
+          0.007411149685420111,
+          0.3819861469216516,
+          -0.005272776989480207,
+          0.009450949104762846,
+          0.48484331150741206,
+          0.3635326709526894,
+          0.035839904479223715,
+          0.3578458300508541,
+          0.04786232693220009,
+          -0.0392530694998675,
+          -0.13752847572909543,
+          0.07882107541202615,
+          -0.0031261474413312646,
+          0.08248653765443026,
+          -0.060731560092977005,
+          -0.10548655786194085,
+          0.007783429266620197
+        ],
+        "fittedLoss": 1.5529070082418732,
+        "initialLoss": 1.9160134625567846
+      }
+    }
+  }
+}

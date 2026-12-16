@@ -30,10 +30,10 @@ TEXT_CONTROLS = ("The capital city of South Korea is", "Complete the series 2, 4
 
 
 class JointParserMemory(torch.nn.Module):
-    def __init__(self, fitted):
+    def __init__(self, fitted, estimator=inferred.ESTIMATOR):
         super().__init__()
         self.scopes = {scope: i for i, scope in enumerate(sorted(fitted))}
-        matrices = [[lane[inferred.ESTIMATOR] for lane in fitted[scope]] for scope in self.scopes]
+        matrices = [[lane[estimator] for lane in fitted[scope]] for scope in self.scopes]
         self.register_buffer("tables", torch.as_tensor(np.asarray(matrices), dtype=torch.float64))
         self.register_buffer("masks", torch.arange(16, dtype=torch.long))
         permutation = []
