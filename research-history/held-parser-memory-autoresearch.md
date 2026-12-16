@@ -253,3 +253,43 @@ R664의 연결 절차를 별도 실험 네임스페이스 두 개에 재현하�
 R655의 채택 기준을 적용한다. 같은 구조의 직접 계산 대비 Brier 전체 개선은 0.005 이상이고, 네 대조 대비 95% 쌍체 구간의 하한이 양수여야 한다. 미학습 집단에서 네 대조 대비 평균 오차 열화가 없어야 한다. 도구별 및 네임스페이스별 두 강한 대조 대비 허용 손실은 0.01이다. 각각 64건에서 근거를 철회하고 독립 서명으로 다시 읽어 관계 배열과 확률을 복원하며, 최소 12건은 철회로 확률이 0.005 이상 달라져야 한다. 일반 질의 로짓과 접두사 상태 보존, Mac CPU와 GB10 CUDA의 실제 결과 일치 및 확률 최대 차이 0.002도 확인한다. 두 장치에서 재현된 판정으로 제품 경로의 후속 섀도 검증 여부를 결정한다.
 
 고정한 새 구현은 bzip2 스트림, 16진 텍스트, URL 질의 쌍, ISO 날짜·시간 파서다. 변경 전후 승인 기록은 스코프마다 여덟 정책에서 받으며, 변경 뒤 버전과 보류 질의의 버전은 같다. 목적지 전용 대조는 각 경로에서 변경 뒤 확인한 값으로 빈도를 적합한다. 보류 예측과 현재 요청뿐 아니라 변경 전후 영수증 모음의 해시도 결과를 읽기 전에 봉인한다.
+
+변경 전후 근거를 본 뒤 가설 $h$에 대한 사후확률을 $w_h$로 둔다. 현재 두 경로의 부분 관측과 양립하는 전체 마스크의 집합은 $E_0,E_1$이다. 요청 경로를 $r$, 현재 승인 상태를 $g$라고 하면 Qwen에 전달하는 배열은 다음 값을 정규화한 결과다.
+
+$$
+q(m) \propto \mathbf{1}[m\in E_r]\sum_h w_h\,P_{h,r}(m\mid g)\sum_{u\in E_{1-r}}P_{h,1-r}(u\mid g).
+$$
+
+두 직접 대조는 같은 식과 같은 현재 관측을 사용한다. 가설별 파서 확률은 각 방식이 같은 과거 기록으로 구성한다. 조건부 질의의 수치 참조는 배열에서 질의 비트가 켜진 항의 합이다.
+
+### R665 결과
+
+GB10의 보류 요청 1,024건에서 Qwen의 관계 기억 판독 Brier는 0.15400이었습니다. 같은 구조의 직접 계산은 0.16854였고 개선의 95% 구간은 [0.00937, 0.01985]였습니다. 같은 학습 기록으로 만든 경험 빈도는 0.15867이었고 개선의 구간은 [0.00153, 0.00792]였습니다. 미학습 구조 512건에서 두 대조 대비 개선은 각각 0.00833과 0.00831이었습니다. URL 질의 쌍 도구에서는 경험 빈도보다 오차가 0.00161 높아 사전 허용 범위 0.01 이내였습니다. 목적지 기록만 쓴 직접 계산과 균등 예측의 Brier는 각각 0.23081과 0.25000이었습니다.
+
+Mac CPU와 GB10 CUDA에서 사전 기준을 모두 통과했습니다. 장치마다 9,472건의 서명 호출을 따로 실행했으며, 두 장치의 변경 전후 근거와 보류 실행 기록이 정확히 일치했습니다. Qwen 확률의 장치 간 최대 차이는 0.000048보다 작았습니다. 각각 128건에서 독립 서명을 다시 실행해 관계 배열과 확률을 복원했습니다. 철회로 확률이 0.005 이상 바뀐 사례는 각각 84건이었고, 일반 질의 로짓과 재사용 접두사 상태는 일치했습니다. [장치별 채점](../research/results/rtm-autoresearch-665-paired-revision-forecast.json) · [Mac A](../research/results/rtm-autoresearch-665-mac-a.json.gz) · [Mac B](../research/results/rtm-autoresearch-665-mac-b.json.gz) · [GB10 A](../research/results/rtm-autoresearch-665-gb10-a.json.gz) · [GB10 B](../research/results/rtm-autoresearch-665-gb10-b.json.gz)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+set -- --selection research/results/rtm-autoresearch-654-parser-query-supervision.json \
+  --history research/results/rtm-autoresearch-604-calibration.json.gz \
+  --source research/models/r604/calibrator.json \
+  --expanded research/results/rtm-autoresearch-662-source-parser-experience.json.gz \
+  --expanded-result research/results/rtm-autoresearch-662-parser-source-transfer.json \
+  --screen research/results/rtm-autoresearch-664-parser-paired-revision.json
+for split in a b; do
+  python research/evaluations/rtm_paired_revision_held_forecast.py "$@" --split "$split" \
+    --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+    --device "$DEVICE" --release "$(git rev-parse HEAD)" > "/tmp/rtm-665-$DEVICE-$split.json.gz"
+done
+python research/evaluations/rtm_paired_revision_held_forecast.py "$@" --compare-devices \
+  --audit /tmp/rtm-665-cpu-a.json.gz --audit /tmp/rtm-665-cpu-b.json.gz \
+  --audit /tmp/rtm-665-cuda-a.json.gz --audit /tmp/rtm-665-cuda-b.json.gz
+```
+
+Qwen 실행은 Transformers 5.14.0과 고정 체크포인트를 사용한다. 별도 디렉터리에 실행 파일만 복사할 때는 `research/models/addressed.pt` 및 `research/results`의 145·182·183·191 참조도 포함한다. 읽기 전용 CUDA 컨테이너에는 실험 전용 쓰기 가능 컴파일 캐시를 연결한다.
+
+## R666 제품 원장에서 버전 전후 근거와 예측을 비교
+
+R665를 통과한 결합 관계 판독을 명시적으로 승인한 제품 스코프의 섀도 비교에 연결한다. 계약은 승인 상태, 경로, 프로필과 버전별 읽기 권한을 고정한다. 같은 인스턴스를 연결하는 각 서명은 공급자, 스코프, 승인된 경로, 요청, 정책 버전, 인스턴스에 귀속한다. 실행 중 버전 변경이 일어나면 이전 버전의 영수증은 그 버전의 관측 근거로만 사용할 수 있다. 변경 뒤 요청의 실제 결과는 현재 버전과 시도에 맞는 영수증으로 확정한다.
+
+제품 섀도 비교의 두 방식은 같은 원장 리비전에서 같은 유효한 근거를 받는다. 현재 승인 상태를 확인할 수 없거나 필요한 버전 근거가 불충분하면 보류한다. 근거 철회·교체, 공급자나 스코프가 다른 서명, 동일 요청의 중복 제출, 동시 정정, 서비스 강제 종료와 백업 복원 뒤에도 예측과 원장이 일치하는지 확인한다. 동일 서명 기록을 사용한 제품 판독과 R665 수치식의 일치를 먼저 검증한 뒤, 별도 스코프의 새 보류 요청에 같은 효용 기준을 적용한다. 격리된 지속 부하에서는 기존 서비스의 15분 기준과 모델 비교 요청의 지연 및 보류를 함께 기록한다.
