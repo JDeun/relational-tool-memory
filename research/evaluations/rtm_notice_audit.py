@@ -1,5 +1,6 @@
 """Check published prediction commitments, unique signed request IDs and host differences."""
 
+import argparse
 import gzip
 import json
 from pathlib import Path
@@ -37,11 +38,13 @@ def cross_host(run, arc):
     return {"floats": len(values), "different": sum(v > 0 for v in values), "maxAbs": max(values)}
 
 
-def audit():
+def audit(through=806):
     ids = set()
     counts = {}
     hosts = {}
-    for run in (736, 741, 747, 756, 772, 780, 795, 803):
+    for run in (736, 741, 747, 756, 772, 780, 795, 803, 806):
+        if run > through:
+            break
         (path,) = ROOT.glob(f"rtm-autoresearch-{run}-*-evidence.json.gz")
         with gzip.open(path, "rt") as f:
             arc = json.load(f)
@@ -52,10 +55,12 @@ def audit():
         assert not attempts.intersection(ids)
         ids.update(attempts)
         counts[run] = len(attempts)
-        if run in (795, 803):
+        if run in (795, 803, 806):
             hosts[run] = cross_host(run, arc)
     return {"uniqueTargets": len(ids), "perCollection": counts, "hostDifferences": hosts}
 
 
 if __name__ == "__main__":
-    print(json.dumps(audit(), sort_keys=True, indent=2))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--through", type=int, choices=(795, 803, 806), default=806)
+    print(json.dumps(audit(parser.parse_args().through), sort_keys=True, indent=2))

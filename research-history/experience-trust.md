@@ -16,11 +16,11 @@
 | 무엇을 다시 확인할까? | [새 프로필을 선택한 독립 시험](#r780781-결과)에서 같은 항목 재확인보다 전체 평균은 개선됐지만, 변동 조건에서 소폭 악화돼 후속 검증이 필요하다. |
 | 신뢰도 기준만 더 잘 고르면 충분한가? | [보류와 재사용](#r786-결과)은 교체본 피해를 줄였지만 원본의 손실이 더 컸다. [단조 보정의 수치적 한계](#r788-결과)에서 세 자료 공통 함수의 개선 상한은 약 0.000172였다. |
 | 과거 기록의 출처 안내 자체가 부정확하다면? | [문장을 내부 기억과 결합한 시험](#r791-결과)에서는 두 백본 모두 직접 계산에 뒤졌다. [안내의 신뢰도 추적](#r795796-결과)은 가상 안내 조건에서 전향 기준을 통과했지만, 변화 직후 첫 환경에서는 손해를 봤다. |
-| 다른 도구의 현재 경험을 언제 참고할까? | [네 환경을 함께 확인한 시험](#r803804-결과)에서 같은 품질을 공유하면 전환 직후 피해가 줄었다. 서로 반대 품질의 안내를 묶으면 안내 무시보다 나빴다. |
+| 다른 도구의 현재 경험을 언제 참고할까? | [네 환경을 함께 확인한 시험](#r803804-결과)에서 같은 품질을 공유하면 전환 직후 피해가 줄었다. 서로 반대 품질의 안내를 묶으면 안내 무시보다 나빴다. [공유 집단 추정](#r806807-결과)은 출처별 분리에 뒤졌다. |
 
 ## 실험 단위와 재현
 
-R735 이후 처음 4회에 걸쳐 각각 2,048개씩 실행했다. [R736–737](../research/results/rtm-autoresearch-736-budget.json), [R741–742](../research/results/rtm-autoresearch-741-budget.json), [R747–748](../research/results/rtm-autoresearch-747-budget.json), [R756–757](../research/results/rtm-autoresearch-756-regime.json)에서 목표 요청 식별자 8,192개와 [R772–773](#r772773-결과)에서 재확인한 목표 요청 256개, [R780–781](#r780781-결과)의 2,048개 식별자가 모두 달랐다. [R795–796](#r795796-결과)과 [R803–804](#r803804-결과)의 새 목표 각 2,048개를 포함해 [중복 없는 식별자가 총 14,592개](../research/results/rtm-autoresearch-803-counts.json)다. 통제 환경에서 실행한 목표 요청 수다. 같은 도구 규칙을 공유한 요청은 통계적으로 의존할 수 있다. 같은 목표에 여러 정책을 적용한 예측, 개발용 재생과 합성 관계 입력은 추가 실행으로 세지 않았다.
+R735 이후 처음 4회에 걸쳐 각각 2,048개씩 실행했다. [R736–737](../research/results/rtm-autoresearch-736-budget.json), [R741–742](../research/results/rtm-autoresearch-741-budget.json), [R747–748](../research/results/rtm-autoresearch-747-budget.json), [R756–757](../research/results/rtm-autoresearch-756-regime.json)에서 목표 요청 식별자 8,192개와 [R772–773](#r772773-결과)에서 재확인한 목표 요청 256개, [R780–781](#r780781-결과)의 2,048개 식별자가 모두 달랐다. [R795–796](#r795796-결과), [R803–804](#r803804-결과), [R806–807](#r806807-결과)의 새 목표 각 2,048개를 포함해 [중복 없는 식별자가 총 16,640개](../research/results/rtm-autoresearch-806-counts.json)다. 통제 환경에서 실행한 목표 요청 수다. 같은 도구 규칙을 공유한 요청은 통계적으로 의존할 수 있다. 같은 목표에 여러 정책을 적용한 예측, 개발용 재생과 합성 관계 입력은 추가 실행으로 세지 않았다.
 
 [초기 실험부터 R734까지](#r692-사전-계획) · [R735–748 재현](#r735748-재현-경로) · [R756–761 재현](#r756761-재현) · [신뢰도 전용 입력](#r762-출처-신뢰도-전용-입력-등록)
 
@@ -1571,7 +1571,7 @@ R802의 조건부 선택을 새 통제 자료에 고정한다. R795·796의 변�
 python research/evaluations/rtm_notice_peer_trial.py seal --output SEALED
 python research/evaluations/rtm_notice_peer_trial.py outcomes --published COMMITMENT --data SEALED --output EVIDENCE
 python research/evaluations/rtm_notice_peer_trial.py audit --data research/results/rtm-autoresearch-803-notice-evidence.json.gz
-python research/evaluations/rtm_notice_audit.py
+python research/evaluations/rtm_notice_audit.py --through 803
 ```
 
 ### R805 공유할 관계를 과거의 관측에서 선택하는 시험 등록
@@ -1598,3 +1598,32 @@ python research/evaluations/rtm_notice_partition_archive.py --restore OUTPUT_DIR
 R805에서 약한 근거 두 가지를 검증한다. 고정된 두 쌍의 위치를 미리 알 수 없어도 공유 집단을 알아내는가. 품질이 매번 뒤섞이면 잘못 공유하는 비용을 줄일 수 있는가. 별도 분할 peer806a와 peer806b, 확장 파서 집합을 쓴다. R803과 동일한 관측 예산으로 새 목표 2,048개를 사용하며, 공개한 예측의 평가 구간은 초기 256개다.
 
 시드 80601로 R803 방식의 순열, 교체 여부, 안내 정오 난수와 전환 시점을 만든다. 512개 순서별로 네 위치의 난수 순위 중 두 개를 85%, 나머지는 15%로 정한 뒤 고정한다. 매 묶음에서 별도로 다시 뽑은 무작위 배치도 비교한다. 반전한 나머지 512개 순서는 같은 배치를 쓴다. 이외 조건과 모든 1차 기준은 R805와 같다. 추가로 고정 혼재에서 직전 일곱 묶음을 보고 정답 분할에 부여한 마지막 평균 비중이 1/3을 넘고, 전부 분리보다 0.0005 이상 개선해야 관계 학습의 추가 효용까지 인정한다. 우연히 집단을 맞히는 효과를 분리하기 위해 알려진 분할에 직접 적용한 방식도 공개한다. 두 판정은 따로 기록한다.
+
+### R806–807 결과
+
+[예측 봉인](https://github.com/JDeun/relational-tool-memory/commit/27db04940a3fa5ebbf31f778161da4ac5347a048) 후 [새 목표 2,048개](../research/results/rtm-autoresearch-806-notice-evidence.json.gz)를 실행했다. [Mac](../research/results/rtm-autoresearch-806-notice.json)과 [GB10](../research/results/rtm-autoresearch-806-notice-gb10.json)의 실수 137개와 판정이 모두 일치했다. 개발 단계에서 통과한 정책은 전향 시험에서 탈락했다. 공유할 관계를 추정하는 추가 계산의 이득도 입증하지 못했다.
+
+| 가상 안내 조건 | 공유 집단 추정의 개선, 전부 공유 대비 | 안내 무시 대비 | 전부 분리 대비 |
+| --- | ---: | ---: | ---: |
+| 85% | 0.000021 | 0.000758 | 0.000406 |
+| 15% | 0.000029 | 0.000817 | 0.000448 |
+| 50% | 0.000255 | −0.000178 | −0.000148 |
+| 하락 직후 첫 묶음 | −0.000069 | −0.000005 | 0.000592 |
+| 회복 직후 첫 묶음 | −0.000036 | −0.000216 | 0.000390 |
+| 위치가 고정된 두 품질 | 0.000945 | 0.000270 | −0.000086 |
+| 위치가 매번 바뀌는 두 품질 | 0.000345 | −0.000320 | −0.000275 |
+
+위치 고정 조건에서 맞는 분할의 평균 비중은 8.33%에서 48.40%로 올랐다. 그러나 전부 공유 및 안내 무시 대비 각각 0.001과 0.0005라는 기준을 넘지 못했다. 정답 분할을 미리 알려 준 같은 추정기의 전부 분리 대비 개선도 약 0.000257에 그쳤다. 이 수치는 정답 분할을 사용할 때 특정 방식이 얻은 값이다. 전체 연구나 가능한 모든 추정기의 상한으로 쓸 수 없다. 공통 품질이 항상 유지된다는 가정과, 품질이 높은 출처의 방향까지 아는 가정의 효과를 다음 시험에서 나눈다.
+
+```sh
+python research/evaluations/rtm_notice_partition_trial.py seal --output SEALED
+python research/evaluations/rtm_notice_partition_trial.py outcomes --published COMMITMENT --data SEALED --output EVIDENCE
+python research/evaluations/rtm_notice_partition_trial.py audit --data research/results/rtm-autoresearch-806-notice-evidence.json.gz
+python research/evaluations/rtm_notice_audit.py --through 806
+```
+
+### R808 품질의 범위와 집단 구조를 분리하는 진단 등록
+
+R803과 R806의 고정 혼재를 다시 사용한다. 두 정확도가 85%와 15%라는 정보를 똑같이 준다. 각 출처를 독립으로 다루는 16개 방향 조합, 두 위치씩 나뉜다는 추가 정보를 가진 여섯 조합, 올바른 두 쌍을 미리 알아 방향 두 개만 남은 방식, 방향까지 미리 아는 참조를 비교한다. 구조나 방향을 아는 경우는 추가 정보의 가치 진단이다.
+
+각 조합은 동일한 비중으로 시작한다. 각 요청에서 이전 묶음의 최종 증거들과 현재 묶음의 다른 세 환경에서 현재 순번까지 얻은 관측으로 가능한 조합을 갱신한다. 목표 환경의 현재 증거는 마지막 예측에서만 결합한다. 반복되는 위치의 품질은 시험 내내 고정이라고 가정한다. 6조합과 2조합의 16조합 대비 개선이 각각 0.0005 이상이고 미학습에서 악화되지 않는지 확인한다. 두 자료 모두에서 통과해야 해당 구조 정보를 후속 후보로 삼는다. 방향을 알고도 개선이 0.0005 미만이면 별도로 표시한다.
