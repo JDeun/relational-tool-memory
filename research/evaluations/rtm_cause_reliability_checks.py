@@ -1,0 +1,62 @@
+"""Causality, calibration and limiting-case checks for R913–916."""
+
+import unittest
+
+import numpy as np
+import rtm_cause_conflict as conflict
+import torch
+
+score = conflict.score
+replay = score.experiment.checks
+
+
+class ResponseValue(unittest.TestCase):
+    def test_independent_and_perfectly_informative(self):
+        law = torch.zeros(16, dtype=torch.float64)
+        law[:4] = 0.25
+        self.assertAlmostEqual(replay.branches(law, 1, 0.01)[1], 0)
+        law[:4] = torch.tensor([0.5, 0, 0, 0.5])
+        self.assertAlmostEqual(replay.branches(law, 1, 0.01)[1], 0.49**2)
+        self.assertAlmostEqual(replay.branches(law, 1, 0.5)[1], 0)
+
+    def test_reconstruct_noisy_readout(self):
+        rng = np.random.default_rng(5)
+        for _ in range(12):
+            law = torch.tensor(rng.dirichlet(np.ones(16)))
+            p, g, q, f = replay.branches(law, 2, 0.01)
+            rows = np.array([[i, 0, i % 2, p, g, *q, *f] for i in range(8)])
+            _, pred = score.local(rows)
+            for name, error in zip(score.NAMES, score.experiment.RATES, strict=True):
+                expected = replay.branches(law, 2, error)[-1]
+                np.testing.assert_allclose(pred[name], expected * 4, atol=1e-12, rtol=0)
+
+    def test_no_future_or_current_response(self):
+        step = np.array([[0, 1, 16, 17, 30, 32, 59, 60]])
+        first = np.zeros_like(step)
+        q = np.ones((*first.shape, 2)) * [0.95, 0.05]
+        reply = first.copy()
+        reply[0, 0] = 1
+        mask = conflict.cues(step, first, reply, q)
+        np.testing.assert_array_equal(
+            mask["either"], [[False, True, True, False, False, False, False, False]]
+        )
+        reply[0, -1] = 1
+        np.testing.assert_array_equal(
+            conflict.cues(step, first, reply, q)["either"], mask["either"]
+        )
+
+    def test_uniform_evidence_and_future_invariance(self):
+        raw = np.zeros((2, 64, 4, 7))
+        raw[..., 0] = 0.6
+        raw[..., 1] = 0.4
+        raw[:, :, 0, 1] = 0.2
+        raw[:, :, 0, 0] = 0.8
+        base, w = score.full(raw)
+        np.testing.assert_allclose(w, 1 / 3)
+        np.testing.assert_allclose(base["adaptive"], 1 / 3)
+        raw[:, 32:, 0, 6] = 50
+        other, _ = score.full(raw)
+        np.testing.assert_array_equal(
+            base["adaptive"][:, :32], other["adaptive"][:, :32]
+        )
+        np.testing.assert_allclose(other["adaptive"][:, 32:], 0.2)
