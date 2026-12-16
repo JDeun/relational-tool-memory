@@ -1,0 +1,30 @@
+{
+  "heldTargets": 24576,
+  "logs": "b3a7b17de0360e41d7133149adbe9d0f57197cf11da24446f803c1aeeeee2b76",
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "excluded": true,
+      "lower": 2.7642727855770044e-05,
+      "splits": 5,
+      "unresolved": 0,
+      "upper": 0.00029260854162304457
+    },
+    "848": {
+      "excluded": true,
+      "lower": 1.3191177946264565e-05,
+      "splits": 5,
+      "unresolved": 0,
+      "upper": 0.0003896915011071191
+    },
+    "886": {
+      "excluded": true,
+      "lower": 4.663957553782683e-05,
+      "splits": 5,
+      "unresolved": 0,
+      "upper": 0.0003785727599788891
+    }
+  },
+  "predictions": "bd564c7679683e273687fda3fd5a9263f9e767e2714815f41e6baa9a7fbb18aa",
+  "run": 986
+}

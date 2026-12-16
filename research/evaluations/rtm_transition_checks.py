@@ -40,3 +40,32 @@ class TransitionChecks(unittest.TestCase):
         one, logs = learning.observe(case, np.einsum("k,kij->ij", pi, k))
         np.testing.assert_allclose(mixed[0], one, rtol=0, atol=1e-12)
         np.testing.assert_allclose(ll[0], logs, rtol=0, atol=1e-12)
+
+    def test_interpolation_bound(self):
+        import rtm_transition_bound as bound
+
+        rng = np.random.default_rng(986)
+        for _ in range(12):
+            z = np.exp(rng.normal(scale=0.4, size=(4, 80)))
+            p = rng.uniform(size=z.shape)
+            y = rng.integers(2, size=80)
+            v = rng.dirichlet(np.ones(4), 4)
+            base = ((y - p[0]) ** 2).mean()
+            lo, hi = bound.bounds(v, z, z * p, y, base)
+            w = rng.dirichlet(np.ones(4), 300) @ v
+            gains = base - ((w @ (z * p) / (w @ z) - y) ** 2).mean(-1)
+            self.assertGreaterEqual(hi, max(lo, gains.max()))
+
+    def test_zero_mass_and_factor_swap(self):
+        import rtm_transition_split as split
+
+        a = np.array([[[0.6, 0.1], [0.1, 0.2], [0.0, 0.0]]])
+        b = np.array([[[0.3, 0.2], [0.3, 0.2], [0.0, 0.0]]])
+        p = split.split(a, b)
+        self.assertAlmostEqual(p["independent"][0], 0.3)
+        self.assertAlmostEqual(p["learned"][0], 0.4)
+        np.testing.assert_allclose(p["conditionalOnly"], 0.4)
+        loss = {k: v**2 for k, v in p.items()}
+        self.assertAlmostEqual(sum(split.decompose(loss).values())[0], -0.07)
+        with self.assertRaises(AssertionError):
+            split.split(a, np.roll(b, 1, axis=1))
