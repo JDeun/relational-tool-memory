@@ -1,0 +1,84 @@
+{
+  "devices": {
+    "gb10": {
+      "forecastSeal": "693ccc2a06b67b7655c3ec7e31200de4e5256f3d6f1a106f6164c905b3ee9359",
+      "scores": {
+        "expandedSymmetricReadout": {
+          "linked": {
+            "jointConfidence": 16,
+            "meanLogLoss": 3.8918789374997404e-05,
+            "minimumTrueMass": 0.9993775420902635,
+            "novelJointConfidence": 8
+          },
+          "passes": true,
+          "unlinked": {
+            "jointConfidence": 12,
+            "meanLogLoss": 0.17736064234875587,
+            "minimumTrueMass": 0.47657607672139335,
+            "novelJointConfidence": 6
+          }
+        },
+        "sameHistoryDirect": {
+          "linked": {
+            "jointConfidence": 16,
+            "meanLogLoss": 3.891873693933232e-05,
+            "minimumTrueMass": 0.9993775420902635,
+            "novelJointConfidence": 8
+          },
+          "passes": true,
+          "unlinked": {
+            "jointConfidence": 6,
+            "meanLogLoss": 0.651546155261913,
+            "minimumTrueMass": 0.18133433638654736,
+            "novelJointConfidence": 0
+          }
+        }
+      }
+    },
+    "mac": {
+      "forecastSeal": "c210e6d83bae257783fe40f18437bb9c0f3a35bc7c81fba5338c0312e2bd9997",
+      "scores": {
+        "expandedSymmetricReadout": {
+          "linked": {
+            "jointConfidence": 16,
+            "meanLogLoss": 3.8918789374997404e-05,
+            "minimumTrueMass": 0.9993775420902635,
+            "novelJointConfidence": 8
+          },
+          "passes": true,
+          "unlinked": {
+            "jointConfidence": 12,
+            "meanLogLoss": 0.17736064234875581,
+            "minimumTrueMass": 0.47657607672139685,
+            "novelJointConfidence": 6
+          }
+        },
+        "sameHistoryDirect": {
+          "linked": {
+            "jointConfidence": 16,
+            "meanLogLoss": 3.891873693933232e-05,
+            "minimumTrueMass": 0.9993775420902635,
+            "novelJointConfidence": 8
+          },
+          "passes": true,
+          "unlinked": {
+            "jointConfidence": 6,
+            "meanLogLoss": 0.651546155261913,
+            "minimumTrueMass": 0.18133433638654736,
+            "novelJointConfidence": 0
+          }
+        }
+      }
+    }
+  },
+  "evidenceAudit": {
+    "substitutionsDenied": 2,
+    "verifiedCalls": 2176
+  },
+  "evidenceSeal": "b56a3656fbdfd795c140193a8468ea1cc8d2b31c3e75aa7e49e71170913d4d13",
+  "identicalEvidence": true,
+  "maximumPosteriorDifference": 3.497202527569243e-15,
+  "proceedToPredictionTrial": true,
+  "release": "3d592477f8d713ec15ae6d28b60ce9038a8064bf",
+  "run": 664
+}
