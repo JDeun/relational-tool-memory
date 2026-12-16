@@ -1,14 +1,16 @@
-"""Identify a request threshold and its relation tables from approved executions."""
+"""Identify request conditions and their relation tables from approved executions."""
 
-from dataclasses import dataclass
-from itertools import combinations
+from dataclasses import dataclass, replace
+from itertools import combinations, product
 
 from rtm_service.versioned_execution import request_identity
 
-from .discovery import compare
+from .discovery import Condition, compare
 from .joint_probes import contrasts
 
 PROFILE_COUNT = 8
+MAX_COMPOUND_THRESHOLDS = 64
+MAX_COMPOUND_CONDITIONS = 512
 
 
 @dataclass(frozen=True)
@@ -16,6 +18,20 @@ class Candidate:
     field: tuple[str, ...] | None
     threshold: int | None
     partitions: dict[int, int]
+    operation: str | None = None
+    terms: tuple[Condition, ...] = ()
+
+    def expression(self):
+        if self.field is None:
+            return None
+        if self.operation is None:
+            return condition_expression(compare(self.field, "<", self.threshold))
+        return {"operator": self.operation, "terms": [condition_expression(term) for term in self.terms]}
+
+    def guard_fields(self):
+        if self.operation is not None:
+            return tuple(term.name for term in self.terms)
+        return () if self.field is None else (self.field,)
 
     def consistent_tables(self, profiles, evidence):
         tables = ({},) if self.field is None else ({}, {})
@@ -27,6 +43,13 @@ class Candidate:
         return tables
 
 
+def condition_expression(term):
+    result = {"path": list(term.name[2:]), "operator": ">=" if term.invert else "<", "threshold": term.threshold}
+    if term.name[1] == "context":
+        result["location"] = "context"
+    return result
+
+
 def candidate_partitions(requests):
     fields = set.intersection(*(set(row) for row in requests.values()))
     for field in sorted(fields):
@@ -35,6 +58,39 @@ def candidate_partitions(requests):
             condition = compare(field, "<", threshold)
             partitions = {point: int(condition.holds(row)) for point, row in requests.items()}
             yield Candidate(field, threshold, partitions)
+
+
+def compound_partitions(thresholds):
+    if len(thresholds) > MAX_COMPOUND_THRESHOLDS:
+        raise ValueError(f"Compound request discovery supports up to {MAX_COMPOUND_THRESHOLDS} numeric thresholds.")
+    corners = tuple(product((0, 1), repeat=2))
+    for first, second in combinations(thresholds, 2):
+        if first.field == second.field:
+            continue
+        pairs = {point: (left, second.partitions[point]) for point, left in first.partitions.items()}
+        if len(set(pairs.values())) != len(corners):
+            continue
+        terms = (compare(first.field, "<", first.threshold), compare(second.field, "<", second.threshold))
+        for corner in corners:
+            polarities = tuple(replace(term, invert=bit == 0) for term, bit in zip(terms, corner, strict=True))
+            yield Candidate(first.field, first.threshold, {point: int(pair == corner) for point, pair in pairs.items()},
+                            "and", polarities)
+        yield Candidate(first.field, first.threshold, {point: a ^ b for point, (a, b) in pairs.items()}, "xor", terms)
+
+
+def condition_candidates(points, active, *, compound=False):
+    requests = {point: {field: value for field, value in points[point].items()
+                        if field[:2] in (("value", "request"), ("value", "context"))} for point in active}
+    if not requests:
+        return ()
+    thresholds = tuple(candidate_partitions(requests))
+    candidates = [Candidate(None, None, dict.fromkeys(active, 0)), *thresholds]
+    if compound:
+        for index, candidate in enumerate(compound_partitions(thresholds), 1):
+            if index > MAX_COMPOUND_CONDITIONS:
+                raise ValueError(f"Compound request discovery supports up to {MAX_COMPOUND_CONDITIONS} candidate combinations.")
+            candidates.append(candidate)
+    return tuple(candidates)
 
 
 def version_space(candidates, profiles, evidence):
@@ -90,7 +146,7 @@ def guard_identity(request, field):
 
 
 class RequestConditionGrid:
-    def __init__(self, points, input_state, columns, evidence, requests):
+    def __init__(self, points, input_state, columns, evidence, requests, *, candidates=None):
         self.points = points
         self.requests = requests
         self.names = tuple(sorted(columns))
@@ -116,10 +172,8 @@ class RequestConditionGrid:
             self.events[identity] = event
         if not observed:
             return
-        requests = {point: {field: value for field, value in points[point].items()
-                            if field[:2] in (("value", "request"), ("value", "context"))} for point in active}
-        uniform = Candidate(None, None, dict.fromkeys(active, 0))
-        self.state = version_space((uniform, *candidate_partitions(requests)), self.profiles, observed)
+        candidates = condition_candidates(points, active) if candidates is None else candidates
+        self.state = version_space(candidates, self.profiles, observed)
         self.observed = observed
 
     def next_query(self, discovery, read_sources, *, prioritize_contrasts=False):
@@ -167,10 +221,9 @@ class RequestConditionGrid:
 
         role_bits = [contrasts(255, mask, 255, width=3) for mask in masks]
         linked = {(side, 1 << bit): [] for side, bits in enumerate(role_bits) for bit, relevant in enumerate(bits) if relevant}
-        guards = {}
-        if candidate.field is not None:
-            linked[(2, 0)] = []
-            guards = {point: guard_identity(self.requests[point], candidate.field) for point in self.profiles}
+        guards = tuple({point: guard_identity(self.requests[point], field) for point in self.profiles}
+                       for field in candidate.guard_fields())
+        linked.update({(2, index): [] for index in range(len(guards))})
         if not linked:
             groups = set().union(*origins.values())
             if interventions and len(groups) >= 2:
@@ -187,8 +240,10 @@ class RequestConditionGrid:
             left_row, right_row = self.points[left], self.points[right]
             if a == b and left_row == right_row and (a, first ^ second) in linked:
                 linked[(a, first ^ second)].append((left, right))
-            elif a != b and first == second and guards[left] == guards[right]:
-                linked[(2, 0)].append((left, right))
+            elif a != b and first == second:
+                for index, identities in enumerate(guards):
+                    if identities[left] == identities[right]:
+                        linked[(2, index)].append((left, right))
 
         if not all(linked.values()):
             return None, None

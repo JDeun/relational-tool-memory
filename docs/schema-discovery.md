@@ -227,6 +227,8 @@ GB10에서 OpenAPI·SQLite와 MCP·JSON Schema의 네 제약을 검증했습니�
 
 새 스코프에 `"prioritize_condition_contrasts": true`를 함께 지정하면, 이미 확인한 결과에서 경쟁 후보의 판정이 갈리는 승인점을 먼저 검사합니다. 후보의 판정이 같거나 아직 결과를 모르면 전체 후보 수를 구분하는 기존 점수를 사용합니다. 독립 출처 확인을 마치면 조건부 예측을 제공합니다. 원장에는 생성 시 선택한 계획 순서가 결합되며 감사도 같은 순서를 사용합니다. [실행 문맥의 검증과 복구 비교](../research-history/physical-policy-instance-autoresearch.md#r645-제품-원장에서-이미-확인된-결과가-충돌하는-요청을-먼저-검사)
 
+`"compound_request_conditions": true`를 추가하면, 정수 필드 두 개의 관계를 단일 조건과 함께 검사합니다. 두 필드는 `payload`나 `context`의 승인된 경로에서 가져옵니다. 네 비교 결과 조합이 승인 격자에 있어야 두 조건 후보에 포함됩니다. 각 조건의 효과는 나머지 원시 요청과 계측 조합이 같은 독립 실행에서 따로 확인합니다. 복합 `request_condition`은 `operator`에 `and` 또는 `xor`를 쓰고, `terms`에 두 경로·비교·경계값을 담습니다. 결합 항별 비교는 `<`이나 `>=`입니다. 원장 스냅숏은 이 설정과 결합됩니다. 설정을 켠 선언의 탐색 한도는 단일 경계 64개와 결합 후보 512개입니다. [복합 조건의 근거와 실험](../research-history/compound-request-conditions-autoresearch.md)
+
 정책 버전에 결합된 스코프의 학습형 판독에는 활성 `policy_version`을 예측 요청에 추가합니다. 서비스는 실제 원장 사건의 출처를 묶음으로 확인한 뒤 같은 승인점·결과·실행 유형별로 서로 다른 출처를 두 개까지 판독에 반영합니다. 반복 실행의 원본 사건과 정정 이력은 원장에 보관합니다. [누적 근거와 재시작 검증](../research-history/long-lived-hypothesis-evidence-autoresearch.md)
 
 계측 구성이 같은 승인 격자의 가설과 개입 인접 관계를 스코프에서 재사용합니다. 근거와 계획 유효성은 현재 리비전에서 다시 계산합니다. 모델 변환은 같은 기술자와 사후 확률에 한해 스코프별로 재사용합니다. GB10의 디스크 시험에서 스코프당 실제 기록 640건에 이른 뒤, 기록 직후 첫 조회 p95는 OpenAPI 5.44ms와 MCP 6.28ms였습니다. 정정·강제 종료 후 미실행 승인점 74개의 예측과 두 원장의 리비전 668이 통제 대조와 일치했습니다. [리비전 직후 조회](../research/results/rtm-autoresearch-460.json)
