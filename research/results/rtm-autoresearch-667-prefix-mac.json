@@ -1,0 +1,204 @@
+{
+  "bundleSha256": "a0b14686a2217e864a0802e91cf6656cbb580c17cdb1fea80275d89e28883d22",
+  "gates": {
+    "generalLogitsUnchanged": true,
+    "p95Improvement": false,
+    "prefixUnchanged": true,
+    "sameProbability": true
+  },
+  "maximumForecastDifference": 1.7619475946029084e-05,
+  "p95RelativeReduction": 0.146155558853863,
+  "passed": false,
+  "prefixPreparationSeconds": 8.580031709745526,
+  "release": "4a0aa2919c4512e9483368fb840d30a916e95a0f",
+  "requests": [
+    {
+      "episode": 128,
+      "probability": {
+        "full": 0.7027180024988596,
+        "reused": 0.7027356219748057
+      },
+      "seconds": {
+        "full": 2.171820791438222,
+        "reused": 1.9755680840462446
+      }
+    },
+    {
+      "episode": 129,
+      "probability": {
+        "full": 0.4953541527202886,
+        "reused": 0.49535732690931533
+      },
+      "seconds": {
+        "full": 2.237662583589554,
+        "reused": 1.981257500126958
+      }
+    },
+    {
+      "episode": 192,
+      "probability": {
+        "full": 0.14173409729038539,
+        "reused": 0.14173409729038539
+      },
+      "seconds": {
+        "full": 3.053670208901167,
+        "reused": 2.227531500160694
+      }
+    },
+    {
+      "episode": 193,
+      "probability": {
+        "full": 0.7500619689882547,
+        "reused": 0.7500643831521953
+      },
+      "seconds": {
+        "full": 2.143784750252962,
+        "reused": 1.9801571648567915
+      }
+    },
+    {
+      "episode": 256,
+      "probability": {
+        "full": 0.4263686074927611,
+        "reused": 0.42637132966296937
+      },
+      "seconds": {
+        "full": 2.1536932066082954,
+        "reused": 2.019877042621374
+      }
+    },
+    {
+      "episode": 257,
+      "probability": {
+        "full": 0.5760774752895715,
+        "reused": 0.5760793716987707
+      },
+      "seconds": {
+        "full": 2.128928331658244,
+        "reused": 1.9808990396559238
+      }
+    },
+    {
+      "episode": 320,
+      "probability": {
+        "full": 0.4015440178654131,
+        "reused": 0.4015398793912943
+      },
+      "seconds": {
+        "full": 2.140380248427391,
+        "reused": 1.9703662507236004
+      }
+    },
+    {
+      "episode": 321,
+      "probability": {
+        "full": 0.4999678569705565,
+        "reused": 0.4999746030384703
+      },
+      "seconds": {
+        "full": 2.1499047074466944,
+        "reused": 2.035296082496643
+      }
+    },
+    {
+      "episode": 384,
+      "probability": {
+        "full": 0.0011623671257869124,
+        "reused": 0.0011767145276425865
+      },
+      "seconds": {
+        "full": 2.356086293235421,
+        "reused": 2.110472373664379
+      }
+    },
+    {
+      "episode": 385,
+      "probability": {
+        "full": 0.004629310799674665,
+        "reused": 0.004638184968280691
+      },
+      "seconds": {
+        "full": 2.1567254588007927,
+        "reused": 1.9847822524607182
+      }
+    },
+    {
+      "episode": 448,
+      "probability": {
+        "full": 0.2641901968644907,
+        "reused": 0.2642001717672242
+      },
+      "seconds": {
+        "full": 2.1419019997119904,
+        "reused": 2.1800192520022392
+      }
+    },
+    {
+      "episode": 449,
+      "probability": {
+        "full": 0.007739544728561744,
+        "reused": 0.00773992982605665
+      },
+      "seconds": {
+        "full": 2.2213701251894236,
+        "reused": 2.0564598739147186
+      }
+    },
+    {
+      "episode": 512,
+      "probability": {
+        "full": 0.643370557697734,
+        "reused": 0.6433801681502749
+      },
+      "seconds": {
+        "full": 2.157691292464733,
+        "reused": 1.9980853758752346
+      }
+    },
+    {
+      "episode": 513,
+      "probability": {
+        "full": 0.32699026718382657,
+        "reused": 0.3269890594860581
+      },
+      "seconds": {
+        "full": 2.2584587074816227,
+        "reused": 2.0263416655361652
+      }
+    },
+    {
+      "episode": 576,
+      "probability": {
+        "full": 0.005357594271865003,
+        "reused": 0.005363875151140166
+      },
+      "seconds": {
+        "full": 2.397496247664094,
+        "reused": 2.6073593329638243
+      }
+    },
+    {
+      "episode": 577,
+      "probability": {
+        "full": 0.9982352701060219,
+        "reused": 0.9982342770370707
+      },
+      "seconds": {
+        "full": 2.065963501110673,
+        "reused": 2.0238507073372602
+      }
+    }
+  ],
+  "run": 667,
+  "tapeSeal": "c77fee971f68e86299939650fbd7695479466c7875378e278c4c36c571bc7817",
+  "timingSeconds": {
+    "full": {
+      "mean": 2.24597115337383,
+      "p95": 3.053670208901167
+    },
+    "reused": {
+      "mean": 2.072395218652673,
+      "p95": 2.6073593329638243
+    }
+  }
+}
