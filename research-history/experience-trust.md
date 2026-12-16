@@ -48,13 +48,14 @@
 | 성패 표기에 따라 판단이 바뀔까? | [두 방향을 함께 읽는 방식](#r990-표기-교환과-공동-학습-결과)과 [한 방향으로 정렬한 방식](#r992-직접-비교와-r993-재현)은 표기 편차를 없앴다. 검사 오류 구간의 손해는 남았다. |
 | 내부 갱신은 어떤 효과를 보였나? | [세 백본의 비교](#r912979980-세-백본-완료)에서 복원 검사는 통과했고 성능 기준에 미달했다. [직접 계산으로 모방](#r995-합-제약-결과)한 부분을 빼고도 추가 이득이 입증되지 않았다. |
 | 세 모델이 모두 의심하면 무시해야 할까? | [일부 약화](#r996-과거-경험에-대한-세-백본의-합의-결과)는 효과가 작았고 [완전 제외](#r997-완전-제외-결과)는 평균 오차를 키웠다. |
-| 무엇을 확인해야 할지 내부 보정으로 고를까? | [OLMo 조건부 판단](#r998-olmo의-조건부-재확인-결과)에서 [수치 동률을 바로잡자](#r10001001-olmo의-수치-동률과-재확인-후-선택-결과) 평균 개선이 사라졌다. [새 요청 검증](#r999-조건부-재확인의-새-요청-검증-등록)은 R932와 목표를 공유한다. |
+| 무엇을 확인해야 할지 내부 보정으로 고를까? | [OLMo 조건부 판단](#r998-olmo의-조건부-재확인-결과)에서 [수치 동률을 바로잡자](#r10001001-olmo의-수치-동률과-재확인-후-선택-결과) 평균 개선이 사라졌다. [새 요청 8,192건](#r932935-새-요청에서-재확인-선택-결과)에서 직접 선택은 무작위보다 나았고 세 모델의 내부 보정은 공통 기준에 미달했다. |
 | 보정의 세기만 바꾸면 충분할까? | [OLMo](#r1004-olmo의-선택-한계)와 [Qwen](#r998100110021004-qwen-결과)은 정답을 미리 알아도 고정된 보정을 켜거나 끄는 정책으로는 세 집합을 모두 통과할 수 없었다. |
 | 기록을 뺐을 때 달라지는 정도를 학습하면? | [두 필터의 차이를 학습](#r1006-직접-학습-결과와-r1007-실행-방법)하면 규칙 변경 시 오차가 줄었지만 검사 오류와 복귀 후에는 손해였다. [원인별 기여](#r1008-신뢰-조절-이득의-분해)를 분리했고 [짝 학습](#r1009-짝으로-학습한-결과)으로도 일관된 이득은 없었다. |
+| 복귀를 알아차리면 다시 써도 될까? | [전이 결과](#r10161017-새-환경에서-복귀와-재사용-결과)에서 변동 환경의 순위 일치율은 85.87%였으나 변화가 없던 시점 2,048개 중 605개에서 복귀 확률을 50% 넘게 줬다. |
 
 ## 실험 단위와 재현
 
-R735 이후 처음 4회에 걸쳐 각각 2,048개씩 실행했다. [R736–737](../research/results/rtm-autoresearch-736-budget.json), [R741–742](../research/results/rtm-autoresearch-741-budget.json), [R747–748](../research/results/rtm-autoresearch-747-budget.json), [R756–757](../research/results/rtm-autoresearch-756-regime.json)에서 목표 요청 식별자 8,192개와 [R772–773](#r772773-결과)에서 재확인한 목표 요청 256개, [R780–781](#r780781-결과)의 2,048개 식별자가 모두 달랐다. [R795–796](#r795796-결과), [R803–804](#r803804-결과), [R806–807](#r806807-결과)의 새 목표 각 2,048개를 포함해 [식별자 16,640개](../research/results/rtm-autoresearch-806-counts.json)를 확인했고, [R820–821](#r820821-결과)의 2,048개를 더해 [18,688개](../research/results/rtm-autoresearch-820-counts.json), [R825–826](#r825826-결과)까지 [20,736개](../research/results/rtm-autoresearch-825-counts.json), [R827–830](#r827830-결과)까지 [28,928개](../research/results/rtm-autoresearch-830-replication.json), [R848–851](#r848851-독립-요청-시험-결과)의 새 8,192개까지 중복 없는 식별자는 37,120개였다. [R886–889](#r886889-새-요청-결과)의 8,192건을 더한 누계는 [45,312개](../research/results/rtm-autoresearch-886-blind.json)다. R923–926의 새 8,192개를 포함해 [53,504개](../research/results/rtm-autoresearch-923-recheck.json)가 됐다. R937–944에서 원인을 바꾼 대조를 포함해 16,384건을 추가한 누계는 [69,888건](../research/results/rtm-autoresearch-937-twins.json)이다. R949–964의 16,384건까지 [86,272건](../research/results/rtm-autoresearch-949-retention.json)이다. R932–935의 예약 식별자는 아직 제외했다. 통제 환경에서 실행한 목표 요청 수다. 같은 도구 규칙을 공유한 요청은 통계적으로 의존할 수 있다. 같은 목표에 여러 정책을 적용한 예측, 개발용 재생과 합성 관계 입력은 추가 실행으로 세지 않았다.
+R735 이후 처음 4회에 걸쳐 각각 2,048개씩 실행했다. [R736–737](../research/results/rtm-autoresearch-736-budget.json), [R741–742](../research/results/rtm-autoresearch-741-budget.json), [R747–748](../research/results/rtm-autoresearch-747-budget.json), [R756–757](../research/results/rtm-autoresearch-756-regime.json)에서 목표 요청 식별자 8,192개와 [R772–773](#r772773-결과)에서 재확인한 목표 요청 256개, [R780–781](#r780781-결과)의 2,048개 식별자가 모두 달랐다. [R795–796](#r795796-결과), [R803–804](#r803804-결과), [R806–807](#r806807-결과)의 새 목표 각 2,048개를 포함해 [식별자 16,640개](../research/results/rtm-autoresearch-806-counts.json)를 확인했고, [R820–821](#r820821-결과)의 2,048개를 더해 [18,688개](../research/results/rtm-autoresearch-820-counts.json), [R825–826](#r825826-결과)까지 [20,736개](../research/results/rtm-autoresearch-825-counts.json), [R827–830](#r827830-결과)까지 [28,928개](../research/results/rtm-autoresearch-830-replication.json), [R848–851](#r848851-독립-요청-시험-결과)의 새 8,192개까지 중복 없는 식별자는 37,120개였다. [R886–889](#r886889-새-요청-결과)의 8,192건을 더한 누계는 [45,312개](../research/results/rtm-autoresearch-886-blind.json)다. R923–926의 새 8,192개를 포함해 [53,504개](../research/results/rtm-autoresearch-923-recheck.json)가 됐다. R937–944에서 원인을 바꾼 대조를 포함해 16,384건을 추가한 누계는 [69,888건](../research/results/rtm-autoresearch-937-twins.json)이다. R949–964의 16,384건까지 [86,272건](../research/results/rtm-autoresearch-949-retention.json)이다. R932–935의 실행 8,192건을 한 번만 더한 누계는 [94,464건](../research/results/rtm-autoresearch-932-count.json)이다. 통제 환경에서 실행한 목표 요청 수다. 같은 도구 규칙을 공유한 요청은 통계적으로 의존할 수 있다. 같은 목표에 여러 정책을 적용한 예측, 개발용 재생과 합성 관계 입력은 추가 실행으로 세지 않았다.
 
 [초기 실험부터 R734까지](#r692-사전-계획) · [R735–748 재현](#r735748-재현-경로) · [R756–761 재현](#r756761-재현) · [신뢰도 전용 입력](#r762-출처-신뢰도-전용-입력-등록)
 
@@ -4706,3 +4707,33 @@ R1015 모든 대조와 새 대조 전체에 R1006과 같은 기준을 적용한�
 [예측과 선택을 게시한 커밋](https://github.com/JDeun/relational-tool-memory/commit/91cc32f899dcddeaad498a42687235a39fd68598)은 [R932](../research/results/rtm-autoresearch-932-commitment.json), [R999](../research/results/rtm-autoresearch-999-commitment.json), [R1003](../research/results/rtm-autoresearch-1003-commitment.json) 결정과 [R991](../research/results/rtm-autoresearch-991-forecasts.json.gz), [R1016](../research/results/rtm-autoresearch-1016-forecasts.json.gz) 예측을 모두 포함한다. [OLMo](../research/results/rtm-autoresearch-932-olmo-1b.json.gz), [Qwen](../research/results/rtm-autoresearch-932-qwen-2b.json.gz), [Gemma](../research/results/rtm-autoresearch-932-gemma-e2b.json.gz)는 R922 최종 가중치로 각각 751, 795, 820개 판단을 순서대로 읽었다.
 
 동일 게시 커밋을 확인한 뒤 [932](../research/results/rtm-autoresearch-932-recheck-outcomes.json.gz)·[933](../research/results/rtm-autoresearch-933-recheck-outcomes.json.gz)·[934](../research/results/rtm-autoresearch-934-recheck-outcomes.json.gz)·[935](../research/results/rtm-autoresearch-935-recheck-outcomes.json.gz)의 각 2,048건을 한 번씩 집행해 서명을 확인했다. 총 8,192개의 실행 결과를 여러 채점에서 공유한다. 원래 8회의 재확인 결과를 모두 수집했으므로 두 번 선택한 방식에서 실제 비용 절감이 입증된 것은 아니다.
+
+### R932–935 새 요청에서 재확인 선택 결과
+
+[결과](../research/results/rtm-autoresearch-932-transfer.json)에서 확인하지 않을 때 Brier 0.171408, 무작위 두 번 0.170970, 예상 오차 감소로 고른 두 번 0.170315였다. 직접 선택의 이득은 각각 +0.001093 [0.000284, 0.002060], +0.000655 [0.000055, 0.001346]이었다. 여덟 번 모두 보면 0.170023이었다. 같은 두 번 중 가장 좋은 직접 이차 계산은 0.170233이었다. 선택의 효용은 재현됐고 모델 내부 보정은 공통 기준을 통과하지 못했다.
+
+| 백본 | 원래 내부 선택의 Brier | 최선 직접 대비 이득 | R1003의 제거 대비 이득과 95% 구간 | R1003 최소 대조 이득 |
+|---|---:|---:|---:|---:|
+| OLMo | 0.170406 | −0.000173 | +0.000166 [−0.000040, +0.000406] | +0.000084 |
+| Qwen | 0.170716 | −0.000483 | +0.000219 [+0.000055, +0.000434] | −0.000137 |
+| Gemma | 0.170569 | −0.000336 | −0.000050 [−0.000142, +0.000018] | −0.000131 |
+
+[표기 교환](../research/results/rtm-autoresearch-991-transfer.json)은 여덟 번에서 제거 대비 −0.000007, 두 번에서 −0.000019였다. [엄격 부등호](../research/results/rtm-autoresearch-999-transfer.json)는 수치 동률에 민감한 진단으로만 남긴다. [응답 전 정보 가치](../research/results/rtm-autoresearch-1003-transfer.json)는 합산 순서를 바꿔도 선택이 같았다. Qwen은 단일 제거 대조를 이겼지만 규칙 변경 중에는 −0.000759였고 다른 대조에도 밀렸다. 세 모델 모두 모든 대조 대비 +0.0005에 이르지 못했다.
+
+### R1016·1017 새 환경에서 복귀와 재사용 결과
+
+[출처가 일치한 4,096건](../research/results/rtm-autoresearch-1017-transfer.json)에서 변동 환경 32곳의 같은 시각 복귀 순위 일치율은 85.87%였다. 보정 Brier 0.049926, 시간별 사후 최선 0.073639로 이득은 +0.023713 [−0.005853, +0.045054]였다. 한 계열에서 −0.023118로 전이 기준을 통과하지 못했다. 안정 환경에서는 복귀 확률이 0.5를 넘은 시점이 원래 13개에서 보정 후 605개로 증가했다. 마지막 16시점 평균은 83.50%였다. 처음부터 변하지 않은 경우에도 시간이 지나면 복귀했다고 판단하는 문제가 있다.
+
+도구 결과의 Brier는 계속 적용 0.171326, 보정 후 재사용 0.171209, 보정 전 재사용 0.171197이었다. 계속 적용 대비 이득은 +0.000118 [−0.000110, +0.000362]이었다. 규칙 변경 중 +0.002476, 검사 오류 중 +0.000596이었으나 두 원인의 복귀 후에는 각각 −0.000085, −0.000023이었다. 복귀 여부와 기록을 다시 쓸 가치는 별도 문제다.
+
+재현에는 차례로 `rtm_forecast_audit.py --score`, `rtm_exchange_transfer_score.py`, `rtm_cause_recheck_transfer.py`, `rtm_recheck_information_transfer.py`, `rtm_record_return_transfer_score.py`를 사용한다. 마지막 출력에서 진행 표시 932~935 네 줄을 제외한 JSON을 저장했다. `rtm_return_shared_count.py`는 다섯 채점에 사용한 네 서명 파일의 해시, 사전 결정, 요청 중복을 확인한다. [합산](../research/results/rtm-autoresearch-932-count.json)에서 R932 코드가 보고한 61,696개는 R937–944 및 R949–964를 포함하지 않은 값이다.
+
+### R1022 짝을 사용한 교사 결과
+
+[고정 예측](../research/results/rtm-autoresearch-1022-forecasts.json.gz)과 [개발 결과](../research/results/rtm-autoresearch-1022-project.json)에서 훈련 중 구별 전 128개 시점에서 두 투영이 달랐다. 짝을 쓴 교사의 단독 교사 대비 이득은 +0.000031 [+0.000009, +0.000056]이었고 구별 전 변동 중에는 +0.000035였다. 제외율은 하한에서 1,687번, 상한에서 0번 잘렸다. 계속 적용 대비 +0.000094 [−0.000143, +0.000354], 증거만으로 복귀를 보정한 대조 대비 −0.000026이었다. 채택하지 않는다. 재현은 `rtm_record_project.py`를 사용한다.
+
+### R1023 안정 환경을 포함한 복귀 학습 등록
+
+시간이 흐른 것만으로 변화를 거쳐 복귀했다고 과신하는 원인이 훈련 환경의 선택에 있는지 본다. R1014의 훈련 32개 변동 쌍에 같은 출처의 안정 32쌍을 추가하고 복귀 여부를 학습한다. 시간 특징 h는 원래 변동 환경으로 산출한 값을 유지한다. 나머지 특징, 손실, 규제, 갱신 횟수는 그대로 둔다. 추가 입력은 없다. 안정 조건의 복귀 정답은 모두 0이다. 시간만, 증거만 학습한 대조도 같은 방식으로 다시 맞춘다.
+
+R1016의 64개 환경은 이제 개발 진단으로만 쓴다. 주 후보는 혼합 훈련과 두 특징을 모두 사용한다. 전체 복귀 Brier가 기존 다섯 방식과 새 단일 특징 두 방식 모두보다 낮고 R1016 보정 및 원래 확률 대비 계열 안에서 8개씩 안정·변동을 따로 재표집한 95% 짝 구간 하한이 양수여야 한다. 시드 102301, 50,000회다. 안정 오탐은 605개의 절반 미만, 변동 Brier는 시간별 사후 최선 이하여야 한다. 안정 오탐은 줄지만 변동 성능 일부를 잃을 것으로 예상한다. 도구 예측은 같은 제외율에 적용하고 R1017 기준으로 따로 판정한다. 입력·예측을 고정한 뒤 채점한다.

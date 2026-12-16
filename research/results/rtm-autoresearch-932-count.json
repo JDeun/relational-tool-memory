@@ -1,0 +1,22 @@
+{
+  "allAttempts": "04680d2223370b28b1ea856717653bb6942ed29fcba92dbcf212adc6267c06df",
+  "legacySubset": 61696,
+  "newAttempts": "c5e536049cb9fe129376367b1fe72c55f23ed1c3f4e360071c8af3ecfe4535ea",
+  "newTargets": 8192,
+  "priorUnique": 86272,
+  "publication": "91cc32f899dcddeaad498a42687235a39fd68598",
+  "runs": [
+    932,
+    991,
+    999,
+    1003,
+    1017
+  ],
+  "shared": {
+    "932": "3cfda19f85bb68e8f1426844915fcb384d455bd852d87b321951a4b8bd045db1",
+    "933": "d43fbbbcf0a4bc7eb4c9635b0e9ccbdc64239c7325795f63d8a5ea952a5b39ca",
+    "934": "c934a4fca62f5fdaaa221ae70b4f8b1cbccdab3d9cea6d3cf0f299af93c95eda",
+    "935": "fcf38f60d2e6028da31eb4f0fc9e09622139dedc70142355f48f29cd3faea1b0"
+  },
+  "totalUnique": 94464
+}

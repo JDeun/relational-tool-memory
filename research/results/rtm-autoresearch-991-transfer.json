@@ -1,0 +1,107 @@
+{
+  "commit": "0fff088cc256bd1fb07c630291fbb25cf4918953",
+  "heldTargets": 8192,
+  "inputs": "797ea244b73150d71d4516220e5b90043321e8dc00998e592393f98257111579",
+  "newTargets": 0,
+  "outcomes": {
+    "932": "3cfda19f85bb68e8f1426844915fcb384d455bd852d87b321951a4b8bd045db1",
+    "933": "d43fbbbcf0a4bc7eb4c9635b0e9ccbdc64239c7325795f63d8a5ea952a5b39ca",
+    "934": "c934a4fca62f5fdaaa221ae70b4f8b1cbccdab3d9cea6d3cf0f299af93c95eda",
+    "935": "fcf38f60d2e6028da31eb4f0fc9e09622139dedc70142355f48f29cd3faea1b0"
+  },
+  "pass": false,
+  "results": {
+    "eight": {
+      "brier": {
+        "bilinear": 0.17009408135704038,
+        "evenOnly": 0.17004021136823436,
+        "jointBilinear": 0.17002970068708229,
+        "jointLinear": 0.17007503729992784,
+        "linear": 0.17037755573017127,
+        "oddOnly": 0.17002552775063962,
+        "outcomeBilinear": 0.17002634577514153,
+        "outcomeLinear": 0.1700549823661123,
+        "outcomeShared": 0.17001849742236047,
+        "removed": 0.17002308084763662
+      },
+      "margins": {
+        "bilinear": 6.438066995810645e-05,
+        "evenOnly": 1.0510681152082044e-05,
+        "jointLinear": 4.533661284558114e-05,
+        "linear": 0.0003478550430890035,
+        "oddOnly": -4.172936442647206e-06,
+        "outcomeBilinear": -3.3549119407323544e-06,
+        "outcomeLinear": 2.52816790300376e-05,
+        "outcomeShared": -1.120326472179286e-05,
+        "removed": -6.619839445662666e-06
+      },
+      "matchedPhases": {
+        "changedRule": -5.7295808811509825e-05,
+        "inspectionFault": -0.00023182541532502417,
+        "returnedInspection": 1.6447278933242603e-05,
+        "returnedRule": -0.00010390605456801343,
+        "stableOrBefore": 4.907492350230633e-05
+      },
+      "novel": 2.1170622851796366e-05,
+      "pass": false,
+      "vsRemoved": {
+        "bounds": [
+          -4.9294863801731904e-05,
+          3.698731464089485e-05
+        ],
+        "gain": -6.619839445662666e-06,
+        "pass": false
+      }
+    },
+    "two": {
+      "brier": {
+        "bilinear": 0.17036245191806904,
+        "evenOnly": 0.1703469097983003,
+        "jointBilinear": 0.1703340728552126,
+        "jointLinear": 0.17040765991249618,
+        "linear": 0.17055190027658707,
+        "oddOnly": 0.17031920917691418,
+        "outcomeBilinear": 0.17031635236704235,
+        "outcomeLinear": 0.1703456265151997,
+        "outcomeShared": 0.17031273272800998,
+        "removed": 0.17031465527294537
+      },
+      "margins": {
+        "bilinear": 2.8379062856440204e-05,
+        "evenOnly": 1.2836943087695916e-05,
+        "jointLinear": 7.358705728355611e-05,
+        "linear": 0.00021782742137445884,
+        "oddOnly": -1.4863678298449275e-05,
+        "outcomeBilinear": -1.7720488170260627e-05,
+        "outcomeLinear": 1.1553659987104423e-05,
+        "outcomeShared": -2.134012720260575e-05,
+        "removed": -1.9417582267223105e-05
+      },
+      "matchedPhases": {
+        "changedRule": 1.7129637405435648e-05,
+        "inspectionFault": -0.00027250208990242203,
+        "returnedInspection": 5.543414249610908e-06,
+        "returnedRule": -0.0001286532606285802,
+        "stableOrBefore": 2.9958479045874332e-05
+      },
+      "novel": -1.375391523345213e-05,
+      "pass": false,
+      "vsRemoved": {
+        "bounds": [
+          -5.415039452590096e-05,
+          1.4889080938403487e-05
+        ],
+        "gain": -1.9417582267223105e-05,
+        "pass": false
+      }
+    }
+  },
+  "run": 991,
+  "seal": "12bd6d6882b68672a792db3a64707abd19ca8f1048090b9d15943940fcb1a369",
+  "sharedWith": [
+    932,
+    933,
+    934,
+    935
+  ]
+}
