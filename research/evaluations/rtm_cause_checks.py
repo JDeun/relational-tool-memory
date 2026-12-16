@@ -5,6 +5,7 @@ from itertools import product
 
 import rtm_competing_causes as causes
 import rtm_confirmation_trial as confirmation
+import rtm_noisy_confirmation as noisy
 import torch
 
 
@@ -70,6 +71,27 @@ class CauseChecks(unittest.TestCase):
         torch.testing.assert_close(
             torch.stack([row[0][1::2].sum() for row in initial]), self.direct, atol=1e-12, rtol=0
         )
+
+    def test_noise_limits_and_expected_gain(self):
+        _, _, rows = self.inputs
+        lookup = {i: v for i, v in list(self.source.visible.items())[1:9]}
+        from functools import partial
+
+        replay = noisy.restore.replay_fixed
+        clean = replay(self.inputs, lookup)
+        no_info = replay(self.inputs, {})
+        torch.testing.assert_close(
+            clean, replay(self.inputs, lookup, partial(noisy.NoisyFilter, error=0)), rtol=0, atol=1e-12
+        )
+        torch.testing.assert_close(
+            no_info, replay(self.inputs, lookup, partial(noisy.NoisyFilter, error=0.5)), rtol=0, atol=1e-12
+        )
+        for i in lookup:
+            mass = no_info[i, :16]
+            point = rows[i][2]
+            self.assertAlmostEqual(noisy.value(mass, point, 0.5), 0.0)
+            self.assertAlmostEqual(noisy.value(mass, point, 0), causes.value(mass, point))
+            self.assertLessEqual(noisy.value(mass, point, 0.05), causes.value(mass, point) + 1e-12)
 
     def test_isolated_selection(self):
         def choose(lookup):
