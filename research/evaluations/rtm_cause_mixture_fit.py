@@ -14,7 +14,18 @@ def inputs(data, device):
     torch.testing.assert_close(
         current.sum((-1, -2)), torch.ones_like(current[..., 0, 0]), atol=2e-7, rtol=0
     )
-    previous = torch.cat([current[:, :1], current[:, :-1]], dim=1)
+    if any("before" in row for row in data):
+        # R982: retain the same target, with only the current observations masked.
+        prior = torch.tensor(
+            [row["before"] for row in data], device=device, dtype=torch.float32
+        ).reshape_as(current)
+        assert prior.isfinite().all() and prior.min() >= 0
+        torch.testing.assert_close(
+            prior.sum((-1, -2)), torch.ones_like(prior[..., 0, 0]), atol=2e-7, rtol=0
+        )
+        previous = torch.cat([current[:, :1], prior[:, 1:]], dim=1)
+    else:
+        previous = torch.cat([current[:, :1], current[:, :-1]], dim=1)
     return previous.flatten(0, 1), current.flatten(0, 1)
 
 
