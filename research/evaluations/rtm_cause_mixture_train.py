@@ -1,4 +1,4 @@
-"""R912. Train a shared reversible log weight in a frozen LM for three competing explanations."""
+"""R912/983. Train a shared reversible log weight in a frozen LM for three competing explanations."""
 
 import argparse
 import json
@@ -11,14 +11,24 @@ import torch
 train = fit.train
 write, cross, BATCH = train.write, train.cross, train.BATCH
 DIGEST = "5c3954392066b12598d721a091428881d2cf246699789fb3997a285b31c78357"
+ALIGNED = "c11c61e2e1edbd8a3f9cf61ec86763432a69469fff1599f6af193cae63faf6ea"
 TIMES = (0, 7, 15, 23, 31, 39, 47, 63)
 
 
+def validate_inputs(data):
+    version = data["run"]
+    assert version in (911, 982)
+    key = DIGEST if version == 911 else ALIGNED
+    assert write.projection.digest(data) == key
+    keys = {"version", "x"} if version == 911 else {"version", "x", "before"}
+    assert all(set(r) == keys for r in data["sets"][4:])
+    return version + 1, key
+
+
 def run(args):
+    assert not args.output.exists()
     data = write.fresh.read(args.data)
-    assert not args.output.exists() and data["run"] == 911
-    assert write.projection.digest(data) == DIGEST
-    assert all(set(r) == {"version", "x"} for r in data["sets"][4:])
+    run_id, key = validate_inputs(data)
     frozen = data["bridges"][args.model]
     assert frozen["bridge"] == write.hidden.sha256_file(args.bridge)
     assert frozen["public"] == write.hidden.sha256_file(args.public)
@@ -111,8 +121,8 @@ def run(args):
         for p in model.parameters()
     )
     proof = {
-        "run": 912,
-        "inputs": DIGEST,
+        "run": run_id,
+        "inputs": key,
         "model": args.model,
         "report": write.hidden.sha256_file(args.report),
         "trainSeconds": training,

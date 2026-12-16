@@ -49,3 +49,30 @@ class WithinQuery(unittest.TestCase):
         stat = aligned.energy(x, p, ctx)["same"]
         self.assertEqual(stat["cross"], -2.0)
         self.assertEqual(stat["total"], 0.5)
+
+    def test_signed_input_versions(self):
+        from unittest.mock import patch
+
+        import rtm_aligned_internal as internal
+
+        train = internal.engine.train
+        self.assertEqual(train.ALIGNED, internal.aligned.INPUT)
+        for run, key in [(911, train.DIGEST), (982, train.ALIGNED)]:
+            held = {"version": 827, "x": []}
+            if run == 982:
+                held["before"] = []
+            data = {"run": run, "sets": [{}] * 4 + [held]}
+            with patch.object(train.write.projection, "digest", return_value=key):
+                self.assertEqual(train.validate_inputs(data), (run + 1, key))
+                held["y"] = []
+                with self.assertRaises(AssertionError):
+                    train.validate_inputs(data)
+            with self.assertRaises(AssertionError):
+                train.validate_inputs(data)
+
+    def test_run_mismatch(self):
+        import rtm_aligned_internal as internal
+
+        for run, other in [(912, 983), (983, 912)]:
+            with self.assertRaises(AssertionError):
+                internal.engine.validate({"run": other}, "test", "test", run=run)
