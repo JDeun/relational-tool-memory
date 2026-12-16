@@ -164,12 +164,16 @@ class SchemaJournal:
         readers = {id(memory.reader): memory.reader for memory in self.templates.values()}
         projected = {id(memory.reader) for memory in self.templates.values()
                      if memory.hypothesis_slots is not None or memory.paired_revision is not None}
+        revision_prefixes = {id(memory.reader) for memory in self.templates.values()
+                             if memory.paired_revision is not None and memory.paired_revision.reuse_prefix}
         for identity, reader in readers.items():
             source = reader.prepare_schema_outcomes(self.ledger)
             logging.getLogger("uvicorn.error").info("Schema decoder calibration: %s", source)
             if identity in projected:
                 source = reader.prepare_hypothesis_outcomes(self.ledger)
                 logging.getLogger("uvicorn.error").info("Hypothesis decoder calibration: %s", source)
+            if identity in revision_prefixes:
+                reader.prepare_revision_prefixes()
         for memory in self.templates.values():
             memory.clear_hypothesis_decoder_cache()
             memory.prewarm()

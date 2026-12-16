@@ -49,8 +49,11 @@ def trace_values(packet, scope, plan, key, version, instance, nonce, route, targ
 
 class RevisionEvidence:
     def __init__(self, scope, schema_digest, profiles, settings, weights):
-        shape(settings, ("points", "providers", "weights_sha256"))
+        shape(settings, ("points", "providers", "weights_sha256", "reuse_prefix") if "reuse_prefix" in settings
+              else ("points", "providers", "weights_sha256"))
         providers = settings["providers"]
+        self.reuse_prefix = settings.get("reuse_prefix", False)
+        require(type(self.reuse_prefix) is bool, "Expected a Boolean paired revision prefix setting.")
         require(isinstance(providers, dict) and 1 <= len(providers) <= 8, "Expected approved revision providers.")
         for name, key in providers.items():
             identifier(name)
@@ -58,7 +61,10 @@ class RevisionEvidence:
         require(len(set(providers.values())) == len(providers), "Revision providers must have distinct signing keys.")
         require(settings["weights_sha256"] == weights.digest, "The revision weights do not match the manifest digest.")
         require(len(profiles) == PROFILES and len(set(profiles)) == PROFILES, "Expected four distinct approved parser profiles.")
-        self.plan = digest(["rtm/paired-revision/1", scope, schema_digest, profiles, providers, weights.digest])
+        binding = ["rtm/paired-revision/1", scope, schema_digest, profiles, providers, weights.digest]
+        if self.reuse_prefix:
+            binding.append("reuse-prefix")
+        self.plan = digest(binding)
         self.scope, self.profiles, self.providers, self.weights = scope, tuple(profiles), dict(providers), weights
 
     def key(self, source):
@@ -112,4 +118,5 @@ class RevisionEvidence:
         if not gate & (1 << target):
             return None
         evidence = [record["evidence"] for record in records.values() if record["evidence"] is not None]
-        return self.weights.forecast(reader, evidence, gate, route, target, (first[2], second[2]))
+        decode = reader.decode_revision_prefix_forecast if self.reuse_prefix else reader.decode_joint_hypothesis_forecast
+        return self.weights.forecast(decode, evidence, gate, route, target, (first[2], second[2]))

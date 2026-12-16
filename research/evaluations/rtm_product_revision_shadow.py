@@ -210,6 +210,9 @@ def evaluate(args):
         workspace = Path(temp)
         weights_digest = sha256(args.revision_weights.read_bytes()).hexdigest()
         manifests = list(scopes(weights_digest))
+        if args.reuse_prefix:
+            for meta in manifests:
+                meta["paired_revision"]["reuse_prefix"] = True
         manifest = workspace / "scopes.json"
         manifest.write_text(json.dumps({"scopes": manifests}, sort_keys=True))
         model_args = ["--schema-manifest", str(manifest), "--checkpoint", str(args.checkpoint),
@@ -244,7 +247,8 @@ def evaluate(args):
                     assert get_forecast(execute, meta, result["query"]) == result["restored"]
         audit = [sys.executable, "-m", "rtm_service", "audit-schema", "--db", str(backup), *model_args]
         audited = json.loads(check_output(audit, text=True))
-        return {"run": RUN, "release": args.release, "bundleSha256": weights_digest, "tapeSeal": tape["forecastSeal"],
+        return {"run": 668 if args.reuse_prefix else RUN, "release": args.release, "bundleSha256": weights_digest,
+                "tapeSeal": tape["forecastSeal"],
                 "restoredAndAudited": audited, "forceTerminated": True, "auditedBackup": True,
                 "scopes": {key: {name: value for name, value in data.items() if name in
                                  ("maxModelDifference", "meanSeconds", "forecasts")}
@@ -259,6 +263,7 @@ if __name__ == "__main__":
     parser.add_argument("--revision-weights", type=Path)
     parser.add_argument("--tape", type=Path)
     parser.add_argument("--release")
+    parser.add_argument("--reuse-prefix", action="store_true")
     args = parser.parse_args()
     if args.stdio:
         grouped.stdio(partial(provider, "mcp"), name="Signed parser version witness", structured=True, payload_model=Envelope)

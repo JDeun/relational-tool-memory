@@ -245,8 +245,8 @@ def load_cases(manifest, checkpoint, memory_weights, *, threads=4, axis_memory_w
         paired = None
         if "paired_revision" in entry:
             settings = entry["paired_revision"]
-            shape(settings, ("points", "providers", "weights_sha256"))
-            profiles = settings["points"]
+            require(isinstance(settings, dict), "Expected a paired revision declaration.")
+            profiles = settings.get("points")
             require(execution_receipts and isinstance(profiles, list) and len(profiles) == PROFILES
                     and all(type(index) is int and 0 <= index < len(points) for index in profiles),
                     "Paired revision comparison requires execution receipts and four approved profiles.")
