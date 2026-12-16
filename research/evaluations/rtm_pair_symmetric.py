@@ -1,4 +1,4 @@
-"""R868/877. Compare a symmetric posterior or a pair of time-ordered states."""
+"""R868/877/885. Compare a symmetric posterior or a pair of time-ordered states."""
 
 import argparse
 import json
@@ -32,7 +32,22 @@ def run(args):
     data = source["sets"]
     assert [r["version"] for r in data] == [803, 806, 820, 825, 827, 828, 829, 830, 848, 849, 850, 851]
     assert all(set(r) == {"x", "version"} for r in data[4:])
-    frozen = source["bridges"][args.model]
+    version = getattr(args, "trial", 868)
+    assert version in (868, 877, 885)
+    assert source.get("trial", 868) == (877 if version == 885 else version)
+    if version == 885:
+        assert args.model == "gemma-e2b"
+        assert write.projection.digest(source) == "cbee5f812dc53816693def1c207be64ddb9a552419d69143125d9b1178119380"
+        assert (
+            write.hidden.sha256_file(args.report) == "ce9cbe2ef9960e5a214aab201c5a0ac1134e4efaacf15eaac34504c171b20b74"
+        )
+        frozen = {
+            "bridge": "7c26ea36057040c4873a0d3801f84ebbea28a1deab2a42c12f154a67f7594f04",
+            "layer": "model.language_model.layers.16",
+            "public": "fb937446fdb060f2f3c6a5f3d2e656675a8c943fa390ce9f413618f7779a2217",
+        }
+    else:
+        frozen = source["bridges"][args.model]
     assert frozen["bridge"] == write.hidden.sha256_file(args.bridge)
     assert frozen["public"] == write.hidden.sha256_file(args.public)
     runtime, bridge = write.hidden.load_runtime(args)
@@ -41,9 +56,6 @@ def run(args):
         bridge.projection[:, 16:32].copy_(write.projection.reshape(bridge.projection[:, 16:32]))
     public = json.loads(args.public.read_bytes())["public"]
     batch = runtime.batch([cross.tool_prompt(0)] * BATCH)
-    version = getattr(args, "trial", 868)
-    assert version in (868, 877)
-    assert source.get("trial", 868) == version
     active = encode(data) if version == 868 else data
     m, d = train.tensors(active[:4], runtime.device)
     y = train.labels(data[:4], runtime.device)
@@ -106,6 +118,7 @@ def run(args):
     assert all(not p.requires_grad and p.grad is None for model in (runtime.model, bridge) for p in model.parameters())
     proof = {
         "run": version,
+        **({"bridgeConfig": frozen, "report": write.hidden.sha256_file(args.report)} if version == 885 else {}),
         "model": args.model,
         "inputs": write.projection.digest(source),
         "ordinary": ordinary,
@@ -125,9 +138,9 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--trial", type=int, choices=(868, 877), default=868)
+    parser.add_argument("--trial", type=int, choices=(868, 877, 885), default=868)
     parser.add_argument("--device", default="cuda")
-    parser.add_argument("--model", choices=("olmo-1b", "qwen-2b"), required=True)
+    parser.add_argument("--model", choices=("olmo-1b", "qwen-2b", "gemma-e2b"), required=True)
     for k in ("checkpoint", "bridge", "report", "public", "data", "output"):
         parser.add_argument("--" + k, type=Path, required=True)
     torch.set_num_threads(1)

@@ -68,7 +68,7 @@ def report(paths, source, all_rows, s, key):
 
 
 def evaluate(paths, source, all_rows, s, key, version):
-    assert version in (868, 877)
+    assert version in (868, 877, 885)
     y = labels(all_rows[4:], s, key)
     novel = np.asarray([r["novel"] for r in all_rows[4:]], bool).reshape(2, 4, 32)
     raw = np.asarray([r["x"] for r in source["sets"][4:]]).reshape(-1, 16)
@@ -93,7 +93,7 @@ def evaluate(paths, source, all_rows, s, key, version):
             part = proof | {"predictions": {k: v[sl] for k, v in p.items()}}
             trial = {"models": {name: part}, "direct": {k: v[sl] for k, v in direct.items()}}
             item = score.model_score(trial, name, y[i].reshape(4, 32, 8), novel[i])
-            if version == 877:
+            if version in (877, 885):
                 paired = (p["base"][sl] - y[i]) ** 2 - (p["anchored"][sl] - y[i]) ** 2
                 blocks = paired.reshape(4, 4, -1).mean(-1)
                 item["blocks"] = blocks.tolist()
@@ -114,7 +114,7 @@ def evaluate(paths, source, all_rows, s, key, version):
             "readSeconds": proof["readSeconds"],
             "peakBytes": proof["peakBytes"],
         }
-    assert tuple(sorted(result)) == score.trial.MODELS
+    assert tuple(sorted(result)) == (("gemma-e2b",) if version == 885 else score.trial.MODELS)
     return {
         "run": version,
         "inputDigest": signed.digest(source),
