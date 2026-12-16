@@ -1,0 +1,104 @@
+{
+  "accepted": true,
+  "brier": {
+    "inferredDirect": 0.1703746608509057,
+    "qwenJoint": 0.15241628146285224,
+    "resetDirect": 0.23755910814976766,
+    "sameHistoryDirect": 0.15910087178235066,
+    "uniform": 0.25
+  },
+  "bundleSha256": "a0b14686a2217e864a0802e91cf6656cbb580c17cdb1fea80275d89e28883d22",
+  "forecastSeal": "dea29c532de654447308eed5b2a68144c690b6cf75941715fe3fab73c76e86a0",
+  "gates": {
+    "heldFamilies": true,
+    "productCoverage": true,
+    "sameEvidence": true,
+    "toolAndSplitReliability": true
+  },
+  "pairedGains": {
+    "inferredDirect": {
+      "byTool": {
+        "csv-quotation": 0.009836134318682611,
+        "struct-frame-length": 0.019018439672350992,
+        "utf8-error-policy": 0.023944259536814505,
+        "zlib-stream": 0.019034684024365547
+      },
+      "interval": [
+        0.013999908457346878,
+        0.021898302804705172
+      ],
+      "novel": 0.013423161727467072,
+      "overall": 0.017958379388053412
+    },
+    "resetDirect": {
+      "byTool": {
+        "csv-quotation": 0.07100693507847608,
+        "struct-frame-length": 0.08039904947506374,
+        "utf8-error-policy": 0.09295812534130377,
+        "zlib-stream": 0.09620719685281795
+      },
+      "interval": [
+        0.07882706260713603,
+        0.09160615947332221
+      ],
+      "novel": 0.11165301298804772,
+      "overall": 0.08514282668691539
+    },
+    "sameHistoryDirect": {
+      "byTool": {
+        "csv-quotation": 0.006036028377723484,
+        "struct-frame-length": 0.006548725820309907,
+        "utf8-error-policy": 0.006224506606119007,
+        "zlib-stream": 0.007929100473841046
+      },
+      "interval": [
+        0.004440163267623983,
+        0.008873638303029216
+      ],
+      "novel": 0.013529913106653158,
+      "overall": 0.006684590319498361
+    },
+    "uniform": {
+      "byTool": {
+        "csv-quotation": 0.08320469911198827,
+        "struct-frame-length": 0.09585972666285719,
+        "utf8-error-policy": 0.10726314614331646,
+        "zlib-stream": 0.10400730223042903
+      },
+      "interval": [
+        0.09066809978502208,
+        0.10466061212591732
+      ],
+      "novel": 0.133738605826848,
+      "overall": 0.09758371853714774
+    }
+  },
+  "release": "d9161f95da9ffe89e3f66265971ec8f04c4f74ea",
+  "run": 669,
+  "splits": {
+    "a": {
+      "abstained": 0,
+      "brier": {
+        "inferredDirect": 0.16534020749223943,
+        "qwenJoint": 0.1495275439441302,
+        "resetDirect": 0.23792909329599313,
+        "sameHistoryDirect": 0.15616581328558546,
+        "uniform": 0.25
+      },
+      "cases": 512,
+      "maximumReadoutDelta": 0.0013526118490405636
+    },
+    "b": {
+      "abstained": 0,
+      "brier": {
+        "inferredDirect": 0.17540911420957192,
+        "qwenJoint": 0.1553050189815743,
+        "resetDirect": 0.23718912300354217,
+        "sameHistoryDirect": 0.16203593027911584,
+        "uniform": 0.25
+      },
+      "cases": 512,
+      "maximumReadoutDelta": 0.001335206424953661
+    }
+  }
+}
