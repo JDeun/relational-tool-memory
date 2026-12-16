@@ -24,11 +24,18 @@ def mean(mass):
     return 0.5 + 0.75 * ((mass * STATES).sum(-1) / mass.sum(-1) - 0.5)
 
 
-def beliefs(early, final, *, tempered=False):
+def agree(left, right):
+    return ((left > 0.5 + 1e-12) & (right > 0.5 + 1e-12)) | ((left < 0.5 - 1e-12) & (right < 0.5 - 1e-12))
+
+
+def beliefs(early, final, *, tempered=False, conditional=False):
     # axes are independent orders, sequential groups, concurrent scopes, request index
     assert early.shape[:-1] == final.shape and final.shape[2] == 4
     state = np.full((len(early), 3), 1 / 3)
     result = {"history": [], "peers": [], "both": []}
+    if conditional:
+        assert tempered
+        result.update(half=[], quarter=[])
     if tempered:
         result["full"] = []
     for j in range(early.shape[1]):
@@ -39,7 +46,13 @@ def beliefs(early, final, *, tempered=False):
         result["peers"].append(mean(others))
         if tempered:
             result["full"].append(mean(others * before))
-            before = np.sqrt(np.sqrt(before))
+            half = np.sqrt(before)
+            before = np.sqrt(half)
+            if conditional:
+                result["half"].append(mean(others * half))
+                result["quarter"].append(mean(others * before))
+                keep = agree(result["history"][-1], result["peers"][-1])
+                before = np.where(keep[..., None], half, before)
         result["both"].append(mean(others * before))
         # Current partial factors are discarded. The four completed paths enter once.
         state = state * likelihood(final[:, j]).prod(1)
@@ -54,7 +67,7 @@ def compare(loss, novel, window):
     return {"brier": brier, "gains": gains, "novelVsIgnore": float(unseen.mean())}
 
 
-def audit(x, y, ref, *, tempered=False):
+def audit(x, y, ref, *, tempered=False, conditional=False):
     order, swap, u = paths()
     panel = x[order, swap.astype(int)]
     label = y[order, :8]
@@ -71,7 +84,12 @@ def audit(x, y, ref, *, tempered=False):
         "recovery": np.where(change, 0.85, 0.15),
     }.items():
         match = (u < rate) ^ swap
-        h = beliefs(np.where(match[..., None], r, 1 - r), np.where(match, last, 1 - last), tempered=tempered)
+        h = beliefs(
+            np.where(match[..., None], r, 1 - r),
+            np.where(match, last, 1 - last),
+            tempered=tempered,
+            conditional=conditional,
+        )
         loss = {"ignore": (d - label) ** 2}
         for key, trust in {**h, "known": np.asarray(rate)[..., None]}.items():
             prior = np.where(match[..., None], trust, 1 - trust)
@@ -87,9 +105,15 @@ def audit(x, y, ref, *, tempered=False):
         else:
             row["first"] = first = compare(loss, novel, slice(4, 5))
             row["pass"] = first["gains"]["history"] >= 0.002 and first["gains"]["ignore"] >= -0.001
+        if conditional:
+            row["policyPass"] = row["pass"]
+            if name in ("high", "low"):
+                row["pass"] &= row["gains"]["half"] >= -0.0005
+            if name in ("drop", "recovery"):
+                row["pass"] &= row["first"]["gains"]["half"] >= 0.0005
         results[name] = row
     return {
-        "run": 801 if tempered else 800,
+        "run": 802 if conditional else (801 if tempered else 800),
         "newTargets": 0,
         "source": ref["seal"],
         "orders": 1024,

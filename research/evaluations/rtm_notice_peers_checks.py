@@ -30,6 +30,23 @@ class PeerChecks(unittest.TestCase):
         for k in pred:
             np.testing.assert_array_equal(pred[k][:, :5], changed[k][:, :5])
 
+    def test_agreement(self):
+        rng = np.random.default_rng(80202)
+        early = rng.random((8, 8, 4, 8))
+        final = rng.random((8, 8, 4))
+        row = peers.beliefs(early, final, tempered=True, conditional=True)
+        mask = peers.agree(row["history"], row["peers"])
+        np.testing.assert_array_equal(row["both"], np.where(mask, row["half"], row["quarter"]))
+        self.assertFalse(mask[:, 0].any())
+        self.assertTrue(mask[:, 1:].any())
+        self.assertFalse(peers.agree(0.5 + 1e-13, 0.8))
+        self.assertFalse(peers.agree(0.8, 0.2))
+        self.assertTrue(peers.agree(0.1, 0.3))
+        self.assertTrue(peers.agree(0.7, 0.6))
+        reference = peers.beliefs(early, final, tempered=True)
+        np.testing.assert_array_equal(row["quarter"], reference["both"])
+        np.testing.assert_array_equal(row["full"], reference["full"])
+
     def test_history_uninformative(self):
         rng = np.random.default_rng(80004)
         early = rng.random((16, 8, 4, 8))
