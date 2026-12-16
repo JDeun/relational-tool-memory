@@ -58,3 +58,5 @@ node research/runtime/check-parity.mjs cpu
 Qwen·Gemma·OLMo의 여덟 백본에서 RTM을 시험했습니다. 0.8B부터 12B까지 ARC-Challenge·MMLU·Belebele·GSM8K를 평가했고, 두 독립 OpenAPI·MCP 시험에서 예측을 봉인한 뒤 실제 결과 2,048건을 채점했습니다. 두 번째 시험에서 대형 백본 네 종이 직접 구조와 경험 빈도 대비 기준을 통과했습니다. [백본별 점수, 실험 기준과 원본 기록](research-history/cross-backbone-autoresearch.md)
 
 내부 판독의 추가 이득을 확인하기 위해 같은 관계 분포의 정확 합산과 직접 보정을 대조로 사용했습니다. 미달 사례와, 두 원인을 구분할 수 없는 관측을 기억 갱신에서 분리한 결과를 기록했습니다. [내부 판독과 정확 합산 비교](research-history/internal-rtm-readout-autoresearch.md)
+
+한 번의 검사 기회가 있을 때 Qwen의 승인 문구 판단은 선택에 도움이 됐습니다. 같은 문구 판단을 사용하면 내부 RTM과 직접 계산의 차이는 불확실했습니다. [검사 선택과 내부 RTM 실험](research-history/active-internal-rtm.md)
