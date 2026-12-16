@@ -716,3 +716,9 @@ done
 새 전향 시험은 `rtm_budget_trial.py`에서 모드별로 `prepare --output DATA`, 동결 OLMo의 `rtm_decoder_trial.infer`, `seal --data DATA --proof PROOF --output SEALED` 순서로 진행한다. 봉인 결과를 원격에서 확인한 다음 `outcomes --published COMMITMENT --data SEALED --output EVIDENCE`와 `audit --data EVIDENCE`를 실행한다. 모드는 R736의 `--confirm`, R741의 `--noisy`, R747의 `--retrieval`이다. 매번 빈 출력 경로를 사용한다. 모델·가중치와 공개 문항 파일은 기존 R674·683·699의 해시를 사용한다. [함수와 인자](../research/evaluations/rtm_decoder_trial.py) · [실행 및 검산 코드](../research/evaluations/rtm_budget_trial.py)
 
 R743의 `rtm_bridge_geometry.py --r672 DIR --r675 DIR`은 두 학습 폴더의 원본 가중치가 필요하다. R744의 `rtm_relation_subspace.py infer`는 모델별 `--model`, `--checkpoint`, `--bridge`, `--report`, `--public`, `--output`을 사용한다. 일반 문항 검사 대상은 도구 호출 경로가 끝난 뒤 기억 주입을 끈 상태의 로짓이다. 무관한 대화 중에 기억이 잘못 활성화되는 빈도는 이 검사로 측정하지 않는다.
+
+### R749 과거 경험의 사용·보류·복귀 기준 등록
+
+R747–748과 같은 자료에 대한 사전 지정 부가 분석이다. 관측 이후의 유효 경험 가설 확률을 50% 사전에서 계산한다. 이 값은 비목표 관측 우도비를 1과 더한 값으로 나눈 것이다. 우도비 1/4 미만은 과거 무시, 4 초과는 과거 사용, 가운데는 보류로 나눈다. 각 구간에서 과거를 사용하거나 무시했을 때의 짝 손실과 실제 출처 비율을 보고한다. 한 번 무시 구간에 들어간 경로가 이후 사용 구간으로 회복되는 사례도 센다. 원본과 교체본은 한 목표의 두 조건으로 취급한다.
+
+각 구간에 8개 이상 스코프와 128개 이상 경로·시점이 있고 사용 구간에서 사용 쪽이, 무시 구간에서 무시 쪽이 Brier 0.002 이상 유리하며 원래 구조별 스코프를 묶어 재표집한 95% 구간 하한이 양수인지 확인한다. 보류 구간은 연속 혼합과 두 극단을 비교한다. 임계값은 사용자가 적용할 운영 규칙으로 채택하지 않고 의사결정의 해석 가능성을 점검하는 데 쓴다. 각 확률과 세 가지 예측은 목표 실행 전에 별도 해시로 고정한다.
