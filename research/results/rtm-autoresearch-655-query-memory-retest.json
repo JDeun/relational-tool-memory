@@ -1,0 +1,337 @@
+{
+  "crossHost": [
+    {
+      "heldPolicies": 512,
+      "identicalCalibrationAndHeldExecutionRecords": true,
+      "maximumAbsoluteFitDifference": 1.0952730389313103e-10,
+      "maximumAbsoluteQwenProbabilityDifference": 3.962384158007204e-05,
+      "signedCallsPerDevice": 3904,
+      "split": "a"
+    },
+    {
+      "heldPolicies": 512,
+      "identicalCalibrationAndHeldExecutionRecords": true,
+      "maximumAbsoluteFitDifference": 1.0952730389313103e-10,
+      "maximumAbsoluteQwenProbabilityDifference": 4.5723765123628635e-05,
+      "signedCallsPerDevice": 3904,
+      "split": "b"
+    }
+  ],
+  "run": "R655",
+  "scores": {
+    "gb10Cuda": {
+      "accepted": false,
+      "brier": {
+        "inferredDirect": 0.1986525405347994,
+        "inferredLearned": 0.1936595031773677,
+        "queryWeightBlend": 0.19284059104085777,
+        "qwenJoint": 0.19281123599919892,
+        "resetDirect": 0.24830288812203083,
+        "sameHistoryDirect": 0.19700431181382738,
+        "uniform": 0.25
+      },
+      "candidate": "queryWeightBlend",
+      "gates": {
+        "heldFamilies": false,
+        "modelReplay": true,
+        "sameEvidence": true,
+        "toolAndSplitReliability": true
+      },
+      "pairedGains": {
+        "inferredDirect": {
+          "byTool": {
+            "base64-alphabet": 0.004799577560959077,
+            "gzip-stream": 0.004156386146597363,
+            "literal-tokenizer": 0.007747238350531966,
+            "python-type-comments": 0.006662016084313424
+          },
+          "interval": [
+            0.0020903565076635707,
+            0.009585498292643466
+          ],
+          "novel": -0.0013080312232192613,
+          "overall": 0.0058413045356004575
+        },
+        "inferredLearned": {
+          "byTool": {
+            "base64-alphabet": 0.0014432992426522753,
+            "gzip-stream": 0.000507105561864261,
+            "literal-tokenizer": 0.001538491102655377,
+            "python-type-comments": -9.582719449696838e-05
+          },
+          "interval": [
+            -0.0013893331151168073,
+            0.003091445738049452
+          ],
+          "novel": 0.0006268541380048348,
+          "overall": 0.000848267178168736
+        },
+        "queryWeightBlend": {
+          "byTool": {
+            "base64-alphabet": 3.0840430344238045e-05,
+            "gzip-stream": 1.9688841663058258e-06,
+            "literal-tokenizer": 4.686418663407819e-05,
+            "python-type-comments": 3.774666549071611e-05
+          },
+          "interval": [
+            1.4333554146405535e-05,
+            4.450782225378409e-05
+          ],
+          "novel": 3.407093407797035e-05,
+          "overall": 2.9355041658834544e-05
+        },
+        "resetDirect": {
+          "byTool": {
+            "base64-alphabet": 0.05422357789528068,
+            "gzip-stream": 0.0448125655109482,
+            "literal-tokenizer": 0.06095049240968102,
+            "python-type-comments": 0.06197997267541768
+          },
+          "interval": [
+            0.049805352789540916,
+            0.061549872998417424
+          ],
+          "novel": 0.08179228758791462,
+          "overall": 0.05549165212283189
+        },
+        "sameHistoryDirect": {
+          "byTool": {
+            "base64-alphabet": 0.002493797437320071,
+            "gzip-stream": 0.004058441860241685,
+            "literal-tokenizer": 0.0055060473745359795,
+            "python-type-comments": 0.004714016586415973
+          },
+          "interval": [
+            0.0009458140309373395,
+            0.007356422438059212
+          ],
+          "novel": -0.0008430137219574334,
+          "overall": 0.004193075814628427
+        },
+        "uniform": {
+          "byTool": {
+            "base64-alphabet": 0.05584353838701399,
+            "gzip-stream": 0.047366786678974815,
+            "literal-tokenizer": 0.062381273922299516,
+            "python-type-comments": 0.06316345701491594
+          },
+          "interval": [
+            0.05145946030186343,
+            0.0632585867922656
+          ],
+          "novel": 0.08381351187453705,
+          "overall": 0.057188764000801064
+        }
+      },
+      "run": 655,
+      "selectionSha256": "b9e02912e6c99a7b7275cea96ec3437b8254d4deb0e6ae5093183c65e648f249",
+      "splits": {
+        "a": {
+          "brier": {
+            "inferredDirect": 0.18956119373916863,
+            "inferredLearned": 0.19077815673767404,
+            "queryWeightBlend": 0.18733253808071532,
+            "qwenJoint": 0.18729502888847688,
+            "resetDirect": 0.24915684097026602,
+            "sameHistoryDirect": 0.1871587337234653,
+            "uniform": 0.25
+          },
+          "calls": 3904,
+          "cases": 512,
+          "forecastSeal": "c231cd3a63d5d3669e1ed0d82ae410c4d037a76fef1503e4cd0f4cdbd5527fb7",
+          "independentReplays": 64,
+          "memory": {
+            "generalLogitsUnchanged": true,
+            "maximumLearnedProbabilityDelta": 0.0013739437025132029,
+            "prefixStatesUnchanged": true,
+            "replayedIdentical": 64,
+            "replayedRelationMatches": true,
+            "tensorMarginalDelta": 3.3306690738754696e-16,
+            "withdrawalChanges": 60
+          }
+        },
+        "b": {
+          "brier": {
+            "inferredDirect": 0.20774388733043014,
+            "inferredLearned": 0.1965408496170613,
+            "queryWeightBlend": 0.1983486440010002,
+            "qwenJoint": 0.19832744310992098,
+            "resetDirect": 0.24744893527379563,
+            "sameHistoryDirect": 0.20684988990418945,
+            "uniform": 0.25
+          },
+          "calls": 3904,
+          "cases": 512,
+          "forecastSeal": "36372cbfb7fe552e5a223aa93dfc3a222f6d318baf311fa9e7fe418e21c063ec",
+          "independentReplays": 64,
+          "memory": {
+            "generalLogitsUnchanged": true,
+            "maximumLearnedProbabilityDelta": 0.0013566511935682035,
+            "prefixStatesUnchanged": true,
+            "replayedIdentical": 64,
+            "replayedRelationMatches": true,
+            "tensorMarginalDelta": 2.220446049250313e-16,
+            "withdrawalChanges": 62
+          }
+        }
+      }
+    },
+    "macCpu": {
+      "accepted": false,
+      "brier": {
+        "inferredDirect": 0.1986525405347994,
+        "inferredLearned": 0.19365950317600567,
+        "queryWeightBlend": 0.1928405910407177,
+        "qwenJoint": 0.19281110009428787,
+        "resetDirect": 0.24830288812203083,
+        "sameHistoryDirect": 0.19700431181382735,
+        "uniform": 0.25
+      },
+      "candidate": "queryWeightBlend",
+      "gates": {
+        "heldFamilies": false,
+        "modelReplay": true,
+        "sameEvidence": true,
+        "toolAndSplitReliability": true
+      },
+      "pairedGains": {
+        "inferredDirect": {
+          "byTool": {
+            "base64-alphabet": 0.004799561683617422,
+            "gzip-stream": 0.004155494072226798,
+            "literal-tokenizer": 0.0077485201579422175,
+            "python-type-comments": 0.006662185848259662
+          },
+          "interval": [
+            0.002090735565097756,
+            0.00958530497312587
+          ],
+          "novel": -0.0013081001437387717,
+          "overall": 0.005841440440511525
+        },
+        "inferredLearned": {
+          "byTool": {
+            "base64-alphabet": 0.0014432833662081134,
+            "gzip-stream": 0.0005062134849414947,
+            "literal-tokenizer": 0.001539772909300015,
+            "python-type-comments": -9.565743357851236e-05
+          },
+          "interval": [
+            -0.0013891353289288298,
+            0.0030914822183963557
+          ],
+          "novel": 0.0006267852162337925,
+          "overall": 0.000848403081717777
+        },
+        "queryWeightBlend": {
+          "byTool": {
+            "base64-alphabet": 3.082455296074591e-05,
+            "gzip-stream": 1.0768097903063843e-06,
+            "literal-tokenizer": 4.814599314771544e-05,
+            "python-type-comments": 3.791642982046577e-05
+          },
+          "interval": [
+            1.4425184279667653e-05,
+            4.469501926084682e-05
+          ],
+          "novel": 3.400201271600783e-05,
+          "overall": 2.9490946429808375e-05
+        },
+        "resetDirect": {
+          "byTool": {
+            "base64-alphabet": 0.054223562017938993,
+            "gzip-stream": 0.044811673436577604,
+            "literal-tokenizer": 0.06095177421709127,
+            "python-type-comments": 0.06198014243936395
+          },
+          "interval": [
+            0.0498056575545391,
+            0.061549986089564385
+          ],
+          "novel": 0.08179221866739521,
+          "overall": 0.055491788027742954
+        },
+        "sameHistoryDirect": {
+          "byTool": {
+            "base64-alphabet": 0.0024937815599784343,
+            "gzip-stream": 0.004057549785871137,
+            "literal-tokenizer": 0.005507329181946202,
+            "python-type-comments": 0.00471418635036217
+          },
+          "interval": [
+            0.0009461341750630621,
+            0.0073563908840567965
+          ],
+          "novel": -0.0008430826424770084,
+          "overall": 0.004193211719539487
+        },
+        "uniform": {
+          "byTool": {
+            "base64-alphabet": 0.05584352250967231,
+            "gzip-stream": 0.04736589460460422,
+            "literal-tokenizer": 0.06238255572970977,
+            "python-type-comments": 0.0631636267788622
+          },
+          "interval": [
+            0.05145956492577853,
+            0.06325879081013304
+          ],
+          "novel": 0.08381344295401763,
+          "overall": 0.057188899905712125
+        }
+      },
+      "run": 655,
+      "selectionSha256": "b9e02912e6c99a7b7275cea96ec3437b8254d4deb0e6ae5093183c65e648f249",
+      "splits": {
+        "a": {
+          "brier": {
+            "inferredDirect": 0.1895611937391686,
+            "inferredLearned": 0.19077815673697,
+            "queryWeightBlend": 0.18733253808044528,
+            "qwenJoint": 0.1872952906478997,
+            "resetDirect": 0.24915684097026602,
+            "sameHistoryDirect": 0.18715873372346525,
+            "uniform": 0.25
+          },
+          "calls": 3904,
+          "cases": 512,
+          "forecastSeal": "861fbec9097a11864b379305da4f6d5a1b071a91aa9202c2858cb4b7b9f482ab",
+          "independentReplays": 64,
+          "memory": {
+            "generalLogitsUnchanged": true,
+            "maximumLearnedProbabilityDelta": 0.0013746165825565537,
+            "prefixStatesUnchanged": true,
+            "replayedIdentical": 64,
+            "replayedRelationMatches": true,
+            "tensorMarginalDelta": 2.220446049250313e-16,
+            "withdrawalChanges": 60
+          }
+        },
+        "b": {
+          "brier": {
+            "inferredDirect": 0.20774388733043017,
+            "inferredLearned": 0.1965408496150413,
+            "queryWeightBlend": 0.19834864400099012,
+            "qwenJoint": 0.19832690954067606,
+            "resetDirect": 0.24744893527379563,
+            "sameHistoryDirect": 0.20684988990418945,
+            "uniform": 0.25
+          },
+          "calls": 3904,
+          "cases": 512,
+          "forecastSeal": "baac0a13efb23c42a42385aaea01c9ee87979ff999479ef4ea076e7ed9d7ddb8",
+          "independentReplays": 64,
+          "memory": {
+            "generalLogitsUnchanged": true,
+            "maximumLearnedProbabilityDelta": 0.001365302392824952,
+            "prefixStatesUnchanged": true,
+            "replayedIdentical": 64,
+            "replayedRelationMatches": true,
+            "tensorMarginalDelta": 2.220446049250313e-16,
+            "withdrawalChanges": 62
+          }
+        }
+      }
+    }
+  }
+}

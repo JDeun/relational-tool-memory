@@ -83,6 +83,8 @@ R654의 선택 아티팩트와 원본 학습 기록의 SHA-256을 확인하고 �
 
 미학습 정책 구조 512건에서 학습형 오차는 같은 구조의 직접 계산보다 0.00131, 같은 과거 기록의 경험 빈도보다 0.00084 높았습니다. 전체 비교·도구별 신뢰도·모델 복원 기준을 충족했으며, 미학습 구조 기준에 미달해 제품 채택을 보류했습니다.
 
+Mac CPU에서도 Brier 0.19281과 같은 채택 판정을 재현했습니다. 장치별 7,808건의 서명 호출에서 보정·보류 실행 기록이 일치했고 예측 확률의 최대 차이는 0.000046이었습니다. 두 장치에서 각각 128건의 모델 관계 배열과 확률을 복원했으며, 일반 질의 로짓과 재사용 접두사 상태가 일치했습니다. [장치별 채점과 대조](../research/results/rtm-autoresearch-655-query-memory-retest.json) · [GB10 A](../research/results/rtm-autoresearch-655-gb10-a.json.gz) · [GB10 B](../research/results/rtm-autoresearch-655-gb10-b.json.gz) · [Mac A](../research/results/rtm-autoresearch-655-mac-a.json.gz) · [Mac B](../research/results/rtm-autoresearch-655-mac-b.json.gz)
+
 ```sh
 export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
 for split in a b; do
@@ -90,7 +92,7 @@ for split in a b; do
     --selection research/results/rtm-autoresearch-654-parser-query-supervision.json \
     --history research/results/rtm-autoresearch-604-calibration.json.gz \
     --source research/models/r604/calibrator.json --checkpoint "$CHECKPOINT" \
-    --weights research/models/rtm-persistent-sparse.safetensors --device cuda \
+    --weights research/models/rtm-persistent-sparse.safetensors --device "${RTM_DEVICE:-cuda}" \
     --release "$(git rev-parse --short HEAD)" > "/tmp/rtm-655-$split.json.gz"
 done
 python research/evaluations/rtm_query_memory_retest.py \
