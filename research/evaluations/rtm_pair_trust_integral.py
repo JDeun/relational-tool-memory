@@ -23,7 +23,7 @@ def distribution():
     return law.reshape(8840, 2)
 
 
-def original(x):
+def unnoticed(x):
     source, _ = trial.published()
     old = b.fresh.read(trial.ROOT / "rtm-autoresearch-868-inputs.json.gz")
     raw = np.asarray([r["x"] for r in old["sets"][4:]]).reshape(256, 8, 16)
@@ -52,7 +52,12 @@ def original(x):
     )
     err = float(np.max(np.abs(reported - x.reshape(384, 8, 16))))
     assert err <= 1e-12
-    prior = mass[:, 0, 1].sum(-1)
+    return mass[..., 1, :].sum(-1), err
+
+
+def original(x):
+    values, err = unnoticed(x)
+    prior = values[:, 0]
     assert np.all((prior > 0) & (prior < 1))
     return prior, err
 
