@@ -2,7 +2,7 @@
 
 [설계 원칙 P02·P04·P06·P10·P14·P16](../docs/concept-freeze-v0.3.md) · [R688–691 진단](active-internal-rtm.md)
 
-**현재 결론**  [추가 검사의 동적 배분](#r729730-전향-결과)은 같은 검사 수에서 두 대조보다 오차를 줄였다. [독립된 확인 경로의 가치](#r734-프로필-재확인-분석-결과)는 아직 반사실 계산이다. [부분 전이](#r718721-전향-결과)는 상위 관계군까지 바뀔 때 손실이 컸다. [동일 판독기 제거 대조](#r723-동일-판독기의-기억-제거-결과)에서는 기억 정보의 가치가 확인됐지만 직접 계산에 대한 내부 경로의 우위는 미입증이다.
+**현재 결론**  [추가 검사의 동적 배분](#r729730-전향-결과)은 같은 검사 수에서 두 대조보다 오차를 줄였다. [독립된 확인 경로](#r736737-전향-결과)는 검사기만 잘못된 경우에 유용했다. [재확인 오류에 작은 확률을 주는 정책](#r741742-독립-시험-결과)도 별도 시험에서 개선됐다. [부분 전이](#r718721-전향-결과)는 상위 관계군까지 바뀔 때 손실이 컸다. [동일 판독기 제거 대조](#r723-동일-판독기의-기억-제거-결과)에서는 기억 정보의 가치가 확인됐지만 직접 계산에 대한 내부 경로의 우위는 미입증이다.
 
 **초기 실험**  임시 변경이 끝나면 예전 관계가 다시 유효해질 수 있다. 기존 관계와 임시 관계를 함께 추적하는 방식은 초기 세 번의 독립 시험 중 두 번에서 단일 관계 누적 대비 개선 기준을 통과했고, 변경이 없을 때는 오차가 더 높았다. 이 효과는 명시적 확률 계산으로도 얻을 수 있었다. [내부 판독 독립 비교](#r701702-전향-결과)와 [변경 빈도에 따른 비용 분석](#r703-결과와-해석-한계)을 분리해 읽어야 한다.
 
@@ -696,3 +696,23 @@ R747은 임시 변경 및 관측 오류, R748은 안정 조건으로 구성한�
 - 검사 시점에 원본 이력이 노출되지 않게 두 경로 모두 공통 사전분포만으로 첫 32회와 그중 재확인 8회를 고른다. R741의 열화 경로만 쓰며 확인 오차 가정은 1%다. 주 후보는 50% 초기 신뢰도로 시작해 증거로 갱신한다. 90% 후보, 그대로 사용, 무시, 50% 고정 혼합을 비교한다.
 - 두 출처가 절반씩 들어오는 경우의 평균 Brier가 그대로 사용, 무시, 고정 혼합 각각보다 0.002 이상 낮고 스코프별 짝 95% 구간 하한 양수, 미학습 및 각 시험 무퇴행이면 채택한다. 90%는 별도로 교체 시 그대로 사용 대비 R745 개선 기준 및 원본 시험별 비용 0.0005 이내를 요구한다. 교체 시 무시 대비 손실을 명시한다.
 - 실제 내부 입력은 그룹별 두 반복 중 하나만 교체한다. 사전 해시로 각 그룹의 교체 반복을 정하고, 동일한 선택에서 50% 후보의 기억을 기존 OLMo와 직접 계산에 준다. 동일 판독기 기억 제거, 기존 판독, 612개 일반 문항도 포함한다. 내부 이득은 각 시험에서 동일 기억 직접 계산 및 기억 제거 모두 대비 기존 0.002와 구간·미학습 기준을 통과해야 한다. 예측을 원격에 봉인하고 나서 목표를 실행한다.
+
+### R735–748 재현 경로
+
+저장소 루트에서 기존 연구용 Python 환경을 사용한다. 전향 실험은 로컬 시험 서버에서만 실행한다. 아래 검산은 보관된 원본을 읽으며 모델 다운로드나 목표 재실행이 필요 없다.
+
+```bash
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+for test in cause retrieval; do
+    python "research/evaluations/rtm_${test}_checks.py"
+done
+python research/evaluations/rtm_budget_trial.py --confirm audit --data research/results/rtm-autoresearch-736-budget-evidence.json.gz
+python research/evaluations/rtm_budget_trial.py --noisy audit --data research/results/rtm-autoresearch-741-budget-evidence.json.gz
+for study in confirmation_restore noisy_confirmation confirmation_reliability misbound_experience retrieval_prior; do
+    python "research/evaluations/rtm_${study}.py"
+done
+```
+
+새 전향 시험은 `rtm_budget_trial.py`에서 모드별로 `prepare --output DATA`, 동결 OLMo의 `rtm_decoder_trial.infer`, `seal --data DATA --proof PROOF --output SEALED` 순서로 진행한다. 봉인 결과를 원격에서 확인한 다음 `outcomes --published COMMITMENT --data SEALED --output EVIDENCE`와 `audit --data EVIDENCE`를 실행한다. 모드는 R736의 `--confirm`, R741의 `--noisy`, R747의 `--retrieval`이다. 매번 빈 출력 경로를 사용한다. 모델·가중치와 공개 문항 파일은 기존 R674·683·699의 해시를 사용한다. [함수와 인자](../research/evaluations/rtm_decoder_trial.py) · [실행 및 검산 코드](../research/evaluations/rtm_budget_trial.py)
+
+R743의 `rtm_bridge_geometry.py --r672 DIR --r675 DIR`은 두 학습 폴더의 원본 가중치가 필요하다. R744의 `rtm_relation_subspace.py infer`는 모델별 `--model`, `--checkpoint`, `--bridge`, `--report`, `--public`, `--output`을 사용한다. 일반 문항 검사 대상은 도구 호출 경로가 끝난 뒤 기억 주입을 끈 상태의 로짓이다. 무관한 대화 중에 기억이 잘못 활성화되는 빈도는 이 검사로 측정하지 않는다.
