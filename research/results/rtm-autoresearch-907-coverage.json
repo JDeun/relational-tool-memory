@@ -1,0 +1,270 @@
+{
+  "all": {
+    "changedRule": {
+      "environments": 96,
+      "matchedEnvironments": 48,
+      "matchedRequests": 661,
+      "requests": 1352
+    },
+    "inspectionFault": {
+      "environments": 96,
+      "matchedEnvironments": 48,
+      "matchedRequests": 630,
+      "requests": 1294
+    },
+    "returnedInspection": {
+      "environments": 96,
+      "matchedEnvironments": 48,
+      "matchedRequests": 1604,
+      "requests": 3030
+    },
+    "returnedRule": {
+      "environments": 96,
+      "matchedEnvironments": 48,
+      "matchedRequests": 1423,
+      "requests": 2892
+    },
+    "stableOrBefore": {
+      "environments": 384,
+      "matchedEnvironments": 192,
+      "matchedRequests": 7970,
+      "requests": 16008
+    }
+  },
+  "attemptDigest": "fc15914d4fa4e7db4f081cd72e6c36cac6efc3799e7fba7ed0c461bccee4be35",
+  "distinctReplayed": 24576,
+  "early": {
+    "changedRule": {
+      "environments": 15,
+      "matchedEnvironments": 7,
+      "matchedRequests": 17,
+      "requests": 37
+    },
+    "inspectionFault": {
+      "environments": 20,
+      "matchedEnvironments": 11,
+      "matchedRequests": 28,
+      "requests": 55
+    },
+    "returnedInspection": {
+      "environments": 0,
+      "matchedEnvironments": 0,
+      "matchedRequests": 0,
+      "requests": 0
+    },
+    "returnedRule": {
+      "environments": 0,
+      "matchedEnvironments": 0,
+      "matchedRequests": 0,
+      "requests": 0
+    },
+    "stableOrBefore": {
+      "environments": 384,
+      "matchedEnvironments": 192,
+      "matchedRequests": 1491,
+      "requests": 2980
+    }
+  },
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "all": {
+        "changedRule": {
+          "environments": 32,
+          "matchedEnvironments": 16,
+          "matchedRequests": 222,
+          "requests": 447
+        },
+        "inspectionFault": {
+          "environments": 32,
+          "matchedEnvironments": 16,
+          "matchedRequests": 229,
+          "requests": 466
+        },
+        "returnedInspection": {
+          "environments": 32,
+          "matchedEnvironments": 16,
+          "matchedRequests": 518,
+          "requests": 1001
+        },
+        "returnedRule": {
+          "environments": 32,
+          "matchedEnvironments": 16,
+          "matchedRequests": 416,
+          "requests": 888
+        },
+        "stableOrBefore": {
+          "environments": 128,
+          "matchedEnvironments": 64,
+          "matchedRequests": 2711,
+          "requests": 5390
+        }
+      },
+      "early": {
+        "changedRule": {
+          "environments": 2,
+          "matchedEnvironments": 0,
+          "matchedRequests": 0,
+          "requests": 8
+        },
+        "inspectionFault": {
+          "environments": 7,
+          "matchedEnvironments": 4,
+          "matchedRequests": 9,
+          "requests": 20
+        },
+        "returnedInspection": {
+          "environments": 0,
+          "matchedEnvironments": 0,
+          "matchedRequests": 0,
+          "requests": 0
+        },
+        "returnedRule": {
+          "environments": 0,
+          "matchedEnvironments": 0,
+          "matchedRequests": 0,
+          "requests": 0
+        },
+        "stableOrBefore": {
+          "environments": 128,
+          "matchedEnvironments": 64,
+          "matchedRequests": 503,
+          "requests": 996
+        }
+      }
+    },
+    "848": {
+      "all": {
+        "changedRule": {
+          "environments": 32,
+          "matchedEnvironments": 16,
+          "matchedRequests": 207,
+          "requests": 427
+        },
+        "inspectionFault": {
+          "environments": 32,
+          "matchedEnvironments": 16,
+          "matchedRequests": 201,
+          "requests": 412
+        },
+        "returnedInspection": {
+          "environments": 32,
+          "matchedEnvironments": 16,
+          "matchedRequests": 522,
+          "requests": 984
+        },
+        "returnedRule": {
+          "environments": 32,
+          "matchedEnvironments": 16,
+          "matchedRequests": 499,
+          "requests": 1008
+        },
+        "stableOrBefore": {
+          "environments": 128,
+          "matchedEnvironments": 64,
+          "matchedRequests": 2667,
+          "requests": 5361
+        }
+      },
+      "early": {
+        "changedRule": {
+          "environments": 5,
+          "matchedEnvironments": 3,
+          "matchedRequests": 9,
+          "requests": 14
+        },
+        "inspectionFault": {
+          "environments": 8,
+          "matchedEnvironments": 5,
+          "matchedRequests": 12,
+          "requests": 18
+        },
+        "returnedInspection": {
+          "environments": 0,
+          "matchedEnvironments": 0,
+          "matchedRequests": 0,
+          "requests": 0
+        },
+        "returnedRule": {
+          "environments": 0,
+          "matchedEnvironments": 0,
+          "matchedRequests": 0,
+          "requests": 0
+        },
+        "stableOrBefore": {
+          "environments": 128,
+          "matchedEnvironments": 64,
+          "matchedRequests": 491,
+          "requests": 992
+        }
+      }
+    },
+    "886": {
+      "all": {
+        "changedRule": {
+          "environments": 32,
+          "matchedEnvironments": 16,
+          "matchedRequests": 232,
+          "requests": 478
+        },
+        "inspectionFault": {
+          "environments": 32,
+          "matchedEnvironments": 16,
+          "matchedRequests": 200,
+          "requests": 416
+        },
+        "returnedInspection": {
+          "environments": 32,
+          "matchedEnvironments": 16,
+          "matchedRequests": 564,
+          "requests": 1045
+        },
+        "returnedRule": {
+          "environments": 32,
+          "matchedEnvironments": 16,
+          "matchedRequests": 508,
+          "requests": 996
+        },
+        "stableOrBefore": {
+          "environments": 128,
+          "matchedEnvironments": 64,
+          "matchedRequests": 2592,
+          "requests": 5257
+        }
+      },
+      "early": {
+        "changedRule": {
+          "environments": 8,
+          "matchedEnvironments": 4,
+          "matchedRequests": 8,
+          "requests": 15
+        },
+        "inspectionFault": {
+          "environments": 5,
+          "matchedEnvironments": 2,
+          "matchedRequests": 7,
+          "requests": 17
+        },
+        "returnedInspection": {
+          "environments": 0,
+          "matchedEnvironments": 0,
+          "matchedRequests": 0,
+          "requests": 0
+        },
+        "returnedRule": {
+          "environments": 0,
+          "matchedEnvironments": 0,
+          "matchedRequests": 0,
+          "requests": 0
+        },
+        "stableOrBefore": {
+          "environments": 128,
+          "matchedEnvironments": 64,
+          "matchedRequests": 497,
+          "requests": 992
+        }
+      }
+    }
+  },
+  "run": 907
+}
