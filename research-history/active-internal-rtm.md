@@ -1,6 +1,8 @@
-# R684–691 한 번만 검사할 수 있을 때의 내부 RTM
+# R684–691 내부 RTM의 검사 선택과 초기 기억 정정
 
 [원래 설계 P10·P13·P14](../docs/concept-freeze-v0.3.md)와 [R683 결과](internal-rtm-readout-autoresearch.md)를 바탕으로 검사 선택과 최종 판독을 분리한다. 세 후보 중 하나를 고른 뒤에만 해당 검사 결과를 받을 수 있다. 승인 조건이 맞지 않으면 그 기회를 소진하며 빈 관측을 남긴다. 실패한 검사를 파서가 성공했다는 근거로 쓰지 않는다.
+
+**중간 판정**  두 전향 시험 모두 동일 정보를 사용한 직접 계산을 내부 RTM이 안정적으로 앞선다는 근거를 확보하지 못했다. 기존 배포는 유지한다. R685는 어떤 검사를 선택할지, R689는 변경 전후 이력 한 쌍만 가지고 예측할 때의 오차를 평가한다. 서로 다른 시험이므로 두 점수의 절댓값으로 순위를 매기지 않는다.
 
 ## 사전 계획
 
@@ -25,10 +27,6 @@ R679의 각 요청에서 승인·경로만 유지했다. 세 검사 각각의 �
 
 값은 학습된 관계 분포가 맞다고 가정한 기대 이득이다. 정답에서 측정한 개선은 R685에서 따로 평가한다. 도구별 조건은 의도적으로 만든 짧은 문장이다. 모든 후보가 같은 조건과 리비전 기록을 받고 신경 판독과 외부 판독이 같은 문장 점수를 쓴다. 검사 예산이 같으며 내부 판독에 추가 모델 계산이 든다. [전체 후보](../research/results/rtm-autoresearch-684-active.json) · [원시 판독](../research/results/rtm-autoresearch-684-active/)
 
-## R686 언어 판단 교체 시험 등록
-
-R684의 검사 문장 3,072회 중 Qwen 2B의 허용 여부 정답은 2,103회였고 OLMo 2 1B는 1,570회였다. 조건 판단이 선택의 병목인지 확인하기 위해 OLMo 3 7B와 Gemma 4 12B의 동결 로짓으로 언어 점수만 바꾼다. 내부와 외부에 같은 언어 점수를 공급한다. 내부 관계 판독은 R684에서 고른 Qwen 2B로 고정한다. R684 자료에서 온도 0.5, 1, 2와 언어 모델을 고른 다음 R685의 사전 분포와 승인 조건에서 기대 감소량을 비교한다. 실제로 실행되지 않은 검사의 결과는 추정 점수로만 남긴다. 두 큰 모델은 이 실험에서 문장만 판정한다.
-
 ## R685 전향 시험 결과
 
 [검사 선택 공개](https://github.com/JDeun/relational-tool-memory/commit/3565cf3150260de96d9fa9e5595d359092861517) 후 선택한 진단만 실행했다. 서로 다른 정책이 같은 진단을 선택하면 서명된 관측 한 건을 공유했다. [목표 확률 공개](https://github.com/JDeun/relational-tool-memory/commit/e8055e586208a41c015be22c25e71924acf2a290) 후 16개 스코프에서 1,024회 목표를 실행했다. 검사와 목표는 Mac의 로컬 OpenAPI·MCP 공급자에서 실행했다. R677의 네 파서를 새 정책, 새 필드, 새 승인 조건에서 재사용했다. 모델 추론은 GB10에서 수행했다.
@@ -47,6 +45,14 @@ R684의 검사 문장 3,072회 중 Qwen 2B의 허용 여부 정답은 2,103회�
 
 [원본](../research/results/rtm-autoresearch-685-active-evidence.json.gz) · [채점 결과](../research/results/rtm-autoresearch-685-active.json) · [선택 봉인](../research/results/rtm-autoresearch-685-select-commitment.json) · [목표 예측 봉인](../research/results/rtm-autoresearch-685-probe-commitment.json)
 
+## R686 언어 판단 교체 시험 등록
+
+R684의 검사 문장 3,072회 중 Qwen 2B의 허용 여부 정답은 2,103회였고 OLMo 2 1B는 1,570회였다. 조건 판단이 선택의 병목인지 확인하기 위해 OLMo 3 7B와 Gemma 4 12B의 동결 로짓으로 언어 점수만 바꾼다. 내부와 외부에 같은 언어 점수를 공급한다. 내부 관계 판독은 R684에서 고른 Qwen 2B로 고정한다. R684 자료에서 온도 0.5, 1, 2와 언어 모델을 고른 다음 R685의 사전 분포와 승인 조건에서 기대 감소량을 비교한다. 실제로 실행되지 않은 검사의 결과는 추정 점수로만 남긴다. 두 큰 모델은 이 실험에서 문장만 판정한다.
+
+## R686 문장 전이 결과
+
+OLMo 3 7B가 개발 단계에서 승인 문구 3,072회 중 2,289회를 맞혀 선택됐다. 새 조건에서는 Qwen 2B 2,300회, OLMo 3 7B 2,118회, Gemma 4 12B 1,787회, OLMo 2 1B 1,668회였다. 같은 문장을 여러 요청에서 재사용했고 개발과 전이 집단의 고유 문장은 각각 224개, 105개였다. 고른 OLMo 3 7B의 문구 점수에 Qwen 2B 내부 판독을 결합한 전이 기대 이득은 0.040755, 같은 문구 판단의 직접 계산은 0.041111이었다. 문구 판정기를 키우는 것만으로 개선이 유지되지 않았다. [전체 전이 결과](../research/results/rtm-autoresearch-686-semantic.json) · [문구별 원시 로짓 차이](../research/results/rtm-autoresearch-686-semantic/)
+
 ## R687 한 번의 검사로 가능한 최대 이득 계산 계획
 
 R685의 각 요청에 대해 생성기의 숨겨진 추첨값을 읽지 않고, 등록한 구조별 마스크 분포 전체를 열거한다. 승인·경로·목표·조건이 주어졌을 때 가능한 모든 단일 검사와 검사 생략의 조건부 Brier를 계산한다. 실제 코드 해석 대조의 기대 오차에서 최적 선택과 최적 판독을 함께 허용한 기대 오차를 뺀다. 0.002에 못 미치면 같은 생성기와 같은 고정 요청에서 단일 검사 선택만 더 조정하는 실험은 우선순위를 낮춘다. 구체적인 관측 표본의 채점과 분리한다.
@@ -58,10 +64,6 @@ R685의 고정된 입력에서 코드 해석과 직접 계산의 기대 Brier는
 ## R688 적은 관측에서의 정정 시험 등록
 
 변경이 발생한 직후에 관계가 바뀐 방식을 알 수 없는 상황을 시험한다. R669·R677·R679의 서명 이력에서 앞 0, 1, 2, 4, 8쌍만 허용하고 나머지 이력을 감춘다. 각 요청의 기존 서명된 현재 관측과 검사 선택을 고정한다. 기존 관계 가중치의 정확 합산과, 다른 두 집단에서 관측한 변화 가설의 사후 빈도를 새 사전분포로 재사용한 정확 합산을 비교한다. 사전 강도 1, 8, 32를 전부 기록한다. 목표 정답은 사전 학습에 쓰지 않는다. 출력은 연구용 강제 예측 점수다. 여덟 쌍 미만에서 제품이 보류하는 규칙을 유지한다.
-
-## R686 문장 전이 결과
-
-OLMo 3 7B가 개발 단계에서 승인 문구 3,072회 중 2,289회를 맞혀 선택됐다. 새 조건에서는 Qwen 2B 2,300회, OLMo 3 7B 2,118회, Gemma 4 12B 1,787회, OLMo 2 1B 1,668회였다. 같은 문장을 여러 요청에서 재사용했고 개발과 전이 집단의 고유 문장은 각각 224개, 105개였다. 고른 OLMo 3 7B의 문구 점수에 Qwen 2B 내부 판독을 결합한 전이 기대 이득은 0.040755, 같은 문구 판단의 직접 계산은 0.041111이었다. 문구 판정기를 키우는 것만으로 개선이 유지되지 않았다. [전체 전이 결과](../research/results/rtm-autoresearch-686-semantic.json) · [문구별 원시 로짓 차이](../research/results/rtm-autoresearch-686-semantic/)
 
 ## R688 결과와 R689 사전 등록
 
@@ -92,3 +94,54 @@ R690에서 과거 변경의 종류가 일치하는 이력을 보존했을 때 �
 ## R691 사전분포의 조건부 반영 계획
 
 R690의 동일 분할에서 새 관측이 과거 이력에 부합할 때만 전이를 허용한다. 기존 사전 π와 새 관측의 기존 사후분포 b, 강도 1로 평활한 전이 사전 t에 대해 증거비는 Σ bᵢ tᵢ / πᵢ이다. 이 값이 1, 2, 4, 8 이상일 때만 전이하거나, 증거비를 사전 오즈 1, 1/4, 1/16과 곱한 사후 오즈로 두 분포를 혼합한다. 최종 출력은 직접 합산한다. 한 쌍의 개발 자료에서 두 분할 중 작은 개선량을 최대화한다. 양쪽에서 0.002 이상 개선할 수 있는지 검사한다. R689는 이미 결과가 공개되어 독립 채택 시험에 재사용하지 않는다.
+
+## R691 개발 결과
+
+증거비 2, 4, 8의 최소 개선량이 모두 0으로 같아 이름순으로 2를 선택했다. 한 쌍의 관측에서 변경 종류가 학습 이력에 있는 경우 기존 0.162378에서 0.156177로 개선됐다. 빠진 경우 기존과 같은 0.162378로 돌아왔다. 무조건적인 전이의 악화는 막았으나 두 경우 모두에서 0.002 이상 개선한다는 개발 기준에 미달했다. [모든 반영 규칙의 오차](../research/results/rtm-autoresearch-691-conditional-transfer.json)
+
+## 재현과 검증
+
+저장소 루트에서 기존 PyTorch 연구 환경을 사용한다. 아래 재생은 보관된 모델 출력과 서명 관측만 읽는다. Python의 검증문이 실행되도록 최적화 옵션을 끈다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+E=research/evaluations
+R=research/results/rtm-autoresearch
+python "$E/rtm_active_trial_checks.py" -v
+python "$E/rtm_active_internal_memory.py" screen --proofs "$R"-684-active/dev-*.json.gz
+python "$E/rtm_active_internal_trial.py" audit --data "$R-685-active-evidence.json.gz"
+python "$E/rtm_active_semantic_transfer.py" screen --development "$R"-684-active/dev-*.json.gz \
+  --data "$R-685-active-evidence.json.gz" --large "$R"-686-semantic/semantic-*.json.gz
+python "$E/rtm_active_internal_bound.py" --data "$R-685-active-evidence.json.gz"
+python "$E/rtm_early_revision_transfer.py"
+python "$E/rtm_one_pair_trial.py" audit --data "$R-689-early-evidence.json.gz"
+python "$E/rtm_revision_prior_shift.py"
+python "$E/rtm_shift_evidence.py"
+```
+
+모델을 다시 계산하려면 GB10의 R671 공개 문항 묶음, R672 Qwen 2B 및 R675 OLMo 2 1B의 모델별 동결 브리지와 보정 보고서를 사용한다. [백본 검증과 버전](cross-backbone-autoresearch.md)에서 사용한 체크포인트다. 모델 추론에는 GPU가 필요하다. 새 출력 경로를 쓴다.
+
+```sh
+python "$E/rtm_active_internal_memory.py" dev --output "$OUT/dev.json.gz"
+python "$E/rtm_active_internal_trial.py" prepare --output "$OUT/fresh.json.gz"
+python "$E/rtm_one_pair_trial.py" prepare --output "$OUT/one.json.gz"
+for model in olmo-1b qwen-2b; do
+  for split in dev fresh one; do
+    program=rtm_active_internal_memory
+    if test "$split" = one; then program=rtm_one_pair_trial; fi
+    python "$E/$program.py" infer --model "$model" --checkpoint "$CHECKPOINTS/$model" \
+      --data "$OUT/$split.json.gz" --public "$PUBLIC" --report "$BRIDGES/$model.json" \
+      --bridge "$BRIDGES/$model.safetensors" --output "$OUT/$split-$model.json.gz"
+  done
+done
+for model in olmo3-7b gemma-12b; do
+  python "$E/rtm_active_semantic_transfer.py" extract --model "$model" --checkpoint "$CHECKPOINTS/$model" \
+    --data "$OUT/dev.json.gz" "$OUT/fresh.json.gz" --output "$OUT/semantic-$model.json.gz"
+done
+python "$E/rtm_active_internal_trial.py" select --data "$OUT/fresh.json.gz" \
+  --development "$OUT"/dev-*.json.gz --proofs "$OUT"/fresh-*.json.gz --output "$OUT/selected.json.gz"
+python "$E/rtm_one_pair_trial.py" seal --data "$OUT/one.json.gz" \
+  --proofs "$OUT"/one-*.json.gz --output "$OUT/one-seal.json.gz"
+```
+
+변수 OUT은 빈 작업 경로, CHECKPOINTS는 모델별 디렉터리 부모, PUBLIC은 공개 문항 JSON, BRIDGES는 모델별 보정 보고서와 가중치 디렉터리다. R685의 select 출력 해시를 공개한 뒤 probe에 넘기고, probe의 해시를 공개한 뒤 outcomes에 넘긴다. R689는 seal의 해시를 공개한 뒤 outcomes에 넘긴다. 세 단계 모두 --published, --data, --output을 쓴다. 같은 고정 정책을 다시 실행한 결과는 재현으로만 분류한다.
