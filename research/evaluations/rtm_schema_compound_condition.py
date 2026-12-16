@@ -25,6 +25,7 @@ from rtm_model.request_condition import (PROFILE_COUNT, RequestConditionGrid, co
 
 TRIALS = {"http": (188, "and", 2, 2, 6), "mcp": (8, "xor", 1, 2, 1)}
 PAYLOAD_PATHS = {"http": ("tests", "serial"), "mcp": ("batch", "sequence")}
+LEVELS = 4
 
 
 def exact_checks():
@@ -79,13 +80,14 @@ def exact_checks():
 
 
 def declaration(role):
-    (scope, rows, payloads), schema = supplier.declaration(role, cube=True, replicas=9)
-    keep = [index for index, row in enumerate(rows) if row["bad"] or not row["batch"]]
+    (scope, rows, payloads), schema = supplier.declaration(role, cube=True, replicas=LEVELS**2)
+    keep = [index for index, row in enumerate(rows)
+            if row["batch"] < LEVELS**2 - 1 and (row["bad"] or not row["batch"])]
     points = [scope["points"][index] for index in keep]
     rows = [rows[index] for index in keep]
     payloads = [payloads[index] for index in keep]
     for row, point in zip(rows, points, strict=True):
-        first, second = divmod(row["batch"], 3)
+        first, second = divmod(row["batch"], LEVELS)
         group, field = PAYLOAD_PATHS[role]
         point["payload"][group][field] = first
         group, field = supplier.CONTEXT_PATHS[role]
@@ -106,7 +108,7 @@ def expected_condition(role):
 
 def quadrant(row, role):
     _, _, payload_cut, context_cut, _ = TRIALS[role]
-    first, second = divmod(row["batch"], 3)
+    first, second = divmod(row["batch"], LEVELS)
     return first < payload_cut, second < context_cut
 
 
