@@ -1,0 +1,24 @@
+{
+  "auditedBackup": true,
+  "bundleSha256": "a0b14686a2217e864a0802e91cf6656cbb580c17cdb1fea80275d89e28883d22",
+  "forceTerminated": true,
+  "release": "af830dac9ee5a2f1d3ed734b8908fcb7bdca6e58",
+  "restoredAndAudited": {
+    "parser-mcp": 12,
+    "parser-openapi": 12
+  },
+  "run": 668,
+  "scopes": {
+    "mcp": {
+      "forecasts": 4,
+      "maxModelDifference": 2.073958357079464e-05,
+      "meanSeconds": 0.14801954082213342
+    },
+    "openapi": {
+      "forecasts": 4,
+      "maxModelDifference": 2.7120367181054927e-05,
+      "meanSeconds": 0.1473150614183396
+    }
+  },
+  "tapeSeal": "c77fee971f68e86299939650fbd7695479466c7875378e278c4c36c571bc7817"
+}
