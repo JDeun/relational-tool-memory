@@ -309,3 +309,21 @@ python research/evaluations/rtm_product_revision_shadow.py \
   --revision-weights research/models/rtm-paired-revision.safetensors \
   --tape research/results/rtm-autoresearch-665-mac-a.json.gz --release "$(git rev-parse HEAD)"
 ```
+
+## R667 단건 비교의 공통 Qwen 접두사 재사용
+
+R666에서 순차 CPU 모델 비교 요청이 GB10에서 평균 0.87초 걸렸다. 기존 제품의 전체 프롬프트 순전파와 R665에서 사용한 접두사 재사용을 단건 조건에서 비교한다. R665 첫 기록에서 각 정책군·경로의 첫 관계 배열을 골라 16건을 고정한다. 두 방식은 같은 동결 Qwen, 결합 브리지, 관계 배열과 보정값을 쓴다. 각 배열을 단건으로 읽고 실행 순서를 번갈아 적용한다. 준비 시간을 따로 기록하고, 운영 API의 지연을 판정하는 대신 CPU 판독 성능을 계측한다.
+
+Mac과 GB10에서 각각 단건 p95가 25% 이상 감소하고 두 방식의 확률 차이가 최대 0.0002 이하여야 다음 제품 통합 시험으로 이동한다. 각 방식 실행 후 일반 질의의 로짓과 보존된 접두사 상태는 정확히 같아야 한다. 이 기준을 통과한 뒤 동시 요청과 지속 부하에서 제품 경로를 검증한다.
+
+### R667 결과
+
+GB10 CPU의 단건 모델 p95는 전체 프롬프트 0.882초에서 접두사 재사용 0.249초로 71.8% 줄었습니다. Mac CPU에서는 3.054초에서 2.607초로 14.6% 줄어 두 장치에 적용한 25% 기준을 충족하지 못했습니다. 확률의 최대 차이는 두 장치 모두 0.000027 미만이었고 일반 질의 로짓과 접두사 상태가 일치했습니다. 이 결과는 단건 모델 판독이며, 다음 제품 시험에서는 GB10에서 해당 방식을 선택했을 때의 HTTP 지연과 다른 서비스 요청의 격리를 검증합니다. [Mac 원본](../research/results/rtm-autoresearch-667-prefix-mac.json) · [GB10 원본](../research/results/rtm-autoresearch-667-prefix-gb10.json)
+
+```sh
+export PYTHONPATH="$PWD:$PWD/tests:$PWD/research/runtime:$PWD/research/evaluations"
+python research/evaluations/rtm_product_prefix_latency.py \
+  --checkpoint "$CHECKPOINT" --weights research/models/rtm-persistent-sparse.safetensors \
+  --revision-weights research/models/rtm-paired-revision.safetensors \
+  --tape research/results/rtm-autoresearch-665-mac-a.json.gz --release "$(git rev-parse HEAD)"
+```
