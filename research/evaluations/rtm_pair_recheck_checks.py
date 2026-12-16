@@ -299,3 +299,15 @@ class TrustRange(unittest.TestCase):
         np.testing.assert_array_equal(p, np.zeros(2))
         p, _ = study.nearest(x[:, [0, 1, 1]], np.full(2, 0.75))
         np.testing.assert_allclose(p, [0.75, 0], rtol=0, atol=1e-12)
+
+
+class Drift(unittest.TestCase):
+    def test_transition(self):
+        import rtm_pair_decay as test
+
+        t = test.trial.calibration(4, [0.2, 0.08])
+        np.testing.assert_array_equal(test.switch(t, 1.0), t[::-1])
+        np.testing.assert_allclose(test.switch(t, 0.5), np.broadcast_to(t.mean(0), t.shape), rtol=0, atol=1e-12)
+        np.testing.assert_allclose(test.switch(test.switch(t, 0.25), 0.25), test.switch(t, 0.375), rtol=0, atol=1e-12)
+        x = np.array([[[0.1]], [[0.5]]])
+        self.assertAlmostEqual(test.crossing(x, np.full_like(x, 0.2)), 0.25)

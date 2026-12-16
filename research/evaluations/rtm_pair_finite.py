@@ -22,14 +22,14 @@ def calibration(n, chances):
     return table
 
 
-def risks(pairs, y, table):
+def risks(pairs, y, table, *, assumed=None):
     _, off, on, r = np.moveaxis(pairs, 2, 0)
     target = y[:, None, :, None, None, :]
     losses = np.zeros((2, 4, 32))
     assert table.shape[0] == 2
     for bits in task.BITS:
         p = np.stack([repeated.law(bits, *v) for v in task.WORLDS.values()])
-        likelihood = table.T @ p
+        likelihood = (table if assumed is None else assumed).T @ p
         for j in range(0, len(likelihood), 16):
             a, b = likelihood[j : j + 16].T[..., None, None, None, None, None, None]
             weight = r * b / ((1 - r) * a + r * b)
