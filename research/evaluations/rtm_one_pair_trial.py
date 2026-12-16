@@ -51,7 +51,7 @@ def identities(split, name, episode):
     )
 
 
-def prepare(weights):
+def collect_scopes(weights):
     scopes = []
     with trial.witnesses() as calls:
         for split in trial.SPLITS:
@@ -90,19 +90,44 @@ def prepare(weights):
                         }
                     )
                 scopes.append({"split": split, "group": group, "meta": meta, "events": events, "rows": rows})
+    return scopes
+
+
+def prepare(weights):
+    scopes = collect_scopes(weights)
     return {"scopes": scopes, "cases": make_cases(scopes, weights)}
 
 
 def make_cases(scopes, weights):
     counts = source_counts(weights)
     cases = []
+    for index, (meta, group, history, query, inputs) in enumerate(verified_inputs(scopes, weights)):
+        gate, route, target, merged = inputs
+        if index % 64 == 0:
+            post = dict(transfer.posteriors(weights, history, counts))
+        values = {
+            name: weights.relations(post[name], gate, route, target, merged)[0].tolist()
+            for name in ("original", "transfer1")
+        }
+        cases.append(
+            {
+                "attempt": query["attempt"],
+                "scope": meta["name"],
+                "ctx": 2 * route + target % 2,
+                "novel": trial.experiment.PANELS[group].startswith("novel/"),
+                **values,
+            }
+        )
+    return cases
+
+
+def verified_inputs(scopes, weights):
     domains = [(split, group) for split in trial.SPLITS for group in range(8)]
     for (split, group), scope in zip(domains, scopes, strict=True):
         meta = scope["meta"]
         assert scope["split"] == split and scope["group"] == group and meta == active.manifest(weights, split, group)
         history = trial.calibration_masks(meta, scope["events"], split, group)
         assert len(history) == 1 and len(scope["rows"]) == 64
-        post = dict(transfer.posteriors(weights, history, counts))
         first = trial.experiment.CALIBRATION_CASES + group * trial.experiment.HELD_PER_SCOPE
         for episode, row in enumerate(scope["rows"], first):
             instance, nonce, attempt = identities(split, meta["name"], episode)
@@ -118,20 +143,7 @@ def make_cases(scopes, weights):
             if states[route][0] & (1 << probe):
                 assert current[route][1] == (states[route][1] & (1 << probe))
             merged = [(k | a, v | b) for (k, v), (a, b) in zip(states, current, strict=True)]
-            values = {
-                name: weights.relations(post[name], gate, route, target, merged)[0].tolist()
-                for name in ("original", "transfer1")
-            }
-            cases.append(
-                {
-                    "attempt": attempt,
-                    "scope": meta["name"],
-                    "ctx": 2 * route + target % 2,
-                    "novel": trial.experiment.PANELS[group].startswith("novel/"),
-                    **values,
-                }
-            )
-    return cases
+            yield meta, group, history, query, (gate, route, target, merged)
 
 
 @torch.inference_mode()

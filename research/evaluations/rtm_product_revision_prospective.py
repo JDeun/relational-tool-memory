@@ -175,7 +175,9 @@ FIXTURES = {RUN: Fixture(RUN, TOOLS, FIELDS, parse),
                          instrument_parse),
             685: Fixture(685, EXTENDED_TOOLS, {"openapi": ("preview", "variant"), "mcp": ("dry_run", "option")},
                          extended_parse),
-            689: Fixture(689, TOOLS, {"openapi": ("trial", "format_id"), "mcp": ("run", "profile_id")}, parse)}
+            689: Fixture(689, TOOLS, {"openapi": ("trial", "format_id"), "mcp": ("run", "profile_id")}, parse),
+            693: Fixture(693, READOUT_TOOLS, {"openapi": ("attempt", "input_idx"), "mcp": ("state", "row_id")},
+                         readout_parse)}
 fixture = FIXTURES[RUN]
 
 
