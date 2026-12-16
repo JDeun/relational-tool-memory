@@ -309,3 +309,9 @@ python research/evaluations/rtm_product_revision_shadow.py \
   --revision-weights research/models/rtm-paired-revision.safetensors \
   --tape research/results/rtm-autoresearch-665-mac-a.json.gz --release "$(git rev-parse HEAD)"
 ```
+
+## R667 단건 비교의 공통 Qwen 접두사 재사용
+
+R666에서 순차 CPU 모델 비교 요청이 GB10에서 평균 0.87초 걸렸다. 기존 제품의 전체 프롬프트 순전파와 R665에서 사용한 접두사 재사용을 단건 조건에서 비교한다. R665 첫 기록에서 각 정책군·경로의 첫 관계 배열을 골라 16건을 고정한다. 두 방식은 같은 동결 Qwen, 결합 브리지, 관계 배열과 보정값을 쓴다. 각 배열을 단건으로 읽고 실행 순서를 번갈아 적용한다. 준비 시간을 따로 기록하고, 운영 API의 지연을 판정하는 대신 CPU 판독 성능을 계측한다.
+
+Mac과 GB10에서 각각 단건 p95가 25% 이상 감소하고 두 방식의 확률 차이가 최대 0.0002 이하여야 다음 제품 통합 시험으로 이동한다. 각 방식 실행 후 일반 질의의 로짓과 보존된 접두사 상태는 정확히 같아야 한다. 이 기준을 통과한 뒤 동시 요청과 지속 부하에서 제품 경로를 검증한다.
