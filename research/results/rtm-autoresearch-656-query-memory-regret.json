@@ -1,0 +1,595 @@
+{
+  "candidate": "queryWeightBlend",
+  "cases": 1024,
+  "forecastSeals": {
+    "a": "c231cd3a63d5d3669e1ed0d82ae410c4d037a76fef1503e4cd0f4cdbd5527fb7",
+    "b": "36372cbfb7fe552e5a223aa93dfc3a222f6d318baf311fa9e7fe418e21c063ec"
+  },
+  "risk": {
+    "all": {
+      "cases": 1024,
+      "comparisons": {
+        "inferredDirect": {
+          "bothRoutesExpectedGain": 0.002669229156235381,
+          "bothRoutesObservedGain": 0.006415691420820768,
+          "expectedGain": 0.0019127489124073638,
+          "observedGain": 0.0058413045356004445,
+          "samplingResidual": 0.003928555623193085
+        },
+        "sameHistoryDirect": {
+          "bothRoutesExpectedGain": 0.00043554695872288773,
+          "bothRoutesObservedGain": 0.004336331477367034,
+          "expectedGain": -1.5622893621863865e-05,
+          "observedGain": 0.004193075814628411,
+          "samplingResidual": 0.004208698708250297
+        }
+      },
+      "conditionalFloor": 0.15132746163939487,
+      "excessRisk": {
+        "both/inferredDirect": 0.04735858873500317,
+        "both/queryWeightBlend": 0.04468935957876781,
+        "both/sameHistoryDirect": 0.0451249065374907,
+        "inferredDirect": 0.04910526644850782,
+        "oraclePolicyBoth": 0.025175912249039863,
+        "oraclePolicyLocal": 0.02783809935385531,
+        "queryWeightBlend": 0.04720400196225168,
+        "qwenJoint": 0.04719251753610045,
+        "sameHistoryDirect": 0.04717689464247858
+      },
+      "expectedBrier": {
+        "both/inferredDirect": 0.19868605037439804,
+        "both/queryWeightBlend": 0.19601682121816266,
+        "both/sameHistoryDirect": 0.19645236817688555,
+        "inferredDirect": 0.2004327280879027,
+        "oraclePolicyBoth": 0.17650337388843473,
+        "oraclePolicyLocal": 0.17916556099325018,
+        "queryWeightBlend": 0.19853146360164653,
+        "qwenJoint": 0.19851997917549533,
+        "sameHistoryDirect": 0.19850435628187346
+      },
+      "observedBrier": {
+        "both/inferredDirect": 0.1974494684865089,
+        "both/queryWeightBlend": 0.19103377706568814,
+        "both/sameHistoryDirect": 0.19537010854305517,
+        "inferredDirect": 0.1986525405347994,
+        "oraclePolicyBoth": 0.1722824414245393,
+        "oraclePolicyLocal": 0.17485416656519254,
+        "queryWeightBlend": 0.19284059104085777,
+        "qwenJoint": 0.19281123599919894,
+        "sameHistoryDirect": 0.19700431181382735
+      }
+    },
+    "familiar": {
+      "cases": 512,
+      "comparisons": {
+        "inferredDirect": {
+          "bothRoutesExpectedGain": 0.008925357735829559,
+          "bothRoutesObservedGain": 0.012297057079403512,
+          "expectedGain": 0.009177726686637827,
+          "observedGain": 0.01299064029442018,
+          "samplingResidual": 0.00381291360778234
+        },
+        "sameHistoryDirect": {
+          "bothRoutesExpectedGain": 0.003523593960752025,
+          "bothRoutesObservedGain": 0.007557806857313193,
+          "expectedGain": 0.004167496998899761,
+          "observedGain": 0.009229165351214291,
+          "samplingResidual": 0.005061668352314529
+        }
+      },
+      "conditionalFloor": 0.18778871092855914,
+      "excessRisk": {
+        "both/inferredDirect": 0.04865556789961332,
+        "both/queryWeightBlend": 0.03973021016378376,
+        "both/sameHistoryDirect": 0.043253804124535784,
+        "inferredDirect": 0.049338091079860986,
+        "oraclePolicyBoth": 0.01749422650118569,
+        "oraclePolicyLocal": 0.017801812351298296,
+        "queryWeightBlend": 0.04015483434420837,
+        "qwenJoint": 0.04016036439322315,
+        "sameHistoryDirect": 0.04432786139212291
+      },
+      "expectedBrier": {
+        "both/inferredDirect": 0.23644427882817246,
+        "both/queryWeightBlend": 0.2275189210923429,
+        "both/sameHistoryDirect": 0.23104251505309492,
+        "inferredDirect": 0.23712680200842012,
+        "oraclePolicyBoth": 0.20528293742974482,
+        "oraclePolicyLocal": 0.20559052327985744,
+        "queryWeightBlend": 0.2279435452727675,
+        "qwenJoint": 0.2279490753217823,
+        "sameHistoryDirect": 0.23211657232068206
+      },
+      "observedBrier": {
+        "both/inferredDirect": 0.23227300577986756,
+        "both/queryWeightBlend": 0.21997594870046405,
+        "both/sameHistoryDirect": 0.22753375555777725,
+        "inferredDirect": 0.2324266241673551,
+        "oraclePolicyBoth": 0.1946464746801871,
+        "oraclePolicyLocal": 0.19474698302252003,
+        "queryWeightBlend": 0.21946062302217462,
+        "qwenJoint": 0.21943598387293492,
+        "sameHistoryDirect": 0.2286651492241492
+      }
+    },
+    "familiar/independent": {
+      "cases": 128,
+      "comparisons": {
+        "inferredDirect": {
+          "bothRoutesExpectedGain": -0.008335830581882697,
+          "bothRoutesObservedGain": 0.005008806205455435,
+          "expectedGain": -0.00744121760196495,
+          "observedGain": 0.005402625673983669,
+          "samplingResidual": 0.012843843275948588
+        },
+        "sameHistoryDirect": {
+          "bothRoutesExpectedGain": -0.006146863526222152,
+          "bothRoutesObservedGain": 0.003025681958748083,
+          "expectedGain": -0.0053828777607900224,
+          "observedGain": 0.006195652004290064,
+          "samplingResidual": 0.011578529765080064
+        }
+      },
+      "conditionalFloor": 0.20789771116780045,
+      "excessRisk": {
+        "both/inferredDirect": 0.007691780522498116,
+        "both/queryWeightBlend": 0.016027611104380803,
+        "both/sameHistoryDirect": 0.009880747578158655,
+        "inferredDirect": 0.0076748742552715825,
+        "oraclePolicyBoth": 0.014275957025396462,
+        "oraclePolicyLocal": 0.013922333778926531,
+        "queryWeightBlend": 0.015119126823319343,
+        "qwenJoint": 0.01511609185723652,
+        "sameHistoryDirect": 0.009733214096446495
+      },
+      "expectedBrier": {
+        "both/inferredDirect": 0.21558949169029856,
+        "both/queryWeightBlend": 0.22392532227218126,
+        "both/sameHistoryDirect": 0.2177784587459591,
+        "inferredDirect": 0.21557258542307203,
+        "oraclePolicyBoth": 0.22217366819319692,
+        "oraclePolicyLocal": 0.221820044946727,
+        "queryWeightBlend": 0.2230168379911198,
+        "qwenJoint": 0.22301380302503698,
+        "sameHistoryDirect": 0.21763092526424696
+      },
+      "observedBrier": {
+        "both/inferredDirect": 0.20888591034319526,
+        "both/queryWeightBlend": 0.20387710413773982,
+        "both/sameHistoryDirect": 0.2069027860964879,
+        "inferredDirect": 0.20926373236139845,
+        "oraclePolicyBoth": 0.18630989735471923,
+        "oraclePolicyLocal": 0.18478332725374982,
+        "queryWeightBlend": 0.2039299864854563,
+        "qwenJoint": 0.20386110668741478,
+        "sameHistoryDirect": 0.21005675869170484
+      }
+    },
+    "familiar/inverted": {
+      "cases": 128,
+      "comparisons": {
+        "inferredDirect": {
+          "bothRoutesExpectedGain": 0.024974860167654295,
+          "bothRoutesObservedGain": 0.02667391633663138,
+          "expectedGain": 0.025538470864596152,
+          "observedGain": 0.027849999340702286,
+          "samplingResidual": 0.0023115284761060987
+        },
+        "sameHistoryDirect": {
+          "bothRoutesExpectedGain": 0.010750987563173303,
+          "bothRoutesObservedGain": 0.013819873632793217,
+          "expectedGain": 0.01160265255376075,
+          "observedGain": 0.014818536466849497,
+          "samplingResidual": 0.0032158839130887323
+        }
+      },
+      "conditionalFloor": 0.17962025483544924,
+      "excessRisk": {
+        "both/inferredDirect": 0.08430495659066091,
+        "both/queryWeightBlend": 0.05933009642300661,
+        "both/sameHistoryDirect": 0.07008108398617992,
+        "inferredDirect": 0.08499890028402747,
+        "oraclePolicyBoth": 0.03364200174489941,
+        "oraclePolicyLocal": 0.0336093318924302,
+        "queryWeightBlend": 0.05940741625293215,
+        "qwenJoint": 0.05946042941943132,
+        "sameHistoryDirect": 0.07106308197319205
+      },
+      "expectedBrier": {
+        "both/inferredDirect": 0.26392521142611014,
+        "both/queryWeightBlend": 0.23895035125845585,
+        "both/sameHistoryDirect": 0.24970133882162915,
+        "inferredDirect": 0.2646191551194767,
+        "oraclePolicyBoth": 0.21326225658034864,
+        "oraclePolicyLocal": 0.21322958672787945,
+        "queryWeightBlend": 0.2390276710883814,
+        "qwenJoint": 0.23908068425488055,
+        "sameHistoryDirect": 0.2506833368086413
+      },
+      "observedBrier": {
+        "both/inferredDirect": 0.2567405037060448,
+        "both/queryWeightBlend": 0.2300665873694134,
+        "both/sameHistoryDirect": 0.24388646100220662,
+        "inferredDirect": 0.25722294977770327,
+        "oraclePolicyBoth": 0.2078989195700788,
+        "oraclePolicyLocal": 0.20924481393105138,
+        "queryWeightBlend": 0.22934721047251158,
+        "qwenJoint": 0.22937295043700098,
+        "sameHistoryDirect": 0.24419148690385048
+      }
+    },
+    "familiar/rebound": {
+      "cases": 128,
+      "comparisons": {
+        "inferredDirect": {
+          "bothRoutesExpectedGain": -0.0004507325396892192,
+          "bothRoutesObservedGain": -0.0018533575681553283,
+          "expectedGain": -0.0007482246710098228,
+          "observedGain": -0.0004955648289271808,
+          "samplingResidual": 0.00025265984208263834
+        },
+        "sameHistoryDirect": {
+          "bothRoutesExpectedGain": -0.0006501730420193086,
+          "bothRoutesObservedGain": -0.0015656511287879815,
+          "expectedGain": -9.265804378461029e-05,
+          "observedGain": -0.0006583993798497667,
+          "samplingResidual": -0.0005657413360651565
+        }
+      },
+      "conditionalFloor": 0.1766812266946272,
+      "excessRisk": {
+        "both/inferredDirect": 0.055326128514644,
+        "both/queryWeightBlend": 0.0557768610543332,
+        "both/sameHistoryDirect": 0.05512668801231392,
+        "inferredDirect": 0.057839172476521726,
+        "oraclePolicyBoth": 0.017571743720332704,
+        "oraclePolicyLocal": 0.01899333925058081,
+        "queryWeightBlend": 0.05857030498024342,
+        "qwenJoint": 0.05858739714753156,
+        "sameHistoryDirect": 0.05849473910374695
+      },
+      "expectedBrier": {
+        "both/inferredDirect": 0.2320073552092712,
+        "both/queryWeightBlend": 0.23245808774896043,
+        "both/sameHistoryDirect": 0.23180791470694112,
+        "inferredDirect": 0.23452039917114895,
+        "oraclePolicyBoth": 0.19425297041495992,
+        "oraclePolicyLocal": 0.19567456594520802,
+        "queryWeightBlend": 0.23525153167487062,
+        "qwenJoint": 0.23526862384215877,
+        "sameHistoryDirect": 0.23517596579837416
+      },
+      "observedBrier": {
+        "both/inferredDirect": 0.2322952460370285,
+        "both/queryWeightBlend": 0.23414860360518383,
+        "both/sameHistoryDirect": 0.23258295247639585,
+        "inferredDirect": 0.22966910295850157,
+        "oraclePolicyBoth": 0.19675996857759867,
+        "oraclePolicyLocal": 0.19726280958222867,
+        "queryWeightBlend": 0.2301744004060904,
+        "qwenJoint": 0.23016466778742875,
+        "sameHistoryDirect": 0.22950626840757898
+      }
+    },
+    "familiar/retained": {
+      "cases": 128,
+      "comparisons": {
+        "inferredDirect": {
+          "bothRoutesExpectedGain": 0.01951313389723583,
+          "bothRoutesObservedGain": 0.019358863343682614,
+          "expectedGain": 0.019361878154929985,
+          "observedGain": 0.019205500991922003,
+          "samplingResidual": -0.00015637716300796528
+        },
+        "sameHistoryDirect": {
+          "bothRoutesExpectedGain": 0.010140424848076257,
+          "bothRoutesObservedGain": 0.01495132296649948,
+          "expectedGain": 0.010542871246412927,
+          "observedGain": 0.0165608723135674,
+          "samplingResidual": 0.006018001067154478
+        }
+      },
+      "conditionalFloor": 0.18695565101635966,
+      "excessRisk": {
+        "both/inferredDirect": 0.04729940597065024,
+        "both/queryWeightBlend": 0.027786272073414418,
+        "both/sameHistoryDirect": 0.03792669692149066,
+        "inferredDirect": 0.04683941730362317,
+        "oraclePolicyBoth": 0.004487203514114174,
+        "oraclePolicyLocal": 0.004682244483255641,
+        "queryWeightBlend": 0.027522489320338565,
+        "qwenJoint": 0.027477539148693202,
+        "sameHistoryDirect": 0.038020410395106126
+      },
+      "expectedBrier": {
+        "both/inferredDirect": 0.2342550569870099,
+        "both/queryWeightBlend": 0.21474192308977408,
+        "both/sameHistoryDirect": 0.22488234793785034,
+        "inferredDirect": 0.23379506831998284,
+        "oraclePolicyBoth": 0.19144285453047383,
+        "oraclePolicyLocal": 0.1916378954996153,
+        "queryWeightBlend": 0.21447814033669824,
+        "qwenJoint": 0.21443319016505286,
+        "sameHistoryDirect": 0.22497606141146578
+      },
+      "observedBrier": {
+        "both/inferredDirect": 0.23117036303320176,
+        "both/queryWeightBlend": 0.21181149968951915,
+        "both/sameHistoryDirect": 0.22676282265601863,
+        "inferredDirect": 0.23355071157181714,
+        "oraclePolicyBoth": 0.18761711321835167,
+        "oraclePolicyLocal": 0.1876969813230503,
+        "queryWeightBlend": 0.21439089472464018,
+        "qwenJoint": 0.21434521057989514,
+        "sameHistoryDirect": 0.23090608289346254
+      }
+    },
+    "novel": {
+      "cases": 512,
+      "comparisons": {
+        "inferredDirect": {
+          "bothRoutesExpectedGain": -0.0035868994233588525,
+          "bothRoutesObservedGain": 0.0005343257622379971,
+          "expectedGain": -0.0053522288618230995,
+          "observedGain": -0.0013080312232192637,
+          "samplingResidual": 0.004044197638603831
+        },
+        "sameHistoryDirect": {
+          "bothRoutesExpectedGain": -0.0026525000433062496,
+          "bothRoutesObservedGain": 0.0011148560974208466,
+          "expectedGain": -0.004198742786143517,
+          "observedGain": -0.0008430137219574141,
+          "samplingResidual": 0.0033557290641860645
+        }
+      },
+      "conditionalFloor": 0.11486621235023062,
+      "excessRisk": {
+        "both/inferredDirect": 0.04606160957039302,
+        "both/queryWeightBlend": 0.049648508993751866,
+        "both/sameHistoryDirect": 0.04699600895044561,
+        "inferredDirect": 0.04887244181715466,
+        "oraclePolicyBoth": 0.032857597996894035,
+        "oraclePolicyLocal": 0.037874386356412326,
+        "queryWeightBlend": 0.05425316958029498,
+        "qwenJoint": 0.05422467067897775,
+        "sameHistoryDirect": 0.050025927892834256
+      },
+      "expectedBrier": {
+        "both/inferredDirect": 0.16092782192062363,
+        "both/queryWeightBlend": 0.16451472134398248,
+        "both/sameHistoryDirect": 0.16186222130067623,
+        "inferredDirect": 0.16373865416738528,
+        "oraclePolicyBoth": 0.14772381034712465,
+        "oraclePolicyLocal": 0.15274059870664294,
+        "queryWeightBlend": 0.16911938193052561,
+        "qwenJoint": 0.16909088302920838,
+        "sameHistoryDirect": 0.16489214024306487
+      },
+      "observedBrier": {
+        "both/inferredDirect": 0.16262593119315022,
+        "both/queryWeightBlend": 0.16209160543091222,
+        "both/sameHistoryDirect": 0.16320646152833307,
+        "inferredDirect": 0.16487845690224368,
+        "oraclePolicyBoth": 0.1499184081688915,
+        "oraclePolicyLocal": 0.15496135010786505,
+        "queryWeightBlend": 0.16622055905954092,
+        "qwenJoint": 0.16618648812546294,
+        "sameHistoryDirect": 0.16534347440350552
+      }
+    },
+    "novel/independent": {
+      "cases": 128,
+      "comparisons": {
+        "inferredDirect": {
+          "bothRoutesExpectedGain": -0.01761936958958904,
+          "bothRoutesObservedGain": -0.01308063179188454,
+          "expectedGain": -0.0225322173944566,
+          "observedGain": -0.01718112715276293,
+          "samplingResidual": 0.005351090241693656
+        },
+        "sameHistoryDirect": {
+          "bothRoutesExpectedGain": -0.01239562716377074,
+          "bothRoutesObservedGain": -0.008583641801345243,
+          "expectedGain": -0.016007688762843003,
+          "observedGain": -0.01318456881010871,
+          "samplingResidual": 0.002823119952734272
+        }
+      },
+      "conditionalFloor": 0.12348090277777778,
+      "excessRisk": {
+        "both/inferredDirect": 0.057820898981918896,
+        "both/queryWeightBlend": 0.07544026857150796,
+        "both/sameHistoryDirect": 0.06304464140773722,
+        "inferredDirect": 0.06756700206426411,
+        "oraclePolicyBoth": 0.09905356685647257,
+        "oraclePolicyLocal": 0.11593588969402348,
+        "queryWeightBlend": 0.09014230108817715,
+        "qwenJoint": 0.09009921945872068,
+        "sameHistoryDirect": 0.07409153069587769
+      },
+      "expectedBrier": {
+        "both/inferredDirect": 0.18130180175969668,
+        "both/queryWeightBlend": 0.19892117134928572,
+        "both/sameHistoryDirect": 0.18652554418551498,
+        "inferredDirect": 0.19104790484204187,
+        "oraclePolicyBoth": 0.22253446963425033,
+        "oraclePolicyLocal": 0.23941679247180125,
+        "queryWeightBlend": 0.21362320386595493,
+        "qwenJoint": 0.21358012223649847,
+        "sameHistoryDirect": 0.19757243347365547
+      },
+      "observedBrier": {
+        "both/inferredDirect": 0.18154863752213454,
+        "both/queryWeightBlend": 0.19462926931401908,
+        "both/sameHistoryDirect": 0.18604562751267384,
+        "inferredDirect": 0.19076613473500564,
+        "oraclePolicyBoth": 0.22525382051261256,
+        "oraclePolicyLocal": 0.24043795162847684,
+        "queryWeightBlend": 0.2080051338284141,
+        "qwenJoint": 0.20794726188776858,
+        "sameHistoryDirect": 0.19476269307765987
+      }
+    },
+    "novel/inverted": {
+      "cases": 128,
+      "comparisons": {
+        "inferredDirect": {
+          "bothRoutesExpectedGain": 0.004908767023315469,
+          "bothRoutesObservedGain": 0.010261378229646262,
+          "expectedGain": 0.0046641447637691125,
+          "observedGain": 0.008438579166741483,
+          "samplingResidual": 0.003774434402972366
+        },
+        "sameHistoryDirect": {
+          "bothRoutesExpectedGain": 0.005255309603894864,
+          "bothRoutesObservedGain": 0.010382725046896246,
+          "expectedGain": 0.00502170941792196,
+          "observedGain": 0.008498375232145,
+          "samplingResidual": 0.0034766658142230066
+        }
+      },
+      "conditionalFloor": 0.10516466036077934,
+      "excessRisk": {
+        "both/inferredDirect": 0.02662602961409594,
+        "both/queryWeightBlend": 0.021717262590780457,
+        "both/sameHistoryDirect": 0.02697257219467534,
+        "inferredDirect": 0.026624191983743384,
+        "oraclePolicyBoth": 0.0015449309456327495,
+        "oraclePolicyLocal": 0.001690050628708326,
+        "queryWeightBlend": 0.02201626772577411,
+        "qwenJoint": 0.021960047219974268,
+        "sameHistoryDirect": 0.026981756637896245
+      },
+      "expectedBrier": {
+        "both/inferredDirect": 0.13179068997487528,
+        "both/queryWeightBlend": 0.1268819229515598,
+        "both/sameHistoryDirect": 0.13213723255545468,
+        "inferredDirect": 0.13178885234452273,
+        "oraclePolicyBoth": 0.1067095913064121,
+        "oraclePolicyLocal": 0.10685471098948766,
+        "queryWeightBlend": 0.12718092808655346,
+        "qwenJoint": 0.12712470758075362,
+        "sameHistoryDirect": 0.13214641699867558
+      },
+      "observedBrier": {
+        "both/inferredDirect": 0.12994232120533786,
+        "both/queryWeightBlend": 0.1196809429756916,
+        "both/sameHistoryDirect": 0.13006366802258784,
+        "inferredDirect": 0.1294245596242471,
+        "oraclePolicyBoth": 0.10650636300896535,
+        "oraclePolicyLocal": 0.10804996290516744,
+        "queryWeightBlend": 0.12106652140806141,
+        "qwenJoint": 0.12098598045750561,
+        "sameHistoryDirect": 0.1294843556896506
+      }
+    },
+    "novel/rebound": {
+      "cases": 128,
+      "comparisons": {
+        "inferredDirect": {
+          "bothRoutesExpectedGain": 0.006300460247464612,
+          "bothRoutesObservedGain": 0.011809030051700947,
+          "expectedGain": 0.005081451617733657,
+          "observedGain": 0.011093273117249586,
+          "samplingResidual": 0.006011821499515894
+        },
+        "sameHistoryDirect": {
+          "bothRoutesExpectedGain": 0.006618848295320501,
+          "bothRoutesObservedGain": 0.01043871667097121,
+          "expectedGain": 0.0051645462413942855,
+          "observedGain": 0.009840379478850136,
+          "samplingResidual": 0.004675833237455857
+        }
+      },
+      "conditionalFloor": 0.11667261035759074,
+      "excessRisk": {
+        "both/inferredDirect": 0.07006209322846185,
+        "both/queryWeightBlend": 0.06376163298099724,
+        "both/sameHistoryDirect": 0.07038048127631774,
+        "inferredDirect": 0.07098964198177583,
+        "oraclePolicyBoth": 0.01505076926592879,
+        "oraclePolicyLocal": 0.01670767244916107,
+        "queryWeightBlend": 0.06590486761803961,
+        "qwenJoint": 0.06590819036404215,
+        "sameHistoryDirect": 0.07107273660543643
+      },
+      "expectedBrier": {
+        "both/inferredDirect": 0.1867347035860526,
+        "both/queryWeightBlend": 0.18043424333858799,
+        "both/sameHistoryDirect": 0.18705309163390849,
+        "inferredDirect": 0.18766225233936656,
+        "oraclePolicyBoth": 0.13172337962351954,
+        "oraclePolicyLocal": 0.13338028280675182,
+        "queryWeightBlend": 0.18257747797563034,
+        "qwenJoint": 0.1825808007216329,
+        "sameHistoryDirect": 0.1877453469630272
+      },
+      "observedBrier": {
+        "both/inferredDirect": 0.19206478147690692,
+        "both/queryWeightBlend": 0.18025575142520597,
+        "both/sameHistoryDirect": 0.19069446809617718,
+        "inferredDirect": 0.19239044405230285,
+        "oraclePolicyBoth": 0.1312764030122429,
+        "oraclePolicyLocal": 0.1329886276503096,
+        "queryWeightBlend": 0.1812931654995862,
+        "qwenJoint": 0.18129717093505326,
+        "sameHistoryDirect": 0.1911375504139034
+      }
+    },
+    "novel/retained": {
+      "cases": 128,
+      "comparisons": {
+        "inferredDirect": {
+          "bothRoutesExpectedGain": -0.007937455374626451,
+          "bothRoutesObservedGain": -0.006852473440510737,
+          "expectedGain": -0.008622294434338595,
+          "observedGain": -0.007582850024105164,
+          "samplingResidual": 0.0010394444102334085
+        },
+        "sameHistoryDirect": {
+          "bothRoutesExpectedGain": -0.01008853090866968,
+          "bothRoutesObservedGain": -0.007778375526838827,
+          "expectedGain": -0.010973538041047282,
+          "observedGain": -0.008526240788716138,
+          "samplingResidual": 0.002447297252331122
+        }
+      },
+      "conditionalFloor": 0.11414667590477458,
+      "excessRisk": {
+        "both/inferredDirect": 0.029737416457095378,
+        "both/queryWeightBlend": 0.03767487183172181,
+        "both/sameHistoryDirect": 0.027586340923052146,
+        "inferredDirect": 0.03030893123883531,
+        "oraclePolicyBoth": 0.015781124919542037,
+        "oraclePolicyLocal": 0.017163932653756438,
+        "queryWeightBlend": 0.03894924188918905,
+        "qwenJoint": 0.038931225673173905,
+        "sameHistoryDirect": 0.027957687632126627
+      },
+      "expectedBrier": {
+        "both/inferredDirect": 0.14388409236186994,
+        "both/queryWeightBlend": 0.1518215477364964,
+        "both/sameHistoryDirect": 0.1417330168278267,
+        "inferredDirect": 0.1444556071436099,
+        "oraclePolicyBoth": 0.12992780082431662,
+        "oraclePolicyLocal": 0.13131060855853102,
+        "queryWeightBlend": 0.15309591779396364,
+        "qwenJoint": 0.15307790157794848,
+        "sameHistoryDirect": 0.1421043635369012
+      },
+      "observedBrier": {
+        "both/inferredDirect": 0.14694798456822153,
+        "both/queryWeightBlend": 0.15380045800873227,
+        "both/sameHistoryDirect": 0.14602208248189344,
+        "inferredDirect": 0.14693268919741917,
+        "oraclePolicyBoth": 0.13663704614174518,
+        "oraclePolicyLocal": 0.13836885824750636,
+        "queryWeightBlend": 0.15451741550210193,
+        "qwenJoint": 0.15451553922152433,
+        "sameHistoryDirect": 0.1459892984328082
+      }
+    }
+  },
+  "run": 656,
+  "selectionSha256": "b9e02912e6c99a7b7275cea96ec3437b8254d4deb0e6ae5093183c65e648f249"
+}

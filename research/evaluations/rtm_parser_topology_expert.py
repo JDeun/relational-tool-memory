@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from collections import defaultdict
 from fractions import Fraction
 from pathlib import Path
 from statistics import mean
