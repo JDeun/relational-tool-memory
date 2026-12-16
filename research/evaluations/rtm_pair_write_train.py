@@ -1,4 +1,4 @@
-"""R840. Fit only the 64 coefficients of the update inside or outside the backbone."""
+"""R840/843. Fit the 64 coefficients of the update with optional direct anchoring."""
 
 import argparse
 import json
@@ -16,6 +16,10 @@ cross = write.cross
 def direct(memory, delta, matrix, active=True):
     vector = write.write(memory, delta, matrix, active)
     return (2 * vector[:, 25:32:2].sum(-1)).clamp(0, 1)
+
+
+def combine(base, learned, frozen):
+    return (base + (learned - frozen)).clamp(0, 1)
 
 
 def train(fn, memory, delta, y):
@@ -60,7 +64,12 @@ def run(args):
     zero = torch.zeros(8, 8, device=runtime.device)
 
     def internal(memory, delta, matrix):
-        return runtime.odds(batch, bridge, write.write(memory, delta, matrix, True)).sigmoid()
+        prob = runtime.odds(batch, bridge, write.write(memory, delta, matrix, True)).sigmoid()
+        if not args.anchored:
+            return prob
+        with torch.no_grad():
+            ref = runtime.odds(batch, bridge, write.write(memory, delta, zero, True)).sigmoid()
+        return combine(direct(memory, delta, zero), prob, ref)
 
     @torch.no_grad()
     def read(matrix, active):
@@ -76,6 +85,8 @@ def run(args):
         anchor = runtime.odds(batch).sigmoid().repeat(len(held) // BATCH)
         frozen = read(zero, True)
         prior = read(zero, False)
+        if args.anchored:
+            initial = read(zero, True)
     costs = {}
     matrices = {}
     losses = {}
@@ -100,11 +111,20 @@ def run(args):
             "withdrawn": withdrawn.sigmoid(),
             "internal": learned.sigmoid(),
         }
+        if args.anchored:
+            pred.update(
+                {
+                    "initial": combine(pred["base"], initial.sigmoid(), pred["frozen"]),
+                    "anchored": combine(pred["base"], pred["internal"], pred["frozen"]),
+                    "retracted": combine(pred["prior"], withdrawn.sigmoid(), prior.sigmoid()),
+                    "restored": combine(pred["base"], restored.sigmoid(), pred["frozen"]),
+                }
+            )
         after = cross.ordinary_logits(runtime, public, 16, add_special_tokens=True)
         ordinary = cross.ordinary_metrics(runtime, zip(before, after, strict=True))
     assert all(not p.requires_grad and p.grad is None for model in (runtime.model, bridge) for p in model.parameters())
     proof = {
-        "run": 840,
+        "run": 843 if args.anchored else 840,
         "model": args.model,
         "layer": runtime.layer_path,
         "bridge": write.hidden.sha256_file(args.bridge),
@@ -125,6 +145,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--anchored", action="store_true")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--model", choices=("olmo-1b", "qwen-2b"), required=True)
     for k in ("checkpoint", "bridge", "report", "public", "data", "output"):
