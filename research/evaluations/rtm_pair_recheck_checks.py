@@ -264,3 +264,19 @@ class Duplicates(unittest.TestCase):
                     (1, 3, 4, 5)
                 )
             np.testing.assert_allclose(known[i], total, rtol=0, atol=1e-12)
+
+
+class TrustRange(unittest.TestCase):
+    def test_range(self):
+        import rtm_pair_hull as study
+
+        z = np.array([0.8, 0.5, 0.1, 1])
+        off = np.array([0.1, 0.1, 0.4, 0.5])
+        on = np.array([0.7, 0.6, 0.6, 0.5])
+        expected = np.array([0.7, 0.5, 0.4, 0.5])
+        for a, b in ((off, on), (on, off)):
+            np.testing.assert_array_equal(study.constrain(z, a, b), expected)
+            np.testing.assert_array_equal(study.constrain(expected, a, b), expected)
+            for r in (0.0, 0.3, 0.9, 1.0):
+                candidate = a + r * (b - a)
+                np.testing.assert_allclose(study.constrain(candidate, a, b), candidate, atol=1e-12, rtol=0)

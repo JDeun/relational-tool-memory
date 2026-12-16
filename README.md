@@ -85,7 +85,7 @@ Qwen·Gemma·OLMo의 여덟 백본에서 RTM을 시험했습니다. 0.8B부터 1
 
 [예측을 먼저 공개한 새 요청 시험](research-history/experience-trust.md#r848851-독립-요청-시험-결과)에서 8,192건 중 초기 1,024건을 평가했습니다. 같은 요청에서 맞는 과거를 확인해 반영하면 확인 전보다 Brier가 0.00426, 잘못 연결된 과거를 확인해 배제하면 0.00467 낮아졌습니다. 확인 대상을 고정한 별도 비교에서는 직접 계산 0.19484, 내부 보정과 결합한 Qwen 0.19461, OLMo 0.19496이었습니다. 두 모델 모두 추가 이득 기준을 충족하지 못했습니다.
 
-[잘못 연결된 과거를 다른 서명 기록으로 교체](research-history/experience-trust.md#r867-결과)하면 확인 후 확률이 같아도 기존 내부 보정은 1,024건 중 OLMo 74건, Qwen 66건에서 50% 기준 판단이 바뀌었습니다. 원본을 다시 주면 모두 복원됐습니다. [모의 출처 신호 시험](research-history/experience-trust.md#r869-결과)에서는 같은 기록의 복제본을 독립 증거로 세는 것이 신호를 무시할 때보다 나빴습니다.
+[잘못 연결된 과거를 다른 서명 기록으로 교체](research-history/experience-trust.md#r867-결과)하면 확인 후 확률이 같아도 기존 내부 보정은 1,024건 중 OLMo 74건, Qwen 66건에서 50% 기준 판단이 바뀌었습니다. 원본을 다시 주면 모두 복원됐습니다. [정정한 확률만 쓰는 새 방식](research-history/experience-trust.md#r868-결과)은 잘못된 내용의 영향을 차단했지만 두 집합에서 모두 직접 계산보다 오차가 컸습니다. [모의 출처 신호 시험](research-history/experience-trust.md#r869-결과)에서는 같은 기록의 복제본을 독립 증거로 세는 것이 신호를 무시할 때보다 나빴습니다.
 
 **내부 어댑터의 추가 이득은 아직 입증되지 않았습니다.** 합성 입력에서 관계 방향을 읽는 정확도는 Qwen과 OLMo에서 개선됐습니다. 새 환경에서 재확인한 256개 요청에서는 직접 계산 0.13009, OLMo 0.13549, Qwen 0.13706으로 직접 계산의 예측 오차가 가장 작았습니다. [별도 256건의 Qwen 시험](research-history/experience-trust.md#r772773-결과)에서도 현재 요청과 관련된 정보만 골라 넣었을 때의 오차가 0.12122로 직접 계산 0.11872보다 높았습니다. [관계 판독 실험](research-history/experience-trust.md#r750-결과) · [새 실행과 혼합 예측의 한계](research-history/experience-trust.md#r756758-독립-시험-결과) · [37,120개 목표 요청의 실험 구성](research-history/experience-trust.md#실험-단위와-재현)
 
