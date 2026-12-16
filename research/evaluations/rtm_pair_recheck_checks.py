@@ -144,3 +144,71 @@ class Balanced(unittest.TestCase):
         np.testing.assert_allclose(crossed.fixed(scores), expected, atol=1e-12, rtol=0)
         label[4:] = np.nan
         np.testing.assert_array_equal(scores, crossed.scores(x, label, "one"))
+
+
+class Rejection(unittest.TestCase):
+    def setUp(self):
+        import rtm_pair_update as update
+
+        rng = np.random.default_rng(865)
+        raw = rng.dirichlet(np.ones(8), size=(32, 2)).reshape(32, 16) / 2
+        self.x = update.encode(raw, np.zeros((32, 2), bool))[:, 0, 1]
+
+    def test_swap(self):
+        import rtm_pair_invalidated as audit
+
+        y = audit.swap(self.x)
+        self.assertTrue(np.any(y != self.x))
+        np.testing.assert_array_equal(audit.swap(y), self.x)
+        np.testing.assert_array_equal(y[:, [0, 1, 4, 5]], self.x[:, [0, 1, 4, 5]])
+        for k in (8, 10):
+            invalid = self.x.copy()
+            invalid[0, k] += 0.1
+            with self.assertRaises(AssertionError):
+                audit.swap(invalid)
+
+    def test_tolerance(self):
+        import rtm_pair_invalidated as audit
+
+        a = np.zeros(512)
+        b = a.copy()
+        b[:5] = [1e-6, 1e-5, 0.01, 0.5, 0.51]
+        item = audit.metrics(a, b)
+        self.assertEqual([item[k] for k in ("aboveTolerance", "abovePoint01", "flips")], [4, 2, 1])
+
+    def test_supported(self):
+        import rtm_pair_supported as repair
+
+        x = self.x
+        prior = np.tile(x[:, :8], (1, 2))
+        post = np.tile(x[:, 8:], (1, 2))
+        r, off, on = repair.support_check(prior, post)
+        np.testing.assert_allclose(repair.correct(r, off, on, 0), 2 * x[:, 9::2].sum(-1), rtol=0, atol=1e-12)
+        for state, expected in enumerate((off, on)):
+            np.testing.assert_allclose(repair.correct(state, off, on, 1e5), expected, rtol=0, atol=1e-12)
+        with self.assertRaises(AssertionError):
+            repair.support_check(prior, np.roll(post, 1, axis=0))
+
+    def test_symmetric(self):
+        import rtm_pair_symmetric as model
+
+        x = self.x.copy()
+        y = model.symmetric(x)
+        x[:, :8] = np.nan
+        np.testing.assert_array_equal(y, model.symmetric(x))
+        y = y.reshape(32, 2, 2, 2, 2)
+        np.testing.assert_array_equal(y[:, 0, :, :, :].sum(-2), y[:, 1, :, :, :].sum(-2))
+        np.testing.assert_array_equal(y[:, 0, :, 0, :], y[:, 0, :, 1, :])
+        x[:, 8:] = y[:, 0].reshape(-1, 8)
+        with self.assertRaises(AssertionError):
+            model.symmetric(x)
+
+    def test_invalidated_inputs(self):
+        import rtm_pair_invalidated as audit
+        import rtm_pair_symmetric as model
+
+        for run in (865, 867):
+            data = audit.b.fresh.read(audit.ROOT / f"rtm-autoresearch-{run}-inputs.json.gz")
+            old, new = (np.asarray(data[k]) for k in ("original", "changed"))
+            self.assertTrue(np.any(old != new))
+            np.testing.assert_array_equal(model.symmetric(old).astype("f"), model.symmetric(new).astype("f"))
