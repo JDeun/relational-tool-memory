@@ -142,6 +142,11 @@ def readout_parse(tool, strict, malformed, sequence):
     return 0
 
 
+def instrument_parse(tool, strict, malformed, sequence):
+    informative = tool in (4, 6) or sequence % 7 >= 3
+    return readout_parse(tool, strict, malformed and informative, sequence)
+
+
 @dataclass(frozen=True)
 class Fixture:
     run: int
@@ -164,7 +169,9 @@ FIXTURES = {RUN: Fixture(RUN, TOOLS, FIELDS, parse),
             677: Fixture(677, EXTENDED_TOOLS, {"openapi": ("experiment", "branch"), "mcp": ("record", "choice")},
                          extended_parse),
             679: Fixture(679, READOUT_TOOLS, {"openapi": ("sample", "test_id"), "mcp": ("item", "mode_id")},
-                         readout_parse)}
+                         readout_parse),
+            683: Fixture(683, READOUT_TOOLS, {"openapi": ("measurement", "slot"), "mcp": ("sample", "setting_id")},
+                         instrument_parse)}
 fixture = FIXTURES[RUN]
 
 

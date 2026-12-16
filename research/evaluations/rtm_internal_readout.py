@@ -350,6 +350,7 @@ def main():
     collect.add_argument("--release", required=True)
     collect.add_argument("--output", type=Path, required=True)
     collect.add_argument("--startup-timeout", type=float, default=360)
+    collect.add_argument("--cohort", type=int, choices=(PROSPECTIVE, 683), default=PROSPECTIVE)
     collect.set_defaults(run=fresh.prepare, reuse_prefix=True)
     export = phases.add_parser("extract")
     model_arguments(export)
@@ -378,7 +379,7 @@ def main():
     review.set_defaults(run=audit)
     args = parser.parse_args()
     torch.set_num_threads(4)
-    trial.select_fixture(PROSPECTIVE)
+    trial.select_fixture(getattr(args, "cohort", PROSPECTIVE))
     args.run(args, RevisionWeights.load(args.revision_weights))
 
 
