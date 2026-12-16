@@ -117,12 +117,14 @@ def project(weights, families, members, posterior, *, complement=False):
     return result
 
 
-def candidates(history, source, *, same_history_direct=False):
+def candidates(history, source, *, same_history_direct=False, extra_estimators=None):
     samples, families, members, posterior, inclusion, metadata = history_fit(history)
+    extra_estimators = extra_estimators or {}
     names = (ESTIMATOR, "inferredDirect", "inferredFrozenWeights")
     if same_history_direct:
         names += ("sameHistoryDirect",)
-    offered = {name: {} for name in names}
+    assert not extra_estimators.keys() & set(names)
+    offered = {name: {} for name in (*names, *extra_estimators)}
     metadata["weightFit"] = {}
     for route, observations in samples.items():
         learned, metrics = fit_weights(observations, families, inclusion)
@@ -130,6 +132,9 @@ def candidates(history, source, *, same_history_direct=False):
         weights = {ESTIMATOR: learned, "inferredDirect": support.UNIFORM, "inferredFrozenWeights": source[route]["forecastTrained"]}
         if same_history_direct:
             weights["sameHistoryDirect"] = local.direct(observations)
+        for name, fit in extra_estimators.items():
+            weights[name], metrics = fit(observations, families, inclusion)
+            metadata.setdefault("extraWeightFit", {}).setdefault(name, {})[route] = metrics
         for name, mass in weights.items():
             groups = []
             for complement in (False, True):

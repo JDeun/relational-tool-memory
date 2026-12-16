@@ -89,12 +89,12 @@ def scoped_models(observed, source, offered, prior):
     return fitted
 
 
-def read_pending(calls, capture):
-    case_world = partial(experiment.world, namespace=NAMESPACE)
+def read_pending(calls, capture, *, namespace=NAMESPACE, tools=TOOLS):
+    case_world = partial(experiment.world, namespace=namespace)
     rows = []
     for episode in range(experiment.CALIBRATION_CASES, experiment.END):
         row = local.prefix(calls, episode, case_world=case_world, capture_case=capture, role_for=experiment.transport)
-        row["tool"] = TOOLS[case_world(episode).tool - 3]
+        row["tool"] = tools[case_world(episode).tool - 3]
         rows.append(row)
     return rows
 
@@ -109,10 +109,10 @@ def numeric_forecasts(rows, fitted):
 
 
 @torch.inference_mode()
-def qwen_readout(rows, fitted, numeric, capture, calls, args):
+def qwen_readout(rows, fitted, numeric, capture, calls, args, *, estimator=inferred.ESTIMATOR, run=RUN):
     device = torch.device(args.device)
-    memory = qwen.JointParserMemory(fitted[PLANNER]).to(device)
-    model = qwen.PersistentRTM.load(args.checkpoint, args.weights, scope="r648-held-parser", threads=4,
+    memory = qwen.JointParserMemory(fitted[PLANNER], estimator).to(device)
+    model = qwen.PersistentRTM.load(args.checkpoint, args.weights, scope=f"r{run}-held-parser", threads=4,
                                    warmup=False).to(device)
     bridge = qwen.expanded_bridge(model.bridge)
     original = qwen.general_logits(model, device)
@@ -127,12 +127,12 @@ def qwen_readout(rows, fitted, numeric, capture, calls, args):
         return np.asarray(qwen.score_odds(model, odds, pairs, anchors)), relation.cpu()
 
     probabilities, relations = decode(observed)
-    learned = np.asarray([forecast[inferred.ESTIMATOR] for forecast in numeric])
+    learned = np.asarray([forecast[estimator] for forecast in numeric])
     tensor_delta = float(np.max(np.abs(relations[:, 1::2].sum(-1).numpy() - learned)))
     assert tensor_delta < 1e-12
     predicted = [row | {"qwenJoint": float(value)} for row, value in zip(numeric, probabilities, strict=True)]
     seal = grouped.seal({"evidence": rows, "forecasts": predicted})
-    print(f"R648 sealed {len(predicted)} forecasts before executing held outcomes: {seal}", file=sys.stderr, flush=True)
+    print(f"R{run} sealed {len(predicted)} forecasts before executing held outcomes: {seal}", file=sys.stderr, flush=True)
 
     indexes, repaired, withdrawn, outcomes = [], [], [], []
     for index, row in enumerate(rows):
@@ -162,6 +162,12 @@ def qwen_readout(rows, fitted, numeric, capture, calls, args):
     return predicted, seal, record
 
 
+def memory_replay_pass(correction):
+    return (correction["maximumLearnedProbabilityDelta"] <= .02 and correction["replayedIdentical"] == 64
+            and correction["withdrawalChanges"] >= 12 and all(correction[key] for key in (
+                "replayedRelationMatches", "generalLogitsUnchanged", "prefixStatesUnchanged")))
+
+
 def score(archive, numeric, fitted):
     rows, predicted, correction = (archive[key] for key in ("rows", "forecasts", "memory"))
     truth, _ = support.confirm_outcomes(archive, NAMESPACE, {PLANNER: numeric}, fitted)
@@ -175,43 +181,41 @@ def score(archive, numeric, fitted):
              and stats["pairedGains"]["inferredDirect"]["overall"] >= .005,
              "heldFamilies": all(stats["pairedGains"][name]["novel"] >= 0 for name in PRIMARY),
              "tools": all(value >= -.01 for value in stats["toolGainVsSameStructureDirect"].values()),
-             "modelReplay": correction["maximumLearnedProbabilityDelta"] <= .02 and correction["replayedIdentical"] == 64
-             and correction["withdrawalChanges"] >= 12 and all(correction[key] for key in (
-                 "replayedRelationMatches", "generalLogitsUnchanged", "prefixStatesUnchanged"))}
+             "modelReplay": memory_replay_pass(correction)}
     return stats, gates
 
 
-def run(calls, args):
+def capture_trial(calls, args, *, namespace, tools, run, build_models, estimator):
     # All arms share the same historical evidence and destination interventions.
     source = experiment.calibration_source(args.source)
-    offered, prior, fit = inferred.candidates(stage.load_archive(args.history), source, same_history_direct=True)
-    capture = partial(experiment.capture, namespace=NAMESPACE, paired_calibration=True)
-    calibration = coverage.collect(calls, source, NAMESPACE, capture, strategies=(PLANNER,))
-    archive = {"run": RUN, "release": args.release, "namespace": NAMESPACE, "device": args.device,
+    offered, prior, fit = build_models(stage.load_archive(args.history), source)
+    capture = partial(experiment.capture, namespace=namespace, paired_calibration=True)
+    calibration = coverage.collect(calls, source, namespace, capture, strategies=(PLANNER,))
+    archive = {"run": run, "release": args.release, "namespace": namespace, "device": args.device,
                "historySha256": sha256(args.history.read_bytes()).hexdigest(),
                "sourceSha256": sha256(args.source.read_bytes()).hexdigest(),
                "weightsSha256": sha256(args.weights.read_bytes()).hexdigest(),
                "fit": fit, "calibration": calibration, "calibrationSeal": grouped.seal(calibration)}
-    evidence = support.verified_calibration(archive, NAMESPACE, (PLANNER,))
+    evidence = support.verified_calibration(archive, namespace, (PLANNER,))
     fitted = scoped_models(evidence, source, offered, prior)
-    rows = read_pending(calls, capture)
+    rows = read_pending(calls, capture, namespace=namespace, tools=tools)
     numeric = numeric_forecasts(rows, fitted)
-    predicted, seal, correction = qwen_readout(rows, fitted, numeric, capture, calls, args)
-    archive.update(rows=rows, forecasts=predicted, forecastSeal=seal, memory=correction)
-    summary, gates = score(archive, numeric, fitted)
-    archive.update(summary=summary, gates=gates, accepted=all(gates.values()),
+    predicted, seal, correction = qwen_readout(rows, fitted, numeric, capture, calls, args, estimator=estimator, run=run)
+    archive.update(rows=rows, forecasts=predicted, forecastSeal=seal, memory=correction,
                    physicalCalls=4 * len(calibration) + 7 * len(rows) + 64)
+    return archive, numeric, fitted
+
+
+def run(calls, args):
+    archive, numeric, fitted = capture_trial(
+        calls, args, namespace=NAMESPACE, tools=TOOLS, run=RUN,
+        build_models=partial(inferred.candidates, same_history_direct=True), estimator=inferred.ESTIMATOR)
+    summary, gates = score(archive, numeric, fitted)
+    archive.update(summary=summary, gates=gates, accepted=all(gates.values()))
     return archive
 
 
-def audit(archive, history, source_path):
-    assert archive["run"] == RUN and archive["namespace"] == NAMESPACE
-    assert archive["historySha256"] == sha256(history.read_bytes()).hexdigest()
-    assert archive["sourceSha256"] == sha256(source_path.read_bytes()).hexdigest()
-    source = experiment.calibration_source(source_path)
-    offered, prior, _ = inferred.candidates(stage.load_archive(history), source, same_history_direct=True)
-    evidence = support.verified_calibration(archive, NAMESPACE, (PLANNER,))
-    fitted = scoped_models(evidence, source, offered, prior)
+def verify_trials(archive, namespace, tools):
     rows, forecasts = archive["rows"], archive["forecasts"]
     assert [row["episode"] for row in rows] == list(range(experiment.CALIBRATION_CASES, experiment.END))
     assert archive["forecastSeal"] == grouped.seal({"evidence": frozen_evidence(rows), "forecasts": forecasts})
@@ -220,8 +224,8 @@ def audit(archive, history, source_path):
         episode = row["episode"]
         role = experiment.transport(episode)
         group, _, _, tool = experiment.coordinates(episode)
-        scope = experiment.scope(group, NAMESPACE)
-        assert row["transport"] == role and row["tool"] == TOOLS[tool - 3]
+        scope = experiment.scope(group, namespace)
+        assert row["transport"] == role and row["tool"] == tools[tool - 3]
         assert row["panel"] == experiment.PANELS[group]
         entries = (*row["initial"], row["effective"], row["preview"], row["actual"])
         assert all(item["request"]["episode"] == episode and item["request"]["scope_id"] == scope
@@ -233,21 +237,42 @@ def audit(archive, history, source_path):
         assert row["planSeal"] == grouped.seal({"initial": row["initial"], "effective": row["effective"],
                                                "point": row["preview"]["request"]["profile"]})
         for item in entries:
-            verified_parser(item, role, NAMESPACE)
+            verified_parser(item, role, namespace)
         if "replayedPreview" in row:
-            preview, replay = row["preview"], verified_parser(row["replayedPreview"], role, NAMESPACE)
+            preview, replay = row["preview"], verified_parser(row["replayedPreview"], role, namespace)
             assert replay["request"] == preview["request"] | {"sequence": 80} and replay["values"] == preview["values"]
             assert replay["packet"]["receipt"]["attempt"] != preview["packet"]["receipt"]["attempt"]
             independent_replays += 1
     assert independent_replays == 64
     assert archive["physicalCalls"] == 4 * len(archive["calibration"]) + 7 * len(rows) + independent_replays
+    return independent_replays
+
+
+def audit_readouts(archive, history, source_path, *, namespace, tools, build_models):
+    assert archive["namespace"] == namespace
+    assert archive["historySha256"] == sha256(history.read_bytes()).hexdigest()
+    assert archive["sourceSha256"] == sha256(source_path.read_bytes()).hexdigest()
+    source = experiment.calibration_source(source_path)
+    offered, prior, _ = build_models(stage.load_archive(history), source)
+    evidence = support.verified_calibration(archive, namespace, (PLANNER,))
+    fitted = scoped_models(evidence, source, offered, prior)
+    independent_replays = verify_trials(archive, namespace, tools)
+    rows, forecasts = archive["rows"], archive["forecasts"]
     numeric = numeric_forecasts(rows, fitted)
     for recovered, stored in zip(numeric, forecasts, strict=True):
         assert set(stored) == recovered.keys() | {"qwenJoint"}
         assert all(abs(value - stored[name]) <= 1e-8 for name, value in recovered.items())
+    return numeric, fitted, independent_replays
+
+
+def audit(archive, history, source_path):
+    assert archive["run"] == RUN
+    numeric, fitted, independent_replays = audit_readouts(
+        archive, history, source_path, namespace=NAMESPACE, tools=TOOLS,
+        build_models=partial(inferred.candidates, same_history_direct=True))
     stats, gates = score(archive, numeric, fitted)
     assert stats == archive["summary"] and gates == archive["gates"] and all(gates.values()) == archive["accepted"]
-    return {"cases": len(rows), "calls": archive["physicalCalls"], "independentReplays": independent_replays,
+    return {"cases": len(archive["rows"]), "calls": archive["physicalCalls"], "independentReplays": independent_replays,
             "forecastSeal": archive["forecastSeal"], "gates": gates}
 
 

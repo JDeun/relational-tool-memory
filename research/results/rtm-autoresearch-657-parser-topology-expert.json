@@ -1,0 +1,130 @@
+{
+  "gates": {
+    "inferredDirect": true,
+    "sameHistoryDirect": false
+  },
+  "proceedToFreshTrial": false,
+  "run": 657,
+  "selected": "queryWeightBlend",
+  "selectionSha256": "b9e02912e6c99a7b7275cea96ec3437b8254d4deb0e6ae5093183c65e648f249",
+  "tapes": {
+    "617": {
+      "all": {
+        "cases": 512,
+        "expected": {
+          "inferredDirect": 0.20365244122648613,
+          "queryWeightBlend": 0.1966358705112359,
+          "sameHistoryDirect": 0.1995093517000416,
+          "topologyExpert": 0.19833030892534
+        },
+        "expectedGains": {
+          "inferredDirect": 0.005322132301146115,
+          "sameHistoryDirect": 0.0011790427747015997
+        },
+        "observed": {
+          "inferredDirect": 0.20738608877773013,
+          "queryWeightBlend": 0.20298800001906026,
+          "sameHistoryDirect": 0.2035928828452123,
+          "topologyExpert": 0.20402101530653813
+        }
+      },
+      "familiar": {
+        "cases": 256,
+        "expected": {
+          "inferredDirect": 0.24191454980032956,
+          "queryWeightBlend": 0.23500904932824107,
+          "sameHistoryDirect": 0.23498908361349205,
+          "topologyExpert": 0.2335683797172827
+        },
+        "expectedGains": {
+          "inferredDirect": 0.008346170083046861,
+          "sameHistoryDirect": 0.0014207038962093521
+        },
+        "observed": {
+          "inferredDirect": 0.24639147326748195,
+          "queryWeightBlend": 0.24513462757935595,
+          "sameHistoryDirect": 0.2409107176088546,
+          "topologyExpert": 0.24277107139229864
+        }
+      },
+      "novel": {
+        "cases": 256,
+        "expected": {
+          "inferredDirect": 0.16539033265264266,
+          "queryWeightBlend": 0.1582626916942307,
+          "sameHistoryDirect": 0.16402961978659117,
+          "topologyExpert": 0.16309223813339732
+        },
+        "expectedGains": {
+          "inferredDirect": 0.0022980945192453417,
+          "sameHistoryDirect": 0.0009373816531938473
+        },
+        "observed": {
+          "inferredDirect": 0.16838070428797833,
+          "queryWeightBlend": 0.1608413724587646,
+          "sameHistoryDirect": 0.16627504808157,
+          "topologyExpert": 0.1652709592207776
+        }
+      }
+    },
+    "655": {
+      "all": {
+        "cases": 1024,
+        "expected": {
+          "inferredDirect": 0.19868605037439804,
+          "queryWeightBlend": 0.1960168212181627,
+          "sameHistoryDirect": 0.19645236817688558,
+          "topologyExpert": 0.19353031257508335
+        },
+        "expectedGains": {
+          "inferredDirect": 0.005155737799314691,
+          "sameHistoryDirect": 0.002922055601802226
+        },
+        "observed": {
+          "inferredDirect": 0.1974494684865089,
+          "queryWeightBlend": 0.19103377706568814,
+          "sameHistoryDirect": 0.19537010854305517,
+          "topologyExpert": 0.19092561718159093
+        }
+      },
+      "familiar": {
+        "cases": 512,
+        "expected": {
+          "inferredDirect": 0.23644427882817246,
+          "queryWeightBlend": 0.2275189210923429,
+          "sameHistoryDirect": 0.23104251505309492,
+          "topologyExpert": 0.22737981451460848
+        },
+        "expectedGains": {
+          "inferredDirect": 0.009064464313563975,
+          "sameHistoryDirect": 0.003662700538486441
+        },
+        "observed": {
+          "inferredDirect": 0.23227300577986756,
+          "queryWeightBlend": 0.21997594870046405,
+          "sameHistoryDirect": 0.22753375555777725,
+          "topologyExpert": 0.22096746513981466
+        }
+      },
+      "novel": {
+        "cases": 512,
+        "expected": {
+          "inferredDirect": 0.16092782192062363,
+          "queryWeightBlend": 0.16451472134398248,
+          "sameHistoryDirect": 0.16186222130067623,
+          "topologyExpert": 0.1596808106355582
+        },
+        "expectedGains": {
+          "inferredDirect": 0.0012470112850654358,
+          "sameHistoryDirect": 0.0021814106651180387
+        },
+        "observed": {
+          "inferredDirect": 0.16262593119315022,
+          "queryWeightBlend": 0.16209160543091222,
+          "sameHistoryDirect": 0.16320646152833307,
+          "topologyExpert": 0.16088376922336722
+        }
+      }
+    }
+  }
+}
