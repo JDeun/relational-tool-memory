@@ -198,6 +198,7 @@ def tool_metrics(cases, predictions):
         indices = np.array([i for i, case in enumerate(cases) if case["split"] == split])
         groups = [{"effective": {"request": {"scope_id": cases[i]["scope"]}}, "tool": cases[i]["tool"]} for i in indices]
         draws.append(indices[support.block_draws(groups)])
+    draws[1] = draws[1][np.random.default_rng(RUN).permutation(len(draws[1]))]
     gains = {}
     for name, values in losses.items():
         if name == "RTM":
@@ -243,14 +244,26 @@ def ordinary_metrics(runtime, ordinary):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", choices=MODEL_REVISION, required=True)
-    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--model", choices=MODEL_REVISION)
+    parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--fixtures", type=Path, required=True)
-    parser.add_argument("--release", required=True)
+    parser.add_argument("--release")
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--batch-size", type=int, default=16)
-    parser.add_argument("--bridge-output", type=Path, required=True)
+    parser.add_argument("--bridge-output", type=Path)
+    parser.add_argument("--audit", type=Path)
     args = parser.parse_args()
+    if args.audit is not None:
+        stored = json.loads(args.audit.read_bytes())
+        inputs = json.loads(args.fixtures.read_bytes())
+        assert stored["run"] == RUN and stored["signedSeal"] == inputs["signedSeal"]
+        assert stored["publicInputs"] == inputs["publicInputs"]
+        assert all(len(p) == len(inputs["signed"]) for p in stored["predictions"].values())
+        stored["tool"]["trials"] = tool_metrics(inputs["signed"], stored["predictions"])
+        print(json.dumps(stored, sort_keys=True, indent=2, allow_nan=False))
+        return
+    if not all((args.model, args.checkpoint, args.release, args.bridge_output)):
+        parser.error("Training requires a model, checkpoint, release, and bridge output path.")
     if args.batch_size < 1:
         parser.error("Batch size must be positive.")
     repo, revision = MODEL_REVISION[args.model]
