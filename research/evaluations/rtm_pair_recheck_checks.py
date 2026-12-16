@@ -116,3 +116,31 @@ class Balanced(unittest.TestCase):
             result = panel.evaluate(scores, base, full, np.ones((4, 32), bool), True)
         expected = np.concatenate([full[:, :, :2], base[:, :, 2:]], axis=-1)
         self.assertAlmostEqual(result["brier"]["internal"], expected.mean())
+
+    def test_ceiling(self):
+        import rtm_pair_information_bound as bound
+
+        rng = np.random.default_rng(863)
+        values = rng.uniform(size=(4, 32, 8))
+        maximum = bound.ceiling(values)
+        weight = bound.panel.allocation(values)
+        stats = bound.account(weight, values, 2 * values, maximum)
+        self.assertAlmostEqual(stats["headroom"]["mean"], 0)
+        self.assertAlmostEqual(stats["residual"]["mean"], maximum.mean())
+        constant = np.full_like(values, 0.17)
+        np.testing.assert_allclose(bound.ceiling(constant), 0.17 / 4, atol=1e-12, rtol=0)
+
+    def test_cross_training(self):
+        import rtm_pair_crossed as crossed
+
+        rng = np.random.default_rng(862)
+        x = rng.normal(size=(8, 32, 8, 16))
+        label = rng.normal(size=x.shape[:-1])
+        scores = crossed.scores(x, label, "one")
+        subsample = crossed.single(x)
+        expected = policy.fit.utility.internal.ridge(
+            subsample[:4], crossed.single(label)[:4, ..., None], subsample[4:]
+        )[..., 0]
+        np.testing.assert_allclose(crossed.fixed(scores), expected, atol=1e-12, rtol=0)
+        label[4:] = np.nan
+        np.testing.assert_array_equal(scores, crossed.scores(x, label, "one"))
