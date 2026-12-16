@@ -12,7 +12,16 @@ from rtm_cross_backbone_evaluation import ordinary_logits, ordinary_metrics, pro
 from rtm_internal_readout import load_runtime, model_arguments, print_report, sha256_file
 
 from rtm_model.revision_evidence import digest
-from rtm_model.revision_memory import CONTAMINATION, DIFFUSE, INDEPENDENT, MASKS, PARENT, TRANSFORMED, RevisionWeights
+from rtm_model.revision_memory import (
+    CONTAMINATION,
+    DIFFUSE,
+    INDEPENDENT,
+    MASKS,
+    MINIMUM_CONFIDENCE,
+    PARENT,
+    TRANSFORMED,
+    RevisionWeights,
+)
 
 RUN = 683
 
@@ -71,6 +80,7 @@ def derived_cases(prepared, weights):
             modes = [[identified_modes((15, row), responses) for row in phase] for phase in (before, after)]
             instrumented.append((gate, *modes))
         posterior = masked_posterior(weights, instrumented)
+        identified = bool((posterior.amax(-1) >= MINIMUM_CONFIDENCE).all())
         if all(known == 15 for _, before, after in instrumented for known, _ in (*before, *after)):
             torch.testing.assert_close(posterior, weights.posterior(original), atol=1e-12, rtol=0)
         for row in entry["rows"]:
@@ -82,7 +92,9 @@ def derived_cases(prepared, weights):
             responses = instrument_outputs(trial.fixture.run, tool, episode)
             states = tuple(identified_modes(state, responses) for state in states)
             masses = weights.relations(posterior, gate, route, target, states)[0].tolist()
-            derived.append(cases[attempt] | {"learnedModes": masses, "responseMap": list(responses[target])})
+            target_modes = list(responses[target])
+            available = identified or target_modes[0] == target_modes[1]
+            derived.append(cases[attempt] | {"learnedModes": masses, "responseMap": target_modes, "available": available})
     assert len(derived) == len(cases) == 1024
     return derived
 
@@ -120,7 +132,10 @@ def scored(archive, prepared, weights, internal=None, direct=None):
         assert internal.keys() == truth.keys() and all(0 <= p <= 1 for p in internal.values())
         metrics = tool_metrics(cases, direct | {"RTM": [internal[case["attempt"]] for case in cases]})
         exact = metrics["compared"]["correctedExact"]
-        report.update(internal=metrics, internalPass=exact["overall"] >= .002 and exact["interval"][0] > 0 and exact["novel"] >= 0)
+        report.update(internal=metrics, coverage={"original": sum(case["predicted"] for case in cases),
+                                                   "corrected": sum(case["available"] for case in cases)})
+        report["internalPass"] = (exact["overall"] >= .002 and exact["interval"][0] > 0 and exact["novel"] >= 0
+                                  and report["coverage"]["corrected"] == len(cases))
     return report
 
 
@@ -136,7 +151,6 @@ def seal(args, weights):
     assert args.model == "olmo-1b"
     prepared = fresh.read(args.data)
     cases = derived_cases(prepared, weights)
-    assert all(case["predicted"] for case in cases)
     runtime, bridge = load_runtime(args)
     public = json.loads(args.public.read_bytes())["public"]
     before = list(ordinary_logits(runtime, public, 16, add_special_tokens=True))
@@ -148,6 +162,7 @@ def seal(args, weights):
     after = ordinary_logits(runtime, public, 16, add_special_tokens=True)
     ordinary = ordinary_metrics(runtime, zip(before, after, strict=True))
     sealed = {"prepared": prepared, "forecast": predicted, "controls": controls(cases), "ordinary": ordinary,
+              "eligibleAttempts": [case["attempt"] for case in cases if case["available"]],
               "model": args.model, "bridgeSha256": sha256_file(args.bridge), "reportSha256": sha256_file(args.report),
               "predictorSha256": sha256_file(Path(__file__)), "publicSha256": sha256_file(args.public)}
     commitment = digest(sealed)
@@ -161,6 +176,7 @@ def verify(archive, weights):
     assert sealed["bridgeSha256"] == fresh.BRIDGES[674]["olmo-1b"][1]
     cases = derived_cases(sealed["prepared"], weights)
     assert sealed["forecast"].keys() == {case["attempt"] for case in cases}
+    assert sealed["eligibleAttempts"] == [case["attempt"] for case in cases if case["available"]]
     assert all(0 <= probability <= 1 for probability in sealed["forecast"].values())
     for name, vector in controls(cases).items():
         assert all(abs(old - new) <= 1e-12 for old, new in zip(sealed["controls"][name], vector, strict=True))

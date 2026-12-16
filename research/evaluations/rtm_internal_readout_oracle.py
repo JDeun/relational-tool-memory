@@ -46,8 +46,10 @@ def measure(path, weights):
     trial.select_fixture(evidence["run"])
     cases = fresh.signed_cases(evidence, weights)
     exact = {case["attempt"]: sum(case["masses"][1::2]) for case in cases}
+    corrected = sealed.get("controls", {}).get("correctedExact")
+    corrected_by_attempt = dict(zip(exact, corrected, strict=True)) if corrected is not None else {}
     known = defaultdict(list)
-    floors = []
+    floors, corrected_gaps = [], []
     for entry in evidence["scopes"]:
         meta, group = entry["meta"], entry["group"]
         for row in entry["rows"]:
@@ -58,11 +60,16 @@ def measure(path, weights):
             gap = (optimum - exact[query["attempt"]]) ** 2
             floors.append(optimum * (1 - optimum))
             known[experiment.PANELS[group]].append(gap)
+            if corrected_by_attempt:
+                corrected_gaps.append((optimum - corrected_by_attempt[query["attempt"]]) ** 2)
     changes = [loss for values in known.values() for loss in values]
     assert len(changes) == len(cases) == 1024
-    return {"run": evidence["run"], "inputSeal": archive["seal"], "cases": len(cases),
-            "expectedBayesBrier": fmean(floors), "expectedGainCeiling": fmean(changes),
-            "expectedGainCeilingByPanel": {name: fmean(values) for name, values in known.items()}}
+    result = {"run": evidence["run"], "inputSeal": archive["seal"], "cases": len(cases),
+              "expectedBayesBrier": fmean(floors), "expectedGainCeiling": fmean(changes),
+              "expectedGainCeilingByPanel": {name: fmean(values) for name, values in known.items()}}
+    if corrected_gaps:
+        result["expectedGainCeilingAfterCorrection"] = fmean(corrected_gaps)
+    return result
 
 
 if __name__ == "__main__":
