@@ -18,10 +18,11 @@ import tomllib
 import zlib
 from collections.abc import Callable
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import partial
 from hashlib import sha256
 from pathlib import Path
+from random import Random
 from secrets import token_hex
 from tempfile import TemporaryDirectory
 from urllib.parse import parse_qsl
@@ -177,7 +178,11 @@ FIXTURES = {RUN: Fixture(RUN, TOOLS, FIELDS, parse),
                          extended_parse),
             689: Fixture(689, TOOLS, {"openapi": ("trial", "format_id"), "mcp": ("run", "profile_id")}, parse),
             693: Fixture(693, READOUT_TOOLS, {"openapi": ("attempt", "input_idx"), "mcp": ("state", "row_id")},
-                         readout_parse)}
+                         readout_parse),
+            696: Fixture(696, EXTENDED_TOOLS, {"openapi": ("check", "variant"), "mcp": ("option", "profile")},
+                         extended_parse),
+            697: Fixture(697, EXTENDED_TOOLS, {"openapi": ("context", "format"), "mcp": ("input", "type_id")},
+                         extended_parse)}
 fixture = FIXTURES[RUN]
 
 
@@ -214,6 +219,14 @@ def scope_manifest(split, group, weights_digest, *, reuse_prefix):
                                 "providers": {source: signed.signer(source, domain(split)).public_key().public_bytes_raw().hex()}}}
 
 
+def excursion(namespace, group):
+    rng = Random(f"{namespace}/excursion/{group}")
+    start = rng.randint(12, 28)
+    stop = start + rng.randint(10, 24)
+    alternate = (group // 4) * 4 + (group + rng.randrange(1, 4)) % 4
+    return start, stop, alternate
+
+
 def provider(source, request, *, outcome_seal=None):
     scope, episode, epoch, target = (request[k] for k in ("scope", "episode", "epoch", "target"))
     split = scope.split("-")[1]
@@ -229,6 +242,12 @@ def provider(source, request, *, outcome_seal=None):
             raise ToolProtocolError("Expected a separate held policy.")
         group = experiment.coordinates(episode)[0]
         policy = experiment.world(episode, namespace=namespace)
+        if fixture.run == 696:
+            start, stop, alternate = excursion(namespace, group)
+            if start <= experiment.coordinates(episode)[2] < stop:
+                other = episode + (alternate - group) * experiment.HELD_PER_SCOPE
+                changed = experiment.world(other, policy.gate, namespace=f"{namespace}/temporary/{group}")
+                policy = replace(policy, parsers=changed.parsers)
         if target != policy.query or target in request["profiles"]:
             raise ToolProtocolError("A forecast witness cannot inspect the held result.")
     version = fixture.before if epoch == "before" else fixture.after
