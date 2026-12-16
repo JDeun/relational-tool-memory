@@ -79,3 +79,16 @@ class Confirmation(unittest.TestCase):
         x[0, 11] = 0.01
         with self.assertRaises(AssertionError):
             method.decode(x)
+
+    def test_time_visibility(self):
+        import rtm_pair_temporal as temporal
+
+        x = np.random.default_rng(856).random((8, 32, 8, 4))
+        ref = temporal.features(x)
+        for t in range(8):
+            changed = x.copy()
+            changed[:, :, t + 1 :] = 0
+            for key, values in temporal.features(changed).items():
+                np.testing.assert_array_equal(values[:, :, : t + 1], ref[key][:, :, : t + 1])
+        np.testing.assert_array_equal(ref["ordered"][:, :, 0], ref["copies"][:, :, 0])
+        np.testing.assert_array_equal(ref["ordered"][:, :, 1:, 4:8], x[:, :, :-1])
