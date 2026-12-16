@@ -34,3 +34,28 @@ class GateChecks(unittest.TestCase):
         self.assertAlmostEqual(r["fixed"][0], 0.04)
         self.assertAlmostEqual(r["oracle"][0], 0.24)
         self.assertEqual(r["bestRate"][1], 0)
+
+    def test_transfer_controls_are_same_budget(self):
+        import rtm_cause_recheck_transfer as transfer
+
+        cells = [{"p": np.full((28, 64), 0.5)} for _ in range(128)]
+        controls = {k: [0] * 128 for k in transfer.audit.controls}
+        selection = {
+            k: [1] * 128
+            for k in ("whenChange", "whenFault", "directChange", "scaled", "always")
+        }
+        selection["never"] = controls["value"]
+        result = transfer.evaluate(
+            cells,
+            controls,
+            selection,
+            np.zeros((128, 64)),
+            np.arange(128) % 2 == 0,
+            np.arange(8192).reshape(128, 64) % 5,
+        )
+        self.assertFalse(result["pass"])
+        self.assertIn("random", result["margins"])
+        self.assertIn("always", result["margins"])
+        self.assertNotIn("none", result["margins"])
+        self.assertNotIn("all", result["margins"])
+        self.assertEqual(result["vsRemoved"]["gain"], 0)
