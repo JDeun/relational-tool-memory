@@ -40,12 +40,12 @@ class QwenBridge(nn.Module):
         return gate * (memory @ self.projection.T)
 
     @torch.no_grad()
-    def project(self):
+    def project(self, cap=PROJECTION_CAP):
         # Keep the FP32 product just inside the cap when the FP64 norm is at the boundary.
-        limit = PROJECTION_CAP * (1 - 4 * torch.finfo(self.projection.dtype).eps)
+        limit = cap * (1 - 4 * torch.finfo(self.projection.dtype).eps)
         norm = self.projection.double().norm().item()
         self.projection.mul_(limit / max(limit, norm))
-        assert self.projection.double().norm().item() <= PROJECTION_CAP
+        assert self.projection.double().norm().item() <= cap
 
     def logits(self, model, input_ids, memory, *, attention_mask=None, position_ids=None, merged_residual_dtype=None):
         assert memory.shape == (input_ids.shape[0], 64)

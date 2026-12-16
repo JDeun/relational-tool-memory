@@ -12,9 +12,15 @@ import numpy as np
 import rtm_learned_approval_support as support
 import torch
 import transformers
-from qwen_bridge import QwenBridge, fit_affine, joint_hypothesis_vectors
+from qwen_bridge import (
+    HYPOTHESIS_MASKS,
+    PROJECTION_CAP,
+    QwenBridge,
+    fit_affine,
+    joint_hypothesis_vectors,
+)
 from safetensors.torch import save_file
-from torch.nn.functional import binary_cross_entropy_with_logits
+from torch.nn.functional import binary_cross_entropy_with_logits, linear
 from transformers import (
     AutoConfig,
     AutoModelForCausalLM,
@@ -48,8 +54,9 @@ def tool_prompt(context, evidence=None):
 
 
 class Runtime:
-    def __init__(self, checkpoint, device):
+    def __init__(self, checkpoint, device, *, precise_tool_head=False):
         self.device = torch.device(device)
+        self.precise_tool_head = precise_tool_head
         dtype = torch.bfloat16 if self.device.type == "cuda" else torch.float32
         config = AutoConfig.from_pretrained(checkpoint, local_files_only=True, trust_remote_code=False)
         self.family = config.model_type
@@ -79,20 +86,34 @@ class Runtime:
     def logits(self, batch):
         return self.model(**batch, use_cache=False, logits_to_keep=1).logits[:, -1].float()
 
-    def odds(self, batch, bridge=None, memory=None):
-        if bridge is None:
-            output = self.logits(batch)
+    def tool_columns(self, batch):
+        columns = self.choices[:2]
+        if not self.precise_tool_head:
+            return self.logits(batch)[:, columns]
+
+        def float_head(layer, args, _result):
+            weights = layer.weight[columns].float()
+            bias = None if layer.bias is None else layer.bias[columns].float()
+            return linear(args[0].float(), weights, bias)
+
+        with self.model.get_output_embeddings().register_forward_hook(float_head):
+            return self.logits(batch)
+
+    def odds(self, batch, bridge=None, memory=None, *, offset=None):
+        if bridge is None and offset is None:
+            output = self.tool_columns(batch)
         else:
             def inject(_module, _args, result):
                 hidden = result[0] if isinstance(result, tuple) else result
                 final = hidden[:, -1].float()
-                updated = (final + bridge(final, memory)).to(hidden.dtype)
+                residual = bridge(final, memory) if offset is None else offset
+                updated = (final + residual).to(hidden.dtype)
                 joined = torch.cat((hidden[:, :-1], updated.unsqueeze(1)), dim=1)
                 return (joined, *result[1:]) if isinstance(result, tuple) else joined
 
             with self.layer.register_forward_hook(inject):
-                output = self.logits(batch)
-        return output[:, self.choices[1]] - output[:, self.choices[0]]
+                output = self.tool_columns(batch)
+        return output[:, 1] - output[:, 0]
 
 
 def chunks(values, size):
@@ -119,24 +140,41 @@ def tensors(runtime, rows, *, textual=False):
     return runtime.batch(texts), joint_hypothesis_vectors(mass, cues), labels
 
 
-def fit(runtime, batch_size):
+def seed_readout(runtime, bridge, batch, cap):
+    offset = torch.zeros((4, runtime.hidden_size), device=runtime.device, requires_grad=True)
+    gradient, = torch.autograd.grad(runtime.odds(batch, offset=offset).sum(), offset)
+    sensitivity = gradient.detach().cpu().double()
+    direction = torch.linalg.pinv(sensitivity, rtol=.001) @ torch.ones(4, dtype=torch.float64)
+    if not torch.isfinite(direction).all() or torch.linalg.vector_norm(direction) == 0:
+        raise RuntimeError("Cannot initialize a finite nonzero readout direction.")
+    with torch.no_grad():
+        polarity = bridge.projection.new_tensor([-1, 1] * 8)
+        bridge.projection[:, HYPOTHESIS_MASKS] = direction.to(bridge.projection)[:, None] * polarity * 4
+        bridge.project(cap)
+
+
+def fit(runtime, batch_size, seed):
     bridge = QwenBridge(runtime.layer_path, hidden_size=runtime.hidden_size).to(runtime.device)
-    optimizer = torch.optim.Adam(bridge.parameters(), lr=.002)
     base_input = runtime.batch([tool_prompt(ctx) for ctx in range(4)])
+    precise = runtime.precise_tool_head
+    cap, scale = (2., 1.) if precise else (PROJECTION_CAP, 8.)
+    if precise:
+        seed_readout(runtime, bridge, base_input, cap)
+    optimizer = torch.optim.Adam(bridge.parameters(), lr=.0004 if precise else .002)
     with torch.no_grad():
         baseline = runtime.odds(base_input)
     losses = []
-    for rows in chunks(synthetic(TRAIN, SEED), batch_size):
+    for rows in chunks(synthetic(TRAIN, seed), batch_size):
         optimizer.zero_grad(set_to_none=True)
         batch, memory, labels = tensors(runtime, rows)
         contexts = [ctx for ctx, *_ in rows]
-        logits = (runtime.odds(batch, bridge, memory) - baseline[contexts]) * 8
+        logits = (runtime.odds(batch, bridge, memory) - baseline[contexts]) * scale
         loss = binary_cross_entropy_with_logits(logits, labels)
         if not torch.isfinite(loss):
             raise RuntimeError("Nonfinite RTM training loss.")
         loss.backward()
         optimizer.step()
-        bridge.project()
+        bridge.project(cap)
         losses.append(float(loss.detach()))
     return bridge.eval().requires_grad_(False), losses
 
@@ -155,8 +193,8 @@ def scores(runtime, rows, batch_size, bridge=None, *, textual=False, timed=False
     return result, times
 
 
-def calibration(runtime, bridge, batch_size, textual):
-    rows = synthetic(CALIBRATION, SEED + 1)
+def calibration(runtime, bridge, batch_size, seed, textual):
+    rows = synthetic(CALIBRATION, seed + 1)
     values, _ = scores(runtime, rows, batch_size, bridge, textual=textual)
     return [fit_affine([val for (ctx, *_), val in zip(rows, values, strict=True) if ctx == key],
                        [p for ctx, _, p in rows if ctx == key]) for key in range(4)]
@@ -168,10 +206,10 @@ def probabilities(rows, logits, coefficients):
     return torch.tensor(output, dtype=torch.float64).sigmoid().tolist()
 
 
-def tool_evaluation(runtime, bridge, cases, batch_size):
-    fit_memory = calibration(runtime, bridge, batch_size, False)
-    fit_text = calibration(runtime, None, batch_size, True)
-    anchors = synthetic(CALIBRATION_TEST, SEED + 2)
+def tool_evaluation(runtime, bridge, cases, batch_size, seed):
+    fit_memory = calibration(runtime, bridge, batch_size, seed, False)
+    fit_text = calibration(runtime, None, batch_size, seed, True)
+    anchors = synthetic(CALIBRATION_TEST, seed + 2)
     anchor_logits, _ = scores(runtime, anchors, batch_size, bridge)
     anchor_mae = np.mean([abs(row[2] - value) for row, value in
                           zip(anchors, probabilities(anchors, anchor_logits, fit_memory), strict=True)])
@@ -250,13 +288,14 @@ def main():
     parser.add_argument("--release")
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--precise-tool-head", action="store_true")
     parser.add_argument("--bridge-output", type=Path)
     parser.add_argument("--audit", type=Path)
     args = parser.parse_args()
     if args.audit is not None:
         stored = json.loads(args.audit.read_bytes())
         inputs = json.loads(args.fixtures.read_bytes())
-        assert stored["run"] == RUN and stored["signedSeal"] == inputs["signedSeal"]
+        assert stored["run"] in (RUN, RUN + 1) and stored["signedSeal"] == inputs["signedSeal"]
         assert stored["publicInputs"] == inputs["publicInputs"]
         assert all(len(p) == len(inputs["signed"]) for p in stored["predictions"].values())
         stored["tool"]["trials"] = tool_metrics(inputs["signed"], stored["predictions"])
@@ -271,30 +310,33 @@ def main():
         source = json.loads((args.checkpoint / "rtm-source.json").read_text())
         assert (source["repo"], source["revision"]) == (repo, revision)
         assert all((args.checkpoint / name).is_file() for name in source["files"])
-    torch.manual_seed(SEED)
+    run = RUN + args.precise_tool_head
+    seed = SEED if run == RUN else 67201
+    torch.manual_seed(seed)
     torch.set_num_threads(4)
     start = perf_counter()
-    runtime = Runtime(args.checkpoint, args.device)
+    runtime = Runtime(args.checkpoint, args.device, precise_tool_head=args.precise_tool_head)
     print(f"{args.model}: loaded {runtime.family} {runtime.hidden_size} {runtime.layer_path}", file=sys.stderr, flush=True)
-    bridge, losses = fit(runtime, args.batch_size)
+    bridge, losses = fit(runtime, args.batch_size, seed)
     print(f"{args.model}: trained {len(losses)} bridge updates", file=sys.stderr, flush=True)
     fixtures = json.loads(args.fixtures.read_bytes())
     baseline = list(ordinary_logits(runtime, fixtures["public"], args.batch_size))
-    predictions, diagnostics = tool_evaluation(runtime, bridge, fixtures["signed"], args.batch_size)
+    predictions, diagnostics = tool_evaluation(runtime, bridge, fixtures["signed"], args.batch_size, seed)
     print(f"{args.model}: completed tool estimates", file=sys.stderr, flush=True)
     ordinary = ordinary_metrics(runtime, zip(baseline, ordinary_logits(runtime, fixtures["public"], args.batch_size), strict=True))
     diagnostics.update(trials=tool_metrics(fixtures["signed"], predictions))
     save_file({key: tensor.cpu() for key, tensor in bridge.state_dict().items()}, args.bridge_output)
     with args.bridge_output.open("rb") as stream:
         bridge_hash = file_digest(stream, "sha256").hexdigest()
-    result = {"run": RUN, "release": args.release, "model": repo, "revision": revision,
+    result = {"run": run, "release": args.release, "model": repo, "revision": revision,
               "environment": {"device": args.device, "gpu": torch.cuda.get_device_name() if args.device == "cuda" else None,
                               "precision": str(next(runtime.model.parameters()).dtype),
                               "pytorch": torch.__version__, "transformers": transformers.__version__},
               "adaptation": {"layer": runtime.layer_path, "hiddenSize": runtime.hidden_size,
                              "parameters": sum(p.numel() for p in bridge.parameters()),
                              "steps": len(losses), "firstLoss": losses[0], "lastLoss": losses[-1],
-                             "sha256": bridge_hash, "batchSize": args.batch_size},
+                             "sha256": bridge_hash, "batchSize": args.batch_size, "preciseToolHead": args.precise_tool_head,
+                             "seed": seed},
               "ordinary": ordinary, "ordinaryLogitsEqual": all(v["maxLogitDelta"] == 0 for v in ordinary.values()),
               "tool": diagnostics, "predictions": predictions, "signedSeal": fixtures["signedSeal"],
               "mmluRevision": fixtures["mmluRevision"], "weightsSha256": fixtures["weightsSha256"],
