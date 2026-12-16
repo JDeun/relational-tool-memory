@@ -62,6 +62,19 @@ def aggregate(rows, candidate):
     return result
 
 
+def numeric_prediction(models, weights, states, branch, target):
+    gate, known, seen = states[branch]
+    other = 1 - branch
+    other_gate, other_known, other_seen = states[other]
+    allowed = (MASKS & known) == seen
+    remote = (MASKS & other_known) == other_seen
+    own = models[branch][:, gate] * allowed
+    conditioned = weights @ own
+    updated = (weights * models[other][:, other_gate, remote].sum(axis=-1)) @ own
+    return (float(conditioned @ CELLS[:, target] / conditioned.sum()),
+            float(updated @ CELLS[:, target] / updated.sum()))
+
+
 def evaluate(tape, offered, prior, candidate):
     namespace = tape["namespace"]
     assert tape["run"] == retest.RUN and namespace == retest.namespace(tape["split"]) and tape["selected"] == candidate
@@ -80,7 +93,7 @@ def evaluate(tape, offered, prior, candidate):
         exact_states, _ = routes.states(row["initial"], (row["preview"],), include_pool=False)
         other = 1 - branch
         gate, known, seen = exact_states[branch]
-        other_gate, other_known, other_seen = exact_states[other]
+        other_gate = exact_states[other][0]
         target = row["query"]
         outcome = row["actual"]["values"]["parser"]
         assert gate == other_gate and not known & 1 << target
@@ -91,15 +104,9 @@ def evaluate(tape, offered, prior, candidate):
         predicted["oraclePolicyBoth"] = float(exact_prediction(panels[scope], exact_states, branch, target, both=True))
         predicted["oraclePolicyLocal"] = float(exact_prediction(panels[scope], exact_states, branch, target, both=False))
         for name in names:
-            allowed = (MASKS & known) == seen
-            remote = (MASKS & other_known) == other_seen
-            weight = hypotheses[scope][name]
-            own = offered[name][branch][:, gate] * allowed
-            conditioned = weight @ own
-            prediction = float(conditioned @ CELLS[:, target] / conditioned.sum())
+            prediction, both = numeric_prediction(offered[name], hypotheses[scope][name], exact_states, branch, target)
             assert abs(prediction - archived[name]) <= 1e-8
-            updated = (weight * offered[name][other][:, gate, remote].sum(axis=-1)) @ own
-            predicted[f"both/{name}"] = float(updated @ CELLS[:, target] / updated.sum())
+            predicted[f"both/{name}"] = both
         rows.append({"panel": row["panel"], "truth": float(truth), "outcome": outcome, "forecasts": predicted})
     return rows
 
