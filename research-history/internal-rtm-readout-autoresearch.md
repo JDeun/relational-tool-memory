@@ -53,3 +53,30 @@ R669·R677·R679의 기대 개선 상한은 각각 `0.000413`, `0.000391`, `0.00
 기존 R674 원본에서는 관측을 정정한 뒤 확률이 얼마나 달라지는지 재생합니다. 새 R683은 다른 스코프 키·정책 인스턴스와 네 로컬 도구의 독립 OpenAPI·MCP 공급자를 사용합니다. 두 도구에는 검사 페이로드 조건에 따라 두 모드가 같은 결과를 내는 경우를 섞습니다. 16개 스코프의 1,024건에서 기존 합산, 목표 페이로드의 매핑만 적용한 합산, 정정된 기억의 정확 합산, 그 정정된 기억을 모델 내부에서 읽는 동결 OLMo 2 1B를 함께 봉인합니다. 보정 계수와 어댑터는 R675를 사용합니다.
 
 정정된 관계 기억의 개선은 기존 합산 대비 Brier 감소 `0.002` 이상과 95% 쌍체 구간 하한 양수로 판단합니다. 내부 판독의 추가 개선은 같은 정정 근거를 합산한 대조군 대비 개선 `0.002` 이상, 95% 쌍체 구간 하한 양수, 새 구조군에서 평균 열화 없음으로 판단합니다. 공개 일반 612문항의 로짓과 1,024건 확률 제출을 확인합니다.
+
+### R682 재생 결과
+
+R674 보류 1,024건 중 30건에서 통제 검사 두 모드의 목표 페이로드 결과가 같았습니다. 기존 합산의 Brier `0.16981`이 목표의 결과 매핑만 반영하면 `0.15436`, 비판별 관측을 리비전 추론에서도 분리하면 `0.15150`으로 낮아졌습니다. 기존 합산 대비 개선의 쌍체 95% 구간은 `[0.01448, 0.02202]`, 목표 매핑만 한 경우 대비 개선 구간은 `[0.00117, 0.00460]`이었습니다. 모든 검사가 모드를 구분한 R677에서는 정정 전후 점수가 같았고, 마스킹한 업데이트는 원래의 전체 관측 사후분포를 수치 허용 오차 `1e-12` 안에서 재현했습니다. [R674 재생](../research/results/rtm-autoresearch-682-instrument-replay-674.json) · [R677 대조 재생](../research/results/rtm-autoresearch-682-instrument-replay-677.json)
+
+## 재현
+
+로컬 PyTorch 환경에서 다음 명령으로 서명, 예측 봉인과 채점을 다시 확인합니다. `dataset`은 기존 제품과 두 전향 시험의 공개 기록만 읽습니다. R678의 판독은 GB10에서 계산한 [동결 모델 내부 상태](../research/results/rtm-autoresearch-678-input-states/)로 재현합니다.
+
+```sh
+export PYTHONPATH=".:tests:research/runtime:research/evaluations"
+RTM_WEIGHTS=research/models/rtm-paired-revision.safetensors
+RTM_STATES=research/results/rtm-autoresearch-678-input-states
+python research/evaluations/rtm_internal_readout.py --revision-weights "$RTM_WEIGHTS" dataset \
+  --archives research/results/rtm-autoresearch-669-product-evidence-gb10.json.gz \
+  research/results/rtm-autoresearch-674-fresh-tool-evidence-gb10.json.gz \
+  research/results/rtm-autoresearch-677-fresh-tool-evidence-gb10.json.gz \
+  --output "$RTM_DEV_SET"
+python research/evaluations/rtm_internal_readout.py --revision-weights "$RTM_WEIGHTS" screen \
+  --data "$RTM_DEV_SET" --features "$RTM_STATES/qwen-2b.json.gz" "$RTM_STATES/olmo-1b.json.gz"
+python research/evaluations/rtm_internal_readout.py --revision-weights "$RTM_WEIGHTS" audit \
+  --data research/results/rtm-autoresearch-679-internal-readout-evidence.json.gz
+python research/evaluations/rtm_instrument_aware_readout.py --revision-weights "$RTM_WEIGHTS" replay \
+  --data research/results/rtm-autoresearch-674-fresh-tool-evidence-gb10.json.gz
+```
+
+`RTM_DEV_SET`은 새 출력 파일 경로입니다. [R679의 동결 판독 가중치](../research/models/rtm-r679-readouts.safetensors)는 [공개 전 봉인](../research/results/rtm-autoresearch-679-forecast-commitment.json)의 SHA-256에 연결돼 있습니다.
