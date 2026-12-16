@@ -112,8 +112,19 @@ def comparison(delta, novel):
     return {"gain": gain, "interval": ci, "novel": unseen, "pass": gain >= 0.002 and ci[0] > 0 and unseen >= 0}
 
 
-def study(x, ctx, y, files):
-    rows = encode(x, ctx)
+def verified_rows(x, ctx, source):
+    expected = encode(x, ctx)
+    if source is None:
+        return expected
+    assert len(source) == len(expected)
+    for (k, m, q), (index, v, p) in zip(source, expected, strict=True):
+        assert k == index and p == q
+    np.testing.assert_allclose([t[1] for t in source], [t[1] for t in expected], rtol=0, atol=1e-10)
+    return source
+
+
+def study(x, ctx, y, files, queries=None, output=None):
+    rows = verified_rows(x, ctx, queries)
     mass = np.asarray([row[1][:4] for row in rows]) * 4
     features = {"cells": mass, "cells2": quadratic(mass), "inputs2": quadratic(x[:, [0, 1, 3]])}
     proof = {}
@@ -135,6 +146,15 @@ def study(x, ctx, y, files):
         predictions[k], off, settings[k] = tune(x, ctx, y[:N], f)
         if k in proof:
             predictions[k + "/off"] = off
+    if output is not None:
+        b.fresh.write(
+            output,
+            {
+                "forecasts": {k: v.tolist() for k, v in predictions.items()},
+                "regenerated": encode(x, ctx),
+                "labels": y.tolist(),
+            },
+        )
     a, c = x[N:, 0], x[N:, 1]
     target = y[N:]
     predictions.update(use=a, ignore=c, oracle=np.where((a - target) ** 2 < (c - target) ** 2, a, c))
@@ -163,14 +183,18 @@ def main():
     parser = argparse.ArgumentParser()
     modes = parser.add_subparsers(dest="mode", required=True)
     modes.add_parser("prepare").add_argument("output", type=Path)
-    modes.add_parser("audit").add_argument("proofs", type=Path, nargs="+")
+    audit = modes.add_parser("audit")
+    audit.add_argument("proofs", type=Path, nargs="+")
+    audit.add_argument("--queries", type=Path)
+    audit.add_argument("--export", type=Path)
     args = parser.parse_args()
     torch.set_num_threads(1)
     x, ctx, y = load()
     if args.mode == "prepare":
         b.fresh.write(args.output, {"rows": encode(x, ctx)})
     else:
-        b.decoder.print_report(study(x, ctx, y, args.proofs))
+        rows = b.fresh.read(args.queries)["rows"] if args.queries else None
+        b.decoder.print_report(study(x, ctx, y, args.proofs, rows, args.export))
 
 
 if __name__ == "__main__":
