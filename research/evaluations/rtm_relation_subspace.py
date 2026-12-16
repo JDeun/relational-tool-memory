@@ -96,7 +96,7 @@ def infer(args):
     if args.delayed:
         assert args.calibrated
         data = fresh.read(args.delayed)
-        assert set(data) == {"rows"} and len(data["rows"]) in ((256, 512, 768) if args.reuse else (512,))
+        assert set(data) == {"rows"} and len(data["rows"]) in ((256, 512, 768, 4096) if args.reuse else (512,))
         rows = data["rows"]
         for ctx, mass, value in rows:
             assert (
