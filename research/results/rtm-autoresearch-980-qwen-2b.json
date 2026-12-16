@@ -1,0 +1,41 @@
+{
+  "model": "qwen-2b",
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "attained": 1.3879858443255344e-05,
+      "evaluated": 395,
+      "location": [
+        0.0,
+        0.15625
+      ],
+      "original": -0.0006204686549498573,
+      "result": "below",
+      "upper": 0.000498823546103832
+    },
+    "848": {
+      "attained": 4.089863828315998e-05,
+      "evaluated": 551,
+      "location": [
+        0.0,
+        0.375
+      ],
+      "original": -0.0002464018709621152,
+      "result": "below",
+      "upper": 0.0004997367101554909
+    },
+    "886": {
+      "attained": 0.0,
+      "evaluated": 425,
+      "location": [
+        0.0,
+        0.0
+      ],
+      "original": -0.00045313759980383783,
+      "result": "below",
+      "upper": 0.0004992126739924275
+    }
+  },
+  "proof": "5927544b59a30168d3a3c4eca7918bff478027ef29b9fc592ceb9863b18f23d7",
+  "run": 980
+}
