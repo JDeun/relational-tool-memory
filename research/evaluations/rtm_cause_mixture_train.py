@@ -1,4 +1,4 @@
-"""R912/983. Train a shared reversible log weight in a frozen LM for three competing explanations."""
+"""R912/983/993. Train a shared reversible log weight in a frozen LM for three competing explanations."""
 
 import argparse
 import json
@@ -25,7 +25,7 @@ def validate_inputs(data):
     return version + 1, key
 
 
-def run(args):
+def run(args, *, canonical=False):
     assert not args.output.exists()
     data = write.fresh.read(args.data)
     run_id, key = validate_inputs(data)
@@ -52,6 +52,21 @@ def run(args):
 
     prev, now = fit.inputs(data["sets"][4:], runtime.device)
     assert len(prev) == 24576
+    learn = fit.fit
+    details = {}
+    if canonical:
+        import rtm_orientation_fit as orientation
+
+        assert run_id == 983
+        run_id = 993
+        learn = orientation.train
+        a, c, u = orientation.orient(prev, now)
+        a2, c2, v = orientation.orient(prev.flip(-1), now.flip(-1))
+        assert torch.equal(u, -v)
+        for x, y in ((a, a2), (c, c2)):
+            assert torch.equal(x[u != 0], y[u != 0])
+        details = {"orientation": u.to(torch.int8).cpu().tolist()}
+        prev, now = a, c
     with torch.no_grad():
         before = list(
             cross.ordinary_logits(runtime, public, 16, add_special_tokens=True)
@@ -59,7 +74,7 @@ def run(args):
     torch.cuda.synchronize()
     torch.cuda.reset_peak_memory_stats()
     start = perf_counter()
-    w, loss = fit.fit(data, objective, runtime.device)
+    w, loss = learn(data, objective, runtime.device)
     torch.cuda.synchronize()
     training = perf_counter() - start
     print(args.model, "trained", training, flush=True)
@@ -121,6 +136,7 @@ def run(args):
         for p in model.parameters()
     )
     proof = {
+        **details,
         "run": run_id,
         "inputs": key,
         "model": args.model,
@@ -149,5 +165,7 @@ if __name__ == "__main__":
     parser.add_argument("--model", required=True)
     for k in ("checkpoint", "bridge", "report", "public", "data", "output"):
         parser.add_argument("--" + k, type=Path, required=True)
+    parser.add_argument("--canonical", action="store_true")
+    args = parser.parse_args()
     torch.set_num_threads(1)
-    run(parser.parse_args())
+    run(args, canonical=args.canonical)

@@ -13,7 +13,7 @@ full, b = direct.full, direct.b
 
 
 def validate(proof, model, expected_report, run=912):
-    assert run in (912, 983) and proof["run"] == run
+    assert run in (912, 983, 993) and proof["run"] == run
     assert train.DIGEST == direct.DIGEST
     assert proof["inputs"] == (train.DIGEST if run == 912 else train.ALIGNED)
     assert proof["model"] == model and proof["report"] == expected_report
