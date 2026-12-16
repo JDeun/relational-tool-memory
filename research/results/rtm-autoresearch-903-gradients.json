@@ -1,0 +1,16 @@
+{
+  "bilinear": {
+    "explicitGradient": 0.0003313951310701668,
+    "explicitMatrixNorm": 1.0560965538024902,
+    "initialBrier": 0.19358783960342407,
+    "nativeGradient": 0.0
+  },
+  "inputs": "ff7a9d01bdf7eda859d2a82b843b79ccd6f3b86c33503781f8d8a53dca2aa8aa",
+  "linear": {
+    "explicitGradient": 0.0008215439156629145,
+    "explicitMatrixNorm": 0.5611997246742249,
+    "initialBrier": 0.19358783960342407,
+    "nativeGradient": 0.0
+  },
+  "torch": "2.15.0"
+}
