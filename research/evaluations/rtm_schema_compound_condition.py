@@ -2,15 +2,18 @@
 
 import argparse
 import json
+import sqlite3
 import subprocess
 import sys
-from contextlib import ExitStack
+from contextlib import ExitStack, closing
+from datetime import datetime, timezone
 from functools import partial
 from hashlib import sha256
 from itertools import product
 from pathlib import Path
 from secrets import token_hex
 from tempfile import TemporaryDirectory
+from time import monotonic
 
 import rtm_grouped_memory_training as grouped
 import rtm_schema_joint_readout as supplier
@@ -19,9 +22,11 @@ from rtm_matched_route_revalidation import persistent_http_tool
 from rtm_schema_conditional_forecast import intervene
 from rtm_schema_context_condition import ContextTrial
 from rtm_schema_release import serve
+from rtm_three_role_sustained_load import WINDOW, interrupt_append, mixed_load
 
 from rtm_model.discovery import Evidence
 from rtm_model.request_condition import (PROFILE_COUNT, RequestConditionGrid, condition_candidates, outcomes, version_space)
+from rtm_service.ledger import Ledger
 
 TRIALS = {"http": (188, "and", 2, 2, 6), "mcp": (8, "xor", 1, 2, 1)}
 PAYLOAD_PATHS = {"http": ("tests", "serial"), "mcp": ("batch", "sequence")}
@@ -203,8 +208,8 @@ def repair(role, arm, trial, peer, peer_trial):
     return {"withdrawn": targets, "recovery": recovered, "forecasts": expected}
 
 
-def run(checkpoint, weights, release):
-    with TemporaryDirectory(prefix="rtm-compound-request-") as folder, ExitStack() as resources:
+def run(checkpoint, weights, release, *, windows=0, workdir=None):
+    with TemporaryDirectory(prefix="rtm-compound-request-", dir=workdir) as folder, ExitStack() as resources:
         root = Path(folder)
         cases, adapters, signatures = {}, {}, {}
         for role, (mask, *policy) in TRIALS.items():
@@ -230,15 +235,52 @@ def run(checkpoint, weights, release):
             arms = {role: ContextTrial(read, write, adapters[role], case) for role, case in cases.items()}
             trials = {role: qualified_trial(arm, role) for role, arm in arms.items()}
             recovered = repair("http", arms["http"], trials["http"], arms["mcp"], trials["mcp"])
-            supplier.stop(process)
+            stable = {"http": recovered["forecasts"], "mcp": trials["mcp"]["forecasts"]}
+            if windows:
+                started = datetime.now(timezone.utc).isoformat()
+                workload = mixed_load(arms, stable, executor, windows)
+                ended = datetime.now(timezone.utc).isoformat()
+                for role, arm in arms.items():
+                    stable[role] = {point: {**reply, "revision": arm.revision} for point, reply in stable[role].items()}
+                    assert supplier.read_all(arm, stable[role]) == stable[role]
+                interrupted, killed = interrupt_append(process, database, arms["mcp"])
+            else:
+                supplier.stop(process)
+        if windows:
+            peer = arms["mcp"]
+            last_committed, _ = Ledger(database).get(peer.name)
+            assert last_committed in (peer.revision, peer.revision + 1)
         with serve(root, options, database, viewer, executor, startup_timeout=280) as (_, read, write):
-            for role, arm in arms.items():
+            for arm in arms.values():
                 arm.reads, arm.writes = read, write
-                expected = recovered["forecasts"] if role == "http" else trials[role]["forecasts"]
-                assert supplier.read_all(arm, expected) == expected
+            if windows:
+                revision = peer.revision + 1
+                status, reply = peer.request("POST", "events", interrupted)
+                assert status == (200 if last_committed == revision else 201) and reply["revision"] == revision
+                assert peer.request("POST", "events", interrupted) == (200, {"revision": revision, "replayed": True})
+                peer.revision = revision
+                stable["mcp"] = {point: {**answer, "revision": revision} for point, answer in stable["mcp"].items()}
+            for role, expected in stable.items():
+                assert supplier.read_all(arms[role], expected) == expected
+            if windows:
+                recovery_seconds = monotonic() - killed
         audit = json.loads(subprocess.check_output([sys.executable, "-m", "rtm_service", "audit-schema",
-                                                    "--db", database, *common], timeout=280))
+                                                    "--db", database, *common], timeout=600 if windows else 280))
         assert audit == {arm.name: arm.revision for arm in arms.values()}
+        if windows:
+            with closing(sqlite3.connect(database)) as db:
+                journal = db.execute("PRAGMA journal_mode").fetchone()[0]
+                matches, = db.execute("SELECT count(*) FROM events WHERE name=? AND event_id=?",
+                                      (peer.name, interrupted["event_id"])).fetchone()
+            assert matches == 1
+            return {"run": 652, "release": release, "windows": windows, "windowSeconds": WINDOW,
+                    "loadStartedUtc": started, "loadEndedUtc": ended, "load": workload,
+                    "accepted": all(row["accepted"] for rows in workload.values() for row in rows) and recovery_seconds <= 90,
+                    "recoverySeconds": recovery_seconds, "sqliteVersion": sqlite3.sqlite_version, "serviceJournal": journal,
+                    "appendCount": matches, "restoredAfterRestart": True, "audit": audit,
+                    "isolationForecasts": len(trials["mcp"]["forecasts"]),
+                    "qualifiedForecasts": {role: len(result["forecasts"]) for role, result in trials.items()},
+                    "signatures": {role: len(verified) for role, verified in signatures.items()}}
         return {"run": 651, "release": release, "trials": trials, "repair": recovered, "audit": audit,
                 "signatures": {role: len(verified) for role, verified in signatures.items()}}
 
@@ -249,11 +291,15 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--weights", type=Path)
     parser.add_argument("--release")
+    parser.add_argument("--windows", type=int, default=0)
+    parser.add_argument("--workdir", type=Path)
     args = parser.parse_args()
     if args.exact:
         result = exact_checks()
     else:
         if not all((args.checkpoint, args.weights, args.release)):
             parser.error("Physical qualification requires checkpoint, weights and release")
-        result = run(args.checkpoint, args.weights, args.release)
+        if args.windows < 0:
+            parser.error("Expected zero or a positive number of load windows")
+        result = run(args.checkpoint, args.weights, args.release, windows=args.windows, workdir=args.workdir)
     print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
