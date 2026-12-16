@@ -111,6 +111,8 @@ GB10의 통제 OpenAPI·MCP 공급자에서 16개 스코프의 1,024건을 모�
 
 동일 증거의 직접 구조 계산은 0.18209, 경험 빈도는 0.17257, 학습된 관계 분포의 정확 합산은 0.16981이었습니다. Qwen 2B는 기존 제품 대비 차이의 하한 −0.00238로 사전 허용 폭 −0.005 안에 들었습니다. 기존 제품과 Qwen 2B·OLMo 2 1B의 경험 빈도 대비 구간에는 0이 포함됐습니다. 학습된 관계를 읽는 가치는 구조 계산 대비 재현됐고, 백본 내부 판독이 같은 분포의 정확 합산보다 추가로 개선한다는 근거는 확보하지 못했습니다. [채점표](../research/results/rtm-autoresearch-674-fresh-tool-gb10.json) · [서명된 예측·실행 증거](../research/results/rtm-autoresearch-674-fresh-tool-evidence-gb10.json.gz)
 
+채점 후 도구별로 분해하니 Qwen 2B와 OLMo 2 1B의 경험 빈도 대비 점수 방향이 도구에 따라 달랐습니다. JSON 제어 문자에서는 경험 빈도 `0.15280`, Qwen `0.14792`, OLMo `0.14867`이었고 base32 대소문자에서는 각각 `0.15772`, `0.16215`, `0.16253`이었습니다. 이 분해는 후속 검증을 위한 진단이며 위 채택 기준은 전체 봉인 표본으로 판정했습니다.
+
 기존 R669 실행기는 이전 원본 채점 결과를 그대로 재현했습니다. R674에서 GB10과 Mac이 다시 계산한 관계 질량의 차이는 최대 `2.22e-16`이었습니다. 감사에서는 봉인 해시와 서명을 그대로 확인하고, 재계산한 확률에 기존 대조 검증과 같은 절대 허용 오차 `1e-12`를 적용합니다. 두 장치의 감사 출력이 바이트 단위로 일치했습니다.
 
 ```sh
@@ -124,9 +126,23 @@ python research/evaluations/rtm_fresh_backbone_trial.py \
 
 R672 판독 학습법을 Qwen3.5 4B, Gemma 4 E4B, Gemma 4 12B, OLMo 2 1B와 OLMo 3 7B에 같은 합성 분포로 적용합니다. 기존에 봉인한 R669 요청으로 우선 효용을 재생 검증합니다. 과학·지식·다국어 점수는 모델의 기본 토크나이저를 사용하는 R673 설정으로 채점합니다. 새 독립 결과를 본 뒤 학습 설정을 고르지 않습니다.
 
+R675는 위 재현 절차에서 `--precise-tool-head --extended`를 함께 전달합니다. 모델별 체크포인트는 평가 코드의 `MODEL_REVISION`과 같아야 하며, `--bridge-output`의 가중치와 표준 출력의 보고서를 다음 평가에 함께 사용합니다.
+
 ## R676 수학 생성 벤치마크 등록
 
 [OpenAI GSM8K](https://huggingface.co/datasets/openai/gsm8k)의 고정 리비전에서 해시 순서로 학습 분할 예시 네 개와 시험 분할 48개를 고릅니다. 모델의 기본 시작 토큰, 동일한 네 예시, 탐욕적 토큰 선택과 최대 192개 생성 토큰을 사용합니다. 각 요청은 마지막 `####`의 수치로 채점합니다. 도구 관계 판독 전후에 수학 답과 생성 토큰을 비교합니다. 네 예시와 고정 표본을 사용한 진단으로 기록합니다.
+
+GSM8K `main`을 고정 리비전에서 받아 각각 `train.parquet`, `test.parquet`로 두고, 리비전은 `revision` 파일에 적습니다. 도구 출제는 위 R669 재현 단계의 `rtm-r671-fixtures.json`을 사용합니다. [GSM8K 고정 리비전](https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866/main)
+
+```sh
+export PYTHONPATH=".:tests:research/runtime:research/evaluations"
+python research/evaluations/rtm_math_generation_isolation.py prepare \
+  --source "$GSM8K" --output /tmp/rtm-gsm8k-fixtures.json
+python research/evaluations/rtm_math_generation_isolation.py evaluate \
+  --model "$MODEL" --checkpoint "$CHECKPOINT" --bridge "$BRIDGE" --report "$REPORT" \
+  --fixtures /tmp/rtm-gsm8k-fixtures.json --tool-fixtures /tmp/rtm-r671-fixtures.json \
+  --release "$(git rev-parse HEAD)"
+```
 
 ## R677 큰 백본의 전향 평가 등록
 

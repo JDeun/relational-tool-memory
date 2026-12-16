@@ -36,7 +36,7 @@ BRIDGES = {
     677: {
         "qwen-4b": (675, "ae545cc6a67b7ccb85e56a766849667c664c2929de97e9612fe3faf5f12a4e64"),
         "gemma-e4b": (675, "65d7f3c5298eedbed4928cb9395c3178246feb2d5ff7e861d0fb2824303b34e5"),
-        "olmo3-7b": (675, None),
+        "olmo3-7b": (675, "8cf8932cb903bf9b7528cb008923930ad4ffbaf16b27ace792153bbf226e399f"),
         "gemma-12b": (675, None),
     },
 }
