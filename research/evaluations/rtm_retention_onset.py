@@ -105,9 +105,10 @@ def evaluate(phase, y, off, a, q, c):
     }
 
 
-def report():
+def load_data():
     entries, key = trial.load()
     groups = []
+    checks = []
     for v in trial.versions:
         if (v - 949) % 8 >= 4:
             continue
@@ -116,6 +117,13 @@ def report():
             e = entries[str(j)]
             y = trial.decode(j, e, key, trial.b.fresh.read(trial.target(j)))
             x = np.array([cell["p"] for cell in e["cells"]])
+            checks.append(
+                [
+                    np.isin(np.arange(64), cell["steps"])
+                    for flag, cell in zip(e["matched"], e["cells"], strict=True)
+                    if flag
+                ]
+            )
             worlds.append(
                 np.stack([trial.plan.phases(j, e), y, *np.moveaxis(x[:, :4], 1, 0)], 1)[
                     e["matched"]
@@ -123,11 +131,17 @@ def report():
             )
         groups.append(np.stack(worlds, 1))
     data = np.asarray(groups).reshape(2, 4, 8, 2, 6, 64)
+    checked = np.asarray(checks).reshape(2, 4, 2, 8, 64).swapaxes(2, 3)
+    return key, np.moveaxis(data, -2, 0), checked
+
+
+def report():
+    key, values, _ = load_data()
     return {
         "run": 967,
         "newTargets": 0,
         "commitment": key,
-        **evaluate(*np.moveaxis(data, -2, 0)),
+        **evaluate(*values),
     }
 
 
