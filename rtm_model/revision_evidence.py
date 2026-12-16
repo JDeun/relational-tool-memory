@@ -61,10 +61,7 @@ class RevisionEvidence:
         require(len(set(providers.values())) == len(providers), "Revision providers must have distinct signing keys.")
         require(settings["weights_sha256"] == weights.digest, "The revision weights do not match the manifest digest.")
         require(len(profiles) == PROFILES and len(set(profiles)) == PROFILES, "Expected four distinct approved parser profiles.")
-        binding = ["rtm/paired-revision/1", scope, schema_digest, profiles, providers, weights.digest]
-        if self.reuse_prefix:
-            binding.append("reuse-prefix")
-        self.plan = digest(binding)
+        self.plan = digest(["rtm/paired-revision/1", scope, schema_digest, profiles, providers, weights.digest])
         self.scope, self.profiles, self.providers, self.weights = scope, tuple(profiles), dict(providers), weights
 
     def key(self, source):
