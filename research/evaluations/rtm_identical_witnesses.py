@@ -21,7 +21,7 @@ def penalty(a, b):
     return gap
 
 
-def records(data, weights):
+def records(data, weights, *, describe=False):
     trial.select_fixture(729)
     for i, scope in enumerate(data["groups"]["729"]):
         group = scope["group"]
@@ -40,7 +40,11 @@ def records(data, weights):
             if start <= j < stop:
                 a = oracle_probability(gate, route, target, (known, seen), new, episode)
                 b = oracle_probability(gate, route, target, (0, 0), group, episode)
-                inputs.append((a, b))
+                if describe:
+                    point = inspections.requests[j][2] if cases[j]["selected"]["gain"] else None
+                    inputs.append((a, b, gate, route, target, group, episode, point, seen))
+                else:
+                    inputs.append((a, b))
         assert len(inputs) == stop - start
         yield scope["meta"]["name"], inputs
 
