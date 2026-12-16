@@ -79,3 +79,28 @@ class ResponseValue(unittest.TestCase):
         for alpha in np.linspace(0, 1, 101):
             gain = (p - y) ** 2 - (p + alpha * (q - p) - y) ** 2
             self.assertTrue((best >= gain - 1e-14).all())
+
+    def test_overlapping_withdrawals_keep_equal_environment_weight(self):
+        import rtm_cause_withdraw_score as withdraw
+
+        gain = np.array([[[1.0, 1.0], [1.0, 1.0]], [[0.0, 0.0], [0.0, 0.0]]])
+        valid = np.array(
+            [[[True, True], [True, True]], [[True, False], [False, False]]]
+        )
+        means, counts = withdraw.estimate(gain, valid)
+        np.testing.assert_array_equal(counts, [4, 1])
+        self.assertAlmostEqual(float(means.mean()), 0.5)
+        self.assertNotEqual(float(means.mean()), float(gain[valid].mean()))
+
+    def test_censor_at_end_without_zero_padding_bias(self):
+        import rtm_cause_withdraw_score as withdraw
+
+        step = np.tile(np.arange(56, 64), (384, 1))
+        early = np.ones((384, 8))
+        base = np.zeros((384, 64))
+        paths = [[[1.0] * n for n in range(8, 0, -1)] for _ in range(384)]
+        gain, valid = withdraw.differences(paths, step, early, base, base)
+        self.assertEqual(valid.sum(), 384 * 36)
+        means, counts = withdraw.estimate(gain[..., 1:5], valid[..., 1:5])
+        np.testing.assert_array_equal(counts, np.full((3, 128), 22))
+        self.assertTrue((means == 1).all())
