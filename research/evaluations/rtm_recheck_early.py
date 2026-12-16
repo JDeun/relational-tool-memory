@@ -58,15 +58,27 @@ def sweep(q, loss):
     }
 
 
-def prepare():
+def training_inputs():
     key, rows, x, y = p.load(learn.PATHS)
     src, held, ref, archive = r.prepare()
     assert src == b.fresh.read(r.LOCK) and key == src["source"][0]
     prices = p.expected(x[:128])["value"]
-    fitted = sweep(
-        ratios(x[:128], prices),
-        ((np.array([v["p"] for v in rows[:128]]) - y[:, None, :]) ** 2).mean(-1),
+    return (
+        src,
+        held,
+        ref,
+        archive,
+        prices,
+        (
+            ratios(x[:128], prices),
+            ((np.array([v["p"] for v in rows[:128]]) - y[:, None, :]) ** 2).mean(-1),
+        ),
     )
+
+
+def prepare():
+    src, held, ref, archive, prices, train = training_inputs()
+    fitted = sweep(*train)
     q = ratios(np.array([v["x"] for v in held]), prices)
     first, selected, original = decisions(q, np.array([0.0, fitted["rate"], 1.0]))
     np.testing.assert_array_equal(first, ref["first"])
@@ -87,8 +99,12 @@ def prepare():
 
 
 def report():
-    lock, rows, ref, archive, q = prepare()
-    assert lock == b.fresh.read(LOCK)
+    return evaluate(prepare(), LOCK, sweep, 0.0)
+
+
+def evaluate(bundle, path, optimizer, allowance):
+    lock, rows, ref, archive, q = bundle
+    assert lock == b.fresh.read(path)
     _, y, phase, novel = r.labels(archive)
     loss = (np.array([v["p"] for v in rows]) - y.reshape(512, 1, 64)) ** 2
     sel = np.array(lock["selected"])
@@ -107,7 +123,7 @@ def report():
     panels = {}
     for i, k in enumerate(("827", "848", "886", "923")):
         sl = slice(i * 128, (i + 1) * 128)
-        oracle = sweep(q[sl], loss[sl].mean(-1))
+        oracle = optimizer(q[sl], loss[sl].mean(-1))
         diff = errors["value"][i] - own[i]
         row = learn.score.check.compare(diff)
         row.update(
@@ -124,7 +140,7 @@ def report():
                 for j, label in enumerate(learn.score.check.phases.NAMES)
             },
         )
-        assert oracle["gain"] >= row["gain"] - 1e-12
+        assert oracle["gain"] + allowance >= row["gain"] - 1e-12
         row["pass"] = (
             row["pass"]
             and row["gain"] >= 0.0005
@@ -133,14 +149,16 @@ def report():
         )
         panels[k] = row
     return {
-        "run": 930,
+        "run": lock["run"],
         "newTargets": 0,
         "heldTargets": 32768,
         "lock": r.trial.digest(lock),
         "training": lock["training"],
         "panels": panels,
         "pass": all(v["pass"] for v in panels.values()),
-        "excluded": any(v["oracle"]["gain"] < 0.0005 for v in panels.values()),
+        "excluded": any(
+            v["oracle"]["gain"] + allowance < 0.0005 for v in panels.values()
+        ),
     }
 
 
