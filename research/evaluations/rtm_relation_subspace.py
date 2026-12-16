@@ -96,7 +96,7 @@ def infer(args):
     if args.delayed:
         assert args.calibrated
         data = fresh.read(args.delayed)
-        assert set(data) == {"rows"} and len(data["rows"]) == 512
+        assert set(data) == {"rows"} and len(data["rows"]) == (256 if args.reuse else 512)
         rows = data["rows"]
         for ctx, mass, value in rows:
             assert (
@@ -113,7 +113,16 @@ def infer(args):
     proj = (proj / runtime.hidden_size**0.5).to(runtime.device)
     states = []
     if args.calibrated:
-        basis, calibration = calibrate(runtime, new)
+        if args.reuse:
+            assert args.delayed
+            source = fresh.read(args.reuse)
+            assert source["model"] == args.model and source["bridge"] == hidden.sha256_file(args.bridge)
+            calibration = source["calibration"]
+            assert calibration["inputs"] == digest(calibration_rows())
+            basis = torch.tensor(calibration["basis"], dtype=torch.float32, device=runtime.device)
+            assert basis.shape == (runtime.hidden_size, 16)
+        else:
+            basis, calibration = calibrate(runtime, new)
         proj = torch.cat([proj, basis], dim=1)
 
     def capture(_module, inputs):
@@ -155,6 +164,7 @@ def main():
     model.add_argument("--model", choices=MODELS, required=True)
     model.add_argument("--device", default="cuda")
     model.add_argument("--delayed", type=Path)
+    model.add_argument("--reuse", type=Path)
     for key in ("checkpoint", "bridge", "report", "public", "output"):
         model.add_argument("--" + key, type=Path, required=True)
     audit = sub.add_parser("audit")
