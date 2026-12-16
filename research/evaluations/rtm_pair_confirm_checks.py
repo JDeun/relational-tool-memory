@@ -105,3 +105,15 @@ class Confirmation(unittest.TestCase):
         self.assertEqual(report["transitions"]["withdraw"]["incorrect"]["n"], 1)
         self.assertEqual(report["transitions"]["activate"]["repeat"]["toward"], 1)
         self.assertEqual(report["brier"]["verified"], 0)
+
+    def test_trigger_prefix(self):
+        import rtm_pair_trigger as trigger
+
+        paths = np.random.default_rng(858).random((4, 32, 8))
+        for k in (1, 2):
+            active, event = trigger.triggers(paths, k)
+            for length in range(2, 9):
+                a, e = trigger.triggers(paths[:, :, :length], k)
+                np.testing.assert_array_equal(active[:, :, : length - 1], a)
+                np.testing.assert_array_equal(event[:, :, : length - 1], e)
+            np.testing.assert_array_equal(event.cumsum(-1), active)
