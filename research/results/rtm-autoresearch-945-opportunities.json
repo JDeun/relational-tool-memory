@@ -1,0 +1,87 @@
+{
+  "distinguished": 57,
+  "extraConfirmations": 3072,
+  "familiesImproved": 4,
+  "newTargets": 0,
+  "rows": {
+    "0": {
+      "different": 107,
+      "eight": {
+        "coverage": 0.4299065420560748,
+        "lowerBound": 0.014892578125,
+        "unresolved": 61
+      },
+      "noInspection": 19,
+      "sameReply": 15,
+      "thirtyTwo": {
+        "coverage": 0.6822429906542056,
+        "lowerBound": 0.00830078125,
+        "unresolved": 34
+      }
+    },
+    "1": {
+      "different": 117,
+      "eight": {
+        "coverage": 0.4444444444444444,
+        "lowerBound": 0.015869140625,
+        "unresolved": 65
+      },
+      "noInspection": 11,
+      "sameReply": 9,
+      "thirtyTwo": {
+        "coverage": 0.829059829059829,
+        "lowerBound": 0.0048828125,
+        "unresolved": 20
+      }
+    },
+    "2": {
+      "different": 114,
+      "eight": {
+        "coverage": 0.42105263157894735,
+        "lowerBound": 0.01611328125,
+        "unresolved": 66
+      },
+      "noInspection": 5,
+      "sameReply": 32,
+      "thirtyTwo": {
+        "coverage": 0.6754385964912281,
+        "lowerBound": 0.009033203125,
+        "unresolved": 37
+      }
+    },
+    "3": {
+      "different": 113,
+      "eight": {
+        "coverage": 0.415929203539823,
+        "lowerBound": 0.01611328125,
+        "unresolved": 66
+      },
+      "noInspection": 8,
+      "sameReply": 33,
+      "thirtyTwo": {
+        "coverage": 0.6371681415929203,
+        "lowerBound": 0.010009765625,
+        "unresolved": 41
+      }
+    },
+    "all": {
+      "different": 451,
+      "eight": {
+        "coverage": 0.42793791574279383,
+        "lowerBound": 0.0157470703125,
+        "unresolved": 258
+      },
+      "noInspection": 43,
+      "sameReply": 89,
+      "thirtyTwo": {
+        "coverage": 0.7073170731707317,
+        "lowerBound": 0.008056640625,
+        "unresolved": 132
+      }
+    }
+  },
+  "run": 945,
+  "sha256": "7a037f1538db50cc6e6dde43abfcc8846ca350bd624474419601382068f46bdb",
+  "source": "7bdb80cec35dfdd0c100e6c004d1c10d20d5a88d6029aba9ac22ca6edbeb6137",
+  "targetsReplayed": 8192
+}
