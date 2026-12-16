@@ -61,7 +61,7 @@ def inputs(train, fresh):
     return ctx, signals
 
 
-def study():
+def study(decoder=recover):
     samples = delayed.examples()
     fresh = b.fresh.read(ROOT / "rtm-autoresearch-756-regime-evidence.json.gz")
     assert digest(fresh["sealed"]) == fresh["seal"]
@@ -92,7 +92,7 @@ def study():
             if len(x) < n + 256:
                 continue
             old = np.asarray(pred[name])
-            values = recover(x[: n + 256], ctx[: n + 256], joint[:n])
+            values = decoder(x[: n + 256], ctx[: n + 256], joint[:n])
             new = condition(values, reply).numpy()
             loss = [float(np.mean((y - z) ** 2)) for z in (old, new)]
             mse = [float(np.mean((z - direct) ** 2)) for z in (old, new)]
