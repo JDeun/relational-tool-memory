@@ -9,6 +9,7 @@
 !research/models/
 !research/models/addressed.pt
 !research/models/rtm-persistent-sparse.safetensors
+!research/models/rtm-paired-revision.safetensors
 !research/results/
 !research/results/rtm-autoresearch-145.json
 !research/results/rtm-autoresearch-182.json

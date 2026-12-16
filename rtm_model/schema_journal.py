@@ -20,6 +20,7 @@ from rtm_service.versioned_execution import (
     STAGE_MEASUREMENT,
     ToolProtocolError,
     stage_measurement_value,
+    valid_attempt,
     valid_execution_receipt,
     valid_measurement_reading,
     valid_stage_reading,
@@ -27,12 +28,15 @@ from rtm_service.versioned_execution import (
     verify_stage_signatures,
 )
 
+from .revision_evidence import PAIR_EVENTS
 from .schema_temporal import TemporalWorkflow, initial
 
 EVENTS = {"observe": ("point", "rejected"), "probe": ("point", "rejected", "plan_sha256"),
           "correct": ("target", "rejected"), "retract": ("target",),
           "measure": ("instrument", "plan_sha256"), "unmeasure": ("instrument",),
-          "temporal_result": ("point", "rejected", "plan_sha256"), "temporal_reset": (), "policy_epoch": ()}
+          "temporal_result": ("point", "rejected", "plan_sha256"), "temporal_reset": (), "policy_epoch": (),
+          "record_revision_pair": ("instance", "replaces", "before", "after"),
+          "retract_revision_pair": ("instance", "replaces")}
 EXECUTIONS = ("observe", "probe", "temporal_result")
 
 
@@ -40,7 +44,7 @@ def validate_event(event):
     require(isinstance(event, dict) and isinstance(event.get("type"), str) and event["type"] in EVENTS,
             "Unknown schema evidence event type.")
     measured = event["type"] == "temporal_result" and "measurements" in event
-    versioned = event["type"] == "policy_epoch" or "policy_version" in event
+    versioned = event["type"] == "policy_epoch" or event["type"] in PAIR_EVENTS or "policy_version" in event
     batch = ()
     if event["type"] == "measure":
         batch = tuple(name for name in ("adaptive_readings", "stage_readings", "readings", "values") if name in event) or ("values",)
@@ -54,6 +58,10 @@ def validate_event(event):
             "Invalid expected revision.")
     if versioned:
         require(valid_version(event["policy_version"]), "Expected an opaque tool policy version.")
+    if event["type"] in PAIR_EVENTS:
+        require(valid_attempt(event["instance"]), "Expected a signed policy instance ID.")
+        if event["replaces"] is not None:
+            identifier(event["replaces"])
     if receipt:
         require(valid_execution_receipt(event["receipt"]), "Expected a completed provider execution receipt.")
     if "target" in event:
@@ -125,6 +133,8 @@ def initial_snapshot(memory):
         snapshot["temporal"] = initial()
     if memory.bind_policy_version:
         snapshot["policy_versions"] = []
+    if memory.paired_revision is not None:
+        snapshot["revision_pairs"] = {}
     return snapshot
 
 
@@ -152,7 +162,8 @@ class SchemaJournal:
 
     def prewarm(self):
         readers = {id(memory.reader): memory.reader for memory in self.templates.values()}
-        projected = {id(memory.reader) for memory in self.templates.values() if memory.hypothesis_slots is not None}
+        projected = {id(memory.reader) for memory in self.templates.values()
+                     if memory.hypothesis_slots is not None or memory.paired_revision is not None}
         for identity, reader in readers.items():
             source = reader.prepare_schema_outcomes(self.ledger)
             logging.getLogger("uvicorn.error").info("Schema decoder calibration: %s", source)
@@ -248,6 +259,19 @@ class SchemaJournal:
         learned, reference = memory.memory_comparison(
             point, instruments, identity, lambda ids: self.ledger.receipt_sources(name, revision, ids))
         return revision, learned, reference
+
+    def revision_comparison(self, name, query, identity):
+        memory = self.templates[name]
+        contract = memory.paired_revision
+        if contract is None:
+            raise ServiceError(404, "revision_comparison_unavailable", "This scope has no approved paired revision comparison.")
+        revision, state = self.ledger.get(name)
+        if "temporal" in state:
+            memory = memory.replay(state)
+        _, _, temporal, policy = self._prepared_view(revision, state, memory)
+        if len(state["policy_versions"]) < 2 or not may_forecast(temporal, policy, query["policy_version"]):
+            return revision, None
+        return revision, contract.forecast(memory.reader, state["revision_pairs"], query["policy_version"], query, identity)
 
     def plan(self, name):
         revision, memory, temporal, policy = self._view(name)
@@ -415,6 +439,8 @@ class SchemaJournal:
             if requested in versions:
                 raise ServiceError(409, "policy_version_reused", "A recorded policy version cannot start another evidence epoch.")
             versions.append(requested)
+            if "revision_pairs" in state:
+                state["revision_pairs"] = {}
             if temporal is not None:
                 state["temporal"] = initial(temporal.state["epoch"] + 1)
             reset = memory.fresh_projection([])
@@ -422,6 +448,11 @@ class SchemaJournal:
             return reset
         elif not versions or requested != versions[-1]:
             raise ServiceError(409, "evidence_policy_version_conflict", "Evidence must match the active policy version.")
+        if kind in PAIR_EVENTS:
+            if memory.paired_revision is None:
+                raise ServiceError(404, "revision_comparison_unavailable", "This scope has no approved paired revision comparison.")
+            memory.paired_revision.apply(state["revision_pairs"], versions, event)
+            return memory
         receipt_correction = kind == "correct" and (memory.require_correction_receipts or memory.failure_codes is not None)
         failure_code = None
         if memory.require_execution_receipts and (kind in EXECUTIONS or receipt_correction):

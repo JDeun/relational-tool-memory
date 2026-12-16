@@ -1,0 +1,9 @@
+{
+  "bundleSha256": "a0b14686a2217e864a0802e91cf6656cbb580c17cdb1fea80275d89e28883d22",
+  "count": 1024,
+  "maximumProbabilityDifference": {
+    "expandedSymmetricReadout": 2.220446049250313e-16,
+    "inferredDirect": 2.220446049250313e-16,
+    "sameHistoryDirect": 2.220446049250313e-16
+  }
+}

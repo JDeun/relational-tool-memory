@@ -39,6 +39,7 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     if versioned_scopes and (journal is None or not versioned_scopes <= cases.keys()):
         raise ValueError("Versioned forecasting requires approved journal scopes.")
     bound_scopes = {name for name, (_, memory) in cases.items() if memory.bind_policy_version}
+    paired_scopes = {name for name, (_, memory) in cases.items() if memory.paired_revision is not None}
     if not bound_scopes <= versioned_scopes:
         raise ValueError("Policy-bound evidence requires an approved versioned journal scope.")
     if workflow_contract is not None and any(route["scope"] not in bound_scopes
@@ -183,6 +184,39 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
         validate_versioned(query)
         result = await read_forecast(name, query["forecast"], learned_compare=True, policy_version=query["policy_version"])
         return JSONResponse({"attempt": query["attempt"], "policy_version": query["policy_version"], **result})
+
+    def revision_plan(request):
+        name = scope(request)
+        if name not in paired_scopes:
+            raise ServiceError(404, "revision_comparison_unavailable", "This scope has no approved paired revision comparison.")
+        contract = cases[name][1].paired_revision
+        return JSONResponse({"plan_sha256": contract.plan, "profiles": contract.profiles})
+
+    async def revision_comparison(request):
+        name = scope(request)
+        if name not in paired_scopes:
+            raise ServiceError(404, "revision_comparison_unavailable", "This scope has no approved paired revision comparison.")
+        schema = cases[name][0]
+        query = await body(request, exact_decimals=schema.accepts_decimals)
+        shape(query, ("attempt", "policy_version", "forecast", "instance", "source", "current"))
+        require(valid_attempt(query["attempt"]) and valid_attempt(query["instance"]) and valid_version(query["policy_version"]),
+                "Expected an attempt, a policy instance, and an opaque policy version.")
+        identifier(query["source"])
+        forecast = query["forecast"]
+        shape(forecast, ("payload", "context", "schema_sha256"))
+        require(isinstance(forecast["context"], dict), "Expected an object of pre-execution measurements.")
+        if forecast["schema_sha256"] != schema.digest:
+            raise ServiceError(409, "schema_changed", "The registered declaration hash has changed.")
+        try:
+            schema.measure(forecast["payload"], context=forecast["context"])
+        except ValidationError as exc:
+            raise ServiceError(422, "schema_violation", "Tool arguments did not match the registered declaration.") from exc
+        except DecimalMeasurementError as exc:
+            raise ServiceError(422, "invalid_measurement", str(exc)) from exc
+        identity = request_identity(forecast["payload"], forecast["context"])
+        revision, probabilities = await run_in_threadpool(journal.revision_comparison, name, query, identity)
+        return JSONResponse({"attempt": query["attempt"], "policy_version": query["policy_version"], "revision": revision,
+                             "status": "predicted" if probabilities is not None else "abstained", "probabilities": probabilities})
 
     async def shadow_forecast(request):
         name = scope(request)
@@ -393,6 +427,9 @@ def schema_app(cases, token, *, prewarm=True, journal=None, executor_token=None,
     if versioned_scopes:
         routes.append(Route(prefix + "/versioned-forecast", versioned_forecast, methods=["POST"]))
         routes.append(Route(prefix + "/learned-memory-comparison", learned_memory_comparison, methods=["POST"]))
+    if paired_scopes:
+        routes.extend((Route(prefix + "/revision-evidence-plan", revision_plan),
+                       Route(prefix + "/revision-memory-comparison", revision_comparison, methods=["POST"])))
     if chat_backend is not None:
         routes.extend((Route("/v2/chat", chat, methods=["POST"]), Route("/v2/chat/ready", chat_ready),
                        Route("/v2/chat/verified-summary", verified_summary, methods=["POST"]),
