@@ -1,0 +1,23 @@
+{
+  "cohorts": [
+    {
+      "cases": 1024,
+      "expectedBayesBrier": 0.12593589183338746,
+      "expectedGainCeiling": 0.09171764420785282,
+      "expectedGainCeilingAfterCorrection": 0.0003111372389189145,
+      "expectedGainCeilingByPanel": {
+        "familiar/independent": 0.07142719216706792,
+        "familiar/inverted": 0.08418358025358796,
+        "familiar/rebound": 0.06890688862501215,
+        "familiar/retained": 0.11409759693427661,
+        "novel/independent": 0.14322910118447182,
+        "novel/inverted": 0.08020787840747651,
+        "novel/rebound": 0.082388292199198,
+        "novel/retained": 0.08930062389173155
+      },
+      "inputSeal": "a8d9251ec17a1548dbbe686f36fb0eeb4e70fe1847cd87009ae35176b510e2aa",
+      "run": 683
+    }
+  ],
+  "run": 681
+}

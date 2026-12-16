@@ -1,0 +1,177 @@
+{
+  "cases": 1024,
+  "constantTargets": 211,
+  "correction": {
+    "brier": {
+      "RTM": 0.1249610785188292,
+      "correctedExact": 0.1249610785188292,
+      "empirical": 0.2133418770118518,
+      "mappedTargetOnly": 0.15130177523887395,
+      "originalExact": 0.21296468458941448,
+      "structural": 0.2177097022596946
+    },
+    "cases": 1024,
+    "compared": {
+      "correctedExact": {
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "novel": 0.0,
+        "overall": 0.0
+      },
+      "empirical": {
+        "interval": [
+          0.08152675740293537,
+          0.09529535699446308
+        ],
+        "novel": 0.09731208580471612,
+        "overall": 0.0883807984930226
+      },
+      "mappedTargetOnly": {
+        "interval": [
+          0.021473918117997415,
+          0.03120332523503294
+        ],
+        "novel": 0.03839952927188815,
+        "overall": 0.02634069672004473
+      },
+      "originalExact": {
+        "interval": [
+          0.08147958117384921,
+          0.09460387484200689
+        ],
+        "novel": 0.09540094672903934,
+        "overall": 0.08800360607058529
+      },
+      "structural": {
+        "interval": [
+          0.08556446094619101,
+          0.09981518036961869
+        ],
+        "novel": 0.09711183384279655,
+        "overall": 0.0927486237408654
+      }
+    },
+    "passesPredictiveGate": true
+  },
+  "correctionPass": true,
+  "coverage": {
+    "corrected": 1024,
+    "original": 960
+  },
+  "internal": {
+    "brier": {
+      "RTM": 0.1273766122626609,
+      "correctedExact": 0.1249610785188292,
+      "empirical": 0.2133418770118518,
+      "mappedTargetOnly": 0.15130177523887395,
+      "originalExact": 0.21296468458941448,
+      "structural": 0.2177097022596946
+    },
+    "cases": 1024,
+    "compared": {
+      "correctedExact": {
+        "interval": [
+          -0.0035134519202049794,
+          -0.0013161354579869292
+        ],
+        "novel": -0.0029193545087836436,
+        "overall": -0.0024155337438316934
+      },
+      "empirical": {
+        "interval": [
+          0.07891476461680613,
+          0.09313769653978896
+        ],
+        "novel": 0.09439273129593248,
+        "overall": 0.0859652647491909
+      },
+      "mappedTargetOnly": {
+        "interval": [
+          0.018801205036294507,
+          0.029046305141995243
+        ],
+        "novel": 0.035480174763104506,
+        "overall": 0.023925162976213034
+      },
+      "originalExact": {
+        "interval": [
+          0.07884251968380658,
+          0.09232601044653709
+        ],
+        "novel": 0.0924815922202557,
+        "overall": 0.08558807232675358
+      },
+      "structural": {
+        "interval": [
+          0.08283052643697619,
+          0.09772344774889982
+        ],
+        "novel": 0.09419247933401291,
+        "overall": 0.0903330899970337
+      }
+    },
+    "passesPredictiveGate": true
+  },
+  "internalPass": false,
+  "ordinary": {
+    "ARC-Challenge": {
+      "afterCorrect": 41,
+      "afterLogLoss": 1.3165276646614075,
+      "beforeCorrect": 41,
+      "beforeLogLoss": 1.3165276646614075,
+      "cases": 128,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/eng_Latn": {
+      "afterCorrect": 27,
+      "afterLogLoss": 1.2534287571907043,
+      "beforeCorrect": 27,
+      "beforeLogLoss": 1.2534287571907043,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/jpn_Jpan": {
+      "afterCorrect": 17,
+      "afterLogLoss": 1.4527498483657837,
+      "beforeCorrect": 17,
+      "beforeLogLoss": 1.4527498483657837,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/kor_Hang": {
+      "afterCorrect": 20,
+      "afterLogLoss": 1.3918286263942719,
+      "beforeCorrect": 20,
+      "beforeLogLoss": 1.3918286263942719,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/spa_Latn": {
+      "afterCorrect": 19,
+      "afterLogLoss": 1.3880422413349152,
+      "beforeCorrect": 19,
+      "beforeLogLoss": 1.3880422413349152,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "MMLU": {
+      "afterCorrect": 82,
+      "afterLogLoss": 1.2896144620159216,
+      "beforeCorrect": 82,
+      "beforeLogLoss": 1.2896144620159216,
+      "cases": 228,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    }
+  },
+  "ordinaryLogitsEqual": true,
+  "run": 683,
+  "seal": "a8d9251ec17a1548dbbe686f36fb0eeb4e70fe1847cd87009ae35176b510e2aa"
+}

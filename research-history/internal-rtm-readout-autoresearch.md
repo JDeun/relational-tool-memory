@@ -60,6 +60,21 @@ R683 관측 수집에서 기존 학습 분포가 일부 요청을 보류했습�
 
 R674 보류 1,024건 중 30건에서 통제 검사 두 모드의 목표 페이로드 결과가 같았습니다. 기존 합산의 Brier `0.16981`이 목표의 결과 매핑만 반영하면 `0.15436`, 비판별 관측을 리비전 추론에서도 분리하면 `0.15150`으로 낮아졌습니다. 기존 합산 대비 개선의 쌍체 95% 구간은 `[0.01448, 0.02202]`, 목표 매핑만 한 경우 대비 개선 구간은 `[0.00117, 0.00460]`이었습니다. 모든 검사가 모드를 구분한 R677에서는 정정 전후 점수가 같았고, 마스킹한 업데이트는 원래의 전체 관측 사후분포를 수치 허용 오차 `1e-12` 안에서 재현했습니다. [R674 재생](../research/results/rtm-autoresearch-682-instrument-replay-674.json) · [R677 대조 재생](../research/results/rtm-autoresearch-682-instrument-replay-677.json)
 
+### R683 독립 시험 결과
+
+공동 봉인을 GitHub에서 확인한 뒤 OpenAPI·MCP 16개 스코프에서 목표 정책으로 1,024건을 실제 실행했습니다. 211건의 목표 페이로드는 두 통제 모드에서 같은 결과를 냈습니다. 보정 근거는 현재 스코프의 실제 정책에서 독립된 두 고정 모드로 검사해 얻었습니다. 그 검사 근거를 받은 세 방식과 기존 방식의 점수는 아래와 같습니다. [결과 공개 전 봉인 커밋](https://github.com/JDeun/relational-tool-memory/commit/d211a01608581c44b41bc35bac189d51222eb584) · [공동 봉인](../research/results/rtm-autoresearch-683-forecast-commitment.json)
+
+| 판독 | 도구 Brier |
+| --- | ---: |
+| 기존 관계 분포의 정확 합산 | 0.21296 |
+| 추가 검사를 목표 페이로드의 결과 매핑에만 활용 | 0.15130 |
+| 관측과 기억 정정 후 OLMo 2 1B 내부 판독 | 0.12738 |
+| 같은 관측과 기억 정정 후 정확 합산 | 0.12496 |
+
+정정된 기억의 정확 합산은 기존 합산 대비 `0.08800` 개선됐고 쌍체 95% 구간은 `[0.08148, 0.09460]`이었습니다. 같은 근거를 목표 페이로드의 결과 매핑에만 적용한 경우보다 기억까지 정정했을 때 `0.02634` 더 개선됐으며 구간은 `[0.02147, 0.03120]`이었습니다. 예측 범위는 `960/1,024`에서 `1,024/1,024`로 늘었습니다. 기존 합산과의 점수 차이에는 새 통제 검사 근거의 효과가 포함됩니다.
+
+같은 정정된 기억을 읽은 내부 판독은 정확 합산보다 Brier가 `0.00242` 높았습니다. 정확 합산 대비 내부 판독 개선 구간은 `[−0.00351, −0.00132]`로 사전 기준에 미달했습니다. OLMo의 공개 일반 문항 612건에서 응답 로짓이 같았고, Mac과 GB10의 서명 검증과 채점 출력은 바이트 단위로 일치했습니다. 통제 생성 규칙의 기대 오차를 계산하면 정정한 관계 분포를 합산한 뒤 남는 개선 상한은 `0.000311`이었습니다. [채점 결과](../research/results/rtm-autoresearch-683-instrument-aware-readout.json) · [서명된 예측·실행 원본](../research/results/rtm-autoresearch-683-instrument-aware-evidence.json.gz) · [기대 오차 계산](../research/results/rtm-autoresearch-683-parser-bayes-bound.json)
+
 ## 재현
 
 로컬 PyTorch 환경에서 다음 명령으로 서명, 예측 봉인과 채점을 다시 확인합니다. `dataset`은 기존 제품과 두 전향 시험의 공개 기록만 읽습니다. R678의 판독은 GB10에서 계산한 [동결 모델 내부 상태](../research/results/rtm-autoresearch-678-input-states/)로 재현합니다.
@@ -79,6 +94,8 @@ python research/evaluations/rtm_internal_readout.py --revision-weights "$RTM_WEI
   --data research/results/rtm-autoresearch-679-internal-readout-evidence.json.gz
 python research/evaluations/rtm_instrument_aware_readout.py --revision-weights "$RTM_WEIGHTS" replay \
   --data research/results/rtm-autoresearch-674-fresh-tool-evidence-gb10.json.gz
+python research/evaluations/rtm_instrument_aware_readout.py --revision-weights "$RTM_WEIGHTS" audit \
+  --data research/results/rtm-autoresearch-683-instrument-aware-evidence.json.gz
 ```
 
 `RTM_DEV_SET`은 새 출력 파일 경로입니다. [R679의 동결 판독 가중치](../research/models/rtm-r679-readouts.safetensors)는 [공개 전 봉인](../research/results/rtm-autoresearch-679-forecast-commitment.json)의 SHA-256에 연결돼 있습니다.
