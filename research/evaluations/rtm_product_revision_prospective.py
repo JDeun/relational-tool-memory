@@ -5,6 +5,7 @@ import base64
 import binascii
 import bz2
 import csv
+import datetime
 import decimal
 import gzip
 import ipaddress
@@ -13,6 +14,7 @@ import lzma
 import os
 import struct
 import sys
+import tomllib
 import zlib
 from collections.abc import Callable
 from contextlib import contextmanager
@@ -73,6 +75,7 @@ def parse(tool, strict, malformed, sequence):
 
 FRESH_TOOLS = ("base32-case", "decimal-precision", "json-control-character", "xz-stream")
 EXTENDED_TOOLS = ("ip-network-host-bits", "base64-alphabet", "query-missing-value", "bz2-trailer")
+READOUT_TOOLS = ("hex-digit-separator", "date-invalid-day", "toml-control-character", "gzip-trailer")
 
 
 def fresh_parse(tool, strict, malformed, sequence):
@@ -115,6 +118,30 @@ def extended_parse(tool, strict, malformed, sequence):
     return 0
 
 
+def readout_parse(tool, strict, malformed, sequence):
+    marker = f"observation-{sequence}"
+    try:
+        match READOUT_TOOLS[tool - 3]:
+            case "hex-digit-separator":
+                tokens = [f"{byte:02x}" for byte in marker.encode()]
+                encoded = (" " if malformed else "").join(tokens)
+                (binascii.unhexlify if strict else bytes.fromhex)(encoded)
+            case "date-invalid-day":
+                day = 30 if malformed else 18
+                if not strict:
+                    day = min(day, 28)
+                datetime.date.fromisoformat(f"{2021 + sequence % 3}-02-{day:02d}")
+            case "toml-control-character":
+                payload = f'label = "{marker}{chr(1) if malformed else ""}"'
+                tomllib.loads(payload if strict else payload.replace(chr(1), r"\u0001"))
+            case "gzip-trailer":
+                data = gzip.compress(marker.encode(), mtime=0)
+                (gzip.decompress if strict else zlib.decompressobj(wbits=31).decompress)(data[:-8] if malformed else data)
+    except (ValueError, OSError, EOFError, zlib.error):
+        return 1
+    return 0
+
+
 @dataclass(frozen=True)
 class Fixture:
     run: int
@@ -135,7 +162,9 @@ FIXTURES = {RUN: Fixture(RUN, TOOLS, FIELDS, parse),
             674: Fixture(674, FRESH_TOOLS, {"openapi": ("job", "probe_id"), "mcp": ("operation", "case_index")},
                          fresh_parse),
             677: Fixture(677, EXTENDED_TOOLS, {"openapi": ("experiment", "branch"), "mcp": ("record", "choice")},
-                         extended_parse)}
+                         extended_parse),
+            679: Fixture(679, READOUT_TOOLS, {"openapi": ("sample", "test_id"), "mcp": ("item", "mode_id")},
+                         readout_parse)}
 fixture = FIXTURES[RUN]
 
 
