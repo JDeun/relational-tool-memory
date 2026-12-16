@@ -46,9 +46,9 @@ def derive(scopes, weights):
     return cases
 
 
-def prepare(weights):
+def prepare(weights, runs=RUNS):
     data = {"groups": {}, "cases": []}
-    for run in RUNS:
+    for run in runs:
         trial.select_fixture(run)
         scopes = one.collect_scopes(weights)
         data["groups"][str(run)] = scopes
@@ -84,9 +84,9 @@ def verified(sealed, weights):
     return forecasts
 
 
-def outcomes(sealed, seal):
+def outcomes(sealed, seal, runs=RUNS):
     observed = {}
-    for run in RUNS:
+    for run in runs:
         trial.select_fixture(run)
         observed.update(trial.outcomes_for(sealed["data"]["groups"][str(run)], seal))
     assert len(observed) == 32
@@ -106,7 +106,9 @@ def score(run, scopes, cases, packets, seal, forecasts):
     novel = np.array([case["novel"] for case in cases])
     losses = {arm: (np.asarray(values) - labels) ** 2 for arm, values in forecasts.items()}
     parts = (
-        {key: np.asarray(positions) == i for i, key in enumerate(("before", "during", "return"))} if run == 696 else {}
+        {key: np.asarray(positions) == i for i, key in enumerate(("before", "during", "return"))}
+        if run in (696, 701)
+        else {}
     )
     comparisons = {}
     for arm, controls in ((CANDIDATE, ("online", "recall32")), ("on", (CANDIDATE, "off"))):
