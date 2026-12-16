@@ -1,0 +1,155 @@
+{
+  "brier": {
+    "constant": 0.16763048885583276,
+    "direct": 0.16762622892300402,
+    "linear": 0.16771481414624104,
+    "olmo-1b": 0.1676678728991446,
+    "olmo-1b/off": 0.16774229874149588,
+    "quadratic": 0.16856455669153975,
+    "qwen-2b": 0.167645840147012,
+    "qwen-2b/off": 0.16764494592734192
+  },
+  "evaluation": 2048,
+  "forecasts": {
+    "constant": "449f1efc4ad50fd50e9692e411a57ce259a150e248fef55936f0432d9b63cb75",
+    "direct": "dd7caa4bdf89a48c6ae17675c866c94d3b5491c8168d3059442572e073c49950",
+    "linear": "1b9a1a1d5006fa22b492e8475423e2509b21a8b1998892e497e7453cafd075ce",
+    "olmo-1b": "5f502095f53b699007238974f97f0c972ec2046e6d1dafaed28084388ceec881",
+    "olmo-1b/off": "6c2a276ae6f74e9f27c15df22655782fc61cf714c6722fab2440ffefde1bc7fd",
+    "quadratic": "5f44ce7e01bbc29ad469d58636b3cf058d56b4ff13c432eecc2f3ecf692cc12c",
+    "qwen-2b": "882c1964904ce58283af53a60599b068ff92710ba671fdc4abc6e6eba782b094",
+    "qwen-2b/off": "80132bd192a383f5f2726452b9c091594967d4f6207d71719f2da8fbc53c4d31"
+  },
+  "input": "3c34ca5255c453a8e05750ff6877a9c64fdac3dd3953fa98c7dfed7d99a59673",
+  "models": {
+    "olmo-1b": {
+      "advance": false,
+      "comparisons": {
+        "constant": {
+          "gain": -3.7384043311813324e-05,
+          "interval": [
+            -9.159987153934552e-05,
+            1.7090467662024297e-05
+          ],
+          "novel": -7.720676397914718e-05,
+          "pass": false
+        },
+        "direct": {
+          "gain": -4.164397614056155e-05,
+          "interval": [
+            -9.973475476923957e-05,
+            1.6226765444766236e-05
+          ],
+          "novel": -7.726781487526249e-05,
+          "pass": false
+        },
+        "linear": {
+          "gain": 4.694124709644956e-05,
+          "interval": [
+            -3.6375508254181136e-05,
+            0.00012930819277191176
+          ],
+          "novel": 0.0002083200208045898,
+          "pass": false
+        },
+        "olmo-1b/off": {
+          "gain": 7.442584235127474e-05,
+          "interval": [
+            -0.00015750035095590527,
+            0.0003085575904889243
+          ],
+          "novel": 0.00034555720113397967,
+          "pass": false
+        },
+        "quadratic": {
+          "gain": 0.0008966837923951737,
+          "interval": [
+            0.00015904957761014158,
+            0.0016244327926605543
+          ],
+          "novel": 0.0021894082274686727,
+          "pass": false
+        }
+      },
+      "ordinaryPreserved": true,
+      "sha256": "403d6ce5cd7a35631508910c4abbdc12c27f0231bda8d1bfa306d323f8fcf706"
+    },
+    "qwen-2b": {
+      "advance": false,
+      "comparisons": {
+        "constant": {
+          "gain": -1.535129117924889e-05,
+          "interval": [
+            -4.824138326534242e-05,
+            1.784577537039338e-05
+          ],
+          "novel": -3.378701470721364e-05,
+          "pass": false
+        },
+        "direct": {
+          "gain": -1.9611224007997114e-05,
+          "interval": [
+            -5.502372728733861e-05,
+            1.5540567102551507e-05
+          ],
+          "novel": -3.384806560332893e-05,
+          "pass": false
+        },
+        "linear": {
+          "gain": 6.897399922901399e-05,
+          "interval": [
+            -9.835156035494772e-06,
+            0.0001463711354931534
+          ],
+          "novel": 0.0002517397700765233,
+          "pass": false
+        },
+        "quadratic": {
+          "gain": 0.0009187165445277381,
+          "interval": [
+            0.0001808861002112355,
+            0.0016433861671446579
+          ],
+          "novel": 0.0022328279767406065,
+          "pass": false
+        },
+        "qwen-2b/off": {
+          "gain": -8.942196701238763e-07,
+          "interval": [
+            -0.0002086983085689148,
+            0.00020691214568463185
+          ],
+          "novel": 6.516429313682849e-05,
+          "pass": false
+        }
+      },
+      "ordinaryPreserved": true,
+      "sha256": "bc57330976a919d04d0ca3bd04845a3e175039bc80589fd9eb6e83faddcdbf64"
+    }
+  },
+  "newTargets": 0,
+  "run": 779,
+  "settings": {
+    "constant": {
+      "lambda": 10.0,
+      "validation": 0.17425837772746586
+    },
+    "linear": {
+      "lambda": 10.0,
+      "validation": 0.17459938859619864
+    },
+    "olmo-1b": {
+      "lambda": 10.0,
+      "validation": 0.17429854459503202
+    },
+    "quadratic": {
+      "lambda": 10.0,
+      "validation": 0.17559228388291293
+    },
+    "qwen-2b": {
+      "lambda": 10.0,
+      "validation": 0.17428071363959363
+    }
+  },
+  "training": 2048
+}

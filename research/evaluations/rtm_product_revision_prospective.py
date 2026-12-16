@@ -224,7 +224,11 @@ FIXTURES = {RUN: Fixture(RUN, TOOLS, FIELDS, parse),
             772: Fixture(772, READOUT_TOOLS, {"openapi": ("sample", "rule_index"), "mcp": ("entry", "source_id")},
                          readout_parse),
             773: Fixture(773, READOUT_TOOLS, {"openapi": ("params", "dialect"), "mcp": ("case", "mode_id")},
-                         readout_parse)}
+                         readout_parse),
+            780: Fixture(780, EXTENDED_TOOLS, {"openapi": ("entry", "check_id"), "mcp": ("sample", "option_id")},
+                         extended_parse),
+            781: Fixture(781, EXTENDED_TOOLS, {"openapi": ("args", "rule_key"), "mcp": ("data", "choice_id")},
+                         extended_parse)}
 fixture = FIXTURES[RUN]
 
 
@@ -268,11 +272,11 @@ def excursion(namespace, group):
     if fixture.run == 713:
         start = rng.choice((2, 38)) + rng.randint(0, 6)
         stop = start + rng.randint(5, 15)
-    if fixture.run in (718, 720, 726, 729, 736, 741, 747, 756, 772):
+    if fixture.run in (718, 720, 726, 729, 736, 741, 747, 756, 772, 780):
         start = rng.randint(4, 36)
         stop = start + rng.randint(8, 20)
     alternate = (group // 4) * 4 + (group + rng.randrange(1, 4)) % 4
-    if fixture.run == 720 or (fixture.run in (726, 729, 736, 741, 747, 756, 772) and rng.randrange(2)):
+    if fixture.run == 720 or (fixture.run in (726, 729, 736, 741, 747, 756, 772, 780) and rng.randrange(2)):
         alternate ^= 4
     return start, stop, alternate
 
@@ -280,7 +284,7 @@ def excursion(namespace, group):
 def faulty_channel(split, group):
     # One of the two replicates of each original type changes only the observation channel.
     pick = Random(f"rtm/{fixture.run}/cause/{group}").randrange(len(SPLITS))
-    return fixture.run in (736, 741, 747, 756, 772) and SPLITS.index(split) == pick
+    return fixture.run in (736, 741, 747, 756, 772, 780) and SPLITS.index(split) == pick
 
 
 def provider(source, request, *, outcome_seal=None):
@@ -298,7 +302,7 @@ def provider(source, request, *, outcome_seal=None):
             raise ToolProtocolError("Expected a separate held policy.")
         group = experiment.coordinates(episode)[0]
         policy = experiment.world(episode, namespace=namespace)
-        if fixture.run in (696, 701, 705, 711, 713, 718, 720, 726, 729, 736, 741, 747, 756, 772):
+        if fixture.run in (696, 701, 705, 711, 713, 718, 720, 726, 729, 736, 741, 747, 756, 772, 780):
             start, stop, alternate = excursion(namespace, group)
             actual_path = epoch in ("confirm", "degraded", "outcome")
             inspector_only = actual_path and faulty_channel(split, group)
@@ -312,12 +316,17 @@ def provider(source, request, *, outcome_seal=None):
     if (scope != scope_name(split, group) or source != source_for(split, group) or request["version"] != version
             or request["lane"] not in (0, 1) or (epoch == "outcome") != (outcome_seal is not None)):
         raise ToolProtocolError("Unapproved scope, epoch, or outcome stage.")
-    if fixture.run in (736, 737, 741, 742, 747, 748, 756, 757, 772, 773) and epoch in ("confirm", "repeat", "degraded"):
+    if fixture.run in (736, 737, 741, 742, 747, 748, 756, 757, 772, 773, 780, 781) and epoch in ("confirm", "repeat", "degraded"):
         expected_nonce = digest([namespace, scope, episode, "recheck", epoch])
-        if request["nonce"] != expected_nonce or len(request["profiles"]) > 1:
+        allowed = {expected_nonce}
+        if fixture.run in (780, 781):
+            choices = request["profiles"] or range(4)
+            allowed = {digest([namespace, scope, episode, "recheck", epoch, p])
+                       for p in choices if p in range(4) and p != target}
+        if request["nonce"] not in allowed or len(request["profiles"]) > 1:
             raise ToolProtocolError("Recheck must bind a single profile and its own channel.")
     if epoch == "degraded":
-        if fixture.run not in (741, 742, 747, 748, 756, 757, 772, 773):
+        if fixture.run not in (741, 742, 747, 748, 756, 757, 772, 773, 780, 781):
             raise ToolProtocolError("No degraded channel in this fixture.")
         if request["profiles"] and Random(f"{namespace}/degraded/{episode}").random() < 0.05:
             masks = list(policy.parsers)
