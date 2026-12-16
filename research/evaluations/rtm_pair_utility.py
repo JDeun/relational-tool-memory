@@ -72,7 +72,11 @@ def evaluate(sets, raw, features, i):
 def load():
     sets = pair.read()
     ref = json.loads((ROOT / "rtm-autoresearch-816-scores.json").read_bytes())
-    rows = internal.task.rows(sets)
+    # Retain the exact model inputs across different CPU math libraries.
+    rows = b.fresh.read(ROOT / "rtm-autoresearch-816-inputs.json.gz")["rows"]
+    regenerated = internal.task.rows(sets)
+    assert all(ctx == 0 and value == 0.5 for ctx, _, value in rows)
+    np.testing.assert_allclose([v[1] for v in rows], [v[1] for v in regenerated], rtol=0, atol=1e-12)
     assert lm.digest(rows) == ref["inputs"]
     raw = np.array([r[1] for r in rows]).reshape(2, 32, 4, 16, 16)
     features = {}
