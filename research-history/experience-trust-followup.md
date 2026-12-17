@@ -7018,3 +7018,19 @@ R1725의 후보와 판정은 바꾸지 않는다. 추가로 R1724의 두 시기 
 두 번째로, 내부 보정과 비교 방식 양쪽을 정정 갱신 예측 쪽으로 같은 비율만큼 되돌릴 때의 상한을 구한다. 분기마다 임의의 비율을 허용하고 정답까지 아는 경우를 포함한다. 기본 예측을 b, 내부와 대조의 변위를 i, d라 하면 이득은 (d²−i²)t² + 2(b−y)(d−i)t다. t가 0~1일 때 양 끝과 내부 최대점을 비교한다. 강도를 고르는 함수를 양쪽에 똑같이 적용하는 경우에만 해당한다. 내부만 골라 끄는 경우도 별도로 계산한다.
 
 두 시기 모두 같은 가중치의 혼합 미분과 비교하면 고정 예측 및 공동 약화의 상한이 0.0005 미만일 것으로 예상한다. 그러면 현재 판독의 강도만 공동으로 조절하는 분기를 닫는다. 실제 정답을 모를 때의 모든 상한은 결과 요청 전에 공개한다. 이 분석에는 훈련이나 새 관측이 없다.
+
+### R1724 새 이력에서 모든 예측 고정
+
+[서명된 관측](../research/results/rtm-autoresearch-1724-observations.json.gz) · [응답별 분포](../research/results/rtm-autoresearch-1724-pairs.npz) · [동결한 예측](../research/results/rtm-autoresearch-1724-frozen.npz) · [판독 시간](../research/results/rtm-autoresearch-1724-times.json) · [예측과 소스 해시](../research/results/rtm-autoresearch-1724-commitment.json)
+
+새 요청 16,384건의 시도 식별자가 서로 다르고 이전 143,616건과 겹치지 않았다. 동결한 Qwen 판독과 전체 모델의 대조에서 원 응답 및 반전 각각 16건의 최대 차이는 1.39×10⁻¹¹ 미만이었다. 복원 차이는 7.54×10⁻¹² 미만이었다. 경험과 관계를 하나씩 끄면 보정은 0이 됐다. 일반 입력 6건의 어휘 점수가 그대로였다. 이 소규모 검사는 일반 벤치마크를 대체할 수 없다. 모델 초기화와 관측 처리를 뺀 한 번의 판독은 내부 15.09초, 연결 순환 15.06초, 직접 곱 0.012초였다.
+
+[관측 재생](../research/evaluations/rtm_trust_cause_reply_panel.py) · [모델 검산](../research/evaluations/rtm_trust_cause_reply_frozen.py) · [예측 고정](../research/evaluations/rtm_trust_cause_reply_commitment.py) · [결과 수집과 채점](../research/evaluations/rtm_trust_cause_reply_trial.py)
+
+예측 식별자는 `8399658e979f355aa2408b0d26addfd87fe3438e334aba65c138f306cf76f5a3`이다. 연구 검사 1,032개와 기본 테스트 125개가 통과했다.
+
+### R1726 정답 요청 전 판정할 수 있는 한계
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/01c4eac8) · [계산](../research/evaluations/rtm_trust_cause_feasibility.py) · [작은 예의 열거 검사](../research/evaluations/rtm_trust_cause_feasibility_checks.py) · [상한](../research/results/rtm-autoresearch-1726-feasibility.json)
+
+같은 가중치의 혼합 미분 대비 가능한 최대 이득은 기존 시기 0.000201, 변경 시기 0.000095였다. 두 방식의 보정 강도를 임의로 함께 줄여도 각각 0.000202, 0.000096 이하다. 더 강하게는 변경 시기에서 정정 갱신 대비 내부 보정만 선택적으로 줄여도 최대 0.000294 미만이다. 즉 이 자료와 고정된 두 예측 사이의 선택으로는 정답을 미리 알아도 기준 0.0005에 미달한다. 강도만 줄이는 분기를 종료한다. 다른 학습 가중치, 보정의 방향을 바꾸는 방식, 다른 입력이나 검사 선택까지 제한하는 결과는 아니다. 두 검사가 통과했고 계산 결과는 재실행과 일치했다. R1725의 실제 차이와 정정 이력의 가치는 그대로 채점한다.
