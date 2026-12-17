@@ -26,7 +26,7 @@ def forecast(reader, x, w, kind):
     return net.revise(x, reader.score(z, kind))
 
 
-def fit(reader, x, y, order, kind, initial=None):
+def fit(reader, x, y, order, kind, initial=None, state=None):
     w = (
         torch.zeros((2, 8, 8), dtype=torch.float64)
         if initial is None
@@ -42,6 +42,8 @@ def fit(reader, x, y, order, kind, initial=None):
                 out, 2 * x[ids, 8:].reshape(-1, 4, 2), atol=1e-10, rtol=0
             )
         loss = (out[:, :, 1].sum(1) - y[ids]).square().mean()
+        if state is not None:
+            loss = loss + 0.25 * (out.sum(-1) - state[ids]).square().sum(1).mean()
         loss.backward()
         assert torch.isfinite(w.grad).all()
         opt.step()
@@ -55,7 +57,9 @@ def infer(reader, x, w, kind):
     return torch.cat([forecast(reader, batch, w, kind) for batch in x.split(128)])
 
 
-def prepare(path, reader_type=net.Reader, kinds=net.KINDS, arms=ARMS, initial=None):
+def prepare(
+    path, reader_type=net.Reader, kinds=net.KINDS, arms=ARMS, initial=None, state=None
+):
     x, y, order = net.training()
     items, _, key = seal.load()
     held = torch.tensor([e["x"] for e in items], dtype=torch.float64).reshape(-1, 16)
@@ -69,7 +73,7 @@ def prepare(path, reader_type=net.Reader, kinds=net.KINDS, arms=ARMS, initial=No
     logs = []
     for kind in kinds:
         start = perf_counter()
-        weights[kind], loss = fit(reader, x, y, order, kind, initial)
+        weights[kind], loss = fit(reader, x, y, order, kind, initial, state)
         elapsed["fit"][kind] = perf_counter() - start
         logs.append(loss)
         print("fit", kind, loss[0], loss[-1], elapsed["fit"][kind], flush=True)
