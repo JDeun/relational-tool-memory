@@ -3872,3 +3872,7 @@ R1526에서 이미 얻은 각 시기의 모든 접선에 대해 각 좌표의 �
 ### R1085 Gemma 및 세 백본 원본 확보
 
 [Gemma 원본](../research/results/rtm-autoresearch-1085-gemma-e2b.json.gz)의 SHA-256은 `9a72f2a9e276a0600eb099cb0bd9c9b429112cdd44a4741ac305937a7291409e`이다. GB10에서 Gemma의 두 판독에 229.18초가 걸렸다. 세 백본의 압축 원본을 모두 전송하고 압축 무결성과 원격 SHA-256을 대조했다. 앞서 게시한 OLMo와 Qwen 두 원본은 새로 받은 파일과 바이트 단위로 일치했다. 원본 보존 후 전체 예측을 묶어 고정한다.
+
+### R1085–1092 신규 실행 전 세 백본 예측과 채점 절차 고정
+
+[세 모델의 전체 예측](../research/results/rtm-autoresearch-1085-internal.json.gz) 및 [입력·직접 대조·채점 코드 해시](../research/results/rtm-autoresearch-1085-commitment.json)를 `rtm_age_audit_seal.py --create`로 묶었다. 묶음 해시는 `acb4686931e571da726257dcebd05df3101b767bd1d92ab54c8e3e45c6a17ccd`이다. 대상 시도 16,384개는 모두 달랐고 기존 대조 목록과 겹치지 않았다. 세 백본 모두 학습 행렬, 일반 입력, 철회와 복원 검사를 통과했다. 최대 오차는 3.34×10⁻¹⁶ 미만이다. 이 단계까지 평가용 도구 응답을 수집하지 않았다. R1075 동결 보정의 독립 시험이며 최근 R1513·1517·1520 쓰기 방식의 독립 검증이 아니다.
