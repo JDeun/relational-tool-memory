@@ -110,7 +110,7 @@ def search(features, gain, initial, limit=200000):
     }
 
 
-def report():
+def data():
     doc = b.fresh.read(trial.choice.PATH)
     paths = b.fresh.read(trial.PATH)
     signed = b.fresh.read(trial.signed.PATH)
@@ -126,15 +126,21 @@ def report():
     _, y, phase = trial.plan.age.controls()["pairs"]
     y, phase = y.reshape(128, 64), phase.reshape(128, 64)
     z = np.array([p["active"]["joint"] for p in original["paths"]])
-    loss, _ = score.measures(z, y, phase)
+    loss, cause = score.measures(z, y, phase)
     rec = np.array([v["post"] for v in paths["entries"]])
-    cost, _ = score.measures(rec, y[:, None, :], phase[:, None, :])
+    cost, q = score.measures(rec, y[:, None, :], phase[:, None, :])
     masks = np.array([v["masks"] for v in paths["entries"]])
-    gain = ((loss[:, None, None, :] - cost[:, None]) * masks).mean(-1)
-    assert gain.shape == (128, 4, 8)
-
-    g = gain[:, 0, :]
+    diff = (loss[:, None, :] - cost) * masks[:, 0]
+    reason = (cause[:, None, :] - q) * masks[:, 0]
+    assert diff.shape == reason.shape == (128, 8, 64)
     x = {k: np.array([r[k] for r in doc["entries"]]) for k in ("risk", "value")}
+    return x, doc, diff, reason, phase
+
+
+def report():
+    x, _, diff, _, _ = data()
+    g = diff.mean(-1)
+    prior = json.loads((root / "rtm-autoresearch-1254-windows.json").read_bytes())
     old = json.loads((root / "rtm-autoresearch-1255-stopping.json").read_bytes())
     assert old["source"] == score.LOCK
     for k, a in x.items():
