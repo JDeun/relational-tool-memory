@@ -78,10 +78,10 @@ def risk(pred, y, bit, flip=None):
     return good.mean() + (bad - good)[rows == flip].sum() / (2 * n), flip
 
 
-def training():
+def training(encoder=encode):
     raw = b.fresh.read(fit.four.PATH)
     assert digest(raw) == fit.LOCK
-    x, a, info = encode(raw["train"])
+    x, a, info = encoder(raw["train"])
     flags = h.labels()
     bit = torch.tensor(flags[np.arange(len(a)), a[:, 1]], dtype=torch.long)
     y = torch.tensor(fit.fit.inputs()["train"]["y"]).reshape(256, 64)
@@ -168,8 +168,8 @@ def infer(net, cache, x, learned):
     return signals, times, checks
 
 
-def run(path):
-    train = training()
+def run(path, encoder=encode):
+    train = training(encoder)
     x, a, info, bit, y, order = train
     spec = {
         "x": digest(x.tolist()),
@@ -185,7 +185,7 @@ def run(path):
     cache, prep = query.prepare(net, x)
     learned = {k: learn(net, cache, train, k) for k in READ}
     data = b.fresh.read(panel.DATA)
-    hx, ha, _ = encode(panel.flatten(data["entries"]))
+    hx, ha, _ = encoder(panel.flatten(data["entries"]))
     hc, hprep = query.prepare(net, hx)
     signals, times, hooks = infer(net, hc, hx, learned)
     assert torch.equal(before, net.net.ordinary()) and list(before.shape) == [6, 248320]

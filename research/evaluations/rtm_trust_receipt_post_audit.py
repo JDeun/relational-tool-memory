@@ -14,8 +14,8 @@ def inputs():
     return {k: state[k] for k in ("mass", "forecast", "z")}
 
 
-def check_prefix(state):
-    x, a, info = post.encode(state)
+def check_prefix(state, encoder=post.encode):
+    x, a, info = encoder(state)
     active = np.arange(64)[None] >= a[:, 0, None]
     vec = x.numpy().reshape(2, 256, 64, 8)
     assert np.all(vec[:, ~active] == 0)
@@ -33,7 +33,7 @@ def check_prefix(state):
             v = changed[key].reshape(256, 64, 4)
             v[:, t:] = v[:, t:, ::-1].copy()
             changed[key] = v
-        x2, a2, info2 = post.encode(changed)
+        x2, a2, info2 = encoder(changed)
         done = a[:, 0] < t
         np.testing.assert_array_equal(done, a2[:, 0] < t)
         np.testing.assert_array_equal(a[done], a2[done])
@@ -55,10 +55,10 @@ def check_prefix(state):
     }
 
 
-def rewrite(path, state, lock):
-    doc = post.b.fresh.read(post.PATH)
+def rewrite(path, state, lock, encoder=post.encode, source=post.PATH):
+    doc = post.b.fresh.read(source)
     assert post.digest(doc) == lock
-    x, a, info = post.encode(state)
+    x, a, info = encoder(state)
     assert doc["x"] == post.digest(x.tolist()) and doc["actions"] == a.tolist()
     net = post.query.write.Query(path)
     mat = torch.tensor(doc["learned"]["rtm"]["matrix"])

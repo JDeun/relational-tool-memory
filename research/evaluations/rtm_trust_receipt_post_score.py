@@ -11,14 +11,14 @@ import torch
 err = budget.err
 
 
-def audit(doc, lock):
-    assert post.digest(doc) == lock and doc["run"] == 1513 and doc["ordinary"] == 0
+def audit(doc, lock, encoder=post.encode, run=1513):
+    assert post.digest(doc) == lock and doc["run"] == run and doc["ordinary"] == 0
     assert doc["revision"] == post.fit.fit.qwen.checkpoint.REVISION
     assert set(doc["learned"]) == set(post.READ)
     assert set(doc["signals"]) == set(post.READ | post.ABLATE)
     data = post.b.fresh.read(post.panel.DATA)
     assert post.digest(data) == doc["held"]
-    x, a, info = post.encode(post.panel.flatten(data["entries"]))
+    x, a, info = encoder(post.panel.flatten(data["entries"]))
     assert post.digest(x.tolist()) == doc["x"] and doc["actions"] == a.tolist()
     for key, v in doc["learned"].items():
         assert np.asarray(v["matrix"]).shape == (8, 8)
