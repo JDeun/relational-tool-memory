@@ -5809,3 +5809,7 @@ R993을 동결하고 내부 보정량을 방향별로 제한한 주 후보는 **
 최선 직접 계산과의 여섯 평균은 모두 음수다. 개별 구간은 0을 포함해 일관된 열등성까지 확정하기 어렵다. 보정 제거 대비 여섯 구간의 상한 역시 모두 +500보다 낮았다. 고장 중 무제한 대비 손해를 줄였지만 그 구간에서 보정 제거 대비 평균은 여섯 경우 모두 음수였다. 새 시점 분포만 적용한 직접 후보도 기존 직접 기준보다 기존 시기 −9 [−211, +201], 변경 시기 −179 [−325, −32]로 미달했다. 시기 변화에 대한 손해와 내부 쓰기에 따른 손해를 구분해야 한다. 사전 고정한 후보의 독립 결과이며 R1639 및 다른 학습법의 판정에 합치지 않는다.
 
 서명 원본은 [R1116](../research/results/rtm-autoresearch-1116-timing-outcomes.json.gz) · [R1117](../research/results/rtm-autoresearch-1117-timing-outcomes.json.gz) · [R1118](../research/results/rtm-autoresearch-1118-timing-outcomes.json.gz) · [R1119](../research/results/rtm-autoresearch-1119-timing-outcomes.json.gz) · [R1120](../research/results/rtm-autoresearch-1120-timing-outcomes.json.gz) · [R1121](../research/results/rtm-autoresearch-1121-timing-outcomes.json.gz) · [R1122](../research/results/rtm-autoresearch-1122-timing-outcomes.json.gz) · [R1123](../research/results/rtm-autoresearch-1123-timing-outcomes.json.gz)이다. 재현 시 추가 응답을 요청하지 않고 `python research/evaluations/rtm_timing_trial.py`를 실행한다. 두 번의 채점 결과가 바이트 단위로 일치했다.
+
+### R1168·1171 OLMo에서 한 비트로 경험을 구별한 결과
+
+[0 경계](../research/results/rtm-autoresearch-1168-olmo-1b.json)에서 원인 쌍과 혼합의 조회 적중률은 각각 26.56%, 43.21%다. 보정 제거와 평균이 같고 최선 직접 대조 38.25%, 50.68%보다 낮다. [훈련 경계](../research/results/rtm-autoresearch-1171-olmo-1b.json)를 사용하면 33.78%, 49.98%로 올랐다. 경계를 다시 학습한 무보정 대비 32개 순서 중 15개와 0개에서만 이겼다. 경계는 그대로 두고 OLMo 보정만 제거하면 35.92%, 50.46%였다. 두 실험 모두 OLMo에서 기각한다. 시험에 사용한 15,360개 교환은 같은 개발 이력을 여러 번 재배열한 결과다. 새 목표는 없고 두 점수 파일 모두 재생성해 일치했다.
