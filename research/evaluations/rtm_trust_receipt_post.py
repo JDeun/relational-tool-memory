@@ -94,7 +94,7 @@ def training():
     return x, a, info, bit, y, order
 
 
-def learn(net, cache, train, key):
+def learn(net, cache, train, key, reader=None):
     x, _, info, bit, y, order = train
     w = torch.zeros(8, 8, requires_grad=True)
     opt = torch.optim.Adam([w], lr=0.01)
@@ -106,6 +106,8 @@ def learn(net, cache, train, key):
         subset = tuple(v[idx] for v in info)
 
         def read(j, w=w):
+            if reader is not None:
+                return reader(net, cache, x, j, w, key)
             return fit.read(net, cache, x, j, w, READ[key])
 
         with torch.no_grad():
