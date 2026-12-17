@@ -39,6 +39,24 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 두 위치를 모두 껐다가 같은 가중치로 다시 쓰면 [원래 예측이 복원](../research/results/rtm-autoresearch-1672-probe.json)됐다. 일반 입력 여섯 건에서 비활성 경로의 로짓도 그대로였다. 잘못된 경험을 스스로 발견하는 능력과 일반 대화 능력 보존은 이 검사만으로 판단할 수 없다.
 
+## 원인 정답도 함께 가르쳤을 때
+
+[R1675의 학습](../research/evaluations/rtm_trust_cause_states_fit.py)에서는 훈련 시점 8,192개 중 관측이 같은데 원인이 다른 470개에 두 원인의 확률을 반씩 부여했다. 나머지에는 실제 상태를 사용했다. 도구 예측과 네 상태 예측을 함께 학습했다. [R1676의 결과](../research/results/rtm-autoresearch-1676-states.json)에서 기존 시기에는 이전 모델보다 평균 상태 오차가 줄었지만 도구 오차가 커졌다. 변화 시점을 옮기면 두 지표가 반대로 움직였다. 상태 정답을 추가한 효과와 애매한 두 원인을 같은 확률로 가르친 효과가 모두 포함돼 있다.
+
+## 어떤 판단을 모델에 맡길까
+
+[R1678의 확인 일정 전이](../research/results/rtm-autoresearch-1678-schedules.json)에서는 기존의 64쌍을 사용했다. 첫 일정은 이상이 진행 중인지 확인할 시점을 고르고, 두 번째는 원인 구분에 유용한 시점을 고른다. 둘 다 여덟 번씩 확인했다. 같은 8,192건에 두 일정을 적용했으므로 표본 수는 8,192건이다.
+
+[세 판단을 분리한 실험](../research/results/rtm-autoresearch-1680-factors.json)에서는 이상이 진행 중일 확률과 이미 복귀했을 확률은 원래 계산대로 두고, 진행 중인 이상이 실제 규칙 변경인지 검사 고장인지에 대한 판단만 모델로 보정했다.
+
+| 검사 장치가 고장 났고 두 이력이 갈라진 시점 | 첫 일정 534건 | 두 번째 일정 596건 |
+|---|---:|---:|
+| 세 판단 모두 보정 시 무보정 대비 추가 오차 | 0.004940 | 0.003368 |
+| 원인만 보정 시 무보정 대비 추가 오차 | 0.000563 | 0.000456 |
+| 위 추가 오차의 감소율 | 88.6% | 86.5% |
+
+이 비율은 **일부 구간의 추가 손해가 줄어든 비율**이다. 전체 도구 예측에서는 원인만 보정하면 무보정 대비 Brier가 0.000075, 0.000117 낮아졌다. 같은 크기의 직접 계산에서 원인만 보정할 때보다 0.000028, 0.000032 낮았다. 모두 95% 구간에 0이 포함되고 채택 기준인 0.0005에 미달했다. 검사 고장 구간에 남은 손해도 있어 이 후보를 채택하지 않았다. [세 판단의 기여도와 비교 전체](experience-trust-followup.md#r1680-어떤-판단이-검사-고장-손해를-키웠나)
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -58,6 +76,10 @@ replay_cause_result() {
 replay_cause_result attention_score 1670-attention b4b7a1db398e46e539cf1cf74c64560259983628defd066d036327c46acabee9
 replay_cause_result attention_bound 1671-bound
 replay_cause_result interaction_score 1674-interaction 6e8f73fa1f338d01b503996895acdbd03ec09363ea3b78a2ab2fd3f0963fd9b5
+replay_cause_result states_score 1676-states 949b6de4f7865d55280940ed1295cec509070fcd30df8bf11f5f812b1be5079e
+replay_cause_result schedules_score 1678-schedules 599da4f7ac6637cc7b96745c5b098452acfc7bb5f0450e8b894e8848419c64fa
+python research/evaluations/rtm_trust_cause_factors.py
+replay_cause_result factors_score 1680-factors 38b7ba5832e1cc34a812baa0f8a82ae02d4c446ec67bc774d1fbd80c6c40d577
 ```
 
 전체 모델 검산과 학습 재현에는 Qwen/Qwen3.5-0.8B-Base의 리비전 `dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68`이 필요하다. 위 셸에서 `MODEL`에 로컬 체크포인트 디렉터리를 지정한다. 같은 계산 환경에서 학습 스크립트는 기존 예측 파일을 덮어쓰지 않고 배열 단위 일치를 검사한다. 다른 하드웨어나 라이브러리에서는 부동소수점 차이가 생길 수 있다.
@@ -67,4 +89,6 @@ replay_cause_result attention 1668-probe "${MODEL:?Set MODEL to the local checkp
 python research/evaluations/rtm_trust_cause_attention_fit.py "$MODEL"
 replay_cause_result interaction 1672-probe "$MODEL"
 python research/evaluations/rtm_trust_cause_interaction_fit.py "$MODEL"
+python research/evaluations/rtm_trust_cause_states_fit.py "$MODEL"
+python research/evaluations/rtm_trust_cause_schedules.py "$MODEL"
 ```
