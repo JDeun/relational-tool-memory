@@ -252,6 +252,20 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [신뢰도를 다른 기록과 바꿔 본 분석](../research/results/rtm-autoresearch-1796-constant.json)에서 전달 오류율 10%일 때 네 패널 모두 원래의 신뢰도를 쓰는 편이 더 정확했다. 다만 도구 정답을 보고 사후에 고른 최적의 고정 비중보다 내부 판독의 오차가 작은 곳은 한 곳뿐이었다. 이 비교는 사건과 신뢰도 간 연결의 효과를 분리하며 처음 보는 환경에 적합한 고정 비중을 알려 주지는 않는다.
 
+### 학습 목표를 도구 성공 예측으로 바꾸면 어떨까
+
+기존 판독은 응답이 그대로 전달됐는지 학습했다. 이 신뢰도를 [한 자료의 도구 정답으로 보정해 다른 자료로 옮긴 실험](../research/results/rtm-autoresearch-1797-transfer.npz)에서는 [두 방향과 두 시기, 세 반전율](../research/results/rtm-autoresearch-1798-transfer.json)을 합친 12조건 모두에서 보정 전보다 평균 오차가 줄었다. 차이의 95% 구간이 모두 0을 포함했고, 주 조건 10%에서 보정한 직접 계산보다 나은 곳은 네 곳 중 하나였다.
+
+다음으로 모든 방식이 필터에서 계산한 응답 가능성 q를 공유하고, [도구 성공 확률의 예측 오차를 직접 학습](../research/results/rtm-autoresearch-1799-objective.npz)했다. 내부 보정을 끄면 q를 사용한 계산과 일치한다. 관측과 학습 횟수는 같고 [계산 시간](../research/results/rtm-autoresearch-1799-times.json)은 달랐다.
+
+| 가정한 반전율 | [내부 보정이 q보다 평균상 나은 개발 평가](../research/results/rtm-autoresearch-1800-objective.json) | 95% 구간 전체가 이득인 곳 |
+|---|---:|---:|
+| 1% | 4/4 | 1/4 |
+| 10% (주 조건) | 1/4 | 0/4 |
+| 25% | 0/4 | 0/4 |
+
+10%에서 같은 행렬의 이계 근사로 계산하면 네 곳 모두 내부 보정보다 오차가 작았다. 이 결과에 따라 학습 방법을 채택하지 않았다. 1%의 경향은 별도 시험에서 다시 검증할 가설이다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -350,6 +364,11 @@ python research/evaluations/rtm_trust_receipt_tool_score.py d12661ee2b32b816b07b
 cmp "$work/1795-tools.json" research/results/rtm-autoresearch-1795-tools.json
 python research/evaluations/rtm_trust_receipt_constant.py > "$work/1796-constant.json"
 cmp "$work/1796-constant.json" research/results/rtm-autoresearch-1796-constant.json
+python research/evaluations/rtm_trust_receipt_calibrate.py
+python research/evaluations/rtm_trust_receipt_calibrate_score.py aa0a1d17cd5523abd7fc03e46d5519a673d296455c9671efd0e0fb9083d0f229 > "$work/1798-transfer.json"
+cmp "$work/1798-transfer.json" research/results/rtm-autoresearch-1798-transfer.json
+python research/evaluations/rtm_trust_receipt_objective_score.py 0e04210a62770c7416087ceadc405f6514d4de0c33126bbe7a1f3af540c06905 > "$work/1800-objective.json"
+cmp "$work/1800-objective.json" research/results/rtm-autoresearch-1800-objective.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -388,5 +407,6 @@ python research/evaluations/rtm_trust_cause_slot_query_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_slot_damage.py "$MODEL"
 python research/evaluations/rtm_trust_receipt_single.py
 python research/evaluations/rtm_trust_receipt_head.py "$MODEL"
+python research/evaluations/rtm_trust_receipt_objective.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```

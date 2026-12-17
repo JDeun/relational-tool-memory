@@ -8119,3 +8119,11 @@ R1810의 주 조건은 여전히 10% 반전이다. 두 시기와 세 반전율�
 ### R1801–1808 관측 수집기
 
 [수집기](../research/evaluations/rtm_trust_receipt_domains.py)는 평가 결과를 요청하지 않는다. 버전별 도메인과 검사 고장 배정을 새로 설정한다. R1801~1804는 원래 시점, R1805~1808은 변화 시점을 바꾼다. 관측 수집은 예측과 정답을 분리한 [등록 계획](https://github.com/JDeun/relational-tool-memory/commit/8ce1207e)을 따른다.
+
+### R1809 시험 코드와 R1811 채점 전 상한 등록
+
+[관측 검산](../research/evaluations/rtm_trust_receipt_holdout.py) · [동결 가중치 적용](../research/evaluations/rtm_trust_receipt_frozen.py) · [해시 고정](../research/evaluations/rtm_trust_receipt_commitment.py) · [정답 요청과 채점](../research/evaluations/rtm_trust_receipt_holdout_trial.py)
+
+관측 수집과 재생 중이다. R1743의 16,384건도 중복 검사에 추가했다. 추가 정답을 쓴 보정 참고치에는 R1044로 학습해 R1724에 적용했던 계수를 그대로 사용한다. [다섯 검사](../research/evaluations/rtm_trust_receipt_holdout_trial_checks.py)에서 시기 배정, 재현 구간 하한, 처음 일곱 확인 선택, 보정 계수 방향, 파일 목록을 확인했다.
+
+R1811에서는 새 정답을 열기 전에 현재 후보가 동시에 모든 대조와 모든 반전율을 이길 수 있는지 상한을 계산한다. 사건별 정답은 0 또는 1이며 같은 사건의 두 전달 조건, 세 반전율과 모든 대조에서 동일하다. 조건별 이득의 최솟값은 임의의 확률 가중평균 이하다. 이 가중합에서 각 사건에 가장 유리한 정답을 따로 배정하면 공동 이득의 상한이다. 단일 대조를 선택했을 때와 가중합을 모두 계산한다. 각 시기의 출처 일치 448건으로 반전율별 및 세 반전율 공동 상한을 구한다. 출처 불일치 조건, 계열별 양수 및 재표집 조건을 빼서 실제보다 유리하게 둔다. 수치 탐색으로 전역 최적을 보장할 필요는 없으며 가중치와 상한을 함께 남겨 검산한다. 두 시기 중 하나 이상에서 공동 상한이 0.0005에 미달할 것으로 예상한다. 미달하더라도 R1810의 실제 정답 시험과 별도 1% 가설은 계획대로 수행한다.
