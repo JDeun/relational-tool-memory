@@ -24,6 +24,7 @@
 | 두 기억이 서로의 강도를 조절하면? | 두 슬롯의 결합 효과는 커졌지만 정상 답을 받은 경우와 같은 오류를 양쪽에 적용한 최악의 경우 모두 기존 독립 쓰기보다 예측이 나빠졌다. | [R1518 결과](../research/results/rtm-autoresearch-1518-reciprocal.json) |
 | 확인 후의 증거를 따로 누적하면? | 변경 시기에는 자체 최악 손해가 줄었지만 통상 시기에는 커졌다. 같은 오류를 공유한 내부 쓰기 제거 대조보다 두 시기 모두 최악 손해가 컸다. | [R1521](../research/results/rtm-autoresearch-1521-anchor.json) |
 | 여러 후보의 예측을 섞으면? | 정답을 보고 29개 예측에 시기별 고정 비율을 줘도 한 비트 최악 이득의 상한은 통상 0.000026, 변경 0.000167 미만이다. 두 값 모두 목표 0.0005보다 작다. | [R1522 정수 검산](../research/results/rtm-autoresearch-1522-blend.json) |
+| 관측이 답을 지지하거나 반박할 때 다른 비율로 섞으면? | 다섯 상태에서 서로 다른 혼합을 허용해도 고정 문턱에서는 두 시기 모두 미달했다. 지지와 반박의 문턱을 독립적으로 고르면 통상은 기각됐고 변경에서는 1,578쌍이 미판정이다. | [R1524](../research/results/rtm-autoresearch-1524-states.json) · [R1527](../research/results/rtm-autoresearch-1527-asymmetric.json) · [R1529](../research/results/rtm-autoresearch-1529-paired.json) |
 
 ## 저장된 응답으로 재현하기
 

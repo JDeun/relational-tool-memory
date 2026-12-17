@@ -94,7 +94,7 @@ def labels(change, low, high):
     return np.where(no, 1, np.where(yes, np.where(seen, 4, 2), np.where(seen, 3, 0)))
 
 
-def run(raw):
+def run(raw, inspect=None):
     first = json.loads(sw.REF.read_bytes())
     second = json.loads(a.REF.read_bytes())
     last = json.loads(PREVIOUS.read_bytes())
@@ -134,6 +134,7 @@ def run(raw):
         groups = labels(change, low, high)
         proof = s.solve(p, y, v, groups, 5)
         c, linear = a.rounded(*sw.tangent(p, y, v, groups, proof))
+        records.append((c, linear))
         discarded = update(change, grid, c, linear, pending, discarded)
         current = summarize(pending, discarded)
         results.append(
@@ -148,13 +149,16 @@ def run(raw):
         )
         if not proof["lower"]["below"]:
             break
-    return {
+    report = {
         "run": 1528,
         "newTargets": 0,
         "parent": s.anchor.post.digest(last),
         "additional": results,
         "final": current,
     }
+    if inspect is not None:
+        return inspect(report, change, grid, records, pending, discarded)
+    return report
 
 
 if __name__ == "__main__":
