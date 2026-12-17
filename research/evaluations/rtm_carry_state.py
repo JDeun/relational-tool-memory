@@ -12,7 +12,7 @@ import torch
 root, b, PATH = factors.root, factors.b, factors.PATH
 
 
-def kernel(data, scores, *, onset=None, likelihood_out=None):
+def kernel(data, scores, *, onset=None, likelihood_out=None, duration=None):
     """One environment, any number of score streams, no target labels."""
     first, prior, blank, obs, fault, same = data
     m, n, causes = scores.shape
@@ -22,6 +22,8 @@ def kernel(data, scores, *, onset=None, likelihood_out=None):
     )
     weights = np.exp(scores - scores.max(-1, keepdims=True))
     exit_rate = factors.age.hazard(factors.age.baseline(n)[1])
+    if duration is not None:
+        assert duration.shape == (m, n) and np.all((0 <= duration) & (duration <= 1))
     fixed = np.broadcast_to(0.75 * first, (m, k)).copy()
     waiting = np.broadcast_to(0.25 * first, (m, k)).copy()
     if onset is not None:
@@ -77,9 +79,11 @@ def kernel(data, scores, *, onset=None, likelihood_out=None):
         )
         temp *= likelihood_a
         np.divide(temp, likelihood[:, None], out=temp, where=likelihood[:, None] > 0)
-        end = exit_rate[:t][::-1]
-        fixed += (live.sum(1) * end[None, :, None]).sum(1)
-        live *= 1 - end[None, None, :, None]
+        end = exit_rate[None, :t][:, ::-1]
+        if duration is not None:
+            end = duration[:, :t][:, ::-1]
+        fixed += (live.sum(1) * end[..., None]).sum(1)
+        live *= 1 - end[:, None, :, None]
         if onset is None:
             active[:, :, t] = waiting[:, None, :] / 64
             waiting *= 31 / 32
