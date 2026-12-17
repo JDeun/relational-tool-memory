@@ -21,6 +21,7 @@
 | 조건을 더 세분하면 해결될까? | 경과 시간, 예측 변화의 크기와 부호, 전달 답으로 나눈 48개 규칙은 정답을 본 자료에서 가능성이 있었지만 다른 시기에 옮기자 실패했다. | [R1510 교차 적용](../research/results/rtm-autoresearch-1510-transfer.json) |
 | 잘못된 답 하나의 영향을 제한하면? | 균등 지급은 최악 손해를 거의 없앴지만 정상 이득도 3.1%, 4.1%만 남겼다. | [R1511](../research/results/rtm-autoresearch-1511-budget.json) |
 | 확인 뒤의 신뢰도를 모델 내부에서 학습하면? | Qwen3.5-0.8B-Base의 경험·관계 슬롯을 켜도 같은 모델에서 쓰기를 끈 대조보다 정상 예측 오차가 두 시기 모두 줄지 않았다. | [R1514 채점](../research/results/rtm-autoresearch-1514-post.json) · [R1515 동시 상한](../research/results/rtm-autoresearch-1515-bound.json) |
+| 두 기억이 서로의 강도를 조절하면? | 두 슬롯의 결합 효과는 커졌지만 정상 답을 받은 경우와 같은 오류를 양쪽에 적용한 최악의 경우 모두 기존 독립 쓰기보다 예측이 나빠졌다. | [R1518 결과](../research/results/rtm-autoresearch-1518-reciprocal.json) |
 
 ## 저장된 응답으로 재현하기
 
