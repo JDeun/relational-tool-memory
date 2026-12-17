@@ -1,4 +1,4 @@
-"""R912/983/993. Train a shared reversible log weight in a frozen LM for three competing explanations."""
+"""R912/983/993/1105. Train a shared reversible log weight in a frozen LM for three competing explanations."""
 
 import argparse
 import json
@@ -54,6 +54,19 @@ def run(args, *, canonical=False):
     assert len(prev) == 24576
     learn = fit.fit
     details = {}
+    intervals = getattr(args, "intervals", None)
+    if intervals is not None:
+        import rtm_carry_fit as recurrent
+
+        assert run_id == 983 and not canonical
+        assert write.hidden.sha256_file(intervals) == recurrent.DIGEST
+        table, indices = recurrent.load(intervals, runtime.device)
+        run_id = 1105
+        details = {"intervals": recurrent.DIGEST}
+
+        def learn(data, fn, device):
+            return recurrent.train(data, fn, device, table, indices)
+
     if canonical:
         import rtm_orientation_fit as orientation
 
@@ -166,6 +179,7 @@ if __name__ == "__main__":
     for k in ("checkpoint", "bridge", "report", "public", "data", "output"):
         parser.add_argument("--" + k, type=Path, required=True)
     parser.add_argument("--canonical", action="store_true")
+    parser.add_argument("--intervals", type=Path)
     args = parser.parse_args()
     torch.set_num_threads(1)
     run(args, canonical=args.canonical)

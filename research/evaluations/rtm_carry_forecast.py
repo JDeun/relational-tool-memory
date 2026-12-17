@@ -95,6 +95,18 @@ def prepare(folder, canonical):
     manifest = json.loads(state.PATH.read_bytes())
     assert manifest["inputs"] == aligned.INPUT
     signals, refs, x = scores(data, canonical)
+    outputs, checks = replay(folder, data, manifest, signals, x, models)
+    return {
+        "run": 1102 if canonical else 1101,
+        "source": aligned.INPUT,
+        "proofs": refs,
+        "factors": digest(manifest),
+        "afterRevocation": checks,
+        "predictions": {n: v.tolist() for n, v in outputs.items()},
+    }
+
+
+def replay(folder, data, manifest, signals, x, verify):
     outputs = {}
     streams = {"off": np.zeros((*shape, 3))}
     for key, s in signals.items():
@@ -103,7 +115,7 @@ def prepare(folder, canonical):
         streams[key + "_half"] = s / 2
         streams[key + "_negative"] = -s
     # Revoke one update and restore it for every environment.
-    for m in models:
+    for m in verify:
         original = streams[m + "_carry"]
         withdrawn = original.copy()
         withdrawn[:, :, 31] = 0
@@ -130,7 +142,7 @@ def prepare(folder, canonical):
         if name.endswith("_carry"):
             outputs[name.removesuffix("_carry") + "_history"] = l[i]
     checks = {}
-    for m in models:
+    for m in verify:
         current = outputs[m + "_carry"]
         undo = outputs.pop(m + "_withdrawn")
         restored = outputs.pop(m + "_restored")
@@ -149,14 +161,7 @@ def prepare(folder, canonical):
         outputs.pop("off"), x[..., 1].sum(-1), rtol=0, atol=1e-10
     )
     assert all(v.min() >= 0 and v.max() <= 1 for v in outputs.values())
-    return {
-        "run": 1102 if canonical else 1101,
-        "source": aligned.INPUT,
-        "proofs": refs,
-        "factors": digest(manifest),
-        "afterRevocation": checks,
-        "predictions": {n: v.tolist() for n, v in outputs.items()},
-    }
+    return outputs, checks
 
 
 if __name__ == "__main__":
