@@ -26,7 +26,7 @@ def paths(weights, entry, i, n):
         yield j, (first, prior, items, model.error), ledger
 
 
-def train():
+def train(extra=None, additional=()):
     run = base.plan.run
     archive, key = run.published()
     _, phase, training = base.prior.teacher.pairing()
@@ -37,11 +37,13 @@ def train():
         h = data.schedule(phase, i % 4)[3]
         with run.twins.active(v):
             for _, args, schedule in paths(weights, archive["entries"][str(v)], i, 2):
-                _, _, scores = policy.trace(*args, h, set(schedule), None, "none", None)
+                _, _, scores = policy.trace(
+                    *args, h, set(schedule), None, "none", None, extra=extra
+                )
                 samples.append(scores)
     assert len(samples) == 128
     fitted = {}
-    for k in policy.SCORES:
+    for k in policy.SCORES + additional:
         table = np.array([[row[k] for row in path] for path in samples])
         assert table.shape == (128, 32)
         fitted[k] = old.prices(table).tolist()

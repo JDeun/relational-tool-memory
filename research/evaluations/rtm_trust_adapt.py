@@ -40,11 +40,16 @@ def verify(a, c):
     return k
 
 
-def prepare():
+def prepare(scorer=None, additional=None):
     doc = b.fresh.read(price.PATH)
     extra = b.fresh.read(more.PATH)
     assert digest(doc) == PRICES and digest(extra) == EXTRA
     prices = {k: np.asarray(v) for k, v in doc["prices"].items()}
+    methods = policy.POLICIES
+    if additional is not None:
+        assert not prices.keys() & additional.keys()
+        methods += tuple(additional)
+        prices.update({k: np.asarray(v) for k, v in additional.items()})
     entries, key = more.trial.load()
     assert key == extra["source"] == more.SOURCE
     rates, trained = price.base.learn()
@@ -65,7 +70,7 @@ def prepare():
                 scope = deepcopy(entry["data"]["groups"]["795"][g])
                 read = lookup(weights, scope, extra["records"][str(v)][str(g)], ledger)
                 records[idx] = {}
-                for name in policy.POLICIES:
+                for name in methods:
                     calls = []
 
                     def get(t, log=calls, fetch=read):
@@ -74,7 +79,7 @@ def prepare():
                         return fetch(t)
 
                     used, z, _ = policy.trace(
-                        *args, rates[3], set(ledger), get, name, prices
+                        *args, rates[3], set(ledger), get, name, prices, extra=scorer
                     )
                     assert list(used) == calls
                     if name == "original":
@@ -90,7 +95,7 @@ def prepare():
         k: [
             verify(a[k], c[k]) for a, c in zip(records[::2], records[1::2], strict=True)
         ]
-        for k in policy.POLICIES
+        for k in methods
     }
     return {
         "run": 1206,

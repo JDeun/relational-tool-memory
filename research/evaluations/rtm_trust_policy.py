@@ -41,14 +41,27 @@ def choose(policy, j, remaining, schedule, t, price, values):
         return t in schedule
     if policy == "spacing":
         return j % 4 == 1
-    assert policy in SCORES and 0 <= remaining <= min(32 - j, 8)
+    assert policy in values and policy in price and 0 <= remaining <= min(32 - j, 8)
     return bool(
         remaining
         and (remaining == 32 - j or values[policy] >= price[policy][j, remaining])
     )
 
 
-def trace(first, prior, rows, error, h, schedule, read, policy, price, verify=True):
+def trace(
+    first,
+    prior,
+    rows,
+    error,
+    h,
+    schedule,
+    read,
+    policy,
+    price,
+    verify=True,
+    *,
+    extra=None,
+):
     # Single schedule per path. Same age recursion as R1035, with both prospective replies.
     n, k = len(rows), len(first)
     assert n == 64 and h.shape == (2, n)
@@ -82,6 +95,18 @@ def trace(first, prior, rows, error, h, schedule, read, policy, price, verify=Tr
             table = np.stack([joint(b, s) for _, b, s in options], 1)
             assert np.max(abs(table.sum(1) - current)) < 1e-12
             score = scores(table / current.sum())
+            if extra is not None:
+                other = extra(
+                    table,
+                    options,
+                    obs.sum(1),
+                    before + recovered,
+                    evidence @ change,
+                    (change.sum(1) @ temp) * obs.sum(1),
+                    fault_weight,
+                )
+                assert score.keys().isdisjoint(other)
+                score.update(other)
             take = choose(
                 policy, len(values), 8 - len(ledger), schedule, t, price, score
             )
