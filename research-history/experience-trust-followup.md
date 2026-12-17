@@ -5850,3 +5850,9 @@ R993을 동결하고 내부 보정량을 방향별로 제한한 주 후보는 **
 ### R1168·1171 gemma-e2b 내부 선택 고정
 
 [학습 원본](../research/results/rtm-autoresearch-1168-gemma-e2b.json.gz)의 GB10 및 로컬 SHA-256이 일치했다. [0 경계 선택](../research/results/rtm-autoresearch-1168-gemma-e2b-choices.json.gz)의 내용 해시는 `946cb707a217a33a50edd91835795a237f65c711b672324d3fbadc248aa4af0f`, [훈련 경계 선택](../research/results/rtm-autoresearch-1171-gemma-e2b-choices.json.gz)은 `d32715d3cf82455a672b866beffa1abf0e30ea204fb642da6e25a9c05671d49a`다. 각각 `rtm_link_internal.py`, `rtm_link_threshold.py`를 `--model gemma-e2b`으로 실행했다. 공개 후 대응하는 `_score.py`에 같은 모델과 `--digest` 인자를 추가해 개발 점수를 계산한다.
+
+### R1168·1171 Gemma 결과와 세 모델 판정
+
+[Gemma 0 경계](../research/results/rtm-autoresearch-1168-gemma-e2b.json)의 원인 쌍 적중률은 27.33%로 보정 제거 26.56%보다 높았고 혼합은 41.12%로 제거 43.21%보다 낮았다. [훈련 경계](../research/results/rtm-autoresearch-1171-gemma-e2b.json)에서 각각 33.60%, 49.98%로 경계도 다시 학습한 무보정 대비 32개 순서 중 12개와 0개에서만 이겼다. 같은 평가의 최고 대조는 38.25%, 50.86%였다. 두 점수 파일의 재생성 결과가 일치했다.
+
+세 백본 모두 이진화 경계를 훈련하면 0 경계 대비 두 집합 평균이 올라갔다. 그러나 경계만 다시 학습한 무보정 대조 대비 혼합의 개선 순서는 모두 0개였다. 한 비트를 만드는 현재 내부 학습법과 경계 조정은 기각한다. 이는 중간 증거를 한 비트로 제한한 연결 실험의 결과다.
