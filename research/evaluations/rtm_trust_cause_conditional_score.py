@@ -39,7 +39,7 @@ def conditional_metrics(z, ph, counts):
     }
 
 
-def report(lock):
+def reference(lock):
     key, p = prior.read(fit, lock)
     controls = {}
     for model, digest, prefix in (
@@ -85,13 +85,19 @@ def report(lock):
         {"post_" + k: v[..., 1].sum(-1).reshape(8, 32, 64) for k, v in post.items()}
     )
     assert len(controls) == 30
-    panels = {}
     for name, source, sl, args in prior.reference():
-        items, y, phase, original, counts = args
+        original = args[3]
         assert key == source
         all_prior = original | {k: v[sl] for k, v in controls.items()}
         assert len(all_prior) == 110
         new = dict(zip(fit.ARMS, p[:, sl], strict=True))
+        yield name, key, sl, args, all_prior, new, z, post, ref
+
+
+def report(lock):
+    panels = {}
+    for name, key, sl, args, all_prior, new, z, post, ref in reference(lock):
+        items, y, phase, _, counts = args
         out = prior.evaluate(items, y, phase, all_prior, counts, new, expected=118)
         assert len(ref["panels"][name]["brier"]) == 104
         for k, v in ref["panels"][name]["brier"].items():
