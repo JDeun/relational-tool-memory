@@ -48,7 +48,7 @@ def compare(controls, name, x, y, t, phase, novel):
     return row | {"candidate": name, "controls": len(rivals)}
 
 
-def report(folder, proofs=None, key=None):
+def inputs(folder, proofs=None, key=None):
     assert trial.source.prepare(folder) == b.fresh.read(trial.source.PATH)
     locks = LOCKS.copy()
     if proofs:
@@ -71,30 +71,31 @@ def report(folder, proofs=None, key=None):
         per_model[m] = old.individual(
             m, carried[m + "_current"], True, x, policy, gates
         )
+    return docs, shared, carried, per_model, hashes, (x, y, t, phase, novel)
+
+
+def controls_for(shared, carried, per_model, docs, run, model):
+    controls = shared.copy()
+    include(controls, select(carried, model))
+    if model is not None:
+        include(controls, per_model[model])
+    for k in range(1112, run + 1):
+        values = {f"r{k}_{n}": p for n, p in docs[k]["predictions"].items()}
+        include(controls, select(values, model))
+    return controls
+
+
+def report(folder, proofs=None, key=None):
+    docs, shared, carried, per_model, hashes, items = inputs(folder, proofs, key)
+    x, y, t, phase, novel = items
     results = {}
     for run, doc in docs.items():
-        values = {f"r{run}_{k}": np.array(p) for k, p in doc["predictions"].items()}
         rows = {}
         keys = [] if run == 1114 else [None]
         if run != 1113:
             keys.extend(trial.replay.models)
         for m in keys:
-            controls = shared.copy()
-            include(controls, select(carried, m))
-            if m is not None:
-                include(controls, per_model[m])
-            for previous in range(1112, run):
-                include(
-                    controls,
-                    select(
-                        {
-                            f"r{previous}_{k}": p
-                            for k, p in docs[previous]["predictions"].items()
-                        },
-                        m,
-                    ),
-                )
-            include(controls, select(values, m))
+            controls = controls_for(shared, carried, per_model, docs, run, m)
             name = f"r{run}_{m or 'canonicalBilinear'}_both"
             result = compare(controls, name, x, y, t, phase, novel)
             if m:
@@ -103,7 +104,7 @@ def report(folder, proofs=None, key=None):
                 result["pass"] = result["pass"] and meta["valid"]
             rows[m or "direct"] = result
         results[str(run)] = {
-            "forecasts": locks[run],
+            "forecasts": digest(doc),
             "rows": rows,
             "pass": all(r["pass"] for r in rows.values()),
         }
