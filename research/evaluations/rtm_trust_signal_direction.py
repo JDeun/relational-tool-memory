@@ -37,7 +37,11 @@ def select(values, signs):
 
 def draws():
     rng = np.random.default_rng(164901)
-    return rng.multinomial(16, np.full(16, 1 / 16), size=(20000, 4)).reshape(-1, 64)
+    # R1215 indexes a pair by (block * 4 + family) * 8 + position.
+    counts = rng.multinomial(16, np.full(16, 1 / 16), size=(20000, 4))
+    ordered = counts.reshape(-1, 4, 2, 8).transpose(0, 2, 1, 3)
+    assert (ordered.sum((1, 3)) == 16).all()
+    return ordered.reshape(-1, 64)
 
 
 def contrast(a, c, w):
