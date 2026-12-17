@@ -1,0 +1,315 @@
+{
+  "forecasts": "eccc04e3e1d8083f0f8474358e6e5bcc28094b58125acc1cf416e33a3eb5258c",
+  "heldTargets": 24576,
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "bilinear": {
+        "ceilings": {
+          "free": {
+            "excluded": false,
+            "upper": 0.006345687085807123,
+            "vsRemoved": 0.006414038402774181
+          },
+          "full": {
+            "excluded": true,
+            "upper": -5.416394309848498e-06,
+            "vsRemoved": 6.293492265720948e-05
+          },
+          "review": {
+            "excluded": true,
+            "upper": -3.0232838833832515e-05,
+            "vsRemoved": 3.811847813322547e-05
+          }
+        },
+        "reference": 0.17445953139875994
+      },
+      "gemma-e2b": {
+        "ceilings": {
+          "free": {
+            "excluded": false,
+            "upper": 0.006345687085807123,
+            "vsRemoved": 0.006414038402774181
+          },
+          "full": {
+            "excluded": true,
+            "upper": 0.000451302357503841,
+            "vsRemoved": 0.000519653674470899
+          },
+          "review": {
+            "excluded": true,
+            "upper": 0.000252719149337216,
+            "vsRemoved": 0.00032107046630427396
+          }
+        },
+        "reference": 0.17445953139875994
+      },
+      "linear": {
+        "ceilings": {
+          "free": {
+            "excluded": false,
+            "upper": 0.006345687085807123,
+            "vsRemoved": 0.006414038402774181
+          },
+          "full": {
+            "excluded": true,
+            "upper": 0.00027339067545952824,
+            "vsRemoved": 0.00034174199242658623
+          },
+          "review": {
+            "excluded": true,
+            "upper": 0.0001393713346917679,
+            "vsRemoved": 0.0002077226516588259
+          }
+        },
+        "reference": 0.17445953139875994
+      },
+      "olmo-1b": {
+        "ceilings": {
+          "free": {
+            "excluded": false,
+            "upper": 0.006362581064124651,
+            "vsRemoved": 0.006414038402774181
+          },
+          "full": {
+            "excluded": false,
+            "upper": 0.0009088229293755467,
+            "vsRemoved": 0.0009602802680250765
+          },
+          "review": {
+            "excluded": false,
+            "upper": 0.0005283278073042962,
+            "vsRemoved": 0.000579785145953826
+          }
+        },
+        "reference": 0.17447642537707747
+      },
+      "qwen-2b": {
+        "ceilings": {
+          "free": {
+            "excluded": false,
+            "upper": 0.006362581064124651,
+            "vsRemoved": 0.006414038402774181
+          },
+          "full": {
+            "excluded": false,
+            "upper": 0.0006029532787484525,
+            "vsRemoved": 0.0006544106173979824
+          },
+          "review": {
+            "excluded": true,
+            "upper": 0.0003531376444108002,
+            "vsRemoved": 0.00040459498306033006
+          }
+        },
+        "reference": 0.17447642537707747
+      }
+    },
+    "848": {
+      "bilinear": {
+        "ceilings": {
+          "free": {
+            "excluded": false,
+            "upper": 0.006265039597010575,
+            "vsRemoved": 0.006392243684229937
+          },
+          "full": {
+            "excluded": true,
+            "upper": -6.623337640005453e-05,
+            "vsRemoved": 6.097071081930797e-05
+          },
+          "review": {
+            "excluded": true,
+            "upper": -8.896489759994139e-05,
+            "vsRemoved": 3.823918961942111e-05
+          }
+        },
+        "reference": 0.1733263254304628
+      },
+      "gemma-e2b": {
+        "ceilings": {
+          "free": {
+            "excluded": false,
+            "upper": 0.006265039597010575,
+            "vsRemoved": 0.006392243684229937
+          },
+          "full": {
+            "excluded": true,
+            "upper": 0.00040367134260254614,
+            "vsRemoved": 0.0005308754298219086
+          },
+          "review": {
+            "excluded": true,
+            "upper": 0.00016623553807381666,
+            "vsRemoved": 0.00029343962529317915
+          }
+        },
+        "reference": 0.1733263254304628
+      },
+      "linear": {
+        "ceilings": {
+          "free": {
+            "excluded": false,
+            "upper": 0.006265039597010575,
+            "vsRemoved": 0.006392243684229937
+          },
+          "full": {
+            "excluded": true,
+            "upper": 0.00023598325971429515,
+            "vsRemoved": 0.00036318734693365764
+          },
+          "review": {
+            "excluded": true,
+            "upper": 8.06421548184221e-05,
+            "vsRemoved": 0.0002078462420377846
+          }
+        },
+        "reference": 0.1733263254304628
+      },
+      "olmo-1b": {
+        "ceilings": {
+          "free": {
+            "excluded": false,
+            "upper": 0.006265039597010575,
+            "vsRemoved": 0.006392243684229937
+          },
+          "full": {
+            "excluded": false,
+            "upper": 0.0008928218140630772,
+            "vsRemoved": 0.0010200259012824397
+          },
+          "review": {
+            "excluded": true,
+            "upper": 0.0004518597732895923,
+            "vsRemoved": 0.0005790638605089548
+          }
+        },
+        "reference": 0.1733263254304628
+      },
+      "qwen-2b": {
+        "ceilings": {
+          "free": {
+            "excluded": false,
+            "upper": 0.006265039597010575,
+            "vsRemoved": 0.006392243684229937
+          },
+          "full": {
+            "excluded": false,
+            "upper": 0.0005443438000229616,
+            "vsRemoved": 0.0006715478872423241
+          },
+          "review": {
+            "excluded": true,
+            "upper": 0.00026409137901694515,
+            "vsRemoved": 0.00039129546623630765
+          }
+        },
+        "reference": 0.1733263254304628
+      }
+    },
+    "886": {
+      "bilinear": {
+        "ceilings": {
+          "free": {
+            "excluded": false,
+            "upper": 0.005989330047093755,
+            "vsRemoved": 0.006062174185655961
+          },
+          "full": {
+            "excluded": true,
+            "upper": -9.655503946748384e-06,
+            "vsRemoved": 6.318863461545745e-05
+          },
+          "review": {
+            "excluded": true,
+            "upper": -3.136022593339679e-05,
+            "vsRemoved": 4.148391262880905e-05
+          }
+        },
+        "reference": 0.17042361707329884
+      },
+      "gemma-e2b": {
+        "ceilings": {
+          "free": {
+            "excluded": false,
+            "upper": 0.005989554950947657,
+            "vsRemoved": 0.006062174185655961
+          },
+          "full": {
+            "excluded": true,
+            "upper": 0.0004836321544057719,
+            "vsRemoved": 0.0005562513891140763
+          },
+          "review": {
+            "excluded": true,
+            "upper": 0.0002511551582561832,
+            "vsRemoved": 0.00032377439296448754
+          }
+        },
+        "reference": 0.17042384197715274
+      },
+      "linear": {
+        "ceilings": {
+          "free": {
+            "excluded": false,
+            "upper": 0.005989330047093755,
+            "vsRemoved": 0.006062174185655961
+          },
+          "full": {
+            "excluded": true,
+            "upper": 0.0003188809526921909,
+            "vsRemoved": 0.0003917250912543967
+          },
+          "review": {
+            "excluded": true,
+            "upper": 0.00015225775919538434,
+            "vsRemoved": 0.00022510189775759018
+          }
+        },
+        "reference": 0.17042361707329884
+      },
+      "olmo-1b": {
+        "ceilings": {
+          "free": {
+            "excluded": false,
+            "upper": 0.005989554950947657,
+            "vsRemoved": 0.006062174185655961
+          },
+          "full": {
+            "excluded": false,
+            "upper": 0.0009872392349528302,
+            "vsRemoved": 0.0010598584696611345
+          },
+          "review": {
+            "excluded": false,
+            "upper": 0.0005088282498700524,
+            "vsRemoved": 0.0005814474845783567
+          }
+        },
+        "reference": 0.17042384197715274
+      },
+      "qwen-2b": {
+        "ceilings": {
+          "free": {
+            "excluded": false,
+            "upper": 0.005989330047093755,
+            "vsRemoved": 0.006062174185655961
+          },
+          "full": {
+            "excluded": false,
+            "upper": 0.0006561767792790606,
+            "vsRemoved": 0.0007290209178412665
+          },
+          "review": {
+            "excluded": true,
+            "upper": 0.0003465101155111449,
+            "vsRemoved": 0.0004193542540733507
+          }
+        },
+        "reference": 0.17042361707329884
+      }
+    }
+  },
+  "parent": "a2e6ccf1b17dc7b27052acf25a0edb86616bc0723a33e696c3e4f8060227ff13",
+  "run": 1588
+}
