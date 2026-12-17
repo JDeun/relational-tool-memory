@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -120,7 +121,7 @@ def prepare(folder, canonical):
         np.testing.assert_allclose(final[0], row["x"], rtol=0, atol=1e-10)
         local.append(intermediate[..., 1].sum(-1))
         post.append(final[..., 1].sum(-1))
-        print(v, flush=True)
+        print(v, file=sys.stderr, flush=True)
     l, p = (
         np.stack(rows, axis=1).reshape(len(streams), *shape) for rows in (local, post)
     )
