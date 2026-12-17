@@ -15,7 +15,7 @@ def report(lock):
         assert str(f["source"]) == score.LOCK
         names = tuple(f["names"].tolist())
         values = f["predictions"]
-        assert len(set(names)) == 45 and values.shape == (45, 128, 64, 3, 2)
+        assert len(set(names)) == 45 and values.shape == (45, 128, 64, 4, 2)
     _, y, phase = score.plan.age.controls()["pairs"]
     y, phase = y.reshape(128, 64), phase.reshape(128, 64)
     losses, metrics = {}, {}
