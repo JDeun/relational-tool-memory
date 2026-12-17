@@ -145,6 +145,25 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [개발 결과](../research/results/rtm-autoresearch-1733-stop.json)에서 내부 선택은 두 시기에 학습한 직접 곱보다 각각 0.000056, 0.000125 낮은 Brier를 기록했다. 두 차이의 95% 구간에 0이 들어갔다. 각 시기에서 가장 유리했던 고정 시점보다도 평균 오차가 컸다. [미래 전달 오류를 제외한 모든 정답을 알려준 상한](../research/results/rtm-autoresearch-1734-limit.json)은 기준 0.0005를 넘었다. 실제 쓰기에서 이 성능을 달성할 수 있는지는 알 수 없다.
 
+## 독립 시험에서도 시점을 더 잘 골랐을까
+
+[동일한 가중치와 대기 기준을 고정](../research/results/rtm-autoresearch-1743-commitment.json)하고 16,384건의 새 도구 요청에서 시험했다. 이 중 출처가 맞는 8,192건이 주 평가다. 두 쓰기 중 하나를 끄면 기대 이득을 직접 계산한 방식으로 돌아간다. [전체 결과](../research/results/rtm-autoresearch-1744-trial.json)에서 주 평가의 Brier는 다음과 같다.
+
+| 시점 선택 방식 | 기존 시기 | 변경 시기 |
+| --- | ---: | ---: |
+| Qwen 내부 선택 | 0.167783 | 0.171459 |
+| 내부 쓰기 제거 | 0.167788 | 0.171486 |
+| 학습한 직접 곱 | 0.167821 | 0.171278 |
+| 두 답이 도구 예측을 얼마나 바꾸는지로 선택 | 0.167880 | 0.171200 |
+
+내부 선택은 쓰기를 끈 경우보다 평균 오차가 조금 줄었지만 두 시기 모두 95% 구간에 0이 포함됐다. 학습한 직접 곱과의 차이는 시기에 따라 방향이 달라졌다. [훈련처럼 확률적으로 고른 경우](../research/results/rtm-autoresearch-1745-soft.json)에도 직접 곱을 일관되게 앞서지 못했다.
+
+**한 번만 대조할 수 있을 때의 한계**도 확인했다. 변경 시기의 주 평가에서 두 원본 후보의 예측 차이로 고른 방식은 0.17120049였다. 원본과 도구 정답을 미리 알려주고 미래의 전달 오류만 가려도 가장 낮은 기대 오차가 0.17071566이었다. 차이는 0.00048483이다. 이 자료에서 도구 판독과 모의 오류 분포를 유지하고 조회 시점만 바꾸면 기준 0.0005에 도달할 수 없다. [독립 계산과 증명](experience-trust-followup.md#r1746-한-번의-조회만으로는-이-자료에서-기준에-도달할-수-없다)
+
+## 세 번의 기회를 나누면 달라질까
+
+[0~8회 비교](../research/results/rtm-autoresearch-1747-allowance.json)에서는 각 예산마다 같은 횟수를 쓰는 방식끼리 비교했다. 세 번을 선택하면 가장 강한 직접 대조 대비 가능한 이득의 상한이 두 시기에서 각각 0.000699와 0.000709였다. 이 상한은 정답을 볼 수 있는 계산 결과다. 같은 자료에서 예산을 골랐으므로 이후 3회 실험은 탐색에 해당한다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -206,6 +225,13 @@ python research/evaluations/rtm_trust_cause_early.py
 replay_cause_result early_score 1731-early aa5f4a2a27cb6d8d43b39cdb86e90cb1fb6e5189e1f878579caaef39d5e0bb46
 replay_cause_result stop_score 1733-stop a271c3c76afa5e352adc8dcb679b5ed9a5724f301c4c5bc8fe9de57e18f9167e
 replay_cause_result stop_limit 1734-limit
+python research/evaluations/rtm_trust_cause_stop_panel.py "$work/r1735" --replay
+python research/evaluations/rtm_trust_cause_stop_commitment.py
+replay_cause_result stop_trial 1744-trial
+replay_cause_result stop_soft 1745-soft 95b84516449594f1d8cd4510f8dd6bbd3814d66bc6b6c545d0a635418f0feb89
+replay_cause_result stop_dual 1746-dual
+python research/evaluations/rtm_trust_cause_allowance.py
+replay_cause_result allowance_score 1747-allowance a653d08d15c44d5fbb8815740c6520daa879364fe00902019a531cd228ce02e9
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -228,5 +254,6 @@ python research/evaluations/rtm_trust_cause_reply_paired_reader.py "$MODEL"
 python research/evaluations/rtm_trust_cause_reply_adjust.py "$MODEL"
 python research/evaluations/rtm_trust_cause_reply_frozen.py "$MODEL"
 python research/evaluations/rtm_trust_cause_stop.py "$MODEL"
+python research/evaluations/rtm_trust_cause_stop_frozen.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
