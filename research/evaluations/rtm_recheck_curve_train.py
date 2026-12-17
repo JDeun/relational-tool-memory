@@ -1,4 +1,4 @@
-"""R1064. Train a correction to all-reply odds from subset sensitivity with a frozen language model."""
+"""R1064/1075. Fit an odds correction with a frozen language model."""
 
 import argparse
 import json
@@ -13,10 +13,19 @@ write, cross, BATCH = train.write, train.cross, train.BATCH
 DIGEST = "a46bf64e9087875a5e68ab8a61a724b65710657c83c6ba4a8cbd652cc7025e02"
 
 
+SLOT_DIGEST = "e88b2c6c5dc88807f7437925f400e1d9a9e2ec2308ecc2160adccccf0dd1861d"
+
+
 def run(args):
+    slot = getattr(args, "dependence", False)
+    if slot:
+        import rtm_age_active_fit as head
+    else:
+        head = fit
+    expected = SLOT_DIGEST if slot else DIGEST
     source = write.fresh.read(args.data)
-    assert source["run"] == 1062 and not args.output.exists()
-    assert set(source["held"]) == {"x"} and write.projection.digest(source) == DIGEST
+    assert source["run"] == (1073 if slot else 1062) and not args.output.exists()
+    assert set(source["held"]) == {"x"} and write.projection.digest(source) == expected
     frozen = source["bridges"][args.model]
     assert frozen["bridge"] == write.hidden.sha256_file(args.bridge)
     assert frozen["public"] == write.hidden.sha256_file(args.public)
@@ -28,7 +37,7 @@ def run(args):
         )
     public = json.loads(args.public.read_bytes())["public"]
     batch = runtime.batch([cross.tool_prompt(0)] * BATCH)
-    held, change, _ = fit.inputs(source["held"]["x"], runtime.device)
+    held, change, _ = head.inputs(source["held"]["x"], runtime.device)
     assert len(held) == 12288 and not change[::64].any()
     zero = torch.zeros(8, 8, device=runtime.device)
 
@@ -61,7 +70,9 @@ def run(args):
     torch.cuda.synchronize()
     torch.cuda.reset_peak_memory_stats()
     start = perf_counter()
-    w, loss = fit.fit(source, objective, runtime.device)
+    w, loss = head.fit(
+        source, objective, runtime.device, **({"task": True} if slot else {})
+    )
     torch.cuda.synchronize()
     training = perf_counter() - start
     print(args.model, "trained", training, flush=True)
@@ -98,7 +109,7 @@ def run(args):
         for p in model.parameters()
     )
     proof = {
-        "run": 1064,
+        "run": 1075 if slot else 1064,
         "report": write.hidden.sha256_file(args.report),
         "model": args.model,
         "inputs": write.projection.digest(source),
@@ -128,4 +139,5 @@ if __name__ == "__main__":
     for k in ("checkpoint", "bridge", "report", "public", "data", "output"):
         parser.add_argument("--" + k, type=Path, required=True)
     torch.set_num_threads(1)
+    parser.add_argument("--dependence", action="store_true")
     run(parser.parse_args())

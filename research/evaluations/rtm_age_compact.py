@@ -10,7 +10,7 @@ import torch
 age = full.age
 
 
-def compact(args, rate=full.RATE):
+def compact(args, rate=full.RATE, *, joint_out=None):
     first, prior, rows, ledger, h = args
     assert 0 <= len(ledger) * rate < 1
     n, k = len(rows), len(first)
@@ -46,6 +46,8 @@ def compact(args, rate=full.RATE):
         joint = usual + f
         norm = joint.sum()
         assert norm > 0
+        if joint_out is not None:
+            joint_out[t] = np.stack([usual, f], axis=1) / norm
         out[t] = joint[:, 1].sum() / norm, joint[1].sum() / norm
         prob = obs.sum(-1)
         before = (transition @ before) * prob / norm

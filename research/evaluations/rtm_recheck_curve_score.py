@@ -17,9 +17,9 @@ MODELS = previous.MODELS
 FROZEN = "fafdbd9ada6919c219701fcb9834fca0ba985208b9d8f90004ce0a81e2061142"
 
 
-def verify(model, proof):
-    assert proof["run"] == 1064 and proof["model"] == model
-    assert proof["inputs"] == train.DIGEST
+def verify(model, proof, *, dependence=False):
+    assert proof["run"] == (1075 if dependence else 1064) and proof["model"] == model
+    assert proof["inputs"] == (train.SLOT_DIGEST if dependence else train.DIGEST)
     assert (
         proof["report"]
         == b.fresh.read(root / f"rtm-autoresearch-903-{model}.json.gz")["report"]
