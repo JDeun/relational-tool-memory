@@ -5983,3 +5983,7 @@ R1649에서 주목한 Qwen을 주 후보로 삼고 OLMo와 Gemma, 같은 3개 �
 ### R1230 gemma-e2b 재확인 이후 보정 철회 예측 고정
 
 [경로와 예측](../research/results/rtm-autoresearch-1230-gemma-e2b-restarts.json.gz)의 내용 해시는 `71196f6f16cbb0903b759ccd99d4df83978491b46226681c321a963de2e796ba`이다. R1226의 같은 내부 판독을 사용해 학습한 보정을 철회하는 시점에 따른 예측을 고정했다. 공개 뒤 `rtm_trust_restart_score.py`의 `--locked` 인자로 위 해시를 전달한다.
+
+### R1650 부호만 사용하는 예측 고정
+
+[세 모델과 세 직접 판독의 변형을 포함한 45개 예측](../research/results/rtm-autoresearch-1650-sign.npz)의 SHA-256은 `e90c2cfa851c9c6b593a453227389ccb25254e081f11479ddbb4669d74a158d2`이다. [생성](../research/evaluations/rtm_trust_sign_rule.py)에서 R1214·1215 판독과 R1231·1233 고정 결과를 재검증했다. 세 시점의 행동은 당시까지의 입력으로만 정하고 같은 관측 쌍의 결정과 최초 차이 전 모든 예측 일치를 확인했다. 강도 0은 원래 무보정 경로를 10⁻¹⁰ 이내로 복원한다. 공개 후 [채점](../research/evaluations/rtm_trust_sign_rule_score.py)에 이 해시를 전달한다.
