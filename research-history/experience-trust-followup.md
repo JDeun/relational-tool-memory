@@ -5864,3 +5864,7 @@ R993을 동결하고 내부 보정량을 방향별로 제한한 주 후보는 **
 ### R1215 qwen-2b 판독과 개입 경로 고정
 
 [GB10 원본](../research/results/rtm-autoresearch-1215-qwen-2b.json.gz)의 SHA-256이 로컬과 일치했다. R1041 행렬을 유지한 채 1,024개 위치에서 판독했다. 일반 입력 612건과 제거·철회·복원, 기존 두 시점, 무보정 경로 검사를 통과했다. [예측과 선택](../research/results/rtm-autoresearch-1215-qwen-2b-aligned.json.gz)의 내용 해시는 `aa50c400637bdade6043d4f1f587b2b927f2420201ab93fcafbad9eb507a76ee`이다. 공개 뒤 기존 직접 대조와 함께 R1216·1218·1221에서 채점한다.
+
+### R1233 olmo-1b의 반복 갱신 예측 고정
+
+첫 재생은 R1215 내부 판독에도 R1214 직접 계산의 float32 지수 변환을 적용해 일치 검사에서 중단됐다. [재현 코드](../research/evaluations/rtm_trust_blocks.py)에서 R1221과 같이 R1214는 원래 float32 지수 변환, R1215는 읽어 들인 float64 신호를 그대로 쓰게 수정했다. 허용 오차와 예측 규칙은 유지했다. 두 정밀도를 구별하는 [회귀 검사](../research/evaluations/rtm_trust_blocks_checks.py)를 포함한 검사 세 개가 통과했다. [16·32·48번째 이후 경로](../research/results/rtm-autoresearch-1233-olmo-1b-blocks.json.gz)의 내용 해시는 `de47a6c574768f3f6f1a1dad26119dd3e0271e3c59615e4f9715793258dc2df1`이다. R1215에 고정한 같은 모델의 단일 해석을 각 구간에서 10⁻¹⁰ 이내로 재현했다. 공개 뒤 `rtm_trust_blocks_score.py`에 모델명과 R1215의 내용 해시, `--locked`로 이번 해시를 지정해 채점한다.

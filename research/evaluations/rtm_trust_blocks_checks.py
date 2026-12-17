@@ -9,6 +9,15 @@ import rtm_trust_restart as study
 
 
 class TrustIntervals(unittest.TestCase):
+    def test_precision_of_each_parent(self):
+        x = np.float32(0.035)
+        direct = blocks.aligned_signal(None, x.item())
+        internal = blocks.aligned_signal("olmo-1b", x.item())
+        self.assertAlmostEqual(np.exp(16 * direct), float(np.exp(16 * x)), places=14)
+        self.assertEqual(internal, x.item())
+        self.assertGreater(abs(direct - internal), 1e-10)
+        self.assertEqual(blocks.aligned_signal("olmo-1b", 1 / 3), 1 / 3)
+
     def test_condition_and_recombine(self):
         rng = np.random.default_rng(1231)
         f, p = rng.dirichlet(np.ones(4), 2)

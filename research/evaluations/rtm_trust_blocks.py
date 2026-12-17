@@ -47,6 +47,11 @@ def shifted(part, s, expire):
     return z / z.sum((1, 2), keepdims=True)
 
 
+def aligned_signal(model, s):
+    # R1214 exponentiated float32 directly. R1215 loaded its residuals as float64.
+    return float(s) if model is not None else surf.applied(s)
+
+
 def forecasts(data, aligned, source):
     output = {}
     for name, signals in aligned["signals"].items():
@@ -57,7 +62,7 @@ def forecasts(data, aligned, source):
                 pieces = [np.asarray(ref["joint"][:16])]
                 for j, cut in enumerate(CUTS):
                     slot = surf.baseline.trial.data.ORDER.index(("active", cut))
-                    s = surf.applied(signals[i][slot])
+                    s = aligned_signal(aligned["model"], signals[i][slot])
                     part = data[i][j]
                     z = shifted(part, s, expire)
                     q, r = study.project(z)
