@@ -1,4 +1,4 @@
-"""R912/983/993/1105/1114. Train a shared reversible log weight in a frozen LM for three competing explanations."""
+"""R912/983/993/1105/1114/1116. Train a shared reversible log weight in a frozen LM for three competing explanations."""
 
 import argparse
 import json
@@ -28,8 +28,15 @@ def validate_inputs(data):
 def run(args, *, canonical=False):
     assert not args.output.exists()
     data = write.fresh.read(args.data)
-    run_id, key = validate_inputs(data)
-    assert run_id != 1114 or canonical
+    trained = getattr(args, "trained", None)
+    if trained is not None:
+        import rtm_timing_transfer as transfer
+
+        assert canonical and getattr(args, "intervals", None) is None
+        run_id, key = 1116, transfer.verify(data)
+    else:
+        run_id, key = validate_inputs(data)
+        assert run_id != 1114 or canonical
     frozen = data["bridges"][args.model]
     assert frozen["bridge"] == write.hidden.sha256_file(args.bridge)
     assert frozen["public"] == write.hidden.sha256_file(args.public)
@@ -51,8 +58,9 @@ def run(args, *, canonical=False):
             ref = odds(m, d, zero)
         return odds(m, d, w) - ref
 
-    prev, now = fit.inputs(data["sets"][4:], runtime.device)
-    assert len(prev) == 24576
+    rows = data["sets"] if trained is not None else data["sets"][4:]
+    prev, now = fit.inputs(rows, runtime.device)
+    assert len(prev) == (16384 if trained is not None else 24576)
     learn = fit.fit
     details = {}
     intervals = getattr(args, "intervals", None)
@@ -71,7 +79,7 @@ def run(args, *, canonical=False):
     if canonical:
         import rtm_orientation_fit as orientation
 
-        assert run_id in (983, 1114)
+        assert run_id in (983, 1114, 1116)
         if run_id == 983:
             run_id = 993
         learn = orientation.train
@@ -88,11 +96,17 @@ def run(args, *, canonical=False):
         )
     torch.cuda.synchronize()
     torch.cuda.reset_peak_memory_stats()
-    start = perf_counter()
-    w, loss = learn(data, objective, runtime.device)
-    torch.cuda.synchronize()
-    training = perf_counter() - start
-    print(args.model, "trained", training, flush=True)
+    if trained is None:
+        start = perf_counter()
+        w, loss = learn(data, objective, runtime.device)
+        torch.cuda.synchronize()
+        training = perf_counter() - start
+        print(args.model, "trained", training, flush=True)
+    else:
+        w = transfer.frozen(args, runtime.device)
+        loss, training = [], 0.0
+        details["trained"] = write.hidden.sha256_file(trained)
+        print(args.model, "frozen", details["trained"], flush=True)
     assert w.isfinite().all() and w.norm() > 0
 
     @torch.no_grad()
@@ -116,7 +130,7 @@ def run(args, *, canonical=False):
         assert ref.isfinite().all() and learned.isfinite().all()
         checks = {"first": float((learned[::64] - ref[::64]).abs().max())}
         points = (
-            torch.arange(384, device=runtime.device)[:, None] * 64
+            torch.arange(len(prev) // 64, device=runtime.device)[:, None] * 64
             + torch.tensor(TIMES, device=runtime.device)
         ).flatten()
         errors = []
@@ -182,6 +196,7 @@ if __name__ == "__main__":
         parser.add_argument("--" + k, type=Path, required=True)
     parser.add_argument("--canonical", action="store_true")
     parser.add_argument("--intervals", type=Path)
+    parser.add_argument("--trained", type=Path)
     args = parser.parse_args()
     torch.set_num_threads(1)
     run(args, canonical=args.canonical)
