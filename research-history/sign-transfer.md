@@ -33,6 +33,20 @@
 
 [선택할 수 있는 최선의 결과](experience-trust-followup.md#r1656-부호를-누적해도-넘을-수-없는-범위)를 계산했다. 첫 16건은 그대로 두고 이후 16건마다 보정을 끄거나 양쪽 방향으로 적용한 세 예측을 섞는다. 정답을 미리 보고 이력마다 비중을 따로 골라도 변화 시기를 바꾼 자료에서 가장 좋은 직접 계산보다 오차가 0.000055 컸다. 이 제약 아래서는 방향 선택만 개선해도 부족하다.
 
+## 새 관측으로 과거 판단을 평가하면 어떨까
+
+[보정 유지 시간을 바꾼 결과](experience-trust-followup.md#r1657-확인-때만-바꿀-수-있는-판단의-상한)에서 추가 확인 때마다 방향을 다시 고를 수 있어도 변화 시기를 바꾼 자료의 개선 상한은 0.000107이었다. 네 요청마다 다시 선택해도 0.000219였다. 두 요청마다 선택할 때는 0.000532로, 처음으로 기준 0.0005보다 높아졌다. 정답을 보고 고를 때의 한계다.
+
+[매 요청에서 판단을 다시 평가한 실험](experience-trust-followup.md#r1659-직전-판단을-새-관측으로-평가한-결과)은 발생 시점의 가정도 바꿨다. 직전 판독을 그대로 쓰거나 무시하거나 반대로 해석했을 때 이번 관측을 얼마나 잘 예측했을지 계산했다. 잘 맞힌 쪽의 비중을 높인 뒤 그 비중으로 이번 판독의 세 예측을 섞었다. 보정 전 상태에는 관측과 허용된 추가 확인만 축적한다.
+
+Qwen의 비중을 고정한 경우와 비교하면 Brier가 기존 시기에 0.000019, 변경 시기에 0.000026 줄었다. 두 구간 모두 0을 포함했다. 같은 방법을 직접 선형 계산에 적용하면 평균 개선은 각각 0.000024, 0.000049였다. 세 백본 모두 각 시기의 가장 좋은 직접 계산보다 평균 오차가 컸다. 이 결과로 모델 내부의 고유한 이득을 확인할 수 없었다.
+
+## 잘못된 판독을 스스로 찾아냈을까
+
+[부호 오류를 주입한 결과](experience-trust-followup.md#r1661-신호-부호가-잠시-잘못-전달됐을-때의-결과)에서 17~40번째의 신호만 반대로 전달했다. 변화 시기를 바꾼 자료에서 Qwen의 오차 증가는 비중을 고정하면 0.000077, 새 관측으로 갱신하면 0.000101이었다. 두 방식의 손해 차이는 불확실했다. 잘못된 신호를 자동으로 가려 피해를 줄였다는 증거는 얻지 못했다.
+
+41번째부터 올바른 과거 기록을 다시 제공하고 비중을 재계산하면 여섯 판독에서 이후 예측이 원래 값과 정확하게 일치했다. 이는 **정정한 뒤의 복원**을 보여 준다. 스스로 오류를 발견하는 과제는 남아 있다.
+
 ## 점수 재현
 
 저장소 루트의 연구용 Python 환경에서 실행한다. 세 모델의 기존 판독과 서명 응답을 읽으며 새로운 GPU 훈련이나 목표 실행은 필요하지 않다. 채점 전에 예측을 다시 만들고 저장본과 비교하려면 `python research/evaluations/rtm_trust_sign_rule.py`와 `python research/evaluations/rtm_trust_sign_transfer.py`를 실행한다.
@@ -56,4 +70,9 @@ replay_trust_result sign_permutation 1652-permutation
 replay_trust_result sign_transfer_score 1654-transfer 3542f1726092a40764e3160205ebbb42cd7724df3c00b444c0024d4b7f97e184
 replay_trust_result sign_shuffle 1655-shuffle
 replay_trust_result sign_ceiling 1656-ceiling
+replay_trust_result sign_resets 1657-resets
+python research/evaluations/rtm_trust_reliability.py
+replay_trust_result reliability_score 1659-reliability f5391a376677448c711c96b223ef913cf0fad47c699ae5a985cd58d61bd162d1
+python research/evaluations/rtm_trust_reliability_fault.py
+replay_trust_result reliability_fault_score 1661-fault 519ee4e16acfbf7f9af4f540bd70ff6d8b799f862cba6d399c3caa65903c3fdb
 ```
