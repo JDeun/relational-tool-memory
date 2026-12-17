@@ -204,6 +204,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [검사 고장 가설의 비중을 낮출 수 없도록 제한한 결과](../research/results/rtm-autoresearch-1766-fault.json)에서 실제 고장 중에는 앞선 Qwen 후보보다 Brier가 각각 0.00286과 0.00274 줄었다. 무보정과 비교하면 이 구간에서도 개선은 불확실했다. 전체 요청으로 넓히면 기존 Qwen보다 0.000034와 0.000019 커졌고 미경험 요청에서도 무보정에 뒤졌다. 고장 구간에서 손해가 발생하는 이유를 확인했지만 이 제약을 일괄 적용하는 후보는 기각했다.
 
+## 드문 고장 사례를 더 많이 학습하면 어떨까
+
+[훈련 사례의 비중만 바꾼 비교](../research/results/rtm-autoresearch-1769-balanced.json)에서 검사기 고장과 규칙 변경의 학습 비중을 각각 5.26%에서 12.63%로 높였다. 기존 내부 판독보다 검사기 고장 중에는 두 시기 모두 Brier가 약 0.0031 줄었다. 실제 규칙 변경과 복귀 뒤에는 평균 오차가 커졌다. 전체에서는 무보정 대비 약 0.00005 커졌고, 같은 방식으로 학습한 직접 계산과의 차이도 두 시기 모두 불확실했다. 이번 후보를 기각했다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -283,6 +287,7 @@ python research/evaluations/rtm_trust_cause_source_training.py
 replay_cause_result sensitivity_score 1762-sensitivity 9e9e453211785d533b70fe1accab8b31007cac02e75b32ccd6af3b5e00d22261
 replay_cause_result sensitivity_limit 1763-attenuation
 replay_cause_result fault_floor_score 1766-fault f31304f0d67fc610e4a31f3901c9ae90965a681b200207cc41f7aab060509294
+replay_cause_result phase_balance_score 1769-balanced 88159e06453c92b34f0c1d6c3eb835ea67e48275f592d4f3d2175e976e40bcf1
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -309,5 +314,6 @@ python research/evaluations/rtm_trust_cause_stop_frozen.py "$MODEL"
 python research/evaluations/rtm_trust_cause_three.py "$MODEL"
 python research/evaluations/rtm_trust_cause_sensitivity.py "$MODEL"
 python research/evaluations/rtm_trust_cause_fault_floor.py "$MODEL"
+python research/evaluations/rtm_trust_cause_phase_balance.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
