@@ -216,6 +216,12 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [직전 확인이 당시 판단을 바꾼 정도와 최근 확인의 효과를 함께 쓴 실험](../research/results/rtm-autoresearch-1775-consecutive.json)에서 같은 입력의 직접 곱보다 기존 시기와 변경 시기의 Brier가 각각 0.0000164와 0.0000027 낮았다. 두 차이 모두 95% 구간에 0을 포함했다. 이전 실험의 더 강한 대조에도 뒤졌고 목표인 0.0005에 미달했다. 직전 확인이 없는 5,861건에서는 무보정 예측을 정확히 유지했다.
 
+## 보정이 너무 작아서 효과가 없었을까
+
+[직전과 현재 확인으로 바뀐 판단의 크기](../research/results/rtm-autoresearch-1776-norm.json)가 작을수록 내부 보정도 작았다. 두 변화량을 각각 키울 수 있게 입력을 정규화하고 같은 순서로 다시 학습했다. [개발 평가](../research/results/rtm-autoresearch-1778-normalized.json)에서 확률을 바꾼 절대량은 평균 0.000027에서 0.000921로 약 34배 커졌다. 두 번 이상 확인한 10,523건 중 10,195건에서 보정량이 커졌다.
+
+내부 보정을 끈 경우보다 평균 Brier가 기존 시기에서 0.000066, 시기를 바꾸면 0.000032 커졌다. 두 차이 모두 95% 구간에 0이 들어갔다. 시기를 바꾼 뒤 도구 규칙이 실제로 달라진 구간에서는 오차가 0.000956 커졌다. 같은 자료를 여러 번 검사했으므로 새 표본에서 이 손해가 반복되는지는 확인이 필요하다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -300,6 +306,8 @@ python research/evaluations/rtm_trust_cause_agreement.py
 replay_cause_result agreement_score 1771-agreement 5ecc211165c3be57a8c32d35754167fa2d8033fc64f21f14953a6e58c97cc3be
 python research/evaluations/rtm_trust_cause_consecutive.py
 replay_cause_result consecutive_score 1775-consecutive 943263059652dc4ebc237cae556594e24a9d792c74fc16dd40b41ddb1b78c16a
+replay_cause_result consecutive_norm 1776-norm --score 133c31e301044096558258efa537c8583945cc5924ac283439f1bd2885cb799e
+replay_cause_result norm_score 1778-normalized 819d2d719570f69b89363f0b9435af75a5ada3ea0e27fbcd2de193c88fe1b327
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -328,5 +336,7 @@ python research/evaluations/rtm_trust_cause_sensitivity.py "$MODEL"
 python research/evaluations/rtm_trust_cause_fault_floor.py "$MODEL"
 python research/evaluations/rtm_trust_cause_phase_balance.py "$MODEL"
 python research/evaluations/rtm_trust_cause_consecutive_fit.py "$MODEL"
+python research/evaluations/rtm_trust_cause_consecutive_norm.py "$MODEL"
+python research/evaluations/rtm_trust_cause_norm_fit.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
