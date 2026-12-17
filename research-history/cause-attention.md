@@ -87,6 +87,12 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 무보정과 비교하면 검사 고장 중 Brier는 0.000384와 0.000203 낮아졌다. 실제 규칙 변경 중에는 0.000523과 0.000650 높아졌다. [128개 방식과의 개발 비교](experience-trust-followup.md#r1691-중립-원인-입력의-이득과-손해)에서 채택 조건을 통과하지 못했다.
 
+## 세 방식 중 하나를 고르면 충분할까
+
+[정답을 미리 안다고 가정한 계산](../research/results/rtm-autoresearch-1692-limit.json)에서도 매번 무보정, 시간 입력, 중립 입력 중 가장 유리한 하나를 고르면 무보정 대비 최대 이득은 0.000365와 0.000232다. 같은 선택을 직접 계산에도 적용할 때 내부 방식의 최대 추가 이득은 0.000095와 0.000071이다. 두 조건에서 모두 기준 0.0005에 미달한다. 이 한계는 해당 자료와 세 가지 고정 예측에만 적용된다.
+
+[가장 최근 확인에 따라 실제로 골랐을 때](experience-trust-followup.md#r1694-마지막-확인으로-고르는-방식의-결과) 규칙 변경 중에는 오차가 줄었고 검사 고장 중에는 평균 오차가 늘었다. 같은 선택을 한 직접 계산 대비 이득은 −0.000006와 +0.000001로 두 구간 모두 0을 포함했다. 이 세 값 중 하나를 고르는 탐색은 여기서 끝냈다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -116,6 +122,9 @@ replay_cause_result conditional_score 1684-conditional a0c85ec31b1a943b97430cd29
 python research/evaluations/rtm_trust_cause_last.py
 replay_cause_result last_score 1686-last ec7eb24b92b82fdd3d091b2c127e5317ef12121dc3083cbdf1025d5b3059b661
 replay_cause_result neutral_score 1691-neutral 56b7374e206b3b54cd4a8cb3755d78784222c08caca2f9c821c6f38b84fe7a69
+replay_cause_result route_limit 1692-limit
+python research/evaluations/rtm_trust_cause_route.py
+replay_cause_result route_score 1694-route 9230b485a041f09b6a4ac73e15943d9a8c4ca8be975cea170550bc38d60b852c
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
