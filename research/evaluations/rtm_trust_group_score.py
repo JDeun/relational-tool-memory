@@ -88,6 +88,12 @@ def attribution(z, y, phase, matched):
     # Reference uses true linkage but is itself only a forecast.
     t = np.where(matched[..., None], z["force"], z["ignore"])
     base = z["posterior"]
+    prev = np.zeros_like(phase)
+    prev[..., 1:] = phase[..., :-1]
+    rule = (prev == 1) & (phase == 3)
+    channel = (prev == 2) & (phase == 4)
+    assert rule.sum() == (phase == 3).any(-1).sum() > 0
+    assert channel.sum() == (phase == 4).any(-1).sum() > 0
     out = {}
     for name, p in z.items():
         toward = (base - t) ** 2 - (p - t) ** 2
@@ -97,6 +103,7 @@ def attribution(z, y, phase, matched):
         )
         out[name] = {
             key: {
+                "count": int(toward[mask].size),
                 "towardReference": float(toward[mask].mean()),
                 "residual": float(residual[mask].mean()),
             }
@@ -104,8 +111,10 @@ def attribution(z, y, phase, matched):
                 ("all", slice(None)),
                 ("matched", matched),
                 ("wrong", ~matched),
-                ("firstReturn", phase == 3),
-                ("secondReturn", phase == 4),
+                ("ruleReturn", phase == 3),
+                ("ruleFirst", rule),
+                ("channelReturn", phase == 4),
+                ("channelFirst", channel),
             )
         }
     return out
