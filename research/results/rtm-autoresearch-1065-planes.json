@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "held": {
+      "maxIdentityError": 1.887379141862766e-15,
+      "maxInputChange": 0.019695859359119827,
+      "meanInputChange": 2.264231772848753e-05
+    },
+    "train": {
+      "maxIdentityError": 1.7763568394002505e-15,
+      "maxInputChange": 0.010658508672627354,
+      "meanInputChange": 1.0691034941483014e-05
+    }
+  },
+  "forecasts": "b49c4deb5268ea62134b64f905d372d7122f486f1b68fdb8135505d2a9f99a55",
+  "heldTargets": 12288,
+  "newTargets": 0,
+  "panels": {
+    "mixed": {
+      "increase": -1.2304827734091044e-08,
+      "mae": 4.781850320240507e-08,
+      "max": 4.211731927172835e-05,
+      "pass": true
+    },
+    "pairs": {
+      "increase": 1.5098469939170026e-08,
+      "mae": 2.3487407448290496e-07,
+      "max": 0.00026149775003869724,
+      "pass": true
+    }
+  },
+  "pass": true,
+  "run": 1065
+}
