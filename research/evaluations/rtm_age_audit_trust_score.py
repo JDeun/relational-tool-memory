@@ -16,7 +16,7 @@ def verify(doc, data, mixer=train.combine, run_id=1547, transform=None):
     assert doc["run"] == run_id and doc["channel"] == train.SOURCE
     assert doc["revision"] == w.local.qwen.checkpoint.REVISION and doc["ordinary"] == 0
     assert doc["model"] == w.local.qwen.checkpoint.MODEL
-    assert len(doc["checks"]) == 8
+    assert len(doc["checks"]) == (16 if run_id == 1561 else 8)
     for k, error in doc["checks"].items():
         assert 0 <= error <= (1e-5 if k.endswith("_full") else 1e-6)
     assert set(doc["weights"]) == set(w.TRAIN)
@@ -37,7 +37,7 @@ def verify(doc, data, mixer=train.combine, run_id=1547, transform=None):
     for k, signal in doc["signals"].items():
         s = torch.tensor(signal, dtype=torch.float64)
         assert s.shape == (16384,) and s.isfinite().all()
-        assert s.view(128, 64, 2)[pre].abs().max() < 1e-6
+        train.check_prefix(s, torch.as_tensor(pre), run_id == 1561)
         p, q = mixer(*held[2:], s)
         assert p.min() >= 0 and p.max() <= 1 and q.min() >= 0 and q.max() <= 1
         np.testing.assert_allclose(p, doc["predictions"][k], atol=1e-12, rtol=0)

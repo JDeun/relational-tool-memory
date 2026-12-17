@@ -169,6 +169,17 @@ def hooks(net, inputs, cache, mat, steps, raw):
     return errors
 
 
+def check_prefix(raw, pre, enabled):
+    pair = raw.reshape(128, 64, 2)
+    if enabled:
+        assert pair[:, 0].abs().max() <= 1e-6
+        torch.testing.assert_close(
+            pair[:, :, 0][pre], pair[:, :, 1][pre], atol=1e-8, rtol=0
+        )
+    else:
+        assert pair[pre].abs().max() <= 1e-6
+
+
 def run(path, mixer=combine, run_id=1547, transform=None):
     doc = score.stress.study.read(channel.PATH, SOURCE)
     train = training(doc)
@@ -203,7 +214,7 @@ def run(path, mixer=combine, run_id=1547, transform=None):
         print("predict", k, time[k], flush=True)
     pre = torch.arange(64)[None, :] < torch.tensor(doc["held"]["steps"])[:, None]
     for v in raw.values():
-        assert torch.tensor(v).view(128, 64, 2)[pre].abs().max() <= 1e-6
+        check_prefix(torch.tensor(v, dtype=torch.float64), pre, run_id == 1561)
     main = torch.tensor(weights["internal"]["matrix"])
     check = hooks(
         net,
@@ -213,6 +224,17 @@ def run(path, mixer=combine, run_id=1547, transform=None):
         doc["held"]["steps"],
         torch.tensor(raw["internal"], dtype=torch.float64),
     )
+    if run_id == 1561:
+        before_steps = [max(0, t - 1) for t in doc["held"]["steps"]]
+        early = hooks(
+            net,
+            held,
+            hc,
+            main,
+            before_steps,
+            torch.tensor(raw["internal"], dtype=torch.float64),
+        )
+        check.update({"prefix_" + k: v for k, v in early.items()})
     off = prediction(net, held, hc, torch.zeros_like(main), "internal", mixer)[0]
     np.testing.assert_allclose(
         off.numpy(), doc["held"]["predictions"]["revised"], atol=1e-6, rtol=0

@@ -31,6 +31,8 @@
 | 정상 복귀를 뒷받침하는 단서가 있었나? | 통상 조건 복귀 후 확인을 받은 696곳 중 546곳에서 필터가 복귀 가능성을 절반 이상, 변화 지속 가능성을 10% 미만으로 봤다. 이전 내부 보정은 이 위치에서도 평균 오차를 키웠다. | [R1555](../research/results/rtm-autoresearch-1555-states.json) |
 | 두 원인 사이의 판단만 바꾸면? | Qwen 내부 보정을 실제 변경과 검사 고장의 상대 확률에만 적용하자 통상 복귀 후 손해가 사라졌다. 두 시기 모두 조건부 직접 학습보다 오차가 컸다. | [R1557](../research/results/rtm-autoresearch-1557-cause.json) |
 | 이 구조의 학습을 더 개선할 수 있나? | 두 원인의 상대 가능성을 최대 두 배만 바꾸면 정답을 미리 알아도 두 시기 모두 탈락한다. 네 배 이상에서는 이 계산만으로 배제할 수 없다. | [R1558](../research/results/rtm-autoresearch-1558-cause-ceiling.json) |
+| 실제 원인을 알려 주면? | 추가 확인 뒤 실제 변화 중에만 올바른 원인을 더 믿도록 해도 변경 조건에서 한계가 있었다. 강도 제한을 없애고 정답을 보고 선택한 정상 전달 이득도 최대 0.000066이었다. | [R1559](../research/results/rtm-autoresearch-1559-privileged.json) |
+| 첫 검사부터 판단해도 충분할까? | 변경 조건에서 실제 변화가 진행된 288곳 중 133곳은 첫 검사 전이었다. 같은 관측에서 처음부터 판단하면 이득의 상한이 커졌다. | [R1560](../research/results/rtm-autoresearch-1560-opportunity.json) |
 
 ## 결과를 해석할 때
 
@@ -90,4 +92,13 @@ python research/evaluations/rtm_age_audit_cause_ceiling.py "$cause" > "$dir/1558
 cmp "$dir/1555.json" research/results/rtm-autoresearch-1555-states.json
 cmp "$dir/1557.json" research/results/rtm-autoresearch-1557-cause.json
 cmp "$dir/1558.json" research/results/rtm-autoresearch-1558-cause-ceiling.json
+```
+
+실제 원인과 실제 구간을 따로 제공하는 진단은 다음 명령으로 재현한다. 정답을 아는 대조의 상한과 관측만으로 작동하는 모델의 결과를 구분한다.
+
+```sh
+python research/evaluations/rtm_age_audit_privileged.py > "$dir/1559.json"
+python research/evaluations/rtm_age_audit_opportunity.py > "$dir/1560.json"
+cmp "$dir/1559.json" research/results/rtm-autoresearch-1559-privileged.json
+cmp "$dir/1560.json" research/results/rtm-autoresearch-1560-opportunity.json
 ```
