@@ -174,6 +174,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [검사 단계의 오류 가정을 달리한 분석](../research/results/rtm-autoresearch-1753-source.json)에서는 같은 시점에 원본을 조회하되 그 원본을 만드는 과정의 오류 가정만 1%에서 5%로 바꿨다. 5%는 로컬 제공자가 오류를 넣는 조건에서 가져왔다. 이후의 전달 오류와 구분했다. 세 번 조회한 경우 과거 확인까지 모두 다시 계산하면 규칙이 실제로 바뀐 동안에는 두 시기에서 평균 오차가 줄었지만, 검사 장치 고장 중에는 0.00715와 0.00959 커졌다. 이 두 손해의 이력 단위 95% 구간은 0을 포함하지 않았다. 같은 계산을 쓰는 직접 곱보다 전체 오차가 작아지지 않았다. 이 결과는 보관한 자료를 다시 분석한 것이다.
 
+## 원본을 얼마나 믿을지만 조절해도 충분할까
+
+[정답을 미리 알려 주고 계산한 상한](../research/results/rtm-autoresearch-1754-limit.json)에서는 검사 오류를 1%와 5%로 가정한 두 예측을 섞었다. 조회 시점은 각 방법의 기존 선택으로 고정했다. 변화 시점을 옮긴 개발 자료에서 요청마다 정답과 숨겨진 전달 오류까지 알고 가장 유리한 비율을 골라도 더 강한 고정 직접 계산 대비 Brier 감소량은 1회 조회에서 최대 0.000328, 3회에서 최대 0.000483이었다. 두 값 모두 사전에 정한 0.0005 미만이다. 이 범위에서는 비율을 학습하는 것만으로 목표를 달성할 수 없다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -246,6 +250,7 @@ replay_cause_result three_score 1749-three e6144314bb39396d66fdb9f2b98610f1c7690
 replay_cause_result repair 1750-repair
 python research/evaluations/rtm_trust_cause_source.py
 replay_cause_result source_score 1753-source c2a2593ad3ce1a7585245d925b409e019f5aa71c1a20759979a10359e640e927
+replay_cause_result source_limit 1754-limit
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
