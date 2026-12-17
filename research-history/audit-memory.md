@@ -33,6 +33,7 @@
 | 이 구조의 학습을 더 개선할 수 있나? | 두 원인의 상대 가능성을 최대 두 배만 바꾸면 정답을 미리 알아도 두 시기 모두 탈락한다. 네 배 이상에서는 이 계산만으로 배제할 수 없다. | [R1558](../research/results/rtm-autoresearch-1558-cause-ceiling.json) |
 | 실제 원인을 알려 주면? | 추가 확인 뒤 실제 변화 중에만 올바른 원인을 더 믿도록 해도 변경 조건에서 한계가 있었다. 강도 제한을 없애고 정답을 보고 선택한 정상 전달 이득도 최대 0.000066이었다. | [R1559](../research/results/rtm-autoresearch-1559-privileged.json) |
 | 첫 검사부터 판단해도 충분할까? | 변경 조건에서 실제 변화가 진행된 288곳 중 133곳은 첫 검사 전이었다. 같은 관측에서 처음부터 판단하면 이득의 상한이 커졌다. | [R1560](../research/results/rtm-autoresearch-1560-opportunity.json) |
+| 실제로 확인 전부터 내부 기억을 쓰면? | 같은 가중치에서 확인 전만 끈 대조 대비 평균 이득이 통상 +0.00000570, 변경 −0.00001224였다. 양쪽 모두 95% 구간에 0이 포함됐다. | [R1562](../research/results/rtm-autoresearch-1562-prefix.json) |
 
 ## 결과를 해석할 때
 
@@ -101,4 +102,12 @@ python research/evaluations/rtm_age_audit_privileged.py > "$dir/1559.json"
 python research/evaluations/rtm_age_audit_opportunity.py > "$dir/1560.json"
 cmp "$dir/1559.json" research/results/rtm-autoresearch-1559-privileged.json
 cmp "$dir/1560.json" research/results/rtm-autoresearch-1560-opportunity.json
+```
+
+확인 직전과 확인 시점의 두 경로를 포함한 Qwen 내부 쓰기는 다음과 같이 채점한다.
+
+```sh
+python research/evaluations/rtm_age_audit_prefix_score.py \
+  aff17ac844c43b8a5eff75d384ab833bae9a532c0388cdab316465c1a11e7411 > "$dir/1562.json"
+cmp "$dir/1562.json" research/results/rtm-autoresearch-1562-prefix.json
 ```
