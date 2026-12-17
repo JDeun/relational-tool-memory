@@ -85,7 +85,7 @@ def sensitivity():
     return controls, hashes
 
 
-def report(folder, proofs=None, key=None):
+def report(folder, proofs=None, key=None, *, snapshots=None):
     old, carry, previous_policy, gates = previous.load(folder, False, previous.FIRST)
     doc = b.fresh.read(study.PATH)
     assert digest(doc) == LOCK and doc == study.prepare(folder)
@@ -131,6 +131,16 @@ def report(folder, proofs=None, key=None):
         result = compare(controls, primary)
         assert not controls.keys() & extra.keys()
         expanded = compare(controls | extra, primary)
+        if snapshots is not None:
+            snapshots[m] = (
+                controls | extra,
+                primary,
+                shared["removed"],
+                t,
+                y,
+                phase,
+                novel,
+            )
         assert expanded["controls"] == result["controls"] + 22
         assert not expanded["pass"] or result["pass"]
         result["expandedDirect"] = expanded

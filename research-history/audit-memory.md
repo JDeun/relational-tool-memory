@@ -35,6 +35,8 @@
 | 첫 검사부터 판단해도 충분할까? | 변경 조건에서 실제 변화가 진행된 288곳 중 133곳은 첫 검사 전이었다. 같은 관측에서 처음부터 판단하면 이득의 상한이 커졌다. | [R1560](../research/results/rtm-autoresearch-1560-opportunity.json) |
 | 실제로 확인 전부터 내부 기억을 쓰면? | 같은 가중치에서 확인 전만 끈 대조 대비 평균 이득이 통상 +0.00000570, 변경 −0.00001224였다. 양쪽 모두 95% 구간에 0이 포함됐다. | [R1562](../research/results/rtm-autoresearch-1562-prefix.json) |
 | 실제 변화가 진행될 때 원인과 도구 예측이 함께 개선되나? | 두 Qwen 후보와 두 시기의 네 비교에서 내부 쓰기를 끈 대조 대비 두 오차가 평균상 줄었다. 각각의 95% 구간은 모두 0을 포함했고, 조건부 직접 계산보다 도구 예측 오차가 컸다. | [R1564](../research/results/rtm-autoresearch-1564-diagnosis.json) |
+| 원인 추정이 개선돼도 도구 오차가 커지는 이유는? | 두 원인에 따른 도구 예측이 비슷한 위치에서는 원인을 더 잘 맞혀도 얻는 이득이 작다. 원인을 알 때의 기준 예측과 실제 결과 사이의 차이도 이득을 상쇄했다. | [R1565](../research/results/rtm-autoresearch-1565-residual.json) |
+| 학습 중에만 실제 원인을 알려 주면? | R1561 대비 실제 변화 중 원인 오차는 두 시기 모두 평균상 줄었다. 같은 구간에서 도구 오차는 오히려 0.000060, 0.000185 늘었고 두 차이의 95% 구간은 0을 포함했다. | [R1567](../research/results/rtm-autoresearch-1567-teacher.json) |
 
 ## 결과를 해석할 때
 
@@ -119,4 +121,14 @@ cmp "$dir/1562.json" research/results/rtm-autoresearch-1562-prefix.json
 python research/evaluations/rtm_age_audit_diagnosis_score.py \
   33357044fd088308c126026515ca714d8438845b80a64484241fffee53ef7d3b > "$dir/1564.json"
 cmp "$dir/1564.json" research/results/rtm-autoresearch-1564-diagnosis.json
+```
+
+원인 예측이 도구 예측에 기여한 정도와 원인 정보를 학습에만 추가한 결과도 같은 환경에서 검산할 수 있다.
+
+```sh
+python research/evaluations/rtm_age_audit_residual.py > "$dir/1565.json"
+python research/evaluations/rtm_age_audit_teacher_score.py \
+  b14e83b8125c48dfbb301ee21f191df74d848306c03919b057e1780ae2cdc910 > "$dir/1567.json"
+cmp "$dir/1565.json" research/results/rtm-autoresearch-1565-residual.json
+cmp "$dir/1567.json" research/results/rtm-autoresearch-1567-teacher.json
 ```
