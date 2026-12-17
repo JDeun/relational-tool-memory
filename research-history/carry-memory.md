@@ -28,6 +28,7 @@
 | 현재의 원인별 검토를 거친 점수만 골라 약화하면? | 정답을 알고 구간별로 독립 선택해도 아홉 비교 중 일곱 곳에서 상한이 목표에 못 미쳤다. 세 모델 모두 최소 한 집합에서 미달했다. | [조합별 상한](../research/results/rtm-autoresearch-1588-range.json) |
 | 실제 원인만 정확히 알려 주면 충분한가? | 변화 시점을 완벽히 알고 현재 구간별 확률을 보존할 때, 원인을 100% 맞혀도 최고 대조를 0.0005 이상 앞선 것은 한 집합이다. | [원인 정보의 가치](../research/results/rtm-autoresearch-1590-cause.json) · [판별 정확도와 강도](../research/results/rtm-autoresearch-1591-threshold.json) |
 | 변화 자체를 알아차리면? | 실제 변화가 진행 중일 때 그 사실을 정확히 알려 주는 진단에서는 원인을 숨겨도 세 집합 모두 평균 이득 0.0005를 넘었다. 실제 모델의 감지 능력은 별도 검증 대상이다. | [활성 여부와 원인 분리](../research/results/rtm-autoresearch-1593-condition.json) |
+| 실제 변화를 알려 주지 않으면? | 내부 점수로 활성 확률만 바꾸자 세 모델 모두 변화 여부 오차는 평균상 작아졌고 도구 오차는 커졌다. 두 지표의 전체 95% 구간은 모두 0을 포함했다. | [활성 확률만 조절](../research/results/rtm-autoresearch-1595-activity.json) |
 
 상한은 매 요청의 정답이나 이후 정보를 볼 수 있도록 완화한 조건이다. 상한이 작아도 이 한계는 해당 후보 집합과 개발 자료에만 적용된다. 개발 평가에서 보인 부분 이득은 독립 시험에 성공했다는 근거가 될 수 없다.
 
@@ -66,4 +67,5 @@ check_result range_score 1588-range
 check_result oracle_score 1590-cause
 check_result threshold 1591-threshold
 check_result conditional_score 1593-condition
+check_result activity_score 1595-activity --folder "$work"
 ```
