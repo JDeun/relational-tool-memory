@@ -208,6 +208,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [훈련 사례의 비중만 바꾼 비교](../research/results/rtm-autoresearch-1769-balanced.json)에서 검사기 고장과 규칙 변경의 학습 비중을 각각 5.26%에서 12.63%로 높였다. 기존 내부 판독보다 검사기 고장 중에는 두 시기 모두 Brier가 약 0.0031 줄었다. 실제 규칙 변경과 복귀 뒤에는 평균 오차가 커졌다. 전체에서는 무보정 대비 약 0.00005 커졌고, 같은 방식으로 학습한 직접 계산과의 차이도 두 시기 모두 불확실했다. 이번 후보를 기각했다.
 
+## 지금까지 학습한 두 판독을 더 잘 고르면 목표에 도달할까
+
+[개발 자료에서 고르는 규칙을 바꾼 시험](../research/results/rtm-autoresearch-1771-agreement.json)에서는 검사 오류를 두 값으로 가정했을 때 둘 다 같은 원인을 가장 유력하게 보는 경우만 내부 보정을 적용했다. 무보정보다 전체 Brier가 두 시기 모두 커졌다. 요청마다 정답을 미리 알고 두 응답에 각각 최선의 판독을 골라도 무보정 대비 최대 이득은 0.000388과 0.000286이었다. 이 자료에서 고정된 세 판독의 선택만으로는 기준을 달성할 수 없다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -288,6 +292,8 @@ replay_cause_result sensitivity_score 1762-sensitivity 9e9e453211785d533b70fe1ac
 replay_cause_result sensitivity_limit 1763-attenuation
 replay_cause_result fault_floor_score 1766-fault f31304f0d67fc610e4a31f3901c9ae90965a681b200207cc41f7aab060509294
 replay_cause_result phase_balance_score 1769-balanced 88159e06453c92b34f0c1d6c3eb835ea67e48275f592d4f3d2175e976e40bcf1
+python research/evaluations/rtm_trust_cause_agreement.py
+replay_cause_result agreement_score 1771-agreement 5ecc211165c3be57a8c32d35754167fa2d8033fc64f21f14953a6e58c97cc3be
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
