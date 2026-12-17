@@ -54,7 +54,7 @@ def controls():
     return data, p, w, r, y, phase
 
 
-def report(folder):
+def report(folder, *, extension=None):
     data, p, w, r, y, phase = controls()
     checks = internal.report(folder)
     _, visible = task.pairs.cal.reuse.paired.gap.visibility(phase)
@@ -87,12 +87,21 @@ def report(folder):
         invariant.early.expand(preds, added)
         assert len(preds) == len(p) + 5
         weights.update(added)
+        primary = model
+        if extension is not None:
+            extra = {k: np.asarray(v) for k, v in extension["outputs"][model].items()}
+            assert not extra.keys() & (preds.keys() | weights.keys())
+            invariant.early.expand(preds, extra)
+            weights.update(extra)
+            added.update(extra)
+            primary = "internal_toward"
         drift = max(
             float(np.abs(v[..., 0, :][~visible] - v[..., 1, :][~visible]).max())
-            for v in (preds[model], weights[model])
+            for k in added
+            for v in (preds[k], weights[k])
         )
         valid = ref["valid"] and restored and controls_match and drift <= 1e-12
-        row = task.old.score.evaluate(preds, weights, y, phase, model)
+        row = task.old.score.evaluate(preds, weights, y, phase, primary)
         weighted = {
             k: agreement(v, gain)
             for k, v in weights.items()
@@ -108,7 +117,7 @@ def report(folder):
             "sha256": ref["sha256"],
         }
     return {
-        "run": 1034,
+        "run": 1034 if extension is None else extension["run"],
         "newTargets": 0,
         "heldTargets": 8192,
         "source": SOURCE,
