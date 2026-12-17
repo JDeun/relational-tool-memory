@@ -101,7 +101,7 @@ def objective(pred, truth, bits):
     ).mean()
 
 
-def fit(net, train, cache, key):
+def fit(net, train, cache, key, mixer=combine):
     (x, q, prob, a), bits, y, order = train
     mat = torch.zeros(8, 8, requires_grad=True)
     opt = torch.optim.Adam([mat], lr=0.01)
@@ -113,7 +113,7 @@ def fit(net, train, cache, key):
         s = w.score(net, x, q, cache, mat, key, index)
         if not i:
             assert s.abs().max() <= 1e-6
-        p, _ = combine(prob.view(-1, 2)[ids], a.view(-1, 2)[ids], s)
+        p, _ = mixer(prob.view(-1, 2)[ids], a.view(-1, 2)[ids], s)
         loss = objective(p, y[ids], bits[ids // 64])
         loss.backward()
         assert mat.grad.isfinite().all()
@@ -128,7 +128,7 @@ def fit(net, train, cache, key):
 
 
 @torch.no_grad()
-def prediction(net, inputs, cache, mat, key):
+def prediction(net, inputs, cache, mat, key, mixer=combine):
     x, q, prob, a = inputs
     raw = torch.cat(
         [
@@ -137,7 +137,7 @@ def prediction(net, inputs, cache, mat, key):
         ]
     )
     assert raw.isfinite().all()
-    return (*combine(prob, a, raw), raw)
+    return (*mixer(prob, a, raw), raw)
 
 
 @torch.no_grad()
@@ -169,7 +169,7 @@ def hooks(net, inputs, cache, mat, steps, raw):
     return errors
 
 
-def run(path):
+def run(path, mixer=combine, run_id=1547):
     doc = score.stress.study.read(channel.PATH, SOURCE)
     train = training(doc)
     held = encode(doc["held"])
@@ -186,13 +186,13 @@ def run(path):
         return out
 
     cache = prepare(train[0], "train")
-    weights = {k: fit(net, train, cache, k) for k in w.TRAIN}
+    weights = {k: fit(net, train, cache, k, mixer) for k in w.TRAIN}
     hc = prepare(held, "held")
     pred, belief, time, raw = {}, {}, {}, {}
     for k in (*w.TRAIN, *w.ABLATE):
         mat = torch.tensor(weights[k if k in w.TRAIN else "internal"]["matrix"])
         start = perf_counter()
-        p, q, s = prediction(net, held, hc, mat, k)
+        p, q, s = prediction(net, held, hc, mat, k, mixer)
         time[k] = perf_counter() - start
         raw[k] = s.tolist()
         pred[k] = p.tolist()
@@ -210,7 +210,7 @@ def run(path):
         doc["held"]["steps"],
         torch.tensor(raw["internal"], dtype=torch.float64),
     )
-    off = prediction(net, held, hc, torch.zeros_like(main), "internal")[0]
+    off = prediction(net, held, hc, torch.zeros_like(main), "internal", mixer)[0]
     np.testing.assert_allclose(
         off.numpy(), doc["held"]["predictions"]["revised"], atol=1e-6, rtol=0
     )
@@ -219,7 +219,7 @@ def run(path):
         not p.requires_grad and p.grad is None for p in net.net.model.parameters()
     )
     return {
-        "run": 1547,
+        "run": run_id,
         "channel": SOURCE,
         "model": w.local.qwen.checkpoint.MODEL,
         "revision": w.local.qwen.checkpoint.REVISION,

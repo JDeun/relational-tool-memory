@@ -26,6 +26,7 @@
 | 잘못 전달된 답을 스스로 감지하나? | 128개 이력의 확인 답을 한 번씩 뒤집었을 때 직접 계산은 112개, Qwen 내부 RTM은 113개를 한 번 이상 의심했다. 정상 전달에서 두 방식 모두 2개를 의심했다. | [R1546](../research/results/rtm-autoresearch-1546-channel.json) · [R1548](../research/results/rtm-autoresearch-1548-trust.json) |
 | 신뢰도를 조정하면 최종 예측도 좋아지나? | Qwen 내부 쓰기를 제거했을 때와 비교하면 균등 반전에서 이득의 95% 구간이 두 시기 모두 0을 포함했다. | [R1548 상세](experience-trust-followup.md#r1548-신뢰도에-쓴-두-기억의-개발-결과) |
 | 신뢰와 무시만 잘 고르면 충분한가? | 고정된 두 예측을 정답에 맞춰 매번 섞어도 변경 시기 정상 전달 이득은 최대 0.000283이었다. 이 범위에서 채택 기준에 못 미친다. | [R1549](../research/results/rtm-autoresearch-1549-ceiling.json) · [R1550](../research/results/rtm-autoresearch-1550-noninverting.json) |
+| 다른 관측에 어긋날 때만 반대 방향으로 고치면? | 변경 시기의 정상 전달 이득은 최대 0.000292였다. 이 한계는 두 답에 따른 도구 예측을 고정한 경우에 적용된다. | [R1551](../research/results/rtm-autoresearch-1551-inversion.json) |
 
 ## 결과를 해석할 때
 
@@ -50,3 +51,18 @@ cmp "$dir/rewrite.json" research/results/rtm-autoresearch-1542-rewrite.json
 ```
 
 [두 위치의 학습과 전체 모델 검사](experience-trust-followup.md#r1539-qwen-마지막-블록-학습-결과-고정)에는 별도 체크포인트가 필요하다. 채점 결과와 원본은 연구 브랜치에 있다.
+
+다음 명령으로 신뢰도 학습과 구조적 상한을 검산할 수 있다. 정답을 미리 보고 선택한 상한은 학습한 모델의 점수와 구별한다.
+
+```sh
+python research/evaluations/rtm_age_audit_trust_score.py \
+  d183a0a530e51d67daec03528fb676bf07ccd2f3891fa16b9513dd080ba8e0c8 > "$dir/trust.json"
+cmp "$dir/trust.json" research/results/rtm-autoresearch-1548-trust.json
+for spec in 1549:channel_ceiling:ceiling 1550:noninverting:noninverting 1551:inversion:inversion
+do
+  run=${spec%%:*}
+  rest=${spec#*:}
+  python "research/evaluations/rtm_age_audit_${rest%:*}.py" > "$dir/$run.json"
+  cmp "$dir/$run.json" "research/results/rtm-autoresearch-$run-${rest#*:}.json"
+done
+```
