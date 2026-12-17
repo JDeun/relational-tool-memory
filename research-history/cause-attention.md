@@ -170,6 +170,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [전달 오류가 있었는지에 따른 분해](experience-trust-followup.md#r17501751-원본-전달이-맞아도-확인-후-오차가-커지는-경우)에서 실제로 전달이 뒤집힌 경우에는 두 환경과 두 예산에서 모두 정정이 이득이었다. 반면 받은 답이 원본과 같아도 원본을 확인하면 전달 오류에 대한 의심이 사라진다. 변경 시기의 세 번 선택을 예로 들면 내부 RTM과 학습한 직접 계산을 비교했을 때 반전 정정에서 0.000049를 얻고, 원본대로 받은 경우에 0.000156을 잃었다. 원본 자체에 남은 오류를 어떻게 다루는지 따로 검증할 이유가 있다.
 
+## 원본 검사 자체도 틀릴 수 있다면
+
+[검사 단계의 오류 가정을 달리한 분석](../research/results/rtm-autoresearch-1753-source.json)에서는 같은 시점에 원본을 조회하되 그 원본을 만드는 과정의 오류 가정만 1%에서 5%로 바꿨다. 5%는 로컬 제공자가 오류를 넣는 조건에서 가져왔다. 이후의 전달 오류와 구분했다. 세 번 조회한 경우 과거 확인까지 모두 다시 계산하면 규칙이 실제로 바뀐 동안에는 두 시기에서 평균 오차가 줄었지만, 검사 장치 고장 중에는 0.00715와 0.00959 커졌다. 이 두 손해의 이력 단위 95% 구간은 0을 포함하지 않았다. 같은 계산을 쓰는 직접 곱보다 전체 오차가 작아지지 않았다. 이 결과는 보관한 자료를 다시 분석한 것이다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -240,6 +244,8 @@ python research/evaluations/rtm_trust_cause_allowance.py
 replay_cause_result allowance_score 1747-allowance a653d08d15c44d5fbb8815740c6520daa879364fe00902019a531cd228ce02e9
 replay_cause_result three_score 1749-three e6144314bb39396d66fdb9f2b98610f1c76901b88002d0b8d611d9fa2214cc5f
 replay_cause_result repair 1750-repair
+python research/evaluations/rtm_trust_cause_source.py
+replay_cause_result source_score 1753-source c2a2593ad3ce1a7585245d925b409e019f5aa71c1a20759979a10359e640e927
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
