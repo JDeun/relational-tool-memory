@@ -12,7 +12,9 @@ import torch
 root, b, PATH = factors.root, factors.b, factors.PATH
 
 
-def kernel(data, scores, *, onset=None, likelihood_out=None, duration=None):
+def kernel(
+    data, scores, *, onset=None, likelihood_out=None, duration=None, restart=None
+):
     """One environment, any number of score streams, no target labels."""
     first, prior, blank, obs, fault, same = data
     m, n, causes = scores.shape
@@ -20,6 +22,10 @@ def kernel(data, scores, *, onset=None, likelihood_out=None, duration=None):
     assert (
         len(prior) == k and len(same) == n and causes == 3 and np.isfinite(scores).all()
     )
+    if restart is not None:
+        assert onset is None and duration is None and likelihood_out is None
+        assert restart.shape == (m, n) and restart.dtype == np.bool_
+        assert not restart[0].any() and not scores[0].any()
     weights = np.exp(scores - scores.max(-1, keepdims=True))
     exit_rate = factors.age.hazard(factors.age.baseline(n)[1])
     if duration is not None:
@@ -41,6 +47,13 @@ def kernel(data, scores, *, onset=None, likelihood_out=None, duration=None):
     post = np.empty_like(before)
     for t in range(n):
         # At time t, entries 0:t are episodes born after steps 0:t.
+        if restart is not None:
+            # Stream zero has processed all observations without learned scores.
+            # The temporary rule distribution itself is shared across streams.
+            mask = restart[:, t]
+            fixed[mask] = fixed[0]
+            waiting[mask] = waiting[0]
+            active[mask, :, :t] = active[0, :, :t]
         live = active[:, :, :t]
         change, broken = live[:, 0], live[:, 1]
         temp = temporary[:t]
