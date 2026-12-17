@@ -7730,3 +7730,18 @@ R1780의 내부 판독 여덟 조합과 무보정으로 제한한다. 전달 경
 각 시간은 기준과 학습 행렬의 판독 합계다. 세 모델 모두 같은 입력·쓰기 제거·철회·복원·첫 시점 검사에서 최대 차이가 0이었다. 모델별 일반 입력 612개의 최대 로짓 변화도 0이었다. 이 검사가 일반 능력 전반의 보존을 보장하지는 않는다.
 
 [내부 판독 예측](../research/results/rtm-autoresearch-1275-internal.json.gz)과 [주 시험의 고정 파일 목록](../research/results/rtm-autoresearch-1275-commitment.json)을 묶은 내용 해시는 `485613d6a8f31b2447374c62567256f89c9e9e704b170b79c7806c637edabcbb`이다. [근사식과 내부 판독의 차이 상한](../research/results/rtm-autoresearch-1289-bound.json.gz)의 보조 내용 해시는 `42f0914c7597e9ab34eec1ae72306ac7f3bf2761b6cc96fd2b9ffeadc501c390`이다. 공개된 두 해시를 공동 수집기에 전달하고 GitHub에 게시된 커밋의 파일과 일치할 때만 한 번 수집한다. 연구 검사 1,096개와 기본 검사 125개를 통과했다.
+
+### R1275–1282 독립 시험 정답 원본 공개
+
+[예측 공개 커밋](https://github.com/JDeun/relational-tool-memory/commit/ba4be90f007fdb6a33b3339a81b61ad89d9ce072)과 두 내용 해시를 검증하고 로컬 HTTP·MCP 정답을 수집했다. 각 파일에서 2,048개씩 총 16,384개의 고유 요청과 서명을 검사했다. R1290과 R1779도 같은 정답을 재사용한다. 추가 정답 요청은 없다.
+
+| 원본 | SHA-256 |
+| --- | --- |
+| [R1275](../research/results/rtm-autoresearch-1275-trust-outcomes.json.gz) | `9d4f6cb1ec49e50f2d57e727e798c1de50cccb5df7cd1975ecaa044e8d92b8c2` |
+| [R1276](../research/results/rtm-autoresearch-1276-trust-outcomes.json.gz) | `ca70188cc12641cacd81b2a20711a646c88a6542d09641bd36f80ea4b8c2bf6f` |
+| [R1277](../research/results/rtm-autoresearch-1277-trust-outcomes.json.gz) | `95bfc0536ca81975d26c4a624bd32eb7bb455531f2552d2e9c049eb0e59ae62c` |
+| [R1278](../research/results/rtm-autoresearch-1278-trust-outcomes.json.gz) | `ddbffaeb5b76b0f889b8ad5ef45d2da2b72c5d139e4dc4597f875caeefc51903` |
+| [R1279](../research/results/rtm-autoresearch-1279-trust-outcomes.json.gz) | `0d2c6e5e04c9a8cf45a1cedb51264b7e14328e265f877fe46b57af1242d86166` |
+| [R1280](../research/results/rtm-autoresearch-1280-trust-outcomes.json.gz) | `a250a5dd476ff386bbc4de33769fff9ab68259d4e2eecef050b6232308102c65` |
+| [R1281](../research/results/rtm-autoresearch-1281-trust-outcomes.json.gz) | `f5f0af68ee6659b2b61349d4029abda25ab89336145ff6e176abfd19cc6b82af` |
+| [R1282](../research/results/rtm-autoresearch-1282-trust-outcomes.json.gz) | `daa6e76e445b148a21f87cf0b41bb48827465546368186bc3a09fcbecb966e64` |
