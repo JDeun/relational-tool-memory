@@ -47,6 +47,7 @@
 | 진입할 때만 최적으로 조절해도 될까? | 고정한 신호들의 부호와 크기를 정답에 맞출 수 있어도 진입에 한정하면 아홉 비교 모두 목표 미달이다. 활성 확률 50% 이상인 모든 시점까지 넓히면 상한만으로는 판단할 수 없다. | [변경 위치별 상한](../research/results/rtm-autoresearch-1616-envelope.json) |
 | 시점 분포를 반영해 재학습한 뒤 원인만 조정하면? | 세 모델 모두 내부 쓰기를 끈 경우보다 전체 평균은 나아졌다. 출처가 맞은 규칙 변경과 검사 고장 중에는 모두 오차가 커졌다. 강한 대조를 넘는 일관된 이득은 없었다. | [같은 행렬의 원인 보정](../research/results/rtm-autoresearch-1617-timed-cause.json) |
 | 한 번만 쓸 판단과 누적할 판단을 나누면? | OLMo와 Qwen의 전체 평균은 같은 선택 조건을 쓴 네 직접 계산 조합보다 나아졌지만 95% 구간은 모두 0을 포함했다. 실제 변경과 고장 중에는 세 모델 모두 내부 보정을 끈 쪽이 더 정확했다. | [두 경로 비교](../research/results/rtm-autoresearch-1619-dual.json) |
+| 변화 확률이 50%를 넘을 때만 보정을 끄면? | 검사 고장 시 출처가 일치한 OLMo와 Qwen의 초과 오차는 약 절반 줄었다. 안정·복귀 구간에 손해가 생겨 세 모델 모두 전체 평균 오차가 커졌다. | [통과 시점 분해](../research/results/rtm-autoresearch-1621-transition.json) |
 
 상한은 매 요청의 정답이나 이후 정보를 볼 수 있도록 완화한 조건이다. 상한이 작아도 이 한계는 해당 후보 집합과 개발 자료에만 적용된다. 개발 평가에서 보인 부분 이득은 독립 시험에 성공했다는 근거가 될 수 없다.
 
@@ -109,4 +110,6 @@ check_result envelope_score 1616-envelope
 check_result timed_cause 1617-timed-cause
 python research/evaluations/rtm_carry_dual.py --folder "$work"
 check_result dual_score 1619-dual
+python research/evaluations/rtm_carry_transition.py
+check_result transition_score 1621-transition
 ```
