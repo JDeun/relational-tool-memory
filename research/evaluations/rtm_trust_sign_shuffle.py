@@ -41,7 +41,7 @@ def gains(controls, sign, actual, y):
     return out
 
 
-def report():
+def panels():
     assert seal.sha(trial.PATH) == LOCK
     items, models, key = seal.load()
     prior = json.loads((seal.root / "rtm-autoresearch-1044-trial.json").read_bytes())
@@ -51,7 +51,6 @@ def report():
     with np.load(trial.PATH, allow_pickle=False) as f:
         assert str(f["commitment"]) == key
         values = dict(zip(f["names"].tolist(), f["predictions"], strict=True))
-    panels = {}
     for start, name in ((0, "usual"), (4, "shifted")):
         idx = []
         targets = []
@@ -67,9 +66,7 @@ def report():
             targets.append(labels[take])
         y = np.concatenate(targets)
         controls = np.stack([values[k][idx] for k in ("down", "off", "up")])
-        draws, exact = shuffle(165501 + start)
-        rows = {}
-        samples = []
+        readers = {}
         errors = ref["panels"][name]["brier"]
         for m, signal in signals.items():
             sign = np.sign(signal[idx]).astype(int)
@@ -86,6 +83,17 @@ def report():
                 options[1 - sign[:, j], rows_idx, sl] = reverse[:, sl]
             tol = 0 if m in models else 1e-8
             np.testing.assert_allclose(options, controls, atol=tol, rtol=0)
+            readers[m] = (options, sign, obs)
+        yield name, start, readers, y, errors, key
+
+
+def report():
+    results = {}
+    for name, start, readers, y, errors, key in panels():
+        draws, exact = shuffle(165501 + start)
+        rows = {}
+        samples = []
+        for m, (options, sign, obs) in readers.items():
             g = gains(options, sign, obs, y)
             row, sim = perm.stats(g, draws, exact)
             row["leaveHistoryRange"] = row.pop("leavePairRange")
@@ -98,14 +106,14 @@ def report():
             row["maxTail"] = float(
                 (1 + (best >= row["advantage"] - 1e-12).sum()) / (1 + len(draws))
             )
-        panels[name] = rows
+        results[name] = rows
     return {
         "run": 1655,
         "newTargets": 0,
         "source": LOCK,
         "archive": key,
         "drawsPerPanel": len(draws),
-        "panels": panels,
+        "panels": results,
     }
 
 
