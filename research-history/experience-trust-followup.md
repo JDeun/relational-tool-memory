@@ -5911,3 +5911,7 @@ R1221의 로그 오즈 간격 0.002 이하 격자에 양끝·0을 포함한다. 
 ### R1233 gemma-e2b의 반복 갱신 예측 고정
 
 [16·32·48번째 이후 경로](../research/results/rtm-autoresearch-1233-gemma-e2b-blocks.json.gz)의 내용 해시는 `f067f11618708a2871abb5f86ad9cef62f8915f5bd79b62671b0ff644161f7d8`이다. R1215에 고정한 같은 모델의 단일 해석을 각 구간에서 10⁻¹⁰ 이내로 재현했다. 공개 뒤 `rtm_trust_blocks_score.py`에 모델명과 R1215의 내용 해시, `--locked`로 이번 해시를 지정해 채점한다.
+
+### R1226 olmo-1b 후속 손실 학습과 예측 고정
+
+[학습 원본](../research/results/rtm-autoresearch-1226-olmo-1b.json.gz)의 GB10 및 로컬 SHA-256을 대조했다. `rtm_trust_utility_paths.py --model olmo-1b`의 [확인 경로와 예측](../research/results/rtm-autoresearch-1226-olmo-1b-forecasts.json.gz) 내용 해시는 `1fc6afe29327bb0e2f1476b757ef5e3608177988bff2f54e08f8da604cefd565`이다. 공개 후 R1227과 R1230에서 이 값을 사용한다.
