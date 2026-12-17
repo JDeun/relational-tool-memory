@@ -101,7 +101,7 @@ def forecast(model, x, w, k):
     return revise(x, model.score(z, k.removeprefix("same_")))
 
 
-def fit(model, k, x, m, y, order):
+def fit(model, k, x, m, y, order, importance=None):
     start = perf_counter()
     w = net.initial().requires_grad_()
     opt = torch.optim.Adam([w], lr=0.01)
@@ -115,7 +115,10 @@ def fit(model, k, x, m, y, order):
                 z, 2 * b[:, :8].reshape(-1, 4, 2), atol=1e-10, rtol=0
             )
         p = z[..., 1].sum(-1).reshape(2, -1)
-        loss = expected(p, y[ids], m[:, ids]).mean()
+        errors = expected(p, y[ids], m[:, ids])
+        loss = (
+            errors.mean() if importance is None else (errors * importance[ids]).mean()
+        )
         loss.backward()
         assert w.grad.isfinite().all()
         if not i:
@@ -163,7 +166,7 @@ def infer(model, rows, weights):
     return torch.stack(out), times, ids, err
 
 
-def prepare(path):
+def prepare(path, importance=None):
     train, held, x, rows = inputs()
     a, b = masks(train)
     m = moments(coefficients(train[1], train[2], a))
@@ -172,7 +175,7 @@ def prepare(path):
     model = net.Reader(path)
     times = {"model": perf_counter() - start}
     before = model.base.net.ordinary()
-    fits = [fit(model, k, x, m, y, order) for k in net.KINDS]
+    fits = [fit(model, k, x, m, y, order, importance) for k in net.KINDS]
     ws, traces, first, elapsed = zip(*fits, strict=True)
     times["fit"] = dict(zip(net.KINDS, elapsed, strict=True))
     weights = dict(zip(net.KINDS, ws, strict=True))

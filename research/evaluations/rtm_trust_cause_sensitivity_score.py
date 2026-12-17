@@ -13,12 +13,12 @@ study = fit.grade.study
 score = study.trial.grade.score
 
 
-def load(lock):
-    assert reader.sha(fit.PATH) == lock
+def load(lock, path=fit.PATH, importance=None):
+    assert reader.sha(path) == lock
     train, held, _, _ = fit.inputs()
     a, b = fit.masks(train)
     _, y, order = fit.net.base.training()
-    with np.load(fit.PATH, allow_pickle=False) as f:
+    with np.load(path, allow_pickle=False) as f:
         assert tuple(f["names"]) == fit.ARMS
         assert (
             str(f["training"]) == fit.LOCK and str(f["held"]) == fit.data.limit.SOURCE
@@ -45,6 +45,8 @@ def load(lock):
         trainingLoss = f["losses"].reshape(5, 2, 256).mean(-1)
     tm = fit.moments(fit.coefficients(train[1], train[2], a))
     untrained = fit.expected(torch.from_numpy(train[3][:2].reshape(2, -1)), y, tm)
+    if importance is not None:
+        untrained = untrained * importance
     return (
         p,
         b,
@@ -131,8 +133,8 @@ def grade(values, valid, phase, novel, ref, states):
     return out
 
 
-def report(lock):
-    p, b, train = load(lock)
+def report(lock, path=fit.PATH, importance=None, previous=None):
+    p, b, train = load(lock, path, importance)
     _, index, y, valid, groups, states = timing.inputs()
     budget, ref, arms = groups[1]
     assert budget == 3
@@ -150,7 +152,22 @@ def report(lock):
     loss, benefit, _ = study.paths(data, y)
     off = fit.grade.realized(loss, benefit, index, b)
     np.testing.assert_allclose(values["no_episode"], off, rtol=0, atol=1e-10)
+    if previous is not None:
+        old, old_mask = previous
+        np.testing.assert_array_equal(old_mask, b)
+        costs, _ = losses(old, y, a)
+        values["previous"] = costs["internal"]
+        values["previous_direct"] = costs["direct"]
     panels = grade(values, valid, phase, novel, ref["panels"], states["3"])
+    if previous is not None:
+        counts = study.trial.grade.prev.previous.old.earlier.score.draws()
+        for name, start in (("usual", 0), ("shifted", 128)):
+            idx = np.flatnonzero(valid[start : start + 128]) + start
+            d = (values["previous"] - values["internal"])[idx].reshape(4, 2, 8, 64)
+            panels[name]["phaseVsPrevious"] = {
+                k: score.compare(d, (phase[idx] == j).reshape(d.shape), counts)
+                for j, k in enumerate(score.NAMES)
+            }
     return {
         "run": 1762,
         "exploratory": True,
