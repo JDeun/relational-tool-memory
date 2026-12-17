@@ -232,6 +232,8 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 기존 방식에서는 현재 관계에 주는 점수만 달라질 때 같은 헤드에서 과거 두 경험 사이의 비율이 바뀌지 않는다. 두 칸의 어텐션 확률을 나누면 공통 분모가 약분되기 때문이다. 현재 관측과 각 경험을 곱해 과거 칸의 점수도 바꾸면 [실제 Qwen의 상대 비중이 달라졌다](../research/results/rtm-autoresearch-1786-query.json). 어느 경험이 유용한지 판별할 수 있는지는 별도로 채점한다.
 
+[현재 관계와 과거 칸의 곱을 학습한 결과](../research/results/rtm-autoresearch-1788-query.json), 과거 기록이 두 개 이상인 8,363건 모두에서 응답을 뒤집으면 같은 헤드에서 과거 기록끼리의 상대 비중도 바뀌었다. 앞선 일곱 칸 방식 대비 전체 주 평가에서 평균 Brier가 기존 시기에는 0.00000069 줄고 변경 시기에는 0.00000187 늘었다. 두 차이의 95% 구간은 0을 포함했다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -321,6 +323,7 @@ replay_cause_result norm_score 1778-normalized 819d2d719570f69b89363f0b9435af75a
 replay_cause_result scale_score 1781-scale f2eec8c9dcd94e31f0372817f90231ab64e358655f0d5b57e3295137ea0ae749
 replay_cause_result scale_bound 1782-scale-bound
 replay_cause_result slot_score 1785-slots 64510199cb114f2b37f61ff1d945d322df17167dbcc5002d21a9f2c0f8ab675c
+replay_cause_result slot_query_score 1788-query 1034f79ac9c07d881f978a33f16f30894da0a6d9c3643f96c28436c85b98d02c
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -355,5 +358,6 @@ python research/evaluations/rtm_trust_cause_scale_cross.py "$MODEL"
 python research/evaluations/rtm_trust_cause_slots.py
 python research/evaluations/rtm_trust_cause_slot_fit.py "$MODEL"
 replay_cause_result slot_query 1786-query "$MODEL"
+python research/evaluations/rtm_trust_cause_slot_query_fit.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
