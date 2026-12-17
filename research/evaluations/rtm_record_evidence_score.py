@@ -13,7 +13,7 @@ LOCK = "c8f7f4ac9ff30a5c630120c5746bc80e5264aa223f531e03f40db06fd20c9857"
 PRIMARY = "evidence_internal_align"
 
 
-def report(folder):
+def report(folder, *, extension=None, primary=PRIMARY):
     doc = b.fresh.read(test.PATH)
     assert digest(doc) == LOCK and doc == test.prepare()
     past = b.fresh.read(old.test.PATH)
@@ -26,8 +26,14 @@ def report(folder):
     for m, arms in doc["outputs"].items():
         extra[m] = start["outputs"][m] | past["outputs"][m] | arms
         assert len(extra[m]) == 38
+    run = 1138
+    if extension is not None:
+        run = extension["run"]
+        for m, arms in extension["outputs"].items():
+            assert not extra[m].keys() & arms.keys()
+            extra[m].update(arms)
     result = study.trial.report(
-        folder, extension={"run": 1138, "primary": PRIMARY, "outputs": extra}
+        folder, extension={"run": run, "primary": primary, "outputs": extra}
     )
     assert result["original"] == ref["original"]
     _, _, orig, _, y, phase = old.gap.score.inputs()
@@ -38,10 +44,10 @@ def report(folder):
     for m, row in result["models"].items():
         before = ref["models"][m]
         assert {k: row["brier"][k] for k in before["brier"]} == before["brier"]
-        assert row["drift"] <= 1e-12 and len(row["vs"]) == 98
+        assert row["drift"] <= 1e-12 and len(row["vs"]) == 60 + len(extra[m])
         # Nonzero continuous weights do not encode a binary decision.
         row.pop("weightedAgreement")
-        w = np.asarray(doc["outputs"][m][PRIMARY])
+        w = np.asarray(extra[m][primary])
         pred = orig["apply"] + w * (orig["ignore"] - orig["apply"])
         groups = old.gap.contrast(pred, baseline, y, masks)
         assert abs(groups["all"]["gain"] - row["vs"]["evidence"]["all"]["gain"]) < 1e-12
