@@ -224,6 +224,8 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [두 입력과 재학습의 효과를 나눈 결과](../research/results/rtm-autoresearch-1781-scale.json)에서 도구 규칙이 실제로 변한 동안 두 입력의 크기를 조정한 기여가 전체 오차 증가의 약 70%와 86%였다. 행렬과 두 입력을 바꾸는 여섯 순서에서 각 단계의 오차 변화를 평균했다. 어느 시기에나 재학습보다 입력을 바꾼 영향이 컸다. 이 비율은 같은 표본의 두 예측기를 비교한 결과다.
 
+[정답을 아는 선택기의 상한](../research/results/rtm-autoresearch-1782-scale-bound.json)도 계산했다. 여덟 조합과 무보정 중에서 매 요청마다 가장 유리한 값을 골라도 시기를 바꾼 환경에서 최선의 고정 직접 계산 대비 Brier를 0.0002654까지만 줄일 수 있었다. 원본과 반전 응답에 각각 다른 조합을 고르게 허용해도 0.0002747이었다. 이 표본과 후보에 한정하면 쓰기 강도를 고르는 규칙만으로 0.0005 기준을 넘을 수 없다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -311,6 +313,7 @@ replay_cause_result consecutive_score 1775-consecutive 943263059652dc4ebc237cae5
 replay_cause_result consecutive_norm 1776-norm --score 133c31e301044096558258efa537c8583945cc5924ac283439f1bd2885cb799e
 replay_cause_result norm_score 1778-normalized 819d2d719570f69b89363f0b9435af75a5ada3ea0e27fbcd2de193c88fe1b327
 replay_cause_result scale_score 1781-scale f2eec8c9dcd94e31f0372817f90231ab64e358655f0d5b57e3295137ea0ae749
+replay_cause_result scale_bound 1782-scale-bound
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
