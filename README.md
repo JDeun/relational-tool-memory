@@ -14,6 +14,8 @@ RTM은 도구 경험에서 관계를 학습하는 LLM 어댑터입니다. 개별
 
 | 성과 | 확인한 결과 |
 | --- | --- |
+| 맞는 경험까지 의심하는 문제를 줄였을까? | [연결 여부에 따라 손해를 따로 계산한 훈련](research-history/experience-trust-followup.md#r1454-연결별-추가-손실을-줄인-결과)에서 맞는 경험에 생긴 추가 오차가 이전 보정보다 두 시기 모두 약 78% 줄었습니다. [중복 없는 기록 512개로 재평가](research-history/experience-trust-followup.md#r1456-서로-다른-원본-512개에서의-재현-결과)하면 약 57%, 26% 줄었지만 잘못된 경험을 막는 효과가 더 크게 줄었습니다. |
+| 두 경험이 동시에 맞을 수 있다는 정보는 어떻게 쓸까? | [네 가지 연결 가능성을 함께 계산](research-history/experience-trust-followup.md#r1457-같은-두-기록을-어느-쪽에서-읽어도-같은-예측을-얻는-조건)하면 어느 기록을 먼저 평가해도 같은 예측을 얻었습니다. [같은 정보를 사용한 양방향 Qwen 보정](research-history/experience-trust-followup.md#r1459-같은-양립도를-쓰는-직접-계산과의-비교)은 두 시기 모두 이 직접 계산을 넘지 못했습니다. |
 | 질문에 따라 기억을 읽는 방식을 바꾸면 더 정확할까? | [마지막 판독만 바꾸는 방식의 한계](research-history/experience-trust-followup.md#r14121443-정답을-보기-전에-드러난-어텐션-판독의-한계)를 확인한 뒤 [질문과 기억을 함께 바꾸는 방식](research-history/experience-trust-followup.md#r1449-질의별-어텐션의-개발-결과)을 개발 자료에서 시험했습니다. 보정을 끌 때보다 두 시기의 Brier가 0.000174, 0.000097 커졌습니다. |
 | 검사 장치가 잘못된 상황과 실제 변화에 같은 보정이 통할까? | [기존 12,288건을 재생한 OLMo 실험](research-history/experience-trust-followup.md#r1075-olmo-두-오류를-구분하는-보정의-개별-결과)에서 검사 경로가 고장 난 동안에는 두 집합 모두 평균 오차가 줄었고 실제 규칙이 바뀐 동안에는 두 집합 모두 늘었습니다. [앞선 세 모델 실험](research-history/experience-trust-followup.md#r1064-재검사-신뢰도-보정-세-모델-공동-판정)에서도 각각 가장 좋은 직접 계산을 넘지 못했습니다. |
 | 추가 확인은 언제 멈출까? | [기존 요청을 재생한 첫 정책](research-history/experience-trust-followup.md#r1445-같은-평가-응답에서-확인-중단을-재생한-결과)은 고정 8회보다 확인 이력을 14.84% 덜 읽었고, [신호 강도를 반영한 정책](research-history/experience-trust-followup.md#r1451-신호-강도를-반영한-확인-중단-결과)은 12.89% 덜 읽었습니다. 두 정책 모두 확인 비용을 포함한 손실이 한 시기에는 커졌습니다. 실제 호출 비용의 절감 여부는 아직 모릅니다. |
