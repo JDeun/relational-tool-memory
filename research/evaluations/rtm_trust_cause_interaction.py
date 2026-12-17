@@ -42,6 +42,8 @@ def mixed_jacobian(fn):
 
 
 class Reader(base.Reader):
+    revise = staticmethod(base.revise)
+
     def __init__(self, path):
         super().__init__(path)
         self.h = {}
@@ -70,20 +72,20 @@ class Reader(base.Reader):
         raw = self.full(corners(z))
         cached = self.logits(corners(z))
         score = self.score(z, "internal")
-        y = base.revise(x, score)
+        y = self.revise(x, score)
         target = 2 * x[:, 8:].reshape(-1, 4, 2)
         result = {
             "logits": float((raw - cached).abs().max()),
             "forecast": float(
-                (base.revise(x, joint(raw) / self.scale[False]) - y).abs().max()
+                (self.revise(x, joint(raw) / self.scale[False]) - y).abs().max()
             ),
         }
         for key, flag in (("episode", [0, 1]), ("relation", [1, 0]), ("zero", [0, 0])):
-            p = base.revise(x, self.score(z * z.new_tensor(flag), "internal"))
+            p = self.revise(x, self.score(z * z.new_tensor(flag), "internal"))
             result[key] = float(abs(p - target).max())
             assert result[key] <= 1e-10
         result["restore"] = float(
-            (base.revise(x, self.score(base.write(x, w), "internal")) - y).abs().max()
+            (self.revise(x, self.score(base.write(x, w), "internal")) - y).abs().max()
         )
         assert result["restore"] <= 1e-10 and max(result.values()) <= 1e-8
         return result

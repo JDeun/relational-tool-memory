@@ -23,7 +23,11 @@ def forecast(reader, x, w, kind):
         kind = "internal"
     if kind in ("same_tangent", "same_mixed"):
         kind = kind.removeprefix("same_")
-    return net.revise(x, reader.score(z, kind))
+    return getattr(reader, "revise", net.revise)(x, reader.score(z, kind))
+
+
+def state_loss(out, state):
+    return (out.sum(-1) - state).square().sum(1).mean()
 
 
 def fit(reader, x, y, order, kind, initial=None, state=None):
@@ -43,7 +47,9 @@ def fit(reader, x, y, order, kind, initial=None, state=None):
             )
         loss = (out[:, :, 1].sum(1) - y[ids]).square().mean()
         if state is not None:
-            loss = loss + 0.25 * (out.sum(-1) - state[ids]).square().sum(1).mean()
+            loss = loss + 0.25 * getattr(reader, "state_loss", state_loss)(
+                out, state[ids]
+            )
         loss.backward()
         assert torch.isfinite(w.grad).all()
         opt.step()
