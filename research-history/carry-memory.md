@@ -55,6 +55,7 @@
 | 동일 지점의 재확인으로 실제 변경과 정상을 구별할 수 있는가? | 현재 필터에서 원검사 결과를 고정하면 3,072회 모두 두 가설의 상대 가능도가 유지됐다. 원검사의 방향만으로 바꿔도 전체 도구 오차는 줄지 않았다. | [조건부 구분 한계](../research/results/rtm-autoresearch-1630-identify.json) |
 | 같은 횟수로 다른 지점을 확인하면? | 3,072회 중 2,303회에서 정상과 규칙 변경을 구별할 정보가 있는 다른 지점이 있었다. 이 결과는 필터의 기대치다. | [지점별 기대 정보량](../research/results/rtm-autoresearch-1631-alternative.json) |
 | 확인 지점을 실제로 바꾸면? | 통제된 파서에서 확인한 3,072건은 같은 지점의 오차 0.12084에서 정상 대 변경 구분 0.10870, 예상 도구 오차 기준 0.10319로 낮아졌다. 검사 고장 중에는 반대 방향이었다. | [지점별 실측](../research/results/rtm-autoresearch-1634-probe.json) |
+| 확인 결과를 다음 요청에도 계속 반영하면? | 5% 오류율을 가정한 24,576건에서 오차가 0.172736에서 0.170194로 낮아졌다. 평균 개선의 약 93%는 확인 시점 자체에서 생겼다. 내부 어댑터 고유 효과는 별도다. | [연속 확인 결과](../research/results/rtm-autoresearch-1636-rollout.json) |
 
 상한은 매 요청의 정답이나 이후 정보를 볼 수 있도록 완화한 조건이다. 상한이 작아도 이 한계는 해당 후보 집합과 개발 자료에만 적용된다. 개발 평가에서 보인 부분 이득은 독립 시험에 성공했다는 근거가 될 수 없다.
 
@@ -133,4 +134,6 @@ check_result alternative_score 1631-alternative
 python research/evaluations/rtm_carry_probe_receipts.py
 python research/evaluations/rtm_carry_probe_policy.py
 check_result probe_policy_score 1634-probe
+python research/evaluations/rtm_carry_rollout.py
+check_result rollout_score 1636-rollout
 ```
