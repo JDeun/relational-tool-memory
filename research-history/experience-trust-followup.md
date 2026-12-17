@@ -1879,3 +1879,7 @@ R1320에서 보조 후보였던 도구 비중 75%와 첫 불일치 조합을 새
 ### R1056 Gemma의 활성 상태 학습 원본
 
 [Gemma E2B 원본](../research/results/rtm-autoresearch-1056-gemma-e2b.json.gz)의 GB10 SHA-256은 `dbe3a3b9d5fbb985c0a53f474f690b11f24e336fa7c4c38924e50752e7eba463`이다. 학습 616.72초, 판독 370.21초였다. 세 모델의 GB10 해시가 로컬과 일치했고 OLMo와 Qwen은 앞서 공개한 원본과 바이트 단위로 같았다. 세 모델 모두 철회·복원·제거·재생 등 10개 검산의 최대 차이는 0이고 일반 입력의 로짓 보존 검사를 통과했다. 이 검사는 도구 예측의 개선을 판정하지 않는다.
+
+### R1322 세 모델의 판독 예측 고정
+
+[기존 판독과 세 변형](../research/results/rtm-autoresearch-1322-protected.json.gz)의 내용 해시는 `e7e2dc73ee134e62a92fc2df1b007d8f5ee5554d01a6260f4b7f92ee2a72fbbb`이다. `rtm_trust_protected.py --internal`로 생성한 뒤 다시 읽어 일치함을 확인했다. 기존 판독과의 차이는 10⁻¹² 미만이고 세 변형 모두 제거·철회·현재만 사용·복원의 예측 차이가 10⁻⁶ 이하였다. R1056과 같은 개발 입력을 재사용한다.
