@@ -261,6 +261,7 @@ replay_cause_result source_score 1753-source c2a2593ad3ce1a7585245d925b409e019f5
 replay_cause_result source_limit 1754-limit
 replay_cause_result source_states 1756-states
 replay_cause_result source_timing 1758-timing
+python research/evaluations/rtm_trust_cause_source_training.py
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -285,5 +286,6 @@ python research/evaluations/rtm_trust_cause_reply_frozen.py "$MODEL"
 python research/evaluations/rtm_trust_cause_stop.py "$MODEL"
 python research/evaluations/rtm_trust_cause_stop_frozen.py "$MODEL"
 python research/evaluations/rtm_trust_cause_three.py "$MODEL"
+python research/evaluations/rtm_trust_cause_sensitivity.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
