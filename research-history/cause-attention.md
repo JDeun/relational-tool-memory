@@ -119,6 +119,18 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 - [관측으로 직접 계산한 가중치](experience-trust-followup.md#r1709-약화-순서의-단순한-설명)도 91.94%와 92.61%에서 반전 쪽이 더 작았다. 어댑터와 97.29%, 98.83%에서 같은 순서였다. 이 수치는 응답 두 가지를 비교한 비율이다. 한 번만 받은 응답의 오류 검출 정확도는 알 수 없다.
 - [같은 약화율을 도구 예측 전체에 적용하자](experience-trust-followup.md#r1708-같은-약화율을-전체-예측에-적용한-결과) 반전 상태에서 무보정 대비 Brier가 0.004201과 0.003683 낮아졌다. 같은 입력의 직접 학습 대조 대비 0.000292와 0.000303으로 기준 0.0005에 미달했다. 응답을 아예 가린 방법과 내부 연결을 순환시킨 대조는 평균 오차가 더 작았다.
 
+## 정정 이력이 쌓이면 언제 확인 응답을 믿을까
+
+[오류율을 바꾼 개발 평가](../research/results/rtm-autoresearch-1711-noise.json)에서는 응답이 25% 뒤집힐 때 기존 내부 방식의 오차가 같은 오류율을 알려준 직접 계산보다 두 시기 각각 0.002340과 0.001459 컸다. 실제 오류율을 아는 조건은 참고용이다.
+
+다음 확인이 오면 이전 답이 잘못 전달됐는지 안다고 가정했다. 이력마다 오류율이 1% 또는 25%일 가능성을 반반으로 두고, 정정된 횟수와 그중 잘못 전달된 횟수로 두 가능성을 갱신했다. 현재 답의 진위나 도구 예측 정답은 알려주지 않았다. [개발 결과](../research/results/rtm-autoresearch-1715-adjust.json)에서는 이 계산에 Qwen의 내부 보정을 더하면 한 시기에는 오차가 커지고 다른 시기에는 작아졌다.
+
+[새 시험의 예측](../research/results/rtm-autoresearch-1724-commitment.json)은 도구 결과를 요청하기 전에 고정했다. [수학적 상한](../research/results/rtm-autoresearch-1726-feasibility.json)도 함께 공개했다. 변화 시점을 바꾼 4,096건에서는 정답을 미리 보고 내부 보정을 얼마나 줄일지 매번 정해도 정정 이력만으로 계산한 예측보다 평균 Brier를 0.000294 이상 낮출 수 없다. 이 후보의 보정 강도를 줄이는 방법은 채택 기준 0.0005에 도달할 수 없다.
+
+[독립 시험](../research/results/rtm-autoresearch-1725-trial.json)은 같은 생성기 계열의 새 로컬 HTTP·MCP 요청 16,384건을 사용했다. 절반은 출처가 맞는 주 평가, 절반은 잘못 연결한 이력에 대한 검사다. 내부 보정을 더했을 때 정정 이력만 사용한 계산보다 Brier가 기존 시기에는 0.000022 작고 변경 시기에는 0.000032 컸다. 두 차이 모두 95% 구간에 0을 포함했다. 이번 후보는 채택하지 않았다.
+
+[같은 자료에 전달 오류율이 중간에 뒤집히도록 설정](../research/results/rtm-autoresearch-1727-reversal.json)하면 이후에는 직전 정정 한 건만 쓸 때 과거 정정을 전부 누적할 때보다 평균 오차가 줄었다. 두 시기 중 한 곳에서는 차이가 불확실했다. 전환 시점과 방향을 미리 알려준 계산은 두 시기에서 모두 개선됐다. 전달 오류와 이후 정정은 모의 조건이다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -163,6 +175,17 @@ replay_cause_result reply_paired_score 1706-paired f5494f213c6915dcb7b69d9cfff74
 python research/evaluations/rtm_trust_cause_reply_full.py
 replay_cause_result reply_full_score 1708-full 08aeb496098fa994500419773cd8c4c902f11da55bfacb9481446fca29ee0149
 replay_cause_result reply_rank 1709-rank
+python research/evaluations/rtm_trust_cause_reply_noise.py
+replay_cause_result reply_noise_score 1711-noise 06a3a433f587848d7cd45b22d5254b501f370fe699e31e10188c369de45d3942
+python research/evaluations/rtm_trust_cause_reply_training.py
+python research/evaluations/rtm_trust_cause_reply_history.py
+replay_cause_result reply_adjust_score 1715-adjust dfdb285d813ed1f4afb47f6f7b02a4f9d5bb541b03fe9ca753ba28233f6c14d7
+mkdir -p "$work/r1716"
+python research/evaluations/rtm_trust_cause_reply_panel.py "$work/r1716" --replay
+python research/evaluations/rtm_trust_cause_reply_commitment.py
+replay_cause_result feasibility 1726-feasibility
+replay_cause_result reply_trial 1725-trial
+replay_cause_result reversal 1727-reversal
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -182,5 +205,7 @@ python research/evaluations/rtm_trust_cause_neutral_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_reply_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_reply_discount.py "$MODEL"
 python research/evaluations/rtm_trust_cause_reply_paired_reader.py "$MODEL"
+python research/evaluations/rtm_trust_cause_reply_adjust.py "$MODEL"
+python research/evaluations/rtm_trust_cause_reply_frozen.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
