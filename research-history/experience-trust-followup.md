@@ -5813,3 +5813,7 @@ R993을 동결하고 내부 보정량을 방향별로 제한한 주 후보는 **
 ### R1168·1171 OLMo에서 한 비트로 경험을 구별한 결과
 
 [0 경계](../research/results/rtm-autoresearch-1168-olmo-1b.json)에서 원인 쌍과 혼합의 조회 적중률은 각각 26.56%, 43.21%다. 보정 제거와 평균이 같고 최선 직접 대조 38.25%, 50.68%보다 낮다. [훈련 경계](../research/results/rtm-autoresearch-1171-olmo-1b.json)를 사용하면 33.78%, 49.98%로 올랐다. 경계를 다시 학습한 무보정 대비 32개 순서 중 15개와 0개에서만 이겼다. 경계는 그대로 두고 OLMo 보정만 제거하면 35.92%, 50.46%였다. 두 실험 모두 OLMo에서 기각한다. 시험에 사용한 15,360개 교환은 같은 개발 이력을 여러 번 재배열한 결과다. 새 목표는 없고 두 점수 파일 모두 재생성해 일치했다.
+
+### R1168·1171 qwen-2b 내부 선택 고정
+
+[학습 원본](../research/results/rtm-autoresearch-1168-qwen-2b.json.gz)의 GB10 및 로컬 SHA-256이 일치했다. [0 경계 선택](../research/results/rtm-autoresearch-1168-qwen-2b-choices.json.gz)의 내용 해시는 `68920294e78b790b6ab5f77b62bb161477243b1aafef0b3da2321c13f996fde5`, [훈련 경계 선택](../research/results/rtm-autoresearch-1171-qwen-2b-choices.json.gz)은 `5486333798073eea5f867d8aec0a0ee1b2fe817e0903492df294591898722a74`다. 각각 `rtm_link_internal.py`, `rtm_link_threshold.py`를 `--model qwen-2b`으로 실행했다. 공개 후 대응하는 `_score.py`에 같은 모델과 `--digest` 인자를 추가해 개발 점수를 계산한다.
