@@ -226,6 +226,12 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [정답을 아는 선택기의 상한](../research/results/rtm-autoresearch-1782-scale-bound.json)도 계산했다. 여덟 조합과 무보정 중에서 매 요청마다 가장 유리한 값을 골라도 시기를 바꾼 환경에서 최선의 고정 직접 계산 대비 Brier를 0.0002654까지만 줄일 수 있었다. 원본과 반전 응답에 각각 다른 조합을 고르게 허용해도 0.0002747이었다. 이 표본과 후보에 한정하면 쓰기 강도를 고르는 규칙만으로 0.0005 기준을 넘을 수 없다.
 
+## 오래된 경험을 따로 읽을 때 무엇이 달라질까
+
+[정정된 확인을 일곱 위치에 나눠 저장](../research/results/rtm-autoresearch-1783-slots.npz)했다. 과거 기록이 둘 이상 있는 주 평가 요청 2,032건과 2,096건에서 직전 하나만 남긴 경우보다 [평균 Brier가 각각 0.0000026과 0.0000120 감소](../research/results/rtm-autoresearch-1785-slots.json)했다. 기존 시기의 구간은 0을 포함했다. 두 시기 모두 채택 기준 0.0005에 못 미쳤고 각 시기 네 계열 중 하나에서는 오차가 커졌다.
+
+기존 방식에서는 현재 관계에 주는 점수만 달라질 때 같은 헤드에서 과거 두 경험 사이의 비율이 바뀌지 않는다. 두 칸의 어텐션 확률을 나누면 공통 분모가 약분되기 때문이다. 현재 관측과 각 경험을 곱해 과거 칸의 점수도 바꾸면 [실제 Qwen의 상대 비중이 달라졌다](../research/results/rtm-autoresearch-1786-query.json). 어느 경험이 유용한지 판별할 수 있는지는 별도로 채점한다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -314,6 +320,7 @@ replay_cause_result consecutive_norm 1776-norm --score 133c31e301044096558258efa
 replay_cause_result norm_score 1778-normalized 819d2d719570f69b89363f0b9435af75a5ada3ea0e27fbcd2de193c88fe1b327
 replay_cause_result scale_score 1781-scale f2eec8c9dcd94e31f0372817f90231ab64e358655f0d5b57e3295137ea0ae749
 replay_cause_result scale_bound 1782-scale-bound
+replay_cause_result slot_score 1785-slots 64510199cb114f2b37f61ff1d945d322df17167dbcc5002d21a9f2c0f8ab675c
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -345,5 +352,8 @@ python research/evaluations/rtm_trust_cause_consecutive_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_consecutive_norm.py "$MODEL"
 python research/evaluations/rtm_trust_cause_norm_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_scale_cross.py "$MODEL"
+python research/evaluations/rtm_trust_cause_slots.py
+python research/evaluations/rtm_trust_cause_slot_fit.py "$MODEL"
+replay_cause_result slot_query 1786-query "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
