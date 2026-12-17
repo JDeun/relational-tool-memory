@@ -182,6 +182,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [네 상태별 신뢰도를 조합한 개발 시험](../research/results/rtm-autoresearch-1756-states.json)에서는 실제 원인을 보지 않고 규칙 변경 가설에만 5%를 적용했다. 세 번 조회한 경우 기존 내부 RTM의 Brier가 두 환경에서 0.000041과 0.000037 줄었다. 같은 규칙의 직접 계산과 비교하면 0.000029와 0.000096 더 컸다. 변경 환경에서 정답을 미리 알아야 가능한 최적 조합은 가장 좋은 고정 직접 조합보다 최대 0.000515 앞섰다. 이 상한과 실제 성능을 구분해야 한다.
 
+## 검사할 때마다 신뢰도를 바꾸면 충분할까
+
+[조합 변경 시점을 제한한 계산](../research/results/rtm-autoresearch-1758-timing.json)에서 검사 때 정한 조합을 다음 검사까지 유지하면 정답과 전달 오류를 미리 알아도 네 조건 모두 0.0005를 넘을 수 없었다. 세 번 조회하는 변경 시기에서 가능한 최대 Brier 개선은 0.000374였다. 매 요청마다 바꾸면 0.000515까지 가능했다. 두 값 모두 같은 개발 표본에서 고정된 16개 조합을 대상으로 한 상한이다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -256,6 +260,7 @@ python research/evaluations/rtm_trust_cause_source.py
 replay_cause_result source_score 1753-source c2a2593ad3ce1a7585245d925b409e019f5aa71c1a20759979a10359e640e927
 replay_cause_result source_limit 1754-limit
 replay_cause_result source_states 1756-states
+replay_cause_result source_timing 1758-timing
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
