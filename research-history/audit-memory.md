@@ -27,6 +27,7 @@
 | 신뢰도를 조정하면 최종 예측도 좋아지나? | Qwen 내부 쓰기를 제거했을 때와 비교하면 균등 반전에서 이득의 95% 구간이 두 시기 모두 0을 포함했다. | [R1548 상세](experience-trust-followup.md#r1548-신뢰도에-쓴-두-기억의-개발-결과) |
 | 신뢰와 무시만 잘 고르면 충분한가? | 고정된 두 예측을 정답에 맞춰 매번 섞어도 변경 시기 정상 전달 이득은 최대 0.000283이었다. 이 범위에서 채택 기준에 못 미친다. | [R1549](../research/results/rtm-autoresearch-1549-ceiling.json) · [R1550](../research/results/rtm-autoresearch-1550-noninverting.json) |
 | 다른 관측에 어긋날 때만 반대 방향으로 고치면? | 변경 시기의 정상 전달 이득은 최대 0.000292였다. 이 한계는 두 답에 따른 도구 예측을 고정한 경우에 적용된다. | [R1551](../research/results/rtm-autoresearch-1551-inversion.json) |
+| 답을 믿는 정도를 그대로 두고 도구 예측을 따로 학습하면? | 변화 시점 변경 조건에서 정상 전달 평균 오차가 31개 중 가장 낮았지만 내부 쓰기 제거와의 차이가 불확실했다. 통상에서는 복귀 뒤 오차가 커졌다. | [R1553](../research/results/rtm-autoresearch-1553-conditional.json) |
 
 ## 결과를 해석할 때
 
@@ -65,4 +66,12 @@ do
   python "research/evaluations/rtm_age_audit_${rest%:*}.py" > "$dir/$run.json"
   cmp "$dir/$run.json" "research/results/rtm-autoresearch-$run-${rest#*:}.json"
 done
+```
+
+조건별 예측의 학습 결과는 다음과 같이 검증한다.
+
+```sh
+python research/evaluations/rtm_age_audit_conditional_score.py \
+  1b66bb29636802fcda6fffd97edf872a7da7d0bca2a153694c789d20c38ede1a > "$dir/conditional.json"
+cmp "$dir/conditional.json" research/results/rtm-autoresearch-1553-conditional.json
 ```
