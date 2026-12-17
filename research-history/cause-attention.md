@@ -234,6 +234,12 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [현재 관계와 과거 칸의 곱을 학습한 결과](../research/results/rtm-autoresearch-1788-query.json), 과거 기록이 두 개 이상인 8,363건 모두에서 응답을 뒤집으면 같은 헤드에서 과거 기록끼리의 상대 비중도 바뀌었다. 앞선 일곱 칸 방식 대비 전체 주 평가에서 평균 Brier가 기존 시기에는 0.00000069 줄고 변경 시기에는 0.00000187 늘었다. 두 차이의 95% 구간은 0을 포함했다.
 
+## 어텐션의 비중이 커진 경험을 더 신뢰해도 될까
+
+직전 한 칸에만 잘못된 응답의 효과를 넣은 뒤 원본으로 정정했을 때 [8,363건의 예측이 정확히 복원](../research/results/rtm-autoresearch-1789-damage.npz)됐다. 다른 관측과 정정 이력은 고정했다.
+
+[비중이 커진 기록만 쓰는 실험](../research/results/rtm-autoresearch-1790-damage.json)에서 현재 관계와 과거 경험을 곱한 방식은 원본을 두 시기에 각각 48.81%와 49.52%, 오염본을 53.97%와 57.46% 사용했다. 오염된 기록을 더 많이 사용했다. 심지어 정답을 보고 요청마다 그 칸을 쓰거나 제외해도 두 대조를 함께 앞설 수 있는 폭이 각각 0.000103과 0.000048 이하였다. 비중 증가를 신뢰 판단으로 해석하기 어렵다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -324,6 +330,7 @@ replay_cause_result scale_score 1781-scale f2eec8c9dcd94e31f0372817f90231ab64e35
 replay_cause_result scale_bound 1782-scale-bound
 replay_cause_result slot_score 1785-slots 64510199cb114f2b37f61ff1d945d322df17167dbcc5002d21a9f2c0f8ab675c
 replay_cause_result slot_query_score 1788-query 1034f79ac9c07d881f978a33f16f30894da0a6d9c3643f96c28436c85b98d02c
+replay_cause_result slot_damage_score 1790-damage 91d413ccacce7c09df5001aed70553a6b1470c7e7499e9963d313cd5bbb529f8
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -359,5 +366,6 @@ python research/evaluations/rtm_trust_cause_slots.py
 python research/evaluations/rtm_trust_cause_slot_fit.py "$MODEL"
 replay_cause_result slot_query 1786-query "$MODEL"
 python research/evaluations/rtm_trust_cause_slot_query_fit.py "$MODEL"
+python research/evaluations/rtm_trust_cause_slot_damage.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
