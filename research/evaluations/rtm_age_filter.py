@@ -51,7 +51,7 @@ def decode(row, confirmed, error):
     return marginal(observed), marginal(base), same
 
 
-def filter_age(first, prior, rows, ledger, error, h):
+def filter_age(first, prior, rows, ledger, error, h, *, evidence_out=None):
     """One temporary rule per start time. Branch-specific mass stays on the old rule."""
     n, k = len(rows), len(first)
     modes = len(h)
@@ -75,6 +75,8 @@ def filter_age(first, prior, rows, ledger, error, h):
         joint[:, 3] = same * (recovered @ obs)
         normalizer = joint.sum((1, 2))
         assert np.all(normalizer > 0)
+        if evidence_out is not None:
+            evidence_out[:, t] = normalizer
         joint /= normalizer[:, None, None]
         prob = obs.sum(-1)
         before *= same * prob / normalizer[:, None]
