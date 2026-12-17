@@ -131,6 +131,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [같은 자료에 전달 오류율이 중간에 뒤집히도록 설정](../research/results/rtm-autoresearch-1727-reversal.json)하면 이후에는 직전 정정 한 건만 쓸 때 과거 정정을 전부 누적할 때보다 평균 오차가 줄었다. 두 시기 중 한 곳에서는 차이가 불확실했다. 전환 시점과 방향을 미리 알려준 계산은 두 시기에서 모두 개선됐다. 전달 오류와 이후 정정은 모의 조건이다.
 
+## 오류가 언제 났는지도 중요할까
+
+[신뢰도가 중간에 바뀔 수 있는 모의 과정](../research/results/rtm-autoresearch-1728-hidden.json)에서 일곱 번 중 첫 번째만 틀리면 다음 전달 오류 확률은 7.66%, 마지막만 틀리면 22.41%였다. 횟수만 쓰면 두 경우 모두 15.35%였다. 순서를 기억하면 다음 전달 오류를 더 정확히 예측할 수 있다. 다만 [같은 이력에서 최종 도구 결과를 예측](../research/results/rtm-autoresearch-1729-hidden.json)하면 횟수만 쓸 때와 두 시기 모두 평균 Brier 차이가 0.0000002 미만이었다. 이 확률은 가정한 변화 과정에서 직접 계산했다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -186,6 +190,8 @@ python research/evaluations/rtm_trust_cause_reply_commitment.py
 replay_cause_result feasibility 1726-feasibility
 replay_cause_result reply_trial 1725-trial
 replay_cause_result reversal 1727-reversal
+replay_cause_result hidden 1728-hidden
+replay_cause_result hidden_score 1729-hidden
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
