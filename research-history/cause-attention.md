@@ -212,6 +212,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [개발 자료에서 고르는 규칙을 바꾼 시험](../research/results/rtm-autoresearch-1771-agreement.json)에서는 검사 오류를 두 값으로 가정했을 때 둘 다 같은 원인을 가장 유력하게 보는 경우만 내부 보정을 적용했다. 무보정보다 전체 Brier가 두 시기 모두 커졌다. 요청마다 정답을 미리 알고 두 응답에 각각 최선의 판독을 골라도 무보정 대비 최대 이득은 0.000388과 0.000286이었다. 이 자료에서 고정된 세 판독의 선택만으로는 기준을 달성할 수 없다.
 
+## 연속된 두 확인의 효과를 함께 읽으면 어떨까
+
+[직전 확인이 당시 판단을 바꾼 정도와 최근 확인의 효과를 함께 쓴 실험](../research/results/rtm-autoresearch-1775-consecutive.json)에서 같은 입력의 직접 곱보다 기존 시기와 변경 시기의 Brier가 각각 0.0000164와 0.0000027 낮았다. 두 차이 모두 95% 구간에 0을 포함했다. 이전 실험의 더 강한 대조에도 뒤졌고 목표인 0.0005에 미달했다. 직전 확인이 없는 5,861건에서는 무보정 예측을 정확히 유지했다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -294,6 +298,8 @@ replay_cause_result fault_floor_score 1766-fault f31304f0d67fc610e4a31f3901c9ae9
 replay_cause_result phase_balance_score 1769-balanced 88159e06453c92b34f0c1d6c3eb835ea67e48275f592d4f3d2175e976e40bcf1
 python research/evaluations/rtm_trust_cause_agreement.py
 replay_cause_result agreement_score 1771-agreement 5ecc211165c3be57a8c32d35754167fa2d8033fc64f21f14953a6e58c97cc3be
+python research/evaluations/rtm_trust_cause_consecutive.py
+replay_cause_result consecutive_score 1775-consecutive 943263059652dc4ebc237cae556594e24a9d792c74fc16dd40b41ddb1b78c16a
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -321,5 +327,6 @@ python research/evaluations/rtm_trust_cause_three.py "$MODEL"
 python research/evaluations/rtm_trust_cause_sensitivity.py "$MODEL"
 python research/evaluations/rtm_trust_cause_fault_floor.py "$MODEL"
 python research/evaluations/rtm_trust_cause_phase_balance.py "$MODEL"
+python research/evaluations/rtm_trust_cause_consecutive_fit.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
