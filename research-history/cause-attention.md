@@ -69,6 +69,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 실제 규칙 변경에 대한 두 구간의 이득은 95% 재표집 하한도 양수였다. 전체 평균에서는 두 시기 모두 구간에 0이 포함됐다. 같은 크기 직접 계산에 비해 내부 방식은 각각 0.000002, 0.000014만큼 평균 오차가 더 컸다. 이 차이 역시 불확실했다. [58개 대조와 최종 판정](experience-trust-followup.md#r1682-원인만-보정한-전이-결과)에서 이번 후보를 기각했다.
 
+## 원인만 바꾸도록 처음부터 학습하면 어떨까
+
+[같은 훈련 자료에서 원인만 학습한 결과](../research/results/rtm-autoresearch-1684-conditional.json), 네 상태를 학습한 뒤 원인만 남기는 방식보다 검사 고장 중 도구 Brier가 두 시기 각각 0.000964, 0.000472 낮았다. 실제 규칙 변경 중에는 0.001461, 0.001006 높았다. 조건부 원인 판단은 평균적으로 나아졌지만 도구 예측은 두 시기 모두 평균 오차가 소폭 증가했다. [기존 자료를 재사용한 개발 비교](experience-trust-followup.md#r1684-원인만-학습한-결과)에서 이 후보는 채택하지 않았다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -93,6 +97,8 @@ replay_cause_result schedules_score 1678-schedules 599da4f7ac6637cc7b96745c5b098
 python research/evaluations/rtm_trust_cause_factors.py
 replay_cause_result factors_score 1680-factors 38b7ba5832e1cc34a812baa0f8a82ae02d4c446ec67bc774d1fbd80c6c40d577
 replay_cause_result transfer_score 1682-transfer cabb228b0e04173aabc78a7b82432255e5f94e58972514014a2cbde4179b1180
+python research/evaluations/rtm_trust_cause_conditional_reference.py
+replay_cause_result conditional_score 1684-conditional a0c85ec31b1a943b97430cd29a8f53382f8aff218c6639ccc4e5f2888b9d8e07
 ```
 
 전체 모델 검산과 학습 재현에는 Qwen/Qwen3.5-0.8B-Base의 리비전 `dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68`이 필요하다. 위 셸에서 `MODEL`에 로컬 체크포인트 디렉터리를 지정한다. 같은 계산 환경에서 학습 스크립트는 기존 예측 파일을 덮어쓰지 않고 배열 단위 일치를 검사한다. 다른 하드웨어나 라이브러리에서는 부동소수점 차이가 생길 수 있다.
@@ -105,4 +111,5 @@ python research/evaluations/rtm_trust_cause_interaction_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_states_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_schedules.py "$MODEL"
 python research/evaluations/rtm_trust_cause_transfer.py "$MODEL"
+python research/evaluations/rtm_trust_cause_conditional_fit.py "$MODEL"
 ```
