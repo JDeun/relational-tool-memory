@@ -5140,3 +5140,20 @@ R1599에서 주 후보가 단순 감지 학습보다 세 집합 중 둘 이상�
 OLMo 1B·Qwen 2B·Gemma E2B의 기존 동결 모델에 R1598 주 후보의 가중 감지 목적을 적용한다. R1111 입력, R1597 블록, R1598의 64회 갱신과 전 이력 누적을 사용한다. 8×8 행렬의 수정 전후 로짓 차이만 교체한다. R1105와 같은 철회·복원 등 여섯 검사와 일반 612건을 유지한다. 세 모델 모두 원본을 고정한 뒤 공동 채점한다.
 
 주 비교는 보정 제거, R1598 여덟 직접 학습, R1595의 모델별 기존 전체 대조다. 각 집합에서 모든 대조보다 0.0005 이상, 보정 제거 대비 구간 하한 양수와 미학습 조건에서 비열등, 출처 일치 시 변경 구간 +0.001 이상과 고장·두 복귀 구간 −0.0005 이상을 요구한다. 보정 제거 대비 안정·변경 전 도구 오차가 둘 이상의 모델에서 줄지만 전체 채택 기준에는 미달할 것으로 예상한다. 계산량은 추가로 필요한 동결 모델 호출과 직접 계산 시간으로 구분해 기록한다. 같은 관측과 학습 예산이어도 총 계산량은 다르다.
+
+### R1600 학습기와 검산 경로
+
+[실행 파일](../research/evaluations/rtm_carry_utility_train.py) · [손실 함수](../research/evaluations/rtm_carry_utility_fit.py) · [모의 실행 검사](../research/evaluations/rtm_carry_utility_runtime_checks.py)
+
+R1116에서 해시를 확인할 기존 학습 파일은 그대로 유지한다. 입력과 64회 갱신은 R1598과 같다. 아래 명령은 R1105와 동일한 동결 체크포인트와 투영 가중치를 준비하고 세 모델마다 실행한다. 결과 파일은 새 경로를 지정한다.
+
+```sh
+python research/evaluations/rtm_carry_utility_train.py \
+  --model "$model" --checkpoint "$checkpoint" --bridge "$bridge" \
+  --report "$report" --public "$public" \
+  --data research/results/rtm-autoresearch-1111-inputs.json.gz \
+  --utility-blocks research/results/rtm-autoresearch-1597-blocks.npz \
+  --output "$work/r1600-$model.json.gz"
+```
+
+CPU 대역으로 입력 원본, 학습, 전체 판독, 철회·복원과 잘못된 실험 번호·목적·자료 해시 거부를 점검했다. 이 검사는 실제 모델 성적으로 집계하지 않는다. 도구 로짓 판독은 모델당 96개씩 한 묶음으로 학습 128회, 예측 1,536회, 점검 768회다. 학습의 역전파와 일반 검사 비용은 이 횟수에 포함되지 않는다.
