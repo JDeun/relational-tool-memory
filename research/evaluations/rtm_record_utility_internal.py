@@ -81,8 +81,11 @@ def report(folder):
         )
         preds = p | {"raw": raw, "old_return": old, "adjusted_internal": adjusted}
         weights = w | {"raw": a, "old_return": u, "adjusted_internal": amount}
-        added = {model: choices["residual"], "opposite": choices["opposite"]}
+        added = {model: choices["residual"], "internal_opposite": choices["opposite"]}
+        assert not added.keys() & (preds.keys() | weights.keys())
+        assert len(preds) == len(p) + 3
         invariant.early.expand(preds, added)
+        assert len(preds) == len(p) + 5
         weights.update(added)
         drift = max(
             float(np.abs(v[..., 0, :][~visible] - v[..., 1, :][~visible]).max())
