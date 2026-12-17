@@ -222,6 +222,8 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 내부 보정을 끈 경우보다 평균 Brier가 기존 시기에서 0.000066, 시기를 바꾸면 0.000032 커졌다. 두 차이 모두 95% 구간에 0이 들어갔다. 시기를 바꾼 뒤 도구 규칙이 실제로 달라진 구간에서는 오차가 0.000956 커졌다. 같은 자료를 여러 번 검사했으므로 새 표본에서 이 손해가 반복되는지는 확인이 필요하다.
 
+[두 입력과 재학습의 효과를 나눈 결과](../research/results/rtm-autoresearch-1781-scale.json)에서 도구 규칙이 실제로 변한 동안 두 입력의 크기를 조정한 기여가 전체 오차 증가의 약 70%와 86%였다. 행렬과 두 입력을 바꾸는 여섯 순서에서 각 단계의 오차 변화를 평균했다. 어느 시기에나 재학습보다 입력을 바꾼 영향이 컸다. 이 비율은 같은 표본의 두 예측기를 비교한 결과다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -308,6 +310,7 @@ python research/evaluations/rtm_trust_cause_consecutive.py
 replay_cause_result consecutive_score 1775-consecutive 943263059652dc4ebc237cae556594e24a9d792c74fc16dd40b41ddb1b78c16a
 replay_cause_result consecutive_norm 1776-norm --score 133c31e301044096558258efa537c8583945cc5924ac283439f1bd2885cb799e
 replay_cause_result norm_score 1778-normalized 819d2d719570f69b89363f0b9435af75a5ada3ea0e27fbcd2de193c88fe1b327
+replay_cause_result scale_score 1781-scale f2eec8c9dcd94e31f0372817f90231ab64e358655f0d5b57e3295137ea0ae749
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -338,5 +341,6 @@ python research/evaluations/rtm_trust_cause_phase_balance.py "$MODEL"
 python research/evaluations/rtm_trust_cause_consecutive_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_consecutive_norm.py "$MODEL"
 python research/evaluations/rtm_trust_cause_norm_fit.py "$MODEL"
+python research/evaluations/rtm_trust_cause_scale_cross.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
