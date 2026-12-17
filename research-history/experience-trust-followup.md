@@ -5951,3 +5951,7 @@ R1648의 관측, 3개 구간, 2가지 만료 방식과 동일 쌍 제약을 유�
 ### R1230 qwen-2b 재확인 이후 보정 철회 예측 고정
 
 [경로와 예측](../research/results/rtm-autoresearch-1230-qwen-2b-restarts.json.gz)의 내용 해시는 `de3ced61d34ef3f6ac9cf2a010a728cf2d1de259dad55e5b1b84aa9f786ae8d7`이다. R1226의 같은 내부 판독을 사용해 학습한 보정을 철회하는 시점에 따른 예측을 고정했다. 공개 뒤 `rtm_trust_restart_score.py`의 `--locked` 인자로 위 해시를 전달한다.
+
+### R1226 gemma-e2b 후속 손실 학습과 예측 고정
+
+[학습 원본](../research/results/rtm-autoresearch-1226-gemma-e2b.json.gz)의 GB10 및 로컬 SHA-256을 대조했다. `rtm_trust_utility_paths.py --model gemma-e2b`의 [확인 경로와 예측](../research/results/rtm-autoresearch-1226-gemma-e2b-forecasts.json.gz) 내용 해시는 `c231c6001d4f35293968bafa6f9518f1f565db1932acbe055eff88dee5e63081`이다. 공개 후 R1227과 R1230에서 이 값을 사용한다.
