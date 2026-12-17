@@ -76,7 +76,7 @@ def report(folder, key):
     assert digest(record) == key and record == prepare(folder)
     earlier = b.fresh.read(study.PATH)
     assert digest(earlier) == LOCK
-    return study.compare(record, key, earlier=earlier)
+    return study.compare(folder, record, key, earlier=earlier)
 
 
 if __name__ == "__main__":

@@ -44,10 +44,10 @@ def infer(folder, fit, run):
 def report(folder, key):
     record = b.fresh.read(PATH)
     assert digest(record) == key and record == prepare(folder)
-    return compare(record, key)
+    return compare(folder, record, key)
 
 
-def compare(record, key, *, earlier=None):
+def compare(folder, record, key, *, earlier=None):
     previous = evaluate.previous
     old, carry, _, _ = previous.load(folder, False, previous.FIRST)
     controls = old | {
