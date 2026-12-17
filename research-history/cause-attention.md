@@ -248,6 +248,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 - [전달 오류율을 알려 주고 도구 성공 확률을 예측](../research/results/rtm-autoresearch-1794-tools.npz)했다. [오류율 10%의 결과](../research/results/rtm-autoresearch-1795-tools.json)에서 내부 판독으로 응답의 비중을 줄이면 그대로 믿을 때보다 Brier가 상대적으로 6.5~8.6% 감소했다. 응답을 항상 제외할 때와의 차이는 네 곳 모두 95% 재표집 구간이 0을 포함했다. q 방식보다 평균 오차가 네 곳 모두 컸다.
 - 과거 확인은 정정된 상태이고 전달 중 현재 답만 반전했다. 검사기 자체의 오답, 연속적인 오염, 반전율을 모르는 상황에서 같은 효과를 기대할 근거는 부족하다. 내부 판독의 고유 우위 기준은 미달했다.
 
+### 모든 응답의 비중을 똑같이 낮춰도 될까
+
+[신뢰도를 다른 기록과 바꿔 본 분석](../research/results/rtm-autoresearch-1796-constant.json)에서 전달 오류율 10%일 때 네 패널 모두 원래의 신뢰도를 쓰는 편이 더 정확했다. 다만 도구 정답을 보고 사후에 고른 최적의 고정 비중보다 내부 판독의 오차가 작은 곳은 한 곳뿐이었다. 이 비교는 사건과 신뢰도 간 연결의 효과를 분리하며 처음 보는 환경에 적합한 고정 비중을 알려 주지는 않는다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -344,6 +348,8 @@ cmp "$work/1793-single.json" research/results/rtm-autoresearch-1793-single.json
 python research/evaluations/rtm_trust_receipt_tool.py
 python research/evaluations/rtm_trust_receipt_tool_score.py d12661ee2b32b816b07b8c6a0d4c21e94a250db8f7835e92af780c357ff3ede4 > "$work/1795-tools.json"
 cmp "$work/1795-tools.json" research/results/rtm-autoresearch-1795-tools.json
+python research/evaluations/rtm_trust_receipt_constant.py > "$work/1796-constant.json"
+cmp "$work/1796-constant.json" research/results/rtm-autoresearch-1796-constant.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
