@@ -3891,3 +3891,9 @@ R1526에서 이미 얻은 각 시기의 모든 접선에 대해 각 좌표의 �
 ### R1528 변경 시기의 비대칭 문턱 재검산
 
 시기별 차이 확인을 위해 변경 쪽의 남은 조합을 계속 좁힌다. 가장 큰 상한을 준 미판정 문턱 쌍에 대해 같은 2,048회 R1524 탐색을 실행해 별도 정수 증명을 추가한다. 동점은 반박 문턱부터 내림차순으로, 이후 지지 문턱 내림차순이다. 하한 0.0005에 도달하거나 모든 쌍의 상한이 미달하면 멈춘다. 추가 증명은 최대 8개다. 미판정 영역에서만 추가 상한을 갱신하고 삭제된 경우의 최대 상한을 보존한다. 가중치 선택은 정답을 사용해 얻는 한계 진단이다. 미판정 수가 감소하겠지만 변경 시기에서도 0.0005를 달성한 혼합을 찾기 어려울 것으로 예상한다. 통상 시기의 기각은 그대로 둔다.
+
+### R1085–1092 서명 응답과 고정 예측 대조
+
+`75f76af61123cd27244d89fcb9f76999a9981abe`가 연구 브랜치의 원격 HEAD이며 묶음에 든 각 파일의 해시가 같음을 확인하고 `rtm_age_audit_trial.py --acquire acb4686931e571da726257dcebd05df3101b767bd1d92ab54c8e3e45c6a17ccd`로 수집했다. 각 영역에 한 번씩 실행 표시를 만들고, 영역별 2,048개 시도를 검증했다. 여덟 원본 모두 같은 공개 커밋과 예측 묶음 해시를 가리켰다. 16,384개 시도 식별자에 중복이 없고, 수집 로그의 압축 파일별 SHA-256과 모두 동일했다.
+
+원본은 [1085](../research/results/rtm-autoresearch-1085-audit-outcomes.json.gz), [1086](../research/results/rtm-autoresearch-1086-audit-outcomes.json.gz), [1087](../research/results/rtm-autoresearch-1087-audit-outcomes.json.gz), [1088](../research/results/rtm-autoresearch-1088-audit-outcomes.json.gz), [1089](../research/results/rtm-autoresearch-1089-audit-outcomes.json.gz), [1090](../research/results/rtm-autoresearch-1090-audit-outcomes.json.gz), [1091](../research/results/rtm-autoresearch-1091-audit-outcomes.json.gz), [1092](../research/results/rtm-autoresearch-1092-audit-outcomes.json.gz)다. 재현할 때는 수집 인자 없이 실행해 저장된 응답을 검증하고 채점한다. 통제된 HTTP·MCP 실행이며 운영 트래픽은 포함하지 않았다.
