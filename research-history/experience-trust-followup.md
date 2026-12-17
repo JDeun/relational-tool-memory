@@ -5779,3 +5779,7 @@ R1642의 무기억 선택 위치를 고정한다. 확인 답의 오류가 위치
 [Gemma 원본](../research/results/rtm-autoresearch-1116-gemma-e2b.json.gz)은 GB10과 같은 SHA-256 `83ade89c176e0464aed39d8f5a0d4cf7bddf6f7b960d9bb1d97b24fdce12b63b`이다. 16,384건 중 15,351건에서 보정이 생겼다. [세 모델의 판독](../research/results/rtm-autoresearch-1116-internal.json.gz) 및 [고정한 입력·실행·채점 파일](../research/results/rtm-autoresearch-1116-commitment.json)의 결합 키는 `a9cadc742679e50b13e1a81cbd6b37629eeecc7fb08c9e8500069e543d78fd3c`이다. 세 모델에서 각각 2,048개 판독 위치에 대한 여섯 검사의 최대 오차와 일반 입력 612건의 로짓 차이가 0이었다. R993 가중치를 고정한 이전 시험이다. R1639 후보의 평가와 분리한다.
 
 정답 파일은 아직 생성하지 않았다. 이 커밋과 일치하는 원격 브랜치를 검증한 뒤 `python research/evaluations/rtm_timing_trial.py --acquire a9cadc742679e50b13e1a81cbd6b37629eeecc7fb08c9e8500069e543d78fd3c`로 한 번만 수집한다. 재채점에는 인자 없는 같은 프로그램을 사용한다.
+
+### R1168·1171 olmo-1b 내부 선택 고정
+
+[학습 원본](../research/results/rtm-autoresearch-1168-olmo-1b.json.gz)의 GB10 및 로컬 SHA-256이 일치했다. [0 경계 선택](../research/results/rtm-autoresearch-1168-olmo-1b-choices.json.gz)의 내용 해시는 `5d751c076821a5f6296850cb26f1594447eff1db1aff9cfe16d05349dece3303`, [훈련 경계 선택](../research/results/rtm-autoresearch-1171-olmo-1b-choices.json.gz)은 `cd112f6a600cf6652643ce66d9fc334d2f1b24fed936f004239b63b381979a47`다. 각각 `rtm_link_internal.py`, `rtm_link_threshold.py`를 `--model olmo-1b`으로 실행했다. 공개 후 대응하는 `_score.py`에 같은 모델과 `--digest` 인자를 추가해 개발 점수를 계산한다.
