@@ -61,6 +61,7 @@ def trace(
     verify=True,
     *,
     extra=None,
+    fixed_before=0,
 ):
     # Single schedule per path. Same age recursion as R1035, with both prospective replies.
     n, k = len(rows), len(first)
@@ -108,13 +109,20 @@ def trace(
                 assert score.keys().isdisjoint(other)
                 score.update(other)
             take = choose(
-                policy, len(values), 8 - len(ledger), schedule, t, price, score
+                "original" if t < fixed_before else policy,
+                len(values),
+                8 - len(ledger),
+                schedule,
+                t,
+                price,
+                score,
             )
             values.append(score)
             if take:
                 answer = read(t)
                 assert answer in (0, 1)
-                ledger[t] = int(answer)
+                answer = int(answer)
+                ledger[t] = answer
                 _, base, same = options[answer]
                 current = table[:, answer]
         norm = current.sum()
