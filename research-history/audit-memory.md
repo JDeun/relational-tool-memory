@@ -22,6 +22,7 @@
 | 실제 모델 안에 두 기억을 따로 쓰도록 학습하면? | Qwen3.5-0.8B의 두 쓰기 행렬을 함께 학습했다. 쓰기 제거 대비 이득은 통상 −0.000030, 변경 −0.000011이었다. | [R1540](../research/results/rtm-autoresearch-1540-write.json) |
 | 틀린 답을 정정하면 복구되나? | 이력별 확인 시점 128곳에서 잘못된 값, 철회, 원본 복구를 실행했다. 각 상태에서 전체 모델과 기대 예측의 최대 오차는 0이었다. | [R1541](../research/results/rtm-autoresearch-1541-rewrite.json.gz) |
 | 정정 전까지는 안전한가? | 영역별 최대 한 곳을 반전해 가장 불리하게 배정하면 두 시기 모두 추가 확인 생략보다 오차가 컸다. | [R1542](../research/results/rtm-autoresearch-1542-rewrite.json) |
+| 두 위치를 맞바꾸면? | 두 쓰기의 기울기 격차는 48.7배에서 2.5배로 줄었지만 두 시기 모두 쓰기를 껐을 때보다 평균 오차가 컸다. | [R1544](../research/results/rtm-autoresearch-1544-placement.json) |
 
 ## 결과를 해석할 때
 
