@@ -1,4 +1,4 @@
-"""R912/983/993/1105. Train a shared reversible log weight in a frozen LM for three competing explanations."""
+"""R912/983/993/1105/1114. Train a shared reversible log weight in a frozen LM for three competing explanations."""
 
 import argparse
 import json
@@ -12,23 +12,24 @@ train = fit.train
 write, cross, BATCH = train.write, train.cross, train.BATCH
 DIGEST = "5c3954392066b12598d721a091428881d2cf246699789fb3997a285b31c78357"
 ALIGNED = "c11c61e2e1edbd8a3f9cf61ec86763432a69469fff1599f6af193cae63faf6ea"
+TIMED = "412665497b1d4280124ee7de4ad953da9a930b388bdf9d760e3a32184f2db009"
 TIMES = (0, 7, 15, 23, 31, 39, 47, 63)
 
 
 def validate_inputs(data):
     version = data["run"]
-    assert version in (911, 982)
-    key = DIGEST if version == 911 else ALIGNED
+    key = {911: DIGEST, 982: ALIGNED, 1111: TIMED}[version]
     assert write.projection.digest(data) == key
     keys = {"version", "x"} if version == 911 else {"version", "x", "before"}
     assert all(set(r) == keys for r in data["sets"][4:])
-    return version + 1, key
+    return (1114 if version == 1111 else version + 1), key
 
 
 def run(args, *, canonical=False):
     assert not args.output.exists()
     data = write.fresh.read(args.data)
     run_id, key = validate_inputs(data)
+    assert run_id != 1114 or canonical
     frozen = data["bridges"][args.model]
     assert frozen["bridge"] == write.hidden.sha256_file(args.bridge)
     assert frozen["public"] == write.hidden.sha256_file(args.public)
@@ -70,8 +71,9 @@ def run(args, *, canonical=False):
     if canonical:
         import rtm_orientation_fit as orientation
 
-        assert run_id == 983
-        run_id = 993
+        assert run_id in (983, 1114)
+        if run_id == 983:
+            run_id = 993
         learn = orientation.train
         a, c, u = orientation.orient(prev, now)
         a2, c2, v = orientation.orient(prev.flip(-1), now.flip(-1))

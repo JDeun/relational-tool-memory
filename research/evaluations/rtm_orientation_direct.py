@@ -10,8 +10,9 @@ PATH = joint.odds.aligned.controls.root / "rtm-autoresearch-992-predictions.json
 NAMES = ("canonicalBilinear", "canonicalLinear", "canonicalCause", "canonicalOutcome")
 
 
-def predictions(data):
-    assert trial.digest(data) == joint.odds.aligned.INPUT
+def predictions(data, *, timing_key=None):
+    key = timing_key or joint.odds.aligned.INPUT
+    assert data["run"] == (1111 if timing_key else 982) and trial.digest(data) == key
     prev, now = update.fit.inputs(data["sets"][4:], "cpu")
     x = torch.tensor([r["x"] for r in data["sets"][4:]], dtype=torch.float64).reshape(
         -1, 3, 2
@@ -47,8 +48,8 @@ def predictions(data):
         audit[name] = {"matrix": w.tolist(), "loss": loss, "exchangeError": err}
         preds[name] = p.reshape(3, 128, 64).tolist()
     return {
-        "run": 992,
-        "inputs": joint.odds.aligned.INPUT,
+        "run": 1113 if timing_key else 992,
+        "inputs": key,
         "training": audit,
         "predictions": preds,
         "ties": int((u == 0).sum()),

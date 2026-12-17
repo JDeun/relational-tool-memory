@@ -32,8 +32,9 @@ def forecast(joint, scores):
     return mass[..., 1].sum(-1) / mass.sum((-1, -2))
 
 
-def compare(pred, base, y, t, phase, novel, extra):
+def compare(pred, base, y, t, phase, novel, extra, *, original=None):
     baseline = (base - y) ** 2
+    reference = baseline if original is None else (original - y) ** 2
     loss = (pred - y) ** 2
     delta = baseline - loss
     by = phases.gain_groups(loss, baseline, t, phases.phase_masks(phase))
@@ -46,7 +47,7 @@ def compare(pred, base, y, t, phase, novel, extra):
     for i, k in enumerate(phases.IDS):
         previous = fixed["panels"][k]["brier"]
         np.testing.assert_allclose(
-            baseline[i].mean(), previous["verified"], rtol=0, atol=1e-10
+            reference[i].mean(), previous["verified"], rtol=0, atol=1e-10
         )
         best = min(previous.values())
         score = float(loss[i].mean())

@@ -13,13 +13,15 @@ full, b = direct.full, direct.b
 
 
 def validate(proof, model, expected_report, run=912):
-    assert run in (912, 983, 993, 1105) and proof["run"] == run
+    assert run in (912, 983, 993, 1105, 1114) and proof["run"] == run
     if run == 1105:
         import rtm_carry_fit as recurrent
 
         assert proof["intervals"] == recurrent.DIGEST
     assert train.DIGEST == direct.DIGEST
-    assert proof["inputs"] == (train.DIGEST if run == 912 else train.ALIGNED)
+    assert proof["inputs"] == {912: train.DIGEST, 1114: train.TIMED}.get(
+        run, train.ALIGNED
+    )
     assert proof["model"] == model and proof["report"] == expected_report
     assert proof["times"] == list(train.TIMES) and proof["checkRows"] == 3072
     assert set(proof["checks"]) == {
