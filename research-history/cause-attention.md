@@ -240,6 +240,14 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [비중이 커진 기록만 쓰는 실험](../research/results/rtm-autoresearch-1790-damage.json)에서 현재 관계와 과거 경험을 곱한 방식은 원본을 두 시기에 각각 48.81%와 49.52%, 오염본을 53.97%와 57.46% 사용했다. 오염된 기록을 더 많이 사용했다. 심지어 정답을 보고 요청마다 그 칸을 쓰거나 제외해도 두 대조를 함께 앞설 수 있는 폭이 각각 0.000103과 0.000048 이하였다. 비중 증가를 신뢰 판단으로 해석하기 어렵다.
 
+## 응답이 뒤집혔는지 판별하면 도구 예측도 좋아지는가
+
+[두 개발 자료](../research/results/rtm-autoresearch-1791-receipts.npz)에서 같은 확인을 원본과 반전으로 한 번씩 전달했다. 각 자료의 평상·변화 시기마다 출처가 일치하는 64개 이력에서 확인 448건을 평가했다. 두 답을 모두 보여 주지 않고 한 번에 한 답의 효과와 그 답을 가린 관계 분포를 제공했다.
+
+- [Qwen 내부 판독](../research/results/rtm-autoresearch-1792-single.npz)의 [전달 오류 구분 균형 정확도](../research/results/rtm-autoresearch-1793-single.json)는 87.95~91.29%였다. MLP 연결을 섞은 대조의 확률 오차가 네 곳에서 모두 조금 더 작았다. 필터가 계산한 응답 가능성 q를 직접 사용하면 정확도는 91.74~93.08%였다. q는 동일 관측에서 만든 추가 요약이다.
+- [전달 오류율을 알려 주고 도구 성공 확률을 예측](../research/results/rtm-autoresearch-1794-tools.npz)했다. [오류율 10%의 결과](../research/results/rtm-autoresearch-1795-tools.json)에서 내부 판독으로 응답의 비중을 줄이면 그대로 믿을 때보다 Brier가 상대적으로 6.5~8.6% 감소했다. 응답을 항상 제외할 때와의 차이는 네 곳 모두 95% 재표집 구간이 0을 포함했다. q 방식보다 평균 오차가 네 곳 모두 컸다.
+- 과거 확인은 정정된 상태이고 전달 중 현재 답만 반전했다. 검사기 자체의 오답, 연속적인 오염, 반전율을 모르는 상황에서 같은 효과를 기대할 근거는 부족하다. 내부 판독의 고유 우위 기준은 미달했다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -331,6 +339,11 @@ replay_cause_result scale_bound 1782-scale-bound
 replay_cause_result slot_score 1785-slots 64510199cb114f2b37f61ff1d945d322df17167dbcc5002d21a9f2c0f8ab675c
 replay_cause_result slot_query_score 1788-query 1034f79ac9c07d881f978a33f16f30894da0a6d9c3643f96c28436c85b98d02c
 replay_cause_result slot_damage_score 1790-damage 91d413ccacce7c09df5001aed70553a6b1470c7e7499e9963d313cd5bbb529f8
+python research/evaluations/rtm_trust_receipt_score.py deba3c296ff25c0b79616ca9a9701acea7de50868a8c83d58b9f96d4d733d746 > "$work/1793-single.json"
+cmp "$work/1793-single.json" research/results/rtm-autoresearch-1793-single.json
+python research/evaluations/rtm_trust_receipt_tool.py
+python research/evaluations/rtm_trust_receipt_tool_score.py d12661ee2b32b816b07b8c6a0d4c21e94a250db8f7835e92af780c357ff3ede4 > "$work/1795-tools.json"
+cmp "$work/1795-tools.json" research/results/rtm-autoresearch-1795-tools.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -367,5 +380,7 @@ python research/evaluations/rtm_trust_cause_slot_fit.py "$MODEL"
 replay_cause_result slot_query 1786-query "$MODEL"
 python research/evaluations/rtm_trust_cause_slot_query_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_slot_damage.py "$MODEL"
+python research/evaluations/rtm_trust_receipt_single.py
+python research/evaluations/rtm_trust_receipt_head.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
