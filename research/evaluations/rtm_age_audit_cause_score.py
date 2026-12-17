@@ -11,7 +11,7 @@ prior, seal = study.prior, study.seal
 grader = prior.grader
 
 
-def run(lock):
+def assemble(lock):
     doc = grader.read(study.PATH, lock)
     states = prior.load(study.STATES)
     assert doc["states"] == study.STATES
@@ -29,6 +29,12 @@ def run(lock):
     np.testing.assert_allclose(off, p["off"], atol=1e-12, rtol=0)
     p["causeOff"] = off
     assert len(p) == 45
+    return p, y, ph, novel, t, q, pi, a, r, bits, states["held"]
+
+
+def run(lock):
+    p, y, ph, novel, t, q, pi, a, r, _, _ = assemble(lock)
+    off = p["causeOff"]
     results = prior.grade(p, y, ph, novel, t, q, pi)
     old = json.loads((seal.root / "rtm-autoresearch-1555-states.json").read_bytes())
     assert old["states"] == study.STATES and old["parent"] == prior.PARENT
