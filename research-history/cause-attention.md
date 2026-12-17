@@ -99,6 +99,12 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [무보정 대비 결과](../research/results/rtm-autoresearch-1697-reply.json)에서 검사 고장 중 평균 오차가 0.000325와 0.000290 줄었고 실제 변경 중에는 0.000635와 0.000800 늘었다. 같은 입력을 쓴 직접 계산과 비교하면 전체 오차 감소는 +0.000005와 −0.000009다. 두 95% 구간에 모두 0이 들어가며 채택하지 않았다.
 
+## 후속 관측으로 최근 확인을 재평가하면 어떨까
+
+최근 확인을 포함한 이력과 그 응답 한 건만 가린 이력에서 다음 관측을 각각 얼마나 잘 예측했는지 비교했다. 가린 쪽이 앞설 때만 Qwen의 보정을 켰다. [두 시기에서 579건과 549건](experience-trust-followup.md#r1700-후속-관측이-최근-확인과-어긋날-때만-보정한-결과)에 해당했다. 각 시기 출처가 맞는 4,096건이 기준이다.
+
+항상 보정했을 때보다 실제 변경 중 손해가 줄었지만 검사 고장 중 이득도 줄었다. 무보정 대비 평균 오차가 0.000002와 0.000022 커졌다. 같은 조건으로 직접 계산하면 내부 방식이 평균 0.000008과 0.000011 낮았고 두 구간 모두 0을 포함했다. [채택하지 않았다](../research/results/rtm-autoresearch-1700-evidence.json).
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -133,6 +139,9 @@ python research/evaluations/rtm_trust_cause_route.py
 replay_cause_result route_score 1694-route 9230b485a041f09b6a4ac73e15943d9a8c4ca8be975cea170550bc38d60b852c
 python research/evaluations/rtm_trust_cause_reply_inputs.py
 replay_cause_result reply_score 1697-reply 53c7c5347310526eb641d048efc8f47081a6c2f277db044f8b1324a2e19e3f33
+python research/evaluations/rtm_trust_cause_reply_fractions.py
+python research/evaluations/rtm_trust_cause_reply_evidence.py
+replay_cause_result reply_evidence_score 1700-evidence 181c053348ce411854abd39c057ecb4c56a7a08fe0271ef4a71811f99b44a290
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```

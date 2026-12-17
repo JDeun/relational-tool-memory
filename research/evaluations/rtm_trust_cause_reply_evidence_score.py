@@ -60,7 +60,7 @@ def read(lock):
             ]
         )
         np.testing.assert_array_equal(ev, g["score"])
-        doc = trial.predict({"score": ev})
+        doc = trial.predict({"score": ev, "source": g["source"]})
         for k, v in doc.items():
             np.testing.assert_array_equal(g[k], v)
     forecasts = dict(zip(q["names"].tolist(), q["tool"], strict=True))

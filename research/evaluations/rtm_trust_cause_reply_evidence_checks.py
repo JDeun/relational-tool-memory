@@ -38,3 +38,12 @@ class ReplyEvidence(unittest.TestCase):
             rows[:, 0], [1, 0.6, 0.4, 0.3, 0.2, 0.1], atol=1e-12, rtol=0
         )
         np.testing.assert_array_equal(rows[:, 1], np.zeros(6))
+
+    def test_reconstruct_predictions(self):
+        import rtm_trust_cause_reply_evidence_score as score
+
+        _, values, sign = score.read(
+            "181c053348ce411854abd39c057ecb4c56a7a08fe0271ef4a71811f99b44a290"
+        )
+        self.assertEqual(len(values), 12)
+        self.assertEqual(sign.shape, (8, 32, 64))
