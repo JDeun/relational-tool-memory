@@ -1,0 +1,56 @@
+# 과거 판단을 언제 다시 쓸까
+
+[연구 개요](../README.md) · [추가 확인이 잘못된 경우](audit-memory.md) · [실험 등록과 결과 원장](experience-trust-followup.md#r1105-세-모델의-누적-학습과-판독-결과)
+
+과거 경험에 근거한 **판단을 얼마나 오래 유지할지** 살펴본 개발 실험이다. 도구가 달라진 상황과 검사 장치가 고장 난 상황은 처음에는 비슷해 보일 수 있다. 실제 규칙이 바뀌었다면 이전 규칙을 고집하면 손해다. 검사 장치가 고장 났다면 이전 규칙을 유지하는 편이 유리할 수 있다.
+
+## 실험 범위
+
+- OLMo 1B, Qwen 2B, Gemma E2B에서 모델 내부 쓰기가 만들어 낸 세 원인 점수를 고정했다. 같은 관측을 사용한 선형·쌍선형 직접 학습에도 같은 후속 처리를 적용했다.
+- 세 집합은 총 384개 이력, 이력마다 64개 요청과 추가 확인 8개로 구성된다. 같은 24,576개 요청을 재사용했다. 반복 실험이 독립 표본을 늘리지는 않는다.
+- 과거 관측과 개별 판단을 분리했다. 하나의 판단을 철회해도 원관측은 남는다. 이 실험에서 점수의 기간을 정하는 계산은 모델 외부에서 수행했다.
+- 양수인 Brier 이득은 대조보다 확률 예측 오차가 작다는 뜻이다. 채택에는 각 집합에서 모든 대조보다 0.0005 이상 개선, 보정 제거 대비 95% 구간 하한 양수, 미학습 조건과 변화·복귀 구간별 기준 통과가 필요하다.
+
+## 측정한 결과와 수학적 한계
+
+| 질문 | 관찰 또는 결론 | 근거 |
+|---|---|---|
+| 이전 점수를 계속 누적해도 되는가? | 출처가 맞은 구간에서 검사 고장 중에는 세 모델 모두 제거 대비 평균 오차가 줄었다. 규칙 변경 중에는 OLMo와 Qwen에서 오차가 커졌다. | [누적과 제거](../research/results/rtm-autoresearch-1105-internal.json) |
+| 이전 점수를 나중에 빼면 효과도 없어지는가? | 이미 바뀐 상태에 영향이 남았다. 최근 네 번의 보정만 적용해 재계산하자 만기 후 철회 유무에 따른 차이가 사라졌다. 이 조치만으로 최선의 직접 계산을 앞서지는 못했다. | [차분](../research/results/rtm-autoresearch-1569-expiry.json) · [재계산](../research/results/rtm-autoresearch-1571-window.json) |
+| 추가 확인 때만 기억 비중을 바꾸면 충분한가? | 네 가지 고정 예측에 한해 정답을 아는 최적 비중도 아홉 비교 모두 기준 미달이었다. | [변경 빈도별 상한](../research/results/rtm-autoresearch-1572-limits.json) |
+| 개별 판단을 골라 두면 가능한가? | 매 요청에 최근 네 판단을 독립적으로 약화하고 전 구간 누적도 고를 수 있으면 세 모델 모두 이론적 여지가 있다. 실제로 정답 없이 이런 선택이 가능한지는 별도 문제다. | [쓰기별 상한](../research/results/rtm-autoresearch-1574-corners.json) |
+| 새 관측이 누적을 지지할 때 다시 읽으면? | 중지 후 처음 다시 읽은 위치에서 세 모델 모두 단기 대비 평균 오차가 줄었다. 이력별 재표집 구간은 모두 0을 포함했다. 같은 위치에서 두 직접 학습의 누적 예측이 세 모델보다 평균 오차가 작았다. | [재사용](../research/results/rtm-autoresearch-1576-reuse.json) · [지속 시간](../research/results/rtm-autoresearch-1579-duration.json) |
+| 관측 우도비 기준점을 바꾸면 되는가? | 단기와 누적 두 예측이 고정된 경우 우도비에 따른 모든 단조 가중치의 이득 상한이 음수였다. | [단조 정책 상한](../research/results/rtm-autoresearch-1577-calibration.json) |
+| 원인별로 과거 판단을 다시 검토하면? | 출처 일치 시 규칙 변경과 검사 고장 두 구간에서 세 모델 모두 내부 보정 제거 대비 평균 오차가 줄었다. 전체 아홉 비교에서 보정 제거 대비 95% 구간은 0을 포함했고 최선의 직접 계산이 앞섰다. | [원인별 재검토](../research/results/rtm-autoresearch-1581-review.json) |
+
+상한은 매 요청의 정답이나 이후 정보를 볼 수 있도록 완화한 조건이다. 상한이 작아도 이 한계는 해당 후보 집합과 개발 자료에만 적용된다. 개발 평가에서 보인 부분 이득은 독립 시험에 성공했다는 근거가 될 수 없다.
+
+## 저장한 자료로 재현
+
+저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+work=$(mktemp -d)
+python research/evaluations/rtm_carry_factors.py --folder "$work"
+for m in olmo-1b qwen-2b gemma-e2b
+do
+  cp "research/results/rtm-autoresearch-1105-$m.json.gz" "$work/r1105-$m.json.gz"
+done
+check_result() {
+  script=$1
+  result=$2
+  shift 2
+  python "research/evaluations/rtm_carry_$script.py" "$@" > "$work/$result.json"
+  cmp "$work/$result.json" "research/results/rtm-autoresearch-$result.json"
+}
+check_result window_score 1571-window --folder "$work" --proofs "$work"
+check_result limits 1572-limits --folder "$work"
+check_result corners_score 1574-corners --folder "$work"
+check_result reuse_score 1576-reuse --folder "$work"
+check_result calibration 1577-calibration
+check_result duration_score 1579-duration
+check_result review_score 1581-review --folder "$work"
+```
