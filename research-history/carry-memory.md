@@ -52,6 +52,7 @@
 | 선택한 출력의 강도만 줄이면 충분한가? | 매 요청 정답으로 강도를 정해도 최선 대조 대비 이득 상한은 0.000490 미만이었다. R1618에서 선택한 판독과 저장 상태를 고정한 경우다. | [강도 상한](../research/results/rtm-autoresearch-1624-attenuation.json) |
 | 임시 규칙이 적용되는 동안에만 보정을 누적하면? | 종료 후에도 계속 남기는 경우보다 OLMo와 Qwen의 복귀 구간 오차는 작아졌다. 실제 변경 중에는 현재 점수만 쓸 때보다 오차가 커졌다. | [규칙별 만료](../research/results/rtm-autoresearch-1626-rule.json) |
 | 추가 확인이 과거 판단을 지지할 때만 다시 쓰면? | 출처 일치 규칙 변경 중에는 세 모델 모두 전부 누적보다 나았지만 전체 평균은 현재만 사용하거나 확인 시각만 이용할 때보다 나빴다. | [추가 확인의 방향과 재사용](../research/results/rtm-autoresearch-1628-confirmation.json) |
+| 동일 지점의 재확인으로 실제 변경과 정상을 구별할 수 있는가? | 현재 필터에서 원검사 결과를 고정하면 3,072회 모두 두 가설의 상대 가능도가 유지됐다. 원검사의 방향만으로 바꿔도 전체 도구 오차는 줄지 않았다. | [조건부 구분 한계](../research/results/rtm-autoresearch-1630-identify.json) |
 
 상한은 매 요청의 정답이나 이후 정보를 볼 수 있도록 완화한 조건이다. 상한이 작아도 이 한계는 해당 후보 집합과 개발 자료에만 적용된다. 개발 평가에서 보인 부분 이득은 독립 시험에 성공했다는 근거가 될 수 없다.
 
@@ -123,4 +124,6 @@ python research/evaluations/rtm_carry_rule.py --folder "$work"
 check_result rule_score 1626-rule
 python research/evaluations/rtm_carry_confirmation.py --folder "$work"
 check_result confirmation_score 1628-confirmation
+python research/evaluations/rtm_carry_identify.py --folder "$work"
+check_result identify_score 1630-identify
 ```
