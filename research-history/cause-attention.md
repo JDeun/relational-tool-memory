@@ -164,6 +164,8 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [0~8회 비교](../research/results/rtm-autoresearch-1747-allowance.json)에서는 각 예산마다 같은 횟수를 쓰는 방식끼리 비교했다. 세 번을 선택하면 가장 강한 직접 대조 대비 가능한 이득의 상한이 두 시기에서 각각 0.000699와 0.000709였다. 이 상한은 정답을 볼 수 있는 계산 결과다. 같은 자료에서 예산을 골랐으므로 이후 3회 실험은 탐색에 해당한다.
 
+[세 번을 직접 학습한 결과](../research/results/rtm-autoresearch-1749-three.json)에서는 한 번용 보정을 세 번에 적용할 때보다 기존 시기에 Brier가 0.000139 낮아지고 변경 시기에는 0.000139 높아졌다. 같은 예산에서 학습한 직접 곱은 두 시기 모두 평균 오차가 더 낮았다. 새 후보를 채택하지 않았다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -232,6 +234,7 @@ replay_cause_result stop_soft 1745-soft 95b84516449594f1d8cd4510f8dd6bbd3814d66b
 replay_cause_result stop_dual 1746-dual
 python research/evaluations/rtm_trust_cause_allowance.py
 replay_cause_result allowance_score 1747-allowance a653d08d15c44d5fbb8815740c6520daa879364fe00902019a531cd228ce02e9
+replay_cause_result three_score 1749-three e6144314bb39396d66fdb9f2b98610f1c76901b88002d0b8d611d9fa2214cc5f
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -255,5 +258,6 @@ python research/evaluations/rtm_trust_cause_reply_adjust.py "$MODEL"
 python research/evaluations/rtm_trust_cause_reply_frozen.py "$MODEL"
 python research/evaluations/rtm_trust_cause_stop.py "$MODEL"
 python research/evaluations/rtm_trust_cause_stop_frozen.py "$MODEL"
+python research/evaluations/rtm_trust_cause_three.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
