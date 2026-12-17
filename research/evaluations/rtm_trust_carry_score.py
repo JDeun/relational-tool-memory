@@ -21,6 +21,12 @@ def loss(m, y):
 
 
 def evaluate(items, phase, legacy, add, raw, shift, weights, counts):
+    assert set(shift) == set(study.RATES)
+    return compare_policies(items, phase, legacy, add, raw, shift, weights, counts)
+
+
+def compare_policies(items, phase, legacy, add, raw, shift, weights, counts):
+    assert set(study.RATES) <= set(shift) == set(weights)
     valid = np.array([e["matched"] for e in items], bool)
     assert valid.shape == (4, 32) and (valid.reshape(4, 2, 16).sum(2) == 8).all()
 
@@ -42,7 +48,7 @@ def evaluate(items, phase, legacy, add, raw, shift, weights, counts):
     for name, x in shift.items():
         for k in ("off", *bounds.REFERENCE):
             refs[name + "_" + k] = x[k]
-    assert len(refs) == 45
+    assert len(refs) == 29 + 4 * len(shift)
     best = min(refs, key=lambda k: refs[k][valid].mean())
     full = np.ones_like(phase, bool)
     rows = {}
