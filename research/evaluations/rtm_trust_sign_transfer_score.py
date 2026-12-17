@@ -91,7 +91,10 @@ def report(lock):
         new = dict(zip(names, p[:, sl], strict=True))
         panel = assess(items[sl], old, new, y, phase, counts)
         for k, v in prior["panels"][name]["brier"].items():
-            assert abs(panel["brier"][k] - v) < 1e-12
+            # R1044 also forced the recorded source on mismatched rows.
+            # seal.inputs already proves force == age_both on all matched rows.
+            label = score.DIRECT if k == "force" else k
+            assert abs(panel["brier"][label] - v) < 1e-12
         out[name] = panel
     return {
         "run": 1654,

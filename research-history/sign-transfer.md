@@ -1,0 +1,49 @@
+# 내부 기억은 어느 방향으로 예측을 바꾸는가
+
+[연구 개요](../README.md) · [실험 원장](experience-trust-followup.md#r12331648-세-번의-갱신과-현재-신호의-한계) · [과거 확인의 효과](carry-memory.md)
+
+한 도구의 동작이 바뀐 것처럼 보일 때는 실제 규칙이 달라졌을 수도 있고 검사 장치가 고장 났을 수도 있다. 이 실험에서 모델은 과거 경험을 반영해 **지금까지 한 번이라도 변화가 있었을 가능성**을 높이거나 낮추는 신호를 낸다. 변화가 일어났다가 이미 복귀한 경우도 포함한다.
+
+이력마다 64개 요청을 처리하며 추가 확인을 8번 받는다. 16·32·48번째까지 관측한 증거로 다음 16건에 사용할 보정을 정한다. 다음 결정 때는 이전 보정만 지우고 관측은 보존한다. 세 백본은 동결한 상태에서 학습해 둔 내부 쓰기 행렬을 재사용한다. 쓰기를 제거하면 같은 관측을 쓰는 직접 계산으로 돌아간다. 내부 판독에 연산이 더 들기 때문에 결과를 계산 효율의 우위로 해석할 수 없다.
+
+## 세 가지 검증
+
+1. **크기 조절의 한계**를 계산했다. 64쌍의 개발 이력에서 정답을 미리 알고 세 모델 중 하나를 골라 그 신호를 줄이거나 끄고 만료 시점까지 정해도 Brier 오차 감소 상한은 0.000189였다. 같은 관측에는 같은 결정을 요구했다. 채택 기준 0.0005에 도달하려면 현재 신호의 범위를 벗어나야 한다. [연속 강도 상한](../research/results/rtm-autoresearch-1648-repeated-limit.json)
+2. **방향과 크기를 분리**했다. 크기를 0.1까지 허용하면 Qwen의 원래 방향에서 사후 이득 상한은 0.000664, 반대 방향은 0.000242였다. 이번에는 정답을 보지 않고 크기를 0.1로 고정했다. Qwen의 평균 이득은 무보정 대비 0.000190, 주요 대조 30개 중 최선 대비 0.000153이었다. 두 구간에 0이 포함됐다. [방향의 한계](../research/results/rtm-autoresearch-1649-direction.json) · [고정 규칙 평가](../research/results/rtm-autoresearch-1651-sign.json)
+3. **이력에 맞는 방향인지** 확인했다. 계열과 두 이력이 관측으로 구별되는 시점을 맞춘 층 안에서 세 시점의 신호를 통째로 섞었다. Qwen에서 원래 연결이 무작위 배정 평균보다 0.000298 좋았다. 20,000회 단측 꼬리 비율은 0.01015, 여섯 판독의 최대 차이를 고려하면 0.01720이었다. 이 수치는 앞선 전체 탐색과 개발 자료 재사용에 따른 선택 효과를 다루지 않는다. [재배정 결과](../research/results/rtm-autoresearch-1652-permutation.json)
+
+## 다른 이력에서의 확인
+
+[기존 이력 256개를 재사용한 평가](../research/results/rtm-autoresearch-1654-transfer.json)에서는 확인 일정이 달라졌다. 변화 시기는 기존과 비슷한 경우와 크게 달라진 경우로 분리했다. 출처가 맞는 각 64개 환경의 요청 4,096건을 비교했다. Brier는 낮을수록 좋다.
+
+| 시기 | 내부 보정 제거 | Qwen 부호 유지 | Qwen 부호 반전 | 가장 좋은 대조 |
+|---|---:|---:|---:|---:|
+| 기존 | 0.170401 | 0.170739 | 0.170421 | 0.170269 |
+| 변경 | 0.170695 | 0.171136 | 0.170605 | 0.169868 |
+
+**이 부호 규칙은 기각했다.** 변화 시기가 달라진 조건에서는 Qwen의 부호를 그대로 쓰면 보정 제거 대비 오차가 0.000441 증가했다. 환경별 짝 재표집 95% 구간은 [0.000188, 0.000704]였다. OLMo와 Gemma에서도 두 시기 모두 보정 제거보다 평균 오차가 컸다. 과거에 공개한 자료를 다른 규칙으로 다시 분석했다. 신규 독립 확인이 필요하다.
+
+[원래 예측과 비교한 결과 및 한계](experience-trust-followup.md#r1654-확인-일정과-시기를-바꾼-자료에서-부호-규칙-이전-결과)에서 실제 변경·검사 고장·복귀 구간을 구분했다.
+
+## 점수 재현
+
+저장소 루트의 연구용 Python 환경에서 실행한다. 세 모델의 기존 판독과 서명 응답을 읽으며 새로운 GPU 훈련이나 목표 실행은 필요하지 않다. 채점 전에 예측을 다시 만들고 저장본과 비교하려면 `python research/evaluations/rtm_trust_sign_rule.py`와 `python research/evaluations/rtm_trust_sign_transfer.py`를 실행한다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+work=$(mktemp -d)
+replay_trust_result() {
+  script=$1
+  result=$2
+  shift 2
+  python "research/evaluations/rtm_trust_$script.py" "$@" > "$work/$result.json"
+  cmp "$work/$result.json" "research/results/rtm-autoresearch-$result.json"
+}
+replay_trust_result repeated_limit 1648-repeated-limit
+replay_trust_result signal_direction 1649-direction
+replay_trust_result sign_rule_score 1651-sign e90c2cfa851c9c6b593a453227389ccb25254e081f11479ddbb4669d74a158d2
+replay_trust_result sign_permutation 1652-permutation
+replay_trust_result sign_transfer_score 1654-transfer 3542f1726092a40764e3160205ebbb42cd7724df3c00b444c0024d4b7f97e184
+```
