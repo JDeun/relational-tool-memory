@@ -111,6 +111,14 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [실제 비교](experience-trust-followup.md#r1703-학습한-약화-비율과-도구-예측-결과)에서 평균 약화율은 1.42%와 1.98%였다. 보정을 끈 경우보다 전체 오차가 0.000033과 0.000125 낮았다. 같은 입력의 직접 계산 대비 이득은 0.000019와 0.000002였고 두 구간이 모두 0을 포함했다. 실제 규칙 변경 중에는 무보정 대비 두 시기 모두 오차가 커졌다. 따라서 [이 후보를 채택하지 않았다](../research/results/rtm-autoresearch-1703-discount.json).
 
+## 잘못 전달된 응답을 더 의심했을까
+
+다른 개발 이력 256개를 골라 같은 확인 결과를 그대로 전달했을 때와 한 비트가 뒤집혔을 때를 비교했다. 다음 확인에서 원본을 복구했다. 실제 도구 기록 위에 만든 가상 전달 오류다.
+
+- [원래 방식](experience-trust-followup.md#r1706-전달된-확인을-뒤집었을-때의-반응과-예측)은 두 응답이 모두 판단을 바꾼 쌍 중 90.12%와 92.07%에서 반전 응답을 더 약화했다.
+- [관측으로 직접 계산한 가중치](experience-trust-followup.md#r1709-약화-순서의-단순한-설명)도 91.94%와 92.61%에서 반전 쪽이 더 작았다. 어댑터와 97.29%, 98.83%에서 같은 순서였다. 이 수치는 응답 두 가지를 비교한 비율이다. 한 번만 받은 응답의 오류 검출 정확도는 알 수 없다.
+- [같은 약화율을 도구 예측 전체에 적용하자](experience-trust-followup.md#r1708-같은-약화율을-전체-예측에-적용한-결과) 반전 상태에서 무보정 대비 Brier가 0.004201과 0.003683 낮아졌다. 같은 입력의 직접 학습 대조 대비 0.000292와 0.000303으로 기준 0.0005에 미달했다. 응답을 아예 가린 방법과 내부 연결을 순환시킨 대조는 평균 오차가 더 작았다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -150,6 +158,11 @@ python research/evaluations/rtm_trust_cause_reply_evidence.py
 replay_cause_result reply_evidence_score 1700-evidence 181c053348ce411854abd39c057ecb4c56a7a08fe0271ef4a71811f99b44a290
 replay_cause_result reply_bound 1701-bound
 replay_cause_result reply_discount_score 1703-discount 7a952153cc2d861c9fe0486347c8ae210e82bbbd5acafc0f3947b22736d901f8
+python research/evaluations/rtm_trust_cause_reply_pairs.py
+replay_cause_result reply_paired_score 1706-paired f5494f213c6915dcb7b69d9cfff742949f2f9931ba8cac243f65b8957ff7c1a9
+python research/evaluations/rtm_trust_cause_reply_full.py
+replay_cause_result reply_full_score 1708-full 08aeb496098fa994500419773cd8c4c902f11da55bfacb9481446fca29ee0149
+replay_cause_result reply_rank 1709-rank
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -168,5 +181,6 @@ python research/evaluations/rtm_trust_cause_conditional_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_neutral_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_reply_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_reply_discount.py "$MODEL"
+python research/evaluations/rtm_trust_cause_reply_paired_reader.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
