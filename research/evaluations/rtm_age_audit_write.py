@@ -166,7 +166,7 @@ def audit(net, held, cache, w, p, signal, neutral):
     }
 
 
-def run(path):
+def run(path, *, network=query.Query):
     rows, y = data.training()
     original = data.b.fresh.read(data.transfer.source.PATH)
     assert seal.digest(original) == data.transfer.source.LOCK
@@ -188,7 +188,7 @@ def run(path):
     assert order.shape == (192, 128)
     print("verified inputs", key, flush=True)
     torch.set_num_threads(4)
-    net = query.Query(path)
+    net = network(path)
     ordinary = net.net.ordinary()
     prepared = {}
 

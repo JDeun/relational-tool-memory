@@ -17,8 +17,8 @@ def read(path, lock):
     return study.data.b.fresh.read(path)
 
 
-def verify(doc, items, saved):
-    assert doc["run"] == 1539 and doc["ordinary"] == 0
+def verify(doc, items, saved, *, expected_run=1539):
+    assert doc["run"] == expected_run and doc["ordinary"] == 0
     assert (
         doc["source"] == saved["source"]
         and doc["targetDigest"] == saved["targetDigest"]
@@ -86,7 +86,7 @@ def verify(doc, items, saved):
     return seal.forecasts.expand(items, base[1])
 
 
-def panel(items, labels, prior, new, models, disabled, counts, sl):
+def panel(items, labels, prior, new, models, disabled, counts, sl, *, original=None):
     entries = items[sl]
     valid = np.array([e["matched"] for e in entries], bool)
 
@@ -120,6 +120,13 @@ def panel(items, labels, prior, new, models, disabled, counts, sl):
         | {"disabled": disabled[sl]}
     )
     assert len(controls) == 88
+    if original is not None:
+        for k, v in original["predictions"].items():
+            if k in study.DIRECT:
+                np.testing.assert_array_equal(np.asarray(v)[sl], active[k])
+            else:
+                controls["original_" + k] = np.asarray(v)[sl]
+        assert len(controls) == 94
     loss = (primary - targets) ** 2
     delta = {k: (take(v) - targets) ** 2 - loss for k, v in controls.items()}
     full = np.ones_like(loss, bool)
