@@ -5860,3 +5860,7 @@ R993을 동결하고 내부 보정량을 방향별로 제한한 주 후보는 **
 ### R1215 olmo-1b 판독과 개입 경로 고정
 
 [GB10 원본](../research/results/rtm-autoresearch-1215-olmo-1b.json.gz)의 SHA-256이 로컬과 일치했다. R1041 행렬을 유지한 채 1,024개 위치에서 판독했다. 일반 입력 612건과 제거·철회·복원, 기존 두 시점, 무보정 경로 검사를 통과했다. [예측과 선택](../research/results/rtm-autoresearch-1215-olmo-1b-aligned.json.gz)의 내용 해시는 `c7380a7816142e08afc0764671ed3ef189cc85aad5023156331eb87823b89bdc`이다. 공개 뒤 기존 직접 대조와 함께 R1216·1218·1221에서 채점한다.
+
+### R1215 qwen-2b 판독과 개입 경로 고정
+
+[GB10 원본](../research/results/rtm-autoresearch-1215-qwen-2b.json.gz)의 SHA-256이 로컬과 일치했다. R1041 행렬을 유지한 채 1,024개 위치에서 판독했다. 일반 입력 612건과 제거·철회·복원, 기존 두 시점, 무보정 경로 검사를 통과했다. [예측과 선택](../research/results/rtm-autoresearch-1215-qwen-2b-aligned.json.gz)의 내용 해시는 `aa50c400637bdade6043d4f1f587b2b927f2420201ab93fcafbad9eb507a76ee`이다. 공개 뒤 기존 직접 대조와 함께 R1216·1218·1221에서 채점한다.
