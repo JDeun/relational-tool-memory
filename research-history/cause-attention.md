@@ -93,6 +93,12 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [가장 최근 확인에 따라 실제로 골랐을 때](experience-trust-followup.md#r1694-마지막-확인으로-고르는-방식의-결과) 규칙 변경 중에는 오차가 줄었고 검사 고장 중에는 평균 오차가 늘었다. 같은 선택을 한 직접 계산 대비 이득은 −0.000006와 +0.000001로 두 구간 모두 0을 포함했다. 이 세 값 중 하나를 고르는 탐색은 여기서 끝냈다.
 
+## 최근 확인 결과를 모델에 직접 쓰면 어떨까
+
+마지막 확인 응답 한 건을 가렸을 때의 분포와 그 응답으로 달라진 양을 모델 내부에 썼다. [확인의 영향이 있었던 개발 요청 12,442건](experience-trust-followup.md#r1697-최근-확인의-효과를-쓰면-어느-쪽으로-움직이나) 중 Qwen은 98.71%에서 확인의 영향과 반대 방향으로 보정했다. 직접 계산도 99.02%에서 같은 경향을 보였다. 한 응답이 여러 후속 요청에서 쓰일 수 있다.
+
+[무보정 대비 결과](../research/results/rtm-autoresearch-1697-reply.json)에서 검사 고장 중 평균 오차가 0.000325와 0.000290 줄었고 실제 변경 중에는 0.000635와 0.000800 늘었다. 같은 입력을 쓴 직접 계산과 비교하면 전체 오차 감소는 +0.000005와 −0.000009다. 두 95% 구간에 모두 0이 들어가며 채택하지 않았다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -125,6 +131,8 @@ replay_cause_result neutral_score 1691-neutral 56b7374e206b3b54cd4a8cb3755d78784
 replay_cause_result route_limit 1692-limit
 python research/evaluations/rtm_trust_cause_route.py
 replay_cause_result route_score 1694-route 9230b485a041f09b6a4ac73e15943d9a8c4ca8be975cea170550bc38d60b852c
+python research/evaluations/rtm_trust_cause_reply_inputs.py
+replay_cause_result reply_score 1697-reply 53c7c5347310526eb641d048efc8f47081a6c2f277db044f8b1324a2e19e3f33
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -141,5 +149,6 @@ python research/evaluations/rtm_trust_cause_schedules.py "$MODEL"
 python research/evaluations/rtm_trust_cause_transfer.py "$MODEL"
 python research/evaluations/rtm_trust_cause_conditional_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_neutral_fit.py "$MODEL"
+python research/evaluations/rtm_trust_cause_reply_fit.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
