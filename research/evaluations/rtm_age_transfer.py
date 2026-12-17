@@ -1,129 +1,118 @@
-"""R1044–51. Apply an unchanged R1041 matrix to a new observation-only panel."""
+"""R1144–45. Transfer a frozen occurrence-odds correction across priors."""
 
 import argparse
 import json
-from pathlib import Path
-from time import perf_counter
 
-import rtm_age_fit as fit
+import numpy as np
+import rtm_age_bound as prior
 import torch
 
-train = fit.base.train
-write, cross, BATCH = train.write, train.cross, train.BATCH
-DIGEST = "19c12e2b6d1111f99b9c3b268baa2bbe1d90260c7873ac7860c493f320579966"
-TRAINING = "394a2f80f0cdbe605aa98dced737de7a2f2c45b84186fb9b49f37ce688fd9e06"
+b, direct, digest, root = prior.b, prior.direct, prior.digest, prior.root
+data = direct.data
 
 
-def run(args):
-    source = write.fresh.read(args.data)
-    assert source["run"] == 1044 and not args.output.exists()
-    assert set(source["held"]) == {"x"} and write.projection.digest(source) == DIGEST
-    frozen = source["bridges"][args.model]
-    assert frozen["bridge"] == write.hidden.sha256_file(args.bridge)
-    assert frozen["public"] == write.hidden.sha256_file(args.public)
-    runtime, bridge = write.hidden.load_runtime(args)
-    assert frozen["layer"] == runtime.layer_path
-    with torch.no_grad():
-        bridge.projection[:, 16:32].copy_(
-            write.projection.reshape(bridge.projection[:, 16:32])
-        )
-    public = json.loads(args.public.read_bytes())["public"]
-    batch = runtime.batch([cross.tool_prompt(0)] * BATCH)
-    held, change, _ = fit.inputs(source["held"]["x"], runtime.device)
-    assert len(held) == 16384 and not change[::64].any()
-    zero = torch.zeros(8, 8, device=runtime.device)
+def archive(model):
+    suffix = "1144" if model is None else "1145-" + model
+    return root / f"rtm-autoresearch-{suffix}-forecasts.json.gz"
 
-    trained = write.fresh.read(args.trained)
-    assert trained["run"] == 1041 and trained["model"] == args.model
-    assert trained["inputs"] == TRAINING and trained[
-        "report"
-    ] == write.hidden.sha256_file(args.report)
-    assert len(trained["trainingLoss"]) == 512
-    w = torch.tensor(trained["matrix"], device=runtime.device, dtype=torch.float32)
-    assert w.shape == (8, 8) and w.isfinite().all() and w.count_nonzero() > 0
-    assert w.cpu().tolist() == trained["matrix"]
 
-    @torch.no_grad()
-    def read(w, active=True, repeat=False):
-        mem, delta = (held, change) if active else (held, torch.zeros_like(change))
-        if repeat:
-            mem = held.clone()
-            mem[:, 16:24] = mem[:, 24:32]
-            delta = mem[:, 24:32] - mem[:, 16:24]
-        return torch.cat(
-            [
-                runtime.odds(batch, bridge, write.write(a, c, w, active))
-                for a, c in zip(mem.split(BATCH), delta.split(BATCH), strict=True)
-            ]
-        )
+def transport(rows, rate):
+    x = np.asarray(rows, dtype=float)
+    assert 0 < rate < 1 and x.shape[-1] == 16 and x.min() >= 0
+    pair = 2 * x.reshape(*x.shape[:-1], 2, 4, 2)
+    np.testing.assert_allclose(pair.sum((-2, -1)), 1, atol=1e-10, rtol=0)
+    f = pair[..., 0, 1:, :].sum((-1, -2))
+    assert (f < 1).all()
+    pair[..., 0, :] *= ((1 - rate * f) / (1 - f))[..., None, None]
+    pair[..., 1:, :] *= rate
+    pair /= pair.sum((-1, -2), keepdims=True)
+    return pair.reshape(x.shape) / 2
 
-    with torch.no_grad():
-        before = list(
-            cross.ordinary_logits(runtime, public, 16, add_special_tokens=True)
-        )
-    torch.cuda.synchronize()
-    torch.cuda.reset_peak_memory_stats()
-    start = perf_counter()
-    ref = read(zero)
-    learned = read(w)
-    torch.cuda.synchronize()
-    elapsed = perf_counter() - start
-    print(args.model, "paired", elapsed, flush=True)
-    prior = read(zero, False)
-    withdrawn = read(w, False)
-    restored = read(w)
-    removed = read(zero)
-    same_ref = read(zero, repeat=True)
-    same = read(w, repeat=True)
 
-    outputs = {
-        "prior": prior.sigmoid(),
-        "withdrawn": withdrawn.sigmoid(),
-        "currentOnly": same.sigmoid() - same_ref.sigmoid(),
-        "frozen": ref.sigmoid(),
-        "learned": learned.sigmoid(),
-        "residual": learned.sigmoid() - ref.sigmoid(),
-        "removed": removed.sigmoid() - ref.sigmoid(),
-        "restored": restored.sigmoid() - ref.sigmoid(),
-        "retracted": withdrawn.sigmoid() - prior.sigmoid(),
-    }
-    with torch.no_grad():
-        after = cross.ordinary_logits(runtime, public, 16, add_special_tokens=True)
-        ordinary = cross.ordinary_metrics(runtime, zip(before, after, strict=True))
-    assert all(
-        not p.requires_grad and p.grad is None
-        for model in (runtime.model, bridge)
-        for p in model.parameters()
+def inputs():
+    fixed = b.fresh.read(data.PATH)
+    assert digest(fixed) == direct.SOURCE and set(fixed["held"]) == {"x"}
+    rows = np.asarray(fixed["held"]["x"])
+    info = json.loads((root / "rtm-autoresearch-1038-prevalence.json").read_bytes())
+    ref = b.fresh.read(data.freq.PATH)
+    assert digest(ref) == info["forecasts"]
+    c = ref["low"] / ref["high"]
+    new = transport(rows, c)
+    f = rows.reshape(-1, 64, 2, 4, 2)[:, :, 0, 1:].sum((-1, -2)) * 2
+    np.testing.assert_allclose(f, np.broadcast_to(f[0], f.shape), atol=1e-12, rtol=0)
+    assert abs(f[0, -1] - ref["high"]) < 1e-12
+    z = 2 * rows.reshape(-1, 64, 2, 4, 2)[:, :, 1]
+    rebuilt = data.encode(data.freq.adjust(z, f[0], ref["low"]), c * f[0])
+    err = float(abs(new - rebuilt).max())
+    assert err < 1e-10
+    np.testing.assert_allclose(
+        prior.log_change(rows), prior.log_change(new), atol=1e-10, rtol=0
     )
-    proof = {
-        "run": 1044,
-        "trained": write.hidden.sha256_file(args.trained),
-        "report": write.hidden.sha256_file(args.report),
-        "model": args.model,
-        "inputs": write.projection.digest(source),
-        "ordinary": ordinary,
-        "predictions": {k: v.cpu().tolist() for k, v in outputs.items()},
-        "peakBytes": torch.cuda.max_memory_allocated(),
-        "readSeconds": elapsed,
-        "trainSeconds": 0,
-        "matrix": w.cpu().tolist(),
-        "first": float((learned[::64] - ref[::64]).abs().max()),
-        "same": float((same - same_ref).abs().max()),
-        "withdraw": float((prior - withdrawn).abs().max()),
-        "restore": float((learned - restored).abs().max()),
-        "remove": float((ref - removed).abs().max()),
+    base = direct.predict(new, np.zeros(12288))
+    diff = max(
+        float(abs(p - ref["outputs"][k]["low_learned"]).max()) for k, p in base.items()
+    )
+    assert diff < 1e-10
+    return (
+        rows,
+        new,
+        base,
+        {
+            "rate": c,
+            "massError": err,
+            "offError": diff,
+            "prevalence": info["forecasts"],
+        },
+    )
+
+
+def reread(name, control, rows):
+    sense = direct.model.linear if name == "time_linear" else direct.model.bilinear
+    m, d, _ = direct.fit.inputs(rows, "cpu", name == "time_reverse")
+    w = torch.tensor(control["matrix"], dtype=m.dtype)
+    return (sense(m, d, w).sigmoid() - 0.5).numpy()
+
+
+def prepare(model=None):
+    rows, new, base, info = inputs()
+    ref = b.fresh.read(direct.PATH)
+    assert digest(ref) == prior.trial.FROZEN
+    signals = {}
+    if model:
+        proof, meta = prior.load_model(model)
+        info.update(model=model, sha256=meta["sha256"])
+        signals[model + "_transfer"] = proof["residual"]
+        pred = direct.predict(new, proof["residual"])
+        for name in ("currentOnly", "removed", "retracted", "restored"):
+            other = direct.predict(new, proof[name])
+            cmp = pred if name == "restored" else base
+            info[name] = max(float(abs(p - cmp[k]).max()) for k, p in other.items())
+            assert info[name] <= 1e-6
+    else:
+        for name, control in ref["outputs"].items():
+            s = np.array(control["s"])
+            np.testing.assert_array_equal(reread(name, control, rows), s)
+            signals[name + "_transfer"] = s
+            signals[name + "_reread"] = reread(name, control, new)
+    outputs = {}
+    for name, s in signals.items():
+        assert s.shape == (12288,) and not s[::64].any()
+        outputs[name] = {k: v.tolist() for k, v in direct.predict(new, s).items()}
+    return info | {
+        "run": 1145 if model else 1144,
+        "inputs": direct.SOURCE,
+        "direct": prior.trial.FROZEN,
+        "outputs": outputs,
     }
-    write.fresh.write(args.output, proof)
-    print(args.model, proof["withdraw"], proof["restore"], proof["remove"], flush=True)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--device", default="cuda")
-    parser.add_argument(
-        "--model", choices=("olmo-1b", "qwen-2b", "gemma-e2b"), required=True
-    )
-    for k in ("checkpoint", "bridge", "report", "public", "data", "trained", "output"):
-        parser.add_argument("--" + k, type=Path, required=True)
     torch.set_num_threads(1)
-    run(parser.parse_args())
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", choices=prior.MODELS)
+    model = parser.parse_args().model
+    path = archive(model)
+    assert not path.exists()
+    doc = prepare(model)
+    b.fresh.write(path, doc)
+    print(model, digest(doc), {k: v for k, v in doc.items() if k != "outputs"})
