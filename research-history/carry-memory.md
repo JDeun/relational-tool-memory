@@ -44,6 +44,8 @@
 | 변화 확률 50% 이상에서만 내부 쓰기를 고르면? | 요청 1,267개 중 954개는 실제 변화 중이었다. 세 모델 모두 선택된 요청과 전체 요청에서 쌍선형만 쓸 때보다 오차가 컸다. | [선택적 쓰기](../research/results/rtm-autoresearch-1610-select.json) |
 | 선택 규칙의 손해는 언제 생겼나? | 50% 기준에 새로 진입한 222개 요청의 현재 쓰기에 전체 순손해 중 약 70%가 귀속됐다. 한 단계 지연의 전체 이득 구간은 세 모델 모두 0을 포함했다. | [현재·과거 분리](../research/results/rtm-autoresearch-1612-split.json) |
 | 진입할 때만 내부 신호의 방향을 바꾸면? | Qwen의 전체 평균은 쌍선형보다 소폭 나아졌지만 구간이 0을 포함했다. 변화 중에는 세 모델 모두 쌍선형보다 오차가 컸다. | [진입 방향 비교](../research/results/rtm-autoresearch-1614-entry.json) |
+| 진입할 때만 최적으로 조절해도 될까? | 고정한 신호들의 부호와 크기를 정답에 맞출 수 있어도 진입에 한정하면 아홉 비교 모두 목표 미달이다. 활성 확률 50% 이상인 모든 시점까지 넓히면 상한만으로는 판단할 수 없다. | [변경 위치별 상한](../research/results/rtm-autoresearch-1616-envelope.json) |
+| 시점 분포를 반영해 재학습한 뒤 원인만 조정하면? | 세 모델 모두 내부 쓰기를 끈 경우보다 전체 평균은 나아졌다. 출처가 맞은 규칙 변경과 검사 고장 중에는 모두 오차가 커졌다. 강한 대조를 넘는 일관된 이득은 없었다. | [같은 행렬의 원인 보정](../research/results/rtm-autoresearch-1617-timed-cause.json) |
 
 상한은 매 요청의 정답이나 이후 정보를 볼 수 있도록 완화한 조건이다. 상한이 작아도 이 한계는 해당 후보 집합과 개발 자료에만 적용된다. 개발 평가에서 보인 부분 이득은 독립 시험에 성공했다는 근거가 될 수 없다.
 
@@ -101,4 +103,7 @@ python research/evaluations/rtm_carry_split.py --folder "$work"
 check_result split_score 1612-split
 python research/evaluations/rtm_carry_entry.py --folder "$work"
 check_result entry_score 1614-entry
+python research/evaluations/rtm_carry_envelope.py --folder "$work"
+check_result envelope_score 1616-envelope
+check_result timed_cause 1617-timed-cause
 ```
