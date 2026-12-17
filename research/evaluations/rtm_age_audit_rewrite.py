@@ -16,7 +16,7 @@ def reconstruct(items, pair):
     # Keep the signed record intact. Only the consumer sees the inverted bit.
     raw = seal.b.fresh.read(seal.signed.RAW)
     signed = seal.signed.collect(saved=raw)
-    h, _, _ = seal.plan.panel.source.learn()
+    h, _ = seal.plan.panel.source.learn()
     weights = seal.b.decoder.RevisionWeights.load(seal.b.decoder.plan.WEIGHTS)
     corrupt, steps = [], []
     for item in items:
