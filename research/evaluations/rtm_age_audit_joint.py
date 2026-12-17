@@ -43,9 +43,11 @@ def predict(q, x, w, mode):
     return update(q, x, w, mode)[:, :, 1].sum(1)
 
 
-def fit(q, s, y, mode):
+def fit(q, s, y, mode, *, gate=None):
     scale = float(np.sqrt(np.mean(np.square(s))))
     x = features(s, scale, mode)
+    if gate is not None:
+        x = x * gate.reshape(len(x), 1)
     w = torch.zeros(
         x.shape[1], 1 if mode == "suspect" else 3, dtype=q.dtype, requires_grad=True
     )
@@ -63,8 +65,10 @@ def fit(q, s, y, mode):
     return {"matrix": w.detach().tolist(), "scale": scale, "loss": trace}
 
 
-def apply(q, s, mode, params):
+def apply(q, s, mode, params, *, gate=None):
     x = features(s, params["scale"], mode)
+    if gate is not None:
+        x = x * gate.reshape(len(x), 1)
     w = torch.tensor(params["matrix"], dtype=q.dtype)
     return predict(q, x, w, mode).numpy().reshape(-1, 64)
 

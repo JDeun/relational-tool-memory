@@ -43,7 +43,9 @@ def adopted(vs, phases):
     )
 
 
-def panel(items, models, ref, saved, labels, sl, counts):
+def panel(
+    items, models, ref, saved, labels, sl, counts, *, additional=None, candidate="joint"
+):
     part = items[sl]
     y, phase = [np.stack(v) for v in zip(*labels[sl], strict=True)]
     valid = np.array([e["matched"] for e in part], bool)
@@ -60,14 +62,18 @@ def panel(items, models, ref, saved, labels, sl, counts):
     shared = {k: take(v) for k, v in direct.items()}
     assert len(shared) == 33
     extra = {}
-    for k, v in saved["predictions"].items():
+    predictions = saved["predictions"]
+    if additional is not None:
+        assert not predictions.keys() & additional.keys()
+        predictions = predictions | additional
+    for k, v in predictions.items():
         p = np.asarray(v)[sl]
         np.testing.assert_array_equal(p[~valid], direct["ignore"][~valid])
         assert p.min() >= 0 and p.max() <= 1
         extra[k] = take(p)
         if not any(k.startswith(m + "_") for m in models):
             shared[k] = extra[k]
-    assert len(shared) == 48
+    assert len(shared) == (48 if additional is None else 63)
     steps = take(phase)
     full = np.ones_like(steps, bool)
     masks = {k: steps == i for i, k in enumerate(old.NAMES) if i}
@@ -83,8 +89,14 @@ def panel(items, models, ref, saved, labels, sl, counts):
             take(np.asarray(rec["predictions"][k])[sl]) for k in ("disabled", "after")
         ]
         controls = shared | {"disabled": disabled, "original": prior}
-        controls.update({k: extra[m + "_" + k] for k in ("suspect", "magnitude")})
-        p = extra[m + "_joint"]
+        own = {
+            k.removeprefix(m + "_"): v
+            for k, v in extra.items()
+            if k.startswith(m + "_")
+        }
+        p = own.pop(candidate)
+        assert not own.keys() & controls.keys()
+        controls.update(own)
         loss = (p - targets) ** 2
         err = {k: (v - targets) ** 2 for k, v in controls.items()}
         assert (
@@ -104,7 +116,7 @@ def panel(items, models, ref, saved, labels, sl, counts):
             "brier": float(loss.mean()),
             "movement": {
                 k: float(abs(v - disabled).mean())
-                for k, v in (("joint", p), ("original", prior))
+                for k, v in ((candidate, p), ("original", prior))
             },
         }
     return result
