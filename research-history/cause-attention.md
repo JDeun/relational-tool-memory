@@ -166,6 +166,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [세 번을 직접 학습한 결과](../research/results/rtm-autoresearch-1749-three.json)에서는 한 번용 보정을 세 번에 적용할 때보다 기존 시기에 Brier가 0.000139 낮아지고 변경 시기에는 0.000139 높아졌다. 같은 예산에서 학습한 직접 곱은 두 시기 모두 평균 오차가 더 낮았다. 새 후보를 채택하지 않았다.
 
+## 왜 원본 대조가 손해가 될까
+
+[전달 오류가 있었는지에 따른 분해](experience-trust-followup.md#r17501751-원본-전달이-맞아도-확인-후-오차가-커지는-경우)에서 실제로 전달이 뒤집힌 경우에는 두 환경과 두 예산에서 모두 정정이 이득이었다. 반면 받은 답이 원본과 같아도 원본을 확인하면 전달 오류에 대한 의심이 사라진다. 변경 시기의 세 번 선택을 예로 들면 내부 RTM과 학습한 직접 계산을 비교했을 때 반전 정정에서 0.000049를 얻고, 원본대로 받은 경우에 0.000156을 잃었다. 원본 자체에 남은 오류를 어떻게 다루는지 따로 검증할 이유가 있다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -235,6 +239,7 @@ replay_cause_result stop_dual 1746-dual
 python research/evaluations/rtm_trust_cause_allowance.py
 replay_cause_result allowance_score 1747-allowance a653d08d15c44d5fbb8815740c6520daa879364fe00902019a531cd228ce02e9
 replay_cause_result three_score 1749-three e6144314bb39396d66fdb9f2b98610f1c76901b88002d0b8d611d9fa2214cc5f
+replay_cause_result repair 1750-repair
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
