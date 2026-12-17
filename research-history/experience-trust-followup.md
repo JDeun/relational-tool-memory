@@ -1177,3 +1177,16 @@ R1259에서 개발 자료의 네 계열 중 하나씩 제외하고 나머지 세
 순번별 방식은 128개 중 91개에서 마지막 기회 전에 확인했다. 25% 방식은 34개였다. 모든 같은 비용 대조와의 차이가 0.0005보다 작았다. 한 번 전환한 보조 후보도 무확인 대비 0.00042411에 그쳤다. 둘 다 채택하지 않는다. 개발 이력에서 확인하는 순간을 고른 효과로, 내부 기억의 고유한 성과나 새 독립 표본으로 세지 않는다.
 
 `rtm_trust_stage_holdout.py`를 인수 없이 실행하면 비어 있는 결과 경로에 결정을 쓴다. 이미 공개한 결정을 채점하려면 `--score 9caeb1a0e0226492dd3f796af37a0993c5f4b932e2f02d02209fbb0bf6f06a45`를 사용한다. 쌍 단위 구간은 학습 규칙을 고정한 조건부 진단이며 네 학습 집합은 서로 겹친다.
+
+## R1044–1051 독립 시험과 세 부가 분석의 예측 공개
+
+[주 시험의 사전 등록](experience-trust.md#r10441051-변화-시기가-다른-새-환경에서의-독립-시험-등록)대로 같은 16,384개 관측 입력을 각 모델에서 읽었다. [Gemma 원본](../research/results/rtm-autoresearch-1044-gemma-e2b.json.gz)의 SHA-256은 `7aeae74756d10fd10882cbcc06de8b1ca827f0d5f2e8f3b613da50d4364290a5`다. GB10과 로컬의 세 파일이 일치했고 이미 공개한 OLMo와 Qwen 파일도 바이트 단위로 일치했다. 모두 R1041과 같은 학습 행렬을 사용했다. 추가 학습은 없었다. 보정 전후 두 판독의 시간은 OLMo 259.07초, Qwen 852.54초, Gemma 500.33초였다. Gemma의 최대 할당은 11,597,730,304바이트였다.
+
+세 모델 모두 일반 입력 612건에서 로짓 차이 0, 동일 입력·첫 시점·제거·철회·복원 검사 오차 0을 확인했다. 이 검사는 일반 입력 전체에 대한 무퇴행 보장의 범위까지 다루지 않는다. 아래 네 분석은 새 목표를 아직 요청하지 않은 상태에서 같은 예측 자료를 사용한다. 목표 표본 수는 합쳐서 16,384건이며 그중 절반은 출처가 일치하지 않는 대조다.
+
+- [R1044 주 시험](../research/results/rtm-autoresearch-1044-commitment.json)의 등록 해시는 `ec178917d7f9f0d543bb8ff08bff416f88b6341dc855a1f35c28d4e83b5c7d41`다. [내부 예측](../research/results/rtm-autoresearch-1044-internal.json.gz)과 17개 직접 대조를 함께 고정한다.
+- [R1163 잘못 연결한 이력 복원](../research/results/rtm-autoresearch-1163-commitment.json)의 등록 해시는 `7e57b00aac44d50e7ff7a30bdeaa598ce0c2958d54987ad1be89b24f0b899baa`다. [계획](../research/results/rtm-autoresearch-1163-plans.json.gz)의 내용 해시는 `654bf7446d6c25261ca2136121c97b81e439edb73b81bd57bb42d45468d2eaf0`이다.
+- [R1191 확인 기회 배분](../research/results/rtm-autoresearch-1191-allocation.json.gz)의 내용 해시는 `7611710d9a6398c6ec897a2cc07a6cf5e5f85dba17b9d8bd70dc0e8587500ce0`이다.
+- [R1249 주기적 갱신](../research/results/rtm-autoresearch-1249-time.json.gz)의 내용 해시는 `bf4806b5aae7bccbbe864640a631958b8712a48e923a410b7b95fb86b146a876`이다.
+
+세 부가 채점기의 `--verify`를 순서대로 실행한다. 원격 게시와 코드·입력·결정의 일치를 모두 확인한 뒤 주 시험 등록 해시로만 목표를 한 번 수집한다. 채점은 R1044, R1164, R1192, R1250 순서다. 현재 연구 검사 553건과 단위 검사 125건이 통과했다.
