@@ -25,6 +25,10 @@
 
 [원래 예측과 비교한 결과 및 한계](experience-trust-followup.md#r1654-확인-일정과-시기를-바꾼-자료에서-부호-규칙-이전-결과)에서 실제 변경·검사 고장·복귀 구간을 구분했다.
 
+## 이력에 맞는 방향을 골랐을까
+
+[이력별 신호를 다시 섞은 결과](experience-trust-followup.md#r1655-방향을-다른-이력에-배정했을-때)에서 변화 시기를 바꾸자 Qwen의 오차 증가 0.000441 중 0.000213은 비슷한 조건의 이력 사이에서 방향을 무작위로 섞어도 남았다. 원래 이력에 연결하면 0.000228이 더 늘었다. 이력을 하나씩 빼고 계산해도 이 추가 손해는 남았다. 개발 자료에서 본 이력별 신호의 이점이 여기서는 재현되지 않았다.
+
 ## 점수 재현
 
 저장소 루트의 연구용 Python 환경에서 실행한다. 세 모델의 기존 판독과 서명 응답을 읽으며 새로운 GPU 훈련이나 목표 실행은 필요하지 않다. 채점 전에 예측을 다시 만들고 저장본과 비교하려면 `python research/evaluations/rtm_trust_sign_rule.py`와 `python research/evaluations/rtm_trust_sign_transfer.py`를 실행한다.
@@ -46,4 +50,5 @@ replay_trust_result signal_direction 1649-direction
 replay_trust_result sign_rule_score 1651-sign e90c2cfa851c9c6b593a453227389ccb25254e081f11479ddbb4669d74a158d2
 replay_trust_result sign_permutation 1652-permutation
 replay_trust_result sign_transfer_score 1654-transfer 3542f1726092a40764e3160205ebbb42cd7724df3c00b444c0024d4b7f97e184
+replay_trust_result sign_shuffle 1655-shuffle
 ```
