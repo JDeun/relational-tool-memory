@@ -178,6 +178,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [정답을 미리 알려 주고 계산한 상한](../research/results/rtm-autoresearch-1754-limit.json)에서는 검사 오류를 1%와 5%로 가정한 두 예측을 섞었다. 조회 시점은 각 방법의 기존 선택으로 고정했다. 변화 시점을 옮긴 개발 자료에서 요청마다 정답과 숨겨진 전달 오류까지 알고 가장 유리한 비율을 골라도 더 강한 고정 직접 계산 대비 Brier 감소량은 1회 조회에서 최대 0.000328, 3회에서 최대 0.000483이었다. 두 값 모두 사전에 정한 0.0005 미만이다. 이 범위에서는 비율을 학습하는 것만으로 목표를 달성할 수 없다.
 
+## 도구가 바뀌었을 때와 검사기가 고장 났을 때를 나누면
+
+[네 상태별 신뢰도를 조합한 개발 시험](../research/results/rtm-autoresearch-1756-states.json)에서는 실제 원인을 보지 않고 규칙 변경 가설에만 5%를 적용했다. 세 번 조회한 경우 기존 내부 RTM의 Brier가 두 환경에서 0.000041과 0.000037 줄었다. 같은 규칙의 직접 계산과 비교하면 0.000029와 0.000096 더 컸다. 변경 환경에서 정답을 미리 알아야 가능한 최적 조합은 가장 좋은 고정 직접 조합보다 최대 0.000515 앞섰다. 이 상한과 실제 성능을 구분해야 한다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -251,6 +255,7 @@ replay_cause_result repair 1750-repair
 python research/evaluations/rtm_trust_cause_source.py
 replay_cause_result source_score 1753-source c2a2593ad3ce1a7585245d925b409e019f5aa71c1a20759979a10359e640e927
 replay_cause_result source_limit 1754-limit
+replay_cause_result source_states 1756-states
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
