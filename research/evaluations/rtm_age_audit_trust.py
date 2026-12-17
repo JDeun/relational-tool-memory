@@ -94,7 +94,8 @@ def combine(prob, a, s):
 
 
 def objective(pred, truth, bits):
-    loss = (pred - truth[:, None]).square()
+    assert truth.shape in ((len(pred),), pred.shape)
+    loss = (pred - (truth[:, None] if truth.ndim == 1 else truth)).square()
     rows = torch.arange(len(bits))
     return (
         (1 - channel.EPS) * loss[rows, bits] + channel.EPS * loss[rows, 1 - bits]
@@ -180,13 +181,17 @@ def check_prefix(raw, pre, enabled):
         assert pair[pre].abs().max() <= 1e-6
 
 
-def run(path, mixer=combine, run_id=1547, transform=None):
+def run(path, mixer=combine, run_id=1547, transform=None, targets=None):
     doc = score.stress.study.read(channel.PATH, SOURCE)
     train = training(doc)
     held = encode(doc["held"])
     if transform is not None:
         train = (transform(train[0], "train", doc["train"]), *train[1:])
         held = transform(held, "held", doc["held"])
+    if targets is not None:
+        changed = targets(train[2])
+        assert changed.shape == (len(train[2]), 2)
+        train = (train[0], train[1], changed, train[3])
     torch.set_num_threads(4)
     net = w.query.Query(path)
     before = net.net.ordinary()
@@ -214,7 +219,7 @@ def run(path, mixer=combine, run_id=1547, transform=None):
         print("predict", k, time[k], flush=True)
     pre = torch.arange(64)[None, :] < torch.tensor(doc["held"]["steps"])[:, None]
     for v in raw.values():
-        check_prefix(torch.tensor(v, dtype=torch.float64), pre, run_id == 1561)
+        check_prefix(torch.tensor(v, dtype=torch.float64), pre, run_id in (1561, 1566))
     main = torch.tensor(weights["internal"]["matrix"])
     check = hooks(
         net,
@@ -224,7 +229,7 @@ def run(path, mixer=combine, run_id=1547, transform=None):
         doc["held"]["steps"],
         torch.tensor(raw["internal"], dtype=torch.float64),
     )
-    if run_id == 1561:
+    if run_id in (1561, 1566):
         before_steps = [max(0, t - 1) for t in doc["held"]["steps"]]
         early = hooks(
             net,

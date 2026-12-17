@@ -30,7 +30,7 @@ def split(p, y, pre, draws):
     }
 
 
-def run(lock):
+def assemble(lock):
     doc = grader.read(study.PATH, lock)
     states = prior.load(study.cause.STATES)
     assert doc["states"] == study.cause.STATES
@@ -52,6 +52,13 @@ def run(lock):
     p["prefixOff"] = off
     p["lateOnly"] = np.where(pre[..., None], off, p["internal"])
     assert len(p) == 57
+    return p, y, ph, novel, t, q, pi, bits
+
+
+def run(lock):
+    p, y, ph, novel, t, q, pi, _ = assemble(lock)
+    pre = np.arange(64)[None, :] < t[:, None]
+    off = p["prefixOff"]
     results = prior.grade(p, y, ph, novel, t, q, pi)
     ref = json.loads((seal.root / "rtm-autoresearch-1557-cause.json").read_bytes())
     assert ref["forecasts"] == diag.LOCK
