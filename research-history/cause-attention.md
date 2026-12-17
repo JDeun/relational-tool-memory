@@ -1,0 +1,70 @@
+# 과거 경험과 현재 관계를 함께 읽으면 도구 예측이 좋아질까
+
+Qwen3.5-0.8B-Base에서 도구의 규칙이 바뀐 경우와 검사 장치가 잘못된 경우를 구분하도록 마지막 어텐션에 두 값을 썼다. [기존 신호 전달 오류를 다룬 실험](sign-transfer.md)에 이어 이번에는 신호를 만드는 방식 자체를 바꿨다.
+
+## 어떻게 비교했나
+
+1. 같은 이력에 대한 두 요약을 만든다. 첫 번째는 변화 시점을 과거 기록에서 추정한 분포이고 두 번째는 현재 증거를 반영했을 때 그 분포가 달라진 양이다. 두 요약은 관측을 공유한다.
+2. 두 개의 8×8 행렬을 학습해 마지막 질문에서 `experience`와 `relation` 위치에 대한 어텐션 점수를 바꾼다. 기반 모델은 동결한다. 답으로 나올 네 단어의 점수를 읽어 정상, 규칙 변경, 검사 고장, 복귀에 대한 확률을 조정한다. 각 상태 안의 도구 성공 확률은 고정한다.
+3. 같은 8,192개 훈련 예시로 각각 512회 갱신한다. [기존 16,384건의 기록](experience-trust-followup.md#r10441051-두-시점-분포의-독립-결과)을 재사용했다. 시기별로 출처가 맞는 4,096건이 주 평가이고 다른 출처의 4,096건은 잘못된 경험에 대한 검사다. **이미 여러 번 사용한 개발 자료다.** 새 독립 시험으로 세지 않는다.
+4. Brier는 예측 확률과 실제 결과 차이의 제곱을 평균한 값으로 낮을수록 좋다. 채택하려면 두 시기에서 모든 대조보다 0.0005 이상 낮고, 환경 단위 재표집 95% 구간의 하한과 네 계열별 이득이 양수여야 한다. [구간별 보호 조건](experience-trust-followup.md#r16681670-네-가지-원인을-읽는-마지막-어텐션-쓰기-등록)도 적용한다.
+
+## 경험을 쓴 위치가 실제로 필요했나
+
+[R1670](../research/results/rtm-autoresearch-1670-attention.json)은 관계 쓰기를 켰을 때 네 단어의 점수가 얼마나 달라지는지 사용했다. 경험 쓰기만 끄면 평균 오차가 두 시기에서 각각 0.00000065, 0.00000060 줄었다. 두 차이의 95% 구간 모두 0을 포함했다. 관계 입력에도 과거 정보가 들어 있으므로 이 검사는 경험을 따로 쓴 위치의 추가 효과만 측정한다.
+
+[정답을 전혀 사용하지 않은 계산](../research/results/rtm-autoresearch-1671-bound.json)으로도 이 고정된 예측 쌍에는 한계가 있다. 요청별로 RTM에 가장 유리한 정답을 부여해도 최대 이득은 각각 0.00001691, 0.00001316이다. 둘 다 채택 기준의 3.4%에 못 미친다.
+
+## 양쪽이 함께 있을 때만 보정하면 어떻게 될까
+
+[R1672](../research/results/rtm-autoresearch-1672-probe.json)부터는 두 위치에 모두 썼을 때의 효과에서 각 위치만 따로 썼을 때의 효과를 뺐다. 수식은 다음과 같다.
+
+```text
+F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
+```
+
+어느 한쪽을 꺼도 이 값은 0이 된다. 이는 수식이 보장하는 성질이다. 이 결합이 유용한지는 원래 예측, 내부 계산을 간단한 식으로 근사한 방법, 같은 크기의 독립적인 직접 계산, 같은 연산량으로 단어 순서나 내부 연결을 바꾼 방법과 비교해 확인한다.
+
+## 어떤 경우에 이득과 손해가 있었나
+
+[R1674의 채점 결과](../research/results/rtm-autoresearch-1674-interaction.json)에서 같은 모델의 보정을 껐을 때보다 오차가 얼마나 줄었는지 표시했다. 양수는 개선이고 음수는 악화다. 괄호 안은 환경별 50,000회 재표집한 95% 구간이다.
+
+| 상황 | 기존 시기 | 변화 시기를 옮긴 경우 |
+|---|---:|---:|
+| 실제 규칙 변경 중 | +0.002128 (−0.000262 ~ +0.005099) | +0.003191 (+0.001009 ~ +0.005667) |
+| 검사 장치 고장 중 | −0.002269 (−0.004550 ~ −0.000125) | −0.002554 (−0.004882 ~ −0.000562) |
+| 출처가 맞는 전체 요청 | −0.000069 (−0.000274 ~ +0.000139) | −0.000044 (−0.000277 ~ +0.000186) |
+
+두 시기 모두 검사 고장 때 오차가 커졌다. 전체 평균 차이에는 불확실성이 있다. 같은 크기의 직접 계산과 비교해도 두 시기 각각 0.000037, 0.000157만큼 평균 오차가 더 컸다. [판독 시간](../research/results/rtm-autoresearch-1673-times.json)은 맥 CPU 네 스레드에서 16,384건 기준 내부 방식 7.47초, 직접 계산 0.00807초였다. 준비 시간과 도구 호출을 뺀 단일 측정이다. 이 후보는 채택하지 않았다.
+
+두 위치를 모두 껐다가 같은 가중치로 다시 쓰면 [원래 예측이 복원](../research/results/rtm-autoresearch-1672-probe.json)됐다. 일반 입력 여섯 건에서 비활성 경로의 로짓도 그대로였다. 잘못된 경험을 스스로 발견하는 능력과 일반 대화 능력 보존은 이 검사만으로 판단할 수 없다.
+
+## 재현 방법
+
+저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1
+work=$(mktemp -d)
+replay_cause_result() {
+  script=$1
+  result=$2
+  shift 2
+  python "research/evaluations/rtm_trust_cause_$script.py" "$@" > "$work/$result.json"
+  cmp "$work/$result.json" "research/results/rtm-autoresearch-$result.json"
+}
+replay_cause_result attention_score 1670-attention b4b7a1db398e46e539cf1cf74c64560259983628defd066d036327c46acabee9
+replay_cause_result attention_bound 1671-bound
+replay_cause_result interaction_score 1674-interaction 6e8f73fa1f338d01b503996895acdbd03ec09363ea3b78a2ab2fd3f0963fd9b5
+```
+
+전체 모델 검산과 학습 재현에는 Qwen/Qwen3.5-0.8B-Base의 리비전 `dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68`이 필요하다. 위 셸에서 `MODEL`에 로컬 체크포인트 디렉터리를 지정한다. 같은 계산 환경에서 학습 스크립트는 기존 예측 파일을 덮어쓰지 않고 배열 단위 일치를 검사한다. 다른 하드웨어나 라이브러리에서는 부동소수점 차이가 생길 수 있다.
+
+```sh
+replay_cause_result attention 1668-probe "${MODEL:?Set MODEL to the local checkpoint directory}"
+python research/evaluations/rtm_trust_cause_attention_fit.py "$MODEL"
+replay_cause_result interaction 1672-probe "$MODEL"
+python research/evaluations/rtm_trust_cause_interaction_fit.py "$MODEL"
+```
