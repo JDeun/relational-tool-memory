@@ -47,7 +47,7 @@ def report(folder, key):
     return compare(folder, record, key)
 
 
-def compare(folder, record, key, *, earlier=None):
+def compare(folder, record, key, *, earlier=None, supervised=None):
     previous = evaluate.previous
     old, carry, _, _ = previous.load(folder, False, previous.FIRST)
     controls = old | {
@@ -66,7 +66,7 @@ def compare(folder, record, key, *, earlier=None):
     prefix = "prior"
     if earlier:
         prefix = "task"
-        assert earlier["run"] == 1108 and record["run"] == 1109
+        assert earlier["run"] == 1108 and record["run"] in (1109, 1110)
         assert earlier["input"] == record["input"]
         controls.update(
             {
@@ -75,6 +75,18 @@ def compare(folder, record, key, *, earlier=None):
                 if k != "legacy"
             }
         )
+    primary = "joint"
+    if supervised:
+        assert earlier and supervised["run"] == 1109 and record["run"] == 1110
+        assert supervised["input"] == record["input"]
+        controls.update(
+            {
+                f"task_{k}": np.array(p)
+                for k, p in supervised["predictions"].items()
+                if k != "legacy"
+            }
+        )
+        prefix, primary = "shape", "prior_timing"
     methods = {
         f"{prefix}_{k}": np.array(p)
         for k, p in record["predictions"].items()
@@ -102,7 +114,7 @@ def compare(folder, record, key, *, earlier=None):
         "newTargets": 0,
         "rows": rows,
         "forecasts": key,
-        "pass": rows[prefix + "_joint"]["pass"],
+        "pass": rows[prefix + "_" + primary]["pass"],
         "alternatives": len(controls) - 1,
     }
 

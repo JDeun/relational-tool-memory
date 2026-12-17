@@ -5,6 +5,7 @@ import unittest
 import numpy as np
 import rtm_carry_prior as fit
 import rtm_carry_state_checks as dense
+import rtm_carry_timing as timing
 
 
 class ObservationPriorChecks(unittest.TestCase):
@@ -28,6 +29,23 @@ class ObservationPriorChecks(unittest.TestCase):
         np.testing.assert_array_equal(future[:, :31], observed[:, :31])
         np.testing.assert_array_equal(prob[:, :31], log[:, :31])
         self.assertGreater(abs(prob - log).max(), 1)
+
+    def test_conditional_transfer(self):
+        base, _ = fit.components()
+        rng = np.random.default_rng(1110)
+        for weights in [base, rng.dirichlet(np.ones(9))]:
+            changed = weights.copy()
+            changed[0] *= 0.5
+            changed[1::2] *= 2
+            changed[2::2] *= 0.01
+            changed /= changed.sum()
+            ref = timing.transfer(weights)
+            self.assertEqual(ref[0], base[0])
+            np.testing.assert_allclose(
+                timing.transfer(changed), ref, atol=1e-15, rtol=0
+            )
+            for i in (1, 2):
+                self.assertAlmostEqual(sum(ref[i::2]), sum(base[i::2]), places=14)
 
     def test_group_restriction(self):
         base, _ = fit.components()
