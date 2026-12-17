@@ -23,6 +23,9 @@
 | 틀린 답을 정정하면 복구되나? | 이력별 확인 시점 128곳에서 잘못된 값, 철회, 원본 복구를 실행했다. 각 상태에서 전체 모델과 기대 예측의 최대 오차는 0이었다. | [R1541](../research/results/rtm-autoresearch-1541-rewrite.json.gz) |
 | 정정 전까지는 안전한가? | 영역별 최대 한 곳을 반전해 가장 불리하게 배정하면 두 시기 모두 추가 확인 생략보다 오차가 컸다. | [R1542](../research/results/rtm-autoresearch-1542-rewrite.json) |
 | 두 위치를 맞바꾸면? | 두 쓰기의 기울기 격차는 48.7배에서 2.5배로 줄었지만 두 시기 모두 쓰기를 껐을 때보다 평균 오차가 컸다. | [R1544](../research/results/rtm-autoresearch-1544-placement.json) |
+| 잘못 전달된 답을 스스로 감지하나? | 128개 이력의 확인 답을 한 번씩 뒤집었을 때 직접 계산은 112개, Qwen 내부 RTM은 113개를 한 번 이상 의심했다. 정상 전달에서 두 방식 모두 2개를 의심했다. | [R1546](../research/results/rtm-autoresearch-1546-channel.json) · [R1548](../research/results/rtm-autoresearch-1548-trust.json) |
+| 신뢰도를 조정하면 최종 예측도 좋아지나? | Qwen 내부 쓰기를 제거했을 때와 비교하면 균등 반전에서 이득의 95% 구간이 두 시기 모두 0을 포함했다. | [R1548 상세](experience-trust-followup.md#r1548-신뢰도에-쓴-두-기억의-개발-결과) |
+| 신뢰와 무시만 잘 고르면 충분한가? | 고정된 두 예측을 정답에 맞춰 매번 섞어도 변경 시기 정상 전달 이득은 최대 0.000283이었다. 이 범위에서 채택 기준에 못 미친다. | [R1549](../research/results/rtm-autoresearch-1549-ceiling.json) · [R1550](../research/results/rtm-autoresearch-1550-noninverting.json) |
 
 ## 결과를 해석할 때
 
