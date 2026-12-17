@@ -4280,3 +4280,7 @@ R1547과 같은 Qwen3.5-0.8B 마지막 블록, 두 기억, 학습 자료 192이�
 ### R1552 조건부 예측 학습과 비교 코드
 
 [학습 진입점](../research/evaluations/rtm_age_audit_conditional.py)에 `--checkpoint`로 R1547과 같은 Qwen3.5-0.8B 폴더를 전달한다. [공통 학습기](../research/evaluations/rtm_age_audit_trust.py)에서 두 답의 예측을 섞는 함수만 교체한다. 예측 쌍을 수신 내용에 맞춰 정렬하기 전에 각 답에 대응하는 신호로 예측을 개별 보정한다. [세 검사](../research/evaluations/rtm_age_audit_conditional_checks.py)에서 쓰기 제거, 기울기 전달 범위, 내용 번호 교환의 일관성을 확인했다. [채점기](../research/evaluations/rtm_age_audit_conditional_score.py)는 두 학습의 정답·수신 내용·순서·모델 버전 해시를 대조한다. 기존 R1548 채점 파일이 바이트 단위로 재현됐고 연구 검사 827개와 일반 검사 125개가 통과했다.
+
+### R1552 조건부 예측 고정
+
+[두 수신 경로별 원본](../research/results/rtm-autoresearch-1552-conditional.json.gz)의 SHA-256은 `1b66bb29636802fcda6fffd97edf872a7da7d0bca2a153694c789d20c38ede1a`이다. Qwen 내부 쓰기와 대조의 행렬, 손실, 기울기, 보정 전후 신호와 수신 경로별 예측을 보존했다. 전체 모델의 확인 시점 비교, 쓰기 제거, 철회와 복원 검사 및 비활성 여섯 문장의 전체 로짓 보존 검사를 통과했다. 일반 질의 전반의 성능을 보증하는 검사는 아니다. 이 파일을 게시한 다음 R1553 결과를 계산한다.
