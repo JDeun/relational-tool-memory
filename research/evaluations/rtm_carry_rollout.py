@@ -23,7 +23,7 @@ def pick(mode, j, law, profiles, channel):
     return int(np.argmax(values >= values.max() - 1e-12))
 
 
-def trace(first, prior, rows, steps, answer, hazards, mode, error):
+def trace(first, prior, rows, steps, answer, hazards, mode, error, *, record=None):
     """Each check receives one response selected before reading its value."""
     n = len(rows)
     waiting = first.copy()
@@ -57,6 +57,9 @@ def trace(first, prior, rows, steps, answer, hazards, mode, error):
             profiles = [point] + [p for p in trial.POINTS if p != point]
             slot = pick(mode, checks[t], law0, profiles, channel)
             chosen.append(slot)
+            if record is not None:
+                # Capture only predictions made before the selected reply arrives.
+                record(checks[t], slot, law0.copy(), tuple(profiles))
             bit = answer(checks[t], slot)
             assert bit in (None, 0, 1)
             mask = channel[profiles[slot] - 1, bit] if bit is not None else np.ones(16)
