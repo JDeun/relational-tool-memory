@@ -22,6 +22,7 @@
 | 새 관측이 누적을 지지할 때 다시 읽으면? | 중지 후 처음 다시 읽은 위치에서 세 모델 모두 단기 대비 평균 오차가 줄었다. 이력별 재표집 구간은 모두 0을 포함했다. 같은 위치에서 두 직접 학습의 누적 예측이 세 모델보다 평균 오차가 작았다. | [재사용](../research/results/rtm-autoresearch-1576-reuse.json) · [지속 시간](../research/results/rtm-autoresearch-1579-duration.json) |
 | 관측 우도비 기준점을 바꾸면 되는가? | 단기와 누적 두 예측이 고정된 경우 우도비에 따른 모든 단조 가중치의 이득 상한이 음수였다. | [단조 정책 상한](../research/results/rtm-autoresearch-1577-calibration.json) |
 | 원인별로 과거 판단을 다시 검토하면? | 출처 일치 시 규칙 변경과 검사 고장 두 구간에서 세 모델 모두 내부 보정 제거 대비 평균 오차가 줄었다. 전체 아홉 비교에서 보정 제거 대비 95% 구간은 0을 포함했고 최선의 직접 계산이 앞섰다. | [원인별 재검토](../research/results/rtm-autoresearch-1581-review.json) |
+| 시작 시점 분포도 개선하면? | 기존 검토와 비교하면 아홉 경우 모두 오차가 줄었다. 같은 시점 분포에서 내부 보정을 끄면 세 모델 모두 전체 평균 오차가 더 낮았다. | [상태 분포를 맞춘 대조](../research/results/rtm-autoresearch-1583-onset.json) |
 
 상한은 매 요청의 정답이나 이후 정보를 볼 수 있도록 완화한 조건이다. 상한이 작아도 이 한계는 해당 후보 집합과 개발 자료에만 적용된다. 개발 평가에서 보인 부분 이득은 독립 시험에 성공했다는 근거가 될 수 없다.
 
@@ -53,4 +54,5 @@ check_result reuse_score 1576-reuse --folder "$work"
 check_result calibration 1577-calibration
 check_result duration_score 1579-duration
 check_result review_score 1581-review --folder "$work"
+check_result onset_score 1583-onset --folder "$work"
 ```
