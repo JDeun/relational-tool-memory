@@ -12,7 +12,7 @@ read = score.stress.study.read
 ORIGINAL = "2d3628cddf05a5b3667be39b50d8f4f2c10e07c2f6f6bf157d8c9433ce8e06b4"
 
 
-def verify(doc, data, mixer=train.combine, run_id=1547):
+def verify(doc, data, mixer=train.combine, run_id=1547, transform=None):
     assert doc["run"] == run_id and doc["channel"] == train.SOURCE
     assert doc["revision"] == w.local.qwen.checkpoint.REVISION and doc["ordinary"] == 0
     assert doc["model"] == w.local.qwen.checkpoint.MODEL
@@ -31,6 +31,8 @@ def verify(doc, data, mixer=train.combine, run_id=1547):
         == set(w.TRAIN + w.ABLATE)
     )
     held = train.encode(data["held"])
+    if transform is not None:
+        held = transform(held, "held", data["held"])
     pre = np.arange(64)[None, :] < np.asarray(data["held"]["steps"])[:, None]
     for k, signal in doc["signals"].items():
         s = torch.tensor(signal, dtype=torch.float64)

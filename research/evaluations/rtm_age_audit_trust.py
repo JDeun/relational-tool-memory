@@ -113,7 +113,7 @@ def fit(net, train, cache, key, mixer=combine):
         s = w.score(net, x, q, cache, mat, key, index)
         if not i:
             assert s.abs().max() <= 1e-6
-        p, _ = mixer(prob.view(-1, 2)[ids], a.view(-1, 2)[ids], s)
+        p, _ = mixer(prob.view(-1, 2)[ids], a.flatten(0, 1)[ids], s)
         loss = objective(p, y[ids], bits[ids // 64])
         loss.backward()
         assert mat.grad.isfinite().all()
@@ -169,10 +169,13 @@ def hooks(net, inputs, cache, mat, steps, raw):
     return errors
 
 
-def run(path, mixer=combine, run_id=1547):
+def run(path, mixer=combine, run_id=1547, transform=None):
     doc = score.stress.study.read(channel.PATH, SOURCE)
     train = training(doc)
     held = encode(doc["held"])
+    if transform is not None:
+        train = (transform(train[0], "train", doc["train"]), *train[1:])
+        held = transform(held, "held", doc["held"])
     torch.set_num_threads(4)
     net = w.query.Query(path)
     before = net.net.ordinary()

@@ -93,8 +93,7 @@ def grade(forecasts, y, ph, novel, steps, q, pi):
     return results
 
 
-def run(lock):
-    block = load(lock)["held"]
+def forecasts(block):
     v = state.mix(np.array(block["states"]), np.array(block["pi"])).sum(-1)
     raw = seal.signed.collect(saved=seal.b.fresh.read(seal.signed.RAW))
     bits = np.array([r["bit"] for r in raw["records"]])
@@ -105,6 +104,11 @@ def run(lock):
     for k, weight in gates(a, r).items():
         p[k] = p["off"] + weight * (p["ungated"] - p["off"])
     assert len(p) == 34
+    return p, y, ph, novel, t, q, pi, a, r, bits
+
+
+def run(lock):
+    p, y, ph, novel, t, q, pi, a, r, _ = forecasts(load(lock)["held"])
     results = grade(p, y, ph, novel, t, q, pi)
     live = np.arange(64)[None, :] >= t[:, None]
     for name, sl in (("usual", slice(64)), ("shifted", slice(64, 128))):
