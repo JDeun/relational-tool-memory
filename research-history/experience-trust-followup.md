@@ -7716,3 +7716,17 @@ R1780의 내부 판독 여덟 조합과 무보정으로 제한한다. 전달 경
 | 변경 | 101 | 0.00026543 | 0.00027469 | 0.00027527 |
 
 세 자리 표기는 차례로 재학습·직전 정규화·현재 정규화의 사용 여부다. 직접 계산은 각 시기에서 평균 오차가 가장 낮은 고정 방식으로 정했다. 두 시기 모두 실제 경로별 상한이 0.0005 미만이었다. 변경 시기에는 완화해도 부족하므로 사전 예상과 일치했다. 이 여덟 조합과 무보정에 대한 선택과 볼록 혼합 탐색을 종료한다. 입력 정보나 쓰기 구조가 달라지면 상한은 다시 계산해야 한다. [재현 절차](cause-attention.md#재현-방법)를 추가했다.
+
+### R1275와 R1289 세 모델의 독립 예측 고정
+
+[사전 등록](#r12751282-과거-환경의-유용성-판단-독립-시험)한 256개 이력과 16,384개 요청의 예측을 정답 수집 전에 공개한다. 이전에 공개한 [관측](../research/results/rtm-autoresearch-1275-observations.json.gz)과 [직접 계산](../research/results/rtm-autoresearch-1275-direct.json.gz)을 재현했다. GB10에서 R1041 행렬을 재학습 없이 사용했고 복사한 세 원본이 원격 SHA-256과 일치했다.
+
+| 판독 원본 | 두 번 판독한 시간(초) | SHA-256 |
+| --- | ---: | --- |
+| [OLMo 1B](../research/results/rtm-autoresearch-1275-olmo-1b.json.gz) | 110.50 | `625eb821b04d51c3343bb28368c2145856316acb8ca5b4a3698b310d52b10dad` |
+| [Qwen 2B](../research/results/rtm-autoresearch-1275-qwen-2b.json.gz) | 378.76 | `f848a9c43d75b7eb2b8dfb002f731e9de023227897379ba903500c63df26870d` |
+| [Gemma E2B](../research/results/rtm-autoresearch-1275-gemma-e2b.json.gz) | 228.54 | `6b7b357703307f9f34a23cae2a06cb45c591244ae2923a79598fef13be30cb9d` |
+
+각 시간은 기준과 학습 행렬의 판독 합계다. 세 모델 모두 같은 입력·쓰기 제거·철회·복원·첫 시점 검사에서 최대 차이가 0이었다. 모델별 일반 입력 612개의 최대 로짓 변화도 0이었다. 이 검사가 일반 능력 전반의 보존을 보장하지는 않는다.
+
+[내부 판독 예측](../research/results/rtm-autoresearch-1275-internal.json.gz)과 [주 시험의 고정 파일 목록](../research/results/rtm-autoresearch-1275-commitment.json)을 묶은 내용 해시는 `485613d6a8f31b2447374c62567256f89c9e9e704b170b79c7806c637edabcbb`이다. [근사식과 내부 판독의 차이 상한](../research/results/rtm-autoresearch-1289-bound.json.gz)의 보조 내용 해시는 `42f0914c7597e9ab34eec1ae72306ac7f3bf2761b6cc96fd2b9ffeadc501c390`이다. 공개된 두 해시를 공동 수집기에 전달하고 GitHub에 게시된 커밋의 파일과 일치할 때만 한 번 수집한다. 연구 검사 1,096개와 기본 검사 125개를 통과했다.
