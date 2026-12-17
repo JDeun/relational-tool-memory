@@ -5872,3 +5872,7 @@ R993을 동결하고 내부 보정량을 방향별로 제한한 주 후보는 **
 ### R1646 전달 진단과 예측을 함께 고려한 개입 경로 고정
 
 [네 정책과 네 전달 조건](../research/results/rtm-autoresearch-1646-diagnostic.npz)의 SHA-256은 `05c4518d19efaa9ca636ebf145aca456521da5148819e0f6aff774d0e76c68b1`이다. [실행 코드](../research/evaluations/rtm_carry_diagnostic.py)는 과거의 관측이 같은 가설끼리 상태를 공유하고 각 선택이 끝난 뒤 그 위치의 답 하나만 받는다. 고정 위치와 이전 사전 확률을 사용한 원본 예측이 384개 이력에서 R1644와 10⁻¹¹ 이내로 같았다. 12개 영역마다 첫 이력에서 미선택 답을 바꾸고 미래 답을 반전시켜도 노출 전 결과가 유지됐다. [별도 검사](../research/evaluations/rtm_carry_diagnostic_checks.py)에서는 원래 답과 전달 비트를 직접 열거하고 각 가설을 따로 재생했다. 연구 검사 945개, 기본 검사 125개가 통과했다. [채점기](../research/evaluations/rtm_carry_diagnostic_score.py)는 위 해시를 인자로 쓰며 반전 감지 주 비교는 연속 오류 중 세 번째부터 다섯 번째 확인이다.
+
+### R1233 qwen-2b의 반복 갱신 예측 고정
+
+[16·32·48번째 이후 경로](../research/results/rtm-autoresearch-1233-qwen-2b-blocks.json.gz)의 내용 해시는 `3ea54af8eb432f4679c109bb544a56b37f9d64d0b329815775d8079cb7a7583a`이다. R1215에 고정한 같은 모델의 단일 해석을 각 구간에서 10⁻¹⁰ 이내로 재현했다. 공개 뒤 `rtm_trust_blocks_score.py`에 모델명과 R1215의 내용 해시, `--locked`로 이번 해시를 지정해 채점한다.
