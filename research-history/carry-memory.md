@@ -26,6 +26,7 @@
 | 이전 버전보다 나아진 이유는? | 시점 분포만 바꾼 이득은 +0.00009043이었다. 같은 분포에서 내부 보정의 기여가 달라진 정도는 세 모델 모두 절댓값 0.0000031 미만이었다. | [이득 분해](../research/results/rtm-autoresearch-1584-attribution.json) |
 | 변화가 일어났을 확률을 유지하고 원인만 바꾸면? | 이전 방식보다 안정 구간의 손해는 세 모델에서 줄었다. 반면 실제 규칙 변경 중 출처가 맞을 때는 세 모델 모두 보정을 끈 쪽이 평균상 나았다. | [구간별 확률 보존](../research/results/rtm-autoresearch-1586-preserve.json) |
 | 현재의 원인별 검토를 거친 점수만 골라 약화하면? | 정답을 알고 구간별로 독립 선택해도 아홉 비교 중 일곱 곳에서 상한이 목표에 못 미쳤다. 세 모델 모두 최소 한 집합에서 미달했다. | [조합별 상한](../research/results/rtm-autoresearch-1588-range.json) |
+| 실제 원인만 정확히 알려 주면 충분한가? | 변화 시점을 완벽히 알고 현재 구간별 확률을 보존할 때, 원인을 100% 맞혀도 최고 대조를 0.0005 이상 앞선 것은 한 집합이다. | [원인 정보의 가치](../research/results/rtm-autoresearch-1590-cause.json) · [판별 정확도와 강도](../research/results/rtm-autoresearch-1591-threshold.json) |
 
 상한은 매 요청의 정답이나 이후 정보를 볼 수 있도록 완화한 조건이다. 상한이 작아도 이 한계는 해당 후보 집합과 개발 자료에만 적용된다. 개발 평가에서 보인 부분 이득은 독립 시험에 성공했다는 근거가 될 수 없다.
 
@@ -61,4 +62,6 @@ check_result onset_score 1583-onset --folder "$work"
 check_result attribution 1584-attribution
 check_result preserve_score 1586-preserve --folder "$work"
 check_result range_score 1588-range
+check_result oracle_score 1590-cause
+check_result threshold 1591-threshold
 ```
