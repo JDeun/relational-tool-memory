@@ -5696,3 +5696,22 @@ R1634 주 예상은 1%에서 주 방식이 동일 지점 대비 Brier를 줄이�
 R1635의 5% 도구 기준 이력만 쓴다. 새 이력의 R1111 형식 관측 전후 분포를 각 모델의 원래 브리지와 연결한다. 모델에 실제 원인, 단계, 정답, 선택하지 않은 응답은 주지 않는다. R1637에서 입력을 고정하고 R1638은 R1113에 저장한 선형·쌍선형 행렬을 이전한다. R1639는 GB10에서 R1114의 동결 행렬과 같은 백본을 읽는다. 이력마다 첫 요청은 이전과 마찬가지로 쓰기를 끈다. 원래 판독과 새 이력을 혼합하지 않는다. 주 후보는 R1617의 원인만 보정, 대조는 결합 보정·결과만·동일 모델 보정 제거 및 두 직접 계산의 세 가지 판독이다. 원래 행렬·보정 제거·철회·복원·회전·동일 입력·첫 요청과 일반 612건 검사를 유지한다. 계산 시간을 각각 기록한다.
 
 R1636의 열 가지 직접 예측과 이전 R1630까지 대조, 미학습 및 단계 기준과 전체 차이 0.0005를 유지한다. R1634의 다른 이력을 매번 가정하는 단일 단계 진단은 연속 정책과 분리한다. 전체 및 추가 확인 유무에 따른 이득을 따로 측정한다. OLMo와 Qwen은 추가 확인 없는 요청에서 보정 제거 대비 평균 오차를 줄일 것으로 예상한다. 같은 관측을 쓰는 두 직접 계산보다 확실히 앞서는지는 별도 검증한다. 세 모델 모두 예측이 공개될 때까지 이 후보의 점수는 산출하지 않는다. 같은 개발 환경의 관측 방식 이전이며 R1116의 별도 독립 시험에는 영향을 주지 않는다.
+
+### R1637–1639 새 확인 이력과 동결 판독기
+
+[관측만 담은 입력](../research/results/rtm-autoresearch-1637-held.json.gz)의 내용 해시는 `c70fca10632c10bfe7f0279fadac77f40abc58e91314ce403df599a196036aef`이며 [직접 계산 7개](../research/results/rtm-autoresearch-1638-direct.json.gz)는 `71cd57dc44d9a447135c9a7bfb30f9702f5a888c47c19d813baabb79c01849e0`이다. [입력 추출과 판독](../research/evaluations/rtm_carry_rollout_transfer.py)을 두 번 실행해 일치를 확인했다. 이 맥에서 첫 번째 선형·쌍선형 판독에 각각 약 0.0102초·0.0103초가 걸렸다. 입력 생성과 확인 선택, 검산 등은 제외한 CPU 측정이다. GB10의 전후 두 판독 시간과 단순 속도 비교를 할 수 없다.
+
+[GB10 판독](../research/evaluations/rtm_carry_rollout_runtime.py)은 행렬을 재학습하지 않는다. [CPU 대역 검사](../research/evaluations/rtm_carry_rollout_runtime_checks.py)에서 24,576개 요청과 3,072개 제어 위치를 재현했다. GB10의 실행 코드 6개와 실행 스크립트, 관측, 동결 원본 3개의 SHA-256을 대조했다. R1600 종료 및 GPU 가용 상태를 기다리는 단일 프로세스와 잠금을 확인했다. 이 기록 시점에는 R1639의 실제 모델 판독이 시작되기 전이다.
+
+R1637·1638은 저장소 루트에서 [재현 환경](carry-memory.md#저장한-자료로-재현)을 설정하고 `python research/evaluations/rtm_carry_rollout_transfer.py`를 실행한다. GB10에서 모델별 R1114와 동일한 환경, 체크포인트와 브리지를 사용한다.
+
+```sh
+python research/evaluations/rtm_carry_rollout_runtime.py \
+  --model "$model" --checkpoint "$checkpoint" --bridge "$bridge" \
+  --report "$report" --public "$public" \
+  --data research/results/rtm-autoresearch-1637-held.json.gz \
+  --trained "research/results/rtm-autoresearch-1114-$model.json.gz" \
+  --output "research/results/rtm-autoresearch-1639-$model.json.gz"
+```
+
+세 원본이 갖춰지면 [검증과 예측 고정](../research/evaluations/rtm_carry_rollout_seal.py)을 실행한다. `python research/evaluations/rtm_carry_rollout_seal.py`는 입력·가중치 해시, 방향, 제거·철회·복원 등 여섯 검사, 일반 612건을 확인하고 아홉 예측을 고정한다. 예측 공개 이후에만 채점한다. 연구 검사 933개, 기본 검사 125개와 이후 추가한 [원본 누락·변조 및 입력 검사](../research/evaluations/rtm_carry_rollout_seal_checks.py) 3개가 통과했다.
