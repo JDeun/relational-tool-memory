@@ -94,7 +94,7 @@ def report(folder, *, extension=None):
             invariant.early.expand(preds, extra)
             weights.update(extra)
             added.update(extra)
-            primary = "internal_toward"
+            primary = extension.get("primary", "internal_toward")
         drift = max(
             float(np.abs(v[..., 0, :][~visible] - v[..., 1, :][~visible]).max())
             for k in added
