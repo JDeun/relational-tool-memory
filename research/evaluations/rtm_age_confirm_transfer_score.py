@@ -89,17 +89,22 @@ def compare(losses, key, extra=None):
     return {"panels": out, "pass": all(v["pass"] for v in out.values())}
 
 
-def verify(m, proof, path):
+def verify(m, proof, path, *, panel_digest=None):
+    count = 16384 if panel_digest else 12288
     prior = b.fresh.read(path)
     before, parent = models.verify(m, prior, dependence=True)
-    assert proof["run"] == 1083 and proof["model"] == m and proof["inputs"] == INPUTS
+    assert (
+        proof["run"] == (1085 if panel_digest else 1083)
+        and proof["model"] == m
+        and proof["inputs"] == (panel_digest or INPUTS)
+    )
     assert (
         proof["trained"] == b.decoder.sha256_file(path) and proof["trainSeconds"] == 0
     )
     assert all(proof[k] == prior[k] for k in ("matrix", "report"))
     x = {k: np.asarray(v) for k, v in proof["predictions"].items()}
     assert x.keys() == before.keys()
-    assert all(v.shape == (12288,) and np.isfinite(v).all() for v in x.values())
+    assert all(v.shape == (count,) and np.isfinite(v).all() for v in x.values())
     assert all(
         0 <= x[k].min() <= x[k].max() <= 1
         for k in ("prior", "withdrawn", "frozen", "learned")

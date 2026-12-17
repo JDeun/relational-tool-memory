@@ -1,4 +1,4 @@
-"""R1083. Apply the original R1075 matrix after one signed confirmation."""
+"""R1083/1085. Apply the original R1075 matrix after one signed confirmation."""
 
 import argparse
 import json
@@ -11,17 +11,20 @@ import torch
 train = fit.train
 write, cross, BATCH = train.write, train.cross, train.BATCH
 DIGEST = "05bca1d1d588775a6b250cda7f69a75654c8c9a618fd5106640f7e1ca2c83adf"
+PANEL = "a965ea81ac2475809edd6e9d48a78572c985967e8bf35523ea8d76c692c28569"
 TRAINING = "e88b2c6c5dc88807f7437925f400e1d9a9e2ec2308ecc2160adccccf0dd1861d"
 
 
 def run(args):
+    fresh = getattr(args, "audit_panel", False)
+    expected = PANEL if fresh else DIGEST
     source = write.fresh.read(args.data)
     assert (
-        source["run"] == 1081
+        source["run"] == (1085 if fresh else 1081)
         and source["source"] == TRAINING
         and not args.output.exists()
     )
-    assert set(source["held"]) == {"x"} and write.projection.digest(source) == DIGEST
+    assert set(source["held"]) == {"x"} and write.projection.digest(source) == expected
     frozen = source["bridges"][args.model]
     assert frozen["bridge"] == write.hidden.sha256_file(args.bridge)
     assert frozen["public"] == write.hidden.sha256_file(args.public)
@@ -34,7 +37,7 @@ def run(args):
     public = json.loads(args.public.read_bytes())["public"]
     batch = runtime.batch([cross.tool_prompt(0)] * BATCH)
     held, change, _ = fit.inputs(source["held"]["x"], runtime.device)
-    assert len(held) == 12288 and not change[::64].any()
+    assert len(held) == (16384 if fresh else 12288) and not change[::64].any()
     zero = torch.zeros(8, 8, device=runtime.device)
 
     trained = write.fresh.read(args.trained)
@@ -101,7 +104,7 @@ def run(args):
         for p in model.parameters()
     )
     proof = {
-        "run": 1083,
+        "run": 1085 if fresh else 1083,
         "trained": write.hidden.sha256_file(args.trained),
         "report": write.hidden.sha256_file(args.report),
         "model": args.model,
@@ -124,6 +127,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--audit-panel", action="store_true")
     parser.add_argument("--device", default="cuda")
     parser.add_argument(
         "--model", choices=("olmo-1b", "qwen-2b", "gemma-e2b"), required=True
