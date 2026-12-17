@@ -32,6 +32,7 @@
 | 변화 감지가 나아져도 도구 예측에 도움이 안 된 이유는? | 정상과 변화 중의 예측 차이가 큰 요청에 더 큰 비중을 주면 세 모델에서 감지 이득의 평균이 음수였다. 두 예측을 정답에 맞춰 매번 섞어도 아홉 조건 중 여덟 곳은 기준 미달이다. | [오차 분해와 상한](../research/results/rtm-autoresearch-1596-detection.json) |
 | 변화 판단의 학습 목표를 바꾸면? | 도구 예측 차이의 제곱을 가중치로 쓴 쌍선형 직접 계산은 단순 감지 학습보다 세 집합에서 모두 도구 오차를 줄였다. 기존 최선 대조에는 세 집합 모두 미달했다. | [학습 목표 비교](../research/results/rtm-autoresearch-1599-utility.json) |
 | 민감도와 요청의 대응이 중요했나? | 쌍선형 직접 계산에서 대응을 유지하면 전체 도구 오차가 임의 배정 31개 중 30개보다 작았다. 이득은 주로 안정 구간에서 나왔고 집합별로 순위 차이가 컸다. | [가중치 순열 비교](../research/results/rtm-autoresearch-1602-permutation.json) |
+| 학습 순서가 달라도 이득이 유지되나? | 16개 순서 모두 단순 감지와 균등 배정보다 전체 오차가 줄었다. 단순 감지와 비교하면 규칙 변경 중에는 16회, 검사 고장 중에는 15회 오차가 커졌다. 기존 최선에는 모두 미달했다. | [순서별 비교](../research/results/rtm-autoresearch-1604-order.json) |
 
 상한은 매 요청의 정답이나 이후 정보를 볼 수 있도록 완화한 조건이다. 상한이 작아도 이 한계는 해당 후보 집합과 개발 자료에만 적용된다. 개발 평가에서 보인 부분 이득은 독립 시험에 성공했다는 근거가 될 수 없다.
 
@@ -77,4 +78,6 @@ python research/evaluations/rtm_carry_utility.py --folder "$work"
 check_result utility_score 1599-utility --folder "$work"
 python research/evaluations/rtm_carry_permutation.py --folder "$work"
 check_result permutation_score 1602-permutation
+python research/evaluations/rtm_carry_order.py --folder "$work"
+check_result order_score 1604-order
 ```
