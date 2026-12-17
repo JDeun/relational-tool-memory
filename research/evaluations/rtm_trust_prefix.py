@@ -11,16 +11,17 @@ PATH = root / "rtm-autoresearch-1210-forecasts.json.gz"
 CUT = 32
 
 
-def tilt(h, s):
+def tilt(h, s, cut=CUT):
+    assert 1 <= cut <= h.shape[1]
     assert np.isfinite(s) and abs(s) <= 1
     if s == 0:
         return h.copy()
     # A transition after index 30 is first visible at request 32 (index 31).
     v = h.copy()
-    start = h[0, : CUT - 1]
+    start = h[0, : cut - 1]
     survival = np.r_[1.0, np.cumprod(1 - start)]
     mass = survival[:-1] * start * np.exp(16 * s)
-    v[0, : CUT - 1] = mass / (survival[-1] + mass[::-1].cumsum()[::-1])
+    v[0, : cut - 1] = mass / (survival[-1] + mass[::-1].cumsum()[::-1])
     assert v.min() >= 0 and v.max() <= 1
     return v
 
@@ -44,17 +45,19 @@ def signals():
     return out, checks
 
 
-def evaluate(args, h, price, schedule, read, original, signals):
-    prefix = {k: v for k, v in schedule.items() if k < CUT}
+def evaluate(
+    args, h, price, schedule, read, original, signals, *, cut=CUT, metric="contrast"
+):
+    prefix = {k: v for k, v in schedule.items() if k < cut}
 
     def ask(t):
-        return prefix[t] if t < CUT else read(t)
+        return prefix[t] if t < cut else read(t)
 
     def simulate(hazard):
         used, z, _ = policy.trace(
-            *args, hazard, set(prefix), ask, "contrast", price, fixed_before=CUT
+            *args, hazard, set(prefix), ask, metric, price, fixed_before=cut
         )
-        assert {k: v for k, v in used.items() if k < CUT} == prefix
+        assert {k: v for k, v in used.items() if k < cut} == prefix
         return used, z
 
     def fixed(ledger, hazard):
@@ -63,32 +66,32 @@ def evaluate(args, h, price, schedule, read, original, signals):
 
     ref = np.asarray(original["joint"])
     ledger, base = simulate(h)
-    np.testing.assert_allclose(base[:CUT], ref[:CUT], rtol=0, atol=1e-10)
+    np.testing.assert_allclose(base[:cut], ref[:cut], rtol=0, atol=1e-10)
 
     def pack(used, z):
-        p = z[CUT:, :, 1].sum(1)
-        c, f = z[CUT:, 1:3].sum(2).T
+        p = z[cut:, :, 1].sum(1)
+        c, f = z[cut:, 1:3].sum(2).T
         assert np.all(c + f > 0)
         return {
             "steps": list(used),
             "replies": list(used.values()),
             "p": p.tolist(),
             "r": (c / (c + f)).tolist(),
-            "state": digest(z[CUT:].tolist()),
+            "state": digest(z[cut:].tolist()),
         }
 
     out = {"A": pack(ledger, base)}
     for name, s in signals.items():
-        shifted = tilt(h, s)
+        shifted = tilt(h, s, cut)
         chosen, d = simulate(shifted)
         b = fixed(chosen, h)
         c = fixed(ledger, shifted)
-        check = ref[CUT - 1].copy()
+        check = ref[cut - 1].copy()
         check[1:] *= np.exp(16 * s)
         check /= check.sum()
         for t in (c, d):
-            np.testing.assert_allclose(t[CUT - 1], check, rtol=0, atol=1e-10)
-        np.testing.assert_allclose(b[:CUT], ref[:CUT], rtol=0, atol=1e-10)
+            np.testing.assert_allclose(t[cut - 1], check, rtol=0, atol=1e-10)
+        np.testing.assert_allclose(b[:cut], ref[:cut], rtol=0, atol=1e-10)
         if chosen == ledger:
             np.testing.assert_allclose(b, base, rtol=0, atol=1e-10)
             np.testing.assert_allclose(c, d, rtol=0, atol=1e-10)
