@@ -64,12 +64,21 @@ def infer(reader, x, w, kind):
 
 
 def prepare(
-    path, reader_type=net.Reader, kinds=net.KINDS, arms=ARMS, initial=None, state=None
+    path,
+    reader_type=net.Reader,
+    kinds=net.KINDS,
+    arms=ARMS,
+    initial=None,
+    state=None,
+    *,
+    transform=None,
 ):
     x, y, order = net.training()
     items, _, key = seal.load()
     held = torch.tensor([e["x"] for e in items], dtype=torch.float64).reshape(-1, 16)
     assert len(held) == 16384
+    if transform is not None:
+        x, held = transform(x), transform(held)
     start = perf_counter()
     reader = reader_type(path)
     elapsed = {"model": perf_counter() - start, "fit": {}, "read": {}}
